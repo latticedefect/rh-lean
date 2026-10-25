@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): repo-root metadata, following https://github.com/mathlib-initiative/formalization.yaml
+# Status fields here are filled from the build (FinalCheck) at release time only; between releases they are not status.
+
+version: "v0.4"
+
+project:
+  name: "The Riemann Hypothesis in Lean 4"
+  description: >-
+    A workspace for a kernel-checked Lean 4 proof of Mathlib's RiemannHypothesis, built as a DAG of frozen
+    statements and generated solutions in the Prove2me layout, with every intermediate result proved in the
+    development or taken from Mathlib. Work in progress; see LIVE_PROOF.md for the route and docs/TRUST.md for
+    what is checked.
+  authors:
+    - "Tom Blackburn"
+  license: "Apache-2.0"
+
+sources: []
+
+related_formalizations:
+  - id: "https://github.com/prove2me/prove2me_workspace"
+    relationship: "builds-on"
+    note: "Workspace layout, extraction scripts and skill (Apache-2.0); see ATTRIBUTION.md."
+  - id: "https://github.com/anthropics/fermats-last-theorem"
+    relationship: "builds-on"
+    note: "P2M/Util.lean tactics and the FinalCheck / forbidden-construct practice (Apache-2.0); see ATTRIBUTION.md."
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26"]
+
+status:
+  scope: >-
+    No theorem of the target chain is yet in this repository (infrastructure phase). The root statement, once
+    registered, is Mathlib's RiemannHypothesis exactly.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results: []
+
+automation:
+  methods:
+    - method: "agent"
+
+review:
+  status: "self-assessed"
+  reviewers: []
