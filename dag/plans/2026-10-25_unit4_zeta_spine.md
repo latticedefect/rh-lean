@@ -16,6 +16,13 @@ Axiom facts were checked in one of two ways. Some were printed by `lake env lean
 
 ## 0. The decision this unit forces
 
+> **Tom's ruling (2026-10-25): "there is more work to do to connect kappa to RH."** The unit is not started. None of the
+> options below is taken; in particular (b′) is not: its proposed leaf `kappaOne_tower_exists` would be RH restated with
+> simplicity added (the §8 finding of 2026-10-20 on `symmetricLevelTower_exists`, again). The connection κ ⇒ RH is open
+> mathematical work outside this repository until Tom says otherwise; the open leaf `RH.zeta_ne_zero_of_half_lt_re`
+> stays as it is. This document remains the inventory of what the sources contain and what a port would need.
+
+
 **What the terminal theorem concludes, read from the Lean.**
 
 `OAI.Bridge.KappaRH.riemannHypothesis_of_kappaOne (P : PreTower) (hκ : ∀ k, KappaOne P k) : RiemannHypothesis` (KappaRH.lean:296) concludes **Mathlib's `RiemannHypothesis`**, the statement about Mathlib's `riemannZeta`:
