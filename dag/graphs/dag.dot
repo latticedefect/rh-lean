@@ -1,0 +1,9 @@
+digraph dag {
+  rankdir=BT; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10]; edge [arrowsize=0.6];
+  label="rh-lean DAG, main @ 2026-10-25. Solid = sealed (standard axioms); dashed = open leaf (sorry)."; labelloc=t; fontname="Helvetica";
+  "RH.riemann_hypothesis" [label="RH.riemann_hypothesis\n: RiemannHypothesis\n(root; closed by reduction)", fillcolor="#fff2cc"];
+  "RH.riemann_hypothesis_of_zeta_ne_zero" [label="RH.riemann_hypothesis_of_zeta_ne_zero\n(∀ s, 1/2 < s.re → ζ s ≠ 0) → RH\nSEALED", fillcolor="#d9ead3"];
+  "RH.zeta_ne_zero_of_half_lt_re" [label="RH.zeta_ne_zero_of_half_lt_re\n∀ s, 1/2 < s.re → ζ s ≠ 0\nOPEN · Conjecture", style="rounded,filled,dashed", fillcolor="#f4cccc"];
+  "RH.riemann_hypothesis" -> "RH.riemann_hypothesis_of_zeta_ne_zero";
+  "RH.riemann_hypothesis" -> "RH.zeta_ne_zero_of_half_lt_re";
+}
