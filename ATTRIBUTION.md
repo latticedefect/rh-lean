@@ -12,3 +12,6 @@ Later commits add tooling taken verbatim from **anthropics/fermats-last-theorem*
 - `P2M/Util.lean` — verbatim (`p2m_exact_reverting`, `#p2m_type_eq`, namespace plumbing).
 - `scripts/forbidden-scan.sh` — the forbidden-construct list from its README (`axiom`, `sorry`, `native_decide`,
   `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`), plus `debug.skipKernelTC`; the script itself is ours.
+- `verification/comparator/run.sh`, `verification/nanoda/run.sh`, `verification/nanoda/patches/*.diff`,
+  `verification/nanoda/nanoda-config.json`, `verification/comparator/config.json` — from the same repository; theorem
+  names changed to this tree's root, otherwise unchanged.
