@@ -1,9 +1,8 @@
 name: CI
 
+# Manual only for now (Tom, 2026-10-25): run from the Actions tab when wanted. Re-enable pull_request/push
+# triggers when the swarm starts, with an eye on the 2,000 free minutes a month (about 5 min per run).
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
