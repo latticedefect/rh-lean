@@ -177,18 +177,28 @@ def kept_decl_text(m,f,mode,label=None,newname=None):
     if m in ('Level','LevelFull','StripLevel'): out=re.sub(r'(?<![A-Za-z0-9_.])ι(?![A-Za-z0-9_])','iota',out)
     if mode=='stub': out=out.rstrip()+' := by sorry\n'
     return out
-def proj_namespaces(m):
-    out=set()
-    for ln in text[m].split('\n'):
-        mm=re.match(r'^namespace (\S+)$',ln)
+def namespaces_in_text(t,root_names=('BrandtBridge','RH')):
+    """full namespace names declared in a Lean text, nesting-aware; the root wrapper (BrandtBridge or RH) and `Bridge.` dropped"""
+    out=set(); stack=[]
+    for ln in t.split('\n'):
+        mm=re.match(r'^namespace (\S+)\s*$',ln)
+        me=re.match(r'^end(?:\s+(\S+))?\s*$',ln)
+        ms=re.match(r'^(noncomputable )?section\b',ln)
         if mm:
             nm=mm.group(1)
-            if nm=='BrandtBridge': continue
+            if nm in root_names: stack.append(None); continue
             nm=nm[len('Bridge.'):] if nm.startswith('Bridge.') else nm
-            for i in range(1,len(nm.split('.'))+1): out.add('.'.join(nm.split('.')[:i]))
+            stack.append(nm)
+            full='.'.join(x for x in stack if x)
+            parts=full.split('.')
+            for i in range(1,len(parts)+1): out.add('.'.join(parts[:i]))
+        elif ms: stack.append(None)
+        elif me:
+            if stack: stack.pop()
     return out
+def proj_namespaces(m): return namespaces_in_text(text[m])
 ALL_PROJ_NS=set().union(*[proj_namespaces(x) for x in MODS])
-def skeleton(m,keep_facts,mode,labels=None,renames=None,avail_ns=None):
+def skeleton(m,keep_facts,mode,labels=None,renames=None,avail_ns=None,privatize=None):
     b=btext[m]; start=body_start(m); out=b''; pos=start
     for f in sorted(facts[m],key=lambda f:f['declStart']['offset']):
         s,e=f['declStart']['offset'],f['declEnd']['offset']
@@ -197,7 +207,11 @@ def skeleton(m,keep_facts,mode,labels=None,renames=None,avail_ns=None):
         if f in keep_facts:
             lab=labels.get(id(f)) if labels else None
             rn=renames.get(id(f)) if renames else None
-            out+=kept_decl_text(m,f,mode,lab,rn).encode()
+            kt=kept_decl_text(m,f,mode,lab,rn)
+            if privatize and id(f) in privatize and not re.search(r'(?m)^\s*(?:@\[[^\]]*\]\s*)*private\b',kt):
+                kt,nsub=re.subn(r'(?m)^(\s*(?:@\[[^\]]*\]\s*)*(?:noncomputable\s+)?)(theorem|lemma|def|abbrev|instance)\b',r'\1private \2',kt,count=1)
+                assert nsub==1,('privatize failed',m,kt[:120])
+            out+=kt.encode()
         pos=e
     out+=b[pos:]
     t=out.decode('utf-8')
@@ -287,3 +301,89 @@ json.dump({'bundles':{b:{'module':m,'names':names,'deps':bundle_deps[b]} for b,(
            'nodes':{n:{'id':node_id(n),'name':mapname(n),'label':l,'module':modof(n),'lines':[fact_of(n)['declStart']['line'],fact_of(n)['declEnd']['line']],'bundles':stub_deps[n]} for n,l in NODES},
            'const2bundle':const2bundle},open(S+'/unit2_plan.json','w'),indent=1)
 print(len(written),'files written'); print('unmapped source modules (dropped):',sorted(UNMAPPED))
+
+# ======================================================================================================================
+# Gate B half: one generated solution per node. Each Solutions/S_<id>.lean is the node's module skeleton with the node and
+# its inline-helper closure kept (helpers from other modules are spliced in as their own skeleton blocks, in import order),
+# everything wrapped in `namespace P2MW.S_<id>`, the node's binding renamed `_root_.P2MW.S_<id>.solution` (so the section
+# variables, dot notation and local `open`s keep working), imports = Def bundles of the module closure + the Thm stubs of
+# the node dependencies + the Mathlib modules of every kept constant + the tactic front doors.
+if '--solutions' in sys.argv:
+    name2row={}
+    for r in rows: name2row[r['name']]=r; name2row[r['userName']]=r
+    NODESET=set(node_names)
+    def cls_of(n):
+        r=name2row.get(n)
+        if r is None: return None
+        u=r['userName']
+        if u in NODESET: return 'NODE'
+        if u in const2bundle: return 'DEF'
+        if r['kind']=='theorem': return 'INLINE'
+        return 'DEF?'  # a def/structure outside every bundle
+    def refs_in(n):
+        """project constants referenced inside the declaration span of n (Stage 2 refs; catches rfl lemmas in simp sets)"""
+        r=name2row[n]; m=modof(r['userName']); f=fact_of(r['userName'])
+        s,e=f['declStart']['offset'],f['declEnd']['offset']
+        out=set()
+        for rf in refs[m]:
+            if s<=rf['start']['offset'] and rf['end']['offset']<=e and rf['const'] in name2row:
+                u=name2row[rf['const']]['userName']
+                if u!=r['userName']: out.add(u)
+        return out
+    def inline_closure(n):
+        inl=set(); nodes=set(); unbundled=set(); work=[n]; seen=set()
+        while work:
+            x=work.pop()
+            if x in seen: continue
+            seen.add(x)
+            for d in refs_in(x)|set(byname[x]['valueDeps'])|set(byname[x]['typeDeps']):
+                c=cls_of(d)
+                if c=='NODE': nodes.add(name2row[d]['userName'])
+                elif c=='INLINE':
+                    u=name2row[d]['userName']
+                    if u not in inl: inl.add(u); work.append(u)
+                elif c=='DEF?': unbundled.add(d)
+        return inl,nodes,unbundled
+    sol_written=[]
+    for n,label in NODES:
+        m=modof(n); nid=node_id(n)
+        inl,nodedeps,unb=inline_closure(n)
+        assert not unb, (n, unb)
+        keep_by_mod=collections.defaultdict(list)
+        for h in inl: keep_by_mod[modof(h)].append(fact_of(h))
+        keep_by_mod[m].append(fact_of(n))
+        # module order: imports first
+        order=[x for x in reversed(closure(m)) if x in keep_by_mod] 
+        for x in keep_by_mod:
+            if x not in order: order.append(x)
+        order=[x for x in order if x!=m]+[m]
+        bimps=bundles_of_modules(closure(m)|set() if False else closure(m))
+        avail=set().union(*[proj_namespaces(BUNDLES[x][0]) for x in bimps])|set().union(*[proj_namespaces(x) for x in order])
+        for d in nodedeps: avail|=proj_namespaces(modof(d))
+        # root namespaces that really exist in the imported generated files (bundles + stubs)
+        root_ns=set()
+        for b in bimps: root_ns|=namespaces_in_text(open(os.path.join(REPO,f'Definitions/{b}.lean')).read())
+        for d in nodedeps: root_ns|=namespaces_in_text(open(os.path.join(REPO,f'Theorems/Thm_{node_id(d)}.lean')).read())
+        blocks=[]; declared=set(root_ns)
+        for x in order:
+            fs=[f for f in keep_by_mod[x] if f is not None]
+            fs=list({id(f):f for f in fs}.values())
+            nodef=fact_of(n)
+            ren={id(nodef):(n,'_root_.P2MW.S_'+nid+'.solution')} if x==m else None
+            priv={id(f) for f in fs if not (x==m and f is nodef)}
+            blk=skeleton(x,fs,'sol',renames=ren,avail_ns=declared|proj_namespaces(x),privatize=priv)
+            blocks.append(f"-- ---- from {x}.lean\n"+blk)
+            declared|=namespaces_in_text(blk)
+        consts=[n]+sorted(inl)
+        mimps=sorted(set(mathlib_imports(consts,True,True))|set(ns_imports('\n'.join(blocks))))
+        opens='open '+' '.join(sorted({'RH'}|{'RH.'+ns for ns in root_ns}))
+        imps=[f'import Definitions.{b}' for b in bimps]+[f'import Theorems.Thm_{node_id(d)}' for d in sorted(nodedeps)]+[f'import {x}' for x in mimps]
+        hdr=(f"-- GENERATED from new-physics/brandt_bridge/BrandtBridge/{m}.lean @ {COMMIT} :: {n}\n"
+             f"-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its\n"
+             f"-- inline helpers {sorted(h.split('.')[-1] for h in inl)} (each module's skeleton kept: namespaces, variables, opens),\n"
+             f"-- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_{nid}.solution`;\n-- node dependencies imported as their Theorems/ stubs: {sorted(node_id(d) for d in nodedeps)}.\n"
+             "-- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.\n")
+        body=hdr+'\n'.join(imps)+'\n\n'+'\n\n'.join(blocks)
+        write(f'Solutions/S_{nid}.lean',body); sol_written.append((nid,sorted(inl),sorted(nodedeps)))
+    json.dump(sol_written,open(S+'/unit2_solutions.json','w'),indent=1)
+    print(len(sol_written),'solutions written')

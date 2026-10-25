@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_F_differentiableOn
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -41,7 +43,7 @@ variable {T : StripTarget} (L : StripLevel T)
 /-- The continued evolution is analytic on `Re s > 0`. `completed` is entire, since
 `θ_S, θ_D` decay like `e^{−2πt/√q}` on `[1, ∞)`, and `Γ ≠ 0` there. -/
 @[blueprint "thm:strip-f-differentiable"]
-theorem F_differentiableOn : DifferentiableOn ℂ L.F {s : ℂ | 0 < s.re} := by sorry
+theorem F_differentiableOn : DifferentiableOn ℂ L.F {s : ℂ | 0 < s.re} := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_F_differentiableOn.solution
 
 end StripLevel
 

@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_brandt_rows_zeroFree_iff
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -56,7 +58,7 @@ theorem brandt_rows_zeroFree_iff (hL2 : T.L 2 ≠ 0) {pk : ℕ → ℕ} (Bk : �
       (∀ k, (levels k).c = 6 ∧ (levels k).N = (Fk k).N ∧ (levels k).q = (Dk k).q ∧
         ∀ n, (levels k).coeff n = (Fk k).coeff (Fk k).principal n) ∧
       ((∀ s : ℂ, θ < s.re → T.L s ≠ 0) ↔
-        ∀ K ⊆ {s : ℂ | θ < s.re}, IsCompact K → ∀ᶠ k in atTop, ∀ z ∈ K, (levels k).F z ≠ 0) := by sorry
+        ∀ K ⊆ {s : ℂ | θ < s.re}, IsCompact K → ∀ᶠ k in atTop, ∀ z ∈ K, (levels k).F z ≠ 0) := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_brandt_rows_zeroFree_iff.solution
 
 end BrandtProbe
 

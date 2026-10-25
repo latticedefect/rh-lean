@@ -17,3 +17,17 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   the forward route (`hurwitz_ne_zero_local`, `hurwitz_ne_zero`, `ne_zero_of_zeroFree_limit`,
   `ne_zero_of_locally_zeroFree_limit`, `riemannHypothesis_of_zeroFree_limit`); it moves when they are processed or
   dropped. Unit 1 ran before this intake was merged, so its ledger rows predate the MANIFEST (see `dag/transfer.yaml`).
+- 2026-10-25 · **Unit 2, the forward Brandt route (Gate B)**, branch `node/unit2-brandt-forward` (Gate A merged at main 11a93ef).
+  22 solutions generated from `raw/brandt_bridge/BrandtBridge/{BrandtTower,Spectral,LevelFull,StripLevel,StripTendsto,StripRow,
+  ForwardZeros,Hurwitz}.lean` @ 677706748 by `scripts/pipeline/gen_unit2.py --solutions` (skeleton subtraction over the Stage 1
+  declaration graph and Stage 2 spans; inline helpers kept `private` in their source namespaces; `import Mathlib` replaced by
+  targeted imports; no drift repair needed v4.34.1 → v4.33.1). Every solution builds at 0df444a, `#p2m_type_eq` against its
+  frozen stub holds, `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 22 solutions and all 22 statements;
+  the 22 closing lines were written through the Gate B hook; `statements.lock` regenerated (25). Ledger: the 53 unit-2 rows
+  (31 Def, 22 node) → `verified`. **Moved to `processed/`:** `StripRow.lean`, `StripTendsto.lean`, `Target.lean`,
+  `Level.lean` (every declaration consumed; the Stage 1 leftovers are compiler-generated `ctorIdx`/`eq_1`, and `Level.ι` is
+  the bundle's `iota`). Stay in `raw/`: `BrandtTower.lean`, `Spectral.lean`, `LevelFull.lean`, `StripLevel.lean`,
+  `ForwardZeros.lean`, `Hurwitz.lean`, `BrandtProbe.lean`, `Theta.lean`, `Window.lean` (53 live or to-be-dropped
+  declarations, listed in `dag/plans/2026-10-25_unit2_brandt_forward.md` §7). The route is a closed L(η) component:
+  it does not reach the root's open leaf `RH_zeta_ne_zero_of_half_lt_re` (plan §0). `FinalCheck` still prints exactly
+  one `sorryAx`, from that leaf.

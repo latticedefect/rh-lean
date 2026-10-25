@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_norm_theta_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -41,7 +43,7 @@ bounded by `B n²` is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 lemma norm_theta_le {b : ℕ → ℂ} {B : ℝ} {N : ℕ} {q t : ℝ} (hq : 0 < q) (hX : 1 ≤ scale q)
     (ht : 1 ≤ t) (hB : 0 ≤ B) (hbN : ∀ n, n < N → b n = 0)
     (hb : ∀ n, ‖b n‖ ≤ B * (n : ℝ) ^ 2) :
-    ‖theta b q t‖ ≤ 160 * B * scale q ^ 3 * Real.exp (-((N : ℝ) * t / (2 * scale q))) := by sorry
+    ‖theta b q t‖ ≤ 160 * B * scale q ^ 3 * Real.exp (-((N : ℝ) * t / (2 * scale q))) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_norm_theta_le.solution
 
 /-! ### The target's theta function: Mellin transform, small-`t` behaviour -/
 

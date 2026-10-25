@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_norm_F_sub_L_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -53,7 +55,7 @@ lemma norm_F_sub_L_le (Lv : StripLevel T) (hc : Lv.c = 6)
     (hG : ‖(Complex.Gamma s)⁻¹‖ ≤ G) :
     ‖Lv.F s - T.L s‖ ≤
       G * (C * (2 / Real.sqrt Lv.q) / 6 +
-        480 * (scale Lv.q ^ 3 * Real.exp (-((Lv.N : ℝ) / (4 * scale Lv.q))) * tailConst R)) := by sorry
+        480 * (scale Lv.q ^ 3 * Real.exp (-((Lv.N : ℝ) / (4 * scale Lv.q))) * tailConst R)) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_norm_F_sub_L_le.solution
 
 /-! ### The sequence of levels -/
 

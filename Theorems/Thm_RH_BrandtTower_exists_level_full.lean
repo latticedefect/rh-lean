@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_exists_level_full
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
@@ -32,7 +34,7 @@ with coefficient `0` at `n = 0` (`Level.deligne` forces `lam f 0 = 0`). -/
 @[blueprint "thm:brandt-exists-level-full"]
 theorem exists_level_full (hH : 0 < B.H) (P : Fin B.H → ℂ) (hP : B.ip (photon B.H) P = 0)
     (hmass : (B.ip P P).re = 6) :
-    ∃ L : CMWindow.Level, L.coeff 0 = 0 ∧ ∀ n, 0 < n → L.coeff n = B.ip P (B.T n *ᵥ P) := by sorry
+    ∃ L : CMWindow.Level, L.coeff 0 = 0 ∧ ∀ n, 0 < n → L.coeff n = B.ip P (B.T n *ᵥ P) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_exists_level_full.solution
 
 end BrandtTower
 

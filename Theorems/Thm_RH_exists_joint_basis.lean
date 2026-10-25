@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_exists_joint_basis
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
@@ -42,7 +44,7 @@ on those.) -/
 theorem exists_joint_basis {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
     [FiniteDimensional ℂ V] {I : Type*} (T : I → V →ₗ[ℂ] V) (hs : ∀ i, (T i).IsSymmetric)
     (hc : Pairwise (Function.onFun Commute T)) :
-    ∃ b : OrthonormalBasis (Fin (finrank ℂ V)) ℂ V, ∀ a i, ∃ c : ℂ, T i (b a) = c • b a := by sorry
+    ∃ b : OrthonormalBasis (Fin (finrank ℂ V)) ℂ V, ∀ a i, ∃ c : ℂ, T i (b a) = c • b a := by p2m_exact_reverting @P2MW.S_RH_exists_joint_basis.solution
 
 end
 

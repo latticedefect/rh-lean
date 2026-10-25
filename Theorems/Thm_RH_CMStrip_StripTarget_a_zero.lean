@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripTarget_a_zero
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -30,7 +32,7 @@ namespace CMStrip
 
 /-- **`a 0 = 0`.** The coefficient at `0` of a strong target vanishes (derived from `theta_eq` and `f₀ = 0`). -/
 @[blueprint "thm:strip-a-zero"]
-lemma StripTarget.a_zero (T : StripTarget) : T.a 0 = 0 := by sorry
+lemma StripTarget.a_zero (T : StripTarget) : T.a 0 = 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripTarget_a_zero.solution
 
 end CMStrip
 

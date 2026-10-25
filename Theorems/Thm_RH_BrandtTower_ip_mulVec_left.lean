@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_ip_mulVec_left
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -30,7 +32,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- **Eichler: every `T n` is self-adjoint.** -/
 @[blueprint "thm:brandt-ip-mulvec-left"]
 theorem ip_mulVec_left (n : ℕ) (u v : Fin B.H → ℂ) :
-    B.ip (B.T n *ᵥ u) v = B.ip u (B.T n *ᵥ v) := by sorry
+    B.ip (B.T n *ᵥ u) v = B.ip u (B.T n *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_ip_mulVec_left.solution
 
 /-! ### The exact photon/cusp split -/
 
