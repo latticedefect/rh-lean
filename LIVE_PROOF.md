@@ -16,8 +16,11 @@ The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repositor
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A
 (statements, blind read-back, Tom's merge) and Gate B (one generated solution per node, Tom's merge, `sealed/` tag).
 
-### 0.1 What stands (main @ 2026-10-25)
+### 0.1 What stands (main @ a20ad8e, 2026-10-25)
 
+Two connected components; picture in `dag/graphs/dag.svg` (regenerated from the Lean by `scripts/dag-dot.py`).
+
+**Component 1 — the root and its first reduction (unit 1).**
 ```
 RH.riemann_hypothesis : RiemannHypothesis                                       root; closed by its reduction
  └─ RH.riemann_hypothesis_of_zeta_ne_zero : (∀ s, 1/2 < s.re → ζ s ≠ 0) → RH    SEALED  [propext, Classical.choice, Quot.sound]
@@ -27,16 +30,56 @@ RH.riemann_hypothesis : RiemannHypothesis                                       
 Source of the sealed node: `intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean` (one of its six declarations; the file
 stays in `raw/` until the other five are processed).
 
+**Component 2 — the forward Brandt route for the cubic L(η) (unit 2), 22 nodes, all SEALED, all
+`[propext, Classical.choice, Quot.sound]`.** Statements are for an abstract `StripTarget`, whose `L` comes from a *strong*
+functional-equation pair and is therefore entire; `riemannZeta` has a pole, so **this component does not connect to the
+root** (decision recorded in `dag/plans/2026-10-25_unit2_brandt_forward.md` §0; Tom chose to include it as the L(η)
+component because units 3 and 4 reuse its machinery). It has **no open leaf**: the endpoint is an equivalence and neither
+side is assumed; every input is a field of a structure never constructed here (`BrandtTower`, `RowFamily`, `DualRow`,
+`StripTarget`) or a hypothesis of the endpoint.
+```
+RH.BrandtProbe.brandt_rows_zeroFree_iff        L(η) zero-free on Re s > θ  ⟺  forward Brandt levels eventually zero-free on compacts
+ ├─ RH.BrandtProbe.exists_stripLevel_principal  a row family's principal row is a StripLevel of the target
+ │   ├─ RH.BrandtTower.exists_level_full        a photon-orthogonal cusp vector of mass 6 is a spectral Level
+ │   │   └─ RH.BrandtTower.exists_cusp_spectral_data_full   joint eigenbasis on the cusp space, weights ≥ 0, |λ_f(n)| ≤ d(n)√n
+ │   │       ├─ RH.exists_joint_basis           commuting symmetric operators have a joint orthonormal eigenbasis (ForMathlib candidate)
+ │   │       ├─ RH.BrandtTower.eigen_all        eigenvector at the primes ⇒ eigenvector at every n coprime to p
+ │   │       ├─ RH.BrandtTower.ip_eq_inner, ip_mulVec_left
+ │   │       └─ RH.BrandtTower.cusp_bound_full  Deligne at every n ≥ 1 on the cusp space
+ │   │           └─ RH.BrandtTower.cusp_norm_bound   ‖T(n)w‖ ≤ d(n)√n‖w‖
+ │   │               └─ RH.BrandtTower.prime_pow_norm_bound   ‖T(ℓ^k)w‖ ≤ (k+1)ℓ^{k/2}‖w‖ (Chebyshev recursion)
+ │   │                   ├─ RH.BrandtTower.ip_mulVec_left     T(n) self-adjoint for the Eichler product
+ │   │                   └─ RH.BrandtTower.ip_eq_inner        Eichler product = Euclidean inner product after rescaling
+ │   └─ RH.CMStrip.StripTarget.a_zero           a(0) = 0 for a strong pair
+ └─ RH.CMStrip.strip_zeroFree_iff_at            Hurwitz both ways on the half-plane Re s > θ
+     ├─ RH.CMStrip.strip_tendsto                F_k → L locally uniformly on Re s > 1/2
+     │   └─ RH.CMStrip.strip_tendsto_of_log     under the logarithmic window
+     │       └─ RH.CMStrip.norm_F_sub_L_le      the explicit bound on |F_k − L|
+     │           ├─ RH.CMStrip.F_sub_L_eq       the exact identity for F_k − L (three Mellin integrals)
+     │           └─ RH.CMStrip.norm_theta_le    the theta tail bound 160·B·X³·e^{−Nt/2X}
+     ├─ RH.CMStrip.strip_zeros_light_up         every zero of L right of 1/2 is lit by level zeros (also from strip_tendsto)
+     │   ├─ RH.Hurwitz.hurwitz_ne_zero_local    Hurwitz's theorem, local form (ForMathlib candidate)
+     │   ├─ RH.CMStrip.StripLevel.F_differentiableOn   F_k holomorphic on Re s > 0
+     │   └─ RH.CMStrip.StripTarget.L_differentiableOn  L holomorphic on Re s > 0
+     └─ RH.CMStrip.StripTarget.L_differentiableOn
+```
+Edges above are the `Theorems/` stubs each generated solution imports (the DAG's own record, `dag/graphs/dag.dot`).
+Definitions: 11 bundles in `Definitions/Def_RH_*.lean` (Target, Theta, CMWindow_Level, BrandtTower_{Tower,Metric,Euclid},
+BrandtProbe_{RowFamily,DualRow}, CMStrip_{StripTarget,StripLevel,StripTendsto}). Sources consumed:
+`intake/raw/brandt_bridge/BrandtBridge/{BrandtTower,Spectral,LevelFull,StripLevel,StripTendsto,StripRow,ForwardZeros,Hurwitz}.lean`
+@ 677706748; `StripRow`, `StripTendsto`, `Target`, `Level` are fully consumed and moved to `intake/processed/`
+(`intake/LOG.md`). Gate A: `dag/readbacks/2026-10-25_unit2_*.md`, main 11a93ef. Gate B: main a20ad8e, tags `sealed/<id>` ×22.
+
 ### 0.2 The spine and the side chains (planned)
 
-Everything below attaches to the leaf `RH.zeta_ne_zero_of_half_lt_re`. One spine, the κ route (§7.9, §7.12.14,
+Units 3–5 attach to the leaf `RH.zeta_ne_zero_of_half_lt_re` (unit 2 stands apart as the L(η) component, §0.1). One spine, the κ route (§7.9, §7.12.14,
 §7.12.16): it is the only route in the inherited map that ends at ζ with every link proved on standard axioms except
 named inputs. The other routes hang off it as side chains whose open inputs are leaves; nothing in §8 becomes a node.
 
 | unit | content | endpoint (as it will be stated here) | open inputs → leaves | source |
 |---|---|---|---|---|
 | 1 | the root and its first reduction | `RH.riemann_hypothesis_of_zeta_ne_zero` | `RH.zeta_ne_zero_of_half_lt_re` (Conjecture) | Hurwitz.lean — **done** |
-| 2 | the forward Brandt route for the cubic L(η) | `brandt_rows_zeroFree_iff`: L(η) zero-free on Re s > θ ⟺ forward Brandt levels eventually zero-free on compacts of Re s > θ | the forward levels' eventual zero-freeness (Conjecture); Deligne/Ramanujan where it enters (Imported) | BrandtTower, Target, Theta, Level, Spectral, LevelFull, Window, BrandtProbe, StripLevel, StripTendsto, StripRow, ForwardZeros, Hurwitz |
+| 2 | the forward Brandt route for the cubic L(η) | `RH.BrandtProbe.brandt_rows_zeroFree_iff`: L(η) zero-free on Re s > θ ⟺ forward Brandt levels eventually zero-free on compacts of Re s > θ | none: the iff assumes neither side; Deligne/Ramanujan and the tower enter as structure fields, never constructed (so no Imported leaf either) | BrandtTower, Target, Theta, Level, Spectral, LevelFull, BrandtProbe, StripLevel, StripTendsto, StripRow, ForwardZeros, Hurwitz — **done, 22 sealed** (Window.lean untouched) |
 | 3 | the level's explicit formula and the Π₁ certificate | `visible_on_line_of_κ`: κ ≤ 1 of the ghosted window form on a resolving span ⟹ visible zeros on the line | none new (finite statements); the argument principle becomes a reusable node | ArgumentPrinciple, LevelLogDeriv, DualConductor, LevelExplicitEdges, LevelExplicit, LeftEdge, PontryaginPencil, KreinLanger, LocalWeil, VisibleZeros (Bridge), PhotonLevelExplicit (Bridge) |
 | 4 | the ζ route: photon levels → symmetric levels → `riemannHypothesis_of_kappaOne`, ported onto Mathlib's `riemannZeta * L(χ₋₃)` (§7.12.16) | RH from `PreTower` + `∀ k, KappaOne` | `symmetricLevelTower_exists` (Conjecture), `∀ k, KappaOne` (Conjecture) | PhotonTargetEta0, PhotonLevel(CM/Bound/Signal), PhotonFrontAny, PhotonContinuation, PhotonLightUp, PhotonCollective, PhotonRenorm, PhotonSector, SymmetricLevels, KappaRH, CMTower (Bridge) |
 | 5 | the Weil-sectors chain and the doors | `riemannHypothesis_of_sectors'`; the Möbius, Lee–Yang and Laguerre–Pólya doors | `WeilCriterion` (Imported), `EvenSectorPositive`, `OddSectorPositive`, `MertensSqrt`, `LeeYangRepresentation` (Conjecture) | WeilParity, ArchimedeanJoin, FreeItems, Discharged (Bridge); MoebiusDoor, LeeYangBridge, LaguerrePolya (thesis) |
