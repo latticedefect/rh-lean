@@ -27,3 +27,18 @@ the natural-language side of a statement in `Theorems/`; the Lean statement is a
   receipts: []            # compute/receipts/<date>_<name>/ folders
   blueprint: <LaTeX label used in @[blueprint]>
 ```
+
+## The transfer ledger: `transfer.yaml`
+
+Every declaration of a source project that the plan selects gets exactly one row, written in the same commit as the
+file it describes. It is the only answer to "did X move, and where": no orphan copies, no silent omissions.
+
+```yaml
+- source: vendor/<name>@<commit>/<Module>.lean :: <fully.qualified.name>
+  node: <id> | inline:<consumer id> | def:<Def bundle name>
+  stage: planned | statement-registered | solution-generated | verified | superseded | dropped
+  note: <why dropped / what drift repair the generated file needed / what superseded it>
+```
+
+Rules: a `Solutions/` or `Definitions/` file with no row is an error (CI, Phase 4); a row never changes `source`;
+`stage` only moves forward except to `superseded` or `dropped`, each with a `note`.
