@@ -1,0 +1,33 @@
+name: Mathlib bump check
+
+# Manual only. Tries the pin move on a throwaway branch and reports whether the tree builds on the newest Mathlib
+# release tag; it never pushes. A real bump is a human-opened `bump/` branch and PR.
+on:
+  workflow_dispatch:
+    inputs:
+      mathlib_rev:
+        description: "Mathlib git rev or tag to try (default: latest v4.x.y tag)"
+        required: false
+        default: ""
+
+jobs:
+  try-bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Pick revision
+        id: rev
+        run: |
+          REV="${{ github.event.inputs.mathlib_rev }}"
+          if [ -z "$REV" ]; then REV=$(git ls-remote --tags https://github.com/leanprover-community/mathlib4.git 'v4.*' | sed 's|.*refs/tags/||' | grep -vE 'rc|\^' | sort -V | tail -1); fi
+          echo "rev=$REV" >> "$GITHUB_OUTPUT"; echo "trying Mathlib $REV"
+      - name: Re-pin on a throwaway copy
+        run: |
+          sed -i "s|\"0df444a360eaa60ab8c11dca51a86af692955474\"|\"${{ steps.rev.outputs.rev }}\"|" lakefile.lean
+          TC=$(curl -sL "https://raw.githubusercontent.com/leanprover-community/mathlib4/${{ steps.rev.outputs.rev }}/lean-toolchain"); echo "$TC" > lean-toolchain; echo "toolchain $TC"
+      - uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709 # 2025-07-02
+        with:
+          build: true
+          lint: false
+          mk_all-check: false
+          build-args: P2M Definitions Theorems Solutions Certificates
