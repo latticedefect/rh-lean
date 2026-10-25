@@ -22,18 +22,24 @@ require mathlib from git
 /-- Prove2me workspace tactics (`p2m_exact_reverting`, `#p2m_type_eq`, namespace plumbing), verbatim from
 anthropics/fermats-last-theorem `P2M/Util.lean` (Apache-2.0, see LICENSE.flt-tools). -/
 lean_lib «P2M» where
-  globs := #[.submodules `P2M]
+  globs := #[.andSubmodules `P2M]
 
 /-- Kernel-checked data from `compute/` (`decide`/`rfl` only). -/
 lean_lib «Certificates» where
-  globs := #[.submodules `Certificates]
+  globs := #[.andSubmodules `Certificates]
 
 lean_lib «Definitions» where
-  globs := #[.submodules `Definitions]
+  globs := #[.andSubmodules `Definitions]
 
 lean_lib «Theorems» where
-  globs := #[.submodules `Theorems]
+  globs := #[.andSubmodules `Theorems]
 
 @[default_target]
 lean_lib «Solutions» where
-  globs := #[.submodules `Solutions]
+  globs := #[.andSubmodules `Solutions]
+
+/-- The axiom gate (Gate C): `#guard_msgs` on `#print axioms RH.riemann_hypothesis`. Fails until the root closes on the
+three standard axioms; explicit target until then, then default. An executable, not a library, so that
+`leanblueprint checkdecls` (which imports every library root) does not import it. -/
+lean_exe «FinalCheck» where
+  root := `FinalCheck
