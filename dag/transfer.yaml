@@ -1,3 +1,115 @@
 # dag/transfer.yaml — the transfer ledger (see README.md). One row per source declaration selected by the plan.
-# Updated in the same commit as the file it describes. Empty until the first vendored snapshot is planned.
-transfers: []
+# Updated in the same commit as the file it describes.
+transfers:
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.MertensSqrt
+    node: def:Def_RHClose_MoebiusDoor
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.abel_moebius
+    node: RHClose_MoebiusDoor_abel_moebius
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mellin_mf_eq
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mertens
+    node: def:Def_RHClose_MoebiusDoor
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mertens_abs_le
+    node: RHClose_MoebiusDoor_mertens_abs_le
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mertens_eq_sum_Icc_zero
+    node: inline:RHClose_MoebiusDoor_abel_moebius
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf
+    node: def:Def_RHClose_MoebiusDoor
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_bound_abs
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_eventuallyEq_zero
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_isBigO_bot
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_isBigO_top
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_locallyIntegrable
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.mf_meas
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.moebiusIntegral
+    node: def:Def_RHClose_MoebiusDoor
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.moebiusIntegral_differentiableOn
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.moebiusIntegral_eq_LSeries
+    node: RHClose_MoebiusDoor_moebiusIntegral_eq_LSeries
+    stage: verified
+    note: "Mathlib drift v4.28.0 -> v4.33.1: `Function.comp` no longer unfolds under simp; use `Function.comp_def`"
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.moebiusIntegral_eq_mellin
+    node: inline:RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.nontrivialZero_one_sub
+    node: inline:RHClose_MoebiusDoor_rh_of_mertensSqrt
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.rh_of_mertensSqrt
+    node: RHClose_MoebiusDoor_rh_of_mertensSqrt
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re
+    node: inline:RHClose_MoebiusDoor_rh_of_mertensSqrt
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RHClose/MoebiusDoor.lean :: RHClose.MoebiusDoor.zeta_mul_moebiusIntegral_eq_one
+    node: RHClose_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Zeros.lean :: RiemannHypothesis.IsNontrivialZero
+    node: def:Def_RiemannHypothesis_Zeros
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Zeros.lean :: RiemannHypothesis.RiemannHypothesis
+    node: def:Def_RiemannHypothesis_Zeros
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Xi.lean :: RiemannHypothesis.Xi.xi
+    node: def:Def_RiemannHypothesis_Xi
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Xi.lean :: RiemannHypothesis.Xi.xi_eq_completed
+    node: inline:RiemannHypothesis_Xi_xi_zero_iff
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Xi.lean :: RiemannHypothesis.Xi.xi_one
+    node: inline:RiemannHypothesis_Xi_xi_zero_iff
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Xi.lean :: RiemannHypothesis.Xi.xi_zero
+    node: inline:RiemannHypothesis_Xi_xi_zero_iff
+    stage: verified
+    note: ""
+  - source: thesis_final/16_riemann_hypothesis/lean_rh_final@677706748/RiemannHypothesis/Xi.lean :: RiemannHypothesis.Xi.xi_zero_iff
+    node: RiemannHypothesis_Xi_xi_zero_iff
+    stage: verified
+    note: ""
