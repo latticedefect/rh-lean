@@ -1,7 +1,7 @@
 #!/bin/sh
 # PreToolUse hook (Bash): block pushes to main, commits on main, force pushes, and machine-level changes.
 ROOT="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
-CMD=$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("tool_input",{}).get("command",""))' 2>/dev/null)
+CMD=$(/usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("tool_input",{}).get("command",""))' 2>/dev/null)
 [ -z "$CMD" ] && exit 0
 block() { echo "BLOCKED: $1" >&2; exit 2; }
 echo "$CMD" | grep -qE '(^|[;&|[:space:]])git[[:space:]]+push[^;&|]*(--force|-f([[:space:]]|$)|\+)' && block "force push"
