@@ -5,3 +5,7 @@ transfers:
     node: RH_riemann_hypothesis_of_zeta_ne_zero
     stage: verified
     note: "no inline helpers, no definitions; source `import Mathlib` replaced by targeted imports (16); no drift v4.34.1 -> v4.33.1"
+  - source: (none — DAG composition) :: P2MW.S_RH_riemann_hypothesis.solution
+    node: RH_riemann_hypothesis
+    stage: verified
+    note: "one-line reduction of the root to its two frozen children; not generated from a source; carries sorryAx through the open leaf RH_zeta_ne_zero_of_half_lt_re until that leaf closes"
