@@ -24,6 +24,10 @@ anthropics/fermats-last-theorem `P2M/Util.lean` (Apache-2.0, see LICENSE.flt-too
 lean_lib «P2M» where
   globs := #[.submodules `P2M]
 
+/-- Kernel-checked data from `compute/` (`decide`/`rfl` only). -/
+lean_lib «Certificates» where
+  globs := #[.submodules `Certificates]
+
 lean_lib «Definitions» where
   globs := #[.submodules `Definitions]
 

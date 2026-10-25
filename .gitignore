@@ -14,3 +14,6 @@ blueprint/src/*.paux
 
 # OS noise
 .DS_Store
+# Large receipt files stay out of git (listed in RUN.md with sha256)
+compute/receipts/**/*.npz
+compute/receipts/**/*.sobj

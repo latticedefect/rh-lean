@@ -1,0 +1,3 @@
+# Receipts and certificates are data: never normalise line endings or treat as text to be merged.
+compute/receipts/** -text
+Certificates/*.lean -diff
