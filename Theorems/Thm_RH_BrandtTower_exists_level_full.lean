@@ -1,0 +1,41 @@
+-- GENERATED from new-physics/brandt_bridge/BrandtBridge/LevelFull.lean @ 677706748
+-- by skeleton subtraction (scripts/extract_decl_graph.lean + extract_sketch_info.lean spans). statement stub of BrandtBridge.Bridge.BrandtTower.exists_level_full as RH.BrandtTower.exists_level_full (proof cut at `:=`, `by sorry`).
+-- Renaming: the source namespace prefix `BrandtBridge.Bridge.` becomes `RH.` (structure, variables, dot notation kept);
+-- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
+-- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
+import Architect
+import Definitions.Def_RH_CMWindow_Level
+import Definitions.Def_RH_BrandtTower_Tower
+import Definitions.Def_RH_BrandtTower_Metric
+import Definitions.Def_RH_BrandtTower_Euclid
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+
+namespace RH
+
+noncomputable section
+open scoped BigOperators
+open Complex Matrix
+
+namespace BrandtTower
+
+variable {p : ℕ} (B : BrandtTower p)
+
+/-- **O0.8** A `CMWindow.Level` whose coefficients are the pairings of a cusp vector `P` of mass `6` at every `n ≥ 1`,
+with coefficient `0` at `n = 0` (`Level.deligne` forces `lam f 0 = 0`). -/
+@[blueprint "thm:brandt-exists-level-full"]
+theorem exists_level_full (hH : 0 < B.H) (P : Fin B.H → ℂ) (hP : B.ip (photon B.H) P = 0)
+    (hmass : (B.ip P P).re = 6) :
+    ∃ L : CMWindow.Level, L.coeff 0 = 0 ∧ ∀ n, 0 < n → L.coeff n = B.ip P (B.T n *ᵥ P) := by sorry
+
+end BrandtTower
+
+end
+
+end RH
