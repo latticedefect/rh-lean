@@ -1,0 +1,22 @@
+import RHClose.DependencyMap
+import RHClose.GoldenHorizonTraceClose
+import RHClose.BanachResidualClosure
+import RHClose.InvoluteQToP
+import RHClose.GoldenEighth
+import RHClose.PolyaSpectralGap
+import RHClose.PolyaWeightedIdentity
+
+#rhclose_deps 4 RHClose.PolyaWeightedIdentity.polyaGap_iff_rh
+  RHClose.PolyaSpectralGap.sharpGap_iff_rh
+  RHClose.GoldenEighth.goldenFamilyGap_iff_rh
+  RHClose.InvoluteQToP.rh_of_golden_prime_wave_dirichletMatch
+  RHClose.InvoluteQToP.rh_of_golden_prime_wave_residualMatch
+  RHClose.BanachResidualClosure.rh_of_golden_prime_wave_fixedPointMatch
+  RHClose.BanachResidualClosure.rh_of_golden_prime_wave_ricciScalingMatch
+  RHClose.GoldenHorizonTraceClose.riemannHypothesis_of_goldenHorizonSecondMomentLimits
+
+#print axioms RHClose.PolyaWeightedIdentity.polyaGap_iff_rh
+#print axioms RHClose.PolyaSpectralGap.sharpGap_iff_rh
+#print axioms RHClose.GoldenEighth.goldenFamilyGap_iff_rh
+#print axioms RHClose.InvoluteQToP.rh_of_golden_prime_wave_dirichletMatch
+#print axioms RHClose.GoldenHorizonTraceClose.riemannHypothesis_of_goldenHorizonSecondMomentLimits

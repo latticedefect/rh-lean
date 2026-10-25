@@ -1,0 +1,20 @@
+====================================================================================
+ Path F: tower convergence to the Kesten-McKay (tree) continuum limit
+====================================================================================
+     p  dim |     s2/d     s4/d     s6/d |     KM2     KM4     KM6 |     a2/d |cusp|<=2sqrt2
+  --------------------------------------------------------------------------------
+    23    3 |   4.0000  29.3333 249.0000 |       3      15      87 |   2.0000   1.6180 OK
+    47    5 |   4.0000  27.2000 203.2000 |       3      15      87 |   2.0000   2.3089 OK
+    67    6 |   3.8333  25.1667 188.8333 |       3      15      87 |   1.8333   2.6180 OK
+   107   10 |   3.3000  18.5000 125.1000 |       3      15      87 |   1.3000   2.5105 OK
+   167   15 |   3.3333  18.5333 122.9333 |       3      15      87 |   1.3333   2.6393 OK
+   197   17 |   3.1176  16.0588  98.7647 |       3      15      87 |   1.1176   2.6291 OK
+   263   23 |   3.1304  16.5217 101.7391 |       3      15      87 |   1.1304   2.5708 OK
+   349   29 |   3.0690  16.4483 102.7931 |       3      15      87 |   1.0690   2.7974 OK
+
+  Reading: sigma_{2k}/dim should approach the tree values {3, 15, 87} as p grows
+  (the local/continuum limit); a_2/dim = sigma_2/dim - 2 -> 1; every cuspidal
+  eigenvalue stays within the Ramanujan bound 2*sqrt(2) = 2.8284 (Deligne).
+  The discrete N_B{2n} <-> continuum Seeley-DeWitt identity is JL + Fan-Fathizadeh-
+  Marcolli (weight-2 modular forms), theorem-grade; this is its numerical face.
+====================================================================================

@@ -1,0 +1,17 @@
+{
+  "status": "accepted",
+  "date": "2026-09-06",
+  "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/WeightedJumpIdentity.olean -i .lake/build/lib/lean/RHClose/WeightedJumpIdentity.ilean RHClose/WeightedJumpIdentity.lean",
+  "selected_file_direct_cli": true,
+  "lake_build_used": false,
+  "exit_code": 0,
+  "wall_time_seconds": 4.9432215,
+  "source_sha256": "0f224a94078b1023d1151a2fa5523152767c3cc3171a44fdee5d6106dc43c18f",
+  "olean_sha256": "73e3e9b37bc6488d2cb8d57202a69e99d40ecc2a18157cf92995dd29d11cad2d",
+  "ilean_sha256": "367d671fa0ec879ab3a8c4646c9c583e3c1b0cf48344be4f5f8bee4009f6a24f",
+  "public_declarations_audited": 5,
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unexpected_axioms": [],
+  "historical_failed_attempt": "September06WeightedJumpIdentity.failed-heavy-import.cli.out",
+  "note": "The first draft imported RiemannHypothesis.LevyBilinear and exceeded 4096 MiB. The accepted base layer narrows its import to RiemannHypothesis.PairGramExpansion; the finite comb consequence belongs in the heavier downstream module."
+}

@@ -1,0 +1,16 @@
+x=5: even lam1..3 = 1.298e-17 6.952e-12 6.174e-07 | lam2/lam1=5.36e+05 (pred (2pi x)^4=9.74e+05) lam3/lam1=4.76e+10 (pred 9.49e+11)
+    k=1: overlap Phi=0.9979 Phi''=0.6404 Phi''''=0.3744  | Phi^(2k-2) orth to g1: None
+    k=2: overlap Phi=0.0643 Phi''=0.7597 Phi''''=0.8688  | Phi^(2k-2) orth to g1: 0.9891297162821717
+    k=3: overlap Phi=0.0048 Phi''=0.1113 Phi''''=0.3038  | Phi^(2k-2) orth to g1: 0.32767573404693046
+    odd: lam_odd=1.377e-14 ratio odd/even=1.06e+03 (pred (2pi x)^2=9.9e+02) overlap with Phi'=0.9944   332s
+x=6: even lam1..3 = 1.138e-22 1.979e-16 3.139e-11 | lam2/lam1=1.74e+06 (pred (2pi x)^4=2.02e+06) lam3/lam1=2.76e+11 (pred 4.08e+12)
+    k=1: overlap Phi=0.9986 Phi''=0.6310 Phi''''=0.3637  | Phi^(2k-2) orth to g1: None
+    k=2: overlap Phi=0.0521 Phi''=0.7705 Phi''''=0.8637  | Phi^(2k-2) orth to g1: 0.9931162115781614
+    k=3: overlap Phi=0.0031 Phi''=0.0901 Phi''''=0.3368  | Phi^(2k-2) orth to g1: 0.36157861444026657
+    odd: lam_odd=1.947e-19 ratio odd/even=1.71e+03 (pred (2pi x)^2=1.4e+03) overlap with Phi'=0.9964   666s
+x=7: even lam1..3 = 1.554e-27 3.989e-21 1.561e-15 | lam2/lam1=2.57e+06 (pred (2pi x)^4=3.74e+06) lam3/lam1=1.00e+12 (pred 1.40e+13)
+    k=1: overlap Phi=0.9990 Phi''=0.6245 Phi''''=0.3565  | Phi^(2k-2) orth to g1: None
+    k=2: overlap Phi=0.0438 Phi''=0.7773 Phi''''=0.8601  | Phi^(2k-2) orth to g1: 0.9952069046050371
+    k=3: overlap Phi=0.0022 Phi''=0.0760 Phi''''=0.3568  | Phi^(2k-2) orth to g1: 0.38193863989446913
+    odd: lam_odd=2.897e-24 ratio odd/even=1.86e+03 (pred (2pi x)^2=1.9e+03) overlap with Phi'=0.9974   1007s
+saved

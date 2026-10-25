@@ -1,0 +1,39 @@
+sector traces on B_2(167): Eisenstein 3 ; orbit-a -1 ; orbit-b 2
+  (orbit-a trace = -1 ; orbit-b trace = sigma_1^(b) = 2 ; photon = q+1 = 3 at q=2)
+
+=== the meeting map  q' + 1 = 4q/t^2,  i.e.  q' = (4q - t^2)/t^2 ===
+t = -1  golden (orbit-a)
+   q = 2 : t = -1   q' = 7        -> magic angle 69.295189 deg (REAL)
+   q = 3 : t = -1   q' = 11       -> magic angle 73.221345 deg (REAL)
+   q = 5 : t = -1   q' = 19       -> magic angle 77.079034 deg (REAL)
+   q = 7 : t = -1   q' = 27       -> magic angle 79.106605 deg (REAL)
+
+t = +2  wild (orbit-b)
+   q = 2 : t = 2    q' = 1        -> magic angle 45.000000 deg (REAL)
+   q = 3 : t = 2    q' = 2        -> magic angle 54.735610 deg (REAL)
+   q = 5 : t = 2    q' = 4        -> magic angle 63.434949 deg (REAL)
+   q = 7 : t = 2    q' = 6        -> magic angle 67.792346 deg (REAL)
+
+t = q+1  photon (Eisenstein, t = q+1)
+   q = 2 : t = 3    q' = -1/9     -> 1/sqrt(q'+1) = 1.0606602 > 1  => angle IMAGINARY
+   q = 3 : t = 4    q' = -1/4     -> 1/sqrt(q'+1) = 1.1547005 > 1  => angle IMAGINARY
+   q = 5 : t = 6    q' = -4/9     -> 1/sqrt(q'+1) = 1.3416408 > 1  => angle IMAGINARY
+   q = 7 : t = 8    q' = -9/16    -> 1/sqrt(q'+1) = 1.5118579 > 1  => angle IMAGINARY
+
+=== the reality condition ===
+angle real  <=>  1/sqrt(q'+1) <= 1  <=>  q'+1 = 4q/t^2 >= 1  <=>  t^2 <= 4q  <=>  |t| <= 2 sqrt q
+that is the RAMANUJAN BOUND on the sector trace.
+
+q = 2: 2 sqrt q = 2.828427 ; |t| golden 1 (real), wild 2 (real), photon 3 (IMAGINARY)
+q = 3: 2 sqrt q = 3.464102 ; |t| golden 1 (real), wild 2 (real), photon 4 (IMAGINARY)
+q = 5: 2 sqrt q = 4.472136 ; |t| golden 1 (real), wild 2 (real), photon 6 (IMAGINARY)
+q = 7: 2 sqrt q = 5.291503 ; |t| golden 1 (real), wild 2 (real), photon 8 (IMAGINARY)
+
+photon: (q+1)^2 <= 4q  <=>  (q-1)^2 <= 0  <=>  q = 1 only.
+  so the photon's angle is imaginary at EVERY q > 1, and becomes real exactly at q = 1 --
+  the same q = 1 where the mass gap (tan theta - 1)^2 vanishes.
+
+=== Tom's landing points, checked ===
+golden t=-1: q=2 -> 7 (b, gravity freq) ; q=3 -> 11 (beta_0, matter prime) ; q=7 -> 27 (n_c^3 = |det B| = 27)
+wild  t=+2: q=2 -> 1 (archimedean) ; q=3 -> 2 (EM) ; q=7 -> 6
+photon t=3 : q=2 -> -1/9  (negative)

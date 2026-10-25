@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "RHClose/verification/September06NextSwingGateAddition.lean"
+  ],
+  "LEAN_NUM_THREADS": "2",
+  "exit_code": 0,
+  "elapsed_seconds": 8.889,
+  "source_sha256": "86921c9d3f62f6f3b234e192ebed49de1b2dc8b7403b7da7e387cbe8ad352dd7",
+  "output_sha256": "56a825b63744cea53ddb203cf0181abb6e52e18e407436b6f57e1b4d31571309",
+  "scope": "Only the new Gate additions, not the full Gate or project."
+}

@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "P-166c comb s=2 dev <= 1e-10 (the decade-shrunk fluctuation)": true,
+    "P-166c shrink factor vs 10^7 in [15, 65] (the sqrt-N law)": false,
+    "P-166d s >= 2.5 at the float64 floor (<= 1e-14)": true,
+    "P-166b keystone identity: worst dev <= 1e-10 over the grid": true
+  },
+  "data": {
+    "n_primes": 5761455,
+    "n_prime_powers": 5762859,
+    "comb": {
+      "s=2.0": {
+        "prime_side": 0.5699609930943355,
+        "zeta_side": 0.5699609930945327,
+        "abs_dev": 1.9728663147589032e-13,
+        "partial": 0.5699609830943354,
+        "tail": 1e-08
+      },
+      "s=2.5": {
+        "prime_side": 0.28874068555819365,
+        "zeta_side": 0.28874068555819304,
+        "abs_dev": 6.106226635438361e-16,
+        "partial": 0.28874068555752697,
+        "tail": 6.666666666666667e-13
+      },
+      "s=3.0": {
+        "prime_side": 0.1648226821582764,
+        "zeta_side": 0.16482268215827722,
+        "abs_dev": 8.326672684688674e-16,
+        "partial": 0.16482268215827633,
+        "tail": 5e-17
+      },
+      "s=4.0": {
+        "prime_side": 0.06366976495537113,
+        "zeta_side": 0.06366976495537112,
+        "abs_dev": 1.3877787807814457e-17,
+        "partial": 0.06366976495537113,
+        "tail": 3.333333333333333e-25
+      }
+    },
+    "keystone_worst_dev": 1.0031404150080652e-14,
+    "keystone_points": 20,
+    "runtime_seconds": 12.597148895263672
+  },
+  "all_pass": false
+}

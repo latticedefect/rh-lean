@@ -1,0 +1,15 @@
+[p=5003    0.0s] N = 46, N0 = 47, D(N0) = 4; log N0 = 3.850148, log N = 3.828641, log(p/108) = 3.835662, p/N0 = 106.447, log(108 N0/p) = 0.01449
+[p=5003    0.0s] D(n)/D(N0) for the first 12 n > N0: ['48:+1.00', '49:+0.50', '50:+1.00', '52:+1.00', '53:+2.00', '54:+1.00', '55:+1.00', '57:+1.00', '58:+2.00', '59:+1.50', '60:+2.00', '62:+1.00']
+[p=5003    0.0s] ctilde(log(n/N0)) = log(n/N0) D(n)/D(N0) exactly for log(n/N0) < 2 log((N0+1)/N0) = 0.04211, i.e. n <= 49: ['48:+0.0211', '49:+0.0208']
+[p=5003    0.0s] sum_n |D(n)/D(N0)| (n/N0)^-x at x = 3, 10, 40, 160: ['22.1', '4.18', '0.65', '0.0351']  (the remainder R is not small until x ~ N0)
+[p=5003    1.7s] Dirichlet region Re w in [5, 8], Im in (0, 120]: winding -0.0000 (max step 0.02)
+[p=5003    3.5s] Dirichlet region Re w in [8, 12], Im in (0, 120]: winding 1.0000 (max step 0.01)
+[p=5003    5.9s] Dirichlet region Re w in [12, 20], Im in (0, 120]: winding 0.0000 (max step 0.00)
+[p=5003    7.9s] Dirichlet region Re w in [20, 40], Im in (0, 120]: winding -0.0000 (max step 0.00)
+[p=5003   10.2s] Dirichlet region Re w in [40, 80], Im in (0, 120]: winding 0.0000 (max step 0.00)
+[p=5003   13.1s] Dirichlet region Re w in [80, 160], Im in (0, 120]: winding 0.0000 (max step 0.00)
+[p=5003   16.8s] Dirichlet region Re w in [160, 320], Im in (0, 120]: winding 0.0000 (max step 0.00)
+[p=5003   22.2s] Dirichlet region Re w in [320, 640], Im in (0, 120]: winding 0.0000 (max step 0.00)
+[p=5003   22.2s] QR region Re w in [2.95, 5], Im in (0, 60]: winding 0.0000 (max step 0.00)
+[p=5003   22.2s]   zero of P_D at w = 9.4613549403 + 77.9144527311 i  <->  Lambda_S zero at s = -7.4613549403 -77.9144527311 i  (dirichlet, mult 1)
+[p=5003   22.2s] done

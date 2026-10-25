@@ -1,0 +1,33 @@
+=== 1. the elliptic points of X(1) = Hartnoll-Yang's billiard domain ===
+  nu_2, nu_3 of Gamma(1) : 1 1
+  j(i)   = 1728.00000000   (1728)
+  j(rho) = 6.43705e-143   (0, to numerical precision)
+
+=== 2. Turok's two special cosmologies, from his modulus equation ===
+  flat, x = 0  (1+m)^2 - 0 m = 0  ->  m = ['-1.0000000000000000000000000000000000000000000000']
+  x = 3        (1+m)^2 - 3 m = 0  ->  m = ['0.50000000000000000000000000000000000000000000000 - 0.86602540378443864676372317075293618347140262691*I', '0.50000000000000000000000000000000000000000000000 + 0.86602540378443864676372317075293618347140262691*I']
+  m = -1          -> lemniscatic, tau = i   -> j = 1728
+  m = exp(i pi/3) -> hexagonal,   tau = rho -> j = 0
+  => Turok's two special cosmologies ARE the two elliptic points of X(1).
+  and this is one condition read twice: j = 0 and 1728 are the only curves
+  with EXTRA AUTOMORPHISMS, which is exactly what an elliptic point is.
+
+=== 3. X_0(167): the cover on which the corners unfold ===
+  index [Gamma(1) : Gamma_0(167)] : 168  = p + 1
+  genus X_0(167)                  : 14
+  nu_2, nu_3 of Gamma_0(167)      : 0 0   <- both zero
+  167 mod 12                      : 11   (= 11 forces nu_2 = nu_3 = 0)
+  Legendre (-1/167), (-3/167)     : -1 -1
+
+=== 4. and both corners reduce to supersingular cells (Deuring) ===
+  j = 1728   -> j mod 167 =  58   supersingular : True
+  j = 0      -> j mod 167 =   0   supersingular : True
+
+=== summary: three programmes, three levels, one curve ===
+  Turok            : two POINTS of X(1)          (j = 1728 and 0)
+  Hartnoll-Yang    : the DOMAIN X(1) itself      (half of it, as a billiard)
+  this framework   : the degree-168 COVER X_0(167), where those points
+                     unfold (nu_2 = nu_3 = 0) and reduce to the two
+                     special supersingular cells.
+
+json written

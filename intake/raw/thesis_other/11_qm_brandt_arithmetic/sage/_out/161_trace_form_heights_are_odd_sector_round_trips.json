@@ -1,0 +1,264 @@
+{
+ "date": "2026-09-06",
+ "a_trace_powers": [
+  {
+   "k": 1,
+   "tr_odd": -1,
+   "L_k": 1,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 2,
+   "tr_odd": 3,
+   "L_k": 3,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 3,
+   "tr_odd": -4,
+   "L_k": 4,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 4,
+   "tr_odd": 7,
+   "L_k": 7,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 5,
+   "tr_odd": -11,
+   "L_k": 11,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 6,
+   "tr_odd": 18,
+   "L_k": 18,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 7,
+   "tr_odd": -29,
+   "L_k": 29,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 8,
+   "tr_odd": 47,
+   "L_k": 47,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 9,
+   "tr_odd": -76,
+   "L_k": 76,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 10,
+   "tr_odd": 123,
+   "L_k": 123,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 11,
+   "tr_odd": -199,
+   "L_k": 199,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 12,
+   "tr_odd": 322,
+   "L_k": 322,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 13,
+   "tr_odd": -521,
+   "L_k": 521,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 14,
+   "tr_odd": 843,
+   "L_k": 843,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 15,
+   "tr_odd": -1364,
+   "L_k": 1364,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 16,
+   "tr_odd": 2207,
+   "L_k": 2207,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 17,
+   "tr_odd": -3571,
+   "L_k": 3571,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 18,
+   "tr_odd": 5778,
+   "L_k": 5778,
+   "equal": true,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 19,
+   "tr_odd": -9349,
+   "L_k": 9349,
+   "equal": false,
+   "equal_up_to_sign": true
+  },
+  {
+   "k": 20,
+   "tr_odd": 15127,
+   "L_k": 15127,
+   "equal": true,
+   "equal_up_to_sign": true
+  }
+ ],
+ "b_generating_function_agrees": true,
+ "c_denominator_is_round_trip": true,
+ "d_ihara_equals_roundtrip": false,
+ "f_levels": [
+  {
+   "p": 167,
+   "H": 15,
+   "det_I_minus_B": 94,
+   "has_golden_factor": true,
+   "factors": [
+    [
+     "x - 3",
+     1,
+     1,
+     -2
+    ],
+    [
+     "x^2 + x - 1",
+     2,
+     1,
+     1
+    ],
+    [
+     "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+     12,
+     1,
+     -47
+    ]
+   ],
+   "product_check": true
+  },
+  {
+   "p": 197,
+   "H": 17,
+   "det_I_minus_B": -24,
+   "has_golden_factor": false,
+   "factors": [
+    [
+     "x - 3",
+     1,
+     1,
+     -2
+    ],
+    [
+     "x + 2",
+     1,
+     1,
+     3
+    ],
+    [
+     "x^5 - 5*x^3 + x^2 + 3*x - 1",
+     5,
+     1,
+     -1
+    ],
+    [
+     "x^10 - 15*x^8 + x^7 + 78*x^6 - 7*x^5 - 165*x^4 + 15*x^3 + 123*x^2 - 9*x - 26",
+     10,
+     1,
+     -4
+    ]
+   ],
+   "product_check": true
+  },
+  {
+   "p": 263,
+   "H": 23,
+   "det_I_minus_B": 410,
+   "has_golden_factor": false,
+   "factors": [
+    [
+     "x - 3",
+     1,
+     1,
+     -2
+    ],
+    [
+     "x^5 + 2*x^4 - 3*x^3 - 6*x^2 + 1",
+     5,
+     1,
+     -5
+    ],
+    [
+     "x^17 - x^16 - 26*x^15 + 24*x^14 + 274*x^13 - 225*x^12 - 1505*x^11 + 1041*x^10 + 4613*x^9 - 2467*x^8 - 7815*x^7 + 2761*x^6 + 6709*x^5 - 974*x^4 - 2284*x^3 - 239*x^2 + 135*x + 19",
+     17,
+     1,
+     41
+    ]
+   ],
+   "product_check": true
+  },
+  {
+   "p": 349,
+   "H": 29,
+   "det_I_minus_B": 112,
+   "has_golden_factor": false,
+   "factors": [
+    [
+     "x - 3",
+     1,
+     1,
+     -2
+    ],
+    [
+     "x^11 + 5*x^10 - x^9 - 35*x^8 - 24*x^7 + 80*x^6 + 66*x^5 - 77*x^4 - 56*x^3 + 31*x^2 + 15*x - 4",
+     11,
+     1,
+     1
+    ],
+    [
+     "x^17 - 5*x^16 - 14*x^15 + 102*x^14 + 26*x^13 - 792*x^12 + 474*x^11 + 2887*x^10 - 3021*x^9 - 4835*x^8 + 6673*x^7 + 2880*x^6 - 5373*x^5 - 164*x^4 + 1075*x^3 + 75*x^2 - 41*x - 4",
+     17,
+     1,
+     -56
+    ]
+   ],
+   "product_check": true
+  }
+ ]
+}

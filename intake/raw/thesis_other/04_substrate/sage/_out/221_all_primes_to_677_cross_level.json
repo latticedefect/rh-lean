@@ -1,0 +1,5153 @@
+{
+  "all_pass": true,
+  "all_prime_indices": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167,
+    173,
+    179,
+    181,
+    191,
+    193,
+    197,
+    199,
+    211,
+    223,
+    227,
+    229,
+    233,
+    239,
+    241,
+    251,
+    257,
+    263,
+    269,
+    271,
+    277,
+    281,
+    283,
+    293,
+    307,
+    311,
+    313,
+    317,
+    331,
+    337,
+    347,
+    349,
+    353,
+    359,
+    367,
+    373,
+    379,
+    383,
+    389,
+    397,
+    401,
+    409,
+    419,
+    421,
+    431,
+    433,
+    439,
+    443,
+    449,
+    457,
+    461,
+    463,
+    467,
+    479,
+    487,
+    491,
+    499,
+    503,
+    509,
+    521,
+    523,
+    541,
+    547,
+    557,
+    563,
+    569,
+    571,
+    577,
+    587,
+    593,
+    599,
+    601,
+    607,
+    613,
+    617,
+    619,
+    631,
+    641,
+    643,
+    647,
+    653,
+    659,
+    661,
+    673,
+    677
+  ],
+  "check_count": 747,
+  "checks": [
+    {
+      "name": "sweep_receipt_passes",
+      "passed": true
+    },
+    {
+      "name": "sweep_source_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "quartic_T2_is_golden",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_23_23",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_67_67",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_107_107",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_167_167",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_191_191",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_199_199",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_211",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_223",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_227",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_229",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_233",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_239",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_241",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_251_251",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_251",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_211",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_223",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_227",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_229",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_233",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_239",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_241",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_251",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_257",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_263",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_269",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_271",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_277",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_281",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_283",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_293",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_307",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_311",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_313",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_317",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_331",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_337",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_347",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_349",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_353",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_359",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_367",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_373",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_379",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_383_383",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_383",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_211",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_223",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_227",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_229",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_233",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_239",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_241",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_251",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_257",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_263",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_269",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_271",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_277",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_281",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_283",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_293",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_307",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_311",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_313",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_317",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_331",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_337",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_347",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_349",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_353",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_359",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_367",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_373",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_379",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_383",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_389",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_397",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_401",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_409",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_419",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_421",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_431",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_433",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_439",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_443",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_449",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_457",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_461_461",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_461",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_211",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_223",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_227",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_229",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_233",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_239",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_241",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_251",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_257",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_263",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_269",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_271",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_277",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_281",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_283",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_293",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_307",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_311",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_313",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_317",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_331",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_337",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_347",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_349",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_353",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_359",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_367",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_373",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_379",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_383",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_389",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_397",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_401",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_409",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_419",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_421",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_431",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_433",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_439",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_443",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_449",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_457",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_461",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_463",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_467",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_479",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_487",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_491",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_499_499",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_499",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_2",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_3",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_5",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_7",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_11",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_13",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_17",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_19",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_23",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_29",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_31",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_37",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_41",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_43",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_47",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_53",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_59",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_61",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_67",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_71",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_73",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_79",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_83",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_89",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_97",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_101",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_103",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_107",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_109",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_113",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_127",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_131",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_137",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_139",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_149",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_151",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_157",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_163",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_167",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_173",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_179",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_181",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_191",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_193",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_197",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_199",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_211",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_223",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_227",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_229",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_233",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_239",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_241",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_251",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_257",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_263",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_269",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_271",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_277",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_281",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_283",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_293",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_307",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_311",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_313",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_317",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_331",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_337",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_347",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_349",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_353",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_359",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_367",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_373",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_379",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_383",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_389",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_397",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_401",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_409",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_419",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_421",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_431",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_433",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_439",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_443",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_449",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_457",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_461",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_463",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_467",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_479",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_487",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_491",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_499",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_503",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_509",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_521",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_523",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_541",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_547",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_557",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_563",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_569",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_571",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_577",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_587",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_593",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_599",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_601",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_607",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_613",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_617",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_619",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_631",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_641",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_643",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_647",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_653",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_659",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_661",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_673",
+      "passed": true
+    },
+    {
+      "name": "saved_prime_coefficient_677_677",
+      "passed": true
+    },
+    {
+      "name": "all_prime_rows_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_67",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_67",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_107",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_107",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_167",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_167",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_191",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_191",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_199",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_199",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_23_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_23_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_107",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_107",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_167",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_167",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_191",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_191",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_199",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_199",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_67_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_67_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_167",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_167",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_191",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_191",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_199",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_199",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_107_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_107_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_191",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_191",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_199",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_199",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_167_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_167_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_199",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_199",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_191_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_191_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_199_251",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_199_251",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_199_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_199_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_199_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_199_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_199_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_199_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_199_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_199_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_251_383",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_251_383",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_251_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_251_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_251_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_251_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_251_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_251_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_383_461",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_383_461",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_383_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_383_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_383_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_383_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_461_499",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_461_499",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_461_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_461_677",
+      "passed": true
+    },
+    {
+      "name": "T2_matches_499_677",
+      "passed": true
+    },
+    {
+      "name": "some_prime_separates_499_677",
+      "passed": true
+    },
+    {
+      "name": "all_55_level_pairs",
+      "passed": true
+    },
+    {
+      "name": "all_good_primes_compared",
+      "passed": true
+    }
+  ],
+  "coefficient_comparisons": 6655,
+  "coefficients_in_pari_field_generator": {
+    "23": {
+      "2": "y - 1",
+      "3": "-2*y + 1",
+      "5": "2*y - 2",
+      "7": "2*y",
+      "11": "-2*y - 2",
+      "13": "3",
+      "17": "-2*y + 4",
+      "19": "-2",
+      "23": "1",
+      "29": "-3",
+      "31": "6*y - 3",
+      "37": "-2*y + 2",
+      "41": "-4*y + 3",
+      "43": "0",
+      "47": "-2*y + 1",
+      "53": "4*y - 6",
+      "59": "4*y",
+      "61": "-8*y + 6",
+      "67": "2*y - 6",
+      "71": "2*y + 9",
+      "73": "-4*y + 13",
+      "79": "-8*y + 2",
+      "83": "2*y - 12",
+      "89": "-4*y - 4",
+      "97": "6*y + 8",
+      "101": "4*y - 2",
+      "103": "-10*y + 12",
+      "107": "12*y - 6",
+      "109": "0",
+      "113": "-2*y + 12",
+      "127": "6*y - 17",
+      "131": "6*y + 9",
+      "137": "-16*y + 4",
+      "139": "-6*y - 1",
+      "149": "16*y - 2",
+      "151": "2*y + 1",
+      "157": "-12*y + 8",
+      "163": "2*y - 9",
+      "167": "-4*y + 8",
+      "173": "8*y + 10",
+      "179": "6*y - 9",
+      "181": "14*y - 6",
+      "191": "-10*y - 10",
+      "193": "8*y - 3",
+      "197": "-4*y + 5",
+      "199": "6*y - 22",
+      "211": "-12*y - 4",
+      "223": "4",
+      "227": "-10*y + 4",
+      "229": "-12",
+      "233": "4*y - 13",
+      "239": "-2*y + 17",
+      "241": "-18*y + 6",
+      "251": "-6*y + 12",
+      "257": "-4*y - 1",
+      "263": "8*y - 10",
+      "269": "-8*y + 5",
+      "271": "8",
+      "277": "4*y + 9",
+      "281": "2*y - 12",
+      "283": "6*y + 18",
+      "293": "4*y - 8",
+      "307": "-4*y + 16",
+      "311": "10*y - 3",
+      "313": "20*y - 8",
+      "317": "12*y + 6",
+      "331": "-14*y + 3",
+      "337": "12*y + 4",
+      "347": "-16*y + 16",
+      "349": "12*y + 5",
+      "353": "20*y - 23",
+      "359": "-16*y + 6",
+      "367": "-10*y + 12",
+      "373": "6*y - 2",
+      "379": "20*y - 8",
+      "383": "-8*y + 20",
+      "389": "-4*y + 32",
+      "397": "-12*y - 5",
+      "401": "-10*y + 2",
+      "409": "20*y - 11",
+      "419": "12*y - 24",
+      "421": "6*y - 20",
+      "431": "4*y - 24",
+      "433": "-10*y + 34",
+      "439": "-6*y - 9",
+      "443": "18*y + 9",
+      "449": "-8*y - 2",
+      "457": "-18*y + 24",
+      "461": "-4*y + 5",
+      "463": "-20",
+      "467": "8*y - 26",
+      "479": "22*y - 4",
+      "487": "-6*y - 5",
+      "491": "-14*y + 31",
+      "499": "-6*y + 29",
+      "503": "-8*y - 14",
+      "509": "-28*y + 17",
+      "521": "12*y + 12",
+      "523": "18*y + 12",
+      "541": "-12*y - 15",
+      "547": "-30*y + 19",
+      "557": "-12*y + 12",
+      "563": "-8*y - 20",
+      "569": "-10*y - 6",
+      "571": "6*y - 24",
+      "577": "16*y - 3",
+      "587": "-6*y - 15",
+      "593": "-8*y + 10",
+      "599": "16*y + 8",
+      "601": "16*y + 21",
+      "607": "4*y + 20",
+      "613": "6*y - 4",
+      "617": "4*y - 14",
+      "619": "12*y",
+      "631": "20*y - 20",
+      "641": "-28*y + 28",
+      "643": "-22*y + 6",
+      "647": "6*y - 3",
+      "653": "-28*y + 7",
+      "659": "-14*y + 12",
+      "661": "-8*y - 10",
+      "673": "3",
+      "677": "18"
+    },
+    "67": {
+      "2": "y - 1",
+      "3": "y",
+      "5": "-2*y + 3",
+      "7": "-y + 1",
+      "11": "1",
+      "13": "y - 1",
+      "17": "-2*y + 4",
+      "19": "y - 6",
+      "23": "4*y - 3",
+      "29": "4*y + 3",
+      "31": "6*y - 3",
+      "37": "y + 1",
+      "41": "5*y",
+      "43": "-5*y - 2",
+      "47": "-y - 3",
+      "53": "6*y - 3",
+      "59": "-6",
+      "61": "-3*y - 3",
+      "67": "1",
+      "71": "-14*y + 7",
+      "73": "8",
+      "79": "-7*y - 2",
+      "83": "-3*y + 8",
+      "89": "6*y - 11",
+      "97": "6*y - 3",
+      "101": "-5*y + 12",
+      "103": "y + 1",
+      "107": "-6*y + 11",
+      "109": "5*y + 2",
+      "113": "9*y + 1",
+      "127": "5*y - 13",
+      "131": "-4*y + 5",
+      "137": "-4*y - 11",
+      "139": "2*y + 11",
+      "149": "-7*y + 2",
+      "151": "8*y - 1",
+      "157": "15*y - 1",
+      "163": "y + 6",
+      "167": "14",
+      "173": "-3*y + 10",
+      "179": "-6*y + 6",
+      "181": "-3*y - 4",
+      "191": "6*y - 19",
+      "193": "-y",
+      "197": "-2*y + 19",
+      "199": "-5*y + 22",
+      "211": "7*y - 3",
+      "223": "-18*y + 10",
+      "227": "15*y + 3",
+      "229": "-15*y + 4",
+      "233": "-12*y - 4",
+      "239": "13*y + 1",
+      "241": "7*y + 5",
+      "251": "-14*y",
+      "257": "8*y - 5",
+      "263": "-3*y - 10",
+      "269": "7*y + 11",
+      "271": "4*y - 19",
+      "277": "-8*y + 2",
+      "281": "-9*y - 1",
+      "283": "-12*y + 13",
+      "293": "8*y + 9",
+      "307": "16*y + 2",
+      "311": "-8*y - 8",
+      "313": "-13*y + 3",
+      "317": "6*y + 19",
+      "331": "-4*y - 4",
+      "337": "-15*y + 2",
+      "347": "16*y - 13",
+      "349": "16*y - 22",
+      "353": "-y + 28",
+      "359": "-8*y + 18",
+      "367": "-26*y + 10",
+      "373": "7*y - 6",
+      "379": "-8*y + 16",
+      "383": "-23*y + 3",
+      "389": "6*y - 8",
+      "397": "11*y - 9",
+      "401": "5*y - 25",
+      "409": "22*y - 8",
+      "419": "-8*y - 10",
+      "421": "-7*y + 10",
+      "431": "2*y - 5",
+      "433": "17*y - 19",
+      "439": "5*y + 13",
+      "443": "6*y - 31",
+      "449": "13*y - 20",
+      "457": "12*y + 3",
+      "461": "-19*y - 1",
+      "463": "13*y - 17",
+      "467": "6*y + 15",
+      "479": "-14*y + 8",
+      "487": "-6*y - 5",
+      "491": "24*y - 11",
+      "499": "10*y + 9",
+      "503": "-6*y + 11",
+      "509": "4",
+      "521": "-4*y - 34",
+      "523": "-29*y + 13",
+      "541": "12*y - 12",
+      "547": "-9*y - 10",
+      "557": "-23*y + 12",
+      "563": "6*y - 32",
+      "569": "6*y - 4",
+      "571": "17*y - 24",
+      "577": "-8*y + 5",
+      "587": "y - 21",
+      "593": "20*y + 8",
+      "599": "24*y - 24",
+      "601": "-18*y + 14",
+      "607": "15*y - 2",
+      "613": "-4*y - 19",
+      "617": "-3*y + 3",
+      "619": "18*y - 24",
+      "631": "-5*y + 25",
+      "641": "-32*y + 11",
+      "643": "-33*y + 6",
+      "647": "2*y - 20",
+      "653": "-8*y + 26",
+      "659": "-32*y + 7",
+      "661": "8*y + 3",
+      "673": "-7*y + 42",
+      "677": "16*y + 9"
+    },
+    "107": {
+      "2": "y - 1",
+      "3": "-y - 1",
+      "5": "-y - 1",
+      "7": "2*y - 3",
+      "11": "2*y + 1",
+      "13": "-6",
+      "17": "y - 2",
+      "19": "-6*y + 4",
+      "23": "-4*y + 5",
+      "29": "-4*y + 1",
+      "31": "4*y - 3",
+      "37": "-3*y - 5",
+      "41": "2*y + 4",
+      "43": "3*y + 3",
+      "47": "2*y - 8",
+      "53": "8*y - 7",
+      "59": "9*y - 3",
+      "61": "-3*y - 5",
+      "67": "-2*y - 4",
+      "71": "-9*y + 3",
+      "73": "-6*y - 1",
+      "79": "3*y - 1",
+      "83": "-3*y + 3",
+      "89": "2*y + 9",
+      "97": "6*y - 9",
+      "101": "6*y - 3",
+      "103": "3*y + 2",
+      "107": "-1",
+      "109": "10*y - 1",
+      "113": "y - 7",
+      "127": "6*y - 7",
+      "131": "-15",
+      "137": "-11*y + 5",
+      "139": "-5*y - 4",
+      "149": "-5*y + 3",
+      "151": "-7*y + 12",
+      "157": "-9*y - 7",
+      "163": "-12*y + 7",
+      "167": "-12*y + 9",
+      "173": "-y + 8",
+      "179": "13*y - 3",
+      "181": "10*y - 15",
+      "191": "7*y - 18",
+      "193": "4*y + 12",
+      "197": "-6*y - 3",
+      "199": "-2*y - 7",
+      "211": "-6*y + 6",
+      "223": "3*y + 2",
+      "227": "-y + 2",
+      "229": "-14",
+      "233": "-15*y + 18",
+      "239": "6",
+      "241": "-3*y + 5",
+      "251": "-9*y",
+      "257": "-y + 20",
+      "263": "21",
+      "269": "2*y - 13",
+      "271": "6*y + 18",
+      "277": "16*y - 3",
+      "281": "-11*y - 3",
+      "283": "11*y - 20",
+      "293": "y",
+      "307": "6*y + 20",
+      "311": "-4*y + 2",
+      "313": "15*y - 22",
+      "317": "-8*y - 9",
+      "331": "12*y - 3",
+      "337": "-13",
+      "347": "3*y + 6",
+      "349": "23*y - 17",
+      "353": "12*y + 3",
+      "359": "-15*y - 12",
+      "367": "3*y - 3",
+      "373": "-12*y + 15",
+      "379": "-5*y",
+      "383": "-10*y + 12",
+      "389": "20*y - 13",
+      "397": "9*y - 24",
+      "401": "-18*y + 21",
+      "409": "-6*y - 14",
+      "419": "23*y - 9",
+      "421": "-3*y + 30",
+      "431": "4*y - 20",
+      "433": "-10*y + 9",
+      "439": "10",
+      "443": "-6*y + 33",
+      "449": "2*y - 5",
+      "457": "-14*y + 8",
+      "461": "-8*y - 24",
+      "463": "-15*y + 4",
+      "467": "8*y - 1",
+      "479": "-4*y - 18",
+      "487": "y - 30",
+      "491": "2*y + 3",
+      "499": "-5*y - 3",
+      "503": "14*y - 26",
+      "509": "3*y - 21",
+      "521": "-5*y - 12",
+      "523": "-7*y - 15",
+      "541": "-12*y - 2",
+      "547": "19*y - 19",
+      "557": "-y + 30",
+      "563": "-8*y + 9",
+      "569": "-y + 18",
+      "571": "y + 6",
+      "577": "22*y - 18",
+      "587": "18*y + 9",
+      "593": "16*y - 8",
+      "599": "24*y - 12",
+      "601": "14*y - 29",
+      "607": "-12*y - 6",
+      "613": "-17*y + 15",
+      "617": "17*y - 10",
+      "619": "-18*y - 9",
+      "631": "-6*y - 30",
+      "641": "-32*y + 4",
+      "643": "20*y + 4",
+      "647": "-5*y + 41",
+      "653": "2*y - 10",
+      "659": "-15*y + 12",
+      "661": "8*y - 17",
+      "673": "-33*y + 9",
+      "677": "19*y - 38"
+    },
+    "167": {
+      "2": "y - 1",
+      "3": "-y",
+      "5": "-1",
+      "7": "y - 3",
+      "11": "0",
+      "13": "-y - 2",
+      "17": "y - 3",
+      "19": "4*y - 2",
+      "23": "-y + 1",
+      "29": "-2*y + 5",
+      "31": "-2*y + 4",
+      "37": "2*y - 7",
+      "41": "-8*y + 5",
+      "43": "-8*y + 1",
+      "47": "7",
+      "53": "2*y - 6",
+      "59": "-2*y",
+      "61": "2*y - 1",
+      "67": "2*y - 3",
+      "71": "5*y - 8",
+      "73": "3*y - 11",
+      "79": "-4*y + 3",
+      "83": "8*y - 5",
+      "89": "10*y - 6",
+      "97": "3*y - 12",
+      "101": "-2*y + 11",
+      "103": "-15*y + 6",
+      "107": "8*y - 7",
+      "109": "2",
+      "113": "-4*y - 7",
+      "127": "-6*y + 5",
+      "131": "8*y + 7",
+      "137": "4*y",
+      "139": "-7*y + 6",
+      "149": "9*y - 9",
+      "151": "13*y + 3",
+      "157": "10*y - 3",
+      "163": "2*y",
+      "167": "-1",
+      "173": "16*y - 5",
+      "179": "-3*y + 13",
+      "181": "4*y - 6",
+      "191": "-5*y - 2",
+      "193": "3*y - 24",
+      "197": "-17*y + 5",
+      "199": "5*y + 8",
+      "211": "-5*y + 7",
+      "223": "7*y - 18",
+      "227": "-20*y + 7",
+      "229": "-3*y",
+      "233": "-15*y + 9",
+      "239": "-17*y + 7",
+      "241": "-9*y + 2",
+      "251": "-12*y - 5",
+      "257": "11*y",
+      "263": "6*y - 13",
+      "269": "y + 10",
+      "271": "12",
+      "277": "-23*y + 7",
+      "281": "24*y - 9",
+      "283": "24",
+      "293": "-10",
+      "307": "5*y - 21",
+      "311": "-6*y - 23",
+      "313": "17*y - 10",
+      "317": "-19*y + 7",
+      "331": "20*y - 13",
+      "337": "-22*y + 17",
+      "347": "-15*y - 2",
+      "349": "-14*y + 25",
+      "353": "6*y + 16",
+      "359": "-4*y - 19",
+      "367": "20*y - 21",
+      "373": "-7*y + 5",
+      "379": "16*y - 17",
+      "383": "-2*y + 13",
+      "389": "14*y + 9",
+      "397": "y + 24",
+      "401": "-27*y + 17",
+      "409": "-21*y + 9",
+      "419": "22*y - 23",
+      "421": "18*y - 6",
+      "431": "-2*y + 36",
+      "433": "3*y - 17",
+      "439": "-2*y - 11",
+      "443": "5*y + 8",
+      "449": "6*y - 31",
+      "457": "25*y - 22",
+      "461": "-13*y - 9",
+      "463": "22*y - 7",
+      "467": "-23*y + 20",
+      "479": "4*y - 20",
+      "487": "-15",
+      "491": "22*y - 27",
+      "499": "y - 23",
+      "503": "-5*y + 21",
+      "509": "17*y + 11",
+      "521": "-18*y",
+      "523": "-20*y - 5",
+      "541": "26*y - 19",
+      "547": "15*y - 25",
+      "557": "18*y - 17",
+      "563": "-25*y + 21",
+      "569": "8*y + 21",
+      "571": "-11*y + 27",
+      "577": "-27*y + 8",
+      "587": "-15*y + 23",
+      "593": "-6*y + 7",
+      "599": "11*y - 14",
+      "601": "-3*y + 31",
+      "607": "27*y + 2",
+      "613": "-y + 22",
+      "617": "14*y + 5",
+      "619": "2*y - 36",
+      "631": "9*y + 23",
+      "641": "-17*y - 12",
+      "643": "-23*y + 22",
+      "647": "3*y + 11",
+      "653": "-13*y + 2",
+      "659": "-14*y + 36",
+      "661": "-3*y - 9",
+      "673": "12*y - 2",
+      "677": "-6*y + 34"
+    },
+    "191": {
+      "2": "y - 1",
+      "3": "-1",
+      "5": "-y",
+      "7": "-y",
+      "11": "y - 1",
+      "13": "3*y - 5",
+      "17": "0",
+      "19": "-3",
+      "23": "y - 1",
+      "29": "-2*y + 1",
+      "31": "5*y - 5",
+      "37": "-4*y + 3",
+      "41": "2*y - 5",
+      "43": "-4*y + 6",
+      "47": "-7*y + 5",
+      "53": "5*y - 2",
+      "59": "-6*y + 9",
+      "61": "-4*y - 6",
+      "67": "6*y - 3",
+      "71": "5*y - 1",
+      "73": "-10",
+      "79": "-6*y + 1",
+      "83": "-4*y + 5",
+      "89": "4*y - 11",
+      "97": "-12*y + 2",
+      "101": "6*y - 3",
+      "103": "8*y - 2",
+      "107": "3*y + 6",
+      "109": "-3*y - 2",
+      "113": "-10*y + 12",
+      "127": "-3*y + 2",
+      "131": "-7*y",
+      "137": "9*y + 3",
+      "139": "-5*y + 6",
+      "149": "6*y - 3",
+      "151": "3",
+      "157": "-12*y + 15",
+      "163": "5*y + 1",
+      "167": "14*y + 2",
+      "173": "-5*y + 1",
+      "179": "14*y - 7",
+      "181": "12*y - 1",
+      "191": "-1",
+      "193": "4*y - 3",
+      "197": "13*y + 4",
+      "199": "-6*y + 1",
+      "211": "11*y - 3",
+      "223": "14*y - 11",
+      "227": "7*y - 24",
+      "229": "3*y - 16",
+      "233": "5*y - 11",
+      "239": "-7*y - 10",
+      "241": "8*y - 20",
+      "251": "-15*y + 15",
+      "257": "-11*y - 9",
+      "263": "13*y - 11",
+      "269": "5*y - 12",
+      "271": "-23*y + 12",
+      "277": "-3*y + 21",
+      "281": "-21*y + 3",
+      "283": "12*y - 25",
+      "293": "4*y - 2",
+      "307": "-12*y + 4",
+      "311": "-6*y - 24",
+      "313": "7*y - 7",
+      "317": "-17*y + 24",
+      "331": "-16*y + 9",
+      "337": "27*y - 11",
+      "347": "12*y - 9",
+      "349": "-9*y + 8",
+      "353": "-y - 7",
+      "359": "-11*y + 4",
+      "367": "-4*y - 17",
+      "373": "2*y - 5",
+      "379": "27*y - 9",
+      "383": "2*y - 6",
+      "389": "-13*y + 26",
+      "397": "21",
+      "401": "-26*y + 13",
+      "409": "11*y - 11",
+      "419": "-10*y + 13",
+      "421": "-6*y + 1",
+      "431": "-2*y + 28",
+      "433": "-3*y - 14",
+      "439": "12*y - 6",
+      "443": "-25*y + 8",
+      "449": "9*y + 6",
+      "457": "11*y - 11",
+      "461": "y + 7",
+      "463": "-18*y + 27",
+      "467": "-10*y + 13",
+      "479": "-9*y - 21",
+      "487": "12",
+      "491": "5*y - 28",
+      "499": "9*y + 13",
+      "503": "-4*y - 9",
+      "509": "22*y - 4",
+      "521": "-8*y + 17",
+      "523": "15*y - 12",
+      "541": "23*y - 18",
+      "547": "3*y - 39",
+      "557": "-24*y + 9",
+      "563": "26*y - 12",
+      "569": "13*y - 38",
+      "571": "-24*y - 4",
+      "577": "-y - 8",
+      "587": "2*y - 10",
+      "593": "-14*y + 17",
+      "599": "-6*y + 39",
+      "601": "24*y - 25",
+      "607": "21*y - 30",
+      "613": "-2*y + 29",
+      "617": "10*y - 33",
+      "619": "-21*y + 2",
+      "631": "-2*y + 3",
+      "641": "7*y + 33",
+      "643": "6*y + 34",
+      "647": "-6*y + 24",
+      "653": "-22*y + 14",
+      "659": "26*y - 31",
+      "661": "-7*y + 4",
+      "673": "27",
+      "677": "39*y - 24"
+    },
+    "199": {
+      "2": "y - 1",
+      "3": "2",
+      "5": "3",
+      "7": "0",
+      "11": "2*y - 4",
+      "13": "-4*y + 3",
+      "17": "-2*y + 2",
+      "19": "6*y - 2",
+      "23": "-6*y + 3",
+      "29": "-4*y + 6",
+      "31": "-2*y - 1",
+      "37": "6*y - 6",
+      "41": "2*y + 2",
+      "43": "-2*y - 9",
+      "47": "2*y + 1",
+      "53": "4*y - 9",
+      "59": "4*y - 2",
+      "61": "8*y + 1",
+      "67": "2",
+      "71": "2*y - 4",
+      "73": "-2*y + 6",
+      "79": "-6*y - 3",
+      "83": "-2*y + 10",
+      "89": "9",
+      "97": "8*y",
+      "101": "4*y + 4",
+      "103": "6*y - 3",
+      "107": "2*y + 8",
+      "109": "10*y - 6",
+      "113": "2*y - 6",
+      "127": "-8*y + 8",
+      "131": "8*y + 4",
+      "137": "8*y + 2",
+      "139": "2*y + 3",
+      "149": "14*y - 8",
+      "151": "-6*y - 9",
+      "157": "-12*y + 14",
+      "163": "-6*y - 8",
+      "167": "-14*y + 2",
+      "173": "-10*y + 14",
+      "179": "-14*y + 6",
+      "181": "-12*y + 16",
+      "191": "-2*y - 14",
+      "193": "-7",
+      "197": "6",
+      "199": "1",
+      "211": "4*y - 16",
+      "223": "-12*y",
+      "227": "10*y - 7",
+      "229": "-6*y + 14",
+      "233": "2*y + 12",
+      "239": "-10*y + 17",
+      "241": "12*y + 4",
+      "251": "8*y + 12",
+      "257": "-16*y + 6",
+      "263": "8*y - 20",
+      "269": "-8*y - 5",
+      "271": "-18*y + 11",
+      "277": "-2*y",
+      "281": "4*y + 12",
+      "283": "-8*y + 26",
+      "293": "8*y + 11",
+      "307": "18*y - 6",
+      "311": "-14*y + 7",
+      "313": "-24*y + 14",
+      "317": "-8*y - 18",
+      "331": "16*y - 12",
+      "337": "4*y - 16",
+      "347": "-26*y + 6",
+      "349": "-12*y + 10",
+      "353": "14*y - 4",
+      "359": "6*y + 15",
+      "367": "-6",
+      "373": "-4*y - 30",
+      "379": "-10*y - 17",
+      "383": "-18*y - 3",
+      "389": "2*y - 4",
+      "397": "12*y - 6",
+      "401": "14*y + 4",
+      "409": "6*y + 6",
+      "419": "4*y - 22",
+      "421": "16*y + 14",
+      "431": "-18*y + 9",
+      "433": "-12*y + 11",
+      "439": "0",
+      "443": "6*y + 27",
+      "449": "12*y + 9",
+      "457": "6*y - 36",
+      "461": "-24*y + 15",
+      "463": "-6*y + 27",
+      "467": "22*y - 22",
+      "479": "16*y + 4",
+      "487": "8*y + 4",
+      "491": "16*y - 14",
+      "499": "4*y - 22",
+      "503": "26*y - 14",
+      "509": "-4*y - 34",
+      "521": "32*y - 15",
+      "523": "-32*y + 20",
+      "541": "-12",
+      "547": "12*y + 24",
+      "557": "16*y - 26",
+      "563": "-18*y + 9",
+      "569": "-2*y + 44",
+      "571": "-18*y - 8",
+      "577": "-8",
+      "587": "-10*y - 4",
+      "593": "-4*y + 14",
+      "599": "-12*y + 12",
+      "601": "15",
+      "607": "-6*y + 3",
+      "613": "4*y - 6",
+      "617": "4*y - 41",
+      "619": "6*y + 30",
+      "631": "-14*y - 6",
+      "641": "-18*y + 24",
+      "643": "-22*y + 13",
+      "647": "30*y - 21",
+      "653": "-12*y - 9",
+      "659": "-10*y + 21",
+      "661": "-37",
+      "673": "-6*y - 16",
+      "677": "-12*y + 9"
+    },
+    "251": {
+      "2": "y^3 - y^2 - 2*y",
+      "3": "-y^2 + y + 1",
+      "5": "-y^3 + 2*y^2 + 2*y - 3",
+      "7": "y^2 - 2*y - 2",
+      "11": "y^3 - y^2 - 3*y",
+      "13": "y^3 - 2*y^2 - y - 1",
+      "17": "y^3 - 2*y^2 - 4*y + 3",
+      "19": "-y^3 + 6*y - 2",
+      "23": "-y^3 + 3*y^2 + 2*y - 3",
+      "29": "y^3 - 5*y^2 + 4",
+      "31": "y^3 + 2*y^2 - 7*y - 4",
+      "37": "2*y^2 + y - 7",
+      "41": "2*y^3 - 4*y^2 - y + 4",
+      "43": "-y^3 + 2*y^2 + 8*y - 5",
+      "47": "-2*y^3 + y^2 + 7*y + 3",
+      "53": "-4*y^3 + 4*y^2 + 9*y - 1",
+      "59": "-5*y^3 + 3*y^2 + 12*y + 2",
+      "61": "y^3 - y^2 - y - 5",
+      "67": "-5*y^2 + 13",
+      "71": "-3*y^3 + 2*y^2 + 13*y - 4",
+      "73": "-4*y^3 + 3*y^2 + 5*y",
+      "79": "8*y^3 - 11*y^2 - 20*y + 5",
+      "83": "4*y^3 - 6*y^2 - 15*y + 7",
+      "89": "6*y^3 - 6*y^2 - 11*y + 4",
+      "97": "-6*y^3 + 4*y^2 + 16*y + 1",
+      "101": "-y^3 + 13*y^2 - 8*y - 20",
+      "103": "2*y^3 + y^2 - 8*y - 4",
+      "107": "-4*y^3 + 6*y^2 + 4*y - 7",
+      "109": "-7*y^3 + 5*y^2 + 20*y - 13",
+      "113": "-4*y^3 + 3*y^2 + 16*y - 2",
+      "127": "-8*y^3 + 11*y^2 + 13*y - 11",
+      "131": "11*y^3 - 9*y^2 - 32*y + 9",
+      "137": "11*y^3 - 9*y^2 - 22*y + 1",
+      "139": "-3*y^3 + y^2 + 10*y + 1",
+      "149": "7*y^3 - 5*y^2 - 29*y + 7",
+      "151": "10*y^3 - 13*y^2 - 26*y + 8",
+      "157": "-4*y^3 + 15*y^2 + y - 16",
+      "163": "-9*y^3 + 3*y^2 + 30*y + 2",
+      "167": "-y^3 + 5*y^2 + 5*y - 4",
+      "173": "-2*y^3 - y^2 + 14*y - 3",
+      "179": "-3*y^3 + 4*y^2 + 9*y + 1",
+      "181": "3*y^3 - 18*y - 4",
+      "191": "-7*y^3 + 15*y^2 + 8*y - 16",
+      "193": "9*y^3 - 4*y^2 - 19*y - 2",
+      "197": "11*y^3 - 13*y^2 - 27*y + 10",
+      "199": "-11*y^3 + 10*y^2 + 21*y + 3",
+      "211": "-9*y^3 + 5*y^2 + 27*y - 2",
+      "223": "5*y^3 - 11*y^2 - 5*y + 23",
+      "227": "6*y^3 - 14*y^2 - 8*y + 23",
+      "229": "-3*y^3 + 13*y^2 - 8*y - 21",
+      "233": "7*y^3 - 35*y",
+      "239": "2*y^3 + 2*y^2 - 14*y - 7",
+      "241": "15*y^3 - 16*y^2 - 31*y + 13",
+      "251": "-1",
+      "257": "15*y^3 - 18*y^2 - 24*y + 20",
+      "263": "10*y^3 - 17*y^2 - 12*y + 25",
+      "269": "-5*y^3 + 14*y^2 + 5*y - 30",
+      "271": "9*y^3 - y^2 - 23*y - 6",
+      "277": "-12*y^3 + 23*y^2 + 16*y - 28",
+      "281": "-13*y^3 + 3*y^2 + 43*y + 2",
+      "283": "9*y^3 - 8*y^2 - 14*y + 5",
+      "293": "-2*y^3 - 3*y^2 + 14*y - 2",
+      "307": "17*y^3 - 16*y^2 - 49*y + 11",
+      "311": "7*y^3 - 10*y^2 - 4*y + 4",
+      "313": "13*y^3 - 19*y^2 - 25*y + 18",
+      "317": "-14*y^3 + 13*y^2 + 45*y - 17",
+      "331": "-13*y^3 + 14*y^2 + 33*y - 21",
+      "337": "-6*y^3 + 13*y + 5",
+      "347": "-5*y^3 + 3*y^2 + 9*y + 10",
+      "349": "12*y^3 - 26*y^2 - 23*y + 15",
+      "353": "-16*y^3 + 18*y^2 + 21*y - 7",
+      "359": "-7*y^3 + y^2 + 26*y - 7",
+      "367": "2*y^3 - 24*y^2 + 8*y + 41",
+      "373": "3*y^3 - 6*y^2 - 15*y + 4",
+      "379": "-21*y^3 + 25*y^2 + 38*y - 16",
+      "383": "-6*y^3 + 19*y^2 + 11*y - 24",
+      "389": "-3*y^3 + 15*y^2 + 2*y - 32",
+      "397": "-6*y^3 + 17*y^2 + 8*y - 18",
+      "401": "3*y^3 - 10*y^2 - 2*y + 21",
+      "409": "-10*y^3 + 9*y^2 + 42*y - 6",
+      "419": "-4*y^3 + 11*y^2 + 16*y - 20",
+      "421": "-6*y^3 + 7*y^2 + 14*y - 24",
+      "431": "-13*y^3 + 10*y^2 + 16*y + 2",
+      "433": "-17*y^3 + 31*y^2 + 25*y - 28",
+      "439": "12*y^3 - 6*y^2 - 27*y",
+      "443": "26*y^3 - 38*y^2 - 59*y + 17",
+      "449": "-22*y^3 + 29*y^2 + 46*y - 15",
+      "457": "5*y^3 - 2*y^2 - 12*y + 6",
+      "461": "-6*y^3 - 2*y^2 + 19*y + 5",
+      "463": "10*y^3 - 12*y^2 - 21*y + 20",
+      "467": "9*y^3 + 4*y^2 - 18*y - 31",
+      "479": "12*y^3 + y^2 - 31*y - 9",
+      "487": "8*y^3 - 21*y^2 - y + 24",
+      "491": "-11*y^3 + 21*y^2 + 6*y - 29",
+      "499": "-3*y^3 - 8*y^2 + 27*y + 1",
+      "503": "-7*y^3 + 2*y^2 + 7*y + 6",
+      "509": "-y^3 - 5*y^2 - 6*y + 28",
+      "521": "-19*y^3 + 15*y^2 + 34*y + 12",
+      "523": "-18*y^3 + 15*y^2 + 52*y + 1",
+      "541": "-y^3 - 21*y^2 + 15*y + 28",
+      "547": "24*y^3 - 21*y^2 - 58*y + 21",
+      "557": "14*y^2 - 21*y - 25",
+      "563": "-13*y^3 + 11*y^2 + 33*y - 10",
+      "569": "-10*y^3 + 13*y^2 + 37*y - 8",
+      "571": "-5*y^3 + 34*y^2 - 4*y - 53",
+      "577": "2*y^3 - 3*y^2 - 7*y - 4",
+      "587": "-16*y^3 + 33*y^2 + 19*y - 38",
+      "593": "-6*y^2 + 4*y + 27",
+      "599": "2*y^3 - 14*y^2 + 25*y + 21",
+      "601": "11*y^3 - 4*y^2 - 13*y - 16",
+      "607": "-26*y^3 + 29*y^2 + 56*y - 16",
+      "613": "-18*y^3 + 3*y^2 + 48*y + 4",
+      "617": "4*y^3 + y^2 - 18*y + 13",
+      "619": "3*y^3 - 16*y^2 - 12*y + 41",
+      "631": "5*y^3 - 5*y^2 - 2*y - 4",
+      "641": "-13*y^3 + 8*y^2 + 41*y + 2",
+      "643": "14*y^3 + 4*y^2 - 52*y - 2",
+      "647": "4*y^3 + 3*y^2 - 11*y - 30",
+      "653": "-17*y^3 + 14*y^2 + 61*y - 11",
+      "659": "18*y^3 - 9*y^2 - 57*y + 8",
+      "661": "30*y^3 - 39*y^2 - 80*y + 21",
+      "673": "21*y^3 - 20*y^2 - 43*y + 1",
+      "677": "-11*y^2 + 6*y - 3"
+    },
+    "383": {
+      "2": "y - 1",
+      "3": "y - 2",
+      "5": "y",
+      "7": "-2*y - 1",
+      "11": "-y + 3",
+      "13": "0",
+      "17": "-2*y - 4",
+      "19": "-y",
+      "23": "y - 1",
+      "29": "-2*y",
+      "31": "4*y + 3",
+      "37": "3*y - 8",
+      "41": "-y + 3",
+      "43": "3*y - 5",
+      "47": "-4*y",
+      "53": "-y - 7",
+      "59": "2*y + 1",
+      "61": "-6*y - 3",
+      "67": "4*y + 5",
+      "71": "y + 2",
+      "73": "6*y - 4",
+      "79": "9*y - 6",
+      "83": "-5*y + 12",
+      "89": "2*y - 1",
+      "97": "-3*y - 9",
+      "101": "-y + 5",
+      "103": "-4*y - 3",
+      "107": "4*y - 12",
+      "109": "2*y - 5",
+      "113": "8*y - 9",
+      "127": "-y - 11",
+      "131": "-8*y - 1",
+      "137": "14*y - 1",
+      "139": "-5*y - 7",
+      "149": "0",
+      "151": "-7*y + 16",
+      "157": "2*y - 15",
+      "163": "-2*y + 3",
+      "167": "-10*y - 3",
+      "173": "-2*y - 3",
+      "179": "-y - 24",
+      "181": "-12*y + 14",
+      "191": "8*y - 11",
+      "193": "-12*y - 4",
+      "197": "9*y + 6",
+      "199": "13*y - 9",
+      "211": "-15*y + 5",
+      "223": "-2*y + 15",
+      "227": "4*y + 4",
+      "229": "19",
+      "233": "2*y - 13",
+      "239": "-5*y + 5",
+      "241": "-2*y - 3",
+      "251": "-8*y + 7",
+      "257": "6",
+      "263": "2*y - 4",
+      "269": "16*y + 5",
+      "271": "18*y - 21",
+      "277": "7*y + 6",
+      "281": "4*y + 23",
+      "283": "6*y + 11",
+      "293": "-7*y + 22",
+      "307": "-11*y + 23",
+      "311": "24*y - 12",
+      "313": "-6*y - 7",
+      "317": "-22*y + 17",
+      "331": "-14*y + 9",
+      "337": "-4*y - 11",
+      "347": "-16*y + 13",
+      "349": "3*y - 23",
+      "353": "18*y - 3",
+      "359": "-14*y + 7",
+      "367": "-15*y + 21",
+      "373": "-6*y + 27",
+      "379": "12*y + 11",
+      "383": "-1",
+      "389": "-19*y + 3",
+      "397": "6*y - 12",
+      "401": "-13*y - 1",
+      "409": "-12*y + 5",
+      "419": "8*y - 13",
+      "421": "21*y - 2",
+      "431": "4*y + 20",
+      "433": "24*y - 15",
+      "439": "19*y - 24",
+      "443": "-6*y - 12",
+      "449": "-16*y + 2",
+      "457": "-32*y + 18",
+      "461": "23*y - 11",
+      "463": "3*y + 8",
+      "467": "25*y - 20",
+      "479": "32*y - 16",
+      "487": "-3*y - 29",
+      "491": "15*y - 9",
+      "499": "21*y - 5",
+      "503": "-9*y - 9",
+      "509": "4*y - 14",
+      "521": "12*y - 3",
+      "523": "-6*y - 32",
+      "541": "-24*y + 9",
+      "547": "-15*y - 12",
+      "557": "3*y - 3",
+      "563": "-16*y + 17",
+      "569": "-4*y - 4",
+      "571": "28",
+      "577": "-33*y + 18",
+      "587": "37*y - 13",
+      "593": "-16*y - 2",
+      "599": "26*y + 5",
+      "601": "26*y - 11",
+      "607": "-24*y + 30",
+      "613": "-2*y - 30",
+      "617": "29*y - 14",
+      "619": "20*y + 7",
+      "631": "14*y - 23",
+      "641": "-35*y + 28",
+      "643": "-41*y + 18",
+      "647": "26*y + 5",
+      "653": "-10*y - 16",
+      "659": "-18*y - 6",
+      "661": "-4*y + 9",
+      "673": "-16*y + 19",
+      "677": "11*y + 32"
+    },
+    "461": {
+      "2": "y - 1",
+      "3": "y - 2",
+      "5": "2*y - 1",
+      "7": "-2*y",
+      "11": "-2*y + 1",
+      "13": "-1",
+      "17": "-3*y + 6",
+      "19": "y - 4",
+      "23": "-2*y - 2",
+      "29": "2*y - 3",
+      "31": "0",
+      "37": "3*y - 4",
+      "41": "-3*y + 3",
+      "43": "3*y - 3",
+      "47": "-6*y + 3",
+      "53": "-2*y + 3",
+      "59": "-12",
+      "61": "4*y + 6",
+      "67": "7*y + 2",
+      "71": "7*y - 11",
+      "73": "-6*y + 3",
+      "79": "2*y - 8",
+      "83": "-3",
+      "89": "6*y + 6",
+      "97": "4*y - 6",
+      "101": "-3*y + 3",
+      "103": "3",
+      "107": "9*y + 3",
+      "109": "-6*y + 11",
+      "113": "y - 5",
+      "127": "-9*y + 5",
+      "131": "-2*y - 14",
+      "137": "2*y - 7",
+      "139": "-y - 18",
+      "149": "7*y - 7",
+      "151": "6*y - 16",
+      "157": "-14*y + 14",
+      "163": "6*y - 8",
+      "167": "2*y - 19",
+      "173": "16*y - 4",
+      "179": "4*y + 8",
+      "181": "-6*y + 6",
+      "191": "-4*y + 17",
+      "193": "-3*y - 16",
+      "197": "-y + 7",
+      "199": "-4*y - 21",
+      "211": "9*y - 19",
+      "223": "-7*y - 11",
+      "227": "-4*y + 10",
+      "229": "-y - 8",
+      "233": "4*y - 19",
+      "239": "-8*y - 3",
+      "241": "15",
+      "251": "8*y - 3",
+      "257": "5*y + 5",
+      "263": "-4*y + 8",
+      "269": "-12*y + 6",
+      "271": "15*y - 4",
+      "277": "9*y - 18",
+      "281": "-22*y + 7",
+      "283": "20",
+      "293": "-6*y + 3",
+      "307": "9*y - 23",
+      "311": "-9*y + 21",
+      "313": "15*y - 13",
+      "317": "-8*y + 15",
+      "331": "3*y - 5",
+      "337": "-3*y + 15",
+      "347": "23*y - 19",
+      "349": "-14*y + 18",
+      "353": "-6*y + 15",
+      "359": "-2*y + 11",
+      "367": "27",
+      "373": "14*y + 3",
+      "379": "-3*y + 7",
+      "383": "5*y - 25",
+      "389": "-5*y - 20",
+      "397": "-3*y + 4",
+      "401": "15*y - 9",
+      "409": "-9*y + 5",
+      "419": "-20*y + 21",
+      "421": "9*y + 20",
+      "431": "10*y + 17",
+      "433": "9*y - 6",
+      "439": "14*y - 11",
+      "443": "-13*y + 8",
+      "449": "8*y - 1",
+      "457": "-25*y + 12",
+      "461": "-1",
+      "463": "15",
+      "467": "21",
+      "479": "-y - 10",
+      "487": "-21*y + 6",
+      "491": "13*y - 10",
+      "499": "-11*y - 6",
+      "503": "-17*y + 10",
+      "509": "15*y - 9",
+      "521": "2*y - 9",
+      "523": "24*y - 30",
+      "541": "6*y - 5",
+      "547": "-16*y + 19",
+      "557": "25*y - 24",
+      "563": "8*y - 26",
+      "569": "36*y - 18",
+      "571": "-14*y",
+      "577": "y + 12",
+      "587": "22*y - 29",
+      "593": "26*y - 13",
+      "599": "14*y - 10",
+      "601": "-3*y - 8",
+      "607": "21*y + 4",
+      "613": "15*y + 9",
+      "617": "-31*y + 14",
+      "619": "-19*y - 8",
+      "631": "-14*y - 27",
+      "641": "12*y - 27",
+      "643": "-14*y - 15",
+      "647": "y - 6",
+      "653": "-4*y - 13",
+      "659": "-31*y + 18",
+      "661": "-48",
+      "673": "24",
+      "677": "10*y + 22"
+    },
+    "499": {
+      "2": "y - 1",
+      "3": "2*y - 1",
+      "5": "-y - 2",
+      "7": "-1",
+      "11": "-4*y + 1",
+      "13": "-6*y + 3",
+      "17": "5*y - 2",
+      "19": "4*y - 1",
+      "23": "-y + 4",
+      "29": "3*y - 6",
+      "31": "-y + 4",
+      "37": "-6*y + 6",
+      "41": "y - 8",
+      "43": "3*y + 1",
+      "47": "-9",
+      "53": "-3",
+      "59": "3*y - 12",
+      "61": "y",
+      "67": "-6*y - 3",
+      "71": "-10*y + 3",
+      "73": "9*y - 6",
+      "79": "-5*y + 5",
+      "83": "-7*y + 5",
+      "89": "-2*y + 4",
+      "97": "-6*y + 6",
+      "101": "10*y - 10",
+      "103": "13",
+      "107": "4*y - 16",
+      "109": "10*y - 6",
+      "113": "8*y + 1",
+      "127": "-6*y - 4",
+      "131": "2*y - 2",
+      "137": "10*y - 6",
+      "139": "12*y - 13",
+      "149": "-11*y - 2",
+      "151": "2",
+      "157": "-4*y - 6",
+      "163": "14*y - 9",
+      "167": "3*y + 12",
+      "173": "5*y - 16",
+      "179": "6*y",
+      "181": "11*y - 18",
+      "191": "6*y",
+      "193": "-11*y + 18",
+      "197": "-12",
+      "199": "-9*y - 4",
+      "211": "3*y + 6",
+      "223": "18*y - 6",
+      "227": "-9*y - 6",
+      "229": "13*y",
+      "233": "20*y - 14",
+      "239": "-6*y + 15",
+      "241": "-6*y + 18",
+      "251": "15*y - 9",
+      "257": "-16*y - 6",
+      "263": "-16*y + 8",
+      "269": "-7*y - 3",
+      "271": "12*y - 12",
+      "277": "18*y - 9",
+      "281": "-5*y + 2",
+      "283": "-18*y + 6",
+      "293": "-8*y + 14",
+      "307": "6*y + 4",
+      "311": "5*y - 7",
+      "313": "3*y - 19",
+      "317": "-5*y + 2",
+      "331": "-15*y + 7",
+      "337": "-9*y - 16",
+      "347": "-22*y + 1",
+      "349": "6*y - 7",
+      "353": "-2*y + 10",
+      "359": "6*y - 18",
+      "367": "-12*y + 1",
+      "373": "7",
+      "379": "-10*y + 3",
+      "383": "6*y - 30",
+      "389": "-20*y + 9",
+      "397": "-6*y - 12",
+      "401": "-17*y - 8",
+      "409": "9*y - 16",
+      "419": "-10*y + 20",
+      "421": "-2*y + 9",
+      "431": "-21*y + 12",
+      "433": "-22*y - 3",
+      "439": "18*y",
+      "443": "-11*y + 17",
+      "449": "9*y - 15",
+      "457": "-4*y + 22",
+      "461": "y + 7",
+      "463": "12*y + 19",
+      "467": "27",
+      "479": "8*y + 1",
+      "487": "8*y + 6",
+      "491": "10*y + 8",
+      "499": "-1",
+      "503": "7*y - 1",
+      "509": "-16*y - 5",
+      "521": "-25*y + 11",
+      "523": "-15*y - 5",
+      "541": "12*y - 13",
+      "547": "3*y + 14",
+      "557": "-8*y + 31",
+      "563": "-y - 16",
+      "569": "10*y - 9",
+      "571": "0",
+      "577": "15*y + 21",
+      "587": "12*y + 3",
+      "593": "-8*y - 32",
+      "599": "4*y + 11",
+      "601": "-4*y - 42",
+      "607": "4*y - 1",
+      "613": "-6*y + 2",
+      "617": "31*y - 2",
+      "619": "-10*y + 3",
+      "631": "3*y + 23",
+      "641": "-16*y - 1",
+      "643": "18*y - 35",
+      "647": "12*y - 15",
+      "653": "-13*y + 30",
+      "659": "14*y - 7",
+      "661": "-8*y - 16",
+      "673": "23*y + 7",
+      "677": "14*y - 16"
+    },
+    "677": {
+      "2": "y - 1",
+      "3": "y - 2",
+      "5": "2*y - 1",
+      "7": "2*y - 3",
+      "11": "-4*y + 2",
+      "13": "-5*y + 3",
+      "17": "4*y - 3",
+      "19": "-2*y + 3",
+      "23": "y - 2",
+      "29": "-7*y + 3",
+      "31": "-3",
+      "37": "5*y - 3",
+      "41": "-y",
+      "43": "-5",
+      "47": "-5*y + 7",
+      "53": "-4*y + 8",
+      "59": "-y - 10",
+      "61": "6",
+      "67": "6*y - 11",
+      "71": "5*y - 4",
+      "73": "6*y + 5",
+      "79": "7*y - 10",
+      "83": "-7*y - 2",
+      "89": "-y + 12",
+      "97": "-7*y + 6",
+      "101": "0",
+      "103": "-2*y + 3",
+      "107": "7*y + 1",
+      "109": "6*y - 11",
+      "113": "8*y + 6",
+      "127": "6*y - 9",
+      "131": "-13*y + 5",
+      "137": "3",
+      "139": "13*y - 10",
+      "149": "7*y + 1",
+      "151": "-6*y + 11",
+      "157": "5*y + 4",
+      "163": "9*y - 12",
+      "167": "-2*y - 11",
+      "173": "-8*y + 4",
+      "179": "-15*y + 6",
+      "181": "6*y - 14",
+      "191": "3*y - 24",
+      "193": "-5*y - 19",
+      "197": "-y - 7",
+      "199": "-12*y",
+      "211": "-3*y - 1",
+      "223": "-8",
+      "227": "13*y + 2",
+      "229": "-6*y - 5",
+      "233": "24*y - 12",
+      "239": "14*y + 4",
+      "241": "3*y - 3",
+      "251": "-11*y",
+      "257": "4*y - 5",
+      "263": "2*y + 7",
+      "269": "16*y - 8",
+      "271": "-8*y - 7",
+      "277": "-14*y + 11",
+      "281": "9*y",
+      "283": "-6*y - 1",
+      "293": "8*y - 5",
+      "307": "9*y - 18",
+      "311": "-4*y - 15",
+      "313": "12*y - 10",
+      "317": "-7*y + 22",
+      "331": "3*y - 17",
+      "337": "-15*y - 6",
+      "347": "14*y - 4",
+      "349": "-14*y + 2",
+      "353": "14*y - 22",
+      "359": "-18*y + 6",
+      "367": "-4*y + 4",
+      "373": "-8*y - 25",
+      "379": "10*y + 15",
+      "383": "-10*y - 7",
+      "389": "-7*y + 13",
+      "397": "-18*y - 4",
+      "401": "16*y - 24",
+      "409": "28*y - 15",
+      "419": "-y + 10",
+      "421": "-13*y + 10",
+      "431": "-3*y - 3",
+      "433": "-15*y + 25",
+      "439": "-8*y - 1",
+      "443": "-6*y - 9",
+      "449": "7*y + 6",
+      "457": "-9*y",
+      "461": "22*y - 6",
+      "463": "-6*y - 4",
+      "467": "8*y + 12",
+      "479": "-4*y + 31",
+      "487": "-9*y + 20",
+      "491": "2*y + 8",
+      "499": "4*y - 27",
+      "503": "5*y - 16",
+      "509": "12*y - 24",
+      "521": "6*y - 12",
+      "523": "-15*y + 10",
+      "541": "24*y + 3",
+      "547": "-3*y - 25",
+      "557": "10*y - 33",
+      "563": "-12*y + 15",
+      "569": "-32*y + 11",
+      "571": "24*y - 12",
+      "577": "-28*y + 22",
+      "587": "-2*y - 16",
+      "593": "-8*y + 4",
+      "599": "19*y - 11",
+      "601": "15*y + 13",
+      "607": "36*y - 11",
+      "613": "-32*y + 27",
+      "617": "22*y - 15",
+      "619": "-12*y + 16",
+      "631": "-3*y + 39",
+      "641": "-9",
+      "643": "-13*y - 21",
+      "647": "-9*y + 18",
+      "653": "-3*y + 39",
+      "659": "27*y - 27",
+      "661": "3*y + 21",
+      "673": "6*y - 9",
+      "677": "-1"
+    }
+  },
+  "input_sha256": {
+    "216_golden_PQ_shell_sweep.json": "7af5e388b061704b5584024a1d982a811e3ed0d6071a53aa8b90c15ddb2c40e5"
+  },
+  "levels": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499,
+    677
+  ],
+  "nonunit_difference_ideals": [
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 11,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        17,
+        31,
+        487
+      ],
+      "source_level": 23,
+      "target_level": 67
+    }
+  ],
+  "pair_count": 55,
+  "pairs": [
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 11,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        17,
+        31,
+        487
+      ],
+      "source_level": 23,
+      "target_level": 67
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 107
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 167
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 191
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 199
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 23,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 107
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 167
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 191
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 199
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 67,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 167
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        101
+      ],
+      "source_level": 107,
+      "target_level": 191
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 199
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 107,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        7
+      ],
+      "source_level": 107,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 191
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 199
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 167,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 191,
+      "target_level": 199
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 191,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        23
+      ],
+      "source_level": 191,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 191,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        461
+      ],
+      "source_level": 191,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 191,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 199,
+      "target_level": 251
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 199,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 199,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2,
+        109
+      ],
+      "source_level": 199,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 199,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 251,
+      "target_level": 383
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 251,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 251,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 4,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 251,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 5,
+      "matching_good_primes": [
+        2,
+        3
+      ],
+      "source_level": 383,
+      "target_level": 461
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 383,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 5,
+      "matching_good_primes": [
+        2,
+        3
+      ],
+      "source_level": 383,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 461,
+      "target_level": 499
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 7,
+      "matching_good_primes": [
+        2,
+        3,
+        5
+      ],
+      "source_level": 461,
+      "target_level": 677
+    },
+    {
+      "common_good_prime_count": 121,
+      "difference_ideal_norm": 1,
+      "field_degree": 2,
+      "first_separating_good_prime": 3,
+      "matching_good_primes": [
+        2
+      ],
+      "source_level": 499,
+      "target_level": 677
+    }
+  ],
+  "prime_cutoff": 677,
+  "scope": "All prime Hecke coefficients q<=677 at the eleven documented levels. Excludes each pair's ramified level primes. Finite congruence screen only.",
+  "seconds": 3.0867719999987457,
+  "source_sha256": "ce8d23f99ee8f1e90a4ee826ed88edf48d8e41dbc48ce7167514dd122ac14a6e"
+}

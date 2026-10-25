@@ -1,0 +1,152 @@
+========================================================================
+ FOLD-COUNTING ENTROPY vs SHANNON ENTROPY
+========================================================================
+
+§1 THE FOLD ADDRESS SPACE
+------------------------------------------------------------
+  Number of cascade folds: 4 = sigma_1
+  Fold address space: 2^4 = 16 states
+  Nonzero types: 15 = H(167) = supersingular curves
+  Bits to address one state: log2(16) = 4 = sigma_1
+
+  Bekenstein entropy per Planck area:
+    S = A / sigma_1 = A / 4
+    = A * (1/4) = A * (1 bit per fold)
+
+  This is COUNTING entropy, not Shannon:
+    Each Planck area stores 1 fold-address-bit
+    sigma_1 Planck areas store one complete address
+    The address specifies which of 2^sigma_1 = 16 microstates
+
+
+§2 THE B₂(167) EIGENVALUE DISTRIBUTION ENTROPY
+------------------------------------------------------------
+  15 eigenvalues of B₂(167):
+    lambda_0 = +3.000000
+    lambda_1 = +2.639327
+    lambda_2 = +2.411599
+    lambda_3 = +1.859707
+    lambda_4 = +1.604238
+    lambda_5 = +1.559353
+    lambda_6 = +0.618034
+    lambda_7 = +0.466291
+    lambda_8 = -0.068250
+    lambda_9 = -0.977398
+    lambda_10 = -1.189287
+    lambda_11 = -1.326316
+    lambda_12 = -1.618034
+    lambda_13 = -2.430348
+    lambda_14 = -2.548916
+
+  Spectral weight distribution:
+    H_spectral = 3.676663 bits
+    H_max = log2(15) = 3.906891 bits
+    H_spectral / H_max = 0.9411 (efficiency)
+
+
+§3 THREE ENTROPY MEASURES COMPARED
+------------------------------------------------------------
+  measure                                  bits     = 1/S
+  -------------------------------------------------------
+  Fold counting: log2(2^sigma1)          4.0000    0.2500
+  Per-node Boltzmann: log2(16)           4.0000    0.2500
+  Per-shell Boltzmann: log2(8)           3.0000    0.3333
+  Shell boundary Shannon: H(4/7,3/7)     0.9852    1.0150
+  Old work Shannon: H(6/7,1/7)           0.5917    1.6901
+  Spectral weight Shannon                3.6767    0.2720
+
+  Bekenstein 1/4 = 1/sigma_1 = 0.2500
+
+  ONLY the fold-counting and per-node Boltzmann give 1/4 EXACTLY.
+  Both are the SAME quantity: sigma_1 = 4 = the number of binary
+  degrees of freedom (folds = self-loops = cascade rungs + 1).
+
+  The Shannon entropies DON'T give 1/4 because they measure
+  ASYMMETRY of a probability distribution, not the ADDRESS SIZE
+  of a fold space. Bekenstein is Boltzmann, not Shannon.
+
+
+§4 THE SPIN-FLIP CONNECTION
+------------------------------------------------------------
+  Each cascade fold = one binary choice = one spin flip.
+  The spin-flip energy is hbar/2 per flip (the Planck quantum).
+
+  sigma_1 = 4 folds per address:
+    fold 0: Eisenstein vs cuspidal (photon bit)
+    fold 1: Shell 1 vs Shell 2 (golden-conjugation bit)
+    fold 2: heterotic factor 1 vs 2 (d=16 bit)
+    fold 3: Leech sector A vs B (d=24 bit)
+
+  Total flip energy per complete address: sigma_1 * hbar/2 = 4 * hbar/2 = 2*hbar
+  Bekenstein entropy per Planck area: 1/sigma_1 = 1/4
+  = (1 flip) / (sigma_1 flips per address)
+  = the fraction of a complete address stored per Planck area
+
+
+§5 THE DECOMPOSITION sigma_1 = 4 = n_c + 1 = 3 + 1
+------------------------------------------------------------
+  The 4 fold-bits decompose as:
+    3 = n_c: the three color dimensions (compressed spatial axes)
+    1: the Wick/photon selector bit
+
+  Equivalently:
+    3 bits per shell: log2(8) = log2(rank(E8)) = n_c
+    1 bit between shells: log2(2) = the crystal/quasicrystal selector
+
+  And in spacetime terms:
+    3 spatial dimensions (the n_c = 3 color planes that survive)
+    1 time dimension (the Wick rotation bit)
+    sigma_1 = 3 + 1 = n_c + 1 = space + time
+
+  Bekenstein 1/4 = 1/(3+1) = 1/(space+time) = 1/(color+Wick)
+  The Bekenstein coefficient counts the number of SPACETIME
+  dimensions, because each dimension IS one cascade fold,
+  and each fold stores one bit.
+
+
+§6 THE CASCADE ENTROPY FORMULA: S = A / (n_folds)
+------------------------------------------------------------
+  At each cascade rung, the BPT photon-sphere spin is:
+
+  dim     S       (S+1)^2       1/(S+1)       name        
+  -------------------------------------------------------
+  8       3       16            1/4           Bekenstein  
+  16      7       64            1/8           1/rank(E8)  
+  24      11      144           1/12          Connes xi_0 
+
+  At d=8:  1/(S+1) = 1/4 = 1/sigma_1 = Bekenstein
+  At d=16: 1/(S+1) = 1/8 = 1/rank(E8)
+  At d=24: 1/(S+1) = 1/12 = 1/Z_A = Connes xi_0
+
+  The entropy coefficient at each rung is 1/(S+1) = 1/(folds at that rung + 1).
+  At d=8: S=3 spins = n_c = 3 spatial folds, plus 1 temporal = 4 = sigma_1.
+  At d=16: S=7=b spins = 7 fold planes, plus 1 temporal = 8 = rank(E8).
+  At d=24: S=11=beta_0 spins = 11 fold planes, plus 1 temporal = 12 = Z_A.
+
+  The entropy coefficient 1/(S+1) at each rung IS
+  1/(number of spacetime dimensions at that rung).
+  Bekenstein 1/4 is the d=8 case: 3+1 = 4 dimensions.
+
+
+§7 THE FULL PICTURE
+------------------------------------------------------------
+  Bekenstein entropy = Boltzmann counting of fold addresses
+  Shannon entropy = probability asymmetry of shell boundary
+  These are DIFFERENT quantities that both involve sigma_1:
+
+  Boltzmann: S = k_B * ln(W) = k_B * ln(2^sigma_1) = sigma_1 * k_B * ln(2)
+    → 1/sigma_1 per Planck area = 1/4 = Bekenstein
+
+  Shannon: H(sigma_1/b, n_c/b) = H(4/7, 3/7) = 0.985 bits
+    → measures how asymmetric the crystal-quasicrystal boundary is
+    → NOT Bekenstein (doesn't give 1/4)
+
+  The shell boundary is nearly symmetric (H = 0.985 ≈ 1.0).
+  The fold count is exactly 4.
+  Bekenstein measures the fold count, not the boundary asymmetry.
+
+========================================================================
+ RESULT: BEKENSTEIN = BOLTZMANN COUNTING OF CASCADE FOLDS
+ S = A / sigma_1 = A / 4 = A * (1 bit per fold)
+ sigma_1 = 3 + 1 = n_c + 1 = space + time = color + Wick
+========================================================================

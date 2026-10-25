@@ -1,0 +1,50 @@
+EXPERIMENT OB-03 — D=8 EQUAL-SPIN REAL-TIMELIKE ISCO CONTROL — 2026-09-09
+SCOPE: ordinary real-Lorentzian geodesic only; complex-time saddle NOT TESTED.
+PROJECTED 3+1 BPT SCAFFOLD: NOT TESTED; this is the unprojected D=8 metric.
+HYPOTHESIS: r_ISCO/a = (2*n_s+1)^2 = 49 for n_s=3.
+METRIC: asymptotically flat even-D Myers-Perry, D=8, three equal spins.
+SOURCE: Myers arXiv:1111.1903v1, equations (11)-(13).
+PRECISION: 200 bits; numerical residual tolerance: 1e-40.
+RADIUS NORMALISATION: a=1 and x=r/a; the tested claim is x=49.
+SECTOR: alpha=0, mu_i^2=1/3, psi_i=-phi_i, dpsi_1=dpsi_2=dpsi_3.
+BRANCH: retrograde relative to the horizon, Omega_psi<0.
+CONSERVED MOMENTA: E=-p_t; p_psi_i=L/3, so L=sum_i p_psi_i.
+RADIAL CRITERION: U=U_r=0 and U_rr=0 at fixed (E,L); stable means U_rr>0.
+TRANSVERSE CRITERION: fixed-(E,p_psi_i) Hessian of U in alpha and two
+  independent redistributions of mu_i^2 is positive semidefinite;
+  azimuthal phase directions are neutral Killing directions.
+
+PARAMETERS
+  r_h/a = 0.447213595499957939
+  mu/a^5 = 3.86392546511963660
+  candidate r/a = 49.0000000000000000
+
+CANDIDATE ORBIT
+  a*Omega_psi = -3.77178175374412293e-6
+  E = 1.00000001025212020
+  L/a = -0.00905983365667606295
+  p_psi_i/a = -0.00301994455222535432
+  N = -0.999999952160810412
+  U = 0 (abs < 1e-40)
+  U_r = 0 (abs < 1e-40)
+  U_rr = -8.53399406562836294e-11
+  inverse-block residual = 0 (abs < 1e-40)
+
+TRANSVERSE HESSIAN
+  eigenvalues = [6.83549201550511801e-8, 2.05030605878368931e-7, 6.15091817635106794e-7]
+  analytic/matrix residual = 0 (abs < 1e-40)
+
+RESULTS
+[CONTROL-4D] PASS: BPT retrograde ISCO polynomial at r/M=9.
+[OB-03-TIMELIKE] PASS: N<0.
+[OB-03-CIRCULAR] PASS: U=U_r=0 at fixed E,L.
+[OB-03-BOUND] FAIL: E<1.
+[OB-03-RADIAL-MARGINAL] FAIL: U_rr=0.
+[OB-03-RADIAL-STABLE] FAIL: U_rr>0.
+[OB-03-TRANSVERSE] PASS: three non-cyclic Hessian eigenvalues are positive.
+[OB-03-SCAN] PASS: U_rr<0 at 401 log-spaced retrograde timelike samples
+  from just outside r_ph/a=1.74709044776679256 to r/a=10000.0000000000000; finite scan only.
+[OB-03-REAL-TIMELIKE r_ISCO/a=49] FAIL.
+[OTHER NORMALISATIONS/SECTORS] NOT TESTED.
+[GLOBAL NONEXISTENCE OF A D=8 ISCO] NOT TESTED; the finite scan is not a proof.
+JSON: /Users/tbids/Projects/New Physics/thesis_final/04_substrate/sage/_out/orbital_bridge_ob03_timelike_isco_2026_09_09.json

@@ -1,0 +1,29 @@
+{
+  "checks_passed": 29,
+  "checks_total": 29,
+  "dependency": "186_brandt_golden_sector_bell_derivation.json",
+  "dependency_checks": "166/166",
+  "equivalent_form": "H_sync=2I-Z_g tensor Z_g-X_g tensor X_g",
+  "ground_projector": "P_0=(I+Zg tensor Zg)(I+Xg tensor Xg)/4=(I+C_pair)/4",
+  "perfect_square_hamiltonian": "H_sync=(Delta_Z^T Delta_Z+Delta_X^T Delta_X)/2",
+  "physical_assumptions_not_derived": [
+    "two physical golden cells compose by the displayed tensor product",
+    "their gluing action contains both golden Ward mismatch squares with positive weights",
+    "the tensor factors realize separated laboratory parties"
+  ],
+  "receipt": 187,
+  "spectrum": [
+    0,
+    2,
+    2,
+    4
+  ],
+  "unique_ground_for": "alpha>0 and beta>0",
+  "ward_residual": "Delta_O=O tensor I-I tensor O^T",
+  "weighted_spectrum": [
+    "0",
+    "2 alpha",
+    "2 beta",
+    "2(alpha+beta)"
+  ]
+}

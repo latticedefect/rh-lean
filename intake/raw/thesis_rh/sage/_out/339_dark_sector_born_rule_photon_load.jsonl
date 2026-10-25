@@ -1,0 +1,16 @@
+{"tag": "mode", "P": 167, "eigenvalue": "-phi", "support": [4, 6, 7, 8], "fricke": "odd", "trapping": true, "exit_nonzero": true, "rho_even": true, "norm_w": 21.70820393249937, "norm_inv_w": 2.4120226591665963, "photon_load_eq_norm": true}
+{"tag": "mode", "P": 167, "eigenvalue": "1/phi", "support": [4, 6, 7, 8], "fricke": "odd", "trapping": true, "exit_nonzero": true, "rho_even": true, "norm_w": 8.29179606750063, "norm_inv_w": 0.9213106741667367, "photon_load_eq_norm": true}
+{"tag": "ratio", "P": 167, "pair": "-phi vs 1/phi", "conv": "w", "n1": 21.70820393249937, "n2": 8.29179606750063, "ratio": 2.618033988749895}
+{"tag": "ratio", "P": 167, "pair": "-phi vs 1/phi", "conv": "1/w", "n1": 2.4120226591665963, "n2": 0.9213106741667367, "ratio": 2.6180339887498945}
+{"tag": "mode", "P": 23, "eigenvalue": "-phi", "support": [0, 1, 2], "fricke": "even", "trapping": true, "exit_nonzero": false, "rho_even": true, "norm_w": 12.531152949374526, "norm_inv_w": 7.12841830520807, "photon_load_eq_norm": true}
+{"tag": "mode", "P": 23, "eigenvalue": "1/phi", "support": [0, 1, 2], "fricke": "even", "trapping": true, "exit_nonzero": false, "rho_even": true, "norm_w": 2.468847050625473, "norm_inv_w": 1.5382483614585958, "photon_load_eq_norm": true}
+{"tag": "ratio", "P": 23, "pair": "-phi vs 1/phi", "conv": "w", "n1": 12.531152949374526, "n2": 2.468847050625473, "ratio": 5.075710520908862}
+{"tag": "ratio", "P": 23, "pair": "-phi vs 1/phi", "conv": "1/w", "n1": 7.12841830520807, "n2": 1.5382483614585958, "ratio": 4.634114024635639}
+{"tag": "mode", "P": 67, "eigenvalue": "-phi", "support": [0, 1, 2, 3, 4, 5], "fricke": "even", "trapping": true, "exit_nonzero": false, "rho_even": true, "norm_w": 5.772542485937368, "norm_inv_w": 2.193135621484342, "photon_load_eq_norm": true}
+{"tag": "mode", "P": 67, "eigenvalue": "1/phi", "support": [0, 1, 2, 3, 4, 5], "fricke": "even", "trapping": true, "exit_nonzero": false, "rho_even": true, "norm_w": 2.9774575140626314, "norm_inv_w": 1.494364378515658, "photon_load_eq_norm": true}
+{"tag": "mode", "P": 67, "eigenvalue": "-phi^2", "support": [2, 3, 4, 5], "fricke": "odd", "trapping": true, "exit_nonzero": true, "rho_even": true, "norm_w": 14.47213595499958, "norm_inv_w": 3.618033988749895, "photon_load_eq_norm": true}
+{"tag": "mode", "P": 67, "eigenvalue": "-phi^-2", "support": [2, 3, 4, 5], "fricke": "odd", "trapping": true, "exit_nonzero": true, "rho_even": true, "norm_w": 5.52786404500042, "norm_inv_w": 1.381966011250105, "photon_load_eq_norm": true}
+{"tag": "ratio", "P": 67, "pair": "-phi vs 1/phi", "conv": "w", "n1": 5.772542485937368, "n2": 2.9774575140626314, "ratio": 1.9387489019317512}
+{"tag": "ratio", "P": 67, "pair": "-phi vs 1/phi", "conv": "1/w", "n1": 2.193135621484342, "n2": 1.494364378515658, "ratio": 1.467604322623622}
+{"tag": "ratio", "P": 67, "pair": "-phi^2 vs -phi^-2", "conv": "w", "n1": 14.47213595499958, "n2": 5.52786404500042, "ratio": 2.618033988749895}
+{"tag": "ratio", "P": 67, "pair": "-phi^2 vs -phi^-2", "conv": "1/w", "n1": 3.618033988749895, "n2": 1.381966011250105, "ratio": 2.618033988749895}

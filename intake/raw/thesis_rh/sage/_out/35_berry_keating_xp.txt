@@ -1,0 +1,31 @@
+============================================================================
+ THE OPERATOR:  H = 3I - B_2(167)  =  BERRY-KEATING  xp
+============================================================================
+
+§1  MONODROMY PAIRING (Brandt weights w_i = |Aut_i|/2)
+------------------------------------------------------------
+  w_i = ['2', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '3', '1', '1', '1']
+  CM vertices (w_i > 1): [0, 11]  (the |Aut|>2 points, Deuring)
+
+§2  SELF-ADJOINT UNDER THE MONODROMY PAIRING; REAL SPECTRUM; (8,7)
+------------------------------------------------------------
+  S = D^{1/2} B D^{-1/2}     symmetric: False   max|S-S^T| = 4.6e+00
+  S = D^{-1/2} B D^{1/2}     symmetric: True   max|S-S^T| = 0.0e+00
+  B_2 spectrum (real): [-2.5489, 3.0000]   all real: True
+  H = 3I - B_2 spectrum: [0.0000, 5.5489]   photon zero modes (Eisenstein): 1
+  Krein signature of B_2  (n_+, n_-) = (8, 7)   [rank E8 = 8, b = 7]
+
+§3  DEFICIENCY-INDEX RESOLUTION (the Berry-Keating obstruction, solved)
+------------------------------------------------------------
+  continuous H = xp: p^{-1} pole -> deficiency indices (1,1) -> NOT essentially self-adjoint
+    (correspondence with zeta zeros 'remained heuristic' -- tamburini2025, BBM lineage)
+  finite B_2(167): 15x15 matrix, self-adjoint under the monodromy pairing to 0.00
+    -> deficiency indices (0,0), essentially self-adjoint, unique real spectrum. Defect ABSENT.
+
+§4  BBM (2016) STRUCTURAL IDENTITY  (H = Delta^{-1}(xp+px)Delta)
+------------------------------------------------------------
+  BBM Delta = 1 - e^{-i p} (shift/difference op);  B_2 = 2-isogeny hop (difference op): entries in ZZ = True
+  BBM eta = Delta^dag Delta makes H Hermitian in a non-standard inner product;
+  monodromy pairing D = diag(w_i) makes B_2 self-adjoint in the same way (both fix a CM/PT asymmetry).
+  => B_2 self-adjoint-under-D  IS the finite-graph analog of BBM's H Hermitian-under-eta.
+  Wilson-Dirac continuum limit (ch10 sec 10.3): discrete B_2 -> continuous xp as a -> 0 (the named bridge).

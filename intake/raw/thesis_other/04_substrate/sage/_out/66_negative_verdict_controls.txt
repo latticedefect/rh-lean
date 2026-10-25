@@ -1,0 +1,32 @@
+==============================================================================
+(1) ALGDEP CALIBRATION AT 200 BITS, DEGREE <= 6
+  phi                          expect algebraic d=2    FOUND d=2  x^2 - x - 1  max|c| = 1
+  2 + sqrt3                    expect algebraic d=2    FOUND d=2  x^2 - 4*x + 1  max|c| = 4
+  sqrt2 + sqrt3                expect algebraic d=4    FOUND d=4  x^4 - 10*x^2 + 1  max|c| = 10
+  2^(1/5)                      expect algebraic d=5    FOUND d=5  x^5 - 2  max|c| = 2
+  pi                           expect none             NONE (best d=6  max|c| = 325792871  |P| = 4.01e-51)
+  log 2                        expect none             NONE (best d=6  max|c| = 128614157  |P| = 1.53e-51)
+  e/3                          expect none             NONE (best d=6  max|c| = 112761316  |P| = 3.76e-51)
+  pi/7 + sqrt2                 expect none             NONE (best d=5  max|c| = 3748660273  |P| = 3.17e-51)
+  log(3)/log(2) + 1/pi         expect none             NONE (best d=6  max|c| = 295219335  |P| = 4.01e-51)
+  reading: every genuine relation of degree <= 5 is found with max|coeff| at most 10; the
+  controls with no relation give best fits at degree 6 with max|coeff| of order 10^8, which
+  is the size reported on every NO RELATION line of receipts 62 and 63
+==============================================================================
+(2) THE BRANDT-ENTRY NEGATIVE, BY BOUND AND BY EXTENDED SCAN
+  bound: B_n(i,j) <= sum_j B_n(i,j) = sigma_1(n) (the Ward row sum), so c is unattainable until sigma_1(n) >= c
+    c = 24    first n with sigma_1(n) >= c : n = 12   (sigma_1 = 28)
+    c = 120   first n with sigma_1(n) >= c : n = 48   (sigma_1 = 124)
+    c = 144   first n with sigma_1(n) >= c : n = 60   (sigma_1 = 168)
+    c = 240   first n with sigma_1(n) >= c : n = 96   (sigma_1 = 252)
+  scan to n = 60 : entries equal to an E8 shell count [24, 120, 144, 240] : 0 ; largest entry seen = 21
+==============================================================================
+(3) THE TWO CLOSED-FORM NEGATIVES, RECOMPUTED
+  s_mu from receipt 77 = 7.691803595388 ; recomputed here = 7.691803595388175 ; agree to 1.75e-13
+  2 pi T_i = 3 sqrt 5 = 6.70820393249936909 (exact algebraic) ; s_mu - 1 = 6.69180359538817535 ; difference = 0.016400337
+  the difference exceeds every numerical uncertainty in either input by more than 10 orders
+  1/T_i = 2 pi/(3 sqrt5) = 0.936641964138763519 ; 2 log phi = 0.962423650119206895 ; difference = -0.025781686
+  minpoly test: 2 pi T_i is 3 sqrt 5, degree 2 over Q ; 2 log phi is not algebraic over Q by
+  Baker's theorem (log of an algebraic number), so no algebraic identity between them exists
+==============================================================================
+written: _out/66_negative_verdict_controls.json

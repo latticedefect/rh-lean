@@ -1,0 +1,528 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 4096,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06PolyaMoving.safe-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean"
+        }
+      },
+      "source_sha256": "c7181f4c614eb96767c4e6cbbc70391e7e761ae9c058db14220c730346eb793b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 188,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 189,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 190,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_lt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 191,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_upper_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 192,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_support_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 193,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 194,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 195,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 196,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.deriv_movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 197,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_contDiff_one' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 198,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingWeight.movingWeight_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 199,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 188,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 189,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 190,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_lt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 191,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_upper_lt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 192,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_support_subset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 193,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 194,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 195,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 196,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.deriv_movingWeight_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 197,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_contDiff_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 198,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingWeight.movingWeight_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 199,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean",
+          "theorem_name": "RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos"
+        }
+      },
+      "source_sha256": "c7181f4c614eb96767c4e6cbbc70391e7e761ae9c058db14220c730346eb793b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean",
+          "theorem_name": "RHClose.PolyaMovingWeight.movingWeight_contDiff_one"
+        }
+      },
+      "source_sha256": "c7181f4c614eb96767c4e6cbbc70391e7e761ae9c058db14220c730346eb793b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingIntegral.lean"
+        }
+      },
+      "source_sha256": "cb8ae767e2a11346ab337f4a20ffb410c23f860336a4f6ac29268e8ab05e7c21",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingIntegral.movingLogIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 119,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingIntegral.movingPoleIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 120,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingIntegral.movingDerivativeWeightIntegral_eq' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 121,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingIntegral.movingLogIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 119,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingIntegral.movingPoleIntegral_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 120,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingIntegral.movingDerivativeWeightIntegral_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 121,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingIntegral.lean",
+          "theorem_name": "RHClose.PolyaMovingIntegral.movingLogIntegral_eq"
+        }
+      },
+      "source_sha256": "cb8ae767e2a11346ab337f4a20ffb410c23f860336a4f6ac29268e8ab05e7c21",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean"
+        }
+      },
+      "source_sha256": "a4850fc0c41db28b767084e69dab839f82192d1a72911607949bf8908519ed98",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingPrime.movingPrimeSum' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 145,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingPrime.compactPoleMoment' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 146,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingPrime.compactDerivativeMoment' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 147,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 148,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingPrime.movingPrimeSum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 149,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingPrime.movingPrimeSum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 145,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingPrime.compactPoleMoment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 146,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingPrime.compactDerivativeMoment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 147,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 148,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingPrime.movingPrimeSum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 149,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean",
+          "theorem_name": "RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound"
+        }
+      },
+      "source_sha256": "a4850fc0c41db28b767084e69dab839f82192d1a72911607949bf8908519ed98",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean",
+          "theorem_name": "RHClose.PolyaMovingPrime.movingPrimeSum_tendsto"
+        }
+      },
+      "source_sha256": "a4850fc0c41db28b767084e69dab839f82192d1a72911607949bf8908519ed98",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean"
+        }
+      },
+      "source_sha256": "2ce87f03638a57aab0ffb4f6909e9318b99760f708d7899c289aeffedf376cc8",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingRate.movingPrimeRate' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 106,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingRate.profile_add_log_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 107,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 108,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaMovingRate.movingPrimeRate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 109,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingRate.movingPrimeRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 106,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingRate.profile_add_log_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 107,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 108,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaMovingRate.movingPrimeRate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 109,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean",
+          "theorem_name": "RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum"
+        }
+      },
+      "source_sha256": "2ce87f03638a57aab0ffb4f6909e9318b99760f708d7899c289aeffedf376cc8",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean",
+          "theorem_name": "RHClose.PolyaMovingRate.movingPrimeRate_tendsto"
+        }
+      },
+      "source_sha256": "2ce87f03638a57aab0ffb4f6909e9318b99760f708d7899c289aeffedf376cc8",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

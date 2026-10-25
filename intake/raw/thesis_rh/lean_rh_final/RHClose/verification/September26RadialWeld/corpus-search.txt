@@ -1,0 +1,454 @@
+ClassicalRH/GeometricDeligne.lean:28:- `LinearProgrammingBound`: Cohn-Elkies LP upper bound
+SpherePacking/Dim8/UpperBound.lean:12:programming bound and Viazovska's magic function (after a scaling).
+SpherePacking/Dim8/UpperBound.lean:67:      (LinearProgrammingBound (d := 8) (f := (scaledMagic : 𝓢(ℝ⁸, ℂ))) scaledMagic_ne_zero
+SpherePacking/CohnElkies/PoissonSummationSchwartz/PoissonSummation.lean:150:      (MeasureTheory.integral_tsum_of_summable_integral_norm
+SpherePacking/CohnElkies/PoissonSummationSchwartz/PoissonSummation.lean:157:    -- `integral_tsum_of_summable_integral_norm` gives `tsum (∫...) = ∫ (tsum ...)`; rearrange.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ4.lean:34:/-- Smoothness of `J₄'` (the primed radial profile).
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ3.lean:14:This file proves smoothness and Schwartz-type decay bounds for the primed radial integral `J₃'`.
+ClassicalRH/FreshClose.lean:71:one named transfer axiom with its retirement program in class-number
+ClassicalRH/Confluence/ExplicitFormulaWindows.lean:4:# `ExplicitFormulaWindows` — the W2 program's provable layer
+ClassicalRH/Confluence.lean:21:import ClassicalRH.Confluence.GramWitness
+SpherePacking/CohnElkies/LPBound.lean:27:# Cohn-Elkies linear programming bound
+SpherePacking/CohnElkies/LPBound.lean:29:This file proves the Cohn-Elkies linear programming upper bound on `SpherePackingConstant d`.
+SpherePacking/CohnElkies/LPBound.lean:40:The main exported statements are `LinearProgrammingBound'` (for a single periodic packing) and
+SpherePacking/CohnElkies/LPBound.lean:41:`LinearProgrammingBound` (for `SpherePackingConstant d`).
+SpherePacking/CohnElkies/LPBound.lean:475:Linear programming bound for a single periodic packing of separation `1`.
+SpherePacking/CohnElkies/LPBound.lean:480:public theorem LinearProgrammingBound' (hd : 0 < d) :
+SpherePacking/CohnElkies/LPBound.lean:585:/-- The Cohn-Elkies linear programming upper bound on `SpherePackingConstant d`. -/
+SpherePacking/CohnElkies/LPBound.lean:586:public theorem LinearProgrammingBound (hd : 0 < d) : SpherePackingConstant d ≤
+SpherePacking/CohnElkies/LPBound.lean:601:      exact LinearProgrammingBound' hne_zero hReal hRealFourier hCohnElkies₁ hCohnElkies₂ hP
+RiemannHypothesis/FiniteBornPositivity.lean:280:the same finite→infinite transfer program the ledger's Eichler–Selberg/vacuum-stability route
+ClassicalRH/Confluence/FrickeTorus.lean:23:`FrickeDressing.lean`'s `IsSelfSimilitudeGram` and theta transformation law)
+ClassicalRH/Confluence/FrickeTorus.lean:34:they do NOT construct explicit lattices realizing the 15 Gram matrices
+ClassicalRH/Confluence/FrickeTorus.lean:36:Gram-matrix-to-explicit-lattice step (e.g. via a Cholesky-type basis) is
+ClassicalRH/Confluence/FrickeTorus.lean:41:(if ever) the 15 Gram forms are realized as explicit `Submodule ℤ ℝ⁴`
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ2.lean:28:/-- Smoothness of `J₂'` (the primed radial profile used to define the Schwartz kernel `J₂`).
+SpherePacking/CohnElkies/LPBoundAux.lean:11:The Cohn-Elkies linear programming bound involves lattice sums of Schwartz functions.
+RiemannHypothesis/ExplicitFormulaWindows.lean:4:# `ExplicitFormulaWindows` — the W2 program's provable layer
+RiemannHypothesis/BandKernel.lean:229:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth x₀) J₀ j k)
+RiemannHypothesis/BandKernel.lean:244:      lam * (∑ j, ∑ k, cc j * cc k * gram (halfWidth x₀) J₀ j k)
+ClassicalRH/CertificateClose.lean:16:retirement program in class-number coordinates, ledger continued 11/12,
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:20:This file builds Schwartz functions from the radial integrals `J₁', ..., J₆'` and assembles the
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:28:-- NOTE: On `ℝ`, the radial profiles are only used at `r = ‖x‖^2 ≥ 0`. We therefore use a smooth
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:47:Smoothness of the radial integrals is proved in the `SmoothJ*` modules by differentiating under the
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:112:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₁'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:114:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:120:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₂'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:122:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:128:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₃'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:130:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:136:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₄'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:138:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:144:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₅'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:146:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:152:/-- The one-dimensional Schwartz function associated to the primed radial integral `J₆'`.
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:154:The prime indicates this is the radial profile on `ℝ` (used at `r = ‖x‖ ^ 2`). -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:166:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₁'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:170:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₂'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:174:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₃'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:178:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₄'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:182:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₅'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:186:/-- The Schwartz function on `ℝ⁸` obtained from the radial profile `J₆'`. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:231:/-- The radial component of the -1-Fourier Eigenfunction of Viazovska's Magic Function. -/
+SpherePacking/Dim8/MagicFunction/b/Schwartz/Basic.lean:244:/-- Expand `b` as a sum of the radial-kernel integrals `MagicFunction.b.RadialFunctions.J₁`-`J₆`. -/
+RiemannHypothesis/Annihilator.lean:18:import RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/Annihilator.lean:23:open MeasureTheory PairGramExpansion
+RiemannHypothesis/Annihilator.lean:236:    PairGramExpansion.isWindow_pencil h4 h2 (-(2 * r.re))
+RiemannHypothesis/Annihilator.lean:243:  exact PairGramExpansion.isWindow_pencil hstep hg (Complex.normSq r)
+RiemannHypothesis/Annihilator.lean:256:    PairGramExpansion.isWindow_pencil h4 h2 (-(2 * r.re))
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ1.lean:28:This file proves `ContDiff` and Schwartz-type decay bounds for the primed radial integral `J₁'`
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ1.lean:162:/-- Smoothness of `J₁'` (the primed radial profile).
+ClassicalRH/Confluence/Rank2Shell.lean:23:  Gram is the identity; self-duality is definitional — recorded for
+ClassicalRH/Confluence/Rank2Shell.lean:36:/-- The A₂ (hexagonal/Eisenstein) Gram matrix. -/
+ClassicalRH/Confluence/Rank2Shell.lean:39:/-- The rescaled dual Gram: `3·Ghex⁻¹`. -/
+ClassicalRH/Confluence/Rank2Shell.lean:61:/-- `Ghex · Ghex′ = 3·1`: the rescaled dual pairs against the Gram to the
+ClassicalRH/Confluence/Rank2Shell.lean:72:/-- The square (Gaussian, ℤ²) Gram matrix — the identity. -/
+ClassicalRH/Confluence/Rank2Shell.lean:77:discriminant 1 (self-duality here is definitional: the Gram IS the identity;
+ClassicalRH/Confluence/WindowRadial.lean:5:# `WindowRadial` — a window lifts to a radial Schwartz function (DRAFT, unratified)
+ClassicalRH/Confluence/WindowRadial.lean:10:supported in `[−(log x)/2, (log x)/2]`), this module builds the radial Schwartz function
+ClassicalRH/Confluence/WindowRadial.lean:85:/-- **`windowToRadial`**: a window at level `x` lifts to a radial Schwartz function on any
+RiemannHypothesis/WidthInduction.lean:71:      PairGram.weilFormBilinear x₂ (fun w => g w * χ w) (fun w => g w * (1 - χ w)) ^ 2
+SpherePacking/Dim8/MagicFunction/b/Schwartz/SmoothJ6/Bounds.lean:22:This file proves regularity of the primed radial integral `RealIntegrals.J₆'` on the open half-line
+RiemannHypothesis/PairCorrelationBessel.lean:26:corpus: `grep -ril "sum_inner_mul_inner\|bilinear.*parseval\|gram.*expansion"` over all three
+RiemannHypothesis/PairCorrelationBessel.lean:29:"pair-sum Gram expansion" lemma exists anywhere in the corpus — confirmed absence by the
+RiemannHypothesis/PairCorrelationBessel.lean:34:**Part A** (`pairSum_re_eq_gram`): with `c : ι Z → ℝ` the coefficient vector matching `alpha`'s
+RiemannHypothesis/PairCorrelationBessel.lean:48:**Part B** (`sum_sq_le_gram_of_orthonormalBasis`): pure finite-dimensional algebra — for an
+RiemannHypothesis/PairCorrelationBessel.lean:95:squares of the `c`-weighted diagonal Parseval coefficients is dominated by the `c`-weighted Gram
+RiemannHypothesis/PairCorrelationBessel.lean:97:theorem sum_sq_le_gram_of_orthonormalBasis {E : Type*} [NormedAddCommGroup E]
+RiemannHypothesis/PairCorrelationBessel.lean:127:  have hgram : ∀ a a', (inner ℝ (v a) (v a') : ℝ) ^ 2
+RiemannHypothesis/PairCorrelationBessel.lean:140:      rw [hgram a a']
+RiemannHypothesis/PairCorrelationBessel.lean:441:/-! ## Part A, §2 — the coefficient vector and `alpha`'s Gram-diagonal form -/
+RiemannHypothesis/PairCorrelationBessel.lean:452:/-- **`alpha` is the `coefC`-weighted Gram diagonal.** Direct unfolding of `alpha` against
+RiemannHypothesis/PairCorrelationBessel.lean:674:the four `SPosG/SPosH` Gram cells). -/
+RiemannHypothesis/PairCorrelationBessel.lean:771:theorem pairSum_re_eq_gram (κ : PCKernel) (Z : Multiset ℂ) (hZ : IsConjInvariant Z) :
+RiemannHypothesis/PairCorrelationBessel.lean:1046:/-- **The tensor-Bessel inequality.** Combines Part A (`pairSum_re_eq_gram`) with Part B
+RiemannHypothesis/PairCorrelationBessel.lean:1047:(`sum_sq_le_gram_of_orthonormalBasis`, applied to `e := eBasis κ Z`, `M := W κ Z`,
+RiemannHypothesis/PairCorrelationBessel.lean:1048:`v := genRealization κ Z`, `c := coefC Z`) via `alpha`'s own Gram-diagonal form
+RiemannHypothesis/PairCorrelationBessel.lean:1053:  rw [pairSum_re_eq_gram κ Z hZ]
+RiemannHypothesis/PairCorrelationBessel.lean:1054:  have hB := sum_sq_le_gram_of_orthonormalBasis (W κ Z) (eBasis κ Z) (eBasis_mem_W κ Z)
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:14:The prime indicates the radial profile as a function of the real parameter `x = ‖v‖^2`; the
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:34:The first auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:43:The second auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:52:The third auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:61:The fourth auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:70:The fifth auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:79:The sixth auxiliary contour integral defining the radial profile of `b`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:88:The radial profile defining the magic function `b` as a function of `x = ‖v‖^2`.
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:99:/-- The function on `V` induced from the radial profile `J₁'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:102:/-- The function on `V` induced from the radial profile `J₂'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:105:/-- The function on `V` induced from the radial profile `J₃'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:108:/-- The function on `V` induced from the radial profile `J₄'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:111:/-- The function on `V` induced from the radial profile `J₅'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:114:/-- The function on `V` induced from the radial profile `J₆'` by `x = ‖v‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Basic.lean:117:/-- The magic function `b` on `V`, obtained from the radial profile `b'` by `x = ‖v‖^2`. -/
+RiemannHypothesis/BrandtTowerWitness.lean:393:program (Eichler–Selberg in the Born–Krein coordinates, ledger 2026-08-31bb) plus a
+RiemannHypothesis/BrandtTowerWitness.lean:449:same content as `scaffold_stable_tower_law` (the Eichler–Selberg/vacuum-stability derivation program,
+ClassicalRH/Confluence/GolayLeechChain.lean:10:program's formal ground.
+ClassicalRH/Confluence/GoldenLeechWitness.lean:9:self-certified Gram matrix of the Leech lattice (det 1, min-norm 4,
+ClassicalRH/Confluence/GoldenLeechWitness.lean:18:golden split. `theta` is also self-adjoint for the Gram form
+ClassicalRH/Confluence/GoldenLeechWitness.lean:35:/-- The Leech lattice's Gram matrix (self-certified: det 1, min-norm 4,
+ClassicalRH/Confluence/GoldenLeechWitness.lean:95:/-- **`σ` preserves the Gram form**: `σᵀ·GL·σ = GL` — σ is an isometry of the
+ClassicalRH/Confluence/GoldenLeechWitness.lean:97:theorem sigma_preserves_gram : sigma.transpose * GL * sigma = GL := by decide +kernel
+ClassicalRH/Confluence/GoldenLeechWitness.lean:107:/-- **`θ` is Gram-symmetric**: `GL·θ = θᵀ·GL` — θ is self-adjoint for the
+ClassicalRH/Confluence/GoldenLeechWitness.lean:109:theorem theta_gram_symmetric : GL * theta = theta.transpose * GL := by decide +kernel
+SpherePacking/CohnElkies/EqualityCaseCommute.lean:14:programming bound.
+RiemannHypothesis/Certificate.lean:18:threshold (the ledger's payment program). This file drafts that split:
+RiemannHypothesis/Certificate.lean:19:two pieces fillable now, two sockets with named programs.
+RiemannHypothesis/UncertaintyDictionary.lean:86:radial profile and its transform take the SAME value `1/156 =
+ClassicalRH/Confluence/OrbitCensus.lean:10:  from (2/π)sin²θ → 0.037 at N = 300, receipt 206 histogram).
+RiemannHypothesis/FlankStep.lean:39:This file stands on `RiemannHypothesis/PairGramExpansion.lean` (whole, read) for
+RiemannHypothesis/FlankStep.lean:40:`RiemannHypothesis.PairGramExpansion.isWindow_pencil` and
+RiemannHypothesis/FlankStep.lean:41:`RiemannHypothesis.PairGramExpansion.weilForm_pencil`, and on
+RiemannHypothesis/FlankStep.lean:42:`RiemannHypothesis/PairGram.lean` (lines 1-70, read) for
+RiemannHypothesis/FlankStep.lean:43:`RiemannHypothesis.PairGram.weilFormBilinear`, and on `RiemannHypothesis/WeilForm.lean`
+RiemannHypothesis/FlankStep.lean:46:import RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/FlankStep.lean:51:open RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/FlankStep.lean:153:      PairGram.weilFormBilinear x₂ (fun w => g w * χ w) (fun w => g w * (1 - χ w)) ^ 2
+RiemannHypothesis/FlankStep.lean:206:        PairGram.weilFormBilinear x₂ (fun w => g w * χ w) (fun w => g w * (1 - χ w)) ^ 2
+RiemannHypothesis/ZeroSideSwap.lean:14:The swap runs through `MeasureTheory.integral_tsum_of_summable_integral_norm`,
+RiemannHypothesis/ZeroSideSwap.lean:1304:  have hint := integral_tsum_of_summable_integral_norm
+ClassicalRH/Confluence/NodeStructure.lean:36:/-- **Double zeros at the nodes (derivative)**: the radial profile's
+RiemannHypothesis/Tactic/TendstoCont.lean:15:    metaprogramming API between v4.28 and v4.30 — verified by grepping the
+ClassicalRH/Confluence/UncertaintyDictionary.lean:81:radial profile and its transform take the SAME value `1/156 =
+RiemannHypothesis/PairGramExpansion.lean:2:# PairGramExpansion — the window class is a subspace and W expands quadratically
+RiemannHypothesis/PairGramExpansion.lean:4:The two named bricks of `PairGram.pair_cauchy_schwarz` (ledger
+RiemannHypothesis/PairGramExpansion.lean:15:import RiemannHypothesis.PairGram
+RiemannHypothesis/PairGramExpansion.lean:18:namespace RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/PairGramExpansion.lean:224:        + 2 * PairGram.weilFormBilinear x g₁ g₂ * t + weilForm x g₁ := by
+RiemannHypothesis/PairGramExpansion.lean:239:  have hB : PairGram.weilFormBilinear x g₁ g₂
+RiemannHypothesis/PairGramExpansion.lean:245:    unfold PairGram.weilFormBilinear
+RiemannHypothesis/PairGramExpansion.lean:255:of windows. Contrapositive: the pair-Gram knife. -/
+RiemannHypothesis/PairGramExpansion.lean:259:    PairGram.weilFormBilinear x g₁ g₂ ^ 2
+RiemannHypothesis/PairGramExpansion.lean:261:  PairGram.pair_cauchy_schwarz x hx hstab g₁ g₂
+RiemannHypothesis/PairGramExpansion.lean:264:end RiemannHypothesis.PairGramExpansion
+ClassicalRH/Confluence/ZetaThetaBridge.lean:7:Weil derivation program W1 (Tom: "we derive the Weil with sphere packing"):
+ClassicalRH/Confluence/MembershipTarget.lean:16:types (M) on the **Schwartz carrier** (Paley–Wiener fidelity: the program's
+ClassicalRH/Confluence/FrickeWitness.lean:11:the even integral Gram `G j` (trace pairing / nrd), the rescaled dual
+ClassicalRH/Confluence/FrickeWitness.lean:26:/-- Class 0: Gram of the ideal norm form. -/
+ClassicalRH/Confluence/FrickeWitness.lean:33:/-- Class 1: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:40:/-- Class 2: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:47:/-- Class 3: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:54:/-- Class 4: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:61:/-- Class 5: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:68:/-- Class 6: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:75:/-- Class 7: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:82:/-- Class 8: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:89:/-- Class 9: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:96:/-- Class 10: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:103:/-- Class 11: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:110:/-- Class 12: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:117:/-- Class 13: Gram. -/
+ClassicalRH/Confluence/FrickeWitness.lean:124:/-- Class 14: Gram. -/
+RiemannHypothesis/MatrixBlock.lean:21:above (`blockMat_eq`, `gram_eq_integral`). `headCertificate_of_matrix` restates the
+RiemannHypothesis/MatrixBlock.lean:43:`PrimeNumberTheoremAnd/`, `RiemannHypothesis/` represents a Gram/block pencil of window
+RiemannHypothesis/MatrixBlock.lean:144:/-- The Gram matrix `G_{jk} = ⟪w^{2j}, w^{2k}⟫_{L²(I)}`. -/
+RiemannHypothesis/MatrixBlock.lean:145:noncomputable def gram (a : ℝ) (J : ℕ) (j k : Fin J) : ℝ := ⟪monoLp a j, monoLp a k⟫
+RiemannHypothesis/MatrixBlock.lean:158:theorem gram_eq_integral (J : ℕ) (j k : Fin J) :
+RiemannHypothesis/MatrixBlock.lean:159:    gram a J j k = ∫ w in box a, w ^ (2 * (j : ℕ)) * w ^ (2 * (k : ℕ)) := by
+RiemannHypothesis/MatrixBlock.lean:160:  unfold gram monoLp
+RiemannHypothesis/MatrixBlock.lean:166:      = 2 * monoCosh a j * monoCosh a k + StabilityBand.farFloor x T * gram a J j k
+RiemannHypothesis/MatrixBlock.lean:169:  unfold blockMat crossForm gram monoLp coshLp cosLp monoCosh monoCos
+RiemannHypothesis/MatrixBlock.lean:182:      lam * (∑ j, ∑ k, c j * c k * gram a J j k) ≤ ∑ j, ∑ k, c j * c k * blockMat x T a J j k) :
+RiemannHypothesis/MatrixBlock.lean:196:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth x) J j k)
+RiemannHypothesis/MatrixBlock.lean:210:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth x) J j k)
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:47:/-- Unfold `J₅` as the primed radial profile `J₅'` evaluated at `‖x‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:52:/-- Unfold `J₆` as the primed radial profile `J₆'` evaluated at `‖x‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:57:/-- Unfold `J₁` as the primed radial profile `J₁'` evaluated at `‖x‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:62:/-- Unfold `J₂` as the primed radial profile `J₂'` evaluated at `‖x‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:67:/-- Unfold `J₃` as the primed radial profile `J₃'` evaluated at `‖x‖^2`. -/
+SpherePacking/Dim8/MagicFunction/b/Eigenfunction/Prelude.lean:72:/-- Unfold `J₄` as the primed radial profile `J₄'` evaluated at `‖x‖^2`. -/
+RiemannHypothesis/ConcreteLevels.lean:63:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth (299 / 100)) 45 j k)
+RiemannHypothesis/ConcreteLevels.lean:79:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth (7 / 2)) 70 j k)
+RiemannHypothesis/ConcreteLevels.lean:93:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth (399 / 100)) 160 j k)
+RiemannHypothesis/ConcreteLevels.lean:110:      lam * (∑ j, ∑ k, c j * c k * gram (halfWidth (499 / 100)) 345 j k)
+ClassicalRH/Confluence/FrickeDressing.lean:24:* `IsSelfSimilitudeGram` — the similitude Prop in the shape receipt 132
+ClassicalRH/Confluence/FrickeDressing.lean:25:  DECIDED (Gram equivalence with an explicit GL(4,ℤ) witness — the
+ClassicalRH/Confluence/FrickeDressing.lean:29:* `brandt_class_self_similitude` — all fifteen classes satisfy the Gram
+ClassicalRH/Confluence/FrickeDressing.lean:124:/-- **The Gram-level self-similitude Prop** — the shape receipt 132
+ClassicalRH/Confluence/FrickeDressing.lean:125:decided: a Gram `G` is `N`-self-similar when the rescaled dual `D`
+ClassicalRH/Confluence/FrickeDressing.lean:129:def IsSelfSimilitudeGram (G : Matrix (Fin 4) (Fin 4) ℤ) (N : ℤ) : Prop :=
+ClassicalRH/Confluence/FrickeDressing.lean:136:strictly stronger than the Gram form the gate verified. -/
+ClassicalRH/Confluence/FrickeDressing.lean:140:/-- The fifteen Brandt class Grams, indexed (receipt 134's transcription). -/
+ClassicalRH/Confluence/FrickeDressing.lean:141:def brandtGram : Fin 15 → Matrix (Fin 4) (Fin 4) ℤ :=
+ClassicalRH/Confluence/FrickeDressing.lean:148:    ∀ j : Fin 15, IsSelfSimilitudeGram (brandtGram j) 167 := by
+ClassicalRH/Confluence/FrickeDressing.lean:151:      U.transpose * D * U = G → U.det = 1 → IsSelfSimilitudeGram G 167 := by
+ClassicalRH/Confluence/FrickeDressing.lean:155:  fin_cases j <;> simp only [brandtGram] <;>
+ClassicalRH/Confluence/GramWitness.lean:5:# `GramWitness` — the finite (P) skeleton: factored form ⟹ norm-square
+ClassicalRH/Confluence/GramWitness.lean:7:The Fischer/Gram exploration's lesson (2026-07-02, ledger): the PSD logic
+ClassicalRH/Confluence/GramWitness.lean:9:Gram matrix of a feature map is PSD in three lines, and Mathlib carries
+ClassicalRH/Confluence/GramWitness.lean:17:Sage-side until the D11 kernel-certificate program runs.
+ClassicalRH/Confluence/GramWitness.lean:24:namespace ClassicalRH.Confluence.GramWitness
+ClassicalRH/Confluence/GramWitness.lean:31:map, the form is the Gram. -/
+ClassicalRH/Confluence/GramWitness.lean:60:end ClassicalRH.Confluence.GramWitness
+RiemannHypothesis/GoldenTerminiLeech.lean:117:theorem theta_E8_gram_symm : (theta_E8 * G_E8)ᵀ = theta_E8 * G_E8 := by decide
+RiemannHypothesis/GoldenTerminiLeech.lean:135:theorem theta_L_gram_symm : (theta_L * G_L)ᵀ = theta_L * G_L := by decide +kernel
+RiemannHypothesis/GoldenTerminiLeech.lean:139:/-- The weld: 8× our Gram IS the corpus Leech generator matrix's Gram —
+RiemannHypothesis/GoldenTerminiLeech.lean:141:theorem G_L_eq_corpus_gram :
+RiemannHypothesis/DirichletCancel.lean:7:The ledger's named next brick (`Closed.lean`, "Retirement program" item (i)): "the Dirichlet
+ClassicalRH/Confluence/LPBoundEngine.lean:10:The linear-programming bound is the package's load-bearing wall: a Schwartz
+ClassicalRH/Confluence/LPBoundEngine.lean:32:`LinearProgrammingBound`): five bare hypotheses — nonzero, real-valued,
+ClassicalRH/Confluence/LPBoundEngine.lean:44:  exact LinearProgrammingBound hne_zero hReal hRealFourier hCE₁ hCE₂ hd
+RiemannHypothesis/AnnihilatorAssembly.lean:142:/-- **Conjugation covariance of the dressing**: real coefficients —
+RiemannHypothesis/Closed.lean:44:## Retirement program (the second citation's kernel translation)
+RiemannHypothesis/Closed.lean:55:joint. The joint's translation is the program above.
+RiemannHypothesis/Closed.lean:68:program in this file's header and in proof.md. The exact analogue of
+RiemannHypothesis/Closed.lean:135:four-point orbit theorems; the pair-Gram Cauchy–Schwarz; the
+RiemannHypothesis/GoldenTermini.lean:15:  `G_E8` below is `(2B)(2B)ᵀ = 4×Gram`, which changes no isometry
+RiemannHypothesis/GoldenTermini.lean:20:  `M·Mᵀ/8`, the even unimodular Gram of the scaled rows). Trace −6;
+RiemannHypothesis/GoldenTermini.lean:80:/-- The weld: our integer Gram IS (4×) the corpus basis's Gram — the sixteen
+RiemannHypothesis/GoldenTermini.lean:83:theorem G_E8_eq_corpus_gram :
+RiemannHypothesis/RouteBridges.lean:14:orthogonal decomposition (Harm ⊕ r²·P) with automatic Gram positivity. The
+RiemannHypothesis/Retirement.lean:41:import RiemannHypothesis.GramWitness
+RiemannHypothesis/Door.lean:10:carry the d8 magic function's radial profile `gRadial : 𝓢(ℝ, ℂ)` into the
+RiemannHypothesis/Door.lean:33:/-- **A3: the transported d8 profile** — the magic function's radial
+RiemannHypothesis/Door.lean:157:evaluated on the radial line through `g = gRadial(‖x‖²)`). -/
+RiemannHypothesis/PairCorrelationKey.lean:20:  `grep -ril "gram\|gramschmidt\|bessel.*inequality\|orthonormal.*tensor" .../Sphere-Packing-Lean`
+RiemannHypothesis/PairCorrelationKey.lean:24:  `Mathlib/Analysis/InnerProductSpace/GramSchmidtOrtho.lean` — `gramSchmidt`, `gramSchmidtNormed`,
+RiemannHypothesis/PairCorrelationKey.lean:25:  `gramSchmidtNormed_orthonormal'`, `gramSchmidtOrthonormalBasis` (needs `[LinearOrder ι]
+RiemannHypothesis/PairCorrelationKey.lean:31:  actual `InnerProductSpace` instance for free — used below to REALIZE the abstract Gram matrix
+RiemannHypothesis/PairCorrelationKey.lean:33:  `Mathlib/Analysis/InnerProductSpace/GramMatrix.lean` — `Matrix.gram`, `Matrix.posSemidef_gram`
+RiemannHypothesis/PairCorrelationKey.lean:34:  (a Gram matrix of vectors in an *existing* inner-product space is PSD — not directly reused,
+RiemannHypothesis/PairCorrelationKey.lean:36:  space; the REALIZATION direction, `PSD ⟹ Gram of some vectors`, is what is used).
+RiemannHypothesis/PairCorrelationKey.lean:44:  Gram identity).
+RiemannHypothesis/PairCorrelationKey.lean:59:  `F(u,v) = Σ f_z⊗f_z`, the `U⊆V⊆W` filtration, Gram–Schmidt with real coefficients, Bessel,
+RiemannHypothesis/PairCorrelationKey.lean:89:  reduction note above): `gram_symm`/`gram_posSemidef` show that for ANY finite family of
+RiemannHypothesis/PairCorrelationKey.lean:93:  `gramSchmidt`/`gramSchmidtNormed`/`Orthonormal.sum_inner_products_le` (searched above) apply
+RiemannHypothesis/PairCorrelationKey.lean:110:* §10 — `Uc := Uᗮ⊓V`, `Vc := Vᗮ⊓W`, `stdOrthonormalBasis` of each (no order/`gramSchmidt`/
+RiemannHypothesis/PairCorrelationKey.lean:132:realization of `f_z` obeying the SAME Gram structure as `g_z, h_z, f_x` (not built here), or
+RiemannHypothesis/PairCorrelationKey.lean:139:import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+RiemannHypothesis/PairCorrelationKey.lean:427:dot products. This is the realization step that lets Mathlib's `gramSchmidt` / Bessel machinery
+RiemannHypothesis/PairCorrelationKey.lean:430:/-- The real-part Gram matrix of a finite family is symmetric. -/
+RiemannHypothesis/PairCorrelationKey.lean:431:theorem gram_symm {ι : Type*} (v : ι → ℝ → ℂ) (a b : ι) :
+RiemannHypothesis/PairCorrelationKey.lean:443:/-- **The real-part Gram matrix of a finite family is positive semidefinite**, given pairwise
+RiemannHypothesis/PairCorrelationKey.lean:447:theorem gram_posSemidef {ι : Type*} [Fintype ι] (v : ι → ℝ → ℂ)
+RiemannHypothesis/PairCorrelationKey.lean:453:    exact gram_symm v b a
+RiemannHypothesis/PairCorrelationKey.lean:817:reproduce the real parts of the actual `genFun` inner products — via `gram_posSemidef` +
+RiemannHypothesis/PairCorrelationKey.lean:822:  exists_euclideanRealization _ (gram_posSemidef (genFun κ Z) (genFun_integrable κ Z))
+RiemannHypothesis/PairCorrelationKey.lean:957:Replaces the originally-planned ordered `Fin N`/`gramSchmidt`/`WellFoundedLT` route (see the file
+SpherePacking/Contour/PermJ12FourierCurveIntegral.lean:18:2. express the radial profile as a `t`-integral of a kernel;
+SpherePacking/Contour/PermJ12FourierCurveIntegral.lean:24:- the "phase * radial profile = t-integral of the kernel" bridge lemma;
+SpherePacking/Contour/PermJ12FourierCurveIntegral.lean:113:- a radial-profile description of `J₁`;
+SpherePacking/Dim8/MagicFunction/a/Schwartz/DecayI1.lean:16:This file proves the inverse-power decay estimates needed for the radial profile `RealIntegrals.I₁'`
+RiemannHypothesis/TheClose.lean:40:induction does not already exist). `grep -rn "Cohn.Elkies|linear programming bound|
+RiemannHypothesis/LevyBilinear.lean:22:`weilForm_eq_ground_state`; on `RiemannHypothesis/PairGramExpansion.lean` (whole, read) for
+RiemannHypothesis/LevyBilinear.lean:25:`RiemannHypothesis/PairGram.lean` lines 1-70 for `PairGram.weilFormBilinear`; on
+RiemannHypothesis/LevyBilinear.lean:41:`PairGramExpansion.lean` along the pencil `g₁ + g₂` (no new Fubini/Wiener–Khinchin — every
+RiemannHypothesis/LevyBilinear.lean:49:  of `PairGram.weilFormBilinear`.
+RiemannHypothesis/LevyBilinear.lean:54:import RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/LevyBilinear.lean:62:open RiemannHypothesis.PairGramExpansion
+RiemannHypothesis/LevyBilinear.lean:279:    PairGram.weilFormBilinear x g₁ g₂
+RiemannHypothesis/LevyBilinear.lean:287:  unfold PairGram.weilFormBilinear weilForm
+RiemannHypothesis/LevyBilinear.lean:294:    PairGram.weilFormBilinear x g₁ g₂
+RiemannHypothesis/LevyBilinear.lean:313:    PairGram.weilFormBilinear x g₁ g₂
+RiemannHypothesis/PairCorrelationFinite.lean:42:  `grep -ril "autocorr"` — many hits (`WeilForm.lean`, `PairGram.lean`, `PairGramExpansion.lean`,
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:33:radial profile `a'`, and packages them as Schwartz maps on `ℝ` and on
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:46:-- NOTE: On `ℝ`, the radial profiles are only used at `r = ‖x‖^2 ≥ 0`. We therefore use a smooth
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:66:We show that each radial integral `I₁'`-`I₆'` is smooth in `r`, either directly by
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:369:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:387:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:405:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:423:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:441:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:459:The prime indicates that this is a radial profile in the variable `r = ‖x‖^2`.
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:472:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₁'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:476:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₂'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:480:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₃'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:484:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₄'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:488:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₅'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:492:/-- The Schwartz function on `EuclideanSpace ℝ (Fin 8)` induced from the radial profile `I₆'`. -/
+SpherePacking/Dim8/MagicFunction/a/Schwartz/Basic.lean:536:The radial profile of the `+1` Fourier eigenfunction `a`.
+RiemannHypothesis/RightLineComb.lean:71:`∫` and `Σ` is `integral_tsum_of_summable_integral_norm`; its side conditions are
+RiemannHypothesis/RightLineComb.lean:198:        (integral_tsum_of_summable_integral_norm hFint hFsum).symm
+RiemannHypothesis/PairGram.lean:2:# PairGram — the knife as a 2×2 minor: polarization, Cauchy–Schwarz, the local fight
+RiemannHypothesis/PairGram.lean:4:The pair-Gram redesign (ledger 2026-07-11, Tom: "you drive"; "it's the
+RiemannHypothesis/PairGram.lean:38:namespace RiemannHypothesis.PairGram
+RiemannHypothesis/PairGram.lean:75:Stability — the pair-Gram knife. -/
+RiemannHypothesis/PairGram.lean:93:end RiemannHypothesis.PairGram
+SpherePacking/Dim8/MagicFunction/a/Schwartz/SmoothI6.lean:277:/-- Smoothness of the cutoff radial profile `r ↦ cutoffC r * RealIntegrals.I₆' r`. -/
+RiemannHypothesis/Target.lean:27:`(𝓕f ≥ 0)·|Σ e|²`) and in Delsarte (every k ≥ 1 Gegenbauer term is a Gram
+RiemannHypothesis/Target.lean:90:assembly: choose the metric so all-but-one sector is a manifest Gram
+RiemannHypothesis/TowerLimitClosed.lean:121:`CohnElkies`, `LinearProgramming`, `riemannZeta`. The corpus's
+RiemannHypothesis/LPBoundEngine.lean:28:  exact LinearProgrammingBound hne_zero hReal hRealFourier hCE₁ hCE₂ hd
+RiemannHypothesis/PolyaTransform.lean:23:`GammaIntegral_convergent`, `integral_tsum_of_summable_integral_norm`,
+RiemannHypothesis/PolyaTransform.lean:40:* `MeasureTheory.integral_tsum_of_summable_integral_norm`
+RiemannHypothesis/GramWitness.lean:4:/-! # `GramWitness` — the finite (P) skeleton: factored form ⟹ norm-square
+RiemannHypothesis/GramWitness.lean:5:Ported from 428's Confluence/GramWitness.lean (kernel-checked there).
+RiemannHypothesis/GramWitness.lean:9:namespace RiemannHypothesis.GramWitness
+RiemannHypothesis/GramWitness.lean:38:end RiemannHypothesis.GramWitness
+RiemannHypothesis/Close.lean:27:  is the Delsarte sector-split program (the metric design). Everything
+RiemannHypothesis/Close.lean:34:  algebra, `BalanceLimit`). The fill program for this socket.
+RiemannHypothesis/Close.lean:268:route (`GramWitness.lean`'s abstract factored-form lemma + the theta lift):
+RiemannHypothesis/Close.lean:276:`GramWitness.quadform_nonneg_of_factor_witness` at a genuine growing/infinite
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:18:`I₁'`, ..., `I₆'` and their radial versions on `V = EuclideanSpace ℝ (Fin 8)`. The resulting sum
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:135:The prime indicates the input is the scalar parameter `r`, before radializing to `I₁`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:140:The prime indicates the input is the scalar parameter `r`, before radializing to `I₂`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:145:The prime indicates the input is the scalar parameter `r`, before radializing to `I₃`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:150:The prime indicates the input is the scalar parameter `r`, before radializing to `I₄`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:155:The prime indicates the input is the scalar parameter `r`, before radializing to `I₅`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:160:The prime indicates the input is the scalar parameter `r`, before radializing to `I₆`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:165:The prime indicates the input is the scalar parameter `r`, before radializing to `a`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:173:/-- The radial function on `V` induced by `I₁'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:176:/-- The radial function on `V` induced by `I₂'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:179:/-- The radial function on `V` induced by `I₃'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:182:/-- The radial function on `V` induced by `I₄'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:185:/-- The radial function on `V` induced by `I₅'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:188:/-- The radial function on `V` induced by `I₆'` via `r = ‖x‖ ^ 2`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:191:/-- The magic function `a` as a radial function on `V`. -/
+SpherePacking/Dim8/MagicFunction/a/Basic.lean:200:/-- Unfolding lemma expressing `a` as the sum of the six radial integrals `I₁`, ..., `I₆`. -/
+RiemannHypothesis/ZetaThetaBridge.lean:7:Weil derivation program W1 (Tom: "we derive the Weil with sphere packing"):
+RiemannHypothesis/Saturation.lean:15:equality case of the linear program. In the packing this is how tightness
+RiemannHypothesis/EnvelopeDecomposition.lean:355:  -- theorems of the Fiori–Kadiri–Swidinsky explicit-PNT-error program) — of
+RiemannHypothesis/EnvelopeDecomposition.lean:359:  -- program (a live blueprint frontier in its own right), not a corpus
+RiemannHypothesis/NodeStructure.lean:40:/-- **Double zeros at the nodes (derivative)**: the radial profile's
+RiemannHypothesis/PinningLemma.lean:26:Loogle `"interlac"` returns only `Lean.Meta.Sym.CongrInfo.interlaced` (a metaprogram).
+SpherePacking/Dim24/Uniqueness/BS81/Thm13/LPBound.lean:10:This file proves the linear programming bound `Set.ncard C ≤ 196560` for a `(24, M, 1/2)`
+SpherePacking/Dim24/Uniqueness/Input/EqualityCase.lean:19:This file packages the equality case of the Cohn-Elkies linear programming bound in dimension 24.
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DesignEquivBridge24.lean:107:  -- hence `IsHarmonicDesign24`; then convert to `IsGegenbauerDesign24` via the Gram identity.
+SpherePacking/Dim24/Uniqueness/Input/Roots.lean:30:radiality of the auxiliary function `f` and a one-variable classification of the roots of
+SpherePacking/Dim24/Uniqueness/Input/Roots.lean:34:Cohn-Elkies linear programming bound.
+SpherePacking/Dim24/Uniqueness/Input/Roots.lean:789:  -- `f` is a radial Schwartz function of the form `x ↦ F(‖x‖^2)`.
+SpherePacking/Dim24/Uniqueness/Input/Roots.lean:791:  -- Use the explicit radial profile formula for `f`.
+SpherePacking/Dim24/MagicFunction/Radial.lean:16:* `radialProfile`
+SpherePacking/Dim24/MagicFunction/Radial.lean:43:/-- Restrict a function on `ℝ²⁴` to the first axis, to obtain a one-variable radial profile. -/
+SpherePacking/Dim24/MagicFunction/Radial.lean:45:public noncomputable def radialProfile {α : Type*} (g : ℝ²⁴ → α) (r : ℝ) : α :=
+SpherePacking/Dim24/MagicFunction/Radial.lean:48:/-- Unfolding lemma for `radialProfile`. -/
+SpherePacking/Dim24/MagicFunction/Radial.lean:49:@[simp] public lemma radialProfile_apply {α : Type*} (g : ℝ²⁴ → α) (r : ℝ) :
+SpherePacking/Dim24/MagicFunction/Radial.lean:50:    radialProfile g r = g (axisVec r) := rfl
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI12Prelude.lean:53:This is used to invert permutation identities for radial (hence even) functions. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI12Prelude.lean:54:public lemma radial_inversion {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+PrimeNumberTheoremAnd/Tactic/AdditiveCombination.lean:30:* <https://leanprover.zulipchat.com/#narrow/stream/239415-metaprogramming-.2F.20tactics/topic/Linear.20algebra.20tactic/near/213928196>
+SpherePacking/Dim24/MagicFunction/B/Defs/PsiExtensions.lean:207:/-- One-variable profile used for the radial Schwartz function: `u ↦ b'(u)`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:127:/-- Unfolding lemma for `I₅` as a radial function in terms of `I₅'`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:132:/-- Unfolding lemma for `I₆` as a radial function in terms of `I₆'`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:137:/-- Unfolding lemma for `I₁` as a radial function in terms of `I₁'`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:142:/-- Unfolding lemma for `I₂` as a radial function in terms of `I₂'`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:147:/-- Unfolding lemma for `I₃` as a radial function in terms of `I₃'`. -/
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/PermI5Kernel.lean:152:/-- Unfolding lemma for `I₄` as a radial function in terms of `I₄'`. -/
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:27:   of a radial integral and the sphere integral.
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:280:  -- Dominate by a radial integrable function.
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:583:## Polar coordinates: Gaussian integral factors as sphere integral × radial integral
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:586:lemma gaussIntegral_evalPoly24_eq_sphereIntegral_mul_radialIntegral
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:688:lemma radialIntegral_pos (k : ℕ) :
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:809:    gaussIntegral_evalPoly24_eq_sphereIntegral_mul_radialIntegral (k := k) (p := p) hp
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/Bridge/HarmonicMeanZero24Gauss.lean:821:    ne_of_gt (radialIntegral_pos (k := k))
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DoubleSumsToHarmonics24.lean:13:* Using the addition theorem bridge (`harmKernel24 = Gegenbauer24`), these double sums become Gram
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DoubleSumsToHarmonics24.lean:94:## Gram form
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DoubleSumsToHarmonics24.lean:113:  have hGram := sum_sum_harmKernel24_eq_inner_sum_Φ (k := k) (C := C)
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DoubleSumsToHarmonics24.lean:235:    have hGram := sum_sum_harmKernel24_eq_inner_sum_Φ (k := k) (C := C)
+SpherePacking/Dim24/Uniqueness/BS81/Thm14/AdditionTheorem/DoubleSumsToHarmonics24.lean:236:    simp [hGram, hΦ0']
+SpherePacking/Dim24/MagicFunction/B/Defs/Eigenfunction.lean:17:applying the radial Schwartz bridge to obtain a Schwartz function on `ℝ²⁴`.
+SpherePacking/Dim24/MagicFunction/MkRadial.lean:20:/-- Build a radial Schwartz map on `ℝ²⁴` from a one-variable function.
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/FourierPermutations.lean:49:  simpa using radial_inversion (I₁ + I₂) (fun _ => by simp [I₁, I₂])
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/FourierPermutations.lean:51:-- should use fourier_involution and the radial symmetry of I₅
+SpherePacking/Dim8/MagicFunction/a/Eigenfunction/FourierPermutations.lean:53:  simpa [← perm_I₅] using radial_inversion I₅ (fun _ => by
+SpherePacking/Dim24/MagicFunction/B/Zeros.lean:21:vanishing and double-vanishing statements for the one-variable profile `bProfile` and the radial
+SpherePacking/Dim24/MagicFunction/F/UpperBound.lean:13:programming bound, using the scaled auxiliary function `scaledF`.
+SpherePacking/Dim24/MagicFunction/F/UpperBound.lean:31:  /- Apply `LinearProgrammingBound` to `scaledF`, then evaluate the constants. -/
+SpherePacking/Dim24/MagicFunction/F/UpperBound.lean:68:      (LinearProgrammingBound (d := 24) (f := (scaledF : 𝓢(ℝ²⁴, ℂ)))
+SpherePacking/Dim24/MagicFunction/B/Eigen/PermJ5.lean:66:  -- Rewrite the RHS via the explicit radial profile (avoid unfolding the Schwartz construction).
+SpherePacking/Dim24/MagicFunction/B/Eigen/PermJ5.lean:253:  Apply the radial Fourier transform to the defining contour expression for `b`.
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralReductions.lean:9:These lemmas rewrite the Schwartz radial profiles `MagicFunction.FourierEigenfunctions.a'` and
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralReductions.lean:54:For `u ≥ 0`, the radial profile `a'` from `MagicFunction.FourierEigenfunctions` agrees with the
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralReductions.lean:57:The prime `'` is part of the standard notation for this radial profile (it is not a derivative).
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralReductions.lean:65:For `u ≥ 0`, the radial profile `b'` from `MagicFunction.FourierEigenfunctions` agrees with the
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralReductions.lean:68:The prime `'` is part of the standard notation for this radial profile (it is not a derivative).
+SpherePacking/Dim24/MagicFunction/B/SpecialValues/Basic.lean:53:  -- `b` is defined via the radial Schwartz bridge.
+SpherePacking/Dim24/MagicFunction/B/SpecialValues/Final.lean:9:This file collects the final special-value statements for the radial profile `bRadial`, obtained
+SpherePacking/Dim24/MagicFunction/B/SpecialValues/Final.lean:42:/-- The radial profile `bRadial` vanishes at the origin. -/
+SpherePacking/Dim24/MagicFunction/B/SpecialValues/Final.lean:48:/-- The radial profile `bRadial` vanishes at `r = √2`. -/
+SpherePacking/Dim24/MagicFunction/B/SpecialValues/Final.lean:80:/-- The radial profile `bRadial` vanishes at `r = 2`. -/
+SpherePacking/Dim24/MagicFunction/A/SpecialValues/Radial.lean:14:to the radial restriction `aRadial r = a (axisVec r)`, using `aRadial_eq_aProfile` (`u = r^2`).
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:28:We work with the six one-variable pieces `J₁', ..., J₆'`, lift them to radial Schwartz maps on
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:56:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₁'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:62:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₂'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:68:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₃'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:74:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₄'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:80:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₅'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:86:/-- The radial Schwartz map on `ℝ²⁴` associated to the profile `RealIntegrals.J₆'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:95:/-- Evaluation of `J₁` in terms of its one-variable radial profile `J₁'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:99:/-- Evaluation of `J₂` in terms of its one-variable radial profile `J₂'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:103:/-- Evaluation of `J₃` in terms of its one-variable radial profile `J₃'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:107:/-- Evaluation of `J₄` in terms of its one-variable radial profile `J₄'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:111:/-- Evaluation of `J₅` in terms of its one-variable radial profile `J₅'`. -/
+SpherePacking/Dim24/MagicFunction/B/Eigen/Prelude.lean:115:/-- Evaluation of `J₆` in terms of its one-variable radial profile `J₆'`. -/
+SpherePacking/Dim24/MagicFunction/A/SpecialValues/Final/Values.lean:10:It also provides a differentiability lemma used later when passing to the radial profile.
+SpherePacking/Dim24/Uniqueness/BS81/Thm15/Uniqueness.lean:93:appearing in the standard `D₃` Gram matrix.
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralA.lean:10:This file expresses the radial profile `gRadial` as a Laplace-type integral with kernel `A(t)`.
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/LaplaceB/Basic.lean:39:/-- The Laplace integrand appearing in the representation of the radial profile `b'`. -/
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/TheoremG1.lean:12:needed for the Cohn-Elkies linear programming bound, corresponding to blueprint Theorem `thm:g1`.
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/Kernel.lean:9:This file introduces the kernel-level API used by the Delsarte linear programming method.
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/LaplaceB/LaplaceRepresentation.lean:12:This file proves the main Laplace representation for the radial profile `b'`, used in the
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheorem/HarmPolyRecurrence24.lean:10:the harmonic Gram kernel `harmKernel24` is a scalar multiple of
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/Defs.lean:10:This file introduces the auxiliary real-valued functions `A` and `B` and a radial profile
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/Defs.lean:37:/-- The function `g` is radial, with profile `gRadial` in the variable `‖x‖ ^ 2`. -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheorem/ZonalPolynomial24.lean:9:# Zonal polynomial for the harmonic Gram kernel (dimension 24)
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheorem/ZonalPolynomial24.lean:11:On the unit sphere, the harmonic Gram kernel depends only on `t = ⟪u,v⟫`. We package this by
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheorem/ZonalPolynomial24.lean:79:/-! ### Evaluating the harmonic Gram kernel via `harmPoly24` -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/Defs.lean:16:linear programming method on the unit sphere in `ℝ²⁴` (i.e. `S^{23}`).
+SpherePacking/ForMathlib/RadialSchwartz/Cutoff.lean:7:# Smooth cutoff for radial Schwartz constructions
+SpherePacking/ForMathlib/RadialSchwartz/Cutoff.lean:13:We use it to upgrade one-sided (i.e. `r ≥ 0`) decay bounds for radial profiles `f : ℝ → ℂ` into
+SpherePacking/ForMathlib/RadialSchwartz/OneSided.lean:7:# One-sided decay to a radial Schwartz function
+SpherePacking/ForMathlib/RadialSchwartz/OneSided.lean:10:then the radial function `x ↦ f (‖x‖ ^ 2)` is Schwartz on any real inner product space `F`.
+SpherePacking/ForMathlib/RadialSchwartz/OneSided.lean:96:/-- A cutoff-modified version of a radial profile, used to build a Schwartz function on `ℝ`. -/
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/IntegralB.lean:338:  -- Reduce to the 1D radial profiles `a'` and `b'`.
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/LaplaceA/Basic.lean:50:/-- The Laplace integrand appearing in the representation of the radial profile `a'`. -/
+SpherePacking/Dim8/MagicFunction/g/CohnElkies/LaplaceA/LaplaceRepresentation.lean:11:This file proves the main Laplace representation for the radial profile `a'`, used in the
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheoremFixed/ZonalPolynomial24.lean:9:For unit vectors `u,v ∈ Ω₂₄`, the harmonic Gram kernel
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/AdditionTheoremFixed/ZonalPolynomial24.lean:54:/-- Evaluate the harmonic Gram kernel using the univariate polynomial `harmPoly24Raw`. -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:12:degree-`k` harmonic polynomials and package it as a PSD Gram kernel `harmKernel24 k` on the unit
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:418:### The harmonic feature map and Gram PSD kernel
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:422:the Gram kernel `harmKernel24 k`.
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:438:/-- The harmonic Gram kernel (PSD by construction). -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:442:/-- Gram identity for the feature map `Φ`: double sums of `harmKernel24` are inner products. -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:446:  -- Gram form: `∑_{u,v} ⟪Φ u, Φ v⟫ = ⟪∑ Φ u, ∑ Φ v⟫`.
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/ZonalKernelPSD.lean:459:/-- The Gram sum `∑_{u,v ∈ C} harmKernel24 k u v` is nonnegative. -/
+SpherePacking/Dim24/MagicFunction/F/Laplace/Apply.lean:9:This file records the basic radial rewriting lemmas for `a`, `b`, and `f` in terms of the
+SpherePacking/Dim24/MagicFunction/F/Laplace/Apply.lean:25:-- Basic radial application lemmas for `a`, `b`, and `f`.
+SpherePacking/Dim24/MagicFunction/A/Defs.lean:29:to all real `r`, and finally interpreted as a radial Schwartz function on `ℝ²⁴`.
+SpherePacking/Dim24/MagicFunction/A/Eigen/PermI56FourierPermutation.lean:269:  -- Derive from `perm_I₅` using that `I₅` and `I₆` are even (radial) functions.
+SpherePacking/Dim24/MagicFunction/A/Zeros/DoubleZeros.lean:18:eigenfunction: the radial Schwartz function `a` vanishes at the Leech radii, and for `k > 2` the
+SpherePacking/Dim24/MagicFunction/A/SpecialValues/Prelude.lean:16:This file introduces the radial restriction `aRadial` and records periodicity and `S`-transform
+SpherePacking/Dim24/MagicFunction/A/SpecialValues/Prelude.lean:43:/-- Relation between the radial restriction `aRadial` and the profile function `aProfile`. -/
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/KernelPSD.lean:10:* building the harmonic Gram kernel `harmKernel24` (PSD by Gram form), and
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/KernelPSD.lean:31:  -- Rewrite the Gegenbauer kernel as a positive scalar multiple of the harmonic Gram kernel on
+SpherePacking/Dim24/Uniqueness/BS81/LP/Gegenbauer24/KernelPSD.lean:60:  -- Nonnegativity is immediate for the Gram kernel; multiply by the nonnegative scalar.
+SpherePacking/Dim24/Uniqueness/DistanceSpectrum/Reduction.lean:23:Equality-case input for the Cohn-Elkies linear programming bound (dimension 24).
+SpherePacking/Dim24/MagicFunction/A/DefsAux/Schwartz/Function.lean:21:We prove one-sided Schwartz decay and smoothness for `aProfile` and then apply the radial Schwartz
+SpherePacking/Dim24/Uniqueness/BS81/LP/Delsarte.lean:9:# Delsarte linear programming bound in dimension 24
+SpherePacking/Dim24/Uniqueness/BS81/LP/Delsarte.lean:11:This file isolates the algebraic core of the Delsarte linear programming method for spherical
+SpherePacking/Dim24/MagicFunction/A/DefsAux/Prelude.lean:165:/-- One-variable profile used for the radial Schwartz function: `u ↦ a'(u)`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:18:This file packages the six radial Schwartz functions `I₁`, ..., `I₆` built from the
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:42:/-- The radial Schwartz function `I₁` obtained from `RealIntegrals.I₁'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:49:/-- The radial Schwartz function `I₂` obtained from `RealIntegrals.I₂'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:56:/-- The radial Schwartz function `I₃` obtained from `RealIntegrals.I₃'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:63:/-- The radial Schwartz function `I₄` obtained from `RealIntegrals.I₄'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:70:/-- The radial Schwartz function `I₅` obtained from `RealIntegrals.I₅'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:77:/-- The radial Schwartz function `I₆` obtained from `RealIntegrals.I₆'`. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:88:/-- Evaluate `I₁` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:92:/-- Evaluate `I₂` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:96:/-- Evaluate `I₃` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:100:/-- Evaluate `I₄` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:104:/-- Evaluate `I₅` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:108:/-- Evaluate `I₆` as a radial profile. -/
+SpherePacking/Dim24/MagicFunction/A/Eigen/Prelude.lean:112:/-- Decompose the magic function `a` as the sum of the radial pieces `I₁` through `I₆`. -/
+SpherePacking/Basic/PeriodicPacking/DensityFormula.lean:14:linear programming bound.

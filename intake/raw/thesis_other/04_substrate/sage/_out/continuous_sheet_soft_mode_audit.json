@@ -1,0 +1,234 @@
+{
+  "source_sha256": "d5422a90d293b1ed3f1d15fc314333d177fc244d038ddcd09ba31e266e6a6d6b",
+  "sources": [
+    "04_substrate/sage/185_tetrahedral_quark_kerr_newman_breaking_limit.sage",
+    "04_substrate/sage/186_tetrahedral_sheet_black_mirror_parity.sage"
+  ],
+  "geometry": {
+    "Gram_eigenvalues": [
+      "1",
+      "1",
+      "4*s^2"
+    ],
+    "signed_six_volume": "-2*s"
+  },
+  "spring_model": {
+    "assumptions": "Fixed triangular face; three equal Hooke springs of rest length sqrt(2); one signed height; no bulk or other strain modes.",
+    "energy": "k*(sqrt(1+2*s^2)-sqrt(3))^2",
+    "smooth_load": "Gamma*s^2/2",
+    "physical_volume_load": "p*abs(s)/3",
+    "couplings_not_derived": "k, Gamma, p, mobility, and their relation to Brandt data or Kerr-Newman parameters"
+  },
+  "continuous": {
+    "critical_normal_stiffness": "4*k*(sqrt(3)-1)",
+    "equilibrium_height_squared": "max(0,(3/(1+Gamma/(4*k))^2-1)/2)",
+    "domain": "k>0, Gamma>=0, p=0",
+    "samples": [
+      {
+        "height": "1",
+        "normal_stiffness_per_spring": "0",
+        "Gram_eigenvalues": [
+          "1",
+          "1",
+          "4"
+        ]
+      },
+      {
+        "height": "1/2",
+        "normal_stiffness_per_spring": "1.656854249492381?",
+        "Gram_eigenvalues": [
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "height": "1/10",
+        "normal_stiffness_per_spring": "2.859943405700354?",
+        "Gram_eigenvalues": [
+          "1",
+          "1",
+          "1/25"
+        ]
+      },
+      {
+        "height": "0",
+        "normal_stiffness_per_spring": "2.928203230275509?",
+        "Gram_eigenvalues": [
+          "1",
+          "1",
+          "0"
+        ]
+      }
+    ]
+  },
+  "first_order": {
+    "length_ratio": "y=sqrt(1+2*s^2)>1",
+    "pressure_times_height": "((6*root_three)*length_ratio^2*spring + (-12*root_three)*length_ratio*spring + (6*root_three)*spring)/length_ratio",
+    "coexistence_normal_stiffness": "(-4*length_ratio^2*spring - 4*length_ratio*spring + (8*root_three)*spring)/(length_ratio^2 + length_ratio)",
+    "pure_pressure_height_jump": "0.7200351222646744?",
+    "pure_pressure_coexistence_p_over_k": "1.845596015054719?",
+    "pure_pressure_spinodal_height": "0.4702390723384268?",
+    "pure_pressure_spinodal_p_over_k": "2.495556332201083?",
+    "metastability": "Energy preference switches before deterministic loss of the tetrahedral local minimum."
+  },
+  "finite_time_control": {
+    "parameters": "k=1, Gamma=0, p=3, height mobility=1, initial s=1",
+    "time": 2.962548422671077,
+    "quadrature_error_estimate": 3.353852227304134e-13,
+    "rigorous_upper_bound": "5.947145720135929?",
+    "rule_at_sheet": "Overdamped gradient flow of the even cusp potential sticks at s=0; no mirror crossing is inferred."
+  },
+  "status": {
+    "continuous_sheet": "Constructed and globally minimizing under smooth normal stiffness with no volume-pressure term.",
+    "existing_pressure": "Promotes a finite-height first-order jump, not the continuous critical point.",
+    "not_derived": "Bulk spacetime reduction, microscopic constitutive law, KN threshold matching, horizon, or Turok boundary dynamics."
+  },
+  "checks": [
+    {
+      "name": "fixed_face_Gram_closed_form",
+      "passed": true
+    },
+    {
+      "name": "fixed_face_Gram_determinant",
+      "passed": true
+    },
+    {
+      "name": "signed_six_volume",
+      "passed": true
+    },
+    {
+      "name": "mirror_metric_is_even",
+      "passed": true
+    },
+    {
+      "name": "sheet_preserves_two_material_eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "normal_metric_eigenvalue_is_four_height_squared",
+      "passed": true
+    },
+    {
+      "name": "sheet_rank_two_with_nonzero_edge_lengths",
+      "passed": true
+    },
+    {
+      "name": "three_Hooke_springs_reduce_to_exact_height_energy",
+      "passed": true
+    },
+    {
+      "name": "exact_Hooke_height_force",
+      "passed": true
+    },
+    {
+      "name": "exact_Hooke_height_curvature",
+      "passed": true
+    },
+    {
+      "name": "quartic_coefficient_is_positive",
+      "passed": true
+    },
+    {
+      "name": "quadratic_coefficient_is_negative_without_normal_load",
+      "passed": true
+    },
+    {
+      "name": "normal_load_energy_is_convex_quadratic_in_length_ratio",
+      "passed": true
+    },
+    {
+      "name": "continuous_threshold_reaches_sheet",
+      "passed": true
+    },
+    {
+      "name": "unloaded_preferred_shape_is_regular_tetrahedron",
+      "passed": true
+    },
+    {
+      "name": "continuous_equilibrium_force_vanishes",
+      "passed": true
+    },
+    {
+      "name": "continuous_branch_curvature_positive_factorization",
+      "passed": true
+    },
+    {
+      "name": "continuous_exact_sample_1",
+      "passed": true
+    },
+    {
+      "name": "continuous_exact_sample_1/2",
+      "passed": true
+    },
+    {
+      "name": "continuous_exact_sample_1/10",
+      "passed": true
+    },
+    {
+      "name": "continuous_exact_sample_0",
+      "passed": true
+    },
+    {
+      "name": "pressure_coexistence_exact_equal_energy",
+      "passed": true
+    },
+    {
+      "name": "pressure_coexistence_exact_stationarity",
+      "passed": true
+    },
+    {
+      "name": "coexistence_tetrahedron_is_a_strict_local_minimum",
+      "passed": true
+    },
+    {
+      "name": "pressure_shifts_transition_below_smooth_stiffness_threshold",
+      "passed": true
+    },
+    {
+      "name": "pressure_jump_parameterization",
+      "passed": true
+    },
+    {
+      "name": "coexistence_pressure_increases_monotonically",
+      "passed": true
+    },
+    {
+      "name": "pure_pressure_transition_has_zero_added_normal_stiffness",
+      "passed": true
+    },
+    {
+      "name": "pure_pressure_jump_is_nonzero_and_inside_tetrahedral_interval",
+      "passed": true
+    },
+    {
+      "name": "pure_pressure_jump_stationarity",
+      "passed": true
+    },
+    {
+      "name": "pure_pressure_jump_equal_energy",
+      "passed": true
+    },
+    {
+      "name": "pure_pressure_jump_stable_height",
+      "passed": true
+    },
+    {
+      "name": "pressure_spinodal_has_zero_height_curvature",
+      "passed": true
+    },
+    {
+      "name": "metastability_interval_after_equal_energy",
+      "passed": true
+    },
+    {
+      "name": "collapsed_sheet_has_positive_one_sided_pressure_slope",
+      "passed": true
+    },
+    {
+      "name": "pressure_three_has_finite_time_to_sheet",
+      "passed": true
+    }
+  ],
+  "all_pass": true
+}

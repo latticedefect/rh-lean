@@ -1,0 +1,21 @@
+OAI/NumberTheory/DirichletL/Detector/PrincipalProduct.lean:45:4: error: Type mismatch
+  LT.lt.le hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+OAI/NumberTheory/DirichletL/Detector/PrincipalProduct.lean:52:2: error: Tactic `apply` failed: could not unify the conclusion of `principalClosed_analytic`
+  AnalyticOnNhd ℂ (fun s => unramifiedClosed ?Q ?A ?eta 1 s 1 (1 / 6)) {s | 7 / 8 < s.re}
+with the goal
+  AnalyticOnNhd ℂ (principalLocal eta P) {s | 437 / 500 < s.re}
+
+Note: The full type of `principalClosed_analytic` is
+  ∀ (Q : ℝ),
+    4 ≤ Q →
+      ∀ (A eta : ℂ),
+        ‖A‖ ≤ 1 → ‖eta‖ ≤ 1 → AnalyticOnNhd ℂ (fun s => unramifiedClosed Q A eta 1 s 1 (1 / 6)) {s | 7 / 8 < s.re}
+
+eta : HeckeFamily.Character
+P : PrimeIdeal
+hP : 4 ≤ Ideal.absNorm ↑P
+⊢ AnalyticOnNhd ℂ (principalLocal eta P) {s | 437 / 500 < s.re}

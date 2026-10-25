@@ -1,0 +1,32 @@
+CLAIM 1: 240 roots, all norm^2 2, closed under negation
+  count            : 240  distinct: True
+  all norm^2 = 2   : True
+  closed under neg (ALL 240, not a sample): True
+
+CLAIM 2: two shells of 120
+  inner/outer counts: 120 120  total 240
+
+CLAIM 3: 600-cell vertex figure -- inner products with a fixed member
+   cos = -1.000000     multiplicity 1
+   cos = -0.8090170    multiplicity 12
+   cos = -0.5000000    multiplicity 20
+   cos = -0.3090170    multiplicity 12
+   cos = -2.814385e-61  multiplicity 2
+   cos = -2.110789e-61  multiplicity 2
+   cos = 0.000000      multiplicity 22
+   cos = 2.110789e-61  multiplicity 2
+   cos = 2.814385e-61  multiplicity 2
+   cos = 0.3090170     multiplicity 12
+   cos = 0.5000000     multiplicity 20
+   cos = 0.8090170     multiplicity 12
+   cos = 1.000000      multiplicity 1
+  sum of multiplicities: 120
+  number of distinct values: 13  (a 600-cell has 9)
+  phi/2 = 0.8090170
+
+CLAIM 4: group orders quoted in the thesis
+  2^7 * 3^3 * 5^2 * 7 = 604800   == 604800 ? True
+  2 * that            = 1209600   == 1209600 ? True
+  1209600 / 120960    = 10
+  604800  / 37800     = 16
+  1209600 / 196560    = 80/13  (not an integer -> not transitive)

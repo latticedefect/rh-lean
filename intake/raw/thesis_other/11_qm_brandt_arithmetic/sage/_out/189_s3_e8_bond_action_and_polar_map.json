@@ -1,0 +1,31 @@
+{
+  "bond_hessian": "kappa H_sync",
+  "bond_rank": 3,
+  "checks_passed": 43,
+  "checks_total": 43,
+  "derived_bond_action": "S_pair=kappa/4 sum_i ||Delta_{O_i} psi||^2",
+  "e8_second_moment": "sum_r r r^T=60 I_8",
+  "existing_action_obstruction": "receipt 194 has one scalar residual and rank-one quadratic form; it cannot equal the rank-three four-state bond Hessian",
+  "geometric_gram": [
+    [
+      2,
+      -1
+    ],
+    [
+      -1,
+      2
+    ]
+  ],
+  "ground_kernel_dimension": 1,
+  "map_ambiguity": "orthogonal postcomposition; cancels from tight-frame action",
+  "physical_assumptions_not_derived": [
+    "the physical field content includes the two-cell operator-valued pair field psi",
+    "the new bond term couples to the scalar/Maxwell/gravity action",
+    "the finite tensor pair has the required Lorentzian laboratory interpretation"
+  ],
+  "positive_polar_map": "sqrt(G)=1/2[[1+sqrt3,1-sqrt3],[1-sqrt3,1+sqrt3]]",
+  "receipt": 189,
+  "s3_commutant": "C=kappa I+eta 11^T",
+  "status": "unique minimal S3/E8-compatible extension; not a term already present in the one-scalar action",
+  "transverse_reduction": "sum_i residual_i=0 implies eta term vanishes"
+}

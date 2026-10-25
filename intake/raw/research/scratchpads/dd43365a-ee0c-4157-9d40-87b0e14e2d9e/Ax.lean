@@ -1,0 +1,3 @@
+import OAI.Bridge.PhotonHigh.Detector.FinalAssemblyFixedHigh
+#print axioms OAI.SevenEighths.ProbeFinalAssembly.fixed_high_bound_photon
+#check @OAI.SevenEighths.ProbeFinalAssembly.fixed_high_bound_photon

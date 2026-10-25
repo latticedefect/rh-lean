@@ -1,0 +1,32 @@
+Subject: Your black mirrors and a CPT decomposition on the supersingular isogeny graph at level 167
+
+
+Hi Neil,
+
+I saw your London talk — it was great. I also caught your lecture at Queen's back in 2009 (I was studying under Snieckus and Crudden at the time).
+
+I've been studying the Brandt matrix B₂(167) — the 2-isogeny adjacency on the 15 supersingular elliptic curves in characteristic 167. Its Atkin-Lehner involution W satisfies W² = I and commutes with the Hecke operator T₂, so the 15-dimensional Brandt module decomposes into W = +1 (13 modes) and W = −1 (2 modes). The W = −1 sector is exactly the golden eigenvalue pair {1/φ, −φ} — roots of T² + T − 1, the orbit-a factor of the characteristic polynomial.
+
+This looks like your black mirror construction done arithmetically. In your paper with Tzanavaris and Boyle, the horizon connects the exterior to its own CPT image — two copies glued at the boundary, no interior. On the Brandt module, W does the same thing: the 13 time-symmetric modes are the "exterior" (they don't distinguish forward from backward), and the 2 time-antisymmetric golden modes are the "mirror surface" where the CPT identification happens. The arrow of time lives in those 2 modes — the only part of the spectrum that flips under W.
+
+Three things fall out of this that connect to your other work:
+
+1. Your 36 fields. In your BTV paper with Boyle and Vaibhav, the gravitational fixed point requires n₁/₂ = 48 Weyl spinors, n₀' = 36 Fradkin-Tseytlin scalars, and n₀ = 0 fundamental scalars. I know you've flagged the origin of the 36 as an open question. The oriented Brandt module at level 167 is 42-dimensional (this is SageMath's BrandtModule(167, 2)). Its orientation eigenvalues split (6, 7). The 36 is 42 − 6: the full oriented module minus the 6 interface modes. The 48 has a clean origin too: the 240 E₈ roots partition into 15 blocks of 16 (one SO(10) half-spinor per supersingular curve — verified as independent sets on the actual root system). The Ollivier-Ricci flow on B₂(167) decomposes the 15 vertices into a 12-vertex core plus 3 shed vertices. Three shed × 16 roots each = 48 = your n₁/₂. These are computed, not fitted.
+
+2. Your free boundary condition. Your June 2026 paper with Tzanavaris and Boyle shows the free boundary condition excludes Kasner/BKL but admits conformally regular spacetimes. The Brandt operator's spectrum has a Ramanujan mass gap Δ = (√q − 1)² > 0 at every Hecke frequency — this is a corollary of Deligne 1974, proven, not conjectured. I'm proposing that this spectral gap is the arithmetic analogue of what prevents BKL collapse in your construction: the supersingular graph is Ramanujan, so its dynamics can't reach the singular regime your boundary condition excludes.
+
+3. A curvature decomposition I haven't seen anywhere. Evaluate T² + T − 1 at T = q − 2 for each Hecke frequency, and add the Q(√5)-norm of the golden eigenform's Hecke eigenvalue at that prime:
+
+  q=2  EM:       -1 + (-1)  =  -2
+  q=3  strong:   +1 + (-1)  =   0
+  q=5  weak:     11 +   1   =  12
+  q=7  gravity:  29 +   5   =  34
+
+The first column is a theorem (the orbit-a polynomial evaluated at shifted Hecke frequencies — level-independent, universal). The second is computed from the specific golden eigenform at level 167. Their sum at q = 3 is exactly zero — the universal geometric piece and the level-specific arithmetic piece cancel by Galois conjugation of the golden eigenform. Does this connect to anything on the spectral geometry side of your work?
+
+I should be upfront: I live in Toronto and run an analytics firm. I'm not in academia anymore. I stumbled into this years ago exploring lepton mass ratios, found a golden-ratio exponent relationship that looked like crystal structure, and followed it into group theory and modular forms. I've gotten "that's interesting" feedback from a former solid state colleague, but I realize how this might look. You're the first person in physics I've reached out to about this.
+
+Everything above is computed in SageMath and cross-checked in Wolfram. If any of this resonates, there is quite a bit more. Happy to show you the notebooks next time you're in Canada, or I could visit Edinburgh.
+
+Best,
+Tom

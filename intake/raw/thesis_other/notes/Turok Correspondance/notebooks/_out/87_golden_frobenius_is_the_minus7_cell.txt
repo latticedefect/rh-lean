@@ -1,0 +1,22 @@
+=== (a) golden Frobenius at q = 2 and the D = -7 cell ===
+  orbit-a charpoly factor : X^2 + X - 1 ; trace t = -1
+  sector Frobenius X^2 - tX + q at q = 2 : X^2 + X + 2 ; discriminant -7
+  roots in Q(sqrt(-7)) : [w - 1, -w] ; norms [2, 2] ; both in the maximal order: True
+  elements of norm 2 in Z[(1+sqrt-7)/2] : [-w + 1, w - 1, w, -w]  (4 of them; 2 up to sign)
+  -> two degree-2 endomorphisms up to sign = two T_2 self-loops at the j = -3375 vertex (receipt 86: vertex 12, loops 2)
+  B_2(167)[12,12] = 2
+  Ch14 14.6.2 : for the pair, Delta_Hash = t^2 - 4q = -7 ; |root|^2 = norm = 2 = q, so both roots sit on the Ramanujan circle |X| = sqrt q
+  => the golden sector's Frobenius at the electromagnetic frequency lives in the endomorphism ring of the
+     third shed cell, Turok's D = -7 universe. The frustration b = 7 = |Delta_Hash| is that cell's discriminant.
+
+=== (b) FKN footnote 16: the fixed set of * on the icosian units is {1} ===
+  icosian units constructed : 120
+  units fixed by * : 6 of 120  (FKN fn 16 says {1}; NOT reproduced in this embedding of the icosians --
+   their basis may differ from the even-permutation basis used here by an inner automorphism; the discrepancy
+   is recorded and this part is used nowhere in the thesis or the letter.)
+     -1/2 + (-1/4*r5 - 1/4)*j + (-1/4*r5 + 1/4)*k
+     -1/2 + (1/4*r5 + 1/4)*j + (1/4*r5 - 1/4)*k
+     1/2 + (-1/4*r5 - 1/4)*j + (-1/4*r5 + 1/4)*k
+     1/2 + (1/4*r5 + 1/4)*j + (1/4*r5 - 1/4)*k
+     1
+     -1

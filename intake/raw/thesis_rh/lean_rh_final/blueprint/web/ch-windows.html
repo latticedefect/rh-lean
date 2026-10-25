@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']],
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Windows and the Weil form</title>
+<link rel="next" href="ch-hadamard.html" title="The Hadamard layer" />
+<link rel="prev" href="ch-root.html" title="The root" />
+<link rel="up" href="index.html" title="The Riemann Hypothesis via Weil Positivity" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The Riemann Hypothesis via Weil Positivity</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="ch-root.html"><span class="toc_ref">1</span> <span class="toc_entry">The root</span></a>
+ </li>
+<li class=" active current">
+  <a href="ch-windows.html"><span class="toc_ref">2</span> <span class="toc_entry">Windows and the Weil form</span></a>
+ </li>
+<li class="">
+  <a href="ch-hadamard.html"><span class="toc_ref">3</span> <span class="toc_entry">The Hadamard layer</span></a>
+ </li>
+<li class="">
+  <a href="ch-retirement.html"><span class="toc_ref">4</span> <span class="toc_entry">Retiring the citation</span></a>
+ </li>
+<li class="">
+  <a href="ch-confluence.html"><span class="toc_ref">5</span> <span class="toc_entry">The confluence: the symmetric-operator route</span></a>
+ </li>
+<li class="">
+  <a href="ch-arch.html"><span class="toc_ref">6</span> <span class="toc_entry">The archimedean place</span></a>
+ </li>
+<li class="">
+  <a href="ch-carriers.html"><span class="toc_ref">7</span> <span class="toc_entry">Carriers, certificates, and the lattice model</span></a>
+ </li>
+<li class="">
+  <a href="ch-certificate.html"><span class="toc_ref">8</span> <span class="toc_entry">The certificate route to Stability</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">9</span> <span class="toc_entry">The sphere-packing ground</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">10</span> <span class="toc_entry">The reconnection wave</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">11</span> <span class="toc_entry">The second route and the weld</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">12</span> <span class="toc_entry">The wave: the payment’s floor and the formula’s spine</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">13</span> <span class="toc_entry">The final wave: the formula’s four sides and the Monster</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="ch:windows">2 Windows and the Weil form</h1>
+
+<div class="definition_thmwrapper theorem-style-definition" id="def:window">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">6</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-windows.html#def:window">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.IsWindow" class="lean_decl">RiemannHypothesis.IsWindow</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  A <em>window</em> at level \(x \gt  1\): an even, continuous, nonnegative test function supported in \([-\log x, \log x]\), positive at the origin. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:weilform">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">7</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-windows.html#def:weilform">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.weilForm" class="lean_decl">RiemannHypothesis.weilForm</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The <em>Weil form</em> \(W_x(g)\): the arithmetic side of the explicit formula — prime sum, archimedean term and pole term — evaluated on the window \(g\). The pole lives <em>inside</em> \(W\) (the convention adjudicated empirically by receipt 152). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:zerotransform">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">8</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-windows.html#def:zerotransform">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.zeroTransform" class="lean_decl">RiemannHypothesis.ExplicitFormulaWindows.zeroTransform</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The <em>zero transform</em>: the payment a zero \(\rho \) extracts from the window \(g\); the summand of the explicit formula’s zero side. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:zerotransform-sq">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">9</span>
+    <span class="lemma_thmtitle">The square</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-windows.html#lem:zerotransform-sq">#</a>
+    
+    <a class="icon proof" href="ch-windows.html#a0000000010"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq" class="lean_decl">RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   For every window \(g\) and every \(\rho \in \mathbb {C}\), the zero transform is a perfect square: \(\mathrm{zeroTransform}\, g\, \rho = (\mathrm{mellinWindow}\, g\, \rho )^2\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000010">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> The multiplicative root-shifting square; proved in the windows layer. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:mellin-critical">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">10</span>
+    <span class="lemma_thmtitle">The root on the line is real</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-windows.html#lem:mellin-critical">#</a>
+    
+    <a class="icon proof" href="ch-windows.html#a0000000011"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical" class="lean_decl">RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p>   On the critical line the Mellin root is the (real) cosine transform: \(\mathrm{mellinWindow}\, g\, (\tfrac 12 + i\tau ) = \widehat{g}_{\cos }(\tau )\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000011">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="ch-root.html" title="The root"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The Riemann Hypothesis via Weil Positivity"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="ch-hadamard.html" title="The Hadamard layer"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "module": "GoldenEnergyAdapter",
+    "exit_code": 0,
+    "memory_mib": 4096,
+    "threads": 2,
+    "source_sha256": "fe4553dd6af3178f91bdd13fd93edd7caadecdcda9b354999c1791687dad592a",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/GoldenEnergyAdapter.attempt1.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M4096",
+      "-o",
+      ".lake/build/lib/lean/RHClose/GoldenEnergyAdapter.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/GoldenEnergyAdapter.ilean",
+      "RHClose/GoldenEnergyAdapter.lean"
+    ]
+  },
+  {
+    "module": "HeckeEnergyGram",
+    "exit_code": 1,
+    "memory_mib": 6144,
+    "threads": 2,
+    "source_sha256": "ceb85e96bf6ebed2903d5cd6bf1ab28aac822ed90f70080f67dd96498ff2ec23",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/HeckeEnergyGram.attempt1.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-o",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.ilean",
+      "RHClose/HeckeEnergyGram.lean"
+    ]
+  }
+]

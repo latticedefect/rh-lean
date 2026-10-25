@@ -1,0 +1,61 @@
+[  597.3s] p=5003 row=eta: residues mod 6 of n with c_n != 0, n <= N=46: [1]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.169
+[  597.3s]    M=46: Z_M = z^1 * P, deg P = 42; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 0, < 1e-2: 0; inside 30, outside 12; |z| in [0.939666, 1.048201], median |log|z|| 4.71e-02
+[  597.3s]         parity split: g == 0: True, h == 0: False; |h/g| on |w|=1: min 1.2e+301, max 3.32e+301; fraction of circle with |h| < |g|: 0.000
+[  597.3s]    M=70: Z_M = z^1 * P, deg P = 69; zeros with ||z|-1| < 1e-8: 1, < 1e-3: 1, < 1e-2: 13; inside 36, outside 32; |z| in [0.936038, 2.980575], median |log|z|| 3.21e-02
+[  597.3s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.243, max 277; fraction of circle with |h| < |g|: 0.085
+[  597.3s]    M=438: Z_M = z^1 * P, deg P = 437; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 62, < 1e-2: 328; inside 264, outside 173; |z| in [0.936649, 1.577593], median |log|z|| 4.16e-03
+[  597.3s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00609, max 1.6e+301; fraction of circle with |h| < |g|: 0.289
+[  597.4s]    Dirichlet polynomial P(s) = sum_{n<=70} c_n n^-s (27 nonzero terms): zeros in [-3,3]x(0,40]: 26, Re range [-2.3834079245069013, 0.6225177387839745]; in 0<Re s<2: 21
+[  597.4s]         distance from each of the 39 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.0805, median 0.433, max 1.01; within 0.05: 0
+[  597.4s]         P zeros in the strip: 0.5000+2.7404i 0.3461+4.4877i 0.2662+6.4866i 0.1456+8.9920i 0.3611+10.3151i 0.4888+12.4636i 0.0434+14.0729i 0.2235+15.6705i 0.4125+17.2103i 0.6225+19.2422i 0.2261+20.9253i 0.4741+22.5917i 0.2910+24.5811i 0.4519+26.2478i 0.2789+28.0744i 0.4405+29.5657i 0.5003+32.2216i 0.4721+34.2319i 0.4920+35.9551i 0.0938+37.8271i 0.3551+39.2207i
+[  597.4s] p=5003 row=triv: residues mod 6 of n with c_n != 0, n <= N=46: [0, 1, 2, 3, 4, 5]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.167
+[  597.4s]    M=46: Z_M = z^1 * P, deg P = 45; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 0, < 1e-2: 4; inside 30, outside 15; |z| in [0.718197, 1.829032], median |log|z|| 4.54e-02
+[  597.4s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.0173, max 38.4; fraction of circle with |h| < |g|: 0.814
+[  597.4s]    M=70: Z_M = z^1 * P, deg P = 69; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 2, < 1e-2: 14; inside 38, outside 31; |z| in [0.718197, 2.247124], median |log|z|| 3.93e-02
+[  597.4s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.0103, max 7.88; fraction of circle with |h| < |g|: 0.720
+[  597.4s]    M=438: Z_M = z^1 * P, deg P = 437; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 46, < 1e-2: 327; inside 277, outside 160; |z| in [0.718197, 2.978440], median |log|z|| 4.88e-03
+[  597.4s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00372, max 15.6; fraction of circle with |h| < |g|: 0.780
+[  597.5s]    Dirichlet polynomial P(s) = sum_{n<=70} c_n n^-s (70 nonzero terms): zeros in [-3,3]x(0,40]: 26, Re range [-1.4012193811117035, 0.9704211492889014]; in 0<Re s<2: 25
+[  597.5s]         distance from each of the 65 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.0783, median 0.516, max 1.24; within 0.05: 0
+[  597.5s]         P zeros in the strip: 0.9704+1.2861i 0.8709+2.3311i 0.4729+4.0732i 0.1769+5.4747i 0.8957+6.8931i 0.5872+7.9922i 0.7232+10.5007i 0.7739+11.5105i 0.1376+12.8273i 0.3604+14.9514i 0.9380+15.9515i 0.6905+18.3569i 0.9225+20.3962i 0.8346+21.3664i 0.8286+24.0696i 0.8118+24.9188i 0.0353+26.7661i 0.3284+27.8173i 0.6862+29.5230i 0.8251+30.4431i 0.8520+33.1817i 0.6914+34.0429i 0.6229+35.4857i 0.8518+37.7511i 0.8617+38.9222i
+[  597.5s] p=20021 row=eta: residues mod 6 of n with c_n != 0, n <= N=185: [1]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.169
+[  597.5s]    M=141: Z_M = z^1 * P, deg P = 138; zeros with ||z|-1| < 1e-8: 6, < 1e-3: 6, < 1e-2: 42; inside 66, outside 66; |z| in [0.960565, 1.139183], median |log|z|| 1.95e-02
+[  597.5s]         parity split: g == 0: True, h == 0: False; |h/g| on |w|=1: min 5.07e+286, max 5.89e+301; fraction of circle with |h| < |g|: 0.000
+[  597.5s]    M=185: Z_M = z^1 * P, deg P = 180; zeros with ||z|-1| < 1e-8: 18, < 1e-3: 18, < 1e-2: 78; inside 72, outside 90; |z| in [0.963252, 1.102143], median |log|z|| 1.40e-02
+[  597.5s]         parity split: g == 0: True, h == 0: False; |h/g| on |w|=1: min 0, max 6.36e+301; fraction of circle with |h| < |g|: 0.000
+[  597.5s]    M=877: Z_M = z^1 * P, deg P = 876; zeros with ||z|-1| < 1e-8: 1, < 1e-3: 235, < 1e-2: 755; inside 475, outside 400; |z| in [0.961438, 1.220633], median |log|z|| 2.37e-03
+[  597.5s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00399, max 303; fraction of circle with |h| < |g|: 0.196
+[  597.5s]    Dirichlet polynomial P(s) = sum_{n<=141} c_n n^-s (20 nonzero terms): zeros in [-3,3]x(0,40]: 31, Re range [-1.506318854202965, 0.6582890905843074]; in 0<Re s<2: 26
+[  597.5s]         distance from each of the 40 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.054, median 0.311, max 0.67; within 0.05: 0
+[  597.5s]         P zeros in the strip: 0.2242+0.4482i 0.5202+2.8784i 0.5308+4.4958i 0.4125+6.0877i 0.3933+7.1238i 0.3422+8.7641i 0.3264+10.1384i 0.5608+12.4372i 0.2446+13.7445i 0.2275+15.1130i 0.2063+16.2262i 0.4401+17.3774i 0.6583+19.1956i 0.5356+22.6964i 0.4282+24.4593i 0.4682+26.1003i 0.1639+27.7138i 0.2554+29.0590i 0.2668+30.0391i 0.4628+31.9692i 0.0805+32.5539i 0.5473+34.2318i 0.4939+35.7728i 0.1468+36.8297i 0.3784+38.2487i 0.4737+39.3895i
+[  597.5s] p=20021 row=triv: residues mod 6 of n with c_n != 0, n <= N=185: [0, 1, 2, 3, 4, 5]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.167
+[  597.5s]    M=141: Z_M = z^1 * P, deg P = 140; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 6, < 1e-2: 58; inside 74, outside 66; |z| in [0.717212, 3.374534], median |log|z|| 1.43e-02
+[  597.5s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.0136, max 58.8; fraction of circle with |h| < |g|: 0.649
+[  597.5s]    M=185: Z_M = z^1 * P, deg P = 184; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 18, < 1e-2: 100; inside 100, outside 84; |z| in [0.717212, 2.029109], median |log|z|| 8.11e-03
+[  597.5s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00219, max 66.4; fraction of circle with |h| < |g|: 0.671
+[  597.5s]    M=877: Z_M = z^1 * P, deg P = 876; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 280, < 1e-2: 779; inside 570, outside 306; |z| in [0.717212, 3.422651], median |log|z|| 1.75e-03
+[  597.5s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00351, max 189; fraction of circle with |h| < |g|: 0.737
+[  597.6s]    Dirichlet polynomial P(s) = sum_{n<=141} c_n n^-s (141 nonzero terms): zeros in [-3,3]x(0,40]: 29, Re range [-0.47473903915710064, 1.030914597672049]; in 0<Re s<2: 27
+[  597.6s]         distance from each of the 74 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.115, median 0.482, max 1.18; within 0.05: 0
+[  597.6s]         P zeros in the strip: 1.0309+1.1798i 0.9121+2.2010i 0.3986+3.3343i 0.6110+4.6678i 0.5994+6.5043i 0.6447+7.1280i 0.4618+8.1013i 0.6676+10.3221i 0.8562+11.2672i 0.5740+12.3598i 0.3571+14.1244i 0.7020+15.6076i 0.7437+16.0821i 0.7331+18.2476i 0.8680+20.4767i 0.7504+21.3922i 0.8611+24.0536i 0.8459+24.9402i 0.1620+26.7852i 0.2898+27.9582i 0.7442+29.6157i 0.7894+30.5185i 0.8812+33.0746i 0.8784+33.9874i 0.7444+35.4276i 0.6727+37.7417i 0.6981+38.9947i
+[  597.6s] p=50021 row=eta: residues mod 6 of n with c_n != 0, n <= N=463: [1]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.168
+[  597.6s]    M=223: Z_M = z^1 * P, deg P = 222; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 12, < 1e-2: 138; inside 114, outside 108; |z| in [0.964566, 1.078973], median |log|z|| 7.93e-03
+[  597.6s]         parity split: g == 0: True, h == 0: False; |h/g| on |w|=1: min 1.79e+300, max 8.03e+301; fraction of circle with |h| < |g|: 0.000
+[  597.6s]    M=463: Z_M = z^1 * P, deg P = 462; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 72, < 1e-2: 312; inside 246, outside 216; |z| in [0.975710, 1.145385], median |log|z|| 3.81e-03
+[  597.6s]         parity split: g == 0: True, h == 0: False; |h/g| on |w|=1: min 6e+300, max 1.15e+302; fraction of circle with |h| < |g|: 0.000
+[  597.6s]    M=1386: Z_M = z^1 * P, deg P = 1385; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 490, < 1e-2: 1242; inside 743, outside 642; |z| in [0.974401, 1.748181], median |log|z|| 1.64e-03
+[  597.6s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.0228, max 643; fraction of circle with |h| < |g|: 0.110
+[  597.7s]    Dirichlet polynomial P(s) = sum_{n<=223} c_n n^-s (30 nonzero terms): zeros in [-3,3]x(0,40]: 34, Re range [-1.477919962154609, 0.6820543307563778]; in 0<Re s<2: 28
+[  597.7s]         distance from each of the 41 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.0519, median 0.292, max 0.709; within 0.05: 0
+[  597.7s]         P zeros in the strip: 0.1137+1.0096i 0.4171+2.7585i 0.5481+4.5596i 0.5071+6.0731i 0.4960+7.1231i 0.3750+8.6259i 0.2452+9.7904i 0.2963+10.5407i 0.5167+12.3729i 0.2075+15.3927i 0.1276+16.5030i 0.3893+17.4466i 0.6821+19.1890i 0.1293+20.4288i 0.1458+21.4305i 0.5539+22.6934i 0.4260+24.4616i 0.4590+26.0767i 0.1124+27.8821i 0.3285+29.1982i 0.2846+30.1872i 0.5317+31.8991i 0.2857+32.6678i 0.5919+34.2066i 0.4572+35.6845i 0.1810+36.5846i 0.2908+38.1389i 0.4029+39.3545i
+[  597.7s] p=50021 row=triv: residues mod 6 of n with c_n != 0, n <= N=463: [0, 1, 2, 3, 4, 5]; beyond the window (N < n <= NMAX): fraction n = 1 mod 6 = 0.167
+[  597.7s]    M=223: Z_M = z^1 * P, deg P = 222; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 24, < 1e-2: 130; inside 126, outside 96; |z| in [0.717020, 1.159760], median |log|z|| 7.64e-03
+[  597.7s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00132, max 37.7; fraction of circle with |h| < |g|: 0.686
+[  597.7s]    M=463: Z_M = z^1 * P, deg P = 462; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 72, < 1e-2: 366; inside 254, outside 208; |z| in [0.717020, 1.190861], median |log|z|| 3.97e-03
+[  597.7s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00331, max 18.4; fraction of circle with |h| < |g|: 0.718
+[  597.7s]    M=1386: Z_M = z^1 * P, deg P = 1385; zeros with ||z|-1| < 1e-8: 0, < 1e-3: 652, < 1e-2: 1293; inside 816, outside 569; |z| in [0.717020, 1.276654], median |log|z|| 1.15e-03
+[  597.7s]         parity split: g == 0: False, h == 0: False; |h/g| on |w|=1: min 0.00388, max 90.5; fraction of circle with |h| < |g|: 0.692
+[  597.8s]    Dirichlet polynomial P(s) = sum_{n<=223} c_n n^-s (223 nonzero terms): zeros in [-3,3]x(0,40]: 34, Re range [-2.051195166728875, 1.0442092301071655]; in 0<Re s<2: 29
+[  597.8s]         distance from each of the 80 zeros of Sp in (0,2)x(0,40] to the nearest zero of P: min 0.0639, median 0.464, max 1.27; within 0.05: 0
+[  597.8s]         P zeros in the strip: 1.0442+1.0812i 0.9621+2.0373i 0.6592+3.0058i 0.6887+4.4360i 0.3077+5.7223i 0.8578+6.7933i 0.6430+7.7553i 0.7080+10.3831i 0.8668+11.3010i 0.6031+12.3693i 0.3077+14.0333i 0.3994+15.6109i 0.7920+15.9232i 0.7755+18.2804i 0.1331+19.9990i 0.8376+20.5572i 0.7132+21.4622i 0.8321+24.0259i 0.8332+24.8948i 0.2116+27.3428i 0.1539+28.4687i 0.8020+29.7060i 0.7995+30.5957i 0.8062+33.0478i 0.7980+33.9071i 0.6617+35.5090i 0.7844+37.5902i 0.7379+38.5684i 0.5767+39.3471i
+[  597.8s] done

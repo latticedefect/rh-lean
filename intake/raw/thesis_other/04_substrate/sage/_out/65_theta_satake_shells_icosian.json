@@ -1,0 +1,59 @@
+{
+ "eisenstein_satake": [
+  {
+   "weight": 4,
+   "p": 2,
+   "alpha": "8",
+   "beta": "1"
+  },
+  {
+   "weight": 4,
+   "p": 3,
+   "alpha": "27",
+   "beta": "1"
+  },
+  {
+   "weight": 8,
+   "p": 2,
+   "alpha": "128",
+   "beta": "1"
+  },
+  {
+   "weight": 8,
+   "p": 3,
+   "alpha": "2187",
+   "beta": "1"
+  },
+  {
+   "weight": 12,
+   "p": 2,
+   "alpha": "2048",
+   "beta": "1"
+  },
+  {
+   "weight": 12,
+   "p": 3,
+   "alpha": "177147",
+   "beta": "1"
+  }
+ ],
+ "weight12": {
+  "lambda_E4cubed": "432000/691",
+  "leech_delta_coeff": "-65520/691",
+  "E12_q1": "65520/691",
+  "leech_q1": "0"
+ },
+ "brandt_theta": {
+  "rowsum_is_sigma1": true,
+  "shell_count_hits": []
+ },
+ "icosian": {
+  "S0": 120,
+  "S1": 120,
+  "M_maps_S0_onto_S1": true,
+  "M_S1_norms": [
+   "4"
+  ],
+  "charpoly": "(x^2 - x - 1)^4"
+ }
+}

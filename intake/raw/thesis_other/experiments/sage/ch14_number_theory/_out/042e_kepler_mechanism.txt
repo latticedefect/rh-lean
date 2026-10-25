@@ -1,0 +1,37 @@
+042e: THE KEPLER MECHANISM — sector decomposition of the soft 2x2
+
+  lam2=  2.5  S_soft=+2.2230e-01 | M_zeta=2.4436e-02  M_chi=1.9787e-01  M_chi/M_zeta=   8.097  [sum/S dev 3.0e-09]
+  lam2=  3.5  S_soft=+4.4691e-02 | M_zeta=8.7124e-03  M_chi=3.5978e-02  M_chi/M_zeta=   4.130  [sum/S dev 4.7e-11]
+  lam2=  4.5  S_soft=+8.4206e-03 | M_zeta=1.4851e-03  M_chi=6.9355e-03  M_chi/M_zeta=   4.670  [sum/S dev 2.3e-11]
+  lam2=  6.0  S_soft=+8.4167e-04 | M_zeta=1.5438e-04  M_chi=6.8729e-04  M_chi/M_zeta=   4.452  [sum/S dev 6.0e-11]
+  lam2=  7.5  S_soft=+1.0021e-04 | M_zeta=3.6377e-05  M_chi=6.3829e-05  M_chi/M_zeta=   1.755  [sum/S dev 7.1e-10]
+  lam2=  9.5  S_soft=+7.1211e-06 | M_zeta=2.0833e-06  M_chi=5.0378e-06  M_chi/M_zeta=   2.418  [sum/S dev 4.3e-08]
+  lam2= 12.0  S_soft=+3.4986e-07 | M_zeta=6.1029e-08  M_chi=2.8883e-07  M_chi/M_zeta=   4.733  [sum/S dev 1.1e-06]
+  lam2= 14.0  S_soft=+3.0031e-08 | M_zeta=5.3417e-09  M_chi=2.4689e-08  M_chi/M_zeta=   4.622  [sum/S dev 8.0e-06]
+  lam2= 16.0  S_soft=+3.1064e-09 | M_zeta=1.1672e-09  M_chi=1.9388e-09  M_chi/M_zeta=   1.661  [sum/S dev 9.9e-05]
+
+MODEL COMPARISON (same parameter count, head to head):
+  (K) ln S = a - c lam^{3/2} : a=4.5217 c=3.0164       SSE=0.0210
+  (S) ln S = a - c1 lam - c2 lam^2 : a=6.3135 c1=3.8594 c2=0.6550 SSE=0.0236
+  best single-exponent: p=1.50 c=3.0164 SSE=0.0210
+
+SECTOR MIGRATION (the discriminator):
+  lam2  | M_chi/M_zeta |  d ln M_zeta/d lam   d ln M_chi/d lam
+    3.5 |      4.130   |     -3.560              -5.884
+    4.5 |      4.670   |     -7.063              -6.572
+    6.0 |      4.452   |     -6.898              -7.044
+    7.5 |      1.755   |     -5.000              -8.220
+    9.5 |      2.418   |     -8.324              -7.390
+   12.0 |      4.733   |     -9.244              -7.486
+   14.0 |      4.622   |     -8.776              -8.861
+   16.0 |      1.661   |     -5.887              -9.848
+
+READING: if M_chi/M_zeta migrates strongly across the sweep with the
+sector slopes tracking ~lam and ~lam^2 respectively, model (S) — the
+two-sector product — explains the "Kepler" exponent as the degenerate-fit
+shadow of c1*lam + c2*lam^2, and the derivation target becomes the TWO
+sector grading laws (bump-spectrum tails vs each L-function's first
+zero). If instead one sector carries the decay at a stable share with a
+clean lam^{3/2} slope, the Kepler/BPT reading survives the discriminator
+and the orbital-clock derivation proceeds. Either way the 042 LAW (the
+measured nine-decade curve) stands; what's at stake is its MECHANISM.

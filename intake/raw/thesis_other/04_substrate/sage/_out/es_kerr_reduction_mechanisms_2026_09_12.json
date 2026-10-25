@@ -1,0 +1,234 @@
+{
+  "checks": [
+    {
+      "name": "ES_Gram",
+      "passed": true
+    },
+    {
+      "name": "ES_orthoprojector",
+      "passed": true
+    },
+    {
+      "name": "time_axis_1_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_1_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_2_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_2_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_3_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_3_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_4_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_4_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_5_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_5_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_6_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_6_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_7_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_7_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "time_axis_8_rank_one_identity",
+      "passed": true
+    },
+    {
+      "name": "time_axis_8_exceptional_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "first_six_time_axes_degenerate",
+      "passed": true
+    },
+    {
+      "name": "seventh_time_axis_Lorentzian",
+      "passed": true
+    },
+    {
+      "name": "eighth_time_axis_Euclidean",
+      "passed": true
+    },
+    {
+      "name": "axis_null_covector",
+      "passed": true
+    },
+    {
+      "name": "axis_fibre_is_in_kernel",
+      "passed": true
+    },
+    {
+      "name": "projected_axis_null_vector",
+      "passed": true
+    },
+    {
+      "name": "Kerr_Schild_inverse_identity",
+      "passed": true
+    },
+    {
+      "name": "axis_projected_cometric",
+      "passed": true
+    },
+    {
+      "name": "axis_profile_derivative",
+      "passed": true
+    },
+    {
+      "name": "axis_extremal_derivative_zero_at_horizon",
+      "passed": true
+    },
+    {
+      "name": "two_exterior_points_differ",
+      "passed": true
+    },
+    {
+      "name": "transverse_integral_power_5/2",
+      "passed": true
+    },
+    {
+      "name": "transverse_integral_power_7/2",
+      "passed": true
+    },
+    {
+      "name": "finite_window_integral_derivative",
+      "passed": true
+    },
+    {
+      "name": "finite_window_initial_value",
+      "passed": true
+    },
+    {
+      "name": "finite_window_infinite_limit",
+      "passed": true
+    },
+    {
+      "name": "finite_window_large_distance_decay",
+      "passed": true
+    },
+    {
+      "name": "finite_window_small_distance_decay",
+      "passed": true
+    },
+    {
+      "name": "linearized_Rtt",
+      "passed": true
+    },
+    {
+      "name": "linearized_spatial_Ricci",
+      "passed": true
+    },
+    {
+      "name": "outside_source_potential_harmonic",
+      "passed": true
+    },
+    {
+      "name": "raw_average_nonzero_Ricci_witness",
+      "passed": true
+    },
+    {
+      "name": "Einstein_frame_linear_vacuum_ratio",
+      "passed": true
+    },
+    {
+      "name": "retained_spin_length_in_Einstein_frame",
+      "passed": true
+    },
+    {
+      "name": "internal_volume_scalar_kinetic_coefficient",
+      "passed": true
+    },
+    {
+      "name": "Jordan_frame_integration_by_parts",
+      "passed": true
+    },
+    {
+      "name": "Einstein_frame_conformal_kinetic",
+      "passed": true
+    }
+  ],
+  "exact_checks": 45,
+  "all_pass": true,
+  "signatures": [
+    {
+      "time_axis": 1,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 2,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 3,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 4,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 5,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 6,
+      "exceptional_eigenvalue": "0",
+      "signature": "3 positive, 1 zero"
+    },
+    {
+      "time_axis": 7,
+      "exceptional_eigenvalue": "-2*q - 2",
+      "signature": "3 positive, 1 negative"
+    },
+    {
+      "time_axis": 8,
+      "exceptional_eigenvalue": "2*q + 2",
+      "signature": "4 positive"
+    }
+  ],
+  "axis_projected_cometric": "C44=-2(1+sqrt(5))-4*mu*z/(z^2+a^2)^3",
+  "mass_kernel_integral": "4*pi^2/(3*R)",
+  "spin_kernel_integral": "4*pi^2/(15*R^3)",
+  "scalar_reduction_action": "R_E-12*(grad sigma)^2",
+  "source_sha256": "2d73335f5e008143a6700383f1dccadd7c9d6fcfcd6f8c5ef7d2ee98b74bfdaa",
+  "scope": "Explicit ES/time alignment; weak-field transverse integration; separately assumed isotropic torus reduction. No derivation of the isolated MP metric into Kerr."
+}

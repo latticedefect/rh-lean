@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "exit_code": 2,
+    "failures": [
+      [
+        "bib",
+        "8"
+      ],
+      [
+        "citation",
+        "11"
+      ],
+      [
+        "script-path",
+        "92"
+      ]
+    ],
+    "equations_pass": true,
+    "chapter_refs_pass": true
+  },
+  "edited": {
+    "exit_code": 2,
+    "failures": [
+      [
+        "bib",
+        "8"
+      ],
+      [
+        "citation",
+        "9"
+      ],
+      [
+        "script-path",
+        "84"
+      ]
+    ],
+    "equations_pass": true,
+    "chapter_refs_pass": true
+  }
+}

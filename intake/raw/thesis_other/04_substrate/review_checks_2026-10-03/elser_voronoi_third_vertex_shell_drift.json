@@ -1,0 +1,41 @@
+{
+  "scope": "third accepted E8 vertex under source-defined projected Voronoi window",
+  "vertex": [
+    "2",
+    "1",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "root_order_sha256": "ebf0d2bb8aa7d154609c4adb198b5b2dd99a8f9c5d13f731835dcc69f25bf23e",
+  "exact_primal_dual_certificates": 241,
+  "center_exact_max_margin": "-4*s5 + 9",
+  "all_certified_margin_absolute_values_exceed": "1/20",
+  "voronoi_neighbors": 51,
+  "ball_control_neighbors": 63,
+  "window_membership_mismatches": 12,
+  "inner_outer_counts": [
+    17,
+    34
+  ],
+  "inner_outer_drift_equal_nonzero": true,
+  "each_shell_drift": [
+    "11/2*s5 - 25/2",
+    "-s5 + 2",
+    "3/2*s5 - 7/2",
+    "0"
+  ],
+  "prior_two_shell_ratio": "37/58*s5 + 1/58",
+  "prior_ratio_residual": [
+    "-69/29*s5 + 140/29",
+    "15/58*s5 - 67/58",
+    "-41/58*s5 + 71/58",
+    "0"
+  ],
+  "any_strictly_positive_shell_constant_weights_cancel_here": false,
+  "LP_only_discovers_supports_exact_checks_decide_membership": true,
+  "all_checks_pass": true
+}

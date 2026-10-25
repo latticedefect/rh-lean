@@ -1,0 +1,14 @@
+(1) level 263  H = 23  n* = 11.07952565046654  d/dn log det = 0.00546651851384873707  log(phi) Tr[uB(I-uB)^-1] = 0.00546651851384873707  log(phi)[Tr(x(xI-B)^-1)-H] = 0.00546651851384873707  |diff| = 1.66e-24, 3.40e-60
+(2) level 263  log det(I - B/x) = -0.01051573964806256332  log det(xI - B) - H log x = -0.01051573964806256332  |diff| = 1.41e-54
+(3) level 263  K 1 = (1-3u) 1: max|Kv - (1-3u)1| = 0.00e+00 ;  1 - 3u = 0.985491004903 ;  Eisenstein response 3u/(1-3u) = 0.014722605305 = 3/(x-3) = 0.014722605305
+(1) level 349  H = 29  n* = 16.94470160162334  d/dn log det = 0.00041871078490246782  log(phi) Tr[uB(I-uB)^-1] = 0.00041871078490246782  log(phi)[Tr(x(xI-B)^-1)-H] = 0.00041871078490246782  |diff| = 1.08e-23, 6.69e-61
+(2) level 349  log det(I - B/x) = -0.00086643668245015460  log det(xI - B) - H log x = -0.00086643668245015460  |diff| = 1.22e-53
+(3) level 349  K 1 = (1-3u) 1: max|Kv - (1-3u)1| = 0.00e+00 ;  1 - 3u = 0.999137243873 ;  Eisenstein response 3u/(1-3u) = 0.000863501118 = 3/(x-3) = 0.000863501118
+(3) 1 - 3u with u = 1/(2^s + 2^(1-s)): zero at s = 1: True ; at s = 0: True
+(4) T 1 = 3 1: True ; T^T G = G T: True
+(4) det[G(I-uT)] - det G det(I-uT) = 0
+(4) (I-uT) 1 = (1-3u) 1: True
+(5) boson: int dphi e^{-k phi^2/2} = sqrt(2)*sqrt(pi/k)  -> Gamma_B = -log Z = +1/2 log k - 1/2 log(2 pi)
+(5) Grassmann pair: int dchibar dchi e^{-chibar k chi} = int dchibar dchi (1 - chibar k chi) = k  -> Gamma_F = -log k   (Berezin: int dchi chi = 1)
+(6) K = (1-3u)I + uH0 == I - uB at level 167: True
+(6) K^2 = (1-3u)^2 I + 2u(1-3u) H0 + u^2 H0^2 ; equals H0^2 only if (1-3u)^2 = 0, 2u(1-3u) = 0 and u^2 = 1 simultaneously: impossible

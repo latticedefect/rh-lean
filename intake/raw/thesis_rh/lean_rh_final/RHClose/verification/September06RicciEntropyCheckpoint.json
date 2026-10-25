@@ -1,0 +1,55 @@
+{
+  "scope": "September 6 Ricci/Turok follow-up; selected modules only",
+  "modules": [
+    {
+      "module": "BrandtGraphEntropy",
+      "sha256": "709d6d21d88bf5e88f174731ada8f29cd0e3fbdee7598dcbb79d0e737098b017",
+      "public_declarations": 17,
+      "manifest_all_public": true,
+      "manifest_axioms_subset": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root_mcp_theorem": "RHClose.BrandtGraphEntropy.deriv_brandtWeightedLogBarrier_nonpos",
+      "gate_import_and_all_print_entries": true,
+      "gate_full_build_run": false,
+      "selected_build_success_message": true
+    },
+    {
+      "module": "BrandtSquaredFlowObstruction",
+      "sha256": "88e7e1ebbe09239ac4eb251e7525c340089a5a907f886c8cb45eefd0d925e92e",
+      "public_declarations": 15,
+      "manifest_all_public": true,
+      "manifest_axioms_subset": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root_mcp_theorem": "RHClose.BrandtSquaredFlowObstruction.witness_squaredEntropyRate_pos",
+      "gate_import_and_all_print_entries": true,
+      "gate_full_build_run": false,
+      "selected_build_success_message": true
+    },
+    {
+      "module": "EvolvingBrandtEntropy",
+      "sha256": "3e6dfba7ca7d140b5e373cad6be28d4e9272258f2d5eb8409b45308d0867165d",
+      "public_declarations": 9,
+      "manifest_all_public": true,
+      "manifest_axioms_subset": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root_mcp_theorem": "RHClose.EvolvingBrandtEntropy.deriv_evolvingBrandtWeightedLogBarrier_nonpos",
+      "gate_import_and_all_print_entries": true,
+      "gate_full_build_run": false,
+      "selected_build_success_message": true
+    }
+  ],
+  "public_declarations": 41,
+  "full_gate_or_project_build_run": false,
+  "rh_proved": false,
+  "physical_or_uv_ir_identification_proved": false,
+  "next_arithmetic_step": "Regenerate and certify independent quaternion norm-shell cardinalities; then prove a quantitative transfer to the actual Weil/window or local zero-gap target."
+}

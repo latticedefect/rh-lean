@@ -1,0 +1,26 @@
+{
+  "receipt": "177_closure_phase_channel_lift",
+  "checks": "exact",
+  "U1_radial_mass_squared": "2*a",
+  "U1_phase_curvature": "0",
+  "generic_Z2_anisotropy": "kappa*rho^2*sin(chi)^2",
+  "generic_Z2_phase_mass_squared": "2*kappa",
+  "flat_Z2_anisotropy": "kappa*rho^4*sin(chi)^4",
+  "flat_Z2_phase_curvature": "0",
+  "flat_Z2_first_nonzero_angular_derivative": {
+    "order": 4,
+    "value": "24*kappa*rho^4"
+  },
+  "candidate_rate_partition": {
+    "omega1_squared": "Omega^2*(1+c)/2",
+    "omega2_squared": "Omega^2*(1-c)/2",
+    "c": "cos(chi-chi0)",
+    "total": "Omega^2"
+  },
+  "endpoint_map_up_to_channel_swap": {
+    "c=+1": "channel_A",
+    "c=-1": "channel_B",
+    "c=0": "equal raw amplitudes"
+  },
+  "interpretation_boundary": "A generic two-channel anisotropy lifts the Goldstone.  Keeping zero quadratic phase mass requires exact U(1), which does not select the channels, or an additional quartic-flatness condition.  The displayed rate partition is a candidate complex-time lift, not operator-selected."
+}

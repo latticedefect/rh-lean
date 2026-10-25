@@ -1,0 +1,25 @@
+========================================================================
+ ROTATION R + WICK (Galois) -- WHAT BECOMES FLAT?
+========================================================================
+
+  R R^T = (5+sqrt5) I_4 ? True
+  |Phi(E8)| = 240 roots
+
+  per-root quantities over all 240 roots:
+  ------------------------------------------------------------
+  Euclidean  |R r|^2         distinct values: 2   
+        values = ['4', '2*sqrt(5) + 6']
+  Wick conj  |Rbar r|^2      distinct values: 2   
+        values = ['-2*sqrt(5) + 6', '4']
+  FIELD NORM |R r|^2*|Rbar r|^2 distinct values: 1   FLAT (uniform!)
+        values = ['16']
+  Wick-Lorentz (3,1) norm    distinct values: 10   
+
+  dim-0 propagator 1/k^4 on the projected roots:
+  ------------------------------------------------------------
+    bare      1/|R r|^4              : 2 distinct values  
+    rot+Wick  1/(|R r|^2|Rbar r|^2)^2: 1 distinct values  <<< FLAT (scale-invariant!)
+
+========================================================================
+ READ: the quantity with 1 distinct value is what R+Wick flattens.
+========================================================================

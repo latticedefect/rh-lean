@@ -1,0 +1,45 @@
+==========================================================================
+054: GAMMA-REFLECTION AT THE CREASE
+==========================================================================
+
+(A) Re psi(1/4+iy) - Re psi(3/4+iy) = -pi*sech(2*pi*y):
+   max dev over y in [0, 30]: 4.930e-32
+   EXACT (psi-reflection at z = 1/4 + iy)  -- theorem verified
+
+(B) kernel_even - kernel_odd = (1/2) sech(x/2)  and its transform:
+   kernel identity max dev: 3.402e-30
+   cosine transform = pi*sech(pi r): max dev 1.972e-31
+   chain closed: spectral sech(2 pi y)|_{y=r/2} <-> lag sech(x/2)
+
+(C) the Bose/Fermi face (receipt 029(C) dictionary):
+   even kernel e^{-x/2}/(1-e^{-2x})  = Bose-type occupation (coth family)
+   odd  kernel e^{-3x/2}/(1-e^{-2x}) = the Fermi-shifted partner
+   difference  = (1/2) sech(x/2)     = the B-F gap = the crease's
+   antisymmetric content — ELEMENTARY, no gamma, no log pi. All
+   transcendence is sector-common. (rho(+-x) = (1/2)[B +- F], 029(C).)
+
+(D) lam^2 = 4 (2L = 1.386):
+   arch even-odd block max |entry| = 1.19e-15  -> parity-BLIND (exact)
+   boundary even-odd block = 9.54e-18 ; even-block eigs [-0.000 .. +1.671] (rank-1 +);
+   odd-block eigs [-0.013 .. +0.000] (rank-1 -)  -> B = 2|c><c| - 2|s><s| exact
+   SECH operator (the even-odd SECTOR gap): eigs in [-1.05e-14, 0.6159], PSD True ; sup multiplier pi*sech(0) = 3.1416
+
+(D) lam^2 = 13 (2L = 2.565):
+   arch even-odd block max |entry| = 1.60e-15  -> parity-BLIND (exact)
+   boundary even-odd block = 2.22e-16 ; even-block eigs [-0.000 .. +5.949] (rank-1 +);
+   odd-block eigs [-0.158 .. +0.000] (rank-1 -)  -> B = 2|c><c| - 2|s><s| exact
+   SECH operator (the even-odd SECTOR gap): eigs in [-3.08e-14, 1.0668], PSD True ; sup multiplier pi*sech(0) = 3.1416
+
+VERDICT (vs the registered prediction): CONFIRMED, sharpened.
+ - The even/odd METAPLECTIC SECTOR kernels differ by an ELEMENTARY, PSD
+   sech term — Gamma-reflection forces it; no new transcendence enters
+   the odd sector. The inch's transcendental load (gamma, log pi, the
+   Stirling growth) is SECTOR-COMMON. The odd sector is
+   reflection-protected exactly as predicted.
+ - CORRECTION (measured anatomy, now exact): the zeta-form arch operator
+   is probe-parity-BLIND (even-odd block = 0), so 042d/029c's even-soft
+   finding is NOT an arch effect — it originates in the boundary's
+   parity split B = 2|c><c| - 2|s><s| (+even pole / -odd pole, asserted)
+   plus the zero-side evaluation. The crease's archimedean burden is
+   confined to the sector-common Re psi — one transcendental object,
+   shared; everything that distinguishes the doublet is elementary.

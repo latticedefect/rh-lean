@@ -1,0 +1,90 @@
+{
+  "receipt": "193_stationary_axial_noether_currents",
+  "inputs": {
+    "stress": "symmetric total T_mn from receipt 192",
+    "stress_residual": "E_nu=nabla_mu T^mu_nu kept off shell",
+    "stationarity": "a Killing field xi^mu, if the solved geometry has one",
+    "axisymmetry": "an axial Killing field psi^mu, if the solved geometry has one"
+  },
+  "currents": {
+    "energy": "e^mu=-T^mu_nu xi^nu",
+    "angular": "ell^mu=T^mu_nu psi^nu",
+    "divergence": "nabla_mu(T^mu_nu k^nu)=E_nu k^nu because symmetric T contracts to zero with nabla_mu k_nu for Killing k"
+  },
+  "charges": {
+    "matter_energy": "E[Sigma]=integral_Sigma n_mu e^mu",
+    "matter_angular_momentum": "J[Sigma]=integral_Sigma n_mu ell^mu",
+    "gravity_boundary": "Full stationary GR charges require ADM/Komar or covariant phase-space boundary definitions; they are not local scalars",
+    "electric": "Q[S]=(1/4pi) integral_S Z(Phi) *F from receipt 192"
+  },
+  "stationary_generator": {
+    "Killing_combination": "k=xi+Omega psi only for constant Omega",
+    "grand_generator": "G=H-Omega J-Phi Q",
+    "complex_time": "t=-i beta sends exp(-itG) to exp(-beta G)"
+  },
+  "no_smuggling_audit": {
+    "not_a_local_field": "J is an integrated symmetry charge, not J(x)",
+    "symmetry_is_assumption": "xi and psi exist only in stationary/axisymmetric solutions; the action does not guarantee them",
+    "Omega_is_constant": "Omega must be constant for xi+Omega psi to remain Killing; a varying Omega produces an explicit extra divergence source",
+    "complex_time": "analytic continuation reorganizes a generator already derived; it does not create H,J,Q or determine their chemical potentials",
+    "not_derived": "Kerr-Newman solution, equality of these charges with Kerr M,J,Q, extremality, horizon values Omega_H and Phi_H, or a local load u"
+  },
+  "status_boundary": {
+    "theorem": "A symmetric conserved stress and a Killing field give a conserved Noether current; constant linear combinations remain Killing",
+    "computation": "4D symmetry contractions, residual bookkeeping, variable-Omega negative control, and imaginary-time exponent identity",
+    "identification": "Reading the axial charge as the rotational part of the packing load",
+    "open": "derive stationary axisymmetric solutions, gravitational boundary charges, Kerr-Newman matching, and the microscopic phase action"
+  },
+  "checks": [
+    {
+      "name": "symmetric_stress_antisymmetric_Killing_contraction",
+      "passed": true
+    },
+    {
+      "name": "nonsymmetric_stress_negative_control",
+      "passed": true
+    },
+    {
+      "name": "nonKilling_derivative_negative_control",
+      "passed": true
+    },
+    {
+      "name": "off_shell_current_divergence_is_visible",
+      "passed": true
+    },
+    {
+      "name": "Killing_current_conserved_only_on_stress_shell",
+      "passed": true
+    },
+    {
+      "name": "constant_linear_combination_preserves_Killing_current",
+      "passed": true
+    },
+    {
+      "name": "horizon_current_charge_combination",
+      "passed": true
+    },
+    {
+      "name": "varying_angular_velocity_is_not_automatically_conserved",
+      "passed": true
+    },
+    {
+      "name": "constant_angular_velocity_removes_extra_source",
+      "passed": true
+    },
+    {
+      "name": "imaginary_time_gives_grand_canonical_exponent",
+      "passed": true
+    },
+    {
+      "name": "rotation_and_charge_enter_as_distinct_chemical_terms",
+      "passed": true
+    },
+    {
+      "name": "energy_coefficient_is_not_changed_by_continuation",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "d13ffdbd3280ebf0c8733bf41040e11560c8e97f9f30c132914dd935f5276c2b"
+}

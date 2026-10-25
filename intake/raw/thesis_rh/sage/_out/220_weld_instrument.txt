@@ -1,0 +1,16 @@
+220 weld instrument  L=4.0  X=54  (sharp carrier cosh(w/2))
+arch side: M0=5.6269 pole=63.3231 arch=-18.7281 comb=22.2242 W=0.1467
+
+p       S_norm
+  101      4.8067
+  167      6.6397
+  251      5.3195
+  383      4.7990
+  499      0.8950
+  683      2.3996
+  997      2.2802
+ 1499      2.7593
+ 1999      2.7524
+
+candidates: W=0.1467  W_minus_pole=-63.1764  arch_minus_2comb=-63.1764  neg_2comb=-44.4484  pole_plus_arch=44.5951  arch=-18.7281
+last two S_norm: 2.7593, 2.7524 (drift -0.0069)

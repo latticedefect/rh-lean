@@ -1,0 +1,196 @@
+{
+  "chapter_five": {
+    "electron_trace_depth": 107,
+    "gaussian_block": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        84
+      ]
+    ],
+    "block_determinant": 167,
+    "full_gram_determinant": 27889,
+    "unimodular_change": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "golden_T47_scalar": 7,
+    "wild_polynomial_at_one": -47,
+    "electron_j_mod_167": 47,
+    "scope": "Exact identities; the depth parametrisation rewrites the level-p Gram block and is not independent physical selection"
+  },
+  "scope": "Conditional closure using the prescribed six corner values and source digit-depth assignments; no microscopic selection proof",
+  "inputs": {
+    "thermal": 47,
+    "electron_depth": 107,
+    "trace_two": 50,
+    "root_count": 240
+  },
+  "digits": [
+    1,
+    -2,
+    16,
+    -8,
+    -97,
+    113,
+    35,
+    -26
+  ],
+  "moments": [
+    243,
+    -625
+  ],
+  "determinants": {
+    "corner_moment": -768,
+    "corner_depth": 8,
+    "row_transform": -96
+  },
+  "row_transform": [
+    [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "3/2",
+      "3/2",
+      "12",
+      "12",
+      "-3",
+      "-3",
+      "4",
+      "-4"
+    ],
+    [
+      "-7/2",
+      "-7/2",
+      "4",
+      "-4",
+      "-1",
+      "-3",
+      "4",
+      "4"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "residual_counts": {
+    "balanced": 7645,
+    "thermal": 101,
+    "electron": 30,
+    "level": 118,
+    "level_integer_electron": 59,
+    "thermal_electron": 1
+  },
+  "level_only_witness": [
+    -1,
+    -2,
+    16,
+    -6,
+    -95,
+    113,
+    35,
+    -28
+  ],
+  "level_controls": [
+    {
+      "level": 47,
+      "dimension": 5,
+      "determinant": "-3",
+      "characteristic": "(x - 3) * (x^4 - x^3 - 5*x^2 + 5*x - 1)",
+      "odd_characteristic": "1",
+      "cm_minus_four": -1,
+      "cm_minus_three": -1
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "determinant": "-24",
+      "characteristic": "(x - 3) * (x^2 + x - 1) * (x^7 + x^6 - 10*x^5 - 7*x^4 + 29*x^3 + 12*x^2 - 20*x - 8)",
+      "odd_characteristic": "x^2 + x - 1",
+      "cm_minus_four": -1,
+      "cm_minus_three": -1
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "determinant": "-27",
+      "characteristic": "(x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)",
+      "odd_characteristic": "x^2 + x - 1",
+      "cm_minus_four": -1,
+      "cm_minus_three": -1
+    },
+    {
+      "level": 137,
+      "dimension": 12,
+      "determinant": "-21",
+      "characteristic": "(x - 3) * (x^4 + 3*x^3 - 4*x - 1) * (x^7 - 10*x^5 + 28*x^3 + 3*x^2 - 19*x - 7)",
+      "odd_characteristic": "x^4 + 3*x^3 - 4*x - 1",
+      "cm_minus_four": 1,
+      "cm_minus_three": -1
+    }
+  ],
+  "lean_status": "New row-transform and depth-closure identities are Sage-verified; not ported to Lean"
+}

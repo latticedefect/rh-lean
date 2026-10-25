@@ -1,0 +1,40 @@
+{
+ "links": [
+  {
+   "n": "1",
+   "name": "RH <=> retract exists (no collision t>0)",
+   "status": "KNOWN"
+  },
+  {
+   "n": "2",
+   "name": "retract on t>=0.22",
+   "status": "THEOREM"
+  },
+  {
+   "n": "3",
+   "name": "local retract per level (Deligne+Ward)",
+   "status": "THEOREM"
+  },
+  {
+   "n": "4",
+   "name": "local retracts consistent on overlaps",
+   "status": "PROVEN"
+  },
+  {
+   "n": "5",
+   "name": "finite gluing of consistent retracts",
+   "status": "KNOWN"
+  },
+  {
+   "n": "6",
+   "name": "infinite assembly: lim^1 vanishes",
+   "status": "RESIDUAL"
+  },
+  {
+   "n": "7",
+   "name": "RH",
+   "status": "<= link 6"
+  }
+ ],
+ "residual": "comma S-uniformity (119): bounded per S, uniformity-over-all-S open"
+}

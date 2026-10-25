@@ -1,0 +1,41 @@
+embeddings: a_2 = [-1.6180, 0.61803]   L'(1) = [0.81964, 1.1167]   <f,f>_PARI = [0.0038565, 0.0024969]
+calibration 37a1 D=-7: GZ with index-38 Petersson = 0.051111408239969   Sage height = 0.051111408239969   ratio = 1.000000000000
+calibration 37a1 D=-11: GZ with index-38 Petersson = 0.051111408239969   Sage height = 0.051111408239969   ratio = 1.000000000000
+
+D   h(D) | h_1 (place a_2=-phi) | h_2 (place a_2=1/phi) | rho_D = h_2/h_1 | log(rho)/log(phi)
+-15   2 | 0.067568049372 | 0.369477100971 | 5.468222102059 | 3.530573124
+-20   2 | 0.176895449810 | 0.141127694506 | 0.797802852800 | -0.469426876
+-23   3 | 0.176895449810 | 0.141127694506 | 0.797802852800 | -0.469426876
+-35   2 | 0.176895449810 | 0.141127694506 | 0.797802852800 | -0.469426876
+
+cross-D test: rho_D/rho_D' vs (sigma2(c)/sigma1(c))^2, c = m + n phi, |m|,|n| <= 12, units factored out
+  D=-15 / D'=-20 : rho ratio = 6.854101966 ; best c = -12 + 4 phi -> (s2/s1)^2 = 6.854101966 (rel 1.76e-36) ; with unit phi^{4k}: k=-2, c = -12 + -6 phi, rel 0.00e+00
+  D=-15 / D'=-23 : rho ratio = 6.854101966 ; best c = -12 + 4 phi -> (s2/s1)^2 = 6.854101966 (rel 8.78e-37) ; with unit phi^{4k}: k=-3, c = -12 + -12 phi, rel 0.00e+00
+  D=-15 / D'=-35 : rho ratio = 6.854101966 ; best c = -12 + 4 phi -> (s2/s1)^2 = 6.854101966 (rel 8.78e-37) ; with unit phi^{4k}: k=-3, c = -12 + -12 phi, rel 0.00e+00
+  D=-20 / D'=-23 : rho ratio = 1.000000000 ; best c = -12 + 0 phi -> (s2/s1)^2 = 1.000000000 (rel 1.50e-36) ; with unit phi^{4k}: k=2, c = -12 + 6 phi, rel 0.00e+00
+  D=-20 / D'=-35 : rho ratio = 1.000000000 ; best c = -12 + 0 phi -> (s2/s1)^2 = 1.000000000 (rel 1.50e-36) ; with unit phi^{4k}: k=2, c = -12 + 6 phi, rel 0.00e+00
+  D=-23 / D'=-35 : rho ratio = 1.000000000 ; best c = -12 + 0 phi -> (s2/s1)^2 = 1.000000000 (rel 0.00e+00) ; with unit phi^{4k}: k=-2, c = -12 + -12 phi, rel 0.00e+00
+
+kappa-free ratios across D (both places): sqrt(h1(D)/h1(D')) and sqrt(h2(D)/h2(D')) -> product and quotient
+  D=-15/D'=-20 : x=0.618033989 y=1.618033989  x*y=1.000000000  x/y=0.381966011
+  D=-15/D'=-23 : x=0.618033989 y=1.618033989  x*y=1.000000000  x/y=0.381966011
+  D=-15/D'=-35 : x=0.618033989 y=1.618033989  x*y=1.000000000  x/y=0.381966011
+  D=-20/D'=-23 : x=1.000000000 y=1.000000000  x*y=1.000000000  x/y=1.000000000
+  D=-20/D'=-35 : x=1.000000000 y=1.000000000  x*y=1.000000000  x/y=1.000000000
+  D=-23/D'=-35 : x=1.000000000 y=1.000000000  x*y=1.000000000  x/y=1.000000000
+
+checks: h_sigma(-20) = h_sigma(-23) = h_sigma(-35) at both places, max rel dev = 1.06e-36
+        sqrt(h1(-15)/h1(-20)) - 1/phi = 0.00e+00 ; sqrt(h2(-15)/h2(-20)) - phi = -1.50e-36 ; product - 1 = -1.50e-36
+        rho(-20) = 0.797802852800401862687351695058 ; log rho / log phi = -0.469426875898569 ; crossing rung s = log rho/(4 log phi) = -0.117356718975
+        rho(-15)/rho(-20) - phi^4 = -1.20e-35
+        h1 + h2 at D=-20 (kappa = 1 normalisation, see header) = 0.318023144316398
+        algdep(rho, 4) = 36428*x^4 + 185697*x^3 - 119276*x^2 + 135632*x - 141343  (rejected unless tiny coefficients)
+        ingredient ratios place2/place1: L'  1.362424555 ; L_D(-20) 0.379126985 ; pet 0.647443052
+
+rho continued fraction (25 terms): [0; 1, 3, 1, 17, 2, 2, 6, 1, 35, 4, 1, 8, 1, 2, 5, 1, 1, 3, 1, 1, 1, 1, 5, 10]  -> no large partial quotient: not a small fraction
+best p/q, q <= 1000: 363/455, |dev| = 6.55e-07 ; nearest simple candidates: 4/5 (rel 2.7e-3), sqrt(7/11) (9.9e-5), sqrt(2/pi) (1.0e-4) -- all excluded at 30 digits
+  algdep(rho, 6) = 1346*x^6 + 4610*x^5 + 3804*x^4 + 1859*x^3 + 1046*x^2 - 6885*x + 505  (large coefficients: rejected)
+  algdep(rho^2, 6) = 315*x^6 + 4813*x^5 - 4692*x^4 + 2128*x^3 - 2224*x^2 + 3415*x - 1575  (large coefficients: rejected)
+  algdep(rho*phi, 6) = 1421*x^6 + 3549*x^5 - 7674*x^4 - 2607*x^3 + 4450*x^2 - 1612*x + 2286  (large coefficients: rejected)
+  algdep(rho/phi, 6) = 701*x^6 - 3368*x^5 - 3397*x^4 + 1868*x^3 + 3698*x^2 + 1819*x - 1731  (large coefficients: rejected)
+  algdep(log rho/log phi, 6) = 7119*x^6 - 4549*x^5 + 1850*x^4 + 1404*x^3 - 1548*x^2 + 2736*x + 1501  (large coefficients: rejected)

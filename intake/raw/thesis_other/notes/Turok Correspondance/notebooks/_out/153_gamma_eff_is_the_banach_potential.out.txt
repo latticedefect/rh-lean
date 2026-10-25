@@ -1,0 +1,86 @@
+(1) THE SADDLE IDENTITY OVER Q[z]
+  H = dim B_2(167) = 15
+  z*Gamma'(z)*P(z) - [ -z + 122 + H + Tr[B(zI-B)^-1] ]*P(z) = 0
+  z*P'(z) - H*P(z) == P(z)*Tr[B(zI-B)^-1] as polynomials: True
+  saddle condition: z = (122 + H) + Tr[B(zI-B)^-1] = 137 + Tr[B(zI-B)^-1]
+  122 + H = 137 ; 137 - H = 122 ; N_B6 - b - H = 144 - 7 - 15 = 122
+
+(2) THE SADDLE, 400 BITS
+  delta_alpha                        = 0.00413309931935934572753301573098
+  saddle(shift 122)                  = 137.031867026725520448137477603
+  Banach fixed point (delta = 0)     = 137.031867026725520448137477603
+  |saddle(122) - Banach(0)|          = 0.000e+00
+  saddle(shift 122 + delta)          = 137.035999083999997850019345963
+  Banach fixed point (with delta)    = 137.035999083999997850019345963
+  |saddle(122+delta) - Banach|       = 9.914e-119
+  CODATA alpha^-1                    = 137.035999084
+  Gamma_eff (shift 122)  at saddle   = 537.006856875400396505327
+  Gamma_eff'  at saddle              = 0.000e+00
+  Gamma_eff'' at saddle              = -0.00729941301532024719822048
+  Gamma_eff'' sign                   = negative (maximum of Gamma_eff)
+  -z d/dz log P at saddle(122)       = -15.0318670267255204481375
+  H + Tr[B(z*I-B)^-1]                = 15.0318670267255204481375
+  Tr[B(z*I-B)^-1] (the occupation)   = 0.0318670267255204481374776
+
+(3) TEMPERATURE COORDINATE AT THE CHAPTER 10 SADDLE
+  z* = 2^s + 2^{1-s} at s          = 7.09825745038083358870785
+  2^s + 2^{1-s} - z*               = 9.914e-119
+  beta_HY = s - 1/2                = 6.59825745038083358870785
+  u = 1/z*                         = 0.00729735256928380111177449
+  1 - 3u                           = 0.978107942292148596664677
+  3u/(1-3u)                        = 0.0223820467673009854588966
+  3/(z*-3)                         = 0.0223820467673009854588966
+  u < 1/3                          = True
+  s(x=3) = 1 ; s(x=2sqrt2) = 1/2
+
+(4) SIGN OF THE DETERMINANT TERM
+  -Gamma_eff(z) = z - 137 log z - log det(I - B/z)   [137 = 122 + H]
+  -Gamma_eff(z*)                   = -537.006856875400396505327
+  z* - 137 log z* - log det(I-B/z*)= -537.006856875400396505327
+  |difference|                     = 3.966e-118
+  coefficient of -log det K in -Gamma_eff = 1
+  one complex Grassmann multiplet gives -1 * log det K
+  one real boson gives            +1/2 * log det K
+  lepton potential needs          -(c/log phi) * log det K
+  c/log phi at 167 (Chapter 10)   = 1  =>  c = log phi = 0.481211825059603447497759
+
+(5) THE LEPTON LEVELS IN THE SAME ACTION SHAPE
+  A_l(n) = (log phi / 2c)(n - b - delta)^2 - log det(I - phi^-n B_p)
+  A_10(nu) = e^nu - 137 nu - log det(I - e^-nu B)   [Chapter 10, level 167]
+  muon: p = 263  H = 23  b = 144/13  c = 3/13
+    delta                          = -0.0000189419861531555607194963
+    n*                             = 11.0795256504665356663710
+    x = phi^n*                     = 206.768282708467180
+    m/MeV (m_e = 0.51099895069)    = 105.658375500
+    Tr[B(xI-B)^-1] = Z_p - H       = 0.0113599006283182283709997
+    F_n                            = -0.00144924308776934240245001
+    A_l''(n*) = (log phi/c)(1-F_n) = 2.08827327787357044054720
+    s (x = 2^s + 2^{1-s})          = 7.69180359538817521
+    u = 1/x                        = 0.00483633169894799300602836
+    1 - 3u                         = 0.985491004903156020981915
+    Chapter-10-shaped shift Lambda_p = x - Tr[B(xI-B)^-1] = 206.756922807838861
+      compare 122 + H(p) = 145 ; H(p) = 23 ; frac part of Lambda_p = 0.756922807839
+  tau: p = 349  H = 29  b = 305/18  c = 33/46
+    delta                          = -0.000367057481844143757749632
+    n*                             = 16.9447016016233445112328
+    x = phi^n*                     = 3477.22827532368215
+    m/MeV (m_e = 0.51099895069)    = 1776.86000000
+    Tr[B(xI-B)^-1] = Z_p - H       = 0.000870117405885869246111182
+    F_n                            = -0.000302920890689900765490152
+    A_l''(n*) = (log phi/c)(1-F_n) = 0.670983313091394142516524
+    s (x = 2^s + 2^{1-s})          = 11.7637218271735256
+    u = 1/x                        = 0.000287585375713337010226499
+    1 - 3u                         = 0.999137243872859988969321
+    Chapter-10-shaped shift Lambda_p = x - Tr[B(xI-B)^-1] = 3477.22740520627627
+      compare 122 + H(p) = 151 ; H(p) = 29 ; frac part of Lambda_p = 0.227405206276
+  Chapter 10 at 167: A_10''(nu*) = z* + sum_a lam x/(x-lam)^2 = 137.066425598714908
+  in the n = nu/log phi coordinate: A_10''(n*) = (log phi)^2 * A_10''(nu*) = 31.739762250923782005
+
+(7) exp(Gamma_eff) = z^122 e^-z det(zI - B)
+  det(zI-B) = sum_k c_k z^k, deg = 15
+  int_0^inf z^122 e^-z det(zI-B) dz = sum_k c_k Gamma(123+k)
+  value / Gamma(123) = 49236337454724545874032077556403
+  log10(value)       = 234.686824787792
+  Gaussian check: exp(Gamma_eff(z*)) * sqrt(2 pi / |Gamma''|) = 4.859153857982e+234
+  exact integral                              = 4.862110086526e+234
+  ratio saddle/exact = 0.999391986506

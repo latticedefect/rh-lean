@@ -1,0 +1,46 @@
+[p=50021   39.5s] H = 4169, CM [927, 928, 1609], window N = 463, NMAX = 2212, photon constant S(0) = 9
+[p=50021   39.5s] window check S(n) = 6 b(n) = 3 sum_c R_c(n) for n < N: True
+[p=50021   39.6s] L_*(2): AFE (1.33874057863 + 0.0j)  vs  Dirichlet sum (n<=400) 1.33646170169
+[p=50021   39.6s] photon weight kappa = 24 S(0)/(p-1) = 0.0043182727
+[p=50021   52.7s] eps = +1: A-independence rel. error 0.747
+[p=50021   65.6s] eps = -1: A-independence rel. error 2.42e-16
+[p=50021   65.6s] chosen eps = -1
+p=50021 s=0.55+12.0i  |F-L|=1.94e+02  |R-L|=2.23e-01  |L|=1.401
+p=50021 s=0.55+8.0i  |F-L|=1.57e+02  |R-L|=1.78e-01  |L|=0.275
+p=50021 s=0.55+4.0i  |F-L|=1.08e+02  |R-L|=2.81e-02  |L|=2.213
+p=50021 s=0.55+0.5i  |F-L|=2.70e+01  |R-L|=2.47e-02  |L|=1.183
+p=50021 s=0.55+20.0i  |F-L|=3.03e+02  |R-L|=3.13e-01  |L|=1.127
+p=50021 s=0.55+16.0i  |F-L|=1.81e+02  |R-L|=3.95e-01  |L|=0.016
+p=50021 s=0.75+4.0i  |F-L|=1.56e+01  |R-L|=3.39e-03  |L|=1.710
+p=50021 s=0.75+0.5i  |F-L|=8.07e+00  |R-L|=5.13e-03  |L|=1.357
+p=50021 s=0.75+8.0i  |F-L|=1.60e+01  |R-L|=1.92e-02  |L|=0.697
+p=50021 s=0.75+12.0i  |F-L|=1.68e+01  |R-L|=2.25e-02  |L|=0.966
+p=50021 s=0.75+20.0i  |F-L|=2.10e+01  |R-L|=3.06e-02  |L|=0.808
+p=50021 s=0.75+16.0i  |F-L|=1.13e+01  |R-L|=3.80e-02  |L|=0.105
+p=50021 s=0.95+8.0i  |F-L|=1.60e+00  |R-L|=2.26e-03  |L|=0.867
+p=50021 s=0.95+12.0i  |F-L|=1.49e+00  |R-L|=3.01e-03  |L|=0.833
+p=50021 s=0.95+4.0i  |F-L|=2.31e+00  |R-L|=3.01e-04  |L|=1.477
+p=50021 s=0.95+0.5i  |F-L|=2.24e+00  |R-L|=8.12e-04  |L|=1.563
+p=50021 s=0.95+20.0i  |F-L|=1.47e+00  |R-L|=4.56e-03  |L|=0.759
+p=50021 s=0.95+16.0i  |F-L|=6.14e-01  |R-L|=5.19e-03  |L|=0.248
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Library/Application Support/Claude/side-session-notes/local_5eddc4d7-5776-4215-a456-ec01877936b0/prolate_gate127/photon_renorm.sage.py", line 127, in <module>
+    json.dump({"p": p, "eps": eps, "rows": [[k[_sage_const_0 ], k[_sage_const_1 ], abs(v[_sage_const_0 ] - v[_sage_const_2 ]), abs(v[_sage_const_1 ] - v[_sage_const_2 ]), abs(v[_sage_const_2 ])] for k, v in out.items()]},
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              open("photon_renorm_%d.json" % p, "w"))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Integer is not JSON serializable
+when serializing dict item 'eps'
+exit 0

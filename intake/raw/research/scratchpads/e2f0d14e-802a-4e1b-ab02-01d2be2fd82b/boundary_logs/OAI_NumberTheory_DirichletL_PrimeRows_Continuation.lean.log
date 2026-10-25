@@ -1,0 +1,99 @@
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:24:2: error: Tactic `apply` failed: could not unify the conclusion of `ramifiedClosed_analytic_x`
+  AnalyticOnNhd ℂ (fun x => ramifiedClosed ?p ?hp ?hg ?eta ?a ?rho x ?w ?z ?j) {x | 7 / 8 < x.re}
+with the goal
+  AnalyticOnNhd ℂ
+    (fun x =>
+      let p := primaryGenerator ↑P;
+      have hp := ⋯;
+      have hsp := ⋯;
+      have hg := ⋯;
+      ramifiedClosed p hp hg ((ProbeRow.targetMonoid η) p) (actualACube η p)
+        ((actualSextic (Ideal.span {p}) hg) ((Ideal.Quotient.mk (Ideal.span {p})) (unitPart u p hp))) x w z
+        (multiplicity p ↑u))
+    {x | 437 / 500 < x.re}
+
+Note: The full type of `ramifiedClosed_analytic_x` is
+  ∀ (p : ActualEisensteinCubic.O) (hp : Prime p) [inst : (Ideal.span {p}).IsMaximal]
+    (hg : ConcretePrimeRowBridge.goodLambda ∉ Ideal.span {p}) (eta a rho w z : ℂ),
+    4 ≤ ↑(Ideal.absNorm (Ideal.span {p})) →
+      ‖a‖ ≤ 1 →
+        4 / 25 ≤ z.re →
+          ∀ (j : ℕ), AnalyticOnNhd ℂ (fun x => ramifiedClosed p hp hg eta a rho x w z j) {x | 7 / 8 < x.re}
+
+η : Character
+u : FreeRow
+P : PrimeIdeal
+hs : Supported ↑P
+hQ : 4 ≤ ↑(Ideal.absNorm ↑P)
+w z : ℂ
+hz : 4 / 25 ≤ z.re
+this : (Ideal.span {primaryGenerator ↑P}).IsMaximal :=
+  PrincipalIdealRing.isMaximal_of_irreducible (Prime.irreducible (supported_primeGenerator_prime P hs))
+⊢ AnalyticOnNhd ℂ
+    (fun x =>
+      let p := primaryGenerator ↑P;
+      have hp := ⋯;
+      have hsp := ⋯;
+      have hg := ⋯;
+      ramifiedClosed p hp hg ((ProbeRow.targetMonoid η) p) (actualACube η p)
+        ((actualSextic (Ideal.span {p}) hg) ((Ideal.Quotient.mk (Ideal.span {p})) (unitPart u p hp))) x w z
+        (multiplicity p ↑u))
+    {x | 437 / 500 < x.re}
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:39:4: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:51:4: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:70:35: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  hbound S hS η u x w z hx
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:71:58: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedProduct_defect S hS.tail η u x w z hx
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:83:2: error: Tactic `apply` failed: could not unify the type of `AnalyticOnNhd.mul ?m.53
+  (unramifiedProduct_analytic_x S hS.tail η u w z hw hz)`
+  AnalyticOnNhd ℂ (fun x => ?m.50 x * unramifiedProduct S η u x w z) {x | 7 / 8 < x.re}
+with the goal
+  AnalyticOnNhd ℂ (fun x => continuedCorrection S hS η u x w z) {x | 437 / 500 < x.re}
+
+S : Finset (Ideal O)
+hS : SourceExclusions S
+η : Character
+u : FreeRow
+w z : ℂ
+hw : 9 / 10 ≤ w.re
+hz : 4 / 25 ≤ z.re
+⊢ AnalyticOnNhd ℂ (fun x => continuedCorrection S hS η u x w z) {x | 437 / 500 < x.re}
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:92:76: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedProduct_analytic_w S hS.tail η u x z hx
+OAI/NumberTheory/DirichletL/PrimeRows/Continuation.lean:102:76: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedProduct_analytic_z S hS.tail η u x w hx

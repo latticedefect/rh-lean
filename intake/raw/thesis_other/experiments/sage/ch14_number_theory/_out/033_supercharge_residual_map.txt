@@ -1,0 +1,76 @@
+THE SUPERCHARGE RESIDUAL MAP (receipt 033)
+modes: bump x trig, KTRIG=12 -> 25 modes
+
+lam^2=   1.5 L=0.203  modes=25 cond(G)=4.8e+04  zeros used=492
+   IDENTITY: max|A_arith - A_gram| = 2.70e-12  (scale 1.0)
+   bottom(A) = +1.207e-01   |  bottom(R) by split s:  s=0.00: +1.21e-01  s=0.25: +1.21e-01  s=0.50: +1.21e-01  s=0.75: +1.21e-01  s=1.00: +1.21e-01
+   best split s=0.00: bottom(R)=+1.207e-01 ; bottom-vec pole-plane fraction = 0.852  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = +1.168e+00 ;  pole-plane 2x2 eigs = (+2.197e-01, +8.876e-01)
+
+lam^2=   2.5 L=0.458  modes=25 cond(G)=4.9e+04  zeros used=205
+   IDENTITY: max|A_arith - A_gram| = 1.03e-12  (scale 1.0)
+   bottom(A) = +6.729e-05   |  bottom(R) by split s:  s=0.00: -5.13e-01  s=0.25: -4.68e-01  s=0.50: -4.54e-01  s=0.75: -4.69e-01  s=1.00: -5.15e-01
+   best split s=0.50: bottom(R)=-4.537e-01 ; bottom-vec pole-plane fraction = 0.689  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = +1.260e-01 ;  pole-plane 2x2 eigs = (-3.557e-01, +3.965e-02)
+
+lam^2=   4.5 L=0.752  modes=25 cond(G)=5.1e+04  zeros used=120
+   IDENTITY: max|A_arith - A_gram| = 1.19e-12  (scale 1.0)
+   bottom(A) = +3.980e-13   |  bottom(R) by split s:  s=0.00: -2.04e+00  s=0.25: -1.79e+00  s=0.50: -1.71e+00  s=0.75: -1.80e+00  s=1.00: -2.06e+00
+   best split s=0.50: bottom(R)=-1.709e+00 ; bottom-vec pole-plane fraction = 0.700  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -1.064e+00 ;  pole-plane 2x2 eigs = (-1.640e+00, -6.573e-02)
+
+lam^2=   6.5 L=0.936  modes=25 cond(G)=5.3e+04  zeros used=93
+   IDENTITY: max|A_arith - A_gram| = 1.10e-12  (scale 1.0)
+   bottom(A) = -8.711e-15   |  bottom(R) by split s:  s=0.00: -3.85e+00  s=0.25: -2.99e+00  s=0.50: -2.69e+00  s=0.75: -3.01e+00  s=1.00: -3.88e+00
+   best split s=0.50: bottom(R)=-2.690e+00 ; bottom-vec pole-plane fraction = 0.721  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -1.961e+00 ;  pole-plane 2x2 eigs = (-2.653e+00, -1.580e-01)
+
+lam^2=   9.5 L=1.126  modes=25 cond(G)=5.5e+04  zeros used=75
+   IDENTITY: max|A_arith - A_gram| = 1.33e-11  (scale 1.3)
+   bottom(A) = -2.167e-13   |  bottom(R) by split s:  s=0.00: -6.02e+00  s=0.25: -4.36e+00  s=0.50: -3.79e+00  s=0.75: -4.42e+00  s=1.00: -6.13e+00
+   best split s=0.50: bottom(R)=-3.788e+00 ; bottom-vec pole-plane fraction = 0.724  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -2.857e+00 ;  pole-plane 2x2 eigs = (-3.764e+00, -2.430e-01)
+
+lam^2=  16.0 L=1.386  modes=25 cond(G)=5.9e+04  zeros used=59
+   IDENTITY: max|A_arith - A_gram| = 1.35e-11  (scale 1.5)
+   bottom(A) = -5.065e-13   |  bottom(R) by split s:  s=0.00: -1.10e+01  s=0.25: -7.07e+00  s=0.50: -5.70e+00  s=0.75: -7.31e+00  s=1.00: -1.16e+01
+   best split s=0.50: bottom(R)=-5.702e+00 ; bottom-vec pole-plane fraction = 0.717  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -4.419e+00 ;  pole-plane 2x2 eigs = (-5.674e+00, -4.100e-01)
+
+lam^2=  36.0 L=1.792  modes=25 cond(G)=6.8e+04  zeros used=43
+   IDENTITY: max|A_arith - A_gram| = 8.51e-12  (scale 2.7)
+   bottom(A) = -7.540e-13   |  bottom(R) by split s:  s=0.00: -2.45e+01  s=0.25: -1.37e+01  s=0.50: -9.73e+00  s=0.75: -1.40e+01  s=1.00: -2.56e+01
+   best split s=0.50: bottom(R)=-9.735e+00 ; bottom-vec pole-plane fraction = 0.696  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -7.468e+00 ;  pole-plane 2x2 eigs = (-9.639e+00, -7.380e-01)
+
+lam^2= 100.0 L=2.303  modes=25 cond(G)=8.3e+04  zeros used=34
+   IDENTITY: max|A_arith - A_gram| = 1.81e-11  (scale 3.9)
+   bottom(A) = -1.631e-12   |  bottom(R) by split s:  s=0.00: -6.69e+01  s=0.25: -3.00e+01  s=0.50: -1.78e+01  s=0.75: -3.18e+01  s=1.00: -7.27e+01
+   best split s=0.50: bottom(R)=-1.777e+01 ; bottom-vec pole-plane fraction = 0.657  (v0,v1 = e^{-y/2}, e^{+y/2})
+   pole-complement bottom(R_perp) = -1.396e+01 ;  pole-plane 2x2 eigs = (-1.737e+01, -1.572e+00)
+
+==========================================================================
+SUMMARY — the residual map  (R = B - A8 - D;  A = R + SUM d^dag d):
+   lam^2       L |    bottom(A) | bottom(R) @ best s   [pole-frac]   bottom(R_perp)
+     1.5   0.203 |   +1.207e-01 | s=0.00    +1.207e-01   [0.852]     +1.168e+00
+     2.5   0.458 |   +6.729e-05 | s=0.50    -4.537e-01   [0.689]     +1.260e-01
+     4.5   0.752 |   +3.980e-13 | s=0.50    -1.709e+00   [0.700]     -1.064e+00
+     6.5   0.936 |   -8.711e-15 | s=0.50    -2.690e+00   [0.721]     -1.961e+00
+     9.5   1.126 |   -2.167e-13 | s=0.50    -3.788e+00   [0.724]     -2.857e+00
+    16.0   1.386 |   -5.065e-13 | s=0.50    -5.702e+00   [0.717]     -4.419e+00
+    36.0   1.792 |   -7.540e-13 | s=0.50    -9.735e+00   [0.696]     -7.468e+00
+   100.0   2.303 |   -1.631e-12 | s=0.50    -1.777e+01   [0.657]     -1.396e+01
+
+READING:
+  bottom(R) >= 0 at some split  -> A >= 0 exhibited as PSD sum on this class
+                                   (the shape of Q at this window)
+  bottom(R) < 0                 -> the per-prime squares alone cannot carry
+                                   the audit: |bottom(R)| at the best split =
+                                   the size of the cross-channel glue a_inf
+                                   must provide; the bottom eigenvector =
+                                   the DIRECTION of the missing glue.
+  pole-frac ~ 1                 -> the obstruction lives in the pole plane
+                                   span{e^{-y/2}, e^{+y/2}} (the photon/
+                                   boundary sector), i.e. the glue is the
+                                   Eisenstein-line coupling — the gap's
+                                   sigma-localization seen operator-side.

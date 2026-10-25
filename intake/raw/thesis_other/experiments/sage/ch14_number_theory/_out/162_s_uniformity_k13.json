@@ -1,0 +1,127 @@
+[
+  {
+    "label": "k11r2-check",
+    "k": 11,
+    "max_r": 2,
+    "commas": 5465525,
+    "max_D": 65,
+    "max_D_shell": 52,
+    "n_pairs": 55,
+    "ratio": 0.95,
+    "time_s": 5,
+    "shells": [
+      {
+        "r": 1,
+        "D_shell": 52,
+        "count": 33394
+      },
+      {
+        "r": 2,
+        "D_shell": 13,
+        "count": 5432131
+      }
+    ]
+  },
+  {
+    "label": "k11r3-push",
+    "k": 11,
+    "max_r": 3,
+    "commas": 157628821,
+    "max_D": 1105,
+    "max_D_shell": 1170,
+    "n_pairs": 55,
+    "ratio": 21.27,
+    "time_s": 134,
+    "shells": [
+      {
+        "r": 1,
+        "D_shell": 52,
+        "count": 33394
+      },
+      {
+        "r": 2,
+        "D_shell": 13,
+        "count": 5432131
+      },
+      {
+        "r": 3,
+        "D_shell": -1170,
+        "count": 152163296
+      }
+    ]
+  },
+  {
+    "label": "k12r3-push",
+    "k": 12,
+    "max_r": 3,
+    "commas": 1067688618,
+    "max_D": 3968,
+    "max_D_shell": 4154,
+    "n_pairs": 66,
+    "ratio": 62.94,
+    "time_s": 953,
+    "shells": [
+      {
+        "r": 1,
+        "D_shell": 73,
+        "count": 97157
+      },
+      {
+        "r": 2,
+        "D_shell": 113,
+        "count": 26357939
+      },
+      {
+        "r": 3,
+        "D_shell": -4154,
+        "count": 1041233522
+      }
+    ]
+  },
+  {
+    "label": "k13r2-new",
+    "k": 13,
+    "max_r": 2,
+    "commas": 126317069,
+    "max_D": 817,
+    "max_D_shell": 675,
+    "n_pairs": 78,
+    "ratio": 8.65,
+    "time_s": 136,
+    "shells": [
+      {
+        "r": 1,
+        "D_shell": 142,
+        "count": 278946
+      },
+      {
+        "r": 2,
+        "D_shell": 675,
+        "count": 126038123
+      }
+    ]
+  },
+  {
+    "label": "k14r2-new",
+    "k": 14,
+    "max_r": 2,
+    "commas": 599048041,
+    "max_D": 1737,
+    "max_D_shell": 1452,
+    "n_pairs": 91,
+    "ratio": 15.96,
+    "time_s": 685,
+    "shells": [
+      {
+        "r": 1,
+        "D_shell": 285,
+        "count": 795583
+      },
+      {
+        "r": 2,
+        "D_shell": 1452,
+        "count": 598252458
+      }
+    ]
+  }
+]

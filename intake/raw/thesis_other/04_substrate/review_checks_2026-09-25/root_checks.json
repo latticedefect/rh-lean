@@ -1,0 +1,185 @@
+{
+  "root_geometry": {
+    "roots": 240,
+    "edges": 6720,
+    "unordered_plaquettes": 60480,
+    "second_moment": "60 I8",
+    "fourth_moment": "12 times three Kronecker pairings",
+    "AX": "28X"
+  },
+  "projection": {
+    "injective_on_240_roots": true,
+    "kernel_vector": [
+      "1",
+      "0",
+      "0",
+      "-1/2*s5 - 1/2",
+      "-1/2*s5 - 1/2",
+      "-1",
+      "0",
+      "0"
+    ],
+    "cross_shell_edges": 2880,
+    "same_sign_counterexample": {
+      "root": [
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "0",
+        "0"
+      ],
+      "norm": "4"
+    },
+    "same_shell_distance_counterexample": {
+      "root_a": [
+        "-1",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "root_b": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "dot": "-2",
+      "shell": 1,
+      "distance_squared": "8*s5 + 24"
+    }
+  },
+  "entropy_counterexample": {
+    "convention": "continuous-time p_dot = p(T-I)",
+    "p": [
+      "1/4",
+      "1/4",
+      "1/2"
+    ],
+    "stationary": [
+      "11/32",
+      "11/32",
+      "5/16"
+    ],
+    "D_exact": "(1/2)*log(64/55)",
+    "minus_D_prime_exact": "(3/11)*log(11/5)",
+    "exact_sign_certificate": "64^16 * 5^3 > 55^16 * 11^3",
+    "D": "0.0757749490636004689203449087788712345528462990",
+    "minus_D_prime": "0.215033825553891864398504794019711361898937864",
+    "2gap_D": "0.220436215457746818677367007356716318699189233",
+    "rate_ratio": "2.83779571231920890365573068706315783055306391",
+    "claimed_rate": "32/11",
+    "consequence": "The claimed uniform exponential bound fails for all sufficiently small positive t."
+  },
+  "negative_margin_control": {
+    "margin": "-1/(n+2)^2",
+    "delta": 1,
+    "infinite_loop_share_product": "2*pi/sinh(pi)",
+    "value": "0.544058109964266325900473167344075111681436727",
+    "scope": "Counterexample to the asserted multiplicative inference; not a constructed Brandt-flow trajectory. A divergent accumulated contraction is needed; uniform negative margin gives geometric decay."
+  },
+  "golden_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+  "chapter_sha256": "c84052e5de7ab376197bac20c27b3bc39bce028d3345a4b7ce9cc9b1289d152e",
+  "script_sha256": "370dcd7e2a0789a84995f320a644bb864b3c34df9efd25faff722670c3811a06",
+  "checks": [
+    {
+      "name": "240_distinct_norm_two_roots",
+      "passed": true
+    },
+    {
+      "name": "second_moment_60I",
+      "passed": true
+    },
+    {
+      "name": "all_4096_fourth_moment_entries",
+      "passed": true
+    },
+    {
+      "name": "root_graph_degree_56",
+      "passed": true
+    },
+    {
+      "name": "root_field_AX_equals_28X",
+      "passed": true
+    },
+    {
+      "name": "all_adjacent_pairs_have_27_common_neighbors",
+      "passed": true
+    },
+    {
+      "name": "60480_unordered_plaquettes",
+      "passed": true
+    },
+    {
+      "name": "R_orthogonal_equal_norm_rows",
+      "passed": true
+    },
+    {
+      "name": "two_120_root_shells",
+      "passed": true
+    },
+    {
+      "name": "240_distinct_projected_points",
+      "passed": true
+    },
+    {
+      "name": "2880_undirected_cross_shell_edges",
+      "passed": true
+    },
+    {
+      "name": "32_intra_and_24_cross_neighbors_each",
+      "passed": true
+    },
+    {
+      "name": "normalized_projection_rank_four",
+      "passed": true
+    },
+    {
+      "name": "nonzero_vector_collapses_under_R",
+      "passed": true
+    },
+    {
+      "name": "counterexample_to_global_same_sign_shell_rule",
+      "passed": true
+    },
+    {
+      "name": "counterexample_to_same_shell_rational_distance",
+      "passed": true
+    },
+    {
+      "name": "color_chain_stationary",
+      "passed": true
+    },
+    {
+      "name": "color_chain_gap_16_over_11",
+      "passed": true
+    },
+    {
+      "name": "KL_rate_2gap_is_false_for_stated_chain",
+      "passed": true
+    },
+    {
+      "name": "KL_counterexample_sign_exact_integer_certificate",
+      "passed": true
+    },
+    {
+      "name": "negative_margin_product_limit_positive",
+      "passed": true
+    },
+    {
+      "name": "golden_local_factor_is_quartic",
+      "passed": true
+    }
+  ],
+  "all_pass": true
+}

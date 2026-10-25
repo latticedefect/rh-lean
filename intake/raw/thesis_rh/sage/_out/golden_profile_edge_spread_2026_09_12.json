@@ -1,0 +1,1036 @@
+{
+  "all_pass": true,
+  "checks_passed": 145,
+  "checks": [
+    "23_energy_gram_symmetric",
+    "23_photon_kernel",
+    "23_golden_dimension_two",
+    "23_golden_leverage_nonnegative",
+    "23_golden_leverage_at_most_one",
+    "23_constant_profile_positive",
+    "23_constant_constant_kernel",
+    "23_constant_covariance_rank",
+    "23_constant_edge_form_psd",
+    "23_sqrt_monodromy_profile_positive",
+    "23_sqrt_monodromy_constant_kernel",
+    "23_sqrt_monodromy_covariance_rank",
+    "23_sqrt_monodromy_edge_form_psd",
+    "23_inv_sqrt_monodromy_profile_positive",
+    "23_inv_sqrt_monodromy_constant_kernel",
+    "23_inv_sqrt_monodromy_covariance_rank",
+    "23_inv_sqrt_monodromy_edge_form_psd",
+    "23_one_plus_golden_leverage_profile_positive",
+    "23_one_plus_golden_leverage_constant_kernel",
+    "23_one_plus_golden_leverage_covariance_rank",
+    "23_one_plus_golden_leverage_edge_form_psd",
+    "23_dimension_floor_plus_golden_leverage_profile_positive",
+    "23_dimension_floor_plus_golden_leverage_constant_kernel",
+    "23_dimension_floor_plus_golden_leverage_covariance_rank",
+    "23_dimension_floor_plus_golden_leverage_edge_form_psd",
+    "23_dimension_square_floor_plus_golden_leverage_profile_positive",
+    "23_dimension_square_floor_plus_golden_leverage_constant_kernel",
+    "23_dimension_square_floor_plus_golden_leverage_covariance_rank",
+    "23_dimension_square_floor_plus_golden_leverage_edge_form_psd",
+    "67_energy_gram_symmetric",
+    "67_photon_kernel",
+    "67_golden_dimension_two",
+    "67_golden_leverage_nonnegative",
+    "67_golden_leverage_at_most_one",
+    "67_constant_profile_positive",
+    "67_constant_constant_kernel",
+    "67_constant_covariance_rank",
+    "67_constant_edge_form_psd",
+    "67_sqrt_monodromy_profile_positive",
+    "67_sqrt_monodromy_constant_kernel",
+    "67_sqrt_monodromy_covariance_rank",
+    "67_sqrt_monodromy_edge_form_psd",
+    "67_inv_sqrt_monodromy_profile_positive",
+    "67_inv_sqrt_monodromy_constant_kernel",
+    "67_inv_sqrt_monodromy_covariance_rank",
+    "67_inv_sqrt_monodromy_edge_form_psd",
+    "67_one_plus_golden_leverage_profile_positive",
+    "67_one_plus_golden_leverage_constant_kernel",
+    "67_one_plus_golden_leverage_covariance_rank",
+    "67_one_plus_golden_leverage_edge_form_psd",
+    "67_dimension_floor_plus_golden_leverage_profile_positive",
+    "67_dimension_floor_plus_golden_leverage_constant_kernel",
+    "67_dimension_floor_plus_golden_leverage_covariance_rank",
+    "67_dimension_floor_plus_golden_leverage_edge_form_psd",
+    "67_dimension_square_floor_plus_golden_leverage_profile_positive",
+    "67_dimension_square_floor_plus_golden_leverage_constant_kernel",
+    "67_dimension_square_floor_plus_golden_leverage_covariance_rank",
+    "67_dimension_square_floor_plus_golden_leverage_edge_form_psd",
+    "107_energy_gram_symmetric",
+    "107_photon_kernel",
+    "107_golden_dimension_two",
+    "107_golden_leverage_nonnegative",
+    "107_golden_leverage_at_most_one",
+    "107_constant_profile_positive",
+    "107_constant_constant_kernel",
+    "107_constant_covariance_rank",
+    "107_constant_edge_form_psd",
+    "107_sqrt_monodromy_profile_positive",
+    "107_sqrt_monodromy_constant_kernel",
+    "107_sqrt_monodromy_covariance_rank",
+    "107_sqrt_monodromy_edge_form_psd",
+    "107_inv_sqrt_monodromy_profile_positive",
+    "107_inv_sqrt_monodromy_constant_kernel",
+    "107_inv_sqrt_monodromy_covariance_rank",
+    "107_inv_sqrt_monodromy_edge_form_psd",
+    "107_one_plus_golden_leverage_profile_positive",
+    "107_one_plus_golden_leverage_constant_kernel",
+    "107_one_plus_golden_leverage_covariance_rank",
+    "107_one_plus_golden_leverage_edge_form_psd",
+    "107_dimension_floor_plus_golden_leverage_profile_positive",
+    "107_dimension_floor_plus_golden_leverage_constant_kernel",
+    "107_dimension_floor_plus_golden_leverage_covariance_rank",
+    "107_dimension_floor_plus_golden_leverage_edge_form_psd",
+    "107_dimension_square_floor_plus_golden_leverage_profile_positive",
+    "107_dimension_square_floor_plus_golden_leverage_constant_kernel",
+    "107_dimension_square_floor_plus_golden_leverage_covariance_rank",
+    "107_dimension_square_floor_plus_golden_leverage_edge_form_psd",
+    "167_energy_gram_symmetric",
+    "167_photon_kernel",
+    "167_golden_dimension_two",
+    "167_golden_leverage_nonnegative",
+    "167_golden_leverage_at_most_one",
+    "167_constant_profile_positive",
+    "167_constant_constant_kernel",
+    "167_constant_covariance_rank",
+    "167_constant_edge_form_psd",
+    "167_sqrt_monodromy_profile_positive",
+    "167_sqrt_monodromy_constant_kernel",
+    "167_sqrt_monodromy_covariance_rank",
+    "167_sqrt_monodromy_edge_form_psd",
+    "167_inv_sqrt_monodromy_profile_positive",
+    "167_inv_sqrt_monodromy_constant_kernel",
+    "167_inv_sqrt_monodromy_covariance_rank",
+    "167_inv_sqrt_monodromy_edge_form_psd",
+    "167_one_plus_golden_leverage_profile_positive",
+    "167_one_plus_golden_leverage_constant_kernel",
+    "167_one_plus_golden_leverage_covariance_rank",
+    "167_one_plus_golden_leverage_edge_form_psd",
+    "167_dimension_floor_plus_golden_leverage_profile_positive",
+    "167_dimension_floor_plus_golden_leverage_constant_kernel",
+    "167_dimension_floor_plus_golden_leverage_covariance_rank",
+    "167_dimension_floor_plus_golden_leverage_edge_form_psd",
+    "167_dimension_square_floor_plus_golden_leverage_profile_positive",
+    "167_dimension_square_floor_plus_golden_leverage_constant_kernel",
+    "167_dimension_square_floor_plus_golden_leverage_covariance_rank",
+    "167_dimension_square_floor_plus_golden_leverage_edge_form_psd",
+    "383_energy_gram_symmetric",
+    "383_photon_kernel",
+    "383_golden_dimension_two",
+    "383_golden_leverage_nonnegative",
+    "383_golden_leverage_at_most_one",
+    "383_constant_profile_positive",
+    "383_constant_constant_kernel",
+    "383_constant_covariance_rank",
+    "383_constant_edge_form_psd",
+    "383_sqrt_monodromy_profile_positive",
+    "383_sqrt_monodromy_constant_kernel",
+    "383_sqrt_monodromy_covariance_rank",
+    "383_sqrt_monodromy_edge_form_psd",
+    "383_inv_sqrt_monodromy_profile_positive",
+    "383_inv_sqrt_monodromy_constant_kernel",
+    "383_inv_sqrt_monodromy_covariance_rank",
+    "383_inv_sqrt_monodromy_edge_form_psd",
+    "383_one_plus_golden_leverage_profile_positive",
+    "383_one_plus_golden_leverage_constant_kernel",
+    "383_one_plus_golden_leverage_covariance_rank",
+    "383_one_plus_golden_leverage_edge_form_psd",
+    "383_dimension_floor_plus_golden_leverage_profile_positive",
+    "383_dimension_floor_plus_golden_leverage_constant_kernel",
+    "383_dimension_floor_plus_golden_leverage_covariance_rank",
+    "383_dimension_floor_plus_golden_leverage_edge_form_psd",
+    "383_dimension_square_floor_plus_golden_leverage_profile_positive",
+    "383_dimension_square_floor_plus_golden_leverage_constant_kernel",
+    "383_dimension_square_floor_plus_golden_leverage_covariance_rank",
+    "383_dimension_square_floor_plus_golden_leverage_edge_form_psd"
+  ],
+  "source_sha256": "fa2332827fe99e13d1c746c1e1fb41de3a5ad532700d07674e0ff5ba66bcb374",
+  "target_source": "lean_rh_final/RHClose/verification/September06PolyaComparisonProbe.json",
+  "target_source_sha256": "34ffa9b38d3d69d6b93d39466b71325c5fe2abb5afe2a59aa16e137232ea70ce",
+  "targets": [
+    {
+      "basis": "even_polynomials_degrees_2_to_10",
+      "rank": 5,
+      "eigenvalues": [
+        0.12499004405945494,
+        0.12499892903384709,
+        0.12500078122624894,
+        0.12742983061797433,
+        0.1842314265932673
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    },
+    {
+      "basis": "five_even_gaussians",
+      "rank": 4,
+      "eigenvalues": [
+        0.12499099038947026,
+        0.12499914254028663,
+        0.1262823010593836,
+        0.1827785814394846
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    },
+    {
+      "basis": "five_compact_even_Cinf_bumps",
+      "rank": 5,
+      "eigenvalues": [
+        0.12500000288224603,
+        0.12501795861754814,
+        0.125100490590028,
+        0.14101130538660395,
+        0.21089830407081
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    }
+  ],
+  "profiles": {
+    "constant": "phi_i = 1",
+    "sqrt_monodromy": "phi_i = sqrt(w_i)",
+    "inv_sqrt_monodromy": "phi_i = 1/sqrt(w_i)",
+    "one_plus_golden_leverage": "phi_i = 1 + diag(P_g)_i, with P_g the Eichler-orthogonal golden projector",
+    "dimension_floor_plus_golden_leverage": "phi_i = 1/H + diag(P_g)_i, with P_g the Eichler-orthogonal golden projector",
+    "dimension_square_floor_plus_golden_leverage": "phi_i = 1/H^2 + diag(P_g)_i, an extreme localization diagnostic"
+  },
+  "covariance": "nu_i proportional to (1/w_i) phi_i; C_nu = diag(nu)-nu nu^T",
+  "energy": "D_phi K D_phi - diag(phi * (K phi)), K=G sum_{n<=P} Lambda(n)/sqrt(n) L_n",
+  "compression_test": "Fan-Pall interlacing for a covariance-preserving isometric compression, with one positive scale per level",
+  "rows": [
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "constant",
+      "profile_min": 1.0,
+      "profile_max": 1.0,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.2116338442527829,
+      "covariance_max": 0.3834074780612667,
+      "energy_min": 133.99732363213167,
+      "energy_max": 138.11761569692112,
+      "energy_condition_number": 1.0307490623924778,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "sqrt_monodromy",
+      "profile_min": 0.8025247544187556,
+      "profile_max": 1.3900136489850206,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.27461391285958925,
+      "covariance_max": 0.37408827907411046,
+      "energy_min": 133.9723538152792,
+      "energy_max": 138.994666204923,
+      "energy_condition_number": 1.037487677469402,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "inv_sqrt_monodromy",
+      "profile_min": 0.6846527236103435,
+      "profile_max": 1.1858533028335265,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.15317364934575928,
+      "covariance_max": 0.36064417156865225,
+      "energy_min": 133.95145782577902,
+      "energy_max": 137.32978500632285,
+      "energy_condition_number": 1.0252205331347553,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "one_plus_golden_leverage",
+      "profile_min": 0.9119170984455959,
+      "profile_max": 1.1398963730569946,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.23698387898109763,
+      "covariance_max": 0.3854220916489865,
+      "energy_min": 134.024559405491,
+      "energy_max": 138.49137125211007,
+      "energy_condition_number": 1.0333283083819342,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "dimension_floor_plus_golden_leverage",
+      "profile_min": 0.8486646884272996,
+      "profile_max": 1.2403560830860532,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.25477176829978215,
+      "covariance_max": 0.38300790749202723,
+      "energy_min": 134.04145564090516,
+      "energy_max": 138.76242724669189,
+      "energy_condition_number": 1.0352202352862694,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "profile": "dimension_square_floor_plus_golden_leverage",
+      "profile_min": 0.8010403120936282,
+      "profile_max": 1.3159947984395317,
+      "covariance_rank": 2,
+      "covariance_positive_min": 0.2678519833873224,
+      "covariance_max": 0.37914367577856767,
+      "energy_min": 134.0529470756111,
+      "energy_max": 138.96774249750965,
+      "energy_condition_number": 1.03666309118237,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": null,
+        "five_even_gaussians": null,
+        "five_compact_even_Cinf_bumps": null
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "constant",
+      "profile_min": 1.0,
+      "profile_max": 1.0,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.09917355371900827,
+      "covariance_max": 0.18181818181818185,
+      "energy_min": 2025.8899332150029,
+      "energy_max": 2164.9600440902386,
+      "energy_condition_number": 1.06864642969746,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.509691765266975e-05,
+          "upper": 5.8708458773238814e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.442584515054733e-05,
+          "upper": 5.9310343445899365e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.741440940053647e-05,
+          "upper": 5.875528874514222e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "sqrt_monodromy",
+      "profile_min": 0.963710722590775,
+      "profile_max": 1.3628927740922496,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.13025795505463023,
+      "covariance_max": 0.17522013138014095,
+      "energy_min": 2023.3604572708402,
+      "energy_max": 2159.030329060538,
+      "energy_condition_number": 1.067051756053735,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.533063390241127e-05,
+          "upper": 5.884945224910132e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.465771831886091e-05,
+          "upper": 5.9452782400213186e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.76819552889646e-05,
+          "upper": 5.8896394687260034e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "inv_sqrt_monodromy",
+      "profile_min": 0.7264497078444243,
+      "profile_max": 1.0273550292155575,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.07401538123895621,
+      "covariance_max": 0.18679182349373805,
+      "energy_min": 2028.1348400541117,
+      "energy_max": 2169.4377029743155,
+      "energy_condition_number": 1.069671335519503,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.49212799891348e-05,
+          "upper": 5.8856386160244705e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.42515925619315e-05,
+          "upper": 5.94597873984695e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.721334877773482e-05,
+          "upper": 5.89033341293758e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "one_plus_golden_leverage",
+      "profile_min": 0.8488080301129234,
+      "profile_max": 1.2283563362609784,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.11140064107478034,
+      "covariance_max": 0.21140870949843532,
+      "energy_min": 2026.8095317034476,
+      "energy_max": 2153.5541693576206,
+      "energy_condition_number": 1.0625340643368937,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.554761668624352e-05,
+          "upper": 5.8868084350190684e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.487298998102531e-05,
+          "upper": 5.9471605519365355e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.7930345598745e-05,
+          "upper": 5.8915041650616076e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "dimension_floor_plus_golden_leverage",
+      "profile_min": 0.5885031303357996,
+      "profile_max": 1.6215139442231077,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.10700056915196356,
+      "covariance_max": 0.25511689254487585,
+      "energy_min": 2026.7495882716146,
+      "energy_max": 2166.7422574352317,
+      "energy_condition_number": 1.0690725040595672,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.502692277361206e-05,
+          "upper": 5.929360141631181e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.435640224963316e-05,
+          "upper": 6.0184642451928596e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.733428299886942e-05,
+          "upper": 5.962140564085192e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "profile": "dimension_square_floor_plus_golden_leverage",
+      "profile_min": 0.4229080750299322,
+      "profile_max": 1.871624318212053,
+      "covariance_rank": 5,
+      "covariance_positive_min": 0.07689237727816947,
+      "covariance_max": 0.27903289269916554,
+      "energy_min": 2026.2721330369861,
+      "energy_max": 2182.7053470932387,
+      "energy_condition_number": 1.0772024702436143,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.440508327824125e-05,
+          "upper": 5.926176685867814e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.3739466567439e-05,
+          "upper": 6.0216261609125585e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.662243433437699e-05,
+          "upper": 6.019432991798161e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "constant",
+      "profile_min": 1.0,
+      "profile_max": 1.0,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.040120347669572926,
+      "covariance_max": 0.11320754716981135,
+      "energy_min": 6587.047357167989,
+      "energy_max": 6879.950947068271,
+      "energy_condition_number": 1.0444665984648716,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.677801455427138e-05,
+          "upper": 1.8711303859371588e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.6566843694920733e-05,
+          "upper": 1.890313391646693e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 3.065404182288238e-05,
+          "upper": 1.8726229303716755e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "sqrt_monodromy",
+      "profile_min": 0.9514108671519396,
+      "profile_max": 1.6478919607803226,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.06453069853114929,
+      "covariance_max": 0.10770689062097444,
+      "energy_min": 6567.521530926861,
+      "energy_max": 6871.909181211843,
+      "energy_condition_number": 1.046347415665347,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.6809351191218532e-05,
+          "upper": 1.8736199276097124e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.6597933211808264e-05,
+          "upper": 1.892828456335963e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 3.068991433231058e-05,
+          "upper": 1.875114457876748e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "inv_sqrt_monodromy",
+      "profile_min": 0.5967616780854448,
+      "profile_max": 1.033621546454053,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.02431731178812662,
+      "covariance_max": 0.11701375997593062,
+      "energy_min": 6587.811810631985,
+      "energy_max": 6885.902115021517,
+      "energy_condition_number": 1.0452487583067336,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.6754871549999026e-05,
+          "upper": 1.8695474620369488e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.6543883195893132e-05,
+          "upper": 1.888714239460927e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 3.0627548946816683e-05,
+          "upper": 1.8710387438206767e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "one_plus_golden_leverage",
+      "profile_min": 0.8153846153846154,
+      "profile_max": 1.2230769230769232,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.03283207332162857,
+      "covariance_max": 0.13846153846153858,
+      "energy_min": 6590.084559451256,
+      "energy_max": 6917.686576290912,
+      "energy_condition_number": 1.049711352545518,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.6631941843778576e-05,
+          "upper": 1.873422568189452e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.6421922910749427e-05,
+          "upper": 1.889250362887597e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 3.0486825580335604e-05,
+          "upper": 1.874916941028814e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "dimension_floor_plus_golden_leverage",
+      "profile_min": 0.30635838150289013,
+      "profile_max": 1.8381502890173407,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.012387829959519703,
+      "covariance_max": 0.20809248554913298,
+      "energy_min": 6576.729506583187,
+      "energy_max": 7034.558748428945,
+      "energy_condition_number": 1.0696135125197836,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.618947871242278e-05,
+          "upper": 1.875091872547407e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.598294903433783e-05,
+          "upper": 1.8820599436172374e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 2.9980317403406534e-05,
+          "upper": 1.8765875769406505e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "profile": "dimension_square_floor_plus_golden_leverage",
+      "profile_min": 0.042298483639265756,
+      "profile_max": 2.1572226656025535,
+      "covariance_rank": 9,
+      "covariance_positive_min": 0.0017121325923143403,
+      "covariance_max": 0.24421388667198762,
+      "energy_min": 6561.655480021324,
+      "energy_max": 7098.377670177396,
+      "energy_condition_number": 1.0817967648241,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 2.595401867208105e-05,
+          "upper": 1.8746570832929885e-05,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 2.5749345826920025e-05,
+          "upper": 1.8863066540553485e-05,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 2.9710775316571657e-05,
+          "upper": 1.8761524408679203e-05,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "constant",
+      "profile_min": 1.0,
+      "profile_max": 1.0,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.025134479522244565,
+      "covariance_max": 0.07228915662650608,
+      "energy_min": 19715.008396970297,
+      "energy_max": 20550.752169082236,
+      "energy_condition_number": 1.0423912460641087,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.964704799001758e-06,
+          "upper": 6.290949791961184e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.894009325579212e-06,
+          "upper": 6.300265943190417e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.02623155753928e-05,
+          "upper": 6.2959678934095835e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "sqrt_monodromy",
+      "profile_min": 0.9684185604358717,
+      "profile_max": 1.677350149667641,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.041479653769656115,
+      "covariance_max": 0.07000616099536433,
+      "energy_min": 19705.726561326606,
+      "energy_max": 20525.54446207895,
+      "energy_condition_number": 1.0416030283481794,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.975714477812554e-06,
+          "upper": 6.287298208524077e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.904932182294554e-06,
+          "upper": 6.304316768640584e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.0274918868069285e-05,
+          "upper": 6.29231339721419e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "inv_sqrt_monodromy",
+      "profile_min": 0.5895966832867886,
+      "profile_max": 1.0212114114268136,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.014968878104165553,
+      "covariance_max": 0.07382251166940829,
+      "energy_min": 19720.97183290532,
+      "energy_max": 20566.768895342942,
+      "energy_condition_number": 1.0428882039690544,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.957723380408282e-06,
+          "upper": 6.291584281975933e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.887082962305872e-06,
+          "upper": 6.300474031871612e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.0254323620010385e-05,
+          "upper": 6.296602889537934e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "one_plus_golden_leverage",
+      "profile_min": 0.8736842105263157,
+      "profile_max": 1.3105263157894738,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.021996088755770953,
+      "covariance_max": 0.09473684210526319,
+      "energy_min": 19719.655142617612,
+      "energy_max": 20712.43013298616,
+      "energy_condition_number": 1.0503444397576196,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.894727726799397e-06,
+          "upper": 6.289102614584895e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.824584091095881e-06,
+          "upper": 6.2999051139745595e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.0182209558063302e-05,
+          "upper": 6.294119242595455e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "dimension_floor_plus_golden_leverage",
+      "profile_min": 0.31558935361216733,
+      "profile_max": 2.6825095057034223,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.00796147635544397,
+      "covariance_max": 0.19391634980988598,
+      "energy_min": 19610.18190646656,
+      "energy_max": 21428.35924219795,
+      "energy_condition_number": 1.0927159852164265,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.597551707573963e-06,
+          "upper": 6.290762457700699e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.529751595705312e-06,
+          "upper": 6.336572456558316e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.842018312605896e-06,
+          "upper": 6.295780409718193e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "profile": "dimension_square_floor_plus_golden_leverage",
+      "profile_min": 0.029823931009701755,
+      "profile_max": 3.3850161696011494,
+      "covariance_rank": 14,
+      "covariance_positive_min": 0.0007526236709179013,
+      "covariance_max": 0.24469996406755307,
+      "energy_min": 19443.258995483986,
+      "energy_max": 21795.221109893635,
+      "energy_condition_number": 1.1209654263699276,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 8.452835860868511e-06,
+          "upper": 6.30844367002993e-06,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 8.386176975122076e-06,
+          "upper": 6.334914833543689e-06,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 9.676355335302181e-06,
+          "upper": 6.313475725818735e-06,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "constant",
+      "profile_min": 1.0,
+      "profile_max": 1.0,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.010680237098071484,
+      "covariance_max": 0.03141361256544506,
+      "energy_min": 159466.16533771716,
+      "energy_max": 163336.29973391455,
+      "energy_condition_number": 1.024269313731858,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.127927024754401e-06,
+          "upper": 7.815058980341194e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.1190322159694005e-06,
+          "upper": 7.818258145326519e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.291190656420998e-06,
+          "upper": 7.819435024994038e-07,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "sqrt_monodromy",
+      "profile_min": 0.9860265973704029,
+      "profile_max": 1.7078481642597985,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.018105700451500416,
+      "covariance_max": 0.030974657509017945,
+      "energy_min": 159449.11285692657,
+      "energy_max": 163336.85766524778,
+      "energy_condition_number": 1.024382354587383,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.1279231719447063e-06,
+          "upper": 7.819617425112735e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.119028393542882e-06,
+          "upper": 7.821285323951247e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.2911862459300979e-06,
+          "upper": 7.822462659298906e-07,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "inv_sqrt_monodromy",
+      "profile_min": 0.582608937473395,
+      "profile_max": 1.0091082806476392,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.006249873200593164,
+      "covariance_max": 0.03169973656484734,
+      "energy_min": 159454.61504626356,
+      "energy_max": 163348.51111308153,
+      "energy_condition_number": 1.0244200901033076,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.1278427047659413e-06,
+          "upper": 7.812064955266928e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.1189485609265958e-06,
+          "upper": 7.8172487313148e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.29109413139867e-06,
+          "upper": 7.818296404533477e-07,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "one_plus_golden_leverage",
+      "profile_min": 0.9408866995073891,
+      "profile_max": 1.1547245857590684,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.0100538198136855,
+      "covariance_max": 0.03627407075682939,
+      "energy_min": 159438.7492283944,
+      "energy_max": 163469.65994815592,
+      "energy_condition_number": 1.0252818762017966,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.1270068503947212e-06,
+          "upper": 7.814007644626919e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.1181192980853602e-06,
+          "upper": 7.816627505468285e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.2901372899270481e-06,
+          "upper": 7.817804139676155e-07,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "dimension_floor_plus_golden_leverage",
+      "profile_min": 0.3253833049403748,
+      "profile_max": 2.765758091993186,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.00348346642243671,
+      "covariance_max": 0.0868824531516184,
+      "energy_min": 158892.2456571484,
+      "energy_max": 165405.90002135732,
+      "energy_condition_number": 1.040994161403344,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.113814117691565e-06,
+          "upper": 7.816817759676101e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.1050306029947185e-06,
+          "upper": 7.828358624320108e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.2750349536720193e-06,
+          "upper": 7.823053000111787e-07,
+          "feasible": false
+        }
+      }
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "profile": "dimension_square_floor_plus_golden_leverage",
+      "profile_min": 0.014405309601025719,
+      "profile_max": 3.579719435854891,
+      "covariance_rank": 32,
+      "covariance_positive_min": 0.00015426962171768508,
+      "covariance_max": 0.11245191945093903,
+      "energy_min": 158751.5332627021,
+      "energy_max": 166452.69671817205,
+      "energy_condition_number": 1.0485107973270786,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 1.1068095033942115e-06,
+          "upper": 7.836901706630966e-07,
+          "feasible": false
+        },
+        "five_even_gaussians": {
+          "lower": 1.0980812269383331e-06,
+          "upper": 7.842551602624983e-07,
+          "feasible": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 1.267016445085841e-06,
+          "upper": 7.843152967427112e-07,
+          "feasible": false
+        }
+      }
+    }
+  ],
+  "scope": "Finite floating-point generalized spectra from exact Brandt matrices and actual prime-power coefficients. Saved P\u00f3lya target uses uncertified quadrature. No all-level theorem, vertex sampling map, analytic limit, or RH proof."
+}

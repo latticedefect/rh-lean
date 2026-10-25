@@ -1,0 +1,43 @@
+==============================================================================
+09b  THE ROOT-NUMBER PARTITION AT 167, FROM THE BRANDT MATRICES ALONE
+==============================================================================
+
+(1) fifteen simple eigenvalues, spectral projectors at 300 bits
+     residual max |B_2 v - lambda v| over the fifteen modes: 1.117e-83
+
+(2)(3) a_p per mode from B_p, and the Atkin-Lehner eigenvalue from B_167
+     B_167(167)^2 = I : True ; its eigenvalues a_167 on the fifteen modes: [1, 1, -1, 1, 1, 1, 1, 1, -1, 1, 1, 1, 1, 1, 1]
+     convention: a_N = -w_N and eps = -w_N = a_N for weight 2, prime level (receipt 140).
+
+(4) the L-values from the completed functional equation
+     mode  lambda_2            a_167  w_167   eps    L(1) or L'(1)
+     ----------------------------------------------------------------------------
+       0   -2.548915521291712    +1     -1    +1     L(1)  = 0.882569529705832134
+       1   -2.430347565249797    +1     -1    +1     L(1)  = 0.526364050802823336
+       2   -1.618033988749895    -1     +1    -1     L(1)=0, L'(1) = 0.819642283577304953
+       3   -1.326316314479189    +1     -1    +1     L(1)  = 1.159224134600091993
+       4   -1.189287464491139    +1     -1    +1     L(1)  = 0.277541164795522044
+       5   -0.977398417841586    +1     -1    +1     L(1)  = 0.670682115163137915
+       6   -0.068249583355414    +1     -1    +1     L(1)  = 1.291935495320701843
+       7   +0.466291076803051    +1     -1    +1     L(1)  = 1.759473953329105722
+       8   +0.618033988749895    -1     +1    -1     L(1)=0, L'(1) = 1.116700773063323160
+       9   +1.559352676827263    +1     -1    +1     L(1)  = 2.107747159828810890
+      10   +1.604237606978820    +1     -1    +1     L(1)  = 1.504577955430680847
+      11   +1.859707492827274    +1     -1    +1     L(1)  = 2.374337490544437657
+      12   +2.411599333781000    +1     -1    +1     L(1)  = 2.313423014643382736
+      13   +2.639326679491427    +1     -1    +1     L(1)  = 2.309873184862284656
+      14   +3.000000000000000    +1     -1    ---    Eisenstein (photon)
+
+     golden sector: 2 modes, eps = -1 ; wild sector: 12 modes, eps = +1
+     wild L(1) range [0.277541164796, 2.374337490544] ; closest to the chapter's 0.8826 is 0.882569529706
+
+(5) the golden-closure defect and det(I - B - B^2)
+    p = 167  det(I - B - B^2) = 0             factor 0
+    p = 197  det(I - B - B^2) = -319          factor -1 * 11 * 29
+    p = 263  det(I - B - B^2) = 142351        factor 11 * 12941
+    p = 349  det(I - B - B^2) = 7684864       factor 2^8 * 11 * 2729
+    Eisenstein defect 3^2 + 3 - 1 = 11 = beta_0 at every level.
+    orbit-b third power sum = Tr(B^3) - 3^3 - (-L_3) = 34 - 27 + 4 = 11  (§13.1.30);
+    a different construction from the Eisenstein golden defect 3^2 + 3 - 1 = 11.
+
+written: _out/163_root_number_partition_from_brandt.{txt,json}

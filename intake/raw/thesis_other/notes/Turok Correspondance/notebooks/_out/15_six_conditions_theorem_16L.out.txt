@@ -1,0 +1,77 @@
+======================================================================
+p = 163
+  p mod 12 = 7  j=0 ss: False  j=1728 ss: True
+  h(Q(sqrt(-163))) = 1
+  dim B_2(163) = 14  T^2+T-1 | charpoly: False
+  charpoly factor degrees over Z: [1, 1, 5, 7]
+  largest factor degree = 7  Galois group order = 5040  = 7! : True
+  genus(X_0(163)) = 13
+  N_B6 = 117
+  Atkin-Lehner split (U_p=+1, U_p=-1) = (6, 7)
+======================================================================
+p = 167
+  p mod 12 = 11  j=0 ss: True  j=1728 ss: True
+  h(Q(sqrt(-167))) = 11
+  dim B_2(167) = 15  T^2+T-1 | charpoly: True
+  charpoly factor degrees over Z: [1, 2, 12]
+  largest factor degree = 12  Galois group order = 479001600  = 12! : True
+  genus(X_0(167)) = 14
+  N_B6 = 144
+  Atkin-Lehner split (U_p=+1, U_p=-1) = (2, 12)
+======================================================================
+p = 173
+  p mod 12 = 5  j=0 ss: True  j=1728 ss: False
+  h(Q(sqrt(-173))) = 14
+  dim B_2(173) = 15  T^2+T-1 | charpoly: False
+  charpoly factor degrees over Z: [1, 4, 10]
+  largest factor degree = 10  Galois group order = 3628800  = 10! : True
+  genus(X_0(173)) = 14
+  N_B6 = 159
+  Atkin-Lehner split (U_p=+1, U_p=-1) = (4, 10)
+======================================================================
+p = 181
+  p mod 12 = 1  j=0 ss: False  j=1728 ss: False
+  h(Q(sqrt(-181))) = 10
+  dim B_2(181) = 15  T^2+T-1 | charpoly: False
+  charpoly factor degrees over Z: [1, 5, 9]
+  largest factor degree = 9  Galois group order = 362880  = 9! : True
+  genus(X_0(181)) = 14
+  N_B6 = 141
+  Atkin-Lehner split (U_p=+1, U_p=-1) = (5, 9)
+======================================================================
+SUMMARY TABLE
+     p mod12 ss(j0) ss(j1728)    h  golden    factor_degs    gal_ord  genus   N_B6    AL(+,-)
+   163     7  False     True    1   False   [1, 1, 5, 7]       5040     13    117     (6, 7)
+   167    11   True     True   11    True     [1, 2, 12]  479001600     14    144    (2, 12)
+   173     5   True    False   14   False     [1, 4, 10]    3628800     14    159    (4, 10)
+   181     1  False    False   10   False      [1, 5, 9]     362880     14    141     (5, 9)
+
+EXPECTED (from chapter text, thesis_final/05_brandt_hamiltonian/chapter.md):
+  p=167: mod12=11, both ss, h=11, golden present, factor degs [1,2,12] Gal(S_12)=479001600,
+         genus=14, N_B6=144, AL split (2,12)
+  p=163: mod12=7, h=1, no golden, wild split 5+7 (degs [1,5,7]), genus=13, N_B6=117
+  p=173: genus=14, N_B6=159, AL split (4,10)
+  p=181: genus=14, N_B6=141, AL split (5,9)
+
+VERDICTS:
+  p=163 modp12: matches the chapter
+  p=163 h: matches the chapter
+  p=163 golden: matches the chapter
+  p=163 degs: differs: got [1, 1, 5, 7] expected [1, 5, 7]
+  p=163 genus: matches the chapter
+  p=163 nb6: matches the chapter
+  p=167 modp12: matches the chapter
+  p=167 ss0: matches the chapter
+  p=167 ss1728: matches the chapter
+  p=167 h: matches the chapter
+  p=167 golden: matches the chapter
+  p=167 degs: matches the chapter
+  p=167 genus: matches the chapter
+  p=167 nb6: matches the chapter
+  p=167 AL: matches the chapter
+  p=173 genus: matches the chapter
+  p=173 nb6: matches the chapter
+  p=173 AL: matches the chapter
+  p=181 genus: matches the chapter
+  p=181 nb6: matches the chapter
+  p=181 AL: matches the chapter

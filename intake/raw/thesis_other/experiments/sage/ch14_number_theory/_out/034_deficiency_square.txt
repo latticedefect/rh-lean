@@ -1,0 +1,17 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/034_deficiency_square.sage.py:39: RuntimeWarning: invalid value encountered in divide
+  B=np.where(np.abs(D)<_sage_const_1en12 , _sage_const_2 *Lam, np.sin(_sage_const_2 *np.pi*Lam*D)/(np.pi*D))*dx
+THE DEFICIENCY SQUARE (receipt 034), S = {inf, 2}
+
+Lam=   4  L=1.386 | prolates(even,0): K=30 -> EB dim 105 of window
+   Delta-Gram eigs: bottom -1.7329e-03   next -1.7329e-03   top -1.7291e-03   [PSD: no]
+   p=2-audit A2:    bottom -1.6262e+00   next -7.8278e-01   top +2.0522e+00
+   bump: Delta-2L||h||^2 = -3.78211   vs  -(pr2+arch) = -5.35029   (S-local Thm-4 target)
+
+Lam=   8  L=2.079 | prolates(even,0): K=126 -> EB dim 681 of window
+   Delta-Gram eigs: bottom -2.5993e-03   next -2.5993e-03   top -2.5990e-03   [PSD: no]
+   p=2-audit A2:    bottom -4.1527e+00   next -1.3336e+00   top +5.5098e+00
+   bump: Delta-2L||h||^2 = -8.50974   vs  -(pr2+arch) = -11.54193   (S-local Thm-4 target)
+
+READING: Delta-Gram PSD = the compression positivity, exhibited on the
+class; the Delta vs A2 comparison columns identify the convention map
+(counterterm + D-term) between the deficiency square and the audit.

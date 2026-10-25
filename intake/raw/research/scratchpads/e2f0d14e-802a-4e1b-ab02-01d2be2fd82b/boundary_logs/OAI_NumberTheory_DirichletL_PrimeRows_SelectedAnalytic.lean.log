@@ -1,0 +1,24 @@
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedAnalytic.lean:35:63: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 < x.re
+but is expected to have type
+  x ∈ {x | 7 / 8 < x.re}
+in the application
+  ramifiedCorrection_analytic_x η u P hs hQ w z hz x hx
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedAnalytic.lean:45:56: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  ramifiedCorrection_analytic_w η u P hs hQ x z hx
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedAnalytic.lean:53:53: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  ramifiedCorrection_analytic_z η u P hs hQ x w hx

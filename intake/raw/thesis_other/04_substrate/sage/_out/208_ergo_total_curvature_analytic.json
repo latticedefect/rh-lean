@@ -1,0 +1,31 @@
+{
+  "L1_K_equals_minus_fpp_over_f": true,
+  "L2_K_dA_is_exact_derivative": true,
+  "E1_f_S_squared_is_G_S": true,
+  "E2_fprime_at_0_plus": "w",
+  "E3_fprime_at_pi_minus": "-w",
+  "E4_fprime0_equals_w": true,
+  "E5_fprimepi_equals_minus_w": true,
+  "E6_TS_analytic": "4*pi*w",
+  "E7_TS_equals_4pi_sqrt_1mA2": true,
+  "H1_TH_analytic": "4*pi",
+  "H2_TH_equals_4pi": true,
+  "C1_values_for_cross_check": [
+    {
+      "A": "0.200000",
+      "T_S_analytic": "12.3124783695539"
+    },
+    {
+      "A": "0.500000",
+      "T_S_analytic": "10.8827961854053"
+    },
+    {
+      "A": "0.700000",
+      "T_S_analytic": "8.97418363489901"
+    },
+    {
+      "A": "0.900000",
+      "T_S_analytic": "5.47755395950708"
+    }
+  ]
+}

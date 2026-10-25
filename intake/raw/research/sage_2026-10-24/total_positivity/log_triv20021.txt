@@ -1,0 +1,49 @@
+[    7.6s] triv20021: grid 2001 pts in 7.4s; phi>=0: True, >0: True; int phi = 651.7299229861340130810686; ||phi_o||_1/||phi_e||_1 = 0.000e+00
+[    8.5s] triv20021: Fricke: direct S-sum at u<0 vs D side, u in [-0.6,-0.05]: max rel dev 5.27e-80
+[   39.5s] triv20021: coalescent D_2(x), x in [-8,8] step .05: min normalised 5.883e-5 at x = -8.00; negative at 0 points []
+[   39.5s] triv20021: coalescent D_3(x), x in [-8,8] step .05: min normalised -0.4016 at x = -0.95; negative at 38 points [[-3.0, -2.6], [-1.15, -0.7], [0.7, 1.15], [2.6, 3.0]]
+[   39.5s] triv20021: coalescent D_4(x), x in [-8,8] step .05: min normalised 6.201e-25 at x = -8.00; negative at 0 points []
+[   39.6s] triv20021: coalescent D_5(x), x in [-8,8] step .05: min normalised -0.009865 at x = 0.00; negative at 51 points [[-3.35, -3.0], [-2.25, -2.0], [-1.35, -0.9], [-0.05, 0.05], [0.9, 1.35], [2.0, 2.25]]
+[   39.7s] triv20021: coalescent D_6(x), x in [-8,8] step .05: min normalised -0.0001007 at x = -2.55; negative at 18 points [[-4.15, -4.05], [-2.7, -2.55], [-0.75, -0.7], [0.7, 0.75], [2.55, 2.7], [4.05, 4.15]]
+[   39.8s] triv20021: R=3 PF_2: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 5.28827e-5 (struct; u=[-1.5, -1.45] v=[-2.5, -2.45]); negatives 0 (confirmed in recheck 0 of 1)
+[   40.2s] triv20021: R=3 PF_3: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.0109674 (struct; u=[-2.75, -1.75, -0.75] v=[0.0, 1.0, 2.0]); negatives 766 (confirmed in recheck 8 of 8)
+[   41.3s] triv20021: R=3 PF_4: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.00131532 (struct; u=[-2.75, -1.75, -0.75, 0.25] v=[0.0, 1.0, 2.0, 3.0]); negatives 146 (confirmed in recheck 8 of 8)
+[   42.1s] triv20021: R=3 PF_5: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -1.30068e-6 (struct; u=[-2.25, -1.05, 0.15, 1.35, 2.55] v=[-2.5, -1.3, -0.1, 1.1, 2.3]); negatives 1038 (confirmed in recheck 8 of 8)
+[   42.8s] triv20021: R=3 PF_6: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -1.03845e-7 (struct; u=[-2.75, -2.25, -1.75, -1.25, -0.75, -0.25] v=[0.5, 1.0, 1.5, 2.0, 2.5, 3.0]); negatives 385 (confirmed in recheck 8 of 8)
+[   42.8s] triv20021: U=0.5 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.71967e-5 (struct; u=[-0.35, -0.3] v=[0.45, 0.5]); negatives 0 (confirmed in recheck 0 of 1)
+[   43.1s] triv20021: U=0.5 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -9.82418e-10 (rand; u=[-0.49, 0.39, 0.5] v=[-0.49, -0.43, -0.38]); negatives 7 (confirmed in recheck 8 of 8)
+[   43.2s] triv20021: U=0.5 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.36035e-19 (struct; u=[-0.45, -0.4, -0.35, -0.3] v=[-0.45, -0.4, -0.35, -0.3]); negatives 0 (confirmed in recheck 0 of 1)
+[   44.7s] triv20021: U=0.5 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.00477e-13 (rand; u=[-0.47, -0.36, -0.01, 0.25, 0.5] v=[-0.49, -0.33, 0.02, 0.38, 0.5]); negatives 416 (confirmed in recheck 8 of 8)
+[   44.9s] triv20021: U=0.5 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.07403e-38 (struct; u=[-0.45, -0.4, -0.35, -0.3, -0.25, -0.2] v=[0.25, 0.3, 0.35, 0.4, 0.45, 0.5]); negatives 2 (confirmed in recheck 4 of 4)
+[   45.0s] triv20021: U=1 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.01168e-5 (struct; u=[-0.6, -0.55] v=[0.36, 0.41]); negatives 0 (confirmed in recheck 0 of 1)
+[   45.4s] triv20021: U=1 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000145239 (struct; u=[-0.52, 0.23, 0.98] v=[-1.0, -0.25, 0.5]); negatives 172 (confirmed in recheck 8 of 8)
+[   45.5s] triv20021: U=1 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.36035e-19 (struct; u=[0.44, 0.49, 0.54, 0.59] v=[0.44, 0.49, 0.54, 0.59]); negatives 0 (confirmed in recheck 0 of 1)
+[   46.5s] triv20021: U=1 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.67518e-9 (rand; u=[-1.0, -0.23, 0.39, 0.6, 0.97] v=[-0.98, -0.48, 0.16, 0.74, 1.0]); negatives 360 (confirmed in recheck 8 of 8)
+[   47.6s] triv20021: U=1 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.05327e-15 (rand; u=[-0.99, -0.25, 0.15, 0.55, 0.91, 0.99] v=[-1.0, -0.95, -0.53, -0.41, 0.79, 0.99]); negatives 13 (confirmed in recheck 8 of 8)
+[   47.6s] triv20021: U=2 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.01168e-5 (struct; u=[0.56, 0.61] v=[1.52, 1.57]); negatives 0 (confirmed in recheck 0 of 1)
+[   47.7s] triv20021: U=2 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00286796 (struct; u=[-1.84, -0.34, 1.16] v=[-1.84, -0.34, 1.16]); negatives 193 (confirmed in recheck 8 of 8)
+[   48.0s] triv20021: U=2 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -9.60999e-6 (struct; u=[-1.84, -0.84, 0.16, 1.16] v=[-1.84, -0.84, 0.16, 1.16]); negatives 33 (confirmed in recheck 8 of 8)
+[   48.2s] triv20021: U=2 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -7.23643e-8 (struct; u=[-2.0, -1.25, -0.5, 0.25, 1.0] v=[-1.36, -0.61, 0.14, 0.89, 1.64]); negatives 301 (confirmed in recheck 8 of 8)
+[   48.7s] triv20021: U=2 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -2.02488e-11 (rand; u=[-1.99, -0.77, -0.07, 0.82, 0.99, 1.99] v=[-1.91, -1.75, -1.15, -0.37, -0.19, 0.77]); negatives 78 (confirmed in recheck 8 of 8)
+[   48.7s] triv20021: U=4 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.24006e-24 (rand; u=[3.79, 3.86] v=[-3.63, -2.23]); negatives 0 (confirmed in recheck 0 of 1)
+[   48.9s] triv20021: U=4 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00641136 (struct; u=[-0.37, 0.38, 1.13] v=[-3.01, -2.26, -1.51]); negatives 168 (confirmed in recheck 8 of 8)
+[   49.1s] triv20021: U=4 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000964954 (struct; u=[0.62, 1.62, 2.62, 3.62] v=[-2.02, -1.02, -0.02, 0.98]); negatives 36 (confirmed in recheck 8 of 8)
+[   49.2s] triv20021: U=4 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -6.40076e-7 (rand; u=[-0.96, -0.26, 1.07, 2.12, 2.52] v=[-2.86, -2.68, -2.53, -1.45, -1.3]); negatives 241 (confirmed in recheck 8 of 8)
+[   49.6s] triv20021: U=4 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -5.40288e-6 (rand; u=[-3.83, -2.91, -2.04, -0.72, 0.43, 1.4] v=[0.33, 0.57, 0.96, 1.72, 2.38, 3.63]); negatives 98 (confirmed in recheck 8 of 8)
+[   50.0s] triv20021: Toeplitz delta=0.05 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -9.7307e-28)
+[   50.4s] triv20021: Toeplitz delta=0.10 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -1.466e-21)
+[   50.8s] triv20021: Toeplitz delta=0.15 shift=0.0: N<=67 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -5.9205e-18)
+[   51.1s] triv20021: Toeplitz delta=0.20 shift=0.0: N<=51 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -1.8408e-15)
+[   51.4s] triv20021: Toeplitz delta=0.30 shift=0.0: N<=34 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -3.5304e-12)
+[   51.6s] triv20021: Toeplitz delta=0.40 shift=0.0: N<=26 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -3.5621e-10)
+[   51.8s] triv20021: Toeplitz delta=0.50 shift=0.0: N<=21 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -5.6999e-9)
+[   51.9s] triv20021: Toeplitz delta=0.75 shift=0.0: N<=14 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.6754e-6)
+[   52.0s] triv20021: Toeplitz delta=1.00 shift=0.0: N<=11 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -9.61e-6)
+[   52.5s] triv20021: b_0..3 = ['651.729922986', '2937.73102452', '28955.0458442', '375404.540424']; c_0..3 = ['0.0', '0.0', '0.0', '0.0']
+[   52.7s] triv20021: Jensen A (even part): 126 (d,n) pairs, non-hyperbolic: []
+[   52.8s] triv20021: ASWE A PF_2: 1546 minors (554 nonzero), negatives 0, min normalised 4.6078e-61 at ([40, 42], [0, 33])
+[   52.8s] triv20021: ASWE A PF_3: 1545 minors (442 nonzero), negatives 0, min normalised 4.1532e-90 at ([35, 39, 44], [0, 8, 30])
+[   52.9s] triv20021: ASWE A PF_4: 1544 minors (364 nonzero), negatives 0, min normalised 2.9565e-100 at ([37, 39, 40, 45], [4, 5, 24, 30])
+[   53.1s] triv20021: ASWE A PF_5: 1543 minors (307 nonzero), negatives 0, min normalised 1.5312e-128 at ([30, 36, 38, 42, 44], [4, 5, 11, 18, 30])
+[   53.3s] triv20021: ASWE A PF_6: 1542 minors (280 nonzero), negatives 0, min normalised 2.0992e-117 at ([0, 12, 37, 38, 40, 45], [0, 2, 3, 11, 18, 34])
+[   53.3s] triv20021: done, 53.3s

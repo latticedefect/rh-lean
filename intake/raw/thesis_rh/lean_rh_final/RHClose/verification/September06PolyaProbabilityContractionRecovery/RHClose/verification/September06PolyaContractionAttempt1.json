@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaContraction.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaContraction.ilean",
+    "RHClose/PolyaContraction.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 21.928106207982637,
+  "source_sha256": "ab2be1cd15e0bbb6dbb8a01e78bf7310f8797cd721b10407c4e9e19a6d28d7a7",
+  "output_sha256": "36754de1335cd047ebc6a08a9d4783fe04aad00a39283551cb4aba519efde6a3",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144
+}

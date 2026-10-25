@@ -1,0 +1,158 @@
+{
+  "result": "ACCEPTED",
+  "date": "2026-09-06",
+  "RH_proved": false,
+  "modules": {
+    "PolyaMovingWeight": {
+      "source_sha256": "c7181f4c614eb96767c4e6cbbc70391e7e761ae9c058db14220c730346eb793b",
+      "names": [
+        "RHClose.PolyaMovingWeight.movingWeight",
+        "RHClose.PolyaMovingWeight.movingWeight_of_pos",
+        "RHClose.PolyaMovingWeight.movingWeight_of_nonpos",
+        "RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_lt_lower",
+        "RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_upper_lt",
+        "RHClose.PolyaMovingWeight.movingWeight_support_subset",
+        "RHClose.PolyaMovingWeight.movingWeight_lower_endpoint",
+        "RHClose.PolyaMovingWeight.movingWeight_upper_endpoint",
+        "RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos",
+        "RHClose.PolyaMovingWeight.deriv_movingWeight_of_pos",
+        "RHClose.PolyaMovingWeight.movingWeight_contDiff_one",
+        "RHClose.PolyaMovingWeight.movingWeight_hasCompactSupport"
+      ],
+      "public_declarations": 12,
+      "selected_receipt": "September06PolyaMovingWeightAttempt5.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaMovingWeight.olean": "f79e19d8a8cb739f5ce8e1b945d388b2d5c0bb251a72611e190192b1c08a7652",
+        ".lake/build/lib/lean/RHClose/PolyaMovingWeight.ilean": "9537d2c8fc310569dfbec210d7334084413a251588f51cc88f9e0656e2f93dc6"
+      }
+    },
+    "PolyaMovingIntegral": {
+      "source_sha256": "cb8ae767e2a11346ab337f4a20ffb410c23f860336a4f6ac29268e8ab05e7c21",
+      "names": [
+        "RHClose.PolyaMovingIntegral.movingLogIntegral_eq",
+        "RHClose.PolyaMovingIntegral.movingPoleIntegral_eq",
+        "RHClose.PolyaMovingIntegral.movingDerivativeWeightIntegral_eq"
+      ],
+      "public_declarations": 3,
+      "selected_receipt": "September06PolyaMovingIntegralAttempt6.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaMovingIntegral.olean": "9fb9f7e9c7056793a8a4e00b552d9c807a3da21d8e0dad2005bb759c98a63f09",
+        ".lake/build/lib/lean/RHClose/PolyaMovingIntegral.ilean": "4146b435c8276c3b975e2af55f6270bebc418b73394507b0b880e01481a3c9ca"
+      }
+    },
+    "PolyaMovingPrime": {
+      "source_sha256": "a4850fc0c41db28b767084e69dab839f82192d1a72911607949bf8908519ed98",
+      "names": [
+        "RHClose.PolyaMovingPrime.movingPrimeSum",
+        "RHClose.PolyaMovingPrime.compactPoleMoment",
+        "RHClose.PolyaMovingPrime.compactDerivativeMoment",
+        "RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound",
+        "RHClose.PolyaMovingPrime.movingPrimeSum_tendsto"
+      ],
+      "public_declarations": 5,
+      "selected_receipt": "September06PolyaMovingPrimeAttempt2.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaMovingPrime.olean": "8fc322b22d187c768025f9901f3cc27fae81ec6bf1c3384d95628ff1daf56fd2",
+        ".lake/build/lib/lean/RHClose/PolyaMovingPrime.ilean": "798dfd96ead00de884fc2bdd4db32ffb75ccfa6eaa35c2ce914a3569890429be"
+      }
+    },
+    "PolyaMovingRate": {
+      "source_sha256": "2ce87f03638a57aab0ffb4f6909e9318b99760f708d7899c289aeffedf376cc8",
+      "names": [
+        "RHClose.PolyaMovingRate.movingPrimeRate",
+        "RHClose.PolyaMovingRate.profile_add_log_eq_zero",
+        "RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum",
+        "RHClose.PolyaMovingRate.movingPrimeRate_tendsto"
+      ],
+      "public_declarations": 4,
+      "selected_receipt": "September06PolyaMovingRateAttempt4.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaMovingRate.olean": "5bb4403bcfecdff0f9a9ea0a6d94a052975325011a63c0ee6985dc4c761791bd",
+        ".lake/build/lib/lean/RHClose/PolyaMovingRate.ilean": "52f872927d8545b1a11987de711a8a30feb20cfb2176acfa4a880664d94e650c"
+      }
+    }
+  },
+  "public_declarations_audited": 24,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actual_guarded_MCP_acceptance_requests": 11,
+  "MCP_acceptance_sessions_exit_code": [
+    0
+  ],
+  "MCP_transport_cleanup": "An ignored BaseSubprocessTransport event-loop-closed exception appeared after all 11 successful responses. Exit0 and final host check empty; raw output retained.",
+  "compiler_lane": "unowned; all Sol agents returned their lanes",
+  "final_lean_lake_process_check": "empty; independently checked by root before freezing",
+  "resource_limits": "One CLI at a time, never overlapping MCP; guarded MCP at most one normal and one serial scratch worker. Two threads; 4096 MiB for every selected, combined and MCP process. No dependency or project build.",
+  "Gate_scope": "Four imports and 24 queries match the passed isolated audit; full Gate not built.",
+  "chapter4_sha256": "be3610b86b85fc8a8b3fcd2a6099e1c3066c0bc4509dffc434f446a509083053",
+  "previous_proof_sources_unchanged": 15,
+  "mathematical_boundary": "Fixed compact C1 moving prime sum/rate limits are proved. The actual Phi-cutoff epsilon adapter, full prime-rate summability/limit, continuum-energy identity and sharp energy comparison remain unproved. No rate-to-energy implication is assumed.",
+  "files_sha256": {
+    "RHClose/AGENT-RECOVERY-2026-09-06.md": "323e468c5101d35fbddd24d14ec190c92f258ad3ed4bba6ff195db702cb359bf",
+    "RHClose/AGENTS.md": "c22390d4f59410e4d6f21007fc456d574fcf1d6cc4d8faa1661a528ce008275c",
+    "RHClose/ASSET-INVENTORY-2026-09-06.md": "c4cf871211e5860815728503d1c900dec43377611e08f0dfd47ccea868942bbf",
+    "RHClose/Gate.lean": "e03101556442cefca819f73d5bbe7824cca1096edd13a16cb03970944c8f3cff",
+    "RHClose/POLYA-MOVING-WEIGHT-2026-09-06.md": "ba4e0d0d371d631976732684bf23add32c089e40b5c2539879e47d5905eda12d",
+    "RHClose/PolyaMovingIntegral.lean": "cb8ae767e2a11346ab337f4a20ffb410c23f860336a4f6ac29268e8ab05e7c21",
+    "RHClose/PolyaMovingPrime.lean": "a4850fc0c41db28b767084e69dab839f82192d1a72911607949bf8908519ed98",
+    "RHClose/PolyaMovingRate.lean": "2ce87f03638a57aab0ffb4f6909e9318b99760f708d7899c289aeffedf376cc8",
+    "RHClose/PolyaMovingWeight.lean": "c7181f4c614eb96767c4e6cbbc70391e7e761ae9c058db14220c730346eb793b",
+    "RHClose/verification/September06ExistingComparisonReuse.md": "3a3ca08a64ba3df0877dcbad6caeed9c79cf9c7e8155c14e80472796fb01c382",
+    "RHClose/verification/September06MovingPrimeReuseAudit.md": "dc423af9cced14a926696b9a23137250da25559ad1d6795402f62e5005cbc4f3",
+    "RHClose/verification/September06PolyaExteriorReview.md": "b25ab4386fa06b80e7afbebb645449067789f6172a1edef8366b830815c024b2",
+    "RHClose/verification/September06PolyaMoving.public-declarations.json": "12c5e148001afcabdd405ee3864c5bd72b10f432a11f194b56c6b4a9b9fd3762",
+    "RHClose/verification/September06PolyaMoving.safe-mcp-requests.json": "b97868e9e34802f41419c01b7f48ee8b0c374dc7a6392bc719db4b6b4259a789",
+    "RHClose/verification/September06PolyaMoving.safe-mcp.json": "90012f1f02bc589906cf38a9f67177b9e13f23f2cc3e6bdb74149d549aaf4d02",
+    "RHClose/verification/September06PolyaMoving.safe-mcp.lean-stderr.log": "ada65fb0885c0ce50444a8c7654a9a8dbb34139608c3467136356cf4a26e6407",
+    "RHClose/verification/September06PolyaMoving.safe-mcp.out": "d2a5654a99dd0656dfe61a0898f11c09ae6718fe70d55eeee41d08578b10d39a",
+    "RHClose/verification/September06PolyaMovingAccept.py": "7825a3e4aada002cf68111f5fa8b6dd6930294069b255e9708b72eecc8b75f49",
+    "RHClose/verification/September06PolyaMovingAxioms.json": "161732bc2810ed0e4cbff7ea36b882636dd1845d5a427b4a19ab05678c21d9af",
+    "RHClose/verification/September06PolyaMovingAxioms.lean": "62e373ef8a26a37153efcaba74c4d5c55cdb5ad10bfe6663793a84cfd556689a",
+    "RHClose/verification/September06PolyaMovingAxioms.out": "8ca351ae03c986c15c3f41c2b4968d3e81627746173ef04d369073911b495f70",
+    "RHClose/verification/September06PolyaMovingGateIntegration.json": "884854bd1d2c14a8f78ee2cbe4f269e837117c8fd01627852d115e4bfe671d63",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt1.json": "7c4c2e5e31cf3bb3cfc2dbb079e9a493b87e336444b9ece08a29efa9b3a96501",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt1.out": "0e83349cf70936feafe5937c51fc5c24895eaa5bc57b82cf60218a126b3c6ca5",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt2.json": "89fd10511aaec4d27ff8b099dfaa2b4f0a72f9f6ff8677ed158e91b55572022d",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt2.out": "faba94c33fb1623a1e5dc25ca5c814fcce163bffd5ded43c4d6a6632b2b856f1",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt3.json": "30ade115b51b4a465a99df30ef0541e6d7e40796364dd84e3b4c224834d4d064",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt3.out": "26b645c4cf5f429230b508855b26609496613ff4d2ba4866a7043a0319937e9f",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt4.json": "7461a90fb7add4632f361eb0601ececaacf4aabb055403ea468928f8e58b3aa3",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt4.out": "52f37d932684b4ae0d3b22e2078fc65f594e44b4484d58a0de801a58f1a5fbdd",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt5.json": "e2b6348e595cef10f0ef10018a1076f13048082d178afd4db05df486bdd70cd5",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt5.out": "21a7aab70c8f79b1bdfac987cdbdc36c67dce40ca6816114e5efe22449e6e06d",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt6.json": "91d204279a3f70f8d9634e83b6e6bfb0e93ac2dd3bdab5b6f6c05f128816c223",
+    "RHClose/verification/September06PolyaMovingIntegralAttempt6.out": "ecbaf3e8cedee5f0043f5db2fc7054ba92f937f7691793680e8e490bdb2400e1",
+    "RHClose/verification/September06PolyaMovingPrimeAttempt1.json": "50d61d74b1ceef79741ae72182713486a6b403cbf8ea55fc91fcda106f8b1d00",
+    "RHClose/verification/September06PolyaMovingPrimeAttempt1.out": "6bfd654b96d590f501c2560ad7e780c451e3da18dee8584e93f2c14ad914e322",
+    "RHClose/verification/September06PolyaMovingPrimeAttempt2.json": "bf9621e1068f6b73a815baa70d114f9876f9c67a0e460878a7eabc868d1e3722",
+    "RHClose/verification/September06PolyaMovingPrimeAttempt2.out": "f8d00450ad18a8610432ddc3dba6a3db5937a64363b52bb5b1aed1e6938cdf0a",
+    "RHClose/verification/September06PolyaMovingPrimeReview.md": "16defd7e4806c7f6d094f6a349cc3ee9921e8c79f7c3f86945e4ab613909771b",
+    "RHClose/verification/September06PolyaMovingProcessExit.json": "11895c231fa5e3e7439e613ad44f1c0b82ed0db2d39368fed9bdd8997c0942ae",
+    "RHClose/verification/September06PolyaMovingRateAttempt1.json": "1fa5cbcc54e2147028e906ea1b96a217d117450bfaf5a20240d911d14b0849d5",
+    "RHClose/verification/September06PolyaMovingRateAttempt1.out": "009ec7e1e7294ef968a7833d08ac9ecb1dcf36d78b3ab235fea058338f08b7bc",
+    "RHClose/verification/September06PolyaMovingRateAttempt2.json": "deda29217b783d6f58a2c35e109e2bafdecf102543815281962335fd4ff2defb",
+    "RHClose/verification/September06PolyaMovingRateAttempt2.out": "b0345d8ea44a9d161c35b3a0f3fc3392bf89c44dc936751db36629b5e2d1f5b6",
+    "RHClose/verification/September06PolyaMovingRateAttempt3.json": "493827caf30467d6814f3894262e2505e9f7f4a06de134894437c376e2de9485",
+    "RHClose/verification/September06PolyaMovingRateAttempt3.out": "6cb355d1d04fdc954ed912eabe5523b04168467a796b54fe49dbff9df7e277df",
+    "RHClose/verification/September06PolyaMovingRateAttempt4.json": "944c89336a666bdcd2eb7ce72cbf06428eba6a5257cc2f08bc00bf4ef83ea462",
+    "RHClose/verification/September06PolyaMovingRateAttempt4.out": "1105a25a285b23fef6d1ae8e687915506681724c577c321d9cd51926574b8741",
+    "RHClose/verification/September06PolyaMovingWeightAttempt1.json": "d8efacf98cfa96d5be465830598e697143814db6b26bd389b4ea6ca9f7f338bd",
+    "RHClose/verification/September06PolyaMovingWeightAttempt1.out": "9407b6b09ecac39d1ccf2dbb4cb36e8b12fd3ef12fe0fc1c73fed67ecd70e9e9",
+    "RHClose/verification/September06PolyaMovingWeightAttempt2.json": "614ea28042a13403780d3d5c7382dd6fc2632a0930459f4f6ea35ee2aab69401",
+    "RHClose/verification/September06PolyaMovingWeightAttempt2.out": "168dc25b60ad38c1069a9395ff56bde872bd065984931caa964972a06803bc6e",
+    "RHClose/verification/September06PolyaMovingWeightAttempt3.json": "4ae36169e856c1665eacb518a95b29f9554c1b6a293e3f0f80b163a9458abf0e",
+    "RHClose/verification/September06PolyaMovingWeightAttempt3.out": "0c1dec2f869164eeddd07a21cb7ca85076cb5f57ee10f8ae72e71d252ab9cb31",
+    "RHClose/verification/September06PolyaMovingWeightAttempt4.json": "c7f095acf66ec58b67a055f86debbbc7aa30c26ea67ecc9b7195d4054ddcb8ec",
+    "RHClose/verification/September06PolyaMovingWeightAttempt4.out": "efe139ad42e08099655d39c82b92e2778e42efcad6f4aee4869ed31b839a2a09",
+    "RHClose/verification/September06PolyaMovingWeightAttempt5.json": "e49087c3b56bdc41a53750c889af331cdb09a33bd505a71e2b0c395d804de1b3",
+    "RHClose/verification/September06PolyaMovingWeightAttempt5.out": "1936e81a04937bb5e05fc3632567abfc3fad0047025c670ada21a66961f6afc0",
+    "RHClose/verification/September06PolyaMovingWeightDerivation.md": "38e4429c2be045c87ceba2229779809f3a3e8dba9c308626d957f54885ecb057",
+    "RHClose/verification/September06PolyaMovingWeightReview.md": "4f581834a9bb9fd56d2d77bc94760f227ab2a360b95f97b0b83ead2dd9cba7b1",
+    "RHClose/verification/September06PolyaSharpThresholdAnalysis.md": "1fdd6486a65b1b7451953b76f8fc6aa5205e1c9ccf5ce57eaf4020100b082845",
+    "RHClose/verification/September06SafeLeanMcp.py": "273147b684ee3b1b059e5f46a60412187aa9f2d1a756673486f599a819fdb29f",
+    "RHClose/verification/September06WeightedSelectedCheck.py": "f1473b2af415266b69d38f8464e66d8f94ac42389fa7aa034933f4150ef0a97a"
+  }
+}

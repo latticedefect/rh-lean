@@ -1,0 +1,53 @@
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:262:8: error: Type mismatch: After simplification, term
+  ⟨LE.le.trans ha hσ.left, hσ.right⟩
+ has type
+  437 / 500 ≤ σ ∧ σ ≤ Bs
+but is expected to have type
+  7 / 8 ≤ σ ∧ σ ≤ Bs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:511:61: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+in the application
+  combined_slot_analytic_z η S hS.tail J T b hT s 1 hs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:515:34: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+in the application
+  And.intro hs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:547:29: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ (↑a + ↑t * I).re
+but is expected to have type
+  7 / 8 ≤ (↑a + ↑t * I).re
+in the application
+  source_multiplier_differentiable_w η S hS J T b hT W0 W1 a1 b1 ha1 hW1 X Y Z hY (↑a + ↑t * I) z hs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:553:38: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ (↑a + ↑t * I).re
+but is expected to have type
+  7 / 8 ≤ (↑a + ↑t * I).re
+in the application
+  ProbeFiniteProductBounds.source_w_boundary η S hS J T b hT W0 W1 a1 b1 ha1 hW1 (∏ P ∈ S, P) X Y Z hY (↑a + ↑t * I) z
+    hs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:559:20: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ (↑a + ↑t * I).re
+but is expected to have type
+  7 / 8 ≤ (↑a + ↑t * I).re
+in the application
+  source_multiplier_differentiable_z η S hS J T b hT W0 W1 X Y Z hX hZ (↑a + ↑t * I) 1 hs
+OAI/NumberTheory/DirichletL/Detector/PrincipalContours.lean:653:8: error: Type mismatch: After simplification, term
+  ha
+ has type
+  437 / 500 ≤ a
+but is expected to have type
+  7 / 8 ≤ a

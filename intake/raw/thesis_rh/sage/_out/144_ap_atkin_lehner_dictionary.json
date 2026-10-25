@@ -1,0 +1,91 @@
+{
+  "checks": {
+    "P-144a a_p in {+1,-1} at every orbit (the involution at q = p)": true,
+    "P-144b a_p = -eps_p at every orbit, every level (Atkin-Lehner Thm 3)": true
+  },
+  "data": {
+    "levels": {
+      "23": [
+        {
+          "orbit": 0,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        }
+      ],
+      "67": [
+        {
+          "orbit": 0,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        },
+        {
+          "orbit": 1,
+          "a_p": "-1",
+          "eps_p": 1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        },
+        {
+          "orbit": 2,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        }
+      ],
+      "107": [
+        {
+          "orbit": 0,
+          "a_p": "-1",
+          "eps_p": 1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        },
+        {
+          "orbit": 1,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        }
+      ],
+      "167": [
+        {
+          "orbit": 0,
+          "a_p": "-1",
+          "eps_p": 1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        },
+        {
+          "orbit": 1,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        }
+      ],
+      "191": [
+        {
+          "orbit": 0,
+          "a_p": "-1",
+          "eps_p": 1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        },
+        {
+          "orbit": 1,
+          "a_p": "1",
+          "eps_p": -1,
+          "a_p_rational_unit": true,
+          "product": "-1"
+        }
+      ]
+    },
+    "runtime_seconds": 0.6574480533599854
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "P-123a blind closed form nonzero beyond support (max > 1e-3)": true,
+    "P-123b overlap empty for all n >= 5": true,
+    "x=5 family qmin reproduces certified 4.8056e-13 (rel 1e-9)": true,
+    "P-123c M_8|family == M_5 (dev <= ball width)": true,
+    "P-123c M_13|family == M_5 (dev <= ball width)": true,
+    "P-123c M_30|family == M_5 (dev <= ball width)": true
+  },
+  "data": {
+    "beyond_support_teeth": [
+      {
+        "n": 5,
+        "ln_n": 1.6094379124341003,
+        "overlap": 0.0,
+        "blind_corr_max": 0.0
+      },
+      {
+        "n": 7,
+        "ln_n": 1.9459101490553132,
+        "overlap": 0.0,
+        "blind_corr_max": 0.20761383081218496
+      },
+      {
+        "n": 8,
+        "ln_n": 2.0794415416798357,
+        "overlap": 0.0,
+        "blind_corr_max": 0.31044936343217505
+      },
+      {
+        "n": 9,
+        "ln_n": 2.1972245773362196,
+        "overlap": 0.0,
+        "blind_corr_max": 0.36309561624819386
+      },
+      {
+        "n": 11,
+        "ln_n": 2.3978952727983707,
+        "overlap": 0.0,
+        "blind_corr_max": 0.31782908697353035
+      },
+      {
+        "n": 13,
+        "ln_n": 2.5649493574615367,
+        "overlap": 0.0,
+        "blind_corr_max": 0.5970782235848582
+      },
+      {
+        "n": 16,
+        "ln_n": 2.772588722239781,
+        "overlap": 0.0,
+        "blind_corr_max": 0.7182736922601008
+      },
+      {
+        "n": 25,
+        "ln_n": 3.2188758248682006,
+        "overlap": 0.0,
+        "blind_corr_max": 1.0
+      },
+      {
+        "n": 27,
+        "ln_n": 3.295836866004329,
+        "overlap": 0.0,
+        "blind_corr_max": 0.9883782911001683
+      },
+      {
+        "n": 29,
+        "ln_n": 3.367295829986474,
+        "overlap": 0.0,
+        "blind_corr_max": 1.0897914808071558
+      }
+    ],
+    "qmin_x5": 4.805644784236484e-13,
+    "levels": [
+      {
+        "x_teeth": 8,
+        "entry_max_dev": 0.0,
+        "ball_width_bound": 1.120999131408832e-74,
+        "chol_max_dev": 0.0
+      },
+      {
+        "x_teeth": 13,
+        "entry_max_dev": 0.0,
+        "ball_width_bound": 1.120999131408832e-74,
+        "chol_max_dev": 0.0
+      },
+      {
+        "x_teeth": 30,
+        "entry_max_dev": 0.0,
+        "ball_width_bound": 1.120999131408832e-74,
+        "chol_max_dev": 0.0
+      }
+    ],
+    "runtime_seconds": 0.15275287628173828
+  },
+  "params": {
+    "prec_bits": 256.0,
+    "M_tower": 64.0,
+    "modes": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+    ],
+    "x_modes": 5.0
+  },
+  "all_pass": true
+}

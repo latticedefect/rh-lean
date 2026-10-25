@@ -1,0 +1,70 @@
+========================================================================
+ E₈ INTER-BLOCK MATRIX vs B₂(167)
+========================================================================
+
+§1 E₈ ROOT SYSTEM:
+  240 roots built
+  Adjacency built, 56-regular
+
+§2 GREEDY 15×16 PARTITION:
+  15 classes of 16, all independent sets ✓
+
+§3 INTER-BLOCK EDGE MATRIX (15×15):
+  Total directed edges: 13440
+  Should be 240 × 56 = 13440 (directed)
+  Row sums: {896}
+  Uniform row sum = 896 = 16 × 56 = 896? ✓
+
+§4 COMPARISON TO B₂(167):
+  B₂(167) built: 14×14
+  (BrandtModule returns the 14×14 cuspidal part, genus = 14 = dim G₂)
+  The full 15×15 includes the Eisenstein row/column (row sum = 3)
+  B₂(167) row sums: {1}
+  B₂(167) trace: 0
+
+  M (inter-block edges, raw):
+    trace = 0 (should be 0 — independent sets)
+    det = 17331160549995323848587739136
+    row sums = {896}
+
+  M / 16 (per-root neighbors in each target class):
+    trace = 0
+    row sums = {56}
+    (should be 56 = dim(E₇ fund) per row)
+
+  Expected per off-diagonal entry: 56/14 = 4.0 = σ₁
+  Off-diagonal values of M/16: [4]
+  ALL off-diagonal = σ₁ = 4 → M/16 = σ₁ × (J - I)
+  M is completely UNIFORM — all inter-class edges equal!
+  The partition does NOT carry B₂(167)'s non-uniform structure
+
+§5 EIGENVALUE COMPARISON:
+  M eigenvalues (top 5): ['896.00', '-64.00', '-64.00', '-64.00', '-64.00']
+  B₂ eigenvalues (top 5): ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000']
+
+  Top eigenvalue ratio M/B₂: 896.0000
+  = 896.0 ≈ ?
+
+§6 B₂(167) STRUCTURE FOR REFERENCE:
+  Eigenvalues: ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '1.0000', '-1.0000', '-1.0000', '-1.0000', '-1.0000', '-1.0000', '-1.0000', '-1.0000']
+  Trace = 0
+  Det = -1
+  Row sums = {1}
+  (14-dim, row sum = q+1 = 3)
+
+========================================================================
+ SUMMARY
+========================================================================
+
+  The 15×16 partition EXISTS (verified in script 19).
+  The 15×15 inter-block edge matrix M tells us HOW the blocks couple.
+
+  Key question: does M carry the Brandt structure?
+  - If M = constant × (J − I): the partition is uniform (no B₂ echo)
+  - If M has non-trivial structure matching B₂: the E₈ packing
+    DIRECTLY encodes the Brandt dynamics
+
+  Either result is informative:
+  - Uniform → B₂ is arithmetic data BEYOND E₈ root geometry
+  - Non-uniform → B₂ is a SHADOW of E₈ root geometry
+

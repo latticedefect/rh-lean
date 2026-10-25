@@ -1,0 +1,200 @@
+========================================================================
+§1. B₃(167) BASIC PROPERTIES
+========================================================================
+
+  B₃(167) is 15×15
+  trace = 6  (should be q+1 × H = ... no, trace = Tr(T₃))
+  det = 364
+  Tr(B₃²) = 72  (should be 72 = α_s⁻²)
+
+  Eigenvalues:
+    λ_ 0 =  +4.0000
+    λ_ 1 =  +3.3646
+    λ_ 2 =  +2.5584
+    λ_ 3 =  +2.3550
+    λ_ 4 =  +1.7796
+    λ_ 5 =  +1.3677
+    λ_ 6 =  +1.0364
+    λ_ 7 =  +0.6180
+    λ_ 8 =  +0.1472
+    λ_ 9 =  -0.6984
+    λ_10 =  -1.1679
+    λ_11 =  -1.5418
+    λ_12 =  -1.6180
+    λ_13 =  -3.0949
+    λ_14 =  -3.1060
+
+  Krein: (9⁺, 6⁻), index = 3
+  Perron eigenvalue = 4.0000  (should be q+1 = 4)
+  σ_1(B₃) = 6
+  σ_2(B₃) = 72
+  σ_3(B₃) = 72
+  σ_4(B₃) = 672
+  σ_5(B₃) = 1066
+  σ_6(B₃) = 7848
+
+========================================================================
+§2. IN-PLANE VS BETWEEN-PLANE EDGES ON B₃
+========================================================================
+
+  Edge census on B₃(167):
+    IN-PLANE (same Miller plane):  10
+    BETWEEN-PLANE (different):     26
+    core→shed:                     7
+    shed→core:                     11
+    shed↔shed:                     0
+
+  Self-loops B₃[i,i]:
+    B₃[2,2] = 1  (core plane G)
+    B₃[3,3] = 2  (core plane G)
+    B₃[11,11] = 1  (shed)
+    B₃[14,14] = 2  (core plane B)
+
+========================================================================
+§3. INTER-PLANE BLOCK MATRICES OF B₃
+========================================================================
+
+  B₃|_{R→R} (IN-PLANE, sum=4):
+  [0 1 0 0]
+[1 0 1 0]
+[0 1 0 0]
+[0 0 0 0]
+
+  B₃|_{R→G} (between, sum=4):
+  [0 0 0 0]
+[0 0 0 0]
+[1 0 1 0]
+[0 0 0 2]
+    singular values: [2.0, 1.4142, 0.0, 0.0]
+    rank = 2
+
+  B₃|_{R→B} (between, sum=6):
+  [1 0 1 1]
+[1 0 0 0]
+[0 0 1 0]
+[0 0 1 0]
+    singular values: [2.0529, 1.2086, 0.57, 0.0]
+    rank = 3
+
+  B₃|_{G→R} (between, sum=4):
+  [0 0 1 0]
+[0 0 0 0]
+[0 0 1 0]
+[0 0 0 2]
+    singular values: [2.0, 1.4142, 0.0, 0.0]
+    rank = 2
+
+  B₃|_{G→G} (IN-PLANE, sum=5):
+  [1 0 0 0]
+[0 2 0 1]
+[0 0 0 0]
+[0 1 0 0]
+
+  B₃|_{G→B} (between, sum=3):
+  [0 1 0 1]
+[0 0 0 0]
+[0 1 0 0]
+[0 0 0 0]
+    singular values: [1.618, 0.618, 0.0, 0.0]
+    rank = 2
+
+  B₃|_{B→R} (between, sum=6):
+  [1 1 0 0]
+[0 0 0 0]
+[1 0 1 1]
+[1 0 0 0]
+    singular values: [2.0529, 1.2086, 0.57, 0.0]
+    rank = 3
+
+  B₃|_{B→G} (between, sum=3):
+  [0 0 0 0]
+[1 0 1 0]
+[0 0 0 0]
+[1 0 0 0]
+    singular values: [1.618, 0.618, 0.0, 0.0]
+    rank = 2
+
+  B₃|_{B→B} (IN-PLANE, sum=6):
+  [0 1 0 0]
+[1 0 1 0]
+[0 1 0 0]
+[0 0 0 2]
+
+========================================================================
+§4. COARSENED M₁(B₃) — the strong inter-plane coupling matrix
+========================================================================
+
+  M₁(B₃) =
+[4 4 6]
+[4 5 3]
+[6 3 6]
+  eigenvalues: [13.8066, 2.5544, -1.361]
+  trace = 15
+  det = -48
+
+  COMPARISON:
+    M₁(B₂) eigenvalues: [11.0, -4.0, -6.0]  = {β₀, −σ₁, −Z_B}
+    M₁(B₃) eigenvalues: [13.8066, 2.5544, -1.361]
+
+========================================================================
+§5. MESON AND BARYON CIRCUITS ON B₃
+========================================================================
+
+  STRONG MESON G↔R: B₃|_{PQ} · B₃|_{QP}
+    trace = 6, det = 0
+    eigenvalues: [4.0, 2.0, 0.0, 0.0]
+
+  STRONG MESON B↔R: B₃|_{PQ} · B₃|_{QP}
+    trace = 6, det = 0
+    eigenvalues: [4.2143, 1.4608, 0.3249, 0.0]
+
+  STRONG MESON B↔G: B₃|_{PQ} · B₃|_{QP}
+    trace = 3, det = 0
+    eigenvalues: [2.618, 0.382, 0.0, 0.0]
+
+  STRONG BARYON R→G→B→R:
+    trace = 0, det = 0
+    eigenvalues: [0.0, 0.0, 0.0, 0.0]
+
+========================================================================
+§6. B₃ RESOLVENT AT STRONG BACKBONE
+========================================================================
+
+  Resolvent at β = α_s⁻¹=√72:
+    Tr[B₃(βI−B₃)⁻¹] = 2.011427
+    β + resolvent = 10.496708
+
+  Resolvent at β = q+1=4:
+    Tr[B₃(βI−B₃)⁻¹] = 8.579052
+    β + resolvent = 12.579052
+
+  Resolvent at β = Z_A=12:
+    Tr[B₃(βI−B₃)⁻¹] = 1.081780
+    β + resolvent = 13.081780
+
+  Resolvent at β = α⁻¹=137:
+    Tr[B₃(βI−B₃)⁻¹] = 0.047662
+    β + resolvent = 137.047662
+
+========================================================================
+§7. B₂ vs B₃ INTER-PLANE STRUCTURE — side by side
+========================================================================
+
+  B₂ (EM, q=2, 3-regular):
+    In-plane edges:  0 (ZERO — quarks are inter-plane)
+    Between-plane:   32 = 2σ₁²
+    M₁(B₂) eigs:    {11, −4, −6} = {β₀, −σ₁, −Z_B} EXACT integers
+    B₂|_{R→B} sv:   {φ, √2, 1/φ, 0} — golden + Ramanujan
+
+  B₃ (strong, q=3, 4-regular):
+    In-plane edges:  10
+    Between-plane:   26
+    M₁(B₃) eigs:    [13.8066, 2.5544, -1.361]
+    M₁(B₃) trace:   15
+    M₁(B₃) det:     -48
+
+  *** B₃ HAS IN-PLANE EDGES (10) — quarks CAN self-couple at q=3!
+      This is structurally different from B₂ where in-plane = 0
+      The strong force CROSSES the color barrier that EM respects
+
+DONE

@@ -1,0 +1,104 @@
+import RHClose.PolyaContraction
+import RHClose.PolyaProbability
+import RHClose.PolyaMovingRate
+import RHClose.PolyaSpectralGap
+import RHClose.GoldenEighth
+import RHClose.InvoluteQToP
+import RHClose.GoldenDiagonalPencil
+import RHClose.DeBruijnStrip
+import RHClose.verification.September06RHReuseComposition
+import RiemannHypothesis.CriterionClosed
+import RiemannHypothesis.TheClose
+import RiemannHypothesis.CombBridge
+import RiemannHypothesis.InvarianceProposition
+
+/-!
+Verification-only axiom chase for the 2026-09-12 spectral-triple/Pólya
+assembly.  This file introduces no declarations.
+-/
+
+#print axioms RHClose.WeightedJumpIdentity.weighted_jump_identity
+#print axioms RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder
+#print axioms RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction
+#print axioms RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection
+#print axioms RHClose.PolyaWeightedIdentity.polyaGap_iff_rh
+#print axioms RHClose.PolyaSpectralGap.weilForm_eq_energy_sub_variance
+#print axioms RHClose.PolyaSpectralGap.sharpGap_iff_rh
+#print axioms RHClose.GoldenEighth.goldenOrbitTraceCosSq_eq_eighth
+#print axioms RHClose.GoldenEighth.orbitTraceCosSq_neg_one_two
+#print axioms RHClose.GoldenEighth.GoldenOrbitFamily.orbitTraceCosSq_eq_eighth
+#print axioms RHClose.GoldenEighth.prime_eq_two_of_inGoldenWindow
+#print axioms RHClose.GoldenEighth.inverseEdgeSquare_eq_eighth_of_golden_prime
+#print axioms RHClose.GoldenEighth.goldenPhase_eq_inverseEdgeSquare
+#print axioms RHClose.GoldenEighth.edge_photon_golden_squares_of_golden_prime
+#print axioms RHClose.GoldenEighth.goldenEdgeGap_iff_rh
+#print axioms RHClose.GoldenEighth.goldenOrbitGap_iff_sharpGap
+#print axioms RHClose.GoldenEighth.goldenOrbitGap_iff_rh
+#print axioms RHClose.GoldenEighth.goldenFamilyGap_iff_sharpGap
+#print axioms RHClose.GoldenEighth.goldenFamilyGap_iff_rh
+#print axioms RHClose.GoldenEighth.goldenPhaseGap_iff_sharpGap
+#print axioms RHClose.GoldenEighth.goldenPhaseGap_iff_goldenEdgeGap
+#print axioms RHClose.GoldenEighth.goldenPhaseGap_iff_rh
+#print axioms RHClose.InvoluteQToP.level_operator_involution
+#print axioms RHClose.InvoluteQToP.level_operator_commutes
+#print axioms RHClose.InvoluteQToP.level_operator_fixes_photon
+#print axioms RHClose.InvoluteQToP.BrandtHeckeCompatibility.toInvolutedHeckeTower
+#print axioms RHClose.InvoluteQToP.wave_photon_eigen
+#print axioms RHClose.InvoluteQToP.eq_level_or_coprime_of_pos_le
+#print axioms RHClose.InvoluteQToP.wave_photon_eigen_through_level
+#print axioms RHClose.InvoluteQToP.wave_row_sum_through_level
+#print axioms RHClose.InvoluteQToP.waveLaplacianQuadratic_nonneg_through_level
+#print axioms RHClose.InvoluteQToP.waveLaplacianEnergy_nonneg_through_level
+#print axioms RHClose.InvoluteQToP.primePowerWaveEnergy_nonneg
+#print axioms RHClose.InvoluteQToP.primePowerWaveEnergy_eq_fullWeightedPrimeEnergyTo
+#print axioms RHClose.InvoluteQToP.wave_photon_eigen_at_prime_up_to_level
+#print axioms RHClose.InvoluteQToP.exists_prime_base_in_wave_of_isPrimePow_le
+#print axioms RHClose.InvoluteQToP.exists_prime_base_in_wave_of_vonMangoldt_ne_zero
+#print axioms RHClose.InvoluteQToP.frobTrace_photon_at_prime_below_level
+#print axioms RHClose.InvoluteQToP.frobSeries_eq_at_prime_below_level
+#print axioms RHClose.InvoluteQToP.heightGram_photon_sq_through_level
+#print axioms RHClose.InvoluteQToP.heightGram_nonneg_through_level
+#print axioms RHClose.InvoluteQToP.finite_trace_wave_decomposition
+#print axioms RHClose.InvoluteQToP.waveTrace_level_eq_one_add_cusp
+#print axioms RHClose.InvoluteQToP.goldenWaveTrace_two
+#print axioms RHClose.InvoluteQToP.goldenWaveTrace_level
+#print axioms RHClose.InvoluteQToP.waveTrace_eq_photon_add_golden_add_complement
+#print axioms RHClose.InvoluteQToP.finite_golden_prime_wave_decomposition
+#print axioms RHClose.InvoluteQToP.primeWaveGram_nonneg
+#print axioms RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergyTo_tendsto
+#print axioms RHClose.InvoluteQToP.goldenPolyaLevelResidual_tendsto
+#print axioms RHClose.InvoluteQToP.rh_of_golden_prime_wave_dirichletMatch
+#print axioms RHClose.GoldenDiagonalPencil.golden_shifted_square
+#print axioms RHClose.GoldenDiagonalPencil.golden_identity_as_gram
+#print axioms RHClose.GoldenDiagonalPencil.golden_metric_entire_pencil
+#print axioms RHClose.GoldenDiagonalPencil.golden_shifted_metric_square
+#print axioms RHClose.GoldenDiagonalPencil.golden_shifted_metric_posDef
+#print axioms RHClose.GoldenDiagonalPencil.golden_weighted_laplacian_shift
+#print axioms RHClose.GoldenDiagonalPencil.golden_weighted_laplacian_shift_posDef
+#print axioms RHClose.GoldenDiagonalPencil.golden_weighted_carrier_shift_posDef
+#print axioms RHClose.GoldenDiagonalPencil.vonMangoldtSqrtCoefficient_two_ge_quarter
+#print axioms RHClose.GoldenDiagonalPencil.golden_vonMangoldt_carrier_shift_posDef
+#print axioms RHClose.GoldenDiagonalPencil.goldenPolyaLevelResidual_eq_energy_sub_variance
+#print axioms RHClose.GoldenDiagonalPencil.goldenPrimeWaveDirichletMatch_of_windowLiftEstimates
+#print axioms RHClose.GoldenDiagonalPencil.rh_of_golden_windowLiftEstimates
+#print axioms RHClose.InvoluteQToP.goldenPolyaCutoffResidual_tendsto
+#print axioms RHClose.InvoluteQToP.goldenPrimeWaveClosure_of_residualMatch
+#print axioms RHClose.InvoluteQToP.rh_of_golden_prime_wave_closure
+#print axioms RHClose.InvoluteQToP.rh_of_golden_prime_wave_residualMatch
+#print axioms RHClose.InvoluteQToP.norm_eq_one_of_levelEulerDenominator_eq_zero
+#print axioms RHClose.InvoluteQToP.doubledPencil_root_on_circle
+#print axioms RHClose.InvoluteQToP.q2_doubledPencil_root_on_circle
+#print axioms RHClose.InvoluteQToP.photon_doubledPencil_root_on_circle
+#print axioms RHClose.InvoluteQToP.photon_doubledPencil_root_re_eq_half
+#print axioms RHClose.DeBruijnStrip.realRootedApprox_H_eighth
+#print axioms RHClose.DeBruijnStrip.lambda_le_eighth
+#print axioms RHClose.Verification.RHReuseComposition.existing_base_gives_gap_region
+#print axioms RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le
+#print axioms RHClose.PolyaMovingRate.movingPrimeRate_tendsto
+#print axioms RiemannHypothesis.E_map_dilation
+#print axioms RiemannHypothesis.InvarianceProposition.Ut_eq_Udil_log
+#print axioms RiemannHypothesis.CombBridge.vonMangoldt_mul_sigma_one
+#print axioms RiemannHypothesis.weil_criterion_windows_proved
+#print axioms RiemannHypothesis.TheSwing.stability_iff_rh
+#print axioms RiemannHypothesis.TheClose.stability_unconditional_band
+#print axioms RiemannHypothesis.TheClose.stability_of_step_closure

@@ -1,0 +1,149 @@
+{
+  "checks": {
+    "GATE: prime side = zero side (abs err = noise floor, < 5e-3)": true,
+    "R commutes with the form: cross-parity elements < 3*noise, every x": true,
+    "pole parity: M1 = +M0 (even) and M1 = -M0 (odd), exact, every x": true,
+    "ghost gap: min spec(M_odd) > 30*noise at every x (uniformly resolved)": false,
+    "ghost gap does not collapse along the ladder (min over x > half max)": false,
+    "minuscule family is even-only: n_small_odd = 0, every x": false,
+    "even sector carries the near-radical: min |spec(M_even)| < 3*noise, every x": true
+  },
+  "data": {
+    "gate_abs_errors": [
+      2.028344414983785e-06,
+      9.49914216175074e-07,
+      5.889218127608231e-07
+    ],
+    "noise_floor_abs": 2.028344414983785e-06,
+    "ladder": [
+      {
+        "x": 13,
+        "L": 2.5649493574615367,
+        "cross_parity_max": 4.7364084829886156e-15,
+        "pole_even_M1_eq_M0": true,
+        "pole_odd_M1_eq_negM0": true,
+        "min_even": -3.189651850731501e-08,
+        "min_odd": -2.5391394552728784e-08,
+        "even_low4": [
+          -3.189651850731501e-08,
+          -1.7025307507498127e-08,
+          -3.1513916095986004e-09,
+          2.0506084596548568e-08
+        ],
+        "odd_low4": [
+          -2.5391394552728784e-08,
+          -1.47553106147303e-08,
+          2.4520388352807958e-08,
+          1.1653077642644958e-07
+        ],
+        "n_small_even": 8,
+        "n_small_odd": 7,
+        "ghost_gap_over_noise": -0.012518285536301176
+      },
+      {
+        "x": 29,
+        "L": 3.367295829986474,
+        "cross_parity_max": 9.621097554733901e-15,
+        "pole_even_M1_eq_M0": true,
+        "pole_odd_M1_eq_negM0": true,
+        "min_even": -1.0307995712842816e-07,
+        "min_odd": -1.0179398241111598e-07,
+        "even_low4": [
+          -1.0307995712842816e-07,
+          -1.4440797222365844e-08,
+          -1.0137183454152799e-08,
+          7.973913536818239e-08
+        ],
+        "odd_low4": [
+          -1.0179398241111598e-07,
+          -9.73234100904526e-09,
+          -6.467302019578902e-09,
+          1.2311716498631827e-07
+        ],
+        "n_small_even": 10,
+        "n_small_odd": 9,
+        "ghost_gap_over_noise": -0.05018574836657105
+      },
+      {
+        "x": 53,
+        "L": 3.970291913552122,
+        "cross_parity_max": 1.2847162034976701e-14,
+        "pole_even_M1_eq_M0": true,
+        "pole_odd_M1_eq_negM0": true,
+        "min_even": -1.8273818148001302e-07,
+        "min_odd": -2.1278826262330096e-07,
+        "even_low4": [
+          -1.8273818148001302e-07,
+          -5.983337961134234e-08,
+          -2.5040556620867672e-08,
+          -7.870339701908801e-09
+        ],
+        "odd_low4": [
+          -2.1278826262330096e-07,
+          -3.88507561056849e-08,
+          -2.6516228815009272e-08,
+          1.5155627430838048e-08
+        ],
+        "n_small_even": 11,
+        "n_small_odd": 11,
+        "ghost_gap_over_noise": -0.10490736240423057
+      },
+      {
+        "x": 101,
+        "L": 4.61512051684126,
+        "cross_parity_max": 1.0797596384623552e-14,
+        "pole_even_M1_eq_M0": true,
+        "pole_odd_M1_eq_negM0": true,
+        "min_even": -3.0917391205958094e-07,
+        "min_odd": -3.0891659599566094e-07,
+        "even_low4": [
+          -3.0917391205958094e-07,
+          -2.971569190268936e-08,
+          -1.8999793401784998e-08,
+          -2.1284688144316607e-09
+        ],
+        "odd_low4": [
+          -3.0891659599566094e-07,
+          -8.405452061281844e-08,
+          -1.9825448198325308e-08,
+          -6.002893499318799e-09
+        ],
+        "n_small_even": 12,
+        "n_small_odd": 11,
+        "ghost_gap_over_noise": -0.15229987260232158
+      },
+      {
+        "x": 167,
+        "L": 5.117993812416755,
+        "cross_parity_max": 5.3077006761014775e-15,
+        "pole_even_M1_eq_M0": true,
+        "pole_odd_M1_eq_negM0": true,
+        "min_even": -1.618002875245259e-06,
+        "min_odd": -1.7042974482811364e-06,
+        "even_low4": [
+          -1.618002875245259e-06,
+          -2.848475297861732e-07,
+          -1.9305477661824576e-07,
+          -8.073231388141384e-08
+        ],
+        "odd_low4": [
+          -1.7042974482811364e-06,
+          -2.7342269997152013e-07,
+          -2.2184214946472557e-07,
+          -7.818737969980064e-08
+        ],
+        "n_small_even": 11,
+        "n_small_odd": 11,
+        "ghost_gap_over_noise": -0.840240659175607
+      }
+    ],
+    "ghost_gap_sequence": [
+      -2.5391394552728784e-08,
+      -1.0179398241111598e-07,
+      -2.1278826262330096e-07,
+      -3.0891659599566094e-07,
+      -1.7042974482811364e-06
+    ]
+  },
+  "all_pass": false
+}

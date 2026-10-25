@@ -1,0 +1,129 @@
+{
+  "date": "2026-09-26",
+  "lean": "4.28.0",
+  "scope": "Two selected modules; full project not rebuilt; closing attempt is a separate failed test",
+  "source_sha256": {
+    "RHClose/Zeta5LevyKernel.lean": "db466f91be793e74441e2ce7d5201d0f6e50ed541a56461760f4d6106ac8d6c9",
+    "RHClose/Zeta5WeilTransfer.lean": "5e66c012c928d84cdec8c9924b5420e403bd26de19d271511328c7572e707056"
+  },
+  "counts": {
+    "RHClose.Zeta5LevyKernel": {
+      "definitions": 3,
+      "theorems": 9
+    },
+    "RHClose.Zeta5WeilTransfer": {
+      "definitions": 3,
+      "theorems": 5
+    }
+  },
+  "public_declarations": 20,
+  "axioms": {
+    "RHClose.Zeta5LevyKernel.weightSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.summable_weight_terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.weight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.tailTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.tailTerm_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.integral_tailTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.tailTerm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.tail_integrand_eq_tsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.summable_tail_integrals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.cubic_tail_eq_bose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5LevyKernel.candidateKernel_eq_weight_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.jumpDefect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.levyEnergy_eq_kernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weightTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weightTail_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weightEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weightEnergy_eq_levyEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weightEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5WeilTransfer.weilForm_eq_zeta5_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "successful_compile_receipts": [
+    "RHClose.Zeta5LevyKernel.json",
+    "RHClose.Zeta5WeilTransfer.json",
+    "RHClose.verification.September26Zeta5Weil.Axioms.json"
+  ],
+  "failed_closing_attempt": "ClosingAttempt.json",
+  "external_weight_source": "mo271/Zeta5 at f19a1960609f7d38e7b63fd2acb05e6f60a7b741, Apery/Weight.lean"
+}

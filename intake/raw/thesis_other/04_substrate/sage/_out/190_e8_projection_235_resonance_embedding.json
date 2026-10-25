@@ -1,0 +1,851 @@
+{
+  "receipt": "190_e8_projection_235_resonance_embedding",
+  "geometry": {
+    "parent": "E8 root system, rank 8",
+    "projection": "R8 = V_parallel direct_sum V_perp, each rank 4",
+    "shells": [
+      {
+        "count": 120,
+        "parallel_radius_squared": "4"
+      },
+      {
+        "count": 120,
+        "parallel_radius_squared": "4*phi^2"
+      }
+    ],
+    "icosian_operator": {
+      "identity": "M_phi^2=M_phi+I",
+      "charpoly": "(X^2 - X - 1)^4",
+      "action": "inner 120-root H4 shell maps bijectively to outer shell"
+    }
+  },
+  "primitive_rank_dictionary": {
+    "2": "squared norm of an A2 sheet root",
+    "3": "squared norm of the cubic [111] normal",
+    "5": "discriminant of the golden polynomial X^2+X-1"
+  },
+  "resonance_embedding": {
+    "primitive_operators": [
+      "T_2",
+      "T_3",
+      "T_5"
+    ],
+    "commute": true,
+    "prime_power_recurrence": "T_p*T_(p^r)=T_(p^(r+1))+p*T_(p^(r-1))",
+    "higher_channel": "T_(2^a*3^b*5^c)=T_(2^a)*T_(3^b)*T_(5^c)",
+    "complex_time_character": "(2^a*3^b*5^c)^(-itau)=2^(-aitau)*3^(-bitau)*5^(-citau)",
+    "tested_exponent_box": {
+      "a": [
+        "0",
+        "4"
+      ],
+      "b": [
+        "0",
+        "3"
+      ],
+      "c": [
+        "0",
+        "2"
+      ]
+    },
+    "tested_smooth_indices": [
+      {
+        "index": 1,
+        "exponents": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 5,
+        "exponents": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 25,
+        "exponents": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 3,
+        "exponents": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "exponents": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 75,
+        "exponents": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 9,
+        "exponents": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 45,
+        "exponents": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 225,
+        "exponents": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 27,
+        "exponents": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "index": 135,
+        "exponents": [
+          0,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 675,
+        "exponents": [
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 2,
+        "exponents": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 10,
+        "exponents": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 50,
+        "exponents": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 6,
+        "exponents": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 30,
+        "exponents": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 150,
+        "exponents": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 18,
+        "exponents": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 90,
+        "exponents": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 450,
+        "exponents": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 54,
+        "exponents": [
+          1,
+          3,
+          0
+        ]
+      },
+      {
+        "index": 270,
+        "exponents": [
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 1350,
+        "exponents": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 4,
+        "exponents": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 20,
+        "exponents": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 100,
+        "exponents": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 12,
+        "exponents": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 60,
+        "exponents": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 300,
+        "exponents": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 36,
+        "exponents": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 180,
+        "exponents": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 900,
+        "exponents": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 108,
+        "exponents": [
+          2,
+          3,
+          0
+        ]
+      },
+      {
+        "index": 540,
+        "exponents": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 2700,
+        "exponents": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 8,
+        "exponents": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 40,
+        "exponents": [
+          3,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 200,
+        "exponents": [
+          3,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 24,
+        "exponents": [
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 120,
+        "exponents": [
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 600,
+        "exponents": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 72,
+        "exponents": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 360,
+        "exponents": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 1800,
+        "exponents": [
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 216,
+        "exponents": [
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "index": 1080,
+        "exponents": [
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 5400,
+        "exponents": [
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "index": 16,
+        "exponents": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 80,
+        "exponents": [
+          4,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 400,
+        "exponents": [
+          4,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 48,
+        "exponents": [
+          4,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 240,
+        "exponents": [
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 1200,
+        "exponents": [
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 144,
+        "exponents": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "index": 720,
+        "exponents": [
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 3600,
+        "exponents": [
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 432,
+        "exponents": [
+          4,
+          3,
+          0
+        ]
+      },
+      {
+        "index": 2160,
+        "exponents": [
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 10800,
+        "exponents": [
+          4,
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  "status_boundary": {
+    "exact": "E8 complementary rank-4 projection, 120+120 H4 shell split, icosian golden shell map, Hecke commutativity, prime-power recurrences, and 2,3,5-smooth multiplicativity in the tested box",
+    "identification": "reading root norms/discriminant 2,3,5 as physical primitive channels and their Hecke products as higher projected resonances",
+    "not_claimed": "a derivation of 3+1 Lorentzian gravity from E8, a microscopic packing Hamiltonian, or equivalence between Hecke index and dimension"
+  },
+  "checks": [
+    {
+      "name": "parallel_projection_is_rank_four_idempotent",
+      "passed": true
+    },
+    {
+      "name": "perpendicular_projection_is_rank_four_idempotent",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_projections_are_complementary",
+      "passed": true
+    },
+    {
+      "name": "icosian_shell_operator_is_rational",
+      "passed": true
+    },
+    {
+      "name": "icosian_operator_obeys_golden_polynomial",
+      "passed": true
+    },
+    {
+      "name": "icosian_operator_has_four_golden_pairs",
+      "passed": true
+    },
+    {
+      "name": "all_240_e8_roots_split_into_two_120_root_h4_shells",
+      "passed": true
+    },
+    {
+      "name": "icosian_operator_maps_inner_shell_bijectively_to_outer_shell",
+      "passed": true
+    },
+    {
+      "name": "primitive_235_channels_commute",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_2_power_2",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_2_power_3",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_2_power_4",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_3_power_2",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_3_power_3",
+      "passed": true
+    },
+    {
+      "name": "prime_power_recurrence_5_power_2",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_1_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_5_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_25_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_3_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_15_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_75_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_9_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_45_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_225_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_27_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_135_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_675_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_2_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_10_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_50_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_6_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_30_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_150_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_18_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_90_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_450_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_54_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_270_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_1350_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_4_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_20_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_100_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_12_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_60_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_300_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_36_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_180_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_900_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_108_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_540_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_2700_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_8_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_40_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_200_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_24_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_120_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_600_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_72_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_360_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_1800_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_216_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_1080_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_5400_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_16_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_80_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_400_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_48_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_240_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_1200_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_144_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_720_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_3600_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_432_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_2160_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "smooth_channel_10800_is_235_resonance_product",
+      "passed": true
+    },
+    {
+      "name": "complex_time_character_is_product_of_three_primitive_phases",
+      "passed": true
+    },
+    {
+      "name": "sample_higher_resonance_channels_commute_pairwise",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "0b0dd6a7784a1b0b7ef6213317f973b3c9736e30746e3f2a9fcac52edfd3b55e"
+}

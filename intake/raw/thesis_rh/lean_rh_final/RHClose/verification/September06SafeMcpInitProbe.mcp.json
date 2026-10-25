@@ -1,0 +1,72 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 2048,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpInitProbe.mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpInitProbe.lean",
+          "timeout_s": 30
+        }
+      },
+      "source_sha256": "0bbb97b8e17d79baab64dc83d406e4ee4cadb13932dcacf026abfa7c3aa7521f",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpInitProbe.lean",
+          "theorem_name": "RHClose.Verification.safeMcpInitProbe",
+          "scan_source": true
+        }
+      },
+      "source_sha256": "0bbb97b8e17d79baab64dc83d406e4ee4cadb13932dcacf026abfa7c3aa7521f",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

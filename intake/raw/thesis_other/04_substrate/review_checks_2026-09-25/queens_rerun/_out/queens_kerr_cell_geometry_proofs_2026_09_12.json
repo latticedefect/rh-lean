@@ -1,0 +1,150 @@
+{
+  "source_sha256": "b0157a0c07bc053835b80a32a921d1a967aa01c89e1c7cb5356f59e4d73ba78e",
+  "checks": [
+    {
+      "name": "Weyl_modulus_exact",
+      "passed": true
+    },
+    {
+      "name": "Q1_exact_no_sampling",
+      "passed": true
+    },
+    {
+      "name": "Q2_exact_no_sampling",
+      "passed": true
+    },
+    {
+      "name": "Q3_exact_no_sampling",
+      "passed": true
+    },
+    {
+      "name": "complex_profile_sixth_power_all_spins",
+      "passed": true
+    },
+    {
+      "name": "polar_profile_at_four",
+      "passed": true
+    },
+    {
+      "name": "NP_relation_is_cubic_not_square_root",
+      "passed": true
+    },
+    {
+      "name": "extremal_Q2_double_zero",
+      "passed": true
+    },
+    {
+      "name": "photon_BPT_factor",
+      "passed": true
+    },
+    {
+      "name": "ISCO_BPT_factor",
+      "passed": true
+    },
+    {
+      "name": "extremal_ergo_positive_equatorial_curvature",
+      "passed": true
+    },
+    {
+      "name": "extremal_ergo_negative_polar_curvature_limit",
+      "passed": true
+    },
+    {
+      "name": "extremal_polar_log_distance_coefficient",
+      "passed": true
+    },
+    {
+      "name": "extremal_circumference_squared_asymptotic",
+      "passed": true
+    },
+    {
+      "name": "D8_ergo_equation_rearrangement",
+      "passed": true
+    },
+    {
+      "name": "D8_grr_on_ergo",
+      "passed": true
+    },
+    {
+      "name": "D8_extremal_double_root_factorization",
+      "passed": true
+    },
+    {
+      "name": "D8_no_further_exterior_horizon",
+      "passed": true
+    },
+    {
+      "name": "D8_ergo_polar_slope_squared",
+      "passed": true
+    },
+    {
+      "name": "D8_sin2_strictly_increases_for_y_gt_one",
+      "passed": true
+    },
+    {
+      "name": "D8_equator_bracket",
+      "passed": true
+    },
+    {
+      "name": "D8_equator_unique_positive_root",
+      "passed": true
+    },
+    {
+      "name": "D8_equator_algebraic_root",
+      "passed": true
+    },
+    {
+      "name": "D8_polar_log_distance_coefficient",
+      "passed": true
+    },
+    {
+      "name": "D8_polar_circle_squared_coefficient",
+      "passed": true
+    },
+    {
+      "name": "D8_meridian_polar_curvature_limit",
+      "passed": true
+    },
+    {
+      "name": "D8_subextremal_cone_slope",
+      "passed": true
+    },
+    {
+      "name": "constant_vacuum_Einstein_residual",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "exact_checks": 28,
+  "data": {
+    "equatorial_landmarks": [
+      {
+        "r_over_m": 1,
+        "Q1": "-1",
+        "Q2": "0"
+      },
+      {
+        "r_over_m": 2,
+        "Q1": "0",
+        "Q2": "1/4"
+      },
+      {
+        "r_over_m": 4,
+        "Q1": "2",
+        "Q2": "9/16"
+      },
+      {
+        "r_over_m": 9,
+        "Q1": "7",
+        "Q2": "64/81"
+      }
+    ],
+    "m2_K4": "(5/2*s^5 + 17/8*s^4 + 2*s^3 - 7/4*s^2 - s - 1/2)/(s^4 + 2*s^3 + 3*s^2 + 2*s + 1)",
+    "D8_equator_r_over_r0": "2.210320072853054155300368407445803443141",
+    "D8_equator_r_over_a": "0.9884851869863433242984538348841646586024",
+    "D8_a2_Kmeridian": "(5/15552*y^38 + 25/972*y^36 + 625/648*y^34 - 415/13824*y^33 + 21875/972*y^32 - 5275/2304*y^31 + 1421875/3888*y^30 - 184625/2304*y^29 + 182018225/41472*y^28 - 11800625/6912*y^27 + 2504061275/62208*y^26 - 56996875/2304*y^25 + 35831131625/124416*y^24 - 597554335/2304*y^23 + 5619771875/3456*y^22 - 14141681975/6912*y^21 + 904518696875/124416*y^20 - 28479451375/2304*y^19 + 1587622976885/62208*y^18 - 5416499375/96*y^17 + 2818601207075/41472*y^16 - 1257978071875/6912*y^15 + 1846735031125/15552*y^14 - 745982570915/2304*y^13 - 1085168249375/124416*y^12 + 341624112575/2304*y^11 - 23433897765625/20736*y^10 + 16867105318625/6912*y^9 - 629234125328125/124416*y^8 + 17223938306875/2304*y^7 - 359613563984375/31104*y^6 + 30750364740625/2304*y^5 - 6509976953125/512*y^4 + 46223072890625/6912*y^3 - 1351365234375/256*y^2 + 26833194453125/4608*y - 1718896484375/512)/(y^30 + 60*y^28 + 1650*y^26 + 27*y^25 + 27500*y^24 + 405*y^23 + 309375*y^22 - 11475*y^21 + 9795753/4*y^20 - 415125*y^19 + 27464385/2*y^18 - 5771250*y^17 + 217993725/4*y^16 - 46423044*y^15 + 159643125*y^14 - 223848360*y^13 + 812445625/2*y^12 - 616102200*y^11 + 1197165009*y^10 - 1075831875*y^9 + 1530065505/2*y^8 - 1954445625*y^7 + 3911265775*y^6 - 808228125*y^5 - 22721380875/4*y^4 + 6854203125*y^3 - 1614279375/2*y^2 - 3075468750*y + 7119140625/4)",
+    "D8_a2_Kmeridian_equator": "1.598163941780907675734002322085945734376",
+    "D8_subextremal_cone_slope_squared": "(x^4 - 2/5*x^2 + 1/25)/(x^4 - 6/25*x^2 + 1/25)"
+  },
+  "scope": "Exact symbolic identities under the domains in the companion proof note; not a Lean proof or a derivation of the microscopic action."
+}

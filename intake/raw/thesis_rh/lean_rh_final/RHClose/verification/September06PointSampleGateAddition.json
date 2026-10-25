@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06PointSampleGateAddition.lean"
+  ],
+  "LEAN_NUM_THREADS": "2",
+  "exit_code": 0,
+  "elapsed_seconds": 24.555,
+  "source_sha256": "002be25d15db11b914a9e01a5cda7f6d340ff4ee6c1f7dc8b77fb78aebe45122",
+  "output_sha256": "7eb96574724b042668baad6cfbd575bc85e4f44f65d763a2ce024c9bfc9efc68",
+  "memory_exception": "Cached BrandtTowerWitness import alone exceeded 4096 MiB; isolated 6144 MiB check, no overlapping compiler."
+}

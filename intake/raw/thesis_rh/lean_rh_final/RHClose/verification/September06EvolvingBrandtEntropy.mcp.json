@@ -1,0 +1,33 @@
+{
+  "tool": "lean_verify",
+  "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/EvolvingBrandtEntropy.lean",
+  "scan_source": true,
+  "results": {
+    "RHClose.EvolvingBrandtEntropy.hasDerivAt_evolvingBrandtWeightedLogBarrier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.EvolvingBrandtEntropy.deriv_evolvingBrandtWeightedLogBarrier_nonpos": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    }
+  }
+}

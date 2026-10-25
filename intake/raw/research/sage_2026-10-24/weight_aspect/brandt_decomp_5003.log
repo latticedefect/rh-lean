@@ -1,0 +1,50 @@
+[p=5003     0.7s] H = 418, N = 46, CM cells [199, 402, 404], units at cells [2, 2, 2], mass ok True
+[p=5003   185.1s] Brandt matrices for q in 14 primes up to 43
+[p=5003   188.1s] theta columns: 1254 series to n = 45
+[p=5003   188.1s] checks: {'max |M_q(b, x_k) Sage - theta|, q=2': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=3': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=5': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=7': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=11': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=13': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=17': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=19': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=23': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=29': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=31': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=37': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=41': 0.0, 'max |M_q(b, x_k) Sage - theta|, q=43': 0.0, 'max |P^* M(n) P - G_eta(n)|, n < N': 1.7763568394002505e-15, 'S(1) = <P~,P~> = P^* U P': 5.999999999999999, 'G_eta(n) == 6 a_eta(n), n < N': True}
+[p=5003   188.2s] photon eigenvector index 417 (overlap 0.999999999999992); min gap of combined spectrum 1.263e-05
+[p=5003   189.3s] eigen-residuals max ||S_q z - a z||: {2: '1.4e-11', 3: '3.0e-11', 5: '3.7e-11', 7: '8.6e-11', 11: '5.8e-11', 13: '4.4e-11', 17: '1.2e-10', 19: '4.3e-11', 23: '1.3e-10', 29: '2.0e-10', 31: '7.0e-11', 37: '5.3e-11', 41: '2.2e-10', 43: '3.1e-10'}
+[p=5003   189.3s] Lambda_row check: max |linear - spectral| = 6.232e-13 over 21 prime powers
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=2                                              0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=3                                              0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=5                                              0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=7                                              0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=11                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=13                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=17                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=19                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=23                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=29                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=31                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=37                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=41                                             0.0
+[p=5003   189.3s]   max |M_q(b, x_k) Sage - theta|, q=43                                             0.0
+[p=5003   189.3s]   max |P^* M(n) P - G_eta(n)|, n < N                                               1.7763568394002505e-15
+[p=5003   189.3s]   S(1) = <P~,P~> = P^* U P                                                         5.999999999999999
+[p=5003   189.3s]   G_eta(n) == 6 a_eta(n), n < N                                                    True
+[p=5003   189.3s]   sum_f w_f (cusp)                                                                 6.000000000000002
+[p=5003   189.3s]   photon weight |<1,P~>|^2/<1,1>                                                   5.322682037426859e-34
+[p=5003   189.3s]   completeness max_n |sum_f conj(c_f) d_f(n) - S(n)|                               1.776597704695408e-14
+[p=5003   189.3s]   max |a_f(2) columns - matrix| over w_f > 1e-12 max w                             2.9330315953757236e-11
+[p=5003   189.3s]   max |a_f(3) columns - matrix| over w_f > 1e-12 max w                             8.557421438126767e-11
+[p=5003   189.3s]   max |a_f(5) columns - matrix| over w_f > 1e-12 max w                             4.2632625207872366e-10
+[p=5003   189.3s]   max |a_f(7) columns - matrix| over w_f > 1e-12 max w                             1.2222739487199874e-10
+[p=5003   189.3s]   max |a_f(11) columns - matrix| over w_f > 1e-12 max w                            7.582565686448106e-10
+[p=5003   189.3s]   max |a_f(13) columns - matrix| over w_f > 1e-12 max w                            1.5105339201682e-10
+[p=5003   189.3s]   max |a_f(17) columns - matrix| over w_f > 1e-12 max w                            7.519327382965457e-10
+[p=5003   189.3s]   max |a_f(19) columns - matrix| over w_f > 1e-12 max w                            7.067411100791787e-10
+[p=5003   189.3s]   max |a_f(23) columns - matrix| over w_f > 1e-12 max w                            7.452016781428483e-10
+[p=5003   189.3s]   max |a_f(29) columns - matrix| over w_f > 1e-12 max w                            4.100648709481902e-10
+[p=5003   189.3s]   max |a_f(31) columns - matrix| over w_f > 1e-12 max w                            2.5059154751261303e-10
+[p=5003   189.3s]   max |a_f(37) columns - matrix| over w_f > 1e-12 max w                            4.141371690025153e-10
+[p=5003   189.3s]   max |a_f(41) columns - matrix| over w_f > 1e-12 max w                            1.95824423343538e-09
+[p=5003   189.3s]   max |a_f(43) columns - matrix| over w_f > 1e-12 max w                            1.4055849817395938e-09
+[p=5003   189.3s]   max imag part of column a_f(q)                                                   1.3087532622781457e-09
+[p=5003   189.3s]   max |a_f(q)|/(2 sqrt q) over forms with w_f > 1e-12 max w (Ramanujan <= 1)       0.9993208557175637
+[p=5003   189.3s]   #forms with w_f > 1e-12 max w                                                    414
+[p=5003   189.3s]   #forms with w_f > 1e-6 x 6                                                       405
+[p=5003   189.3s]   largest w_f / 6                                                                  0.025533886173349077
+[p=5003   189.3s]   participation ratio (sum w)^2 / sum w^2                                          129.87017936233542
+[p=5003   189.3s]   max |Lambda_row linear - sum_f w_f Lambda_f| over prime powers < N               6.231995085079158e-13
+[p=5003   189.3s] wrote brandt_decomp_5003.{npz,json}
+sage brandt_decomp.sage 5003 6 full  191.54s user 9.02s system 103% cpu 3:12.99 total

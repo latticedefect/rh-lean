@@ -1,0 +1,47 @@
+(1) HY (78): THE BOSONIC TWISTED TRACE Tr e^{-sH + i theta Q} BY EXPLICIT SUMMATION
+    single-particle energy omega = log 2 ; r = 2^{1/2 - s} = sqrt2 t ; HY beta = s - 1/2
+  muon  p = 263  s = 7.691803595388175  beta_HY = s - 1/2 = 7.191803595388175  r = 0.006839925868915963  r^2 = 0.000046784585892266
+    genuine double sum over |m,n>, m,n <= 30 : max over the 22 in-band modes of |trace - closed form| = 1.533e-67
+    factorised truncation M =  30 : max |trace - closed form| = 1.533e-67
+    factorised truncation M =  60 : max |trace - closed form| = 5.398e-78
+    factorised truncation M = 120 : max |trace - closed form| = 5.398e-78
+    e^{-beta_HY * log 2} = 0.006839925868915963  vs r = 0.006839925868915963  |diff| = 2.108e-80
+  tau   p = 349  s = 11.763721827173526  beta_HY = s - 1/2 = 11.263721827173526  r = 0.000406707205947697  r^2 = 0.000000165410751370
+    genuine double sum over |m,n>, m,n <= 30 : max over the 28 in-band modes of |trace - closed form| = 1.943e-77
+    factorised truncation M =  30 : max |trace - closed form| = 5.398e-78
+    factorised truncation M =  60 : max |trace - closed form| = 5.398e-78
+    factorised truncation M = 120 : max |trace - closed form| = 5.398e-78
+    e^{-beta_HY * log 2} = 0.000406707205947697  vs r = 0.000406707205947697  |diff| = 1.318e-81
+
+(2) HY (99)-(100): THE FERMIONIC (FOUR-STATE) TWISTED TRACE PER CHARGED PAIR
+    states |00>, |a>, |b>, |ab> with (-1)^F = +1, -1, -1, +1 : index = 1 - r e^{i th} - r e^{-i th} + r^2
+  muon  p = 263  max |per-mode index - (1 - lam t + 2t^2)| = 1.080e-78 ; prod over modes = 0.99060469494503944343 ; det(I-tB+2t^2I) = 0.99060469494503944343 ; |diff| = 1.698e-72
+  tau   p = 349  max |per-mode index - (1 - lam t + 2t^2)| = 0.000e+00 ; prod over modes = 0.99913873133389641268 ; det(I-tB+2t^2I) = 0.99913873133389641268 ; |diff| = 1.003e-70
+
+(3) OCCUPATIONS AND THE RESOLVENT (extends 07/77)
+    N_a = (2 r cos th_a - 2 r^2)/(1 - 2 r cos th_a + r^2) = (lam_a t - 4 t^2)/(1 - lam_a t + 2t^2)
+    Z_p - H = [sum_a N_a + 4 H t^2/(1+2t^2)] / [(1-2t^2)/(1+2t^2)]
+  muon  p = 263  sum_a N_a = 0.00920684747048104886  ; Z_p - H = 0.01135990062831822821 ; rhs = 0.01135990062831822821 ; |diff| = 7.042e-78
+        sum_a n_a (linear, = Z_p - H) = 0.01135990062831822821 ; |diff to resolvent| = 7.067e-78
+        # modes with N_a > 0 : 11 of 23 ; sign(N_a) == sign(lam_a) for all a : True
+  tau   p = 349  sum_a N_a = 0.00086052329603984300  ; Z_p - H = 0.00087011740588586930 ; rhs = 0.00087011740588586930 ; |diff| = 5.517e-77
+        sum_a n_a (linear, = Z_p - H) = 0.00087011740588586930 ; |diff to resolvent| = 5.518e-77
+        # modes with N_a > 0 : 15 of 29 ; sign(N_a) == sign(lam_a) for all a : True
+
+(4) THE EISENSTEIN (NON-TEMPERED) MODE AND THE WARD RESPONSE
+    lam = 3 : Satake pair (2, 1), chemical potentials (log 2, 0) ; arccos(3/(2sqrt2)) = i log sqrt2
+  muon  Eisenstein bosonic occupation 2t/(1-2t) + t/(1-t) = 0.01462766299309470504
+        Ward response 3u/(1-3u) = 3/(x-3)               = 0.01472260530502739022
+        (1-t)(1-2t) = 0.98553711069172100778 ; 1 - 3u = 0.98549100490315599821 ; (1-t)(1-2t)/(1+2t^2) - (1-3u) = -5.398e-79
+        arccos(3/(2 sqrt2)) as i log sqrt2 : cosh(log sqrt2) = 1.06066017177982119257  vs 3/(2 sqrt2) = 1.06066017177982119257
+  tau   Eisenstein bosonic occupation 2t/(1-2t) + t/(1-t) = 0.00086317001090766704
+        Ward response 3u/(1-3u) = 3/(x-3)               = 0.00086350111802037540
+        (1-t)(1-2t) = 0.99913740914090221068 ; 1 - 3u = 0.99913724387285995920 ; (1-t)(1-2t)/(1+2t^2) - (1-3u) = -5.398e-79
+        arccos(3/(2 sqrt2)) as i log sqrt2 : cosh(log sqrt2) = 1.06066017177982119257  vs 3/(2 sqrt2) = 1.06066017177982119257
+
+(5) HY's OSCILLATOR DEGENERACY (p-1)/2 AT p = 2 AGAINST THE LEPTON STIFFNESS c/log phi
+    HY (92)/(105): the p-th fermion appears with degeneracy (p-1)/2 ; at p = 2 this is 1/2,
+    which HY flag as needing separate treatment (text below their eq. 105).
+  muon  c = 3/13     c/log phi = 0.479558520285006340 ; HY degeneracy (p-1)/2 at p=2 = 0.5 ; ratio = 0.959117040570013 ; |c/logphi - 1/2| = 0.020441
+  tau   c = 33/46    c/log phi = 1.490801486972954448 ; HY degeneracy (p-1)/2 at p=2 = 0.5 ; ratio = 2.981602973945909 ; |c/logphi - 1/2| = 0.990801
+  Chapter 10 (vacuum member): c = log phi, c/log phi = 1 exactly (one complex Grassmann multiplet).

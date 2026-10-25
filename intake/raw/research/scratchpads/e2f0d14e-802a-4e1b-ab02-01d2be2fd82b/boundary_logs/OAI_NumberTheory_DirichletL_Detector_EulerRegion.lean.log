@@ -1,0 +1,45 @@
+OAI/NumberTheory/DirichletL/Detector/EulerRegion.lean:32:84: error: linarith failed to find a contradiction
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 437 / 500 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+a✝ : -(56 / 25) < 4 - 6 * x.re - 6 * z.re
+⊢ False
+failed
+OAI/NumberTheory/DirichletL/Detector/EulerRegion.lean:38:88: error: linarith failed to find a contradiction
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 437 / 500 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+hR : ‖R‖ ≤ Q ^ (-(56 / 25))
+hW : ‖W‖ ≤ Q ^ (-(19 / 20))
+hD : ‖D‖ ≤ Q ^ (-(437 / 500))
+a✝ : -(33 / 40) < 1 - x.re - w.re
+⊢ False
+failed

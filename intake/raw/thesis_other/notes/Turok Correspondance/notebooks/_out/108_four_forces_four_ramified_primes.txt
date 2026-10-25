@@ -1,0 +1,22 @@
+(a) ramified primes: {'time cell (D=-4)': [2], 'space cell (D=-3)': [3], 'D=-7 cell': [7], 'golden field (D=5)': [5], 'D=-8 cell (kept)': [2]}
+(b) self-loops B_q[v,v] at the CM cells (Eichler-weighted Brandt entries):
+      cell        | q=2  q=3  q=5  q=7  q=11 q=13 | ramified | split among 2,3,5,7
+   0 D=-4 (time)   |   1    0    2    0    0    2 | [2] | split [5] inert [3, 7]
+  11 D=-3 (space)  |   0    1    0    2    0    2 | [3] | split [7] inert [2, 5]
+  12 D=-7          |   2    0    0    1    2    0 | [7] | split [2] inert [3, 5]
+  14 D=-8          |   1    2    0    0    2    0 | [2] | split [3] inert [5, 7]
+    (raw count of elements of norm q in the maximal order, divided by |O^x|/2 -- the Brandt convention):
+     cell  0 D=-4 (time)  principal ideals of norm 2,3,5,7: [1, 0, 2, 0]
+     cell 11 D=-3 (space) principal ideals of norm 2,3,5,7: [0, 1, 0, 2]
+     cell 12 D=-7         principal ideals of norm 2,3,5,7: [2, 0, 0, 1]
+     cell 14 D=-8         principal ideals of norm 2,3,5,7: [1, 2, 0, 0]
+(c) golden newform a_q at q = 2,3,5,7,11,13:
+     q= 2  a_q = a0         trace  -1  norm  -1  rational: False
+     q= 3  a_q = -a0 - 1    trace  -1  norm  -1  rational: False
+     q= 5  a_q = -1         trace  -2  norm   1  rational: True
+     q= 7  a_q = a0 - 2     trace  -5  norm   5  rational: False
+     q=11  a_q = 0          trace   0  norm   0  rational: True
+     q=13  a_q = -a0 - 3    trace  -5  norm   5  rational: False
+(d) alpha digit rows by corner (receipt 98): time corner {g(1), g(-1), Re g(i), Im g(i)} = gauge scalar + photon triple;
+    space corner {mod3_1, mod3_2} = colour pair; centre {g'(1), g'(-1)} = the (3,4,5) pair.
+(e) Weyl-Ricci at q = 2,3,5,7 (Ch6 6.2.2b): Weyl = q^2-3q+1 = [-1, 1, 11, 29] ; Ricci = Norm(a_q) = [-1, -1, 1, 5]

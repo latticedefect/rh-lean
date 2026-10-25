@@ -1,0 +1,158 @@
+{
+  "BH_times144_at_sqrt2": [
+    "1152",
+    "648",
+    "729/8"
+  ],
+  "T11_rank": 13,
+  "E12E4_cusp_coefficient": "825552000/2499347",
+  "LeechE4_cusp_coefficient": "851760/3617",
+  "CRT_prime2": {
+    "tau2": -24,
+    "f16_a2": 216,
+    "sigma15_2_mod3617": 216
+  },
+  "CCM_moments": [
+    "1",
+    "1/2",
+    "7/4",
+    "139/8",
+    "5473/16"
+  ],
+  "checks": [
+    {
+      "name": "BH_Delta2",
+      "passed": true
+    },
+    {
+      "name": "BH_Delta4",
+      "passed": true
+    },
+    {
+      "name": "BH_Delta6",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n1_w0.333333",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n1_w1.414213",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n1_w3.000000",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n2_w0.333333",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n2_w1.414213",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n2_w3.000000",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n3_w0.333333",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n3_w1.414213",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n3_w3.000000",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n4_w0.333333",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n4_w1.414213",
+      "passed": true
+    },
+    {
+      "name": "BH_Gamma_n4_w3.000000",
+      "passed": true
+    },
+    {
+      "name": "golden_discriminants_sum_product",
+      "passed": true
+    },
+    {
+      "name": "trace_minus1_is_not_golden_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "Hecke4_correct",
+      "passed": true
+    },
+    {
+      "name": "Hecke8_not_double_iterate",
+      "passed": true
+    },
+    {
+      "name": "Hecke4_Eisenstein7_Hecke8_Eisenstein15",
+      "passed": true
+    },
+    {
+      "name": "T11_cusp_trace_zero_not_zero_operator",
+      "passed": true
+    },
+    {
+      "name": "positive_240_theta_identity_preserved",
+      "passed": true
+    },
+    {
+      "name": "BW32_theta_coefficients",
+      "passed": true
+    },
+    {
+      "name": "incorrect_intermediate_coefficient_detected",
+      "passed": true
+    },
+    {
+      "name": "Leech_character_is_j_minus720",
+      "passed": true
+    },
+    {
+      "name": "CRT_different_coefficients_already_at2",
+      "passed": true
+    },
+    {
+      "name": "two_hyperbolic_planes_rank36_signature2_34",
+      "passed": true
+    },
+    {
+      "name": "rootless_definite_part_does_not_remove_hyperbolic_norm2",
+      "passed": true
+    },
+    {
+      "name": "Spin8_rank4_not8",
+      "passed": true
+    },
+    {
+      "name": "CCM_moments",
+      "passed": true
+    },
+    {
+      "name": "blocked_trace8_odd_5_power",
+      "passed": true
+    },
+    {
+      "name": "blocked_trace13_odd_5_power",
+      "passed": true
+    },
+    {
+      "name": "blocked_trace167_odd_5_power",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "chapter_sha256": "2347687973d379fdf6f800b35d3343e9beb69a43d94e85b69195c48e15ff7854"
+}

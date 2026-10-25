@@ -1,0 +1,53 @@
+==========================================================================
+069a: THE THETA RIEMANN-ROCH — rails (vdG-Schoof Prop 1)
+==========================================================================
+
+PART A — F = Q: the exact linear clock h0(D_x) - h0(D_{-x}) = x
+    x    |  h0(x)        |  RR dev       | dh0/dx (num)
+   0.00  |   0.08290152 |   +0.000e+00 | 0.50000000
+   0.25  |   0.26119747 |   -9.861e-32 | 0.88464987
+   0.50  |   0.50039101 |   +9.861e-32 | 0.99332310
+   0.75  |   0.75000154 |   +2.958e-31 | 0.99995675
+   1.00  |   1.00000000 |   -9.861e-32 | 0.99999999
+   1.25  |   1.25000000 |   +0.000e+00 | 1.00000000
+   1.50  |   1.50000000 |   +1.972e-31 | 1.00000000
+   1.75  |   1.75000000 |   +0.000e+00 | 1.00000000
+   2.00  |   2.00000000 |   +3.944e-31 | 1.00000000
+   2.25  |   2.25000000 |   +0.000e+00 | 1.00000000
+   2.50  |   2.50000000 |   +3.944e-31 | 1.00000000
+   2.75  |   2.75000000 |   -3.944e-31 | 1.00000000
+   3.00  |   3.00000000 |   +3.944e-31 | 1.00000000
+  crease value h0(0) = 0.082901520031 = log theta(i) = log(pi^{1/4}/Gamma(3/4))
+  => RR EXACT at <=1e-25 across the sweep; slope -> 1 (canonical,
+     zero anomaly) — the steady linear clock as an arithmetic identity.
+
+PART B — F = Q(sqrt5): the golden clock (period = log phi) + RR
+    x      |  h0(D_x)      |  h0(x + log phi)  | period dev
+   0.0000  |  0.004049474 |    0.004049474    | +0.00e+00
+   0.1000  |  0.003867020 |    0.003867020    | +0.00e+00
+   0.2000  |  0.003588918 |    0.003588918    | +0.00e+00
+   0.3300  |  0.003705139 |    0.003705139    | +0.00e+00
+  => h0 periodic with period R = log(phi) = 0.481211825060 — the golden unit
+     clock IS the theta divisor's exact period (vdG-S Ex. 2 verified).
+
+  canonical duality (deg kappa = log 5; kappa - D coords = -u with
+  ideal the inverse different (1/sqrt5)O_F):
+    u = 0.0 : h0(D) - h0(k-D) = -0.804718956  vs  degD - (1/2)log5 = -0.804718956  dev 6.9e-31
+    u = 0.3 : h0(D) - h0(k-D) = -0.204718956  vs  degD - (1/2)log5 = -0.204718956  dev 6.4e-31
+    u = 0.7 : h0(D) - h0(k-D) = +0.595281044  vs  degD - (1/2)log5 = +0.595281044  dev 2.0e-31
+  => the EXACT archimedean Riemann-Roch verified in-engine for the
+     golden field (Poisson/Hecke FE, their Prop 1).
+
+PART C — THE BRIDGE (receipt 069b, posed): the sharp bi-cutoff count
+(Connes B_Lambda; deficiency = the zeros) vs this Gaussian count (exact
+RR, zero anomaly). Matching: deg D = x <-> the window scale (the trace
+counterterm 2F(0) ln Lambda per sign-fold, Cor 15.2). The inch in this
+language = the sharp-vs-Gaussian cutoff difference = the prolate angle
+(LPS), now with an EXACT identity anchoring the Gaussian side. The
+program's three doors gain a fourth equivalent face: RH = the sharp
+count tracks the exact-RR count (von Mangoldt's N(T) vs theta-RR's
+prediction). Next: (i) read pp. 9-21 (the genus, the two-variable zeta
+— Lagarias-Rains territory); (ii) 069b = compute the bi-cutoff
+dimension surrogate (the 034c density integral) against dh0/dx at
+matched scale, both fields Q and Q(sqrt5).
+[JSON -> _out/069a_theta_rr.json]

@@ -1,0 +1,27 @@
+{
+  "status": "all independent exact Python checks passed; Lean verification is separate",
+  "export_sha256": "392f517792b7036c60fdde6a5f2b6b1252589c96720de47139a954fd242eee38",
+  "checker_sha256": "c9ec6e0f21ec67696fb81f53761434042312edcfc73da0a385cfe0da52d82e91",
+  "lean_B167_sha256": "006abf78e5f12c4d6a5e4ece8171220589920916b5aae81d99acefd0f6d96d55",
+  "lean_B167_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/BrandtData.lean",
+  "export_parent_B167_path": "/Users/tbids/Projects/New Physics/thesis_final/lean/Framework/Brandt/BrandtMatrix167.lean",
+  "forms": 225,
+  "box_points": 32591,
+  "maximum_box_points": 3773,
+  "shell_vectors_with_pair_multiplicity": 98,
+  "checks": [
+    "class-order literal data",
+    "integer quaternion norm factorization",
+    "scaled inverse identity",
+    "strict coordinate bounds",
+    "full bounded enumeration",
+    "exported vectors",
+    "norm-two quaternion coordinates",
+    "all 225 Brandt counts"
+  ],
+  "not_certified_here": [
+    "ideal-class classification",
+    "arithmetic-to-Weil comparison",
+    "RH"
+  ]
+}

@@ -1,0 +1,46 @@
+=== 1. the octonion algebra ===
+  e_i^2 = -1 for i>0 : True
+  anticommutative on imaginaries : True
+  norm multiplicative N(xy)=N(x)N(y) : True
+  associative on 216 random triples : 96  -> NON-associative
+  alternative (xx)y = x(xy) : True
+
+=== 2. the 240 unit octavians ===
+  count 16 + 112 + 112 : 16 224  total 240  distinct 240
+  all of norm 1        : True
+  closed under multiplication (sampled) : False  -> a Moufang loop of order 240
+  lattice rank : 8   det(2*Gram) : 256  (E_8 has det 1)
+
+=== 3. the golden fold on the 240 units ===
+  M^2 + M - I = 0 : True
+  shells on the UNIT octavians : 12 + 12  (norms 0.0527864045000 , 0.947213595500)
+  is the inner shell closed under octonion multiplication ? 0/12
+  is the outer shell closed under octonion multiplication ? 0/12
+  does inner * outer land in outer ?                       0/12
+
+=== 4. the Fano plane ===
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/78_octavians_and_the_fold.sage.py", line 161, in <module>
+    Fano = PGL(_sage_const_3 , GF(_sage_const_2 ))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sage/misc/classcall_metaclass.pyx", line 321, in sage.misc.classcall_metaclass.ClasscallMetaclass.__call__ (build/cythonized/sage/misc/classcall_metaclass.c:3209)
+  File "sage/misc/cachefunc.pyx", line 1024, in sage.misc.cachefunc.CachedFunction.__call__ (build/cythonized/sage/misc/cachefunc.c:8936)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup_named.py", line 144, in __classcall__
+    return super().__classcall__(cls, *args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sage/misc/cachefunc.pyx", line 1024, in sage.misc.cachefunc.CachedFunction.__call__ (build/cythonized/sage/misc/cachefunc.c:8936)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/structure/unique_representation.py", line 1113, in __classcall__
+    return super().__classcall__(cls, *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/structure/unique_representation.py", line 597, in __classcall__
+    instance = typecall(cls, *args, **options)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sage/misc/classcall_metaclass.pyx", line 472, in sage.misc.classcall_metaclass.typecall (build/cythonized/sage/misc/classcall_metaclass.c:3663)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup_named.py", line 2692, in __init__
+    PermutationGroup_generic.__init__(self, gap_group=id)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/groups/perm_gps/permgroup.py", line 499, in __init__
+    self._libgap = libgap.eval(gap_group)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "sage/libs/gap/libgap.pyx", line 399, in sage.libs.gap.libgap.Gap.eval (build/cythonized/sage/libs/gap/libgap.c:7793)
+  File "sage/libs/gap/util.pyx", line 361, in sage.libs.gap.util.gap_eval (build/cythonized/sage/libs/gap/util.c:8476)
+sage.libs.gap.util.GAPError: Error, Variable: 'Finite' must have a value

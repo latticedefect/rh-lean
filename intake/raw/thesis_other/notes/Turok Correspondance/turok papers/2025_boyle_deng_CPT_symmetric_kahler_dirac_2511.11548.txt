@@ -1,0 +1,354 @@
+                                                                     CP T -Symmetric Kähler–Dirac Fermions
+
+                                                                           Latham Boyle1,2∗ and Wei-Ning Deng3,4†
+                                                   1
+                                                       Higgs Centre for Theoretical Physics, University of Edinburgh, Edinburgh, EH9 3FD, UK
+                                                         2
+                                                           Perimeter Institute for Theoretical Physics, Waterloo, Ontario, N2L 2Y5, Canada
+                                                               3
+                                                                 Cavendish Laboratory, J.J. Thomson Avenue, Cambridge, CB3 0HE, UK
+                                                             4
+                                                               Kavli Institute for Cosmology, Madingley Road, Cambridge, CB3 0HA, UK
+                                                                                      (Dated: November 17, 2025)
+                                                   Kähler–Dirac (KD) spinors have generated excitement in the lattice gauge theory community, as
+                                                a way to (i) deal with the “fermion doubling” problems that plague ordinary (Dirac, Majorana, or
+                                                Weyl) spinors when discretized on a lattice, and (ii) help explain the structure of the standard model.
+                                                But if one naively quantizes this theory in Lorentzian signature, problems arise: half the KD fields
+                                                have the “wrong sign” Lagrangian, and give rise to negative norm states. Here we propose a new
+                                                resolution/interpretation: the KD field actually lives on a two-sheeted spacetime, with the sheets
+                                                related by P T symmetry or, alternatively, by i ↔ −i. And, to avoid any unphysical interactions
+                                                between the two sheets, the KD field obeys a reality condition (which we call the “KD-Majorana
+
+
+
+
+arXiv:2511.11548v1 [hep-th] 14 Nov 2025
+                                                condition”), which forces every particle on one sheet to be accompanied by a mirror (anti-)particle
+                                                on the other sheet. We discuss how the standard model fits in this framework, how the fermion
+                                                (kinetic and Yukawa) terms simplify, and how it may relate to the CPT-symmetric universe model.
+
+
+                                             Introduction: The standard model is a chi-              equivalent to another popular method called stag-
+                                          ral gauge theory (where left- and right-handed             gered fermions [16]; but it is conceptually superior
+                                          fermions transform differently under gauge trans-          as it generalizes to an arbitrary cell complex in an
+                                          formations) [1–3]. We know how to treat such the-          arbitrary curved spacetime. Moreover, when one
+                                          ories in perturbation theory, but not how to de-           considers chiral or “restricted” KD fermions, one
+                                          fine them non-perturbatively (and on the lattice           is naturally led by anomaly considerations to mul-
+                                          in particular) [4–6]. This is an important problem         tiplets of four restricted Kähler–Dirac fields which
+                                          of principle: it suggests that we are missing some-        automatically transform like a single generation
+                                          thing important about the geometric meaning of             of fermions in the Pati-Salam unification scheme
+                                          spinors and their relationship to spacetime.               [17, 18], raising hope that this improved geomet-
+                                             Wilson’s formulation of lattice gauge theory [7]        rical picture of fermions may also help explain the
+                                          works beautifully for bosonic fields, since each such      symmetry structure of the standard model.
+                                          field’s geometric meaning dictates how it should              Since simulations are usually done in Euclidean
+                                          live on the lattice: 0-form (scalar fields) live on        space, KD fermions are usually studied in Eu-
+                                          0-cells (vertices), 1-forms (gauge fields) lives on        clidean signature. However, given the above moti-
+                                          1-cells (links), 2-forms (fields strengths) lives on       vations suggesting that they are of particular inter-
+                                          2-cells (plaquets), etc; and we can apply the well-        est, it is natural to consider their quantization and
+                                          developed formalism for discrete exterior calculus         physical properties in Lorentzian signature, which
+                                          on a discrete cell complex (see e.g. [8, 9]).              is the subject of this letter.
+                                             However, when spinors enter the story, prob-               As we shall review, in Lorentzian space, KD
+                                          lems arise: since they do not have a natural               theory naively seems to have a problematic La-
+                                          p-form interpretation, they are traditionally dis-         grangian, which has the “wrong sign” for half of
+                                          cretized by placing them on the vertices of the lat-       the fields. Here we propose a solution: the fields
+                                          tice/complex; but then, in the continuum limit,            live on “two sheets of spacetime” which are related
+                                          one finds more fermions than expected [4, 5]; and,         by a P T symmetry or, equivalently, by swapping
+                                          if one starts with a chiral theory then, after dis-        i ↔ −i. Then, on both sheets, the states have pos-
+                                          cretizing and taking the continuum limit, one ends         itive energy and positive norm. We then discuss
+                                          up with a non-chiral theory [10–12]. These are the         how this framework fits the standard model, how
+                                          “fermion doubling” problems.                               the Yukawa terms neatly simplify, and how it re-
+                                             Kähler–Dirac (KD) fermions [13] are a lead-            lates to the CPT-symmetric universe idea [19–22].
+                                          ing approach to deal with these problems. These              Basics: In this letter, we adopt the (+, −, −, −)
+                                          are variants of Dirac fermions that also have              metric signature. The KD action is
+                                          a dual interpretation in terms of p-forms, so                                         Z
+                                          that they may be naturally discretized on a lat-
+                                                                                                      SKD = ⟨Φ̄|(K − m)Φ⟩ = (⋆Φ̄) ∧ (K − m)Φ (1)
+                                          tice, with no discrepancy between the discrete
+                                          and continuum theories – both theories share                           P4
+                                          the same (co)homological properties, without un-           where Φ = p=0 φµ1 ...µp dxµ1 ∧. . .∧dxµp is a poly-
+                                          wanted doublers [4, 14, 15]. For a cubic lattice in        form field (a sum of a 0-form, 1-form, 2-form, etc),
+                                          flat space, this KD approach was shown [15] to be          ∗ is the Hodge star operator, and K = d − d† ,
+                                                                                                                 2
+
+where d is the exterior derivative and d† = ⋆d⋆ is         half the fields have “wrong sign” Lagrangian. To
+its adjoint. Varying yields the KD equation                see this, diagonalize the extra γ 0 : γ 0 = ΩΛΩT ,
+                                                           with Λ = diag(1, 1, −1, −1) and Ω = (ΩT )−1 ∈
+                 (d − d† − m)Φ = 0.                 (2)    O(4). In terms of Ψ′ ≡ ΨΩ, the action is:
+Note that the KD operator K squares to the
+                                                                           Z
+Hodge-de Rham operator, −K 2 = dd† + d† d = □,                    SKD = d4 x Tr[ΛΨ′† γ 0 (i∂/ − m)Ψ′ ].  (6)
+the wave operator on forms.
+  In 4D, Φ is a sum of p-forms with p = 0, . . . , 4,      In other words, if we split Ψ′ into its four columns
+with 1 + 4 + 6 + 4 + 1 = 16 complex components;            Ψ′ = (ψ1′ , · · · , ψ4′ ), the KD Lagrangian splits into
+and the replacement dxµ → γ µ , assembles these            four ordinary Dirac Lagrangians, with overall signs
+components into a 4 × 4 matrix Ψ:                          determined by Λ: the first two (last two) columns
+                                                           have the right (wrong) sign, respectively.
+                  4                                           If we follow the standard quantization proce-
+                  X 1
+             Ψ=            ϕµ1 ...µp γ µ1 ...µp ,   (3)    dure, such wrong-sign fields lead to negative-norm
+                  p=0
+                      p!
+                                                           states (ghosts), so at first sight we might conclude
+where γ µ1 ...µp is the antisymmetrized product of         that the theory is simply unphysical. However, as
+gamma matrices. Written in terms of the 4 × 4              nicely explained in [23], an overall minus sign in
+KD spinor field Ψ, the KD equation (2) becomes             front of the action corresponds to a reversal of the
+                                                           arrow of causality in quantum theory; or, more
+                 (iγ µ ∂µ − m)Ψ = 0,                (4)    correctly, parity and time (P T ) reversal (see be-
+                                                           low). A field with a “wrong-sign” action should
+so if we split Ψ into its four columns Ψ =                 be quantized using anti-time-ordered propagators
+(ψ1 , · · · , ψ4 ), each column obeys the ordinary         (rather than time-ordered, Feynman propagators).
+Dirac equation; and the KD action (1) becomes                 In the present theory, this suggests a picture in
+              Z                                            which there are two sheets of spacetime – one with
+ SKD = d4 x Tr[Ψ̄(i∂      / −m)Ψ], Ψ̄ ≡ γ 0 Ψ† γ 0 . (5)   its arrow of causality pointing forward, and the
+                                                           other pointing backward. The Λii = +1 spinors,
+Note that, compared to the usual definition of Ψ̄,         or the first two columns of Ψ′ , live on the “for-
+this definition has a crucial extra γ 0 on the left.       ward” sheet, while the Λii = −1 spinors, or the
+   With this extra γ 0 , the action is invariant under     last two columns in Ψ′ , live on the “backward”
+a Lorentz transformation x → Λx, with Ψ trans-             sheet. Indeed, the two sheets are P T mirror to
+forming as Ψ → UΛ ΨUΛ−1 (where UΛ is the 4 × 4             each other, since an inversion of the coordinates
+Dirac spinor representation of Λ). Since this trans-       xµ → −xµ on the Λii = −1 sheet flips the Dirac
+formation involves two copies of UΛ , it has integer       operator i∂/ → −i∂/ , and hence the action on that
+spin, and seems bosonic (reflecting its bosonic, p-        sheet, so that it looks identical to the action on
+form roots). So is Ψ a boson or a fermion?                 the Λii = +1 sheet!
+   To clarify this point, note that the action (5) ac-        Another (possibly more convenient) way to view
+tually has a larger symmetry Spin(3, 1) × U (2, 2):        it is that the “two sheets” have the same spacetime
+i.e. it is invariant under a Lorentz transformation        orientation, but instead use different square roots
+where Ψ transforms as Ψ → UΛ ΨV , where V is               of −1 (again, see [23]): where “our sheet” uses
+any element of the group U (2, 2) = {V |V ΛV † =           +i, the “other sheet” uses −i (in particular, in
+Λ}, where Λ = diag(1, 1, −1, −1). So the left-             the laws of quantum mechanics). For example the
+acting UΛ corresponds to the Lorentz group (under          plane wave e−ip·x on this sheet corresponds to eip·x
+which Ψ transforms like a spinor), while the right         on the other sheet; and quantum mechanics sums
+acting V is a U (2, 2) internal symmetry (since            over eiS , canonically quantizes using [x, p] = i, or
+Ψ → ΨV is still a symmetry in the absence of               evolves using Ȧ = i[H, A] on our sheet, but uses
+a Lorentz transformation). However, when we re-            e−iS , [x, p] = −i and Ȧ = −i[H, A] on the other.
+strict to the diagonal subgroup V = UΛ−1 (a certain           Both pictures fix the KD theory, yielding posi-
+combination of a Lorentz transformation and an             tive energy, positive norm states on both sheets.
+internal symmetry transformation), Ψ transforms
+as if it were a polyform field (which is why it lives        KD-Majorana condition: If “our” standard
+nicely on a lattice or more general cell complex).         model particles live on “our” sheet, what are the
+The spinorial nature of Ψ agrees with the fact that,       particles on the other sheet? This raises two prob-
+to make sense of the quantization below, we must           lems. First, we must avoid any interactions be-
+treat Ψ as an Grassmann-valued field, and quan-            tween the two sheets that would violate causality
+tize using fermionic anti-commutation relations.           or otherwise conflict with experiment. Second, if
+                                                           we manage to make the two sheets independent
+  Two sheeted spacetime: The extra γ 0 in the              yet non-interacting, we would have effectively dou-
+action (5) naively causes problems, since it implies       bled the number of particles or complexity in the
+                                                                                                                      3
+
+standard model, in a way that could not be tested            with ∂/ = σ µ ∂µ , ∂/¯ = σ̄ µ ∂µ . First note that, before
+experimentally.                                              imposing the KD Majorana condition, this actu-
+  Fortunately, there is an elegant solution to both          ally has a larger internal symmetry than we de-
+problems. Whereas the charge conjugate of a                  scribed previously: for (UΛ , VL , VR ) ∈ Spin(3, 1)×
+Dirac spinor is ψ c = iγ 2 ψ ∗ , the charge conjugate        U (2, 2)L × U (2, 2)R , it is symmetric under
+of a KD spinor is Ψc = (iγ 2 )Ψ∗ (iγ 2 ) [24, 25]; so
+instead of the usual Majorana condition ψc = ψ,                              (a b) → UΛL (a b)VL ,
+we can impose the “KD Majorana condition”[26]                                (c b) → UΛR (c d)VR                   (12)
+
+              Ψc ≡ (iγ 2 )Ψ∗ (iγ 2 ) = Ψ,              (7)   where VL and VR are independent 4 × 4 matri-
+                                                             ces, and UΛL and UΛR are the upper and lower
+or, equivalently, in terms of Ψ′ = ΨΩ,                       2 × 2 irreducible blocks of UΛ . But after impos-
+                                                             ing the KD Majorana condition (which forces d =
+   Ψ′c ≡ (iγ 2 )(Ψ′ )∗ β = Ψ′ ,    β ≡ ΩT (iγ 2 )Ω.    (8)   −σ 2 a∗ σ 2 and c = σ 2 b∗ σ 2 ), we must impose UΛR =
+                                                             (iσ 2 )UΛL∗ (iσ 2 ) (which was already true) and VR =
+Note that this Majorana condition is Lorentz                 (iγ 2 )VL∗ (iγ 2 ), so that the two internal U (2, 2)’s are
+covariant with respect to both the left-acting               no longer independent, and the symmetry is re-
+(Ψ → UΛ Ψ) and left-right-acting (Ψ → UΛ ΨUΛ−1 )             duced to Spin(3, 1)Lorentz × U (2, 2)internal .
+Lorentz transformations.
+   With this definition, the KD Majorana condi-                 Relation to the Standard Model (SM): On
+tion is a kind of CPT symmetry, since the charge             the one hand, a single SM generation (including
+conjugate of a LH (RH) particle in the forward               a RH neutrino) is described by 16 Weyl spinor
+sheet, become RH (LH) anti-particle in the (PT-              fields. On the other hand, a single KD field sat-
+relatd) backward sheet, and vice versa, in the sense         isfying the KD-Majorana condition contains two
+that (for example)                                           Dirac spinors, or four Weyl spinors. As a result,
+                                                             four KD Majorana fields are required to represent
+                        Ψc = 0, 0, −ψ2c , ψ1c . (9)
+                                            
+   Ψ = ψ1 , ψ2 , 0, 0                                        a full generation. We borrow the idea from the
+                                                             Pati-Salam unification scheme [27] and its imple-
+(Note that ψ1c , ψ2c have swapped positions.) So, if         mentation via KD fermions [18] to allocate leptons
+Ψ′ satisfies the Kähler–Dirac version of the Majo-                                             ′
+                                                             and quarks into the four copies ΨA=0,...,3 .
+rana condition, its four columns have the form                  The first copy represents leptons:
+               Ψ′ = (ψ1 , ψ2 , −ψ2c , ψ1c ).
+                                                                                                         
+                                                      (10)                                  νL eL 0 0
+                                                               Ψ′0 = χ0 +χc0 , where χ0 =                   , (13)
+                                                                                            νR eR 0 0
+   Just as an ordinary Majorana spinor cannot
+make a particle on its own, but instead creates a            where all the entries in this matrix are 2-
+LH particle in symmetric combination with its RH             component Weyl spinors. The next three copies
+anti-particle, a KD-Majorana spinor cannot create            (Ψ′i=1,2,3 ) represent the three colors of quarks:
+a LH particle on the forward sheet on its own, but                                          i i          
+will always create a LH particle on the forward                                              uL dL 0 0
+                                                              Ψ′i = χi + χci , where χi =                   , (14)
+sheet in combination with a RH anti-particle on                                              uiR diR 0 0
+the backward sheet, such that their superposition
+                                                               Let us see how we can rewrite all the fermion
+is invariant under Ψ → Ψc . In a sense, we have a
+                                                             terms in the standard model in this language.
+sheet and anti-sheet, and the KD Majorana condi-
+                                                               The SM fermion kinetic terms neatly unify as
+tion requires an invariant combination of the two.
+   Note that, from the ordinary (single-sheeted)              LKD = Tr[Ψ̄A (i∂/ )ΨA ] = Tr[ΛΨA′† γ 0 (i∂/ )ΨA′ ], (15)
+perspective, if we impose the KD Majorana condi-
+tion (and regard Ψ as a Grassmann variable), the             where A = 0, . . . , 3 is summed over. In addition
+KD action vanishes identically, because the action           to the Spin(3, 1)Lorentz × U (2, 2)internal symmetry
+from one sheet precisely cancels the action from             described in the previous section, this action now
+the other. But since the two sheets carry two dif-           also has an internal SU (4) symmetry permuting
+ferent values of (−1), their contributions to the            the four copies of Ψ′ (in the fundamental irrep of
+path integral do not subtract in this way.                   SU (4)). Gauging an SU (3) subgroup of SU (4),
+   To understand the full symmetry
+                                      of a single KD       and an SU (2) × U (1) subgroup of U (2, 2) (re-
+                                 a  b                        placing ∂/ by the appropriate covariant derivative)
+Majorana field, write Ψ′ =               in 2 × 2 block
+                                 c d                         yields the standard model fermion kinetic terms
+form, so the KD action (6) (with m = 0) becomes              (including gauge interactions).
+                                                               Yukawa couplings: Having outlined the ki-
+          Z
+  SKD = d4 xTr[a† ∂  /¯a − b† ∂
+                              /¯b + c† ∂
+                                       / c − d† ∂
+                                                / d] (11)    netic structure, we now rewrite the Yukawa cou-
+                                                                                                                                4
+
+plings in the KD formulation. Recall that the stan-                         include RH neutrinos) is the neutrino Majorana
+dard Yukawa Lagrangian LY (including a right-                               mass term LM , which takes the form
+handed neutrino) is as follows:
+                                                                                          LM = ν̄Rc,i νRj mij + h.c.         (22)
+h̃Tq̄Li ujR yuij +hTq̄Li djR ydij +h̃T ℓ̄Li νR
+                                             j ij
+                                               yν +hT ℓ̄Li ejR yeij +h.c.   where mij is a symmetric 3 × 3 matrix that, with-
+                                                 (16)                       out loss of generality, may be made real by ap-
+where h is the Higgs doublet and h̃ ≡ iσ 2 h∗ ; yuij ,                      propriate field redefinitions. In the KD formalism,
+uij    ij      ij
+  d , yν and ye are all complex 3 × 3 Yukawa ma-                            this takes the form
+trices (where i, j = 1, 2, 3 are the generation in-
+dices); qL = (uL , dL ) and ℓL = (νL , eL ) are the                                                     ′j   ij
+left-handed quark and lepton doublets (written as                                                b ′i
+                                                                                         LM = Tr[Ψ A,R ΨA,R MA ]             (23)
+2 × 2 matrices); and, in this section, we revert to                         where gauge invariance restricts the Majorana
+the standard (non-KD) bar notation for spinors                              mass matrix Mij
+             † 0                                                                             A to the form
+(e.g. q̄L = qL γ , without a extra γ 0 on the left).
+                                                                                          0 Mcij 0
+                                                                                                                        
+   The Yukawa couplings may be neatly com-                                                                            0 0
+                                                                               Mij  =                 δ   , M ij
+                                                                                                                 =            .
+pressed in the KD formalism as follows:                                           A      M ij 0         A            mij 0
+                                                                                                                             (24)
+                      b ′i   ′j   ij
+           LY = Tr[HT Ψ A,L ΨA,R YA ] + h.c.                      (17)        Note that, just as for the free KD theory above,
+                                                                            the KD Majorana condition implies that in all the
+where Ψ b ′ ≡ ΛΨ′† γ 0 and the KD Higgs field H and                         standard model fermion terms (kinetic, Yukawa,
+Yukawa couplings YA     ij
+                           are explained below.                             and Majorana mass), the actions on the two sheets
+   Let us demonstrate how the above expression                              are precisely equal (i.e. they naively cancel from a
+works explicitly for the lepton sector (A = 0). The                         one-sheeted perspective).
+building blocks are the 4×4 matrices for the lepton                            Discussion and Future work: It is natural to
+field Ψ0 , Higgs field H, and Yukawa couplings Y0 :                         wonder about the physical implications of this two
+                                                                            sheeted spacetime picture (with a KD-Majorana
+                                       0 ℓcR
+                                             
+        ′       ℓL 0           ′                                            symmetry relating the two sheets).
+      Ψ0,L =               , Ψ0,R =                    (18)
+                 0 ℓcL                ℓR 0                                     In particular, it is intriguing to speculate about
+                 
+            H 0                                                             implications for cosmology. One can imagine
+    H=               , where H = H c = (h̃, h) (19)
+            0 Hc                                                            the forward and backward sheets are “after” and
+          ij        
+                            Y0ij = diag(yνij , yeij ),                      “before” the Big Bang, and are joined at bang
+           Y0    0
+ Y0ij =                 ,                              (20)                 itself [28].   This picture seems strikingly re-
+            0 Y0c,ij Y0c,ij = diag(yeij∗ , yνij∗ ),                         lated to the CPT-Symmetric Universe picture ex-
+                                                                            plained in [19–22, 28], in which the Big Bang
+where H c = σ 2 H ∗ σ 2 , Y0c,ij = σ 2 Y0ij,∗ σ 2 .                         is a mirror at which two sheets of spacetime (a
+  We then apply them to extend eq. (17):                                    universe/anti-universe pair, related by CPT sym-
+                                                                            metry) are joined. This cosmological picture was
+            e ′i Ψ′j Y ij ]
+      Tr[HT Ψ                                                               originally motivated by the observed properties of
+              0,L 0,R 0
+                                                                            the primordial universe (in particular, the reflect-
+       = Tr[H T ℓ̄Li ℓRj Y0ij ] − Tr[HcT ℓ̄Lc,i ℓRc,j Y0c,ij ].
+                                                                            ing boundary conditions that cosmological pertur-
+The first/second term represents the Yukawa cou-                            bations are observed to obey when we follow them
+plings on the forward/backward sheet.                                       back to the beginning of the radiation era [19]).
+                                                                            But why did they obey reflecting boundary con-
+   To see this, let us further expand the 2 × 2 com-
+                                                                            ditions at early times? That is why was the Big
+ponents. The first term Tr[H T ℓ̄Li ℓjR Y0ij ] becomes:
+                                                                            Bang a CPT mirror? It seems the KD Majorana
+ Tr[H T ℓ̄Li ℓjR Y0ij ] = h̃T ℓ̄Li νR
+                                    j ij
+                                      yν + hT ℓ̄Li ejR yeij . (21)          condition suggested here (in order to make sense
+                                                                            of KD fermions) provides an elegant explanation.
+This reproduces the two Yukawa coupling terms                                  Relatedly, the “black mirror” was recently pro-
+for the lepton sector. Similarly, by expanding the                          posed alternative to the standard black hole. In
+second term in eq. (20), we get the corresponding                           the new picture, the black hole interior does not
+terms for anti-particles on the “other” sheet.                              exist, and the black hole horizon is instead a mir-
+  Following the same method, the calculation                                ror connecting our exterior to the “other” exte-
+for the quark sector (Ψi ) generates all remaining                          rior (i.e. another mirror connecting our universe
+Yukawa couplings of the Standard Model. Thus,                               to its anti-universe) [29], so each infalling particle
+(17) successfully unifies all Yukawa interactions.                          from our universe annihilates with its correspond-
+                                                                            ing anti-particle from the anti-universe at the hori-
+   Neutrino Majorana mass term: The last                                    zon. The KD Majorana condition explains why
+fermion term in the standard model (when we                                 infalling particles are paired up in this way.
+                                                                                                                  5
+
+   A forthcoming companion paper [30] will ex-            [8] M. Desbrun, A. N. Hirani, M. Leok, and J. E.
+plain how KD fermions also suggest a new ap-                  Marsden, arXiv preprint math/0508341 (2005).
+proach (building on [17, 18]) to putting chiral           [9] M. Desbrun, E. Kanso, and Y. Tong, in ACM SIG-
+gauge theory on the lattice.                                  GRAPH 2006 Courses (2006) pp. 39–54.
+                                                         [10] H. B. Nielsen and M. Ninomiya, Phys. Lett. B
+   Note: Shortly before posting this paper, we                105, 219 (1981).
+became aware that Catterall and Hubisz are also          [11] H. B. Nielsen and M. Ninomiya, Nucl. Phys. B
+preparing a forthcoming related paper (on quan-               185, 20 (1981), [Erratum: Nucl.Phys.B 195, 541
+tizing the Lorentzian Kahler-Dirac theory). Their             (1982)].
+picture is different but has some overlap with ours.     [12] H. B. Nielsen and M. Ninomiya, Nucl. Phys. B
+                                                              193, 173 (1981).
+   Acknowledgements: We are grateful to Si-              [13] E. Kähler, Abhandlungen aus dem Mathematis-
+                                                              chen Seminar der Universität Hamburg 25, 192
+mon Catterall, Jay, Hubisz, Sotiris Mygdalas, Neil
+                                                              (1962).
+Turok, and Vatsalya Vaibhav for valuable and in-         [14] J. M. Rabin, Nuclear Physics B 201, 315 (1982).
+sightful comments and discussion, and to Catter-         [15] P. Becher and H. Joos, Zeitschrift für Physik C
+all and Hubisz for sharing their unpublished notes.           Particles and Fields 15, 343 (1982).
+LB is supported by the STFC Consolidated Grant           [16] J. B. Kogut and L. Susskind, Phys. Rev. D 11,
+‘Particle Physics at the Higgs Centre’. WND                   395 (1975).
+is supported by a Cambridge Trusts Taiwanese             [17] S. Catterall, Phys. Rev. D 107, 014501 (2023),
+Scholarship. Research at the Perimeter Institute is           arXiv:2209.03828 [hep-lat].
+                                                         [18] S. Catterall, SciPost Phys. 16, 108 (2024),
+supported by the Government of Canada, through
+                                                              arXiv:2311.02487 [hep-lat].
+Innovation, Science and Economic Development,            [19] L. Boyle, K. Finn, and N. Turok, Phys. Rev. Lett.
+Canada and by the Province of Ontario through                 121, 251301 (2018), arXiv:1803.08928 [hep-ph].
+the Ministry of Research, Innovation and Science.        [20] L. Boyle, K. Finn, and N. Turok, Annals Phys.
+                                                              438, 168767 (2022), arXiv:1803.08930 [hep-ph].
+                                                         [21] N. Turok and L. Boyle, Phys. Lett. B 849, 138443
+                                                              (2024), arXiv:2201.07279 [hep-th].
+                                                         [22] L. Boyle and N. Turok, Phys. Lett. B 849, 138442
+  ∗
+     latham.boyle@ed.ac.uk                                    (2024), arXiv:2210.01142 [gr-qc].
+  †
+     wnd22@cam.ac.uk                                     [23] J. F. Donoghue and G. Menezes, Phys. Rev. Lett.
+ [1] T.-P. Cheng and L.-F. Li, Gauge Theory of El-            123, 171601 (2019), arXiv:1908.04170 [hep-th].
+     ementary Particle Physics (Oxford University        [24] S. Catterall, Phys. Rev. D 104, 014503 (2021),
+     Press, Oxford, UK, 1984).                                arXiv:2010.02290 [hep-lat].
+ [2] M. E. Peskin and D. V. Schroeder, An Intro-         [25] N. Butt, S. Catterall, A. Pradhan, and G. C.
+     duction to quantum field theory (Addison-Wesley,         Toga, Phys. Rev. D 104, 094504 (2021),
+     Reading, USA, 1995).                                     arXiv:2101.01026 [hep-th].
+ [3] M. D. Schwartz, Quantum Field Theory and the        [26] Note that the concept of KD-Majorana condition
+     Standard Model (Cambridge University Press,              is similar to the reduced Kähler–Dirac field men-
+     2014).                                                   tioned in [25]. In this letter, we further clarify its
+ [4] I. Montvay and G. Munster, Quantum fields on a           necessity and physical meaning.
+     lattice, Cambridge Monographs on Mathematical       [27] J. C. Pati and A. Salam, Phys. Rev. D 10,
+     Physics (Cambridge University Press, 1997).              275 (1974), [Erratum: Phys.Rev.D 11, 703–703
+ [5] J. Smit, Introduction to Quantum Fields on a Lat-        (1975)].
+     tice, Cambridge Lecture Notes in Physics (Cam-      [28] L. Boyle and N. Turok, (2021), arXiv:2109.06204
+     bridge University Press, 2002).                          [hep-th].
+ [6] C. Gattringer and C. B. Lang, Quantum chro-         [29] K. Tzanavaris, L. Boyle, and N. Turok, Black mir-
+     modynamics on the lattice, Vol. 788 (Springer,           rors: Cpt-symmetric alternatives to black holes
+     Berlin, 2010).                                           (2025), arXiv:2412.09558 [hep-th].
+ [7] K. G. Wilson, Phys. Rev. D 10, 2445 (1974).         [30] L. Boyle and V. Vaibhav, (to appear, 2025).
+

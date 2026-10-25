@@ -1,0 +1,11 @@
+Root-map Gram and adjacency eigenvalue: [60, 28]
+Root-graph squared-action pullback: 47040 I8
+Existing mirror-momentum kernel pullback: 960 I8
+Fifteen-cell average of the eight root modes: zero matrix
+Root adjacency quotient: 4 (ones15 - I15), not the Brandt matrix
+Existing two-step Hecke operator: T4=B2^2-2I; golden restriction=-I-B2
+Ward-correct two-step square pair: 75 I + 8 M, not 27 I
+explicit_fold Ward pair first three: [['1842092', 5, 8], ['2132072', 8, 1], ['2279780', 5, 4]]
+coxeter Ward pair first three: [['1658812', 5, 8], ['1972216', 8, 1], ['2123860', 5, 4]]
+Root-mode action minimum: {'minimum_slots': [5, 8], 'norm_square': 24404, 'next_norm_square': 29160, 'mirror_twice_action': 23427840, 'caveat': 'The six corner values and two prescribed depth-derived values remain constraints. Proportionality to Euclidean norm means the corner-only failure in receipt 177 persists.'}
+All assertions: PASS

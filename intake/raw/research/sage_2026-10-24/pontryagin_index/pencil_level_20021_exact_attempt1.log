@@ -1,0 +1,28 @@
+[p=20021    11.9s] H = 1669; Hecke matrices T_2, T_3 computed
+[p=20021    12.0s] u = 2 * monodromy weights; sum 1/u = 5005/6, (p-1)/24 = 5005/6: True; unit counts present [2, 6]
+Traceback (most recent call last):
+  File "sage/rings/polynomial/polynomial_element.pyx", line 9245, in sage.rings.polynomial.polynomial_element.Polynomial.number_of_roots_in_interval
+    return pari(pol).polsturm([a1, b1])
+  File "cypari2/auto_gen.pxi", line 28896, in cypari2.gen.Gen_base.polsturm
+    sig_on()
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 1073741824; maximum size: 1073741824)
+You can use pari.allocatemem() to change the stack size and try again
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Developer/new-physics/openai-math/research/sage_2026-10-24/pontryagin_index/pencil_level.sage.py", line 74, in <module>
+    cnt += m * g.number_of_roots_in_interval(_sage_const_0 , _sage_const_4  * q)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "sage/rings/polynomial/polynomial_element.pyx", line 9250, in sage.rings.polynomial.polynomial_element.Polynomial.number_of_roots_in_interval
+    return pari(pol2).polsturm([a1, b1])
+  File "cypari2/auto_gen.pxi", line 28896, in cypari2.gen.Gen_base.polsturm
+    sig_on()
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 1073741824; maximum size: 1073741824)
+You can use pari.allocatemem() to change the stack size and try again
+
+real	21m46.845s
+user	21m35.653s
+sys	0m2.345s

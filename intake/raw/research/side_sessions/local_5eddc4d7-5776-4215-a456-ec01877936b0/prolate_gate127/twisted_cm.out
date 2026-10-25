@@ -1,0 +1,78 @@
+== Part A, p = 167: 15 supersingular j's
+   assembled B(n) == Sage hecke_matrix(n), n <= 12: True
+   classes matched to j's: True
+   D =    -3: CM cells (class, mult) = [(11, 1)]
+   D =   -12: CM cells (class, mult) = [(2, 1)]
+   D =   -27: CM cells (class, mult) = [(13, 1)]
+   D =  -108: CM cells (class, mult) = [(14, 1), (8, 1), (7, 1)]
+   D =  -243: CM cells (class, mult) = [(3, 1), (10, 2)]
+
+   single cells (h = 1): r_O(n) = R_form(n) for n < cutoff
+     D =   -3  form x^2 + x*y + y^2  cutoff n = 56   (p/|D| = 55.67)
+     D =  -12  form x^2 + 3*y^2  cutoff n = 14   (p/|D| = 13.92)
+     D =  -27  form x^2 + x*y + 7*y^2  cutoff n = 8   (p/|D| = 6.19)
+
+   twisted CM vectors (h = 3)
+     D = -108 (L = Q(2^(1/3))): CM classes [14, 8, 7]
+       classical check (R0 - R1)/2 == a_rho(n) for (n,6)=1, n <= NMAX: True
+       S(n) == 6 a_rho(n): first failure at n = 5
+       n:        1    5    7   11   13   19   25   31   37   43
+       S(n):     6   -2  -10    0   -8   -8   -2   20  -22   14
+       6a(n):    6    0   -6    0   -6   -6    6   12   -6   12
+     D = -243 (L = Q(3^(1/3))): CM classes [3, 10, 10]
+       classical check (R0 - R1)/2 == a_rho(n) for (n,3)=1, n <= NMAX: True
+       S(n) == 6 a_rho(n): first failure at n = 1
+       n:        1    5    7   11   13   19   25   31   37   43
+       S(n):     4    4   -4    2   -4   -6   24   -4   12   -4
+       6a(n):    6    0   -6    0   -6   -6    6   -6   -6   -6
+
+== Part B: S(ell) = 6 a_rho(ell) for primes ell, larger p
+RuntimeError: forked subprocess raised:
+Traceback (most recent call last):
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/schemes/elliptic_curves/mod_poly.py", line 120, in classical_modular_polynomial
+    Phi = ZZ['X,Y'](_db[l])
+                    ~~~^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/databases/db_modular_polynomials.py", line 179, in __getitem__
+    coeff_list = _dbz_to_integer_list(modpol)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/databases/db_modular_polynomials.py", line 87, in _dbz_to_integer_list
+    data = _dbz_to_string(name)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/databases/db_modular_polynomials.py", line 63, in _dbz_to_string
+    raise FileNotFoundError('file not found in the Kohel database')
+FileNotFoundError: file not found in the Kohel database
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/schemes/elliptic_curves/mod_poly.py", line 123, in classical_modular_polynomial
+    pari_Phi = pari.polmodular(l)
+  File "cypari2/auto_instance.pxi", line 31418, in cypari2.pari_instance.Pari_auto.polmodular
+    sig_on()
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 1073741824; maximum size: 1073741824)
+You can use pari.allocatemem() to change the stack size and try again
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/parallel/use_fork.py", line 386, in _subprocess
+    value = False, f(*args, **kwds)
+                   ~^^^^^^^^^^^^^^^
+  File "/Users/tomblackburn/Library/Application Support/Claude/side-session-notes/local_5eddc4d7-5776-4215-a456-ec01877936b0/prolate_gate127/twisted_cm.sage.py", line 194, in S_prime
+    f = classical_modular_polynomial(ell, jx)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/schemes/elliptic_curves/mod_poly.py", line 165, in classical_modular_polynomial
+    return classical_modular_polynomial(l)(j, Y)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/schemes/elliptic_curves/mod_poly.py", line 125, in classical_modular_polynomial
+    raise NotImplementedError('modular polynomial is not in database and computing it on the fly is not yet implemented')
+NotImplementedError: modular polynomial is not in database and computing it on the fly is not yet implemented
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Library/Application Support/Claude/side-session-notes/local_5eddc4d7-5776-4215-a456-ec01877936b0/prolate_gate127/twisted_cm.sage.py", line 206, in <module>
+    for (args, kw), val in S_prime(jobs):
+                           ~~~~~~~^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/site-packages/sage/parallel/use_fork.py", line 296, in __call__
+    raise exc from RuntimeError(f"forked subprocess raised:\n{tb_str}")
+NotImplementedError: modular polynomial is not in database and computing it on the fly is not yet implemented

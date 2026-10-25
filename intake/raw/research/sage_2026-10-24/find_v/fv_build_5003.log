@@ -1,0 +1,13 @@
+[p=5003     0.6s] H = 418
+[p=5003     1.3s] T_2 done
+[p=5003     2.2s] T_3 done
+[p=5003     3.6s] T_5 done
+[p=5003     5.7s] T_7 done
+[p=5003     6.4s] {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True}
+[p=5003     8.0s] left-order theta to prec 40: group sizes [1, 2, 3, 4, 6, 7, 8, 10, 310], #groups 39
+[p=5003     9.1s] left-order theta to prec 80: group sizes [1, 2, 3, 4, 6, 8, 10, 108], #groups 100
+[p=5003    10.2s] left-order theta to prec 160: group sizes [1, 2, 3, 4, 6], #groups 207
+[p=5003    11.4s] left-order theta to prec 320: group sizes [1, 2], #groups 224
+[p=5003    11.5s] {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True, 'W^2 = 1': True, 'u o W = u': True, 'W T_2 = T_2 W': True, 'W T_3 = T_3 W': True, 'W T_5 = T_5 W': True, 'W T_7 = T_7 W': True, '#fixed classes (F_p-rational j)': 30, 'left-order theta precision': 320}
+[p=5003    15.2s] theta columns done; check 0.0
+[p=5003    15.8s] saved {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True, 'W^2 = 1': True, 'u o W = u': True, 'W T_2 = T_2 W': True, 'W T_3 = T_3 W': True, 'W T_5 = T_5 W': True, 'W T_7 = T_7 W': True, '#fixed classes (F_p-rational j)': 30, 'left-order theta precision': 320, 'W on CM cells': [199, 404, 402], 'T_q vs theta columns': 0.0, 'seconds': 15.774903059005737}

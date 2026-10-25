@@ -1,0 +1,20 @@
+alpha_control sum, norm, E8: ['32', '24404', True]
+alpha_control anchors [5, 8] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+alpha_control full-rank minima: {'euclidean': (True, '24404', [5, 8]), 'explicit_fold_square': (True, '233722', [5, 8]), 'explicit_fold_ward_pair': (True, '1842092', [5, 8]), 'coxeter_square': (True, '394092', [5, 8]), 'coxeter_ward_pair': (True, '1658812', [5, 8])}
+muon_digits sum, norm, E8: ['-1', '25281', False]
+muon_digits anchors [5, 8] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+muon_digits full-rank minima: {'euclidean': (True, '25281', [5, 8]), 'explicit_fold_square': (True, '849733/2', [5, 8]), 'explicit_fold_ward_pair': (True, '1699439', [5, 8]), 'coxeter_square': (True, '403497/2', [5, 8]), 'coxeter_ward_pair': (True, '1954431', [5, 8])}
+tau_digits sum, norm, E8: ['-148', '43380', True]
+tau_digits anchors [5, 8] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+tau_digits full-rank minima: {'euclidean': (True, '43380', [5, 8]), 'explicit_fold_square': (True, '496464', [5, 8]), 'explicit_fold_ward_pair': (True, '3181884', [5, 8]), 'coxeter_square': (True, '697518', [5, 8]), 'coxeter_ward_pair': (True, '2952108', [5, 8])}
+muon_frustration sum, norm, E8: ['0', '25282', True]
+muon_frustration anchors [5, 8] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+muon_frustration full-rank minima: {'euclidean': (True, '25282', [5, 8]), 'explicit_fold_square': (True, '424138', [5, 8]), 'explicit_fold_ward_pair': (True, '1700358', [5, 8]), 'coxeter_square': (True, '202196', [5, 8]), 'coxeter_ward_pair': (True, '1954006', [5, 8])}
+muon_frustration anchors [4, 7] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+muon_frustration full-rank minima: {'euclidean': (False, '24190', [5, 7]), 'explicit_fold_square': (False, '372450', [5, 7]), 'explicit_fold_ward_pair': (False, '1665050', [5, 7]), 'coxeter_square': (True, '202196', [4, 7]), 'coxeter_ward_pair': (False, '1809706', [5, 7])}
+tau_frustration sum, norm, E8: ['0', '45970', True]
+tau_frustration anchors [5, 8] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 16, 'singular_consistent': 0}
+tau_frustration full-rank minima: {'euclidean': (True, '45970', [5, 8]), 'explicit_fold_square': (True, '528062', [5, 8]), 'explicit_fold_ward_pair': (True, '3369622', [5, 8]), 'coxeter_square': (True, '583040', [5, 8]), 'coxeter_ward_pair': (True, '3306790', [5, 8])}
+tau_frustration anchors [2, 7] counts: {'integer': 40, 'noninteger': 0, 'inconsistent': 14, 'singular_consistent': 2}
+tau_frustration full-rank minima: {'euclidean': (False, '44848', [8, 7]), 'explicit_fold_square': (False, '467408', [8, 7]), 'explicit_fold_ward_pair': (False, '3341968', [8, 7]), 'coxeter_square': (False, '570896', [8, 7]), 'coxeter_ward_pair': (False, '3223696', [8, 7])}
+All assertions: PASS

@@ -1,0 +1,20 @@
+(a) symbolic identity:
+   KMAX                                                                                                           60
+   generating function 1/(1 - t x + n x^2) coefficients == p_k (recursion), k <= KMAX                             True
+   p_k == (rho^{k-1} - rhobar^{k-1})/(rho - rhobar) in Q(t,n)[rho]/(rho^2 - t rho + n), k <= KMAX                 True
+   p_k == Gegenbauer sum sum_j (-1)^j C(k-2-j, j) t^{k-2-2j} n^j, k <= KMAX                                       True
+   p_k == n^{(k-2)/2} U_{k-2}(t/(2 sqrt n)) (SR), k <= 24                                                         True
+   (1 - t x + n x^2) * sum_{k=2}^{KMAX+1} p_k x^{k-2} == 1 mod x^KMAX                                             True
+   1/pencil(l, z) = 1/(1 - l z + 2 z^2) series coefficient of z^{k-2} == p_k(l, 2), k <= 16                       True
+   p_k, k = 2..8                                                                                                  {'2': '1', '3': 't', '4': 't^2 - n', '5': 't^3 - 2*t*n', '6': 't^4 - 3*t^2*n + n^2', '7': 't^5 - 4*t^3*n + 3*t*n^2', '8': 't^6 - 5*t^4*n + 6*t^2*n^2 - n^3'}
+(b) p= 11 k=2 dim=  1  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -2, Tr T_20 = 2  [0.4s sage, 0.0s ES]
+(b) p= 11 k=4 dim=  2  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = 2, Tr T_20 = 88  [0.0s sage, 0.0s ES]
+(b) p= 11 k=6 dim=  4  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -4, Tr T_20 = -3176  [0.0s sage, 0.0s ES]
+(b) p= 11 k=8 dim=  6  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -8, Tr T_20 = 21128  [0.0s sage, 0.0s ES]
+(b) p= 23 k=2 dim=  2  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -1, Tr T_20 = -4  [0.0s sage, 0.0s ES]
+(b) p= 23 k=4 dim=  5  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = 0, Tr T_20 = 164  [0.0s sage, 0.0s ES]
+(b) p= 23 k=6 dim=  9  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = 0, Tr T_20 = -5620  [0.0s sage, 0.0s ES]
+(b) p= 23 k=8 dim= 13  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -16, Tr T_20 = 107804  [0.1s sage, 0.0s ES]
+(b) p=167 k=2 dim= 14  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = 1, Tr T_20 = -10  [0.1s sage, 0.0s ES]
+(b) p=167 k=4 dim= 41  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -2, Tr T_20 = 278  [9.1s sage, 0.0s ES]
+(b) p=167 k=6 dim= 69  ES == Sage for n=1..20: True  (mismatch at [])  Tr T_2 = -2, Tr T_20 = -3298  [225.7s sage, 0.0s ES]

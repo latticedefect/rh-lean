@@ -1,0 +1,307 @@
+[
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 4,
+    "family_sizes": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "n_cycles": 4,
+    "cycle_lengths": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "graph": "K4",
+    "V": 4,
+    "E": 6,
+    "flow_found": true,
+    "flow_tries": 2
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 4,
+    "family_sizes": [
+      4,
+      4,
+      4,
+      6
+    ],
+    "n_cycles": 4,
+    "cycle_lengths": [
+      4,
+      4,
+      4,
+      6
+    ],
+    "graph": "K33",
+    "V": 6,
+    "E": 9,
+    "flow_found": true,
+    "flow_tries": 1
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 6,
+    "family_sizes": [
+      4,
+      4,
+      4,
+      5,
+      5,
+      8
+    ],
+    "n_cycles": 7,
+    "cycle_lengths": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5
+    ],
+    "graph": "prism5 (C5 x K2)",
+    "V": 10,
+    "E": 15,
+    "flow_found": true,
+    "flow_tries": 3
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 3,
+    "family_sizes": [
+      2,
+      2,
+      2
+    ],
+    "n_cycles": 3,
+    "cycle_lengths": [
+      2,
+      2,
+      2
+    ],
+    "graph": "theta (2v, 3 parallel)",
+    "V": 2,
+    "E": 3,
+    "flow_found": true,
+    "flow_tries": 1
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 5,
+    "family_sizes": [
+      5,
+      5,
+      6,
+      6,
+      8
+    ],
+    "n_cycles": 5,
+    "cycle_lengths": [
+      5,
+      5,
+      6,
+      6,
+      8
+    ],
+    "graph": "Petersen",
+    "V": 10,
+    "E": 15,
+    "flow_found": true,
+    "flow_tries": 1
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 7,
+    "family_sizes": [
+      6,
+      6,
+      7,
+      9,
+      9,
+      11,
+      12
+    ],
+    "n_cycles": 7,
+    "cycle_lengths": [
+      6,
+      6,
+      7,
+      9,
+      9,
+      11,
+      12
+    ],
+    "graph": "FlowerSnark J5",
+    "V": 20,
+    "E": 30,
+    "flow_found": true,
+    "flow_tries": 2
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 6,
+    "family_sizes": [
+      5,
+      6,
+      9,
+      10,
+      12,
+      12
+    ],
+    "n_cycles": 7,
+    "cycle_lengths": [
+      5,
+      6,
+      6,
+      6,
+      9,
+      10,
+      12
+    ],
+    "graph": "Blanusa-1",
+    "V": 18,
+    "E": 27,
+    "flow_found": true,
+    "flow_tries": 3
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 6,
+    "family_sizes": [
+      5,
+      5,
+      10,
+      11,
+      11,
+      12
+    ],
+    "n_cycles": 7,
+    "cycle_lengths": [
+      5,
+      5,
+      5,
+      6,
+      10,
+      11,
+      12
+    ],
+    "graph": "Blanusa-2",
+    "V": 18,
+    "E": 27,
+    "flow_found": true,
+    "flow_tries": 5
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 8,
+    "family_sizes": [
+      7,
+      7,
+      8,
+      9,
+      10,
+      11,
+      19,
+      19
+    ],
+    "n_cycles": 9,
+    "cycle_lengths": [
+      6,
+      7,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      19
+    ],
+    "graph": "DoubleStarSnark",
+    "V": 30,
+    "E": 45,
+    "flow_found": true,
+    "flow_tries": 2
+  },
+  {
+    "solvable": true,
+    "conserved": true,
+    "consistent": true,
+    "two_regular": true,
+    "double_cover": true,
+    "n_families": 8,
+    "family_sizes": [
+      10,
+      10,
+      14,
+      16,
+      18,
+      21,
+      29,
+      32
+    ],
+    "n_cycles": 15,
+    "cycle_lengths": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      8,
+      14,
+      15,
+      16,
+      20,
+      29
+    ],
+    "graph": "SzekeresSnark",
+    "V": 50,
+    "E": 75,
+    "flow_found": true,
+    "flow_tries": 7
+  }
+]

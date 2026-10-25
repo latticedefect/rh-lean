@@ -1,0 +1,393 @@
+{
+  "receipt": "187_turok_face_brandt_intertwiner",
+  "dimensions": {
+    "geometric_face_space": "8",
+    "brandt_space": "15",
+    "geometric_parity": {
+      "even": "4",
+      "odd": "4"
+    },
+    "brandt_parity": {
+      "even": "13",
+      "odd": "2"
+    },
+    "brandt_fixed_cells_zero_based": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "brandt_swapped_pairs_zero_based": [
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ]
+  },
+  "theorem": {
+    "equation": "W I = I A",
+    "maximum_possible_rank": "6",
+    "minimum_kernel_dimension": "2",
+    "minimum_odd_kernel_dimension": "2",
+    "intertwiner_space_dimension": "60",
+    "injective_intertwiner_exists": false
+  },
+  "witness": {
+    "rank": 6,
+    "kernel_dimension": "2",
+    "even_image_dimension": 4,
+    "odd_image_dimension": 2,
+    "odd_image": "the two-dimensional golden W-odd sector",
+    "constant_face_image": "the Brandt photon vector",
+    "induced_odd_dynamics": "[ 0 -1]\n[-1 -1]",
+    "induced_odd_characteristic_polynomial": "x^2 + x - 1",
+    "matrix": [
+      [
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ],
+      [
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "5/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "-3/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "-3/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "5/8"
+      ],
+      [
+        "1/8",
+        "5/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "-3/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "-3/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "5/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ]
+    ]
+  },
+  "interpretation_boundary": {
+    "exact": "parity multiplicities, non-injectivity, rank-six bound, and an explicit maximal intertwiner whose odd image is golden",
+    "required_next": "a physical rule selecting a two-dimensional quotient of the four geometric antipode-odd face modes",
+    "not_derived": "a canonical channel selection, physical CPT, continuum angular harmonics, a null metric, or a boundary action"
+  },
+  "checks": [
+    {
+      "name": "eight_triangular_faces",
+      "passed": true
+    },
+    {
+      "name": "face_antipode_is_involutive",
+      "passed": true
+    },
+    {
+      "name": "face_antipode_has_no_fixed_faces",
+      "passed": true
+    },
+    {
+      "name": "face_parity_multiplicities_are_four_and_four",
+      "passed": true
+    },
+    {
+      "name": "four_antipodal_face_pairs",
+      "passed": true
+    },
+    {
+      "name": "face_even_and_odd_bases_are_eigenbases",
+      "passed": true
+    },
+    {
+      "name": "brandt_dimension_fifteen",
+      "passed": true
+    },
+    {
+      "name": "brandt_sheet_map_is_involutive",
+      "passed": true
+    },
+    {
+      "name": "brandt_sheet_map_commutes_with_B2",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_00_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_01_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_02_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_03_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_04_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_05_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_06_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_07_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_08_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_09_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_10_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_11_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_12_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_13_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_14_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_has_eleven_fixed_cells",
+      "passed": true
+    },
+    {
+      "name": "brandt_has_two_swapped_pairs",
+      "passed": true
+    },
+    {
+      "name": "brandt_parity_multiplicities_are_thirteen_and_two",
+      "passed": true
+    },
+    {
+      "name": "brandt_odd_basis_is_W_odd",
+      "passed": true
+    },
+    {
+      "name": "brandt_odd_sector_is_golden",
+      "passed": true
+    },
+    {
+      "name": "equivariant_rank_upper_bound_is_six",
+      "passed": true
+    },
+    {
+      "name": "odd_kernel_dimension_is_at_least_two",
+      "passed": true
+    },
+    {
+      "name": "intertwiner_space_dimension_is_sixty",
+      "passed": true
+    },
+    {
+      "name": "adapted_face_parity_basis_is_invertible",
+      "passed": true
+    },
+    {
+      "name": "explicit_map_intertwines_sheet_involutions",
+      "passed": true
+    },
+    {
+      "name": "explicit_intertwiner_reaches_rank_six",
+      "passed": true
+    },
+    {
+      "name": "explicit_map_has_two_dimensional_kernel",
+      "passed": true
+    },
+    {
+      "name": "kernel_is_entirely_face_odd",
+      "passed": true
+    },
+    {
+      "name": "odd_image_is_exactly_golden_sector",
+      "passed": true
+    },
+    {
+      "name": "even_image_has_dimension_four",
+      "passed": true
+    },
+    {
+      "name": "constant_face_mode_maps_to_Brandt_photon",
+      "passed": true
+    },
+    {
+      "name": "row_sum_Ward_zero_mode_is_respected",
+      "passed": true
+    },
+    {
+      "name": "selected_odd_quotient_maps_isomorphically_to_golden_sector",
+      "passed": true
+    },
+    {
+      "name": "induced_odd_dynamics_is_exact_golden_factor",
+      "passed": true
+    },
+    {
+      "name": "direct_intertwiner_solution_dimension_is_sixty",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "1930cfaab70bffaa8436cc0b2a133229f23f97951c74b9781131b63f0f4e9e25"
+}

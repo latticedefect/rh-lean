@@ -1,0 +1,53 @@
+(A) BW_32 theta series (weight 16)
+    dim M_16(SL_2(Z)) = 2
+    dim S_16(SL_2(Z)) = 1
+    Eisenstein/cusp ratio c = 16320/3617
+    c as fraction: 16320/3617
+
+    Theta_BW32 coefficients:
+       n      Theta[q^n]
+    ----    ----------
+       0               1
+       1               0
+       2          146880
+       3        64757760
+       4      4844836800
+       5    137695887360
+       6   2121555283200
+       7  21421110804480
+       8  158757684004800
+       9  928986331545600
+
+(B) The 240 bridge identity
+    Theta_Leech Eisenstein/cusp ratio: 65520/691
+    = 65520/691: True
+
+    Theta_Leech * Theta_E8 - Theta_BW32 coefficients:
+       n      difference     240*f_16[n]   match
+    ----    ----------    -----------   -----
+       0               0               0    True
+       1             240             240    True
+       2           51840           51840    True
+       3         -803520         -803520    True
+       4         3333120         3333120    True
+       5        12506400        12506400    True
+       6      -173560320      -173560320    True
+       7       677389440       677389440    True
+       8      -978739200      -978739200    True
+       9      -753552720      -753552720    True
+
+(C) Bernoulli irregularity primes
+    BW_32:  c = 16320/3617 = 16320/3617
+    Leech:  c = 65520/691 = 65520/691
+    3617 is prime: True
+    691 is prime:  True
+    gcd(691, 3617) = 1
+
+(D) Representation densities at norm 2 (Gross-Keating input)
+    BW_32 at norm 2 (Theta[q^1]):          0
+    Leech x E_8 at norm 2 (product[q^1]): 240
+    E_8 alone at norm 2 (E_4[q^1]):        240
+    Leech at norm 2 (Theta_Leech[q^1]):    0
+
+    BW_32 minimum norm:  2
+    BW_32 kissing number (Theta[q^2]): 146880

@@ -1,0 +1,161 @@
+{
+  "FC-01a": {
+    "enhanced_vertices": [
+      0,
+      11
+    ],
+    "geometric_aut_orders": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      6,
+      2,
+      2,
+      2
+    ],
+    "loop_weights": [
+      1,
+      2,
+      1
+    ],
+    "loops": [
+      0,
+      12,
+      14
+    ],
+    "outcome": "FAIL"
+  },
+  "FC-01b": {
+    "antisymmetric_square_diagonal": [
+      "-1/4",
+      "-1/4",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "chiral_vertices": [
+      0,
+      1,
+      2,
+      11
+    ],
+    "cross_block_entries": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        2,
+        9,
+        1
+      ]
+    ],
+    "outcome": "FAIL",
+    "projector_commutator_rank": 4,
+    "reverse_block_entries": [
+      [
+        3,
+        1,
+        1
+      ],
+      [
+        9,
+        2,
+        1
+      ]
+    ]
+  },
+  "FC-01c": {
+    "outcome": "PASS",
+    "spectral_factors": [
+      {
+        "degree": 1,
+        "factor": "x - 3",
+        "kernel_dimension": 1,
+        "multiplicity": 1
+      },
+      {
+        "degree": 2,
+        "factor": "x^2 + x - 1",
+        "kernel_dimension": 2,
+        "multiplicity": 1
+      },
+      {
+        "degree": 12,
+        "factor": "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+        "kernel_dimension": 12,
+        "multiplicity": 1
+      }
+    ]
+  },
+  "FC-01d": {
+    "chirality_checks": 5,
+    "clifford_checks": 10,
+    "outcome": "PASS"
+  },
+  "arithmetic": "exact QQ and QQ(i)",
+  "claims": [
+    {
+      "hypothesis": "The loop-bearing and enhanced-automorphism vertex sets coincide.",
+      "id": "FC-01a",
+      "test": "Compare nonzero diagonal support with monodromy weight greater than one."
+    },
+    {
+      "hypothesis": "The four-vertex chiral coordinate subspace and its complement are invariant under B2.",
+      "id": "FC-01b",
+      "test": "Compute both off-diagonal blocks and the commutator with its coordinate projector."
+    },
+    {
+      "hypothesis": "The spectral factors give invariant subspaces of dimensions 1, 2, 12.",
+      "id": "FC-01c",
+      "test": "Factor the exact characteristic polynomial and compute polynomial-kernel dimensions."
+    },
+    {
+      "hypothesis": "The explicit Chapter 10 Pauli-tensor matrices satisfy the Clifford and chirality relations.",
+      "id": "FC-01d",
+      "test": "Verify all relations exactly over QQ(i); this does not test a full 15-dimensional action."
+    }
+  ],
+  "controls": {
+    "class_numbers": {
+      "167": 15,
+      "197": 17,
+      "263": 23,
+      "349": 29
+    },
+    "one_e8_per_vertex": 16,
+    "root_counts": {
+      "E": 240,
+      "F": 48,
+      "G": 12
+    },
+    "three_e8_per_vertex": 48
+  },
+  "date": "2026-09-09",
+  "matrix_source": "BrandtModule(167).hecke_matrix(2), zero-based Sage ordering",
+  "not_tested": [
+    "Physical bound-state dynamics",
+    "F4 action on per-vertex root blocks",
+    "Full 15-dimensional directional Clifford decomposition"
+  ],
+  "sage_version": "10.7"
+}

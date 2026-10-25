@@ -1,0 +1,24 @@
+========================================================================
+ DIM-0 PHYSICS LABEL: the field norm is the GALOIS-INVARIANT observable
+========================================================================
+  K = Q(sqrt5),  sigma : sqrt5 -> -sqrt5  (the Wick rotation)
+
+  (1) |Rbar r|^2 == sigma(|R r|^2) for how many of 240 roots?  240 / 240
+      => the Wick projection IS the Galois conjugate of the momentum^2: True
+
+  (2) field norm = |R r|^2 * sigma(|R r|^2) = Norm_{K/Q}(|R r|^2):
+      distinct field-norm values over 240 roots: ['16']
+      all rational (in the fixed field Q, i.e. Galois-invariant)? True
+      Shell-2 momentum |R r|^2 is golden (degree-2 over Q) for 120 roots -> NOT
+      observable by itself; its only Galois-invariant form is the field norm.
+
+  (3) physical dim-0 propagator  1/(field norm)^2:
+      distinct values: ['1/256']   FLAT? True
+
+  CONCLUSION (what is now forced vs chosen):
+   - FORCED [theorem]: |Rbar r|^2 = sigma(|R r|^2); field norm = Norm = 16,
+       rational/Galois-invariant, identical on all 240 roots.
+   - PHYSICS [identification, now principled]: observables live in the fixed
+       field Q, so the physical momentum^2 is the field norm (not the golden
+       |R r|^2). The Wick rotation = the Galois map that produces it. Flat.
+   - REMAINING assumption: rotated roots = the dim-0 momentum modes.

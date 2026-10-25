@@ -1,0 +1,154 @@
+{
+  "A0_level_and_cuspidal_dim": {
+    "level": 167,
+    "dim": 14
+  },
+  "A_q_2": {
+    "q": 2,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "2.63932667949143",
+    "2sqrt(q)": "2.82842712474619",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_3": {
+    "q": 3,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "3.36458709288300",
+    "2sqrt(q)": "3.46410161513775",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_5": {
+    "q": 5,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "4.20693027888145",
+    "2sqrt(q)": "4.47213595499958",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_7": {
+    "q": 7,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "4.80620331674202",
+    "2sqrt(q)": "5.29150262212918",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_11": {
+    "q": 11,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "6.02330539517192",
+    "2sqrt(q)": "6.63324958071080",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_13": {
+    "q": 13,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "6.21896137702107",
+    "2sqrt(q)": "7.21110255092798",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_17": {
+    "q": 17,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "7.77386578947415",
+    "2sqrt(q)": "8.24621125123532",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_19": {
+    "q": 19,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "7.05395017290248",
+    "2sqrt(q)": "8.71779788708135",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_23": {
+    "q": 23,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "8.83766009441614",
+    "2sqrt(q)": "9.59166304662544",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A_q_29": {
+    "q": 29,
+    "n_eigs": 14,
+    "all_real": true,
+    "max|a_q|": "9.54123857240752",
+    "2sqrt(q)": "10.7703296142690",
+    "strict_ramanujan_a2_lt_4q": true,
+    "satake_params_on_circle": 28
+  },
+  "A1_all_places_strict_ramanujan": true,
+  "A2_conclusion": "At every place tested, every cuspidal local root has |u| = 1/sqrt(q) EXACTLY (a^2 < 4q gives a conjugate pair with product 1/q). Local critical-line placement is a theorem.",
+  "B1_all_q2_moduli_exactly_1_over_sqrt2": true,
+  "B2_modulus_value": "0.70710678118654752",
+  "C1_partial_euler_products_at_the_first_three_zeta_zeros": [
+    {
+      "n_primes": 1,
+      "|partial product| at zeta zeros (t=14.13, 21.02, 25.01)": [
+        "0.5957933772",
+        "0.6908985691",
+        "0.8395350999"
+      ],
+      "any_zero": false
+    },
+    {
+      "n_primes": 2,
+      "|partial product| at zeta zeros (t=14.13, 21.02, 25.01)": [
+        "0.3791321641",
+        "0.5075391513",
+        "0.5738646912"
+      ],
+      "any_zero": false
+    },
+    {
+      "n_primes": 3,
+      "|partial product| at zeta zeros (t=14.13, 21.02, 25.01)": [
+        "0.2787692303",
+        "0.3711335794",
+        "0.4115268323"
+      ],
+      "any_zero": false
+    },
+    {
+      "n_primes": 6,
+      "|partial product| at zeta zeros (t=14.13, 21.02, 25.01)": [
+        "0.1709878532",
+        "0.3069135915",
+        "0.3048039283"
+      ],
+      "any_zero": false
+    },
+    {
+      "n_primes": 46,
+      "|partial product| at zeta zeros (t=14.13, 21.02, 25.01)": [
+        "0.08792577914",
+        "0.1068272769",
+        "0.1552891662"
+      ],
+      "any_zero": false
+    }
+  ],
+  "C2_no_finite_prime_set_produces_a_zero": true,
+  "C3_|zeta(1/2+it)|_at_those_t": [
+    "2.1043039e-10",
+    "2.5970522e-10",
+    "1.9984438e-10"
+  ],
+  "C4_conclusion": "Every finite partial Euler product is a finite product of nowhere-vanishing factors, so it is zero-free in the whole plane; the sampled values at the first three zeta zeros are far from 0 while |zeta| there is ~1e-9 or below. Zeros are not produced by any finite set of primes."
+}

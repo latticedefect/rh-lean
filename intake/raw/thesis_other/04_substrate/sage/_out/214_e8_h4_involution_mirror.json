@@ -1,0 +1,374 @@
+{
+  "checks": [
+    {
+      "name": "e8_has_240_roots",
+      "passed": true
+    },
+    {
+      "name": "paired_simple_roots_are_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "four_rho_are_orthogonal_involutions",
+      "passed": true
+    },
+    {
+      "name": "four_rho_permute_all_240_roots",
+      "passed": true
+    },
+    {
+      "name": "rho_path_has_H4_orders",
+      "passed": true
+    },
+    {
+      "name": "folded_coxeter_is_order_30",
+      "passed": true
+    },
+    {
+      "name": "golden_quartics_factor_phi30",
+      "passed": true
+    },
+    {
+      "name": "fold_has_two_orthogonal_four_planes",
+      "passed": true
+    },
+    {
+      "name": "fold_projectors_resolve_identity",
+      "passed": true
+    },
+    {
+      "name": "each_rho_preserves_both_golden_planes",
+      "passed": true
+    },
+    {
+      "name": "rho_one_is_noncentral",
+      "passed": true
+    },
+    {
+      "name": "projection_witness_is_e8_weyl_isometry",
+      "passed": true
+    },
+    {
+      "name": "golden_minus_plane_maps_to_displayed_projection",
+      "passed": true
+    },
+    {
+      "name": "transported_mirror_preserves_displayed_projection",
+      "passed": true
+    },
+    {
+      "name": "each_rho_is_a_mirror_on_each_four_plane",
+      "passed": true
+    },
+    {
+      "name": "global_mirror_is_orientation_preserving_double_reflection",
+      "passed": true
+    },
+    {
+      "name": "rho_one_root_orbit_counts",
+      "passed": true
+    },
+    {
+      "name": "fixed_root_subsystem_is_D6",
+      "passed": true
+    },
+    {
+      "name": "reversed_root_subsystem_is_two_A1",
+      "passed": true
+    },
+    {
+      "name": "root_label_parities_are_150_and_90",
+      "passed": true
+    },
+    {
+      "name": "adjacent_mirrors_generate_order_five",
+      "passed": true
+    },
+    {
+      "name": "dihedral_reversal_has_no_preferred_direction",
+      "passed": true
+    },
+    {
+      "name": "active_mirror_planes_are_two_dimensional",
+      "passed": true
+    },
+    {
+      "name": "restriction_space_invariant_q_plus",
+      "passed": true
+    },
+    {
+      "name": "restriction_space_invariant_q_minus",
+      "passed": true
+    },
+    {
+      "name": "active_rotations_have_golden_conjugate_quadratics",
+      "passed": true
+    },
+    {
+      "name": "active_rotations_have_order_five",
+      "passed": true
+    },
+    {
+      "name": "five_distinct_exact_e8_mirrors",
+      "passed": true
+    },
+    {
+      "name": "second_mirror_is_exact_weyl_conjugate",
+      "passed": true
+    },
+    {
+      "name": "adaptive_e8_transport_erases_mirror_defect",
+      "passed": true
+    },
+    {
+      "name": "central_antipode_has_no_moving_conjugacy",
+      "passed": true
+    },
+    {
+      "name": "e8_mirror_distance_is_ten",
+      "passed": true
+    },
+    {
+      "name": "block_distances_are_golden_conjugates",
+      "passed": true
+    },
+    {
+      "name": "larger_to_smaller_distance_ratio_is_phi_squared",
+      "passed": true
+    },
+    {
+      "name": "one_azimuth_mirror_breaks_fixed_spin_MP_square",
+      "passed": true
+    },
+    {
+      "name": "joint_time_all_azimuth_reversal_preserves_MP_square",
+      "passed": true
+    },
+    {
+      "name": "spin_sign_and_azimuth_reversal_preserve_MP_square",
+      "passed": true
+    },
+    {
+      "name": "golden_hecke_pair_is_galois_not_sign_pair",
+      "passed": true
+    },
+    {
+      "name": "quadratic_twist_is_not_galois_exchange_at_two",
+      "passed": true
+    }
+  ],
+  "check_count": 39,
+  "all_pass": true,
+  "source_sha256": "fece5b89af7933d3a6e40d73892238d8f606e69756922e17c52d0df262373488",
+  "input_sha256": {
+    "notes/Turok Correspondance/notebooks/04_coxeter_fold_e8_h4_e10.sage": "cb557e331ab9742f7f6f9d0d5cf082d52daf9aefbc15e81b9fe3ccb16ad2e82d",
+    "04_substrate/chapter.md": "081c3930493dd46a1d9eaf3a17fdb7c7cf9656b8a2b6e50cbf94599b8f802e8e",
+    "04_substrate/sage/203_inplane_involution_checkerboard.md": "af62f26c5a858e29929107d2b0aeab5b97b5e9d3c4187e300b40ed464a15be61",
+    "04_substrate/QUEENS_KERR_CELL_DERIVATION_2026-09-12.md": "09cbd9567dfdc019b779dc4169313d2e4289db2334592576d260ec4ec93a33d4",
+    "E8_CM_BPS_HARTNOLL_BRIDGE_2026-09-06.md": "4b71cba49dcd8159333b74a0f112530fe436eb4514a469064bb41dab2726d19c",
+    "notes/Turok Correspondance/notebooks/137_chemical_potentials_and_heights.sage": "716faf0896a10eaaec20554afe266c611cbc7cea74784183598a0e3f628053f7",
+    "Refs/_inbox/1010.2218v1.pdf": "4f3e37243c373ece7f2795ea9dff6228f1d7d18ffc3ea029fd1b958c0b322b16"
+  },
+  "fold_pairs_bourbaki": [
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      1,
+      8
+    ]
+  ],
+  "projection_witness_roots": [
+    [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "1",
+      "0"
+    ]
+  ],
+  "displayed_plane_mirror_matrix": [
+    [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "root_orbits_rho_one": {
+    "fixed": 60,
+    "negative": 4,
+    "two_cycles": 90
+  },
+  "root_label_parity_dimensions": {
+    "even": 150,
+    "odd": 90
+  },
+  "fixed_root_simple_gram": [
+    [
+      "2",
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1"
+    ],
+    [
+      "0",
+      "2",
+      "0",
+      "0",
+      "-1",
+      "-1"
+    ],
+    [
+      "0",
+      "0",
+      "2",
+      "0",
+      "0",
+      "-1"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "2",
+      "-1",
+      "0"
+    ],
+    [
+      "0",
+      "-1",
+      "0",
+      "-1",
+      "2",
+      "0"
+    ],
+    [
+      "-1",
+      "-1",
+      "-1",
+      "0",
+      "0",
+      "2"
+    ]
+  ],
+  "adaptive_transport_power": 2,
+  "active_rotation_polynomials": [
+    "x^2 + (-1/2*sqrt5 + 1/2)*x + 1",
+    "x^2 + (1/2*sqrt5 + 1/2)*x + 1"
+  ],
+  "mirror_distance_squared": {
+    "whole_e8": "10",
+    "q_plus_block": "-sqrt5 + 5",
+    "q_minus_block": "sqrt5 + 5"
+  },
+  "scope": "Exact Euclidean E8/H4 geometry and a selected Frobenius mirror distance. One-spin-plane mirror fails the fixed-spin Myers-Perry cross term. No induced action on the Brandt directed orbits, Hartnoll chemical potentials, or Heegner points. No continuous exact lattice motion, unique kinetic/link action, Kerr field representation, clock normalization, or gravity derivation."
+}

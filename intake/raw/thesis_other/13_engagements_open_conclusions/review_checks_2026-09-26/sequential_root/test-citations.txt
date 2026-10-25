@@ -1,0 +1,6 @@
+=== Checking [@citation] keys resolve to refs.bib ===
+  ⚠ 14 bib entries never cited: ['asante2022b', 'bass1992', 'connes2026', 'devadoss2011', 'devadoss2023'] (+ 9 more)
+  citation check FAILED (2 issue(s)):
+  ✗ 03_background_modular_lattices/chapter.md:87: [@onosaad2023] not found in bibliography/refs.bib
+  ✗ 14_number_theory/chapter.md:111: [@triple2023] not found in bibliography/refs.bib
+make: *** [test-citations] Error 1

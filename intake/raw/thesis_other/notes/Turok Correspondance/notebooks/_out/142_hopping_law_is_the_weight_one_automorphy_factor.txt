@@ -1,0 +1,27 @@
+== (1) automorphy factor of M^n at the golden fixed points
+j(M^n, 1/phi) == phi^n for n=1..30: True ;  j(M^n, -phi) == (-1/phi)^n: True
+M^n = [[F_{n-1}, F_n],[F_n, F_{n+1}]] checked n=1..30; det M =  -1 , det M^2 = 1
+== (2) the n-era cylinder: Jacobian and measure
+n= 1: |C_n| = 1/(F_2F_3) = 1/2 = 0.500000000000;  Gauss measure 0.415037499279;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.763932022500210
+n= 2: |C_n| = 1/(F_3F_4) = 1/6 = 0.166666666667;  Gauss measure 0.152003093445;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.875388202501893
+n= 3: |C_n| = 1/(F_4F_5) = 1/15 = 0.0666666666667;  Gauss measure 0.0588936890536;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.835921350012618
+n= 5: |C_n| = 1/(F_6F_7) = 1/104 = 0.00961538461538;  Gauss measure 0.00856201350342;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.845584350601468
+n= 8: |C_n| = 1/(F_9F_10) = 1/1870 = 0.000534759358289;  Gauss measure 0.000476845167418;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.847304206577617
+n=11: |C_n| = 1/(F_12F_13) = 1/33552 = 0.0000298044825942;  Gauss measure 0.0000265745975838;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.847208545347386
+n=12: |C_n| = 1/(F_13F_14) = 1/87841 = 0.0000113842055532;  Gauss measure 0.0000101505672003;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.847215524470702
+n=17: |C_n| = 1/(F_18F_19) = 1/10803704 = 9.25608476500e-8;  Gauss measure 8.25304505996e-8;  Jacobian at 1/phi = phi^(-2n) exactly;  phi^(-2n)/|C_n| = 0.847213579816196
+limit phi^3/5 = (2+sqrt5)/5 = 0.847213595499958
+== (3) real n: the hyperbolic one-parameter subgroup through M^2  (RealField(200) ~ 60 digits; equalities checked to 10^-40, 25 digits printed)
+n=1                                    j(gamma(n/2), 1/phi) = 1.618033988749894848204587  phi^n = 1.618033988749894848204587  Jacobian = 0.38196601125010515180 = phi**(-2n): True  gamma fixes the golden point: True
+n=2                                    j(gamma(n/2), 1/phi) = 2.618033988749894848204587  phi^n = 2.618033988749894848204587  Jacobian = 0.14589803375031545539 = phi**(-2n): True  gamma fixes the golden point: True
+muon n*                                j(gamma(n/2), 1/phi) = 206.7682827084676108825020  phi^n = 206.7682827084676108825020  Jacobian = 0.000023390104302249082899 = phi**(-2n): True  gamma fixes the golden point: True
+tau n*                                 j(gamma(n/2), 1/phi) = 3477.228275323674603922349  phi^n = 3477.228275323674603922349  Jacobian = 8.2705348324181567767e-8 = phi**(-2n): True  gamma fixes the golden point: True
+alpha s? no: n_alpha = log_phi 137.036 j(gamma(n/2), 1/phi) = 137.0359990840000000000000  phi^n = 137.0359990840000000000000  Jacobian = 0.000053251354520432891634 = phi**(-2n): True  gamma fixes the golden point: True
+== (4) heights along the golden geodesic  (cosh identity checked to 10^-40)
+l0 = (1/2) log(h2/h1) = -0.112946881840981 ;  n0 = l0/(2 log phi) = (1/4) log_phi(h2/h1) = -0.117356718974  (Link 12(i) crossing rung -0.11735672)
+minimum height 2 sqrt(h1 h2) = 0.316005360715841 = 2 sqrt(Reg/5) with Reg = 5 h1 h2 = 0.124824235001436
+n = 0.000000000000000    geodesic length l = 2 n log phi = 0.00000000000000  u = e^(-l/2) = 1.00000000000000  hhat = h1 e^l + h2 e^-l = 0.318023144316000  = hmin cosh(l - l0): True
+n = 1.000000000000000    geodesic length l = 2 n log phi = 0.962423650119207  u = e^(-l/2) = 0.618033988749895  hhat = h1 e^l + h2 e^-l = 0.517024282605161  = hmin cosh(l - l0): True
+n = 11.07952565046654    geodesic length l = 2 n log phi = 10.6631975181114  u = e^(-l/2) = 0.00483633169894798  hhat = h1 e^l + h2 e^-l = 7562.83288015099  = hmin cosh(l - l0): True
+n = 16.94470160162334    geodesic length l = 2 n log phi = 16.3079815656151  u = e^(-l/2) = 0.000287585375713338  hhat = h1 e^l + h2 e^-l = 2.13886348820660e6  = hmin cosh(l - l0): True
+primitive length of the golden closed geodesic: 2 log phi (PGL2(Z), M) = 0.962423650119207 ;  4 log phi (PSL2(Z), M^2) = 1.92484730023841

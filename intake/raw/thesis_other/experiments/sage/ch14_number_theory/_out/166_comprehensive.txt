@@ -1,0 +1,157 @@
+========================================================================
+RECEIPT 166 — COMPREHENSIVE CASCADE/COMMA EXPLORATION
+========================================================================
+
+=== A. CASCADE + BINOMIAL ===
+  p=  23 dim=  3 = C(3,2)  |S|=3 primes=[2, 3, 5]  step=+2
+  p=  67 dim=  6 = C(4,2)  |S|=4 primes=[2, 3, 5, 7]  step=+3
+  p= 107 dim= 10 = C(5,2)  |S|=5 primes=[2, 3, 5, 7, 11]  step=+4
+  p= 167 dim= 15 = C(6,2)  |S|=6 primes=[2, 3, 5, 7, 11, 13]  step=+5
+
+  Post-167 golden-phi dims vs C(k+1,2):
+  p= 191 dim= 17  nearest C(7,2)=  21 (gap  -4)  excess over C(6,2)=2
+  p= 199 dim= 17  nearest C(7,2)=  21 (gap  -4)  excess over C(6,2)=2
+  p= 251 dim= 22  nearest C(8,2)=  28 (gap  -6)  excess over C(7,2)=1
+  p= 383 dim= 33  nearest C(9,2)=  36 (gap  -3)  excess over C(8,2)=5
+  p= 461 dim= 39  nearest C(10,2)=  45 (gap  -6)  excess over C(9,2)=3
+  p= 499 dim= 42  nearest C(10,2)=  45 (gap  -3)  excess over C(9,2)=6
+  p= 677 dim= 57  nearest C(12,2)=  66 (gap  -9)  excess over C(11,2)=2
+
+=== B. COMMA ROTATION ===
+
+  |S|=3: 495 commas, max|D|=10, n_prime_pairs=3
+  Jump rotation (dominant pair at each jump):
+    h=    1.79 D=  +1 pair=(2, 3) vec=(-1, 1, 0)
+    h=    3.40 D=  -2 pair=(3, 5) vec=(1, 1, -1)
+    h=    9.39 D=  -3 pair=(2, 5) vec=(-5, -1, 3)
+    h=   22.08 D=  +4 pair=(2, 3) vec=(16, -10, 0)
+    h=   22.13 D=  +5 pair=(3, 5) vec=(-3, -8, 7)
+    h=   30.40 D=  -6 pair=(2, 5) vec=(22, -5, -6)
+    h=   32.60 D=  -7 pair=(3, 5) vec=(-7, 15, -7)
+    h=   32.62 D=  -8 pair=(2, 3) vec=(-14, 15, -4)
+    h=   32.68 D=  -9 pair=(2, 5) vec=(16, 5, -10)
+    h=   32.81 D= -10 pair=(2, 5) vec=(24, -3, -8)
+  Pair appearances in jumps: {(2, 3): 3, (3, 5): 3, (2, 5): 4}
+  Per-pair balance:
+    (2, 3): count=  170 signed=   -2 |signed|/count=0.0118
+    (2, 5): count=  162 signed=   +2 |signed|/count=0.0123
+    (3, 5): count=  163 signed=   -1 |signed|/count=0.0061
+
+  |S|=4: 1371 commas, max|D|=15, n_prime_pairs=6
+  Jump rotation (dominant pair at each jump):
+    h=    1.79 D=  +1 pair=(2, 3) vec=(-1, 1, 0, 0)
+    h=    3.40 D=  -2 pair=(3, 5) vec=(1, 1, -1, 0)
+    h=    4.28 D=  -3 pair=(2, 3) vec=(-3, 2, 0, 0)
+    h=    6.40 D=  +4 pair=(2, 5) vec=(-3, -1, 2, 0)
+    h=    8.78 D=  -5 pair=(2, 3) vec=(-4, 4, -1, 0)
+    h=    8.81 D=  -6 pair=(2, 7) vec=(-6, 1, 1, 1)
+    h=    9.25 D=  -7 pair=(2, 3) vec=(7, -4, 0, 0)
+    h=    9.26 D=  -8 pair=(5, 7) vec=(-2, -1, 3, -1)
+    h=    9.39 D=  -9 pair=(2, 5) vec=(-5, -1, 3, 0)
+    h=    9.80 D= -10 pair=(2, 5) vec=(4, 2, -3, 0)
+    h=   19.76 D= +11 pair=(3, 5) vec=(3, -7, 5, -1)
+    h=   19.77 D= +12 pair=(2, 5) vec=(13, 1, -6, 0)
+    h=   20.16 D= +13 pair=(2, 7) vec=(-12, 4, -1, 3)
+    h=   20.17 D= +14 pair=(3, 5) vec=(2, 8, -5, -1)
+    h=   20.66 D= +15 pair=(2, 3) vec=(-12, 8, 1, -1)
+  Pair appearances in jumps: {(2, 3): 5, (3, 5): 3, (2, 5): 4, (2, 7): 2, (5, 7): 1}
+  Per-pair balance:
+    (2, 3): count=  236 signed=   -6 |signed|/count=0.0254
+    (2, 5): count=  229 signed=   +7 |signed|/count=0.0306
+    (2, 7): count=  229 signed=   -3 |signed|/count=0.0131
+    (3, 5): count=  224 signed=   +2 |signed|/count=0.0089
+    (3, 7): count=  230 signed=   +4 |signed|/count=0.0174
+    (5, 7): count=  223 signed=   -7 |signed|/count=0.0314
+
+  |S|=5: 2721 commas, max|D|=32, n_prime_pairs=10
+  Jump rotation (dominant pair at each jump):
+    h=    1.79 D=  +1 pair=(2, 3) vec=(-1, 1, 0, 0, 0)
+    h=    3.40 D=  -2 pair=(3, 5) vec=(1, 1, -1, 0, 0)
+    h=    4.28 D=  -3 pair=(2, 3) vec=(-3, 2, 0, 0, 0)
+    h=    6.29 D=  +4 pair=(3, 5) vec=(-2, 3, -1, 0, 0)
+    h=    6.31 D=  +5 pair=(5, 11) vec=(-1, 0, 2, 0, -1)
+    h=    6.76 D=  +6 pair=(2, 3) vec=(5, -3, 0, 0, 0)
+    h=    6.80 D=  +7 pair=(3, 5) vec=(2, 2, -2, 0, 0)
+    h=    7.27 D=  +8 pair=(2, 3) vec=(-5, 2, 1, 0, 0)
+    h=    7.59 D=  +9 pair=(3, 11) vec=(-2, 2, 1, 0, -1)
+    h=   12.24 D= -10 pair=(2, 7) vec=(-7, -1, 0, 2, 1)
+    h=   12.31 D= -11 pair=(2, 11) vec=(6, 2, -1, -1, -1)
+    h=   12.33 D= -12 pair=(2, 7) vec=(9, -2, 0, -2, 0)
+    h=   12.33 D= -13 pair=(3, 5) vec=(-4, 4, -2, 1, 0)
+    h=   12.36 D= -14 pair=(2, 11) vec=(-7, -1, 1, 0, 2)
+    h=   13.23 D= -15 pair=(2, 5) vec=(5, -2, 2, -1, -1)
+  Pair appearances in jumps: {(2, 3): 5, (3, 5): 7, (5, 11): 1, (3, 11): 3, (2, 7): 3, (2, 11): 2, (2, 5): 5, (7, 11): 3, (5, 7): 1, (3, 7): 2}
+  Per-pair balance:
+    (2, 3): count=  275 signed=  -11 |signed|/count=0.0400
+    (2, 5): count=  279 signed=  +15 |signed|/count=0.0538
+    (2, 7): count=  270 signed=   +6 |signed|/count=0.0222
+    (2, 11): count=  284 signed=   +2 |signed|/count=0.0070
+    (3, 5): count=  262 signed=   +0 |signed|/count=0.0000
+    (3, 7): count=  263 signed=   -1 |signed|/count=0.0038
+    (3, 11): count=  281 signed=   +1 |signed|/count=0.0036
+    (5, 7): count=  260 signed=   -2 |signed|/count=0.0077
+    (5, 11): count=  280 signed=   +0 |signed|/count=0.0000
+    (7, 11): count=  267 signed=   +3 |signed|/count=0.0112
+
+=== C. CF CONVERGENT SCALES ===
+  (2,3): scales=[(1, 1.1), (1, 1.1), (2, 2.2), (3, 3.3), (8, 8.79)]
+  (2,5): scales=[(1, 1.61), (2, 3.22), (7, 11.27), (65, 104.61), (137, 220.49)]
+  (2,7): scales=[(1, 1.95), (2, 3.89), (3, 5.84), (14, 27.24), (73, 142.05)]
+  (3,5): scales=[(1, 1.61), (1, 1.61), (3, 4.83), (19, 30.58), (22, 35.41)]
+  (3,7): scales=[(1, 1.95), (1, 1.95), (2, 3.89), (7, 13.62), (16, 31.13)]
+  (5,7): scales=[(1, 1.95), (1, 1.95), (5, 9.73), (6, 11.68), (23, 44.76)]
+
+=== D. PHI-CLOSURE VALUES IN COMMA VECTORS ===
+  Closure value magnitudes: [0, 1, 2, 7, 10, 12, 15, 18, 24, 25, 43]
+  |S|=3 jump vector coordinates that are closure values:
+    vec=(16, -10, 0): closure matches [-10]
+    vec=(-3, -8, 7): closure matches [7]
+    vec=(-7, 15, -7): closure matches [-7, 15, -7]
+    vec=(-14, 15, -4): closure matches [15]
+    vec=(16, 5, -10): closure matches [-10]
+    vec=(24, -3, -8): closure matches [24]
+
+=== E. GOLDEN FACTOR PRESENCE ===
+      p  dim  gold?            type         charpoly rem
+     23    3    YES         CASCADE                    0
+     47    5     no      closure(7)           -23*x + 14
+     67    6    YES         CASCADE                    0
+    107   10    YES         CASCADE                    0
+    109    9     no      closure(2)              9*x - 5
+    137   12     no                           -29*x - 56
+    167   15    YES         CASCADE                    0
+    191   17    YES          tunnel                    0
+    197   17     no        ELECTRON           -93*x + 59
+    199   17    YES          tunnel                    0
+    251   22    YES          tunnel                    0
+    263   23     no            MUON         -392*x - 419
+    271   23     no     closure(12)          189*x - 226
+    283   24     no     closure(24)           -30*x - 97
+    293   25     no    closure(-10)         1305*x - 857
+    349   29     no             TAU     -59456*x + 36688
+    383   33    YES          tunnel                    0
+    431   37     no                         816*x - 4131
+    461   39    YES          tunnel                    0
+    487   41     no    closure(-15)   -542207*x + 334814
+    499   42    YES          tunnel                    0
+    677   57    YES          tunnel                    0
+
+=== F. PENTAGONAL OVERFLOW ===
+  |S|=3: pairs=   3 cosets=    4 overflow_vs_15= -12 <= vacuum
+  |S|=4: pairs=   6 cosets=    8 overflow_vs_15=  -9 <= vacuum
+  |S|=5: pairs=  10 cosets=   16 overflow_vs_15=  -5 <= vacuum
+  |S|=6: pairs=  15 cosets=   32 overflow_vs_15=  +0 <= vacuum
+  |S|=7: pairs=  21 cosets=   64 overflow_vs_15=  +6 OVERFLOW
+  |S|=8: pairs=  28 cosets=  128 overflow_vs_15= +13 OVERFLOW
+  |S|=9: pairs=  36 cosets=  256 overflow_vs_15= +21 OVERFLOW
+
+=== G. THE BIG PICTURE ===
+   |S|               primes  pairs  cascade p   dim  match
+     3            [2, 3, 5]      3       p=23     3 EXACT
+     4         [2, 3, 5, 7]      6       p=67     6 EXACT
+     5     [2, 3, 5, 7, 11]     10      p=107    10 EXACT
+     6 [2, 3, 5, 7, 11, 13]     15      p=167    15 EXACT
+     7 [2, 3, 5, 7, 11, 13, 17]     21          —     — 
+
+Saved to _out/166_comprehensive.json
+DONE

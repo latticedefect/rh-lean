@@ -1,0 +1,9 @@
+import Mathlib
+#check @DirichletCharacter.IsPrimitive.completedLFunction_one_sub
+#check @DirichletCharacter.rootNumber
+#print DirichletCharacter.rootNumber
+#check @DirichletCharacter.LFunction_one_sub
+#check @DirichletCharacter.IsPrimitive.LFunction_one_sub
+#check @quadraticChar_card_sqrts
+#check @FiniteField.isSquare_neg_one_iff
+#check @ZMod.exists_sq_eq_neg_one_iff

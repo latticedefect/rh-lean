@@ -1,0 +1,63 @@
+========================================================================
+RECEIPT 165 — PAIR DIRAC vs COMMA STRUCTURE
+========================================================================
+
+=== A. |S|=3, S={2,3,5}, H<=40 ===
+  495 commas
+
+  Per dominant-pair:
+      pair  count  signed  dirac% |signed|/count
+    (2, 3)    170      -2     62%         0.0118
+    (2, 5)    162      +2     39%         0.0123
+    (3, 5)    163      -1     29%         0.0061
+
+  max|D| = 10
+  Jump table (height, D, dominant pair, vector):
+    h=   1.792 D=  +1 pair=(2, 3) dirac=62% vec=(-1,1,0)
+    h=   3.401 D=  -2 pair=(3, 5) dirac=29% vec=(1,1,-1)
+    h=   9.393 D=  -3 pair=(2, 5) dirac=39% vec=(-5,-1,3)
+    h=  22.076 D=  +4 pair=(2, 3) dirac=62% vec=(16,-10,0)
+    h=  22.134 D=  +5 pair=(3, 5) dirac=29% vec=(-3,-8,7)
+    h=  30.399 D=  -6 pair=(2, 5) dirac=39% vec=(22,-5,-6)
+    h=  32.597 D=  -7 pair=(3, 5) dirac=29% vec=(-7,15,-7)
+    h=  32.621 D=  -8 pair=(2, 3) dirac=62% vec=(-14,15,-4)
+    h=  32.678 D=  -9 pair=(2, 5) dirac=39% vec=(16,5,-10)
+    h=  32.807 D= -10 pair=(2, 5) dirac=39% vec=(24,-3,-8)
+
+=== B. |S|=4, S={2,3,5,7}, H<=25 ===
+  1371 commas
+
+  Per dominant-pair:
+      pair  count  signed  dirac% |signed|/count
+    (2, 3)    236      -6     62%         0.0254
+    (2, 5)    229      +7     39%         0.0306
+    (2, 7)    229      -3     21%         0.0131
+    (3, 5)    224      +2     29%         0.0089
+    (3, 7)    230      +4     50%         0.0174
+    (5, 7)    223      -7     47%         0.0314
+
+=== C. DO JUMP HEIGHTS MATCH CF CONVERGENT SCALES? ===
+  Pair (2, 3): CF convergent height scales:
+    q=     1 -> h_scale=    1.10
+    q=     1 -> h_scale=    1.10
+    q=     2 -> h_scale=    2.20
+    q=     3 -> h_scale=    3.30
+    q=     8 -> h_scale=    8.79
+    q=    19 -> h_scale=   20.87
+  Pair (2, 5): CF convergent height scales:
+    q=     1 -> h_scale=    1.61
+    q=     2 -> h_scale=    3.22
+    q=     7 -> h_scale=   11.27
+    q=    65 -> h_scale=  104.61
+    q=   137 -> h_scale=  220.49
+    q=   339 -> h_scale=  545.60
+  Pair (3, 5): CF convergent height scales:
+    q=     1 -> h_scale=    1.61
+    q=     1 -> h_scale=    1.61
+    q=     3 -> h_scale=    4.83
+    q=    19 -> h_scale=   30.58
+    q=    22 -> h_scale=   35.41
+    q=    41 -> h_scale=   65.99
+
+Saved to _out/165_pair_dirac_vs_comma.json
+DONE

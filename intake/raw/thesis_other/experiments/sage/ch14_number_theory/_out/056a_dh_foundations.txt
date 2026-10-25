@@ -1,0 +1,81 @@
+==========================================================================
+056a: DAVENPORT-HEILBRONN FOUNDATIONS
+==========================================================================
+
+(A/B) beta solved from the FE per completion parity:
+   a = 0 : beta candidates re in [-2.728945719394, 0.499976639938]  spread 3.23e+00  max|Im| 1.74e+00
+   a = 1 : beta candidates re in [0.284079043840, 0.284079043840]  spread 1.74e-20  max|Im| 3.18e-20
+   CHOSEN: parity a = 1, beta = 0.284079043840412
+   literature closed form (sqrt(10-2sqrt5)-2)/(sqrt5-1) = 0.284079043840412  dev 5.9e-21
+   FE rail: |xi(s)-xi(1-s)|/|xi| < 1e-15 at fresh points  [OK]
+   coefficient rail: partial Dirichlet sum (N=20000) vs Hurwitz build at s=3.7: dev 8.0e-17  [OK]
+
+(C) zero hunt:
+   on-line zeros found in (0, 120): 64   first: 5.0942, 8.9399, 12.1335, 14.4040, 17.1302
+   strip boxes [0.5123, 1.6123] x [t, t+10]:
+      t in [  0.14,  10.14] : count = 0
+      t in [ 10.14,  20.14] : count = 0
+      t in [ 20.14,  30.14] : count = 0
+      t in [ 30.14,  40.14] : count = 0
+      t in [ 40.14,  50.14] : count = 0
+      t in [ 50.14,  60.14] : count = 0
+      t in [ 60.14,  70.14] : count = 0
+      t in [ 70.14,  80.14] : count = 0
+      t in [ 80.14,  90.14] : count = 1
+         OFF-LINE ZERO: rho = 0.808517182 + 85.699348485 i
+      t in [ 90.14, 100.14] : count = 0
+      t in [100.14, 110.14] : count = 0
+      t in [110.14, 120.14] : count = 1
+         OFF-LINE ZERO: rho = 0.650830081 + 114.163342731 i
+   sigma > 1 boxes [1.0123, 2.5123] x [t, t+25]:
+      t in [  0.14,  25.14] : count = 0
+      t in [ 25.14,  50.14] : count = 0
+      t in [ 50.14,  75.14] : count = 0
+      t in [ 75.14, 100.14] : count = 0
+      t in [100.14, 125.14] : count = 0
+      t in [125.14, 150.14] : count = 0
+   zero hunt wall time: 69.4 s
+
+(D) the generalized ledger L_n  (-f'/f = sum L_n n^{-s}):
+   rail: sum_{n<=200} L_n n^{-5} vs -f'/f(5): dev = 5.56e-11  (tail-limited)
+   n : L_n        [zeta's Lambda(n)]   class
+    2 :  +0.196909   [0.693147]   prime-power
+    3 :  -0.312093   [1.098612]   prime-power
+    4 :  -1.442232   [0.693147]   prime-power
+    5 :  +0.000000   [1.609438]   prime-power
+    6 :  +1.936356   [0.000000]   COMPOSITE
+    7 :  +0.552792   [1.945910]   prime-power
+    8 :  +0.015891   [0.693147]   prime-power
+    9 :  -2.285884   [1.098612]   prime-power
+   10 :  +0.000000   [0.000000]   COMPOSITE
+   11 :  +2.397895   [2.397895]   prime-power
+   12 :  -0.762877   [0.000000]   COMPOSITE
+   13 :  -0.728648   [2.564949]   prime-power
+   14 :  -2.852032   [0.000000]   COMPOSITE
+   15 :  +0.000000   [0.000000]   COMPOSITE
+   16 :  +1.381780   [0.693147]   prime-power
+   17 :  +0.804857   [2.833213]   prime-power
+   18 :  +0.887357   [0.000000]   COMPOSITE
+   19 :  -2.944439   [2.944439]   prime-power
+   20 :  +0.000000   [0.000000]   COMPOSITE
+   21 :  +3.290218   [0.000000]   COMPOSITE
+   22 :  -0.000000   [0.000000]   COMPOSITE
+   23 :  -0.890728   [3.135494]   prime-power
+   24 :  +0.277169   [0.000000]   COMPOSITE
+   25 :  +0.000000   [1.609438]   prime-power
+   26 :  +3.521028   [0.000000]   COMPOSITE
+   27 :  -0.025186   [1.098612]   prime-power
+   28 :  +1.023002   [0.000000]   COMPOSITE
+   29 :  -3.367296   [3.367296]   prime-power
+   30 :  +0.000000   [0.000000]   COMPOSITE
+   => ledger mass OFF prime powers at n = [6, 12, 14, 18, 21, 24, 26, 28] (zeta: identically 0)
+   => NEGATIVE weight at prime powers n = [3, 4, 9, 13, 19, 23, 27, 29] (zeta: Lambda >= 0)
+
+[cache -> _out/dh_zeros_cache.json]
+
+READING: (A/B) beta and the completion parity are DERIVED, not recalled;
+(C) the strip's off-line zeros are located and cached — RH is FALSE for
+this object, by construction of the cache; (D) the ledger exhibits the
+L4-failure of capstone §15: mass off prime powers, mixed signs — no unit
+-orbit telescope, no von Mangoldt forcing, no Euler product. 056b runs
+the windowed audit against this cache.

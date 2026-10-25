@@ -1,0 +1,17 @@
+214 rank = parabolic/escape-boundary occupation   n=309 curves
+
+fit  mean a_p(500<p<=2000) = -1.061 + -0.932*rank   (pearson -0.911, n=309)
+fit  sat_depth ~ rank^1.48   (pearson 0.841, n=291)
+
+band     mean_r  P_forced=r^2/4  occ_frac(-a_p/floor2sqrtp, p<P_forced)  unforced(-a_p/r, p>4r^2)
+2-5       4.0            4           0.861                              0.92
+6-10      7.7           15           0.832                              1.09
+11-15    13.1           43           0.820                              1.10
+16-20    17.5           76           0.773                              1.00
+21-31    25.2          159           0.758                              1.03
+
+reading: rank r forces a_p onto the Hasse edge a_p=-2sqrt p (theta=pi, eccentricity 1,
+the parabolic/zeta(-1) column of the Ch16 orbit census) for ALL p < r^2/4 -- the deficit
+-a_p ~ r cannot be paid below that scale. Curves sit at ~76-86% of that edge throughout
+the forced region, then relax to mean a_p = -r beyond p ~ 4 r^2. Rank = size of the
+escape-boundary occupation = L(E,s)'s explicit formula in framework coordinates.

@@ -1,0 +1,8 @@
+OAI/NumberTheory/DirichletL/PrimeRows/PrincipalMask.lean:68:12: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  physicalCompensatedRow_first_differentiableAt_w eps heps S hS hfirst T hT η u x w z hx

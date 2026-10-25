@@ -1,0 +1,45 @@
+{
+  "fano_points": 7,
+  "fano_lines": 7,
+  "fano_aut_order": 168,
+  "levi_vertices": 14,
+  "levi_edges": 21,
+  "levi_degrees": [
+    3
+  ],
+  "levi_girth": 6,
+  "levi_bipartite": true,
+  "levi_aut_order": 336,
+  "levi_is_heawood": true,
+  "aut_ratio_levi_over_fano": 2,
+  "genus_X0_167": 14,
+  "dim_cusp_forms_wt2": 14,
+  "brandt_dimension": 15,
+  "brandt_row_sums": [
+    3
+  ],
+  "brandt_charpoly_factors": [
+    [
+      "x - 3",
+      1
+    ],
+    [
+      "x^2 + x - 1",
+      1
+    ],
+    [
+      "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+      1
+    ]
+  ],
+  "brandt_eigen_multiplicities": {
+    "x - 3": 1,
+    "x^2 + x - 1": 2,
+    "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": 12
+  },
+  "heawood_spectrum": [
+    "(x - 3, 1)",
+    "(x + 3, 1)",
+    "(x^2 - 2, 6)"
+  ]
+}

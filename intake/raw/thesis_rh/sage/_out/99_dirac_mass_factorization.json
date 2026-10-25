@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "B  dM/dsigma = 0 at 1/2 (FE/chirality; max entry < 1e-15 both h)": true,
+    "A  REGISTERED: Hessian negative semidefinite (all eigs < 1e-8)": false,
+    "C  mass operator computed (eigs recorded; top-direction overlap with m0 recorded)": true
+  },
+  "data": {
+    "first_derivative_max": {
+      "h_0.01": 8.077935669463161e-25,
+      "h_0.02": 6.462348535570529e-25
+    },
+    "hessian_eigs": [
+      -0.8879436240037653,
+      -0.270252022613173,
+      -0.054474134793681475,
+      -8.953939100367257e-05,
+      0.2573085750844046,
+      0.6831989505876345
+    ],
+    "mass_op_eigs": [
+      -0.34159947529381723,
+      -0.1286542875422023,
+      4.476969550183628e-05,
+      0.027237067396840738,
+      0.1351260113065865,
+      0.4439718120018826
+    ],
+    "mass_top_overlap_with_m0": 0.15408371233711926,
+    "quartic_indicator_maxdev_H(h2)_vs_H(h1)": 1.954724795879069e-05,
+    "runtime_seconds": 1.6838929653167725
+  },
+  "all_pass": false
+}

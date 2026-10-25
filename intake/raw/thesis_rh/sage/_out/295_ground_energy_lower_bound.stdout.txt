@@ -1,0 +1,26 @@
+archKernel(0) = psi(1/4) - log(pi) = -5.37218341923
+  (Lean has archKernel_0_gt_neg_seven: -7 < archKernel 0 -- consistent: True)
+
+       x     combMass     kappa(x)       -kappa    4/sqrt(x)   levy bound
+       2      0.49013      6.35244     -6.35244      2.82843     -3.52401
+       3      1.12441      7.62101     -7.62101      2.30940     -5.31161
+       5      2.19075      9.75368     -9.75368      1.78885     -7.96483
+      10      3.53750     12.44719    -12.44719      1.26491    -11.18228
+      50     11.64628     28.66475    -28.66475      0.56569    -28.09907
+     100     16.89620     39.16459    -39.16459      0.40000    -38.76459
+    1000     60.50776    126.38770   -126.38770      0.12649   -126.26121
+   10000    197.46605    400.30429   -400.30429      0.04000   -400.26429
+
+RH needs 0 <= groundEnergy(x).  Deficit still to close (= -bound), and the Levy gain's share:
+  x=     2  deficit     3.5240   Levy floor closes 44.525% of it
+  x=     3  deficit     5.3116   Levy floor closes 30.303% of it
+  x=     5  deficit     7.9648   Levy floor closes 18.340% of it
+  x=    10  deficit    11.1823   Levy floor closes 10.162% of it
+  x=    50  deficit    28.0991   Levy floor closes  1.973% of it
+  x=   100  deficit    38.7646   Levy floor closes  1.021% of it
+  x=  1000  deficit   126.2612   Levy floor closes  0.100% of it
+  x= 10000  deficit   400.2643   Levy floor closes  0.010% of it
+
+kappa grows like 4*sqrt(x) (Chebyshev: sum Lambda(n)/sqrt(n) ~ 2 sqrt(x)); the floor falls
+like 4/sqrt(x).  Ratio of what is needed to what is supplied ~ x.
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/295_ground_energy_lower_bound.json

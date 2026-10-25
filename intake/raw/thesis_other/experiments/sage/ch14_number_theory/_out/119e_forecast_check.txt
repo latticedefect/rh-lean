@@ -1,0 +1,44 @@
+==========================================================================
+119e: THE FORECAST CHECK — {2,5} and {3,5} strips vs 119d's table
+==========================================================================
+
+[{2,5} strip to N=1e6] max|D| = 7 (final D = 0)
+    block [q_i, q_i+1)      a_i+1  v_i parity  max|D| step
+    [2       , 7       )  3      ODD/prot    +1
+    [7       , 65      )  9      EVEN/UNPROT +1
+    [65      , 137     )  2      ODD/prot    +0
+    [137     , 339     )  2      EVEN/UNPROT +1
+    [339     , 1493    )  4      ODD/prot    +2 <— JUMP
+    [1493    , 9297    )  6      EVEN/UNPROT +0
+    [9297    , 20087   )  2      ODD/prot    +0
+    [20087   , 29384   )  1      EVEN/UNPROT +0
+    [29384   , 49471   )  1      ODD/prot    +1
+    [49471   , 177797  )  3      ODD/prot    +1
+    [177797  , 227268  )  1      EVEN/UNPROT +0
+    [227268  , 1000000 )  18     ODD/prot    +0
+
+[{3,5} strip to N=1e6] max|D| = 5 (final D = -2)
+    block [q_i, q_i+1)      a_i+1  v_i parity  max|D| step
+    [1       , 3       )  2      EVEN/UNPROT +0
+    [3       , 19      )  6      ODD/prot    +2 <— JUMP
+    [19      , 22      )  1      EVEN/UNPROT +0
+    [22      , 41      )  1      ODD/prot    +0
+    [41      , 63      )  1      ODD/prot    +0
+    [63      , 230     )  3      EVEN/UNPROT +1
+    [230     , 1673    )  7      ODD/prot    +0
+    [1673    , 5249    )  3      ODD/prot    +0
+    [5249    , 6922    )  1      EVEN/UNPROT +0
+    [6922    , 12171   )  1      ODD/prot    +0
+    [12171   , 140803  )  11     ODD/prot    +1
+    [140803  , 434580  )  3      EVEN/UNPROT +0
+    [434580  , 1000000 )  7      ODD/prot    +1
+
+[VERDICT vs the registered forecasts]
+    F-1 {2,5} early excursion: max|D| = 7 by N=1e6 (predicted 4-6
+        by ~1e4; named blocks [7,65) and [1493,~9.7e3))
+    F-2 {3,5} stays creep-grade: max|D| = 5 (predicted 2-4, no
+        jumps through 1e6)
+    F-3 ordering: maxD{2,5} > maxD{3,5}  (predicted >)
+
+[saved] _out/119e_forecast_check.json
+==========================================================================

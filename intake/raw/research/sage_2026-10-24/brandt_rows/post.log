@@ -1,0 +1,39 @@
+[p=5003] row 0: off-window (N < n <= 7560) max |c(n)|/(d(n) sqrt n cm) = 0.2282 at n = 6914, median 0.0169, 95th pct 0.0701; n < p only: max 0.1911
+[p=5003] row 1: off-window (N < n <= 7560) max |c(n)|/(d(n) sqrt n cm) = 0.1183 at n = 127, median 0.0051, 95th pct 0.0302; n < p only: max 0.1183
+[p=5003] row 2: off-window (N < n <= 7560) max |c(n)|/(d(n) sqrt n cm) = 0.1183 at n = 127, median 0.0051, 95th pct 0.0302; n < p only: max 0.1183
+[p=5003] dual D(n) with fixed cell 0: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1846, median over n > N = 0.0068
+[p=5003] dual D(n) with fixed cell 1: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1846, median over n > N = 0.0068
+[p=5003] dual D(n) with fixed cell 2: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1846, median over n > N = 0.0068
+[p=20021] row 0: off-window (N < n <= 34275) max |c(n)|/(d(n) sqrt n cm) = 0.1542 at n = 25838, median 0.0081, 95th pct 0.0355; n < p only: max 0.1245
+[p=20021] row 1: off-window (N < n <= 34275) max |c(n)|/(d(n) sqrt n cm) = 0.0771 at n = 229, median 0.0022, 95th pct 0.0142; n < p only: max 0.0771
+[p=20021] row 2: off-window (N < n <= 34275) max |c(n)|/(d(n) sqrt n cm) = 0.0771 at n = 229, median 0.0022, 95th pct 0.0142; n < p only: max 0.0771
+[p=20021] dual D(n) with fixed cell 0: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1137, median over n > N = 0.0032
+[p=20021] dual D(n) with fixed cell 1: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1137, median over n > N = 0.0032
+[p=20021] dual D(n) with fixed cell 2: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.1137, median over n > N = 0.0032
+[p=50021] row 0: off-window (N < n <= 214419) max |c(n)|/(d(n) sqrt n cm) = 0.1109 at n = 169553, median 0.0052, 95th pct 0.0235; n < p only: max 0.0954
+[p=50021] row 1: off-window (N < n <= 214419) max |c(n)|/(d(n) sqrt n cm) = 0.0613 at n = 739, median 0.0013, 95th pct 0.0089; n < p only: max 0.0613
+[p=50021] row 2: off-window (N < n <= 214419) max |c(n)|/(d(n) sqrt n cm) = 0.0613 at n = 739, median 0.0013, 95th pct 0.0089; n < p only: max 0.0613
+[p=50021] dual D(n) with fixed cell 0: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.0889, median over n > N = 0.0019
+[p=50021] dual D(n) with fixed cell 1: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.0889, median over n > N = 0.0019
+[p=50021] dual D(n) with fixed cell 2: max |D(n)|/(6 d(n) sqrt n) over n <= NMAX = 0.0889, median over n > N = 0.0019
+sieve constant C(K) = sup_b sum_r ||sum b_n n^-1/2 T(n) P_r^c||^2 / (|b|^2 sum_r cm_r):
+  p=5003 K=11 C=2.5232  C/sqrt(K)=0.7608  [4a-form sup 1.6807]
+  p=5003 K=23 C=4.0587  C/sqrt(K)=0.8463  [4a-form sup 1.9248]
+  p=5003 K=46 C=6.2193  C/sqrt(K)=0.9170  [4a-form sup 3.1578]
+  p=20021 K=46 C=5.9913  C/sqrt(K)=0.8834  [4a-form sup 3.3463]
+  p=20021 K=92 C=8.4830  C/sqrt(K)=0.8844  [4a-form sup 4.1298]
+  p=50021 K=115 C=9.9586  C/sqrt(K)=0.9286  [4a-form sup 4.6086]
+  p=20021 K=185 C=11.9789  C/sqrt(K)=0.8807  [4a-form sup 5.1445]
+  p=50021 K=231 C=14.0277  C/sqrt(K)=0.9230  [4a-form sup 5.5953]
+  p=50021 K=463 C=20.0467  C/sqrt(K)=0.9316  [4a-form sup 6.9131]
+fit over all (p, K): C(K) ~ 0.730 * K^0.543
+per-row sieve constants C_r(K):
+  p=5003 K=11: C_0 (trivial, cusp) = 5.6786, C_eta = 1.4172 (= C_etabar)
+  p=5003 K=23: C_0 (trivial, cusp) = 10.3605, C_eta = 1.6142 (= C_etabar)
+  p=5003 K=46: C_0 (trivial, cusp) = 16.9143, C_eta = 2.1606 (= C_etabar)
+  p=20021 K=46: C_0 (trivial, cusp) = 16.2477, C_eta = 2.0558 (= C_etabar)
+  p=20021 K=92: C_0 (trivial, cusp) = 23.8601, C_eta = 2.2704 (= C_etabar)
+  p=20021 K=185: C_0 (trivial, cusp) = 34.4919, C_eta = 2.6582 (= C_etabar)
+  p=50021 K=115: C_0 (trivial, cusp) = 28.2868, C_eta = 2.3222 (= C_etabar)
+  p=50021 K=231: C_0 (trivial, cusp) = 40.5120, C_eta = 2.7619 (= C_etabar)
+  p=50021 K=463: C_0 (trivial, cusp) = 58.5659, C_eta = 3.2376 (= C_etabar)

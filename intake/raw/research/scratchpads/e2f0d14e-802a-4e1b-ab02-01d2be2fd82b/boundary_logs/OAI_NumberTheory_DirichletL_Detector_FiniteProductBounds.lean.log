@@ -1,0 +1,96 @@
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:34:72: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  idealClosedCorrection_bound η P (hS.norm_four P hP) x w z hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:61:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.93 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:74:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.93 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:91:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.131 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:94:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedClosed_analytic_w (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.151 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:116:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedClosed_analytic_z (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x w hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.131 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:121:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.163 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:322:55: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  globalClosedCorrection_bound η S hS x w z hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:333:48: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  globalClosedCorrection_analytic_w η S hS x z hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:341:48: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  globalClosedCorrection_analytic_z η S hS x w hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductBounds.lean:540:56: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+in the application
+  PrincipalSlotEstimate.weighted_region_slot_norm (T j) (b j) (fun P => ↑(Ideal.absNorm ↑P))
+    (fun P => actualAPhase η (primaryGenerator ↑P)) (fun P => (idealCoeff η) ↑P) s w z Pmin hPmin (hb j hj) (hQ j hj)
+    (fun P x => actualAPhase_norm_le_one η (primaryGenerator ↑P)) (hη j hj) hs

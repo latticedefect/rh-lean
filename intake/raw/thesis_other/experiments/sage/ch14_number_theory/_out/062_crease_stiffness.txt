@@ -1,0 +1,27 @@
+==========================================================================
+062: THE CREASE STIFFNESS
+==========================================================================
+
+rail: identity at lam^2 = 6.5 with 93 zeros: max dev = 1.10e-12
+
+swapping one pair -> half-weight quartet; misfit vs beta:
+   k  gamma_k | beta:   0.50      0.52      0.55      0.60      0.70      0.80
+   0   14.135 |      1.10e-12  3.02e-05  1.89e-04  7.56e-04  3.03e-03  6.84e-03
+   2   25.011 |      1.10e-12  2.84e-05  1.78e-04  7.11e-04  2.85e-03  6.43e-03
+   5   37.586 |      1.10e-12  3.07e-05  1.92e-04  7.68e-04  3.08e-03  6.94e-03
+
+stiffness (quadratic regime, beta in [0.50, 0.60]):
+   gamma =  14.135 : kappa = 0.076  (quadratic fit resid 3.8e-08; misfit(0.5) = 1.1e-12 = rail)
+   gamma =  25.011 : kappa = 0.071  (quadratic fit resid 4.3e-08; misfit(0.5) = 1.1e-12 = rail)
+   gamma =  37.586 : kappa = 0.077  (quadratic fit resid 4.0e-08; misfit(0.5) = 1.1e-12 = rail)
+
+READING (vs registered predictions): misfit(1/2) = the rail (truth);
+misfit grows from the crease with NO flat direction; symmetric in
+beta <-> 1-beta (asserted); quadratic with measurable per-zero
+stiffness kappa(gamma) — THE CREASE PINS EVERY ZERO WITH A MEASURED
+SPRING CONSTANT. The monotone functional exists empirically on this
+class: off-line displacement (the DOF-minting move) is strictly
+penalized by the fixed arithmetic side. The derivation target is now
+quantitative: show the collapse dynamics descends THIS misfit — its
+gradient is computed here.
+[JSON -> _out/062_crease_stiffness.json]

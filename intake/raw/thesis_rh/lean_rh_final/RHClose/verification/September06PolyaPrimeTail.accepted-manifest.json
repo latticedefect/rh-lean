@@ -1,0 +1,207 @@
+{
+  "result": "ACCEPTED",
+  "date": "2026-09-06",
+  "RH_proved": false,
+  "modules": {
+    "PolyaPrimeNumberTheorem": {
+      "source_sha256": "ffc36761b51a49463067e59b71e641c3d4b1b22ecd1ebeaefa6efd55492c71bb",
+      "names": [
+        "RHClose.PolyaPrimeNumberTheorem.psi_div_self_tendsto_one",
+        "RHClose.PolyaPrimeNumberTheorem.psi_sub_id_isBigO"
+      ],
+      "public_declarations": 2,
+      "selected_receipt": "September06PolyaPrimeNumberTheoremAttempt1.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaPrimeNumberTheorem.olean": "b462ca1c4a6f78fb43d4244438e563623f59117d416998fb7b4cbd28b1bb708c",
+        ".lake/build/lib/lean/RHClose/PolyaPrimeNumberTheorem.ilean": "6e39186fe7c3253400f7e054af41ed47af21a1d27b41ac00821e132b36bb5b8e"
+      }
+    },
+    "PolyaContinuousPrimeTail": {
+      "source_sha256": "7df94b5c249f9dd2aa9734d7dfbcc69043b36f0c5888bc0e6dafe918ec62e639",
+      "names": [
+        "RHClose.PolyaContinuousPrimeTail.continuousPrimeNumerator",
+        "RHClose.PolyaContinuousPrimeTail.Qcont",
+        "RHClose.PolyaContinuousPrimeTail.continuousPrimeIntegrand_integrableOn",
+        "RHClose.PolyaContinuousPrimeTail.continuousPrimeNumerator_eq",
+        "RHClose.PolyaContinuousPrimeTail.Qcont_tendsto"
+      ],
+      "public_declarations": 5,
+      "selected_receipt": "September06PolyaContinuousPrimeTailAttempt6.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaContinuousPrimeTail.olean": "f655ab1fa2293f920bcc1ecc255a8a08dee9a7faf7e8be64756670f6a61ac45c",
+        ".lake/build/lib/lean/RHClose/PolyaContinuousPrimeTail.ilean": "2a6bdce8702c06d9fd264b2413a54b0662c2cf8bfecffdf8a8c005737a47561a"
+      }
+    },
+    "PolyaPrimeEscape": {
+      "source_sha256": "6342dcef83647d20df822385978d7ee9f8526958870881e5cf8f48bf739a8147",
+      "names": [
+        "RHClose.PolyaPrimeEscape.primeEscapeRate",
+        "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate",
+        "RHClose.PolyaPrimeEscape.polyaEnvelope_tendsto_zero",
+        "RHClose.PolyaPrimeEscape.phi_tendsto_zero_atTop",
+        "RHClose.PolyaPrimeEscape.four_mul_cosh_half_tendsto_atTop",
+        "RHClose.PolyaPrimeEscape.primeEscapeRate_nonneg",
+        "RHClose.PolyaPrimeEscape.primeEscapeRate_tendsto_zero",
+        "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate_nonneg",
+        "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate_tendsto_zero"
+      ],
+      "public_declarations": 9,
+      "selected_receipt": "September06PolyaPrimeEscapeAttempt4.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaPrimeEscape.olean": "75ab73e9e6a698a714a6872e9ea63fbee6d9aa8c9e7424cd2dc613015a91b3b8",
+        ".lake/build/lib/lean/RHClose/PolyaPrimeEscape.ilean": "cfcadc1921a90bcd89062f63d2e4ef05ad4b5356d87bfc16dfcafc65e0d760ff"
+      }
+    },
+    "PolyaPrimeBlocks": {
+      "source_sha256": "26b6344f58f9e519962fc9df9f4be3eb25dcf4c95367541b06bf0b16c1abf10e",
+      "names": [
+        "RHClose.PolyaPrimeBlocks.primeBlockMass",
+        "RHClose.PolyaPrimeBlocks.normalizedPrimeBlockMass",
+        "RHClose.PolyaPrimeBlocks.primeBlockMass_nonneg",
+        "RHClose.PolyaPrimeBlocks.primeBlockMass_eq_psi_sub",
+        "RHClose.PolyaPrimeBlocks.normalizedPrimeBlockMass_tendsto",
+        "RHClose.PolyaPrimeBlocks.primeBlockMass_eventually_lower"
+      ],
+      "public_declarations": 6,
+      "selected_receipt": "September06PolyaPrimeBlocksAttempt2.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaPrimeBlocks.olean": "1ed43425f4a28471f84f29dec30475a98de4d210eeaca08b97946a4dc6b4eb9b",
+        ".lake/build/lib/lean/RHClose/PolyaPrimeBlocks.ilean": "903cbebe799fc03a255f7022c3c48a48e6f58091212b2ebdc8cfa29a9b16fb9e"
+      }
+    },
+    "PolyaPrimeAbel": {
+      "source_sha256": "b662ebd9a662d4551b617590d75734992f22439eff4d48363234b73da46f576d",
+      "names": [
+        "RHClose.PolyaPrimeAbel.primeAbelDiscrepancy",
+        "RHClose.PolyaPrimeAbel.primeAbelDiscrepancy_eq"
+      ],
+      "public_declarations": 2,
+      "selected_receipt": "September06PolyaPrimeAbelAttempt2.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaPrimeAbel.olean": "76cf78bce59ddae61f19c7b75256f3c08593269d3e7fb1db2d344847e0ca075b",
+        ".lake/build/lib/lean/RHClose/PolyaPrimeAbel.ilean": "16e21366569df7c3533a12c435506ea591b8aaf04e61d6ed1510e0da43dce737"
+      }
+    },
+    "PolyaPrimeAbelBound": {
+      "source_sha256": "62e0e4e1375618eda4989595e46262d0f18e51095c273e50f31855e1d94bb499",
+      "names": [
+        "RHClose.PolyaPrimeAbelBound.primeAbelDiscrepancy_le_of_psi_bound",
+        "RHClose.PolyaPrimeAbelBound.exists_uniform_primeAbelDiscrepancy_bound"
+      ],
+      "public_declarations": 2,
+      "selected_receipt": "September06PolyaPrimeAbelBoundAttempt5.json",
+      "cache_sha256": {
+        ".lake/build/lib/lean/RHClose/PolyaPrimeAbelBound.olean": "97012e1b040dc1debe3c63c33ac75a437adb1c53970cb71834b9abc139d24dda",
+        ".lake/build/lib/lean/RHClose/PolyaPrimeAbelBound.ilean": "f150a68373ac1167d860c30298f3d157d5baa88aadda6cfced9398d08a94516e"
+      }
+    }
+  },
+  "public_declarations_audited": 26,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "actual_guarded_MCP_acceptance_requests": 18,
+  "MCP_acceptance_sessions_exit_code": [
+    0,
+    0,
+    0
+  ],
+  "prior_direct_PNT_probes": "Two guard-rejected runs had standard-only axioms but a local-notation source warning. Explicit-statement wrapper subsequently passed all checks without changing the guard.",
+  "compiler_lane": "unowned; all Sol agents returned their lanes",
+  "final_lean_lake_process_check": "empty; independently checked by root before freezing",
+  "resource_limits": "One CLI at a time, never overlapping MCP; guarded MCP at most one normal and one serial scratch worker. Two threads; 6144 MiB analytic/combined environment, 4096 MiB PNT/arithmetic. No dependency or project build.",
+  "Gate_scope": "Six imports and 26 queries match the passed isolated audit; full Gate not built.",
+  "chapter4_sha256": "be3610b86b85fc8a8b3fcd2a6099e1c3066c0bc4509dffc434f446a509083053",
+  "previous_proof_sources_unchanged": 9,
+  "mathematical_boundary": "The actual compact moving-weight substitution, cutoff passage, full prime-rate limit and sharp energy comparison remain unproved. No rate-to-energy implication is assumed.",
+  "files_sha256": {
+    "RHClose/AGENT-RECOVERY-2026-09-06.md": "d843d69bf88f04245ddb1541683d6d93c4e96f0001cd1c89aad5be016435e6ee",
+    "RHClose/AGENTS.md": "557dd4d309d5d2e0a4f58e7c0f698d91da73dee794b31c790f95da47c23cec25",
+    "RHClose/ASSET-INVENTORY-2026-09-06.md": "e62af6f68191acfd5a526e2402b4304ac4dfb8bed1d611922eb1a2299ef71ceb",
+    "RHClose/Gate.lean": "b462ae873b0a44b27a84b68ed6a3d61a20f3d12b59a24a3e9824237095784340",
+    "RHClose/POLYA-PRIME-TAIL-2026-09-06.md": "8fd5f86b74e4c523784827e6f0474c2f45cad2359d9639a258749a59ca787ee8",
+    "RHClose/PolyaContinuousPrimeTail.lean": "7df94b5c249f9dd2aa9734d7dfbcc69043b36f0c5888bc0e6dafe918ec62e639",
+    "RHClose/PolyaPrimeAbel.lean": "b662ebd9a662d4551b617590d75734992f22439eff4d48363234b73da46f576d",
+    "RHClose/PolyaPrimeAbelBound.lean": "62e0e4e1375618eda4989595e46262d0f18e51095c273e50f31855e1d94bb499",
+    "RHClose/PolyaPrimeBlocks.lean": "26b6344f58f9e519962fc9df9f4be3eb25dcf4c95367541b06bf0b16c1abf10e",
+    "RHClose/PolyaPrimeEscape.lean": "6342dcef83647d20df822385978d7ee9f8526958870881e5cf8f48bf739a8147",
+    "RHClose/PolyaPrimeNumberTheorem.lean": "ffc36761b51a49463067e59b71e641c3d4b1b22ecd1ebeaefa6efd55492c71bb",
+    "RHClose/verification/September06PNTMediumDependency.safe-mcp-requests.json": "ab1cc702495cffb669ba96419919e524668e680412c9417c2f3ba503d23ab521",
+    "RHClose/verification/September06PNTMediumDependency.safe-mcp.json": "ef71fa292f28adf55b590892172bad31dd13cda65269c13451c5ad21df0b172c",
+    "RHClose/verification/September06PNTMediumDependency.safe-mcp.lean-stderr.log": "990d35266e19dfadaf7a0e712e5c02b68d4ae983127716836f3d4643b8fbd0ce",
+    "RHClose/verification/September06PNTMediumDependency.safe-mcp.out": "8d0de9dbab012428eb03c82d843b853914e81bdae78c82b3b03343ba4c8d0b98",
+    "RHClose/verification/September06PNTWeakDependency.safe-mcp-requests.json": "21d1a214a8c6e570c21031038718ead9056176860f9b0288078eb2187c1d0123",
+    "RHClose/verification/September06PNTWeakDependency.safe-mcp.json": "ef15c317ff1fea578937dc11cdaf259d86af47f0ff80719b97b63dfbfb91719b",
+    "RHClose/verification/September06PNTWeakDependency.safe-mcp.lean-stderr.log": "990d35266e19dfadaf7a0e712e5c02b68d4ae983127716836f3d4643b8fbd0ce",
+    "RHClose/verification/September06PNTWeakDependency.safe-mcp.out": "409aa70daefc57ed5639c073c408cd415775e6d4655a6fd077326445ab9a3ba9",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt1.json": "8d94fb9080bf3746afc98143ce5e7f072c16cc24abed64171bc9353069238a3f",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt1.out": "f83d687f8e9e291631fe2b6f59b69f1862786f0dc53818a350be4df502c5604f",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt2.json": "7022af462ffefeb54475b26aa0204c376a534cc5637949ec762edcff712ba7d4",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt2.out": "084bbdd337fd5d44463b716c5de861db8a9d21cb33c054d49ce5c69901b9e93b",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt3.json": "7979f680557f86a926615281cc6087b520149aee2f244d0c474947867d76d262",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt3.out": "facdfd8f1cb9b2f3506a08d4224387366a2f483145bdaa1a2133bc047025d29b",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt4.json": "bf3f5f30854eb4a089e8a967c484f3c6086f894b68d8f4431bfa7a7868f84f02",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt4.out": "2a08874b315ff61b1ea2faf40e7f8879fb47aaeb45d9fd7a31484b2fe3d18940",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt5.json": "d23f4fc62b697f0906fd3d05388471b8170c46b4b008bb11992c79f8374b896f",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt5.out": "f8b81b6448a53e5f125278265303f864edc2045acdb8449afd7580e6e933d1aa",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt6.json": "8ed8e761718693c8b37abb9b9ab8970211bbd6e6f574fa1307dff8ecc61062cd",
+    "RHClose/verification/September06PolyaContinuousPrimeTailAttempt6.out": "a3a54ae1bc117e1364ed53ed1f9181602497d5aac7542b802e1e97b200e1faa0",
+    "RHClose/verification/September06PolyaMovingWeightDerivation.md": "38e4429c2be045c87ceba2229779809f3a3e8dba9c308626d957f54885ecb057",
+    "RHClose/verification/September06PolyaMovingWeightReview.md": "4f581834a9bb9fd56d2d77bc94760f227ab2a360b95f97b0b83ead2dd9cba7b1",
+    "RHClose/verification/September06PolyaPrimeAbelAttempt1.json": "c748a12e38426411cc13d9d2fe9f6ec99b7e7a03bce39014234b8eff069f62cd",
+    "RHClose/verification/September06PolyaPrimeAbelAttempt1.out": "c0e841288c48025c65d60d091388fa045f9d9e4e102e6441eca67d60e2358591",
+    "RHClose/verification/September06PolyaPrimeAbelAttempt2.json": "a3359f4b249423000f4d0a59ef669491901abf4cc9280692a80d2d364b912c03",
+    "RHClose/verification/September06PolyaPrimeAbelAttempt2.out": "8143d78139fe162d05839a8dd57b2219b396c10177503483f99884f102ae998d",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt1.json": "c677c9455446a8cc49d9cd393e9c6eddb1ac4fad371763106e4a4b35b2bd34df",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt1.out": "39a2df7e85099319859b1e98d6007985cd5d91d96ab084123dac9198b95e10d9",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt2.json": "7a6aec0e6dc058d3754f7e151365a7354684c7215e2c51b39dd642180d4d02eb",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt2.out": "7e21e6e188748134d83e6fc406120b636951fd3cc0196aae47767bbea7cc5435",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt3.json": "e5b1ce56438bb9a9e118627ee467836d0ca2fe5ca9d1941cd870506cd72b06fe",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt3.out": "a583870dfe7dbf876394dd796d7135f1fbd47c7e5ce36f26a63c8b2e13ac9d23",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt4.json": "650dfe772554ef0c88f28b87a5563a21de6e91240b31e4ca60ec656529f8e330",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt4.out": "23c9535db7cca3776dc96b378d032acdcb5c27b3012d273ba1f00dc561603da0",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt5.json": "c8f985fe662ea8f56aec930b80ebd5e7ad65ce2d2f00356f4d53d6ef755f30a8",
+    "RHClose/verification/September06PolyaPrimeAbelBoundAttempt5.out": "4b58f699eaf9c2748ca5b52822b071d5313610fa63ede4ac8d7b66977df326a5",
+    "RHClose/verification/September06PolyaPrimeBlocksAttempt1.json": "52b95442f22aeb3f938f975fad0432a09adad100182f90ccb6e65ebac57e8015",
+    "RHClose/verification/September06PolyaPrimeBlocksAttempt1.out": "847e58f1e5424dcdd29b83d6b3c9b3f7344ebbe79fd8fcabbf7b163f9ec5a6ed",
+    "RHClose/verification/September06PolyaPrimeBlocksAttempt2.json": "794549ff49913120531518cd6c7813e028e5395f09c27ca768bd0c31d17cca7e",
+    "RHClose/verification/September06PolyaPrimeBlocksAttempt2.out": "318170729a85abc970592f8ca9f03c2095623ebea192592f3cd7e244424554d7",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt1.json": "baf93ce88eed469c22641b4650046fea00b86a89fd7482624f87d1870bc7f90e",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt1.out": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt2.json": "0255a670decafa2d864dea0a1318281a985f5b4b2037b9aaeac864590f18b97c",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt2.out": "3df7f5ac5d2cabc5d9e6f2adfc7a9c180fcade063965ed6d4e35b37597f545b5",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt3.json": "fb23f98eb8aa3d6a3bbcbdd9da93b100484dea7ef9a24b2f8cbe57925cc61ce9",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt3.out": "ca4f4b8fa1d11beaa3e32b9e08db904e91e7540f2d0d771986c3a1b01d471958",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt4.json": "7ea04f44bc9d82e0b86c4be47f5e51e6ec6832abca01806e5b2b47bd35367cb6",
+    "RHClose/verification/September06PolyaPrimeEscapeAttempt4.out": "24949fcd8f7646176ed75a843b87181cce73bf52bf2e8e24aff0a329b519f512",
+    "RHClose/verification/September06PolyaPrimeNumberTheorem.safe-mcp-requests.json": "891eb5f1c4c93343ba7a79a3c8982e4e89d936982abf117b08cc2d193d716e3c",
+    "RHClose/verification/September06PolyaPrimeNumberTheorem.safe-mcp.json": "63fafeb1768d2d7024b10df52ecfd5f6972b189217f35c8bcce5af632edd0674",
+    "RHClose/verification/September06PolyaPrimeNumberTheorem.safe-mcp.lean-stderr.log": "ada65fb0885c0ce50444a8c7654a9a8dbb34139608c3467136356cf4a26e6407",
+    "RHClose/verification/September06PolyaPrimeNumberTheorem.safe-mcp.out": "469f832bab91fba785b5e4485eb9407fd30e5c8d7afc41c791ae16194f6e0ded",
+    "RHClose/verification/September06PolyaPrimeNumberTheoremAttempt1.json": "cdb36d8a41ebad57781e7e3972602ff42d2c84919e4ebc816e1d7e9aaa726423",
+    "RHClose/verification/September06PolyaPrimeNumberTheoremAttempt1.out": "01f97d837f84a42a36071ae5db758e457a3461444998fe4959b3720a7b94d2e4",
+    "RHClose/verification/September06PolyaPrimeRateAudit.md": "0f1ce22d548113c476d0e8624bef5a5cefaafe7820d1cc5e5d40653b333fe3d9",
+    "RHClose/verification/September06PolyaPrimeRateProbe.json": "81dea5d9f161afdb3ea87e81c088c77f615b1262dc9461feee5ef70f662ea7c2",
+    "RHClose/verification/September06PolyaPrimeRateProbe.out": "81dea5d9f161afdb3ea87e81c088c77f615b1262dc9461feee5ef70f662ea7c2",
+    "RHClose/verification/September06PolyaPrimeRateProbe.py": "aed3bc483183a7a00b38ad8d0206a0bad37b68f355a4e2a8dbfd5f75512d6ebf",
+    "RHClose/verification/September06PolyaPrimeTail.public-declarations.json": "bf3391e5d1b3f68c289584cc9ed3885ba3abbd7dacd130f64533625c3b62bd66",
+    "RHClose/verification/September06PolyaPrimeTailAccept.py": "423e55ea22bcf1fd154437e6373d94ea798c9a1c55036e0f36b5f0331a594f69",
+    "RHClose/verification/September06PolyaPrimeTailAnalytic.safe-mcp-requests.json": "e7193ff4eb31e54f7275920b11d78fe4d5d753bd2bc12b36c16dff0f0861c002",
+    "RHClose/verification/September06PolyaPrimeTailAnalytic.safe-mcp.json": "ae477c8b36b976a3549fd7dfe307bfe92a973f17e419eab7beff72e11ec7ad20",
+    "RHClose/verification/September06PolyaPrimeTailAnalytic.safe-mcp.lean-stderr.log": "ada65fb0885c0ce50444a8c7654a9a8dbb34139608c3467136356cf4a26e6407",
+    "RHClose/verification/September06PolyaPrimeTailAnalytic.safe-mcp.out": "38f1b3d869f2c6663745e4532172075797cac30ca8d45980334c03b67ae84593",
+    "RHClose/verification/September06PolyaPrimeTailArithmetic.safe-mcp-requests.json": "39d1224213137c87c5692d2c91c8c7986292d60945e5d2790d36f0e18488c802",
+    "RHClose/verification/September06PolyaPrimeTailArithmetic.safe-mcp.json": "764d7a9525062840bcacb27d133a282af69409b9613dbf22bda3055dfdcbcfcb",
+    "RHClose/verification/September06PolyaPrimeTailArithmetic.safe-mcp.lean-stderr.log": "ada65fb0885c0ce50444a8c7654a9a8dbb34139608c3467136356cf4a26e6407",
+    "RHClose/verification/September06PolyaPrimeTailArithmetic.safe-mcp.out": "229710b600a22c82b7382207d1a4b0d36052c0acdabd6ae69ff1ada50353dd92",
+    "RHClose/verification/September06PolyaPrimeTailAudit.md": "91e83294f4b419adc7a2349188455510baaebe42ca10cef08c91c38369feaba5",
+    "RHClose/verification/September06PolyaPrimeTailAxioms.json": "0d292813a2b5e7205e97f39e343656c8667dda5510eba199eabea1586a0669e6",
+    "RHClose/verification/September06PolyaPrimeTailAxioms.lean": "43b5f2a345047cc54aae4deefcde429e572f426cf8518a4e8fd0f786303b5508",
+    "RHClose/verification/September06PolyaPrimeTailAxioms.out": "9e1f5818769abd642ace69687f8a1b99e26752aeee9c43b7741d27b91108766d",
+    "RHClose/verification/September06PolyaPrimeTailGateIntegration.json": "de38c766c8a616da1e108698475fae42d7420fa0d578b0f51852c078ce14ac2c",
+    "RHClose/verification/September06SafeLeanMcp.py": "273147b684ee3b1b059e5f46a60412187aa9f2d1a756673486f599a819fdb29f",
+    "RHClose/verification/September06WeightedSelectedCheck.py": "f1473b2af415266b69d38f8464e66d8f94ac42389fa7aa034933f4150ef0a97a"
+  }
+}

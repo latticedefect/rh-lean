@@ -1,0 +1,181 @@
+{
+  "c_dot_c_minus_d_dot_d": "6",
+  "rows": [
+    {
+      "q": 2,
+      "det_block1": -2,
+      "det_block2": -3,
+      "block1_pauli": [
+        "1/2",
+        "3/2",
+        "1/2",
+        "1/2"
+      ],
+      "block2_pauli": [
+        "0",
+        "2",
+        "-1",
+        "0"
+      ],
+      "chiral4_sig": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "q": 3,
+      "det_block1": 0,
+      "det_block2": 1,
+      "block1_pauli": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "block2_pauli": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "chiral4_sig": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "q": 5,
+      "det_block1": 4,
+      "det_block2": 0,
+      "block1_pauli": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "block2_pauli": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "chiral4_sig": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "q": 7,
+      "det_block1": 0,
+      "det_block2": 4,
+      "block1_pauli": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "block2_pauli": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "chiral4_sig": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "q": 11,
+      "det_block1": 0,
+      "det_block2": 0,
+      "block1_pauli": [
+        "1/2",
+        "0",
+        "0",
+        "-1/2"
+      ],
+      "block2_pauli": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "chiral4_sig": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "q": 13,
+      "det_block1": 8,
+      "det_block2": 4,
+      "block1_pauli": [
+        "3",
+        "0",
+        "0",
+        "-1"
+      ],
+      "block2_pauli": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "chiral4_sig": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "q": 17,
+      "det_block1": 4,
+      "det_block2": 0,
+      "block1_pauli": [
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "block2_pauli": [
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "chiral4_sig": [
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "q": 19,
+      "det_block1": 0,
+      "det_block2": 8,
+      "block1_pauli": [
+        "1",
+        "0",
+        "0",
+        "-1"
+      ],
+      "block2_pauli": [
+        "3",
+        "0",
+        "0",
+        "1"
+      ],
+      "chiral4_sig": [
+        3,
+        0,
+        1
+      ]
+    }
+  ]
+}

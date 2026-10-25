@@ -1,0 +1,84 @@
+{
+ "btv": {
+  "content_nA_nF_ns1_ns0": [
+   12,
+   48,
+   0,
+   36
+  ],
+  "anomalies_with_phi4": [
+   0,
+   0,
+   0
+  ],
+  "anomalies_without_phi4": [
+   -72,
+   1008,
+   288
+  ],
+  "nullspace_ratio": [
+   "1",
+   "4",
+   "0",
+   "3"
+  ],
+  "nullspace_matches_1_s1_0_nc": true,
+  "phi4_is_ns0": 36,
+  "ns0_eq_nc_ZA": true,
+  "L4_lucas_check": null,
+  "phi4_plus_inv_phi4": "7",
+  "equals_b7": true
+ },
+ "cpt_golden": {
+  "sigma(-phi)": "1/2*a - 1/2",
+  "sigma(1/phi)": "-1/2*a - 1/2",
+  "swaps_pair": true,
+  "field_norm_(-phi)*(1/phi)": "-1"
+ },
+ "witness": [
+  {
+   "p": 167,
+   "L": 4.0,
+   "Q_J_fermion": -0.17832661282195003,
+   "Q_E_boson": 3.2566134505768147,
+   "W": 0.16763070482840448,
+   "fwd_amp2": 21.291483961137814,
+   "bwd_amp2": 23.758335438508123,
+   "fermion_negative": true,
+   "boson_positive": true
+  },
+  {
+   "p": 167,
+   "L": 6.0,
+   "Q_J_fermion": -9.042592749256848,
+   "Q_E_boson": 11.2593903769233,
+   "W": 0.539702081279529,
+   "fwd_amp2": 15.332850258026289,
+   "bwd_amp2": 140.42204995607935,
+   "fermion_negative": true,
+   "boson_positive": true
+  },
+  {
+   "p": 173,
+   "L": 4.0,
+   "Q_J_fermion": 0.44534447181472353,
+   "Q_E_boson": 3.187742357329592,
+   "W": 0.16763070482840448,
+   "fwd_amp2": 26.037122275534262,
+   "bwd_amp2": 19.65385151285656,
+   "fermion_negative": false,
+   "boson_positive": true
+  },
+  {
+   "p": 173,
+   "L": 6.0,
+   "Q_J_fermion": -5.446866501489127,
+   "Q_E_boson": 9.03336603857343,
+   "W": 0.539702081279529,
+   "fwd_amp2": 25.7032466824375,
+   "bwd_amp2": 103.77499987044831,
+   "fermion_negative": true,
+   "boson_positive": true
+  }
+ ]
+}

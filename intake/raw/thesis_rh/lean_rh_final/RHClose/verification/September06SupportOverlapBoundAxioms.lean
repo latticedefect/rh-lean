@@ -1,0 +1,9 @@
+import RHClose.SupportOverlapBound
+
+#print axioms RHClose.SupportOverlapBound.tailPrimeComb
+#print axioms RHClose.SupportOverlapBound.tailPrimeWeight
+#print axioms RHClose.SupportOverlapBound.tailPrimeWeight_nonneg
+#print axioms RHClose.SupportOverlapBound.two_abs_autocorr_le_mass_of_support
+#print axioms RHClose.SupportOverlapBound.two_abs_autocorr_le_mass_of_halfWidth
+#print axioms RHClose.SupportOverlapBound.two_abs_tooth_le_mass_mul_weight_of_halfWidth
+#print axioms RHClose.SupportOverlapBound.two_abs_tailPrimeComb_le_mass_mul_tailPrimeWeight

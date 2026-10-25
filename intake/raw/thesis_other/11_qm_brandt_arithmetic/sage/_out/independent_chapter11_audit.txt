@@ -1,0 +1,62 @@
+{"id": "brandt.basic", "confirmed": true, "evidence": [15, "4", "-27", "(x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)"]}
+{"id": "brandt.ward", "confirmed": true, "evidence": null}
+{"id": "metric.exact_similarity", "confirmed": true, "evidence": null}
+{"id": "metric.raw_column_state", "confirmed": true, "evidence": {"D": ["2", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "3", "1", "1", "1"], "G": ["1/2", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1/3", "1", "1", "1"]}}
+{"id": "metric.averaging_changes_operator", "confirmed": true, "evidence": {"original_trace2": "50", "averaged_trace2": "105/2"}}
+{"id": "krein.inertia", "confirmed": true, "evidence": [8, 7, 0]}
+{"id": "hamiltonian.positive", "confirmed": true, "evidence": [14, 0, 1]}
+{"id": "atkin_lehner.exact", "confirmed": true, "evidence": null}
+{"id": "atkin_lehner.ranks", "confirmed": true, "evidence": [13, 2]}
+{"id": "involutions.distinct", "confirmed": true, "evidence": {"plus": {"charpoly": "x^13 - 5*x^12 - 11*x^11 + 84*x^10 + 4*x^9 - 498*x^8 + 290*x^7 + 1278*x^6 - 978*x^5 - 1522*x^4 + 1094*x^3 + 735*x^2 - 351*x - 27", "inertia": [7, 6, 0]}, "minus": {"charpoly": "x^2 + x - 1", "inertia": [1, 1, 0]}}}
+{"id": "golden.trace_norm_energy", "confirmed": true, "evidence": ["7", "11", "27"]}
+{"id": "spectrum.ramanujan", "confirmed": true, "evidence": null}
+{"id": "spectrum.28_hashimoto_roots", "confirmed": true, "evidence": null}
+{"id": "spectrum.ihara_eisenstein", "confirmed": true, "evidence": {"adjacency_photon": "3", "hashimoto_photon_roots": ["1", "2"], "relative_cuspidal_decay": "0.7071067811865475?"}}
+{"id": "unitary.70_digits", "confirmed": true, "evidence": {"decimal_precision": "70", "unitarity": "2.53559014207147946290255340144858169859110873547895869308313216918194e-70", "krein": "2.627990032805179226628601645493203221900890253241696328301886147030424e-70", "positive_metric": "5.810917156562238647040766510374065573719863767998049924899635674269497e-70", "raw_weight_metric": "2.535590142071479463007054052811421189210295818658573296883821350972517e-70", "expm_crosscheck": "1.834333920824811748820799125541477974230333744868009029036879688022572e-70", "born": "2.71670372364801371025273578726633753420475935944174145687478446698065e-70", "free_mixing": "5.440704994488325164415817648305590438890138087224121160038035268819487e-71", "raw_euclidean_max": "1.290331193374925476480777589580513871009620098850309366411164748705106", "local_mixing_max": "0.2792855420246215878411328916159779432325390215374242933748498822874628", "local_mixing_nonzero_count": 15, "W_minus_J": "1.400212753715834569470577563210799824903196592922220974697026217132408"}}
+{"id": "ghost.local_perturbation_scope.70", "confirmed": true, "evidence": {"count": 15, "max": "0.2792855420246215878411328916159779432325390215374242933748498822874628"}}
+{"id": "unitary.110_digits", "confirmed": true, "evidence": {"decimal_precision": "110", "unitarity": "1.4969390062528654874683782596181945169616941644060990003252129229147531038558581729127082794353989108411256878e-110", "krein": "2.3156284579440035168913631878024278838087274904369824751453040068260670022223220739541188160314138042709337696e-110", "positive_metric": "3.0096890773469832863593250697481159816576445828790323199652692322807844477923479149469422765933000094605101115e-110", "raw_weight_metric": "1.4969390575716856830148337064558595901466628816106665992122911654683287938707958975066648917265174799986242031e-110", "expm_crosscheck": "1.5590261063950657700413647509025260753038436652699050465094532456680916773090957205034679821918634871928654058e-110", "born": "1.4969390062528654874683782596181945169616941644060990003252129229147531038558581729127082794353989108411256878e-110", "free_mixing": "5.2870485180733060018981376570836346865355760754854995424816101836367146532151224627249095753407725588805715789e-111", "raw_euclidean_max": "1.2903311933749254764807775895805138710096200988503093664111647487051055411447112714463200944840352379374846684", "local_mixing_max": "0.2792855420246215878411328916159779432325390215374242933748498822874627895605455877274446686671786715675137549", "local_mixing_nonzero_count": 15, "W_minus_J": "1.4002127537158345694705775632107998249031965929222209746970262171324080871898544567746435196803730124988981325"}}
+{"id": "ghost.local_perturbation_scope.110", "confirmed": true, "evidence": {"count": 15, "max": "0.2792855420246215878411328916159779432325390215374242933748498822874627895605455877274446686671786715675137549"}}
+{"id": "legacy17.diagonal_not_exponential", "confirmed": true, "evidence": {"off_diagonal_max": "0.00000000000000000000000000000000000", "commutator_with_claimed_generator": "0.13326737667269456213668788894891350"}}
+{"id": "measurement.W_preserves_sector_probabilities", "confirmed": true, "evidence": null}
+{"id": "measurement.projectors_not_involution", "confirmed": true, "evidence": {"pure_purity": "1", "dephased_purity": "1/2"}}
+{"id": "measurement.W_linear", "confirmed": true, "evidence": null}
+{"id": "uncertainty.finite_commutator", "confirmed": true, "evidence": {"commutator_trace": "0", "position_eigenstate_variance": "0"}}
+{"id": "reflection.symmetric_even_powers", "confirmed": true, "evidence": null}
+{"id": "reflection.general_claim_counterexample", "confirmed": true, "evidence": {"P": [["0", "1", "0"], ["0", "0", "1"], ["1", "0", "0"]], "quadratic_form_P2": "-1"}}
+{"id": "walks.recurrence", "confirmed": true, "evidence": ["15", "4", "20", "18", "38", "60", "144", "264", "446"]}
+{"id": "walks.logdet_companion", "confirmed": true, "evidence": ["4", "-10", "10", "-2", "24", "68", "144", "158"]}
+{"id": "walks.recurrence_not_logdet", "confirmed": true, "evidence": {"recurrence": ["4", "20", "18", "38", "60", "144", "264", "446"], "minus_u_dlogdet": ["4", "-10", "10", "-2", "24", "68", "144", "158"]}}
+{"id": "heat.finite_coefficients_distinct", "confirmed": true, "evidence": {"B2": ["15", "-50", "139", "-922/3", "6671/12"], "H2": ["15", "-161", "3353/2", "-81755/6", "2152681/24"]}}
+{"id": "fcc.tight_frame", "confirmed": true, "evidence": null}
+{"id": "fcc.vector_zero_mode_not_identity", "confirmed": true, "evidence": [["2/3", "0", "0"], ["0", "2/3", "0"], ["0", "0", "2/3"]]}
+{"id": "fcc.vector_second_order", "confirmed": true, "evidence": [["1/12", "0", "0"], ["0", "1/8", "0"], ["0", "0", "1/8"]]}
+{"id": "fcc.vector_longitudinal_not_killed", "confirmed": true, "evidence": null}
+{"id": "fcc.scalar_dispersion", "confirmed": true, "evidence": [{"k": "0.01", "scalar_ratio": "0.99999583334027777157738439704455058223543149110938752980244633722972790184941141", "legacy_long_ratio": "0.49999791667013888578869219852227529111771574555469376490122316861486395092470571", "legacy_trans_ratio": "0.24999895833506944289434609926113764555885787277734688245061158430743197546235285", "legacy_trans_over_long": "1.0", "scalar_average_amplitude": "0.99998333340277766203714037692671592415696274280848151020783662589437950453496918"}, {"k": "0.1", "scalar_ratio": "0.99958340277157772540582363754050009380235583072682549234554699016588218538940913", "legacy_long_ratio": "0.49979170138578886270291181877025004690117791536341274617277349508294109269470457", "legacy_trans_ratio": "0.24989585069289443135145590938512502345058895768170637308638674754147054634735228", "legacy_trans_over_long": "1.0", "scalar_average_amplitude": "0.99833402766204737045765696060409916651032940694878862417942408834972352969101765"}]}
+{"id": "fcc.legacy_vector_ratios", "confirmed": true, "evidence": [{"k": "0.01", "scalar_ratio": "0.99999583334027777157738439704455058223543149110938752980244633722972790184941141", "legacy_long_ratio": "0.49999791667013888578869219852227529111771574555469376490122316861486395092470571", "legacy_trans_ratio": "0.24999895833506944289434609926113764555885787277734688245061158430743197546235285", "legacy_trans_over_long": "1.0", "scalar_average_amplitude": "0.99998333340277766203714037692671592415696274280848151020783662589437950453496918"}, {"k": "0.1", "scalar_ratio": "0.99958340277157772540582363754050009380235583072682549234554699016588218538940913", "legacy_long_ratio": "0.49979170138578886270291181877025004690117791536341274617277349508294109269470457", "legacy_trans_ratio": "0.24989585069289443135145590938512502345058895768170637308638674754147054634735228", "legacy_trans_over_long": "1.0", "scalar_average_amplitude": "0.99833402766204737045765696060409916651032940694878862417942408834972352969101765"}]}
+{"id": "fcc.average_not_unitary", "confirmed": true, "evidence": null}
+{"id": "fcc.radial_gap_and_local_neighbors", "confirmed": true, "evidence": {"shell28_count": 0, "nearest_neighbors_at_every_site": 12}}
+{"id": "fcc.blocked_fraction_not_alpha", "confirmed": true, "evidence": {"blocked_fraction": "7/144", "alpha_backbone": "1/137", "ratio": "959/144"}}
+{"id": "fold.E8_roots", "confirmed": true, "evidence": null}
+{"id": "fold.conformal", "confirmed": true, "evidence": null}
+{"id": "fold.galois_norm_240", "confirmed": true, "evidence": {"shells": {"2*s + 6": "120", "4": "120"}, "traces": {"12": "120", "8": "120"}, "norms": {"16": "240"}}}
+{"id": "fold.invariant_not_unique", "confirmed": true, "evidence": {"12": "120", "8": "120"}}
+{"id": "fold.normalized_complement", "confirmed": true, "evidence": null}
+{"id": "fold.normalized_trace_norm", "confirmed": true, "evidence": {"trace": "2", "norm": "4/5"}}
+{"id": "fold.radial_scaling_not_flat", "confirmed": true, "evidence": [["1", "16", "1/16", "1/256"], ["2", "256", "1/256", "1/65536"], ["3", "1296", "1/1296", "1/1679616"]]}
+{"id": "curvature.cached_correlation", "confirmed": true, "evidence": {"all": {"count": 281, "pearson": "0.899858260040534"}, "exclude_empty": {"count": 279, "pearson": "0.946896378568890"}, "exclude_q_equal_p": {"count": 273, "pearson": "0.944915833869892"}, "exclude_small_and_endpoint": {"count": 251, "pearson": "0.960135030945859"}, "p167": {"count": 39, "pearson": "0.988728504999476"}}}
+{"id": "curvature.endpoint_normalization", "confirmed": true, "evidence": [[107, 107, ["1"]], [167, 167, ["1"]], [197, 197, ["1"]], [23, 23, ["1"]], [263, 263, ["1"]], [349, 349, ["1"]], [47, 47, ["1"]], [67, 67, ["1"]]]}
+{"id": "curvature.not_gap_identity", "confirmed": true, "evidence": [[167, 2, 15, -0.175438596491228, 0.12022444016952505]]}
+{"id": "curvature.fresh_matrix_q2", "confirmed": true, "evidence": null}
+{"id": "curvature.exact_dual_q2", "confirmed": true, "evidence": {"edges": 19, "mean_exact": "-10/57"}}
+{"id": "curvature.fresh_matrix_q3", "confirmed": true, "evidence": null}
+{"id": "curvature.exact_dual_q3", "confirmed": true, "evidence": {"edges": 24, "mean_exact": "-1/32"}}
+{"id": "curvature.fresh_matrix_q5", "confirmed": true, "evidence": null}
+{"id": "curvature.exact_dual_q5", "confirmed": true, "evidence": {"edges": 30, "mean_exact": "-1/45"}}
+{"id": "curvature.fresh_matrix_q7", "confirmed": true, "evidence": null}
+{"id": "curvature.exact_dual_q7", "confirmed": true, "evidence": {"edges": 39, "mean_exact": "1/6"}}
+{"id": "golden.four_force_norms", "confirmed": true, "evidence": [["2", "-1", "-1", "-2"], ["3", "-1", "1", "0"], ["5", "1", "11", "12"], ["7", "5", "29", "34"]]}
+{"id": "turok.anomaly_counts", "confirmed": true, "evidence": {"n0_nhalf_n0prime": ["0", "48", "36"], "n1": "12", "residual": ["0", "0", "0"]}}
+{"id": "gr.schwarzschild_by_definition", "confirmed": true, "evidence": null}
+<string>:311: DeprecationWarning: Use sage.version instead.
+See https://github.com/sagemath/sage/issues/39015 for details.
+RESULT 59 59 /Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/_out/independent_chapter11_audit.json

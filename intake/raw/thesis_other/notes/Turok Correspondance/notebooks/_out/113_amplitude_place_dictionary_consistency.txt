@@ -1,0 +1,18 @@
+(a) exact algebra of the three bilinear objects on phi^n:
+   n=1  N(phi^n) =  -1   Tr(phi^n) = L_1 =    1   Tr(phi^{2n}) = L_2 =     3   s2(phi^n)^2 - s2(phi^{2n}) = 3.5527136788005e-15
+   n=2  N(phi^n) =   1   Tr(phi^n) = L_2 =    3   Tr(phi^{2n}) = L_4 =     7   s2(phi^n)^2 - s2(phi^{2n}) = -1.4210854715202e-14
+   n=3  N(phi^n) =  -1   Tr(phi^n) = L_3 =    4   Tr(phi^{2n}) = L_6 =    18   s2(phi^n)^2 - s2(phi^{2n}) = -2.8421709430404e-14
+   n=4  N(phi^n) =   1   Tr(phi^n) = L_4 =    7   Tr(phi^{2n}) = L_8 =    47   s2(phi^n)^2 - s2(phi^{2n}) = 0.00000000000000
+   n=5  N(phi^n) =  -1   Tr(phi^n) = L_5 =   11   Tr(phi^{2n}) = L_10 =   123   s2(phi^n)^2 - s2(phi^{2n}) = 0.00000000000000
+   n=6  N(phi^n) =   1   Tr(phi^n) = L_6 =   18   Tr(phi^{2n}) = L_12 =   322   s2(phi^n)^2 - s2(phi^{2n}) = -4.5474735088646e-13
+   n=7  N(phi^n) =  -1   Tr(phi^n) = L_7 =   29   Tr(phi^{2n}) = L_14 =   843   s2(phi^n)^2 - s2(phi^{2n}) = 9.0949470177293e-13
+   n=8  N(phi^n) =   1   Tr(phi^n) = L_8 =   47   Tr(phi^{2n}) = L_16 =  2207   s2(phi^n)^2 - s2(phi^{2n}) = 0.00000000000000
+   N(phi^n) = (-1)^n for all n: True
+(b) AHH two-term sum even: 1/23328*x^6 + 5/216*x^4 + 5/6*x^2 + 2 == 1/23328*x^6 + 5/216*x^4 + 5/6*x^2 + 2 ; difference odd: 1/648*x^5 + 5/27*x^3 + 2*x == 1/648*x^5 + 5/27*x^3 + 2*x ; Tr(phi^{2n}) Galois-even: True
+(c) G/alpha = phi^{-2 n_e} . 137 (Ch6 6.6.1): exponent 2 n_e = 214  = one-place SQUARE s1(phi^{-n_e})^2 (not the norm, which is (-1)^107 = -1, nor the trace)
+    eta_B = (65/16) phi^{-47} (Ch12 12.1.2; receipt 92): 47 = L_8 = Tr(phi^8) -- a TRACE (both places), the unpolarised object
+    four-derivative energy (Ch11 11.6.8f): Tr(z)^2 - 2N(z) with z = 3 - lambda: 27 = 27 (trace and norm together)
+    receipt 103: mass^2 <-> one-place square h1 phi^{2n}; full height Tr(w x xbar) excluded as the mass (integer rungs)
+(d) the only numerical candidate for a map x <-> rung: e^{-x^2/12} = 25/27 gives x = 0.9610 -- no derivation; NOT claimed.
+    dictionary consistency: no row contradicts an exact statement; the one tension is which bilinear object 'double copy' names --
+    Ch11 11.6.8f uses the NORM (Galois-conjugate numerator), Ch6 6.6.1 uses the one-place SQUARE (depth doubling) -- two different objects both called double copy; recorded.

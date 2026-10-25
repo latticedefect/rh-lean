@@ -1,0 +1,364 @@
+OAI/NumberTheory/DirichletL/PrimeRows/NonfloorTransport.lean:85:47: error: Application type mismatch: The argument
+  hβ
+has type
+  437 / 500 ≤ HeckeZeroSupremum.beta
+but is expected to have type
+  7 / 8 ≤ HeckeZeroSupremum.beta
+in the application
+  actual_normalized_probe_transport_saving M H hH K e δ a b B ζ saving τ ellMin nu he he' hδ hδ' hζ hζ' hτ ha hab hB
+    hmin hnu hβ
+OAI/NumberTheory/DirichletL/PrimeRows/NonfloorTransport.lean:133:44: error: linarith failed to find a contradiction
+M : Ideal O
+inst✝ : NeZero M
+H : Subgroup (O ⧸ M)ˣ
+hH : RayOrthogonality.globalUnits M ≤ H
+K : ℕ
+e δ a b B ζ saving τ ellMin nu : ℝ
+he : 0 < e
+he' : e < 1 / 1000
+hδ : 0 < δ
+hδ' : δ ≤ 1 / 2
+hζ : 0 < ζ
+hζ' : ζ ≤ 1 / 48
+hτ : 0 < τ
+ha : 0 < a
+hab : a ≤ b
+hB : 0 ≤ B
+hmin : 0 < ellMin
+hnu : 0 < nu
+hβ : 437 / 500 ≤ HeckeZeroSupremum.beta
+S : Finset (Ideal O)
+hS : SourceExclusions S
+hmax : ∀ P ∈ S, P.IsMaximal
+hfirst : FirstTail (4 * e) S
+ell : Fin K → ℝ
+hell : ∀ (j : Fin K), ellMin ≤ ell j
+hellinj : Function.Injective ell
+hellsum : ∑ j, ell j = 1 / 6
+W : Fin K → ℝ → ℝ
+hW : ∀ (j : Fin K), ContDiff ℝ ∞ (W j)
+hcompact : ∀ (j : Fin K), HasCompactSupport (W j)
+hsupp : ∀ (j : Fin K), Function.support (W j) ⊆ Ioo a b
+hWB : ∀ (j : Fin K) (y : ℝ), 0 ≤ W j y ∧ W j y ≤ B
+hne : ∀ (j : Fin K), W j ≠ 0
+W0 W1 : SchwartzMap ℝ ℂ
+a0 b0 a1 b1 : ℝ
+ha0 : 0 < a0
+ha1 : 0 < a1
+hW0 : Function.support ⇑W0 ⊆ Icc a0 b0
+hW1 : Function.support ⇑W1 ⊆ Icc a1 b1
+hr0 : ∀ (y : ℝ), (W0 y).im = 0
+hr1 : ∀ (y : ℝ), (W1 y).im = 0
+hp0 : ∀ (y : ℝ), 0 ≤ (W0 y).re
+hp1 : ∀ (y : ℝ), 0 ≤ (W1 y).re
+hn0 : W0 ≠ 0
+hn1 : W1 ≠ 0
+sigma : ℝ
+hsigma : 0 < sigma
+hgeometric : sigma + 8 * e + nu ≤ 63 / 800
+hprincipal : sigma + nu ≤ 17 / 48000
+hwindow : sigma + e ≤ 437 / 500 * ellMin
+hlarge : sigma + nu ≤ saving + 3 / 16
+eps R dmin dmax rmin ε κ cost mesh margin loss : ℝ
+heps : 0 < eps
+hR : 0 ≤ R
+hdmin : 0 < dmin
+hdmax : 0 ≤ dmax
+hdRange : dmin ≤ dmax
+hrmin : 0 < rmin
+hε : 0 < ε
+hκ : 0 < κ
+hcost : 0 ≤ cost
+hmesh : 0 < mesh
+hmargin : 0 < margin
+hphasebudget : 8 * e * R + κ ≤ ε
+hphasegap : ε < rmin * mesh
+hheight : 2 * τ < dmin * cost
+hloss : τ * (2 + 4 * eps) < loss
+hcap : 13 / 16 + ζ ≤ dmax - margin
+helllo : ∀ (j : Fin K), dmax * rmin ≤ ell j
+hellhi : ∀ (j : Fin K), ell j ≤ dmin * R
+hfloorbudget : 2 * ζ + 26 * e + (↑K + 8) * eps + loss + mesh / 6 + nu + sigma ≤ 7 / 1200
+this : NeZero (∏ P ∈ S, P) := { out := fixedPrimeProduct_ne_zero S hS.prime }
+n : ℕ
+hn : 0 < n
+htransport✝ :
+  ∀ (η : Character),
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (Z : ℝ) in atTop,
+          have Yp := fun j => Z ^ ell j;
+          let T := fun j => pool (RayQuotient.identityClass M H) S a b (Yp j);
+          have hT := ⋯;
+          have WC := fun j y => ↑(W j y);
+          have normer :=
+            sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+              ↑(Probe.principalScalar Finset.univ Z (1 / 6) (slotMass T (residueWeights W Yp)));
+          normer ≠ 0 ∧
+            ∃ idx grid,
+              (∀ (u : FreeRow),
+                  1 ≤ idx u ∧
+                    idx u ≤ n ∧
+                      grid u ≤ ⌊49 / 100 / e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ) ∧
+                (∀ (u : FreeRow),
+                    have a := 51 / 100 + e * ↑(grid u);
+                    51 / 100 ≤ a ∧
+                      a ≤ 1 ∧
+                        a ≤
+                            detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                              (3 * ↑(idx u) * Z ^ τ) ∧
+                          detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                                (3 * ↑(idx u) * Z ^ τ) <
+                              a + e ∧
+                            detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                                  (3 * ↑(idx u + 1) * Z ^ τ) <
+                                a + 2 * e ∧
+                              (51 / 100 < a →
+                                ∃ j s,
+                                  LFunction (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j) s = 0 ∧
+                                    ¬((sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j).residue = 1 ∧ s = 1) ∧
+                                      a ≤ s.re ∧ s.re < a + e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)) ∧
+                  (∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ)),
+                      (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 →
+                        (∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1) ∧
+                          (∀ (θ : ↥(RayQuotient.Characters M H)),
+                              Ideal.absNorm (rayCubeFamily M H hH u θ).modulus ≤
+                                conductorConstant * Ideal.absNorm M * Ideal.absNorm (Ideal.span {↑u})) ∧
+                            ∀ (hnp : ∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1),
+                              HeckeDetectorZeros.zeroMaximum (rayCubeFamily M H hH u) hnp (3 * ↑(idx u + 1) * Z ^ τ) <
+                                51 / 100 + e * ↑(grid u) + 2 * e) ∧
+                    have alpha := fun u => 51 / 100 + e * ↑(grid u);
+                    have height := fun u => ↑(3 * idx u + 1) * Z ^ τ;
+                    ‖compensatedPhysicalProbe η (calibrationForSet S hmax) (⇑W0) (⇑W1)
+                                (fun j => canonicalSlotSupport (T j)) WC Yp (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+                              normer -
+                            HeckeSignal.signal (η.excludePrimes S ⋯) (sourceCorrection η S) (-11 / 16) Z -
+                          finiteCentralCubeRows S hS hmax η (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ))) T hT WC Yp W0
+                              W1 (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z e alpha height /
+                            normer‖ ≤
+                      C * Z ^ (HeckeZeroSupremum.beta - 11 / 16 - sigma)
+Cf : ℝ
+hCf : 0 < Cf
+hfloor :
+  ∀ (η : Character),
+    ∀ᶠ (Z : ℝ) in atTop,
+      ∀ (d : ℝ),
+        dmin ≤ d →
+          d ≤ dmax →
+            ∀ (v : ℝ),
+              0 ≤ v →
+                v ≤ 13 / 16 + ζ →
+                  ∀ (rows : Finset FreeRow),
+                    (∀ u ∈ rows,
+                        ↑u ≠ 1 ∧
+                          Z ^ (1 / 100) ≤ rowNorm u ∧
+                            (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 ∧ rowNorm u ≤ Z ^ (d - margin)) →
+                      (∀ u ∈ rows, rowNorm u ≤ Z ^ v) →
+                        ∀ (idx : FreeRow → ℕ),
+                          (∀ u ∈ rows, idx u ≤ n) →
+                            (∀ u ∈ rows,
+                                detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                                    (3 * ↑(idx u + 1) * Z ^ τ) <
+                                  51 / 100 + 2 * e) →
+                              have Yp := fun j => Z ^ ell j;
+                              let T := fun j => pool (RayQuotient.identityClass M H) S a b (Yp j);
+                              have normer :=
+                                sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+                                  ↑(Probe.principalScalar Finset.univ Z (1 / 6) (slotMass T (residueWeights W Yp)));
+                              normer ≠ 0 ∧
+                                ‖(finiteCentralCubeRows S hS hmax η rows T ⋯ (fun j y => ↑(W j y)) Yp W0 W1
+                                        (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z e (fun x => 51 / 100) fun u =>
+                                        ↑(3 * idx u + 1) * Z ^ τ) /
+                                      normer‖ ≤
+                                  Cf * ↑(Ideal.absNorm η.modulus) ^ (2 * eps) * Z ^ (3 / 16 - sigma)
+η : Character
+Ct : ℝ
+hCt : 0 < Ct
+htransport :
+  ∀ᶠ (Z : ℝ) in atTop,
+    have Yp := fun j => Z ^ ell j;
+    let T := fun j => pool (RayQuotient.identityClass M H) S a b (Yp j);
+    have hT := ⋯;
+    have WC := fun j y => ↑(W j y);
+    have normer :=
+      sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+        ↑(Probe.principalScalar Finset.univ Z (1 / 6) (slotMass T (residueWeights W Yp)));
+    normer ≠ 0 ∧
+      ∃ idx grid,
+        (∀ (u : FreeRow),
+            1 ≤ idx u ∧
+              idx u ≤ n ∧ grid u ≤ ⌊49 / 100 / e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ) ∧
+          (∀ (u : FreeRow),
+              have a := 51 / 100 + e * ↑(grid u);
+              51 / 100 ≤ a ∧
+                a ≤ 1 ∧
+                  a ≤ detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u) * Z ^ τ) ∧
+                    detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u) * Z ^ τ) <
+                        a + e ∧
+                      detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                            (3 * ↑(idx u + 1) * Z ^ τ) <
+                          a + 2 * e ∧
+                        (51 / 100 < a →
+                          ∃ j s,
+                            LFunction (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j) s = 0 ∧
+                              ¬((sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j).residue = 1 ∧ s = 1) ∧
+                                a ≤ s.re ∧ s.re < a + e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)) ∧
+            (∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ)),
+                (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 →
+                  (∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1) ∧
+                    (∀ (θ : ↥(RayQuotient.Characters M H)),
+                        Ideal.absNorm (rayCubeFamily M H hH u θ).modulus ≤
+                          conductorConstant * Ideal.absNorm M * Ideal.absNorm (Ideal.span {↑u})) ∧
+                      ∀ (hnp : ∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1),
+                        HeckeDetectorZeros.zeroMaximum (rayCubeFamily M H hH u) hnp (3 * ↑(idx u + 1) * Z ^ τ) <
+                          51 / 100 + e * ↑(grid u) + 2 * e) ∧
+              have alpha := fun u => 51 / 100 + e * ↑(grid u);
+              have height := fun u => ↑(3 * idx u + 1) * Z ^ τ;
+              ‖compensatedPhysicalProbe η (calibrationForSet S hmax) (⇑W0) (⇑W1) (fun j => canonicalSlotSupport (T j))
+                          WC Yp (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+                        normer -
+                      HeckeSignal.signal (η.excludePrimes S ⋯) (sourceCorrection η S) (-11 / 16) Z -
+                    finiteCentralCubeRows S hS hmax η (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ))) T hT WC Yp W0 W1
+                        (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z e alpha height /
+                      normer‖ ≤
+                Ct * Z ^ (HeckeZeroSupremum.beta - 11 / 16 - sigma)
+C : ℝ := Ct + Cf * ↑(Ideal.absNorm η.modulus) ^ (2 * eps)
+hC : 0 < C
+Z : ℝ
+hf :
+  ∀ (d : ℝ),
+    dmin ≤ d →
+      d ≤ dmax →
+        ∀ (v : ℝ),
+          0 ≤ v →
+            v ≤ 13 / 16 + ζ →
+              ∀ (rows : Finset FreeRow),
+                (∀ u ∈ rows,
+                    ↑u ≠ 1 ∧
+                      Z ^ (1 / 100) ≤ rowNorm u ∧
+                        (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 ∧ rowNorm u ≤ Z ^ (d - margin)) →
+                  (∀ u ∈ rows, rowNorm u ≤ Z ^ v) →
+                    ∀ (idx : FreeRow → ℕ),
+                      (∀ u ∈ rows, idx u ≤ n) →
+                        (∀ u ∈ rows,
+                            detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u))
+                                (3 * ↑(idx u + 1) * Z ^ τ) <
+                              51 / 100 + 2 * e) →
+                          have Yp := fun j => Z ^ ell j;
+                          let T := fun j => pool (RayQuotient.identityClass M H) S a b (Yp j);
+                          have normer :=
+                            sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+                              ↑(Probe.principalScalar Finset.univ Z (1 / 6) (slotMass T (residueWeights W Yp)));
+                          normer ≠ 0 ∧
+                            ‖(finiteCentralCubeRows S hS hmax η rows T ⋯ (fun j y => ↑(W j y)) Yp W0 W1 (Z ^ (17 / 48))
+                                    (Z ^ (23 / 48)) Z e (fun x => 51 / 100) fun u => ↑(3 * idx u + 1) * Z ^ τ) /
+                                  normer‖ ≤
+                              Cf * ↑(Ideal.absNorm η.modulus) ^ (2 * eps) * Z ^ (3 / 16 - sigma)
+hZ : 1 ≤ Z
+hnorm :
+  sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+      ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+          (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b (Z ^ ell j))
+            (residueWeights W fun j => Z ^ ell j))) ≠
+    0
+idx grid : FreeRow → ℕ
+hlabels :
+  ∀ (u : FreeRow),
+    1 ≤ idx u ∧ idx u ≤ n ∧ grid u ≤ ⌊49 / 100 / e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ
+hbins :
+  ∀ (u : FreeRow),
+    51 / 100 ≤ 51 / 100 + e * ↑(grid u) ∧
+      51 / 100 + e * ↑(grid u) ≤ 1 ∧
+        51 / 100 + e * ↑(grid u) ≤
+            detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u) * Z ^ τ) ∧
+          detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u) * Z ^ τ) <
+              51 / 100 + e * ↑(grid u) + e ∧
+            detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u + 1) * Z ^ τ) <
+                51 / 100 + e * ↑(grid u) + 2 * e ∧
+              (51 / 100 < 51 / 100 + e * ↑(grid u) →
+                ∃ j s,
+                  LFunction (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j) s = 0 ∧
+                    ¬((sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u) j).residue = 1 ∧ s = 1) ∧
+                      51 / 100 + e * ↑(grid u) ≤ s.re ∧
+                        s.re < 51 / 100 + e * ↑(grid u) + e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)
+hray :
+  ∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ)),
+    (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 →
+      (∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1) ∧
+        (∀ (θ : ↥(RayQuotient.Characters M H)),
+            Ideal.absNorm (rayCubeFamily M H hH u θ).modulus ≤
+              conductorConstant * Ideal.absNorm M * Ideal.absNorm (Ideal.span {↑u})) ∧
+          ∀ (hnp : ∀ (θ : ↥(RayQuotient.Characters M H)), (rayCubeFamily M H hH u θ).residue ≠ 1),
+            HeckeDetectorZeros.zeroMaximum (rayCubeFamily M H hH u) hnp (3 * ↑(idx u + 1) * Z ^ τ) <
+              51 / 100 + e * ↑(grid u) + 2 * e
+Yp : Fin K → ℝ := fun j => Z ^ ell j
+T : Fin K → Finset PrimeIdeal := fun j => pool (RayQuotient.identityClass M H) S a b (Yp j)
+hT : ∀ (j : Fin K), ∀ P ∈ pool (RayQuotient.identityClass M H) S a b (Yp j), ↑P ∉ S :=
+  nonfloorTransportPoolOutside M H S K a b Yp
+WC : Fin K → ℝ → ℂ := fun j y => ↑(W j y)
+rows : Finset FreeRow := rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + ζ))
+floors : Finset FreeRow := supportedFloorRows S hmax rows grid
+hrows :
+  ∀ u ∈ floors,
+    ↑u ≠ 1 ∧
+      Z ^ (1 / 100) ≤ rowNorm u ∧ (calibrationForSet S hmax).residueMonoid ↑u ≠ 0 ∧ rowNorm u ≤ Z ^ (dmax - margin)
+hnorms : ∀ u ∈ floors, rowNorm u ≤ Z ^ (13 / 16 + ζ)
+hfloorbin :
+  ∀ u ∈ floors,
+    detectorMaximum (sourceDetectorFamily S ⋯ η u (rayCubeFamily M H hH u)) (3 * ↑(idx u + 1) * Z ^ τ) <
+      51 / 100 + 2 * e
+hb :
+  ‖(finiteCentralCubeRows S hS hmax η floors
+          (fun j => pool (RayQuotient.identityClass M H) S a b ((fun j => Z ^ ell j) j)) ⋯ (fun j y => ↑(W j y))
+          (fun j => Z ^ ell j) W0 W1 (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z e (fun x => 51 / 100) fun u =>
+          ↑(3 * idx u + 1) * Z ^ τ) /
+        (sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+          ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+              (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b ((fun j => Z ^ ell j) j))
+                (residueWeights W fun j => Z ^ ell j))))‖ ≤
+    Cf * ↑(Ideal.absNorm η.modulus) ^ (2 * eps) * Z ^ (3 / 16 - sigma)
+hsplit :
+  (finiteCentralCubeRows S hS hmax η rows T hT WC Yp W0 W1 (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z e
+      (fun u => 51 / 100 + e * ↑(grid u)) fun u => ↑(3 * idx u + 1) * Z ^ τ) =
+    (finiteCentralCubeRows S hS hmax η (supportedFloorRows S hmax rows grid) T hT WC Yp W0 W1 (Z ^ (17 / 48))
+        (Z ^ (23 / 48)) Z e (fun x => 51 / 100) fun u => ↑(3 * idx u + 1) * Z ^ τ) +
+      finiteCentralCubeRows S hS hmax η (supportedNonfloorRows S hmax rows grid) T hT WC Yp W0 W1 (Z ^ (17 / 48))
+        (Z ^ (23 / 48)) Z e (fun u => 51 / 100 + e * ↑(grid u)) fun u => ↑(3 * idx u + 1) * Z ^ τ
+herror :
+  ‖compensatedPhysicalProbe η (calibrationForSet S hmax) (⇑W0) (⇑W1)
+              (fun j => canonicalSlotSupport (pool (RayQuotient.identityClass M H) S a b (Z ^ ell j)))
+              (fun j y => ↑(W j y)) (fun j => Z ^ ell j) (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+            (sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+              ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                  (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b (Z ^ ell j))
+                    (residueWeights W fun j => Z ^ ell j)))) -
+          HeckeSignal.signal (η.excludePrimes S ⋯) (sourceCorrection η S) (-11 / 16) Z -
+        ((finiteCentralCubeRows S hS hmax η (supportedFloorRows S hmax rows grid) T hT WC Yp W0 W1 (Z ^ (17 / 48))
+              (Z ^ (23 / 48)) Z e (fun x => 51 / 100) fun u => ↑(3 * idx u + 1) * Z ^ τ) +
+            finiteCentralCubeRows S hS hmax η (supportedNonfloorRows S hmax rows grid) T hT WC Yp W0 W1 (Z ^ (17 / 48))
+              (Z ^ (23 / 48)) Z e (fun u => 51 / 100 + e * ↑(grid u)) fun u => ↑(3 * idx u + 1) * Z ^ τ) /
+          (sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+            ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b (Z ^ ell j))
+                  (residueWeights W fun j => Z ^ ell j))))‖ ≤
+    Ct * Z ^ (HeckeZeroSupremum.beta - 11 / 16 - sigma)
+hh :
+  ‖compensatedPhysicalProbe η (calibrationForSet S hmax) (⇑W0) (⇑W1)
+              (fun j => canonicalSlotSupport (pool (RayQuotient.identityClass M H) S a b (Z ^ ell j)))
+              (fun j y => ↑(W j y)) (fun j => Z ^ ell j) (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+            (sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+              ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                  (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b (Z ^ ell j))
+                    (residueWeights W fun j => Z ^ ell j)))) -
+          HeckeSignal.signal (η.excludePrimes S ⋯) (sourceCorrection η S) (-11 / 16) Z -
+        (finiteCentralCubeRows S hS hmax η (supportedNonfloorRows S hmax rows grid) T hT WC Yp W0 W1 (Z ^ (17 / 48))
+            (Z ^ (23 / 48)) Z e (fun u => 51 / 100 + e * ↑(grid u)) fun u => ↑(3 * idx u + 1) * Z ^ τ) /
+          (sourceResidueConstant W0 W1 (∏ P ∈ S, P) *
+            ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                (slotMass (fun j => pool (RayQuotient.identityClass M H) S a b (Z ^ ell j))
+                  (residueWeights W fun j => Z ^ ell j))))‖ ≤
+    Ct * Z ^ (HeckeZeroSupremum.beta - 11 / 16 - sigma) +
+      Cf * ↑(Ideal.absNorm η.modulus) ^ (2 * eps) * Z ^ (3 / 16 - sigma)
+a✝ : HeckeZeroSupremum.beta - 11 / 16 - sigma < 3 / 16 - sigma
+⊢ False
+failed

@@ -1,0 +1,243 @@
+gates: |Phi(u)-Phi(-u)| max 2.76e-31; int g = 0.497120778188 vs Xi(0) = 0.497120778188; M0(g) = 0.500000000000 (xi(0) = 0.5); Xi(10) from g 3.7967850311e-02 direct 3.7967850311e-02; Phi(0)=0.446697 Phi(1)=1.378e-07
+identity: 2M0^2 = 0.500000000000, arch = -0.475955580566, comb = 0.024044419434  ->  W(Phi) = -9.181e-21  (relative -9.18e-21)   34s
+
+=== x=3 a=0.5493 lam=6.09e-08 overlap<g,Phi>=-0.992748  g(0) sign -1, min sgn*g on window +9.112e-04
+    zeta zeros below T*=51.2: 10;  sign changes of ghat on [0,T*]: 8;  unmatched (>0.05 from a zeta zero): 5
+      ghat zero   14.1348  nearest zeta zero   14.1347  dist 5.04e-05
+      ghat zero   21.0269  nearest zeta zero   21.0220  dist 4.83e-03
+      ghat zero   25.0518  nearest zeta zero   25.0109  dist 4.09e-02
+      ghat zero   30.9032  nearest zeta zero   30.4249  dist 4.78e-01
+      ghat zero   34.6649  nearest zeta zero   32.9351  dist 1.73e+00
+      ghat zero   39.6118  nearest zeta zero   40.9187  dist 1.31e+00
+      ghat zero   43.8810  nearest zeta zero   43.3271  dist 5.54e-01
+      ghat zero   49.5869  nearest zeta zero   49.7738  dist 1.87e-01
+    envelope at inter-zero midpoints: mid   ghat/|g|      ghat/Xi      ghat/Z
+        17.578  +6.8261e-03  -1.7266e+01  +2.9474e-03
+        23.016  -5.9768e-04  -1.0746e+02  +4.1050e-04
+        27.718  +3.6040e-04  -9.6102e+02  +1.2658e-04
+        31.680  -5.4469e-05  -7.9466e+03  +5.8865e-05
+        35.261  +2.7936e-05  -1.7772e+04  +9.5377e-06
+        39.252  +1.2596e-05  +2.4737e+05  -6.9653e-06
+        42.123  -3.9025e-05  +1.0358e+07  -3.4626e-05
+        45.666  +4.8700e-05  +5.5802e+07  -1.3292e-05
+        48.889  +2.1372e-05  -1.4044e+09  +2.9976e-05
+    90s
+
+=== x=4 a=0.6931 lam=9.94e-13 overlap<g,Phi>=+0.996448  g(0) sign +1, min sgn*g on window +4.097e-06
+    zeta zeros below T*=68.3: 16;  sign changes of ghat on [0,T*]: 13;  unmatched (>0.05 from a zeta zero): 6
+      ghat zero   14.1347  nearest zeta zero   14.1347  dist 1.70e-09
+      ghat zero   21.0220  nearest zeta zero   21.0220  dist 4.73e-07
+      ghat zero   25.0109  nearest zeta zero   25.0109  dist 1.00e-05
+      ghat zero   30.4256  nearest zeta zero   30.4249  dist 7.24e-04
+      ghat zero   32.9386  nearest zeta zero   32.9351  dist 3.55e-03
+      ghat zero   37.6122  nearest zeta zero   37.5862  dist 2.60e-02
+      ghat zero   41.1109  nearest zeta zero   40.9187  dist 1.92e-01
+      ghat zero   43.6572  nearest zeta zero   43.3271  dist 3.30e-01
+      ghat zero   48.6678  nearest zeta zero   48.0052  dist 6.63e-01
+      ghat zero   52.4162  nearest zeta zero   52.9703  dist 5.54e-01
+      ghat zero   56.4423  nearest zeta zero   56.4462  dist 3.91e-03
+      ghat zero   60.1941  nearest zeta zero   60.8318  dist 6.38e-01
+      ghat zero   65.5003  nearest zeta zero   65.1125  dist 3.88e-01
+    envelope at inter-zero midpoints: mid   ghat/|g|      ghat/Xi      ghat/Z
+        17.578  -3.6017e-03  +9.1102e+00  -1.5552e-03
+        23.016  +1.7697e-04  +3.1820e+01  -1.2155e-04
+        27.718  -4.7969e-05  +1.2791e+02  -1.6847e-05
+        31.680  +3.6405e-06  +5.3113e+02  -3.9344e-06
+        35.261  -3.8069e-06  +2.4219e+03  -1.2997e-06
+        39.252  +9.4997e-07  +1.8656e+04  -5.2530e-07
+        42.123  -3.3056e-07  +8.7734e+04  -2.9330e-07
+        45.666  +7.6414e-07  +8.7557e+05  -2.0856e-07
+        48.889  -8.2612e-08  +5.4285e+06  -1.1587e-07
+        51.372  -2.5682e-07  -3.8032e+07  +1.2597e-07
+        54.708  +2.8153e-07  -3.5903e+08  +9.6631e-08
+        57.897  -2.1277e-07  -4.8700e+09  +1.1831e-07
+        60.089  -2.0354e-08  +7.2952e+09  -3.3795e-08
+        62.972  +3.2304e-07  +1.4876e+11  -7.7739e-08
+        66.096  -7.3402e-08  +1.3274e+12  -6.4917e-08
+    90s
+
+=== x=5 a=0.8047 lam=1.30e-17 overlap<g,Phi>=+0.997922  g(0) sign +1, min sgn*g on window +1.562e-08
+    zeta zeros below T*=85.4: 23;  sign changes of ghat on [0,T*]: 20;  unmatched (>0.05 from a zeta zero): 11
+      ghat zero   14.1347  nearest zeta zero   14.1347  dist 3.35e-14
+      ghat zero   21.0220  nearest zeta zero   21.0220  dist 1.69e-11
+      ghat zero   25.0109  nearest zeta zero   25.0109  dist 5.71e-10
+      ghat zero   30.4249  nearest zeta zero   30.4249  dist 9.33e-08
+      ghat zero   32.9351  nearest zeta zero   32.9351  dist 7.31e-07
+      ghat zero   37.5862  nearest zeta zero   37.5862  dist 1.59e-05
+      ghat zero   40.9190  nearest zeta zero   40.9187  dist 3.05e-04
+      ghat zero   43.3281  nearest zeta zero   43.3271  dist 1.01e-03
+      ghat zero   48.0258  nearest zeta zero   48.0052  dist 2.07e-02
+      ghat zero   49.8364  nearest zeta zero   49.7738  dist 6.25e-02
+      ghat zero   53.0498  nearest zeta zero   52.9703  dist 7.94e-02
+      ghat zero   56.6487  nearest zeta zero   56.4462  dist 2.02e-01
+      ghat zero   60.0640  nearest zeta zero   59.3470  dist 7.17e-01
+      ghat zero   63.8094  nearest zeta zero   65.1125  dist 1.30e+00
+      ghat zero   66.4918  nearest zeta zero   67.0798  dist 5.88e-01
+      ghat zero   69.9220  nearest zeta zero   69.5464  dist 3.76e-01
+      ghat zero   73.0548  nearest zeta zero   72.0672  dist 9.88e-01
+      ghat zero   76.8053  nearest zeta zero   77.1448  dist 3.40e-01
+      ghat zero   80.0696  nearest zeta zero   79.3374  dist 7.32e-01
+      ghat zero   84.0299  nearest zeta zero   84.7355  dist 7.06e-01
+    envelope at inter-zero midpoints: mid   ghat/|g|      ghat/Xi      ghat/Z
+        17.578  -2.5096e-03  +6.3478e+00  -1.0836e-03
+        23.016  +9.2396e-05  +1.6613e+01  -6.3460e-05
+        27.718  -1.7896e-05  +4.7719e+01  -6.2851e-06
+        31.680  +9.4279e-07  +1.3755e+02  -1.0189e-06
+        35.261  -6.4842e-07  +4.1251e+02  -2.2138e-07
+        39.252  +8.4807e-08  +1.6655e+03  -4.6895e-08
+        42.123  -1.9351e-08  +5.1359e+03  -1.7169e-08
+        45.666  +2.1216e-08  +2.4309e+04  -5.7904e-09
+        48.889  -1.8427e-09  +1.2108e+05  -2.5845e-09
+        51.372  +2.9877e-09  +4.4244e+05  -1.4655e-09
+        54.708  -2.7710e-09  +3.5337e+06  -9.5109e-10
+        57.897  +1.6875e-09  +3.8624e+07  -9.3835e-10
+        60.089  -3.4088e-11  +1.2218e+07  -5.6598e-11
+        62.972  -6.7696e-10  -3.1175e+08  +1.6291e-10
+        66.096  +2.0498e-10  -3.7070e+09  +1.8129e-10
+        68.313  -5.7476e-10  -4.0869e+10  +3.7122e-10
+        70.807  +3.6839e-10  -1.3528e+11  +1.8456e-10
+        73.886  -3.8780e-10  -8.1896e+11  +1.0721e-10
+        76.425  -1.8771e-10  +1.5732e+13  -2.9749e-10
+        78.241  +4.9173e-10  +7.7109e+13  -3.6483e-10
+        81.124  -5.1892e-10  +2.4775e+14  -1.2978e-10
+        83.823  -1.2146e-10  -1.4761e+15  +9.8297e-11
+    90s
+
+=== x=6 a=0.8959 lam=1.14e-22 overlap<g,Phi>=+0.998635  g(0) sign +1, min sgn*g on window +5.247e-11
+    zeta zeros below T*=102.5: 30;  sign changes of ghat on [0,T*]: 27;  unmatched (>0.05 from a zeta zero): 13
+      ghat zero   14.1347  nearest zeta zero   14.1347  dist 1.54e-14
+      ghat zero   21.0220  nearest zeta zero   21.0220  dist 6.22e-15
+      ghat zero   25.0109  nearest zeta zero   25.0109  dist 8.79e-15
+      ghat zero   30.4249  nearest zeta zero   30.4249  dist 3.53e-12
+      ghat zero   32.9351  nearest zeta zero   32.9351  dist 3.53e-11
+      ghat zero   37.5862  nearest zeta zero   37.5862  dist 1.36e-09
+      ghat zero   40.9187  nearest zeta zero   40.9187  dist 4.30e-08
+      ghat zero   43.3271  nearest zeta zero   43.3271  dist 2.15e-07
+      ghat zero   48.0052  nearest zeta zero   48.0052  dist 1.15e-05
+      ghat zero   49.7739  nearest zeta zero   49.7738  dist 5.11e-05
+      ghat zero   52.9705  nearest zeta zero   52.9703  dist 1.56e-04
+      ghat zero   56.4476  nearest zeta zero   56.4462  dist 1.40e-03
+      ghat zero   59.3666  nearest zeta zero   59.3470  dist 1.96e-02
+      ghat zero   60.8614  nearest zeta zero   60.8318  dist 2.96e-02
+      ghat zero   65.1961  nearest zeta zero   65.1125  dist 8.35e-02
+      ghat zero   67.3659  nearest zeta zero   67.0798  dist 2.86e-01
+      ghat zero   69.9580  nearest zeta zero   69.5464  dist 4.12e-01
+      ghat zero   72.4320  nearest zeta zero   72.0672  dist 3.65e-01
+      ghat zero   76.2789  nearest zeta zero   75.7047  dist 5.74e-01
+      ghat zero   79.0586  nearest zeta zero   79.3374  dist 2.79e-01
+      ghat zero   83.0179  nearest zeta zero   82.9104  dist 1.07e-01
+      ghat zero   85.3768  nearest zeta zero   84.7355  dist 6.41e-01
+      ghat zero   88.3418  nearest zeta zero   88.8091  dist 4.67e-01
+      ghat zero   92.5976  nearest zeta zero   92.4919  dist 1.06e-01
+      ghat zero   95.4676  nearest zeta zero   95.8706  dist 4.03e-01
+      ghat zero   98.1879  nearest zeta zero   98.8312  dist 6.43e-01
+      ghat zero  101.6947  nearest zeta zero  101.3179  dist 3.77e-01
+    envelope at inter-zero midpoints: mid   ghat/|g|      ghat/Xi      ghat/Z
+        17.578  -1.9961e-03  +5.0490e+00  -8.6190e-04
+        23.016  +6.1552e-05  +1.1067e+01  -4.2276e-05
+        27.718  -9.7671e-06  +2.6044e+01  -3.4303e-06
+        31.680  +4.1885e-07  +6.1108e+01  -4.5266e-07
+        35.261  -2.3106e-07  +1.4700e+02  -7.8887e-08
+        39.252  +2.2556e-08  +4.4296e+02  -1.2473e-08
+        42.123  -4.0149e-09  +1.0656e+03  -3.5623e-09
+        45.666  +3.0457e-09  +3.4899e+03  -8.3128e-10
+        48.889  -1.7351e-10  +1.1401e+04  -2.4336e-10
+        51.372  +2.0608e-10  +3.0519e+04  -1.0109e-10
+        54.708  -1.0031e-10  +1.2792e+05  -3.4430e-11
+        57.897  +2.5255e-11  +5.7806e+05  -1.4044e-11
+        60.089  -4.8673e-12  +1.7445e+06  -8.0815e-12
+        62.972  +1.8423e-11  +8.4842e+06  -4.4335e-12
+        66.096  -3.3634e-12  +6.0825e+07  -2.9746e-12
+        68.313  +2.7764e-12  +1.9742e+08  -1.7932e-12
+        70.807  -2.2978e-12  +8.4379e+08  -1.1512e-12
+        73.886  +5.1519e-12  +1.0880e+10  -1.4243e-12
+        76.425  -5.6557e-13  +4.7402e+10  -8.9634e-13
+        78.241  -2.4206e-12  -3.7957e+11  +1.7959e-12
+        81.124  +4.1878e-12  -1.9994e+12  +1.0473e-12
+        83.823  -1.2769e-12  -1.5517e+13  +1.0333e-12
+        86.080  +1.2212e-12  -5.2835e+13  +6.2595e-13
+        88.117  +5.0441e-13  +2.7365e+14  -6.8210e-13
+        90.651  -3.3870e-12  +2.1175e+15  -7.5842e-13
+        93.572  +1.2953e-12  +2.2990e+16  -8.7771e-13
+        95.261  +2.7200e-13  -5.0173e+16  +5.2439e-13
+        97.351  -8.9573e-13  -1.4768e+17  +3.1055e-13
+       100.075  +1.6961e-12  -2.4198e+18  +6.2886e-13
+    90s
+
+=== x=7 a=0.9730 lam=1.55e-27 overlap<g,Phi>=+0.999036  g(0) sign +1, min sgn*g on window +1.923e-13
+    zeta zeros below T*=119.6: 38;  sign changes of ghat on [0,T*]: 35;  unmatched (>0.05 from a zeta zero): 14
+      ghat zero   14.1347  nearest zeta zero   14.1347  dist 1.80e-14
+      ghat zero   21.0220  nearest zeta zero   21.0220  dist 2.43e-14
+      ghat zero   25.0109  nearest zeta zero   25.0109  dist 6.32e-14
+      ghat zero   30.4249  nearest zeta zero   30.4249  dist 1.45e-12
+      ghat zero   32.9351  nearest zeta zero   32.9351  dist 2.95e-12
+      ghat zero   37.5862  nearest zeta zero   37.5862  dist 3.21e-11
+      ghat zero   40.9187  nearest zeta zero   40.9187  dist 1.88e-10
+      ghat zero   43.3271  nearest zeta zero   43.3271  dist 5.08e-10
+      ghat zero   48.0052  nearest zeta zero   48.0052  dist 2.69e-10
+      ghat zero   49.7738  nearest zeta zero   49.7738  dist 1.75e-09
+      ghat zero   52.9703  nearest zeta zero   52.9703  dist 3.95e-08
+      ghat zero   56.4462  nearest zeta zero   56.4462  dist 9.15e-07
+      ghat zero   59.3471  nearest zeta zero   59.3470  dist 2.43e-05
+      ghat zero   60.8318  nearest zeta zero   60.8318  dist 5.00e-05
+      ghat zero   65.1130  nearest zeta zero   65.1125  dist 4.24e-04
+      ghat zero   67.0821  nearest zeta zero   67.0798  dist 2.26e-03
+      ghat zero   69.5522  nearest zeta zero   69.5464  dist 5.80e-03
+      ghat zero   72.0779  nearest zeta zero   72.0672  dist 1.08e-02
+      ghat zero   75.8228  nearest zeta zero   75.7047  dist 1.18e-01
+      ghat zero   77.5247  nearest zeta zero   77.1448  dist 3.80e-01
+      ghat zero   79.6046  nearest zeta zero   79.3374  dist 2.67e-01
+      ghat zero   83.3089  nearest zeta zero   82.9104  dist 3.99e-01
+      ghat zero   85.8004  nearest zeta zero   84.7355  dist 1.06e+00
+      ghat zero   88.8381  nearest zeta zero   88.8091  dist 2.90e-02
+      ghat zero   90.4097  nearest zeta zero   88.8091  dist 1.60e+00
+      ghat zero   93.6386  nearest zeta zero   94.6513  dist 1.01e+00
+      ghat zero   96.8676  nearest zeta zero   95.8706  dist 9.97e-01
+      ghat zero  100.0965  nearest zeta zero  101.3179  dist 1.22e+00
+      ghat zero  103.3254  nearest zeta zero  103.7255  dist 4.00e-01
+      ghat zero  106.5543  nearest zeta zero  107.1686  dist 6.14e-01
+      ghat zero  109.7832  nearest zeta zero  111.0295  dist 1.25e+00
+      ghat zero  111.0718  nearest zeta zero  111.0295  dist 4.22e-02
+      ghat zero  113.0121  nearest zeta zero  111.8747  dist 1.14e+00
+      ghat zero  116.2411  nearest zeta zero  116.2267  dist 1.44e-02
+      ghat zero  119.4700  nearest zeta zero  118.7908  dist 6.79e-01
+    envelope at inter-zero midpoints: mid   ghat/|g|      ghat/Xi      ghat/Z
+        17.578  -1.7017e-03  +4.3042e+00  -7.3477e-04
+        23.016  +4.6465e-05  +8.3545e+00  -3.1913e-05
+        27.718  -6.4444e-06  +1.7184e+01  -2.2634e-06
+        31.680  +2.4113e-07  +3.5179e+01  -2.6059e-07
+        35.261  -1.1531e-07  +7.3360e+01  -3.9369e-08
+        39.252  +9.3703e-09  +1.8402e+02  -5.1814e-09
+        42.123  -1.4365e-09  +3.8126e+02  -1.2745e-09
+        45.666  +8.8576e-10  +1.0149e+03  -2.4175e-10
+        48.889  -4.0747e-11  +2.6775e+03  -5.7151e-11
+        51.372  +4.0264e-11  +5.9627e+03  -1.9750e-11
+        54.708  -1.4803e-11  +1.8878e+04  -5.0810e-12
+        57.897  +2.7052e-12  +6.1917e+04  -1.5042e-12
+        60.089  -4.1190e-13  +1.4763e+05  -6.8391e-13
+        62.972  +1.0769e-12  +4.9594e+05  -2.5916e-13
+        66.096  -1.1252e-13  +2.0348e+06  -9.9510e-14
+        68.313  +8.3385e-14  +5.9292e+06  -5.3856e-14
+        70.807  -5.8261e-14  +2.1395e+07  -2.9189e-14
+        73.886  +5.9136e-14  +1.2488e+08  -1.6349e-14
+        76.425  -7.4617e-15  +6.2539e+08  -1.1826e-14
+        78.241  +7.0860e-15  +1.1112e+09  -5.2572e-15
+        81.124  -1.9157e-14  +9.1465e+09  -4.7911e-15
+        83.823  +5.2768e-15  +6.4127e+10  -4.2704e-15
+        86.080  -2.2024e-15  +9.5286e+10  -1.1289e-15
+        88.117  -3.6048e-15  -1.9557e+12  +4.8746e-15
+        90.651  -1.0857e-15  +6.7878e+11  -2.4312e-16
+        93.572  -4.7985e-16  -8.5166e+12  +3.2515e-16
+        95.261  +7.7160e-15  -1.4233e+15  +1.4876e-14
+        97.351  -3.3690e-15  -5.5546e+14  +1.1681e-15
+       100.075  -1.3525e-16  +1.9296e+14  -5.0148e-17
+       102.522  +3.5022e-15  +4.1758e+16  -1.6564e-15
+       104.586  -3.4960e-15  +4.2134e+17  -3.4202e-15
+       106.308  -6.3276e-16  -2.4694e+17  +5.3361e-16
+       109.099  +6.4222e-16  -4.9279e+17  +1.2441e-16
+       111.452  +1.8801e-16  +1.4147e+19  -5.8407e-16
+       113.097  -7.9059e-17  +3.8164e+18  -4.4398e-17
+       115.273  -1.4871e-15  -4.2409e+20  +9.2349e-16
+       117.509  +2.4514e-15  -2.0340e+21  +7.9154e-16
+    91s
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/268_minimizer_vs_goldstone.json 488s total

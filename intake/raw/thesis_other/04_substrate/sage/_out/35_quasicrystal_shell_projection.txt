@@ -1,0 +1,74 @@
+========================================================================
+ QUASICRYSTAL SHELL PROJECTION: CRYSTAL vs QUASICRYSTAL
+========================================================================
+
+§1 3D PROJECTION (rows 1-3 of R = the H₃ physical space)
+------------------------------------------------------------
+  Shell 1 (rational): 120 roots in 3D
+  Shell 2 (golden):   120 roots in 3D
+
+  Shell 1 distinct 3D norms: [0.0, 1.1756, 1.7321, 1.9021, 2.0]
+  Shell 2 distinct 3D norms: [0.0, 1.9021, 2.8025, 3.0777, 3.2361]
+
+
+§2 COORDINATION NUMBER IN 3D (nearest neighbors per shell)
+------------------------------------------------------------
+  Shell 1: 75 unique 3D positions (from 120 roots)
+  Shell 2: 75 unique 3D positions (from 120 roots)
+
+
+§3 ROTATIONAL SYMMETRY ANALYSIS
+------------------------------------------------------------
+
+  Shell 1 (24 unique directions along [111]):
+    Angular spacings: [(8, 12), (22, 12)]
+    Dominant spacing: 8° → 45-fold symmetry
+
+  Shell 2 (24 unique directions along [111]):
+    Angular spacings: [(8, 12), (22, 12)]
+    Dominant spacing: 8° → 45-fold symmetry
+
+
+§4 THE INFLATION RATIO BETWEEN SHELLS
+------------------------------------------------------------
+  Shell 1 average 3D radius: 1.692887
+  Shell 2 average 3D radius: 2.739149
+  Ratio Shell 2/Shell 1: 1.618034
+  φ = 1.618034
+  φ² = 2.618034
+  sqrt(φ²) = φ = 1.618034
+
+  Is the radius ratio = φ? ratio/φ = 1.000000 (should be ~1)
+
+
+§5 THE CRYSTAL-QUASICRYSTAL BOUNDARY: b = 7
+------------------------------------------------------------
+  E₈ neighbor pairs (inner product = +1):
+    Intra-Shell 1: 1920
+    Intra-Shell 2: 1920
+    Cross-shell:   2880
+    Total:         6720
+
+  Cross-shell fraction: 2880/6720 = 0.4286
+  = n_c/b = 3/7 = 0.4286
+  Match: 0.0000
+
+  Intra-shell fraction: 3840/6720 = 0.5714
+  = σ₁/b = 4/7 = 0.5714
+
+  The cross-shell/intra-shell ratio = n_c/σ₁ = 3/4
+  And n_c + σ₁ = b = 7
+  The b = 7 frustration IS the total neighbor budget per root,
+  split into σ₁ = 4 intra-shell (crystal-crystal or quasi-quasi)
+  and n_c = 3 cross-shell (crystal↔quasicrystal boundary).
+
+  GRAVITY (q = b = 7) lives at this boundary.
+  The 7 neighbor pairs per root decompose as:
+    4 within the same tiling sector (σ₁, the Bekenstein denominator)
+    3 crossing between sectors (n_c, the color count)
+  Gravity IS the n_c = 3 cross-shell couplings —
+  the force that connects the crystal to the quasicrystal.
+
+========================================================================
+ DONE
+========================================================================

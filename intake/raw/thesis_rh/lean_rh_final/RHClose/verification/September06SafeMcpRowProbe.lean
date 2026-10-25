@@ -1,0 +1,3 @@
+import RHClose.September06HomShellData167Cert0Row0
+
+#print axioms RHClose.HomShellData167.certificate_hessian_symmetric_row_0

@@ -1,0 +1,803 @@
+{
+ "title": "Four-loop extension of the 2026-10-06 class-split test: declared candidate set and comparison rule",
+ "date": "2026-10-18",
+ "rule_source": {
+  "thread": {
+   "path": "thesis_final/QED_G2_THREAD.md",
+   "git_blob_HEAD": "3d3ca23aa4af826b338c4e6334241448796a3687",
+   "section": "3. Where each order stands / Electron line vs photon vacuum, split by closed loops (2026-10-06)"
+  },
+  "receipt_script": {
+   "path": "thesis_final/09_strong_yangmills_qed_precision/review_checks_2026-10-05/class_split_two_primes.sage",
+   "git_blob_HEAD": "ead48fbb309334fe44aa5d559e9097a9b2de1a5d",
+   "docstring_rule": "Candidate set declared before running: the 32 eigenvalues of B_2(167) (15) and B_2(197) (17). For each ratio the nearest eigenvalue, its relative gap, and the chance probability = 2*|gap| / (local mean spacing of the 32-point set) are reported."
+  },
+  "receipt_output": {
+   "path": "thesis_final/09_strong_yangmills_qed_precision/review_checks_2026-10-05/class_split_two_primes.json",
+   "git_blob_HEAD": "d8de5fad663eb5c3acc20c4c8f69280800d22df0"
+  },
+  "commit": "59e2c557d5b26fce15b77b578b89443aac8d1fed",
+  "commit_date": "2026-10-11 11:29:12 -0400"
+ },
+ "rule_in_words": [
+  "R1 Candidates: the 32 eigenvalues of the Hecke operator T_2 on the Brandt modules of levels 167 (15 eigenvalues) and 197 (17 eigenvalues), pooled with multiplicity (the Eisenstein eigenvalue 3 occurs twice). No sums, products, powers, rescalings or other primes.",
+  "R2 Quantities: for each class c in {open_line, closed_loops, total} and m in {2, 3, 4}, the consecutive ratio C_m^c / C_(m-1)^c, skipped when C_(m-1)^c = 0. C_1 = 1/2 for open_line and total, 0 for closed_loops. Eight ratios. open_line = graphs with no closed electron loop; closed_loops = total - open_line.",
+  "R3 Nearest candidate: the r in R1 minimising |x - r| (absolute distance).",
+  "R4 Relative gap: |x - r| / |x|.",
+  "R5 Chance probability: p = min(1, 2|x - r| / s(r)), with s(r) the mean of |v - r| over the immediate neighbours v of r in the ascending sorted 32-value list (one neighbour at either end), r located at its first index in that list.",
+  "R6 Look-elsewhere: the receipt computes none; the thread's prose gives 'about 6%' over 'the 7 other ratios' for the hit p = 0.0093, which equals 1 - (1 - p)^7 = 0.063 (Bonferroni 7p = 0.065). Used here: P_LEE = 1 - (1 - p_min)^N with N stated for each family, and N*p_min alongside.",
+  "R7 Tolerance: the thread states none. The tolerance used for coverage is the three-loop hit's own relative gap tau (value below), computed from the receipt's 50-digit open-line C2, C3 and the 60-digit eigenvalue."
+ ],
+ "declared_comparisons": {
+  "A_thread_rule": "The eight R2 ratios, with C2 = 197/144 + pi^2/12 - (pi^2/2) ln2 + (3/4) zeta(3), C2^open = C2 - (119/36 - pi^2/3); C3^open, C3 from the receipt polynomial at n_det = 0, 1; C4, C4^open, C4^closed from Laporta, Phys. Lett. B 772 (2017) 232, eqs. (2), (5), (6). Primary four-loop quantity: open_line C4/C3.",
+  "B_two_step": "open_line C4/C2. B1: against R1 under R3-R5. B2: point prediction lambda_star^2 of the strong form (same eigenvalue at every open-line step). B3: against the 32 squares {lambda^2 : lambda in R1} under R3-R5 applied to the sorted list of squares.",
+  "C_numerical_cross_check": "open_line C4/C3 with the numerical Group V values: Aoyama-Hayakawa-Kinoshita-Nio, PRL 109 (2012) 111807, eq. (16), -2.17550(194); Volkov, PRD 98 (2018) 076018, -2.181(10). Distance to the nearest candidate and to lambda_star in units of the propagated uncertainty.",
+  "D_auxiliary_five_loop": "open_line C5/C4 with A_1^(10)[no lepton loops] = 6.793(90) (Volkov, PRD 100 (2019) 096004) and 6.800(128) (Aoyama, Hayakawa, Hirayama, Nio, arXiv:2412.06473), against R1 under R3-R5. Outside the four-loop scope; reported, not part of the verdict."
+ },
+ "pass_criteria": {
+  "strong": "|C4^open/C3^open - lambda_star| / |C4^open/C3^open| <= tau  (the open line stays on the three-loop eigenvalue).",
+  "weak": "p(C4^open/C3^open) <= 0.05 under R5 (single pre-specified four-loop ratio, N = 1).",
+  "verdict": "PASS if the weak criterion holds, FAIL otherwise. The strong criterion and B, C, D are reported beside the verdict.",
+  "B_two_step": "strong: relative gap to lambda_star^2 <= tau; weak: B3 chance p <= 0.05. Reported, not part of the verdict."
+ },
+ "coverage_definitions": {
+  "K1": "fraction of x uniform on the candidate hull [min R1, max R1] with min over R1 of |x - r|/|x| <= tau; exact measure of the union of intervals.",
+  "K2": "the same on [-3, 3].",
+  "K3": "fraction of x uniform on the hull with p(x) <= 0.05 under R5.",
+  "K4": "fraction of x uniform on the hull with p(x) <= p_hit, the three-loop hit's own chance probability.",
+  "monte_carlo_check": "K1 and K3 by 10^6 uniform draws, Python random.Random(20261018)."
+ },
+ "lambda_star": {
+  "prime": 197,
+  "block": "deg10_tr0",
+  "value_60": "-2.62911166154294937147055022783137185082815657936685414410508"
+ },
+ "three_loop_inputs_used_for_tau": {
+  "C2_open": "-0.34416638743829646719289803922839756952877505182159",
+  "C3_open": "0.90497926916749319453663331477636121468696551259593",
+  "C3_open_over_C2_open": "-2.6294818500535341038702994058626995481",
+  "source": "thesis_final/09_strong_yangmills_qed_precision/review_checks_2026-10-03/all72_regulated/charged_multiplicity_source.json values['0'] (n_det = 0)"
+ },
+ "tau": "0.0001407838242265089846046201",
+ "candidate_hull": [
+  "-2.62911166154294937147055022783137185082815657936685414410508",
+  "3.00000000000000000000000000000000000000000000000000000000000"
+ ],
+ "candidates": [
+  {
+   "prime": 167,
+   "block": "deg1_tr3",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -3,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "3",
+    "3"
+   ],
+   "value_30": "3.00000000000000000000000000000",
+   "value_60": "3.00000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "prime": 167,
+   "block": "deg2_tr-1",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    1,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "-14923729446516375051/9223372036854775808",
+    "-7461864723258187525/4611686018427387904"
+   ],
+   "value_30": "-1.61803398874989484820458683437",
+   "value_60": "-1.61803398874989484820458683436563811772030917980576286213545"
+  },
+  {
+   "prime": 167,
+   "block": "deg2_tr-1",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    1,
+    1
+   ],
+   "root_index_ascending": 1,
+   "isolating_interval": [
+    "11400714819323198485/18446744073709551616",
+    "5700357409661599243/9223372036854775808"
+   ],
+   "value_30": "0.618033988749894848204586834366",
+   "value_60": "0.618033988749894848204586834365638117720309179805762862135449"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "-2938699517923385627/1152921504606846976",
+    "-11754798071693542507/4611686018427387904"
+   ],
+   "value_30": "-2.54891552129171141790720499324",
+   "value_60": "-2.54891552129171141790720499324113897458954856463715707690474"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 1,
+   "isolating_interval": [
+    "-1400999985822691679/576460752303423488",
+    "-11207999886581533431/4611686018427387904"
+   ],
+   "value_30": "-2.43034756524979716846130207918",
+   "value_60": "-2.43034756524979716846130207917686266273411612916072962711369"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 2,
+   "isolating_interval": [
+    "-6116554403495817119/4611686018427387904",
+    "-12233108806991634237/9223372036854775808"
+   ],
+   "value_30": "-1.32631631447918871934961287757",
+   "value_60": "-1.32631631447918871934961287757217317452724811868348778172133"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 3,
+   "isolating_interval": [
+    "-10969240743769485345/9223372036854775808",
+    "-342788773242796417/288230376151711744"
+   ],
+   "value_30": "-1.18928746449113864967593047892",
+   "value_60": "-1.18928746449113864967593047891759874357697214916329051807888"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 4,
+   "isolating_interval": [
+    "-9014909235986184323/9223372036854775808",
+    "-18029818471972368645/18446744073709551616"
+   ],
+   "value_30": "-0.977398417841586001074904043104",
+   "value_60": "-0.977398417841586001074904043104401107303181017092970568534007"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 5,
+   "isolating_interval": [
+    "-5035930389178517467/73786976294838206464",
+    "-10071860778357034933/147573952589676412928"
+   ],
+   "value_30": "-0.0682495833554140058315043026216",
+   "value_60": "-0.0682495833554140058315043026216422794660175956910495061070722"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 6,
+   "isolating_interval": [
+    "17203104315280668625/36893488147419103232",
+    "8601552157640334313/18446744073709551616"
+   ],
+   "value_30": "0.466291076803051428432474527464",
+   "value_60": "0.466291076803051428432474527463898187569867416944946608500650"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 7,
+   "isolating_interval": [
+    "14382489875043222865/9223372036854775808",
+    "7191244937521611433/4611686018427387904"
+   ],
+   "value_30": "1.55935267682726334305370531424",
+   "value_60": "1.55935267682726334305370531423985744702637164668023844061462"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 8,
+   "isolating_interval": [
+    "7398240142339633725/4611686018427387904",
+    "14796480284679267451/9223372036854775808"
+   ],
+   "value_30": "1.60423760697881968789554143908",
+   "value_60": "1.60423760697881968789554143908036782648289528810852426504297"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 9,
+   "isolating_interval": [
+    "17152774086072383863/9223372036854775808",
+    "2144096760759047983/1152921504606846976"
+   ],
+   "value_30": "1.85970749282727414087818200704",
+   "value_60": "1.85970749282727414087818200703713052728006265280403075340739"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 10,
+   "isolating_interval": [
+    "11121538929646643587/4611686018427387904",
+    "2780384732411660897/1152921504606846976"
+   ],
+   "value_30": "2.41159933378100052676372303870",
+   "value_60": "2.41159933378100052676372303870389667000428188589340103111825"
+  },
+  {
+   "prime": 167,
+   "block": "deg12_tr2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    9,
+    120,
+    -205,
+    -433,
+    363,
+    447,
+    -277,
+    -189,
+    103,
+    33,
+    -17,
+    -2,
+    1
+   ],
+   "root_index_ascending": 11,
+   "isolating_interval": [
+    "760734121617062299/288230376151711744",
+    "12171745945872996785/4611686018427387904"
+   ],
+   "value_30": "2.63932667949142683527683244811",
+   "value_60": "2.63932667949142683527683244810866628383360468399754397977584"
+  },
+  {
+   "prime": 197,
+   "block": "deg1_tr3",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -3,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "3",
+    "3"
+   ],
+   "value_30": "3.00000000000000000000000000000",
+   "value_60": "3.00000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "prime": 197,
+   "block": "deg1_tr-2",
+   "minimal_polynomial_coeffs_low_to_high": [
+    2,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "-2",
+    "-2"
+   ],
+   "value_30": "-2.00000000000000000000000000000",
+   "value_60": "-2.00000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "prime": 197,
+   "block": "deg5_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    3,
+    1,
+    -5,
+    0,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "-10027764453217144487/4611686018427387904",
+    "-5013882226608572243/2305843009213693952"
+   ],
+   "value_30": "-2.17442480107018890892905426026",
+   "value_60": "-2.17442480107018890892905426025537036539279081207295866320213"
+  },
+  {
+   "prime": 197,
+   "block": "deg5_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    3,
+    1,
+    -5,
+    0,
+    1
+   ],
+   "root_index_ascending": 1,
+   "isolating_interval": [
+    "-8098995962872405857/9223372036854775808",
+    "-16197991925744811713/18446744073709551616"
+   ],
+   "value_30": "-0.878094901789759224000480289416",
+   "value_60": "-0.878094901789759224000480289415737994615973273880552414242567"
+  },
+  {
+   "prime": 197,
+   "block": "deg5_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    3,
+    1,
+    -5,
+    0,
+    1
+   ],
+   "root_index_ascending": 2,
+   "isolating_interval": [
+    "13638798869901867873/36893488147419103232",
+    "6819399434950933937/18446744073709551616"
+   ],
+   "value_30": "0.369680384121011197524942589472",
+   "value_60": "0.369680384121011197524942589471659651410956258290715906707801"
+  },
+  {
+   "prime": 197,
+   "block": "deg5_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    3,
+    1,
+    -5,
+    0,
+    1
+   ],
+   "root_index_ascending": 3,
+   "isolating_interval": [
+    "3333385229816424661/4611686018427387904",
+    "13333540919265698645/18446744073709551616"
+   ],
+   "value_30": "0.722812701579612017629493913089",
+   "value_60": "0.722812701579612017629493913088716700268241268158728934897889"
+  },
+  {
+   "prime": 197,
+   "block": "deg5_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -1,
+    3,
+    1,
+    -5,
+    0,
+    1
+   ],
+   "root_index_ascending": 4,
+   "isolating_interval": [
+    "9039027346099189269/4611686018427387904",
+    "18078054692198378539/9223372036854775808"
+   ],
+   "value_30": "1.96002661715932491777509804711",
+   "value_60": "1.96002661715932491777509804711073200832956655950406623583901"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 0,
+   "isolating_interval": [
+    "-6062318745211009223/2305843009213693952",
+    "-12124637490422018445/4611686018427387904"
+   ],
+   "value_30": "-2.62911166154294937147055022783",
+   "value_60": "-2.62911166154294937147055022783137185082815657936685414410508"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 1,
+   "isolating_interval": [
+    "-8986950104378490399/4611686018427387904",
+    "-17973900208756980797/9223372036854775808"
+   ],
+   "value_30": "-1.94873416543719802489531283758",
+   "value_60": "-1.94873416543719802489531283757850632405189329293375557592164"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 2,
+   "isolating_interval": [
+    "-17083385040876217751/9223372036854775808",
+    "-8541692520438108875/4611686018427387904"
+   ],
+   "value_30": "-1.85218431747243632530603959522",
+   "value_60": "-1.85218431747243632530603959522467730121135767158346082885647"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 3,
+   "isolating_interval": [
+    "-8592361234698574437/9223372036854775808",
+    "-17184722469397148873/18446744073709551616"
+   ],
+   "value_30": "-0.931585671744042564743579942195",
+   "value_60": "-0.931585671744042564743579942195305973503233364007644099339234"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 4,
+   "isolating_interval": [
+    "-9781859708597643599/18446744073709551616",
+    "-4890929854298821799/9223372036854775808"
+   ],
+   "value_30": "-0.530275677350499426260722191566",
+   "value_60": "-0.530275677350499426260722191565511873108382857636709997369800"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 5,
+   "isolating_interval": [
+    "12341003609831658599/18446744073709551616",
+    "1542625451228957325/2305843009213693952"
+   ],
+   "value_30": "0.669007146221546839038417172192",
+   "value_60": "0.669007146221546839038417172191821414068739876374303799850793"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 6,
+   "isolating_interval": [
+    "16535200719859378045/18446744073709551616",
+    "8267600359929689023/9223372036854775808"
+   ],
+   "value_30": "0.896375027147770723898942524416",
+   "value_60": "0.896375027147770723898942524415816312186984343753220029231750"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 7,
+   "isolating_interval": [
+    "8437747909094726403/4611686018427387904",
+    "16875495818189452807/9223372036854775808"
+   ],
+   "value_30": "1.82964492278510498857002874413",
+   "value_60": "1.82964492278510498857002874412693882591341530299690353759505"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 8,
+   "isolating_interval": [
+    "10264808565591720291/4611686018427387904",
+    "2566202141397930073/1152921504606846976"
+   ],
+   "value_30": "2.22582554939247153564153822375",
+   "value_60": "2.22582554939247153564153822375321935108193746904185153758119"
+  },
+  {
+   "prime": 197,
+   "block": "deg10_tr0",
+   "minimal_polynomial_coeffs_low_to_high": [
+    -26,
+    -9,
+    123,
+    15,
+    -165,
+    -7,
+    78,
+    1,
+    -15,
+    0,
+    1
+   ],
+   "root_index_ascending": 9,
+   "isolating_interval": [
+    "10473318102628109981/4611686018427387904",
+    "5236659051314054991/2305843009213693952"
+   ],
+   "value_30": "2.27103884800023162552727812991",
+   "value_60": "2.27103884800023162552727812990757741945194677336214574133344"
+  }
+ ],
+ "eigenvalue_source": {
+  "file": "checks/class_split_4loop_eigs.json",
+  "sha256": "2eb4ed4b19a9566ad630212a06443632d7ced3749c4b113f6c7f00deb8c99d78",
+  "cross_check": "checks/class_split_4loop_eigs_check_out.txt (pure-Python rebuild via checks/ch5_checks.py: charpolys equal, roots agree to 1e-59)"
+ },
+ "disclosure": [
+  "Step 1 of the task required reading thesis_final/QED_G2_THREAD.md and the 2026-10-06 receipt before this declaration. Both print four-loop values: the thread's table gives C4^open = -2.1768660277, C4^closed = +0.26462026281, C4 = -1.9122457649, and the receipt's JSON gives open_line C4/C3 = -2.4054319 with nearest eigenvalue -2.4303476 (167, deg12), relative gap 0.010, chance 0.27, and closed_loops C4/C3 = 0.95785915 (chance 0.30).",
+  "Laporta's eqs. (5), (6) and Table 2, AKN 2012 eq. (16) and Volkov 2018's four-loop no-lepton-loop value were also read before this file was written; the magnitude of C4^open/C2^open (about 6.3) was therefore known to two digits.",
+  "R1-R7 are copied from the receipt and the thread with no parameter chosen here. The only choices made in this file are B2 and B3 (fixed by the strong-form hypothesis: one eigenvalue per open-line step), the numerical cross-check sources in C, the auxiliary five-loop row D, the 0.05 threshold of the weak criterion, and the coverage ranges K1-K4.",
+  "The four-loop step of the thread's rule was therefore not blind: it was already run on 2026-10-06 (git commit date 2026-10-11) as one of the receipt's eight ratios. This test recomputes it from the published sources, adds the declared extensions, and measures coverage."
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "precision": "Ihara zeta at q = the local Euler factor at p=q, not the global L",
+ "JL_all_q": [
+  {
+   "q": 2,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "a0"
+  },
+  {
+   "q": 3,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-a0 - 1"
+  },
+  {
+   "q": 5,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-1"
+  },
+  {
+   "q": 7,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "a0 - 2"
+  },
+  {
+   "q": 11,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "0"
+  },
+  {
+   "q": 13,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-a0 - 3"
+  },
+  {
+   "q": 17,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "a0 - 2"
+  },
+  {
+   "q": 19,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "4*a0 + 2"
+  },
+  {
+   "q": 23,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-a0"
+  },
+  {
+   "q": 29,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-2*a0 + 3"
+  },
+  {
+   "q": 31,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-2*a0 + 2"
+  },
+  {
+   "q": 37,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "2*a0 - 5"
+  },
+  {
+   "q": 41,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-8*a0 - 3"
+  },
+  {
+   "q": 43,
+   "eisenstein_ok": true,
+   "cuspidal_match": true,
+   "golden_a_q": "-8*a0 - 7"
+  }
+ ],
+ "traces": [
+  {
+   "q": 2,
+   "trace_brandt": 4,
+   "predicted": 4,
+   "equal": true
+  },
+  {
+   "q": 3,
+   "trace_brandt": 6,
+   "predicted": 6,
+   "equal": true
+  },
+  {
+   "q": 5,
+   "trace_brandt": 8,
+   "predicted": 8,
+   "equal": true
+  },
+  {
+   "q": 7,
+   "trace_brandt": 14,
+   "predicted": 14,
+   "equal": true
+  },
+  {
+   "q": 11,
+   "trace_brandt": 12,
+   "predicted": 12,
+   "equal": true
+  },
+  {
+   "q": 13,
+   "trace_brandt": 18,
+   "predicted": 18,
+   "equal": true
+  },
+  {
+   "q": 17,
+   "trace_brandt": 16,
+   "predicted": 16,
+   "equal": true
+  },
+  {
+   "q": 19,
+   "trace_brandt": 20,
+   "predicted": 20,
+   "equal": true
+  },
+  {
+   "q": 23,
+   "trace_brandt": 26,
+   "predicted": 26,
+   "equal": true
+  }
+ ],
+ "splitting": [
+  {
+   "q": 2,
+   "q_mod_5": 2,
+   "type": "inert",
+   "a_q": "a0",
+   "norm": "-1",
+   "trace": "-1"
+  },
+  {
+   "q": 3,
+   "q_mod_5": 3,
+   "type": "inert",
+   "a_q": "-a0 - 1",
+   "norm": "-1",
+   "trace": "-1"
+  },
+  {
+   "q": 5,
+   "q_mod_5": 0,
+   "type": "ramified",
+   "a_q": "-1",
+   "norm": "1",
+   "trace": "-2"
+  },
+  {
+   "q": 7,
+   "q_mod_5": 2,
+   "type": "inert",
+   "a_q": "a0 - 2",
+   "norm": "5",
+   "trace": "-5"
+  },
+  {
+   "q": 11,
+   "q_mod_5": 1,
+   "type": "split",
+   "a_q": "0",
+   "norm": "0",
+   "trace": "0"
+  },
+  {
+   "q": 13,
+   "q_mod_5": 3,
+   "type": "inert",
+   "a_q": "-a0 - 3",
+   "norm": "5",
+   "trace": "-5"
+  },
+  {
+   "q": 17,
+   "q_mod_5": 2,
+   "type": "inert",
+   "a_q": "a0 - 2",
+   "norm": "5",
+   "trace": "-5"
+  },
+  {
+   "q": 19,
+   "q_mod_5": 4,
+   "type": "split",
+   "a_q": "4*a0 + 2",
+   "norm": "-20",
+   "trace": "0"
+  },
+  {
+   "q": 23,
+   "q_mod_5": 3,
+   "type": "inert",
+   "a_q": "-a0",
+   "norm": "-1",
+   "trace": "1"
+  },
+  {
+   "q": 29,
+   "q_mod_5": 4,
+   "type": "split",
+   "a_q": "-2*a0 + 3",
+   "norm": "11",
+   "trace": "8"
+  },
+  {
+   "q": 31,
+   "q_mod_5": 1,
+   "type": "split",
+   "a_q": "-2*a0 + 2",
+   "norm": "4",
+   "trace": "6"
+  },
+  {
+   "q": 37,
+   "q_mod_5": 2,
+   "type": "inert",
+   "a_q": "2*a0 - 5",
+   "norm": "31",
+   "trace": "-12"
+  },
+  {
+   "q": 41,
+   "q_mod_5": 1,
+   "type": "split",
+   "a_q": "-8*a0 - 3",
+   "norm": "-79",
+   "trace": "2"
+  },
+  {
+   "q": 43,
+   "q_mod_5": 3,
+   "type": "inert",
+   "a_q": "-8*a0 - 7",
+   "norm": "-71",
+   "trace": "-6"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+077c-pre: THE D-TERM SHAPE TEST (rank-2 pole-evaluation ansatz)
+==========================================================================
+
+   Lam |  ||R||_F   capture%%   leftover_F   leftover_max | coeffs (00, 11, 01, F0G)
+     8 | 3.9871e-01     2.40%   3.8915e-01   7.4579e-02 | -0.4639 +1.3943 -0.4692 +0.0009
+    16 | 3.9870e-01     2.39%   3.8915e-01   7.4579e-02 | -0.4663 +1.3920 -0.4669 +0.0008  max-coeff-drift 2.41e-03
+    32 | 3.9866e-01     2.38%   3.8915e-01   7.4579e-02 | -0.4644 +1.3941 -0.4691 +0.0001  max-coeff-drift 2.20e-03
+
+   coefficient convergence: |c(8)-c(16)| vs |c(16)-c(32)| per entry:
+     fh0xfh0  : 2.406e-03 -> 1.952e-03   (order ~ 0.30; Lam^-2 pred = 2)
+     fh1xfh1  : 2.237e-03 -> 2.085e-03   (order ~ 0.10; Lam^-2 pred = 2)
+     sym01    : 2.308e-03 -> 2.199e-03   (order ~ 0.07; Lam^-2 pred = 2)
+     F0G      : 1.671e-04 -> 6.679e-04   (order ~ -2.00; Lam^-2 pred = 2)
+
+[JSON -> _out/077c_shape_test.json]
+
+READING: capture >= ~99%% with leftover at the ~2e-3 scalar grade = the
+rank-2 pole-evaluation ansatz CONFIRMED — 077c's derivation target is
+fixed (derive the four coefficients from Connes §VIII's B_Lam/B_{Lam,0}
+passage; bullseyes = these fitted values + their Lam-convergence).
+Lower capture or structured leftover = the ansatz is incomplete; read
+the leftover's anatomy before deriving.

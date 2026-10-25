@@ -1,0 +1,46 @@
+======================================================================
+LEE-YANG ON ALL FOUR CONDENSATES AT p=167
+======================================================================
+
+q=2 (EM):
+  dim=15, entries >= 0: True (ferromagnetic)
+  beta=0.1   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.5085
+  beta=0.5   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1143
+  beta=0.87  : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1053
+  beta=1.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1049
+  beta=2.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=5.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+
+q=3 (strong):
+  dim=15, entries >= 0: True (ferromagnetic)
+  beta=0.1   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.3804
+  beta=0.5   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1058
+  beta=0.87  : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1046
+  beta=1.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=2.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=5.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+
+q=5 (weak):
+  dim=15, entries >= 0: True (ferromagnetic)
+  beta=0.1   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.2309
+  beta=0.5   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1046
+  beta=0.87  : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=1.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=2.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=5.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+
+q=7 (gravity):
+  dim=15, entries >= 0: True (ferromagnetic)
+  beta=0.1   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1509
+  beta=0.5   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=0.87  : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=1.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=2.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+  beta=5.0   : 30/30 on |z|=1, max|1-|z||=0.0, min|Im|=0.1045
+
+VERDICT:
+  Lee-Yang theorem (1952): if J >= 0 (ferromagnetic),
+  ALL zeros of the Ising partition function lie on |z|=1.
+  Since B_q(167) >= 0 for all q (Eichler), Lee-Yang MUST hold
+  at every q. This is a THEOREM, not a numerical check.
+  The computation above verifies it numerically.

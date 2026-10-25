@@ -1,0 +1,11 @@
+# Continuation review: Chapters 13–16 and the Turok correspondence
+
+The priority is ensuring the foundations in Chapters 4–12 remain solid. Review the later, more speculative chapters sequentially, preserving their ideas while keeping exact, conditional, interpretive and unresolved claims distinct. Trace later constructions in the Turok correspondence back to those foundations before declaring a bridge missing or complete. This is manuscript cleanup and consistency work, not an instruction to start new proof-building programmes or send correspondence.
+
+- **Chapter 13:** full original chapter and existing-audit reads; manuscript corrections, independent exact checks and Sol full revised-manuscript QA completed. See [the edit record](13_engagements_open_conclusions/audit_2026-09-26.md).
+- **Chapter 14:** full canonical read and manuscript edits completed; finite/global distinctions reconciled, CCM diagonal normalization repaired and independently reproduced, all section anchors preserved. See [the edit record](14_number_theory/audit_2026-09-26.md).
+- **Chapter 15:** full canonical read, applied manuscript edits, auxiliary-proof/source-type audit and Sol full revised-manuscript QA completed; 35 finite checks passed. See [the edit record](15_self_energy_synthesis/audit_2026-09-26.md).
+- **Chapter 16:** full 666-line v2 manuscript and 3,178-line current proof-path reads completed; manuscript edited, Sol full revised-manuscript QA applied, 25 finite checks passed. The historical 31,139-line working ledger was not rewritten. See [the edit record](16_riemann_hypothesis/audit_2026-09-26.md).
+- **Turok correspondence:** Sol has read the full current sendable letter; its [foundation map](14_number_theory/review_checks_2026-09-26/sequential_sol/turok_foundation_map.md) and supporting receipts are available to trace later work back to Chapters 4–12. No sending is authorized.
+
+The sequential presentation review through Chapter 16 is complete. The new [ζ(5) source review](16_riemann_hypothesis/ZETA5_SOURCE_REVIEW_2026-09-26.md) is linked from Chapters 9 and 16. The [core Chapters 4–12 tracker](SEQUENTIAL_REVIEW_04_12_2026-09-25.md) remains the foundation status: completed editing/checking passes do not mean every physical identification has become a derivation. No later speculative chapter is used to upgrade those open claims.

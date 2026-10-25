@@ -1,0 +1,29 @@
+=== d = 8 : E_8 (baseline) ===
+  Coxeter order 30 : True   charpoly = Phi_30 : True
+  240 roots: trace [2.00000000000, 2.00000000000]  product [0.800000000000, 0.800000000000]
+  product constant : True   value 4/5 : True
+
+=== d = 16 : E_8 + E_8 ===
+  roots : 480
+  parallel rank : 8.00000
+  trace   [2.00000000000, 2.00000000000]
+  product [0.800000000000, 0.800000000000]
+  product CONSTANT : True   = 4/5 : True
+
+=== d = 16 : D_16^+ ===
+  roots (norm^2 = 2) : 480
+  Coxeter element order : 30  (D_16 has h = 2n-2 = 30)
+  exponents present : [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29]
+  conjugate plane-pairs : [(1, 29), (3, 27), (5, 25), (7, 23), (9, 21), (11, 19), (13, 17), (15, 15)]
+
+  scanning every rank-8 union of eigenplanes for a constant product ...
+  rank-8 candidates tested : 70
+  candidates with a CONSTANT product : 0
+
+=== 3. verdict at d = 16 ===
+  E_8 + E_8 : product constant ? True
+  D_16^+    : rank-8 splittings with constant product : 0 of 70
+  -> the golden pairing continues on E_8+E_8 and BREAKS on D_16^+.
+     d = 16 is where the tower bifurcates: one branch carries the fold, one does not.
+
+json written

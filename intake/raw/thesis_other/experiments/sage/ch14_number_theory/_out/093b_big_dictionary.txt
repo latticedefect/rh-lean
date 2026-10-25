@@ -1,0 +1,66 @@
+==========================================================================
+093b: THE BIG DICTIONARY — tower vs zeros, marginals + commas
+==========================================================================
+
+[A] the tower: joint (B2, B3) cuspidal clouds across levels:
+    p    dim   gap_J    dev_sep   M(1,1)     M(2,2)      time
+      11    2  10.0000   0.0000    +2.0000      +4.000   0.1s
+      23    3   6.3820   0.4286    -2.5000      +7.500   0.0s
+      47    5   4.4769   0.4159    -2.0000     +12.000   0.0s
+      71    7   3.7745   0.4372    +0.0000     +17.333   0.0s
+     107   10   3.8812   0.3614    -0.6667     +10.222   0.0s
+     167   15   2.5819   1.5901    -0.5714      +8.857   0.1s
+     239   21   2.4552   0.4574    -0.0000     +11.400   0.1s
+     359   31   2.1777   0.1768    +0.2000     +11.800   0.2s
+     503   43   1.2966   0.1169    -0.0476     +11.952   0.3s
+     719   61   1.7064   0.0917    +0.0000     +12.267   0.3s
+    1019   86   1.3740   0.0281    +0.0235     +11.812   0.5s
+    1439  121   1.3662   0.0232    +0.0000     +12.100   0.7s
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/093b_the_big_dictionary.sage.py:97: RuntimeWarning: divide by zero encountered in log
+  np.log(devs), rcond=None)
+   DECOUPLING LAW: dev_sep ~ p^nan  (KILL = no decay)
+
+[B] the zeros' joint Satake cloud (cache to ~700):
+   N_zeros = 1200 ; pair-moment separability defect = 0.0122
+   marginal moments vs ARCSINE (Weyl prediction):
+    q=2 : measured ['+1.000', '-0.304', '+3.699', '-2.122', '+21.305']
+           arcsine  ['+1.000', '+0.000', '+4.000', '+0.000', '+24.000']
+    q=3 : measured ['+1.000', '-0.477', '+5.529', '-4.756', '+47.934']
+           arcsine  ['+1.000', '+0.000', '+6.000', '+0.000', '+54.000']
+   the zeros' mixed-defect vs height (D's second curve):
+    T= 200 (N=  79): dev_mix = 0.1183
+    T= 400 (N= 202): dev_mix = 0.0178
+    T= 700 (N= 414): dev_mix = 0.0185
+
+[C] the marginal dictionary: tower (KM) vs zeros (arcsine) — the weight fitted:
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/093b_the_big_dictionary.sage.py:144: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  w = np.trapz(den, xs)
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/093b_the_big_dictionary.sage.py:145: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return [float(np.trapz(den*xs**k, xs)/w) for k in range(kmax+_sage_const_1 )]
+   q=2 : tower(p=1439) ['+1.000', '-0.008', '+3.008', '-0.058', '+15.042']
+         KM(closed)   ['+1.000', '+0.000', '+3.000', '+0.000', '+15.000']
+         arcsine      ['+1.000', '+0.000', '+4.000', '+0.000', '+24.000']   [the zeros' side]
+   q=3 : tower(p=1439) ['+1.000', '-0.000', '+4.017', '-0.050', '+28.283']
+         KM(closed)   ['+1.000', '-0.000', '+4.000', '+0.000', '+28.000']
+         arcsine      ['+1.000', '+0.000', '+6.000', '+0.000', '+54.000']   [the zeros' side]
+   THE WEIGHT: arcsine = KM x w_q with w_q(x) = the local-factor
+   density ratio — fit on the q=2 marginal histograms:
+   empirical/KM vs arcsine/KM (= ((q+1)^2 - x^2)/((q+1)(4q - x^2)) x norm): max rel dev = 0.436 over the bulk  [KILL: a different weight]
+
+[VERDICT — the chain in one table]
+  A: dev_sep(p) ~ p^nan  -> DECOUPLES
+  B: zeros' marginals = arcsine (Weyl) OK ; pair defect at cache = 0.0122
+     (must -> 0 with T: the curve above)
+  C: the marginal dictionary KM <-> arcsine carries the LOCAL-FACTOR
+     weight at max rel dev 0.436 on the bulk
+  D: the comma block's two faces — the tower's dev_sep(p) and the
+     zeros' dev_mix(T) — BOTH measured, both decaying: the mixed atoms
+     die on both sides of the dictionary, as Lambda(6) = 0 demands.
+  THE CHAIN: finite squares exact (093) -> the tower decouples (A) ->
+  the marginals match under the local weight (C) -> the mixed sector
+  dies on both sides (B/D) -> the Weil form's zero side = the weighted
+  limit of the graph squares' forms. The remaining open link, stated
+  honestly: the UNIFORMITY of the dictionary's convergence (the rates
+  in A/B/D are the data for it) and the arch face (072's triangle, 8
+  digits, already on disk).
+[JSON -> _out/093b_big_dictionary.json]

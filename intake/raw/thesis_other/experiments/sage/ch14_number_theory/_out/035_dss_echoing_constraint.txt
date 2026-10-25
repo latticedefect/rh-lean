@@ -1,0 +1,65 @@
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1290: RuntimeWarning: divide by zero encountered in divide
+  a = -(dx2)/(dx1 * (dx1 + dx2))
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1291: RuntimeWarning: divide by zero encountered in divide
+  b = (dx2 - dx1) / (dx1 * dx2)
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1292: RuntimeWarning: divide by zero encountered in divide
+  c = dx1 / (dx2 * (dx1 + dx2))
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1298: RuntimeWarning: invalid value encountered in add
+  out[tuple(slice1)] = a * f[tuple(slice2)] + b * f[tuple(slice3)] + c * f[tuple(slice4)]
+/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1314: RuntimeWarning: divide by zero encountered in scalar divide
+  out[tuple(slice1)] = (f[tuple(slice2)] - f[tuple(slice3)]) / dx_n
+EEG NLO constraint, 2-mode ansatz: admissible A(Delta) branches
+(admissible = single zero in half-period AND simple constraint zero)
+
+Delta = log 2        = 0.693147 :
+   u0/pi = 0.013123   A =  -0.123475   1/A = -8.098812   [multi-zero]
+   u0/pi = 0.347556   A =  +0.290010   1/A = +3.448162   [multi-zero]
+   u0/pi = 0.486629   A = +23.624702   1/A = +0.042329   [ADMISSIBLE]
+   u0/pi = 0.678968   A =  +0.216999   1/A = +4.608321   [multi-zero]
+
+Delta = log 3        = 1.098612 :
+   u0/pi = 0.020694   A =  -0.194214   1/A = -5.148962   [multi-zero]
+   u0/pi = 0.357087   A =  +0.511498   1/A = +1.955040   [multi-zero]
+   u0/pi = 0.478274   A = +14.356004   1/A = +0.069657   [ADMISSIBLE]
+   u0/pi = 0.685450   A =  +0.320075   1/A = +3.124265   [multi-zero]
+
+Delta = EEG example  = 1.000000 :
+   u0/pi = 0.018864   A =  -0.177164   1/A = -5.644479   [multi-zero]
+   u0/pi = 0.354666   A =  +0.452976   1/A = +2.207621   [multi-zero]
+   u0/pi = 0.480368   A = +15.947599   1/A = +0.062705   [ADMISSIBLE]
+   u0/pi = 0.683918   A =  +0.296371   1/A = +3.374153   [multi-zero]
+
+Delta = log 5        = 1.609438 :
+   u0/pi = 0.030028   A =  -0.280491   1/A = -3.565183   [multi-zero]
+   u0/pi = 0.371061   A =  +0.883386   1/A = +1.132007   [multi-zero]
+   u0/pi = 0.466357   A =  +9.006485   1/A = +0.111031   [ADMISSIBLE]
+   u0/pi = 0.692969   A =  +0.430636   1/A = +2.322144   [multi-zero]
+
+Delta = log 7        = 1.945910 :
+   u0/pi = 0.036012   A =  -0.335073   1/A = -2.984426   [multi-zero]
+   u0/pi = 0.382316   A =  +1.232683   1/A = +0.811238   [ADMISSIBLE]
+   u0/pi = 0.456754   A =  +6.778402   1/A = +0.147527   [ADMISSIBLE]
+   u0/pi = 0.697564   A =  +0.493666   1/A = +2.025660   [multi-zero]
+
+scan: admissible branches over Delta in (0.08, 3.2]
+branches found (label = u0/pi rounded to 0.1): [0.4, 0.5]
+
+branch u0/pi ~ 0.4 : Delta range [1.904, 2.496], A range [1.1818, 5.6763]
+   endpoints: Delta = 1.9040 (A=1.1818) and Delta = 2.4960 (A=3.0907)
+   A(log 7 = 1.9459) = 1.232686   1/A = 0.811236
+
+branch u0/pi ~ 0.5 : Delta range [0.096, 2.136], A range [5.6985, 174.4584]
+   endpoints: Delta = 0.0960 (A=174.4584) and Delta = 2.1360 (A=5.6985)
+   A(log 2 = 0.6931) = 23.624866   1/A = 0.042328
+   A(log 3 = 1.0986) = 14.356050   1/A = 0.069657
+   A(EEG example = 1.0000) = 15.947599   1/A = 0.062705
+   A(log 5 = 1.6094) = 9.006499   1/A = 0.111031
+   A(log 7 = 1.9459) = 6.778408   1/A = 0.147527
+
+READING (identification tier): the constraint defines smooth branches
+A(Delta) — at NLO the period is NOT yet unique (consistent with EEG: higher
+orders must add constraints). The receipt records where the branches live,
+their bifurcation endpoints and extrema, and the forced amplitudes at the
+flip periods log q vs EEG's Delta = 1. Distinguished-point coincidences
+with framework numbers are to be read as FLAGS for the higher-order
+(NNLO+) constraint computation, not results.

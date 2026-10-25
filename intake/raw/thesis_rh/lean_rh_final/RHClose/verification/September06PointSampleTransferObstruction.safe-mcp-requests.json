@@ -1,0 +1,23 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PointSampleTransferObstruction.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PointSampleTransferObstruction.lean",
+      "theorem_name": "RHClose.PointSampleTransferObstruction.primeComb_four_not_factor_through_cCoef"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PointSampleTransferObstruction.lean",
+      "theorem_name": "RHClose.PointSampleTransferObstruction.not_tendsto_Q5_add_archPoleSide"
+    }
+  }
+]

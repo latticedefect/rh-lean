@@ -1,0 +1,38 @@
+==============================================================================
+AS PRINTED
+==============================================================================
+(A) Ward identity on the PS trajectory, residual vs (6.19):
+    delta_sigma  - (6.19) = 0
+    delta_1      - (6.19) = 0
+    delta_2      - (6.19) = -1400*lambda**6/(27*epsilon**2)
+(B) betas/gamma from simple poles minus printed:
+    beta_3  : 0
+    beta_4  : 160*lambda4**3/9
+    gamma   : 0
+(C) pole recursion (betas from simple poles), paper minus predicted:
+    log Z_sigma  1/eps^2: 0    1/eps^3: 0
+    log Z_1      1/eps^2: 0    1/eps^3: 0
+    log Z_2      1/eps^2: 11200*lambda4**3/27    1/eps^3: 0
+(D) trajectory preservation, beta_4 + lambda3*beta_3 on PS (orders <= lambda^8):
+    printed betas : 20*lambda**6/9
+    derived betas : 0
+    beta_lambda   : lambda**7*(-617/2 - 192*zeta(3)) - 30*lambda**5 - 5*lambda**3
+==============================================================================
+WITH (6.12) AND (6.14) SIGN CORRECTIONS
+==============================================================================
+(A) Ward identity on the PS trajectory, residual vs (6.19):
+    delta_sigma  - (6.19) = 0
+    delta_1      - (6.19) = 0
+    delta_2      - (6.19) = 0
+(B) betas/gamma from simple poles minus printed:
+    beta_3  : 0
+    beta_4  : 0
+    gamma   : 0
+(C) pole recursion (betas from simple poles), paper minus predicted:
+    log Z_sigma  1/eps^2: 0    1/eps^3: 0
+    log Z_1      1/eps^2: 0    1/eps^3: 0
+    log Z_2      1/eps^2: 0    1/eps^3: 0
+(D) trajectory preservation, beta_4 + lambda3*beta_3 on PS (orders <= lambda^8):
+    printed betas : 0
+    derived betas : 0
+    beta_lambda   : lambda**7*(-617/2 - 192*zeta(3)) - 30*lambda**5 - 5*lambda**3

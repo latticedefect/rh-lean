@@ -1,0 +1,14 @@
+{
+  "module": "EvolvingBrandtEntropy",
+  "sha256": "3e6dfba7ca7d140b5e373cad6be28d4e9272258f2d5eb8409b45308d0867165d",
+  "public_declarations": 9,
+  "manifest_all_public": true,
+  "manifest_axioms_subset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_mcp_theorem": "RHClose.EvolvingBrandtEntropy.deriv_evolvingBrandtWeightedLogBarrier_nonpos",
+  "gate_import_and_all_print_entries": true,
+  "gate_full_build_run": false
+}

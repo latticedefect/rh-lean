@@ -1,0 +1,69 @@
+=== 1. operator B = B_2(167) ===
+dim        : 15
+trace B    : 4
+det B      : -27
+|det B|    : 27
+charpoly factors:
+    (x - 3)^1   deg 1
+    (x^2 + x - 1)^1   deg 2
+    (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)^1   deg 12
+T^2 + T - 1 divides charpoly : True
+roots of T^2+T-1             : ['-1.6180339887498948482', '0.61803398874989484820']
+-phi, 1/phi                  : -1.6180339887498948482 0.61803398874989484820
+
+=== 2. Delta(q) = sec^2(theta) - 2 tan(theta),  theta = arctan(sqrt q) ===
+   q               sec^2 - 2tan                  (tan-1)^2             (sqrt q - 1)^2   max |diff|
+   1    0.000000000000000000000    0.000000000000000000000    0.000000000000000000000         0.00
+   2   0.1715728752538099023966   0.1715728752538099023966   0.1715728752538099023966     3.11e-61
+   3   0.5358983848622454129451   0.5358983848622454129451   0.5358983848622454129451     1.87e-60
+   5    1.527864045000420607182    1.527864045000420607182    1.527864045000420607182     1.24e-59
+   7    2.708497377870818818997    2.708497377870818818997    2.708497377870818818997     7.47e-60
+  11    5.366750419289200301770    5.366750419289200301770    5.366750419289200301770     1.99e-59
+  13    6.788897449072021413762    6.788897449072021413762    6.788897449072021413762     4.98e-59
+
+=== 3. meeting map  q' = 4q/t^2 - 1 ===
+   q    golden t=-1      wild t=+2       photon t=q+1   -(q-1)^2/(q+1)^2
+   2              7              1               -1/9               -1/9
+   3             11              2               -1/4               -1/4
+   5             19              4               -4/9               -4/9
+   7             27              6              -9/16              -9/16
+  11             43             10             -25/36             -25/36
+  13             51             12             -36/49             -36/49
+photon closed form agrees at every q : True
+|det B| = 27  ; golden image of q=7 is 27
+
+=== 4. arccos(-t/(2 sqrt q))  vs  arccos(1/sqrt(q'+1)),  q' = (4q - t^2)/t^2,  t = -1 ===
+   q         q'           supplement (deg)          magic at q' (deg)   |diff| rad
+   2          7    69.29518894536457033076    69.29518894536457033076         0.00
+   3         11    73.22134511903964235356    73.22134511903964235356         0.00
+   5         19    77.07903361841643563242    77.07903361841643563242         0.00
+   7         27    79.10660535086909439452    79.10660535086909439452         0.00
+  11         43    81.32927859862011835460    81.32927859862011835460         0.00
+  13         51    82.02881569718568038513    82.02881569718568038513         0.00
+magic angle at q=2 (deg)  : 54.73561031724534568462
+its double (deg)          : 109.4712206344906913692
+arccos(-1/3) (deg)        : 109.4712206344906913692
+
+=== 5. reality of the meeting angle:  4q/t^2 >= 1   vs   |t| <= 2 sqrt q ===
+   q   sector      t    4q/t^2>=1  |t|<=2sqrt(q)    agree
+   2   golden     -1         True           True     True
+   2     wild      2         True           True     True
+   2   photon      3        False          False     True
+   3   golden     -1         True           True     True
+   3     wild      2         True           True     True
+   3   photon      4        False          False     True
+   5   golden     -1         True           True     True
+   5     wild      2         True           True     True
+   5   photon      6        False          False     True
+   7   golden     -1         True           True     True
+   7     wild      2         True           True     True
+   7   photon      8        False          False     True
+  11   golden     -1         True           True     True
+  11     wild      2         True           True     True
+  11   photon     12        False          False     True
+  13   golden     -1         True           True     True
+  13     wild      2         True           True     True
+  13   photon     14        False          False     True
+conditions agree in every row : True
+
+json written

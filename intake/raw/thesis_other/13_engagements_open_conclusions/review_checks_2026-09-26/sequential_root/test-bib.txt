@@ -1,0 +1,11 @@
+=== Checking bibliography/refs.bib ===
+  bib check FAILED (8 issue(s)):
+  ✗ connes2026 (@article): missing required field(s) ['journal']
+  ✗ duplicate key: hashimoto1989
+  ✗ fanfathizadehmarcolli2015 (@article): missing required field(s) ['journal']
+  ✗ singh2020 (@article): missing required field(s) ['journal']
+  ✗ singhpatel2023 (@article): missing required field(s) ['journal']
+  ✗ singh2026predictions (@article): missing required field(s) ['journal']
+  ✗ singhteli2026 (@article): missing required field(s) ['journal']
+  ✗ duplicate key: eichler1955
+make: *** [test-bib] Error 1

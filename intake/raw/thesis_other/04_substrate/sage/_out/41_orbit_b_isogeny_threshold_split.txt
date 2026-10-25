@@ -1,0 +1,105 @@
+========================================================================
+ ORBIT-B SPLIT AT |lambda| = q = 2: EXACT TEST
+========================================================================
+
+§1 EXACT EIGENVALUES
+------------------------------------------------------------
+  Q_b(T) = x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+  degree = 12
+
+  12 orbit-b eigenvalues sorted by |lambda|:
+  #     lambda        |lambda|      |λ| > q?
+  ----------------------------------------
+  0        +2.639327      2.639327  ABOVE
+  1        -2.548916      2.548916  ABOVE
+  2        -2.430348      2.430348  ABOVE
+  3        +2.411599      2.411599  ABOVE
+  4        +1.859707      1.859707  below
+  5        +1.604238      1.604238  below
+  6        +1.559353      1.559353  below
+  7        -1.326316      1.326316  below
+  8        -1.189287      1.189287  below
+  9        -0.977398      0.977398  below
+  10       +0.466291      0.466291  below
+  11       -0.068250      0.068250  below
+
+  RESULT:
+    |lambda| > q = 2: 4 eigenvalues
+    |lambda| < q = 2: 8 eigenvalues
+    |lambda| = q = 2: 0 eigenvalues
+
+    EXACT 4+8 SPLIT AT |lambda| = q ✓
+    4 = sigma_1 (super-flip, d=16 fold)
+    8 = rank(E8) (sub-flip, d=24 fold)
+
+
+§2 THE GAP AROUND |lambda| = q = 2
+------------------------------------------------------------
+  Nearest |lambda| below q=2: 1.859707 (gap = 0.140293)
+  Nearest |lambda| above q=2: 2.411599 (gap = 0.411599)
+  Total gap straddling q=2: 0.551892
+
+  Ramanujan bound 2*sqrt(q) = 2.828427
+  q / (2*sqrt(q)) = 0.707107 (= sqrt(q)/2 = 1/sqrt(2))
+  All 12 eigenvalues within Ramanujan bound? YES
+
+
+§3 THE |lambda| = q SPLIT AT OTHER FRAMEWORK PRIMES
+------------------------------------------------------------
+  p       H(p)    orbit-b   |λ|>q     |λ|<q     split       
+  -------------------------------------------------------
+  23      3       0         0         0         0+0         
+  67      6       3         1         1         1+1         
+  107     10      7         3         4         3+4         
+  167     15      12        4         8         4+8 (σ₁+rest)
+  197     17      16        4         11        4+11        
+  263     23      22        8         14        8+14        
+  349     29      28        9         19        9+19        
+
+
+§4 THE 4 SUPER-FLIP MODES (|lambda| > q)
+------------------------------------------------------------
+  Super-flip (4 modes, |lambda| > 2):
+    lambda =  +2.6393, |lambda| = 2.6393, theta/pi = 0.1171
+    lambda =  +2.4116, |lambda| = 2.4116, theta/pi = 0.1750
+    lambda =  -2.4303, |lambda| = 2.4303, theta/pi = 0.8291
+    lambda =  -2.5489, |lambda| = 2.5489, theta/pi = 0.8573
+
+  Sub-flip (8 modes, |lambda| < 2):
+    lambda =  +1.8597, |lambda| = 1.8597, theta/pi = 0.2716
+    lambda =  +1.6042, |lambda| = 1.6042, theta/pi = 0.3080
+    lambda =  +1.5594, |lambda| = 1.5594, theta/pi = 0.3141
+    lambda =  +0.4663, |lambda| = 0.4663, theta/pi = 0.4473
+    lambda =  -0.0682, |lambda| = 0.0682, theta/pi = 0.5077
+    lambda =  -0.9774, |lambda| = 0.9774, theta/pi = 0.6123
+    lambda =  -1.1893, |lambda| = 1.1893, theta/pi = 0.6381
+    lambda =  -1.3263, |lambda| = 1.3263, theta/pi = 0.6554
+
+
+§5 TRACES AND SUMS
+------------------------------------------------------------
+  Super-flip (4 modes):
+    sum = 0.071663
+    sum of squares = 25.185416
+    product = 39.429578
+
+  Sub-flip (8 modes):
+    sum = 1.928337
+    sum of squares = 12.814584
+    product = 0.228255
+
+  Full orbit-b:
+    sum = 2.000000 (should be sigma_1 - 3 - (1/phi - phi) = 4 - 3 - (-1) = 2)
+    expected = 2.000000
+    sum of squares = 38.000000 (should be sigma_2 - 9 - (1/phi^2 + phi^2) = 50 - 9 - (phi^2 + 1/phi^2))
+    expected = 38.000000
+
+
+§6 IS THE 4+8 SPLIT AT |lambda|=q 167-EXCLUSIVE?
+------------------------------------------------------------
+  p = 197 ALSO has 4 cuspidal eigenvalues above q!
+  Not exclusive to 167.
+
+========================================================================
+ DONE
+========================================================================

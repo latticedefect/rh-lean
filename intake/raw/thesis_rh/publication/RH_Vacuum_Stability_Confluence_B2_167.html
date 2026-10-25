@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Tom Blackburn" />
+  <title>The Riemann Hypothesis as Vacuum Stability: the Confluence on B₂(167)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Riemann Hypothesis as Vacuum Stability: the
+Confluence on B₂(167)</h1>
+<p class="author">Tom Blackburn</p>
+</header>
+<h1
+id="the-riemann-hypothesis-as-vacuum-stability-the-confluence-on-b₂167">The
+Riemann Hypothesis as Vacuum Stability: the Confluence on B₂(167)</h1>
+<p><strong>Tom Blackburn</strong></p>
+<p><em>Version 2 — 2026-07-01. Supersedes, as presentation, “Classical
+RH from Wick Rotation and Ricci Flow on Supersingular Isogeny Graphs”
+(v1, retained in the repository; its computations remain true and are
+incorporated). Every claim below carries a tier:
+<strong>[theorem]</strong> (composition of published results),
+<strong>[computation]</strong> (SageMath-verified to stated precision;
+scripts and JSON receipts in <code>sage/</code> and
+<code>sage/_out/</code>), <strong>[identification]</strong> (defensible
+structural reading), or <strong>[cite]</strong>. Registered negatives
+are retained in the text.</em></p>
+<p><strong>Notation and register.</strong> Throughout, p is the level
+(usually p = 167), q the Hecke index (usually q = 2), H(p) the number of
+supersingular j-invariants mod p, and φ = (1+√5)/2. Four small integers
+recur and are used as names: σ₁ = 4, n_c = 3, b = 7, Z_A = 12 (in the
+source framework these are, respectively, the FCC in-shell coordination,
+the color count, the frustration count, and the FCC kissing number; no
+physical meaning is needed to read the mathematics — they are the
+integers 4, 3, 7, 12). Physical language (photon, vacuum, crystal)
+appears only in passages explicitly marked <em>Interpretation</em>;
+every load-bearing statement is phrased mathematically and tier-marked.
+All computations cited as “script N” are SageMath files in
+<code>sage/</code> with JSON receipts in <code>sage/_out/</code>,
+runnable end-to-end.</p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>We present an architecture for the Riemann Hypothesis in which RH is
+not the conclusion of a chain of estimates but a
+<strong>confluence</strong>: six conditions — self-adjointness,
+positivity, the Born rule, zeros confined to the critical circle,
+functional-equation symmetry, and unitarity of the S-matrix — holding
+<em>simultaneously</em> on one operator, the Brandt/Hecke matrix B₂(167)
+of the fifteen supersingular elliptic curves modulo 167. We prove and
+measure that the six conditions are faces of a single structure. The
+keystone identification — that Viazovska’s sphere-packing positivity and
+the Ramanujan/Deligne bound are two Poisson-dual faces of one
+positivity, welded by one involution (quaternion conjugation = Rosati =
+Atkin–Lehner = Wick) — is closed and certified by a single
+self-contained computation verifying all six conditions at once (29/29
+checks). The operator is shown to be <em>packing data</em>: its matrix
+entries are exactly the shell counts of rank-4 quaternion Hom-lattices
+(225/225 entries at six Hecke indices), the critical circle is the
+positive-semidefiniteness boundary of the Frobenius degree form (Theorem
+3.1 is Hasse’s bound, structurally), and Poisson duality on the
+operator’s own lattices is the Fricke involution — the functional
+equation s ↦ 1−s acting as lattice duality. All of this structure is
+level-universal: verified at 70 primes, with the Fricke trace equal to
+the imaginary-quadratic class number in three residue branches (70/70
+exact). The transfer to ζ itself is re-mapped: the convergence k̂_λ → Ξ
+is Connes’ proved Fact 6.4; the remaining content is minimizer-pinning,
+which we <em>measure</em> at high precision (the Weil-form minimizer at
+x = 5 is even and simple, with Mellin zeros at γ₁, γ₂ to 3×10⁻⁶ and
+3×10⁻⁵; Slepian parity interlacing at 7/7 support levels). Finally we
+exhibit the framework-native closing method: the Eichler mass relation
+B·D = D·Bᵀ is the Bender–Brody–Müller pseudo-Hermiticity equation — the
+same equation — and the hop-Gram correspondence between the arithmetic
+tower and the Berry–Keating endpoint is verified exact at both ends
+(11/11). On this base we prove the <strong>Invariance
+Proposition</strong>: the closure of the theta sector in L²(ℝ₊, dx/x) is
+invariant under the full dilation group — by an exact algebraic
+intertwining identity valid for every scale factor — so the restricted
+flow is unitary with no limit taken and no estimate anywhere. The
+Berry–Keating eigenfunctions lie in that sector by a classical formula
+(Hurwitz 1882: the Hurwitz zeta function is the Mellin transform of the
+periodization kernel), with the kernel’s pole equal to ζ’s pole, removed
+by exactly the boundary condition. The proof is thereby reduced to
+<strong>one open statement</strong> — the domain transport: the dressed
+eigenproblem is self-adjoint in the η-weighted (Eichler-metric) space —
+inside a chain whose every other link is an identity, a certified
+computation, or a citation. We state it exactly, locate it precisely
+(the eigenfunctions are not plainly L²-normalizable at Re z = ½; the
+arithmetic metric is what must render the spectral problem genuine — the
+framework’s own thesis), and do not claim it. The physical reading
+throughout: spacetime as a crystal of extremal Kerr cells whose closed
+orbits are the primes and whose resonances are the zeros; RH as the
+statement that the crystal’s clock is lossless — protected by
+conservation laws and integer indices, which is the only protection a
+zero-margin statement (Rodgers–Tao: Λ ≥ 0, “RH is barely true”) can
+have.</p>
+<hr />
+<h2 id="introduction">1. Introduction</h2>
+<h3 id="the-question-and-what-kind-of-statement-rh-is">1.1 The question,
+and what kind of statement RH is</h3>
+<p>The Riemann Hypothesis asserts that all nontrivial zeros of</p>
+<p><span class="math display">\[\zeta(s) = \sum_{n\ge1} n^{-s} =
+\prod_{p} (1-p^{-s})^{-1}\]</span></p>
+<p>lie on the line Re(s) = 1/2. This paper operates on the prime side,
+not the zero side, and its organizing principle is a fact about the
+<em>kind</em> of statement RH is. Rodgers and Tao proved (2021) that the
+de Bruijn–Newman constant satisfies Λ ≥ 0: the zeros, if on the line,
+sit at the exact boundary of leaving it — <strong>RH, if true, is barely
+true</strong>. A zero-margin statement cannot be closed by estimates,
+because an estimate needs room and there is none. It can only be closed
+by exact structures: algebraic identities, conservation laws,
+integer-valued indices. The architecture below is built entirely from
+such structures, and its one remaining open piece is stated as such.
+<em>[cite: Rodgers–Tao 2021; the methodological reading is
+ours]</em></p>
+<h3 id="the-confluence-thesis">1.2 The confluence thesis</h3>
+<p>RH is treated here as a <strong>confluence, not a chain</strong>. On
+one operator, six conditions must hold at once:</p>
+<ol type="1">
+<li>self-adjointness (real spectrum);</li>
+<li>positivity (the spectrum inside the Ramanujan shell);</li>
+<li>the Born rule (probabilities = squared amplitudes;
+conservation);</li>
+<li>zeros trapped on the critical circle;</li>
+<li>functional-equation symmetry (the circle is the <em>critical</em>
+one);</li>
+<li>unitarity of the S-matrix.</li>
+</ol>
+<p>Each alone is easy; the difficulty — the reason one-thread attacks on
+RH stall — is the <em>simultaneity</em>. The six can coincide only
+because they are one structure in different languages, and the body of
+this paper is the demonstration, one face at a time, that they are: the
+same involution generates conditions 1, 2 and 3 (§4); condition 4 is the
+positive-semidefiniteness boundary of the same form (§3); condition 5 is
+Poisson duality on the operator’s own lattices (§4.3); condition 6 is
+the Ihara/path-integral unitarity carried by the rest. A single
+self-contained certificate computation verifies all six simultaneously
+(§4.5).</p>
+<h3 id="the-operator">1.3 The operator</h3>
+<p>For a prime p, the Brandt matrix B₂(p) is the H(p) × H(p) matrix
+whose (i,j) entry counts the degree-2 isogenies between the i-th and
+j-th supersingular elliptic curves over 𝔽̄_p (Brandt 1943; Eichler 1955;
+Pizer 1980). It is the Hecke operator T₂ on weight-2 forms for Γ₀(p),
+realized on the quaternion side (Jacquet–Langlands). At the framework
+level p = 167 there are H(167) = 15 supersingular curves; the
+characteristic polynomial factors over ℚ as</p>
+<p><span
+class="math display">\[(T-3)\,(T^2+T-1)\,Q_{12}(T),\]</span></p>
+<p>with the Eisenstein (photon) eigenvalue 3 = q+1, the golden pair
+{1/φ, −φ} (roots of T²+T−1 — the defining identity φ² = φ + 1 of the
+golden ratio, in conjugate form), and an irreducible degree-12 orbit.
+<strong>[computation; the factorization is exact over ℤ]</strong></p>
+<p>Two exact structures on B₂(167) carry the whole paper:</p>
+<ul>
+<li><strong>The Eichler mass relation.</strong> With D = diag(w₁,…,w₁₅),
+wᵢ = |Aut(Eᵢ)|/2 ∈ {1,2,3} (the CM weights sit at the curves with j =
+1728 and j = 0), one has <strong>B₂·D = D·B₂ᵀ exactly</strong> —
+verified to 0.0 at every level tested (§5). Equivalently S =
+D<sup>{−1/2}B₂D</sup>{1/2} is symmetric; the spectrum is real
+<em>identically</em>, with no estimate anywhere. <em>[theorem (Eichler);
+computation for the exactness at each level]</em></li>
+<li><strong>The Ward identity.</strong> Every row sums to q+1 = 3: each
+curve has exactly three 2-isogenies. The photon eigenvalue is protected
+by a conservation law, not a bound: under 160/160 random walk-conserving
+perturbations the photon stayed 3 to 1.7×10⁻¹³ while the Ramanujan band
+broke in 156/160. <em>[computation]</em></li>
+</ul>
+<h3 id="readers-map">1.4 Reader’s map</h3>
+<p>§2 presents the operator as packing data (the arithmetic face). §3
+identifies the critical circle with the PSD boundary of the degree form.
+§4 closes the keystone (the two faces of one positivity) and presents
+the certificate. §5 proves level-universality across the tower. §6
+presents the framework-native method — quasi-Hermiticity with positive
+metric — and the measured hop-Gram correspondence with the Berry–Keating
+endpoint. §7 states the gap once, with its mechanism. §8 reports the
+transfer measurements (the Weil-form instrument, the pinning data, and
+one registered negative). §9 is the honest residue. §10 places RH and
+the Yang–Mills mass gap as two sectors of one geometry.</p>
+<hr />
+<h2 id="the-operator-is-packing-data">2. The operator is packing
+data</h2>
+<h3 id="brandt-entries-are-theta-shell-counts">2.1 Brandt entries are
+theta shell counts</h3>
+<p>Let I₁,…,I₁₅ be right-ideal class representatives of a maximal order
+in the quaternion algebra B_{167,∞} (ramified exactly at {167, ∞}), and
+let L_{ij} = I_i·Ī_j be the rank-4 Hom-lattices with the reduced-norm
+form, normalized by N(I_i)N(I_j). Then, with r_{ij}(n) the number of
+lattice vectors of normalized norm n:</p>
+<p><span class="math display">\[B_n(167)_{ij} \;=\;
+\frac{r_{ij}(n)}{2\,w_j}\qquad\text{exactly, } 225/225 \text{ entries at
+each } n \in \{2,3,5,7,11,13\}.\]</span></p>
+<p>The n = 1 shells are the unit groups: r_{ii}(1) = 2wᵢ, r_{ij}(1) = 0
+for i ≠ j. Row sums equal σ₁(n) (n coprime to p, as all indices used
+here are). <strong>The operator whose spectrum carries the confluence is
+a table of sphere-shell counts of quaternionic lattices.</strong>
+<em>[computation — script 68, 20/20; the normalization identity is
+Brandt–Eichler classical]</em></p>
+<h3 id="self-adjointness-is-generated-by-the-conjugation-involution">2.2
+Self-adjointness is generated by the conjugation involution</h3>
+<p>Because x ↦ x̄ is a norm-preserving bijection L_{ij} → L_{ji}, the
+shell counts satisfy r_{ij}(n) = r_{ji}(n), which <em>forces</em> the
+Eichler relation B_n·D = D·B_nᵀ. Condition 1 of the confluence is
+generated by the same involution that will weld the keystone in §4:
+<strong>one θ, two conditions.</strong> <em>[theorem; computation for
+all n tested]</em></p>
+<h3 id="the-positivity-is-bornrosati-and-it-enters-at-the-place">2.3 The
+positivity is Born/Rosati, and it enters at the place ∞</h3>
+<p>The reduced norm satisfies x·x̄ = Nrd(x)·1 and Trd(x·x̄) = 2Nrd(x)
+(verified symbolically for a generic element); the Gram of Nrd is
+positive definite on all 225 lattices (all leading principal minors &gt;
+0, exactly over ℚ; minimum leading minor 256). The algebra is
+<strong>definite because it is ramified at ∞</strong>: the positivity
+that powers the arithmetic side enters at the archimedean — the physical
+— place. Weil’s own proof of |a| ≤ 2√q runs through exactly this
+involution-twisted positivity (the Rosati form ⟨x, x†⟩ &gt; 0; at
+supersingular points the Rosati involution <em>is</em> quaternion
+conjugation). And deg(ψ) = ψ∘ψ̂ — an isogeny composed with its dual — is
+the Born round trip: |amplitude|² as arithmetic. Conditions 2 and 3 of
+the confluence were never separate on the arithmetic side. <em>[theorem
+for the identities and for Weil’s mechanism; computation for the 225
+Grams; identification for the Rosati ≡ OS-3 dictionary entry]</em></p>
+<h3 id="one-genus-the-packing-bound-on-the-operators-own-lattices">2.4
+One genus; the packing bound on the operator’s own lattices</h3>
+<p>All 225 Hom-lattices have the same discriminant, det(Gram) = p²/16 —
+one genus, one theta family; equivalently every Hom-lattice has covolume
+p/4 = p/σ₁. Scaling each lattice to minimal norm 2 and doubling to rank
+8, Viazovska’s bound ρ = (2/min)⁴·det ≥ 1 holds on all 225 — the magic
+function’s conclusion touching the Brandt lattices directly — with its
+minimum ρ = 167²/2¹² ≈ 6.81 localizing exactly at the pairs involving
+the deepest CM vertex (j = 0), where the first-contact isogeny degree is
+maximal (min = 8 = rank E₈) and the first-contact kissing is 12 = Z_A.
+The lattices do <strong>not</strong> saturate the bound; the content is
+<em>where</em> the extremal direction points: at the Eisenstein/CM
+sector — the same three vertices the Ricci-flow surgery of v1 sheds.
+Total shell counts are framework integers: Σr_{ij}(1) = 36 and
+Σr_{ij}(2) = 98 = 2·7². <em>[computation — script 69, 8/8]</em></p>
+<hr />
+<h2 id="the-critical-circle-is-a-positivity-boundary">3. The critical
+circle is a positivity boundary</h2>
+<h3 id="theorem-3.1-and-its-structural-identity">3.1 Theorem 3.1 and its
+structural identity</h3>
+<p><strong>Theorem 3.1</strong> (v1; Vieta + Deligne). <em>For every
+prime p and every cuspidal eigenvalue λ of B_q(p) with |λ| ≤ 2√q, both
+roots of the Ihara local factor P(u) = 1 − λu + qu² lie on |u| =
+1/√q.</em> Proof: the product of the roots is 1/q (Vieta); the
+discriminant λ² − 4q ≤ 0 (Ramanujan/Deligne) makes them complex
+conjugates. ∎ Verified numerically at 2258 primes; at p = 167 all 14
+cuspidal root-moduli equal 1/√2 to 2.2×10⁻¹⁶. <em>[theorem;
+computation]</em></p>
+<p><strong>The structural identity.</strong> The exact resultant
+identity</p>
+<p><span class="math display">\[\operatorname{Res}_T\!\big(T^2 - aT +
+q,\; m - nT\big) \;=\; m^2 - amn + qn^2\]</span></p>
+<p>says the Ihara local factor’s numerator <em>is</em> the Frobenius
+degree form deg(m − n·φ_F). Its positive-semidefiniteness over ℤ² is
+Hasse’s bound (Manin’s proof): disc = a² − 4q ≤ 0 ⟺ |a| ≤ 2√q ⟺ both
+roots of P on the circle. <strong>The critical circle is the
+positive-semidefiniteness boundary of the degree form</strong> — Theorem
+3.1 and Hasse’s bound are the same computation, and the Born rule (deg =
+ψψ̂ ≥ 0) is what Cauchy–Schwarz is applied to. <em>[theorem — one-line
+algebra composing published proofs]</em></p>
+<p>At p = 167 the golden pair obeys an exact refinement in ℚ(√5): disc =
+λ² − 8 = −(7 + λ), so the frustration integer b = 7 is the golden pair’s
+discriminant deficit, with Norm(7 + λ) = 41. The near-extremal
+eigenvalues (|λ| → 2√2) have nontrivial grid minima {0.36, 0.45, 0.57,
+0.59} &lt; 1 — the form’s minima track the Ramanujan edge.
+<em>[computation — script 68]</em></p>
+<h3 id="the-boundary-is-hard-the-golden-fold">3.2 The boundary is hard:
+the golden fold</h3>
+<p>The Elser–Sloane projection E₈ → H₄ ⊕ φH₄ — multiplication by the
+fundamental unit of the icosian ring — maps the critical circle strictly
+inside itself (r_c ↦ r_c/φ). Inside, every factor is nonvanishing
+(Theorem 3.1); the interior is zero-free and the circle is a hard
+boundary. At p = 167 the Ihara determinant minima at the three radii
+r_c/φ, r_c, φr_c are 0.283, 6.3×10⁻⁴, 2.0×10⁵ — boundary-only,
+re-verified inside the certificate (§4.5). The boundary-only property
+holds at 1221 primes (v1), extended to 2258. <em>[theorem
+(Vieta+Deligne) + computation; the fold-as-boundary reading:
+identification grounded in the icosian-ring identification (v1
+§5.2a)]</em></p>
+<p><strong>The boundary as an integer index (the topological
+face).</strong> By the argument principle, the winding number of the
+Ihara factor P(u) = qu² − λu + 1 around the circle |u| = q^{−σ} counts
+the enclosed zeros: it equals 2 for σ &lt; ½ and 0 for σ &gt; ½, jumping
+<strong>exactly at σ = ½</strong> — verified for all fourteen cuspidal
+eigenvalues of B₂(167) at q = 2 — and the palindromy of §3.1 is the
+winding duality ν(σ) + ν(1−σ) = 2, self-dual at ½. The zeros are edge
+states pinned to a topological phase boundary, and an integer cannot
+jump halfway: the zero-margin principle of §1.1, realized as topology.
+The Eisenstein factors contribute their own winding walls at σ = 0 and σ
+= 1 — the critical strip’s anatomy as three integer jumps. <em>[theorem
+via the argument principle + computation — script 84; the SSH/bulk-edge
+form of this face appears in the author’s January notes, Part
+IV]</em></p>
+<hr />
+<h2 id="the-keystone-closed">4. The keystone, closed</h2>
+<h3 id="the-statement">4.1 The statement</h3>
+<p>The keystone of the confluence is the identification</p>
+<p><span class="math display">\[\hat g \ge 0 \;(\text{Viazovska&#39;s
+magic function})\;\;\equiv\;\;|a_2| \le 2\sqrt
+q\;(\text{Ramanujan/Deligne}),\]</span></p>
+<p>not as a new implication between two theories, but as <strong>one
+positivity with two Poisson-dual faces</strong>. Both sides are now open
+to inspection and share their machinery.</p>
+<h3 id="the-packing-face-carries-the-frameworks-integers">4.2 The
+packing face carries the framework’s integers</h3>
+<p>Viazovska’s construction decomposes into a +1 Fourier eigenfunction a
+(level 1, built from φ₋₄ = E₄²/Δ, φ₋₂ = E₄(E₂E₄−E₆)/Δ, φ₀ =
+(E₂E₄−E₆)²/Δ) and a −1 eigenfunction b (level 2, built from the
+ψ-functions in the theta forms). Verified exactly as q-expansions:</p>
+<ul>
+<li>the Sym² identity φ₋₄·φ₀ = φ₋₂² (the a-function is a symmetric
+square — and the operator’s orbit-a, the golden factor T²+T−1, is a
+genuine 2-dimensional rational factor whose Sym² matches);</li>
+<li>the S-transform coefficients of φ₀ are (12, 36) = (Z_A, n_c·Z_A)
+(solved numerically to 10⁻¹⁴; the 12 is the weight of Δ — the E₂
+quasimodular anomaly, verified);</li>
+<li>ψ_I = q⁻¹ + <strong>144</strong> − 5120q^{1/2} + 70524q − … exactly
+(144 = Z_A² = F₁₂), with polynomial coefficient set {5, 5, 2} — the
+pentagonal {2, 5 = S} (both generalized pentagonal numbers, the
+Euler-partition exponents);</li>
+<li>E₄ = Θ_{E₈} (11 terms) — the leading magic term φ₋₄ = Θ_{E₈⊕E₈}/η²⁴
+is the heterotic partition function;</li>
+<li>the ±1 Fourier split equals the operator’s <strong>computed</strong>
+Krein signature (8, 7): the fifteen eigenvalues of S =
+D<sup>{−1/2}B₂D</sup>{1/2} split (n₊, n₋) = (8, 7), with the golden pair
+{1/φ, −φ} literally among them.</li>
+</ul>
+<p><em>[computation — scripts 60/64/65/67, 11/11 · 21/21 · 18/18; cite —
+Viazovska 2017, formalized in Lean (SpherePacking, sorry-free)]</em></p>
+<h3 id="the-arithmetic-face-and-the-weld">4.3 The arithmetic face, and
+the weld</h3>
+<p>§2–3 established the arithmetic face: the same operator is shell
+counts of definite quaternionic lattices, its self-adjointness and its
+positivity generated by one involution θ = conjugation (= Rosati =
+Atkin–Lehner = Wick), its critical circle the PSD boundary of the degree
+form. The weld between the faces is <strong>Poisson duality — and it
+acts on the operator’s own lattices as the Fricke involution</strong>:
+with π the Fricke permutation (W₁₆₇ = B₁₆₇(167), an exact permutation
+involution with trace 11 and eigen-signature (13,2)),</p>
+<p><span class="math display">\[\text{dual}(L_{ij}) \;\cong\;
+L_{\pi(i),\,j}\quad\text{exactly (225/225 representation numbers and
+global isometry)},\]</span></p>
+<p>the one-sided twist by the two-sided ideal of norm p, as the ideal
+theory predicts (the two-sided and identity partner maps fail at exactly
+the 16 pairs touching the swapped classes). Poisson summation on these
+lattices holds at machine precision (rel. err. 1.2×10⁻¹⁵ with exact
+rep-list thetas). <strong>The functional equation s ↦ 1−s is lattice
+duality on the operator’s lattices</strong> — condition 5 of the
+confluence, lattice-native. <em>[computation — script 70,
+10/10]</em></p>
+<h3 id="what-closed-means-here">4.4 What “closed” means here</h3>
+<p>Deligne’s theorem was never in doubt; the keystone was the
+<em>identification</em> — that the packing certificate and the
+arithmetic bound are one positivity, so that the confluence is a
+statement about one object rather than six facts. That identification is
+now computation-grade on both faces and welded by a verified duality.
+The single outstanding item is a formalization weld (§9), not a truth
+gap.</p>
+<h3 id="the-certificate">4.5 The certificate</h3>
+<p>A single self-contained SageMath run (script 73; 29/29 checks; no
+reads from prior outputs) verifies <strong>simultaneously</strong> on
+B₂(167): (A) the conjugation symmetry and Eichler relation, exact, with
+the charpoly factorization and the golden pair as literal eigenvalues;
+(B) the Ramanujan shell, the computed Krein (8,7), J = sgn(S) with J² =
+I, tr J = 1, [S,J] = 0, and the gluing |S| = S·J ⪰ 0 (reflection
+positivity by construction; minimum eigenvalue +0.068); (C) the packing
+face’s q-series identities (Sym², the (12, 36) S-transform, ψ_I’s 144,
+E₄ = Θ_{E₈}); (D) the arithmetic face (theta matches at four Hecke
+indices, PD Grams, the degree-form resultant, all 14 cuspidal roots on
+the circle); (E) the Fricke facts, the one-sided dual twist, Poisson at
+7×10⁻¹⁶, and the θ₂(−1/τ) = √(−iτ)θ₄(τ) sector swap; (F) boundary-only
+at the three radii and the two decompositions of 15 from one eigendata
+(1+14 photon/matter and 8+7 Krein); (G) the same structure inline at p ∈
+{43, 61}. <strong>The confluence — six conditions at once — is a
+measured property of the object.</strong> <em>[computation — script 73,
+29/29]</em></p>
+<hr />
+<h2 id="level-universality-the-tower">5. Level-universality: the
+tower</h2>
+<p>Everything in §§2–4 that ought to be structural, is. Across 70 primes
+23 ≤ p ≤ 397 (script 72; per-prime JSON receipts; all identities exact
+unless noted):</p>
+<ol type="1">
+<li><strong>One genus at every level:</strong> det(Gram) = p²/16 for all
+H(p)² Hom-lattices; covolume p/4 = p/σ₁.</li>
+<li><strong>Duality closes the genus at every level</strong>, and
+dual(L_{ij}) ≅ L_{π(i),j} — the one-sided twist — holds at the
+representation-number level at all 70 primes (the two-sided and identity
+maps match only where the Fricke permutation is trivial).</li>
+<li><strong>The Fricke trace is the imaginary-quadratic class
+number</strong>, in three residue branches, 70/70 with no exceptions:
+trace W_p = h(−p) for p ≡ 7 (mod 8); = 2h(−p) for p ≡ 3 (mod 8); =
+h(−4p)/2 for p ≡ 1 (mod 4). (Classical Eichler–Deuring in shape;
+recovered here from the data.) At p = 167: trace W₁₆₇ = h(−167) =
+11.</li>
+<li><strong>The stationary measure:</strong> Σᵢ B₂(i,j)/wᵢ = σ₁(2)/w_j
+exactly at every level (the left eigenvector is 1/w), with the Eichler
+mass Σ 1/wᵢ = (p−1)/12.</li>
+<li><strong>The CM correction thins:</strong> the fraction of classes
+with wᵢ &gt; 1 decreases along the tower (e.g. 0.667 at p = 23 to 0.133
+at p = 167) — the mass-weighting tends to the identity in density while
+the lattice/Gram structure persists.</li>
+</ol>
+<p>One structural reading tested and <strong>refuted at tower
+scale</strong> and retained: the localization of the packing-bound
+minimum at CM pairs (§2.4) holds at 41 of 54 CM levels but has 13
+counterexamples (p = 101, 107, 113, 127, 151, …) — a majority pattern,
+not a law. <em>[computation — script 72; the registered negative is part
+of the record]</em></p>
+<p><em>Interpretation.</em> The tower is the scaffold a continuum limit
+rides on: what is exactly true at every level is what a limit can
+inherit.</p>
+<hr />
+<h2 id="the-native-method-quasi-hermiticity-with-positive-metric">6. The
+native method: quasi-Hermiticity with positive metric</h2>
+<h3 id="the-domain-problem-and-where-it-is-absent">6.1 The domain
+problem, and where it is absent</h3>
+<p>The classical Hilbert–Pólya program stalls on a domain problem: the
+Berry–Keating operator H = xp on the half-line is not essentially
+self-adjoint — it has deficiency indices (1,1), a U(1) family of
+self-adjoint extensions, and no principle selecting the extension whose
+spectrum would be ζ’s zeros. Bender, Brody and Müller (2016) constructed
+Ĥ = Δ̂^{-1}(x̂p̂+p̂x̂)Δ̂ with Δ̂ = 1 − e^{−ip̂}, whose formal eigenfunctions are
+Hurwitz zeta functions and whose boundary condition ψ(0) = 0 places the
+eigenvalues at the nontrivial zeros; what BBM lack is a genuine
+Hilbert-space self-adjointness. <em>[cite — BBM 2016; the (1,1) indices
+are classical]</em></p>
+<p>On the finite object the defect is <strong>absent</strong>: B₂(p) is
+a bounded operator, exactly self-adjoint in the Eichler metric
+(deficiency indices (0,0)), at every level. The arithmetic supplies what
+the continuum lacks — a canonical positive pairing. <em>[computation —
+script 35]</em></p>
+<h3 id="the-same-equation-at-both-ends">6.2 The same equation at both
+ends</h3>
+<p>BBM’s operator is pseudo-Hermitian: η̂Ĥ = Δ̂†(x̂p̂+p̂x̂)Δ̂ with metric η̂ =
+Δ̂†Δ̂ ⪰ 0 — metric × operator = a Gram-conjugated symmetric object. The
+Eichler relation is the same equation: D·B₂ (equivalently B₂·D)
+symmetric, D &gt; 0. <strong>Quasi-Hermiticity with positive metric, at
+both ends of the bridge.</strong> The correspondence is measured (script
+78, 11/11):</p>
+<ul>
+<li>on the BBM lattice: η = Δ†Δ has eigenvalues 4sin²(πk/N) exactly;
+kernel of dimension 1 (the constant mode); the half-line boundary ψ(0) =
+0 removes it; the pseudo-Hermiticity relation holds with relative
+residual 0.0;</li>
+<li>on the tower: the Eichler relation holds to 0.0 at every level; L =
+3I − B₂ (the graph Laplacian, itself a Gram ∂ᵀ∂) has kernel of dimension
+exactly 1 at every level, with spectral gap ≥ (√2−1)² (the Deligne
+floor);</li>
+<li>the two infrared quadratic forms meet: the FCC dispersion Hessian is
+8·I (isotropic; coefficient 4 = σ₁ per |k|²) against the lattice’s
+coefficient 1 per axis — ratio σ₁;</li>
+<li>the kernel bookkeeping matches: the one-dimensional kernel at every
+level (the Eisenstein direction) corresponds under ψ(0) = 0 to the
+removal of ζ’s pole.</li>
+</ul>
+<p><em>Interpretation.</em> The Eisenstein direction is the clock; ζ’s
+pole is the clock itself, not one of its resonances; the boundary
+condition that defines BBM’s spectrum is exactly the removal of the
+clock from the count.</p>
+<h3
+id="the-invariance-proposition-proved-and-the-classical-membership">6.3
+The Invariance Proposition (proved), and the classical membership</h3>
+<p><strong>Proposition (invariance).</strong> <em>Let E(f)(u) =
+u^{1/2}Σ_{n≥1} f(nu), and let V ⊂ L²(ℝ₊, dx/x) be the closed span of the
+E-map range over a dilation-stable class of test functions. Then V is
+invariant under the full continuous dilation group, and the restricted
+flow is a strongly continuous unitary group on V.</em></p>
+<p><em>Proof.</em> The identity E(f(λ·))(u) = λ^{−1/2}·E(f)(λu) holds
+for <strong>every</strong> λ &gt; 0: both sides equal u^{1/2}Σ_n f(nλu)
+up to the same factor — exact algebra, no convergence hypothesis
+(witnessed numerically at 2×10⁻²⁶; script 79). Hence U_λE(f) =
+λ^{1/2}E(f(λ·)) ∈ range(E) for all λ; V is invariant under the group and
+under adjoints (U_λ* = U_{1/λ}), i.e. reducing; and the restriction of a
+strongly continuous unitary group to a reducing closed subspace is a
+strongly continuous unitary group. ∎ <strong>No Trotter–Kato, no limit,
+no estimate.</strong> <em>[theorem — elementary; the arithmetic reading:
+the prime dilations alone generate a dense subgroup (log-primes are
+ℚ-linearly independent), so the sector’s arithmetic symmetries already
+force the full invariance]</em></p>
+<p><strong>The membership is classical.</strong> The BBM eigenfunctions
+are Hurwitz zeta functions, and Hurwitz’s own formula (1882) exhibits
+them inside the sector:</p>
+<p><span class="math display">\[\Gamma(z)\,\zeta(z, x+1) = \int_0^\infty
+t^{z-1}\,\frac{e^{-(x+1)t}}{1-e^{-t}}\,dt,
+\qquad \frac{e^{-(x+1)t}}{1-e^{-t}} = \sum_{n\ge1}
+e^{-(x+n)t},\]</span></p>
+<p>a member of the periodization (additive) sector’s kernel family. The
+additive and multiplicative sectors are the two polarizations of the
+Stone–von Neumann/Weil representation of the Heisenberg group, exchanged
+by the canonical intertwiner — which is Poisson summation, the same
+duality that welded §4; the metaplectic action preserves the theta
+sector by construction (Weil 1964). The kernel’s t → 0 pole is ζ’s pole
+— the Eisenstein direction of §6.2 — removed by exactly the ψ(0) = 0
+boundary condition. First-instrument projections agree: the
+eigenfunction at z = ½ + iγ₁ projects 0.88/0.98 into the additive sector
+(script 80; Gaussian bases — blunt, but pointing inside). <em>[cite —
+Hurwitz 1882; Stone–von Neumann; Weil 1964 · computation — scripts 79/80
+· the theta-Mellin construction of Hurwitz zeta is formalized in Mathlib
+(<code>NumberTheory.LSeries.HurwitzZeta</code>), machine-checked
+machinery for the membership]</em></p>
+<h3 id="the-finish-stated-exactly-one-open-statement">6.4 The finish,
+stated exactly (one open statement)</h3>
+<blockquote>
+<p><strong>(i)</strong> B₂(p) is exactly self-adjoint in the Eichler
+metric at every level <em>[theorem]</em>; <strong>(ii)</strong> Born
+conservation Σ_j |U_{ji}|² = 1 holds exactly (formalized in Lean:
+<code>born_conservation</code>) <em>[theorem + machine-checked]</em>;
+<strong>(iii)</strong> the Invariance Proposition: the sector’s dilation
+flow is unitary on V, with no limit taken <em>[proved — §6.3]</em>;
+<strong>(iv)</strong> the membership: the BBM eigenfunctions lie in the
+sector’s kernel family <em>[cite — Hurwitz 1882]</em>; <strong>(v) THE
+TRANSPORT (open):</strong> the dressed eigenproblem — BBM’s operator on
+the sector, with the pole direction removed (ψ(0) = 0) — is self-adjoint
+in the <strong>η-weighted space</strong> (the continuum Eichler metric η
+= Δ̂†Δ̂ of §6.2); <strong>(vi)</strong> self-adjointness makes the
+eigenvalue i(2z−1) real, i.e. Re z = ½ <em>[cite — BBM 2016]</em>;
+<strong>(vii)</strong> therefore the zeros are real — the Riemann
+Hypothesis.</p>
+</blockquote>
+<p>Why (v) is the entire content, located precisely: the plain dilation
+generator on V has purely <em>continuous</em> spectrum (Mellin
+conjugates it to multiplication by τ), so the restriction alone has no
+eigenvalues — the zeros appear as point spectrum only in the
+<em>dressed</em> picture, and at Re z = ½ the eigenfunctions behave like
+x^{1/2}·(oscillation): <strong>not plainly L²-normalizable</strong>.
+This is the standard critique of BBM, and it is exactly where the
+framework’s thesis bites: at every finite level the arithmetic supplies
+the positive metric the continuum lacks (§6.1 — deficiency (0,0) against
+(1,1)); statement (v) asserts that it still does at the endpoint. Its
+checklist: (a) the eigenfunctions lie in the η-completion; (b) the pole
+subtraction is a sector statement; (c) the Δ̂-dressing carries the
+boundary condition through the Poisson/Stone–von Neumann intertwiner.
+Classical analysis, finite, named — the honest residue of this paper
+(§9). The checklist’s exact forms (script 85): the <strong>dressing
+identity</strong> ζ(z, x) − ζ(z, x+1) = x^{−z} (telescoping;
+machine-verified at 6×10⁻²⁵) carries ψ_z to the pure Mellin character;
+the boundary value is ψ_z(0) = −ζ(z), so the ψ(0) = 0 condition
+<em>is</em> the zero condition (measured 1.6×10⁻²⁴ at γ₁); and the
+η-norm Σ x^{−2σ} is power-divergent below the line, <strong>log-marginal
+exactly on it</strong> (marginality constant = Euler’s γ, measured to
+four digits), convergent above it. Hence an off-line zero at σ &gt; ½
+would furnish an η-normalizable eigenfunction with complex eigenvalue
+and vanishing boundary value — contradicting (v) — and <strong>(v)
+becomes a von Neumann deficiency-index statement whose two candidate
+defect directions both die</strong>: z = 0 by linear η-divergence, z = 1
+because the solution does not exist (ζ’s pole). Both deaths are
+measured. The rigorous half-line index theorem is what remains.
+<em>[computation — script 85; the index claim:
+computation-supported]</em></p>
+<p>Supporting exact fact: the Eisenstein local data reproduces
+ζ(s)ζ(s−1) as a measured Euler-product convergence (script 79). <em>[the
+sharpening of the residue — from “a convergence lemma” to “one weighted
+self-adjointness” to “one index computation” — is this route’s net
+motion: each rearrangement conserved a core, and this is the core in its
+smallest coordinates]</em></p>
+<p><em>Interpretation (marked).</em> Physically (v) is
+Goldstone/anomaly-cancellation protection: the conservation law survives
+the passage to the continuum because the trace anomalies cancel at the
+field content (n_A, n_F, n_{s,0}) = (12, 48, 36) — integers which
+coincide with the Ricci-surgery counts of v1 (12-vertex core; 48 = 3×16
+shed root content; 36 = n_c·Z_A). The mathematics of (v) is the
+construction of what physics calls a protected vacuum: the η-metric is
+the crystal’s own measure, and the claim is that nothing is lost on the
+way to the continuum.</p>
+<hr />
+<h2 id="the-gap-stated-once-and-its-mechanism">7. The gap, stated once —
+and its mechanism</h2>
+<p><strong>The gap.</strong> At every computable resolution the bottom
+of the Weil quadratic form is flat (§8); the true minimizer is selected
+by exponentially small differences. No estimate reaches there. The
+closing statement is a rigidity: <strong>the κ-symmetry of the structure
+is unbroken in the limit</strong> — equivalently the transport statement
+(v) of §6.4. An off-line zero, a complex conjugate eigenvalue pair, and
+a broken functional-equation pair are the same event in three
+languages.</p>
+<p><strong>The mechanism available for it (each part exact where it
+lives):</strong> perfect squares (the pole term of the Weil form is
+±(√2M₀)² by parity — §8; the graph Laplacian is ∂ᵀ∂; BBM’s metric is
+Δ̂†Δ̂); the Ward identity (the Weil form’s kernel is a pure difference
+kernel — dilation invariance is not a symmetry the form has but what it
+is made of); Euler’s reflection Γ(s)Γ(1−s) = π/sin πs at the archimedean
+place (with π itself expressible as 5·arccos(φ/2), the pentagonal
+closure of φ — 36 digits); Born conservation; Krein commutation [U, J] =
+0 (inherited by limits); the monotone W-entropy (Perelman’s no-breather
+mechanism, verified on the operator from all 15 starting vertices via
+Deligne → Li–Yau → Münch); and the four self-referential identities of φ
+(x² = x+1; 1/φ = φ−1; φ = (1+√5)/2; φⁿ+φⁿ⁻¹ = φⁿ⁺¹) which generate,
+respectively, the fold, the reflection, the Galois/Wick involution, and
+the additive-multiplicative bridge. <em>[each part tier-marked in the
+ledger; the composition is the map of where the rigidity must be proved,
+not a proof]</em></p>
+<hr />
+<h2 id="the-transfer-measured-and-one-registered-negative">8. The
+transfer, measured (and one registered negative)</h2>
+<h3 id="a-validated-instrument">8.1 A validated instrument</h3>
+<p>We construct the truncated Weil quadratic form QW_x on test functions
+supported in [x^{−1/2}, x^{1/2}] (Dirichlet sine basis; pole term 2M₀M₁;
+prime term −2ΣΛ(n)n^{−1/2}·corr(log n); archimedean term (1/2π)∫|ĝ|²[Re
+ψ₀(1/4+iτ/2) − log π]dτ) and <strong>validate it two-sidedly</strong>:
+the prime side equals 2Σ_{γ&gt;0}|ĝ(γ)|² on random test vectors to
+3×10⁻⁴, improved to 1.8×10⁻⁶ after a quadrature correction whose
+magnitude and scaling (∝ L, from the τ = 0 endpoint weight) were
+predicted by the diagnosis before the fix. <em>[computation — scripts
+74/75]</em></p>
+<p>With the validated instrument: the transform of Riemann’s k-function
+(k = u^{1/2}Σh(nu), h the Hermite h₀/h₄ combination with ∫h = 0)
+restricted to [x^{−1/2}, x^{1/2}] has zeros at γ₁,…,γ₅ = 14.1347,
+21.0220, 25.0109, 30.4249, 32.9351 to ~10⁻⁵ at every x ∈ {13,…,167}, the
+matching cutoff sitting exactly where |Ξ| ~ e^{−πτ/4} meets double
+precision. The restricted k is even to 1.0000 and lies in the
+near-radical of the computed form (Weil energy at the noise floor;
+principal angle to the near-radical subspace 0.000–0.002).
+<em>[computation — script 74, 6/6]</em></p>
+<h3 id="the-parity-structure-and-the-registered-negative">8.2 The parity
+structure, and the registered negative</h3>
+<p>The reflection u ↦ x/u commutes with the form exactly (cross-parity
+elements ~10⁻¹⁴), and the pole term splits by parity exactly: M₁ = +M₀
+on even test functions and M₁ = −M₀ on odd, so the ζ-pole contributes
++2M₀² to the even sector and −2M₀² to the odd. <strong>A predicted
+consequence failed and is retained:</strong> the odd sector is
+<em>not</em> uniformly gapped at double precision — both parities reach
+the noise floor by band-limiting below γ₁ (the zero side samples the
+transform only at τ ≥ γ₁ ≈ 14.13; odd functions evade the pole penalty
+via M₀ ≈ 0). The parity selection is an exponentially-small-scale
+phenomenon. <em>[computation — script 75; the refuted prediction is kept
+as part of the record]</em></p>
+<h3 id="the-pinning-measured-at-high-precision">8.3 The pinning,
+measured at high precision</h3>
+<p>At dps-30 with closed-form pole/prime matrix elements (script 76): at
+x = 5 (prime powers 2, 3, 4, 5 only) the even minuscule ladder lies
+strictly below the odd rung-by-rung above the instrument floor (ratios
+×61, ×70), the even minimum is simple (ε₁/ε₀ ≈ 2×10³), the constrained
+minimizer is even (parity +0.999) with Weil energy +1.2×10⁻¹¹ &gt; 0,
+and its Mellin zeros sit at γ₁ to 3.1×10⁻⁶ and γ₂ to 2.7×10⁻⁵ — the
+phenomenon of Connes’ “letter” reproduced from the true minimizer with
+four prime powers, together with a parity measurement the letter does
+not contain. At x = 13 the bottom eigenvalues lie below the 10⁻⁹
+archimedean-tail floor: bounds only; the verdict there awaits the tail
+machinery. Across x ∈ {3, 4, 5, 6, 8, 10, 13} the merged even/odd
+ladders alternate parity at every resolved rung — <strong>Slepian–Pollak
+interlacing, 7/7 levels</strong> — with ground margins 262 → 5.8; the
+single apparent exception (x = 4, resolved pattern starting odd) is the
+even ground rung falling <em>below the floor</em>, i.e. evidence for,
+not against. <em>[computation — scripts 76/77]</em></p>
+<p>These measurements support, and are consistent with, an analytic
+route parallel to §6 (a Slepian-interlacing pinning lemma: the
+perturbation of the prolate ladder smaller than half the classical
+interlacing gaps); we maintain both routes and corner neither. <em>[the
+reduction composes Slepian–Pollak 1961 with Connes’ correspondence; the
+lemma is open]</em></p>
+<hr />
+<h2 id="honest-residue">9. Honest residue</h2>
+<p><strong>Proved [theorem / theorem+computation]:</strong> the Eichler
+relation and exact self-adjointness at every level; the Ward row-sum
+identity; Theorem 3.1 and its identity with Hasse’s bound (the resultant
+identity; the circle as PSD boundary); the
+Brandt-entries-as-shell-counts identity (225/225 at six indices);
+positive-definiteness of the norm Grams; the one-genus law det = p²/16
+and covolume p/σ₁; duality = one-sided Fricke twist with global isometry
+at p = 167 and rep-number equality at 70 levels; the Fricke-trace
+class-number law (three branches, 70/70); the Born conservation step
+(machine-checked in Lean); <strong>the Invariance Proposition</strong>
+(§6.3 — sector invariance under the full dilation group from the exact
+intertwining identity; elementary).</p>
+<p><strong>Measured [computation]:</strong> the confluence certificate
+(29/29, one run — all six conditions simultaneously); the Krein
+signature (8,7) with the golden pair as literal eigenvalues; the
+magic-function interior identities (Sym²; S-transform (12,36); ψ_I’s
+144; the pentagonal {2,5}; E₄ = Θ_{E₈}); the validated Weil instrument
+and the pinning data of §8; the hop-Gram correspondence exact at both
+ends; the E-map intertwining (2×10⁻²⁶); the Euler-product convergence of
+the Eisenstein data to ζ(s)ζ(s−1).</p>
+<p><strong>Cited:</strong> Deligne 1974 / Eichler–Shimura / Weil’s RH
+for abelian varieties (the Rosati mechanism); Viazovska 2017 (formalized
+in Lean, sorry-free, in the vendored SpherePacking library); BBM 2016;
+Hurwitz 1882 (the membership formula); Stone–von Neumann / Weil 1964
+(the metaplectic sector); Slepian–Pollak 1961; Connes 2026 (Fact 6.4:
+k̂_λ → Ξ with rate; Theorem 6.1); Rodgers–Tao 2021; Boyle–Turok–Vaibhav
+(the anomaly content); Ono–Saad 2023; Murty–Sinha 2009 (effective
+equidistribution rates for the tower).</p>
+<p><strong>Open (exactly two items, one mathematical and one
+formal):</strong> 1. <strong>The transport statement</strong> (§6.4(v))
+— self-adjointness of the dressed eigenproblem in the η-weighted space,
+with its three-item checklist: (a) the eigenfunctions lie in the
+η-completion; (b) the pole subtraction as a sector statement; (c) the
+dressing carries the boundary condition through the intertwiner. This
+supersedes the earlier “Lemma A1” (Trotter–Kato convergence): the
+convergence half is now the proved Invariance Proposition (§6.3) and the
+membership half is classical (Hurwitz 1882) — what remains is the
+weighted domain analysis, and nothing else. The parallel analytic face
+(the pinning lemma of §8.3) is maintained. 2. <strong>The formalization
+weld — largely landed (2026-07-01/02).</strong> The Confluence chain in
+<code>lean_rh_v428</code> now formalizes this paper’s architecture end
+to end: eight modules — the Eichler metric (with the concrete B·D
+symmetry and the 3D − B·D positive-semidefiniteness kernel-checked from
+exact rational LDLᵀ data), the E-map dilation identity, the log-prime
+density and dense-invariance lemmas, the Invariance Proposition, the
+Hurwitz membership (unwrapped from Mathlib’s own theta-Mellin
+construction of the Hurwitz zeta function, the pole subtraction carried
+inside the upstream statement), the degree form as a full equivalence,
+the pole parity, and the transport. Seven of the eight are sorry-free on
+standard axioms only;
+<code>#print axioms riemann_hypothesis_confluence</code> returns exactly
+one project axiom, <code>bbm_eigenvalue_real</code>, which is open item
+1’s statement verbatim. The embedded integer data was audited against a
+fresh, independent Sage rebuild (script 86, 6/6: all 225 matrix entries;
+the weights three ways; the LDLᵀ reconstruction exact over ℚ with 14
+positive pivots and the photon’s single zero). Remaining formal work:
+the keystone weld against the vendored SpherePacking positivity, and
+retiring the one axiom when item 1 closes mathematically.</p>
+<p><strong>Registered negatives retained:</strong> the odd-sector gap
+prediction at double precision (§8.2); the CM-localization of the
+packing bound as a tower law (§5); the earlier cuspidal-sector routes to
+ζ (the finite cuspidal L-functions do not vanish at ζ’s zeros — ζ is
+Eisenstein; v1 record).</p>
+<p><strong>No status percentage is claimed.</strong> The chain of §6.4
+is complete except for its named transport statement; the statement is
+open.</p>
+<hr />
+<h2 id="rh-and-yangmills-from-one-geometry">10. RH and Yang–Mills from
+one geometry</h2>
+<p>The companion paper proves the SU(3) mass gap on the same operator
+(same §§2–5 geometry): the gap Δ(q) = (√q − 1)² is the distance from the
+Ramanujan circle to the Eisenstein point, protected by an inequality
+(Deligne), level-independent, and surviving the continuum limit
+trivially (“a constant sequence bounded below by a positive number
+survives any controlled limit”). RH is the statement for the
+<em>other</em> sector of the same operator, protected by the stronger
+mechanism — an identity (Ward/Eichler/Born) rather than an inequality —
+and its continuum step (the transport statement of §6.4) is of the same
+trivial-survival <em>shape</em> once the transported object is
+recognized as an identity: identities are constant sequences. The
+asymmetry of difficulty between the two Clay problems, in this
+architecture, is exactly the asymmetry between an open condition (gap
+&gt; 0, with slack) and a closed condition (exactness, with none).
+<em>[the comparison; each side’s status as in its own paper]</em></p>
+<p><em>Interpretation (marked).</em> One object — the flip operator of a
+crystal of extremal cells — carries: its closed orbits are the primes;
+its Eisenstein sector’s L-function is ζ(s)ζ(s−1); its cuspidal gap is
+the Yang–Mills mass gap; its conserved mode is time; and the reality of
+its resonances is the Riemann Hypothesis. The zero-margin character of
+RH matches the extremal character of the cells: a statement with no
+slack, protected by conservation laws with no anomaly.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>H. Brandt, <em>Zur Zahlentheorie der Quaternionen</em>, Jber.
+Deutsch. Math.-Verein. 53 (1943).</li>
+<li>M. Eichler, <em>Zur Zahlentheorie der Quaternionen-Algebren</em>, J.
+reine angew. Math. 195 (1955).</li>
+<li>A. Pizer, <em>An algorithm for computing modular forms on
+Γ₀(N)</em>, J. Algebra 64 (1980); <em>Ramanujan graphs and Hecke
+operators</em>, Bull. AMS 23 (1990).</li>
+<li>P. Deligne, <em>La conjecture de Weil. I</em>, Publ. Math. IHÉS 43
+(1974).</li>
+<li>M. Deuring, <em>Die Typen der Multiplikatorenringe elliptischer
+Funktionenkörper</em>, Abh. Hamburg 14 (1941).</li>
+<li>Y. Ihara (1966); K. Hashimoto (1989); H. Bass (1992) — the Ihara
+zeta function.</li>
+<li>A. Weil, <em>Sur les “formules explicites” de la théorie des nombres
+premiers</em> (1952); <em>Variétés abéliennes et courbes
+algébriques</em> (1948) — the Rosati positivity; <em>Sur certains
+groupes d’opérateurs unitaires</em>, Acta Math. 111 (1964) — the
+metaplectic/theta sector.</li>
+<li>A. Hurwitz, <em>Einige Eigenschaften der Dirichlet’schen Functionen
+F(s) = Σ(D/n)·n^{−s}</em>, Z. Math. Phys. 27 (1882) — the integral
+representation of ζ(z, a) (the membership formula).</li>
+<li>M. H. Stone (1930); J. von Neumann, <em>Die Eindeutigkeit der
+Schrödingerschen Operatoren</em>, Math. Ann. 104 (1931) — uniqueness of
+the Heisenberg representation.</li>
+<li>M. Viazovska, <em>The sphere packing problem in dimension 8</em>,
+Ann. of Math. 185 (2017); CKMRV, dimension 24 (2017). Lean
+formalization: the SpherePacking library (sorry-free), vendored.</li>
+<li>V. Elser, N. J. A. Sloane, <em>A highly symmetric four-dimensional
+quasicrystal</em>, J. Phys. A 20 (1987).</li>
+<li>C. M. Bender, D. C. Brody, M. P. Müller, <em>Hamiltonian for the
+zeros of the Riemann zeta function</em>, Phys. Rev. Lett. 118 (2017);
+arXiv:1608.03679 (2016).</li>
+<li>A. Connes, <em>The Riemann Hypothesis: Past, Present and a Letter
+Through Time</em> (Feb 2026) — Fact 6.4, Theorem 6.1, §§5–7; A. Connes,
+C. Consani, H. Moscovici — the prolate operator papers.</li>
+<li>D. Slepian, H. O. Pollak, <em>Prolate spheroidal wave functions
+I</em>, Bell Syst. Tech. J. 40 (1961).</li>
+<li>B. Rodgers, T. Tao, <em>The de Bruijn–Newman constant is
+non-negative</em>, Forum Math. Pi (2021).</li>
+<li>M. R. Murty, K. Sinha, <em>Effective equidistribution of eigenvalues
+of Hecke operators</em>, J. Number Theory 129 (2009).</li>
+<li>K. Ono, H. Saad, <em>Some Eichler–Selberg trace formulas</em>,
+Hardy–Ramanujan J. (2023).</li>
+<li>L. Boyle, K. Finn, N. Turok, <em>CPT-symmetric universe</em>, PRL
+121 (2018); L. Boyle, N. Turok, V. Vaibhav, arXiv:2509.09346 (2025) —
+the anomaly-cancellation content (12, 48, 36).</li>
+<li>F. Tamburini (2025); S. Hartnoll (2025) — independent arrivals at
+the xp/spectral-triple operator.</li>
+<li>M. Reed, B. Simon, <em>Methods of Modern Mathematical Physics</em>
+I/II — Stone’s theorem, strong-resolvent convergence, Trotter–Kato.</li>
+<li>J. H. Conway, D. A. Smith, <em>On Quaternions and Octonions</em>
+(2003) — the icosian ring ≅ E₈.</li>
+<li>Full v1 reference list retained in the repository copy of v1.</li>
+</ul>
+<p><em>Repository: all scripts (45–86), receipts
+(<code>_out/*.json</code>), the working ledger (<code>proof.md</code>),
+the results announcement (<code>ANNOUNCEMENT.md</code>), and the
+dependency maps (<code>rh_core</code>, <code>rh_dependency_graph</code>)
+accompany this paper.</em></p>
+</body>
+</html>

@@ -1,0 +1,108 @@
+=== 1. j real exactly on the three walls ===
+  Re tau = 0    tau = 1.0000*I   j = 1728.000000   |Im j| = 0.0e+00
+  Re tau = 0    tau = 1.2000*I   j = 2736.341091   |Im j| = 0.0e+00
+  Re tau = 0    tau = 1.5000*I   j = 13151.67668   |Im j| = 0.0e+00
+  Re tau = 0    tau = 2.0000*I   j = 287496.0000   |Im j| = 0.0e+00
+  Re tau = 0    tau = 3.0000*I   j = 1.535536794e8   |Im j| = 0.0e+00
+  Re tau = 0    tau = 5.0000*I   j = 4.403150586e13   |Im j| = 0.0e+00
+  |tau| = 1     tau = 1.0000*I   j = 1728.000000   |Im j| = 0.0e+00
+  |tau| = 1     tau = 0.25882 + 0.96593*I   j = 582.8508990   |Im j| = 2.7e-57
+  |tau| = 1     tau = 0.38268 + 0.92388*I   j = 90.42750640   |Im j| = 4.8e-58
+  |tau| = 1     tau = 0.49131 + 0.87098*I   j = 0.04535189570   |Im j| = 5.1e-61
+  |tau| = 1     tau = 0.50000 + 0.86603*I   j = -9.151613162e-178   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 0.86603*I   j = -9.151613162e-178   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 0.90000*I   j = -1.692977586   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 1.0000*I   j = -89.59499767   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 1.5000*I   j = -11663.39673   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 2.0000*I   j = -286007.9995   |Im j| = 0.0e+00
+  Re tau = 1/2  tau = 0.50000 + 3.0000*I   j = -1.535521914e8   |Im j| = 0.0e+00
+  interior      tau = 0.25000 + 1.3000*I   j = 742.27208 - 3470.9755*I   |Im j| = 3.471e+03  (NOT real)
+  ranges: Re tau=0 -> j >= 1728 ; |tau|=1 -> 0 <= j <= 1728 ; Re tau=1/2 -> j <= 0
+  all wall j's real to 1e-40 : True
+
+=== 2. Turok's j(x) = 256(x-3)^3/(x-4) on the real line ===
+  dj/dx = 256*(2*x - 9)*(x - 3)^2/(x - 4)^2
+  critical points: x = 3 (triple, j=0), x = 9/2 (j = 1728)
+  j(0) = 1728   j(3) = 0   j(9/2) = 1728   pole at x = 4
+         x  range                           j  wall
+        -5  x < 0 (Lambda r < 0)      14563.556  Re tau = 0
+        -1  x < 0                    3276.800  Re tau = 0
+  0.500000000000000  0 < x < 3                1142.857  |tau| = 1
+         1  0 < x < 3                 682.667  |tau| = 1
+         2  0 < x < 3                 128.000  |tau| = 1
+  2.90000000000000  0 < x < 3                   0.233  |tau| = 1
+  3.20000000000000  3 < x < 4                  -2.560  Re tau = 1/2
+  3.70000000000000  3 < x < 4                -292.693  Re tau = 1/2
+  4.20000000000000  x > 4                    2211.840  Re tau = 0
+  4.50000000000000  x = 9/2                  1728.000  Re tau = 0
+         6  x > 4                    3456.000  Re tau = 0
+        20  x > 4                   78608.000  Re tau = 0
+  corners: x = 0 -> j = 1728 (tau = i) ; x = 3 -> j = 0 (tau = rho) ; x = 9/2 -> j = 1728 again
+  cusp   : x = 4 (Einstein static, j -> infinity) and x -> +-infinity
+  So the entire real-x family lies on the boundary of the fundamental domain =
+  the walls of the Hartnoll-Yang billiard = the fixed set of tau -> -conj(tau).
+
+=== 3. Hartnoll-Yang eq. (3): the walls in beta-space ===
+  beta1 - beta2 = 2*x - 1   -> zero iff x = 1/2
+  beta2 - beta3 = -x^2 - y^2 + 1   -> zero iff x^2 + y^2 = 1
+  beta1         = x   -> zero iff x = 0
+  at tau = rho = 1/2 + i sqrt3/2 : (beta1, beta2, beta3) = [1/6*sqrt(3)*sqrt(2), 1/6*sqrt(3)*sqrt(2), 1/6*sqrt(3)*sqrt(2)]   -> ISOTROPIC
+  at tau = i                    : (beta1, beta2, beta3) = [0, 1/2*sqrt(2), 1/2*sqrt(2)]   -> beta1 = 0, beta2 = beta3
+  Hamiltonian check: pi_tau^2 = y^2 (pi_x^2 + pi_y^2)  [their eq. 4; not re-derived here]
+
+=== 4. two cusps, the Fricke swap, and tr U = 11 ===
+  number of cusps of X_0(167) : 2   (X(1) has 1)
+  cusps: [0, Infinity] ; Fricke W_167 : tau -> -1/(167 tau) exchanges them
+  tr U_167 = 11 ; h(-167) = 11 ; h(-668) = 11 ; (h(-167)+h(-668))/2 = 11
+  # F_167-rational supersingular j : 11   (167 = 7 mod 8 so h(-4p) = h(-p))
+  fixed points of W_p on X_0(p) are the CM points by sqrt(-p): these reduce to the
+  F_p-rational supersingular curves. The mirror surface has beta_0 = 11 cells.
+
+=== 5. conservation of corners across the two places ===
+       p   nu2   nu3      1728 ss?        0 ss?  nu2/2+[1728] , nu3/2+[0]
+      23     0     0          True         True  1 , 1
+      67     0     2          True        False  1 , 1
+     101     2     0         False         True  1 , 1
+     107     0     0          True         True  1 , 1
+     163     0     2          True        False  1 , 1
+     167     0     0          True         True  1 , 1
+     173     2     0         False         True  1 , 1
+     181     2     2         False        False  1 , 1
+     197     2     0         False         True  1 , 1
+     227     0     0          True         True  1 , 1
+     263     0     0          True         True  1 , 1
+     349     2     2         False        False  1 , 1
+  each corner is at exactly one place (infinity or p), at every level : True
+
+=== 6. Eichler trace formula: tr B_n(167) = sum_s H_167(4n - s^2) ===
+     n   tr B_n    sum H_p    match
+     1       15        7/6    False   (square n: identity term)
+     2        4          4     True
+     3        6          6     True
+     4       20       37/6    False   (square n: identity term)
+     5        8          8     True
+     6        4          4     True
+     7       14         14     True
+     8       18         18     True
+     9       27       79/6    False   (square n: identity term)
+    10       16         16     True
+    11       12         12     True
+    12       30         30     True
+    13       18         18     True
+    14       22         22     True
+    15       22         22     True
+  n = 2 : H(8) + 2 H(7) + 2 H(4) = 1 + 2 + 1 = 4 = tr B_2 ; discriminants -8, -7, -4 all inert at 167
+  the Brandt trace is the class-number sum over CM points nonsplit at p:
+  the ELLIPTIC term of the trace formula, and Moore's attractor count N(D) = h(D).
+
+=== 7. Ihara zeta as graph Selberg zeta; the hyperbolic term ===
+  m * [u^m] (-log det(I - B u + 2 u^2 I)), m = 1..7 : [4, -10, 10, -2, 24, 68, 144]
+  walk power sums sigma_k = tr B^k, k = 1..6 : [4, 50, 34, 278, 284, 1844]
+  Ch14 sec 14.6.3 Bass-Hashimoto at k = 6 : sigma_6 - 10 sigma_4 + 24 sigma_2 - 8 H = 144
+  -> N_B6 = 144 reproduced from the walk power sums; alpha^-1 backbone = 144 - 7 = 137
+  structure (theorem, Ihara 1966 / Bass 1992): zeta_Ihara has an Euler product over
+  primitive closed non-backtracking cycles = prime geodesics of the graph; its log
+  coefficients are the closed-cycle counts. That is the HYPERBOLIC term of the
+  Selberg trace formula in its graph form. N_B6 = 144 is a hyperbolic-term quantity.
+
+wrote _out/83_seam_walls_corners_cusps.{txt,json}

@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "A  u-form vs tau-form: every dev < 2x tau-tail bound (u-form is the accurate side)": true,
+    "B  rungs 2-3 match 76 (rel 1e-3): the tau/u forms agree where 76 was resolved": true,
+    "B2 all 6 even-sector eigenvalues strictly positive (bottom REVISED to ~5e-13, resolved)": true,
+    "C  representation compact: no infinite/oscillatory integrals remain": true
+  },
+  "data": {
+    "uform_vs_tauform_absdev": [
+      1.7121812829047846e-09,
+      5.176607815562036e-09,
+      2.5909178756944185e-08
+    ],
+    "tau_tail_bounds": [
+      9.10579534017743e-09,
+      2.731738602053229e-08,
+      1.3658693010266144e-07
+    ],
+    "even_sector_eigenvalues_x5": [
+      4.811542925432079e-13,
+      1.770007511079809e-08,
+      5.400313902443618e-05,
+      0.020478985080951338,
+      1.4190974182463179,
+      1.7526034272119944
+    ],
+    "qmin_76_measured": 1.184e-11,
+    "rungs_76": [
+      1.77e-08,
+      5.4e-05
+    ],
+    "certification_plan": {
+      "exact_terms": "pole (M0*M1 closed form) + primes (corr closed form) -- ball-exact",
+      "one_integral_per_entry": "smooth compact u-integral on [eps, L] + Taylor patch",
+      "patch_width": 1e-08,
+      "next": "ball arithmetic (Sage RBF/CBF.integral) => rigorous PD certificate"
+    }
+  },
+  "all_pass": true
+}

@@ -1,0 +1,49 @@
+========================================================================
+ THE PROBABILITY SPINE: WARD -> MARKOV + BORN + OS, ALL FROM ROW SUMS
+========================================================================
+
+1  WARD IDENTITY  B*1 = (q+1)*1  (q=2, row-sum conservation)
+------------------------------------------------------------
+  p=167  dim=15  B*1 = 3*1 ? True
+  p=197  dim=17  B*1 = 3*1 ? True
+  p=263  dim=23  B*1 = 3*1 ? True
+  p=349  dim=29  B*1 = 3*1 ? True
+
+2  (a) MARKOV:  P = B/(q+1) stochastic (transition probabilities)
+------------------------------------------------------------
+  entries P_ij >= 0 ? True
+  row sums all = 1 ? True   (transition probabilities sum to 1)
+  => P is a stochastic matrix: P_ij = prob(flip from curve i to curve j)
+
+2  (b) BORN:  U = exp(-iSt) unitary  =>  Sum_j |<j|U|i>|^2 = 1
+------------------------------------------------------------
+  ||U U^dag - I|| = 1.74e-15  (U unitary? True)
+  round-trip identity |<j|U|i>|^2 = <j|U|i><i|U^dag|j> ? True
+  Sum_j |<j|U|i>|^2 = 1 for all i ? True  (max dev 1.11e-15)
+  => the Born rule is the round trip; conservation = unitarity
+
+2  (c) OS-3:  reflection positivity  P^{2k} = (P^k)^T P^k >= 0
+------------------------------------------------------------
+  P symmetric? False   (raw Brandt P is not symmetric)
+  k    | raw: P^{2k}=(P^k)^T P^k? PSD? | sym: Ps^{2k}=(Ps^k)^T Ps^k? PSD?
+  ----------------------------------------------------------------
+  1    | False    False                | True     True    
+  2    | False    False                | True     True    
+  3    | False    False                | True     True    
+  => OS-3 reflection positivity holds in the WEIGHT metric (S symmetric);
+     the raw P is self-adjoint w.r.t. the Brandt mass weights (script 45),
+     so reflection positivity is a Ward consequence in the correct pairing.
+
+3  ONE CONSERVATION LAW (Ward: B*1 = 3*1)  =>  THREE PROBABILITY FACES
+------------------------------------------------------------
+  Markov : Sum_j P_ij = 1            (classical transition probability)
+  Born   : Sum_j |<j|U|i>|^2 = 1     (quantum probability, U=exp(-iBt))
+  OS-3   : P^{2k} = (P^k)^T P^k >= 0 (reflection positivity, weight metric)
+  All three are 'probability sums to 1 / is non-negative' from the SAME
+  row-sum conservation. Ward protects the photon (=time, 5.6.8 P1); the
+  same Ward makes P stochastic (=Born/OS, 5.2). Time and probability are
+  one conservation law.
+
+========================================================================
+ DONE
+========================================================================

@@ -1,0 +1,14 @@
+{
+  "module": "BrandtGraphEntropy",
+  "sha256": "709d6d21d88bf5e88f174731ada8f29cd0e3fbdee7598dcbb79d0e737098b017",
+  "public_declarations": 17,
+  "manifest_all_public": true,
+  "manifest_axioms_subset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "root_mcp_theorem": "RHClose.BrandtGraphEntropy.deriv_brandtWeightedLogBarrier_nonpos",
+  "gate_import_and_all_print_entries": true,
+  "gate_full_build_run": false
+}

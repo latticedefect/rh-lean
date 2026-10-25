@@ -1,0 +1,17 @@
+47 mod 12 = 11 (Condition 1 holds: both corners are cells) ; mod 5 = 2 ; mod 8 = 7
+[Gamma(1):Gamma_0(47)] = 48 = p + 1 ; genus X_0(47) = 4 ; nu2 = 0, nu3 = 0
+H(47) = 5 = S ; all supersingular j rational: [0, 9, 10, 36, 44]
+1728 -> 36, 0 -> 0, -3375 -> 9, 8000 -> 10 mod 47 : the time corner, space corner, D=-7 and D=-8 cells all present
+charpoly B_2(47) = (x - 3) * (x^4 - x^3 - 5*x^2 + 5*x - 1) ; golden factor present: False
+tr U_47 = 5 = dim ; U = identity: True ; h(-47) = 5 ; h(-188) = 5
+=> every newform at level 47 has root number +1: the root-number-odd (sheet-swap-odd) sector is EMPTY.
+   47 is an Ogg prime (g(X_0^+(47)) = 0), like 23; the Ogg primes = 11 mod 12 are 11, 23, 47, 59, 71,
+   and 47 * 59 * 71 = 196883 = the Monster's first irreducible degree.
+   47 in Q(sqrt5) : inert
+   47 in Q(zeta3) : inert
+   47 in Q(i)     : inert
+   47 in Q(zeta5) : inert
+Turok-side numbers: n_1/2 = 48 Weyl fermions (BTV 2025; 2110.06258); 2018 prediction 'one light neutrino
+   exactly massless' ; 48 - 1 = 47 is OUR arithmetic on his counts, not a number in his papers. [Gamma(1):Gamma_0(47)] = 48.
+Thesis-side: L_8 = 47 the thermal depth (k_B ~ phi^-47, Ch12 12.1.2); m_Z backbone 97 = 50 + 47; a_47(f_6) = 7 = b.
+wrote _out/91_level_47_on_the_seam.{txt,json}

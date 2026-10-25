@@ -1,0 +1,869 @@
+{
+  "checks": {
+    "P-128a photon fraction law 12/((p-1)w) exact everywhere": true,
+    "P-128b golden factor at 167 and ONLY 167 in scan": false,
+    "P-128d row sums = 3 at all scanned primes": true,
+    "P-128d Eichler relation exact at all scanned primes": true
+  },
+  "data": {
+    "per_prime": {
+      "23": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            2,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/11",
+            "predicted_12_over_pm1_w": "3/11",
+            "ok": true
+          },
+          "2": {
+            "measured": "2/11",
+            "predicted_12_over_pm1_w": "2/11",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [
+          2
+        ],
+        "no5_weights": []
+      },
+      "31": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/5",
+            "predicted_12_over_pm1_w": "1/5",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "43": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          2
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/7",
+            "predicted_12_over_pm1_w": "1/7",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "47": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          4
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            3,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/23",
+            "predicted_12_over_pm1_w": "3/23",
+            "ok": true
+          },
+          "3": {
+            "measured": "2/23",
+            "predicted_12_over_pm1_w": "2/23",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [
+          3
+        ],
+        "no5_weights": []
+      },
+      "59": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          5
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            5,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/29",
+            "predicted_12_over_pm1_w": "3/29",
+            "ok": true
+          },
+          "5": {
+            "measured": "2/29",
+            "predicted_12_over_pm1_w": "2/29",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [
+          5
+        ],
+        "no5_weights": []
+      },
+      "61": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          3
+        ],
+        "golden_factor": false,
+        "excess": [],
+        "photon_fractions": {},
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "67": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/11",
+            "predicted_12_over_pm1_w": "1/11",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "71": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          3,
+          3
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            6,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/35",
+            "predicted_12_over_pm1_w": "3/35",
+            "ok": true
+          },
+          "6": {
+            "measured": "2/35",
+            "predicted_12_over_pm1_w": "2/35",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [
+          6
+        ],
+        "no5_weights": []
+      },
+      "79": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          5
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/13",
+            "predicted_12_over_pm1_w": "1/13",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "83": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          6
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            7,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/41",
+            "predicted_12_over_pm1_w": "3/41",
+            "ok": true
+          },
+          "7": {
+            "measured": "2/41",
+            "predicted_12_over_pm1_w": "2/41",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [
+          7
+        ],
+        "no5_weights": []
+      },
+      "101": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          7
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            5,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "5": {
+            "measured": "1/25",
+            "predicted_12_over_pm1_w": "1/25",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          5
+        ],
+        "pendant_classes": [
+          5
+        ],
+        "no5_weights": [
+          "3"
+        ]
+      },
+      "103": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2,
+          6
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/17",
+            "predicted_12_over_pm1_w": "1/17",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "107": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2,
+          7
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            8,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/53",
+            "predicted_12_over_pm1_w": "3/53",
+            "ok": true
+          },
+          "8": {
+            "measured": "2/53",
+            "predicted_12_over_pm1_w": "2/53",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          8
+        ],
+        "pendant_classes": [
+          8
+        ],
+        "no5_weights": [
+          "3"
+        ]
+      },
+      "109": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          3,
+          4
+        ],
+        "golden_factor": false,
+        "excess": [],
+        "photon_fractions": {},
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "113": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/28",
+            "predicted_12_over_pm1_w": "1/28",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          0
+        ],
+        "pendant_classes": [
+          0
+        ],
+        "no5_weights": [
+          "3"
+        ]
+      },
+      "127": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          3,
+          7
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/21",
+            "predicted_12_over_pm1_w": "1/21",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "131": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          10
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            6,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/65",
+            "predicted_12_over_pm1_w": "3/65",
+            "ok": true
+          },
+          "6": {
+            "measured": "2/65",
+            "predicted_12_over_pm1_w": "2/65",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "pendant_classes": [
+          6
+        ],
+        "no5_weights": [
+          "1",
+          "1",
+          "3",
+          "1"
+        ]
+      },
+      "139": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          3,
+          7
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/23",
+            "predicted_12_over_pm1_w": "1/23",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "151": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          3,
+          3,
+          6
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/25",
+            "predicted_12_over_pm1_w": "1/25",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "157": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          5,
+          7
+        ],
+        "golden_factor": false,
+        "excess": [],
+        "photon_fractions": {},
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      },
+      "163": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          5,
+          7
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/27",
+            "predicted_12_over_pm1_w": "1/27",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          4,
+          11
+        ],
+        "pendant_classes": [],
+        "no5_weights": [
+          "1",
+          "1"
+        ]
+      },
+      "167": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2,
+          12
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            11,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/83",
+            "predicted_12_over_pm1_w": "3/83",
+            "ok": true
+          },
+          "11": {
+            "measured": "2/83",
+            "predicted_12_over_pm1_w": "2/83",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          11
+        ],
+        "pendant_classes": [
+          11
+        ],
+        "no5_weights": [
+          "3"
+        ]
+      },
+      "179": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          1,
+          3,
+          11
+        ],
+        "golden_factor": false,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            13,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/89",
+            "predicted_12_over_pm1_w": "3/89",
+            "ok": true
+          },
+          "13": {
+            "measured": "2/89",
+            "predicted_12_over_pm1_w": "2/89",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          4,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "pendant_classes": [
+          13
+        ],
+        "no5_weights": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "3",
+          "1"
+        ]
+      },
+      "191": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2,
+          14
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ],
+          [
+            6,
+            "3"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "3/95",
+            "predicted_12_over_pm1_w": "3/95",
+            "ok": true
+          },
+          "6": {
+            "measured": "2/95",
+            "predicted_12_over_pm1_w": "2/95",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [
+          3,
+          6
+        ],
+        "pendant_classes": [
+          6
+        ],
+        "no5_weights": [
+          "1",
+          "3"
+        ]
+      },
+      "199": {
+        "rowsum3": true,
+        "weights_ok": true,
+        "eichler": true,
+        "charpoly_degrees": [
+          1,
+          2,
+          4,
+          10
+        ],
+        "golden_factor": true,
+        "excess": [
+          [
+            0,
+            "2"
+          ]
+        ],
+        "photon_fractions": {
+          "0": {
+            "measured": "1/33",
+            "predicted_12_over_pm1_w": "1/33",
+            "ok": true
+          }
+        },
+        "no_5_return_classes": [],
+        "pendant_classes": [],
+        "no5_weights": []
+      }
+    },
+    "law_fails": [],
+    "golden_primes": [
+      23,
+      67,
+      107,
+      167,
+      191,
+      199
+    ],
+    "runtime_seconds": 0.9735782146453857
+  },
+  "params": {
+    "scan": [
+      23,
+      31,
+      43,
+      47,
+      59,
+      61,
+      67,
+      71,
+      79,
+      83,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      139,
+      151,
+      157,
+      163,
+      167,
+      179,
+      191,
+      199
+    ]
+  },
+  "all_pass": false
+}

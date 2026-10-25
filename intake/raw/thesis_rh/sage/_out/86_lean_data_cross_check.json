@@ -1,0 +1,72 @@
+{
+  "checks": {
+    "A  BrandtData.lean B167 literal == fresh hecke_matrix(2), 225 entries": true,
+    "B  eichlerWeights == solved-from-Eichler == receipt 68 monodromy_weights": true,
+    "C  B*D == D*B^T exactly over ZZ (fresh)": true,
+    "D0 receipt-81 weights == BrandtData weights": true,
+    "D  L*diag(D)*L^T == 3D - BD exactly (QQ); pivots 14 pos + 1 zero; Lean embeds data": true,
+    "E  charpoly == (x-3)(x^2+x-1)Q12, Q12 irreducible deg 12 (fresh)": true
+  },
+  "data": {
+    "lean_B167_shape": [
+      15,
+      15
+    ],
+    "weights_lean": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1
+    ],
+    "weights_solved": [
+      "2",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "3",
+      "1",
+      "1",
+      "1"
+    ],
+    "weights_receipt68": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      1
+    ],
+    "ldl_pivots": {
+      "positive": 14,
+      "zero": 1
+    }
+  },
+  "all_pass": true
+}

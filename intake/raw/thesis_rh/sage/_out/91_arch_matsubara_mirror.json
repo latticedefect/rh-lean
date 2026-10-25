@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "A  arch = digamma tower (s_m = 2m+1/2), 21/21 entries (dev < 1e-14)": true,
+    "B  mirror: M1 = +M0 (even) / -M0 (odd); pole difference-form = +/- image-form": false,
+    "C  even-sector tower mode = half-line NEUMANN resolvent (dps 15, dev < 1e-10)": true,
+    "D  QW_5 even rebuilt from the tower matches 90 (qmin abs < 5e-15; rungs rel < 1e-6)": true,
+    "E  anatomy exact: pole - primes + arch(tower) = q_min on the minimizer": true
+  },
+  "data": {
+    "tower_vs_uform_maxdev": 1.1544698524272114e-18,
+    "mirror": {
+      "M1_minus_M0_even": 0.0,
+      "M1_plus_M0_odd": 2.465190328815662e-32,
+      "pole_diff_vs_image_even": 0.0,
+      "pole_diff_vs_neg_image_odd": 0.0
+    },
+    "neumann_halfline_maxdev": 3.932645181725647e-11,
+    "even_eigs_tower": [
+      4.805644784236486e-13,
+      1.7700072540919643e-08,
+      5.400313901944311e-05,
+      0.020478985080937248,
+      1.4190974182463036,
+      1.7526034272119762
+    ],
+    "even_eigs_90_uform": [
+      4.811542925432079e-13,
+      1.770007511079809e-08,
+      5.400313902443618e-05,
+      0.020478985080951338,
+      1.4190974182463179,
+      1.7526034272119944
+    ],
+    "qmin_tower_str": "4.8056447842364870533e-13",
+    "minimizer_anatomy": {
+      "q_total": 6.425694608661384e-13,
+      "q_total_str": "6.4256946086613837548e-13",
+      "pole": 2.0,
+      "primes": 0.07607538532111961,
+      "arch": -1.9239246146782378,
+      "A0_min": 1.3370945064226853,
+      "arch_const_term": -2.302403936268058,
+      "tower_sum": 0.37847932158982034,
+      "tower_modes_m0_to_m9": [
+        0.453023132312774,
+        0.0682166309835546,
+        0.004093224788062416,
+        -0.00979601836182828,
+        -0.012132524203568671,
+        -0.011484868862135523,
+        -0.01014901011598749,
+        -0.008786596752865096,
+        -0.00757765054244021,
+        -0.006552403047026262
+      ],
+      "tower_tail_m10_up": -0.08037459460871922,
+      "balance_residual": 1.9576741701590887e-28
+    }
+  },
+  "all_pass": false
+}

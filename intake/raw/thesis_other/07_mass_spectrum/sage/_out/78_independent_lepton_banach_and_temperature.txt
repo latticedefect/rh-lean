@@ -1,0 +1,55 @@
+(3) THE EXACT IDENTITIES (symbolic, generic 3x3 symmetric matrix and generic eigenvalues)
+  -u d/du log det(I - uB) == Tr[x(xI-B)^-1] - H  (H = 3 here): True
+  -u d/du log det(I - uB) == Tr[uB(I-uB)^-1]         : True
+  d/dn log det(I - phi^-n B) = (log phi) Tr[uB(I-uB)^-1] : chain rule du/dn = -u log phi, checked numerically below
+  single factor: 1 - u_lep a == (1 - a t + 2t^2)/(1 + 2t^2) : True
+  resolvent summand a u/(1 - a u) == (N_a + 4t^2/(1+2t^2)) / ((1-2t^2)/(1+2t^2)) : True
+  Hartnoll-Yang charged-pair occupation with r = sqrt2 t, 2 sqrt2 cos th = a:
+    (2 r cos th - 2 r^2)/(1 - 2 r cos th + r^2) = (a t - 4 t^2)/(1 - a t + 2 t^2) == N_a : True
+    and 1 - 2 r cos th + r^2 = 1 - a t + 2 t^2 == D_a : True
+  x = 1/u_lep = 1/t + 2t ; with t = 2^-s : x = 2^s + 2^{1-s} ; invariant under s -> 1-s.
+    x(s) - x(1-s) == 0 symbolically : True
+    minimum of 2^s + 2^{1-s} at s = 1/2 is 2 sqrt2 = 2.828427124746190 (the Deligne edge)
+
+=== MUON : level 263 ===
+  dim S_2(Gamma_0(263)) = 22 ; H = dim Brandt = 23 ; charpoly(B) == (T-3) charpoly(T_2|S_2) : True
+  H = 23 ; Eisenstein eigenvalue 3 present once : True ; max |cuspidal| = 2.570767676003483 < 2 sqrt2 = 2.828427124746190 : True
+  b = 144/13 = 11.07692307692307664979 ; c = 3/13 ; delta = -52126126923151/2751882854400000000 = -0.00001894198615315556
+  (2) BISECTION root of n - F(n) on [b-1/100, b+1/100] : n* = 11.07952565046653566637
+      residual |n* - F(n*)| = 0.000e+00 ; note value n* = 11.07952565046654
+      m/m_e = phi^n* = 206.76828270846717969 ; m = 105.658375500000000 MeV
+  (3) F_n at the root = -0.00144924308776934240 ; V'' = 1 - F_n = 1.00144924308776934
+      d/dn log det(I - phi^-n B) at n*: finite difference 0.00546651851384875095 vs (log phi)[Z_p - H] 0.00546651851384875095  |diff| 8.61e-27
+  (4) interval self-map: F([b-.01,b+.01]) = [11.07933767061097, 11.07972126780111] inside [11.06692307692307, 11.08692307692308] : True
+      contraction: |F'| <= 0.001728874144 < 1 : True   (note's rigorous bound: 0.001729)
+  (5) t = 2^-s = 0.00483655796472376593 ; s = 7.69180359538817521 ; beta = s - 1/2 = 7.19180359538817521 ; r = sqrt2 t = 2^{1/2-s} = 0.00683992586891596319
+      check 2^s + 2^{1-s} - x = 3.039e-64 ; 2^-s - t = 4.637e-69
+      occupation identity: |sum_a N_a-form  -  sum_a l/(x-l)| = 0.000e+00
+      determinant identity: |prod(1 - l/x) - prod(1 - l t + 2t^2)/(1+2t^2)^H| = 4.154e-66
+      n log phi / log 2 = 7.691871089699398   (= s + log_2(1 + 2^{1-2s}) = 7.691871089699398)
+
+=== TAU : level 349 ===
+  dim S_2(Gamma_0(349)) = 28 ; H = dim Brandt = 29 ; charpoly(B) == (T-3) charpoly(T_2|S_2) : True
+  H = 29 ; Eisenstein eigenvalue 3 present once : True ; max |cuspidal| = 2.797426875982688 < 2 sqrt2 = 2.828427124746190 : True
+  b = 305/18 = 16.94444444444444286546 ; c = 33/46 ; delta = -2020198381732277/5503765708800000000 = -0.00036705748184414375
+  (2) BISECTION root of n - F(n) on [b-1/100, b+1/100] : n* = 16.94470160162334451123
+      residual |n* - F(n*)| = 1.899e-65 ; note value n* = 16.94470160162334
+      m/m_e = phi^n* = 3477.2282753236821525 ; m = 1776.86000000000000 MeV
+  (3) F_n at the root = -0.000302920890689900765 ; V'' = 1 - F_n = 1.00030292089068990
+      d/dn log det(I - phi^-n B) at n*: finite difference 0.00041871078490246690 vs (log phi)[Z_p - H] 0.00041871078490246690  |diff| 8.35e-27
+  (4) interval self-map: F([b-.01,b+.01]) = [16.94465793780163, 16.94474543607488] inside [16.93444444444444, 16.95444444444445] : True
+      contraction: |F'| <= 0.0003661527917 < 1 : True   (note's rigorous bound: 0.000367)
+  (5) t = 2^-s = 0.000287585423283050090 ; s = 11.7637218271735256 ; beta = s - 1/2 = 11.2637218271735256 ; r = sqrt2 t = 2^{1/2-s} = 0.000406707205947696699
+      check 2^s + 2^{1-s} - x = 2.674e-62 ; 2^-s - t = 2.318e-69
+      occupation identity: |sum_a N_a-form  -  sum_a l/(x-l)| = 9.853e-69
+      determinant identity: |prod(1 - l/x) - prod(1 - l t + 2t^2)/(1+2t^2)^H| = 1.187e-65
+      n log phi / log 2 = 11.76372206581078   (= s + log_2(1 + 2^{1-2s}) = 11.76372206581078)
+
+(5b) THE s-TABLE
+  mode                    x = m/m_e                        s           beta = s - 1/2
+  photon                          3                        1                      1/2
+  electron                        1 1/2 + 1.744837513313082 i       -- (critical line)
+     cos^2(tau log 2) = x^2/8 = 0.125000000000000  (= 1/8)
+  muon       206.76828270846717969020806405523227748685144760879156630348030901      7.69180359538817521      7.19180359538817521
+  tau        3477.2282753236821524323275318309245117561632697841107968009788478      11.7637218271735256      11.2637218271735256
+  s_tau - s_mu = 4.071918231785350 ; s_mu - 1 = 6.691803595388175

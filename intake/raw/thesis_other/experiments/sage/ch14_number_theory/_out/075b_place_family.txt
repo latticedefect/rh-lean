@@ -1,0 +1,24 @@
+==========================================================================
+075b: THE PLACE FAMILY AT REAL q — E_q trace density off the integers
+==========================================================================
+
+[rail] E-weight telescope at real q: Sum E(det)=0, Sum E(avg)=q/(q-1) — exact (q = 1.2, 1.05 asserted)
+[P-1] q = 2 rail: max|paired - 034c saved| = 1.758e-07  (scale 11.70)
+
+[sweep] S = {inf, q} at real q; Lam in {8, 32}; ELL = 0.52 probes
+   q      N(q)pred  slope/2    atom/(N logq)   shapeZ    rmsT1/scl  aT1/N
+   2.00     4.000     4.002       0.9989       0.0135    0.1057    0.4979
+   1.50     6.000     6.000       1.0023       0.4532    0.4096    0.5687
+   1.20    12.000    12.001       1.0011       0.7481    0.5798    0.3572
+   1.10    22.000    22.006       0.9961       0.1080    0.0076    0.5042
+   1.05    42.000    41.993       0.9532       0.1079    0.0069    0.5051
+
+[P-2] slope/2 vs N(q) = 2(1-1/q)^{-1}: pred {4, 6, 12, 22, 42}
+[P-3] atom/(N(q) log q) -> 1 = the von Mangoldt weight at REAL q
+[P-4] shapeZ: small only at q = 2 (the support trick needs the atom
+      to BE zeta's channel); rmsT1 falling with q = the arch-limit morph
+[P-5] aT1/N: the in-band arch coefficient per Tamagawa unit — the
+      endpoint question's measured branch (1 = one arch, 2 = two-arch
+      / golden shape).
+
+[JSON -> _out/075b_place_family.json]

@@ -1,0 +1,1521 @@
+{
+  "range": "prime levels 5 <= P < 1000",
+  "levels_checked": 166,
+  "strict_golden_levels": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499,
+    677
+  ],
+  "universal_checked_conditions": [
+    "B2 nonnegative with B2*1=3*1",
+    "H=(3I-B2)D symmetric, rank H-1, photon D^-1*1 in kernel",
+    "underlying off-diagonal graph connected",
+    "class covariance C=m diag(1/w)-(1/w)(1/w)^T has rank H-1 and kills constants"
+  ],
+  "deduction": "S=D^-1/2 B2 D^1/2 is symmetric and similar to nonnegative row-sum-3 B2. Its spectrum is real in [-3,3], with 3 simple. Thus (I-(3I-S)/4)^k tends to the projector onto D^-1/2*1; the complementary limit is Hopf-horizontal class covariance.",
+  "boundary": "fixed-generator spectral flow only; no evolving Ollivier/Chern-Ricci flow, horizon transfer, or RH proof",
+  "levels": [
+    {
+      "level": 5,
+      "dimension": 1,
+      "golden_dimension": 0,
+      "photon_mass": "1/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 0,
+      "covariance_rank": 0
+    },
+    {
+      "level": 7,
+      "dimension": 1,
+      "golden_dimension": 0,
+      "photon_mass": "1/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 0,
+      "covariance_rank": 0
+    },
+    {
+      "level": 11,
+      "dimension": 2,
+      "golden_dimension": 0,
+      "photon_mass": "5/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 1,
+      "covariance_rank": 1
+    },
+    {
+      "level": 13,
+      "dimension": 1,
+      "golden_dimension": 0,
+      "photon_mass": "1",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 0,
+      "covariance_rank": 0
+    },
+    {
+      "level": 17,
+      "dimension": 2,
+      "golden_dimension": 0,
+      "photon_mass": "4/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 1,
+      "covariance_rank": 1
+    },
+    {
+      "level": 19,
+      "dimension": 2,
+      "golden_dimension": 0,
+      "photon_mass": "3/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 1,
+      "covariance_rank": 1
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "golden_dimension": 2,
+      "photon_mass": "11/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 2,
+      "covariance_rank": 2
+    },
+    {
+      "level": 29,
+      "dimension": 3,
+      "golden_dimension": 0,
+      "photon_mass": "7/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 2,
+      "covariance_rank": 2
+    },
+    {
+      "level": 31,
+      "dimension": 3,
+      "golden_dimension": 0,
+      "photon_mass": "5/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 2,
+      "covariance_rank": 2
+    },
+    {
+      "level": 37,
+      "dimension": 3,
+      "golden_dimension": 0,
+      "photon_mass": "3",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 2,
+      "covariance_rank": 2
+    },
+    {
+      "level": 41,
+      "dimension": 4,
+      "golden_dimension": 0,
+      "photon_mass": "10/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 3,
+      "covariance_rank": 3
+    },
+    {
+      "level": 43,
+      "dimension": 4,
+      "golden_dimension": 0,
+      "photon_mass": "7/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 3,
+      "covariance_rank": 3
+    },
+    {
+      "level": 47,
+      "dimension": 5,
+      "golden_dimension": 0,
+      "photon_mass": "23/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 4,
+      "covariance_rank": 4
+    },
+    {
+      "level": 53,
+      "dimension": 5,
+      "golden_dimension": 0,
+      "photon_mass": "13/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 4,
+      "covariance_rank": 4
+    },
+    {
+      "level": 59,
+      "dimension": 6,
+      "golden_dimension": 0,
+      "photon_mass": "29/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 5,
+      "covariance_rank": 5
+    },
+    {
+      "level": 61,
+      "dimension": 5,
+      "golden_dimension": 0,
+      "photon_mass": "5",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 4,
+      "covariance_rank": 4
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "golden_dimension": 2,
+      "photon_mass": "11/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 5,
+      "covariance_rank": 5
+    },
+    {
+      "level": 71,
+      "dimension": 7,
+      "golden_dimension": 0,
+      "photon_mass": "35/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 6,
+      "covariance_rank": 6
+    },
+    {
+      "level": 73,
+      "dimension": 6,
+      "golden_dimension": 0,
+      "photon_mass": "6",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 5,
+      "covariance_rank": 5
+    },
+    {
+      "level": 79,
+      "dimension": 7,
+      "golden_dimension": 0,
+      "photon_mass": "13/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 6,
+      "covariance_rank": 6
+    },
+    {
+      "level": 83,
+      "dimension": 8,
+      "golden_dimension": 0,
+      "photon_mass": "41/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 7,
+      "covariance_rank": 7
+    },
+    {
+      "level": 89,
+      "dimension": 8,
+      "golden_dimension": 0,
+      "photon_mass": "22/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 7,
+      "covariance_rank": 7
+    },
+    {
+      "level": 97,
+      "dimension": 8,
+      "golden_dimension": 0,
+      "photon_mass": "8",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 7,
+      "covariance_rank": 7
+    },
+    {
+      "level": 101,
+      "dimension": 9,
+      "golden_dimension": 0,
+      "photon_mass": "25/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 8,
+      "covariance_rank": 8
+    },
+    {
+      "level": 103,
+      "dimension": 9,
+      "golden_dimension": 0,
+      "photon_mass": "17/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 8,
+      "covariance_rank": 8
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "golden_dimension": 2,
+      "photon_mass": "53/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 9,
+      "covariance_rank": 9
+    },
+    {
+      "level": 109,
+      "dimension": 9,
+      "golden_dimension": 0,
+      "photon_mass": "9",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 8,
+      "covariance_rank": 8
+    },
+    {
+      "level": 113,
+      "dimension": 10,
+      "golden_dimension": 0,
+      "photon_mass": "28/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 9,
+      "covariance_rank": 9
+    },
+    {
+      "level": 127,
+      "dimension": 11,
+      "golden_dimension": 0,
+      "photon_mass": "21/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 10,
+      "covariance_rank": 10
+    },
+    {
+      "level": 131,
+      "dimension": 12,
+      "golden_dimension": 0,
+      "photon_mass": "65/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 11,
+      "covariance_rank": 11
+    },
+    {
+      "level": 137,
+      "dimension": 12,
+      "golden_dimension": 0,
+      "photon_mass": "34/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 11,
+      "covariance_rank": 11
+    },
+    {
+      "level": 139,
+      "dimension": 12,
+      "golden_dimension": 0,
+      "photon_mass": "23/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 11,
+      "covariance_rank": 11
+    },
+    {
+      "level": 149,
+      "dimension": 13,
+      "golden_dimension": 0,
+      "photon_mass": "37/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 12,
+      "covariance_rank": 12
+    },
+    {
+      "level": 151,
+      "dimension": 13,
+      "golden_dimension": 0,
+      "photon_mass": "25/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 12,
+      "covariance_rank": 12
+    },
+    {
+      "level": 157,
+      "dimension": 13,
+      "golden_dimension": 0,
+      "photon_mass": "13",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 12,
+      "covariance_rank": 12
+    },
+    {
+      "level": 163,
+      "dimension": 14,
+      "golden_dimension": 0,
+      "photon_mass": "27/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 13,
+      "covariance_rank": 13
+    },
+    {
+      "level": 167,
+      "dimension": 15,
+      "golden_dimension": 2,
+      "photon_mass": "83/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 14,
+      "covariance_rank": 14
+    },
+    {
+      "level": 173,
+      "dimension": 15,
+      "golden_dimension": 0,
+      "photon_mass": "43/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 14,
+      "covariance_rank": 14
+    },
+    {
+      "level": 179,
+      "dimension": 16,
+      "golden_dimension": 0,
+      "photon_mass": "89/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 15,
+      "covariance_rank": 15
+    },
+    {
+      "level": 181,
+      "dimension": 15,
+      "golden_dimension": 0,
+      "photon_mass": "15",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 14,
+      "covariance_rank": 14
+    },
+    {
+      "level": 191,
+      "dimension": 17,
+      "golden_dimension": 2,
+      "photon_mass": "95/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 16,
+      "covariance_rank": 16
+    },
+    {
+      "level": 193,
+      "dimension": 16,
+      "golden_dimension": 0,
+      "photon_mass": "16",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 15,
+      "covariance_rank": 15
+    },
+    {
+      "level": 197,
+      "dimension": 17,
+      "golden_dimension": 0,
+      "photon_mass": "49/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 16,
+      "covariance_rank": 16
+    },
+    {
+      "level": 199,
+      "dimension": 17,
+      "golden_dimension": 2,
+      "photon_mass": "33/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 16,
+      "covariance_rank": 16
+    },
+    {
+      "level": 211,
+      "dimension": 18,
+      "golden_dimension": 0,
+      "photon_mass": "35/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 17,
+      "covariance_rank": 17
+    },
+    {
+      "level": 223,
+      "dimension": 19,
+      "golden_dimension": 0,
+      "photon_mass": "37/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 18,
+      "covariance_rank": 18
+    },
+    {
+      "level": 227,
+      "dimension": 20,
+      "golden_dimension": 0,
+      "photon_mass": "113/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 19,
+      "covariance_rank": 19
+    },
+    {
+      "level": 229,
+      "dimension": 19,
+      "golden_dimension": 0,
+      "photon_mass": "19",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 18,
+      "covariance_rank": 18
+    },
+    {
+      "level": 233,
+      "dimension": 20,
+      "golden_dimension": 0,
+      "photon_mass": "58/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 19,
+      "covariance_rank": 19
+    },
+    {
+      "level": 239,
+      "dimension": 21,
+      "golden_dimension": 0,
+      "photon_mass": "119/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 20,
+      "covariance_rank": 20
+    },
+    {
+      "level": 241,
+      "dimension": 20,
+      "golden_dimension": 0,
+      "photon_mass": "20",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 19,
+      "covariance_rank": 19
+    },
+    {
+      "level": 251,
+      "dimension": 22,
+      "golden_dimension": 4,
+      "photon_mass": "125/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 21,
+      "covariance_rank": 21
+    },
+    {
+      "level": 257,
+      "dimension": 22,
+      "golden_dimension": 0,
+      "photon_mass": "64/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 21,
+      "covariance_rank": 21
+    },
+    {
+      "level": 263,
+      "dimension": 23,
+      "golden_dimension": 0,
+      "photon_mass": "131/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 22,
+      "covariance_rank": 22
+    },
+    {
+      "level": 269,
+      "dimension": 23,
+      "golden_dimension": 0,
+      "photon_mass": "67/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 22,
+      "covariance_rank": 22
+    },
+    {
+      "level": 271,
+      "dimension": 23,
+      "golden_dimension": 0,
+      "photon_mass": "45/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 22,
+      "covariance_rank": 22
+    },
+    {
+      "level": 277,
+      "dimension": 23,
+      "golden_dimension": 0,
+      "photon_mass": "23",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 22,
+      "covariance_rank": 22
+    },
+    {
+      "level": 281,
+      "dimension": 24,
+      "golden_dimension": 0,
+      "photon_mass": "70/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 23,
+      "covariance_rank": 23
+    },
+    {
+      "level": 283,
+      "dimension": 24,
+      "golden_dimension": 0,
+      "photon_mass": "47/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 23,
+      "covariance_rank": 23
+    },
+    {
+      "level": 293,
+      "dimension": 25,
+      "golden_dimension": 0,
+      "photon_mass": "73/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 24,
+      "covariance_rank": 24
+    },
+    {
+      "level": 307,
+      "dimension": 26,
+      "golden_dimension": 0,
+      "photon_mass": "51/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 25,
+      "covariance_rank": 25
+    },
+    {
+      "level": 311,
+      "dimension": 27,
+      "golden_dimension": 0,
+      "photon_mass": "155/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 26,
+      "covariance_rank": 26
+    },
+    {
+      "level": 313,
+      "dimension": 26,
+      "golden_dimension": 0,
+      "photon_mass": "26",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 25,
+      "covariance_rank": 25
+    },
+    {
+      "level": 317,
+      "dimension": 27,
+      "golden_dimension": 0,
+      "photon_mass": "79/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 26,
+      "covariance_rank": 26
+    },
+    {
+      "level": 331,
+      "dimension": 28,
+      "golden_dimension": 0,
+      "photon_mass": "55/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 27,
+      "covariance_rank": 27
+    },
+    {
+      "level": 337,
+      "dimension": 28,
+      "golden_dimension": 0,
+      "photon_mass": "28",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 27,
+      "covariance_rank": 27
+    },
+    {
+      "level": 347,
+      "dimension": 30,
+      "golden_dimension": 0,
+      "photon_mass": "173/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 29,
+      "covariance_rank": 29
+    },
+    {
+      "level": 349,
+      "dimension": 29,
+      "golden_dimension": 0,
+      "photon_mass": "29",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 28,
+      "covariance_rank": 28
+    },
+    {
+      "level": 353,
+      "dimension": 30,
+      "golden_dimension": 0,
+      "photon_mass": "88/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 29,
+      "covariance_rank": 29
+    },
+    {
+      "level": 359,
+      "dimension": 31,
+      "golden_dimension": 0,
+      "photon_mass": "179/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 30,
+      "covariance_rank": 30
+    },
+    {
+      "level": 367,
+      "dimension": 31,
+      "golden_dimension": 0,
+      "photon_mass": "61/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 30,
+      "covariance_rank": 30
+    },
+    {
+      "level": 373,
+      "dimension": 31,
+      "golden_dimension": 0,
+      "photon_mass": "31",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 30,
+      "covariance_rank": 30
+    },
+    {
+      "level": 379,
+      "dimension": 32,
+      "golden_dimension": 0,
+      "photon_mass": "63/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 31,
+      "covariance_rank": 31
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "golden_dimension": 2,
+      "photon_mass": "191/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 32,
+      "covariance_rank": 32
+    },
+    {
+      "level": 389,
+      "dimension": 33,
+      "golden_dimension": 0,
+      "photon_mass": "97/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 32,
+      "covariance_rank": 32
+    },
+    {
+      "level": 397,
+      "dimension": 33,
+      "golden_dimension": 0,
+      "photon_mass": "33",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 32,
+      "covariance_rank": 32
+    },
+    {
+      "level": 401,
+      "dimension": 34,
+      "golden_dimension": 0,
+      "photon_mass": "100/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 33,
+      "covariance_rank": 33
+    },
+    {
+      "level": 409,
+      "dimension": 34,
+      "golden_dimension": 0,
+      "photon_mass": "34",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 33,
+      "covariance_rank": 33
+    },
+    {
+      "level": 419,
+      "dimension": 36,
+      "golden_dimension": 0,
+      "photon_mass": "209/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 35,
+      "covariance_rank": 35
+    },
+    {
+      "level": 421,
+      "dimension": 35,
+      "golden_dimension": 0,
+      "photon_mass": "35",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 34,
+      "covariance_rank": 34
+    },
+    {
+      "level": 431,
+      "dimension": 37,
+      "golden_dimension": 0,
+      "photon_mass": "215/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 36,
+      "covariance_rank": 36
+    },
+    {
+      "level": 433,
+      "dimension": 36,
+      "golden_dimension": 0,
+      "photon_mass": "36",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 35,
+      "covariance_rank": 35
+    },
+    {
+      "level": 439,
+      "dimension": 37,
+      "golden_dimension": 0,
+      "photon_mass": "73/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 36,
+      "covariance_rank": 36
+    },
+    {
+      "level": 443,
+      "dimension": 38,
+      "golden_dimension": 0,
+      "photon_mass": "221/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 37,
+      "covariance_rank": 37
+    },
+    {
+      "level": 449,
+      "dimension": 38,
+      "golden_dimension": 0,
+      "photon_mass": "112/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 37,
+      "covariance_rank": 37
+    },
+    {
+      "level": 457,
+      "dimension": 38,
+      "golden_dimension": 0,
+      "photon_mass": "38",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 37,
+      "covariance_rank": 37
+    },
+    {
+      "level": 461,
+      "dimension": 39,
+      "golden_dimension": 2,
+      "photon_mass": "115/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 38,
+      "covariance_rank": 38
+    },
+    {
+      "level": 463,
+      "dimension": 39,
+      "golden_dimension": 0,
+      "photon_mass": "77/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 38,
+      "covariance_rank": 38
+    },
+    {
+      "level": 467,
+      "dimension": 40,
+      "golden_dimension": 0,
+      "photon_mass": "233/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 39,
+      "covariance_rank": 39
+    },
+    {
+      "level": 479,
+      "dimension": 41,
+      "golden_dimension": 0,
+      "photon_mass": "239/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 40,
+      "covariance_rank": 40
+    },
+    {
+      "level": 487,
+      "dimension": 41,
+      "golden_dimension": 0,
+      "photon_mass": "81/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 40,
+      "covariance_rank": 40
+    },
+    {
+      "level": 491,
+      "dimension": 42,
+      "golden_dimension": 0,
+      "photon_mass": "245/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 41,
+      "covariance_rank": 41
+    },
+    {
+      "level": 499,
+      "dimension": 42,
+      "golden_dimension": 2,
+      "photon_mass": "83/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 41,
+      "covariance_rank": 41
+    },
+    {
+      "level": 503,
+      "dimension": 43,
+      "golden_dimension": 0,
+      "photon_mass": "251/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 42,
+      "covariance_rank": 42
+    },
+    {
+      "level": 509,
+      "dimension": 43,
+      "golden_dimension": 0,
+      "photon_mass": "127/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 42,
+      "covariance_rank": 42
+    },
+    {
+      "level": 521,
+      "dimension": 44,
+      "golden_dimension": 0,
+      "photon_mass": "130/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 43,
+      "covariance_rank": 43
+    },
+    {
+      "level": 523,
+      "dimension": 44,
+      "golden_dimension": 0,
+      "photon_mass": "87/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 43,
+      "covariance_rank": 43
+    },
+    {
+      "level": 541,
+      "dimension": 45,
+      "golden_dimension": 0,
+      "photon_mass": "45",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 44,
+      "covariance_rank": 44
+    },
+    {
+      "level": 547,
+      "dimension": 46,
+      "golden_dimension": 0,
+      "photon_mass": "91/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 45,
+      "covariance_rank": 45
+    },
+    {
+      "level": 557,
+      "dimension": 47,
+      "golden_dimension": 0,
+      "photon_mass": "139/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 46,
+      "covariance_rank": 46
+    },
+    {
+      "level": 563,
+      "dimension": 48,
+      "golden_dimension": 0,
+      "photon_mass": "281/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 47,
+      "covariance_rank": 47
+    },
+    {
+      "level": 569,
+      "dimension": 48,
+      "golden_dimension": 0,
+      "photon_mass": "142/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 47,
+      "covariance_rank": 47
+    },
+    {
+      "level": 571,
+      "dimension": 48,
+      "golden_dimension": 0,
+      "photon_mass": "95/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 47,
+      "covariance_rank": 47
+    },
+    {
+      "level": 577,
+      "dimension": 48,
+      "golden_dimension": 0,
+      "photon_mass": "48",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 47,
+      "covariance_rank": 47
+    },
+    {
+      "level": 587,
+      "dimension": 50,
+      "golden_dimension": 0,
+      "photon_mass": "293/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 49,
+      "covariance_rank": 49
+    },
+    {
+      "level": 593,
+      "dimension": 50,
+      "golden_dimension": 0,
+      "photon_mass": "148/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 49,
+      "covariance_rank": 49
+    },
+    {
+      "level": 599,
+      "dimension": 51,
+      "golden_dimension": 0,
+      "photon_mass": "299/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 50,
+      "covariance_rank": 50
+    },
+    {
+      "level": 601,
+      "dimension": 50,
+      "golden_dimension": 0,
+      "photon_mass": "50",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 49,
+      "covariance_rank": 49
+    },
+    {
+      "level": 607,
+      "dimension": 51,
+      "golden_dimension": 0,
+      "photon_mass": "101/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 50,
+      "covariance_rank": 50
+    },
+    {
+      "level": 613,
+      "dimension": 51,
+      "golden_dimension": 0,
+      "photon_mass": "51",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 50,
+      "covariance_rank": 50
+    },
+    {
+      "level": 617,
+      "dimension": 52,
+      "golden_dimension": 0,
+      "photon_mass": "154/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 51,
+      "covariance_rank": 51
+    },
+    {
+      "level": 619,
+      "dimension": 52,
+      "golden_dimension": 0,
+      "photon_mass": "103/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 51,
+      "covariance_rank": 51
+    },
+    {
+      "level": 631,
+      "dimension": 53,
+      "golden_dimension": 0,
+      "photon_mass": "105/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 52,
+      "covariance_rank": 52
+    },
+    {
+      "level": 641,
+      "dimension": 54,
+      "golden_dimension": 0,
+      "photon_mass": "160/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 53,
+      "covariance_rank": 53
+    },
+    {
+      "level": 643,
+      "dimension": 54,
+      "golden_dimension": 0,
+      "photon_mass": "107/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 53,
+      "covariance_rank": 53
+    },
+    {
+      "level": 647,
+      "dimension": 55,
+      "golden_dimension": 0,
+      "photon_mass": "323/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 54,
+      "covariance_rank": 54
+    },
+    {
+      "level": 653,
+      "dimension": 55,
+      "golden_dimension": 0,
+      "photon_mass": "163/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 54,
+      "covariance_rank": 54
+    },
+    {
+      "level": 659,
+      "dimension": 56,
+      "golden_dimension": 0,
+      "photon_mass": "329/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 55,
+      "covariance_rank": 55
+    },
+    {
+      "level": 661,
+      "dimension": 55,
+      "golden_dimension": 0,
+      "photon_mass": "55",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 54,
+      "covariance_rank": 54
+    },
+    {
+      "level": 673,
+      "dimension": 56,
+      "golden_dimension": 0,
+      "photon_mass": "56",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 55,
+      "covariance_rank": 55
+    },
+    {
+      "level": 677,
+      "dimension": 57,
+      "golden_dimension": 2,
+      "photon_mass": "169/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 56,
+      "covariance_rank": 56
+    },
+    {
+      "level": 683,
+      "dimension": 58,
+      "golden_dimension": 0,
+      "photon_mass": "341/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 57,
+      "covariance_rank": 57
+    },
+    {
+      "level": 691,
+      "dimension": 58,
+      "golden_dimension": 0,
+      "photon_mass": "115/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 57,
+      "covariance_rank": 57
+    },
+    {
+      "level": 701,
+      "dimension": 59,
+      "golden_dimension": 0,
+      "photon_mass": "175/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 58,
+      "covariance_rank": 58
+    },
+    {
+      "level": 709,
+      "dimension": 59,
+      "golden_dimension": 0,
+      "photon_mass": "59",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 58,
+      "covariance_rank": 58
+    },
+    {
+      "level": 719,
+      "dimension": 61,
+      "golden_dimension": 0,
+      "photon_mass": "359/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 60,
+      "covariance_rank": 60
+    },
+    {
+      "level": 727,
+      "dimension": 61,
+      "golden_dimension": 0,
+      "photon_mass": "121/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 60,
+      "covariance_rank": 60
+    },
+    {
+      "level": 733,
+      "dimension": 61,
+      "golden_dimension": 0,
+      "photon_mass": "61",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 60,
+      "covariance_rank": 60
+    },
+    {
+      "level": 739,
+      "dimension": 62,
+      "golden_dimension": 0,
+      "photon_mass": "123/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 61,
+      "covariance_rank": 61
+    },
+    {
+      "level": 743,
+      "dimension": 63,
+      "golden_dimension": 0,
+      "photon_mass": "371/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 62,
+      "covariance_rank": 62
+    },
+    {
+      "level": 751,
+      "dimension": 63,
+      "golden_dimension": 0,
+      "photon_mass": "125/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 62,
+      "covariance_rank": 62
+    },
+    {
+      "level": 757,
+      "dimension": 63,
+      "golden_dimension": 0,
+      "photon_mass": "63",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 62,
+      "covariance_rank": 62
+    },
+    {
+      "level": 761,
+      "dimension": 64,
+      "golden_dimension": 0,
+      "photon_mass": "190/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 63,
+      "covariance_rank": 63
+    },
+    {
+      "level": 769,
+      "dimension": 64,
+      "golden_dimension": 0,
+      "photon_mass": "64",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 63,
+      "covariance_rank": 63
+    },
+    {
+      "level": 773,
+      "dimension": 65,
+      "golden_dimension": 0,
+      "photon_mass": "193/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 64,
+      "covariance_rank": 64
+    },
+    {
+      "level": 787,
+      "dimension": 66,
+      "golden_dimension": 0,
+      "photon_mass": "131/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 65,
+      "covariance_rank": 65
+    },
+    {
+      "level": 797,
+      "dimension": 67,
+      "golden_dimension": 0,
+      "photon_mass": "199/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 66,
+      "covariance_rank": 66
+    },
+    {
+      "level": 809,
+      "dimension": 68,
+      "golden_dimension": 0,
+      "photon_mass": "202/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 67,
+      "covariance_rank": 67
+    },
+    {
+      "level": 811,
+      "dimension": 68,
+      "golden_dimension": 0,
+      "photon_mass": "135/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 67,
+      "covariance_rank": 67
+    },
+    {
+      "level": 821,
+      "dimension": 69,
+      "golden_dimension": 0,
+      "photon_mass": "205/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 68,
+      "covariance_rank": 68
+    },
+    {
+      "level": 823,
+      "dimension": 69,
+      "golden_dimension": 0,
+      "photon_mass": "137/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 68,
+      "covariance_rank": 68
+    },
+    {
+      "level": 827,
+      "dimension": 70,
+      "golden_dimension": 0,
+      "photon_mass": "413/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 69,
+      "covariance_rank": 69
+    },
+    {
+      "level": 829,
+      "dimension": 69,
+      "golden_dimension": 0,
+      "photon_mass": "69",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 68,
+      "covariance_rank": 68
+    },
+    {
+      "level": 839,
+      "dimension": 71,
+      "golden_dimension": 0,
+      "photon_mass": "419/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 70,
+      "covariance_rank": 70
+    },
+    {
+      "level": 853,
+      "dimension": 71,
+      "golden_dimension": 0,
+      "photon_mass": "71",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 70,
+      "covariance_rank": 70
+    },
+    {
+      "level": 857,
+      "dimension": 72,
+      "golden_dimension": 0,
+      "photon_mass": "214/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 71,
+      "covariance_rank": 71
+    },
+    {
+      "level": 859,
+      "dimension": 72,
+      "golden_dimension": 0,
+      "photon_mass": "143/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 71,
+      "covariance_rank": 71
+    },
+    {
+      "level": 863,
+      "dimension": 73,
+      "golden_dimension": 0,
+      "photon_mass": "431/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 72,
+      "covariance_rank": 72
+    },
+    {
+      "level": 877,
+      "dimension": 73,
+      "golden_dimension": 0,
+      "photon_mass": "73",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 72,
+      "covariance_rank": 72
+    },
+    {
+      "level": 881,
+      "dimension": 74,
+      "golden_dimension": 0,
+      "photon_mass": "220/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 73,
+      "covariance_rank": 73
+    },
+    {
+      "level": 883,
+      "dimension": 74,
+      "golden_dimension": 0,
+      "photon_mass": "147/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 73,
+      "covariance_rank": 73
+    },
+    {
+      "level": 887,
+      "dimension": 75,
+      "golden_dimension": 0,
+      "photon_mass": "443/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 74,
+      "covariance_rank": 74
+    },
+    {
+      "level": 907,
+      "dimension": 76,
+      "golden_dimension": 0,
+      "photon_mass": "151/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 75,
+      "covariance_rank": 75
+    },
+    {
+      "level": 911,
+      "dimension": 77,
+      "golden_dimension": 0,
+      "photon_mass": "455/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 76,
+      "covariance_rank": 76
+    },
+    {
+      "level": 919,
+      "dimension": 77,
+      "golden_dimension": 0,
+      "photon_mass": "153/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 76,
+      "covariance_rank": 76
+    },
+    {
+      "level": 929,
+      "dimension": 78,
+      "golden_dimension": 0,
+      "photon_mass": "232/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 77,
+      "covariance_rank": 77
+    },
+    {
+      "level": 937,
+      "dimension": 78,
+      "golden_dimension": 0,
+      "photon_mass": "78",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 77,
+      "covariance_rank": 77
+    },
+    {
+      "level": 941,
+      "dimension": 79,
+      "golden_dimension": 0,
+      "photon_mass": "235/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 78,
+      "covariance_rank": 78
+    },
+    {
+      "level": 947,
+      "dimension": 80,
+      "golden_dimension": 0,
+      "photon_mass": "473/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 79,
+      "covariance_rank": 79
+    },
+    {
+      "level": 953,
+      "dimension": 80,
+      "golden_dimension": 0,
+      "photon_mass": "238/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 79,
+      "covariance_rank": 79
+    },
+    {
+      "level": 967,
+      "dimension": 81,
+      "golden_dimension": 0,
+      "photon_mass": "161/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 80,
+      "covariance_rank": 80
+    },
+    {
+      "level": 971,
+      "dimension": 82,
+      "golden_dimension": 0,
+      "photon_mass": "485/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 81,
+      "covariance_rank": 81
+    },
+    {
+      "level": 977,
+      "dimension": 82,
+      "golden_dimension": 0,
+      "photon_mass": "244/3",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 81,
+      "covariance_rank": 81
+    },
+    {
+      "level": 983,
+      "dimension": 83,
+      "golden_dimension": 0,
+      "photon_mass": "491/6",
+      "nonunit_weights": 2,
+      "flow_generator_rank": 82,
+      "covariance_rank": 82
+    },
+    {
+      "level": 991,
+      "dimension": 83,
+      "golden_dimension": 0,
+      "photon_mass": "165/2",
+      "nonunit_weights": 1,
+      "flow_generator_rank": 82,
+      "covariance_rank": 82
+    },
+    {
+      "level": 997,
+      "dimension": 83,
+      "golden_dimension": 0,
+      "photon_mass": "83",
+      "nonunit_weights": 0,
+      "flow_generator_rank": 82,
+      "covariance_rank": 82
+    }
+  ]
+}

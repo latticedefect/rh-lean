@@ -1,0 +1,30 @@
+[A/B] S = {inf, 2}: Q = MB + (2 lnLam + kappa) F0G - paired/4 vs Z
+   Z-Gram: bottom = +1.85e-06, top = 1.153   (the limit target, PSD)
+   Lam=   8 : ||Q-Z||_F = 3.987e-01  max|Q-Z| = 7.458e-02  bottom(Q) = -4.7198e-02  (2nd +2.03e-05)  pole-frac 0.99
+   Lam=  16 : ||Q-Z||_F = 3.987e-01  max|Q-Z| = 7.458e-02  bottom(Q) = -4.7292e-02  (2nd +2.03e-05)  pole-frac 0.99
+   Lam=  32 : ||Q-Z||_F = 3.987e-01  max|Q-Z| = 7.458e-02  bottom(Q) = -4.7655e-02  (2nd +2.00e-05)  pole-frac 0.99
+   [registered floor: the 034c kappa-model in-band grade ~2e-3*scale;
+    scale = 0.62]
+   P-2 VERDICT: STRUCTURAL DIP — the deficiency correction measured (branch ii):
+   read size/pole-frac/Lam-trend above
+
+[C] the rung world: S = {inf, q*}, q* = 2^{1/50} (075b density)
+   N(q*) = 145.2718 canonical; kappa_q fitted ONCE in-band (disclosed);
+   atom-blur floor ~ few % (uniform 0.005 panels vs spacing 0.0139)
+   kappa_q = +0.09250 (disclosed) ; ||Q_rung - Q_arch-world||_F = 3.897e-01
+   bottom(Q_rung) = -3.3715e-01   vs bottom(arch-world form) = -6.6223e-02
+   => the rung world's renormalized compression vs its own q -> 1
+      limit shape, both with canonical counterterms — the form-level
+      face of 075b's P-4 morph.
+
+[JSON -> _out/077_compression_form.json]
+
+THE STANDING: the forced object exists in-engine as a matrix — the
+renormalized compression form with every constant canonical. Its
+distance to the zero-side Gram (P-1) is the trace formula at form
+level; its finite-Lam bottom (P-2) is the certificate's first measured
+face; the rung instance (P-3) ties it to the transport family. What any
+of this can claim is bounded by the 032 method point — the in-cone
+statement at verified heights is consistency, not RH evidence; the new
+content is the finite-Lam structure and the canonical-constant
+closure.

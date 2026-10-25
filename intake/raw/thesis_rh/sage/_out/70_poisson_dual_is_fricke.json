@@ -1,0 +1,185 @@
+{
+  "checks": {
+    "W = B_167(167) is an exact involution: W^2 = I": true,
+    "W is a permutation matrix": true,
+    "trace(W) = 11 (= beta_0, the F_p-rational fixed classes)": true,
+    "W eigen-signature (13, 2): thirteen +1, two -1": true,
+    "pi: 11 fixed classes + 2 swapped pairs": true,
+    "(p/4) * Gs^{-1} integral even Hessian for all 225 (dual stays in the genus)": true,
+    "det((p/4) Gs^{-1}) = p^2/16 for all 225 (covol = p/4 = p/sigma_1)": true,
+    "rep numbers: dual(L_ij) matches a Fricke-twisted partner on all 225": true,
+    "exact isometry: dual(L_ij) ~ winning partner globally, all 225": true,
+    "Poisson summation on the Hom-lattices, rel err < 1e-10 (sampled pairs/t)": true
+  },
+  "data": {
+    "pi": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      5,
+      4,
+      8,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "fixed_classes": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "swapped_pairs": [
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "dual_partner_match_over_225": {
+      "pi(i),j": 225,
+      "i,pi(j)": 225,
+      "pi(i),pi(j)": 209,
+      "i,j": 209
+    },
+    "dual_partner_winners": [
+      "pi(i),j",
+      "i,pi(j)"
+    ],
+    "poisson_rows": [
+      {
+        "pair": [
+          0,
+          11
+        ],
+        "t": 0.1238117172054619,
+        "rel_err": 0.0
+      },
+      {
+        "pair": [
+          0,
+          11
+        ],
+        "t": 0.15476464650682736,
+        "rel_err": 0.0
+      },
+      {
+        "pair": [
+          0,
+          11
+        ],
+        "t": 0.1934558081335342,
+        "rel_err": 2.002963118406517e-16
+      },
+      {
+        "pair": [
+          0,
+          0
+        ],
+        "t": 0.1238117172054619,
+        "rel_err": 8.797348508725862e-16
+      },
+      {
+        "pair": [
+          0,
+          0
+        ],
+        "t": 0.15476464650682736,
+        "rel_err": 0.0
+      },
+      {
+        "pair": [
+          0,
+          0
+        ],
+        "t": 0.1934558081335342,
+        "rel_err": 8.591160653052589e-16
+      },
+      {
+        "pair": [
+          3,
+          11
+        ],
+        "t": 0.1238117172054619,
+        "rel_err": 9.045897416484318e-16
+      },
+      {
+        "pair": [
+          3,
+          11
+        ],
+        "t": 0.15476464650682736,
+        "rel_err": 0.0
+      },
+      {
+        "pair": [
+          3,
+          11
+        ],
+        "t": 0.1934558081335342,
+        "rel_err": 1.2115041182791507e-15
+      },
+      {
+        "pair": [
+          5,
+          7
+        ],
+        "t": 0.1238117172054619,
+        "rel_err": 5.41782407074593e-16
+      },
+      {
+        "pair": [
+          5,
+          7
+        ],
+        "t": 0.15476464650682736,
+        "rel_err": 1.1473658086212857e-16
+      },
+      {
+        "pair": [
+          5,
+          7
+        ],
+        "t": 0.1934558081335342,
+        "rel_err": 7.054458425450432e-16
+      }
+    ],
+    "poisson_max_rel_err": 1.2115041182791507e-15,
+    "shed": [
+      0,
+      11,
+      12
+    ],
+    "rho_min_pairs_69": [
+      [
+        0,
+        11
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        10,
+        11
+      ]
+    ]
+  },
+  "all_pass": true
+}

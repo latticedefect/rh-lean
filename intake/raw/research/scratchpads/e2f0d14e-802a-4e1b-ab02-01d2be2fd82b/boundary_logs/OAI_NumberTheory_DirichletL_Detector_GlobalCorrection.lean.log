@@ -1,0 +1,39 @@
+OAI/NumberTheory/DirichletL/Detector/GlobalCorrection.lean:58:4: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/Detector/GlobalCorrection.lean:90:4: error: Tactic `apply` failed: could not unify the conclusion of `unramifiedClosed_analytic_x`
+  AnalyticOnNhd ℂ (fun x => unramifiedClosed ?Q ?A ?eta ?v x ?w ?z) {x | 7 / 8 < x.re}
+with the goal
+  AnalyticOnNhd ℂ (fun s => idealClosedCorrection η (↑P) s w z) {z | 437 / 500 < z.re}
+
+Note: The full type of `unramifiedClosed_analytic_x` is
+  ∀ (Q : ℝ) (A eta v w z : ℂ),
+    4 ≤ Q →
+      ‖A‖ ≤ 1 →
+        ‖eta‖ ≤ 1 →
+          ‖v‖ ≤ 1 → 4 / 25 ≤ z.re → AnalyticOnNhd ℂ (fun x => unramifiedClosed Q A eta v x w z) {x | 7 / 8 < x.re}
+
+case hF
+η : HeckeFamily.Character
+S : Finset Id
+hS : CorrectionTail S
+w z : ℂ
+hw : 9 / 10 ≤ w.re
+hz : 4 / 25 ≤ z.re
+P : { P // ↑P ∉ S }
+⊢ AnalyticOnNhd ℂ (fun s => idealClosedCorrection η (↑P) s w z) {z | 437 / 500 < z.re}
+OAI/NumberTheory/DirichletL/Detector/GlobalCorrection.lean:110:6: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/Detector/GlobalCorrection.lean:126:6: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re

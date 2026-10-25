@@ -1,0 +1,21 @@
+import RHClose.HomShellArithmetic167
+
+#print axioms RHClose.HomShellArithmetic167.AmbientQuaternion
+#print axioms RHClose.HomShellArithmetic167.reducedNorm
+#print axioms RHClose.HomShellArithmetic167.reducedNorm_eq_coordinates
+#print axioms RHClose.HomShellArithmetic167.coefficientCoordinates
+#print axioms RHClose.HomShellArithmetic167.beta
+#print axioms RHClose.HomShellArithmetic167.normalizedReducedNorm
+#print axioms RHClose.HomShellArithmetic167.normalizedReducedNorm_eq_quadraticValue_div_two
+#print axioms RHClose.HomShellArithmetic167.beta_injective
+#print axioms RHClose.HomShellArithmetic167.mem_homShell_iff_normalizedReducedNorm_eq_two
+#print axioms RHClose.HomShellArithmetic167.quaternionShell
+#print axioms RHClose.HomShellArithmetic167.mem_quaternionShell_iff
+#print axioms RHClose.HomShellArithmetic167.quaternionShell_card_eq_brandt
+#print axioms RHClose.HomShellArithmetic167.brandtConductance_eq_quaternionShell
+#print axioms RHClose.HomShellArithmetic167.rawBrandtDirichlet
+#print axioms RHClose.HomShellArithmetic167.quaternionShellEnergy
+#print axioms RHClose.HomShellArithmetic167.rawBrandtDirichlet_eq_quaternionShellEnergy
+#print axioms RHClose.HomShellArithmetic167.normalizedBrandtDirichlet
+#print axioms RHClose.HomShellArithmetic167.normalizedBrandtDirichlet_eq_quaternionShellEnergy
+

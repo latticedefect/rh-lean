@@ -1,0 +1,342 @@
+                                                Thermodynamic solution of the homogeneity, isotropy and flatness puzzles
+                                                              (and a clue to the cosmological constant)
+
+                                                                                     Latham Boyle1 and Neil Turok1,2
+                                                            1
+                                                             Perimeter Institute for Theoretical Physics, Waterloo, Ontario, Canada, N2L 2Y5
+                                                      2
+                                                        Higgs Centre for Theoretical Physics, University of Edinburgh, Edinburgh, Scotland, EH8 9YL
+                                                                                           (Dated: October 2022)
+                                                       We obtain the analytic solution of the Friedmann equation for fully realistic cosmologies includ-
+                                                     ing radiation, non-relativistic matter, a cosmological constant λ and arbitrary spatial curvature κ.
+                                                     The general solution for the scale factor a(τ ), with τ the conformal time, is an elliptic function,
+                                                     meromorphic and doubly periodic in the complex τ -plane, with one period along the real τ -axis,
+                                                     and the other along the imaginary τ -axis. The periodicity in imaginary time allows us to compute
+                                                     the thermodynamic temperature and entropy of such spacetimes, just as Gibbons and Hawking did
+                                                     for black holes and the de Sitter universe. The gravitational entropy favors universes like our own
+                                                     which are spatially flat, homogeneous, and isotropic, with a small positive cosmological constant.
+
+
+
+
+arXiv:2210.01142v2 [gr-qc] 6 Oct 2022
+                                                           INTRODUCTION                                  matter to consist of radiation with energy density r/a4
+                                                                                                         and non-relativistic matter (baryons and dark matter)
+                                           Soon after the discovery of black hole thermodynam-           with energy µ/a3 , where r and µ are positive constants.
+                                        ics [1–4], Gibbons and Hawking [5] showed that one could         Then the action becomes
+                                        elegantly compute the temperature and entropy of a gen-                               Z    
+                                                                                                                                       ȧ2
+                                                                                                                                                  
+                                        eral (charged, spinning) black hole, and of de Sitter (dS)                   S = V3 dτ −3 + nV (a)                    (3)
+                                                                                                                                        n
+                                        spacetime, by noticing that these spacetimes are periodic
+                                        in the imaginary time direction (see also the preceding          where V3 is the comoving spatial volume [28], ȧ = da/dτ ,
+                                        work of Gibbons and Perry [6, 7]). In this paper, we find        and
+                                        the exact solution of the Friedmann equation for a general
+                                        FRW universe including arbitrary amounts of radiation,                       V (a) = −λa4 + 3κa2 − µa − r              (4a)
+                                        non-relativistic matter (including baryons and dark mat-                            = −λ(a4 − 3κ̃a2 + µ̃a + r̃)        (4b)
+                                        ter), a cosmological constant and spatial curvature [8, 9].
+                                        Noticing that the scale factor a(τ ) is periodic in the imag-    where we have defined κ̃ ≡ κ/λ, µ̃ = µ/λ, r̃ = r/λ.
+                                        inary τ direction, we are able to compute the correspond-        Varying with respect to n (and then choosing the gauge
+                                        ing temperature and gravitational entropy. Remarkably,           n = 1) yields the Friedmann equation
+                                        the entropy obtained in this way favors universes like                                 3ȧ2 + V (a) = 0                 (5)
+                                        our own: homogeneous, isotropic and spatially flat, with
+                                        small positive cosmological constant.                            while varying with respect to a (and again taking n = 1)
+                                           In earlier papers [10, 11], we obtained similar results       yields the acceleration equation
+                                        in the context of a simplified cosmology with radiation,
+                                        a cosmological constant λ, and spatial curvature κ but                                 6ä + V 0 (a) = 0.               (6)
+                                        without non-relativistic matter. Our new result strength-
+                                                                                                         First consider the critical “Einstein static universe”
+                                        ens the case that we have been developing [10–15] for a
+                                                                                                         (ESU) solutions, with constant scale factor aesu : these
+                                        simpler theory of the universe, not requiring inflation.
+                                                                                                         require κ > 0 and λ > 0, with the parameters related by
+                                                                                                                                   q
+                                                  GENERAL SOLUTION FOR a(τ )                                2κ̃3   (1+8x)+(1+ 83 x) 1+ 32 3 x         κ̃r̃
+                                                                                                              2
+                                                                                                                 =           q                   (x ≡ 2 ). (7)
+                                                                                                            µ̃          1 + 3 1 + 32 x                µ̃
+                                                                                                                                       3
+                                          The action for Einstein gravity coupled to matter is
+                                                                                                         Eq. (7) defines an important boundary between different
+                                                          4 √
+                                                      Z                            
+                                                                    R
+                                                 S = d x −g           − λ + Lmatter          (1)         dynamical phases. If the lhs of Eq. (7) is greater than the
+                                                                    2
+                                                                                                         rhs (which can only happen when κ and λ are both pos-
+                                        where λ is the dark energy (or cosmological constant).           itive), we call it a “turnaround” universe: its curvature
+                                        We shall use Planck units with ~ = c = kB = 8πGN = 1             κ is sufficiently positive to cause a non-singular reversal
+                                        throughout. Now take the FRW line element                        from expansion to re-contraction, or contraction to re-
+                                                                                                         expansion. Otherwise (i.e., if λ > 0 and κ < κesu , the
+                                                    ds2 = a2 (τ )(−n2 dτ 2 + γij dxi dxj )       (2)
+                                                                                                         positive, critical value set by Eq. (7)), the universe ex-
+                                        where n is the lapse and γij is the metric on a maximally-       pands monotonically from the bang (a = 0) to the dS-like
+                                        symmetric 3-space of constant curvature κ; and take the          boundary (a → ∞), or the reverse.
+                                                                                                                            2
+
+  To find the general solutions for a(τ ), first re-arrange
+the Friedmann equation (5) as
+                   p                √
+                da/ −V (a) = dτ / 3.                    (8)
+
+Then, express V (a) in terms of its four roots as
+                                 4
+                                 Y
+                    V (a) = −λ       (a − ai ),           (9)
+                                 i=1
+
+where {a1 , a2 , a3 , a4 } ≡ {a++ , a+− , a−+ , a−− } and
+                          q
+   a±± = 12 (e± ) ± −(e± )2 − 2µ̃/(e± ) + 6κ̃ ,
+                                                     
+                                                          (10)
+                                                                    FIG. 1: Top: The real and imaginary parts of a(τ ),
+where we define e± ≡ ±(2κ̃ + z − P/z)1/2 , with z =              with (black) rectangular fundamental domain. (For this
+                                                       2
+(−Q + Q2 + P 3 )1/3 , P = − 43 r̃ − κ̃2 , and Q = − µ̃2 +          example, r = 14 , µ = 12 , κ = 1, λ = 1: a “turnaround”
+        p
+
+κ̃3 − 4κ̃r̃; and on a±± , the first ± subscript refers to        cosmology.) The thick horizontal blue (resp. green) line
+e± while the second ± subscript is the sign in front of          shows the Lorentzian solution along which the universe
+                                                                     expands from a bang and re-collapses to a crunch,
+         p root in (10). Now we define aij ≡ ai − aj ,
+the square
+                                                                 (resp. collapses from past dS infinity and re-expands to
+sin ϕ ≡ (a13 (a2 − a))/(a23 (a1 − a)),
+                                                                       future dS infinity). The vertical red line is the
+                         a23 a14                                   integration contour used to compute the gravitational
+                    m =          ,                      (11a)
+                         a13 a24                                     entropy Sg and temperature Tg . Bottom: We can
+                         1λ          1/2                        regard a(τ ) as a meromorphic function with two poles,
+                     ζ =      a13 a24      .            (11b)     on the torus obtained by identifying opposite edges of
+                         2 3
+                                                                     the fundamental domain. The red contour may be
+Then we integrate (8) (e.g., using Eq. 5 in Sec. 3.147 of            deformed to any topologically equivalent contour.
+Ref. [16]) to obtain F (ϕ, m) = ζτ + C, where F (ϕ, m)
+is the elliptic integral of the first kind [17], and C is a
+constant. We invert this to obtain the Jacobi amplitude          EXPLICIT FORMULAE FOR GRAVITATIONAL
+ϕ = am(ζτ + C, m). Finally, taking sin of both sides                ENTROPY Sg AND TEMPERATURE Tg
+and using sin(am(u, m)) = sn(u, m), where sn is a Jacobi
+elliptic function [17], we obtain the general solution              We can express the quantum amplitude to go from
+                                                                 initial state |ii to final state |f i in time ∆t in two ways
+                    a2 a31 − a1 a32 sn2 (ζτ + C, m)
+          a(τ ) =                                   .    (12)
+                       a31 − a32 sn2 (ζτ + C, m)
+                                                                                                Z
+                                                                              hf |e−iH∆t |ii = D[ϕ]exp(iS[ϕ]),            (14)
+This solution is valid in general, even when the roots ai
+are complex. Assuming λ > 0, C = 0 for a “turnaround”            where the right-hand side is the usual path integral over
+universe and C = 2i K(1 − m) otherwise, with K(m) the            all interpolating configurations ϕ(x). Now, by a standard
+complete elliptic integral of the first kind [17].               argument [5], if we identify the initial and final states
+   The general solution for a(τ ) is thus an elliptic function   |f i = |ii, sum over all states |ii, and Wick rotate to
+– meromorphic and doubly periodic in the complex τ -             Euclidean time ∆t = −i∆tE = −i/T , (14) becomes
+plane, with one period oriented along the real τ -axis and                                   Z
+the other oriented along the imaginary τ -axis. As shown
+                                                                           X
+                                                                               hi|e−H/T |ii = D[ϕ]exp(−SE [ϕ]),       (15)
+in Fig. 1, these periods form the two sides of a rectangle,                 i
+containing two poles of opposite residue; the solution a(τ )
+may be regarded as the rectangular tiling of the complex         with −SE [ϕ] ≡ iS[ϕ], so the lhs – the partition function
+τ -plane by copies of this rectangle. Alternatively, we can      at temperature T – may be expressed as the the ampli-
+think of a(τ ) as a meromorphic function on the torus            tude to propagate along the Euclidean time direction tE
+formed by identifying the opposite edges of the rectangle        by an amount ∆tE = 1/T , and return to the initial state,
+(with the open circles indicating the two poles). The            while the rhs is the path integral over configurations pe-
+imaginary τ period is                                            riodic in Euclidean time, with period ∆tE .
+                                                                    For a cosmological spacetime, the full (gravity plus
+                    ∆τ = ±2iK(1 − m)/ζ.                  (13)    matter) Hamiltonian H vanishes due to time reparam-
+                                                                 eterization invariance, so the lhs of (15) just evaluates to
+                                                                                                                           3
+
+
+
+
+ FIG. 2: The entropy Sg (18), relative to the de Sitter          FIG. 3: Gravitational temperature    Tg , relative to the
+entropy Sλ = 24π 2 /λ, for κ > 0 (left) and κ < 0 (right),                                 −1
+                                                                                              p
+                                                                dS temperature Tλ = (2π)        λ/3, for κ > 0 (left) and
+     as a 3D plot (top) and contour plot (bottom).               κ < 0 (right), as 3D (top) and contour plot (bottom).
+
+
+the total number of states or, in other words, exp(Sg ),        explained in Sections 13.1-13.8 of Ref. [18]. The result is
+where Sg is the gravitational entropy. On the other hand,             √                                                   
+                                                                        3λ V3 a23                               a
+                                                                                                                   12
+just as in the black hole and de Sitter spacetimes [5], the     Sg = √             CK K(m̄) + CE E(m̄) + CΠ Π         , m̄
+rhs may be evaluated in the semiclassical approximation,               2 a13 a24                                 a13
+yielding ∼ exp(−SE ) = exp(iS), where S is the action                                                                   (18)
+(3) for the classical spacetime, evaluated over a full pe-      where K(m̄), E(m̄) and Π(n, m̄) are the complete elliptic
+riod in imaginary time. We conclude that                        integrals of the 1st, 2nd and 3rd kinds, respectively, and
+
+                       Z ∆τ
+                                                                                                    4
+                              dτ −3ȧ2 + V (a) ,                            CK = a13 (a234 − a212 − a14 a24 ),
+                                             
+            Sg = iV3                                    (16)                                                           (19a)
+                        0                                                                           3
+                                                                                     a13 a24
+                                                                            CE = 8κ̃         ,                         (19b)
+where the sign of ∆τ in (13) must be chosen so that                                    a23
+Sg > 0, since exp(Sg ) – the number of microstates cor-                     CΠ = (a213 − a224 )(a14 − a23 ),           (19c)
+responding to a given macroscopic spacetime – is ≥ 1.                             a12 a34
+                                                                             m̄ =         .                            (19d)
+   The integration contour is depicted by the red curve in                        a13 a24
+Fig. 1: as shown there, it is a non-contractible loop wind-
+                                                                Although we derived this result for the “turnaround” case
+ing once around the torus. Cauchy’s theorem guarantees
+                                                                where the roots a1 > a2 > a3 > a4 are all real, the
+that the integral Sg is invariant under contour deforma-
+                                                                resulting formula (18) is valid in general, even when some
+tions which avoid the two poles. Of all the topologically-
+                                                                or all of the roots are complex. Our result for Sg is
+distinct equivalence classes of contours we can choose,
+                                                                plotted in Fig. 2. (In this paper, the horizontal axes are
+the physically correct contour is the one that sticks to                                                3/4
+the region where the scale factor a (or more precisely its      always labeled by r̃3/4 |κ̃|−3/2 ∼ Sr /Sλ and µ̃|κ̃|−3/2 ∼
+                                                                     1/2
+real part) remains large and positive (since the formula        M/Sλ , where Sr and M are the total radiation entropy
+for the energy density of non-relativistic matter, µ/a3 ,       and non-relativistic mass in the universe, respectively,
+may be only trusted as long as a is neither too close to        and Sλ = 24π 2 /λ is the standard de Sitter entropy.)
+the bang nor negative). When λ > 0, there is always                As two checks on our formula, in the limit r̃, µ̃ ↓ 0 with
+precisely one such equivalence class.                           λ and κ positive, we recover the standard de Sitter en-
+   To evaluate (16), first imagine we are in the                tropy Sλ = 24π 2 /λ. Second, all Einstein static universes,
+“turnaround” case, so that κ > 0, λ > 0 and the roots           which are horizon-free, haveR Sg = 0.
+                                                                                                τ
+{a1 , a2 , a3 , a4 } are real, with a1 > a2 > a3 > a4 . Using      The physical time t = 0 a(τ )dτ has three periods
+Eq. (5), we can rewrite (16) as                                 (one real and two imaginary) since, from Fig. 1, it de-
+                                                                pends on how many times the integration contour wraps
+                     √    Z a1 p
+                                                                around, or through, the hole in the torus, and also how
+               Sg = 4 3V3     da V (a).                 (17)    it wraps around the poles in a(τ ). The first imaginary
+                                a2                                            R ∆τ
+                                                                period, ∆t = 0 a(τ )dτ , evaluated along the same con-
+This integral may be evaluated by following the algorithm       tour used to compute Sg , yields a global gravitational
+                                                                                                                             4
+
+“temperature,” illustrated in Fig. 3
+
+                         Tg ≡ i/∆t.                      (20)
+
+Since the Euclidean geometry is not invariant under
+imaginary time translations, quantum field correlators
+defined in the Euclidean region will not be time transla-
+tion invariant when they are continued to real time. As
+emphasized in Ref. [11], we are describing an out of equi-
+librium ensemble. Hence, Tg is a global quantity which
+is not locally measurable. Thep second imaginary period,
+∆tλ = 2πiR where R = ± 3/λ is the residue at the
+pole of a(τ ), yields the
+                       p standard de Sitter temperature
+Tλ = i/∆tλ = (2π)−1 λ/3, which can be interpreted as
+the temperature of quantum fields as we approach the dS
+asymptopia (the pole of a) [29].
+   Interestingly, the contour orientation needed to ensure         FIG. 4: The maximum curvature density |Ωmax  κ  | for
+Sg ≥ 0 implies that Tg is positive for a “turnaround”             κ > 0 (left) and κ < 0 (right), as a 3D plot (top) and
+universe, and negative otherwise. Negative temperatures                           contour plot (bottom).
+can occur in systems with a finite number of accessible
+states [19, 20], as exemplified by the set of λ > 0 uni-
+verses we study with finite Sg . The negativity of Tg for        and ζ) and anisotropies (i.e. tensor perturbations with
+universes like our own may be an important clue about            wavelengths longer than the Hubble radius) to these pre-
+how our macroscopic universe was born, as well as the            ferred nearly-flat backgrounds. To Rquadratic order, these
+microscopic ensemble that describes
+                             p         it.                       are described by the actions Sζ ∼R d4 x z 2 (ζ 02 −c2s (∇ζ)2 )
+   For λ < 0, Tλ = (2π)−1 λ/3 is imaginary, while Tg             for scalar perturbations and Sh ∼ d4 x a2 (h02−(∇h)2 ) for
+diverges in the µ → 0 limit and seems ill-defined for µ 6= 0     tensor perturbations [22]. As seen above, to ensure the
+(since one cannot find a suitable contour where Re(a)            leading order answer Sg is positive, the integration con-
+remains positive), casting doubt on any thermodynamic            tour in this (and any non-turnaround) case must run up
+interpretation of FRW cosmology with negative λ.                 the imaginary τ axis; and, as explained in Refs. [10, 12],
+                                                                 the perturbations h and ζ satisfy reflecting boundary con-
+                                                                 ditions at the bang that ensure they are even functions
+   HOMOGENEITY, ISOTROPY, FLATNESS, Λ
+                                                                 of τ , and hence are real along the imaginary τ axis. To-
+                                                                                               (2)      (2)
+                                                                 gether these facts imply Sh and Sζ both contribute
+  The ratio of curvature density to critical density is
+                                                                 negatively to Sg [11]. So for fixed values of the con-
+                       
+                    3κ̃ r̃    µ̃    3κ̃
+                                           −1                   served quantities characterizing the cosmology (e.g. r
+        Ωκ (a) = − 2       + 3 − 2 +1          .      (21)       and µ or, more physically, the total entropy in radiation
+                    a a4      a     a
+                                                                 Sr ∼ r3/4 V3 and the total mass in non-relativistic mat-
+Setting the time derivative of this expression to zero, we       ter M ∼ µV3 ), inhomogeneities and anisotropies decrease
+see that Ωκ reaches its maximal value when the scale             Sg , so are entropically disfavored.
+factor satisfies a = a∗ , where a∗ is the positive real solu-       So far, we have treated λ as a fixed constant, but
+tion of a4∗ − 12 µ̃a∗ − r̃ = 0. Thus, Ωmax κ = Ωκ (a∗ ) where    now consider it as another parameter in the ensemble
+      1
+               p
+a∗ = 2 (e∗ + −e∗ + µ̃/e∗ ), with e∗ = (z∗ − P∗ /z∗ )1/2 ,
+                       2
+                                                                 [23]. For λ < 0, the thermodynamic interpretation is
+                  p
+z∗ = (−Q∗ + Q2∗ + P∗3 )1/3 , P∗ = (4/3)r̃, and Q∗ =              suspect, and there is no reason to expect a large grav-
+−(1/8)µ̃2 . We plot |Ωmax  κ  | in Fig. 4.                       itational entropy. However, for λ > 0, the entropy
+   Comparing Fig. 2 and Fig. 4, note that the contours           Sg is huge, and increases as we decrease λ. For ex-
+have the same shape, and as Sg increases |Ωmax       κ   | de-   ample, for reasonably flat universes (|Ωmaxκ  |  1) we
+creases. Universes with entropy above some threshold             have Sg ∼ Sr λ−1/4 when (4r̃/9)1/2 & (µ̃/2)2/3 and
+Sg are universes with maximum curvature below some               Sg ∼ Mλ−1/2 when (4r̃/9)1/2 . (µ̃/2)2/3 . From this
+threshold |Ωmax
+              κ     |; and increasing the threshold Sg de-       we see that, for fixed Sr and M, Sg increases as λ ap-
+creases the threshold |Ωmax  κ   |. In other words, the most     proaches zero from above, and the highest entropy Sg
+entropically likely universes are those (like our own) in        is achieved in the limit λ → 0+ . In other words, the
+which the curvature never becomes significant through-           entropy Sg also seems to favor universes (like our own)
+out cosmic history. This solves the flatness problem.            with a tiny positive λ. Our result echoes and extends to
+   To go beyond this “zeroth order” result, next add small       a realistic universe those of [25–27]. We will discuss the
+inhomogeneities (i.e. tensor and scalar perturbations, h         associated statistical ensemble in a forthcoming paper.
+                                                                                                                               5
+
+  Acknowledgements: NT is supported by the STFC                [15] L. Boyle, M. Teuscher and N. Turok, “The Big Bang
+Consolidated Grant ‘Particle Physics at the Higgs Cen-              as a Mirror: a Solution of the Strong CP Problem,”
+tre’ and the Higgs Chair of Theoretical Physics. Research           [arXiv:2208.10396 [hep-ph]].
+at Perimeter Institute is supported by the Government of       [16] I.S. Gradshteyn and I.M Ryzhik, Table of Integrals, Se-
+                                                                    ries and Products, 7th Edition.
+Canada, through Innovation, Science and Economic De-           [17] M. Abramowitz and I. A. Stegun, Handbook of Mathe-
+velopment, Canada and the Province of Ontario through               matical Functions (1964).
+the Ministry of Research, Innovation and Science.              [18] Harry Bateman (original author) and Arthur Erdelyi
+                                                                    (editor), Higher Transcendental Functions, Volume 2
+                                                                    MaGraw-Hill Book Company (1953).
+                                                               [19] L. Onsager, “Statistical hydrodynamics,” Il Nuovo Ci-
+                                                                    mento 6.2, 279-287 (1949).
+ [1] J. M. Bardeen, B. Carter and S. W. Hawking, “The Four     [20] N.F. Ramsey, “Thermodynamics and statistical mechan-
+     laws of black hole mechanics,” Commun. Math. Phys. 31,         ics at negative absolute temperatures,” Physical Review
+     161-170 (1973) doi:10.1007/BF01645742                          103, 20 (1956).
+ [2] J. D. Bekenstein, “Black holes and entropy,” Phys. Rev.   [21] We only consider cosmologies in which space is compact.
+     D 7, 2333-2346 (1973) doi:10.1103/PhysRevD.7.2333         [22] V. F. Mukhanov, H. A. Feldman and R. H. Branden-
+ [3] S. W. Hawking, “Black hole explosions,” Nature 248,            berger, “Theory of cosmological perturbations. Part 1.
+     30-31 (1974) doi:10.1038/248030a0                              Classical perturbations. Part 2. Quantum theory of per-
+ [4] S. W. Hawking, “Particle Creation by Black Holes,”             turbations. Part 3. Extensions,” Phys. Rept. 215, 203
+     Commun. Math. Phys. 43, 199-220 (1975) [er-                    (1992).
+     ratum:     Commun. Math. Phys. 46, 206 (1976)]            [23] M. Henneaux and C. Teitelboim, “The Cosmological
+     doi:10.1007/BF02345020                                         Constant and General Covariance,” Phys. Lett. B 222,
+ [5] G. W. Gibbons and S. W. Hawking, “Action                       195-199 (1989) doi:10.1016/0370-2693(89)91251-3
+     Integrals and Partition Functions in Quantum              [24] W.P. Thurston and J.R. Weeks, “The mathematics
+     Gravity,” Phys. Rev. D 15, 2752-2756 (1977)                    of three-dimensional manifolds,” Scientific American
+     doi:10.1103/PhysRevD.15.2752                                   251.1, 108-121(1984).
+ [6] G. W. Gibbons and M. J. Perry, Phys. Rev. Lett. 36, 985   [25] E. Baum, “Zero Cosmological Constant from Mini-
+     (1976) doi:10.1103/PhysRevLett.36.985                          mum Action,” Phys. Lett. B 133, 185-186 (1983)
+ [7] G. W. Gibbons and M. J. Perry, Proc. Roy. Soc. Lond.           doi:10.1016/0370-2693(83)90556-7
+     A 358, 467-494 (1978) doi:10.1098/rspa.1978.0022 Copy     [26] S. W. Hawking, “The Cosmological Constant Is Probably
+     to ClipboardDownload                                           Zero,” Phys. Lett. B 134, 403 (1984) doi:10.1016/0370-
+ [8] E. W. Kolb and M. S. Turner, The Early Universe, Front.        2693(84)91370-4
+     Phys. 69, 1-547 (1990) doi:10.1201/9780429492860          [27] S. R. Coleman, “Why There Is Nothing Rather Than
+ [9] V. Mukhanov, Cambridge University Press, 2005, ISBN            Something: A Theory of the Cosmological Constant,”
+     978-0-521-56398-7 doi:10.1017/CBO9780511790553                 Nucl. Phys. B 310, 643-668 (1988) doi:10.1016/0550-
+[10] L. Boyle and N. Turok, “Two-Sheeted Universe, Analyt-          3213(88)90097-1
+     icity and the Arrow of Time,” [arXiv:2109.06204 [hep-     [28] At fixed τ , a closed (κ > 0) universe is a 3-sphere with
+     th]].                                                          comoving volume V3 = 2π 2 κ−3/2 , while an open (κ < 0)
+[11] N. Turok and L. Boyle, “Gravitational entropy                  universe may have many different compact topologies –
+     and the flatness, homogeneity and isotropy puzzles,”           see Ref. [24] – with comoving volume V3 = γ 2π 2 |κ|−3/2 ,
+     [arXiv:2201.07279 [hep-th]].                                   with γ ≥ 1. The pre-factor γ generally grows as the
+[12] L. Boyle, K. Finn and N. Turok, “CPT-Symmetric Uni-            topology of the negatively-curved 3-space becomes more
+     verse,” Phys. Rev. Lett. 121, no.25, 251301 (2018)             complex. Since this γ-dependence is relatively unimpor-
+     doi:10.1103/PhysRevLett.121.251301 [arXiv:1803.08928           tant for the considerations of this paper, in the plots we
+     [hep-ph]].                                                     present here, for simplicity we take γ to be unity.
+[13] L. Boyle, K. Finn and N. Turok, “The Big Bang, CPT,       [29] Note that, as µ̃ and r̃ both tend to 0, Tg /Tλ tends to
+     and neutrino dark matter,” Annals Phys. 438, 168767            2 (where one might naively expect it to tend to 1, since
+     (2022) doi:10.1016/j.aop.2022.168767 [arXiv:1803.08930         this is the dS limit). The reason is topological: as long
+     [hep-ph]].                                                     as either µ̃ or r̃ are positive, the Euclidean solution has
+[14] L. Boyle and N. Turok, “Cancelling the vacuum en-              topology S 3 × S 1 . It only converts to S 4 (the topology of
+     ergy and Weyl anomaly in the standard model with               Euclidean dS) when µ̃ and r̃ are strictly zero.
+     dimension-zero scalar fields,” [arXiv:2110.06258 [hep-
+     th]].
+

@@ -1,0 +1,90 @@
+{
+  "checks": {
+    "symmetry at dps 30 (< 1e-18)": true,
+    "parity block-diagonal at dps (< 1e-18)": true,
+    "positivity at the exp-small scale: all sector minima > 0": false,
+    "PINNING (i-even): global minimum lies in the EVEN sector, every x": false,
+    "PINNING (i-simple): eps1_even/eps0_even > 3 (simple minimum), every x": true,
+    "minimizer parity: even score > 0.99, every x": false,
+    "letter phenomenon: minimizer Mellin zeros hit gamma_1..gamma_3 (< 0.05) at x = 13": false,
+    "minima resolved above the instrument floor (else bounds only)": false
+  },
+  "data": {
+    "ladder": [
+      {
+        "x": 5,
+        "L": 1.6094379124341003,
+        "sym_err": 0.0,
+        "cross_parity": 8.56280890741443e-31,
+        "eps_even": [
+          8.883906382778149e-12,
+          1.770240171229691e-08,
+          5.399993628768249e-05
+        ],
+        "eps_odd": [
+          5.799234248409437e-11,
+          1.0839841816936277e-06,
+          0.0037798118582225717
+        ],
+        "eps0_global_is_even": true,
+        "even_simple_ratio": 1992.637129384187,
+        "q_min_constrained": 1.184301198027731e-11,
+        "minimizer_parity": 0.9989969380552153,
+        "minimizer_zeros": [
+          1.9680558685716862,
+          5.905483735709627,
+          9.847465075180768,
+          13.799778234219133,
+          14.134722018372347,
+          17.777268803800403
+        ],
+        "gamma_diffs": [
+          3.1233623474236083e-06,
+          2.6969163581469502e-05,
+          0.022177950715491335,
+          1.4544327312230756,
+          1.0557527306566037
+        ],
+        "resolved": false
+      },
+      {
+        "x": 13,
+        "L": 2.5649493574615367,
+        "sym_err": 0.0,
+        "cross_parity": 7.665064515658562e-31,
+        "eps_even": [
+          1.1284946995950422e-13,
+          1.538974199822808e-11,
+          1.472505140318541e-09
+        ],
+        "eps_odd": [
+          -3.9208573975686346e-13,
+          5.167645889799162e-12,
+          2.6411506647451984e-08
+        ],
+        "eps0_global_is_even": false,
+        "even_simple_ratio": 136.37407427567584,
+        "q_min_constrained": -1.5989294328331807e-08,
+        "minimizer_parity": -0.9306712772379291,
+        "minimizer_zeros": [
+          0.5645347214226217,
+          2.5959667510758506,
+          4.973528277161217,
+          7.395561953918996,
+          9.829641767083341,
+          12.268005143608933
+        ],
+        "gamma_diffs": [
+          3.4161601334403713e-06,
+          0.0022834309981121237,
+          0.414631285783269,
+          0.8386465765230113,
+          0.8488704764083792
+        ],
+        "resolved": false
+      }
+    ],
+    "floor": 1e-09
+  },
+  "all_pass": false
+}

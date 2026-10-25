@@ -1,0 +1,33 @@
+{
+  "tool": "lean_verify",
+  "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/BrandtSquaredFlowObstruction.lean",
+  "scan_source": true,
+  "results": {
+    "RHClose.BrandtSquaredFlowObstruction.brandtSquaredK_not_offDiagonal_nonneg": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.BrandtSquaredFlowObstruction.witness_squaredEntropyRate_pos": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    }
+  }
+}

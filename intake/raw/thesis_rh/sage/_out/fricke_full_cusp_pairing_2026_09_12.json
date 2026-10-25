@@ -1,0 +1,172 @@
+{
+  "teeth": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    13,
+    16
+  ],
+  "levels": [
+    {
+      "level": 23,
+      "cusp_dimension": 2,
+      "exact_ramified_multiplicativity_checked": true,
+      "forms": [
+        {
+          "orbit": 1,
+          "embedding": 1,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": 1,
+          "raw_coefficients": [
+            -1.618033988749895,
+            2.23606797749979,
+            0.6180339887498949,
+            -3.23606797749979,
+            -1.2360679774997898,
+            2.23606797749979,
+            2.0,
+            -0.7639320225002103,
+            3.0,
+            -4.854101966249685
+          ],
+          "petersson_unnormalized": 0.1354621031703548,
+          "harmonic_weight": 0.5874519122582382
+        },
+        {
+          "orbit": 1,
+          "embedding": 2,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": 1,
+          "raw_coefficients": [
+            0.6180339887498949,
+            -2.23606797749979,
+            -1.618033988749895,
+            1.2360679774997898,
+            3.23606797749979,
+            -2.23606797749979,
+            2.0,
+            -5.23606797749979,
+            3.0,
+            1.8541019662496845
+          ],
+          "petersson_unnormalized": 0.09477351777606008,
+          "harmonic_weight": 0.8396593627977482
+        }
+      ]
+    },
+    {
+      "level": 67,
+      "cusp_dimension": 5,
+      "exact_ramified_multiplicativity_checked": true,
+      "forms": [
+        {
+          "orbit": 1,
+          "embedding": 1,
+          "coefficient_field": "y",
+          "brandt_fricke_sign": 1,
+          "raw_coefficients": [
+            2.0,
+            -2.0,
+            2.0,
+            2.0,
+            -2.0,
+            0.0,
+            1.0,
+            -4.0,
+            2.0,
+            -4.0
+          ],
+          "petersson_unnormalized": 0.488809227377174,
+          "harmonic_weight": 0.16279862794927205
+        },
+        {
+          "orbit": 2,
+          "embedding": 1,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": 1,
+          "raw_coefficients": [
+            -1.618033988749895,
+            -0.6180339887498949,
+            0.6180339887498949,
+            4.23606797749979,
+            1.618033988749895,
+            2.23606797749979,
+            -2.618033988749895,
+            1.0,
+            -1.618033988749895,
+            -4.854101966249685
+          ],
+          "petersson_unnormalized": 0.4066899480021856,
+          "harmonic_weight": 0.19567110506876853
+        },
+        {
+          "orbit": 2,
+          "embedding": 2,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": 1,
+          "raw_coefficients": [
+            0.6180339887498949,
+            1.618033988749895,
+            -1.618033988749895,
+            -0.2360679774997897,
+            -0.6180339887498949,
+            -2.23606797749979,
+            -0.38196601125010515,
+            1.0,
+            0.6180339887498949,
+            1.8541019662496845
+          ],
+          "petersson_unnormalized": 0.17719046312873926,
+          "harmonic_weight": 0.4491069673887018
+        },
+        {
+          "orbit": 3,
+          "embedding": 1,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": -1,
+          "raw_coefficients": [
+            -2.618033988749895,
+            -0.38196601125010515,
+            4.854101966249685,
+            -3.0,
+            -3.8541019662496847,
+            -7.47213595499958,
+            -2.8541019662496847,
+            2.23606797749979,
+            -0.14589803375031546,
+            9.854101966249685
+          ],
+          "petersson_unnormalized": 0.9638960333505516,
+          "harmonic_weight": 0.08255814817427179
+        },
+        {
+          "orbit": 3,
+          "embedding": 2,
+          "coefficient_field": "y^2 - y - 1",
+          "brandt_fricke_sign": -1,
+          "raw_coefficients": [
+            -0.38196601125010515,
+            -2.618033988749895,
+            -1.8541019662496845,
+            -3.0,
+            2.8541019662496847,
+            1.4721359549995794,
+            3.8541019662496847,
+            -2.23606797749979,
+            -6.854101966249685,
+            3.1458980337503153
+          ],
+          "petersson_unnormalized": 0.4308634494803415,
+          "harmonic_weight": 0.1846930196606952
+        }
+      ]
+    }
+  ],
+  "normalization": "lambda(n)=a_n/sqrt(n), omega=1/(4*pi*Petersson norm)",
+  "status": "numerical Petersson norms; exact finite ramified coefficient checks"
+}

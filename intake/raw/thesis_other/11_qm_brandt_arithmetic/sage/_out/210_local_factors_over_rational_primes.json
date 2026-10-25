@@ -1,0 +1,77 @@
+{
+  "A1_level": 167,
+  "A2_brandt_dim": 15,
+  "A3_genus_dim_S2": 14,
+  "B_local_factor_q_2": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-2u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_2": true,
+  "C1_q2_factorisation_of_local_factor": [
+    [
+      "u - 1",
+      1
+    ],
+    [
+      "u - 1/2",
+      1
+    ],
+    [
+      "u^4 + 1/2*u^3 + 3/4*u^2 + 1/4*u + 1/4",
+      1
+    ],
+    [
+      "u^24 - u^23 + 7/4*u^22 - 11/8*u^21 + 27/16*u^20 - 35/32*u^19 + 71/64*u^18 - 87/128*u^17 + 175/256*u^16 - 223/512*u^15 + 447/1024*u^14 - 279/1024*u^13 + 989/4096*u^12 - 279/2048*u^11 + 447/4096*u^10 - 223/4096*u^9 + 175/4096*u^8 - 87/4096*u^7 + 71/4096*u^6 - 35/4096*u^5 + 27/4096*u^4 - 11/4096*u^3 + 7/4096*u^2 - 1/2048*u + 1/4096",
+      1
+    ]
+  ],
+  "C2_cuspidal_root_moduli_all_equal_1_over_sqrt_q": true,
+  "C3_target_and_spread": {
+    "1/sqrt(q)": "0.70710678118654757",
+    "max_dev": "2.097e-12"
+  },
+  "B_local_factor_q_3": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-3u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_3": true,
+  "B_local_factor_q_5": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-5u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_5": true,
+  "B_local_factor_q_7": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-7u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_7": true,
+  "B_local_factor_q_11": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-11u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_11": true,
+  "B_local_factor_q_13": {
+    "degree_lhs": 30,
+    "degree_rhs": 30,
+    "exact_match_over_QQ[u]": true,
+    "eisenstein_part": "(1-u)(1-13u)",
+    "cuspidal_degree": 14
+  },
+  "B_verdict_q_13": true,
+  "D1_note": "The rational primes enter as the Hecke place q, one exact finite determinant each. The pi_d of receipt 209 are orbit counts at fixed q=2 and are NOT indexed by rational primes."
+}

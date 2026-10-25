@@ -1,0 +1,37 @@
+==============================================================================
+08  CHAPTER 13'S IHARA CYCLE STATEMENTS, AUDITED AT 167
+==============================================================================
+
+(1) the two non-backtracking sequences at 167, two independent paths each
+      k    N_{B_k}=Tr p_k(B)   [t^k]Tr M(t)^-1   Ihara [t^k] t dlog zeta   Chebyshev-T path
+      ----------------------------------------------------------------------------------------
+       1              4                 4                       4                     4
+       2             20                20                       5                     5
+       3             18                18                      10                    10
+       4             38                38                      13                    13
+       5             60                60                      24                    24
+       6            144               144                      83                    83
+       7            264               264                     144                   144
+       8            446               446                     173                   173
+       9           1150              1150                     622                   622
+      10           1762              1762                     885                   885
+      paths agree: N_B True ;  Ihara True
+      the two SEQUENCES agree only at k = [1]
+
+(2) the Bass prefactor exponent
+      sum_ij B_ij = 45 ; H = 15 ; r - 1 = (sum B)/2 - H = 15/2   integer: False
+      (q-1)H/2 = 15/2
+      §13.1.34 writes zeta^{-1} = det(I - Bu + q u^2 I) with NO (1-u^2)^{r-1} factor;
+      that factor is present and its exponent is not an integer at 167.
+
+(3) the LINEAR determinant as an Euler product over prime DIRECTED flip-orbits
+      Tr(B^k), k=1..10 : [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710]
+      pi_d = (1/d) sum_{e|d} mu(d/e) Tr(B^e), d=1..12 : [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+      all nonnegative integers: True ; prod_d (1-t^d)^{-pi_d} = 1/det(I - tB) to O(t^17): True
+
+(4) the same inversion applied to the PENCIL (the non-backtracking object)
+      pi_d for the pencil (prefactor exponent 15/2), d=1..12 : ['4', '1/2', '2', '2', '4', '12', '20', '20', '68', '86', '139', '378']
+      pi_d with NO prefactor (the §13.1.34 displayed form), d=1..12 : ['4', '-7', '2', '2', '4', '12', '20', '20', '68', '86', '139', '378']
+      negative entries at d = [2]
+
+written: _out/162_ihara_cycle_statements_audit.{txt,json}

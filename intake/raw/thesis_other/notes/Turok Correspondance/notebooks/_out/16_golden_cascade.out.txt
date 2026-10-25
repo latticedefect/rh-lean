@@ -1,0 +1,35 @@
+======================================================================
+A. GOLDEN-PHI CENSUS, primes p < 600: T^2+T-1 | charpoly(B_2(p))
+======================================================================
+  p=   23  dim=  3  triangular=T_2  GP=-
+  p=   67  dim=  6  triangular=T_3  GP=-
+  p=  107  dim= 10  triangular=T_4  GP=-
+  p=  167  dim= 15  triangular=T_5  GP=GP(-3)
+  p=  191  dim= 17  triangular=-  GP=-
+  p=  199  dim= 17  triangular=-  GP=-
+  p=  251  dim= 22  triangular=-  GP=GP(4)
+  p=  383  dim= 33  triangular=-  GP=-
+  p=  461  dim= 39  triangular=-  GP=-
+  p=  499  dim= 42  triangular=-  GP=-
+
+Total golden-phi primes p < 600: 10
+
+======================================================================
+EXPECTED (chapter, receipt 160): 23,67,107,167 dims 3,6,10,15 (triangular);
+above 167: dims 15,22,57 named as GP numbers.
+apex set found: [(23, 3, 2, None), (67, 6, 3, None), (107, 10, 4, None), (167, 15, 5, -3)]
+GP-marked primes above 167 (p<600): [(251, 22, None, 4)]
+
+======================================================================
+B. CASCADE EMBEDDING: eigenvalues of B_2(p) vs B_2(167)
+======================================================================
+tolerance: exact < 1.0e-09 ; close in [1.0e-09, 0.3)
+eigenvalues B_2(167): [3.0, 2.639327, 2.411599, 1.859707, 1.604238, 1.559353, 0.618034, 0.466291, -0.06825, -0.977398, -1.189287, -1.326316, -1.618034, -2.430348, -2.548916]
+  p= 23 (dim= 3): eigenvalues=[3.0, 0.618034, -1.618034]
+    -> 3 exact, 0 close, 0 miss  (into B_2(167)'s 15 eigenvalues)
+  p= 67 (dim= 6): eigenvalues=[3.0, 2.0, 0.618034, -0.381966, -1.618034, -2.618034]
+    -> 3 exact, 2 close, 1 miss  (into B_2(167)'s 15 eigenvalues)
+  p=107 (dim=10): eigenvalues=[3.0, 2.217605, 1.695744, 1.079482, 0.618034, -0.400681, -0.896638, -1.618034, -2.185009, -2.510504]
+    -> 3 exact, 5 close, 2 miss  (into B_2(167)'s 15 eigenvalues)
+
+EXPECTED (chapter/receipt 160): 23->167 3/3 exact; 107->167 3 exact + 5 close + 2 miss.

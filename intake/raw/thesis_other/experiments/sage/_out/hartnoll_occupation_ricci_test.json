@@ -1,0 +1,173 @@
+{
+  "sage": "10.7",
+  "source_sha256": "e8c9d6dd63affe05e04e9986c8e6adf8782ae720ca3144f79148011356ecfc3d",
+  "u": "1/10",
+  "x": "0.14142135623730950488016887242096980785696718753769480731767",
+  "beta": "2.8219280948873623478703194294893901758648313930245806120548",
+  "m_n_cutoff": 50,
+  "golden": [
+    {
+      "mode": "negative_golden",
+      "lambda_exact": "-1/2*s5 - 1/2",
+      "lambda_dot_exact": "-1/9*s5 + 1/9",
+      "N_twisted_exact": "-245/5662*s5 - 419/5662",
+      "N_twisted": "-0.17075885808679768202406350209098599040673816639082016998346",
+      "N_twisted_dot_exact": "-774445/72131049*s5 + 1036595/72131049",
+      "N_twisted_dot": "-0.0096368578368356272128470293268657887417637539904535152335435",
+      "n_plus": "-0.085379429043398841012031751045492995203369083195410084991732 + 0.098151116685938622904975931596993839358114329929470299954039*I",
+      "n_minus": "-0.085379429043398841012031751045492995203369083195410084991732 - 0.098151116685938622904975931596993839358114329929470299954039*I",
+      "theta": "2.1798132455556890138342891833235637063805368062247348525602",
+      "theta_dot": "0.059201044696570538464432259742348382697756036599795097904401",
+      "free_energy_theta_derivative": "0.069563159219942022207766167169388766886232514156142324403947"
+    },
+    {
+      "mode": "positive_golden",
+      "lambda_exact": "1/2*s5 - 1/2",
+      "lambda_dot_exact": "1/9*s5 + 1/9",
+      "N_twisted_exact": "245/5662*s5 - 419/5662",
+      "N_twisted": "0.022754619301916014768676712970533853352693659149562663801902",
+      "N_twisted_dot_exact": "774445/72131049*s5 + 1036595/72131049",
+      "N_twisted_dot": "0.038378849375042703613468902994611838019377892112859027456165",
+      "n_plus": "0.011377309650958007384338356485266926676346829574781331900951 + 0.14402465093228217329642884643433425082675330321545626089849*I",
+      "n_minus": "0.011377309650958007384338356485266926676346829574781331900951 - 0.14402465093228217329642884643433425082675330321545626089849*I",
+      "theta": "1.3505110529401494391961637720929801566130270254477867949374",
+      "theta_dot": "-0.13027277773960814897161191802742574835313064178320509218100",
+      "free_energy_theta_derivative": "0.10207535138348798873736218331698104832185597314438535266562"
+    }
+  ],
+  "checks": [
+    {
+      "name": "total_number_log_derivative",
+      "passed": true
+    },
+    {
+      "name": "charge_log_derivative",
+      "passed": true
+    },
+    {
+      "name": "plus_phase_response",
+      "passed": true
+    },
+    {
+      "name": "minus_phase_response",
+      "passed": true
+    },
+    {
+      "name": "charge_character_partition",
+      "passed": true
+    },
+    {
+      "name": "charge_distribution_normalization",
+      "passed": true
+    },
+    {
+      "name": "weight_two_total_number",
+      "passed": true
+    },
+    {
+      "name": "weight_two_number_susceptibility",
+      "passed": true
+    },
+    {
+      "name": "local_free_energy_lambda_derivative",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_pair_matches_exact_number",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_twisted_charge_is_imaginary",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_individual_number_is_nonreal",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_direct_fock_trace_number",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_direct_fock_trace_partition",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_ricci_number_response_1.0000000000000000000000000000000000000000000000000000000000e-8",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_ricci_number_response_5.0000000000000000000000000000000000000000000000000000000000e-9",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_unconstrained_phase_free_energy_slope_positive",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_twisted_density_not_hermitian",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_born_square_erases_twist",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_pair_matches_exact_number",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_twisted_charge_is_imaginary",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_individual_number_is_nonreal",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_direct_fock_trace_number",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_direct_fock_trace_partition",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_ricci_number_response_1.0000000000000000000000000000000000000000000000000000000000e-8",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_ricci_number_response_5.0000000000000000000000000000000000000000000000000000000000e-9",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_unconstrained_phase_free_energy_slope_positive",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_twisted_density_not_hermitian",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_born_square_erases_twist",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_total_number_negative",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_total_number_positive",
+      "passed": true
+    },
+    {
+      "name": "free_number_plus_conserved",
+      "passed": true
+    },
+    {
+      "name": "free_number_minus_conserved",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true
+}

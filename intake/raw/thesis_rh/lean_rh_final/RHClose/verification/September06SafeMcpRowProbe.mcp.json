@@ -1,0 +1,84 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 2048,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpRowProbe.mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpRowProbe.lean",
+          "timeout_s": 30
+        }
+      },
+      "source_sha256": "21aa562ca2f4a3d8656aab749461287c885770eea32c635e3bbf6d63eca53981",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.HomShellData167.certificate_hessian_symmetric_row_0' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 3,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.HomShellData167.certificate_hessian_symmetric_row_0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 3,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpRowProbe.lean",
+          "theorem_name": "RHClose.HomShellData167.certificate_hessian_symmetric_row_0",
+          "scan_source": true
+        }
+      },
+      "source_sha256": "21aa562ca2f4a3d8656aab749461287c885770eea32c635e3bbf6d63eca53981",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+import RHClose.Zeta5WeilTransfer
+
+open RiemannHypothesis RHClose.Zeta5WeilTransfer
+
+-- Deliberate closing attempt; a failure is not an impossibility theorem.
+example : StabilityHypothesis := by
+  intro x hx g hg
+  rw [weilForm_eq_zeta5_weight hx hg]
+  have hweight : 0 ≤ weightEnergy g := weightEnergy_nonneg hx hg
+  have hpole : 0 ≤ 2 * poleMoment g ^ 2 := by positivity
+  linarith

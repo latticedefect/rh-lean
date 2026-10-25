@@ -1,0 +1,23 @@
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/220_weld_instrument.sage.py:27: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  M0 = float(np.trapz(gv*np.exp(wg/_sage_const_2p0 ), wg))          # mellinWindow at the pole
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/220_weld_instrument.sage.py:33: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  return float(np.trapz(np.cosh(w2/_sage_const_2p0 )*np.cosh((w2+t)/_sage_const_2p0 ), w2))
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/220_weld_instrument.sage.py:46: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  ghat = np.array([float(np.trapz(gv*np.cos(t*wg), wg)) for t in taus])
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/220_weld_instrument.sage.py:48: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  arch = float(np.trapz(ghat**_sage_const_2  * kv, taus)/mpi)
+arch side (L=4.0): M0=5.6269 pole=63.3231 arch=-18.7281 comb=22.2242 W=0.1467
+p=  101  S_norm=    4.8067
+p=  167  S_norm=    6.6397
+p=  251  S_norm=    5.3195
+p=  383  S_norm=    4.7990
+p=  499  S_norm=    0.8950
+p=  683  S_norm=    2.3996
+p=  997  S_norm=    2.2802
+p= 1499  S_norm=    2.7593
+p= 1999  S_norm=    2.7524
+ 1999      2.7524
+
+candidates: W=0.1467  W_minus_pole=-63.1764  arch_minus_2comb=-63.1764  neg_2comb=-44.4484  pole_plus_arch=44.5951  arch=-18.7281
+last two S_norm: 2.7593, 2.7524 (drift -0.0069)
+220 DONE

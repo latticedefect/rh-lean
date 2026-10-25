@@ -1,0 +1,124 @@
+{
+  "data": {
+    "TAU0": 6.289835988836902,
+    "balance_constant": 0.04619141793224207,
+    "tau_grid": [
+      0.02,
+      50.0,
+      5000
+    ],
+    "levels": {
+      "5": {
+        "x": 5.0,
+        "prime_powers": [
+          2.0,
+          4.0,
+          3.0,
+          5.0
+        ],
+        "Dx_at_0": 4.381498556330821,
+        "k_near": {
+          "min": -5.365727259360493,
+          "max": -0.00017371711866441555,
+          "frac_negative": 1.0,
+          "crossings": 0
+        },
+        "k_far": {
+          "min": 0.0014182169429302097,
+          "max": 2.074129271185221,
+          "frac_negative": 0.0,
+          "crossings": 0
+        },
+        "twoDx_near": {
+          "min": -2.97492888071507,
+          "max": 4.380086061310184,
+          "frac_negative": 0.5636942675159236,
+          "crossings": 3
+        },
+        "twoDx_far": {
+          "min": -3.3928977585312454,
+          "max": 3.430888935644248,
+          "frac_negative": 0.5237877401646843,
+          "crossings": 17
+        },
+        "mx_near": {
+          "min": -9.745813320670678,
+          "max": 1.9924263684719774,
+          "frac_negative": 0.5366242038216561,
+          "crossings": 3
+        },
+        "mx_far": {
+          "min": -1.953952923349872,
+          "max": 5.439865939820984,
+          "frac_negative": 0.28888380603842634,
+          "crossings": 14
+        },
+        "mx_global_min": -9.745813320670678,
+        "mx_global_min_tau": 0.02,
+        "mx_last_negative_tau": 46.85063012602521,
+        "ratio_at_seam": 0.00018435326510912918,
+        "mx_far_tail_mean_last_decade": 2.2836307546947023,
+        "k_far_tail_mean_last_decade": 1.966718313274316,
+        "twoDx_far_tail_mean_last_decade": -0.3169124414203864
+      },
+      "12": {
+        "x": 12.0,
+        "prime_powers": [
+          2.0,
+          4.0,
+          8.0,
+          3.0,
+          9.0,
+          5.0,
+          7.0,
+          11.0
+        ],
+        "Dx_at_0": 8.520990884248699,
+        "k_near": {
+          "min": -5.365727259360493,
+          "max": -0.00017371711866441555,
+          "frac_negative": 1.0,
+          "crossings": 0
+        },
+        "k_far": {
+          "min": 0.0014182169429302097,
+          "max": 2.074129271185221,
+          "frac_negative": 0.0,
+          "crossings": 0
+        },
+        "twoDx_near": {
+          "min": -5.203287568400818,
+          "max": 8.515671129202229,
+          "frac_negative": 0.5,
+          "crossings": 5
+        },
+        "twoDx_far": {
+          "min": -4.54034411735903,
+          "max": 3.974009102483495,
+          "frac_negative": 0.45356816102470265,
+          "crossings": 22
+        },
+        "mx_near": {
+          "min": -13.881398388562722,
+          "max": 3.8434626450678655,
+          "frac_negative": 0.5748407643312102,
+          "crossings": 5
+        },
+        "mx_far": {
+          "min": -2.6309445191309777,
+          "max": 5.90916817102437,
+          "frac_negative": 0.31816102470265323,
+          "crossings": 22
+        },
+        "mx_global_min": -13.881398388562722,
+        "mx_global_min_tau": 0.02,
+        "mx_last_negative_tau": 46.070786157231446,
+        "ratio_at_seam": 0.0027742140090406585,
+        "mx_far_tail_mean_last_decade": 2.3813657514781177,
+        "k_far_tail_mean_last_decade": 1.966718313274316,
+        "twoDx_far_tail_mean_last_decade": -0.4146474382038017
+      }
+    },
+    "runtime_seconds": 0.8409490585327148
+  }
+}

@@ -1,0 +1,33 @@
+(a) SUPERSINGULAR = resonance-free curve at p = 167:
+    supersingular j over F_167: [0, 15, 27, 30, 58, 59, 89, 112, 131, 132, 151]  (11 values)
+    #E(F_167) for j=0 : 168   = p+1 = 168 = |Aut(Fano)| = p_alpha+1 ? True
+    # supersingular j-invariants (counting F_{p^2}) relates to H(167)=15;
+    over F_p alone: 11 ordinary-reduction-free points
+
+(b) HASSE = DELIGNE at the curve level (a_p band vs 2 sqrt p):
+    curve y^2=x^3-x: max |a_p|/(2 sqrt p) = 0.9932  (Hasse/Deligne bound 1.0)
+    => the curve's Frobenius trace lives on the SAME circle as the
+       Brandt cuspidal eigenvalues (|lambda| <= 2 sqrt q). Eichler-Shimura:
+       the weight-2 Hecke eigenvalue a_l(f) = trace Frob_l on E_f. SAME number.
+
+(c) ECM SPEED = resonance freedom (many curves, many group orders):
+    N = 167*263 = 43921 ; group orders p+1-a_p over random curves mod 167:
+    sample #E(F_167): [152, 162, 152, 176, 170, 156, 176]
+    each = 167+1-a, a in [-25,25] (2 sqrt167=25.8): the resonance spread.
+    ECM works because SOME curve has B-smooth #E(F_p) for the hidden p|N —
+    the freedom to retune the resonator is the speed (Lenstra 1987).
+
+(d) the framework's trace ledger COUNTS these curves (receipt 047):
+    Tr B_n(167) = SUM_t H(4n-t^2) over supersingular discriminants
+    = the number of CM elliptic curves with Frobenius trace t and that
+    reduction type — Gross's mass formula. The audit's diagonal IS an
+    elliptic-curve census. ECPP picks ONE CM curve of known discriminant;
+    the framework sums over ALL of them = the partition function.
+
+SYNTHESIS: elliptic curves are the fastest prime method because the curve
+IS the cell's orbital resonator (ch4 SS4.1.8: equatorial Kerr orbits ARE
+elliptic curves; the flip = 2-isogeny = period-doubling). #E(F_p) = p+1-a_p
+is the vacuum minus the resonance, Hasse = Deligne = the incompressibility
+bound. You read the prime off how the resonator rings — and primes ring
+because they can't be folded (the spin-string axiom). Number theory's
+fastest algorithm is the framework's substrate doing its native arithmetic.

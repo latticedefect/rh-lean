@@ -1,0 +1,105 @@
+034c: THE BI-CUTOFF TRACE AT S = {inf, 2} — Si-ladder trace density
+
+PART A — one-place rail (Connes V.3 via the analytic Si-density):
+   Lam=   8  Tr = 1.481444   dev from 034a ref = +1.26e-07
+   Lam=  16  Tr = 1.481444   dev from 034a ref = +3.40e-07
+   Lam=  32  Tr = 1.481444   dev from 034a ref = +3.40e-07
+   => the Si-density reproduces the verified one-place trace,
+      Lam-independent — rail locked.
+
+PART B — the two-place density: 3120 GL nodes (refined at 0, +-log2)
+
+Lambda = 8:
+   atom at u = log2, hw 0.020: mass = 2.683091   /(4 log2) = 0.967721  (1 = von Mangoldt)
+   atom at u = log2, hw 0.005: mass = 2.250308   /(4 log2) = 0.811627  (1 = von Mangoldt)
+   dressing C_g            alpha =  -4.05609  beta =  +16.7289  rms = 5.685e-03  shape-err = 0.0140
+   dressing C_g*e^{-u/2}   alpha =  -4.05588  beta =  +16.7294  rms = 5.911e-03  shape-err = 0.0145
+   dressing C_g*e^{-u}     alpha =  -4.05609  beta =  +16.7289  rms = 5.685e-03  shape-err = 0.0140
+   dressing C_f            alpha =  -3.99064  beta =  +16.7232  rms = 5.394e-03  shape-err = 0.0135
+   dressing C_f*e^{+u/2}   alpha =  -3.99182  beta =  +16.7227  rms = 1.047e-02  shape-err = 0.0261
+
+Lambda = 16:
+   atom at u = log2, hw 0.020: mass = 2.761282   /(4 log2) = 0.995922  (1 = von Mangoldt)
+   atom at u = log2, hw 0.005: mass = 2.699474   /(4 log2) = 0.973629  (1 = von Mangoldt)
+   dressing C_g            alpha =  -4.05618  beta =  +22.2750  rms = 5.678e-03  shape-err = 0.0139
+   dressing C_g*e^{-u/2}   alpha =  -4.05597  beta =  +22.2755  rms = 5.914e-03  shape-err = 0.0145
+   dressing C_g*e^{-u}     alpha =  -4.05617  beta =  +22.2750  rms = 5.678e-03  shape-err = 0.0139
+   dressing C_f            alpha =  -3.99073  beta =  +22.2692  rms = 5.384e-03  shape-err = 0.0134
+   dressing C_f*e^{+u/2}   alpha =  -3.99191  beta =  +22.2688  rms = 1.045e-02  shape-err = 0.0261
+
+Lambda = 32:
+   atom at u = log2, hw 0.020: mass = 2.779425   /(4 log2) = 1.002466  (1 = von Mangoldt)
+   atom at u = log2, hw 0.005: mass = 2.769520   /(4 log2) = 0.998893  (1 = von Mangoldt)
+   dressing C_g            alpha =  -4.05667  beta =  +27.8238  rms = 5.675e-03  shape-err = 0.0139
+   dressing C_g*e^{-u/2}   alpha =  -4.05643  beta =  +27.8243  rms = 5.868e-03  shape-err = 0.0144
+   dressing C_g*e^{-u}     alpha =  -4.05661  beta =  +27.8238  rms = 5.675e-03  shape-err = 0.0139
+   dressing C_f            alpha =  -3.99121  beta =  +27.8181  rms = 5.397e-03  shape-err = 0.0135
+   dressing C_f*e^{+u/2}   alpha =  -3.99242  beta =  +27.8176  rms = 1.057e-02  shape-err = 0.0264
+
+BEST dressing by shape error at Lam=32: C_f
+Lam-trend at the best dressing (alpha -> ?, shape-err -> ?):
+   Lam= 8 : alpha =  -3.99064   beta =  +16.7232   rms = 5.394e-03   shape-err = 0.0135
+   Lam=16 : alpha =  -3.99073   beta =  +22.2692   rms = 5.384e-03   shape-err = 0.0134
+   Lam=32 : alpha =  -3.99121   beta =  +27.8181   rms = 5.397e-03   shape-err = 0.0135
+
+absorption curve at the best dressing, Lam = 32 (calibrated):
+  nu  |     Z      |  (Tr-paired, calibrated)  | ratio
+  0.0 | +0.006130 | -0.789594                | -128.802
+  2.0 | +0.003525 | -0.663498                | -188.250
+  4.0 | +0.000286 | -0.380360                | -1329.466
+  6.0 | +0.007667 | -0.121394                | -15.833
+  8.0 | +0.037900 | +0.024294                |  0.641
+ 10.0 | +0.094469 | +0.097089                |  1.028
+ 12.0 | +0.161303 | +0.157735                |  0.978
+ 14.0 | +0.210546 | +0.209134                |  0.993
+ 16.0 | +0.233522 | +0.235285                |  1.008
+ 18.0 | +0.253739 | +0.254666                |  1.004
+ 20.0 | +0.292625 | +0.293208                |  1.002
+ 22.0 | +0.335415 | +0.337300                |  1.006
+ 24.0 | +0.354867 | +0.356623                |  1.005
+ 26.0 | +0.357343 | +0.357475                |  1.000
+ 28.0 | +0.373980 | +0.373656                |  0.999
+ 30.0 | +0.409857 | +0.410569                |  1.002
+ 32.0 | +0.435833 | +0.436897                |  1.002
+ 34.0 | +0.437011 | +0.436884                |  1.000
+ 36.0 | +0.437480 | +0.436267                |  0.997
+ 38.0 | +0.460906 | +0.460120                |  0.998
+ 40.0 | +0.492104 | +0.492255                |  1.000
+ 42.0 | +0.502154 | +0.501962                |  1.000
+ 44.0 | +0.495634 | +0.494106                |  0.997
+ 46.0 | +0.503141 | +0.501202                |  0.996
+ 48.0 | +0.531481 | +0.530492                |  0.998
+ 50.0 | +0.552633 | +0.552172                |  0.999
+
+PART D — parameter-free decode (N = 4 and counterterm FIXED):
+   beta-slope decode: fitted slopes per lnLam:
+      Lam 8->16 : dbeta/dlnLam = 8.0012   (theorem: 8 = N*2)
+      Lam 16->32 : dbeta/dlnLam = 8.0053   (theorem: 8 = N*2)
+   Lam=  8 : kappa = +0.02189 | in-band rms dev = 1.825e-03 | SUB-BAND (predicted) max dev = 1.072e-02
+   Lam= 16 : kappa = +0.02207 | in-band rms dev = 1.820e-03 | SUB-BAND (predicted) max dev = 1.072e-02
+   Lam= 32 : kappa = +0.02281 | in-band rms dev = 1.822e-03 | SUB-BAND (predicted) max dev = 1.059e-02
+   parameter-free curve at Lam=32 (every 4th nu):
+      nu  |     Z      |  A2_pred   | dev
+      0.0 | +0.006130 | +0.016724 | +1.06e-02
+      4.0 | +0.000286 | +0.007349 | +7.06e-03
+      8.0 | +0.037900 | +0.040612 | +2.71e-03
+     12.0 | +0.161303 | +0.165365 | +4.06e-03
+     16.0 | +0.233522 | +0.235321 | +1.80e-03
+     20.0 | +0.292625 | +0.293614 | +9.88e-04
+     24.0 | +0.354867 | +0.355783 | +9.15e-04
+     28.0 | +0.373980 | +0.372991 | -9.89e-04
+     32.0 | +0.435833 | +0.435892 | +5.91e-05
+     36.0 | +0.437480 | +0.435283 | -2.20e-03
+     40.0 | +0.492104 | +0.491132 | -9.72e-04
+     44.0 | +0.495634 | +0.492962 | -2.67e-03
+     48.0 | +0.531481 | +0.529275 | -2.21e-03
+
+[JSON -> _out/034c_bicutoff_trace.json]
+
+READING: T2_Lam(u) is the geometric side of Connes Thm 4 at S = {inf, 2}
+as a closed-form Si-ladder — counterterm peak at u = 0, von Mangoldt atoms
+at u = k log 2 from the 2^k unit orbits, smooth arch density between. The
+pairing against the band probes, calibrated by the disclosed affine
+(alpha, beta), is the theorem-true absorption sweep: alpha -> 1 with
+shrinking shape error as Lam grows is Thm 4/5 exhibited in-band with the
+theorem's own regularization — no eigencut anywhere.

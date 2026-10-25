@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/263b_emap_rayleigh_mp.sage", line 149, in <module>
+    lam_E = restricted_min(Q, Gd, emaps)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/263b_emap_rayleigh_mp.sage", line 121, in restricted_min
+    Lc = mp.cholesky(Gs)
+         ^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/mpmath/matrices/linalg.py", line 493, in cholesky
+    raise ValueError('matrix is not positive-definite')
+ValueError: matrix is not positive-definite

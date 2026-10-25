@@ -1,0 +1,20 @@
+(1) s=3.50  partial sum vs zeta(s-1)/zeta(s): dev 1.43e-07 (tail bound 4.7e-07)  PASS
+(1) s=4.25  partial sum vs zeta(s-1)/zeta(s): dev 5.68e-11 (tail bound 1.9e-10)  PASS
+(2) p=  2 : product-ledger weight (p+1)=3  ratio/totient (p-1)=1  tree p=2
+(2) p=  3 : product-ledger weight (p+1)=4  ratio/totient (p-1)=2  tree p=3
+(2) p=  5 : product-ledger weight (p+1)=6  ratio/totient (p-1)=4  tree p=5
+(2) p=  7 : product-ledger weight (p+1)=8  ratio/totient (p-1)=6  tree p=7
+(2) p= 11 : product-ledger weight (p+1)=12  ratio/totient (p-1)=10  tree p=11
+(2) p=167 : product-ledger weight (p+1)=168  ratio/totient (p-1)=166  tree p=167
+    (product - ratio) weight = 2*Lambda(n) at every prime power: the q=2 gap  PASS
+(3) phi(p^m) = p^m - p^{m-1} (primitive flips = all minus backtracked)  PASS
+
+READING: the totient is the Mobius-inverted primitive ledger — the
+arithmetic Hashimoto. The audit's three faces at one prime:
+adjacency (p+1) [029's product ledger] / tree p [the NB circle sqrt p] /
+totient (p-1) [the anti-coherent ratio ledger]. The difference between
+the product and ratio ledgers is exactly 2*Lambda — the flip quantum.
+Tom's sieve intuition lands: Eratosthenes over LEVELS (045: vertical
+average -> the photon/sigma ledger) + totient over CHANNELS (the
+primitive/anti-coherent weights 040 found) = the two sieves of the one
+audit.

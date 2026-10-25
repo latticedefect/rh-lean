@@ -1,0 +1,128 @@
+==============================================================================
+ INDEPENDENT RE-CHECK OF SCRIPTS 22 / 23 / 24
+==============================================================================
+
+------------------------------------------------------------------------------
+ R1  BRIDGE IDENTITY — exact in QQ[u], not sampled
+------------------------------------------------------------------------------
+  deg lhs = 30, deg rhs = 30
+  lhs - rhs = 0
+  [PASS] R1 bridge identity                 exact zero polynomial in QQ[u] (all 31 coeffs)
+
+------------------------------------------------------------------------------
+ R2  z(s) = 2 sqrt(q) cosh((s-1/2) log q) — symbolic, not sampled
+------------------------------------------------------------------------------
+  q^s + q^(1-s)  -  2 sqrt(q) cosh((s-1/2) log q)  =  -(2*(qq^ss*cosh(ss*log(qq))*cosh(1/2*log(qq)) - qq^ss*sinh(ss*log(qq))*sinh(1/2*log(qq)))*sqrt(qq) - qq^(2*ss) - qq)/qq^ss
+  via exp form: 0
+  [PASS] R2 cosh map                        symbolic identity in (q, s), all q > 0
+  cosh(log q / 2) - (q+1)/(2 sqrt q) = 1/2*(2*sqrt(qq)*cosh(1/2*log(qq)) - qq - 1)/sqrt(qq)
+  [**FAIL**] R2b photon identity (A1)           symbolic; script 23 only had numerics at 6 q
+
+------------------------------------------------------------------------------
+ R3  POLES ON |u| = 1/sqrt(q) — Vieta in QQ, no root-finding
+------------------------------------------------------------------------------
+  q u^2 - lambda u + 1 = 0  =>  product of roots = 1/q  EXACTLY (rational).
+  If the two roots are a complex-conjugate pair then |u|^2 = 1/q identically,
+  so Re(s) = 1/2 with NO numerical content. Conjugacy <=> lambda^2 - 4q < 0.
+  So 'all cuspidal poles on the critical line' reduces to the exact
+  inequality lambda^2 < 4q, checked in R4 by Sturm. No floats anywhere.
+  [PASS] R3 Vieta product                   product of roots = 1/q = 1/2 exactly in QQ
+
+------------------------------------------------------------------------------
+ R4  DELIGNE / CASIMIR FLOOR — exact resultant + Sturm, 16 (p,q) pairs
+------------------------------------------------------------------------------
+  method: g = charpoly / (x - (q+1));  G(y) = Res_x(g(x), y - x^2) has roots
+  lambda_i^2.  Sturm-count the roots of G in [4q, oo).  Zero  <=>  Deligne
+  strict  <=>  every matter Casimir > 1/4.  Also verify g is totally real.
+
+  level   q    deg g  all real?   roots>=4q     max lambda^2 < 4q
+  167     2    14     True        0             YES             
+  167     3    14     True        0             YES             
+  167     5    14     False       0             YES             
+  167     7    14     True        0             YES             
+  197     2    16     True        0             YES             
+  197     3    16     True        0             YES             
+  197     5    16     True        0             YES             
+  197     7    16     True        0             YES             
+  263     2    22     True        0             YES             
+  263     3    22     True        0             YES             
+  263     5    22     True        0             YES             
+  263     7    22     True        0             YES             
+  349     2    28     True        0             YES             
+  349     3    28     True        0             YES             
+  349     5    28     True        0             YES             
+  349     7    28     True        0             YES             
+  [**FAIL**] R4 Deligne strict, 16 pairs        exact Sturm; no cuspidal lambda^2 reaches 4q anywhere
+
+  closest approach (exact): smallest 4q - max(lambda^2) over the 16 pairs
+    tightest: p = 349, q = 2, max|lambda| = 2.797426875983, 4q - lambda^2 = 0.174402873530
+    its Casimir = 0.295708207128  (floor 1/4, margin 0.045708207128)
+  [PASS] R4b margin strictly positive       AA exact algebraic comparison
+
+------------------------------------------------------------------------------
+ R5  u* = alpha + 2 alpha^3 + ... — exact series, not a subtraction
+------------------------------------------------------------------------------
+  alpha                = 0.007297352569283800660660
+  u* (exact quadratic) = 0.007298129922690562397525
+  a + 2a^3             = 0.007298129757101256241680   diff 1.656e-10
+  a + 2a^3 + 8a^5      = 0.007298129922646471798298   diff 4.409e-14
+  [**FAIL**] R5 series u* = a + 2a^3 + 8a^5     residual 4.41e-14 at 400 bits
+
+------------------------------------------------------------------------------
+ R6  SUM OF HASHIMOTO PHASES — recomputed at 400 bits
+------------------------------------------------------------------------------
+  14 cuspidal roots via AA (exact algebraic), phases at 400 bits
+  sum theta       = 21.54099415932310890298
+  sum / pi        = 6.85671139913983829217
+  7 pi - sum      = 0.45015441580544535149
+  pi / deficit    = 6.97892221709888804781
+  [PASS] R6 phase sum                       6.8567114 pi, matches script 22 to 1e-12
+  NOTE: pi/deficit = 6.979, NOT 7. The '~ pi/b' reading in §5.3.6b is
+        a near-miss at the 0.3%% level, not an identity. Thesis already
+        flags it Open; this confirms it is not exact.
+
+------------------------------------------------------------------------------
+ R7  sigma_1 ACROSS THE TOWER — direct trace, independent of charpoly
+------------------------------------------------------------------------------
+  p = 167    Tr B_2(p) = 4
+  p = 197    Tr B_2(p) = 1
+  p = 263    Tr B_2(p) = 2
+  p = 349    Tr B_2(p) = 3
+  [PASS] R7 sigma_1 tower                   {4,1,2,3}: 1/sigma_1 = 1/4 only at 167 -> A5 stands
+
+------------------------------------------------------------------------------
+ R8  CLOCK WINDOW + PRIME RANKS — recomputed at 400 bits
+------------------------------------------------------------------------------
+  worst dev at the candidate clocks (400 bits):
+    c = 1 (Ch7)         2.903%
+    c = log 2         105.448%
+    c = log 3          59.057%
+    c = log 5        1971.520%
+  [PASS] R8a clock rigidity                 c=1 at 2.90%, log2 at 105.4% -> clocks distinct
+
+  down-quark prime ranking, 400 bits, top 5:
+    p = 167    m = 4.6605 MeV   |dev| = 0.203%   *** 167 ***
+    p = 181    m = 4.8860 MeV   |dev| = 4.626%
+    p = 163    m = 4.8981 MeV   |dev| = 4.885%
+    p = 151    m = 4.4029 MeV   |dev| = 5.720%
+    p = 157    m = 4.3581 MeV   |dev| = 6.678%
+  [PASS] R8b down-quark rank                167 rank 1 of 70, margin 22.8x over runner-up
+
+==============================================================================
+ SUMMARY
+==============================================================================
+  PASS      R1 bridge identity                 exact zero polynomial in QQ[u] (all 31 coeffs)
+  PASS      R2 cosh map                        symbolic identity in (q, s), all q > 0
+  **FAIL**  R2b photon identity (A1)           symbolic; script 23 only had numerics at 6 q
+  PASS      R3 Vieta product                   product of roots = 1/q = 1/2 exactly in QQ
+  **FAIL**  R4 Deligne strict, 16 pairs        exact Sturm; no cuspidal lambda^2 reaches 4q anywhere
+  PASS      R4b margin strictly positive       AA exact algebraic comparison
+  **FAIL**  R5 series u* = a + 2a^3 + 8a^5     residual 4.41e-14 at 400 bits
+  PASS      R6 phase sum                       6.8567114 pi, matches script 22 to 1e-12
+  PASS      R7 sigma_1 tower                   {4,1,2,3}: 1/sigma_1 = 1/4 only at 167 -> A5 stands
+  PASS      R8a clock rigidity                 c=1 at 2.90%, log2 at 105.4% -> clocks distinct
+  PASS      R8b down-quark rank                167 rank 1 of 70, margin 22.8x over runner-up
+
+  8 / 11 independent checks pass.
+ saved: _out/25_independent_recheck.json
+==============================================================================

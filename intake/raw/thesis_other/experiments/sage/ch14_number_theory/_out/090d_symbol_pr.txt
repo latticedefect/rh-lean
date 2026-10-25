@@ -1,0 +1,16 @@
+==========================================================================
+090d: D-1 symbol check + D-2 participation ratios (cached builds)
+==========================================================================
+
+[D-1] the symbol (diagonal) vs mu_lambda at lambda^2 = 13:
+   min_n QW[n,n] = -1.26204371697 at n = +0   (mu = -1.30737656119)
+   min_k even-sector diagonal = -1.26204371697 at k = 0
+   VERDICT D-1: symbol min != mu (gap 0.0453328) => the minimum is MIXING-BUILT (binding below the symbol floor — the bound-state/tunneling reading's signature)
+
+[D-2] participation ratios of the bottom sector eigenvectors:
+   N=16 (dim 17): PR of bottom 3 even modes = ['2.90', '3.56', '3.31']
+   N=24 (dim 25): PR of bottom 3 even modes = ['2.97', '3.64', '3.47']
+   N=32 (dim 33): PR of bottom 3 even modes = ['3.00', '3.67', '3.57']
+   N=40 (dim 41): PR of bottom 3 even modes = ['3.01', '3.68', '3.62']
+   VERDICT D-2: N-stable PR = LOCALIZED bound states (tunneling reading); PR ~ dim growth = delocalized edge.
+[JSON -> _out/090d_symbol_pr.json]

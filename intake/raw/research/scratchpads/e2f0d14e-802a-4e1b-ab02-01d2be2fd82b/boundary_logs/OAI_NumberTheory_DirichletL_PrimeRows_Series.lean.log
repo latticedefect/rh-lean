@@ -1,0 +1,24 @@
+OAI/NumberTheory/DirichletL/PrimeRows/Series.lean:32:59: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 < x.re
+but is expected to have type
+  x ∈ {x | 7 / 8 < x.re}
+in the application
+  continuedCorrection_analytic_x S hS η u w z hw hz x hx
+OAI/NumberTheory/DirichletL/PrimeRows/Series.lean:41:50: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedCorrection_analytic_w S hS η u x z hx
+OAI/NumberTheory/DirichletL/PrimeRows/Series.lean:55:52: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedCorrection_analytic_z S hS η u x w hx

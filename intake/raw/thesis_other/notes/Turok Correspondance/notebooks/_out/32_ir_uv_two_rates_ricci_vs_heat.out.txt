@@ -1,0 +1,35 @@
+=== (a) Ollivier-Ricci curvature at q = 2 (EM) and q = 7 (gravity) on B_q(167) ===
+q=2: edges 19 mean kappa -0.1754 (+,0,-) = (4, 6, 9) ; expected -0.175 (4,6,9)
+q=7: edges 39 row sum 8 mean kappa 0.1667 (+,0,-) = (26, 8, 5) ; expected +0.167 (26,8,5)
+
+=== (b) Two clocks on one graph: Ricci bridge decay (rate eps) vs heat-kernel spectral gap (lambda_1) ===
+bridge edges [(0, 1), (2, 11), (9, 12)] kappa on them [0.3333, 0.0, 0.0]
+dt = 0.05 : eps = 0.643778  R^2 = 0.999734  lambda_1 = 0.120224  eps/lambda_1 = 5.3548
+dt = 0.001 : eps = 0.655125  R^2 = 0.999755  lambda_1 = 0.120224  eps/lambda_1 = 5.4492
+expected (§4.6.7, receipt 241 at dt = 0.001): eps = 0.653, lambda_1 = 0.120, ratio 5.4
+candidate 15/23 = 0.652174 : eps/candidate - 1 = +0.4525%
+candidate 30/47 = h(E8)/L_8 = 0.638298 : eps/candidate - 1 = +2.6362%
+L_8 * eps = 30.7909  (h(E8) = 30)
+e-folding times: Ricci bridge 1/eps = 1.526 ; heat mixing 1/lambda_1 = 8.318
+
+=== (c) Boltzmann entropy of the heat kernel against the bridge weight, same t grid (v0 = 0) ===
+   t   bridge weight   -N(t) = -sum u log u   log(15) = 2.7081
+  0.5   2.564568e+00     0.578638
+  1.0   2.134140e+00     0.888931
+  2.0   1.372102e+00     1.266499
+  5.0   2.476488e-01     1.705434
+ 10.0   9.577534e-03     1.828286
+ 20.0   1.235895e-05     1.814274
+
+=== (d) The two saddle equations Ch4 §4.6.7 compares, each solved on BOTH graphs ===
+E1: Tr[(zI - A)^-1] = 1 ->  core (12 vertices): z* = 12.313613   full (15 vertices): z* = 15.481461   ratio full/core = 1.2573
+    large-z expansion z ~ n + tr(A)/n + ...: core 12 + 1/12 = 12.0833 ; full 15 + 4/15 = 15.2667
+E2: Banach map beta -> 137 + Tr[B(beta I - B)^-1] on the full graph: fixed point 137.0318670267  (137 = N_B6 - b is the backbone input)
+    the same correction functional on the core at 137: Tr[B_core(137 I - B_core)^-1] = 0.009063 ; at z_core: 0.313613
+    §4.6.7 quotes 137/12.31 = 11.1292 ~ beta_0 = 11 ; the like-for-like E1 ratio above is 1.2573
+
+=== (e) The integers: 144 = sigma_1 x 36 ; the kinematic-square (double-copy) table of the walk counts ===
+N_Bk = [4, 20, 18, 38, 60, 144] ; N_B2 = sigma_1*S = 20 ; N_B3 = n_c*Z_B = 18 ; N_B6 = Z_A^2 = 144
+kinematic squares: S^2 = 25 ; Z_B^2 = 36 = n_c*Z_A = 36 ; 144 = sigma_1 * 36: True
+BTV ray (1:4:0:3): n'_0/n_1 = 3 = n_c, n_{1/2}/n_1 = 4 = sigma_1 = tr B: True
+END 32

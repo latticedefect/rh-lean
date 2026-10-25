@@ -1,0 +1,85 @@
+{
+ "primes": [
+  101,
+  131,
+  173,
+  211,
+  283,
+  373,
+  499,
+  631,
+  821,
+  1009
+ ],
+ "n_primes": 10,
+ "n_errors": 0,
+ "runtime_sec": 34.47480297088623,
+ "EIG_TOL": 1e-06,
+ "EXACT_GATE": 1e-10,
+ "per_L": {
+  "4.0": {
+   "n": 10,
+   "W": 0.16763070482840448,
+   "bottom_primes": [
+    101,
+    131,
+    173,
+    211,
+    283
+   ],
+   "top_primes": [
+    373,
+    499,
+    631,
+    821,
+    1009
+   ],
+   "rms_raw_top": 0.25950129621896356,
+   "rms_corr_top": 0.20654371598780422,
+   "ratio_corr_over_raw": 0.7959255656801248,
+   "corr_R_vs_p": 0.4654718523345049,
+   "max_exactness_gate": 1.3655743202889425e-14
+  },
+  "6.0": {
+   "n": 10,
+   "W": 0.539702081279529,
+   "bottom_primes": [
+    101,
+    131,
+    173,
+    211,
+    283
+   ],
+   "top_primes": [
+    373,
+    499,
+    631,
+    821,
+    1009
+   ],
+   "rms_raw_top": 0.4483737192493334,
+   "rms_corr_top": 0.48192287897684566,
+   "ratio_corr_over_raw": 1.0748240993778142,
+   "corr_R_vs_p": 0.4770588867303938,
+   "max_exactness_gate": 1.6364687382974807e-13
+  }
+ },
+ "verdicts": {
+  "H-235a": {
+   "4.0": false,
+   "6.0": false
+  },
+  "H-235b": {
+   "4.0": false,
+   "6.0": false
+  },
+  "H-235c": {
+   "4.0": true,
+   "6.0": true
+  }
+ },
+ "multiplicity_blocks": [],
+ "n_multiplicity_blocks_total": 0,
+ "exactness_max_overall": 1.6364687382974807e-13,
+ "errors": []
+}

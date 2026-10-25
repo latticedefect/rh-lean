@@ -1,0 +1,244 @@
+========================================================================
+  CONNES-YUKAWA TRACE a = 165 = n_c * S * beta_0
+  from B_2(167) walk counts, E_4 = Theta_{E_8}
+========================================================================
+
+S1. CHARPOLY AND ORBIT DECOMPOSITION
+------------------------------------------------------------
+  H(167) = 15
+  charpoly degree = 15
+  charpoly = (T-3)(T^2+T-1) * Q_b(T)
+  Q_b(T) degree = 12
+  Decomposition: 1 + 2 + 12 = 15 = H(167)
+  Q_b(T) = T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9
+
+
+S2. ORBIT POLYNOMIAL DERIVATIVES AT T=1
+------------------------------------------------------------
+  Q_a(T)  = T^2 + T - 1
+  Q_a'(T) = 2*T + 1
+  Q_a'(1) = 3
+  Q_a'(1) == n_c = 3: True
+
+  Q_b(T)  = degree-12 orbit-b polynomial
+  Q_b'(1) = 54
+  Q_b'(1) == 54 = 2*27 = 2*dim J_3(O): True
+
+  sigma_1 = Tr(B)   = 4
+  sigma_2 = Tr(B^2) = 50
+  sigma_1 + sigma_2 = 54
+  Q_b'(1) == sigma_1 + sigma_2: True
+
+  Q_b(1) = -47
+
+
+S3. FULL CONNES YUKAWA TRACE a
+------------------------------------------------------------
+  a = Tr(k_nu*k_nu + k_e*k_e + 3(k_u*k_u + k_d*k_d))
+    = Q_a'(1) + 3*Q_b'(1)
+    = 3 + 3*54
+    = 3 + 162
+    = 165
+
+  Factorization:
+  165 = 3 * 5 * 11
+  165 = n_c * S * beta_0 = 3 * 5 * 11 = 165
+  MATCH: True
+
+
+S4. E_8 ROOT DECOMPOSITION: 240 = a + 75
+------------------------------------------------------------
+  |Phi(E_8)| = 240
+  Yukawa content:  a = 165 = 3 * 5 * 11
+  Gauge content:   240 - 165 = 75 = 3 * 5^2
+  75 = H(167) * S = 15 * 5 = 75: True
+
+  Per supersingular curve (15 curves):
+  240/15 = 16 E_8 roots per curve
+  16 = beta_0 + S = 11 + 5 = 16: True
+
+  Per-curve split:
+  Yukawa per curve: a/H(167) = 165/15 = 11 = beta_0
+  Gauge per curve:  75/15 = 5 = S
+  a/H(167) == beta_0: True
+  (240-a)/H(167) == S: True
+
+
+S5. LEVEL-EXCLUSIVITY: YUKAWA TRACE ACROSS PRIMES p=11..500
+------------------------------------------------------------
+  Scanned 87 primes, 11..499
+
+  Primes whose charpoly contains the golden factor T^2+T-1:
+      p    H   Q_b1p    a(p)   =165?
+     23    3       0       3      no
+     67    6       0       3      no
+    107   10      26      81      no
+    167   15      54     165     YES
+    191   17    -615   -1842      no
+    199   17    -217    -648      no
+    251   22    -576   -1725      no
+    383   33   -1807   -5418      no
+    461   39   -4096  -12285      no
+    499   42  -103776  -311325      no
+
+  Q_b'(1) = 54 at primes: [167]
+  a(p) = 165 at primes:   [167]
+  a(p) = 165 UNIQUE to p=167  [CONFIRMED]
+  Q_b'(1) = 54 UNIQUE to p=167  [CONFIRMED]
+
+
+S6. PRIMES WITH H(p) = 15
+------------------------------------------------------------
+  Count: 3
+
+      p   golden   C_cusp_d1    sig3
+    167        Y         -87      34
+    173        N          -8      21
+    181        N          32      33
+
+  Primes with H(p) in {13,14,15,16,17}:
+      p    H   golden   C_cusp_d1    sig3
+    149   13        N          64      13
+    151   13        N         -99      20
+    157   13        N          52      27
+    163   14        N          69       7
+    167   15        Y         -87      34
+    173   15        N          -8      21
+    179   16        N        -164      13
+    181   15        N          32      33
+    191   17        Y        -390      20
+    193   16        N         -35       0
+    197   17        N         208      13
+    199   17        Y        -160      40
+
+
+S7. CUSPIDAL DERIVATIVE C'(1) ACROSS PRIMES
+------------------------------------------------------------
+  At p=167:
+  C_cusp = Q_a * Q_b, degree 14
+  C_cusp'(1) = Q_a'(1)*Q_b(1) + Q_a(1)*Q_b'(1)
+             = 3*-47 + 1*54
+             = -141 + 54
+             = -87
+
+  C_cusp'(1) = -87 at primes: [167]
+
+  C_cusp'(1) distribution (top 15):
+     value  count  primes
+         0      5  [41, 113, 227, 347]...
+        -8      3  [79, 131, 173]
+         4      2  [29, 37]
+        -4      2  [47, 109]
+       -15      2  [67, 73]
+       -10      2  [103, 127]
+        64      2  [149, 229]
+         3      1  [23]
+         1      1  [31]
+         5      1  [43]
+         2      1  [53]
+        -2      1  [59]
+        -6      1  [61]
+         9      1  [71]
+        26      1  [83]
+
+
+S8. E_4 = THETA_{E_8}: FOURIER COEFFICIENTS
+------------------------------------------------------------
+  dim M_4(SL_2(Z)) = 1
+  => E_4 is the UNIQUE normalized weight-4 form for SL_2(Z)
+  => Theta_{E_8} (weight 4, constant term 1) = E_4 by uniqueness
+
+  E_4(q) = 1 + 240*q + 2160*q^2 + 6720*q^3 + 17520*q^4 + 30240*q^5 + 60480*q^6 + 82560*q^7 + 140400*q^8 + 181680*q^9 + 272160*q^10 + 319680*q^11 + 490560*q^12 + 527520*q^13 + 743040*q^14 + 846720*q^15 + 1123440*q^16 + 1179360*q^17 + 1635120*q^18 + 1646400*q^19 + O(q^20)
+
+  Verification: a_n(E_4) = 240 * sigma_3(n)
+    n       a_n   240*s3(n)   s3(n)  match
+    1       240         240       1  OK
+    2      2160        2160       9  OK
+    3      6720        6720      28  OK
+    4     17520       17520      73  OK
+    5     30240       30240     126  OK
+    6     60480       60480     252  OK
+    7     82560       82560     344  OK
+    8    140400      140400     585  OK
+    9    181680      181680     757  OK
+   10    272160      272160    1134  OK
+   11    319680      319680    1332  OK
+   12    490560      490560    2044  OK
+   13    527520      527520    2198  OK
+   14    743040      743040    3096  OK
+   15    846720      846720    3528  OK
+
+  E_8 vectors of norm 2n (= 240 * sigma_3(n)):
+    n    #vectors
+    1         240
+    2        2160
+    3        6720
+    4       17520
+    5       30240
+    6       60480
+    7       82560
+    8      140400
+    9      181680
+   10      272160
+
+  sigma_3(q) for small primes (Hecke eigenvalues of E_4 at T_q):
+    q    sigma_3(q)              factored
+    2             9                   3^2
+    3            28               2^2 * 7
+    5           126           2 * 3^2 * 7
+    7           344              2^3 * 43
+   11          1332        2^2 * 3^2 * 37
+   13          2198           2 * 7 * 157
+   17          4914      2 * 3^3 * 7 * 13
+   19          6860         2^2 * 5 * 7^3
+   23         12168      2^3 * 3^2 * 13^2
+
+  Per-curve link:
+  240 * sigma_3(1) = 240 * 1 = 240 = |Phi(E_8)| (first shell)
+  240 / H(167) = 240 / 15 = 16 = beta_0 + S = 11+5
+  sigma_3(2) = 9 = sigma_1(2)^2 = 3^2 = 9
+
+
+S9. WEIGHT-2 vs WEIGHT-4 EISENSTEIN EIGENVALUES
+------------------------------------------------------------
+    n   sigma_1(n)   sigma_3(n)     ratio
+    1            1            1      1.00
+    2            3            9      3.00
+    3            4           28      7.00
+    4            7           73     10.43
+    5            6          126     21.00
+    6           12          252     21.00
+    7            8          344     43.00
+    8           15          585     39.00
+    9           13          757     58.23
+   10           18         1134     63.00
+   11           12         1332    111.00
+   12           28         2044     73.00
+   13           14         2198    157.00
+   14           24         3096    129.00
+   15           24         3528    147.00
+
+  At n=2: sigma_1(2) = 3 = Eisenstein eigenvalue of B_2(p)
+          sigma_3(2) = 9 = Hecke eigenvalue of E_4 at T_2
+          sigma_3(2) = sigma_1(2)^2: True
+
+
+========================================================================
+  SUMMARY
+========================================================================
+
+  [PASS] Q_a'(1) = 3 = n_c
+  [PASS] Q_b'(1) = 54 = 2*27 = 2*dim J_3(O)
+  [PASS] Q_b'(1) = sigma_1 + sigma_2 = 4 + 50
+  [PASS] a = Q_a'(1) + 3*Q_b'(1) = 3 + 162 = 165
+  [PASS] a = n_c * S * beta_0 = 3*5*11
+  [PASS] 240 - a = 75 = H(167)*S = 15*5
+  [PASS] 240/H(167) = 16 = beta_0 + S = 11+5
+  [PASS] a/H(167) = 11 = beta_0 (Yukawa per curve)
+  [PASS] Q_b'(1) = 54 unique to p=167 (p<501)
+  [PASS] a(p) = 165 unique to p=167 (p<501)
+  [PASS] E_4 coefficients = 240*sigma_3(n) (n=1..15)
+  [PASS] dim M_4(SL_2(Z)) = 1 (E_4 = Theta_{E_8} by uniqueness)
+
+  TESTS: 12/12
+========================================================================

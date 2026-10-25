@@ -1,0 +1,124 @@
+========================================================================
+ b = 7 AT THREE SCALES
+========================================================================
+
+§1 SCALE 1: THE CAVITY
+------------------------------------------------------------
+  NB6 = Tr(p_6(B_2(167))) = 144
+  b = |Hashimoto discriminant| = |(-1)^2 - 4*2| = 7
+  NB6 - b = 144 - 7 = 137 = alpha^{-1}
+
+  VERIFIED: 144 - 7 = 137  ✓
+
+
+§2 SCALE 2: THE COORDINATION
+------------------------------------------------------------
+  h(E7) = 18 = n_c * Z_B = 3 * 6
+  b = 7
+  h(E7) - b = 18 - 7 = 11 = beta_0
+
+  Verification: 18 = n_c * Z_B in the Connes spectral action
+  The Weyl curvature coefficient: (1/30) * (-18*C^2 + 11*R*R*)
+  = (1/h(E8)) * (-h(E7)*C^2 + beta_0*R*R*)
+  = (1/h(E8)) * (-(h(E7))*Weyl + (h(E7)-b)*Pontryagin)
+
+  The Pontryagin coefficient beta_0 = 11 IS h(E7) - b:
+  the E7 Coxeter number minus the frustration.  ✓
+
+  Also at the cavity scale:
+  NB6 - beta_0 = 144 - 11 = 133 = dim(E7) = Higgs backbone
+  NB6 - b = 144 - 7 = 137 = alpha^{-1}
+  The difference: 137 - 133 = 4 = sigma_1 = b - (beta_0 - b) ... no:
+  beta_0 - b = 11 - 7 = 4 = sigma_1  ✓
+  The gap between the two subtractions IS sigma_1 = the Brandt trace
+
+
+§3 SCALE 3: THE RIEMANN ZEROS AT k = 14 = dim(G2)
+------------------------------------------------------------
+  F_14 = 377
+  F_7 = 13
+  T = F_14 / (2*pi) = 377 / 6.2832 = 60.0014
+
+  Riemann zeros up to T = 60.00:
+    zero  1: t = 14.134725  ✓
+    zero  2: t = 21.022040  ✓
+    zero  3: t = 25.010858  ✓
+    zero  4: t = 30.424876  ✓
+    zero  5: t = 32.935062  ✓
+    zero  6: t = 37.586178  ✓
+    zero  7: t = 40.918719  ✓
+    zero  8: t = 43.327073  ✓
+    zero  9: t = 48.005151  ✓
+    zero 10: t = 49.773832  ✓
+    zero 11: t = 52.970321  ✓
+    zero 12: t = 56.446248  ✓
+    zero 13: t = 59.347044  ✓ <-- last below T
+    zero 14: t = 60.831779  ✗ (above T)
+
+  N(60.00) = 13
+  F_{14-7} = F_7 = 13
+  Match: EXACT ✓
+
+  The height T = F_14/(2*pi) = 60.00 = S * Z_A = 5 * 12 = 60 (as integer)
+  T ≈ 60 = S * Z_A  ✓
+
+  The index k = 14 = dim(G2) = genus(X_0(167))  ✓
+  The count N = 13 = N+ = F_7 = Atkin-Lehner bosonic  ✓
+  The shift = 7 = b = frustration  ✓
+
+
+§4 THE THREE SCALES: ONE FRUSTRATION
+------------------------------------------------------------
+
+  SCALE        TOTAL     - b = 7  =  RESULT          READING
+  ─────────────────────────────────────────────────────────────
+  Cavity:      NB6=144   - 7      =  137 = alpha^-1  EM coupling
+  Coordination: h(E7)=18 - 7      =  11  = beta_0    QCD 1-loop
+  Fibonacci:   k=14      - 7      =  k=7 → F_7=13    Riemann zeros
+
+  ALL THREE are the Hashimoto discriminant |Delta| = 7
+  of the orbit-a polynomial T^2+T-1 at q=2.
+
+  The SOURCE is one algebraic fact:
+    Tr(orbit-a)^2 - 4q = (-1)^2 - 4*2 = -7
+    Deligne forces Delta < 0 (theorem).
+    |Delta| = 7 = b.
+
+  The same 7 modes can't close at ANY scale because the crystallographic
+  restriction (5-fold can't tile 3D) operates universally — whether
+  you're counting cavity walks, Coxeter coordination, or Riemann zeros.
+
+§5 THE VON MANGOLDT 7/8 = b/rank(E8)
+------------------------------------------------------------
+  N(T) = (T/2π)ln(T/2πe) + 7/8 + S(T)
+  The 7/8 = b/rank(E8) = 7/8
+
+  At T = 60: N_smooth = 12.8734 (actual = 13, diff = -0.1266)
+
+  The correction 7/8 contributes: +0.8750 zeros
+  Without 7/8: N = 11.9984
+  The 7/8 correction IS what pushes N from ~12.0 to ~12.9 ≈ 13
+  The frustration-to-rank ratio CLOSES the zero count to F_7 = 13
+
+
+§6 THE FULL SUBTRACTIVE HIERARCHY OF b = 7
+------------------------------------------------------------
+
+  Every subtraction from the cavity 144 or from h(E7) = 18
+  involves b = 7 directly or through derived quantities:
+
+     total   - x    result  reading
+  ------------------------------------------------------------
+       144     7       137  alpha^{-1} = NB6 = Z_A^2 = cavity
+        18     7        11  beta_0 = h(E7) = n_c*Z_B = coordination
+        14     7         7  b itself = dim(G2) = genus (the shift index k)
+       144    11       133  dim(E7) = Higgs bb = NB6 (subtracting beta_0 = b + sigma1)
+       144    37       107  n_e = electron depth = NB6 (subtracting Z_B^2+1 = 37)
+       144    47        97  Z backbone = NB6 (subtracting L_8 = 47)
+
+  The subtracted values {7, 11, 37, 47} sum to 102 = beta_1
+  (the QCD two-loop coefficient, Chapter 7 §7.3.5)
+
+========================================================================
+ DONE
+========================================================================

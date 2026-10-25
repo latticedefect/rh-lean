@@ -1,0 +1,27 @@
+assembled == Sage hecke_matrix for n <= 12: True
+p = 167, H = 15, unit counts = [4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 2, 2, 2]
+omega cell = class 11
+
+== 1. r_O(n) = r_Z[omega](n) for n < 56
+   first mismatches (n, r_O, r_Z[w]): [(56, 18, 0), (57, 30, 12), (58, 36, 0), (60, 36, 0), (61, 30, 12), (62, 36, 0)]
+   extra elements first appear at norm 56;  p/3 = 55.67
+   B(n)_ww = r_O(n)/6 for all n <= NMAX: True
+   row sums = sigma_1(n) for n coprime to p: True
+
+== 2. eta = 1 o N:  1/L(eta,s) = 1/(L(1,s) L(1 chi_-3,s))
+   [B^{-1}]_ww   first n differing from 1/L(eta): 4
+   1/B_ww        first n differing from 1/L(eta): 56
+   Schur 1/[B^-1]_ww vs B_ww (should agree only if the rest decouples): first n differing: 4
+   n:                2     3     4     5     7     9    13    25    49
+   1/L(eta)          0    -1    -1     0    -2     0    -2    -1     1
+   [B^-1]_ww         0    -1     2     0    -2     3    -2     5     7
+   1/B_ww            0    -1    -1     0    -2     0    -2    -1     1
+
+== 2. eta = chi_-4 o N:  1/L(eta,s) = 1/(L(chi_-4,s) L(chi_-4 chi_-3,s))
+   [B^{-1}]_ww   first n differing from 1/L(eta): 9
+   1/B_ww        first n differing from 1/L(eta): 57
+   Schur 1/[B^-1]_ww vs B_ww (should agree only if the rest decouples): first n differing: 9
+   n:                2     3     4     5     7     9    13    25    49
+   1/L(eta)          0     1     0     0     2     0    -2    -1     1
+   [B^-1]_ww         0     1     0     0     2     3    -2     5     7
+   1/B_ww            0     1     0     0     2     0    -2    -1     1

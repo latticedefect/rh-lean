@@ -1,0 +1,72 @@
+import RHClose.DependencyMap
+import RHClose.Band299Certificate
+import RHClose.ArchDominance
+import RHClose.ArchFloor
+import RHClose.ArchKernel45
+import RHClose.ArchKernelZeroBound
+import RHClose.Band299Certificate
+import RHClose.BandHypotheses299
+import RHClose.BandLegendre299
+import RHClose.BochnerWindow
+import RHClose.CasimirHinge
+import RHClose.CombTelescope
+import RHClose.FlankCrossSign
+import RHClose.Gate
+import RHClose.GroundEnergyFloor
+import RHClose.LegendreBlock
+import RHClose.LevyFloor
+import RHClose.MonoMoments
+import RHClose.PhiInvolution
+import RHClose.PointSampleTransferObstruction
+import RHClose.Zeta5Archimedean
+import RHClose.Zeta5QuarterEvaluation
+import RHClose.Zeta5WeilTransfer
+import RiemannHypothesis.ArchGrowth
+import RiemannHypothesis.ArchIntegrability
+import RiemannHypothesis.ArchKernel
+import RiemannHypothesis.ArchKernelZetaResidue
+import RiemannHypothesis.ArchWeld
+import RiemannHypothesis.ArchWeldForm
+import RiemannHypothesis.Assembly
+import RiemannHypothesis.BandKernel
+import RiemannHypothesis.BumpWire
+import RiemannHypothesis.Certificate
+import RiemannHypothesis.Close
+import RiemannHypothesis.Collapse
+import RiemannHypothesis.ConcreteLevels
+import RiemannHypothesis.DigammaQuarter
+import RiemannHypothesis.EnvelopeDecomposition
+import RiemannHypothesis.FiniteCertificate
+import RiemannHypothesis.FourLegs
+import RiemannHypothesis.GroundState
+import RiemannHypothesis.GuinandWeil
+import RiemannHypothesis.HeisenbergGate
+import RiemannHypothesis.LevyBilinear
+import RiemannHypothesis.LevyEnergy
+import RiemannHypothesis.MatrixBlock
+import RiemannHypothesis.MirrorLimit
+import RiemannHypothesis.MultiplierFloor
+import RiemannHypothesis.NarrowWindowClosed
+import RiemannHypothesis.NarrowWindowGate
+import RiemannHypothesis.NarrowWindowWitness
+import RiemannHypothesis.PairGramExpansion
+import RiemannHypothesis.Payment
+import RiemannHypothesis.PaymentRegimes
+import RiemannHypothesis.Retirement
+import RiemannHypothesis.ScatteringRigidity
+import RiemannHypothesis.SmashDictionary
+import RiemannHypothesis.StabilityBand
+import RiemannHypothesis.Target
+import RiemannHypothesis.TheSwing
+import RiemannHypothesis.TheSwingBathtub
+import RiemannHypothesis.TiltEvenness
+import RiemannHypothesis.TowerLimitClosed
+import RiemannHypothesis.WeilForm
+import RiemannHypothesis.WindowL2
+
+/-! Inventory for Phase 3 brick 4 (2026-09-26): every RHClose declaration whose type mentions an object of the
+`hML` pencil, and the dependency cone of the certificate theorem. Read-only query; no new declaration. -/
+
+#rhclose_type_users RiemannHypothesis.archKernel RiemannHypothesis.LevyEnergy.termK RiemannHypothesis.MatrixBlock.monoCos RiemannHypothesis.MatrixBlock.monoCosh RiemannHypothesis.WindowL2.cosLp RiemannHypothesis.WindowL2.coshLp RiemannHypothesis.WindowL2.crossForm RiemannHypothesis.MatrixBlock.blockMat RHClose.LegendreBlock.legLp RHClose.LegendreBlock.legEvenCoeff RiemannHypothesis.StabilityBand.farFloor RiemannHypothesis.StabilityBand.combMass RiemannHypothesis.Collapse.collapsedMultiplier RiemannHypothesis.BandKernel.lam
+
+#rhclose_deps 2 RHClose.Band299Certificate.stability_band_299_of_certificate

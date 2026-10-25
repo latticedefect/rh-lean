@@ -1,0 +1,203 @@
+{
+  "experiment": "IC-01",
+  "checks": [
+    {
+      "name": "source_golden_polynomial",
+      "passed": true
+    },
+    {
+      "name": "source_channel_involutions",
+      "passed": true
+    },
+    {
+      "name": "source_channels_anticommute",
+      "passed": true
+    },
+    {
+      "name": "quarterturn_is_not_the_involution",
+      "passed": true
+    },
+    {
+      "name": "phase_frame_is_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "phase_dressed_mirror_is_involution",
+      "passed": true
+    },
+    {
+      "name": "mirror_is_circle_preserving",
+      "passed": true
+    },
+    {
+      "name": "noncentral_mirror_has_opposite_parity_lines",
+      "passed": true
+    },
+    {
+      "name": "fixed_sheet_parity_has_no_phase_dressing",
+      "passed": true
+    },
+    {
+      "name": "noncentral_mirror_really_changes",
+      "passed": true
+    },
+    {
+      "name": "opposite_mirror_is_also_involution",
+      "passed": true
+    },
+    {
+      "name": "opposite_mirrors_are_quarterturn_related",
+      "passed": true
+    },
+    {
+      "name": "opposite_companion_channels_are_quarterturn_related",
+      "passed": true
+    },
+    {
+      "name": "phase_derivative_has_fixed_norm",
+      "passed": true
+    },
+    {
+      "name": "involution_constraint_derivative",
+      "passed": true
+    },
+    {
+      "name": "opposite_frame_link_energy_is_two_sin_squared",
+      "passed": true
+    },
+    {
+      "name": "checkerboard_equal_phase_has_zero_link_cost",
+      "passed": true
+    },
+    {
+      "name": "same_frames_identity_link_has_same_phase_energy",
+      "passed": true
+    },
+    {
+      "name": "identity_link_penalizes_opposite_channels",
+      "passed": true
+    },
+    {
+      "name": "quarterturn_link_penalizes_same_channels",
+      "passed": true
+    },
+    {
+      "name": "transport_sign_is_invisible_to_bond_energy",
+      "passed": true
+    },
+    {
+      "name": "freely_adapting_links_remove_phase_mismatch_cost",
+      "passed": true
+    },
+    {
+      "name": "pure_amplitude_sign_link_also_has_zero_cost",
+      "passed": true
+    },
+    {
+      "name": "bond_energy_matches_existing_normalized_pair_action",
+      "passed": true
+    },
+    {
+      "name": "phase_energy_has_positive_relative_Hessian",
+      "passed": true
+    },
+    {
+      "name": "phase_force_is_two_sin_double_difference",
+      "passed": true
+    },
+    {
+      "name": "uniform_phase_motion_has_no_bond_force",
+      "passed": true
+    },
+    {
+      "name": "triangular_face_cells_form_72_cell_108_link_graph",
+      "passed": true
+    },
+    {
+      "name": "each_triangle_has_three_edge_neighbours",
+      "passed": true
+    },
+    {
+      "name": "checkerboard_opposite_on_every_shared_edge",
+      "passed": true
+    },
+    {
+      "name": "cell_graph_is_connected",
+      "passed": true
+    },
+    {
+      "name": "constant_phase_zero_mode",
+      "passed": true
+    },
+    {
+      "name": "relative_sublattice_mode_has_eigenvalue_six",
+      "passed": true
+    },
+    {
+      "name": "bipartite_Laplacian_symmetry",
+      "passed": true
+    },
+    {
+      "name": "collective_phase_Hessian_has_Gram_factor",
+      "passed": true
+    },
+    {
+      "name": "reverse_links_are_inverses",
+      "passed": true
+    },
+    {
+      "name": "all_checkerboard_links_intertwine_both_channels",
+      "passed": true
+    },
+    {
+      "name": "all_36_hexagons_have_trivial_transport_holonomy",
+      "passed": true
+    },
+    {
+      "name": "one_wrong_binary_cell_costs_six_kappa",
+      "passed": true
+    },
+    {
+      "name": "global_binary_reversal_preserves_checkerboard",
+      "passed": true
+    },
+    {
+      "name": "dressed_golden_block_remains_golden",
+      "passed": true
+    },
+    {
+      "name": "moving_mirror_commutes_with_dressed_golden_block",
+      "passed": true
+    },
+    {
+      "name": "moving_mirror_does_not_generically_commute_with_fixed_block",
+      "passed": true
+    },
+    {
+      "name": "fixed_golden_commutator_norm",
+      "passed": true
+    }
+  ],
+  "check_count": 44,
+  "all_pass": true,
+  "source_sha256": "e4bd3b0839a217daa368379d15595527a637775bd4e856ed12c5a8b0d9dc20e2",
+  "input_sha256": {
+    "11_qm_brandt_arithmetic/sage/190_prism_cell_color_transport.sage": "b4ec3468ab8da75cbb384611c4e903d0ecdfb03a96fd558874c3f72151a65806",
+    "04_substrate/sage/202_projection_gravity_clock_test.sage": "3a35abc76a0c4bbe7d5ad6de783fd3c2ffb2842ef359f08da0863db435f4e653"
+  },
+  "geometry": "fixed triangular cells; internal circle and mirror, no rigid tile rotation",
+  "mirror": "M_i=epsilon_i R(theta_i) M0 R(theta_i)^T; noncentral M0 required",
+  "fixed_parity_control": "R(theta)(-I)R(theta)^T=-I",
+  "link_energy": "2*kappa*sin(theta_j-theta_i)^2 for specified opposite-frame links",
+  "phase_Hessian": "4*kappa*L_honeycomb; rank 71 on 72 cells",
+  "wrong_cell_energy": "6*kappa with neighbouring phases and links held fixed",
+  "kinetic_extension": "rho/2 sum theta_dot^2 is an additional assumption; rho>0",
+  "scope": [
+    "no identification of M0 with the fixed metric-sign or sheet-parity operator",
+    "triangle-to-internal-positive-metric map is a model choice",
+    "links or constraints must be fixed physically to obtain a locking energy",
+    "freely adapting frame links make all phase configurations gauge equivalent",
+    "no physical Kerr involution, collapse dynamics or clock normalization derived",
+    "golden local spectrum persists under covariant dressing"
+  ]
+}

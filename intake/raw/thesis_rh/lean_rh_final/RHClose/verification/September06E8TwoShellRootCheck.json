@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "method": "root independent integer check of doubled-coordinate JSON; does not import audit generator",
+  "input_sha256": "1cbeb82e421eb3bdf3d9969259f0937a5286ebf92db045ef37ea45a1e23cebbd",
+  "all_240_valid_unique_roots": true,
+  "shell_cardinalities": [
+    120,
+    120
+  ],
+  "all_block_neighbor_counts": [
+    32,
+    24
+  ],
+  "source_and_generator_hashes_match": true,
+  "scope": "external finite arithmetic check, not Lean proof; field projection checked in the separate Q(sqrt5) generator"
+}

@@ -1,0 +1,36 @@
+==============================================================================
+ Q1: spectral-action a_{2n} across the four forces  (a_4 = the QG correction)
+==============================================================================
+    q force     |   sig2    sig4     sig6 |  a2(EH)  a4(QG)       a6
+  ----------------------------------------------------------------
+    2 EM        |     50     278     1844 |      20      38      144
+    3 YM/strong |     72     672     7848 |      27     159     1251
+    5 weak      |    136    2516    63988 |      61     851    19613
+    7 gravity   |    192    6128   300096 |      87    2831   136919
+
+  vacuum (q=2, p=167):  a_2 = 20   a_4 = 38   a_6 = 144
+
+  Connes a_4 curvature-squared term  (1/30)(-18 C^2 + 11 R*R*)  [9.2.4, theorem]:
+    Weyl/conformal  C^2 coeff   18 = n_c * Z_B = 3 * 6 = 18   OK
+    Pontryagin      R*R* coeff  11 = beta_0    = 11            OK
+    normalization   h(E_8)      30             = 30            OK
+    Weyl + Pontryagin = 18 + 11 = 29 ;  a_4 - (Weyl+Pont) = 38 - 29 = 9 = n_c^2 ? OK
+    CLEAN FORM:  a_4 = n_c^3 + beta_0 = 27 + 11 = 38 = a_4 ? OK
+      n_c^3 = 27 = |det B_2(167)| = 27 ? OK  = orbit-a (box phi)^2 energy (Ch4 3024, Q2)
+      so the QG correction a_4 = (golden four-derivative energy) + (matter prime beta_0)
+
+  per-force Weyl-Ricci  R(q) = (q^2-3q+1)_Weyl + Norm(a_q)_Ricci   [9.2.4]:
+      q |  Weyl  Ricci |  R(q)
+      2 |    -1     -1 |    -2
+      3 |     1     -1 |     0  <- Ricci-FLAT (YM vacuum)
+      5 |    11      1 |    12
+      7 |    29      5 |    34
+
+  QG-correction hierarchy (the spectral-action tower at the vacuum):
+    a_2 = 20  (dim-2, Einstein-Hilbert: GR)   = sig1*S
+    a_4 = 38  (dim-0, four-derivative: Stelle gravity, RENORMALIZABLE QG)
+    a_6 = 144  (dim+2, the cavity)             = Z_A^2
+    BTV UV-finite fixed point: Fradkin-Tseytlin scalars 36 = n_c*Z_A = 36 = Z_B^2 = 36
+  The a_4 four-derivative term is what makes gravity renormalizable (Stelle 1977);
+  the four-derivative OPERATOR is H^2 (Q2); the ghost is Krein-unitary on Pi_7.
+==============================================================================

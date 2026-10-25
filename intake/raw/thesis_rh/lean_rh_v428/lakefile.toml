@@ -1,0 +1,15 @@
+name           = "ClassicalRH"
+defaultTargets = ["ClassicalRH"]
+
+[leanOptions]
+pp.unicode.fun       = true
+relaxedAutoImplicit  = false
+autoImplicit         = false
+
+[[require]]
+name = "SpherePacking"
+git  = "https://github.com/math-inc/Sphere-Packing-Lean.git"
+rev  = "main"
+
+[[lean_lib]]
+name = "ClassicalRH"

@@ -1,0 +1,110 @@
+========================================================================
+ CUSPIDAL SIEVE — 6 cores, batches of 24 (ascending), S=D^-1/2 B D^1/2, P<10000
+========================================================================
+  1225 primes total, 488 already done, 737 queued on 6 cpus
+  radii: r_fold=0.437016  r_c=0.707107  r_out=1.144123
+  batch 1/31 (p<=3697) total=508 bnd=508 in=508 out=508 ram=508
+  batch 2/31 (p<=3907) total=532 bnd=532 in=532 out=532 ram=532
+  batch 3/31 (p<=4093) total=556 bnd=556 in=556 out=556 ram=556
+  batch 4/31 (p<=4283) total=580 bnd=580 in=580 out=580 ram=580
+  batch 5/31 (p<=4513) total=604 bnd=604 in=604 out=604 ram=604
+  batch 6/31 (p<=4721) total=628 bnd=628 in=628 out=628 ram=628
+  batch 7/31 (p<=4937) total=652 bnd=652 in=652 out=652 ram=652
+  batch 8/31 (p<=5113) total=676 bnd=676 in=676 out=676 ram=676
+  batch 9/31 (p<=5351) total=700 bnd=700 in=700 out=700 ram=700
+  batch 10/31 (p<=5531) total=724 bnd=724 in=724 out=724 ram=724
+  batch 11/31 (p<=5743) total=748 bnd=748 in=748 out=748 ram=748
+  batch 12/31 (p<=5939) total=772 bnd=772 in=772 out=772 ram=772
+  batch 13/31 (p<=6173) total=796 bnd=796 in=796 out=796 ram=796
+  batch 14/31 (p<=6359) total=820 bnd=820 in=820 out=820 ram=820
+  batch 15/31 (p<=6581) total=844 bnd=844 in=844 out=844 ram=844
+  batch 16/31 (p<=6803) total=868 bnd=868 in=868 out=868 ram=868
+  batch 17/31 (p<=6997) total=892 bnd=892 in=892 out=892 ram=892
+  batch 18/31 (p<=7229) total=916 bnd=916 in=916 out=916 ram=916
+  batch 19/31 (p<=7487) total=940 bnd=940 in=940 out=940 ram=940
+  batch 20/31 (p<=7669) total=964 bnd=964 in=964 out=964 ram=964
+  batch 21/31 (p<=7879) total=988 bnd=988 in=988 out=988 ram=988
+  batch 22/31 (p<=8111) total=1012 bnd=1012 in=1012 out=1012 ram=1012
+  batch 23/31 (p<=8317) total=1036 bnd=1036 in=1036 out=1036 ram=1036
+  batch 24/31 (p<=8573) total=1060 bnd=1060 in=1060 out=1060 ram=1060
+  batch 25/31 (p<=8753) total=1084 bnd=1084 in=1084 out=1084 ram=1084
+  batch 26/31 (p<=8971) total=1108 bnd=1108 in=1108 out=1108 ram=1108
+  batch 27/31 (p<=9199) total=1132 bnd=1132 in=1132 out=1132 ram=1132
+  batch 28/31 (p<=9413) total=1156 bnd=1156 in=1156 out=1156 ram=1156
+  batch 29/31 (p<=9623) total=1180 bnd=1180 in=1180 out=1180 ram=1180
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+  batch 30/31 (p<=9829) total=1204 bnd=1204 in=1204 out=1204 ram=1204
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py:80: RuntimeWarning: overflow encountered in exp
+  out[label] = float(np.exp(np.min(np.sum(np.log(np.abs(P)), axis=_sage_const_0 ))))
+  batch 31/31 (p<=9973) total=1221 bnd=1221 in=1221 out=1221 ram=1221
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py", line 182, in <module>
+    save_atomic(_sage_const_0 , summary)
+  File "/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/125_sieve_cuspidal_massive.sage.py", line 68, in save_atomic
+    json.dump(record, fh)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Integer is not JSON serializable

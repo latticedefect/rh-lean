@@ -1,0 +1,21 @@
+{
+ "E8": {
+  "name": "d = 8 : E_8",
+  "golden_operator": true,
+  "rank": 4,
+  "product": "0.80000000000000000000",
+  "constant": true
+ },
+ "E8E8": {
+  "name": "d = 16 : E_8 + E_8",
+  "golden_operator": true,
+  "rank": 8,
+  "product": "0.80000000000000000000",
+  "constant": true
+ },
+ "D16": {
+  "name": "d = 16 : D_16^+",
+  "golden_operator": false,
+  "minpoly": "(x - 2) * (x^2 + x - 1)"
+ }
+}

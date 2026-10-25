@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "A  prod(1-t^n)^{-1} = sum p(k) t^k exactly, 60 terms over QQ": true,
+    "B  (y;y)_inf matches direct 400-term product (< 1e-20), tau roundtrip exact": true,
+    "C1 y(s)*y(1-s) = (137/144)^2/phi exactly (< 1e-25)": true,
+    "C2 |zeta_L(s)/zeta_L(1-s)| = 1 on Re s = 1/2 (Schwarz; < 1e-20)": true,
+    "D1 exact eta S-transform holds at every grid point (dev < 1e-12) => nonvanishing": true,
+    "D2 near-boundary value = EXACT eta S-transform suppression (ratio-1 < 1e-18)": true
+  },
+  "data": {
+    "qp_product_max_rel_err": 1.0642702861989439e-30,
+    "tau_roundtrip_max_rel_err": 1.3567432087869753e-31,
+    "reflection_invariant_max_rel_err": 1.7628401919663918e-31,
+    "Phi_on_critical_line": [
+      {
+        "t": "1.0",
+        "abs_Phi": 1.0
+      },
+      {
+        "t": "5.0",
+        "abs_Phi": 1.0
+      },
+      {
+        "t": "14.134725",
+        "abs_Phi": 1.0
+      }
+    ],
+    "natural_boundary_Re_s": -0.10355600413955623,
+    "symmetry_line_Re_s": 0.5,
+    "min_abs_qp_interior_grid": 0.0003871191287043699,
+    "max_S_transform_dev_on_grid": 1.059163312611232e-30,
+    "max_dual_qp_dist_from_1": 0.6177234197410671,
+    "near_boundary": {
+      "s": 0.0,
+      "abs_y": 0.9513888888888888,
+      "abs_qp": 5.193487326522845e-14,
+      "S_transform_ratio_minus_1": 1.1832913578315177e-30
+    }
+  },
+  "all_pass": true
+}

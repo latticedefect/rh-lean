@@ -1,0 +1,28 @@
+level 167  alpha^-1 = 137.035999083999997  H = 15
+  pi_d (d=1..8): [4, 23, 10, 57, 56, 294, 348, 1633]
+  Tr[B(xI-B)^-1] = 0.03186598468063850387   sum_{d<=40} d pi_d/(x^d-1) = 0.03186598468063850387   |diff| = 3.89e-62
+    d = 1: 4 orbits, contribution 2.940398149706e-02 (92.2739% of the sum)
+    d = 2: 23 orbits, contribution 2.449692757397e-03 (7.6875% of the sum)
+    d = 3: 10 orbits, contribution 1.165782179198e-05 (0.0366% of the sum)
+    d = 4: 57 orbits, contribution 6.465411427169e-07 (0.0020% of the sum)
+    d = 5: 56 orbits, contribution 5.794082559596e-09 (0.0000% of the sum)
+  137 + delta + resolvent check: 137 + 0.004133099319359346 + 0.031865984680639 = 137.035999083999997
+  non-backtracking walk counts Tr p_k(B), k=1..6: [4, 20, 18, 38, 60, 144] ; 137 = Tr p_6(B) - 7 = 137
+level 263  muon x = 206.768282708467609  H = 23
+  pi_d (d=1..8): [2, 35, 8, 77, 46, 374, 290, 1925]
+  Tr[B(xI-B)^-1] = 0.01135990062831820045   sum_{d<=40} d pi_d/(x^d-1) = 0.01135990062831820045   |diff| = 1.94e-62
+    d = 1: 2 orbits, contribution 9.719670950618e-03 (85.5612% of the sum)
+    d = 2: 35 orbits, contribution 1.637345598842e-03 (14.4134% of the sum)
+    d = 3: 8 orbits, contribution 2.714935576208e-06 (0.0239% of the sum)
+    d = 4: 77 orbits, contribution 1.685058697074e-07 (0.0015% of the sum)
+    d = 5: 46 orbits, contribution 6.085667665474e-10 (0.0000% of the sum)
+  n* - b - delta = 2.621515529616232e-03 ;  c * sum_d d pi_d/(x^d-1) = 2.621515529611893e-03 ; |diff| = 4.34e-15
+level 349  tau x = 3477.228275323674552  H = 29
+  pi_d (d=1..8): [3, 43, 6, 97, 42, 479, 310, 2472]
+  Tr[B(xI-B)^-1] = 0.00087011740588587114   sum_{d<=40} d pi_d/(x^d-1) = 0.00087011740588587114   |diff| = 1.82e-63
+    d = 1: 3 orbits, contribution 8.630043145601e-04 (99.1825% of the sum)
+    d = 2: 43 orbits, contribution 7.112660544135e-06 (0.8174% of the sum)
+    d = 3: 6 orbits, contribution 4.281272760938e-10 (0.0000% of the sum)
+    d = 4: 97 orbits, contribution 2.653987760873e-12 (0.0000% of the sum)
+    d = 5: 42 orbits, contribution 4.130981807818e-16 (0.0000% of the sum)
+  n* - b - delta = 6.242146607396993e-04 ;  c * sum_d d pi_d/(x^d-1) = 6.242146607442119e-04 ; |diff| = 4.51e-15

@@ -1,0 +1,48 @@
+{
+  "result": "ACCEPTED",
+  "source": "RHClose/PointSampleTransferObstruction.lean",
+  "source_sha256": "24a6b4f55100a0548ace8cd6e7bb25db498d204237b77e49f8394aca77381944",
+  "public_axiom_reports": 26,
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "guarded_mcp_verified": [
+    "RHClose.PointSampleTransferObstruction.primeComb_four_not_factor_through_cCoef",
+    "RHClose.PointSampleTransferObstruction.not_tendsto_Q5_add_archPoleSide"
+  ],
+  "standard_import_check": {
+    "source": "RHClose/verification/September06PointSampleGateAddition.lean",
+    "receipt": "RHClose/verification/September06PointSampleGateAddition.json",
+    "declarations": 26,
+    "all_names_present_once_in_Gate": true,
+    "only_standard_axioms": true,
+    "exit_code": 0,
+    "elapsed_seconds": 24.555,
+    "source_sha256": "002be25d15db11b914a9e01a5cda7f6d340ff4ee6c1f7dc8b77fb78aebe45122",
+    "output_sha256": "7eb96574724b042668baad6cfbd575bc85e4f44f65d763a2ce024c9bfc9efc68"
+  },
+  "memory_limit_mb": 6144,
+  "memory_exception": "Existing BrandtTowerWitness imports exceeded 4096 MiB in the retained import-only probe; all 6144 MiB checks serialized.",
+  "scope": "Current cCoef map does not determine primeComb 4 on IsWindow 4; literal Q5 plus arch/pole correction fails to converge on one explicit smooth bump. Not an RH counterexample, no Weil-form sign assertion, no rejection of other coefficients or correction terms.",
+  "files_sha256": {
+    "RHClose/PointSampleTransferObstruction.lean": "24a6b4f55100a0548ace8cd6e7bb25db498d204237b77e49f8394aca77381944",
+    "RHClose/verification/September06PointSampleTransferObstruction.root-axiom-audit.json": "e7fb27afab83394bc6ed8bd9f8f60da0d3c9c127d2245daad8c6bbdf63f8634b",
+    "RHClose/verification/September06PointSampleTransferObstruction.safe-mcp.json": "e41bfa600843b552fad992d07a4bdb9bed1bec930a1589da2046c25123498327",
+    "RHClose/verification/September06ClosingGateIntegration.json": "45183d504160181d26b1365a1d7e80cbdab52aba3e3477575890b7ab486b6ac2",
+    "RHClose/verification/September06PointSampleTransferObstruction.cli-final-6144.log": "7eb96574724b042668baad6cfbd575bc85e4f44f65d763a2ce024c9bfc9efc68",
+    "RHClose/verification/September06PointSampleTransferObstruction.safe-mcp-requests.json": "c52c9fc9a883e3a953b42e80e9f72ac16c3490e735ca274d72728e5cb5c7fa34",
+    "RHClose/verification/September06PointSampleTransferObstruction.safe-mcp.out": "66eb929feb246e6846d8fa4804e7efb23f19a3b628e35522fb0aeeca5bf64ede",
+    "RHClose/verification/September06PointSampleGateAddition.lean": "002be25d15db11b914a9e01a5cda7f6d340ff4ee6c1f7dc8b77fb78aebe45122",
+    "RHClose/verification/September06PointSampleGateAddition.out": "7eb96574724b042668baad6cfbd575bc85e4f44f65d763a2ce024c9bfc9efc68",
+    "RHClose/verification/September06PointSampleGateAddition.json": "14bcff18d43ec4141ad6ed745bc1ca20dd46d0f9df82f50766e6e9474c44cf5f",
+    "RHClose/verification/September06BrandtTowerWitnessImportProbe.cli-attempt2.log": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a",
+    "RHClose/verification/September06SafeLeanMcp.py": "273147b684ee3b1b059e5f46a60412187aa9f2d1a756673486f599a819fdb29f",
+    "RHClose/verification/safe-lean-bin/lake": "99d367179c06c560809d4eafe9c7fda0e9f7ceec4acdb3e3acb7f31563bd2ccc"
+  },
+  "cached_artifact_sha256": {
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PointSampleTransferObstruction.olean": "e27693602fc7056919cdbe76a3daf80d7bfc0d422c521920bf28f664b972a1a5",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PointSampleTransferObstruction.ilean": "3a8176ab043da6cb74788a7ff450270110bea81750fac74d9c276ec376c58fa6"
+  }
+}

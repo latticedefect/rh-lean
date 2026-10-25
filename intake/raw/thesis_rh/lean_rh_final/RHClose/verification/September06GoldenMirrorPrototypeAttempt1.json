@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "RHClose/verification/September06GoldenMirrorPrototype.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.7549910829984583,
+  "source_sha256": "2d99af602d81a9f5e15cf35f67095071342e69db6d18ba3ed4fe6372e9865779",
+  "output_sha256": "384eb6eccf0f7818a2ab485776581b35db5b085711222f5af1e3b88817edc8f4",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 4096,
+  "cache_sha256": {}
+}

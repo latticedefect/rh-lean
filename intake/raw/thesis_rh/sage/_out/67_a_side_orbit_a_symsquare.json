@@ -1,0 +1,48 @@
+{
+  "checks": {
+    "charpoly degree 15 (15 supersingular curves)": true,
+    "orbit-a x\u00b2+x\u22121 divides charpoly(B\u2082(167)) EXACTLY": true,
+    "(x\u22123) divides charpoly (Eisenstein photon q+1=3)": true,
+    "factor degrees are {1, 2, 12} \u2192 15 = 1 + 2 + 12": true,
+    "orbit-b factor degree 12 = Z_A": true,
+    "orbit-a roots = {1/\u03c6, \u2212\u03c6}": true,
+    "orbit-a disc = 5 = S (the golden field \u211a(\u221a5))": true,
+    "orbit-a sum of roots = \u22121, product = \u22121": true,
+    "Sym\u00b2(orbit-a) charpoly = x\u00b3 \u2212 2x\u00b2 \u2212 2x + 1": true,
+    "Sym\u00b2(orbit-a) = (x+1)(x\u00b2\u22123x+1)": true,
+    "Sym\u00b2 golden factor x\u00b2\u22123x+1 disc = 5 = S (again)": true,
+    "Sym\u00b2 roots = {\u03c6\u00b2, 1/\u03c6\u00b2, \u22121}  (\u03c6\u00b2=\u03c6+1, 1/\u03c6\u00b2=2\u2212\u03c6)": true,
+    "a IS a Sym\u00b2: Pl\u00fccker \u03c6\u208b\u2084\u00b7\u03c6\u2080 = \u03c6\u208b\u2082\u00b2": true,
+    "E\u2084 is an S-eigenform: E\u2084(\u22121/z) = z\u2074E\u2084(z) (no anomaly)": true,
+    "seed S-action TRIANGULAR: g\u2082(\u22121/z) = z\u2076g\u2082 + (12/2\u03c0i)z\u2075E\u2084 (anomaly = 12)": true,
+    "\u21d2 seed S-action is unipotent/triangular, NOT the golden companion (registered negative)": true,
+    "a-side disc(orbit-a) = 5 = S  \u2261  b-side pentagonal 5 = S (script 64)": true,
+    "5 = disc = \u221a5\u00b2 = the Wick Galois twist \u221a5 \u2192 \u2212\u221a5": true
+  },
+  "data": {
+    "charpoly_factors": [
+      [
+        "x - 3",
+        1
+      ],
+      [
+        "x^2 + x - 1",
+        1
+      ],
+      [
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+        1
+      ]
+    ],
+    "factor_degrees": [
+      1,
+      2,
+      12
+    ],
+    "orbit_a_disc": 5,
+    "sym2_orbit_a": "(x + 1) * (x^2 - 3*x + 1)",
+    "resid_E4_eigenform": 2.220446049250313e-16,
+    "resid_g2_anomaly12": 0.0
+  },
+  "all_pass": true
+}

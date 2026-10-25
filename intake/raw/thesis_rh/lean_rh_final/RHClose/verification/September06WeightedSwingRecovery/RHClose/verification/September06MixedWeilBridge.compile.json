@@ -1,0 +1,41 @@
+{
+  "date": "2026-09-06",
+  "scope": "direct cached selected-file Lean check only; no build, dependency regeneration, or MCP",
+  "successful_command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o RHClose/verification/September06MixedWeilBridge.olean -i RHClose/verification/September06MixedWeilBridge.ilean RHClose/MixedWeilBridge.lean",
+  "successful_exit_code": 0,
+  "successful_wall_time_seconds": 8.354705125,
+  "warnings": [],
+  "public_declaration_count": 3,
+  "public_declarations": [
+    "RHClose.MixedWeilBridge.mellinIntegrable_of_isWindow",
+    "RHClose.MixedWeilBridge.summable_zeroBilinear_term",
+    "RHClose.MixedWeilBridge.weilFormBilinear_eq_zeroBilinear"
+  ],
+  "axioms_for_every_public_declaration": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_constructs": {
+    "sorry": false,
+    "admit": false,
+    "new_axiom": false,
+    "native_decide": false
+  },
+  "sha256": {
+    "RHClose/MixedWeilBridge.lean": "f7a988f98f8be0cd858acbf72da6f4c39d143a7ce6dbfaf260dabdeb8390fd9c",
+    "RHClose/verification/September06MixedWeilBridge.olean": "352f9e956c34e29c21f0c8237e1718a3ebe7ffd871cf2927f6bc15949c090ecc",
+    "RHClose/verification/September06MixedWeilBridge.ilean": "e3bfd980d68b137419f8854218a574388b98251d36f1e31fe43aac3beda8d66e",
+    "RHClose/verification/September06MixedWeilBridge.build.out": "918b2f0eb056bd98a59a6bc29532473cdc294763da1d716b1bcbebe9f891f459"
+  },
+  "failed_attempt": {
+    "exit_code": 1,
+    "receipt": "RHClose/verification/September06MixedWeilBridge.failed.out",
+    "diagnosis": "fun_prop needed the explicit window continuity hypothesis; the polarized Weil expression needed an explicit Pi-addition change before rewriting"
+  },
+  "standard_cache_copy": {
+    "olean": ".lake/build/lib/lean/RHClose/MixedWeilBridge.olean",
+    "ilean": ".lake/build/lib/lean/RHClose/MixedWeilBridge.ilean",
+    "hashes_match_verification_artifacts": true
+  }
+}

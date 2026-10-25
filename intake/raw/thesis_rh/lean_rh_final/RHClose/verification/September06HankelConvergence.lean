@@ -1,0 +1,4 @@
+import RHClose.HankelConvergenceObstruction
+
+#print axioms RHClose.HankelConvergenceObstruction.hankel_charpoly_roots_nonnegative
+#print axioms RHClose.HankelConvergenceObstruction.no_hankel_convergence

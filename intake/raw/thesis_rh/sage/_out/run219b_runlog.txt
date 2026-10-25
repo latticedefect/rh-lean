@@ -1,0 +1,14 @@
+scan 348 fibers; eps=-1: 153; top: [(3, 8, 39.9), (2, 25, 36.9), (3, -47, 36.0), (2, -77, 35.9), (2, -37, 35.7), (1, -58, 35.4), (1, 11, 34.5), (1, 18, 34.2)]
+HUNT (3:-47) found=2 -> 8
+HUNT (2:-77) found=- -> NO DATA
+HUNT (2:-37) found=- -> NO DATA (timed out)
+HUNT (1:-58) found=- -> NO DATA (timed out)
+HUNT (2:25) found=- -> NO DATA (timed out)
+HUNT (3:8) found=- -> NO DATA (timed out)
+HUNT (1:11) found=- -> NO DATA (timed out)
+HUNT (3:-80) found=3 -> 8
+HUNT (1:18) found=- -> NO DATA (timed out)
+HUNT (1:20) found=9 -> 9
+HUNT (1:-18) found=- -> NO DATA (timed out)
+HUNT (2:67) found=- -> NO DATA (timed out)
+BEST RANK LB: 9

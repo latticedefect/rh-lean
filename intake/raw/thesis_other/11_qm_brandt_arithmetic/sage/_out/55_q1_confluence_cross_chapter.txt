@@ -1,0 +1,30 @@
+=== 1. orbit-a sector Frobenius  X^2 - tX + q,  t = -1, q = 2 ===
+polynomial      : X^2 + X + 2
+discriminant    : -7
+mu_+            : -0.500000000000000 + 1.32287565553230*I
+|mu_+|^2        : 2.000000000000000000000000    (q = 2 )
+arg(mu_+) (deg) : 110.7048110546354245071
+180 - arg (deg) : 69.29518894536457549286
+arccos(1/sqrt8) = magic angle at q=7 (deg) : 69.29518894536457033076
+   |180-arg  -  magic(q=7)|                : 5.16e-15
+arccos(1/3)  = tetrahedral supplement (deg): 70.52877936550930863075
+   |180-arg  -  tetra supplement|          : 1.23359
+arccos(-1/3) = tetrahedral angle (deg)     : 109.4712206344906913692
+magic angle at q=2 (deg)                   : 54.73561031724534568462
+   is tetrahedral exactly 2x magic(q=2)?   : 7.97e-59
+
+=== 2-4. the three statements, tabulated ===
+   q     gap (sqrt q - 1)^2     V_c = (q-1)/sqrt q  photon 4q/t^2      real?
+   1    0.00000000000000000    0.00000000000000000              1       True
+   2   0.171572875253809902   0.707106781186547524            8/9      False
+   3   0.535898384862245413    1.15470053837925153            3/4      False
+   5    1.52786404500042061    1.78885438199983176            5/9      False
+   7    2.70849737787081882    2.26778683805536336           7/16      False
+  11    5.36675041928920030    3.01511344577763623          11/36      False
+  13    6.78889744907202141    3.32820117735137473          13/49      False
+
+at q = 1 :  gap = 0.0000000000  V_c = 0.0000000000  photon 4q/t^2 = 1  real = True
+gap and V_c both vanish at q=1 : True
+photon angle real ONLY at q=1  : True
+
+json written

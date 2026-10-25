@@ -1,0 +1,24 @@
+p = 167  variant = det   N_1..N_8 = [4, -10, 10, -2, 24, 68, 144, 158]
+p = 167  variant = bass  N_1..N_8 = [4, 8, 10, 16, 24, 86, 144, 176]
+   det polynomial degree 30 ; distinct |u|: [0.5, 0.707107, 1.0] ; roots on |u| = 1/sqrt2: 28
+p = 163  variant = det   N_1..N_8 = [1, -9, 1, 7, 31, 27, 155, 263]
+p = 163  variant = bass  N_1..N_8 = [1, 7, 1, 23, 31, 43, 155, 279]
+   det polynomial degree 28 ; distinct |u|: [0.5, 0.707107, 1.0] ; roots on |u| = 1/sqrt2: 26
+p = 173  variant = det   N_1..N_8 = [3, -11, 3, 5, 33, 73, 143, 165]
+p = 173  variant = bass  N_1..N_8 = [3, 5, 3, 21, 33, 89, 143, 181]
+   det polynomial degree 30 ; distinct |u|: [0.5, 0.707107, 1.0] ; roots on |u| = 1/sqrt2: 28
+p = 181  variant = det   N_1..N_8 = [3, -13, 15, -5, 33, 83, 157, 203]
+p = 181  variant = bass  N_1..N_8 = [3, 5, 15, 13, 33, 101, 157, 221]
+   det polynomial degree 30 ; distinct |u|: [0.5, 0.707107, 1.0] ; roots on |u| = 1/sqrt2: 28
+
+thesis quotes: N_B = {4, 20, 18, 38, 60, 144} at 167 ; N_B6 = 117, 159, 141 at 163, 173, 181
+
+thesis convention N_{B_k} = tr p_k(B), p_0 = I, p_1 = B, p_k = B p_{k-1} - 2 p_{k-2}:
+  p = 167 (dim 15): N_B1..N_B8 = [4, 20, 18, 38, 60, 144, 264, 446] ; sigma_2 = tr B^2 = 50
+  p = 163 (dim 14): N_B1..N_B8 = [1, 19, 3, 45, 37, 117, 229, 497] ; sigma_2 = tr B^2 = 47
+  p = 173 (dim 15): N_B1..N_B8 = [3, 19, 9, 43, 51, 159, 245, 483] ; sigma_2 = tr B^2 = 49
+  p = 181 (dim 15): N_B1..N_B8 = [3, 17, 21, 29, 75, 141, 307, 485] ; sigma_2 = tr B^2 = 47
+  p = 197 (dim 17): N_B1..N_B8 = [1, 19, 9, 23, 59, 85, 217, 507] ; sigma_2 = tr B^2 = 53
+  p = 263 (dim 23): N_B1..N_B8 = [2, 26, 18, 40, 48, 84, 224, 428] ; sigma_2 = tr B^2 = 72
+  p = 349 (dim 29): N_B1..N_B8 = [3, 31, 9, 59, 81, 115, 361, 483] ; sigma_2 = tr B^2 = 89
+  expected at 167: [4, 20, 18, 38, 60, 144] ; N_B6 at 163, 173, 181: 117, 159, 141

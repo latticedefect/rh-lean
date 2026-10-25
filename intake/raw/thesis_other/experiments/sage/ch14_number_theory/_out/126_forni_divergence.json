@@ -1,0 +1,43 @@
+{
+ "closed_form_tstar": [
+  {
+   "delta": "0.000000000000000",
+   "tstar": 0.0,
+   "counts": [
+    "4",
+    "4",
+    "4",
+    "4"
+   ]
+  },
+  {
+   "delta": "0.100000000000000",
+   "tstar": 0.004999874880976603,
+   "count_below": "0",
+   "count_above": "4",
+   "jump": "4"
+  },
+  {
+   "delta": "0.300000000000000",
+   "tstar": 0.04498987346652439,
+   "count_below": "0",
+   "count_above": "4",
+   "jump": "4"
+  },
+  {
+   "delta": "0.500000000000000",
+   "tstar": 0.12492198792639812,
+   "count_below": "0",
+   "count_above": "4",
+   "jump": "4"
+  },
+  {
+   "delta": "1.00000000000000",
+   "tstar": 0.49876106386865376,
+   "count_below": "0",
+   "count_above": "4",
+   "jump": "4"
+  }
+ ],
+ "root_count_check": []
+}

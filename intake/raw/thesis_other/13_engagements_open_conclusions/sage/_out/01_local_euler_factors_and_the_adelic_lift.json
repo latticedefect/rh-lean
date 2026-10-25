@@ -1,0 +1,113 @@
+{
+  "pencil_at_q": {
+    "2": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    },
+    "3": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    },
+    "5": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    },
+    "7": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    },
+    "11": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    },
+    "13": {
+      "H": 15,
+      "dim_S2": 14,
+      "eisenstein_splits": true,
+      "charpoly_equals_hecke": true,
+      "pencil_factorises": true,
+      "pencil_degree": 30
+    }
+  },
+  "linear_factorises": true,
+  "linear_det_coeffs": [
+    1,
+    -4,
+    -17,
+    78,
+    99,
+    -578,
+    -212,
+    2066,
+    10,
+    -3778,
+    550,
+    3351,
+    -710,
+    -1113,
+    324,
+    27
+  ],
+  "a2_embeddings": 14,
+  "numeric_place_two": [
+    {
+      "s": 2,
+      "pencil": "0.47375612201122407896036747843027115",
+      "euler": "0.47375612201122407896036747843027115",
+      "abs_diff": 3.76158192263132e-37
+    },
+    {
+      "s": 3,
+      "pencil": "0.65150860813864068020856609596465087",
+      "euler": "0.65150860813864068020856609596465087",
+      "abs_diff": 7.52316384526264e-37
+    }
+  ],
+  "levels": {
+    "167": {
+      "H": 15,
+      "dim_S2": 14,
+      "charpoly_match": true,
+      "pencil_factorises": true
+    },
+    "197": {
+      "H": 17,
+      "dim_S2": 16,
+      "charpoly_match": true,
+      "pencil_factorises": true
+    },
+    "263": {
+      "H": 23,
+      "dim_S2": 22,
+      "charpoly_match": true,
+      "pencil_factorises": true
+    },
+    "349": {
+      "H": 29,
+      "dim_S2": 28,
+      "charpoly_match": true,
+      "pencil_factorises": true
+    }
+  },
+  "ramified_place_is_involution": true
+}

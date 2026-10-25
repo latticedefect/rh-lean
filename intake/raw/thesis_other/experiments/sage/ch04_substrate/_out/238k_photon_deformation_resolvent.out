@@ -1,0 +1,50 @@
+PHOTON DEFORMATION ON THE CURVED CORE
+
+Full graph photon: lambda = 3 (exact Goldstone)
+Core Perron eigenvalue: 2.90051883
+Photon mass shift: 0.09948117
+
+Core eigenvalues:
+  2.90051883 <- Perron-Frobenius
+  1.9748625
+  1.86765503
+  1.28530259
+  0.77123539
+  0.61803399 <- golden
+  -0.44608152
+  -0.79343574
+  -1.19873696
+  -1.61803399 <- golden
+  -1.88408751
+  -2.47723262
+
+Deformed photon (Perron eigenvector):
+  v=1 deg=2: psi=-0.120604 (uniform=0.288675)
+  v=2 deg=2: psi=-0.082918 (uniform=0.288675)
+  v=3 deg=3: psi=-0.266896 (uniform=0.288675)
+  v=4 deg=3: psi=-0.326767 (uniform=0.288675)
+  v=5 deg=3: psi=-0.31663 (uniform=0.288675)
+  v=6 deg=3: psi=-0.326767 (uniform=0.288675)
+  v=7 deg=3: psi=-0.364267 (uniform=0.288675)
+  v=8 deg=3: psi=-0.364267 (uniform=0.288675)
+  v=9 deg=2: psi=-0.119901 (uniform=0.288675)
+  v=10 deg=3: psi=-0.264857 (uniform=0.288675)
+  v=13 deg=3: psi=-0.36553 (uniform=0.288675)
+  v=14 deg=3: psi=-0.331692 (uniform=0.288675)
+
+|psi|^2 on deg-2: 0.035797 (uniform: 0.25)
+|psi|^2 on deg-3: 0.964203 (uniform: 0.75)
+Avoidance ratio: 8.9785
+
+CORE RESOLVENT:
+  beta=10: Tr[R]=0.4616215, beta+Tr=10.461621
+  beta=12: Tr[R]=0.32870265, beta+Tr=12.328703
+  beta=12.3000000000000: Tr[R]=0.3142439, beta+Tr=12.614244
+  beta=13: Tr[R]=0.28433327, beta+Tr=13.284333
+  beta=15: Tr[R]=0.22063605, beta+Tr=15.220636
+  beta=20: Tr[R]=0.13518907, beta+Tr=20.135189
+  beta=50: Tr[R]=0.03333024, beta+Tr=50.03333
+  beta=137: Tr[R]=0.009063, beta+Tr=137.009063
+
+Core Banach fixed point (backbone 12): 12.31361296
+Core Banach fixed point (backbone 137): 137.00906229

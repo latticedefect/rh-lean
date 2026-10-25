@@ -1,0 +1,37 @@
+(2) THE IHARA DETERMINANT AS A PRODUCT OF TWO LINEAR DETERMINANTS OVER THE SATAKE PARAMETERS
+  p = 167  H = 15  det(I - uB + 2u^2 I) == u^H charpoly((1+2u^2)/u) in QQ(u) : True
+           Satake pairs: max |alpha beta - 2| = 2.37e-66 ; max |alpha + beta - lambda| = 0.00e+00 ; |alpha| = sqrt2 for all cuspidal: True
+  p = 263  H = 23  det(I - uB + 2u^2 I) == u^H charpoly((1+2u^2)/u) in QQ(u) : True
+           Satake pairs: max |alpha beta - 2| = 2.37e-66 ; max |alpha + beta - lambda| = 2.37e-66 ; |alpha| = sqrt2 for all cuspidal: True
+  p = 349  H = 29  det(I - uB + 2u^2 I) == u^H charpoly((1+2u^2)/u) in QQ(u) : True
+           Satake pairs: max |alpha beta - 2| = 2.37e-66 ; max |alpha + beta - lambda| = 0.00e+00 ; |alpha| = sqrt2 for all cuspidal: True
+  so the Ihara determinant is the Grassmann determinant of the doubled (Frobenius) spectrum;
+  det(I - uB) drops the Verschiebung term 2u^2 and keeps only the Frobenius trace
+
+(1),(3),(4) THE ONE-LOOP TERMS AT THE LEPTON ROOTS
+  muon  at level 167 : u = 4.836331698947993e-03
+        det(I - uB)           = 0.980265917601355397    -Tr log K (fermion) = +1.993139963359875574e-02
+                                                +1/2 Tr log K (boson) = -9.965699816799377872e-03
+        det(I - uB + 2u^2 I)  = 0.980954940103494821    -log det (Ihara)    = +1.922875308792208748e-02
+        Ward factor 1 - 3u = 0.985491004903155998 ; Eisenstein response 3u/(1-3u) = 1.472260530502739022e-02
+        ratio (Ihara term)/(fermion term) = 0.964746753434606
+  muon  at level 263 : u = 4.836331698947993e-03
+        det(I - uB)           = 0.989539357444095824    -Tr log K (fermion) = +1.051573964806255986e-02
+                                                +1/2 Tr log K (boson) = -5.257869824031279928e-03
+        det(I - uB + 2u^2 I)  = 0.990605121617299633    -log det (Ihara)    = +9.439288624022563329e-03
+        Ward factor 1 - 3u = 0.985491004903155998 ; Eisenstein response 3u/(1-3u) = 1.472260530502739022e-02
+        ratio (Ihara term)/(fermion term) = 0.897634302477399
+  tau   at level 167 : u = 2.875853757133370e-04
+        det(I - uB)           = 0.998848254362119325    -Tr log K (fermion) = +1.152409406598580181e-03
+                                                +1/2 Tr log K (boson) = -5.762047032992900905e-04
+        det(I - uB + 2u^2 I)  = 0.998850732858516333    -log det (Ihara)    = +1.149928055391150799e-03
+        Ward factor 1 - 3u = 0.999137243872859959 ; Eisenstein response 3u/(1-3u) = 8.635011180203753991e-04
+        ratio (Ihara term)/(fermion term) = 0.997846814514684
+  tau   at level 349 : u = 2.875853757133370e-04
+        det(I - uB)           = 0.999133938565428203    -Tr log K (fermion) = +8.664366824501540561e-04
+                                                +1/2 Tr log K (boson) = -4.332183412250770280e-04
+        det(I - uB + 2u^2 I)  = 0.999138731476113651    -log det (Ihara)    = +8.616396287173792466e-04
+        Ward factor 1 - 3u = 0.999137243872859959 ; Eisenstein response 3u/(1-3u) = 8.635011180203753991e-04
+        ratio (Ihara term)/(fermion term) = 0.994463468791269
+  signs: the Ihara/path-integral term and the Grassmann term have the same sign (both -log det);
+  the commuting-boson term has the opposite sign and half the magnitude

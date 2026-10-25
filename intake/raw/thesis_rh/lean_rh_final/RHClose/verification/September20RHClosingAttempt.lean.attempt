@@ -1,0 +1,39 @@
+import RHClose.ClippedGlobalClose
+import RHClose.TwistedHorizonResidual
+import RHClose.GoldenWeylVarianceDensity
+import RHClose.BanachResidualClosure
+
+/-!
+UNACCEPTED PROOF ATTEMPT. This file is deliberately outside the .lean module
+set. Run through lean --stdin. A failed elaboration is not a theorem, and a
+successful elaboration is not accepted unless the axiom audit is clean.
+
+Try to close the actual unconditional RH target by composing the existing
+all-window energy, Weyl-channel, and global cutoff-limit statements.
+No tower match, Ricci discrepancy contraction, or sharp-gap premise is added.
+-/
+
+open MeasureTheory ProbabilityTheory Filter
+open RiemannHypothesis RiemannHypothesis.PolyaKernel
+open RHClose.PolyaProbability RHClose.PolyaWeightedIdentity
+open RHClose.PolyaSpectralGap RHClose.GoldenWeylVarianceDensity
+open RHClose.TwistedHorizonResidual
+open scoped Topology
+
+set_option maxHeartbeats 600000 in
+theorem closingAttempt : RiemannHypothesis.RiemannHypothesis := by
+  apply sharpGap_iff_rh.mp
+  intro x hx f hf
+  have henergy := polyaWeightedEnergy_nonneg f
+  have hchannel := oriented_endpointFourChannelNorm_eq_eighth_variance
+    (window_memLp_polyaMeasure hf)
+  have hidentity := weilForm_eq_energy_sub_variance hx hf
+  have hlimit := cutoffResidual_tendsto_weil hx hf
+  -- These are the actual global suppliers, not numerical windows.
+  -- Seek an existing comparison in the imported corpus before trying the
+  -- exact scalar consequences. Neither branch inserts the goal as a premise.
+  first
+  | exact?
+  | nlinarith
+
+#print axioms closingAttempt

@@ -1,0 +1,40 @@
+import RHClose.GoldenPrimeEnergy
+import RHClose.GoldenPhotonProduct
+
+#print axioms RHClose.GoldenPrimeArithmetic.logScale
+#print axioms RHClose.GoldenPrimeArithmetic.logScale_pos
+#print axioms RHClose.GoldenPrimeArithmetic.depth
+#print axioms RHClose.GoldenPrimeArithmetic.depth_apply
+#print axioms RHClose.GoldenPrimeArithmetic.logScale_mul_depth
+#print axioms RHClose.GoldenPrimeArithmetic.depth_mul
+#print axioms RHClose.GoldenPrimeArithmetic.depth_pow
+#print axioms RHClose.GoldenPrimeArithmetic.golden_rpow_mul_depth
+#print axioms RHClose.GoldenPrimeArithmetic.golden_rpow_half_depth
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_apply
+#print axioms RHClose.GoldenPrimeArithmetic.logScale_mul_primeWeight
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_nonneg
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_prime_pow
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_eq_zero_iff
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_mul_sigma
+#print axioms RHClose.GoldenPrimeArithmetic.primeWeight_unique
+#print axioms RHClose.GoldenPrimeEnergy.termFromWeights
+#print axioms RHClose.GoldenPrimeEnergy.reconstructed_term_eq
+#print axioms RHClose.GoldenPrimeEnergy.reconstructed_prime_power
+#print axioms RHClose.GoldenPrimeEnergy.energyFromWeights
+#print axioms RHClose.GoldenPrimeEnergy.reconstructed_energy_eq
+#print axioms RHClose.GoldenPrimeEnergy.reconstructed_terms_summable
+#print axioms RHClose.GoldenPrimeEnergy.reconstructed_cutoffs_tendsto
+#print axioms RHClose.GoldenPrimeEnergy.energy_eq_of_ward
+#print axioms RHClose.GoldenPrimeEnergy.weilForm_eq_reconstructed_energy
+#print axioms RHClose.GoldenPhotonProduct.depthExponential
+#print axioms RHClose.GoldenPhotonProduct.depthExponential_eq
+#print axioms RHClose.GoldenPhotonProduct.photonTerm
+#print axioms RHClose.GoldenPhotonProduct.photonTerm_eq
+#print axioms RHClose.GoldenPhotonProduct.photonSum
+#print axioms RHClose.GoldenPhotonProduct.photonSum_eq_LSeries
+#print axioms RHClose.GoldenPhotonProduct.primeProduct
+#print axioms RHClose.GoldenPhotonProduct.primeProduct_eq_zeta
+#print axioms RHClose.GoldenPhotonProduct.photonSum_eq_primeProduct
+#print axioms RHClose.GoldenPhotonProduct.heckeL_goldenPhoton
+#print axioms RHClose.GoldenPhotonProduct.photonSum_five

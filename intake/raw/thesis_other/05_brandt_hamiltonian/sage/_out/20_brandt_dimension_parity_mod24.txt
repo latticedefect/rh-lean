@@ -1,0 +1,47 @@
+==============================================================================
+(A) H(p) = dim BrandtModule(p)  vs  genus(X_0(p)) + 1
+==============================================================================
+     p   H_BM      g      g+1  equal
+     5      1      0        1   True
+    11      2      1        2   True
+    23      3      2        3   True
+    47      5      4        5   True
+   167     15     14       15   True
+   197     17     16       17   True
+   251     22     21       22   True
+H(p) == g(p)+1 for all 53 primes 5..257: True
+
+==============================================================================
+(B) PARITY OF H(p) BY RESIDUE CLASS MOD 24   (primes 5..20000)
+==============================================================================
+ p mod 24    odd H    total   fraction      verdict
+        1        0      267          0     ALL even
+        5      281      281          1      ALL odd
+        7      282      282          1      ALL odd
+       11        0      283          0     ALL even
+       13      288      288          1      ALL odd
+       17        0      289          0     ALL even
+       19        0      287          0     ALL even
+       23      283      283          1      ALL odd
+
+  residues with H(p) ALWAYS odd : [5, 7, 13, 23]
+  residues with H(p) ALWAYS even: [1, 11, 17, 19]
+  mixed residues                : []
+
+  base rate: 1134/2260 = 0.5018 of primes have odd H(p)
+
+==============================================================================
+(C) FRAMEWORK PRIMES
+==============================================================================
+     p      H      g    H odd   p mod 12   p mod 24   leftover
+   167     15     14     True         11         23          0
+   197     17     16     True          5          5          0
+   263     23     22     True         11         23          0
+   349     29     28     True          1         13          0
+
+  framework primes with odd H: [167, 197, 263, 349]  (4/4)
+  their residues mod 24: [5, 13, 23, 23]
+  all inside the ALL-odd residue set [5, 7, 13, 23]: True
+  probability of 4/4 at the measured base rate 0.5018: 0.06339
+
+saved -> _out/20_brandt_dimension_parity_mod24.json

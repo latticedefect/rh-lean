@@ -1,0 +1,387 @@
+{
+  "source_sha256": "3eeb3db3ae6a8d7534d2698be4e7d7fff5e11f3175e9061e0d64e75363e95db7",
+  "source_receipts": [
+    "04_substrate/sage/184_tetrahedron_rides_jitterbug_compression.sage",
+    "11_qm_brandt_arithmetic/sage/11_gravitational_waves_phonons.sage"
+  ],
+  "tetrahedral_Gram": "[shape^2 + 1       shape       shape]\n[      shape shape^2 + 1       shape]\n[      shape       shape shape^2 + 1]",
+  "tetrahedral_determinant": "shape^6 + 2*shape^3 + 1",
+  "full_second_moment": "[4*shape^2 + 4             0             0]\n[            0 4*shape^2 + 4             0]\n[            0             0 4*shape^2 + 4]",
+  "scalar_principal": "[1/6*shape^2 + 1/6                 0                 0]\n[                0 1/6*shape^2 + 1/6                 0]\n[                0                 0 1/6*shape^2 + 1/6]",
+  "contact_switch": {
+    "parameter": "1/phi = (sqrt(5)-1)/2",
+    "minimum_pair_distance_squared_on_0_1": "min(4*t^2,2*(1+t^2-t))",
+    "samples": [
+      {
+        "shape": "3/4",
+        "minimum_squared_distance": "13/8",
+        "edge_count": 24,
+        "components": 1
+      },
+      {
+        "shape": "0.618033988749895?",
+        "minimum_squared_distance": "1.527864045000421?",
+        "edge_count": 30,
+        "components": 1
+      },
+      {
+        "shape": "1/2",
+        "minimum_squared_distance": "1",
+        "edge_count": 6,
+        "components": 6
+      }
+    ],
+    "scope": "Finite nearest-distance graph, not a proof of global packing failure or a selected hopping rule."
+  },
+  "axis_acoustic": "[(2*shape^4 + 2)/(shape^2 + 1)                             0                             0]\n[                            0       2*shape^2/(shape^2 + 1)                             0]\n[                            0                             0       2*shape^2/(shape^2 + 1)]",
+  "axis_acoustic_determinant": "(8*shape^8 + 8*shape^4)/(shape^6 + 3*shape^4 + 3*shape^2 + 1)",
+  "body_diagonal_transverse_speed_squared": "(2/3*shape^4 + 2/3)/(shape^2 + 1)",
+  "strain_energy_matrix": "[(2*shape^4 + 2)/(shape^2 + 1)       2*shape^2/(shape^2 + 1)       2*shape^2/(shape^2 + 1)                             0                             0                             0]\n[      2*shape^2/(shape^2 + 1) (2*shape^4 + 2)/(shape^2 + 1)       2*shape^2/(shape^2 + 1)                             0                             0                             0]\n[      2*shape^2/(shape^2 + 1)       2*shape^2/(shape^2 + 1) (2*shape^4 + 2)/(shape^2 + 1)                             0                             0                             0]\n[                            0                             0                             0       8*shape^2/(shape^2 + 1)                             0                             0]\n[                            0                             0                             0                             0       8*shape^2/(shape^2 + 1)                             0]\n[                            0                             0                             0                             0                             0       8*shape^2/(shape^2 + 1)]",
+  "signed_sheet": {
+    "parameter": "-1",
+    "matter_rank": 2,
+    "bulk_rank": 3,
+    "normal": [
+      "1",
+      "1",
+      "1"
+    ],
+    "root_Gram": [
+      [
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "2"
+      ]
+    ],
+    "bulk_geometry_same_as_positive_one": true
+  },
+  "pressure_trajectory": "1/(flow_time*rate + 1)",
+  "finite_wave_errors": [
+    {
+      "shape": "0",
+      "direction": [
+        "1",
+        "0",
+        "0"
+      ],
+      "error": 1.6666663604780751e-09
+    },
+    {
+      "shape": "0",
+      "direction": [
+        "1",
+        "1",
+        "0"
+      ],
+      "error": 4.1666670114182125e-10
+    },
+    {
+      "shape": "0",
+      "direction": [
+        "1",
+        "1",
+        "1"
+      ],
+      "error": 1.8518497846287119e-10
+    },
+    {
+      "shape": "1/10",
+      "direction": [
+        "1",
+        "0",
+        "0"
+      ],
+      "error": 1.650166669975306e-09
+    },
+    {
+      "shape": "1/10",
+      "direction": [
+        "1",
+        "1",
+        "0"
+      ],
+      "error": 4.3733527910205794e-10
+    },
+    {
+      "shape": "1/10",
+      "direction": [
+        "1",
+        "1",
+        "1"
+      ],
+      "error": 1.9631474224013346e-10
+    },
+    {
+      "shape": "1/2",
+      "direction": [
+        "1",
+        "0",
+        "0"
+      ],
+      "error": 1.3541665566663141e-09
+    },
+    {
+      "shape": "1/2",
+      "direction": [
+        "1",
+        "1",
+        "0"
+      ],
+      "error": 8.593750155938551e-10
+    },
+    {
+      "shape": "1/2",
+      "direction": [
+        "1",
+        "1",
+        "1"
+      ],
+      "error": 4.745366322111977e-10
+    },
+    {
+      "shape": "1",
+      "direction": [
+        "1",
+        "0",
+        "0"
+      ],
+      "error": 1.6666663604780751e-09
+    },
+    {
+      "shape": "1",
+      "direction": [
+        "1",
+        "1",
+        "0"
+      ],
+      "error": 1.8749999330935907e-09
+    },
+    {
+      "shape": "1",
+      "direction": [
+        "1",
+        "1",
+        "1"
+      ],
+      "error": 1.481481159970599e-09
+    },
+    {
+      "shape": "-1",
+      "direction": [
+        "1",
+        "0",
+        "0"
+      ],
+      "error": 1.6666663604780751e-09
+    },
+    {
+      "shape": "-1",
+      "direction": [
+        "1",
+        "1",
+        "0"
+      ],
+      "error": 1.8749999330935907e-09
+    },
+    {
+      "shape": "-1",
+      "direction": [
+        "1",
+        "1",
+        "1"
+      ],
+      "error": 1.481481159970599e-09
+    }
+  ],
+  "assumptions": [
+    "Frozen local jitterbug neighbor stencil; global tiling is not constructed.",
+    "Central, unprestressed, unit spring stiffness and unit inertial mass.",
+    "Twelve labels retained at coincident octahedral vertices.",
+    "Positive pressure coupling and bounded mobility do not reach t=0 in finite flow time.",
+    "Signed t=-1 continuation is kinematic, not selected by the pressure trajectory."
+  ],
+  "status": {
+    "geometry": "Matter and bulk remain spatial rank three at t=0.",
+    "propagation": "Central-spring strong ellipticity fails at t=0, not all propagation.",
+    "sheet": "An A2 matter sheet exists at t=-1 but the bulk stays three-dimensional.",
+    "not_derived": "Packing failure, sheet selection, causal metric, horizon, Turok boundary matching."
+  },
+  "checks": [
+    {
+      "name": "tetrahedral_Gram_closed_form",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_Gram_determinant",
+      "passed": true
+    },
+    {
+      "name": "Gram_longitudinal_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "Gram_transverse_eigenvalue_(1, -1, 0)",
+      "passed": true
+    },
+    {
+      "name": "Gram_transverse_eigenvalue_(0, 1, -1)",
+      "passed": true
+    },
+    {
+      "name": "Gram_transverse_uniform_positive_bound",
+      "passed": true
+    },
+    {
+      "name": "octahedral_matter_Gram_is_identity",
+      "passed": true
+    },
+    {
+      "name": "octahedral_full_vertex_span_has_rank_three",
+      "passed": true
+    },
+    {
+      "name": "full_stencil_second_moment",
+      "passed": true
+    },
+    {
+      "name": "normalized_scalar_hopping_principal",
+      "passed": true
+    },
+    {
+      "name": "scalar_hopping_remains_rank_three_at_endpoint",
+      "passed": true
+    },
+    {
+      "name": "signed_continuation_matter_sheet_rank_two",
+      "passed": true
+    },
+    {
+      "name": "sheet_normal_is_111",
+      "passed": true
+    },
+    {
+      "name": "sheet_Gram_eigenvalues_zero_three_three",
+      "passed": true
+    },
+    {
+      "name": "sheet_has_six_distinct_norm_two_roots",
+      "passed": true
+    },
+    {
+      "name": "sheet_triangle_root_sum_zero",
+      "passed": true
+    },
+    {
+      "name": "sheet_two_root_Gram_is_A2",
+      "passed": true
+    },
+    {
+      "name": "signed_endpoint_has_same_unlabelled_bulk",
+      "passed": true
+    },
+    {
+      "name": "bulk_remains_rank_three_when_matter_flattens",
+      "passed": true
+    },
+    {
+      "name": "bulk_second_moment_at_sheet_is_eight_identity",
+      "passed": true
+    },
+    {
+      "name": "full_pair_distance_classification",
+      "passed": true
+    },
+    {
+      "name": "contact_switch_polynomial",
+      "passed": true
+    },
+    {
+      "name": "golden_contact_switch",
+      "passed": true
+    },
+    {
+      "name": "contact_graph_3/4",
+      "passed": true
+    },
+    {
+      "name": "contact_graph_0.618033988749895?",
+      "passed": true
+    },
+    {
+      "name": "contact_graph_1/2",
+      "passed": true
+    },
+    {
+      "name": "axis_acoustic_eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "axis_acoustic_determinant",
+      "passed": true
+    },
+    {
+      "name": "two_axis_shear_modes_vanish_at_octahedron",
+      "passed": true
+    },
+    {
+      "name": "body_diagonal_transverse_speed",
+      "passed": true
+    },
+    {
+      "name": "body_diagonal_all_modes_survive_endpoint",
+      "passed": true
+    },
+    {
+      "name": "body_diagonal_shear_uniform_positive_bound",
+      "passed": true
+    },
+    {
+      "name": "elastic_normal_block",
+      "passed": true
+    },
+    {
+      "name": "elastic_shear_block",
+      "passed": true
+    },
+    {
+      "name": "elastic_normal_shear_decoupling",
+      "passed": true
+    },
+    {
+      "name": "elastic_normal_block_positive_polynomial",
+      "passed": true
+    },
+    {
+      "name": "elastic_rank_falls_from_six_to_three",
+      "passed": true
+    },
+    {
+      "name": "positive_vector_laplacian_regularizes_shear",
+      "passed": true
+    },
+    {
+      "name": "regularization_positive_example",
+      "passed": true
+    },
+    {
+      "name": "uniform_displacement_Ward_mode",
+      "passed": true
+    },
+    {
+      "name": "constant_mobility_pressure_trajectory",
+      "passed": true
+    },
+    {
+      "name": "pressure_trajectory_starts_at_saddle",
+      "passed": true
+    },
+    {
+      "name": "finite_wave_symbol_matches_quadratic_principal",
+      "passed": true
+    }
+  ],
+  "all_pass": true
+}

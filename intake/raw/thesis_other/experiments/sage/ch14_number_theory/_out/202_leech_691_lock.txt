@@ -1,0 +1,11 @@
+r(2),r(4),r(6) = 0 196560 16773120  (196560 check: False )
+validate Z(14):  cont = 19.3001878788   direct = 19.2969220739
+validate L(14):  cont = 0.998583063163   direct = 0.998583063163
+validate LOCK at s=14:  L + cZ = 1.2021305269   zeta*zeta(s-11) = 1.2021305269
+
+THE LOCK AT ZETA ZEROS  (independent L(Delta) and Z must cancel):
+  rho            |L + (691/65520) Z|      |zeta(s)zeta(s-11)|    cancel-ratio
+  rho_1 = 1/2+14.134725i   |lock| = 1.606e-24   |zz| = 1.199e-26   |lock|/|L| = 8.258e-29
+  rho_2 = 1/2+21.02204i   |lock| = 3.218e-20   |zz| = 4.053e-25   |lock|/|L| = 3.428e-26
+  rho_3 = 1/2+25.010858i   |lock| = 1.057e-17   |zz| = 8.654e-24   |lock|/|L| = 1.903e-24
+  CONTROL Re=0.7,t=γ₁: |lock| = 2295.0   |zz| = 2295.0   |lock|/|L| = 0.1709

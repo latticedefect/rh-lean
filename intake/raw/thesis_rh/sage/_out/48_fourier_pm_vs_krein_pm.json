@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "brandt_krein_signature_(8+,7-)": true,
+    "krein_index_n+_minus_n-_is_1": true,
+    "orbita_1/phi_is_Krein_PLUS": true,
+    "orbita_-phi_is_Krein_MINUS": true,
+    "wick_swaps_+_and_-_(sigma(1/phi)=-phi)": true,
+    "orbita_pair_in_spectrum": true,
+    "fourier_pm_eigenspaces_infinite": true,
+    "NO_literal_(8,7)_dimensional_match": true
+  },
+  "notes": {
+    "eigenvalues": [
+      "3.0",
+      "2.6393",
+      "2.4116",
+      "1.8597",
+      "1.6042",
+      "1.5594",
+      "0.618",
+      "0.4663",
+      "-0.0682",
+      "-0.9774",
+      "-1.1893",
+      "-1.3263",
+      "-1.618",
+      "-2.4303",
+      "-2.5489"
+    ],
+    "(n+, n-, n0)": [
+      "8",
+      "7",
+      "0"
+    ],
+    "fourier_pm_counts_first_40": [
+      "20",
+      "20"
+    ],
+    "structural": "g_hat = a - b >= 0  <=>  +Fourier part dominates -Fourier part  ~  Krein 8 > 7 (physical > ghost); welded by Wick sigma, exact on orbit-a"
+  },
+  "verdict": "structural not dimensional",
+  "all_pass": true
+}

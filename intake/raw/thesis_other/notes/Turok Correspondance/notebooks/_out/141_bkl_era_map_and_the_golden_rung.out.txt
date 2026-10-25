@@ -1,0 +1,116 @@
+(1) THE BKL MAPS (BKL 1970; DHN 2003 section 2)
+    Kasner exponents from u >= 1: p1 = -u/(1+u+u^2), p2 = (1+u)/(1+u+u^2), p3 = u(1+u)/(1+u+u^2)
+    epoch bounce u -> u - 1 (while u > 1) ; era change u -> 1/u ; so the era map is the Gauss map
+    G(x) = 1/x - floor(1/x) on the fractional part, and the epochs per era are the partial quotients.
+    golden u = phi   p = (-0.309016994374947, +0.500000000000000, +0.809016994374947)  sum = 1.000000000000000  sum sq = 1.000000000000000
+    u = 2            p = (-0.285714285714286, +0.428571428571429, +0.857142857142857)  sum = 1.000000000000000  sum sq = 1.000000000000000
+    u = 1            p = (-0.333333333333333, +0.666666666666667, +0.666666666666667)  sum = 1.000000000000000  sum sq = 1.000000000000000
+    u = 1+sqrt2      p = (-0.261203874963741, +0.369398062518129, +0.891805812445612)  sum = 1.000000000000000  sum sq = 1.000000000000000
+
+(2) H1, H2 : THE GOLDEN POINT IS THE GAUSS-MAP FIXED POINT AND ITS EXPONENT IS 2 log phi
+    CF of phi : quotients [1, 1, 1, 1, 1, 1], period [1] -> every era has exactly 1 epoch
+    Gauss map G(x) = 1/x - floor(1/x) : G(1/phi) = 0.618033988749894902525738871191 ; 1/phi = 0.618033988749894902525738871191 ; |diff| = 1.867e-60
+    |G'(1/phi)| = 1/x0^2 = phi^2 = 2.61803398874989490253 ; log|G'| = 2 log phi = 0.96242365011920694151
+    framework height rung per ladder rung (Ch7 7.3.1, THE_PICTURE section 5) = 2 log phi = 0.96242365011920694151
+    framework mass rung (cost per flip per rung) = log phi = 0.48121182505960347076 = regulator of Q(sqrt5)
+    the Gauss map has ONE fixed point for every n >= 1, x_n = (sqrt(n^2+4) - n)/2 (the reciprocal
+    of the n-th metallic mean); 1/phi is the n = 1 member and has the SMALLEST exponent:
+      n = 1 : x_n = 0.61803398874989490253  |G(x_n) - x_n| = 1.245e-60  log|G'| = 0.962423650119206942
+      n = 2 : x_n = 0.41421356237309503445  |G(x_n) - x_n| = 1.245e-60  log|G'| = 1.762747174039086095
+      n = 3 : x_n = 0.30277563773199467345  |G(x_n) - x_n| = 4.978e-60  log|G'| = 2.389526434574218428
+      n = 4 : x_n = 0.23606797749978969403  |G(x_n) - x_n| = 9.957e-60  log|G'| = 2.887270950357620602
+      n = 5 : x_n = 0.19258240356725200848  |G(x_n) - x_n| = 2.489e-59  log|G'| = 3.294462292742191600
+    H1: TRUE ; H2: TRUE (both sides are log of the square of the fundamental unit)
+
+(3) H3 : THE ERA-CYLINDER MEASURE AND THE HOPPING LAW u = phi^{-n}
+    cylinder C_n = {x : a_1 = ... = a_n = 1} has |C_n| = 1/(q_n (q_n + q_{n-1})) = 1/(F_{n+1} F_{n+2})
+    n =  1  F_{n+1} F_{n+2} =        2  |C_n| = 5.000000000000000000e-01  u^2 = phi^{-2n} = 3.819660112501051530e-01  u^2/|C_n| = 0.763932022500210306
+    n =  2  F_{n+1} F_{n+2} =        6  |C_n| = 1.666666666666666574e-01  u^2 = phi^{-2n} = 1.458980337503154590e-01  u^2/|C_n| = 0.875388202501892754
+    n =  3  F_{n+1} F_{n+2} =       15  |C_n| = 6.666666666666666574e-02  u^2 = phi^{-2n} = 5.572809000084121694e-02  u^2/|C_n| = 0.835921350012618247
+    n =  4  F_{n+1} F_{n+2} =       40  |C_n| = 2.500000000000000139e-02  u^2 = phi^{-2n} = 2.128623625220818841e-02  u^2/|C_n| = 0.851449450088327509
+    n =  5  F_{n+1} F_{n+2} =      104  |C_n| = 9.615384615384615918e-03  u^2 = phi^{-2n} = 8.130618755783348278e-03  u^2/|C_n| = 0.845584350601468304
+    n =  6  F_{n+1} F_{n+2} =      273  |C_n| = 3.663003663003663000e-03  u^2 = phi^{-2n} = 3.105620015141858595e-03  u^2/|C_n| = 0.847834264133727422
+    n =  7  F_{n+1} F_{n+2} =      714  |C_n| = 1.400560224089635866e-03  u^2 = phi^{-2n} = 1.186241289642226858e-03  u^2/|C_n| = 0.846976280804550008
+    n =  8  F_{n+1} F_{n+2} =     1870  |C_n| = 5.347593582887700658e-04  u^2 = phi^{-2n} = 4.531038537848220858e-04  u^2/|C_n| = 0.847304206577617292
+    n =  9  F_{n+1} F_{n+2} =     4895  |C_n| = 2.042900919305413695e-04  u^2 = phi^{-2n} = 1.730702717122393455e-04  u^2/|C_n| = 0.847178980031411566
+    n = 10  F_{n+1} F_{n+2} =    12816  |C_n| = 7.802746566791510696e-05  u^2 = phi^{-2n} = 6.610696135189596441e-05  u^2/|C_n| = 0.847226816685898720
+    n = 11  F_{n+1} F_{n+2} =    33552  |C_n| = 2.980448259418216376e-05  u^2 = phi^{-2n} = 2.525061234344856123e-05  u^2/|C_n| = 0.847208545347386210
+    n = 12  F_{n+1} F_{n+2} =    87841  |C_n| = 1.138420555321546858e-05  u^2 = phi^{-2n} = 9.644875678449717582e-06  u^2/|C_n| = 0.847215524470701697
+    limit of u^2/|C_n| = phi^3/5 = (2 + sqrt5)/5 = 0.84721359549995789440 ; value at n = 12 : 0.84721552447070169745
+    -log|C_n| = (2n+3) log phi - log 5 ; log(h_1 phi^{2n}) = 2n log phi + log h_1 : same slope 2 log phi
+    H3: TRUE.  So the fugacity u = phi^{-n} is the amplitude whose square is (up to (2+sqrt5)/5)
+    the Lebesgue measure of the BKL era-cylinder of n golden eras.
+
+(4) H4 : IS THERE A FRAMEWORK QUADRATIC IRRATIONAL WITH ERA-EPOCH COUNTS 1, 2, 4, 8 ?
+    the purely periodic CF [1;2,4,8] repeating, and the four one-era metallic means [a;a,a,...]
+    [1,2,4,8] periodic   continuant matrix trace = 116  det = 1  charpoly = x^2 - 116*x + 1
+      dominant eigenvalue = 115.991378669591910011 ; value of the periodic CF ~ 1.445829441480971811
+      is the dominant eigenvalue a unit of Q(sqrt5), Q(sqrt2), Q(sqrt3) or Q(sqrt7)? disc of the continuant charpoly = 13452 ; squarefree part = 3363
+    the metallic means [a;a,a,...] = (a + sqrt(a^2+4))/2, one epoch per era for a = 1 only:
+      a = 1 : mean = 1.618033988749895  field disc = 5  Lyapunov per era = 2 log(mean) = 0.962423650119207
+      a = 2 : mean = 2.414213562373095  field disc = 2  Lyapunov per era = 2 log(mean) = 1.762747174039086
+      a = 3 : mean = 3.302775637731995  field disc = 13  Lyapunov per era = 2 log(mean) = 2.389526434574218
+      a = 4 : mean = 4.236067977499790  field disc = 5  Lyapunov per era = 2 log(mean) = 2.887270950357621
+      a = 5 : mean = 5.192582403567252  field disc = 29  Lyapunov per era = 2 log(mean) = 3.294462292742192
+    H4: see the squarefree discriminant parts printed above -- compare with 5 (golden), 2, 3, 7.
+
+(5) H5 : ARE THE FRAMEWORK DEPTHS INTEGER NUMBERS OF BKL ERAS?
+    muon  n* = 11.079525650466536035  distance to nearest integer = 0.079525650466535661
+    tau   n* = 16.944701601623343379  distance to nearest integer = 0.055298398376655490
+    inter-lepton spacing n*_tau - n*_mu = 5.865175951156809120 (Ch7 7.3.1: 5.867, not an integer)
+    H5: FALSE -- BKL epoch and era counts are integers; the framework's depths are not.
+
+(6) H6 : ERA STATISTICS OF THE FOUR RINGS' REAL SURROGATES vs THE FOUR FREQUENCIES
+    the four rings of receipt 108 are Z[i] (D=-4), Z[omega] (D=-3), Z[(1+sqrt-7)/2] (D=-7),
+    Z[phi] (D=5); only the last is real, so the CF surrogates are sqrt(q) at the ramified primes.
+    q        CF of sqrt(q)                period   mean a_i     Lyap/era       cond. depth    Ihara period  
+    2        [1, 2]                       1        2.000000     1.7627471740   0.0849625007   9.0647202837  
+    3        [1, 1, 2]                    2        1.500000     1.3169578969   0.2075187496   5.7192017348  
+    5        [2, 4]                       1        4.000000     2.8872709504   0.4239984533   3.9039625317  
+    7        [2, 1, 1, 1, 4]              4        1.750000     1.3843296917   0.5963225390   3.2289185142  
+    the golden case for comparison: phi = [1;1,1,...], period 1, mean a_i = 1, Lyap/era = 0.9624236501
+    ratios Lyap/era to the condensation depth and to the Ihara period:
+      q = 2 : Lyap/depth = 20.7473551164  Lyap/(2pi/log q) = 0.1944623903  Lyap/log q = 2.5431066063
+      q = 3 : Lyap/depth = 6.3462116036  Lyap/(2pi/log q) = 0.2302695303  Lyap/log q = 1.1987467376
+      q = 5 : Lyap/depth = 6.8096261391  Lyap/(2pi/log q) = 0.7395744521  Lyap/log q = 1.7939623070
+      q = 7 : Lyap/depth = 2.3214445224  Lyap/(2pi/log q) = 0.4287285931  Lyap/log q = 0.7114047338
+    H6: FALSE -- no ratio is a framework constant (see the printed values).
+
+(6b) SECOND METHOD FOR H6 -- integer relations, and the minimality of the golden era
+     lindep on [Lyap/era, condensation depth, 2pi/log q, log q, log phi, 1] at 200 bits:
+     q = 2 : lindep coefficients [-12799331792, -3853864815, 2417425096, -2476962393, 7183707158, -763847697]  max |coeff| = 12799331792 -> REJECTED (noise floor)
+     q = 3 : lindep coefficients [1947928963, -2132308543, 1657681772, -5847859664, -13028495725, 1090533801]  max |coeff| = 13028495725 -> REJECTED (noise floor)
+     q = 5 : lindep coefficients [-1, 0, 0, 0, 6, 0]  max |coeff| = 6 -> CANDIDATE
+     q = 7 : lindep coefficients [2856660289, -12676093669, -7882901766, 15485009694, -1579533737, -314619048]  max |coeff| = 15485009694 -> REJECTED (noise floor)
+     minimality: for a periodic CF of period k with partial quotients a_i >= 1, the continuant
+     matrix M = prod [[a_i,1],[1,0]] has |lambda_max| >= phi^k, with equality iff every a_i = 1,
+     so the era Lyapunov exponent (2/k) log|lambda_max| >= 2 log phi.  Checked over all words:
+       minimum over all words of length <= 5 with a_i <= 5 : 0.962423650119206942 at a = [1] ; 2 log phi = 0.962423650119206942
+
+(7) H7 : THE CURVATURE CAP (re-check of 11_qm/62)
+    BKL requires unbounded oscillation of the Kasner exponents; on this object every cuspidal
+    eigenvalue obeys |lambda| <= 2 sqrt q (Deligne), so 3 - lambda is capped.
+    p = 167  max |lambda_cusp| = 2.639326679491426741  Deligne 2 sqrt2 = 2.828427124746190291  margin = 0.189100445254763272  max (3 - lambda) = 5.548915521291711
+    p = 197  max |lambda_cusp| = 2.629111661542949285  Deligne 2 sqrt2 = 2.828427124746190291  margin = 0.199315463203240728  max (3 - lambda) = 5.629111661542949
+    p = 263  max |lambda_cusp| = 2.570767676003482549  Deligne 2 sqrt2 = 2.828427124746190291  margin = 0.257659448742707520  max (3 - lambda) = 5.570767676003483
+    p = 349  max |lambda_cusp| = 2.797426875982688355  Deligne 2 sqrt2 = 2.828427124746190291  margin = 0.031000248763501926  max (3 - lambda) = 5.600702242422978
+    H7: FALSE -- the oscillation is capped at every level.
+
+(8) HY's SCALE VARIABLE z = e^tau AND CHAPTER 10's GAMMA (SCHWINGER) MEASURE
+    HY (3): beta_1 = (e^tau/sqrt2)(x/y), beta_2 = (e^tau/sqrt2)((1-x)/y),
+            beta_3 = (e^tau/sqrt2)((x(x-1)+y^2)/y), so with z = e^tau,
+            sum_a beta_a = (z/sqrt2) g(x,y),  g(x,y) = (x^2 - x + 1 + y^2)/y,
+    and the local 3-volume of HY (1) is sqrt(det g_3) = e^{-sum beta} = exp(-z g(x,y)/sqrt2).
+    corner rho = (1/2, sqrt3/2)   g = 1.732050807568877193  g/sqrt2 = 1.224744871391588941
+    corner i = (0, 1)             g = 2.000000000000000000  g/sqrt2 = 1.414213562373095145
+    numerical minimum of g on {0 <= x <= 1/2, x^2 + y^2 >= 1} : g = 1.732050807568877 at (x, y) = (0.5000, 0.8660) ; sqrt3 = 1.732050807568877
+    so g/sqrt2 >= sqrt(3/2) = 1.224744871391589 > 1 : the pure measure e^{-z} is NOT the BKL volume at any point
+    Chapter 10: exp(Gamma_eff)(z) = z^122 e^{-z} det(zI - B) ; integral_0^inf = sum_k c_k Gamma(123+k)
+      integral / Gamma(123) = 49236337454724545874032077556403
+      log10(integral) = 234.686824787792
+      122 = 137 - H(167) = 122 ; with dtau = dz/z the measure is z^123 e^{-z} det(zI-B) dtau
+    HY's Archimedean factor (their eq. 17) is (1/pi^s) Gamma((s+1+i eps)/2) Gamma((s+1-i eps)/2):
+    two Gamma functions whose arguments depend on the Maass energy eps, with no integer shift;
+    there is no charge conjugate to the scale in HY and no integer 122 or 123 anywhere in the paper.
+
+written: _out/141_bkl_era_map_and_the_golden_rung.{txt,json}

@@ -1,0 +1,22 @@
+===== level 167 : sign/vanishing anatomy (exact) =====
+  dim  2 | w_N = 1 (scalar: True) | FE sign = -1 | L(f,1)=0 exact: True
+  dim 12 | w_N = -1 (scalar: True) | FE sign = 1 | L(f,1)=0 exact: False
+
+===== level 197 : sign/vanishing anatomy (exact) =====
+  dim  1 | w_N = 1 (scalar: True) | FE sign = -1 | L(f,1)=0 exact: True
+  dim  5 | w_N = 1 (scalar: True) | FE sign = -1 | L(f,1)=0 exact: True
+  dim 10 | w_N = -1 (scalar: True) | FE sign = 1 | L(f,1)=0 exact: False
+
+===== level 263 : sign/vanishing anatomy (exact) =====
+  dim  5 | w_N = 1 (scalar: True) | FE sign = -1 | L(f,1)=0 exact: True
+  dim 17 | w_N = -1 (scalar: True) | FE sign = 1 | L(f,1)=0 exact: False
+
+===== numeric layer at 167 (Dokchitser per embedding, best-effort) =====
+  newform: Hecke field degree 2, defining x^2 + x - 1
+  newform: Hecke field degree 12, defining x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+  orbit-a emb0: L(1) = 0.000000000000000
+  orbit-a emb0: Taylor at s=1: 0.000000000000000 + 0.819642283577305*z - 0.117949946529294*z^2 + O(z^3)
+  orbit-b emb0: L(1) = 0.882569529706961
+
+[JSON -> _out/121_golden_rank_swing.json]
+(benign Dokchitser GC-teardown warning at interpreter exit, after all output — noted, harmless)

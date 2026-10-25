@@ -1,0 +1,38 @@
+==========================================================================
+081: THE WARD TRANSPORT — identities at symbolic real q
+==========================================================================
+
+[W1] -d/ds log Z_q - ledger = 0
+     => the world's explicit formula (prime side) is a symbolic
+        identity at every real q: atoms at ±k log q, vM weights.
+
+[W2] Res_{s=0}(-Z'/Z) = 1 ;  Res_{s=1}(-Z'/Z) = 1
+     => THE WARD CHARGE IS +1 AT BOTH POLES, EVERY q (the
+        registered kill — a q-dependent charge — does NOT fire).
+        [057C's graph conservation and 058A's Tamagawa clause are
+        the integer-q and unit-orbit faces of this one identity.]
+
+[W3] Z_q(s) - Z_q(1-s) = 0  (the crease at every q)
+     lim_{q->1} log^2(q) * Z_q(s) = -1/(s^2 - s)   [target 1/(s(1-s))]
+     h^0 term of the ledger at q = e^h: (2*s - 1)/(s^2 - s)   [target 1/s + 1/(s-1)]
+     its residues at 0, 1: 1, 1
+     => the photon pair {q^0, q^1} merges into the s(s-1) double
+        point WITH the +1 charges persisting — 070-Q3 and 071b's
+        V == 0 as one symbolic identity; the transport is an
+        IDENTITY along the whole family, endpoints included.
+
+[W4] the telescoping identity (symbolic K): 0
+     the two tower legs sum to the W1 ledger's two terms — the
+     operator eigen-face closes symbolically; the crease symmetry
+     gives the two towers EQUAL +1 charges (W2), as it must.
+
+THE STANDING (task #8): the Ward identity is now EXACT ALONG THE ENTIRE
+FAMILY — ledger identity, ±1 charges (q-independent: the kill did not
+fire), crease symmetry, and the symbolic q -> 1 merge into s(s-1) with
+charges persisting. Identity-protection transports as identity; nothing
+about the photon line's protection is an estimate at any q. THE HONEST
+BOUNDARY: per-world and per-place. The GLOBAL Ward — the same charges
+surviving the full K*-orbit completion at all orders — is §20's joint
+(the mm), untouched by construction: these identities are its
+endpoints' rails, now continuous in q.
+[JSON -> _out/081_ward_transport.json]

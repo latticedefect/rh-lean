@@ -1,0 +1,43 @@
+Force  q  reg  trace  det       eigenvalues(L_q)
+----------------------------------------------------------------------
+EM      2    3      4        -27   gap=0.3607
+strong  3    4      6        364   gap=0.6354
+weak    5    6      8     -55296   gap=1.7931
+grav    7    8     14     -62280   gap=3.1938
+
+Regularity ladder:
+  q=2: reg=3, trace=4
+  q=3: reg=4, trace=6
+  q=5: reg=6, trace=8
+  q=7: reg=8, trace=14
+
+Trace(q) = reg(next q)?
+  trace(T_2)=4, reg(T_3)=4, match=True
+  trace(T_3)=6, reg(T_5)=6, match=True
+  trace(T_5)=8, reg(T_7)=8, match=True
+
+Gravity: reg×trace = 8×14 = 112
+
+L_7 diagonal: [8, 8, 6, 8, 8, 6, 8, 8, 8, 5, 6, 6, 7, 6, 8]
+L_7 row sums: {0}
+
+B_7(167) eigenvalues:
+  λ_ 0 =    +8.0000
+  λ_ 1 =    +4.8062
+  λ_ 2 =    +4.6737
+  λ_ 3 =    +3.6894
+  λ_ 4 =    +3.4280
+  λ_ 5 =    +1.9232
+  λ_ 6 =    +1.8398
+  λ_ 7 =    +1.2554
+  λ_ 8 =    -0.0398
+  λ_ 9 =    -1.2712
+  λ_10 =    -1.3820
+  λ_11 =    -1.7948
+  λ_12 =    -3.0498
+  λ_13 =    -3.6180
+  λ_14 =    -4.4603
+
+B_7 Krein: (8+, 7-), index=1
+
+Done.

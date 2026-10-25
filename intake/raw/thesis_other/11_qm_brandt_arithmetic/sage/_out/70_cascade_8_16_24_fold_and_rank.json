@@ -1,0 +1,85 @@
+{
+ "rungs": [
+  {
+   "d": 8,
+   "roots": 240,
+   "kissing": 240
+  },
+  {
+   "d": 16,
+   "roots": 480,
+   "kissing": 4320
+  },
+  {
+   "d": 24,
+   "roots": 0,
+   "kissing": 196560
+  }
+ ],
+ "theta": [
+  {
+   "d": 8,
+   "weight": 4,
+   "dim_M": 1,
+   "dim_S": 0
+  },
+  {
+   "d": 16,
+   "weight": 8,
+   "dim_M": 1,
+   "dim_S": 0
+  },
+  {
+   "d": 24,
+   "weight": 12,
+   "dim_M": 2,
+   "dim_S": 1
+  },
+  {
+   "d": 32,
+   "weight": 16,
+   "dim_M": 2,
+   "dim_S": 1
+  },
+  {
+   "d": 40,
+   "weight": 20,
+   "dim_M": 2,
+   "dim_S": 1
+  }
+ ],
+ "ranks": [
+  {
+   "d": 8,
+   "k": 1,
+   "z_phi_rank": 4,
+   "mp_spins": 3,
+   "mp_axes": 4,
+   "rank_equals_axes": true
+  },
+  {
+   "d": 16,
+   "k": 2,
+   "z_phi_rank": 8,
+   "mp_spins": 7,
+   "mp_axes": 8,
+   "rank_equals_axes": true
+  },
+  {
+   "d": 24,
+   "k": 3,
+   "z_phi_rank": 12,
+   "mp_spins": 11,
+   "mp_axes": 12,
+   "rank_equals_axes": true
+  }
+ ],
+ "fold": {
+  "inner": "0.5527864045000420607181653",
+  "outer": "1.447213595499957939281835",
+  "ratio_is_phi2": true
+ },
+ "complexification": {
+  "note": "arithmetic exact; holographic reading untested"
+ }
+}

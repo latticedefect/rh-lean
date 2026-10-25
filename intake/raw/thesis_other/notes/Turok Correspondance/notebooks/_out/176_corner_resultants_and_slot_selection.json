@@ -1,0 +1,1157 @@
+{
+  "crt": {
+    "factors": [
+      "variable^2 - 2*variable + 1",
+      "variable^2 + 2*variable + 1",
+      "variable^2 + 1",
+      "variable^2 + variable + 1"
+    ],
+    "pairwise_resultants": [
+      16,
+      4,
+      9,
+      4,
+      1,
+      1
+    ],
+    "remainder_determinant": 2304,
+    "conversion_determinant": -3,
+    "conversion": [
+      [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-1",
+        "-2"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "-1"
+      ]
+    ],
+    "evaluation_determinant": -768
+  },
+  "jet_multiplicities": [
+    {
+      "plus_order": 1,
+      "minus_order": 1,
+      "magnitude": 8
+    },
+    {
+      "plus_order": 2,
+      "minus_order": 1,
+      "magnitude": 96
+    },
+    {
+      "plus_order": 1,
+      "minus_order": 2,
+      "magnitude": 32
+    },
+    {
+      "plus_order": 2,
+      "minus_order": 2,
+      "magnitude": 768
+    }
+  ],
+  "slot_selection": {
+    "assigned_values": [
+      -97,
+      -26
+    ],
+    "counts": {
+      "tested": 56,
+      "full_rank": 40,
+      "integer": 40,
+      "balanced": 5,
+      "singular_consistent": 0
+    },
+    "rows": [
+      {
+        "thermal_slot": 1,
+        "electron_slot": 2,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "-26",
+          "-8",
+          "66",
+          "1",
+          "137",
+          "59",
+          "-100"
+        ],
+        "moments": [
+          "531",
+          "63"
+        ],
+        "norm_square": "46756"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 3,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "-44",
+          "-26",
+          "48",
+          "1",
+          "155",
+          "77",
+          "-82"
+        ],
+        "moments": [
+          "747",
+          "-9"
+        ],
+        "norm_square": "51004"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 4,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "-118",
+          "-100",
+          "-26",
+          "1",
+          "229",
+          "151",
+          "-8"
+        ],
+        "moments": [
+          "1635",
+          "-305"
+        ],
+        "norm_square": "109316"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 5,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 6,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "137",
+          "155",
+          "229",
+          "1",
+          "-26",
+          "-104",
+          "-263"
+        ],
+        "moments": [
+          "-1425",
+          "715"
+        ],
+        "norm_square": "185306"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 7,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "59",
+          "77",
+          "151",
+          "1",
+          "52",
+          "-26",
+          "-185"
+        ],
+        "moments": [
+          "-489",
+          "403"
+        ],
+        "norm_square": "79226"
+      },
+      {
+        "thermal_slot": 1,
+        "electron_slot": 8,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-97",
+          "-100",
+          "-82",
+          "-8",
+          "1",
+          "211",
+          "133",
+          "-26"
+        ],
+        "moments": [
+          "1419",
+          "-233"
+        ],
+        "norm_square": "89084"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 1,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-26",
+          "-97",
+          "-79",
+          "-76",
+          "-70",
+          "208",
+          "130",
+          "42"
+        ],
+        "moments": [
+          "1383",
+          "-789"
+        ],
+        "norm_square": "88930"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 3,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 4,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-76",
+          "-97",
+          "-79",
+          "-26",
+          "-20",
+          "208",
+          "130",
+          "-8"
+        ],
+        "moments": [
+          "1383",
+          "-389"
+        ],
+        "norm_square": "82730"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 5,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-70",
+          "-97",
+          "-79",
+          "-32",
+          "-26",
+          "208",
+          "130",
+          "-2"
+        ],
+        "moments": [
+          "1383",
+          "-437"
+        ],
+        "norm_square": "82418"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 6,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 7,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 2,
+        "electron_slot": 8,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-94",
+          "-97",
+          "-79",
+          "-8",
+          "-2",
+          "208",
+          "130",
+          "-26"
+        ],
+        "moments": [
+          "1383",
+          "-245"
+        ],
+        "norm_square": "85394"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 1,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-26",
+          "-115",
+          "-97",
+          "-94",
+          "-70",
+          "226",
+          "148",
+          "60"
+        ],
+        "moments": [
+          "1599",
+          "-861"
+        ],
+        "norm_square": "113626"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 2,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 4,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-94",
+          "-115",
+          "-97",
+          "-26",
+          "-2",
+          "226",
+          "148",
+          "-8"
+        ],
+        "moments": [
+          "1599",
+          "-317"
+        ],
+        "norm_square": "105194"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 5,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-70",
+          "-115",
+          "-97",
+          "-50",
+          "-26",
+          "226",
+          "148",
+          "16"
+        ],
+        "moments": [
+          "1599",
+          "-509"
+        ],
+        "norm_square": "103946"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 6,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 7,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 3,
+        "electron_slot": 8,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-112",
+          "-115",
+          "-97",
+          "-8",
+          "16",
+          "226",
+          "148",
+          "-26"
+        ],
+        "moments": [
+          "1599",
+          "-173"
+        ],
+        "norm_square": "109154"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 1,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-26",
+          "-118",
+          "-100",
+          "-97",
+          "-70",
+          "229",
+          "151",
+          "63"
+        ],
+        "moments": [
+          "1635",
+          "-873"
+        ],
+        "norm_square": "118120"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 2,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "66",
+          "-26",
+          "-8",
+          "-97",
+          "-162",
+          "137",
+          "59",
+          "63"
+        ],
+        "moments": [
+          "531",
+          "-1241"
+        ],
+        "norm_square": "66968"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 3,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "48",
+          "-44",
+          "-26",
+          "-97",
+          "-144",
+          "155",
+          "77",
+          "63"
+        ],
+        "moments": [
+          "747",
+          "-1169"
+        ],
+        "norm_square": "68984"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 5,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-70",
+          "-162",
+          "-144",
+          "-97",
+          "-26",
+          "273",
+          "195",
+          "63"
+        ],
+        "moments": [
+          "2163",
+          "-697"
+        ],
+        "norm_square": "178488"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 6,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "229",
+          "137",
+          "155",
+          "-97",
+          "-325",
+          "-26",
+          "-104",
+          "63"
+        ],
+        "moments": [
+          "-1425",
+          "-1893"
+        ],
+        "norm_square": "225730"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 7,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "151",
+          "59",
+          "77",
+          "-97",
+          "-247",
+          "52",
+          "-26",
+          "63"
+        ],
+        "moments": [
+          "-489",
+          "-1581"
+        ],
+        "norm_square": "109978"
+      },
+      {
+        "thermal_slot": 4,
+        "electron_slot": 8,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 1,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 2,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "1",
+          "-26",
+          "-8",
+          "-32",
+          "-97",
+          "137",
+          "59",
+          "-2"
+        ],
+        "moments": [
+          "531",
+          "-721"
+        ],
+        "norm_square": "33428"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 3,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "1",
+          "-44",
+          "-26",
+          "-50",
+          "-97",
+          "155",
+          "77",
+          "16"
+        ],
+        "moments": [
+          "747",
+          "-793"
+        ],
+        "norm_square": "44732"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 4,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "1",
+          "-20",
+          "-2",
+          "-26",
+          "-97",
+          "131",
+          "53",
+          "-8"
+        ],
+        "moments": [
+          "459",
+          "-697"
+        ],
+        "norm_square": "30524"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 6,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "1",
+          "137",
+          "155",
+          "131",
+          "-97",
+          "-26",
+          "-104",
+          "-165"
+        ],
+        "moments": [
+          "-1425",
+          "-69"
+        ],
+        "norm_square": "108082"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 7,
+        "determinant": "8",
+        "status": "balanced",
+        "digits": [
+          "1",
+          "59",
+          "77",
+          "53",
+          "-97",
+          "52",
+          "-26",
+          "-87"
+        ],
+        "moments": [
+          "-489",
+          "-381"
+        ],
+        "norm_square": "32578"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 8,
+        "determinant": "8",
+        "status": "balanced",
+        "digits": [
+          "1",
+          "-2",
+          "16",
+          "-8",
+          "-97",
+          "113",
+          "35",
+          "-26"
+        ],
+        "moments": [
+          "243",
+          "-625"
+        ],
+        "norm_square": "24404"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 1,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-26",
+          "208",
+          "226",
+          "229",
+          "-70",
+          "-97",
+          "-175",
+          "-263"
+        ],
+        "moments": [
+          "-2277",
+          "431"
+        ],
+        "norm_square": "261560"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 2,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 3,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 4,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "229",
+          "208",
+          "226",
+          "-26",
+          "-325",
+          "-97",
+          "-175",
+          "-8"
+        ],
+        "moments": [
+          "-2277",
+          "-1609"
+        ],
+        "norm_square": "293180"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 5,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-70",
+          "208",
+          "226",
+          "273",
+          "-26",
+          "-97",
+          "-175",
+          "-307"
+        ],
+        "moments": [
+          "-2277",
+          "783"
+        ],
+        "norm_square": "308728"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 7,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 6,
+        "electron_slot": 8,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "211",
+          "208",
+          "226",
+          "-8",
+          "-307",
+          "-97",
+          "-175",
+          "-26"
+        ],
+        "moments": [
+          "-2277",
+          "-1465"
+        ],
+        "norm_square": "273884"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 1,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-26",
+          "130",
+          "148",
+          "151",
+          "-70",
+          "-19",
+          "-97",
+          "-185"
+        ],
+        "moments": [
+          "-1341",
+          "119"
+        ],
+        "norm_square": "111176"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 2,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 3,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 4,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "151",
+          "130",
+          "148",
+          "-26",
+          "-247",
+          "-19",
+          "-97",
+          "-8"
+        ],
+        "moments": [
+          "-1341",
+          "-1297"
+        ],
+        "norm_square": "133124"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 5,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "-70",
+          "130",
+          "148",
+          "195",
+          "-26",
+          "-19",
+          "-97",
+          "-229"
+        ],
+        "moments": [
+          "-1341",
+          "471"
+        ],
+        "norm_square": "144616"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 6,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 7,
+        "electron_slot": 8,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "133",
+          "130",
+          "148",
+          "-8",
+          "-229",
+          "-19",
+          "-97",
+          "-26"
+        ],
+        "moments": [
+          "-1341",
+          "-1153"
+        ],
+        "norm_square": "119444"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 1,
+        "determinant": "8",
+        "status": "balanced",
+        "digits": [
+          "-26",
+          "42",
+          "60",
+          "63",
+          "-70",
+          "69",
+          "-9",
+          "-97"
+        ],
+        "moments": [
+          "-285",
+          "-233"
+        ],
+        "norm_square": "29160"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 2,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-94",
+          "-26",
+          "-8",
+          "63",
+          "-2",
+          "137",
+          "59",
+          "-97"
+        ],
+        "moments": [
+          "531",
+          "39"
+        ],
+        "norm_square": "45208"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 3,
+        "determinant": "8",
+        "status": "integer",
+        "digits": [
+          "-112",
+          "-44",
+          "-26",
+          "63",
+          "16",
+          "155",
+          "77",
+          "-97"
+        ],
+        "moments": [
+          "747",
+          "111"
+        ],
+        "norm_square": "58744"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 4,
+        "determinant": "0",
+        "status": "inconsistent"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 5,
+        "determinant": "-8",
+        "status": "balanced",
+        "digits": [
+          "-70",
+          "-2",
+          "16",
+          "63",
+          "-26",
+          "113",
+          "35",
+          "-97"
+        ],
+        "moments": [
+          "243",
+          "-57"
+        ],
+        "norm_square": "33208"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 6,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "69",
+          "137",
+          "155",
+          "63",
+          "-165",
+          "-26",
+          "-104",
+          "-97"
+        ],
+        "moments": [
+          "-1425",
+          "-613"
+        ],
+        "norm_square": "99650"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 7,
+        "determinant": "-8",
+        "status": "balanced",
+        "digits": [
+          "-9",
+          "59",
+          "77",
+          "63",
+          "-87",
+          "52",
+          "-26",
+          "-97"
+        ],
+        "moments": [
+          "-489",
+          "-301"
+        ],
+        "norm_square": "33818"
+      }
+    ],
+    "smallest_norm_solutions": [
+      {
+        "thermal_slot": 5,
+        "electron_slot": 8,
+        "determinant": "8",
+        "status": "balanced",
+        "digits": [
+          "1",
+          "-2",
+          "16",
+          "-8",
+          "-97",
+          "113",
+          "35",
+          "-26"
+        ],
+        "moments": [
+          "243",
+          "-625"
+        ],
+        "norm_square": "24404"
+      },
+      {
+        "thermal_slot": 8,
+        "electron_slot": 1,
+        "determinant": "8",
+        "status": "balanced",
+        "digits": [
+          "-26",
+          "42",
+          "60",
+          "63",
+          "-70",
+          "69",
+          "-9",
+          "-97"
+        ],
+        "moments": [
+          "-285",
+          "-233"
+        ],
+        "norm_square": "29160"
+      },
+      {
+        "thermal_slot": 5,
+        "electron_slot": 4,
+        "determinant": "-8",
+        "status": "integer",
+        "digits": [
+          "1",
+          "-20",
+          "-2",
+          "-26",
+          "-97",
+          "131",
+          "53",
+          "-8"
+        ],
+        "moments": [
+          "459",
+          "-697"
+        ],
+        "norm_square": "30524"
+      }
+    ],
+    "scope": "Scalar values alone leave five balanced placements. Minimum Euclidean norm selects the thesis placement among all 40 integer solutions; this is an exploratory additional hypothesis, not a derived physical principle"
+  },
+  "smith_diagonal": [
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    8,
+    24
+  ],
+  "walk_count_distinction": {
+    "trace_square": 50,
+    "square_trace": 16
+  },
+  "status": "All assertions passed; no Lean certification claimed"
+}

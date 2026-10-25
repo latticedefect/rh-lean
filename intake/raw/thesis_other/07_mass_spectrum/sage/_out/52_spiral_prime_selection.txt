@@ -1,0 +1,125 @@
+================================================================================
+§1. PRIME SELECTION: spiral at p=167 vs p=173 vs p=181
+    (the three genus-14 candidates)
+================================================================================
+
+  p = 167 (r₀ = 1/√167 = 0.077382, H = 15):
+    Geometric hits (r×m_e within 3% of PDG): 5
+      Σ*: turn 21, plane 270°, mass=1388.5 MeV (0.3%)
+      Σ: turn 21, plane 150°, mass=1182.7 MeV (0.6%)
+      b: turn 24, plane 30°, mass=4267.6 MeV (2.1%)
+      Ω⁻: turn 22, plane 30°, mass=1630.1 MeV (2.5%)
+      s: turn 16, plane 30°, mass=90.8 MeV (2.7%)
+    Partition function hits (|Z|×m_e within 3%): 12
+      d: θ=1180°, mass=4.7 MeV (0.4%)
+      s: θ=2140°, mass=94.5 MeV (1.1%)
+      c: θ=2550°, mass=1290.0 MeV (1.2%)
+      u: θ=1730°, mass=2.2 MeV (1.2%)
+      p: θ=2940°, mass=923.8 MeV (1.5%)
+      n: θ=2940°, mass=923.8 MeV (1.7%)
+      Ξ: θ=2550°, mass=1290.0 MeV (1.9%)
+
+  p = 173 (r₀ = 1/√173 = 0.076029, H = 15):
+    Geometric hits (r×m_e within 3% of PDG): 3
+      b: turn 24, plane 30°, mass=4192.9 MeV (0.3%)
+      Σ*: turn 21, plane 270°, mass=1364.2 MeV (1.5%)
+      Σ: turn 21, plane 150°, mass=1162.0 MeV (2.3%)
+    Partition function hits (|Z|×m_e within 3%): 8
+      d: θ=1160°, mass=4.6 MeV (1.3%)
+      Σ: θ=2640°, mass=1172.1 MeV (1.5%)
+      c: θ=2940°, mass=1253.8 MeV (1.7%)
+      p: θ=2300°, mass=917.6 MeV (2.2%)
+      n: θ=2300°, mass=917.6 MeV (2.3%)
+      u: θ=3150°, mass=2.2 MeV (2.6%)
+
+  p = 181 (r₀ = 1/√181 = 0.074329, H = 15):
+    Geometric hits (r×m_e within 3% of PDG): 6
+      u: turn 8, plane 150°, mass=2.2 MeV (0.9%)
+      π: turn 17, plane 30°, mass=141.2 MeV (1.1%)
+      Ξ: turn 21, plane 270°, mass=1333.7 MeV (1.4%)
+      Λ: turn 21, plane 150°, mass=1136.1 MeV (1.8%)
+      b: turn 24, plane 30°, mass=4099.2 MeV (1.9%)
+      n: turn 21, plane 30°, mass=967.7 MeV (3.0%)
+    Partition function hits (|Z|×m_e within 3%): 7
+      u: θ=1900°, mass=2.2 MeV (1.0%)
+      Σ*: θ=2990°, mass=1370.2 MeV (1.1%)
+      d: θ=1380°, mass=4.7 MeV (1.6%)
+      p: θ=2640°, mass=923.0 MeV (1.6%)
+      n: θ=2640°, mass=923.0 MeV (1.8%)
+      b: θ=2370°, mass=4105.5 MeV (1.8%)
+
+================================================================================
+§2. THE CASCADE PRIMES ON THE SPIRAL
+    {23, 67, 107, 167} — where do they sit?
+================================================================================
+
+  Cascade primes as radii on the p=167 spiral:
+  r₀(167) = 0.077382
+
+  p = 23 (H = 3):
+    r₀(p) = 1/√23 = 0.208514
+    ratio r₀(23)/r₀(167) = √(167/23) = 2.694600
+    θ on 167-spiral = 741.6° = 2.060 turns
+
+  p = 67 (H = 6):
+    r₀(p) = 1/√67 = 0.122169
+    ratio r₀(67)/r₀(167) = √(167/67) = 1.578777
+    θ on 167-spiral = 341.6° = 0.949 turns
+
+  p = 107 (H = 10):
+    r₀(p) = 1/√107 = 0.096674
+    ratio r₀(107)/r₀(167) = √(167/107) = 1.249299
+    θ on 167-spiral = 166.5° = 0.463 turns
+
+  p = 167 (H = 15):
+    r₀(p) = 1/√167 = 0.077382
+    ratio r₀(167)/r₀(167) = √(167/167) = 1.000000
+    θ on 167-spiral = 0.0° = 0.000 turns
+
+  The cascade IS nested spirals:
+    Each cascade prime p defines its own spiral with r₀ = 1/√p
+    The vacuum spiral (p=167) contains the others
+    p=23: √(167/23) = 2.6946, offset = 741.6° = 6.18 Miller crossings
+    p=67: √(167/67) = 1.5788, offset = 341.6° = 2.85 Miller crossings
+    p=107: √(167/107) = 1.2493, offset = 166.5° = 1.39 Miller crossings
+
+================================================================================
+§3. CASCADE PRIME RATIOS AS SPIRAL TURNS
+================================================================================
+
+  Consecutive cascade prime ratios:
+    23→67: p₂/p₁ = 2.9130, log_φ(p₂/p₁) = 2.2219, √(p₂/p₁) = 1.7068, spiral offset = 399.9°
+    67→107: p₂/p₁ = 1.5970, log_φ(p₂/p₁) = 0.9728, √(p₂/p₁) = 1.2637, spiral offset = 175.1°
+    107→167: p₂/p₁ = 1.5607, log_φ(p₂/p₁) = 0.9251, √(p₂/p₁) = 1.2493, spiral offset = 166.5°
+
+  Cumulative from seed p=23:
+    p=23: p/23 = 1.0000, log_φ(p/23) = 0.0000
+    p=67: p/23 = 2.9130, log_φ(p/23) = 2.2219
+    p=107: p/23 = 4.6522, log_φ(p/23) = 3.1947
+    p=167: p/23 = 7.2609, log_φ(p/23) = 4.1198
+
+================================================================================
+§4. THE FULL CASCADE SPIRAL — all four primes as one structure
+================================================================================
+
+  23→67: Δp = 44, ΔH = 3
+    spiral angle between AL fixed points: 399.9°
+    = 3.33 Miller crossings
+    = 1.111 full turns
+
+  67→107: Δp = 40, ΔH = 4
+    spiral angle between AL fixed points: 175.1°
+    = 1.46 Miller crossings
+    = 0.486 full turns
+
+  107→167: Δp = 60, ΔH = 5
+    spiral angle between AL fixed points: 166.5°
+    = 1.39 Miller crossings
+    = 0.463 full turns
+
+  Total cascade span (23→167): 741.6° = 2.06 turns
+  = 6.18 Miller crossings
+  total/120° = 6.1797
+  total/360° = 2.0599
+
+DONE

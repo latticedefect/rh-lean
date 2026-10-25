@@ -1,0 +1,30 @@
+==========================================================================
+080: the rung-world boundary (0a) + the K-scan control (0b)
+==========================================================================
+[densities] building (7-core waves; one per world/Lam)...
+   rung densities done (Lam = 8, 32, 64)
+   {inf,2} density done (Lam = 32)
+
+[0a] the rung-world boundary — data-led derivation:
+   Lam | bottom     2nd       |<v,n0>|  |<v,n1>|   (the deficit's anatomy)
+     8 | -0.3382   -0.0194    0.995     0.057
+    32 | -0.3352   -0.0194    0.995     0.057
+    64 | -0.3253   -0.0194    0.995     0.057
+   charge fit x(Lam) = -<v,Qv>: 0.3382 / 0.3352 / 0.3253  (Lam-FLAT = boundary)
+   with the single-charge correction x*|d><d| at Lam=64:
+   bottom: -0.3253 -> -0.0210   (2nd -0.0096)
+   decode x = 0.3253 vs candidates: {'one': 1.0, 'half': 0.5, 'lnq_inv': 0.0139, 'N_over': 0.0069, 'fh11': 0.4883, 'fh01': 0.4712}
+
+[0b] K-SCAN CONTROL (032c): the three stations' domain bottoms vs KTRIG
+   KT |  S={inf,2} Q_perp   F1-interior     F2-rung Q_perp
+    8 |   +1.760e-04        +1.441e-04      +2.561e-04
+   12 |   +2.121e-05        +1.741e-05      +2.960e-05
+   16 |   +3.709e-06        +3.073e-06      +4.472e-06
+   co-movement ratios (KT 8 -> 16, per station):
+     Q2   : 8.299 -> 0.175  (x0.02)
+     AF1  : 8.278 -> 0.177  (x0.02)
+     Qr   : 8.651 -> 0.151  (x0.02)
+   READING (registered): common scaling = evaluation geometry (032c);
+   the in-cone statements remain construction-grade on their domains.
+
+[JSON -> _out/080_boundary_kscan.json]

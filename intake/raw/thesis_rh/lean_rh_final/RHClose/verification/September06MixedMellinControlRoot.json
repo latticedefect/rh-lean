@@ -1,0 +1,25 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/MixedMellinControl.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/MixedMellinControl.ilean",
+    "RHClose/MixedMellinControl.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 7.751896707981359,
+  "source_sha256": "2a82b878d8a48177a514f8ad7cb4190cbda554d5540e5a9fbfbd71d7fc484f20",
+  "output_sha256": "3e8986996186e1932fd610de7f55306227b14b26b8a33e00e3600c2325fc1033",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {
+    ".lake/build/lib/lean/RHClose/MixedMellinControl.olean": "e952937b551e433e92383366534836746fd325964e0237d2808a17a58d87b18b",
+    ".lake/build/lib/lean/RHClose/MixedMellinControl.ilean": "f5f85b37851db3dbc31f4f1ab27b52620f6fe0e7d260cf7b930e9f9e633f78d9"
+  }
+}

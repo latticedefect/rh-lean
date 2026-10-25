@@ -1,0 +1,32 @@
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyCertifiedBands.lean:144:36: error: Application type mismatch: The argument
+  hβ
+has type
+  7 / 8 < HeckeZeroSupremum.beta
+but is expected to have type
+  437 / 500 < HeckeZeroSupremum.beta
+in the application
+  h hβ
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyCertifiedBands.lean:145:89: error: Application type mismatch: The argument
+  hp
+has type
+  PositiveFineSourceInput F (detectorMesh (HeckeZeroSupremum.beta - 7 / 8) D.t)
+but is expected to have type
+  PositiveFineSourceInput F (detectorMesh Δ D.t)
+in the application
+  source_moments F counts (detectorMesh Δ D.t) (detectorMesh_pos hΔ D.t_pos) hfine hp
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyCertifiedBands.lean:154:71: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  dirichlet_of_chosen_moments (chosen_moments_of_certified h) q hq χ s hs
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyCertifiedBands.lean:157:59: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  zeta_of_chosen_moments (chosen_moments_of_certified h) s hs

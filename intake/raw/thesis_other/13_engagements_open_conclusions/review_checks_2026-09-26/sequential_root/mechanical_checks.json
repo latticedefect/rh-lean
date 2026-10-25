@@ -1,0 +1,26 @@
+{
+  "test-bib": {
+    "exit_code": 2,
+    "output": "=== Checking bibliography/refs.bib ===\n  bib check FAILED (8 issue(s)):\n  \u2717 connes2026 (@article): missing required field(s) ['journal']\n  \u2717 duplicate key: hashimoto1989\n  \u2717 fanfathizadehmarcolli2015 (@article): missing required field(s) ['journal']\n  \u2717 singh2020 (@article): missing required field(s) ['journal']\n  \u2717 singhpatel2023 (@article): missing required field(s) ['journal']\n  \u2717 singh2026predictions (@article): missing required field(s) ['journal']\n  \u2717 singhteli2026 (@article): missing required field(s) ['journal']\n  \u2717 duplicate key: eichler1955\nmake: *** [test-bib] Error 1\n"
+  },
+  "test-equations": {
+    "exit_code": 0,
+    "output": "=== Checking equation labels (\\label / \nef completeness) ===\n  \u26a0 300 orphan label(s) defined but never \\ref'd: ['eq:111-four-readings', 'eq:137-as-8d-minus-16d', 'eq:15-charpoly-split', 'eq:235-signature', 'eq:240-factorization'] (+ 295 more)\n  \u2713 352 labels, 52 refs, all resolved\n"
+  },
+  "test-cross-refs": {
+    "exit_code": 0,
+    "output": "=== Checking chapter / section / appendix cross-references ===\n  \u2713 1602 chapter / appendix reference(s) all resolve\n"
+  },
+  "test-citations": {
+    "exit_code": 2,
+    "output": "=== Checking [@citation] keys resolve to refs.bib ===\n  \u26a0 14 bib entries never cited: ['asante2022b', 'bass1992', 'connes2026', 'devadoss2011', 'devadoss2023'] (+ 9 more)\n  citation check FAILED (2 issue(s)):\n  \u2717 03_background_modular_lattices/chapter.md:87: [@onosaad2023] not found in bibliography/refs.bib\n  \u2717 14_number_theory/chapter.md:111: [@triple2023] not found in bibliography/refs.bib\nmake: *** [test-citations] Error 1\n"
+  },
+  "test-paths": {
+    "exit_code": 2,
+    "output": "=== Checking internal path references (`experiments/...`, `figures/...`, etc.) ===\n  script-path check FAILED (3 issue(s)):\n  \u2717 14_number_theory/chapter.md:668: `lean/Framework/NumberTheory/ExtremalityHalf.lean` does not exist\n  \u2717 15_self_energy_synthesis/chapter.md:2617: `lean/YMClosure/BrandtAsTypedHecke.lean` does not exist\n  \u2717 15_self_energy_synthesis/chapter.md:2956: `lean/YMClosure/BrandtAsTypedHecke.lean` does not exist\nmake: *** [test-paths] Error 1\n"
+  },
+  "test-format": {
+    "exit_code": 0,
+    "output": "=== Linting markdown ===\n  (markdownlint not installed \u2014 skipping; install via 'npm i -g markdownlint-cli')\n"
+  }
+}

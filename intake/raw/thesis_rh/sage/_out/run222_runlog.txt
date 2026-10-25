@@ -1,0 +1,14 @@
+det(H) = 1.0057603e9 ; scale c = det^(1/8) = 13.344792
+reduced Gram (rounded):
+[ 1 -1  0  0  0 -1  0  0]
+[-1  1  1  0  0  0 -1  0]
+[ 0  1  1  0  0  0  0  0]
+[ 0  0  0  1  1  1  0  0]
+[ 0  0  0  1  1  1  0  0]
+[-1  0  0  1  1  1  0  0]
+[ 0 -1  0  0  0  0  1  0]
+[ 0  0  0  0  0  0  0  2]
+max rounding error = 0.48609263
+even diagonal: False ; det = 0
+qfisom skipped/failed (det=0 even=False err=0.48609263)
+222 DONE

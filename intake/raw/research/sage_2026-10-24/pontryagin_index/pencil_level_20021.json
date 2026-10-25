@@ -1,0 +1,116 @@
+{
+ "p": 20021,
+ "H": 1669,
+ "mass_check": true,
+ "E": {
+  "q=2": {
+   "M_q = T_q diag(u) symmetric": true,
+   "T_q 1 = (q+1) 1": true,
+   "eig_max": 3.0000000000000018,
+   "eig_min": -2.8194199339447943,
+   "photon_eig (largest |lambda|)": 3.0000000000000018,
+   "second_largest_|lambda|": 2.8207177568315505,
+   "ramanujan_bound 2 sqrt q": 2.8284271247461903,
+   "inertia_scalar (n+, n0, n-) numeric": [
+    1668,
+    0,
+    1
+   ],
+   "margin min|4q - lambda^2|": 0.04355133629518626,
+   "inertia_doubled_2x2 (n+, n0, n-)": [
+    "3336",
+    0,
+    1
+   ]
+  },
+  "q=3": {
+   "M_q = T_q diag(u) symmetric": true,
+   "T_q 1 = (q+1) 1": true,
+   "eig_max": 3.999999999999995,
+   "eig_min": -3.4404436760352826,
+   "photon_eig (largest |lambda|)": 3.999999999999995,
+   "second_largest_|lambda|": 3.4520992501101326,
+   "ramanujan_bound 2 sqrt q": 3.4641016151377544,
+   "inertia_scalar (n+, n0, n-) numeric": [
+    1668,
+    0,
+    1
+   ],
+   "margin min|4q - lambda^2|": 0.08301076738906055,
+   "inertia_doubled_2x2 (n+, n0, n-)": [
+    "3336",
+    0,
+    1
+   ]
+  }
+ },
+ "F": {
+  "N": 185,
+  "CM": [
+   25,
+   32,
+   1209
+  ],
+  "checks": {
+   "T_q vs theta columns": 0.0,
+   "M(1) at cells": 0.0
+  },
+  "photon: T_q 1 = (q+1) 1": true,
+  "photon E max|imag|": 0.0,
+  "photon Pen2 max|imag|": 0.0,
+  "photon Pen3 max|imag|": 0.0,
+  "photon E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   1,
+   183,
+   0
+  ],
+  "photon Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   0,
+   183,
+   1
+  ],
+  "photon Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   0,
+   183,
+   1
+  ],
+  "P0: max|<P,B(n)P> - G_r(n)| n<N": 0.0,
+  "P0 E max|imag|": 0.0,
+  "P0 Pen2 max|imag|": 0.0,
+  "P0 Pen3 max|imag|": 0.0,
+  "P0 E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   184,
+   0,
+   0
+  ],
+  "P0 Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   183,
+   0,
+   1
+  ],
+  "P0 Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   183,
+   0,
+   1
+  ],
+  "Peta: max|<P,B(n)P> - G_r(n)| n<N": 8.127396617584073e-17,
+  "Peta E max|imag|": 1.2434497875801753e-14,
+  "Peta Pen2 max|imag|": 8.704148513061227e-14,
+  "Peta Pen3 max|imag|": 1.8141044222375058e-13,
+  "Peta E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   184,
+   0,
+   0
+  ],
+  "Peta Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   184,
+   0,
+   0
+  ],
+  "Peta Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel": [
+   184,
+   0,
+   0
+  ]
+ }
+}

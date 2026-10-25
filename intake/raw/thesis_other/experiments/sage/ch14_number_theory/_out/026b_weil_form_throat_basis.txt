@@ -1,0 +1,53 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026b_weil_form_throat_basis.sage.py:124: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  bnd = np.trapz(Fc * et, t) + np.trapz(Fc, t)
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026b_weil_form_throat_basis.sage.py:132: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  arch = (np.log(_sage_const_4  * np.pi) + EULER_GAMMA) * F0 + np.trapz(integrand, tp)
+============================================================================
+ 026b  WEIL FORM ON THE THROAT (DILATED PROLATE/HERMITE) BASIS
+============================================================================
+
+G1  Archimedean-only PSD gate (CC 2021 support condition):
+    throat K=6, c=0.8, NO primes                   min=   -3.5598   evals[:4]:    -3.560    -0.962    -0.530    -0.098
+
+G2  Receipt-024b continuity gate (Gaussian family, N=5):
+    Gaussians alpha=1/(k+1), P_level167            min=   -7.8220   evals[:4]:    -7.822    -0.000    +0.002    +0.234
+    Gaussians alpha=1/(k+1), P_<=30                min=   -6.2645   evals[:4]:    -6.264    -0.008    +0.000    +0.339
+    (024b at mpmath dps=30 found ≈ −7.50 / −7.69; match ⟹ engine OK)
+
+THE SCAN  Q on the throat basis, framework primes — dilation sweep
+    (support edge u* ≈ c·sqrt((4K−3)/2π); primes enter as u* crosses them)
+    c=0.80  edge u*≈  2.14  primes inside: [2]                    min eig =    -4.9026
+    c=1.20  edge u*≈  3.21  primes inside: [2, 3]                 min eig =    -7.3576
+    c=1.80  edge u*≈  4.82  primes inside: [2, 3]                 min eig =   -11.0411
+    c=2.50  edge u*≈  6.69  primes inside: [2, 3, 5]              min eig =   -15.3392
+    c=3.20  edge u*≈  8.56  primes inside: [2, 3, 5, 7]           min eig =   -19.6378
+    c=4.00  edge u*≈ 10.70  primes inside: [2, 3, 5, 7]           min eig =   -24.5509
+    c=4.80  edge u*≈ 12.85  primes inside: [2, 3, 5, 7, 11]       min eig =   -29.4643
+
+    mode-content of the minimal eigenvector at c=4.8 (framework window):
+    n (Hermite 2n): 1:-0.459  3:-0.410  7:-0.400  5:-0.375  0:+0.331  9:-0.325
+    eigenvalues:   -29.464    -1.334    -0.014    +0.003    +0.010    +0.019
+
+    K-scan at c=4.8 (does the dip grow with basis size, as 025's
+    Gaussians did ~N², or is it stable = structural?):
+      K=  6:  min eig =   -16.9868   (neg count: 2)
+      K=  9:  min eig =   -21.8124   (neg count: 2)
+      K= 12:  min eig =   -29.4643   (neg count: 3)
+      K= 15:  min eig =   -33.6690   (neg count: 3)
+      K= 18:  min eig =   -38.8187   (neg count: 3)
+
+    prime-set dependence at c=4.8, K=12:
+      no primes    min eig =   -32.1147
+      {2}          min eig =   -33.2152
+      {2,3}        min eig =   -33.2001
+      {2,3,5}      min eig =   -32.1420
+      {2..7}       min eig =   -31.5523
+      {2..11}      min eig =   -30.5951
+      {2..13} FW   min eig =   -29.4643
+      {2..29}      min eig =   -23.9894
+
+============================================================================
+ READ THE DATA: G1 PSD? G2 ≈ −7.5? Then: does the throat basis hold
+ the line across the window where the generic basis dipped — and if
+ not, WHERE does it break (which c, which primes, which modes)?
+============================================================================

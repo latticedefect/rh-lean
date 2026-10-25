@@ -1,0 +1,5173 @@
+{
+ "tau0": 6.289835988836902,
+ "objects": {
+  "f6_s1": {
+   "cond": 167.0,
+   "mus": [
+    0.5,
+    1.5
+   ],
+   "pole": false,
+   "factors": [
+    "f6_s1"
+   ],
+   "zeros": [
+    "f6_s1"
+   ],
+   "central": 1,
+   "group": "a"
+  },
+  "f6_s2": {
+   "cond": 167.0,
+   "mus": [
+    0.5,
+    1.5
+   ],
+   "pole": false,
+   "factors": [
+    "f6_s2"
+   ],
+   "zeros": [
+    "f6_s2"
+   ],
+   "central": 1,
+   "group": "a"
+  },
+  "zetaQ5": {
+   "cond": 5.0,
+   "mus": [
+    0.0,
+    0.0
+   ],
+   "pole": true,
+   "factors": [
+    "zeta",
+    "chi_5"
+   ],
+   "zeros": [
+    "zeta",
+    "chi_5"
+   ],
+   "central": 0,
+   "group": "b"
+  },
+  "CM-15[-15,1]": {
+   "cond": 15.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": true,
+   "factors": [
+    "chi_-15",
+    "zeta"
+   ],
+   "zeros": [
+    "chi_-15",
+    "zeta"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -15
+  },
+  "CM-15[-3,5]": {
+   "cond": 15.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": false,
+   "factors": [
+    "chi_-3",
+    "chi_5"
+   ],
+   "zeros": [
+    "chi_-3",
+    "chi_5"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -15
+  },
+  "CM-43[-43,1]": {
+   "cond": 43.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": true,
+   "factors": [
+    "chi_-43",
+    "zeta"
+   ],
+   "zeros": [
+    "chi_-43",
+    "zeta"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -43
+  },
+  "CM-120[-120,1]": {
+   "cond": 120.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": true,
+   "factors": [
+    "chi_-120",
+    "zeta"
+   ],
+   "zeros": [
+    "chi_-120",
+    "zeta"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -120
+  },
+  "CM-120[-3,40]": {
+   "cond": 120.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": false,
+   "factors": [
+    "chi_-3",
+    "chi_40"
+   ],
+   "zeros": [
+    "chi_-3",
+    "chi_40"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -120
+  },
+  "CM-120[-24,5]": {
+   "cond": 120.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": false,
+   "factors": [
+    "chi_-24",
+    "chi_5"
+   ],
+   "zeros": [
+    "chi_-24",
+    "chi_5"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -120
+  },
+  "CM-120[-15,8]": {
+   "cond": 120.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": false,
+   "factors": [
+    "chi_-15",
+    "chi_8"
+   ],
+   "zeros": [
+    "chi_-15",
+    "chi_8"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -120
+  },
+  "CM-163[-163,1]": {
+   "cond": 163.0,
+   "mus": [
+    0.0,
+    1.0
+   ],
+   "pole": true,
+   "factors": [
+    "chi_-163",
+    "zeta"
+   ],
+   "zeros": [
+    "chi_-163",
+    "zeta"
+   ],
+   "central": 0,
+   "group": "c",
+   "D": -163
+  }
+ },
+ "gate_arch": {
+  "arch108 N=46": 6.966087837340576e-16,
+  "archzeta N=46": 0.0,
+  "arch108 N=185": 1.1928259874988317e-15,
+  "archzeta N=185": 0.0,
+  "arch108 N=463": 1.054208318159782e-15,
+  "archzeta N=463": 0.0
+ },
+ "explicit_formula": {
+  "f6_s1": {
+   "sigma=0.25": {
+    "zero side": 3.2713887360511573,
+    "pole + arch - comb": 3.271388736051158,
+    "diff": -8.881784197001252e-16,
+    "zero truncation (count x hhat(T))": 2.598629160683172e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 2.5468781468119683,
+    "pole + arch - comb": 2.5468781468119697,
+    "diff": -1.3322676295501878e-15,
+    "zero truncation (count x hhat(T))": 3.729082725313088e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 2.6425929981922733,
+    "pole + arch - comb": 2.642592998192274,
+    "diff": -4.440892098500626e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "f6_s2": {
+   "sigma=0.25": {
+    "zero side": 3.2383008813944474,
+    "pole + arch - comb": 3.2383008813944483,
+    "diff": -8.881784197001252e-16,
+    "zero truncation (count x hhat(T))": 2.598629160683172e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 2.116675877513849,
+    "pole + arch - comb": 2.1166758775138503,
+    "diff": -1.3322676295501878e-15,
+    "zero truncation (count x hhat(T))": 3.729082725313088e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 2.529047825029793,
+    "pole + arch - comb": 2.5290478250297945,
+    "diff": -1.3322676295501878e-15,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "zetaQ5": {
+   "sigma=0.25": {
+    "zero side": 0.3933158237471005,
+    "pole + arch - comb": 0.39331582374709995,
+    "diff": 5.551115123125783e-16,
+    "zero truncation (count x hhat(T))": 1.329531198489065e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 0.01000290841898353,
+    "pole + arch - comb": 0.010002908418984949,
+    "diff": -1.4190038033490282e-15,
+    "zero truncation (count x hhat(T))": 1.907902789695068e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 1.2641318629081644e-09,
+    "pole + arch - comb": 1.2641319102613124e-09,
+    "diff": -4.7353147994017136e-17,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-15[-15,1]": {
+   "sigma=0.25": {
+    "zero side": 1.7607877329282986,
+    "pole + arch - comb": 1.7607877329282986,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 1.7525638525537674e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 0.8534754590535955,
+    "pole + arch - comb": 0.8534754590535962,
+    "diff": -7.771561172376096e-16,
+    "zero truncation (count x hhat(T))": 2.514962768234408e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 0.04686299782719388,
+    "pole + arch - comb": 0.04686299782719372,
+    "diff": 1.5959455978986625e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-15[-3,5]": {
+   "sigma=0.25": {
+    "zero side": 0.5817785130474669,
+    "pole + arch - comb": 0.5817785130474669,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 1.7525638525537674e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 0.010779731806031593,
+    "pole + arch - comb": 0.010779731806032533,
+    "diff": -9.402201239794294e-16,
+    "zero truncation (count x hhat(T))": 2.514962768234408e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 1.2641780257572593e-09,
+    "pole + arch - comb": 1.2641789837175565e-09,
+    "diff": -9.579602972407107e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-43[-43,1]": {
+   "sigma=0.25": {
+    "zero side": 2.856005038541576,
+    "pole + arch - comb": 2.856005038541576,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 2.1755965066184697e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 2.7782941705419693,
+    "pole + arch - comb": 2.7782941705419697,
+    "diff": -4.440892098500626e-16,
+    "zero truncation (count x hhat(T))": 3.122022746773748e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 3.538979447127808,
+    "pole + arch - comb": 3.5389794471278067,
+    "diff": 1.3322676295501878e-15,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-120[-120,1]": {
+   "sigma=0.25": {
+    "zero side": 3.8612224789504737,
+    "pole + arch - comb": 3.861222478950473,
+    "diff": 4.440892098500626e-16,
+    "zero truncation (count x hhat(T))": 2.538195924388215e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 3.322806647010849,
+    "pole + arch - comb": 3.322806647010849,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 3.642359871236039e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 2.979536648184469,
+    "pole + arch - comb": 2.9795366481844687,
+    "diff": 4.440892098500626e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-120[-3,40]": {
+   "sigma=0.25": {
+    "zero side": 2.640064596986214,
+    "pole + arch - comb": 2.640064596986214,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 2.538195924388215e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 1.503022467004985,
+    "pole + arch - comb": 1.5030224670049857,
+    "diff": -6.661338147750939e-16,
+    "zero truncation (count x hhat(T))": 3.642359871236039e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 0.2283215969662926,
+    "pole + arch - comb": 0.22832159696629267,
+    "diff": -8.326672684688674e-17,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-120[-24,5]": {
+   "sigma=0.25": {
+    "zero side": 2.64022713910922,
+    "pole + arch - comb": 2.64022713910922,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 2.538195924388215e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 1.713768092091807,
+    "pole + arch - comb": 1.7137680920918084,
+    "diff": -1.3322676295501878e-15,
+    "zero truncation (count x hhat(T))": 3.642359871236039e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 0.7100256774417745,
+    "pole + arch - comb": 0.7100256774417749,
+    "diff": -4.440892098500626e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-120[-15,8]": {
+   "sigma=0.25": {
+    "zero side": 2.5982410249123293,
+    "pole + arch - comb": 2.5982410249123293,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 2.538195924388215e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 0.9798600913954447,
+    "pole + arch - comb": 0.9798600913954454,
+    "diff": -6.661338147750939e-16,
+    "zero truncation (count x hhat(T))": 3.642359871236039e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 0.04689365061835441,
+    "pole + arch - comb": 0.046893650618354876,
+    "diff": -4.649058915617843e-16,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  },
+  "CM-163[-163,1]": {
+   "sigma=0.25": {
+    "zero side": 4.188555123654775,
+    "pole + arch - comb": 4.188555123654775,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 2.65906239697813e-21,
+    "comb truncation scale": 0.0
+   },
+   "sigma=0.5": {
+    "zero side": 4.110879350290639,
+    "pole + arch - comb": 4.110879350290641,
+    "diff": -1.7763568394002505e-15,
+    "zero truncation (count x hhat(T))": 3.815805579390136e-86,
+    "comb truncation scale": 1.265354650315882e-83
+   },
+   "sigma=1": {
+    "zero side": 5.215806971183719,
+    "pole + arch - comb": 5.215806971183719,
+    "diff": 0.0,
+    "zero truncation (count x hhat(T))": 0.0,
+    "comb truncation scale": 9.885708567145164e-20
+   }
+  }
+ },
+ "explicit_formula_max_abs_diff": 1.7763568394002505e-15,
+ "zero_side_gram_N463_thesis": {
+  "f6_s1": {
+   "max|W - zero sum(<=T)|/max|W|": 9.795588110019754e-05,
+   "min eig zero-sum Gram": 0.00039199087794869036,
+   "min eig W": 0.0003927782018238127,
+   "ghat max at T": 0.008431185256836336
+  },
+  "f6_s2": {
+   "max|W - zero sum(<=T)|/max|W|": 9.587601193586612e-05,
+   "min eig zero-sum Gram": 0.0008324946408523295,
+   "min eig W": 0.0008339869183512888,
+   "ghat max at T": 0.008431185256836336
+  },
+  "zetaQ5": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0017544931186817007,
+   "min eig zero-sum Gram": 6.420487192798508e-14,
+   "min eig W": 7.295324234917996e-13,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-15[-15,1]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0006407668253361503,
+   "min eig zero-sum Gram": 3.631055235876585e-09,
+   "min eig W": 3.789834638851309e-09,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-15[-3,5]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0008731885253580369,
+   "min eig zero-sum Gram": 3.4091656111189816e-12,
+   "min eig W": 4.092215260396625e-12,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-43[-43,1]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0001530128718736234,
+   "min eig zero-sum Gram": 3.0654899254060845e-05,
+   "min eig W": 3.0904519790533045e-05,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-120[-120,1]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.00016913622633266828,
+   "min eig zero-sum Gram": 0.0004142646567879708,
+   "min eig W": 0.0004151992264955974,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-120[-3,40]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0003011902465063692,
+   "min eig zero-sum Gram": 7.118663792868141e-08,
+   "min eig W": 7.133065572471772e-08,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-120[-24,5]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.00030503527448949905,
+   "min eig zero-sum Gram": 8.523022209706595e-07,
+   "min eig W": 8.606876659698804e-07,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-120[-15,8]": {
+   "max|W - zero sum(<=T)|/max|W|": 0.0006560824066255402,
+   "min eig zero-sum Gram": 6.088035212532016e-08,
+   "min eig W": 6.14250660746866e-08,
+   "ghat max at T": 0.008431185256836336
+  },
+  "CM-163[-163,1]": {
+   "max|W - zero sum(<=T)|/max|W|": 6.324163777714928e-05,
+   "min eig zero-sum Gram": 0.002211952315275202,
+   "min eig W": 0.002218368612227053,
+   "ghat max at T": 0.008431185256836336
+  }
+ },
+ "levels": {
+  "thesis_5003": {
+   "p": 5003,
+   "N": 46,
+   "L": 3.828641396489095,
+   "kind": "thesis",
+   "M": 6,
+   "pole_rayleigh_max (one pole)": 9.721344764626892,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 6.966087837340576e-16,
+   "per_row": {
+    "0": {
+     "W min": 0.8464935797955154,
+     "NearB min": -0.43135250786284524,
+     "NearA min": -1.2123072318575483,
+     "pole": true
+    },
+    "eta": {
+     "W min": 0.00039383907043840716,
+     "NearB min": -0.010241205136916186,
+     "NearA min": -0.6458914128091389,
+     "pole": false
+    },
+    "etabar": {
+     "W min": 0.00039383907043840716,
+     "NearB min": -0.010241205136916186,
+     "NearA min": -0.6458914128091389,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 1.729372700485494,
+     "NearB min": -0.0013132326339278931,
+     "NearA min": -0.24421375212294866,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 0.49359168028221156,
+     "NearB min": -0.0006519474976522303,
+     "NearA min": -0.7163229831338302,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": 1.6472733030570774e-07,
+     "NearB min": -0.2689938990548894,
+     "NearA min": -1.3765100723799888,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": 6.278283674883774e-06,
+     "NearB min": -0.14587059901199875,
+     "NearA min": -2.0729126197124486,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": 9.643345265224329e-07,
+     "NearB min": -0.29303099139923366,
+     "NearA min": -0.8511631211377838,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 0.017822342939414242,
+     "NearB min": -0.028694398793328624,
+     "NearA min": -0.6399908785627073,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 1.5396175452739493,
+     "NearB min": 0.0032330788512477952,
+     "NearA min": -1.3449697394149953,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": 0.00037096645913485755,
+     "NearB min": -0.32957798758778656,
+     "NearA min": -0.6830704428812081,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 0.0001126234141065947,
+     "NearB min": -0.12380107444433455,
+     "NearA min": -2.0006151591061325,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": 0.0002970346952442571,
+     "NearB min": -0.3752170389236831,
+     "NearA min": -2.7542749927007377,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 3.3203332954896827,
+     "NearB min": 0.0067259946917483425,
+     "NearA min": -0.7067831418610857,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 9.721344764626892,
+     "W_joint min": 2.1939934866483832,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 6.416419984893384,
+     "B: pole-free near block min": -0.020482410273832373,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.033390438522603344,
+     "B: pole-free near + total pole, min": -0.02038284340604807,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 0.005181568017913638,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.008074243777803043,
+     "B: joint near without poles, min": -7.830111536728742,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9460129616368379,
+     "A: pole-free near block min": -1.2917828256182777,
+     "A: pole-free near block #neg": 2,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.4350572478310495,
+     "A: pole-free near + total pole, min": -1.2327172139732636,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -1.3331785757512702,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -1.313591548075257,
+     "A: joint near without poles, min": -7.959624017620727,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.02038284340604807,
+     "ref B: total pole on eta lowest direction": 0.033390438522603344,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -37.18825455574022,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2814612291232264,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 9.721344764626892,
+     "W_joint min": 7.922750742292851,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 10.639175856728574,
+     "B: pole-free near block min": -0.0029613643232303502,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.003936221342858414,
+     "B: pole-free near + total pole, min": -0.0012282475019699485,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 17.305219345036058,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.0030987645168357165,
+      0
+     ],
+     "B: joint near min": 0.018152096036726163,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.02181449936826627,
+     "B: joint near without poles, min": -0.8951203954293768,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.27173192860502304,
+     "A: pole-free near block min": -1.6117889528941853,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.09178893415391687,
+     "A: pole-free near + total pole, min": -1.5664516328681457,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -0.6964821919139063,
+      1
+     ],
+     "A: joint near min": -0.7589994585401976,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -0.7586735194176101,
+     "A: joint near without poles, min": -1.1352877523133746,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.02038284340604807,
+     "ref B: total pole on eta lowest direction": 0.033390438522603344,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -22.719263136258725,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.7094316539874658,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.762549417513098,
+      0.5317862884427924
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.030521709180646894,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.08850932241605802,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.442689529253784,
+     "W_joint min": 2.2144756406505404,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 6.783402641286057,
+     "B: pole-free near block min": -0.020482410273832373,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.06678087704520669,
+     "B: pole-free near + total pole, min": -0.020382699437086566,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 0.0005335134161107572,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.0009534274899924754,
+     "B: joint near without poles, min": -17.389347390546902,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9801789039342632,
+     "A: pole-free near block min": -1.2917828256182777,
+     "A: pole-free near block #neg": 2,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.870114495662099,
+     "A: pole-free near + total pole, min": -1.2286013205487396,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -2.6563698127325983,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -2.652327603183853,
+     "A: joint near without poles, min": -17.566803577340885,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382699437086566,
+     "ref B: total pole on eta lowest direction": 0.06678087704520669,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -64.8327784992548,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.4520161108219958,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.00218081911242729,
+      0.0347804791057651
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.025818829811397492,
+      0.033390438522603344
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 48.60672382313446,
+     "W_joint min": 15.240998985247462,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 24.21958250274885,
+     "B: pole-free near block min": -0.010793217221832102,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 8.961937050722057,
+     "B: pole-free near + total pole, min": 0.016925059857841606,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0018015271151154736,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.0010662354405979514,
+      1
+     ],
+     "B: joint near min": 0.04847558920750355,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.052481236310620745,
+     "B: joint near without poles, min": -33.153139889397345,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.7433799439708492,
+     "A: pole-free near block min": -1.5986015799030653,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 10.53323269472946,
+     "A: pole-free near + total pole, min": -1.1372164856403792,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -2.0493669702760333,
+      1
+     ],
+     "A: joint near min": -4.62829042391696,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -4.346195186837668,
+     "A: joint near without poles, min": -33.62301273456361,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382579751878228,
+     "ref B: total pole on eta lowest direction": 0.16695219261301672,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -132.683758824504,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.6709130795813392,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.645803716166558,
+      0.5862105428275683
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.07378334589585211,
+      0.1391219164230604
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.9748344044353416,
+      0.13356175409041338
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 58.32806858776135,
+     "W_joint min": 20.613484871350074,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 27.057373843785193,
+     "B: pole-free near block min": 0.02036752802018959,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.020660581268708095,
+     "B: pole-free near + total pole, min": 0.022811379162809692,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.018331562200214313,
+      0
+     ],
+     "B: joint near min": 0.060599728149428045,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.06498707034104098,
+     "B: joint near without poles, min": -35.10992153352724,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.6650853424871814,
+     "A: pole-free near block min": -0.22064010522552324,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 1.2378344791159783,
+     "A: pole-free near + total pole, min": -0.07421949756118235,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -0.6908508922374915,
+      1
+     ],
+     "A: joint near min": -4.912629821391007,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -4.72603414429288,
+     "A: joint near without poles, min": -35.803888734755986,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382614722659786,
+     "ref B: total pole on eta lowest direction": 0.20034263113562006,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -145.8592913485371,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.6843275084789953,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.362530780616217,
+      0.44382596181387657
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.1064858741889263,
+      0.1739023955288255
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      1.0891625566627972,
+      0.16695219261301672
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.442689529253784,
+     "W_joint min": 2.277680385354668,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 8.128850049863553,
+     "B: pole-free near block min": -0.07166578215108044,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.4884937350657115,
+     "B: pole-free near + total pole, min": -0.06473780159394758,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.29303099139923366,
+      3
+     ],
+     "B: joint near min": 0.013583169697308432,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.01626692958525961,
+     "B: joint near without poles, min": -17.305701337751046,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9483873378225878,
+     "A: pole-free near block min": -0.41038614931918843,
+     "A: pole-free near block #neg": 2,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 4.480190413658507,
+     "A: pole-free near + total pole, min": -0.30225360919957783,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -0.8511631211377838,
+      3
+     ],
+     "A: joint near min": -3.136275507894476,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -2.848631181312299,
+     "A: joint near without poles, min": -17.563936700634567,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382699437086566,
+     "ref B: total pole on eta lowest direction": 0.06678087704520669,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -64.22705582753818,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.0585900747235983,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.77916113049609,
+      0.9876852362645594
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.00981897898644668,
+      0.0347804791057651
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.07081848633892207,
+      0.033390438522603344
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.442689529253784,
+     "W_joint min": 5.8437937559581705,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 9.62814174969368,
+     "B: pole-free near block min": -0.020482410273832373,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.06678087704520669,
+     "B: pole-free near + total pole, min": -0.020382699437086566,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 0.011309760707769987,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.012585212971495313,
+     "B: joint near without poles, min": -14.483789323831623,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.8423388134088924,
+     "A: pole-free near block min": -1.2917828256182777,
+     "A: pole-free near block #neg": 2,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.870114495662099,
+     "A: pole-free near + total pole, min": -1.2286013205487396,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -1.8790756314635837,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -1.877366722760802,
+     "A: joint near without poles, min": -14.5970636845481,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382699437086566,
+     "ref B: total pole on eta lowest direction": 0.06678087704520669,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -62.89702144617834,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2247373583559953,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.012047168120673746,
+      0.0347804791057651
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.17982504068470462,
+      0.033390438522603344
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.442689529253784,
+     "W_joint min": 5.103919650726372,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 17.730905750571978,
+     "B: pole-free near block min": -0.0038688940538146996,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.6565796164524813,
+     "B: pole-free near + total pole, min": 0.016660818219446403,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0017370918076272694,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.003987756556418897,
+      0
+     ],
+     "B: joint near min": 0.023802953147357187,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.03209543438515451,
+     "B: joint near without poles, min": -14.839248187833272,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.8736980210227754,
+     "A: pole-free near block min": -1.1921276029942536,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.2087330183059803,
+     "A: pole-free near + total pole, min": -0.9481344555042227,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -1.5055699447297162,
+      1
+     ],
+     "A: joint near min": -2.0462078395863537,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -1.7586319402024215,
+     "A: joint near without poles, min": -15.329894722306788,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382699437086566,
+     "ref B: total pole on eta lowest direction": 0.06678087704520669,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -67.98119778137621,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.7653889859605453,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.052059515677937,
+      0.5716463057386847
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.021083541905187353,
+      0.0347804791057651
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.5420117745439512,
+      0.033390438522603344
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.442689529253784,
+     "W_joint min": 8.009117686014104,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 10.422910249193114,
+     "B: pole-free near block min": -0.020482410273832373,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.06678087704520669,
+     "B: pole-free near + total pole, min": -0.020382699437086566,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 0.0166651172765712,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 0.01792706741215163,
+     "B: joint near without poles, min": -10.042383823772639,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.6098361909419091,
+     "A: pole-free near block min": -1.2917828256182777,
+     "A: pole-free near block #neg": 2,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.870114495662099,
+     "A: pole-free near + total pole, min": -1.2286013205487396,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -1.9794367237666013,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -1.9620893837421665,
+     "A: joint near without poles, min": -10.04969095250064,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.020482410273832373,
+     "ref B: 2NearB_eta + total pole, min": -0.020382699437086566,
+     "ref B: total pole on eta lowest direction": 0.06678087704520669,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -49.14324743663194,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.0677885402534197,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.030833656883544336,
+      0.0347804791057651
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.18217910286776373,
+      0.033390438522603344
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": 0.005181567137418047,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 0.0347804791057651,
+    "2NearB_eta lowest: value": -0.020482409974651006,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 0.033390438522603344
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": 0.0019587528464732884,
+     "on eta lowest": 0.3069592812922224,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    },
+    "eta": {
+     "on base joint lowest": 0.001611407152164901,
+     "on eta lowest": -0.010241204987325503,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": 0.001611407152164901,
+     "on eta lowest": -0.010241204987325503,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 0.011436909930012007,
+     "on eta lowest": 0.022302384671931463,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 0.019084799250634887,
+     "on eta lowest": 0.06620693774412656,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": 0.00218081911242729,
+     "on eta lowest": 0.025818829811397492,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 0.01084948043255718,
+     "on eta lowest": 0.09280538411401551,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": -0.0010305014461104989,
+     "on eta lowest": -0.02198689777509344,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 0.012047168120673746,
+     "on eta lowest": 0.17982504068470462,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 0.007093080998515688,
+     "on eta lowest": 0.19579939573736738,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 0.0013061827292553119,
+     "on eta lowest": 0.05778348884476969,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 0.0014629386633471242,
+     "on eta lowest": 0.21882626812309525,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 0.011221339514069228,
+     "on eta lowest": 0.0696026218387189,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 0.030833656883544336,
+     "on eta lowest": 0.18217910286776373,
+     "pole part on base joint lowest": 0.0347804791057651,
+     "pole part on eta lowest": 0.033390438522603344
+    }
+   }
+  },
+  "thesis_20021": {
+   "p": 20021,
+   "N": 185,
+   "L": 5.220355825078324,
+   "kind": "thesis",
+   "M": 6,
+   "pole_rayleigh_max (one pole)": 17.382333098460663,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 1.1928259874988317e-15,
+   "per_row": {
+    "0": {
+     "W min": 0.004403778965947469,
+     "NearB min": -0.6388377660882929,
+     "NearA min": -0.16337867924299054,
+     "pole": true
+    },
+    "eta": {
+     "W min": 1.288434565205404e-06,
+     "NearB min": -0.19338740555015435,
+     "NearA min": -0.8455273280937642,
+     "pole": false
+    },
+    "etabar": {
+     "W min": 1.288434565205404e-06,
+     "NearB min": -0.19338740555015435,
+     "NearA min": -0.8455273280937642,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 0.01840585302703448,
+     "NearB min": -0.17061209803927543,
+     "NearA min": -0.5497955247924465,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 0.0011048012669590249,
+     "NearB min": -0.07881026453605561,
+     "NearA min": -0.0010661795264565285,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": 4.377667228171625e-12,
+     "NearB min": -0.20525838291338236,
+     "NearA min": -0.17304399462923428,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": 2.1765485702044203e-08,
+     "NearB min": -0.27973615002261054,
+     "NearA min": -1.0760526274026636,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": 5.3436387751807825e-11,
+     "NearB min": -0.18931816023484435,
+     "NearA min": -0.15148259278442364,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 7.806265663876148e-05,
+     "NearB min": -0.2464597838028147,
+     "NearA min": -0.3226030510136353,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 0.003765682883188166,
+     "NearB min": -0.3917966809023864,
+     "NearA min": -0.12676558021166762,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": 1.4775053958172386e-06,
+     "NearB min": -0.021829008260051203,
+     "NearA min": -0.05850536699820422,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 2.1396299895211896e-06,
+     "NearB min": -0.22460585167277128,
+     "NearA min": -0.14326840589191728,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": 9.521801482925551e-07,
+     "NearB min": -0.0033670686535832452,
+     "NearA min": -1.6271357701253972,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 0.07685366476288934,
+     "NearB min": -0.022825687970183618,
+     "NearA min": 0.008455322720569498,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 17.382333098460663,
+     "W_joint min": 0.5152432328502661,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.494975300877254,
+     "B: pole-free near block min": -0.3867748111003087,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.5456792246122593,
+     "B: pole-free near + total pole, min": -0.350917850742165,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.18274903205898113,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": 0.3085505957955046,
+     "B: joint near without poles, min": -16.774787281633532,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.0261531500508212,
+     "A: pole-free near block min": -1.6910546561875284,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 1.816717739689701,
+     "A: pole-free near + total pole, min": -1.519980683986723,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -0.6261541243180825,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -0.18633807423228424,
+     "A: joint near without poles, min": -16.79423247475674,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.350917850742165,
+     "ref B: total pole on eta lowest direction": 1.5456792246122593,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -56.851295100241344,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.6829951414445812,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 17.382333098460663,
+     "W_joint min": 5.792038002149811,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.854476621758984,
+     "B: pole-free near block min": 0.1377282983195866,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.48085746230020815,
+     "B: pole-free near + total pole, min": 0.31710050187106403,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.14301283056856917,
+      0
+     ],
+     "B: joint near min": 3.392090926224408,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 3.6137182735759983,
+     "B: joint near without poles, min": -6.896139818003602,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.4238908434329082,
+     "A: pole-free near block min": -0.09763779215418572,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.6133766833109365,
+     "A: pole-free near + total pole, min": 0.1343355124348351,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.21453352563571576,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.1780987878824362,
+      0
+     ],
+     "A: joint near min": 2.999279933019531,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 3.232015532008683,
+     "A: joint near without poles, min": -6.895260772605213,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.4292638199704086,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.350917850742165,
+     "ref B: total pole on eta lowest direction": 1.5456792246122593,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -38.03912305229665,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.3926974233658775,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.012289324547048,
+      1.5348414005349278
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      6.808907404016168,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.781687652938089,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 34.764666196921326,
+     "W_joint min": 0.523553253965524,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.6764284941234666,
+     "B: pole-free near block min": -0.3867748111003087,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0913584492245185,
+     "B: pole-free near + total pole, min": -0.3505358760870083,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.2937751069107794,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": 0.20603916476346143,
+     "B: joint near without poles, min": -34.07947746337739,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.030768300561813,
+     "A: pole-free near block min": -1.6910546561875284,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.633435479379402,
+     "A: pole-free near + total pole, min": -1.5123754224700463,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -0.3829476268695562,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": 0.02471694549797413,
+     "A: joint near without poles, min": -33.973540396751744,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 1.3070365039163754,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3505358760870083,
+     "ref B: total pole on eta lowest direction": 3.0913584492245185,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -111.89528222870703,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.739695955866794,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      -0.1073813140646902,
+      8.897730166090685
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      -0.1429231535724531,
+      1.5456792246122593
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 86.91166549230331,
+     "W_joint min": 13.178353164993368,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.20263229403764,
+     "B: pole-free near block min": 0.006611932781408474,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 55.394599994519034,
+     "B: pole-free near + total pole, min": 2.179554096491574,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.006324708697314731,
+      0
+     ],
+     "B: joint near min": 8.955279707235222,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 11.425131835333826,
+     "B: joint near without poles, min": -74.4487969190021,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.8678652457058226,
+     "A: pole-free near block min": 0.008649406584238416,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 54.86307608555606,
+     "A: pole-free near + total pole, min": 2.3643890485412737,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.009189277277050474,
+      0
+     ],
+     "A: joint near min": 11.084319713236994,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 14.03095816545883,
+     "A: joint near without poles, min": -74.03926381368545,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.8592589964648615,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3503031644637059,
+     "ref B: total pole on eta lowest direction": 7.728396123061296,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -267.5951583208396,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2573470921644658,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -3.6152340878606104,
+      0.800082459727264
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      13.173102435092803,
+      35.59092066436274
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      14.548999860639487,
+      6.182716898449037
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 104.29399859076398,
+     "W_joint min": 16.403569776184842,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.808098287821043,
+     "B: pole-free near block min": 2.845426969267968,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.006977646386453532,
+     "B: pole-free near + total pole, min": 2.845939961996641,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      2.629603099900806,
+      0
+     ],
+     "B: joint near min": 11.55031628729507,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 13.226755660704335,
+     "B: joint near without poles, min": -81.7346090289088,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.7997721316176742,
+     "A: pole-free near block min": 3.054941382930481,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.031726786971205304,
+     "A: pole-free near + total pole, min": 3.057272768989086,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      3.1353567747118807,
+      0
+     ],
+     "A: joint near min": 14.541531926094686,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 15.767628936875754,
+     "A: joint near without poles, min": -81.1316899385623,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.7882228021724738,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3502771417053889,
+     "ref B: total pole on eta lowest direction": 9.274075347673556,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -303.82697340136053,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2468953291373297,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -6.409359537984103,
+      0.5771986131735878
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      19.87462852504428,
+      44.48865083045342
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      18.187764360005122,
+      7.728396123061296
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 34.764666196921326,
+     "W_joint min": 0.6402777203627278,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.088764080392508,
+     "B: pole-free near block min": -0.2804817885145592,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.2041969931685017,
+     "B: pole-free near + total pole, min": -0.2531531812671075,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.18931816023484435,
+      3
+     ],
+     "B: joint near min": 0.23897912561494347,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 1.939241053915598,
+     "B: joint near without poles, min": -33.7911971315194,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9923756036116342,
+     "A: pole-free near block min": -0.8676025727674722,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.2335874258369897,
+     "A: pole-free near + total pole, min": -0.7837301463125272,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -0.15148259278442364,
+      2
+     ],
+     "A: joint near min": 0.30018940340428235,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 2.007472206509828,
+     "A: joint near without poles, min": -33.68636750603199,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9904780627202685,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3505358760870083,
+     "ref B: total pole on eta lowest direction": 3.0913584492245185,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -112.06202869312091,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.5708999829785468,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.065785993530485,
+      1.9252147495984586
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.2837253427742337,
+      8.897730166090685
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.033803399739185,
+      1.5456792246122593
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 34.764666196921326,
+     "W_joint min": 2.011588616675046,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.951825231387683,
+     "B: pole-free near block min": -0.3867748111003087,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0913584492245185,
+     "B: pole-free near + total pole, min": -0.3505358760870083,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 0.7537532361243258,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 2.9489309883917643,
+     "B: joint near without poles, min": -33.11104639107039,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9732053149872674,
+     "A: pole-free near block min": -1.6910546561875284,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.633435479379402,
+     "A: pole-free near + total pole, min": -1.5123754224700463,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": 0.2943923782053532,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 2.1822986639099136,
+     "A: joint near without poles, min": -33.15081279939579,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9872696374236606,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3505358760870083,
+     "ref B: total pole on eta lowest direction": 3.0913584492245185,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -115.89697673107896,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.6129683291627697,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.6936133270334608,
+      8.897730166090685
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.288265092457955,
+      1.5456792246122593
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 34.764666196921326,
+     "W_joint min": 1.953003049708193,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 12.177795606097273,
+     "B: pole-free near block min": 0.006474288171487428,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 22.185618041447416,
+     "B: pole-free near + total pole, min": 2.099031562033183,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.006263945099808606,
+      0
+     ],
+     "B: joint near min": 1.2288778031824796,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 7.107125833456219,
+     "B: joint near without poles, min": -32.697503940992874,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.962199939378916,
+     "A: pole-free near block min": 0.006069597062147165,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 22.229590152922896,
+     "A: pole-free near + total pole, min": 2.074749113848223,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.008219432930942176,
+      0
+     ],
+     "A: joint near min": 1.456463063484626,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 8.575191701240126,
+     "A: joint near without poles, min": -32.454847260093004,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9552848228494204,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3505358760870083,
+     "ref B: total pole on eta lowest direction": 3.0913584492245185,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -114.80486054767411,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2118819229964242,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -3.6853817326424627,
+      0.8262118672951041
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      4.28517065056468,
+      8.897730166090685
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      7.141509030122715,
+      1.5456792246122593
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 34.764666196921326,
+     "W_joint min": 5.546746920550157,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.701895901009284,
+     "B: pole-free near block min": -0.3867748111003087,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0913584492245185,
+     "B: pole-free near + total pole, min": -0.3505358760870083,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 2.313740171488286,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 2.5044305235326254,
+     "B: joint near without poles, min": -25.171479747930015,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.7464713640529795,
+     "A: pole-free near block min": -1.6910546561875284,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.633435479379402,
+     "A: pole-free near + total pole, min": -1.5123754224700463,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": 1.987859036280629,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 2.1902757513895925,
+     "A: joint near without poles, min": -25.13914930750805,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.7501204886398228,
+     "ref B: 2NearB_eta min": -0.3867748111003087,
+     "ref B: 2NearB_eta + total pole, min": -0.3505358760870083,
+     "ref B: total pole on eta lowest direction": 3.0913584492245185,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -95.38517764968961,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.5810904519300046,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      5.910593114720427,
+      8.897730166090685
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.0854223383196313,
+      1.5456792246122593
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": -0.18274903205875326,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 8.897730166090685,
+    "2NearB_eta lowest: value": -0.38677481109891887,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 1.5456792246122593
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": 0.08448151359076839,
+     "on eta lowest": 0.6662691994219472,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    },
+    "eta": {
+     "on base joint lowest": -0.13361527282165375,
+     "on eta lowest": -0.19338740554945943,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": -0.13361527282165375,
+     "on eta lowest": -0.19338740554945943,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 2.653575353407888,
+     "on eta lowest": 0.6865002753421408,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 4.15533205060828,
+     "on eta lowest": 3.0951873775959484,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": -0.1073813140646902,
+     "on eta lowest": -0.1429231535724531,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 1.2077199986930727,
+     "on eta lowest": 1.924552181794576,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": 0.07600534408116098,
+     "on eta lowest": 0.10925121794460906,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 1.6936133270334608,
+     "on eta lowest": 2.288265092457955,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 0.6077178855742584,
+     "on eta lowest": 1.2539907611547179,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 1.1914539129441537,
+     "on eta lowest": 1.9975324855027097,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 0.3811753243500237,
+     "on eta lowest": 0.570320988172039,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 2.1048235276962446,
+     "on eta lowest": 3.3196647952932485,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 5.910593114720427,
+     "on eta lowest": 3.0854223383196313,
+     "pole part on base joint lowest": 8.897730166090685,
+     "pole part on eta lowest": 1.5456792246122593
+    }
+   }
+  },
+  "thesis_50021": {
+   "p": 50021,
+   "N": 463,
+   "L": 6.137727054086234,
+   "kind": "thesis",
+   "M": 6,
+   "pole_rayleigh_max (one pole)": 25.520103196477656,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 1.054208318159782e-15,
+   "per_row": {
+    "0": {
+     "W min": 0.00018557672438321708,
+     "NearB min": -0.24807814109374582,
+     "NearA min": -0.8047744297764388,
+     "pole": true
+    },
+    "eta": {
+     "W min": 2.1214979118298605e-07,
+     "NearB min": -0.17955001304562768,
+     "NearA min": -0.3746580552984423,
+     "pole": false
+    },
+    "etabar": {
+     "W min": 2.1214979118298605e-07,
+     "NearB min": -0.17955001304562768,
+     "NearA min": -0.3746580552984423,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 0.0003927782018238127,
+     "NearB min": -0.22835130892342673,
+     "NearA min": -3.967162565811918e-05,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 0.0008339869183512888,
+     "NearB min": -3.4957705351865326e-05,
+     "NearA min": -0.043825546624564594,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": 7.295324234917996e-13,
+     "NearB min": -0.3254187085358967,
+     "NearA min": -0.10670933912402365,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": 3.789834638851309e-09,
+     "NearB min": -0.3063356612785443,
+     "NearA min": -0.19601495201839159,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": 4.092215260396625e-12,
+     "NearB min": -0.058405575503621576,
+     "NearA min": -0.1673574999675929,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 3.0904519790533045e-05,
+     "NearB min": -0.458823734279063,
+     "NearA min": -0.6274809536500167,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 0.0004151992264955974,
+     "NearB min": -0.00022205333086927926,
+     "NearA min": -0.0005321815187065706,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": 7.133065572471772e-08,
+     "NearB min": -0.20126381970573495,
+     "NearA min": -0.338644358624148,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 8.606876659698804e-07,
+     "NearB min": -0.05748924435319369,
+     "NearA min": -0.09625266229866769,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": 6.14250660746866e-08,
+     "NearB min": -0.0002573272946278181,
+     "NearA min": -0.062184938963738653,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 0.002218368612227053,
+     "NearB min": -0.0132840486152255,
+     "NearA min": 0.0006520426015016296,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 25.520103196477656,
+     "W_joint min": 0.10528846092316904,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.7364172086024974,
+     "B: pole-free near block min": -0.35910002609125535,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.1249760934204192,
+     "B: pole-free near + total pole, min": -0.33989967175757957,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.45010935324752954,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -0.385332486791945,
+     "B: joint near without poles, min": -24.15087604946933,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -0.7493161105968846,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 5.479001645241122,
+     "A: pole-free near + total pole, min": -0.5753043946727902,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -0.42943094684587896,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -0.27611930377795485,
+     "A: joint near without poles, min": -24.201206332981624,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.33989967175757957,
+     "ref B: total pole on eta lowest direction": 1.1249760934204192,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -87.96988483009173,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.032202011862327,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 25.520103196477656,
+     "W_joint min": 5.779524267846285,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.862752625980633,
+     "B: pole-free near block min": 0.030573485700330617,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.8079623100501184,
+     "B: pole-free near + total pole, min": 0.29604107261753476,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.016592615259294584,
+      0
+     ],
+     "B: joint near min": 2.8464066805300066,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 2.8721559005995534,
+     "B: joint near without poles, min": -12.342216912070556,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.5027206758652318,
+     "A: pole-free near block min": 0.014619577886570036,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.8710498281372883,
+     "A: pole-free near + total pole, min": 0.29570344157997136,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.019844760345627408,
+      0
+     ],
+     "A: joint near min": 2.9721158289648724,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 3.0016682760226927,
+     "A: joint near without poles, min": -12.355041445138646,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.5038705297340589,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.33989967175757957,
+     "ref B: total pole on eta lowest direction": 1.1249760934204192,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -62.76574602811694,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.464168524344044,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.138324757666826,
+      1.7848970051277586
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      4.119153237922205,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.346801596919846,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.04020639295531,
+     "W_joint min": 0.10760268954547696,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.7642666778484952,
+     "B: pole-free near block min": -0.35910002609125535,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.2499521868408383,
+     "B: pole-free near + total pole, min": -0.3397427820897307,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.49576584102410964,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -0.38584115819928205,
+     "B: joint near without poles, min": -49.470998506846385,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -0.7493161105968846,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 10.958003290482244,
+     "A: pole-free near + total pole, min": -0.5731378331646749,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -0.002669140488426809,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": 0.5539940278102581,
+     "A: joint near without poles, min": -49.417717984711,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 1.0000643048459779,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3397427820897307,
+     "ref B: total pole on eta lowest direction": 2.2499521868408383,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -175.5742850253427,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.3796578660446843,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      -0.03326745981453527,
+      2.61268761743208
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      -0.10022483617607314,
+      1.1249760934204192
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 127.60051598238829,
+     "W_joint min": 11.872492497070624,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.02210720209448,
+     "B: pole-free near block min": 0.001865701664585766,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 62.26466885971074,
+     "B: pole-free near + total pole, min": 0.6718359593992931,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.001226591811776251,
+      0
+     ],
+     "B: joint near min": 11.305160990213313,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 13.4555863740376,
+     "B: joint near without poles, min": -114.4277064824157,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9046694421668849,
+     "A: pole-free near block min": 0.0012883943870159189,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 62.978633803010425,
+     "A: pole-free near + total pole, min": 0.6556288589677286,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.0016328227037898338,
+      0
+     ],
+     "A: joint near min": 11.647948215891875,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 15.643502205895702,
+     "A: joint near without poles, min": -114.06565310356166,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9018351885511453,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.33964748556702606,
+     "ref B: total pole on eta lowest direction": 5.624880467102096,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -424.8422974879695,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.904709368638916,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.70219813148317,
+      0.7618837474555664
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      14.516225713729549,
+      10.45075046972832
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      13.783126073868015,
+      4.499904373681677
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 153.12061917886592,
+     "W_joint min": 15.590829131369569,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.485782578806518,
+     "B: pole-free near block min": 1.3784719490488186,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.8570362689752633,
+     "B: pole-free near + total pole, min": 1.6474875556673627,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      1.192922231492781,
+      0
+     ],
+     "B: joint near min": 15.534699105466604,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 15.863691976189147,
+     "B: joint near without poles, min": -128.18095780083667,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.845031853834264,
+     "A: pole-free near block min": 1.3853354562391889,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 3.8078414408274908,
+     "A: pole-free near + total pole, min": 1.651038198976568,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      1.3260160032037165,
+      0
+     ],
+     "A: joint near min": 15.554199036759098,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 16.389837131766058,
+     "A: joint near without poles, min": -127.64519564832213,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.8411023497840027,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3396368468778883,
+     "ref B: total pole on eta lowest direction": 6.749856560522515,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -487.2425588812457,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.8905776539683692,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.663862399165966,
+      0.5545161952247166
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      18.60211149183722,
+      13.0634380871604
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      17.02970283461179,
+      5.624880467102096
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.04020639295531,
+     "W_joint min": 0.12442849798394692,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 4.390775948467474,
+     "B: pole-free near block min": -0.3856893010065416,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.9317147395029657,
+     "B: pole-free near + total pole, min": -0.36784397692712645,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.058405575503621576,
+      2
+     ],
+     "B: joint near min": 0.05185815979078466,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 2.326322295448589,
+     "B: joint near without poles, min": -49.42362278901878,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9987590677554821,
+     "A: pole-free near block min": -0.08423897024593248,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 18.88034953427103,
+     "A: pole-free near + total pole, min": -0.049488692257439196,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -0.1673574999675929,
+      2
+     ],
+     "A: joint near min": 0.05808326803500844,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 2.8628405425602335,
+     "A: joint near without poles, min": -49.32579761605681,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9985990242808188,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3397427820897307,
+     "ref B: total pole on eta lowest direction": 2.2499521868408383,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -175.0276441239305,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.1535504313159355,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.370207990872395,
+      2.340949256294926
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.0384522762877033,
+      2.61268761743208
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.299840099774496,
+      1.1249760934204192
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.04020639295531,
+     "W_joint min": 1.1412135066509759,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 6.405818947597049,
+     "B: pole-free near block min": -0.35910002609125535,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.2499521868408383,
+     "B: pole-free near + total pole, min": -0.3397427820897307,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.4844970199501212,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -0.06545822218483116,
+     "B: joint near without poles, min": -49.08163637832327,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -0.7493161105968846,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 10.958003290482244,
+     "A: pole-free near + total pole, min": -0.5731378331646749,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -0.7664612720962768,
+     "A: joint near #neg": 1,
+     "A: joint near pole-blind min (M0-perp)": -0.2852549674085436,
+     "A: joint near without poles, min": -49.121772173296996,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3397427820897307,
+     "ref B: total pole on eta lowest direction": 2.2499521868408383,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -179.63032397309576,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.268447415811251,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.6750164278112525,
+      2.61268761743208
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.1329563700554104,
+      1.1249760934204192
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.04020639295531,
+     "W_joint min": 0.6568800194325245,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 11.976654174007143,
+     "B: pole-free near block min": 0.0018431163419289143,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 24.923010297459065,
+     "B: pole-free near + total pole, min": 0.6626045763806265,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      0.0011912662189103786,
+      0
+     ],
+     "B: joint near min": 0.36771329795791163,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 7.509238311533811,
+     "B: joint near without poles, min": -48.65025619468224,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.9916153542414657,
+     "A: pole-free near block min": 0.0007478564673019294,
+     "A: pole-free near block #neg": 0,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 25.62600724322065,
+     "A: pole-free near + total pole, min": 0.5596741260614279,
+     "A: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "A: added pole-free rows alone, near min [#neg]": [
+      0.0013740928575071043,
+      0
+     ],
+     "A: joint near min": 0.3842803096363522,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 8.95620915809538,
+     "A: joint near without poles, min": -48.619984408540546,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.9912241377992639,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3397427820897307,
+     "ref B: total pole on eta lowest direction": 2.2499521868408383,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -177.9217072755485,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.7256052457491602,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.192655890171295,
+      0.9133388633812092
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      7.391521847111019,
+      2.61268761743208
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      7.614821765019087,
+      1.1249760934204192
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.04020639295531,
+     "W_joint min": 5.471908590102578,
+     "W_joint sig (+,-)": [
+      6,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.474802722471164,
+     "B: pole-free near block min": -0.35910002609125535,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.2499521868408383,
+     "B: pole-free near + total pole, min": -0.3397427820897307,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": 2.1756438683436854,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": 2.231348032660432,
+     "B: joint near without poles, min": -39.366107520753204,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.7884707960526515,
+     "A: pole-free near block min": -0.7493161105968846,
+     "A: pole-free near block #neg": 1,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 10.958003290482244,
+     "A: pole-free near + total pole, min": -0.5731378331646749,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": 2.7506464978760565,
+     "A: joint near #neg": 0,
+     "A: joint near pole-blind min (M0-perp)": 2.7767985810696443,
+     "A: joint near without poles, min": -39.26046464868594,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": 0.7842012888391494,
+     "ref B: 2NearB_eta min": -0.35910002609125535,
+     "ref B: 2NearB_eta + total pole, min": -0.3397427820897307,
+     "ref B: total pole on eta lowest direction": 2.2499521868408383,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -156.17227660566988,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.0838134915286717,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.4112351625195743,
+      2.61268761743208
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.7355078390190215,
+      1.1249760934204192
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": -0.45010935330867596,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 2.61268761743208,
+    "2NearB_eta lowest: value": -0.35910002619128356,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 1.1249760934204192
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": -0.1600031645645963,
+     "on eta lowest": 0.27601884216544903,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    },
+    "eta": {
+     "on base joint lowest": -0.14505309430940994,
+     "on eta lowest": -0.17955001309564178,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": -0.14505309430940994,
+     "on eta lowest": -0.17955001309564178,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 0.9425841165314068,
+     "on eta lowest": 0.2783926217156534,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 3.1765691213907985,
+     "on eta lowest": 3.0684089752041928,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": -0.03326745981453527,
+     "on eta lowest": -0.10022483617607314,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 3.07438267084191,
+     "on eta lowest": 3.325204318586131,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": -0.03593039455420688,
+     "on eta lowest": -0.025364218811635197,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 0.6750164278112525,
+     "on eta lowest": 0.1329563700554104,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 0.9469323703851309,
+     "on eta lowest": 0.9587079333412447,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 1.0913393651501764,
+     "on eta lowest": 0.6805352697908944,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 0.6812077968877333,
+     "on eta lowest": 0.9781975792978841,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 4.672042314687978,
+     "on eta lowest": 4.997380982589064,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 3.4112351625195743,
+     "on eta lowest": 2.7355078390190215,
+     "pole part on base joint lowest": 2.61268761743208,
+     "pole part on eta lowest": 1.1249760934204192
+    }
+   }
+  },
+  "cosine_5003": {
+   "p": 5003,
+   "N": 46,
+   "L": 3.828641396489095,
+   "kind": "cosine",
+   "M": 16,
+   "pole_rayleigh_max (one pole)": 9.870808331402058,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 2.5171792674410636e-15,
+   "per_row": {
+    "0": {
+     "W min": 0.5283204273466227,
+     "NearB min": -0.44026099597084944,
+     "NearA min": -5.85288432459855,
+     "pole": true
+    },
+    "eta": {
+     "W min": 0.0003010267723780527,
+     "NearB min": -0.015634278717353484,
+     "NearA min": -1.6603230490783647,
+     "pole": false
+    },
+    "etabar": {
+     "W min": 0.0003010267723780527,
+     "NearB min": -0.015634278717353484,
+     "NearA min": -1.6603230490783647,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 1.6679960438659922,
+     "NearB min": -0.002574827840550905,
+     "NearA min": -2.9078626492759954,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 0.43857296889298825,
+     "NearB min": -0.0012348612315053861,
+     "NearA min": -2.323129228238109,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": -2.830592577108793e-14,
+     "NearB min": -0.27821778234900524,
+     "NearA min": -3.108888491090797,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": 1.1772095405940173e-08,
+     "NearB min": -0.1472377992406631,
+     "NearA min": -3.570285567942404,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": 7.619343188835217e-13,
+     "NearB min": -0.31590571659507904,
+     "NearA min": -4.192667041853031,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 0.011254577808551297,
+     "NearB min": -0.03405378385119582,
+     "NearA min": -3.157009419276605,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 1.4366349149729718,
+     "NearB min": -2.6385636332648465e-05,
+     "NearA min": -3.2916562994498366,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": 0.00018785320595971232,
+     "NearB min": -0.35410992278441716,
+     "NearA min": -4.254244924982385,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 0.00010232103219233473,
+     "NearB min": -0.1301439321525217,
+     "NearA min": -4.440241427225386,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": 0.00014318547455674513,
+     "NearB min": -0.3955485651640003,
+     "NearA min": -4.721970247886321,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 3.306115148308065,
+     "NearB min": -1.4117335281687004e-16,
+     "NearA min": -1.6883412581469734,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 9.870808331402058,
+     "W_joint min": 2.160561563298671,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 6.1691608492322345,
+     "B: pole-free near block min": -0.03126855743470697,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.15386907851947407,
+     "B: pole-free near + total pole, min": -0.03059073089881314,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -4.3337519192431e-08,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -1.1625106500624611e-08,
+     "B: joint near without poles, min": -8.038185876976161,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.0377068108050629,
+     "A: pole-free near block min": -3.3206460981567294,
+     "A: pole-free near block #neg": 7,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.03965488797591902,
+     "A: pole-free near + total pole, min": -3.3102489256662753,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -4.202218304912573,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -4.199922785090912,
+     "A: joint near without poles, min": -8.076440884918735,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.03059073089881314,
+     "ref B: total pole on eta lowest direction": 0.15386907851947407,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -37.18825455574022,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2814612291232264,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 9.870808331402058,
+     "W_joint min": 7.897819427409351,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 10.339411633178477,
+     "B: pole-free near block min": -0.0068126660206316485,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.005816724550146213,
+     "B: pole-free near + total pole, min": -0.004310191997136729,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -9.826630866187814e-05,
+      1
+     ],
+     "B: joint near min": -3.63102896919694e-16,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -1.5582429750978222e-16,
+     "B: joint near without poles, min": -0.9763763844173311,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.3763606334639631,
+     "A: pole-free near block min": -6.764109218348218,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.0017347091340729301,
+     "A: pole-free near + total pole, min": -6.763068877499547,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -4.759807296717855,
+      6
+     ],
+     "A: joint near min": -4.476927130984179,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -4.461317573757124,
+     "A: joint near without poles, min": -4.5166962567785625,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.03059073089881314,
+     "ref B: total pole on eta lowest direction": 0.15386907851947407,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -22.719263136258725,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.7094316539874658,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.762549417513098,
+      0.5317862884427924
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.366286170115423e-06,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.16556188324868681,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.741616662804116,
+     "W_joint min": 2.1841535958489935,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 6.498864941652395,
+     "B: pole-free near block min": -0.03126855743470697,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.30773815703894813,
+     "B: pole-free near + total pole, min": -0.030589266290688998,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.0003068491748229334,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -4.261222510199065e-05,
+     "B: joint near without poles, min": -17.754570914231802,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -3.3206460981567294,
+     "A: pole-free near block #neg": 7,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.07930977595183804,
+     "A: pole-free near + total pole, min": -3.3086863883321285,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -6.890745371706155,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -6.889676506632765,
+     "A: joint near without poles, min": -17.779251238803216,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030589266290688998,
+     "ref B: total pole on eta lowest direction": 0.30773815703894813,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -64.8327784992548,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.4520161108219958,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      -3.6883472256558436e-07,
+      6.080030252011243e-07
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.03950673292807046,
+      0.15386907851947407
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 49.35404165701029,
+     "W_joint min": 15.232900072843252,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 23.947441726144653,
+     "B: pole-free near block min": -0.016777381616698634,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 11.650609155250088,
+     "B: pole-free near + total pole, min": -2.461161105082469e-16,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.011476028373450497,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.0022688571344158187,
+      1
+     ],
+     "B: joint near min": -2.567437876358306e-13,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -8.379898046412989e-16,
+     "B: joint near without poles, min": -33.86946273220323,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.7504685459932074,
+     "A: pole-free near block min": -11.273923396005753,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.04090833806205411,
+     "A: pole-free near + total pole, min": -11.265855478563946,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -9.891723052733035,
+      5
+     ],
+     "A: joint near min": -12.790754326110752,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -12.772853012072114,
+     "A: joint near without poles, min": -33.96344294080943,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.03058838454981023,
+     "ref B: total pole on eta lowest direction": 0.7693453925973703,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -132.683758824504,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.6709130795813392,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.645803716166558,
+      0.5862105428275683
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      2.365622552758255e-06,
+      2.432012100804497e-06
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      1.2493450265839332,
+      0.6154763140778963
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 59.224849988412345,
+     "W_joint min": 20.600818768750358,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 26.695397461612462,
+     "B: pole-free near block min": -4.8635041905913465e-08,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.6107460544657178e-06,
+     "B: pole-free near + total pole, min": -6.855058514637005e-16,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -6.097048855407728e-13,
+      0
+     ],
+     "B: joint near min": -2.0399389699952312e-13,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -1.7572067418089212e-15,
+     "B: joint near without poles, min": -35.89584134245012,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.6716033814882063,
+     "A: pole-free near block min": -11.7598282558448,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.061287739520936725,
+     "A: pole-free near + total pole, min": -11.744168516098874,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -10.393647620775003,
+      5
+     ],
+     "A: joint near min": -14.949246342805543,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -14.940321402577455,
+     "A: joint near without poles, min": -36.1143663783633,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030588286440327076,
+     "ref B: total pole on eta lowest direction": 0.9232144711168444,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -145.8592913485371,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.6843275084789953,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.362530780616217,
+      0.44382596181387657
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.3630740003080936e-06,
+      3.0400151260056215e-06
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      1.4544136427606904,
+      0.7693453925973703
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.741616662804116,
+     "W_joint min": 2.2496586505786964,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 7.915578033276432,
+     "B: pole-free near block min": -0.09746592504051912,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.9494183581506368,
+     "B: pole-free near + total pole, min": -0.08547896157175994,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.31590571659507904,
+      4
+     ],
+     "B: joint near min": -4.171238726054056e-08,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -1.560927645186973e-13,
+     "B: joint near without poles, min": -17.66188896304279,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.996878312423051,
+     "A: pole-free near block min": -5.46092329965799,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.020257081321745335,
+     "A: pole-free near + total pole, min": -5.456270244069171,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -4.192667041853031,
+      7
+     ],
+     "A: joint near min": -7.77780286347866,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -7.773112874107397,
+     "A: joint near without poles, min": -17.736622880407005,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030589266290688998,
+     "ref B: total pole on eta lowest direction": 0.30773815703894813,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -64.22705582753818,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.0585900747235983,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.77916113049609,
+      0.9876852362645594
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      2.1688589067209846e-07,
+      6.080030252011243e-07
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.1024916559131487,
+      0.15386907851947407
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.741616662804116,
+     "W_joint min": 5.7903249887368595,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 9.424661725992426,
+     "B: pole-free near block min": -0.03126855743470697,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.30773815703894813,
+     "B: pole-free near + total pole, min": -0.030589266290688998,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -7.125696974708668e-10,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -6.338878422210513e-13,
+     "B: joint near without poles, min": -14.852202981385016,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.8979213247845532,
+     "A: pole-free near block min": -3.3206460981567294,
+     "A: pole-free near block #neg": 7,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.07930977595183804,
+     "A: pole-free near + total pole, min": -3.3086863883321285,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -5.479730620434153,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -5.470040541300844,
+     "A: joint near without poles, min": -14.822093969787426,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030589266290688998,
+     "ref B: total pole on eta lowest direction": 0.30773815703894813,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -62.89702144617834,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2247373583559953,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.146851102224166e-07,
+      6.080030252011243e-07
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.20403230773581113,
+      0.15386907851947407
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.741616662804116,
+     "W_joint min": 5.049657792159245,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 17.37653806653937,
+     "B: pole-free near block min": -0.007261890633010082,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.526431343064354,
+     "B: pole-free near + total pole, min": -3.319123402131952e-16,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.02029084222156234,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -6.009666312883201e-13,
+      0
+     ],
+     "B: joint near min": -2.1025658267745818e-15,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -3.1331191864229446e-16,
+     "B: joint near without poles, min": -15.19472687536556,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.8847000300133953,
+     "A: pole-free near block min": -7.6862441049634915,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.03282731333599591,
+     "A: pole-free near + total pole, min": -7.676442637611084,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -6.12928981456146,
+      5
+     ],
+     "A: joint near min": -7.925177946300424,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -7.912476926002822,
+     "A: joint near without poles, min": -15.48815079663402,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030589266290688998,
+     "ref B: total pole on eta lowest direction": 0.30773815703894813,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -67.98119778137621,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 0.7653889859605453,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.052059515677937,
+      0.5716463057386847
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.1058176410792565e-06,
+      6.080030252011243e-07
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.6539458712269113,
+      0.15386907851947407
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 19.741616662804116,
+     "W_joint min": 7.989038736710884,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 10.104105960437435,
+     "B: pole-free near block min": -0.03126855743470697,
+     "B: pole-free near block #neg": 2,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.30773815703894813,
+     "B: pole-free near + total pole, min": -0.030589266290688998,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -2.540716621428536e-16,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -1.0426437387821139e-16,
+     "B: joint near without poles, min": -10.298476756754713,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.6168763351669367,
+     "A: pole-free near block min": -3.3206460981567294,
+     "A: pole-free near block #neg": 7,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.07930977595183804,
+     "A: pole-free near + total pole, min": -3.3086863883321285,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -5.632012957362737,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -5.629569419368838,
+     "A: joint near without poles, min": -10.21884294507262,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.03126855743470697,
+     "ref B: 2NearB_eta + total pole, min": -0.030589266290688998,
+     "ref B: total pole on eta lowest direction": 0.30773815703894813,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -49.14324743663194,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.0677885402534197,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -7.725332415647198,
+      0.9259788633353417
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      7.282339107844834e-07,
+      6.080030252011243e-07
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.2888751917080621,
+      0.15386907851947407
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": -4.333751844722067e-08,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 6.080030252011243e-07,
+    "2NearB_eta lowest: value": -0.031268557434701624,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 0.15386907851947407
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": -3.5105439337944615e-07,
+     "on eta lowest": 0.3426692710640302,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    },
+    "eta": {
+     "on base joint lowest": 1.538584372197155e-07,
+     "on eta lowest": -0.015634278717350812,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": 1.538584372197155e-07,
+     "on eta lowest": -0.015634278717350812,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 4.394351463773462e-07,
+     "on eta lowest": 0.052333216008647265,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 9.268510237380768e-07,
+     "on eta lowest": 0.11322866724003955,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": -3.6883472256558436e-07,
+     "on eta lowest": 0.03950673292807046,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 3.146507197969049e-07,
+     "on eta lowest": 0.13481005821504352,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": -9.776482912480643e-08,
+     "on eta lowest": -0.032318402301894825,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 3.146851102224166e-07,
+     "on eta lowest": 0.20403230773581113,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 1.6514073364684578e-07,
+     "on eta lowest": 0.20494002225153762,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 1.8436536884513393e-07,
+     "on eta lowest": 0.07561146190965151,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 2.6153010333057874e-08,
+     "on eta lowest": 0.2746230926781117,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 7.301585282542189e-07,
+     "on eta lowest": 0.09877129438761051,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 7.282339107844834e-07,
+     "on eta lowest": 0.2888751917080621,
+     "pole part on base joint lowest": 6.080030252011243e-07,
+     "pole part on eta lowest": 0.15386907851947407
+    }
+   }
+  },
+  "cosine_20021": {
+   "p": 20021,
+   "N": 185,
+   "L": 5.220355825078324,
+   "kind": "cosine",
+   "M": 16,
+   "pole_rayleigh_max (one pole)": 17.55566175728565,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 2.881173050791314e-15,
+   "per_row": {
+    "0": {
+     "W min": 1.4241491806120224e-05,
+     "NearB min": -0.7456921404503264,
+     "NearA min": -6.268770352482101,
+     "pole": true
+    },
+    "eta": {
+     "W min": 5.834598535749564e-10,
+     "NearB min": -0.20082273640476553,
+     "NearA min": -3.5858406280640183,
+     "pole": false
+    },
+    "etabar": {
+     "W min": 5.834598535749564e-10,
+     "NearB min": -0.20082273640476553,
+     "NearA min": -3.5858406280640183,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 0.0006834976503223293,
+     "NearB min": -0.2339470098451534,
+     "NearA min": -4.223967593104062,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 0.0002236156365827543,
+     "NearB min": -0.1276321554180886,
+     "NearA min": -3.2653812963187465,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": -1.9183006098918663e-13,
+     "NearB min": -0.27390059284309703,
+     "NearA min": -3.3705035805011447,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": 3.7068468274673164e-13,
+     "NearB min": -0.5061783404365188,
+     "NearA min": -4.621965744374483,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": -8.29290107629116e-14,
+     "NearB min": -0.21701094375571536,
+     "NearA min": -4.2876179022509175,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 6.619467780305402e-10,
+     "NearB min": -0.31227394367491557,
+     "NearA min": -3.734049352672966,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 0.00029074857127750313,
+     "NearB min": -0.4997004108301776,
+     "NearA min": -3.836098329802414,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": 1.3476405452953715e-09,
+     "NearB min": -0.04210632746759277,
+     "NearA min": -5.5527049803401365,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 4.506313163805026e-10,
+     "NearB min": -0.3521379705990613,
+     "NearA min": -5.504694200662145,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": 3.9008324112103443e-10,
+     "NearB min": -0.03302545515749287,
+     "NearA min": -5.88762953848817,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 0.008303860882511338,
+     "NearB min": -0.10855550663134123,
+     "NearA min": -2.8622999642770823,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 17.55566175728565,
+     "W_joint min": 0.5036831764305496,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.3164820787906466,
+     "B: pole-free near block min": -0.40164547280953106,
+     "B: pole-free near block #neg": 3,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.5189105434375574,
+     "B: pole-free near + total pole, min": -0.3654927929882128,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.20280253787789995,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.021546944785072897,
+     "B: joint near without poles, min": -16.912664307258392,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.1716812561280365,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.06334889032383155,
+     "A: pole-free near + total pole, min": -7.153139366848194,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -6.553825706641357,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -6.496870891462802,
+     "A: joint near without poles, min": -16.985279131533957,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.3654927929882128,
+     "ref B: total pole on eta lowest direction": 1.5189105434375574,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -56.851295100241344,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.6829951414445812,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 17.55566175728565,
+     "W_joint min": 5.787275930599232,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.850923917663407,
+     "B: pole-free near block min": -0.02855920266098484,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.33448294717233334,
+     "B: pole-free near + total pole, min": -1.5144339866929734e-09,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.30558059908752355,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.02362683558909305,
+      1
+     ],
+     "B: joint near min": -3.5891340920610026e-09,
+     "B: joint near #neg": 0,
+     "B: joint near pole-blind min (M0-perp)": -2.809845277316474e-09,
+     "B: joint near without poles, min": -6.996305813941717,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 0.4898558900296064,
+     "A: pole-free near block min": -11.656226647184777,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.01270032334575554,
+     "A: pole-free near + total pole, min": -11.649194396936688,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -5.039815741315815,
+      6
+     ],
+     "A: joint near min": -10.068472127085727,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -10.0663054163868,
+     "A: joint near without poles, min": -10.082797094335833,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.3654927929882128,
+     "ref B: total pole on eta lowest direction": 1.5189105434375574,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -38.03912305229665,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.3926974233658775,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.012289324547048,
+      1.5348414005349278
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      6.431954052242855,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      4.032316451016155,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 35.1113235145713,
+     "W_joint min": 0.5117545756427933,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 2.4869555220702213,
+     "B: pole-free near block min": -0.40164547280953106,
+     "B: pole-free near block #neg": 3,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0378210868751148,
+     "B: pole-free near + total pole, min": -0.36509659251513404,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.3957947993541149,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.15787223144389986,
+     "B: joint near without poles, min": -34.36993873562853,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.1716812561280365,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.1266977806476631,
+     "A: pole-free near + total pole, min": -7.149969067458462,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -9.166590439850228,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -9.155813096240694,
+     "A: joint near without poles, min": -34.32424127265383,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36509659251513404,
+     "ref B: total pole on eta lowest direction": 3.0378210868751148,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -111.89528222870703,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.739695955866794,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      -0.17099559346928672,
+      7.667200117279522
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      -0.17744694337473255,
+      1.5189105434375574
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 87.77830878642825,
+     "W_joint min": 13.117103317219007,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.17838780178392,
+     "B: pole-free near block min": -1.6157237285349435e-05,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.25649317199634636,
+     "B: pole-free near + total pole, min": -6.961160862826943e-12,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0004339772027609736,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -3.055956406432313e-05,
+      1
+     ],
+     "B: joint near min": -1.9419424698715593e-07,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -2.997555725602734e-08,
+     "B: joint near without poles, min": -75.16235044775934,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.0813586944001707,
+     "A: pole-free near block min": -13.818742219370556,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.4689425688378474,
+     "A: pole-free near + total pole, min": -13.749371520321574,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -12.864205845963346,
+      5
+     ],
+     "A: joint near min": -15.349843599308615,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -15.198679663892023,
+     "A: joint near without poles, min": -74.81518356403042,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.3648550971297303,
+     "ref B: total pole on eta lowest direction": 7.594552717187787,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -267.5951583208396,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2573470921644658,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -3.6152340878606104,
+      0.800082459727264
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      13.190255473043361,
+      30.66880046911809
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      15.344527600293386,
+      6.0756421737502295
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 105.33397054371392,
+     "W_joint min": 16.343930721723588,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.773586853460618,
+     "B: pole-free near block min": -2.3567634117984823e-09,
+     "B: pole-free near block #neg": 0,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 5.93528936749277e-07,
+     "B: pole-free near + total pole, min": -4.1064654505316677e-16,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -5.1209524930622335e-08,
+      0
+     ],
+     "B: joint near min": -1.7102307724576727e-07,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -5.058282567012668e-08,
+     "B: joint near without poles, min": -82.54344447876898,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.0492741009206534,
+     "A: pole-free near block min": -16.468231663818937,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.2827766558789937,
+     "A: pole-free near + total pole, min": -16.408343979086194,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -15.255958678337572,
+      5
+     ],
+     "A: joint near min": -20.09689789333007,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -20.006576057067488,
+     "A: joint near without poles, min": -82.12291188575594,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36482808700116837,
+     "ref B: total pole on eta lowest direction": 9.113463260625345,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -303.82697340136053,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2468953291373297,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -6.409359537984103,
+      0.5771986131735878
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      19.45121393181693,
+      38.33600058639761
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      19.199397107934807,
+      7.594552717187787
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 35.1113235145713,
+     "W_joint min": 0.6248772731087264,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.034291830097952,
+     "B: pole-free near block min": -0.2886046472939882,
+     "B: pole-free near block #neg": 3,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.1878357526551038,
+     "B: pole-free near + total pole, min": -0.2609531636578894,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.21701094375571536,
+      4
+     ],
+     "B: joint near min": -0.0030100899339446786,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -0.0004933025125535772,
+     "B: joint near without poles, min": -34.07469861560478,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -6.3424118683697355,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.11490728420699556,
+     "A: pole-free near + total pole, min": -6.324643574195408,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -4.2876179022509175,
+      8
+     ],
+     "A: joint near min": -9.864220566046672,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -9.725432613348126,
+     "A: joint near without poles, min": -34.033168573440996,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36509659251513404,
+     "ref B: total pole on eta lowest direction": 3.0378210868751148,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -112.06202869312091,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.5708999829785468,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.065785993530485,
+      1.9252147495984586
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.4457500541735988,
+      7.667200117279522
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.201746976778189,
+      1.5189105434375574
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 35.1113235145713,
+     "W_joint min": 1.9614506490670345,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.645791038945368,
+     "B: pole-free near block min": -0.40164547280953106,
+     "B: pole-free near block #neg": 3,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0378210868751148,
+     "B: pole-free near + total pole, min": -0.36509659251513404,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.0068674398682036526,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.004002457606413501,
+     "B: joint near without poles, min": -33.421604352657326,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.1716812561280365,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.1266977806476631,
+     "A: pole-free near + total pole, min": -7.149969067458462,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -8.178408389653274,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -8.086955779290792,
+     "A: joint near without poles, min": -33.455836411156184,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36509659251513404,
+     "ref B: total pole on eta lowest direction": 3.0378210868751148,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -115.89697673107896,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.6129683291627697,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      1.5988649457502357,
+      7.667200117279522
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.3252216731475457,
+      1.5189105434375574
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 35.1113235145713,
+     "W_joint min": 1.915289946934367,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 12.171867038122386,
+     "B: pole-free near block min": -1.6307205020441967e-05,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.10965190726054017,
+     "B: pole-free near + total pole, min": -4.494196646439198e-12,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.0012735458786665426,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -1.87259537400907e-05,
+      1
+     ],
+     "B: joint near min": -1.3944477224590503e-07,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -4.657347477573944e-14,
+     "B: joint near without poles, min": -32.97628302357195,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.012362895070552,
+     "A: pole-free near block min": -11.520760347405874,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.22233201297274208,
+     "A: pole-free near + total pole, min": -11.46107403545143,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -9.62725992689723,
+      5
+     ],
+     "A: joint near min": -10.536450692082715,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -10.344542936353497,
+     "A: joint near without poles, min": -32.8449524144567,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36509659251513404,
+     "ref B: total pole on eta lowest direction": 3.0378210868751148,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -114.80486054767411,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.2118819229964242,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -3.6853817326424627,
+      0.8262118672951041
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      4.670861749897588,
+      7.667200117279522
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      7.56563347375303,
+      1.5189105434375574
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 35.1113235145713,
+     "W_joint min": 5.50838583702925,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.6629459036747525,
+     "B: pole-free near block min": -0.40164547280953106,
+     "B: pole-free near block #neg": 3,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 3.0378210868751148,
+     "B: pole-free near + total pole, min": -0.36509659251513404,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -1.4580578981826017e-07,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -6.778386968287691e-08,
+     "B: joint near without poles, min": -25.414289133695267,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.1716812561280365,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.1266977806476631,
+     "A: pole-free near + total pole, min": -7.149969067458462,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -8.163414003775511,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -8.125929995803846,
+     "A: joint near without poles, min": -25.40080557900141,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.40164547280953106,
+     "ref B: 2NearB_eta + total pole, min": -0.36509659251513404,
+     "ref B: total pole on eta lowest direction": 3.0378210868751148,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -95.38517764968961,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.5810904519300046,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -10.169870323156397,
+      1.942460158593233
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      5.474778723221939,
+      7.667200117279522
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.2519254766146224,
+      1.5189105434375574
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": -0.2028025378778975,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 7.667200117279522,
+    "2NearB_eta lowest: value": -0.40164547280953206,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 1.5189105434375574
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": 0.07400301651854888,
+     "on eta lowest": 0.6639114024249667,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    },
+    "eta": {
+     "on base joint lowest": -0.1384027771982233,
+     "on eta lowest": -0.20082273640476603,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": -0.1384027771982233,
+     "on eta lowest": -0.20082273640476603,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 2.3047910257440187,
+     "on eta lowest": 0.6805840869999724,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 4.127163026498836,
+     "on eta lowest": 3.3517323640161822,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": -0.17099559346928672,
+     "on eta lowest": -0.17744694337473255,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 1.3602974799834646,
+     "on eta lowest": 2.084492736795746,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": 0.08545257419013408,
+     "on eta lowest": 0.11725423998244275,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 1.5988649457502357,
+     "on eta lowest": 2.3252216731475457,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 0.6245495037866884,
+     "on eta lowest": 1.2909991582148486,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 1.2252613269510788,
+     "on eta lowest": 2.0598981382819774,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 0.4087584331175791,
+     "on eta lowest": 0.6069454398396233,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 2.4122924860422423,
+     "on eta lowest": 3.60779073741658,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 5.474778723221939,
+     "on eta lowest": 3.2519254766146224,
+     "pole part on base joint lowest": 7.667200117279522,
+     "pole part on eta lowest": 1.5189105434375574
+    }
+   }
+  },
+  "cosine_50021": {
+   "p": 50021,
+   "N": 463,
+   "L": 6.137727054086234,
+   "kind": "cosine",
+   "M": 16,
+   "pole_rayleigh_max (one pole)": 25.70862011793523,
+   "gate arch_general(108,[0,1]) vs arch108 (rel)": 3.0292453183455277e-15,
+   "per_row": {
+    "0": {
+     "W min": 4.6447274456810985e-10,
+     "NearB min": -0.7854544718326613,
+     "NearA min": -5.96005189577231,
+     "pole": true
+    },
+    "eta": {
+     "W min": -3.3853643504580915e-14,
+     "NearB min": -0.18008251599844924,
+     "NearA min": -3.7279992530862858,
+     "pole": false
+    },
+    "etabar": {
+     "W min": -3.3853643504580915e-14,
+     "NearB min": -0.18008251599844924,
+     "NearA min": -3.7279992530862858,
+     "pole": false
+    },
+    "f6_s1": {
+     "W min": 1.820882673873449e-08,
+     "NearB min": -0.2568012896047874,
+     "NearA min": -3.7120805570138335,
+     "pole": false
+    },
+    "f6_s2": {
+     "W min": 9.741755068746564e-09,
+     "NearB min": -0.13636915595230473,
+     "NearA min": -5.067893012488958,
+     "pole": false
+    },
+    "zetaQ5": {
+     "W min": -1.9319892799739178e-13,
+     "NearB min": -0.4575313151828739,
+     "NearA min": -3.1881608289566707,
+     "pole": true
+    },
+    "CM-15[-15,1]": {
+     "W min": -9.35720673124678e-14,
+     "NearB min": -0.4188732789844422,
+     "NearA min": -3.8381950654007815,
+     "pole": true
+    },
+    "CM-15[-3,5]": {
+     "W min": -1.2081413180124606e-13,
+     "NearB min": -0.49431998083763085,
+     "NearA min": -4.32517316848678,
+     "pole": false
+    },
+    "CM-43[-43,1]": {
+     "W min": 1.8397987609840595e-13,
+     "NearB min": -0.6373932425755774,
+     "NearA min": -4.680651800654825,
+     "pole": true
+    },
+    "CM-120[-120,1]": {
+     "W min": 8.16812313927387e-10,
+     "NearB min": -0.07611241112542479,
+     "NearA min": -4.975486919227435,
+     "pole": true
+    },
+    "CM-120[-3,40]": {
+     "W min": -1.0622812091744181e-14,
+     "NearB min": -0.21638850693710684,
+     "NearA min": -5.532736257210368,
+     "pole": false
+    },
+    "CM-120[-24,5]": {
+     "W min": 1.0798825131952059e-14,
+     "NearB min": -0.4929995015450133,
+     "NearA min": -6.091037151164144,
+     "pole": false
+    },
+    "CM-120[-15,8]": {
+     "W min": -2.765305320732601e-14,
+     "NearB min": -0.0708962623679151,
+     "NearA min": -5.982364341561747,
+     "pole": false
+    },
+    "CM-163[-163,1]": {
+     "W min": 3.520093385872187e-07,
+     "NearB min": -0.33896869451115963,
+     "NearA min": -3.866269812461481,
+     "pole": true
+    }
+   },
+   "configs": {
+    "base (W_0 + W_eta + W_etabar)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar"
+     ],
+     "n_rows": 3,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 25.70862011793523,
+     "W_joint min": 0.00833367620256969,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 1.0366174769285832,
+     "B: pole-free near block min": -0.3601650319968985,
+     "B: pole-free near block #neg": 4,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 1.055809803220468,
+     "B: pole-free near + total pole, min": -0.3442429968495602,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.6881646852482075,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.6608486293903982,
+     "B: joint near without poles, min": -24.384366559818055,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.4559985061725715,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.562624179007049,
+     "A: pole-free near + total pole, min": -7.327756475130276,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -7.932760008943757,
+     "A: joint near #neg": 6,
+     "A: joint near pole-blind min (M0-perp)": -7.916469572092063,
+     "A: joint near without poles, min": -24.430700378644943,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.3442429968495602,
+     "ref B: total pole on eta lowest direction": 1.055809803220468,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -87.96988483009173,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.032202011862327,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.0,
+      0.0
+     ]
+    },
+    "+ (a) golden pair": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 1,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 25.70862011793523,
+     "W_joint min": 5.7707183632721435,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 5.840699663071076,
+     "B: pole-free near block min": -0.009253348717256814,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.7885528777966666,
+     "B: pole-free near + total pole, min": -0.00020237699287456332,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.0036238853837902403,
+      2
+     ],
+     "B: joint near min": -4.1429129544665135e-05,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -4.092161807796686e-05,
+     "B: joint near without poles, min": -12.712024031971616,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -9.888979088683492,
+     "A: pole-free near block #neg": 4,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.09912482971739262,
+     "A: pole-free near + total pole, min": -9.844405654062243,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -4.980696099000267,
+      4
+     ],
+     "A: joint near min": -10.085609891995857,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -10.081675176252308,
+     "A: joint near without poles, min": -12.990324658180858,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.3442429968495602,
+     "ref B: total pole on eta lowest direction": 1.055809803220468,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -62.76574602811694,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.464168524344044,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.138324757666826,
+      1.7848970051277586
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.992149123722764,
+      0.0
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.566198764800229,
+      0.0
+     ]
+    },
+    "+ (b) icosian photon line": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "zetaQ5"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.41724023587046,
+     "W_joint min": 0.01135447764365989,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 1.110872840386287,
+     "B: pole-free near block min": -0.3601650319968985,
+     "B: pole-free near block #neg": 4,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.111619606440936,
+     "B: pole-free near + total pole, min": -0.34412732713902466,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.9744267124339296,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.9273654957658298,
+     "B: joint near without poles, min": -49.87467586749446,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.4559985061725715,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 1.125248358014098,
+     "A: pole-free near + total pole, min": -7.3115844776810786,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -10.378333113171378,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -10.359303341269644,
+     "A: joint near without poles, min": -49.77158826191873,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.34412732713902466,
+     "ref B: total pole on eta lowest direction": 2.111619606440936,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -175.5742850253427,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.3796578660446843,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      -0.26056758045840767,
+      0.8658682719088732
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      -0.15785424505258222,
+      1.055809803220468
+     ]
+    },
+    "+ (c) golden-census CM rows": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 11,
+     "n_pole_rows": 5,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 128.54310058967616,
+     "W_joint min": 11.84659735423483,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.01978852834618,
+     "B: pole-free near block min": -0.012436169039163605,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 35.09262138878476,
+     "B: pole-free near + total pole, min": -0.005368310159976755,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.020145587810668178,
+      2
+     ],
+     "B: joint near min": -3.016145571824018e-05,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -5.955271779155429e-06,
+     "B: joint near without poles, min": -115.4923236100635,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -17.086990905407546,
+     "A: pole-free near block #neg": 4,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.36052824486393953,
+     "A: pole-free near + total pole, min": -17.042616238548593,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -16.07669118266733,
+      4
+     ],
+     "A: joint near min": -20.806288871654342,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -20.769251673418825,
+     "A: joint near without poles, min": -115.02851949517435,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.3440571525191356,
+     "ref B: total pole on eta lowest direction": 5.27904901610234,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -424.8422974879695,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.904709368638916,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.70219813148317,
+      0.7618837474555664
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      15.055301770686633,
+      3.4634730876354927
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      14.396195243400339,
+      4.223239212881872
+     ]
+    },
+    "+ (a)+(b)+(c)": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "f6_s1",
+      "f6_s2",
+      "zetaQ5",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]",
+      "CM-43[-43,1]",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 14,
+     "n_pole_rows": 6,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 154.25172070761138,
+     "W_joint min": 15.587944752695703,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 16.48525979325218,
+     "B: pole-free near block min": -0.002811039896666899,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 0.1566141879262975,
+     "B: pole-free near + total pole, min": -2.026517411292057e-16,
+     "B: pole multiple (of the total pole) needed for the pole-free block": 0.12230962393271344,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.0007799177066417671,
+      1
+     ],
+     "B: joint near min": -1.788824305690045e-05,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -3.500611648330744e-06,
+     "B: joint near without poles, min": -129.48147425999937,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -19.41926405160307,
+     "A: pole-free near block #neg": 4,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.15527596528778823,
+     "A: pole-free near + total pole, min": -19.392559520852807,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -18.298103136838115,
+      4
+     ],
+     "A: joint near min": -25.110047409705682,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -25.087084418543682,
+     "A: joint near without poles, min": -128.80060741431203,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.3440493191675897,
+     "ref B: total pole on eta lowest direction": 6.3348588193228075,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -487.2425588812457,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.8905776539683692,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.663862399165966,
+      0.5545161952247166
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      18.78688331395099,
+      4.329341359544366
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      17.804539763147986,
+      5.27904901610234
+     ]
+    },
+    "+ (c) D=-15 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-15[-15,1]",
+      "CM-15[-3,5]"
+     ],
+     "n_rows": 5,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.41724023587046,
+     "W_joint min": 0.08297966816733346,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 3.440297677843038,
+     "B: pole-free near block min": -0.3807531379655826,
+     "B: pole-free near block #neg": 4,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.1667513792814277,
+     "B: pole-free near + total pole, min": -0.3633089911741503,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.49431998083763085,
+      5
+     ],
+     "B: joint near min": -0.0341264413229954,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.0007904992770518394,
+     "B: joint near without poles, min": -49.86486257576455,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -6.165431144667411,
+     "A: pole-free near block #neg": 7,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.17080861151823326,
+     "A: pole-free near + total pole, min": -6.14854760050887,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -4.32517316848678,
+      8
+     ],
+     "A: joint near min": -11.377610084598478,
+     "A: joint near #neg": 4,
+     "A: joint near pole-blind min (M0-perp)": -11.341897747456944,
+     "A: joint near without poles, min": -49.77005432171929,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.34412732713902466,
+     "ref B: total pole on eta lowest direction": 2.111619606440936,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -175.0276441239305,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.1535504313159355,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.370207990872395,
+      2.340949256294926
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.4429139515867204,
+      0.8658682719088732
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      3.488531073160937,
+      1.055809803220468
+     ]
+    },
+    "+ (c) D=-43 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-43[-43,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.41724023587046,
+     "W_joint min": 1.1033267314950432,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 3.594125741192241,
+     "B: pole-free near block min": -0.3601650319968985,
+     "B: pole-free near block #neg": 4,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.111619606440936,
+     "B: pole-free near + total pole, min": -0.34412732713902466,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -1.0248848479857626,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.8144303521817251,
+     "B: joint near without poles, min": -49.49245860333099,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.4559985061725715,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 1.125248358014098,
+     "A: pole-free near + total pole, min": -7.3115844776810786,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -11.476511141949539,
+     "A: joint near #neg": 4,
+     "A: joint near pole-blind min (M0-perp)": -11.422142801726716,
+     "A: joint near without poles, min": -49.47671466174131,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.34412732713902466,
+     "ref B: total pole on eta lowest direction": 2.111619606440936,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -179.63032397309576,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.268447415811251,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      0.36051412961204526,
+      0.8658682719088732
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      0.060488955221574214,
+      1.055809803220468
+     ]
+    },
+    "+ (c) D=-120 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-120[-120,1]",
+      "CM-120[-3,40]",
+      "CM-120[-24,5]",
+      "CM-120[-15,8]"
+     ],
+     "n_rows": 7,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.41724023587046,
+     "W_joint min": 0.6257963847108431,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 11.363256842047686,
+     "B: pole-free near block min": -0.007503429687167876,
+     "B: pole-free near block #neg": 1,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 13.463270857178603,
+     "B: pole-free near + total pole, min": -0.0030207638815507795,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: added pole-free rows alone, near min [#neg]": [
+      -0.006450021577180975,
+      2
+     ],
+     "B: joint near min": -8.620686054857506e-05,
+     "B: joint near #neg": 1,
+     "B: joint near pole-blind min (M0-perp)": -1.09241097742442e-11,
+     "B: joint near without poles, min": -49.1078337302383,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": 1.0558861930663856,
+     "A: pole-free near block min": -13.93617271463102,
+     "A: pole-free near block #neg": 5,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 0.07952125579744543,
+     "A: pole-free near + total pole, min": -13.918538624301592,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: added pole-free rows alone, near min [#neg]": [
+      -12.368296881161687,
+      5
+     ],
+     "A: joint near min": -12.984067155130782,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -12.958289184704615,
+     "A: joint near without poles, min": -49.00700005565467,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.34412732713902466,
+     "ref B: total pole on eta lowest direction": 2.111619606440936,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -177.9217072755485,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 1.7256052457491602,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -8.192655890171295,
+      0.9133388633812092
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      8.191205480098759,
+      0.8658682719088732
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      7.994383904018938,
+      1.055809803220468
+     ]
+    },
+    "+ (c) D=-163 only": {
+     "rows": [
+      "0",
+      "eta",
+      "etabar",
+      "CM-163[-163,1]"
+     ],
+     "n_rows": 4,
+     "n_pole_rows": 2,
+     "total pole sup over span = npole * 2 M0^T N^-1 M0": 51.41724023587046,
+     "W_joint min": 4.4450843866327645,
+     "W_joint sig (+,-)": [
+      16,
+      0
+     ],
+     "W_joint pole-blind min (M0-perp)": 4.477947864791677,
+     "B: pole-free near block min": -0.3601650319968985,
+     "B: pole-free near block #neg": 4,
+     "B: total pole on its lowest direction npole*2(M0.v)^2": 2.111619606440936,
+     "B: pole-free near + total pole, min": -0.34412732713902466,
+     "B: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "B: joint near min": -0.0105224405892342,
+     "B: joint near #neg": 2,
+     "B: joint near pole-blind min (M0-perp)": -0.009478775522420912,
+     "B: joint near without poles, min": -39.84068925126739,
+     "B: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "A: pole-free near block min": -7.4559985061725715,
+     "A: pole-free near block #neg": 6,
+     "A: total pole on its lowest direction npole*2(M0.v)^2": 1.125248358014098,
+     "A: pole-free near + total pole, min": -7.3115844776810786,
+     "A: pole multiple (of the total pole) needed for the pole-free block": Infinity,
+     "A: joint near min": -10.944613590748563,
+     "A: joint near #neg": 5,
+     "A: joint near pole-blind min (M0-perp)": -10.92241800604436,
+     "A: joint near without poles, min": -39.68509821632913,
+     "A: total-pole multiple needed for the joint near block (actual = 1)": Infinity,
+     "ref B: 2NearB_eta min": -0.3601650319968985,
+     "ref B: 2NearB_eta + total pole, min": -0.34412732713902466,
+     "ref B: total pole on eta lowest direction": 2.111619606440936,
+     "ref B: total-pole multiple needed for 2NearB_eta": Infinity,
+     "multiplier joint: min, argmin": [
+      -156.17227660566988,
+      0.0
+     ],
+     "multiplier joint: L|{m<0}|/(2pi) cells": 2.0838134915286717,
+     "multiplier pole-free: min, L|{m<0}|/(2pi)": [
+      -9.315514332896376,
+      2.3566170269079234
+     ],
+     "added rows NearB on base joint lowest dir (total, of which poles)": [
+      3.060668209389111,
+      0.8658682719088732
+     ],
+     "added rows NearB on eta lowest dir (total, of which poles)": [
+      2.8527913109988905,
+      1.055809803220468
+     ]
+    }
+   },
+   "base deficit directions": {
+    "base joint NearB lowest: value": -0.6881646852482075,
+    "base joint NearB lowest: one pole 2(M0.v)^2": 0.8658682719088732,
+    "2NearB_eta lowest: value": -0.36016503199689576,
+    "2NearB_eta lowest: one pole 2(M0.v)^2": 1.055809803220468
+   },
+   "row NearB on base deficit directions": {
+    "0": {
+     "on base joint lowest": -0.435611130560327,
+     "on eta lowest": 0.18103120740538242,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    },
+    "eta": {
+     "on base joint lowest": -0.1262767773439405,
+     "on eta lowest": -0.18008251599844788,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "etabar": {
+     "on base joint lowest": -0.1262767773439405,
+     "on eta lowest": -0.18008251599844788,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s1": {
+     "on base joint lowest": 0.5207790744306647,
+     "on eta lowest": 0.2664413418010061,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "f6_s2": {
+     "on base joint lowest": 3.471370049292099,
+     "on eta lowest": 3.299757422999223,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "zetaQ5": {
+     "on base joint lowest": -0.26056758045840767,
+     "on eta lowest": -0.15785424505258222,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    },
+    "CM-15[-15,1]": {
+     "on base joint lowest": 3.427562340044834,
+     "on eta lowest": 3.5026915756731842,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    },
+    "CM-15[-3,5]": {
+     "on base joint lowest": 0.015351611541886512,
+     "on eta lowest": -0.014160502512247385,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-43[-43,1]": {
+     "on base joint lowest": 0.36051412961204526,
+     "on eta lowest": 0.060488955221574214,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    },
+    "CM-120[-120,1]": {
+     "on base joint lowest": 0.939807694526975,
+     "on eta lowest": 0.9621798913558115,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    },
+    "CM-120[-3,40]": {
+     "on base joint lowest": 1.028044618534433,
+     "on eta lowest": 0.6842999597581514,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-24,5]": {
+     "on base joint lowest": 0.7741641883264639,
+     "on eta lowest": 1.0156676064906063,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-120[-15,8]": {
+     "on base joint lowest": 5.449188978710886,
+     "on eta lowest": 5.332236446414369,
+     "pole part on base joint lowest": 0.0,
+     "pole part on eta lowest": 0.0
+    },
+    "CM-163[-163,1]": {
+     "on base joint lowest": 3.060668209389111,
+     "on eta lowest": 2.8527913109988905,
+     "pole part on base joint lowest": 0.8658682719088732,
+     "pole part on eta lowest": 1.055809803220468
+    }
+   }
+  }
+ }
+}

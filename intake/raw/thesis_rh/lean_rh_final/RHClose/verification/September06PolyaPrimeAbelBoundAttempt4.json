@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaPrimeAbelBound.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaPrimeAbelBound.ilean",
+    "RHClose/PolyaPrimeAbelBound.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 5.482696417020634,
+  "source_sha256": "c23e731ec360300fbafa187043b469bba6c7a2c82d4faaad252c958e6cebd9f9",
+  "output_sha256": "23c9535db7cca3776dc96b378d032acdcb5c27b3012d273ba1f00dc561603da0",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 4096
+}

@@ -1,0 +1,97 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/056b_dh_windowed_audit.sage.py:387: RuntimeWarning: invalid value encountered in divide
+  return np.where(np.abs(t) < _sage_const_1p0 , b*(-_sage_const_2p0 *t)/(den*den), _sage_const_0p0 )
+DH zeros loaded: 122 on-line (T<=200), off-line: 0.808517+85.699348i, 0.650830+114.163343i, 0.574356+166.479306i, 0.724258+176.702461i
+
+==========================================================================
+056b: THE DH WINDOWED AUDIT
+==========================================================================
+
+PART A — convention lock (constants fitted ONCE, checked elsewhere):
+   fitted c_zeta = +3.108241  (log 4pi + gamma = 3.108240)
+   fitted c_chi  = +1.498803  (c_zeta + log 5 = 4.717679)
+   checks at independent probes (identity closure, relative):
+      nu= 5.0 zeta : geom +1.822612e-03  zeros +1.822881e-03  rel dev 1.47e-04
+      nu= 5.0 chi5 : geom +2.170288e-01  zeros +2.170291e-01  rel dev 1.22e-06
+      nu=25.0 zeta : geom +3.562663e-01  zeros +3.562658e-01  rel dev 1.15e-06
+      nu=25.0 chi5 : geom +7.745731e-01  zeros +7.745727e-01  rel dev 5.25e-07
+      nu=40.0 zeta : geom +4.921055e-01  zeros +4.921042e-01  rel dev 2.66e-06
+      nu=40.0 chi5 : geom +8.852729e-01  zeros +8.852716e-01  rel dev 1.51e-06
+
+PART B — the DH identity rail (c_dh fitted at nu=15, checked at all):
+   fitted c_dh = +1.498803  (c_chi + odd-even const shift)
+      nu= 5.0 dh   : geom +2.796339e-01  zeros +2.796342e-01  rel dev 9.57e-07
+      nu=25.0 dh   : geom +7.744237e-01  zeros +7.744233e-01  rel dev 5.29e-07
+      nu=40.0 dh   : geom +9.011956e-01  zeros +9.011943e-01  rel dev 1.46e-06
+      nu=60.0 dh   : geom +1.006512e+00  zeros +1.006509e+00  rel dev 3.01e-06
+
+PART C — single-bump probes near the off-line zeros (post-bugfix):
+   symmetric envelope => the quartet term is PHASE-RIGID POSITIVE
+   (Vp conj(Vm) invariant under the carrier phase) — expectation: no
+   negativity from this family; the table is the control record.
+   --- ell = 2.00 ---
+       nu    | min_phi Q_dh   (phi*/pi) |  min_phi Q_zeta
+      84.000 | +2.5951e+00   (-0.452)  |  +3.3830e+00
+      85.699 | +6.1829e+00   (+0.034)  |  +2.0552e+00
+      86.500 | +5.1566e+00   (-0.126)  |  +2.1111e+00
+     114.163 | +6.0923e+00   (+0.445)  |  +3.0177e+00
+     115.500 | +3.0705e+00   (+0.010)  |  +3.2637e+00
+   --- ell = 4.00 ---
+       nu    | min_phi Q_dh   (phi*/pi) |  min_phi Q_zeta
+      84.000 | +1.3707e+00   (+0.284)  |  +2.1745e+00
+      85.699 | +1.1473e+01   (-0.274)  |  +9.7148e-01
+      86.500 | +2.2207e+00   (+0.157)  |  +1.0822e+00
+     114.163 | +1.0018e+01   (+0.133)  |  +4.6019e+00
+     115.500 | +9.5178e-01   (-0.026)  |  +2.0966e+00
+
+PART C2 — THE WEIL CONSTRUCTION (antisymmetric two-bump, nu at the
+   off-line ordinates; phase-exact minimum; zeta control identical):
+     nu      (a, w)  ell |  min Q_dh      |  min Q_zeta   | sinh^2(eps a)
+     85.699 (3.0,1.5)  4.5 | +3.699463e+00 | +2.292916e+00 |   1.131
+     85.699 (4.0,1.5)  5.5 | +4.205199e+00 | +2.369138e+00 |   2.471
+     85.699 (5.0,2.0)  7.0 | +5.314594e+00 | +2.075591e+00 |   4.979
+     85.699 (6.0,1.5)  7.5 | +4.701864e+00 | +2.380942e+00 |   9.640
+    114.163 (3.0,1.5)  4.5 | +4.619543e+00 | +2.704384e+00 |   1.131
+    114.163 (4.0,1.5)  5.5 | +4.921045e+00 | +2.857544e+00 |   2.471
+    114.163 (5.0,2.0)  7.0 | +5.909992e+00 | +3.018485e+00 |   4.979
+    114.163 (6.0,1.5)  7.5 | +5.138552e+00 | +2.883527e+00 |   9.640
+   [C2 reading: E(sigma) ~ sinh(sigma*a) > 0 at BOTH 1/2 +- eps —
+    the antisymmetric envelope alone cannot flip the sign; the
+    Laplace transform must VANISH at sigma = 1/2.]
+
+PART C3 — THE SIGN-FLIP CONSTRUCTION ((d/dy + 1/2) two-bump):
+     nu      (a, w)  ell  phi/pi |   Q_dh total |  on-line(PSD)  quartet
+     85.699 (4.0,3.5)  7.5  0.00 | +2.43980e-01 | +1.7315e+00  -1.4875e+00
+     85.699 (5.0,3.0)  8.0  0.00 | +6.65271e-01 | +1.8389e+00  -1.1736e+00
+     85.699 (6.0,3.0)  9.0  0.00 | +6.16740e-01 | +1.8552e+00  -1.2385e+00
+     85.699 (8.0,4.0) 12.0  0.00 | -7.84680e-01 | +1.5753e+00  -2.3600e+00  <-- NEGATIVE
+     85.699 (8.0,4.0) 12.0  0.25 | -7.84680e-01 | +1.5753e+00  -2.3600e+00  <-- NEGATIVE
+     85.699 (8.0,4.0) 12.0  0.50 | -7.84680e-01 | +1.5753e+00  -2.3600e+00  <-- NEGATIVE
+     85.699 (10.0,4.0) 14.0  0.00 | -8.46567e-01 | +1.5753e+00  -2.4219e+00  <-- NEGATIVE
+     85.699 (10.0,4.0) 14.0  0.25 | -8.46567e-01 | +1.5753e+00  -2.4219e+00  <-- NEGATIVE
+     85.699 (10.0,4.0) 14.0  0.50 | -8.46567e-01 | +1.5753e+00  -2.4219e+00  <-- NEGATIVE
+    114.163 (4.0,3.5)  7.5  0.00 | +1.57287e+00 | +1.9511e+00  -3.7823e-01
+    114.163 (5.0,3.0)  8.0  0.00 | +1.77399e+00 | +2.0656e+00  -2.9163e-01
+    114.163 (6.0,3.0)  9.0  0.00 | +1.78170e+00 | +2.0783e+00  -2.9656e-01
+    114.163 (8.0,4.0) 12.0  0.00 | +1.36036e+00 | +1.8719e+00  -5.1153e-01
+    114.163 (10.0,4.0) 14.0  0.00 | +1.35799e+00 | +1.8710e+00  -5.1299e-01
+
+   C3 most negative: Q = -8.465671e-01 at (nu, a, w, phi/pi) = (85.699348, 10.0, 4.0, 0.25)
+   zeta control on the SAME probe: Q_zeta = +3.274344e+00  (PSD, >= 0)
+   FAMILY RAIL at (a,w) = (4.0,3.5), ell = 7.5 (ledger n <= 3269017, 115 s):
+      geom +2.517271e-01 vs zeros +2.439801e-01  rel dev 3.18e-02
+   (the negative value at ell = 14 is zero-side; its pipeline is
+    the one rail-certified here — the ledger sieve caps the
+    geometric side at ell = 7.5, stated honestly.)
+
+   most negative DH form: Q = +9.517848e-01 at (nu, ell, phi*/pi, a, w) = (115.500, 4.00, -0.026, None, None)
+
+PART D — the fingerprint at the extremal probe:
+   zero side: on-line (PSD)     : +1.990797e+00
+   zero side: quartets          : +2.323971e+00
+   conductor+const (c*g2)       : +6.794591e+00
+   ledger (DH L_n)              : -1.617024e+01
+   arch (odd)                   : +2.729853e+01
+   TOTAL geom                   : +4.333701e+00
+   composite-lag ledger share   : +7.551193e+00
+
+[JSON -> _out/056b_dh_windowed_audit.json]

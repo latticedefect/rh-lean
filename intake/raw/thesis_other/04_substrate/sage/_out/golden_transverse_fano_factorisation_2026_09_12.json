@@ -1,0 +1,565 @@
+{
+  "all_pass": true,
+  "exact_checks": 39,
+  "checks": [
+    {
+      "name": "golden_relation",
+      "passed": true
+    },
+    {
+      "name": "golden_row_Gram",
+      "passed": true
+    },
+    {
+      "name": "golden_rank_four",
+      "passed": true
+    },
+    {
+      "name": "right_inverse",
+      "passed": true
+    },
+    {
+      "name": "transverse_rank_two",
+      "passed": true
+    },
+    {
+      "name": "transverse_kernel_is_111",
+      "passed": true
+    },
+    {
+      "name": "transverse_row_Gram",
+      "passed": true
+    },
+    {
+      "name": "transverse_orthogonal_projector",
+      "passed": true
+    },
+    {
+      "name": "composite_explicit_matrix",
+      "passed": true
+    },
+    {
+      "name": "composite_Gram",
+      "passed": true
+    },
+    {
+      "name": "composite_rank_two",
+      "passed": true
+    },
+    {
+      "name": "Pi4_orthogonal_projector",
+      "passed": true
+    },
+    {
+      "name": "Pi2_orthogonal_projector",
+      "passed": true
+    },
+    {
+      "name": "nested_projection",
+      "passed": true
+    },
+    {
+      "name": "six_dimensional_kernel_decomposition",
+      "passed": true
+    },
+    {
+      "name": "removed_directions_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "factorisation_residual_zero",
+      "passed": true
+    },
+    {
+      "name": "factorisation_recovery",
+      "passed": true
+    },
+    {
+      "name": "direct_projection_counterexample",
+      "passed": true
+    },
+    {
+      "name": "counterexample_fails_factorisation",
+      "passed": true
+    },
+    {
+      "name": "all_three_channels_enter",
+      "passed": true
+    },
+    {
+      "name": "no_single_real_channel_factorisation",
+      "passed": true
+    },
+    {
+      "name": "complex_extension_has_complex_rank_two",
+      "passed": true
+    },
+    {
+      "name": "complex_structure_squares_to_minus_identity",
+      "passed": true
+    },
+    {
+      "name": "real_transverse_plane_is_totally_real",
+      "passed": true
+    },
+    {
+      "name": "real_transverse_projector_is_not_complex_linear",
+      "passed": true
+    },
+    {
+      "name": "one_colour_planes_are_complex_lines",
+      "passed": true
+    },
+    {
+      "name": "Fano_incidence_counts",
+      "passed": true
+    },
+    {
+      "name": "Fano_three_points_per_line",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_100",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_010",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_110",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_001",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_101",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_011",
+      "passed": true
+    },
+    {
+      "name": "Fano_pairs_and_quotient_111",
+      "passed": true
+    },
+    {
+      "name": "Fano_six_real_projective_line_constraints",
+      "passed": true
+    },
+    {
+      "name": "Fano_seventh_real_line_obstruction",
+      "passed": true
+    },
+    {
+      "name": "Fano_seventh_line_holds_in_characteristic_two",
+      "passed": true
+    }
+  ],
+  "composite_matrix": [
+    [
+      "-1/2*s + 1/2",
+      "1/2*s + 1/2",
+      "-1",
+      "-1/2*s - 3/2",
+      "1/2*s + 1/2",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "1/2*s + 3/2",
+      "1/2*s - 3/2",
+      "-s",
+      "1/2*s - 1/2",
+      "1/2*s + 5/2",
+      "-s - 2",
+      "0",
+      "0"
+    ]
+  ],
+  "kernel_basis": [
+    [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/2*s - 1/2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "0",
+      "-1/2*s + 1/2",
+      "-1/2*s + 1/2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "0",
+      "1/2*s - 1/2",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "Fano_partitions": [
+    {
+      "center": [
+        1,
+        0,
+        0
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        0,
+        1,
+        0
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        1,
+        1,
+        0
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        0,
+        0,
+        1
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        1,
+        0,
+        1
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        0,
+        1,
+        1
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "center": [
+        1,
+        1,
+        1
+      ],
+      "pairs": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_sha256": "96a67cb454c387edb48e6d1149cdc31b2b14880d5b967fe99971c0d43981c04d",
+  "scope": "Exact real-linear maps over Q(sqrt(5)) and finite incidence over F_2; no Kerr metric descent or physical colour-frame identification."
+}

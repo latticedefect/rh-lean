@@ -1,0 +1,134 @@
+RHClose/OctantRealization.lean:83:  have hlim := compactHorizonPairCovariance_tendsto_of_natCofinal hlevels hR0
+RHClose/OctantPolyaLimits.lean:15:* `GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance_tendsto_of_natCofinal`
+RHClose/OctantPolyaLimits.lean:82:        compactHorizonPairCovariance R (G.levelPrime (rung k)) rho f| ≤ ε
+RHClose/OctantPolyaLimits.lean:142:  have hlim := compactHorizonPairCovariance_tendsto_of_natCofinal hlevels hR rho f h0 h1 h2
+RHClose/OctantPolyaLimits.lean:144:      |compactHorizonPairCovariance R (G.levelPrime (rung k)) rho f -
+RHClose/OctantPolyaLimits.lean:154:      (compactHorizonPairCovariance R (G.levelPrime (rung k)) rho f) (variance f polyaMeasure)
+RHClose/OctantPolyaLimits.lean:155:  have t2 := abs_sub_le (compactHorizonPairCovariance R (G.levelPrime (rung k)) rho f)
+RHClose/GoldenHorizonRelativeKernel.lean:87:def compactLowerHorizonPackingEnergy (R : ℝ) (P : ℕ)
+RHClose/GoldenHorizonRelativeKernel.lean:98:    compactLowerHorizonPackingEnergy R P chi f
+RHClose/GoldenHorizonRelativeKernel.lean:211:theorem compactLowerHorizonPackingEnergy_nonneg
+RHClose/GoldenHorizonRelativeKernel.lean:214:    0 ≤ compactLowerHorizonPackingEnergy R P chi f := by
+RHClose/GoldenHorizonRelativeKernel.lean:215:  unfold compactLowerHorizonPackingEnergy
+RHClose/GoldenHorizonRelativeKernel.lean:231:    (compactLowerHorizonPackingEnergy_nonneg R P chi f hchi)
+RHClose/GoldenHorizonRelativeKernel.lean:306:      compactLowerHorizonPackingEnergy R P chi f := by
+RHClose/GoldenHorizonRelativeKernel.lean:308:  unfold compactHorizonPackingEnergy compactLowerHorizonPackingEnergy
+RHClose/GoldenHorizonRelativeKernel.lean:447:theorem compactLowerHorizonPackingEnergy_tendsto_of_natCofinal
+RHClose/GoldenHorizonRelativeKernel.lean:456:    Tendsto (fun i => compactLowerHorizonPackingEnergy R (P i) chi f) l
+RHClose/GoldenHorizonRelativeKernel.lean:486:  have hradial := compactLowerHorizonPackingEnergy_tendsto_of_natCofinal
+RHClose/GoldenHorizonRelativeKernel.lean:574:#print axioms compactLowerHorizonPackingEnergy_nonneg
+RHClose/GoldenHorizonRelativeKernel.lean:585:#print axioms compactLowerHorizonPackingEnergy_tendsto_of_natCofinal
+RHClose/WickCovariance.lean:92:theorem compactHorizonPairCovariance_eq_wickCurvature
+RHClose/WickCovariance.lean:94:    (compactHorizonPairCovariance R P rho f : ℂ) =
+RHClose/WickCovariance.lean:219:      (compactHorizonPairCovariance R P rho f : ℂ) 0 := by
+RHClose/WickCovariance.lean:220:  simpa [compactHorizonPairCovariance] using
+RHClose/WickCovariance.lean:229:#print axioms compactHorizonPairCovariance_eq_wickCurvature
+RHClose/OctantVarianceProfile.lean:257:      compactHorizonPairCovariance R (G.levelPrime (rung k)) (polyaProfile R) f| ≤ ε
+RHClose/TwistedHorizonResidual.lean:46:    compactLowerHorizonPackingEnergy R p (levyTaper (1 / R) R) f -
+RHClose/TwistedHorizonResidual.lean:47:    (1 / 8 : ℝ) * compactHorizonPairCovariance R p (polyaProfile R) f
+RHClose/TwistedHorizonResidual.lean:58:        compactLowerHorizonPackingEnergy R p (levyTaper (1 / R) R) f -
+RHClose/TwistedHorizonResidual.lean:59:        (1 / 8 : ℝ) * compactHorizonPairCovariance R p (polyaProfile R) f := by
+RHClose/TwistedHorizonResidual.lean:86:  have harch := compactLowerHorizonPackingEnergy_tendsto_of_natCofinal hp hR.le
+RHClose/TwistedHorizonResidual.lean:89:  have hcov := compactHorizonPairCovariance_tendsto_of_natCofinal hp hR.le
+RHClose/TwistedHorizonResidual.lean:93:        compactHorizonPairCovariance R (pk k) (polyaProfile R) f)
+RHClose/TwistedHorizonFixedPairLimit.lean:51:  have harch := compactLowerHorizonPackingEnergy_tendsto_of_natCofinal hp hR.le
+RHClose/TwistedHorizonFixedPairLimit.lean:54:  have hcov := compactHorizonPairCovariance_tendsto_of_natCofinal hp hR.le
+RHClose/TwistedHorizonFixedPairLimit.lean:58:        compactHorizonPairCovariance R (pk k) (polyaProfile R) f)
+RHClose/JacquetLanglandsAdelicLift.lean:556:      compactHorizonPairCovariance R P rho f) :
+RHClose/JacquetLanglandsAdelicLift.lean:579:      compactHorizonPairCovariance R P rho f) :
+RHClose/JacquetLanglandsAdelicLift.lean:602:      compactHorizonPairCovariance R P rho f) :
+RHClose/ClippedGlobalClose.lean:48:      (fun k => clippedCoherentTrace (tower k) (metric k)
+RHClose/ClippedGlobalClose.lean:53:      (fun k => clippedOrientationTrace (tower k) (metric k)
+RHClose/ClippedGlobalClose.lean:77:        clippedCoherentTrace (L.tower k) (L.metric k)
+RHClose/ClippedGlobalClose.lean:99:          clippedCoherentTrace (L.tower k) (L.metric k)
+RHClose/ClippedGlobalClose.lean:101:        clippedOrientationTrace (L.tower k) (L.metric k)
+RHClose/ClippedGlobalClose.lean:104:    exact half_clippedCoherentTrace_le_orientation
+RHClose/ClippedGlobalClose.lean:108:        clippedCoherentTrace (L.tower k) (L.metric k)
+RHClose/ClippedGlobalClose.lean:140:        (fun k => clippedCoherentTrace (Sk k) (Mk k)
+RHClose/ClippedGlobalClose.lean:146:        (fun k => clippedOrientationTrace (Sk k) (Mk k)
+RHClose/OrientationPhotonClip.lean:167:def clippedOrientationTrace (coefficient : ℕ → ℝ) : ℝ :=
+RHClose/OrientationPhotonClip.lean:173:def clippedCoherentTrace (coefficient : ℕ → ℝ) : ℝ :=
+RHClose/OrientationPhotonClip.lean:182:    clippedOrientationTrace S M coefficient -
+RHClose/OrientationPhotonClip.lean:183:        (1 / 2 : ℝ) * clippedCoherentTrace S M coefficient =
+RHClose/OrientationPhotonClip.lean:209:          clippedOrientationTrace S M coefficient := by
+RHClose/OrientationPhotonClip.lean:219:    reflectedWard, clippedOrientationTrace, clippedForwardOperator,
+RHClose/OrientationPhotonClip.lean:227:theorem half_clippedCoherentTrace_le_orientation
+RHClose/OrientationPhotonClip.lean:229:    (1 / 2 : ℝ) * clippedCoherentTrace S M coefficient ≤
+RHClose/OrientationPhotonClip.lean:230:      clippedOrientationTrace S M coefficient := by
+RHClose/OrientationPhotonClip.lean:258:#print axioms RHClose.OrientationPhotonClip.half_clippedCoherentTrace_le_orientation
+RHClose/GoldenHorizonCovarianceQuadrature.lean:45:def compactHorizonPairCovariance (R : ℝ) (P : ℕ)
+RHClose/GoldenHorizonCovarianceQuadrature.lean:133:theorem compactHorizonPairCovariance_eq_moments (R : ℝ) (P : ℕ)
+RHClose/GoldenHorizonCovarianceQuadrature.lean:135:    compactHorizonPairCovariance R P rho f =
+RHClose/GoldenHorizonCovarianceQuadrature.lean:161:  rw [compactHorizonPairCovariance, half_weightedPairSq_eq_moments,
+RHClose/GoldenHorizonCovarianceQuadrature.lean:174:theorem compactHorizonPairCovariance_tendsto_of_natCofinal
+RHClose/GoldenHorizonCovarianceQuadrature.lean:181:    Tendsto (fun i => compactHorizonPairCovariance R (P i) rho f) l
+RHClose/GoldenHorizonCovarianceQuadrature.lean:192:  rw [show (fun i => compactHorizonPairCovariance R (P i) rho f) =
+RHClose/GoldenHorizonCovarianceQuadrature.lean:198:    rw [compactHorizonPairCovariance_eq_moments]]
+RHClose/GoldenHorizonCovarianceQuadrature.lean:202:#print axioms compactHorizonPairCovariance_eq_moments
+RHClose/GoldenHorizonCovarianceQuadrature.lean:203:#print axioms compactHorizonPairCovariance_tendsto_of_natCofinal
+RHClose/CoherentHouseholderSplit.lean:134:theorem clippedCoherentTrace_split (d : ℕ → ℝ) :
+RHClose/CoherentHouseholderSplit.lean:135:    clippedCoherentTrace S M (splitCoefficient P d) =
+RHClose/CoherentHouseholderSplit.lean:137:  unfold clippedCoherentTrace
+RHClose/CoherentHouseholderSplit.lean:142:theorem clippedOrientationTrace_split (d : ℕ → ℝ) :
+RHClose/CoherentHouseholderSplit.lean:143:    clippedOrientationTrace S M (splitCoefficient P d) =
+RHClose/CoherentHouseholderSplit.lean:149:  rw [clippedCoherentTrace_split, clipped_difference_split] at h
+RHClose/CoherentHouseholderSplit.lean:186:#print axioms RHClose.CoherentHouseholderSplit.clippedCoherentTrace_split
+RHClose/CoherentHouseholderSplit.lean:187:#print axioms RHClose.CoherentHouseholderSplit.clippedOrientationTrace_split
+RHClose/WardCenteredMatch.lean:9:covariance (`GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance`, a **graph-Laplacian**
+RHClose/WardCenteredMatch.lean:13:1. the covariance has **no diagonal** (`compactHorizonPairCovariance_eq_sum_erase`), while the
+RHClose/WardCenteredMatch.lean:15:2. the covariance **annihilates constants** (`compactHorizonPairCovariance_const`), while the Gram
+RHClose/WardCenteredMatch.lean:132:      compactHorizonPairCovariance R P rho (fun _ => k)) :
+RHClose/WardCenteredMatch.lean:136:  rw [hmatch, compactHorizonPairCovariance_const]
+RHClose/WardCenteredMatch.lean:214:      compactHorizonPairCovariance R P rho (fun _ => kappa)) :
+RHClose/WardCenteredMatch.lean:218:    rw [hmatch, compactHorizonPairCovariance_const]
+RHClose/WardCenteredMatch.lean:346:diagonal (`compactHorizonPairCovariance_eq_sum_erase`). -/
+RHClose/WardCenteredMatch.lean:351:      compactHorizonPairCovariance R P rho g) :
+RHClose/WardCenteredMatch.lean:356:      compactHorizonPairCovariance R P rho g -
+RHClose/WardCenteredMatch.lean:373:      compactHorizonPairCovariance R P rho g) :
+RHClose/WardCenteredMatch.lean:376:      compactHorizonPairCovariance R P rho g -
+RHClose/CanonicalHeckePacketTrace.lean:147:          RHClose.GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance
+RHClose/CanonicalHeckePacketTrace.lean:174:        compactHorizonPairCovariance R (G.levelPrime (rung k)) rho f) :
+RHClose/CanonicalHeckePacketTrace.lean:182:      (fun k ↦ compactHorizonPairCovariance R
+RHClose/CanonicalHeckePacketTrace.lean:187:  exact compactHorizonPairCovariance_tendsto_of_natCofinal
+RHClose/CoherentShellMatch.lean:24:* `GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance R P rho g`
+RHClose/CoherentShellMatch.lean:33:   (`compactHorizonPairCovariance_eq_sum_erase`).  The coherent trace square's tooth
+RHClose/CoherentShellMatch.lean:38:   pair covariance is `0` (`compactHorizonPairCovariance_const`).  A Gram form does not:
+RHClose/CoherentShellMatch.lean:43:   (`compactHorizonPairCovariance_eq_moments`).  The trace square's pair weight is
+RHClose/CoherentShellMatch.lean:104:theorem compactHorizonPairCovariance_diagonal_term (P n : ℕ) (rho f : ℝ → ℝ) :
+RHClose/CoherentShellMatch.lean:112:theorem compactHorizonPairCovariance_eq_sum_erase (R : ℝ) (P : ℕ) (rho f : ℝ → ℝ) :
+RHClose/CoherentShellMatch.lean:113:    compactHorizonPairCovariance R P rho f =
+RHClose/CoherentShellMatch.lean:119:  unfold compactHorizonPairCovariance
+RHClose/CoherentShellMatch.lean:131:theorem compactHorizonPairCovariance_const (R : ℝ) (P : ℕ) (rho : ℝ → ℝ) (c : ℝ) :
+RHClose/CoherentShellMatch.lean:132:    compactHorizonPairCovariance R P rho (fun _ => c) = 0 := by
+RHClose/CoherentShellMatch.lean:133:  unfold compactHorizonPairCovariance
+RHClose/CoherentShellMatch.lean:151:      compactHorizonPairCovariance R P rho (fun _ => c)) :
+RHClose/CoherentShellMatch.lean:159:      rw [hmatch, compactHorizonPairCovariance_const]
+RHClose/CoherentShellMatch.lean:169:diagonal (`compactHorizonPairCovariance_eq_sum_erase`). -/
+RHClose/CoherentShellMatch.lean:174:      compactHorizonPairCovariance R P rho g) :
+RHClose/CoherentShellMatch.lean:176:      compactHorizonPairCovariance R P rho g -
+RHClose/CoherentShellMatch.lean:188:      compactHorizonPairCovariance R P rho g) :
+RHClose/CoherentShellMatch.lean:190:      compactHorizonPairCovariance R P rho g -
+RHClose/CoherentShellMatch.lean:200:(`compactHorizonPairCovariance_eq_moments`).  A match therefore demands that the Brandt
+RHClose/CoherentShellMatch.lean:210:      compactHorizonPairCovariance R P rho g) :
+RHClose/CoherentShellMatch.lean:221:  have hmom := compactHorizonPairCovariance_eq_moments R P rho g
+RHClose/CoherentShellMatch.lean:319:#print axioms compactHorizonPairCovariance_diagonal_term
+RHClose/CoherentShellMatch.lean:320:#print axioms compactHorizonPairCovariance_eq_sum_erase
+RHClose/CoherentShellMatch.lean:321:#print axioms compactHorizonPairCovariance_const
+RHClose/AnthropicFLTTraceAdapter.lean:75:      compactHorizonPairCovariance R P rho f
+RHClose/AnthropicFLTTraceAdapter.lean:83:      compactHorizonPairCovariance R P rho f := by
+RHClose/AnthropicFLTTraceAdapter.lean:88:    _ = compactHorizonPairCovariance R P rho f :=
+RHClose/AnthropicFLTTraceAdapter.lean:110:      (fun k ↦ compactHorizonPairCovariance R
+RHClose/AnthropicFLTTraceAdapter.lean:116:  exact compactHorizonPairCovariance_tendsto_of_natCofinal
+RHClose/CuspVOrientation.lean:152:theorem clippedCoherentTrace_vToRaw_eq_cusp_square (hH : 0 < H) :
+RHClose/CuspVOrientation.lean:153:    clippedCoherentTrace S M
+RHClose/CuspVOrientation.lean:158:  rw [clippedCoherentTrace_split,
+RHClose/CuspVOrientation.lean:187:#print axioms RHClose.CuspVOrientation.clippedCoherentTrace_vToRaw_eq_cusp_square
+RHClose/verification/September20GlobalBalanceAudit.lean:30:    compactLowerHorizonPackingEnergy R p (levyTaper (1 / R) R) f -
+RHClose/verification/September20GlobalBalanceAudit.lean:31:    (1 / 8 : ℝ) * compactHorizonPairCovariance R p (polyaProfile R) f
+RHClose/verification/September20TwistedTransferAxioms.lean:9:#print axioms RHClose.CoherentHouseholderSplit.clippedOrientationTrace_split
+RHClose/verification/September13FiniteAdjacencyAxioms.lean:26:#print axioms RHClose.GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance_eq_moments
+RHClose/verification/September13FiniteAdjacencyAxioms.lean:27:#print axioms RHClose.GoldenHorizonCovarianceQuadrature.compactHorizonPairCovariance_tendsto_of_natCofinal
+RHClose/verification/September26Zeta5Weil/GramConnectionGraph.lean:17:#rhclose_type_users RHClose.GoldenHorizonRelativeKernel.compactLowerHorizonPackingEnergy
+RHClose/verification/September26Zeta5Weil/LimitSupplierSearch.lean:19:  let fragments := ["clippedCoherentTrace", "clippedOrientationTrace",
+RHClose/verification/September24CuspWeld/GlobalBalanceRegression.lean:31:    compactLowerHorizonPackingEnergy R p (levyTaper (1 / R) R) f -
+RHClose/verification/September24CuspWeld/GlobalBalanceRegression.lean:32:    (1 / 8 : ℝ) * compactHorizonPairCovariance R p (polyaProfile R) f

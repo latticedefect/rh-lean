@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "\u0398_Leech/\u0394 = j \u2212 720": true,
+    "pole q\u207b\u00b9 (valuation \u22121)": true,
+    "constant term = 24 = dim Leech = 2\u00b7Z_A": true,
+    "q-coefficient = 196884 (moonshine McKay\u2013Thompson)": true,
+    "196884 = 196883 + 1 (McKay: 1 + Monster smallest irrep)": true,
+    "196884 = 196560 + 324 = kissing_Leech + Z_A\u00b7n_c\u00b3": true,
+    "196883 = 47\u00b759\u00b771": true,
+    "{47,59,71} = three largest supersingular primes": true,
+    "47 = orbit-a prime (framework script 47) \u2208 supersingular primes": true,
+    "15 supersingular primes = dim B\u2082(167) = 15 curves": true,
+    "E4\u00b3 = \u0398_{E8}\u00b3 : q\u00b9 = 720 = 3\u00b7240 = n_c\u00b7kissing_8 (roots of E8\u2295E8\u2295E8)": true,
+    "\u0398_Leech q\u00b9 = 0 (Leech has no roots; \u2212720\u0394 removes exactly the 720)": true,
+    "24 = 3 \u00d7 8 (three E8 \"generations\")": true
+  },
+  "data": {
+    "ThOverDel_coeffs": [
+      1,
+      24,
+      196884,
+      21493760,
+      864299970
+    ],
+    "j_coeffs": [
+      1,
+      744,
+      196884,
+      21493760,
+      864299970
+    ],
+    "324_factor": "12\u00b727 = Z_A\u00b7n_c\u00b3",
+    "196883_factor": "47\u00b759\u00b771",
+    "n_supersingular_primes": 15,
+    "dim_B2_167": 15,
+    "E4cubed_q1": 720
+  },
+  "all_pass": true
+}

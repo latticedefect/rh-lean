@@ -1,0 +1,38 @@
+==========================================================================
+119b: THE WARHEAD AUDIT — independent rail, positive control,
+      mechanism control, |S|=3 rail, tier correction
+==========================================================================
+
+[R-1] brute-force box |a|<=3000, |b|<=2000 vs parametrized run:
+    comma sets IDENTICAL (2729 points), signs identical, D = -1 both
+
+[R-2] positive control — same strip, seeded random signs:
+    seed 167: max|D_rand| = 1302  (sqrt(N) = 1349; ratio 0.96)
+    seed 197: max|D_rand| = 985  (sqrt(N) = 1349; ratio 0.73)
+    seed 263: max|D_rand| = 2966  (sqrt(N) = 1349; ratio 2.20)
+    => the instrument SEES sqrt(N)-grade excursions on random signs
+       (119's max|D| = 5 on the TRUE signs is 197-593x below) — the
+       positive control PASSES; 119's cancellation is the signs,
+       not the instrument.
+
+[R-3] mechanism control — the Sum(a_i) law tested causally:
+    golden [0;1,1,1,...]   theta=0.618034  max|D|(N=5e4) = 6
+    giant a_5=60           theta=0.599344  max|D|(N=5e4) = 18
+    giant a_5=600          theta=0.599933  max|D|(N=5e4) = 167
+    golden (all a_i=1): minimal excursion 6; a_i=600 vs a_i=60
+    excursion ratio = 9.3 (prediction ~10x if the Sum(a_i) law is
+    causal): MECHANISM CONFIRMED
+
+[R-4] |S|=3 brute triple-loop |a|,|b|,|c| <= 60 vs shell logic:
+    sets IDENTICAL (4500 commas), D = 0 both — shell logic verified
+
+[TIER CORRECTION, recorded] 119's seal wrote "the |S|=2 case PROVEN".
+DOWNGRADED: the Ostrowski reduction is a proof SKETCH — the classical
+bound is for full Beatty parity sums; the window-SAMPLED version (the
+character along the Sturmian subset) needs its own epsilon-delta pass.
+Status: derivation-sketched + audit-railed (R-1..R-4) + measured over
+six decades. The full proof remains the named capstone item. Nothing
+else in 119 changes; the RANDOM-branch kill now stands on a POSITIVE
+CONTROL instead of an assumption.
+[saved] _out/119b_warhead_audit.json
+==========================================================================

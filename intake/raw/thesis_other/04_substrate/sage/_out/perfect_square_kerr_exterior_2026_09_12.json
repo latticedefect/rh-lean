@@ -1,0 +1,152 @@
+{
+  "checks": [
+    {
+      "name": "actual_Brandt_dimension",
+      "passed": true
+    },
+    {
+      "name": "positive_Brandt_weights",
+      "passed": true
+    },
+    {
+      "name": "nonnegative_transition_weights",
+      "passed": true
+    },
+    {
+      "name": "Ward_right_kernel",
+      "passed": true
+    },
+    {
+      "name": "weighted_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "connected_kernel_dimension",
+      "passed": true
+    },
+    {
+      "name": "Ward_left_kernel",
+      "passed": true
+    },
+    {
+      "name": "carre_du_champ_identity",
+      "passed": true
+    },
+    {
+      "name": "weighted_Dirichlet_identity",
+      "passed": true
+    },
+    {
+      "name": "summed_gamma_is_Dirichlet_energy",
+      "passed": true
+    },
+    {
+      "name": "zero_square_Ward_identity",
+      "passed": true
+    },
+    {
+      "name": "uniform_fields_have_zero_action",
+      "passed": true
+    },
+    {
+      "name": "action_has_exact_constant_shift_symmetry",
+      "passed": true
+    },
+    {
+      "name": "gradient_flow_preserves_weighted_mean",
+      "passed": true
+    },
+    {
+      "name": "uniform_state_Hessian",
+      "passed": true
+    },
+    {
+      "name": "linearized_gradient_flow_operator",
+      "passed": true
+    },
+    {
+      "name": "quadratic_action_coefficient",
+      "passed": true
+    },
+    {
+      "name": "exact_nonnegative_spectrum",
+      "passed": true
+    },
+    {
+      "name": "golden_H_eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "golden_Hessian_eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "Kerr_exponential_chain_rule",
+      "passed": true
+    },
+    {
+      "name": "full_auxiliary_equation_weighted_divergence",
+      "passed": true
+    },
+    {
+      "name": "weighted_energy_product_rule",
+      "passed": true
+    },
+    {
+      "name": "harmonic_energy_product_rule",
+      "passed": true
+    },
+    {
+      "name": "zero_square_branch_stress_vanishes",
+      "passed": true
+    },
+    {
+      "name": "auxiliary_kinetic_determinant",
+      "passed": true
+    },
+    {
+      "name": "constant_background_kinetic_inertia",
+      "passed": true
+    },
+    {
+      "name": "subextremal_radial_harmonic_primitive",
+      "passed": true
+    },
+    {
+      "name": "extremal_radial_harmonic_primitive",
+      "passed": true
+    },
+    {
+      "name": "time_dependent_subextremal_horizon_cancellation",
+      "passed": true
+    },
+    {
+      "name": "time_dependent_extremal_residual_pole",
+      "passed": true
+    },
+    {
+      "name": "Minkowski_positive_wave_harmonic",
+      "passed": true
+    },
+    {
+      "name": "fourth_order_secular_mode",
+      "passed": true
+    }
+  ],
+  "exact_checks": 33,
+  "all_pass": true,
+  "Brandt_characteristic_polynomial": "x^15 - 4*x^14 - 17*x^13 + 78*x^12 + 99*x^11 - 578*x^10 - 212*x^9 + 2066*x^8 + 10*x^7 - 3778*x^6 + 550*x^5 + 3351*x^4 - 710*x^3 - 1113*x^2 + 324*x + 27",
+  "H_gap_minpoly": "x^12 - 34*x^11 + 511*x^10 - 4473*x^9 + 25294*x^8 - 96891*x^7 + 256448*x^6 - 469770*x^5 + 587217*x^4 - 484820*x^3 + 248699*x^2 - 70386*x + 8217",
+  "H_gap_decimal": "0.360673320508573164723167551891",
+  "Hessian_gap_decimal": "0.130085244126679943825870107590",
+  "golden_Hessian_eigenvalues": [
+    "(27-7*sqrt(5))/2",
+    "(27+7*sqrt(5))/2"
+  ],
+  "source_sha256": "2b71d0e5cfd2583357ce9c7aad30412b8f13e2b69e9c574c926575d63528fc99",
+  "input_sha256": {
+    "194_perfect_square_maxwell_bianchi_completion.sage": "b6a0799835bb60acc91cdd1ea532ab16e55696b4dbbcefb2834047277a0b4187",
+    "202_projection_gravity_clock_test.sage": "3a35abc76a0c4bbe7d5ad6de783fd3c2ffb2842ef359f08da0863db435f4e653"
+  },
+  "scope": "Exact graph identities and continuum operator identities. Boundary proofs are in the companion note. Physical dimensional reduction and Lorentzian stability are not certified."
+}

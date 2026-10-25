@@ -1,0 +1,1949 @@
+{
+  "source_sha256": "44e9ae5091bdc299a9aab0eda756611cf62c1ec2e64f7ba64a50f695f7df24a7",
+  "arithmetic": "exact rational matrices and polynomials",
+  "levels": [
+    {
+      "level": 23,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-2"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 - 5",
+          "matrix": [
+            [
+              "-3",
+              "-4"
+            ],
+            [
+              "1",
+              "3"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "-5",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 + u^2 + 1",
+          "dimension_from_phase": null
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 + 2*x - 4",
+          "matrix": [
+            [
+              "2",
+              "4"
+            ],
+            [
+              "-1",
+              "-4"
+            ]
+          ],
+          "trace": "-2",
+          "determinant": "-4",
+          "orbit_trace_phase": "1/5",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 + 10*u^3 + 6*u^2 + 2*u + 1",
+          "dimension_from_phase": "10"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 - 2*x - 4",
+          "matrix": [
+            [
+              "4",
+              "4"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "-4",
+          "orbit_trace_phase": "1/7",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 - 14*u^3 + 10*u^2 - 2*u + 1",
+          "dimension_from_phase": "14"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 + 6*x + 4",
+          "matrix": [
+            [
+              "-6",
+              "-4"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "trace": "-6",
+          "determinant": "4",
+          "orbit_trace_phase": "9/11",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 + 66*u^3 + 26*u^2 + 6*u + 1",
+          "dimension_from_phase": "22/9"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 - 6*x + 9",
+          "matrix": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "0",
+              "3"
+            ]
+          ],
+          "trace": "6",
+          "determinant": "9",
+          "orbit_trace_phase": "9/13",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 - 78*u^3 + 35*u^2 - 6*u + 1",
+          "dimension_from_phase": "26/9"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 - 6*x + 4",
+          "matrix": [
+            [
+              "0",
+              "-4"
+            ],
+            [
+              "1",
+              "6"
+            ]
+          ],
+          "trace": "6",
+          "determinant": "4",
+          "orbit_trace_phase": "9/17",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 - 102*u^3 + 38*u^2 - 6*u + 1",
+          "dimension_from_phase": "34/9"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 + 4*x + 4",
+          "matrix": [
+            [
+              "-2",
+              "0"
+            ],
+            [
+              "0",
+              "-2"
+            ]
+          ],
+          "trace": "-4",
+          "determinant": "4",
+          "orbit_trace_phase": "4/19",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 + 76*u^3 + 42*u^2 + 4*u + 1",
+          "dimension_from_phase": "19/2"
+        }
+      ]
+    },
+    {
+      "level": 67,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-2"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 - x - 1",
+          "matrix": [
+            [
+              "2",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-1"
+            ]
+          ],
+          "trace": "1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/12",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 - 3*u^3 + 5*u^2 - u + 1",
+          "dimension_from_phase": "24"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 - 4*x - 1",
+          "matrix": [
+            [
+              "-1",
+              "-4"
+            ],
+            [
+              "1",
+              "5"
+            ]
+          ],
+          "trace": "4",
+          "determinant": "-1",
+          "orbit_trace_phase": "4/5",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 - 20*u^3 + 9*u^2 - 4*u + 1",
+          "dimension_from_phase": "5/2"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 - x - 1",
+          "matrix": [
+            [
+              "-1",
+              "-2"
+            ],
+            [
+              "1/2",
+              "2"
+            ]
+          ],
+          "trace": "1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/28",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 - 7*u^3 + 13*u^2 - u + 1",
+          "dimension_from_phase": "56"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 - 2*x + 1",
+          "matrix": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "1",
+          "orbit_trace_phase": "1/11",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 - 22*u^3 + 23*u^2 - 2*u + 1",
+          "dimension_from_phase": "22"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-2"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/52",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 + 13*u^3 + 25*u^2 + u + 1",
+          "dimension_from_phase": "104"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 - 6*x + 4",
+          "matrix": [
+            [
+              "0",
+              "-4"
+            ],
+            [
+              "1",
+              "6"
+            ]
+          ],
+          "trace": "6",
+          "determinant": "4",
+          "orbit_trace_phase": "9/17",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 - 102*u^3 + 38*u^2 - 6*u + 1",
+          "dimension_from_phase": "34/9"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 + 11*x + 29",
+          "matrix": [
+            [
+              "-4",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-7"
+            ]
+          ],
+          "trace": "-11",
+          "determinant": "29",
+          "orbit_trace_phase": "121/76",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 + 209*u^3 + 67*u^2 + 11*u + 1",
+          "dimension_from_phase": "152/121"
+        }
+      ]
+    },
+    {
+      "level": 107,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "0",
+              "-1"
+            ],
+            [
+              "-1",
+              "-1"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 + 3*x + 1",
+          "matrix": [
+            [
+              "-2",
+              "1"
+            ],
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "trace": "-3",
+          "determinant": "1",
+          "orbit_trace_phase": "3/4",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 + 9*u^3 + 7*u^2 + 3*u + 1",
+          "dimension_from_phase": "8/3"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 + 3*x + 1",
+          "matrix": [
+            [
+              "-2",
+              "1"
+            ],
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "trace": "-3",
+          "determinant": "1",
+          "orbit_trace_phase": "9/20",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 + 15*u^3 + 11*u^2 + 3*u + 1",
+          "dimension_from_phase": "40/9"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 + 4*x - 1",
+          "matrix": [
+            [
+              "-1",
+              "-2"
+            ],
+            [
+              "-2",
+              "-3"
+            ]
+          ],
+          "trace": "-4",
+          "determinant": "-1",
+          "orbit_trace_phase": "4/7",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 + 28*u^3 + 13*u^2 + 4*u + 1",
+          "dimension_from_phase": "7/2"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 - 4*x - 1",
+          "matrix": [
+            [
+              "3",
+              "-2"
+            ],
+            [
+              "-2",
+              "1"
+            ]
+          ],
+          "trace": "4",
+          "determinant": "-1",
+          "orbit_trace_phase": "4/11",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 - 44*u^3 + 21*u^2 - 4*u + 1",
+          "dimension_from_phase": "11/2"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 + 12*x + 36",
+          "matrix": [
+            [
+              "-6",
+              "0"
+            ],
+            [
+              "0",
+              "-6"
+            ]
+          ],
+          "trace": "-12",
+          "determinant": "36",
+          "orbit_trace_phase": "36/13",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 + 156*u^3 + 62*u^2 + 12*u + 1",
+          "dimension_from_phase": "13/18"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 + 3*x + 1",
+          "matrix": [
+            [
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ],
+          "trace": "-3",
+          "determinant": "1",
+          "orbit_trace_phase": "9/68",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 + 51*u^3 + 35*u^2 + 3*u + 1",
+          "dimension_from_phase": "136/9"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 - 2*x - 44",
+          "matrix": [
+            [
+              "-2",
+              "6"
+            ],
+            [
+              "6",
+              "4"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "-44",
+          "orbit_trace_phase": "1/19",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 - 38*u^3 - 6*u^2 - 2*u + 1",
+          "dimension_from_phase": "38"
+        }
+      ]
+    },
+    {
+      "level": 167,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": true,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "0",
+              "-1"
+            ],
+            [
+              "-1",
+              "-1"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/12",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 + 3*u^3 + 5*u^2 + u + 1",
+          "dimension_from_phase": "24"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 + 2*x + 1",
+          "matrix": [
+            [
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          "trace": "-2",
+          "determinant": "1",
+          "orbit_trace_phase": "1/5",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 + 10*u^3 + 11*u^2 + 2*u + 1",
+          "dimension_from_phase": "10"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 + 5*x + 5",
+          "matrix": [
+            [
+              "-2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-3"
+            ]
+          ],
+          "trace": "-5",
+          "determinant": "5",
+          "orbit_trace_phase": "25/28",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 + 35*u^3 + 19*u^2 + 5*u + 1",
+          "dimension_from_phase": "56/25"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2",
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "0",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 + 22*u^2 + 1",
+          "dimension_from_phase": null
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 + 5*x + 5",
+          "matrix": [
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "1",
+              "-2"
+            ]
+          ],
+          "trace": "-5",
+          "determinant": "5",
+          "orbit_trace_phase": "25/52",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 + 65*u^3 + 31*u^2 + 5*u + 1",
+          "dimension_from_phase": "104/25"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 + 5*x + 5",
+          "matrix": [
+            [
+              "-2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-3"
+            ]
+          ],
+          "trace": "-5",
+          "determinant": "5",
+          "orbit_trace_phase": "25/68",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 + 85*u^3 + 39*u^2 + 5*u + 1",
+          "dimension_from_phase": "136/25"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 - 20",
+          "matrix": [
+            [
+              "2",
+              "-4"
+            ],
+            [
+              "-4",
+              "-2"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "-20",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 + 18*u^2 + 1",
+          "dimension_from_phase": null
+        }
+      ]
+    },
+    {
+      "level": 191,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 + 2*x + 1",
+          "matrix": [
+            [
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          "trace": "-2",
+          "determinant": "1",
+          "orbit_trace_phase": "1/3",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 + 6*u^3 + 7*u^2 + 2*u + 1",
+          "dimension_from_phase": "6"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/20",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 + 5*u^3 + 9*u^2 + u + 1",
+          "dimension_from_phase": "40"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "-1",
+              "-1"
+            ],
+            [
+              "-1",
+              "0"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/28",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 + 7*u^3 + 13*u^2 + u + 1",
+          "dimension_from_phase": "56"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "-1"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/44",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 + 11*u^3 + 21*u^2 + u + 1",
+          "dimension_from_phase": "88"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 + 7*x + 1",
+          "matrix": [
+            [
+              "-2",
+              "3"
+            ],
+            [
+              "3",
+              "-5"
+            ]
+          ],
+          "trace": "-7",
+          "determinant": "1",
+          "orbit_trace_phase": "49/52",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 + 91*u^3 + 27*u^2 + 7*u + 1",
+          "dimension_from_phase": "104/49"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2",
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "0",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 + 34*u^2 + 1",
+          "dimension_from_phase": null
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 + 6*x + 9",
+          "matrix": [
+            [
+              "-3",
+              "0"
+            ],
+            [
+              "0",
+              "-3"
+            ]
+          ],
+          "trace": "-6",
+          "determinant": "9",
+          "orbit_trace_phase": "9/19",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 + 114*u^3 + 47*u^2 + 6*u + 1",
+          "dimension_from_phase": "38/9"
+        }
+      ]
+    },
+    {
+      "level": 199,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "1",
+              "2"
+            ],
+            [
+              "-1/2",
+              "-2"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 - 4*x + 4",
+          "matrix": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "2"
+            ]
+          ],
+          "trace": "4",
+          "determinant": "4",
+          "orbit_trace_phase": "4/3",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 - 12*u^3 + 10*u^2 - 4*u + 1",
+          "dimension_from_phase": "3/2"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 - 6*x + 9",
+          "matrix": [
+            [
+              "3",
+              "0"
+            ],
+            [
+              "0",
+              "3"
+            ]
+          ],
+          "trace": "6",
+          "determinant": "9",
+          "orbit_trace_phase": "9/5",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 - 30*u^3 + 19*u^2 - 6*u + 1",
+          "dimension_from_phase": "10/9"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2",
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "0",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 + 14*u^2 + 1",
+          "dimension_from_phase": null
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 + 6*x + 4",
+          "matrix": [
+            [
+              "0",
+              "4"
+            ],
+            [
+              "-1",
+              "-6"
+            ]
+          ],
+          "trace": "-6",
+          "determinant": "4",
+          "orbit_trace_phase": "9/11",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 + 66*u^3 + 26*u^2 + 6*u + 1",
+          "dimension_from_phase": "22/9"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2 - 2*x - 19",
+          "matrix": [
+            [
+              "-5",
+              "-8"
+            ],
+            [
+              "2",
+              "7"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "-19",
+          "orbit_trace_phase": "1/13",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 - 26*u^3 + 7*u^2 - 2*u + 1",
+          "dimension_from_phase": "26"
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 - 2*x - 4",
+          "matrix": [
+            [
+              "-2",
+              "-4"
+            ],
+            [
+              "1",
+              "4"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "-4",
+          "orbit_trace_phase": "1/17",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 - 34*u^3 + 30*u^2 - 2*u + 1",
+          "dimension_from_phase": "34"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 - 2*x - 44",
+          "matrix": [
+            [
+              "10",
+              "12"
+            ],
+            [
+              "-3",
+              "-8"
+            ]
+          ],
+          "trace": "2",
+          "determinant": "-44",
+          "orbit_trace_phase": "1/19",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 - 38*u^3 - 6*u^2 - 2*u + 1",
+          "dimension_from_phase": "38"
+        }
+      ]
+    },
+    {
+      "level": 251,
+      "golden_dimension": 4,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^4 + 2*x^3 - x^2 - 2*x + 1",
+          "matrix": [
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "-1"
+            ],
+            [
+              "0",
+              "0",
+              "-1",
+              "-1"
+            ]
+          ]
+        },
+        {
+          "q": 3,
+          "charpoly": "x^4 + 2*x^3 - 2*x^2 - 3*x + 1",
+          "matrix": [
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "0",
+              "-1",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "-1"
+            ]
+          ]
+        },
+        {
+          "q": 5,
+          "charpoly": "x^4 + 3*x^3 - 2*x^2 - 2*x + 1",
+          "matrix": [
+            [
+              "-2",
+              "-1",
+              "1",
+              "-1"
+            ],
+            [
+              "-1",
+              "-1",
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "-1",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        },
+        {
+          "q": 7,
+          "charpoly": "x^4 + 3*x^3 - 5*x^2 - 19*x - 11",
+          "matrix": [
+            [
+              "-1",
+              "0",
+              "-1",
+              "-1"
+            ],
+            [
+              "0",
+              "-1",
+              "1",
+              "2"
+            ],
+            [
+              "-1",
+              "1",
+              "-1",
+              "1"
+            ],
+            [
+              "-1",
+              "2",
+              "1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "q": 11,
+          "charpoly": "x^4 + 3*x^3 - 4*x - 1",
+          "matrix": [
+            [
+              "0",
+              "1",
+              "-1",
+              "0"
+            ],
+            [
+              "1",
+              "-1",
+              "0",
+              "1"
+            ],
+            [
+              "-1",
+              "0",
+              "-1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "-1"
+            ]
+          ]
+        },
+        {
+          "q": 13,
+          "charpoly": "x^4 + 12*x^3 + 48*x^2 + 77*x + 41",
+          "matrix": [
+            [
+              "-2",
+              "1",
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "-3",
+              "-1",
+              "-1"
+            ],
+            [
+              "0",
+              "-1",
+              "-3",
+              "-1"
+            ],
+            [
+              "1",
+              "-1",
+              "-1",
+              "-4"
+            ]
+          ]
+        },
+        {
+          "q": 17,
+          "charpoly": "x^4 - x^3 - 24*x^2 + 34*x + 31",
+          "matrix": [
+            [
+              "2",
+              "1",
+              "-3",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "-1",
+              "2"
+            ],
+            [
+              "-3",
+              "-1",
+              "-2",
+              "2"
+            ],
+            [
+              "1",
+              "2",
+              "2",
+              "0"
+            ]
+          ]
+        },
+        {
+          "q": 19,
+          "charpoly": "x^4 + 9*x^3 - 3*x^2 - 89*x + 101",
+          "matrix": [
+            [
+              "-3",
+              "-1",
+              "3",
+              "1"
+            ],
+            [
+              "-1",
+              "-2",
+              "-1",
+              "-4"
+            ],
+            [
+              "3",
+              "-1",
+              "-1",
+              "-2"
+            ],
+            [
+              "1",
+              "-4",
+              "-2",
+              "-3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "level": 383,
+      "golden_dimension": 2,
+      "T3_equals_conjugate_T2": false,
+      "T3_equals_T2": false,
+      "teeth": [
+        {
+          "q": 2,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "-2",
+              "1"
+            ],
+            [
+              "-1",
+              "1"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/8",
+          "inverse_edge_square": "1/8",
+          "local_factor": "4*u^4 + 2*u^3 + 3*u^2 + u + 1",
+          "dimension_from_phase": "16"
+        },
+        {
+          "q": 3,
+          "charpoly": "x^2 + 3*x + 1",
+          "matrix": [
+            [
+              "-3",
+              "1"
+            ],
+            [
+              "-1",
+              "0"
+            ]
+          ],
+          "trace": "-3",
+          "determinant": "1",
+          "orbit_trace_phase": "3/4",
+          "inverse_edge_square": "1/12",
+          "local_factor": "9*u^4 + 9*u^3 + 7*u^2 + 3*u + 1",
+          "dimension_from_phase": "8/3"
+        },
+        {
+          "q": 5,
+          "charpoly": "x^2 - x - 1",
+          "matrix": [
+            [
+              "-1",
+              "1"
+            ],
+            [
+              "-1",
+              "2"
+            ]
+          ],
+          "trace": "1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/20",
+          "inverse_edge_square": "1/20",
+          "local_factor": "25*u^4 - 5*u^3 + 9*u^2 - u + 1",
+          "dimension_from_phase": "40"
+        },
+        {
+          "q": 7,
+          "charpoly": "x^2 + 4*x - 1",
+          "matrix": [
+            [
+              "1",
+              "-2"
+            ],
+            [
+              "2",
+              "-5"
+            ]
+          ],
+          "trace": "-4",
+          "determinant": "-1",
+          "orbit_trace_phase": "4/7",
+          "inverse_edge_square": "1/28",
+          "local_factor": "49*u^4 + 28*u^3 + 13*u^2 + 4*u + 1",
+          "dimension_from_phase": "7/2"
+        },
+        {
+          "q": 11,
+          "charpoly": "x^2 - 5*x + 5",
+          "matrix": [
+            [
+              "4",
+              "-1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          "trace": "5",
+          "determinant": "5",
+          "orbit_trace_phase": "25/44",
+          "inverse_edge_square": "1/44",
+          "local_factor": "121*u^4 - 55*u^3 + 27*u^2 - 5*u + 1",
+          "dimension_from_phase": "88/25"
+        },
+        {
+          "q": 13,
+          "charpoly": "x^2",
+          "matrix": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "trace": "0",
+          "determinant": "0",
+          "orbit_trace_phase": "0",
+          "inverse_edge_square": "1/52",
+          "local_factor": "169*u^4 + 26*u^2 + 1",
+          "dimension_from_phase": null
+        },
+        {
+          "q": 17,
+          "charpoly": "x^2 + 10*x + 20",
+          "matrix": [
+            [
+              "-2",
+              "-2"
+            ],
+            [
+              "2",
+              "-8"
+            ]
+          ],
+          "trace": "-10",
+          "determinant": "20",
+          "orbit_trace_phase": "25/17",
+          "inverse_edge_square": "1/68",
+          "local_factor": "289*u^4 + 170*u^3 + 54*u^2 + 10*u + 1",
+          "dimension_from_phase": "34/25"
+        },
+        {
+          "q": 19,
+          "charpoly": "x^2 + x - 1",
+          "matrix": [
+            [
+              "1",
+              "-1"
+            ],
+            [
+              "1",
+              "-2"
+            ]
+          ],
+          "trace": "-1",
+          "determinant": "-1",
+          "orbit_trace_phase": "1/76",
+          "inverse_edge_square": "1/76",
+          "local_factor": "361*u^4 + 19*u^3 + 37*u^2 + u + 1",
+          "dimension_from_phase": "152"
+        }
+      ]
+    }
+  ],
+  "dimension_table": [
+    {
+      "dimension": 4,
+      "spin_count": 1,
+      "coefficient": "1/2",
+      "q_from_inverse_edge": "1/2"
+    },
+    {
+      "dimension": 8,
+      "spin_count": 3,
+      "coefficient": "1/4",
+      "q_from_inverse_edge": "1"
+    },
+    {
+      "dimension": 16,
+      "spin_count": 7,
+      "coefficient": "1/8",
+      "q_from_inverse_edge": "2"
+    },
+    {
+      "dimension": 24,
+      "spin_count": 11,
+      "coefficient": "1/12",
+      "q_from_inverse_edge": "3"
+    },
+    {
+      "dimension": 32,
+      "spin_count": 15,
+      "coefficient": "1/16",
+      "q_from_inverse_edge": "4"
+    },
+    {
+      "dimension": 40,
+      "spin_count": 19,
+      "coefficient": "1/20",
+      "q_from_inverse_edge": "5"
+    },
+    {
+      "dimension": 56,
+      "spin_count": 27,
+      "coefficient": "1/28",
+      "q_from_inverse_edge": "7"
+    }
+  ],
+  "golden_power_traces": [
+    {
+      "power": 1,
+      "trace": "-1"
+    },
+    {
+      "power": 2,
+      "trace": "3"
+    },
+    {
+      "power": 3,
+      "trace": "-4"
+    },
+    {
+      "power": 4,
+      "trace": "7"
+    },
+    {
+      "power": 5,
+      "trace": "-11"
+    },
+    {
+      "power": 6,
+      "trace": "18"
+    },
+    {
+      "power": 7,
+      "trace": "-29"
+    },
+    {
+      "power": 8,
+      "trace": "47"
+    },
+    {
+      "power": 9,
+      "trace": "-76"
+    },
+    {
+      "power": 10,
+      "trace": "123"
+    },
+    {
+      "power": 11,
+      "trace": "-199"
+    },
+    {
+      "power": 12,
+      "trace": "322"
+    }
+  ],
+  "angular_momentum_projectors": [
+    {
+      "dimension": 4,
+      "spin_planes": 1,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/2"
+    },
+    {
+      "dimension": 5,
+      "spin_planes": 2,
+      "leftover_dimension": 1,
+      "normalized_trace": "1/5"
+    },
+    {
+      "dimension": 6,
+      "spin_planes": 2,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/3"
+    },
+    {
+      "dimension": 7,
+      "spin_planes": 3,
+      "leftover_dimension": 1,
+      "normalized_trace": "1/7"
+    },
+    {
+      "dimension": 8,
+      "spin_planes": 3,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/4"
+    },
+    {
+      "dimension": 16,
+      "spin_planes": 7,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/8"
+    },
+    {
+      "dimension": 24,
+      "spin_planes": 11,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/12"
+    },
+    {
+      "dimension": 32,
+      "spin_planes": 15,
+      "leftover_dimension": 2,
+      "normalized_trace": "1/16"
+    }
+  ],
+  "checks": [
+    "23_golden_polynomial",
+    "23_2_invariant",
+    "23_2_reversible",
+    "23_2_commutes",
+    "23_2_local_factor",
+    "23_3_invariant",
+    "23_3_reversible",
+    "23_3_commutes",
+    "23_3_local_factor",
+    "23_5_invariant",
+    "23_5_reversible",
+    "23_5_commutes",
+    "23_5_local_factor",
+    "23_7_invariant",
+    "23_7_reversible",
+    "23_7_commutes",
+    "23_7_local_factor",
+    "23_11_invariant",
+    "23_11_reversible",
+    "23_11_commutes",
+    "23_11_local_factor",
+    "23_13_invariant",
+    "23_13_reversible",
+    "23_13_commutes",
+    "23_13_local_factor",
+    "23_17_invariant",
+    "23_17_reversible",
+    "23_17_commutes",
+    "23_17_local_factor",
+    "23_19_invariant",
+    "23_19_reversible",
+    "23_19_commutes",
+    "23_19_local_factor",
+    "23_laplacian_sum_equivalence",
+    "67_golden_polynomial",
+    "67_2_invariant",
+    "67_2_reversible",
+    "67_2_commutes",
+    "67_2_local_factor",
+    "67_3_invariant",
+    "67_3_reversible",
+    "67_3_commutes",
+    "67_3_local_factor",
+    "67_5_invariant",
+    "67_5_reversible",
+    "67_5_commutes",
+    "67_5_local_factor",
+    "67_7_invariant",
+    "67_7_reversible",
+    "67_7_commutes",
+    "67_7_local_factor",
+    "67_11_invariant",
+    "67_11_reversible",
+    "67_11_commutes",
+    "67_11_local_factor",
+    "67_13_invariant",
+    "67_13_reversible",
+    "67_13_commutes",
+    "67_13_local_factor",
+    "67_17_invariant",
+    "67_17_reversible",
+    "67_17_commutes",
+    "67_17_local_factor",
+    "67_19_invariant",
+    "67_19_reversible",
+    "67_19_commutes",
+    "67_19_local_factor",
+    "67_laplacian_sum_equivalence",
+    "107_golden_polynomial",
+    "107_2_invariant",
+    "107_2_reversible",
+    "107_2_commutes",
+    "107_2_local_factor",
+    "107_3_invariant",
+    "107_3_reversible",
+    "107_3_commutes",
+    "107_3_local_factor",
+    "107_5_invariant",
+    "107_5_reversible",
+    "107_5_commutes",
+    "107_5_local_factor",
+    "107_7_invariant",
+    "107_7_reversible",
+    "107_7_commutes",
+    "107_7_local_factor",
+    "107_11_invariant",
+    "107_11_reversible",
+    "107_11_commutes",
+    "107_11_local_factor",
+    "107_13_invariant",
+    "107_13_reversible",
+    "107_13_commutes",
+    "107_13_local_factor",
+    "107_17_invariant",
+    "107_17_reversible",
+    "107_17_commutes",
+    "107_17_local_factor",
+    "107_19_invariant",
+    "107_19_reversible",
+    "107_19_commutes",
+    "107_19_local_factor",
+    "107_laplacian_sum_equivalence",
+    "167_golden_polynomial",
+    "167_2_invariant",
+    "167_2_reversible",
+    "167_2_commutes",
+    "167_2_local_factor",
+    "167_3_invariant",
+    "167_3_reversible",
+    "167_3_commutes",
+    "167_3_local_factor",
+    "167_5_invariant",
+    "167_5_reversible",
+    "167_5_commutes",
+    "167_5_local_factor",
+    "167_7_invariant",
+    "167_7_reversible",
+    "167_7_commutes",
+    "167_7_local_factor",
+    "167_11_invariant",
+    "167_11_reversible",
+    "167_11_commutes",
+    "167_11_local_factor",
+    "167_13_invariant",
+    "167_13_reversible",
+    "167_13_commutes",
+    "167_13_local_factor",
+    "167_17_invariant",
+    "167_17_reversible",
+    "167_17_commutes",
+    "167_17_local_factor",
+    "167_19_invariant",
+    "167_19_reversible",
+    "167_19_commutes",
+    "167_19_local_factor",
+    "167_laplacian_sum_equivalence",
+    "167_golden_centered_square",
+    "167_opposite_centered_parts",
+    "167_laplacian_product",
+    "167_equal_weight_flatness",
+    "167_centered_square",
+    "167_T5_scalar",
+    "167_T7_shift",
+    "167_inverse_edge_weighted_pair",
+    "167_doubled_swap_involution",
+    "167_doubled_centered_anticommutation",
+    "167_summed_charpoly",
+    "167_direct_sum_charpoly",
+    "167_golden_power_trace_1",
+    "167_golden_power_trace_2",
+    "167_golden_power_trace_3",
+    "167_golden_power_trace_4",
+    "167_golden_power_trace_5",
+    "167_golden_power_trace_6",
+    "167_golden_power_trace_7",
+    "167_golden_power_trace_8",
+    "167_golden_power_trace_9",
+    "167_golden_power_trace_10",
+    "167_golden_power_trace_11",
+    "167_golden_power_trace_12",
+    "167_trace_square_cross_term",
+    "191_golden_polynomial",
+    "191_2_invariant",
+    "191_2_reversible",
+    "191_2_commutes",
+    "191_2_local_factor",
+    "191_3_invariant",
+    "191_3_reversible",
+    "191_3_commutes",
+    "191_3_local_factor",
+    "191_5_invariant",
+    "191_5_reversible",
+    "191_5_commutes",
+    "191_5_local_factor",
+    "191_7_invariant",
+    "191_7_reversible",
+    "191_7_commutes",
+    "191_7_local_factor",
+    "191_11_invariant",
+    "191_11_reversible",
+    "191_11_commutes",
+    "191_11_local_factor",
+    "191_13_invariant",
+    "191_13_reversible",
+    "191_13_commutes",
+    "191_13_local_factor",
+    "191_17_invariant",
+    "191_17_reversible",
+    "191_17_commutes",
+    "191_17_local_factor",
+    "191_19_invariant",
+    "191_19_reversible",
+    "191_19_commutes",
+    "191_19_local_factor",
+    "191_laplacian_sum_equivalence",
+    "199_golden_polynomial",
+    "199_2_invariant",
+    "199_2_reversible",
+    "199_2_commutes",
+    "199_2_local_factor",
+    "199_3_invariant",
+    "199_3_reversible",
+    "199_3_commutes",
+    "199_3_local_factor",
+    "199_5_invariant",
+    "199_5_reversible",
+    "199_5_commutes",
+    "199_5_local_factor",
+    "199_7_invariant",
+    "199_7_reversible",
+    "199_7_commutes",
+    "199_7_local_factor",
+    "199_11_invariant",
+    "199_11_reversible",
+    "199_11_commutes",
+    "199_11_local_factor",
+    "199_13_invariant",
+    "199_13_reversible",
+    "199_13_commutes",
+    "199_13_local_factor",
+    "199_17_invariant",
+    "199_17_reversible",
+    "199_17_commutes",
+    "199_17_local_factor",
+    "199_19_invariant",
+    "199_19_reversible",
+    "199_19_commutes",
+    "199_19_local_factor",
+    "199_laplacian_sum_equivalence",
+    "251_golden_polynomial",
+    "251_2_invariant",
+    "251_2_reversible",
+    "251_2_commutes",
+    "251_3_invariant",
+    "251_3_reversible",
+    "251_3_commutes",
+    "251_5_invariant",
+    "251_5_reversible",
+    "251_5_commutes",
+    "251_7_invariant",
+    "251_7_reversible",
+    "251_7_commutes",
+    "251_11_invariant",
+    "251_11_reversible",
+    "251_11_commutes",
+    "251_13_invariant",
+    "251_13_reversible",
+    "251_13_commutes",
+    "251_17_invariant",
+    "251_17_reversible",
+    "251_17_commutes",
+    "251_19_invariant",
+    "251_19_reversible",
+    "251_19_commutes",
+    "251_laplacian_sum_equivalence",
+    "383_golden_polynomial",
+    "383_2_invariant",
+    "383_2_reversible",
+    "383_2_commutes",
+    "383_2_local_factor",
+    "383_3_invariant",
+    "383_3_reversible",
+    "383_3_commutes",
+    "383_3_local_factor",
+    "383_5_invariant",
+    "383_5_reversible",
+    "383_5_commutes",
+    "383_5_local_factor",
+    "383_7_invariant",
+    "383_7_reversible",
+    "383_7_commutes",
+    "383_7_local_factor",
+    "383_11_invariant",
+    "383_11_reversible",
+    "383_11_commutes",
+    "383_11_local_factor",
+    "383_13_invariant",
+    "383_13_reversible",
+    "383_13_commutes",
+    "383_13_local_factor",
+    "383_17_invariant",
+    "383_17_reversible",
+    "383_17_commutes",
+    "383_17_local_factor",
+    "383_19_invariant",
+    "383_19_reversible",
+    "383_19_commutes",
+    "383_19_local_factor",
+    "383_laplacian_sum_equivalence",
+    "167_swap",
+    "167_phases",
+    "167_not_reciprocal_at_5",
+    "dimension_4",
+    "dimension_8",
+    "dimension_16",
+    "dimension_24",
+    "dimension_32",
+    "dimension_40",
+    "dimension_56",
+    "mp_4_projector",
+    "mp_4_kernel_rank",
+    "mp_4_annihilation",
+    "mp_4_normalized_trace",
+    "mp_4_involution",
+    "mp_4_power_on_kernel_1",
+    "mp_4_power_on_kernel_2",
+    "mp_4_power_on_kernel_3",
+    "mp_4_power_on_kernel_4",
+    "mp_5_projector",
+    "mp_5_kernel_rank",
+    "mp_5_annihilation",
+    "mp_5_normalized_trace",
+    "mp_5_involution",
+    "mp_5_power_on_kernel_1",
+    "mp_5_power_on_kernel_2",
+    "mp_5_power_on_kernel_3",
+    "mp_5_power_on_kernel_4",
+    "mp_6_projector",
+    "mp_6_kernel_rank",
+    "mp_6_annihilation",
+    "mp_6_normalized_trace",
+    "mp_6_involution",
+    "mp_6_power_on_kernel_1",
+    "mp_6_power_on_kernel_2",
+    "mp_6_power_on_kernel_3",
+    "mp_6_power_on_kernel_4",
+    "mp_7_projector",
+    "mp_7_kernel_rank",
+    "mp_7_annihilation",
+    "mp_7_normalized_trace",
+    "mp_7_involution",
+    "mp_7_power_on_kernel_1",
+    "mp_7_power_on_kernel_2",
+    "mp_7_power_on_kernel_3",
+    "mp_7_power_on_kernel_4",
+    "mp_8_projector",
+    "mp_8_kernel_rank",
+    "mp_8_annihilation",
+    "mp_8_normalized_trace",
+    "mp_8_involution",
+    "mp_8_power_on_kernel_1",
+    "mp_8_power_on_kernel_2",
+    "mp_8_power_on_kernel_3",
+    "mp_8_power_on_kernel_4",
+    "mp_16_projector",
+    "mp_16_kernel_rank",
+    "mp_16_annihilation",
+    "mp_16_normalized_trace",
+    "mp_16_involution",
+    "mp_16_power_on_kernel_1",
+    "mp_16_power_on_kernel_2",
+    "mp_16_power_on_kernel_3",
+    "mp_16_power_on_kernel_4",
+    "mp_24_projector",
+    "mp_24_kernel_rank",
+    "mp_24_annihilation",
+    "mp_24_normalized_trace",
+    "mp_24_involution",
+    "mp_24_power_on_kernel_1",
+    "mp_24_power_on_kernel_2",
+    "mp_24_power_on_kernel_3",
+    "mp_24_power_on_kernel_4",
+    "mp_32_projector",
+    "mp_32_kernel_rank",
+    "mp_32_annihilation",
+    "mp_32_normalized_trace",
+    "mp_32_involution",
+    "mp_32_power_on_kernel_1",
+    "mp_32_power_on_kernel_2",
+    "mp_32_power_on_kernel_3",
+    "mp_32_power_on_kernel_4"
+  ],
+  "check_count": 371,
+  "scope": "Finite listed levels; no all-level, geometric transport, or RH claim."
+}

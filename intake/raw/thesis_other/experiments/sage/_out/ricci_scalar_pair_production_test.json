@@ -1,0 +1,446 @@
+{
+  "provenance": {
+    "sage_version": "10.7",
+    "source_sha256": "5764516ad6df273d239b1c24e9e5b39c09fde5eab6897ffec5508a83ce411737",
+    "assumption": "canonical scalar H_a=1/2(p_a^2+omega_a(rho)^2 q_a^2)",
+    "clock": "adopted Ricci parameter rho",
+    "frequency_model": "local tangent only: omega^2=3-(lambda0+lambda_dot*rho)",
+    "lambda_dot": "2(lambda+3)/(9(2lambda+1))",
+    "scope_limit": "not an integrated Ricci flow, not Hartnoll-Yang omega_p=log(p), and not microscopic black-hole amplitudes",
+    "phase_velocity_source": "/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/_out/chemical_ricci_relationship.json",
+    "phase_velocity_source_sha256": "3614870c96589dc0d5ff22468e6b91099a5eae5491cf7196c708780d10e0c63c"
+  },
+  "golden_modes": [
+    {
+      "mode": "negative_golden",
+      "lambda_exact": "-1/2*s5 - 1/2",
+      "lambda_dot_exact": "-1/9*s5 + 1/9",
+      "omega0": "2.1489611417496349992497687053954591238974879592",
+      "gamma_exact": "1/99*s5 - 1/66",
+      "gamma": "0.0074350300757554514788805421083967296509153369658",
+      "gamma_squared": "0.000055279672227388114556930822753409988131634008894",
+      "n_second_derivative_at_zero": "0.00011055934445477622911386164550681997626326801779",
+      "samples": [
+        {
+          "h": "0.01",
+          "number": "5.5254728911034010390295869734904659689124313160e-9",
+          "number_over_h2": "0.000055254728911034010390295869734904659689124313160"
+        },
+        {
+          "h": "0.005",
+          "number": "1.3817331520461840882196317972258617126324427553e-9",
+          "number_over_h2": "0.000055269326081847363528785271889034468505297710213"
+        },
+        {
+          "h": "0.0025",
+          "number": "3.4546894146866774824884015797042484270142915355e-10",
+          "number_over_h2": "0.000055275030634986839719814425275267974832228664569"
+        }
+      ]
+    },
+    {
+      "mode": "positive_golden",
+      "lambda_exact": "1/2*s5 - 1/2",
+      "lambda_dot_exact": "1/9*s5 + 1/9",
+      "omega0": "1.5433619184268170713064206736749907588176555189",
+      "gamma_exact": "-1/99*s5 - 1/66",
+      "gamma": "-0.037738060378785754509183572411427032681218367269",
+      "gamma_squared": "0.0014241612011528792051043282324450391497114432281",
+      "n_second_derivative_at_zero": "0.0028483224023057584102086564648900782994228864562",
+      "samples": [
+        {
+          "h": "0.01",
+          "number": "1.4262008924165405825334823830769706389032232273e-7",
+          "number_over_h2": "0.0014262008924165405825334823830769706389032232273"
+        },
+        {
+          "h": "0.005",
+          "number": "3.5630214606472185499260640931936334033208117894e-8",
+          "number_over_h2": "0.0014252085842588874199704256372774533613283247157"
+        },
+        {
+          "h": "0.0025",
+          "number": "8.9043235847619144904636124672269155838483577681e-9",
+          "number_over_h2": "0.0014246917735619063184741779947563064934157372429"
+        }
+      ]
+    }
+  ],
+  "coupled_golden_block": {
+    "Sg": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "Sg_dot": [
+      [
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "2/9"
+      ]
+    ],
+    "K": "3I-Sg",
+    "K_dot": "-Sg_dot",
+    "pair_creation_matrix": [
+      [
+        "-0.037738060378785754509183572411427032681218367269",
+        "-0.018474157128766385806352193082795331774947257828"
+      ],
+      [
+        "-0.018474157128766385806352193082795331774947257828",
+        "0.0074350300757554514788805421083967296509153369658"
+      ]
+    ],
+    "offdiagonal_squared_exact": "5/(324*sqrt(11)*(7+2*sqrt(11)))",
+    "offdiagonal_squared": "0.00034129448161834987199902613824208944654590904016",
+    "predicted_occupation_coefficients": [
+      "0.0017654556827712290771033543706871285962573522683",
+      "0.00039657415384573798655595696099549943467754304905"
+    ],
+    "samples": [
+      {
+        "h": "0.01",
+        "occupations": [
+          "1.7696972035806295885324609843590540801370243312e-7",
+          "3.9552794384065615560389339338354537865924454010e-8"
+        ],
+        "occupation_over_h2": [
+          "0.0017696972035806295885324609843590540801370243312",
+          "0.00039552794384065615560389339338354537865924454010"
+        ]
+      },
+      {
+        "h": "0.005",
+        "occupations": [
+          "4.4190341750081223955405552637524678189997488439e-8",
+          "9.9015544052765284099429204530966200045132226990e-9"
+        ],
+        "occupation_over_h2": [
+          "0.0017676136700032489582162221055009871275998995376",
+          "0.00039606217621106113639771681812386480018052890796"
+        ]
+      },
+      {
+        "h": "0.0025",
+        "occupations": [
+          "1.1040899830804870424879948396120871018035784588e-8",
+          "2.4770059462082311564924869120433575387880140413e-9"
+        ],
+        "occupation_over_h2": [
+          "0.0017665439729287792679807917433793393628857255340",
+          "0.00039632095139331698503879790592693720620608224660"
+        ]
+      }
+    ]
+  },
+  "all_nonphoton_diagonal_selection_control": [
+    {
+      "lambda": "2.6393266794914268352768324481000000000000000000",
+      "lambda_dot": "-0.13323955117822522969902300481000000000000000000",
+      "gamma_squared": "0.0085293964917760218352261060871991001410572237772",
+      "golden": false
+    },
+    {
+      "lambda": "2.4115993337810005267637230387000000000000000000",
+      "lambda_dot": "-0.14120658949894176737832780767000000000000000000",
+      "gamma_squared": "0.0035995120636395144003967882779390391005129008378",
+      "golden": false
+    },
+    {
+      "lambda": "1.5593526768272633430537053142000000000000000000",
+      "lambda_dot": "-0.28390871740323009255840017990000000000000000000",
+      "gamma_squared": "0.0024272925311111004874138680640563120774007646804",
+      "golden": false
+    },
+    {
+      "lambda": "1.6042376069788196878955414391000000000000000000",
+      "lambda_dot": "-0.21537927091467828251958874086000000000000000000",
+      "gamma_squared": "0.0014882121196544578162831318449526177009125647604",
+      "golden": false
+    },
+    {
+      "lambda": "0.61803398874989484820458683437000000000000000000",
+      "lambda_dot": "0.35956310861108774404546374097000000000000000000",
+      "gamma_squared": "0.0014241612011528792051043282324491317119827863177",
+      "golden": true
+    },
+    {
+      "lambda": "1.8597074928272741408781820070000000000000000000",
+      "lambda_dot": "-0.12962454756815817348027623607000000000000000000",
+      "gamma_squared": "0.00080764774213262175889290868552060914041143700517",
+      "golden": false
+    },
+    {
+      "lambda": "-0.97739841784158600107490404310000000000000000000",
+      "lambda_dot": "0.29437122393263539991119282358000000000000000000",
+      "gamma_squared": "0.00034235173344146638485089556848953487852728545885",
+      "golden": false
+    },
+    {
+      "lambda": "0.46629107680305142843247452746000000000000000000",
+      "lambda_dot": "0.17482131875391397858485873569000000000000000000",
+      "gamma_squared": "0.00029754685173691675275063853021566738059641782574",
+      "golden": false
+    },
+    {
+      "lambda": "-0.068249583355414005831504302622000000000000000000",
+      "lambda_dot": "0.14131702547468196617253592404000000000000000000",
+      "gamma_squared": "0.00013258293373202490020831930242048351611167454753",
+      "golden": false
+    },
+    {
+      "lambda": "-1.6180339887498948482045868344000000000000000000",
+      "lambda_dot": "-0.13734088638886552182324151875000000000000000000",
+      "gamma_squared": "0.000055279672227388114556930822754262073475257253124",
+      "golden": true
+    },
+    {
+      "lambda": "-1.3263163144791887193496128776000000000000000000",
+      "lambda_dot": "0.083798647638389441902993990525000000000000000000",
+      "gamma_squared": "0.000023448631337438997086240274770870713481055589682",
+      "golden": false
+    },
+    {
+      "lambda": "-2.4303475652497971684613020792000000000000000000",
+      "lambda_dot": "-0.035574129286092301111756601254000000000000000000",
+      "gamma_squared": "2.6822133586488575502892774177026183711494808653e-6",
+      "golden": false
+    },
+    {
+      "lambda": "-1.1892874644911386496759304789000000000000000000",
+      "lambda_dot": "0.014067406140480807063777633830000000000000000000",
+      "gamma_squared": "7.0473809028966723328919622079897260018128896111e-7",
+      "golden": false
+    },
+    {
+      "lambda": "-2.5489155212917114179072049932000000000000000000",
+      "lambda_dot": "0.0083349616870020308897912406739000000000000000000",
+      "gamma_squared": "1.4101684927655264292725304494877312074597067812e-7",
+      "golden": false
+    }
+  ],
+  "parity_result": {
+    "pair_generator_commutes_with_number_parity": true,
+    "pair_generator_commutes_with_number": false,
+    "vacuum_to_two_particle_matrix_element": "sqrt(2)"
+  },
+  "checks": [
+    {
+      "name": "negative_golden_positive_frequency_squared",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_gamma_identity",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_initial_uncertainty_determinant",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_symplectic_det_0.01",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_uncertainty_det_0.01",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_symplectic_det_0.005",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_uncertainty_det_0.005",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_symplectic_det_0.0025",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_uncertainty_det_0.0025",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_quadratic_limit_improves",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_quadratic_limit_close",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_positive_frequency_squared",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_gamma_identity",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_initial_uncertainty_determinant",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_symplectic_det_0.01",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_uncertainty_det_0.01",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_symplectic_det_0.005",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_uncertainty_det_0.005",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_symplectic_det_0.0025",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_uncertainty_det_0.0025",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_quadratic_limit_improves",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_quadratic_limit_close",
+      "passed": true
+    },
+    {
+      "name": "saved_B_matches_fresh_Brandt",
+      "passed": true
+    },
+    {
+      "name": "symmetric_tangent_preserves_golden_embedding",
+      "passed": true
+    },
+    {
+      "name": "symmetric_tangent_restriction_exact",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_offdiagonal_Kdot_squared_5_over_81",
+      "passed": true
+    },
+    {
+      "name": "coupled_offdiagonal_pair_coefficient",
+      "passed": true
+    },
+    {
+      "name": "coupled_diagonal_matches_gamma_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_diagonal_matches_gamma_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_symplectic_0.01",
+      "passed": true
+    },
+    {
+      "name": "coupled_uncertainty_determinant_0.01",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_symplectic_0.005",
+      "passed": true
+    },
+    {
+      "name": "coupled_uncertainty_determinant_0.005",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_simple_eigenvalue_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_symplectic_0.0025",
+      "passed": true
+    },
+    {
+      "name": "coupled_uncertainty_determinant_0.0025",
+      "passed": true
+    },
+    {
+      "name": "coupled_quadratic_limit_improves_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_quadratic_limit_close_0",
+      "passed": true
+    },
+    {
+      "name": "coupled_quadratic_limit_improves_1",
+      "passed": true
+    },
+    {
+      "name": "coupled_quadratic_limit_close_1",
+      "passed": true
+    },
+    {
+      "name": "pair_generator_preserves_number_parity",
+      "passed": true
+    },
+    {
+      "name": "pair_generator_does_not_preserve_number",
+      "passed": true
+    },
+    {
+      "name": "vacuum_pair_matrix_element_nonzero",
+      "passed": true
+    },
+    {
+      "name": "selection_control_has_14_nonphoton_modes",
+      "passed": true
+    },
+    {
+      "name": "largest_positive_wild_exceeds_golden_diagonal_pair_rate",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true
+}

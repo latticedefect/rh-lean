@@ -1,0 +1,80 @@
+========================================================================
+ GOLDEN EIGENFORM HECKE NORMS vs q² - 3q + 1
+========================================================================
+
+§1 CONSTRUCTING THE GOLDEN EIGENFORM f_6 AT LEVEL 167:
+  Number of Galois orbits of newforms: 2
+  Found golden eigenform at index 0
+  Coefficient field: Number Field in a0 with defining polynomial x^2 + x - 1
+  Defining polynomial: x^2 + x - 1
+  a_2 = a0
+
+§2 HECKE EIGENVALUES OF THE GOLDEN EIGENFORM:
+  Generator of coefficient field: a0
+  Minimal polynomial: x^2 + x - 1
+
+     q                   a_q     Norm(a_q)  q**_sage_const_2 -3q+_sage_const_1    match
+  -----------------------------------------------------------------
+     2                    a0            -1          -1     YES
+     3               -a0 - 1            -1           1      NO
+     5                    -1             1          11      NO
+     7                a0 - 2             5          29      NO
+    11                     0             0          89      NO
+    13               -a0 - 3             5         131      NO
+    17                a0 - 2             5         239      NO
+    19              4*a0 + 2           -20         305      NO
+    23                   -a0            -1         461      NO
+    29             -2*a0 + 3            11         755      NO
+    31             -2*a0 + 2             4         869      NO
+    37              2*a0 - 5            31        1259      NO
+    41             -8*a0 - 3           -79        1559      NO
+    43             -8*a0 - 7           -71        1721      NO
+    47                     7            49        2069      NO
+    53              2*a0 - 4            20        2651      NO
+    59             -2*a0 - 2            -4        3305      NO
+    61              2*a0 + 1            -5        3539      NO
+    67              2*a0 - 1            -1        4289      NO
+    71              5*a0 - 3            -1        4829      NO
+    73              3*a0 - 8            79        5111      NO
+    79             -4*a0 - 1           -19        6005      NO
+    83              8*a0 + 3           -79        6641      NO
+    89             10*a0 + 4          -124        7655      NO
+    97              3*a0 - 9            99        9119      NO
+
+  24 MISMATCHES found:
+    q = 3: Norm = -1, expected q^2-3q+1 = 1, diff = -2
+    q = 5: Norm = 1, expected q^2-3q+1 = 11, diff = -10
+    q = 7: Norm = 5, expected q^2-3q+1 = 29, diff = -24
+    q = 11: Norm = 0, expected q^2-3q+1 = 89, diff = -89
+    q = 13: Norm = 5, expected q^2-3q+1 = 131, diff = -126
+    q = 17: Norm = 5, expected q^2-3q+1 = 239, diff = -234
+    q = 19: Norm = -20, expected q^2-3q+1 = 305, diff = -325
+    q = 23: Norm = -1, expected q^2-3q+1 = 461, diff = -462
+    q = 29: Norm = 11, expected q^2-3q+1 = 755, diff = -744
+    q = 31: Norm = 4, expected q^2-3q+1 = 869, diff = -865
+    q = 37: Norm = 31, expected q^2-3q+1 = 1259, diff = -1228
+    q = 41: Norm = -79, expected q^2-3q+1 = 1559, diff = -1638
+    q = 43: Norm = -71, expected q^2-3q+1 = 1721, diff = -1792
+    q = 47: Norm = 49, expected q^2-3q+1 = 2069, diff = -2020
+    q = 53: Norm = 20, expected q^2-3q+1 = 2651, diff = -2631
+    q = 59: Norm = -4, expected q^2-3q+1 = 3305, diff = -3309
+    q = 61: Norm = -5, expected q^2-3q+1 = 3539, diff = -3544
+    q = 67: Norm = -1, expected q^2-3q+1 = 4289, diff = -4290
+    q = 71: Norm = -1, expected q^2-3q+1 = 4829, diff = -4830
+    q = 73: Norm = 79, expected q^2-3q+1 = 5111, diff = -5032
+    q = 79: Norm = -19, expected q^2-3q+1 = 6005, diff = -6024
+    q = 83: Norm = -79, expected q^2-3q+1 = 6641, diff = -6720
+    q = 89: Norm = -124, expected q^2-3q+1 = 7655, diff = -7779
+    q = 97: Norm = 99, expected q^2-3q+1 = 9119, diff = -9020
+
+§3 THE HECKE NORM IDENTITY:
+  For the golden eigenform f_6 at level 167:
+    a_q(f_6) ∈ Q(√5)  for all primes q
+    Norm(a_q) = a_q · ā_q = det(T_q|_orbit-a)
+
+  CLAIM: Norm(a_q) = q² - 3q + 1 = T² + T - 1|_{T=q-2}
+  = the orbit-a polynomial evaluated at T = q - 2
+
+========================================================================
+ RESULT
+========================================================================

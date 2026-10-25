@@ -1,0 +1,16 @@
+== (1) Planck rung
+m_Pl               n = 107.079330047 +- 0.0000229;  fractional part 0.079330047;  offset from nearest integer 0.079330047;  from +-0.11735671897400000000000000000000000 : 0.038026672
+m_Pl/sqrt(8 pi)    n = 103.729275810 +- 0.0000229;  fractional part 0.72927581;  offset from nearest integer 0.27072419;  from +-0.11735671897400000000000000000000000 : 0.15336747
+Chapter 12 reads n_e = 107 = Z_A n_c^2 - 1; measured n_Pl - 107 = 0.079330047  ( 3462. sigma of G)
+== (2) integer rungs as masses (MeV)
+k = -2: m_e phi^k = 0.1951842307 MeV   (no particle; nearest: e 0.511, mu 105.658)
+k = -1: m_e phi^k = 0.3158147193 MeV   (no particle; nearest: e 0.511, mu 105.658)
+k =  0: m_e phi^k = 0.5109989500 MeV   (no particle; nearest: e 0.511, mu 105.658)
+k =  1: m_e phi^k = 0.8268136693 MeV   (no particle; nearest: e 0.511, mu 105.658)
+k =  2: m_e phi^k = 1.337812619 MeV   (no particle; nearest: e 0.511, mu 105.658)
+== (3) heights in golden units (numbers only)
+h1               = 0.176895449810   log_phi = -3.599654684   ln = -1.732196400
+h2               = 0.141127694506   log_phi = -4.069081560   ln = -1.958090164
+h1 h2 = Reg/5    = 0.0249648470003   log_phi = -7.668736243   ln = -3.690286564
+h2/h1            = 0.797802852801   log_phi = -0.4694268759   ln = -0.2258937637
+2 sqrt(h1 h2)    = 0.316005360716   log_phi = -2.393948031   ln = -1.151996101

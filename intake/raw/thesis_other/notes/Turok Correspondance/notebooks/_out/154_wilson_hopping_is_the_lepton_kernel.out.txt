@@ -1,0 +1,57 @@
+(1) K = I - uB = (1 - 3u) I + u L,  L = 3I - B
+  p = 167  H = 15  K1 == K2: True  row sums of B: [3]  row sums of L: [0]
+  p = 263  H = 23  K1 == K2: True  row sums of B: [3]  row sums of L: [0]
+  p = 349  H = 29  K1 == K2: True  row sums of B: [3]  row sums of L: [0]
+
+(2) THE HOPPING POLYNOMIAL det(I - kappa B) AND ITS CRITICAL VALUE
+  p = 167 : det(I - kappa B) == kappa^H P(1/kappa): True
+    lambda_max = 3.000000000000000000000000   (Perron / Eisenstein)
+    smallest positive root of det(I - kappa B) = 0.333333333333333314829616
+    1/3 = 0.333333333333333314829616 ; equal to 1e-40: True
+    kappa_c = 1/(q+1) = 1/n_c = 1/3 ; 3 is an exact eigenvalue: True
+  p = 263 : det(I - kappa B) == kappa^H P(1/kappa): True
+    lambda_max = 3.000000000000000000000000   (Perron / Eisenstein)
+    smallest positive root of det(I - kappa B) = 0.333333333333333314829616
+    1/3 = 0.333333333333333314829616 ; equal to 1e-40: True
+    kappa_c = 1/(q+1) = 1/n_c = 1/3 ; 3 is an exact eigenvalue: True
+  p = 349 : det(I - kappa B) == kappa^H P(1/kappa): True
+    lambda_max = 3.000000000000000000000000   (Perron / Eisenstein)
+    smallest positive root of det(I - kappa B) = 0.333333333333333314829616
+    1/3 = 0.333333333333333314829616 ; equal to 1e-40: True
+    kappa_c = 1/(q+1) = 1/n_c = 1/3 ; 3 is an exact eigenvalue: True
+
+(3) WILSON BARE MASS a*m = (1/kappa - 1/kappa_c)/2 AT kappa = 1/x
+  mode                                  x          kappa = 1/x   kappa/kappa_c=3u        a*m=(x-3)/2
+  photon                   3.000000000000    0.333333333333333  1.000000000000000     0.000000000000
+  electron anchor          1.000000000000    1.000000000000000  3.000000000000000    -1.000000000000
+  alpha saddle z*        137.035999084000    0.007297352569284  0.021892057707851    67.017999542000
+  muon                   206.768282708467    0.004836331698948  0.014508995096844   101.884141354234
+  tau                   3477.228275323682    0.000287585375713  0.000862756127140  1737.114137661841
+  a*m = 0 exactly at x = 3 (kappa = kappa_c), which is s = 1 in x = 2^s + 2^{1-s}
+
+(4) THE TWO CRITICAL HOPPINGS
+  Chapter 10 §10.3.2 free 4d Wilson: kappa_c = 1/(2 d r) = 1/(2*4*3) = 1/24 = 1/(2 Z_A) = 0.041666666667
+  Brandt graph:                      kappa_c = 1/(q+1) = 1/n_c = 1/3 = 0.333333333333
+  ratio (1/3)/(1/24) = 8 = rank(E_8) = 2 Z_A / n_c : True
+
+(5) THE WILSON MASS OPERATOR L = 3I - B = H_0 AT p = 167
+                  lambda             3 - lambda        n_c(3-lambda)/2
+       3.000000000000000      0.000000000000000      0.000000000000000
+       2.639326679491427      0.360673320508573      0.541009980762860
+       2.411599333781000      0.588400666218999      0.882600999328499
+       1.859707492827274      1.140292507172726      1.710438760759089
+       1.604237606978820      1.395762393021180      2.093643589531771
+       1.559352676827263      1.440647323172737      2.160970984759105
+       0.618033988749895      2.381966011250105      3.572949016875158
+       0.466291076803051      2.533708923196949      3.800563384795423
+      -0.068249583355414      3.068249583355414      4.602374375033121
+      -0.977398417841586      3.977398417841586      5.966097626762379
+      -1.189287464491139      4.189287464491139      6.283931196736708
+      -1.326316314479189      4.326316314479189      6.489474471718783
+      -1.618033988749895      4.618033988749895      6.927050983124842
+      -2.430347565249797      5.430347565249797      8.145521347874697
+      -2.548915521291712      5.548915521291711      8.323373281937567
+  min(3-lambda) = 0.000000000000000 (the photon)  max = 5.548915521291711
+
+(6) P(z) = z^H det(I - B/z)
+  z^15 det(I - B/z) - charpoly(B)(z) = 0

@@ -1,0 +1,46 @@
+=== 1. arithmetic vs analytic normalisation ===
+  arithmetic : 1 - a p^-s + p^(1-2s)
+  analytic at s - 1/2, with c = a/sqrt p :
+     -(a*p^s - p - p^(2*s))/p^(2*s)
+  identical ? : True
+  => s_analytic = s_arithmetic - 1/2.
+     arithmetic centre s = 1  <->  analytic centre s = 1/2  <->  |u| = 1/sqrt q.
+
+=== 2. the archimedean factor ===
+  weight 2 newform: Lambda(f,s) = N^(s/2) (2 pi)^(-s) Gamma(s) L(f,s)
+  functional equation: Lambda(f,s) = -eps_N Lambda(f, 2-s), eps_N the Fricke sign
+  The Gamma factor is the place v = infinity. Every OTHER factor of L is an
+  Euler factor at a finite p, and receipt 68 showed the Brandt module supplies
+  all of them via T_p on the same 15-dimensional space.
+  So on this object the finite places are complete and the archimedean one is
+  supplied only by classical Hecke theory, not by anything in the graph.
+
+=== 3. root number of the golden orbit ===
+  dim(W = -1) : 2
+  T_2 restricted there, charpoly : x^2 + x - 1
+  W-eigenvalue on the golden sector : -1
+  For level N prime, W_N is the Fricke involution; the sign of the functional
+  equation is eps = -w_N. With w_N = -1 on the golden sector, eps = +1 ... 
+  CONVENTION WARNING: our chapters use both signs. What is unambiguous and
+  computed here is w_N = -1 on the golden 2-dimensional sector.
+  gold.atkin_lehner_eigenvalue()     -> 1
+  gold.atkin_lehner_eigenvalue(167)  -> 1
+
+=== 4. TEST: is the analytic rank exactly 1? ===
+  A.rank()                         -> 4
+  A.analytic_rank()                -> not available (AttributeError)
+  A.lseries()                      -> Complex L-series attached to Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167)
+  A.lseries().rational_part()      -> 0
+  A.lseries().vanishes_at_1()      -> True
+
+  modular symbols route: the winding element pairs to L(f,1)/Omega.
+  golden sign-+1 modular symbol space, dim : 2
+  Ms.rational_period_mapping()     -> obtained
+  Ms.winding_element()             -> not available (AttributeError)
+
+  HONEST STATUS: w_N = -1 on the golden sector is computed above. Whether the
+  order of vanishing is exactly 1 (rather than 3, 5, ...) is NOT settled by any
+  route run here. The letter's phrase 'analytic rank one' remains unreceipted;
+  'odd analytic rank' is what the sign gives.
+
+json written

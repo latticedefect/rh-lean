@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "stationary_auxiliary": true,
+    "negative_real_auxiliary_hessian": true,
+    "completed_auxiliary_square": true,
+    "imaginary_contour_action": true,
+    "convergent_fourier_gaussian": true,
+    "quartic_difference_not_only_higher_order": true,
+    "natural_unit_spin_coefficient": true,
+    "finite_volume_tensor_momentum_norm": true,
+    "conserved_shear_not_suppressed_at_floor": true
+  },
+  "checks_passed": 9,
+  "checks_total": 9,
+  "scope": "Auxiliary-contour algebra and normalization, coefficient comparison, natural-unit spin-fluid substitution, and tensor boundary controls. No interacting Ward identity or microscopic source derivation."
+}

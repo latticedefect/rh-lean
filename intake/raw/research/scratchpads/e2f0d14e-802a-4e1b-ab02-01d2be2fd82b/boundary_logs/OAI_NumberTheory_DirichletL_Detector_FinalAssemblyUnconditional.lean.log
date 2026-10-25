@@ -1,0 +1,16 @@
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyUnconditional.lean:41:59: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  dirichlet_of_certified detector_certified_bands q hq χ s hs
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyUnconditional.lean:44:47: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  zeta_of_certified detector_certified_bands s hs

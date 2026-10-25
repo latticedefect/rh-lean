@@ -1,0 +1,39 @@
+{
+  "checks_passed": 21,
+  "checks": [
+    "input receipt matches source",
+    "three-pair exchange is an orthogonal involution",
+    "full exchange reverses orientation",
+    "three independent odd directions",
+    "exchange is product of three orthogonal reflections",
+    "parity dimensions are five plus three",
+    "planar image is orientation preserving half-turn",
+    "projection loses one odd direction",
+    "actual Brandt involution intertwines the chiral coordinate exchange",
+    "Brandt determinant is not the coordinate determinant",
+    "discarded odd line is not Ward state",
+    "eight Euclidean Clifford generators",
+    "Hermitian chirality involution",
+    "two spinor chirality spaces have dimension eight",
+    "normalized Pin lift is unitary",
+    "Pin lift squares to minus identity after normalization",
+    "Pin lift exchanges chiral spinors",
+    "twisted adjoint gives the actual coordinate exchange",
+    "chirality expectation reverses",
+    "complex rephasing gives an involution",
+    "fixed central golden half-turn preserves planar circulation"
+  ],
+  "source_sha256": "a04e01a4382caa0a4179a184024d2704ecfab8b539f5a62e02e736a25609a020",
+  "input_receipt_sha256": "d38d8521fa3fdbec5046b214a92783de90341fbd7d4244159ea86572211de3fc",
+  "coordinate_determinant": -1,
+  "brandt_determinant": 1,
+  "coordinate_parity_dimensions": [
+    5,
+    3
+  ],
+  "spinor_chirality_dimensions": [
+    8,
+    8
+  ],
+  "scope": "Exact orientation reversal and Clifford chirality exchange for the chosen two-Fano/E8 coordinate lift. Rank-two Brandt parity intertwiner does not identify a physical spinor representation or Kerr dynamics."
+}

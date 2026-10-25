@@ -1,0 +1,53 @@
+=== 1. angular deficit phi^2 - q, exact in Q(sqrt5) ===
+  q=2 : phi^2 - q = 1/2*r5 - 1/2        = 0.618033988749895
+  q=3 : phi^2 - q = 1/2*r5 - 3/2        = -0.381966011250105
+  q=5 : phi^2 - q = 1/2*r5 - 7/2        = -2.38196601125011
+  q=7 : phi^2 - q = 1/2*r5 - 11/2       = -4.38196601125011
+  phi^2 - 2 == 1/phi   : True
+  phi^2 - 3 == -1/phi^2: True
+
+=== 2. Galois sigma: sqrt5 -> -sqrt5 ===
+  sigma(1/phi)        : -1/2*r5 - 1/2 = -1.61803398874989
+  -phi                : -1/2*r5 - 1/2 = -1.61803398874989
+  -1/phi^2            : 1/2*r5 - 3/2 = -0.381966011250105
+  sigma(1/phi) == -phi     : True
+  sigma(1/phi) == -1/phi^2 : False
+  sigma(3) == 3 (photon rational, sigma-fixed) : True
+
+=== 3. Wick angle arctan(phi) vs magic angle arctan(sqrt q) ===
+  theta_Wick (deg)      : 58.2825255885389947    tan^2 = phi^2 = 2.61803398874989
+  cos^2(theta_Wick)     : 0.276393202250021030
+  (3 - phi)/5           : 0.276393202250021030
+  equal to 1e-40?       : True
+  q=2 magic (deg) = 54.7356103172453      Wick-magic (deg) = 3.54691527129
+  q=3 magic (deg) = 60.0000000000000      Wick-magic (deg) = -1.71747441146
+  q=5 magic (deg) = 65.9051574478893      Wick-magic (deg) = -7.62263185935
+  q=7 magic (deg) = 69.2951889453646      Wick-magic (deg) = -11.0126633568
+  is the Wick angle equal to the magic angle at ANY of these q? : False
+
+=== 4. H = 3I - B : orbit-a eigenvalues and periodicity ===
+  mu_+ = 3 - 1/phi : -1/2*r5 + 7/2 = 2.38196601125010515
+  mu_- = 3 + phi   : 1/2*r5 + 7/2 = 4.61803398874989485
+  (7-sqrt5)/2, (7+sqrt5)/2 match : True True
+  ratio mu_-/mu_+  : 7/22*r5 + 27/22 = 1.93874890193175127
+  (27 + 7 sqrt5)/22 match        : True
+  ratio is rational?             : False
+  -> two incommensurable frequencies: Z_H is quasi-periodic, never periodic,
+     so H carries NO imaginary period and no temperature.
+
+=== 5. z(s) = 2 sqrt q cosh((s - 1/2) log q) : imaginary period ===
+  q=2  period = 2 pi i / log q = 9.06472028365439i         |z(s) - z(s+P)| = 1.37e-59
+  q=3  period = 2 pi i / log q = 5.71920173476025i         |z(s) - z(s+P)| = 8.73e-60
+  q=5  period = 2 pi i / log q = 3.90396253166234i         |z(s) - z(s+P)| = 5.87e-60
+  q=7  period = 2 pi i / log q = 3.22891851416156i         |z(s) - z(s+P)| = 2.08e-59
+  'temperature' log q / 2pi at q=2 : 0.110317800076325797
+
+=== 6. Ch5 shell golden-content ratio ===
+  12/17          : 0.70588235294117647058823529411764705882352941176470588235294
+  1/sqrt2        : 0.70710678118654752440084436210484903928483593768847403658834
+  rel. diff      : 0.001732
+  17/12          : 1.4166666666666666666666666666666666666666666666666666666667
+  sqrt2          : 1.4142135623730950488016887242096980785696718753769480731767
+  rel. diff      : 0.001735
+
+json written

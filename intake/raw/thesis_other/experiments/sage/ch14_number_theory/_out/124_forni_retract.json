@@ -1,0 +1,61 @@
+{
+ "P1": {
+  "2": {
+   "photon_eig": 3,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 2.8284271247461903,
+   "max_cusp": 2.6393266794914267,
+   "in_band": true
+  },
+  "3": {
+   "photon_eig": 4,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 3.4641016151377544,
+   "max_cusp": 3.3645870928830015,
+   "in_band": true
+  },
+  "5": {
+   "photon_eig": 6,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 4.47213595499958,
+   "max_cusp": 4.206930278881447,
+   "in_band": true
+  },
+  "7": {
+   "photon_eig": 8,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 5.291502622129181,
+   "max_cusp": 4.806203316742016,
+   "in_band": true
+  },
+  "11": {
+   "photon_eig": 12,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 6.6332495807108,
+   "max_cusp": 6.023305395171915,
+   "in_band": true
+  },
+  "13": {
+   "photon_eig": 14,
+   "photon_ok": true,
+   "cuspidal_dim": 14,
+   "band": 7.211102550927978,
+   "max_cusp": 6.218961377021072,
+   "in_band": true
+  }
+ },
+ "P2": {
+  "budget": "30",
+  "h_E8": "30",
+  "q_independent": true
+ },
+ "P3": {
+  "debruijn_rigid_t_ge_half": true,
+  "collision_is_betti_jump": true
+ }
+}

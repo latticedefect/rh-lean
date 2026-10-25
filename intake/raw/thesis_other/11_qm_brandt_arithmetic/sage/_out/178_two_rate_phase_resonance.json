@@ -1,0 +1,19 @@
+{
+  "receipt": "178_two_rate_phase_resonance",
+  "checks": "exact",
+  "two_rate_determinant": "1044*w1^2*w2^2 - 4752*w1^2 + 2376*w1*w2 - 3564*w2^2",
+  "equal_rate_determinant": "1044*w^4 - 5940*w^2",
+  "opposite_rate_determinant": "1044*w^4 - 10692*w^2",
+  "first_pair_only_determinant": "-4752*w^2",
+  "second_pair_only_determinant": "-3564*w^2",
+  "phase_determinant": "261*Omega^4*sin(chi)^2 - 594*Omega^2*(7+cos(chi)-2*sin(chi))",
+  "phase_resonance_Omega_squared": "66*(7+cos(chi)-2*sin(chi))/(29*sin(chi)^2)",
+  "equal_rate_resonance_each_rate_squared": "165/29",
+  "opposite_rate_resonance_each_rate_squared": "297/29",
+  "pure_channel_nonzero_resonance": false,
+  "quadratic_angular_extrema": [
+    "-sqrt5 + 7",
+    "sqrt5 + 7"
+  ],
+  "interpretation_boundary": "The determinant generates angular dependence but not a degenerate antipodal two-channel potential.  A finite nonzero zero-mode resonance requires both pair drives.  Converting log determinant into a physical effective action requires a specified measure and contour."
+}

@@ -1,0 +1,50 @@
+========================================================================
+CCM eq 3.4 REGULARIZED Weil form on Gaussian basis
+  N = 5, alphas = [1/(k+1)] for k=0..4
+  dps = 30
+========================================================================
+
+--- P_level167 (Ogg) (6 primes) ---
+  smallest mu =         -7.49941091247
+  largest mu  =          255.435672396
+     1: -7.49941091247
+     2: -0.00361125561059
+     3: 8.00589808823e-5
+     4: 0.336748292479
+     5: 255.435672396
+  PSD? False
+
+--- P_<= 30 (10 primes) ---
+  smallest mu =         -7.69086344906
+  largest mu  =          222.157446592
+     1: -7.69086344906
+     2: -0.0219310890913
+     3: 0.000104475651488
+     4: 0.506248505915
+     5: 222.157446592
+  PSD? False
+
+--- P_<= 100 (25 primes) ---
+  smallest mu =         -6.04311768687
+  largest mu  =           156.11261725
+     1: -6.04311768687
+     2: -0.0456737526781
+     3: 0.00137953635118
+     4: 0.46378077396
+     5: 156.11261725
+  PSD? False
+
+========================================================================
+Summary: smallest eigenvalue with CCM eq 3.4 regularization
+========================================================================
+           P_level167 (Ogg)  mu =         -7.499410912  [NEGATIVE]
+                    P_<= 30  mu =         -7.690863449  [NEGATIVE]
+                   P_<= 100  mu =         -6.043117687  [NEGATIVE]
+
+Reading:
+  - mu >= 0 at every cutoff: CCM's regularization restores Weil positivity
+    on this Gaussian basis at level-167 primes. The 1/x singularity was
+    the culprit; proper handling fixes it.
+  - mu < 0 at some cutoff: regularization helps but doesn't fully close
+    the gap. The framework's σ-localization (ζ in Eisenstein) is needed
+    for a deeper structural fix.

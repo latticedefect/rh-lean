@@ -1,0 +1,41 @@
+=== 1. z(u) = 1/u + qu  under the inversion u -> 1/(qu) ===
+  z(u)        = (2*u^2 + 1)/u
+  z(1/(qu))   = (2*u^2 + 1)/u
+  identical?  : True
+  -> the two terms 1/u and qu EXCHANGE; their sum is fixed. Concerted swap.
+
+=== 2. fixed locus  u = 1/(qu)  ===
+  u = 1/(qu)  <=>  q u^2 = 1  <=>  u = +- 1/sqrt q
+  |u| = 1/sqrt q = 0.70710678118654752440
+  the Ramanujan circle radius is 1/sqrt q : 0.70710678118654752440
+  -> the fixed locus of the inversion IS the Ramanujan circle.
+
+=== 3. the Eisenstein poles under the inversion ===
+  u = 1     -> 1/(q*1)   = 1/2   (= 1/q)
+  u = 1/q   -> 1/(q*1/q) = 1   (= 1)
+  the pair {1, 1/q} is exchanged : True
+  Ihara factor of the photon: 1 - 3u + 2u^2 = (2) * (u - 1) * (u - 1/2)
+
+=== 4. z on the critical line Re(s) = 1/2 ===
+  gamma = -5.00000    Re z = -2.68113380286660610    Im z = 0.00
+  gamma = -2.50000    Re z = -0.456403564237937812   Im z = 0.00
+  gamma = 0.00000     Re z = 2.82842712474619010     Im z = 0.00
+  gamma = 2.50000     Re z = -0.456403564237937812   Im z = 0.00
+  gamma = 5.00000     Re z = -2.68113380286660610    Im z = 0.00
+  max |Im z| over 81 points on Re(s)=1/2 : 1.24e-60
+  2 sqrt q = 2.82842712474619010  -- z confined to [-2sqrt q, 2sqrt q]
+
+=== 5. grading vs inversion ===
+  Atkin-Lehner W : [W, B] = 0 ? True  -> commutes: a GRADING
+  Galois sqrt5 -> -sqrt5 : acts on a 2-dim factor, fixes the photon -> a GRADING
+  Krein J = sign(S)      : a function of B, so [J, f(B)] = 0 -> a GRADING
+  inversion u -> 1/(qu)  : sends u to a DIFFERENT point unless q u^2 = 1,
+                           i.e. it MOVES every mode off the Ramanujan circle
+                           and fixes exactly the circle. NOT a grading.
+
+=== 6. bridge: det(I - Bu + q u^2 I) vs u^n * charpoly(B)(1/u + qu) ===
+  lhs deg : 30    rhs deg : 30
+  lhs - rhs identically zero in Q[u] : True
+  -> the effective action's variable z = 1/u + qu and complex time are ONE variable.
+
+json written

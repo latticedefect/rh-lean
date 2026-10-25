@@ -1,0 +1,38 @@
+=== (a) the 15 eigenvalues of B_2(167) in the tree parameter lambda = q^s + q^{1-s}, q = 2 ===
+      lambda  series             Re s     t = Im s  sector
+    3.000000  trivial         0 and 1            -  photon (Eisenstein)
+    2.639327  principal         0.500     0.530534  wild (even)
+    2.411599  principal         0.500     0.793194  wild (even)
+    1.859707  principal         0.500     1.231041  wild (even)
+    1.604238  principal         0.500     1.396116  wild (even)
+    1.559353  principal         0.500     1.423734  wild (even)
+    0.618034  principal         0.500     1.948376  GOLDEN (odd, arrow)
+    0.466291  principal         0.500     2.027248  wild (even)
+   -0.068250  principal         0.500     2.300995  wild (even)
+   -0.977398  principal         0.500     2.775218  wild (even)
+   -1.189287  principal         0.500     2.892267  wild (even)
+   -1.326316  principal         0.500     2.970319  wild (even)
+   -1.618034  principal         0.500     3.144806  GOLDEN (odd, arrow)
+   -2.430348  principal         0.500     3.757662  wild (even)
+   -2.548916  principal         0.500     3.885575  wild (even)
+  complementary-series (non-tempered) cuspidal modes: 0   (Deligne: none; Selberg's 1/4 would be the weight-0 analogue)
+  the gap: (q+1) - lambda at s = 1/2 (t = 0) is (sqrt q - 1)^2 = 0.171573 ; at s in {0,1} it is 0 (the photon, Ward identity)
+  H = (q+1) - lambda(s) = (sqrt q - 1)^2 + 2 sqrt q (1 - cos(t log q)) on the principal line:
+     a lattice dispersion with mass (sqrt q - 1) and momentum t log q; Hartnoll's Laplacian is 1/4 + eps^2 on his line.
+  the photon's Ihara roots u = 1, 1/q are s = 0, 1: the two ENDPOINTS of the complementary series = the trivial rep;
+  Turok 2021: only massless fields reach the de Sitter boundary (nu = 1/2 exactly at mu = 0); here only the photon
+  sits at s in {0,1}, every massive mode is on the principal line (mu > H/2 in his variables): no light massive field.
+
+=== (b) the golden pair's end-of-time energies at q = 2 ===
+  lambda = 1/phi  : theta = 1.350511 rad = 77.3786 deg ; t = theta/log 2 = 1.948376 ; Delta = 1/2 + i t
+  lambda = -phi   : theta = 2.179813 rad = 124.8941 deg ; t = theta/log 2 = 3.144806 ; Delta = 1/2 + i t
+  their sum is the Frobenius angle pair of X^2 + X + 2 at q = 2: arg = 110.7048 deg (receipt 55) -- the sector's,
+  not the modes'; the two mode energies are the two places of Q(sqrt5) read at the 2-adic frequency.
+
+=== (c) order of the central zero of L(f_6, s) -- Hartnoll's Hagedorn exponent for the odd sector ===
+  golden newform: a_2 = a0, field Number Field in a0 with defining polynomial x^2 + x - 1
+  embedding 0 : L(1) = 0.000000000000000 ; Taylor at s=1: 0.000000000000000 + 0.819642283577305*z - 0.117949946529294*z^2 - 0.342457158096708*z^3 + O(z^4)
+  embedding 1 : L(1) = 0.000000000000000 ; Taylor at s=1: 0.000000000000000 + 1.11670077306332*z - 0.160697903355077*z^2 - 0.519013616845835*z^3 + O(z^4)
+  if L(1) = 0 and L'(1) != 0 on both embeddings: analytic rank exactly 1 per place, i.e. the odd sector's
+  central zero is SIMPLE -- Hartnoll's <E> ~ 1/(2(s - 1/2)) divergence is a simple pole for the arrow state;
+  and by Gross-Zagier / Kolyvagin for the RM surface A_f, rank A_f(Q) = 2: a Heegner point of infinite order.

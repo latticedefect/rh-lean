@@ -1,0 +1,58 @@
+{
+  "schema": "September06SupportOverlapBoundCompile/v1",
+  "date": "2026-09-06",
+  "result": "PASS",
+  "resource_policy": {
+    "compiler_processes_at_once": 1,
+    "lean_threads": 2,
+    "memory_limit_mb": 4096,
+    "cached_imports_only": true,
+    "full_lake_build": false,
+    "dependency_refresh": false
+  },
+  "failed_attempts": [
+    {
+      "source_import": "RHClose.CombCeiling",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/SupportOverlapBound.olean -i .lake/build/lib/lean/RHClose/SupportOverlapBound.ilean RHClose/SupportOverlapBound.lean",
+      "exit_code": 134,
+      "elapsed_seconds": 25.21,
+      "result": "FAILED",
+      "output": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter'",
+      "resolution": "Replaced the unused RHClose.CombCeiling import, which pulls RHClose.ArchDominance, with the directly required RiemannHypothesis.CombBound import."
+    }
+  ],
+  "import_probe": {
+    "import": "RiemannHypothesis.CombBound",
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o /private/tmp/September06SupportOverlapImport.olean -i /private/tmp/September06SupportOverlapImport.ilean RHClose/verification/September06SupportOverlapImport.lean",
+    "exit_code": 0,
+    "elapsed_seconds": 2.82,
+    "temporary_source_removed": true
+  },
+  "selected_file": {
+    "path": "RHClose/SupportOverlapBound.lean",
+    "sha256": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/SupportOverlapBound.olean -i .lake/build/lib/lean/RHClose/SupportOverlapBound.ilean RHClose/SupportOverlapBound.lean",
+    "exit_code": 0,
+    "elapsed_seconds": 2.74,
+    "output": ""
+  },
+  "axiom_manifest": {
+    "path": "RHClose/verification/September06SupportOverlapBoundAxioms.lean",
+    "sha256": "9f387a3cab02415ef0319dbdb7748bcffdcdf050db0b51c2fa48e97d2737cf66",
+    "output_path": "RHClose/verification/September06SupportOverlapBoundAxioms.out",
+    "output_sha256": "13a6a03a0d24ceef82e935163c5a122bab7892d27efc52050a303d85cd9d489b",
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 RHClose/verification/September06SupportOverlapBoundAxioms.lean > RHClose/verification/September06SupportOverlapBoundAxioms.out 2>&1",
+    "exit_code": 0,
+    "elapsed_seconds": 6.06,
+    "public_declarations": 7,
+    "queries": 7,
+    "reports": 7,
+    "missing": [],
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "forbidden_source_constructs": {
+    "patterns": ["sorry", "admit", "native_decide", "axiom", "unsafe"],
+    "matches": []
+  },
+  "mcp": "pending independent guarded verification by root"
+}

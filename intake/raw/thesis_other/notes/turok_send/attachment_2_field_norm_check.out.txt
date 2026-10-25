@@ -1,0 +1,9 @@
+R R^T == (5+sqrt5) I_4 : True
+roots: 240   all |r|^2 = 2 : True
+|R r|^2      values : [4, 2*s5 + 6]   counts: [120, 120]
+|Rbar r|^2   values : [-2*s5 + 6, 4]
+|Rbar r|^2 == sigma(|R r|^2) on all roots : True
+|R r|^2 * |Rbar r|^2 values : [16]
+|P r|^2 values : [-1/5*s5 + 1, 1/5*s5 + 1]
+trace  |P r|^2 + sigma(|P r|^2) : [2]
+norm   |P r|^2 * sigma(|P r|^2) : [4/5]    Norm(5+sqrt5) = 20

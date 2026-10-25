@@ -1,0 +1,49 @@
+== (a) charpoly split and pencil factorisation at 167
+q=2: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 4, 24]
+q=3: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 4, 24]
+q=5: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 2, 24]
+q=7: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 4, 24]
+q=11: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 2, 24]
+q=13: split ok=True; pencil divisible by (1-u)(1-qu): True; factor degrees [1, 1, 4, 24]
+== (b) exact circle at four levels
+p=167: H=15, all cuspidal lambda^2<8: True, max lambda^2/8 = 0.87075566513440512, on circle 28/30, off-circle |u| = ['0.50000000', '1.0000000']
+p=197: H=17, all cuspidal lambda^2<8: True, max lambda^2/8 = 0.86402851610764100, on circle 32/34, off-circle |u| = ['0.50000000', '1.0000000']
+p=263: H=23, all cuspidal lambda^2<8: True, max lambda^2/8 = 0.82610580549804336, on circle 44/46, off-circle |u| = ['0.50000000', '1.0000000']
+p=349: H=29, all cuspidal lambda^2<8: True, max lambda^2/8 = 0.97819964080878278, on circle 56/58, off-circle |u| = ['0.50000000', '1.0000000']
+== (c) e_k / h_k duality at 167
+signed e (coeffs of det(I-uB)): [1, -4, -17, 78, 99, -578, -212, 2066, 10, -3778, 550, 3351, -710, -1113, 324, 27]
+h_k: [1, 4, 33, 122, 638, 2234, 9523, 32084, 122051, 399860, 1417666, 4549687, 15398617, 48662121, 159521459, 498267098]
+product check (S(lin)*inv == 1): True
+e_k<0 at k = [2, 3, 6, 7, 11, 12, 15] ; det B = -27 ; eigen signs (+,-) = (8, 7)
+== (d) Kronecker census at 167
+167only_m [(-2, -1), (-3, -1), (-7, -1), (-11, -1), (-12, -1)]
+167only_4m [(-8, -1), (-12, -1), (-28, -1), (-44, -1), (-48, -1)]
+163only [(-15, 1), (-60, 1)]
+receipt174_CM [(-3, -1), (-4, -1), (-7, -1), (-8, -1), (-11, -1), (-12, -1), (-16, -1), (-19, -1), (-24, -1), (-27, -1)]
+heegner_rungs [(-20, 1), (-23, 1), (-35, 1), (-15, 1)]
+== (e) two non-backtracking sequences; Bass prefactor; directed prime orbits
+N_{B_k} via [t^k] Tr M(t)^{-1}: [4, 20, 18, 38, 60, 144, 264, 446, 1150, 1762]
+N_{B_k} (Tr p_k): [4, 20, 18, 38, 60, 144, 264, 446, 1150, 1762]
+Ihara [t^k] t dlog zeta (with prefactor exponent r-1 = 15/2 ): [4, 5, 10, 13, 24, 83, 144, 173, 622, 885]
+sum B_ij = 45  r-1 = 15/2
+pi_d (directed prime flip-orbits): [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+prod (1-w^d)^{-pi_d} * det(I-wB) == 1 to O(w^13): True
+pencil-without-prefactor Möbius counts pi_1..5: [4, -7, 2, 2, 4]
+== (f) pencil functional equation and nonnegativity
+(p,q)=(167,2): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 4, 13, 34, 77, 162], top 32768
+(p,q)=(167,3): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 6, 27, 96, 273, 728], top 14348907
+(p,q)=(167,5): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 8, 39, 206, 800, 3114], top 30517578125
+(p,q)=(167,7): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 14, 107, 704, 3657, 17612], top 4747561509943
+(p,q)=(197,2): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 1, 8, 10, 38, 60], top 131072
+(p,q)=(263,2): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 2, 12, 26, 83, 178], top 8388608
+(p,q)=(349,2): c_(2H-k) = q^(H-k) c_k: True; det(I+uB+qu^2) all coeffs >= 0: True; first coeffs [1, 3, 18, 46, 159, 369], top 536870912
+== (g) reflected digits and alpha-type fixed points at 300 bits (exact charpoly roots)
+delta  = 0.00413309931935934572753301573097660417619265355890870294162475232434080170705685108977290047
+delta' = 0.00420254858515205061339401759092554488645023624447492760249961896052431031854900167657369303  =  23129842792525813/5503765708800000000
+no digits, B     z* = 137.03186702672552044813747760255
+delta, B         z* = 137.03599908399999785001934596268
+delta', B        z* = 137.03606851575668797684457196182
+delta, -B        z* = 136.97758363505157942861111900480
+delta', -B       z* = 136.97765309644149691862512477403
+no digits, -B    z* = 136.97344981417555362152824756100
+|z(delta') - z(delta,-B)| = 0.05848488071

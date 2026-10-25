@@ -1,0 +1,62 @@
+{
+  "all_pass": true,
+  "checks_passed": 28,
+  "checks": [
+    "golden_equals_fricke_odd_dimension_two",
+    "golden_restriction_intertwines",
+    "golden_polynomial",
+    "golden_metric_self_adjoint",
+    "golden_identity_as_gram",
+    "whole_orbit_trace_phase",
+    "golden_shifted_square",
+    "golden_entire_pencil",
+    "exact_shifted_least_eigenvalue",
+    "reversible_regular_nonnegative_2",
+    "invariant_golden_sector_2",
+    "reversible_regular_nonnegative_3",
+    "invariant_golden_sector_3",
+    "reversible_regular_nonnegative_4",
+    "invariant_golden_sector_4",
+    "reversible_regular_nonnegative_167",
+    "invariant_golden_sector_167",
+    "formal_weighted_carrier_shift",
+    "rational_control_carrier_positive",
+    "spectral_adapter_square_positive",
+    "spectral_adapter_commutes",
+    "spectral_adapter_square_identity",
+    "scaled_adapter_square_identity",
+    "scaled_adapter_positive_with_bottom_kernel",
+    "disclosed_graph_scale_sets_gap",
+    "golden_identity_has_restricted_domain",
+    "constant_profile_site_potential_zero",
+    "photon_subtraction_does_not_change_dirichlet_energy"
+  ],
+  "level": 167,
+  "golden_dimension": 2,
+  "golden_block_in_kernel_basis": [
+    [
+      "0",
+      "-1"
+    ],
+    [
+      "-1",
+      "-1"
+    ]
+  ],
+  "golden_metric": [
+    [
+      "2",
+      "0"
+    ],
+    [
+      "0",
+      "2"
+    ]
+  ],
+  "least_eigenvalue_of_L2_minus_eighth": "(27-4*sqrt(5))/8",
+  "uniform_golden_carrier_lower_bound": "19/32",
+  "uniform_shifted_carrier_lower_bound": "15/32",
+  "source_sha256": "9284ece8cb79092e4527514009a6dfd746058b67ed2accabd9f27e3f47a61e7c",
+  "normalization_source_sha256": "b9f3978612e47837f595ce2a21f583eb55b21db0c5fefaa3663869e2ae107de3",
+  "scope": "Exact finite golden polynomial, Gram identity, square pencil, formal coefficient decomposition and rational-control spectral adapter. The analytic window lift and energy/variance limits are not verified."
+}

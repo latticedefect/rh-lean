@@ -1,0 +1,48 @@
+[    0.0s] gauss: grid 1601 pts in 0.0s; phi>=0: True, >0: True; int phi = 1.772453850905516027298167; ||phi_o||_1/||phi_e||_1 = 0.000e+00
+[    0.1s] gauss: coalescent D_2(x), x in [-8,8] step .05: min normalised 0.0004902 at x = -8.00; negative at 0 points []
+[    0.2s] gauss: coalescent D_3(x), x in [-8,8] step .05: min normalised 2.505e-10 at x = -8.00; negative at 0 points []
+[    0.2s] gauss: coalescent D_4(x), x in [-8,8] step .05: min normalised 2.12e-19 at x = -8.00; negative at 0 points []
+[    0.3s] gauss: coalescent D_5(x), x in [-8,8] step .05: min normalised 4.214e-31 at x = -8.00; negative at 0 points []
+[    0.4s] gauss: coalescent D_6(x), x in [-8,8] step .05: min normalised 2.627e-45 at x = -8.00; negative at 0 points []
+[    0.5s] gauss: R=3 PF_2: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 4.56419e-6 (rand; u=[-2.76, -2.68] v=[1.91, 2.93]); negatives 0 (confirmed in recheck 0 of 1)
+[    0.7s] gauss: R=3 PF_3: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 4.27839e-14 (rand; u=[-2.64, -2.5, -2.33] v=[0.46, 1.66, 2.87]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.0s] gauss: R=3 PF_4: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 1.30703e-19 (rand; u=[-2.71, -2.65, -2.56, -2.45] v=[0.59, 1.68, 1.76, 1.84]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.5s] gauss: R=3 PF_5: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 5.4619e-34 (rand; u=[-2.7, -2.64, -2.35, -2.15, -2.01] v=[-0.39, 0.96, 2.32, 2.44, 2.76]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.2s] gauss: R=3 PF_6: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 9.4205e-41 (rand; u=[1.55, 2.43, 2.53, 2.63, 2.74, 2.84] v=[-2.71, -2.64, -2.43, -1.94, -1.77, -0.53]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.3s] gauss: U=0.5 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.00248876 (struct; u=[0.45, 0.5] v=[-0.5, -0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.3s] gauss: U=0.5 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.73413e-8 (struct; u=[0.4, 0.45, 0.5] v=[-0.5, -0.45, -0.4]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.4s] gauss: U=0.5 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.13507e-14 (struct; u=[-0.5, -0.45, -0.4, -0.35] v=[0.3, 0.35, 0.4, 0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.5s] gauss: U=0.5 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.72055e-23 (struct; u=[0.3, 0.35, 0.4, 0.45, 0.5] v=[-0.5, -0.45, -0.4, -0.35, -0.3]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.7s] gauss: U=0.5 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.48186e-33 (struct; u=[-0.5, -0.45, -0.4, -0.35, -0.3, -0.25] v=[0.2, 0.25, 0.3, 0.35, 0.4, 0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.8s] gauss: U=1 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.00245461 (struct; u=[0.92, 0.97] v=[-1.0, -0.95]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.8s] gauss: U=1 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.59582e-8 (struct; u=[-0.68, -0.63, -0.58] v=[0.84, 0.89, 0.94]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.9s] gauss: U=1 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.02028e-14 (struct; u=[-0.84, -0.79, -0.74, -0.69] v=[0.84, 0.89, 0.94, 0.99]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.0s] gauss: U=1 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 3.72611e-23 (struct; u=[-1.0, -0.95, -0.9, -0.85, -0.8] v=[0.76, 0.81, 0.86, 0.91, 0.96]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.2s] gauss: U=1 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 3.17174e-33 (struct; u=[0.6, 0.65, 0.7, 0.75, 0.8, 0.85] v=[-1.0, -0.95, -0.9, -0.85, -0.8, -0.75]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.3s] gauss: U=2 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 7.05851e-5 (rand; u=[-1.91, -1.86] v=[0.67, 1.85]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.3s] gauss: U=2 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.03499e-8 (rand; u=[-1.34, -1.29, -1.23] v=[0.92, 1.75, 1.89]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.4s] gauss: U=2 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.24607e-15 (struct; u=[-1.84, -1.79, -1.74, -1.69] v=[1.84, 1.89, 1.94, 1.99]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.5s] gauss: U=2 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.63987e-23 (struct; u=[-2.0, -1.95, -1.9, -1.85, -1.8] v=[1.52, 1.57, 1.62, 1.67, 1.72]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.7s] gauss: U=2 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 7.35899e-34 (struct; u=[1.52, 1.57, 1.62, 1.67, 1.72, 1.77] v=[-2.0, -1.95, -1.9, -1.85, -1.8, -1.75]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.8s] gauss: U=4 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.54997e-8 (rand; u=[3.09, 3.18] v=[-2.92, -1.5]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.8s] gauss: U=4 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.36727e-15 (rand; u=[-3.1, -2.84, -2.33] v=[1.44, 2.64, 3.56]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.9s] gauss: U=4 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.59275e-27 (rand; u=[3.11, 3.25, 3.32, 3.38] v=[-3.05, -2.82, -2.15, -1.1]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.0s] gauss: U=4 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.0419e-42 (rand; u=[2.95, 3.0, 3.09, 3.19, 3.98] v=[-3.28, -2.73, -2.58, -1.81, -0.42]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.2s] gauss: U=4 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.63527e-48 (rand; u=[1.63, 1.85, 2.86, 2.93, 3.67, 3.82] v=[-3.77, -3.71, -3.54, -2.09, -1.64, -0.72]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.6s] gauss: Toeplitz delta=0.05 shift=0.0: N<=80 (precision floor at N=46), first N with det T_N < 0: None 
+[    4.9s] gauss: Toeplitz delta=0.10 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.0s] gauss: Toeplitz delta=0.15 shift=0.0: N<=54 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=0.20 shift=0.0: N<=41 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=0.30 shift=0.0: N<=27 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=0.40 shift=0.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=0.50 shift=0.0: N<=17 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=0.75 shift=0.0: N<=11 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gauss: Toeplitz delta=1.00 shift=0.0: N<=9 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.6s] gauss: b_0..3 = ['1.77245385091', '0.886226925453', '1.32934038818', '3.32335097045']; c_0..3 = ['0.0', '0.0', '0.0', '0.0']
+[    6.1s] gauss: Jensen A (even part): 126 (d,n) pairs, non-hyperbolic: ['3,0', '3,1', '3,2', '3,3', '3,4', '3,5', '3,6', '3,7', '3,8', '3,9', '3,10', '3,11', '3,12', '3,13', '3,14', '3,15', '3,16', '3,17', '3,18', '3,19']
+[    6.2s] gauss: ASWE A PF_2: 1546 minors (593 nonzero), negatives 0, min normalised 1.0081e-67 at ([43, 45], [5, 42])
+[    6.2s] gauss: ASWE A PF_3: 1545 minors (469 nonzero), negatives 0, min normalised 1.7865e-112 at ([41, 42, 46], [6, 12, 41])
+[    6.3s] gauss: ASWE A PF_4: 1544 minors (394 nonzero), negatives 0, min normalised 2.5628e-129 at ([29, 35, 39, 40], [3, 4, 7, 28])
+[    6.5s] gauss: ASWE A PF_5: 1543 minors (308 nonzero), negatives 0, min normalised 5.5206e-137 at ([17, 32, 34, 36, 45], [2, 6, 8, 11, 32])
+[    6.8s] gauss: ASWE A PF_6: 1542 minors (316 nonzero), negatives 0, min normalised 3.9644e-154 at ([18, 31, 33, 37, 39, 42], [0, 4, 7, 17, 19, 30])
+[    6.8s] gauss: done, 6.8s

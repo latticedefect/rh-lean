@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "A1 87: dense Hermitian (no gauge) reproduces receipt ladder at N=1000 (< 1e-8)": true,
+    "A2 87: low-ladder spacing shrinks with N (densification, no discrete limit)": true,
+    "A3 87: no individual lock to gamma_n (max rel err first 10 > 5%)": true,
+    "B1 93: CuspForms(Gamma0(p)) traces match receipt t_cusp on 6x3 subsample (exact)": true,
+    "B2 93: square-index slopes re-derived from raw match receipt (1e-10) and ~1/12 (15%)": true,
+    "B3 93: CV of avg1/(Lambda/sqrt n) re-derived matches receipt (1e-9) and is >> 0 (no law)": true,
+    "B4 93: n=2 sign counts re-derived match receipt (sign-mixed, no positive measure)": true,
+    "C1 97: V(0) via closed-form psi(1/4) matches receipt at x=3,5,13 (< 1e-6)": true,
+    "C2 97: independent Szego count at x=5 within 2% of receipt": true,
+    "C2b 97: Szego count >> measured n_neg = 1 (the registered negative stands)": true,
+    "C3 92: A-P has EXACTLY ONE negative direction (rebuilt from exact machinery)": true,
+    "C4 92: lambda_neg and pole eigenvalue match receipt 92 (1e-3)": true,
+    "C5 92: ghost aligned with pole direction (> 0.99)": true
+  },
+  "data": {
+    "A_dense_vs_receipt_N1000_maxdev": 1.0658141036401503e-14,
+    "A_mean_spacing_first30_by_N": {
+      "1000": 0.5463437827408373,
+      "2000": 0.4782781279701456,
+      "4000": 0.4262929790399172
+    },
+    "A_lock_relerr_first10": [
+      0.9940724170543666,
+      0.9879830394108915,
+      0.9830138425856999,
+      0.980226141524941,
+      0.9762176296671502,
+      0.974202672285815,
+      0.9716439292353928,
+      0.968728566818252,
+      0.967647306223898,
+      0.964748671010524
+    ],
+    "B_subsample_mismatches": [],
+    "B_refit_b": {
+      "4": 0.08264197441670981,
+      "9": 0.08110539828561716
+    },
+    "B_receipt_fit_b": {
+      "4": 0.08264197441670981,
+      "9": 0.08110539828561716
+    },
+    "B_recv_cv_r1": 2.1227760625451966,
+    "B_receipt_cv_r1": 2.1227760625451966,
+    "B_sign_n2_rederived": {
+      "pos": 10.0,
+      "neg": 42.0
+    },
+    "B_sign_n2_receipt": {
+      "pos": 10,
+      "neg": 42,
+      "zero": 18
+    },
+    "C_V0_indep": {
+      "3": -6.352441562694213,
+      "5": -8.314156944449286,
+      "13": -13.893174303474364
+    },
+    "C_V0_receipt": {
+      "3": -6.352441562694213,
+      "5": -8.314156944449286,
+      "13": -13.893174303474364
+    },
+    "C_szego_x5_indep": 6.218041234546245,
+    "C_szego_x5_receipt": 6.217321716252864,
+    "C3_AP_eigs": [
+      -3.241190059637794,
+      1.153029060797703e-08,
+      4.262661535020221e-05,
+      0.018750484613422866,
+      1.3923740452820905,
+      1.7509183975808755
+    ],
+    "C3_n_neg": 1,
+    "C3_lambda_neg": -3.241190059637794,
+    "C3_pole_eigs": [
+      -4.6056203199799103e-17,
+      -6.360983295384515e-18,
+      -2.848533463211751e-18,
+      1.0691476169909596e-17,
+      2.9077185318522475e-16,
+      3.271338345394555
+    ],
+    "C3_pole_rank_numeric": 1,
+    "C3_ghost_pole_alignment": 0.9986824891289919,
+    "C3_receipt_92": {
+      "lambda_neg": -3.24119,
+      "pole_eig": 3.27134,
+      "alignment": 0.99868,
+      "n_neg": 1.0
+    },
+    "runtime_seconds": 3.3769490718841553
+  },
+  "all_pass": true
+}

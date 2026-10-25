@@ -1,0 +1,243 @@
+{
+  "boundary": "Exact finite geometric operator and tight-frame identities only; no Brandt/Eichler/Polya intertwiner is supplied. Consistent face normalization gives 5/2 rather than 5/4, and 5q=10 is not an actual B2 golden trace square.",
+  "checks": [
+    {
+      "name": "cuboctahedron_is_four_regular",
+      "passed": true
+    },
+    {
+      "name": "icosahedron_is_five_regular",
+      "passed": true
+    },
+    {
+      "name": "cuboctahedron_has_twenty_four_edges",
+      "passed": true
+    },
+    {
+      "name": "icosahedron_has_thirty_edges",
+      "passed": true
+    },
+    {
+      "name": "golden_edges_contain_all_cuboctahedral_edges",
+      "passed": true
+    },
+    {
+      "name": "golden_endpoint_adds_six_edges",
+      "passed": true
+    },
+    {
+      "name": "added_operator_is_symmetric",
+      "passed": true
+    },
+    {
+      "name": "added_operator_is_zero_diagonal",
+      "passed": true
+    },
+    {
+      "name": "added_operator_is_one_regular",
+      "passed": true
+    },
+    {
+      "name": "added_operator_is_an_involution",
+      "passed": true
+    },
+    {
+      "name": "added_edges_are_a_perfect_matching",
+      "passed": true
+    },
+    {
+      "name": "icosa_adjacency_is_cubo_plus_matching",
+      "passed": true
+    },
+    {
+      "name": "icosa_laplacian_is_cubo_plus_matching",
+      "passed": true
+    },
+    {
+      "name": "matching_laplacian_kills_constants",
+      "passed": true
+    },
+    {
+      "name": "matching_quadratic_is_six_edge_square_sum",
+      "passed": true
+    },
+    {
+      "name": "icosa_energy_is_cubo_energy_plus_matching_energy",
+      "passed": true
+    },
+    {
+      "name": "constant_adjacency_ratio_is_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "both_laplacians_kill_the_constant_mode",
+      "passed": true
+    },
+    {
+      "name": "matching_does_not_commute_with_cubo_adjacency",
+      "passed": true
+    },
+    {
+      "name": "matching_correction_is_not_scalar_rescaling",
+      "passed": true
+    },
+    {
+      "name": "eight_octant_normals_have_second_moment_one_third",
+      "passed": true
+    },
+    {
+      "name": "icosahedron_has_twenty_oriented_faces",
+      "passed": true
+    },
+    {
+      "name": "twenty_icosa_face_normals_have_second_moment_one_third",
+      "passed": true
+    },
+    {
+      "name": "consistent_oriented_face_ratio_is_five_halves",
+      "passed": true
+    },
+    {
+      "name": "consistent_unoriented_pair_ratio_is_five_halves",
+      "passed": true
+    },
+    {
+      "name": "ten_pairs_over_eight_oriented_octants_is_mixed_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "cubo_adjacency_linear_mode_eigenvalue_two",
+      "passed": true
+    },
+    {
+      "name": "icosa_adjacency_linear_mode_eigenvalue_sqrt_five",
+      "passed": true
+    },
+    {
+      "name": "linear_mode_adjacency_ratio_is_not_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "normalized_linear_mode_adjacency_ratio_is_not_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "octant_face_graph_is_degree_three",
+      "passed": true
+    },
+    {
+      "name": "icosa_face_dual_graph_is_degree_three",
+      "passed": true
+    },
+    {
+      "name": "octant_face_linear_mode_eigenvalue_one",
+      "passed": true
+    },
+    {
+      "name": "icosa_face_linear_mode_eigenvalue_sqrt_five",
+      "passed": true
+    },
+    {
+      "name": "face_linear_mode_operator_ratio_is_not_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "cube_incidence_has_three_edges_at_each_octant",
+      "passed": true
+    },
+    {
+      "name": "cube_incidence_has_two_ends_at_each_cubo_vertex",
+      "passed": true
+    },
+    {
+      "name": "cubo_graph_is_cube_line_graph",
+      "passed": true
+    },
+    {
+      "name": "cube_incidence_recovers_face_adjacency",
+      "passed": true
+    },
+    {
+      "name": "matching_pullback_is_cube_spectral_projector",
+      "passed": true
+    },
+    {
+      "name": "matching_pullback_kills_photon",
+      "passed": true
+    },
+    {
+      "name": "matching_pullback_acts_by_four_on_linear_modes",
+      "passed": true
+    },
+    {
+      "name": "uniform_selected_wave_norm_is_photon_plus_A2",
+      "passed": true
+    },
+    {
+      "name": "matching_selected_wave_energy_is_thirty_two_A2",
+      "passed": true
+    },
+    {
+      "name": "normalized_matching_energy_is_exact_A2",
+      "passed": true
+    }
+  ],
+  "checks_passed": 45,
+  "checks_total": 45,
+  "cubo_edge_square": "2",
+  "energy_identity": "f^T L_ico f = f^T L_cubo f + sum_matching (f_i-f_j)^2",
+  "icosa_edge_square": "4",
+  "laplacian_identity": "L_ico = L_cubo + (I-P)",
+  "matching_edges": [
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      11
+    ]
+  ],
+  "octant_matching_pullback": {
+    "identity": "H(I-P)H^T = (9I-C^2)/2",
+    "kernel_modes": "constant and cubic sign mode",
+    "normalized_selected_energy": "A2 norm 2a^2-2ab+2b^2",
+    "selected_energy": "wave^T H(I-P)H^T wave = 32*(2a^2-2ab+2b^2)",
+    "selected_wave": "c+a(x-y)+b(y-z)",
+    "spectrum": "0 with multiplicity 2; 4 with multiplicity 6"
+  },
+  "operator_identity": "A_ico = A_cubo + P",
+  "receipt": "348_jitterbug_matching_operator",
+  "source_sha256": "99e07d400156f9127b507b4beb4b4b4a8953ce41eac05af3e8ff4aec61a383c1",
+  "spherical_linear_sampling": {
+    "consistent_count_ratio": "5/2",
+    "cubo_linear_adjacency_eigenvalue": "2",
+    "icosa_antipodal_pairs": 10,
+    "icosa_face_dual_graph_degree": 3,
+    "icosa_face_linear_eigenvalue": "sqrt(5)",
+    "icosa_linear_adjacency_eigenvalue": "sqrt(5)",
+    "icosa_oriented_face_count": 20,
+    "mixed_count_ratio_10_over_8": "5/4",
+    "octant_antipodal_pairs": 4,
+    "octant_face_graph_degree": 3,
+    "octant_face_linear_eigenvalue": "1",
+    "octant_oriented_count": 8,
+    "second_moment_both": "I/3"
+  }
+}

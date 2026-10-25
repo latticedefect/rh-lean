@@ -1,0 +1,617 @@
+{
+ "p": 20021,
+ "H": 1669,
+ "N": 185,
+ "CM": [
+  25,
+  32,
+  1209
+ ],
+ "full_matrices": false,
+ "matrix_primes": [
+  2.0,
+  3.0,
+  5.0
+ ],
+ "checks": {
+  "max |M_q(b, x_k) Sage - theta|, q=2": 0.0,
+  "max |M_q(b, x_k) Sage - theta|, q=3": 0.0,
+  "max |M_q(b, x_k) Sage - theta|, q=5": 0.0,
+  "max |P^* M(n) P - G_eta(n)|, n < N": 8.881784197001252e-16,
+  "S(1) = <P~,P~> = P^* U P": 6.0,
+  "G_eta(n) == 6 a_eta(n), n < N": true,
+  "sum_f w_f (cusp)": 5.9999999999999964,
+  "photon weight |<1,P~>|^2/<1,1>": 1.3298729046558014e-34,
+  "completeness max_n |sum_f conj(c_f) d_f(n) - S(n)|": 4.799905672254878e-14,
+  "max |a_f(2) columns - matrix| over w_f > 1e-12 max w": 4.3440839814223864e-10,
+  "max |a_f(3) columns - matrix| over w_f > 1e-12 max w": 1.3036485224660055e-09,
+  "max |a_f(5) columns - matrix| over w_f > 1e-12 max w": 3.3850189318229695e-09,
+  "max imag part of column a_f(q)": 4.068767064092857e-08,
+  "max |a_f(q)|/(2 sqrt q) over forms with w_f > 1e-12 max w (Ramanujan <= 1)": 0.999770485010286,
+  "#forms with w_f > 1e-12 max w": 1668,
+  "#forms with w_f > 1e-6 x 6": 1594,
+  "largest w_f / 6": 0.008548687844717516,
+  "participation ratio (sum w)^2 / sum w^2": 481.98858870994036,
+  "max |Lambda_row linear - sum_f w_f Lambda_f| over prime powers < N": 8.551613756145172e-12
+ },
+ "eigen_residuals": {
+  "2": 6.840684811331158e-11,
+  "3": 1.7815404789452068e-10,
+  "5": 1.7826927027944255e-10
+ },
+ "lambda_table": [
+  {
+   "q": 2,
+   "m": 1.0,
+   "n": 2,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 3.1951631270620206e-13,
+   "diff": -3.1951631270620206e-13,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 2.0,
+   "n": 4,
+   "Lambda_row(n) linear from S": -4.1588830833596715,
+   "sum_f w_f (alpha^m+beta^m) log q": -4.158883083358683,
+   "diff": -9.885425811262394e-13,
+   "Lambda_row/6": -0.6931471805599453,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 3.0,
+   "n": 8,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 3.7553940414409105e-13,
+   "diff": -3.7553940414409105e-13,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 4.0,
+   "n": 16,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -1.2989969553180854e-12,
+   "diff": 1.2989969553180854e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 5.0,
+   "n": 32,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.2958693818104123e-12,
+   "diff": 2.2958693818104123e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 6.0,
+   "n": 64,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -1.5109112246135344e-12,
+   "diff": 1.5109112246135344e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 2,
+   "m": 7.0,
+   "n": 128,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 1.0883716788544834e-12,
+   "diff": -1.0883716788544834e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 3,
+   "m": 1.0,
+   "n": 3,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.8841136343433907e-12,
+   "diff": 2.8841136343433907e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 3,
+   "m": 2.0,
+   "n": 9,
+   "Lambda_row(n) linear from S": -6.591673732008658,
+   "sum_f w_f (alpha^m+beta^m) log q": -6.591673732011142,
+   "diff": 2.48334686148155e-12,
+   "Lambda_row/6": -1.0986122886681098,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 3,
+   "m": 3.0,
+   "n": 27,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 3.49884478198319e-12,
+   "diff": -3.49884478198319e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 3,
+   "m": 4.0,
+   "n": 81,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 2.902729376686352e-12,
+   "diff": -2.902729376686352e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 5,
+   "m": 1.0,
+   "n": 5,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 4.611463837911251e-12,
+   "diff": -4.611463837911251e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 5,
+   "m": 2.0,
+   "n": 25,
+   "Lambda_row(n) linear from S": -7.725301979683681,
+   "sum_f w_f (alpha^m+beta^m) log q": -7.725301979683834,
+   "diff": 1.5276668818842154e-13,
+   "Lambda_row/6": -1.2875503299472801,
+   "Lambda_eta(n)": 3.2188758248682006
+  },
+  {
+   "q": 5,
+   "m": 3.0,
+   "n": 125,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -8.551613756145172e-12,
+   "diff": 8.551613756145172e-12,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 7,
+   "m": 1.0,
+   "n": 7,
+   "Lambda_row(n) linear from S": -4.412909424065989,
+   "sum_f w_f (alpha^m+beta^m) log q": -4.412909424065985,
+   "diff": -4.440892098500626e-15,
+   "Lambda_row/6": -0.7354849040109982,
+   "Lambda_eta(n)": -1.9459101490553132
+  },
+  {
+   "q": 7,
+   "m": 2.0,
+   "n": 49,
+   "Lambda_row(n) linear from S": -11.675460894331879,
+   "sum_f w_f (alpha^m+beta^m) log q": -11.675460894331863,
+   "diff": -1.5987211554602254e-14,
+   "Lambda_row/6": -1.9459101490553132,
+   "Lambda_eta(n)": -1.9459101490553132
+  },
+  {
+   "q": 11,
+   "m": 1.0,
+   "n": 11,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -1.5307641619378288e-15,
+   "diff": 1.5307641619378288e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 11,
+   "m": 2.0,
+   "n": 121,
+   "Lambda_row(n) linear from S": -13.079428760718384,
+   "sum_f w_f (alpha^m+beta^m) log q": -13.079428760718365,
+   "diff": -1.9539925233402755e-14,
+   "Lambda_row/6": -2.179904793453064,
+   "Lambda_eta(n)": 4.795790545596741
+  },
+  {
+   "q": 13,
+   "m": 1.0,
+   "n": 13,
+   "Lambda_row(n) linear from S": -4.2683337356750695,
+   "sum_f w_f (alpha^m+beta^m) log q": -4.268333735675066,
+   "diff": -3.552713678800501e-15,
+   "Lambda_row/6": -0.711388955945845,
+   "Lambda_eta(n)": -2.5649493574615367
+  },
+  {
+   "q": 13,
+   "m": 2.0,
+   "n": 169,
+   "Lambda_row(n) linear from S": -15.389696144769221,
+   "sum_f w_f (alpha^m+beta^m) log q": -15.389696144769195,
+   "diff": -2.6645352591003757e-14,
+   "Lambda_row/6": -2.5649493574615367,
+   "Lambda_eta(n)": -2.5649493574615367
+  },
+  {
+   "q": 17,
+   "m": 1.0,
+   "n": 17,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 5.504622704431282e-16,
+   "diff": -5.504622704431282e-16,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 19,
+   "m": 1.0,
+   "n": 19,
+   "Lambda_row(n) linear from S": -4.053003775455339,
+   "sum_f w_f (alpha^m+beta^m) log q": -4.053003775455337,
+   "diff": -2.6645352591003757e-15,
+   "Lambda_row/6": -0.6755006292425566,
+   "Lambda_eta(n)": -2.9444389791664403
+  },
+  {
+   "q": 23,
+   "m": 1.0,
+   "n": 23,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 6.331246754888321e-15,
+   "diff": -6.331246754888321e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 29,
+   "m": 1.0,
+   "n": 29,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 1.2149960423819595e-15,
+   "diff": -1.2149960423819595e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 31,
+   "m": 1.0,
+   "n": 31,
+   "Lambda_row(n) linear from S": 7.401147708211622,
+   "sum_f w_f (alpha^m+beta^m) log q": 7.401147708211614,
+   "diff": 7.993605777301127e-15,
+   "Lambda_row/6": 1.2335246180352704,
+   "Lambda_eta(n)": 6.8679744089702925
+  },
+  {
+   "q": 37,
+   "m": 1.0,
+   "n": 37,
+   "Lambda_row(n) linear from S": -3.5617874884889105,
+   "sum_f w_f (alpha^m+beta^m) log q": -3.5617874884889047,
+   "diff": -5.773159728050814e-15,
+   "Lambda_row/6": -0.593631248081485,
+   "Lambda_eta(n)": -3.6109179126442243
+  },
+  {
+   "q": 41,
+   "m": 1.0,
+   "n": 41,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 7.730424772612407e-15,
+   "diff": -7.730424772612407e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 43,
+   "m": 1.0,
+   "n": 43,
+   "Lambda_row(n) linear from S": 6.882931684537146,
+   "sum_f w_f (alpha^m+beta^m) log q": 6.8829316845371435,
+   "diff": 2.6645352591003757e-15,
+   "Lambda_row/6": 1.147155280756191,
+   "Lambda_eta(n)": 7.522400231387125
+  },
+  {
+   "q": 47,
+   "m": 1.0,
+   "n": 47,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 4.755406298631515e-15,
+   "diff": -4.755406298631515e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 53,
+   "m": 1.0,
+   "n": 53,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 7.410797841677647e-15,
+   "diff": -7.410797841677647e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 59,
+   "m": 1.0,
+   "n": 59,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -1.3722395860548367e-15,
+   "diff": 1.3722395860548367e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 61,
+   "m": 1.0,
+   "n": 61,
+   "Lambda_row(n) linear from S": -3.1580607801986305,
+   "sum_f w_f (alpha^m+beta^m) log q": -3.158060780198631,
+   "diff": 4.440892098500626e-16,
+   "Lambda_row/6": -0.5263434633664384,
+   "Lambda_eta(n)": -4.110873864173311
+  },
+  {
+   "q": 67,
+   "m": 1.0,
+   "n": 67,
+   "Lambda_row(n) linear from S": -3.082109766000311,
+   "sum_f w_f (alpha^m+beta^m) log q": -3.082109766000313,
+   "diff": 1.7763568394002505e-15,
+   "Lambda_row/6": -0.5136849610000519,
+   "Lambda_eta(n)": -4.204692619390966
+  },
+  {
+   "q": 71,
+   "m": 1.0,
+   "n": 71,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 1.7746970047866e-16,
+   "diff": -1.7746970047866e-16,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 73,
+   "m": 1.0,
+   "n": 73,
+   "Lambda_row(n) linear from S": -3.0129617699428617,
+   "sum_f w_f (alpha^m+beta^m) log q": -3.0129617699428586,
+   "diff": -3.1086244689504383e-15,
+   "Lambda_row/6": -0.502160294990477,
+   "Lambda_eta(n)": -4.290459441148391
+  },
+  {
+   "q": 79,
+   "m": 1.0,
+   "n": 79,
+   "Lambda_row(n) linear from S": -2.9496077475227067,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.9496077475227027,
+   "diff": -3.9968028886505635e-15,
+   "Lambda_row/6": -0.49160129125378443,
+   "Lambda_eta(n)": -4.3694478524670215
+  },
+  {
+   "q": 83,
+   "m": 1.0,
+   "n": 83,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 4.476632458743519e-15,
+   "diff": -4.476632458743519e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 89,
+   "m": 1.0,
+   "n": 89,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -1.4950162340539496e-15,
+   "diff": 1.4950162340539496e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 97,
+   "m": 1.0,
+   "n": 97,
+   "Lambda_row(n) linear from S": -2.786949149170846,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.7869491491708427,
+   "diff": -3.1086244689504383e-15,
+   "Lambda_row/6": -0.4644915248618076,
+   "Lambda_eta(n)": -4.574710978503383
+  },
+  {
+   "q": 101,
+   "m": 1.0,
+   "n": 101,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 4.835598574636156e-15,
+   "diff": -4.835598574636156e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 103,
+   "m": 1.0,
+   "n": 103,
+   "Lambda_row(n) linear from S": -2.740040501075659,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.7400405010756557,
+   "diff": -3.552713678800501e-15,
+   "Lambda_row/6": -0.4566734168459432,
+   "Lambda_eta(n)": -4.634728988229636
+  },
+  {
+   "q": 107,
+   "m": 1.0,
+   "n": 107,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 1.4590918581052337e-15,
+   "diff": -1.4590918581052337e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 109,
+   "m": 1.0,
+   "n": 109,
+   "Lambda_row(n) linear from S": 5.392195577658787,
+   "sum_f w_f (alpha^m+beta^m) log q": 5.3921955776587875,
+   "diff": -8.881784197001252e-16,
+   "Lambda_row/6": 0.8986992629431311,
+   "Lambda_eta(n)": 9.382695764458287
+  },
+  {
+   "q": 113,
+   "m": 1.0,
+   "n": 113,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -3.673918361866855e-15,
+   "diff": 3.673918361866855e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 127,
+   "m": 1.0,
+   "n": 127,
+   "Lambda_row(n) linear from S": 5.158225132798211,
+   "sum_f w_f (alpha^m+beta^m) log q": 5.1582251327982,
+   "diff": 1.1546319456101628e-14,
+   "Lambda_row/6": 0.8597041887997019,
+   "Lambda_eta(n)": 9.688374172917182
+  },
+  {
+   "q": 131,
+   "m": 1.0,
+   "n": 131,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -9.471973556165486e-16,
+   "diff": 9.471973556165486e-16,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 137,
+   "m": 1.0,
+   "n": 137,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -4.779491591499606e-16,
+   "diff": 4.779491591499606e-16,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 139,
+   "m": 1.0,
+   "n": 139,
+   "Lambda_row(n) linear from S": -2.511219698325503,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.5112196983254957,
+   "diff": -7.105427357601002e-15,
+   "Lambda_row/6": -0.4185366163875838,
+   "Lambda_eta(n)": -4.9344739331306915
+  },
+  {
+   "q": 149,
+   "m": 1.0,
+   "n": 149,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 1.736092625890202e-15,
+   "diff": -1.736092625890202e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 151,
+   "m": 1.0,
+   "n": 151,
+   "Lambda_row(n) linear from S": -2.4498026553751386,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.449802655375138,
+   "diff": -4.440892098500626e-16,
+   "Lambda_row/6": -0.4083004425625231,
+   "Lambda_eta(n)": -5.017279836814924
+  },
+  {
+   "q": 157,
+   "m": 1.0,
+   "n": 157,
+   "Lambda_row(n) linear from S": 4.842388154271497,
+   "sum_f w_f (alpha^m+beta^m) log q": 4.842388154271497,
+   "diff": 0.0,
+   "Lambda_row/6": 0.8070646923785828,
+   "Lambda_eta(n)": 10.112491610696615
+  },
+  {
+   "q": 163,
+   "m": 1.0,
+   "n": 163,
+   "Lambda_row(n) linear from S": -2.3938398446460916,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.393839844646088,
+   "diff": -3.552713678800501e-15,
+   "Lambda_row/6": -0.3989733074410153,
+   "Lambda_eta(n)": -5.093750200806762
+  },
+  {
+   "q": 167,
+   "m": 1.0,
+   "n": 167,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": -9.94370049825979e-16,
+   "diff": 9.94370049825979e-16,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 173,
+   "m": 1.0,
+   "n": 173,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 3.361265501230998e-15,
+   "diff": -3.361265501230998e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 179,
+   "m": 1.0,
+   "n": 179,
+   "Lambda_row(n) linear from S": 0.0,
+   "sum_f w_f (alpha^m+beta^m) log q": 2.5916198216661576e-15,
+   "diff": -2.5916198216661576e-15,
+   "Lambda_row/6": 0.0,
+   "Lambda_eta(n)": 0.0
+  },
+  {
+   "q": 181,
+   "m": 1.0,
+   "n": 181,
+   "Lambda_row(n) linear from S": -2.3184074475738967,
+   "sum_f w_f (alpha^m+beta^m) log q": -2.3184074475738883,
+   "diff": -8.43769498715119e-15,
+   "Lambda_row/6": -0.3864012412623161,
+   "Lambda_eta(n)": -5.198497031265826
+  }
+ ],
+ "w_f top 10 (/6)": [
+  0.008548687844717516,
+  0.006626699909385876,
+  0.006414432107020085,
+  0.0063518886080872645,
+  0.006333518527699692,
+  0.005708816541661729,
+  0.005400302782140703,
+  0.005308493680663368,
+  0.0051872964442752365,
+  0.005075121502530997
+ ],
+ "seconds": 62.0561797618866
+}

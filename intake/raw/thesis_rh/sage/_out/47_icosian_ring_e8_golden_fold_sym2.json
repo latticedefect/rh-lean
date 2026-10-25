@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "icosian_count_120": true,
+    "all_reduced_norm_1": true,
+    "closed_under_mult_group_2I": true,
+    "icosian_Zrank_8": true,
+    "gram_even": true,
+    "gram_det_is_5^4_THE_sqrt5_twist": true,
+    "minimal_shell_is_one_600cell_120": true,
+    "E8_ref_rank8_det1_even_240roots": true,
+    "galois_fixes_the_24_rational_icosians": true,
+    "galois_is_a_nontrivial_shell_swap": true,
+    "orbita_T2+T-1_divides_charpoly": true,
+    "sym2==galois_on_1/phi": true,
+    "sym2==galois_on_-phi": true,
+    "reason_lam2-2=sigma(lam)": true
+  },
+  "gram_det": 625,
+  "det_factor": "5^4",
+  "minimal_shell": 120,
+  "galois_fixed": 24,
+  "all_pass": true
+}

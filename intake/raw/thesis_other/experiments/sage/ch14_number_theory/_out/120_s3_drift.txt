@@ -1,0 +1,44 @@
+==========================================================================
+120: THE S3 DRIFT — 091's ladder extended x5 (|S|=3) and x2.5 (|S|=5)
+==========================================================================
+
+[A] |S| = {2,3,5}, integer-exact, log-height to 500:
+    H      N(H)     S_tot   S2(om=2)  S3(om=3)  N3       |S3|/sqrtN3
+    30     276      -2      +1        -3        235      0.196
+    40     495      -1      +1        -2        440      0.095
+    50     758      -6      -1        -5        691      0.190
+    60     1104     +4      +1        +3        1023     0.094
+    80     1942     +8      -1        +9        1833     0.210
+    100    3071     +9      -1        +10       2932     0.185
+    130    5191     -7      -3        -4        5010     0.057
+    170    8812     -2      -3        +1        8579     0.011
+    220    14841    +7      +3        +4        14536    0.033
+    280    23992    -4      +0        -4        23604    0.026
+    360    39526    -6      -5        -1        39029    0.005
+    500    76520    +6      -3        +9        75827    0.033
+    RAIL: 091's six rows reproduced EXACTLY (integer pipeline).
+
+[B] |S| = {2,3,5,7,11}, MITM (float64, edge-flagged), H to 100:
+    half sizes: |A| = 26267, |B| = 177657
+    edge flags: 0 (float window decisions all safe)
+    H      N(H)      S_tot    S2      S3      S4      S5      |S345|/sqrtN
+    25     6402      -14      -6      +7      -11     -4      0.100
+    32     16916     +0       -6      +3      +16     -13     0.046
+    40     41429     +27      -1      -11     +36     +3      0.138
+    50     99937     +79      -1      -19     +63     +36     0.253
+    63     253583    -95      -6      -6      +30     -113    0.177
+    80     651973    +35      -8      +22     +25     -4      0.053
+    100    1593743   -5       -8      +23     -78     +58     0.002
+
+[VERDICT — read against the registered branches]
+   B-1 oscillation: S3 (and S_tot) return through 0 with sign changes
+       as H grows, ratios falling.
+   B-2 structured drift: one sign held, growth ~ H (derivable boundary
+       candidate — the next receipt computes the slab-boundary parity
+       imbalance directly).
+   B-3 floor: ratio to sqrt(N) sustained/growing with one sign — the
+       anti-RH number; 092 cross-check before any claim.
+   The tables above are the data; the branch is read off them, not
+   asserted here. (032 standing throughout.)
+[saved] _out/120_s3_drift.json
+==========================================================================

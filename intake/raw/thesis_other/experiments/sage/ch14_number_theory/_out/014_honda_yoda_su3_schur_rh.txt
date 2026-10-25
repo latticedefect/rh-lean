@@ -1,0 +1,14 @@
+(a) E_2 generates sigma(n)   E_2 = 1 - 24 sum sigma(n) q^n
+    sigma(n),      n=1..7 : [1, 3, 4, 7, 6, 12, 8]
+    -E_2[n]/24,    n=1..7 : [1, 3, 4, 7, 6, 12, 8]
+    match: True
+
+(b) Lagarias inequality  sigma(n) <= H_n + exp(H_n) log(H_n)  (<=> RH)
+    holds for all n in [2, 5000]: True
+    tightest slack at n = 2: rhs - lhs = 0.31717
+    (n=1 is the equality case: sigma(1)=1=H_1+exp(H_1)log(H_1))
+
+(c) SU(3) gauge sector
+    dim SU(3) = 8  (= rank E_8); SU(3)_C = Stab_G2(e_[111])
+    Schur index of SU(3) N=4 SYM = generating function of sigma(n) (Honda-Yoda)
+    => RH is realized in the framework's color gauge sector via E_2.

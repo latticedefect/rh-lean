@@ -1,0 +1,33 @@
+{
+  "tool": "lean_verify",
+  "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/BrandtGraphEntropy.lean",
+  "scan_source": true,
+  "results": {
+    "RHClose.BrandtGraphEntropy.hasDerivAt_brandtWeightedLogBarrier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.BrandtGraphEntropy.deriv_brandtWeightedLogBarrier_nonpos": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    }
+  }
+}

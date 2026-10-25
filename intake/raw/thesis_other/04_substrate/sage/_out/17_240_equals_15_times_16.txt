@@ -1,0 +1,133 @@
+========================================================================
+ 240 = 15 × 16 — EACH SUPERSINGULAR CURVE CARRIES ONE GENERATION
+========================================================================
+
+§1 THE FUNDAMENTAL FACTORIZATION:
+  |Φ(E₈)| = 240
+  H(167)  = 15
+  240 / 15 = 16
+  240 = 15 × 16  ✓
+
+  16 = dim S⁺(D₅) = SO(10) half-spinor = one SM generation
+  16 = 2 × rank(E₈) = 2 × 8
+  16 = σ₁² = 4²
+  16 = 2⁴ = (σ₁^(b))⁴
+
+§2 THE SO(10) → SM BRANCHING OF EACH 16:
+  16 = (3,2,1/6) + (3̄,1,-2/3) + (1,2,-1/2) + (1,1,1)
+       Q_L          u_R^c          L            e_R^c
+  Degrees: 6 + 3 + 2 + 1 = 12 = Z_A (complex)
+  Real dim: 16 = 2 × rank(E₈) = 2 × 8 (two per chirality)
+
+§3 THE RICCI FLOW SURGERY SPLIT (15 = 12 + 3):
+
+  SHED: 3 curve types × 16 roots = 48
+        = |Φ(F₄)| = 48  ✓
+        = BTV 2025 Weyl spinor count n_{1/2}
+        = THREE GENERATIONS
+
+  CORE: 12 curve types × 16 roots = 192
+        = 192
+        = Tr(B₇(167)²) = gravity trace² at q=7
+        = |Φ(F₄)| × σ₁ = 48 × 4 = 192
+
+  TOTAL: 15 × 16 = 240 = |Φ(E₈)|  ✓
+
+§4 THE BEKENSTEIN CHAIN:
+  240 roots ÷ 15 types = 16 microstates per type
+  log₂(16) = 4 = σ₁ = Brandt trace
+  1/log₂(16) = 1/4 = 1/σ₁ = BEKENSTEIN S_BH = A/4
+
+  The Bekenstein coefficient IS one over the number of bits
+  per supersingular curve type.
+  16 microstates → 4 bits → 1/4 entropy coefficient
+
+§5 THE FULL CHAIN:
+  240 (E₈ roots)
+   ÷ 15 (H(167) types)
+   = 16 (microstates per type)
+   → log₂ = 4 = σ₁ (bits per cell)
+   → 1/4 = 1/σ₁ = Bekenstein
+
+  Tower entropy (N₋ at each level):
+    p = 167 (  vacuum): N₋ =  2 = σ₁^(b)
+    p = 197 (electron): N₋ =  6 = Z_B
+    p = 263 (    muon): N₋ =  5 = S
+    p = 349 (     tau): N₋ = 11 = β₀
+    TOTAL: 24 = dim(Leech) = c(moonshine) = 2Z_A
+
+  → 24 (tower entropy = Leech dimension)
+  → 47 = L₈ (thermal depth: k_B ∝ φ^{-47})
+
+  The complete chain:
+  240 → 16 → 4 → 1/4 → 24 → 47
+  E₈    SO(10)  σ₁   Bek   Leech  thermal
+
+§6 THE 56-NEIGHBOR / 15-TYPE / 16-ROOT TRIANGLE:
+  Each E₈ root has 56 = dim(E₇ fund) neighbors
+  56 = b × rank(E₈) = 7 × 8
+  56 = σ₁ × dim(G₂) = 4 × 14
+
+  If 16 roots belong to each of the 15 types,
+  then each root's 56 neighbors distribute across the types.
+  By symmetry (E₈ is vertex-transitive): each root sees
+  56/14 = 4 = σ₁ neighbors per NON-SELF type
+  (there are 14 = dim G₂ other types, and 56/14 = 4)
+  56 / 14 = 4 = σ₁  ✓
+
+  Each root sees σ₁ = 4 neighbors in each of the 14 = dim(G₂)
+  other curve types. The genus count IS the number of other types.
+  The Brandt trace σ₁ IS the per-type neighbor count in E₈.
+
+  Other-type neighbors: 14 × 4 = 56
+  Self-type neighbors: 56 − 56 = 0
+  A root has ZERO neighbors within its own 16-root block!
+  (Same structure as quarks on Miller planes: zero in-plane edges)
+
+§7 THE THREE GENERATIONS = THREE SHED VERTICES:
+  Vertex 0:  j = 1728 (Gaussian),    |Aut| = 4 = σ₁
+  Vertex 11: j = 0    (Eisenstein),   |Aut| = 6 = Z_B
+  Vertex 12: j ∈ F_{167²} (generic), |Aut| = 2 = q
+
+  Each carries 16 roots = one SO(10) half-spinor = one generation
+  The generation MASS HIERARCHY comes from the Aut structure:
+    |Aut| = 4 → heaviest (most symmetric, most constrained)
+    |Aut| = 6 → middle
+    |Aut| = 2 → lightest (least symmetric, most free)
+
+  Product: σ₁ × Z_B × q = 4 × 6 × 2 = 48
+  = 48 = |Φ(F₄)| = shed root count  ✓
+
+§8 CONNECTION TO THE INTER-PLANE QUARK STRUCTURE (§7.7.1b):
+  The 12-core has 32 = 2σ₁² inter-plane edges (all between planes)
+  The 12 core curve types carry 12 × 16 = 192 roots
+  192 / 32 = 6 = Z_B
+  Each inter-plane edge carries Z_B = 6 roots from the E₈ packing
+
+  The 3 shed curve types carry 3 × 16 = 48 roots
+  The core→shed edges: 3 + 6 = 9 directed (§7.7.1b)
+  48 / 9 = 5.33 (not a clean ratio)
+  48 / n_c = 16 = sigma1^2 = 16
+
+========================================================================
+ SUMMARY
+========================================================================
+
+  240 = 15 × 16 = H(167) × dim S⁺(D₅)
+
+  Each supersingular curve carries ONE SM generation (16 roots).
+  The Ricci flow surgery splits this:
+    shed (3 types):  48 = |Φ(F₄)| = three generations
+    core (12 types): 192 = gravity vacuum content
+
+  The Bekenstein chain:
+    16 microstates → log₂ = 4 = σ₁ → 1/σ₁ = 1/4 = Bekenstein
+
+  The 56-neighbor structure:
+    Each root sees σ₁ = 4 neighbors per curve type (14 other types)
+    ZERO self-type neighbors (same as quarks: zero in-plane edges)
+
+  The generation hierarchy:
+    |Aut| = {σ₁, Z_B, q} = {4, 6, 2} → mass hierarchy
+    Product σ₁ × Z_B × q = 48 = |Φ(F₄)| = shed root count
+

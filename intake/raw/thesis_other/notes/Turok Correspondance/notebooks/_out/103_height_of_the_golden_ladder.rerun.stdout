@@ -1,0 +1,48 @@
+(a) Phi^T M == M Phi (self-adjoint): True
+    general symmetric M self-adjoint under phi forces: [
+[s == p + q]
+]
+    h_n = a F_{2n-1} + b F_{2n} for n = 0..20: True
+    h1 = 1/10*sqrt(5)*(a*(sqrt(5) - 1) + 2*b)    h2 = 1/10*sqrt(5)*(a*(sqrt(5) + 1) - 2*b)
+    h_n = h1 phi^{2n} + h2 phi^{-2n} exactly, n = 0..20: True
+    trace form Tr(w x^2): (a, b, a+b) = (Tr w, Tr w phi, Tr w phi^2) consistent: True ; h1 = sigma1(w), h2 = sigma2(w): [0 == 0]
+(b) golden surface: Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167) 
+    attributes with pair/polar/height/rosati: none exposed
+(c) muon n=11  phi^n = 199.005025  observed m/m_e = 206.768283  ratio = 1.039010
+(c) tau  n=17  phi^n = 3571.000280  observed m/m_e = 3477.230000  ratio = 0.973741
+    full-height reading: m_n/m_e = phi^n sqrt((1 + r phi^-4n)/(1 + r)) <= phi^n for all r > 0, n >= 1  (strict).
+    muon ratio 1.0390 > 1  =>  the full-height reading with one point P is EXCLUDED by the muon's sign.
+    tau ratio 0.9737 alone would need r = 0.054750305848583062  but then the muon would be at 193.77119284127376
+(d) tr(B^{2n} | odd) vs L_{2n} = Tr(phi^{2n}) for n = 1..6: [(3, 3), (7, 7), (18, 18), (47, 47), (123, 123), (322, 322)]
+
+(e) integer-rung scan for the full-height reading (one point, r > 0):
+  muon at rung 12 needs r =     1.4251 ; tau then needs rung  17.8652 (distance to nearest integer 0.1348)
+  muon at rung 13 needs r =     5.3491 ; tau then needs rung  18.8652 (distance to nearest integer 0.1348)
+  muon at rung 14 needs r =    15.6221 ; tau then needs rung  19.8652 (distance to nearest integer 0.1348)
+  muon at rung 15 needs r =    42.5172 ; tau then needs rung  20.8652 (distance to nearest integer 0.1348)
+  muon at rung 16 needs r =   112.9296 ; tau then needs rung  21.8652 (distance to nearest integer 0.1348)
+  muon at rung 17 needs r =   297.2716 ; tau then needs rung  22.8652 (distance to nearest integer 0.1348)
+  muon at rung 18 needs r =   779.8852 ; tau then needs rung  23.8652 (distance to nearest integer 0.1348)
+  muon at rung 19 needs r =  2043.3841 ; tau then needs rung  24.8652 (distance to nearest integer 0.1348)
+  muon at rung 20 needs r =  5351.2670 ; tau then needs rung  25.8652 (distance to nearest integer 0.1348)
+  muon at rung 21 needs r = 14011.4168 ; tau then needs rung  26.8652 (distance to nearest integer 0.1348)
+  muon at rung 22 needs r = 36683.9835 ; tau then needs rung  27.8652 (distance to nearest integer 0.1348)
+  muon at rung 23 needs r = 96041.5337 ; tau then needs rung  28.8652 (distance to nearest integer 0.1348)
+  muon at rung 24 needs r = 251441.6176 ; tau then needs rung  29.8652 (distance to nearest integer 0.1348)
+  muon at rung 25 needs r = 658284.3191 ; tau then needs rung  30.8652 (distance to nearest integer 0.1348)
+  muon at rung 26 needs r = 1723412.3398 ; tau then needs rung  31.8652 (distance to nearest integer 0.1348)
+  muon at rung 27 needs r = 4511953.7003 ; tau then needs rung  32.8652 (distance to nearest integer 0.1348)
+  muon at rung 28 needs r = 11812449.7611 ; tau then needs rung  33.8652 (distance to nearest integer 0.1348)
+  muon at rung 29 needs r = 30925396.5831 ; tau then needs rung  34.8652 (distance to nearest integer 0.1348)
+  muon at rung 30 needs r = 80963740.9882 ; tau then needs rung  35.8652 (distance to nearest integer 0.1348)
+  muon at rung 31 needs r = 211965827.3814 ; tau then needs rung  36.8652 (distance to nearest integer 0.1348)
+  muon at rung 32 needs r = 554933742.1561 ; tau then needs rung  37.8652 (distance to nearest integer 0.1348)
+  muon at rung 33 needs r = 1452835400.0867 ; tau then needs rung  38.8652 (distance to nearest integer 0.1348)
+  muon at rung 34 needs r = 3803572459.1042 ; tau then needs rung  39.8652 (distance to nearest integer 0.1348)
+  muon at rung 35 needs r = 9957881978.2258 ; tau then needs rung  40.8652 (distance to nearest integer 0.1348)
+  muon at rung 36 needs r = 26070073476.5733 ; tau then needs rung  41.8652 (distance to nearest integer 0.1348)
+  muon at rung 37 needs r = 68252338452.4940 ; tau then needs rung  42.8652 (distance to nearest integer 0.1348)
+  muon at rung 38 needs r = 178686941881.9088 ; tau then needs rung  43.8652 (distance to nearest integer 0.1348)
+  muon at rung 39 needs r = 467808487194.2324 ; tau then needs rung  44.8652 (distance to nearest integer 0.1348)
+  -> muon at rung 11: r < 0 (impossible); the closest joint fit is muon rung 12, r = 1.425, tau rung 17.865 (off an integer by 0.135).
+     No integer pair fits the full-height reading for (muon, tau) with one point; the exclusion of (c) stands jointly, not from the muon's sign alone.

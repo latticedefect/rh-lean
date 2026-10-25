@@ -1,0 +1,35 @@
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ConfluenceClose.lean:: riemann_hypothesis_confluence_close :: (h : ClassicalRH.KestenMcKay.EichlerSelbergHypothesis ∨ Transport.TransportHypothesis)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_of_domination :: (hdom : DominationHypothesis) (hE : ClassicalRH.KestenMcKay.EichlerSelbergHypothesis)
+HYP   SORRY 16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_of_transport :: (h : Transport.TransportHypothesis)
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_via_transport_sorry :: 
+NOHYP SORRY 16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: rh_from_geometric :: 
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_via_physics :: 
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_via_sieve :: 
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean:: riemann_hypothesis_via_euler :: (hE : ClassicalRH.KestenMcKay.EichlerSelbergHypothesis)
+HYP   SORRY 16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TowerLimitClosed.lean:: riemann_hypothesis_of_atomic :: (h : AtomicZeroSide)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean:: rh_of_atomic :: (h : TowerLimitClosed.AtomicZeroSide)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ConnesChainA.lean:: riemann_hypothesis_of_faithful_teeth :: {ν : ℝ → ℕ → ℕ → ℝ} {ρ : ℝ → ℕ → ℝ} {N : ℝ → ℕ} {K : ℝ → ℝ} {κ c : ℝ} {p : ℕ → ℤ} (hfaith : FaithfulDescent (fun lam => ν lam (N lam)) p) (hp : ∀ k, p k = (-1) ^ k) (h : TeethPinningInput ν ρ N K κ c)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Target.lean:: rh_of_norm_identity :: {H : Type*} [SeminormedAddGroup H] (T : ℝ → (ℝ → ℝ) → H) (h : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → weilForm x g = ‖T x g‖ ^ 2)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Target.lean:: rh_of_norm_identity_exists :: (h : NormIdentityExists)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Target.lean:: rh_of_one_line_payment :: (h : OneLinePayment)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/FourLegs.lean:: riemann_hypothesis_of_four_legs :: (h : FourLegsHypothesis) (hdom : DominationHypothesis)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Close.lean:: used :: to be `vacuum_stability_implies_rh (stability hE)` — routing through `stability`/`norm_identity_exists`, whose own proof builds this exact RH term and feeds it into the documented "cheap direction" (`ExplicitFormula.stability_of_formula_of_rh`, `(hRH : RiemannHypothesis) → StabilityHypothesis`) befo
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Closed.lean:: riemann_hypothesis_closed :: 
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Closed.lean:: riemann_hypothesis_closed_tower :: 
+NOHYP       16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Closed.lean:: riemann_hypothesis_closed_ours :: 
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RetirementClosed.lean:: riemann_hypothesis_retired :: (hE : ClassicalRH.KestenMcKay.EichlerSelbergHypothesis)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PinningWire.lean:: riemann_hypothesis_of_pinning :: {prolate weil : ℝ → ℕ → ℝ} {K ρ : ℝ → ℝ} {p : ℕ → ℤ} (hdesc : ∀ x : ℝ, 1 < x → ConnesDescent weil p x) (hp : ∀ k, p k = (-1) ^ k) (h : UniformPinningInput prolate weil K ρ)
+HYP         16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PinningWire.lean:: riemann_hypothesis_of_teeth :: {ν : ℝ → ℕ → ℕ → ℝ} {ρ : ℝ → ℕ → ℝ} {N : ℝ → ℕ} {K : ℝ → ℝ} {κ c : ℝ} {p : ℕ → ℤ} (hdesc : ∀ x : ℝ, 1 < x → ConnesDescent (fun lam => ν lam (N lam)) p x) (hp : ∀ k, p k = (-1) ^ k) (h : TeethPinningInput ν ρ N K κ c)
+NOHYP       14_number_theory/rh_proof/lean/RHProof/QuartetForcing.lean:: quartet_forcing_yields_rh :: 
+HYP         14_number_theory/rh_proof/lean/RHProof/Transport.lean:: rh_via_transport :: (h : throat_identification)
+HYP         14_number_theory/rh_proof/lean/RHProof/WeilReduction.lean:: rh_of_lemmaL :: (h : LemmaL)
+HYP         14_number_theory/rh_proof/lean/RHProof/WeilReduction.lean:: rh_of_lemmaL_skeleton :: {W Lm : Prop} (hR : W ↔ RiemannHypothesis) (hP : Lm → W) (hL : Lm)
+HYP         14_number_theory/rh_proof/lean/RHProof/CCMDiscretization.lean:: rh_of_gram_nonneg :: (hGram : ∀ n ≥ N₀, 0 ≤ ccmMu (gramPoint n))
+HYP         14_number_theory/rh_proof/lean/RHProof/LPBridge.lean:: rh_via_lp :: (h : CKMRVd32)
+HYP         14_number_theory/rh_proof/lean/RHProof/SchurClosure.lean:: rh_via_lee_yang_schur :: (h : weil_is_lee_yang_partition)
+HYP         14_number_theory/rh_proof/lean/RHProof/Main.lean:: rh_of_lemmaL :: (h : WeilReduction.LemmaL)
+HYP         14_number_theory/rh_proof/lean/RHProof/Main.lean:: rh_via_lee_yang_schur :: (h : SchurClosure.weil_is_lee_yang_partition)
+HYP         14_number_theory/rh_proof/lean/RHProof/Main.lean:: rh_via_lp :: (h : LPBridge.CKMRVd32)
+HYP         14_number_theory/rh_proof/lean/RHProof/Main.lean:: rh_via_transport :: (h : Transport.throat_identification)
+NOHYP       14_number_theory/rh_proof/lean/RHProof/Main.lean:: riemann_hypothesis :: 
+NOHYP       14_number_theory/rh_proof/lean/RHProof/Main.lean:: riemann_hypothesis_via_gram :: 

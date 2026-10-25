@@ -1,0 +1,122 @@
+========================================================================
+ TUROK / KREIN / ANOMALY TESTS ON B_2(167)
+========================================================================
+
+§1  KREIN SIGNATURE (n+, n-) OF B_2(167)
+------------------------------------------------------------
+  dim B_2(167) = H(167) = 15
+  all eigenvalues real? True
+  signature (n+, n-, n0) = (8, 7, 0)
+  n+ = 8 = rank(E8)
+  n- = 7 = b (Fano frustration)
+  index n+ - n- = 1
+  n+ * n- = 56  (dim(E7 fund) = 56? True)
+
+
+§2  GOLDEN PAIR {1/phi, -phi} STRADDLE
+------------------------------------------------------------
+  charpoly divisible by (T-3) [Eisenstein]? True
+  charpoly divisible by (T^2+T-1) [orbit-a]? True
+  Q_b degree = 12
+
+  orbit-a roots (golden pair):
+    1/phi = +0.618034  -> sign +  (positive-norm)
+    -phi  = -1.618034  -> sign -  (negative-norm)
+  STRADDLE (one +, one -)? True
+  => the chirality / arrow-of-time pair crosses the Krein boundary
+
+  lambda      sign      orbit     
+  ----------------------------------
+   -2.548916  -         orbit-b   
+   -2.430348  -         orbit-b   
+   -1.618034  -         orbit-a   
+   -1.326316  -         orbit-b   
+   -1.189287  -         orbit-b   
+   -0.977398  -         orbit-b   
+   -0.068250  -         orbit-b   
+   +0.466291  +         orbit-b   
+   +0.618034  +         orbit-a   
+   +1.559353  +         orbit-b   
+   +1.604238  +         orbit-b   
+   +1.859707  +         orbit-b   
+   +2.411599  +         orbit-b   
+   +2.639327  +         orbit-b   
+   +3.000000  +         Eisenstein
+
+
+§3  ATKIN-LEHNER W_167 SPLIT (cuspidal space)
+------------------------------------------------------------
+  dim S_2(Gamma_0(167)) = genus(X_0(167)) = 14
+  W^2 = I ? True
+  W = +1 multiplicity: 2
+  W = -1 multiplicity: 12
+  cuspidal split: 2 + 12  (Brandt module: +1 -> 3, -1 -> 12)
+  NOTE: this is the bare Atkin-Lehner eigenvalue w_167 from Sage.
+
+  per newform Galois orbit (w = Atkin-Lehner; eps = -w = root number, wt 2):
+  dim     a_2 minpoly             w_167   a_167    eps=-w    golden? 
+  ----------------------------------------------------------------
+  2       x^2 + x - 1             1       -1       -1        True    
+  12      x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9  -1      1        1         False   
+
+  RECONCILIATION:
+    Sage atkin_lehner_operator returns w_167 (bare Atkin-Lehner).
+    thesis 4.5.6 'W' = root number eps = -w_167 (weight-2 sign).
+    a_167 = -w_167 (Atkin-Lehner-Li for p || N).
+    => golden orbit-a: w=+1, eps=-1  -> the thesis 'W=-1' sector (eps).
+       orbit-b (deg 12): w=-1, eps=+1 -> the thesis 'W=+1' (eps), with
+       Eisenstein -> N_+ = 12 + 1 = 13, N_- = 2 = orbit-a.
+
+
+§4  KREIN OPERATOR kappa AND THE BRANDT WEIGHT PAIRING
+------------------------------------------------------------
+  kappa = sign(B) built on the eigenbasis
+  ||kappa^2 - I|| = 1.12e-15  (kappa^2 = I? True)
+  tr(kappa) = 1.0000 = n+ - n- = 1
+  Brandt weights (via .monodromy_weights()): [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+  weight form D = diag(weights) positive-definite? True
+  orientation D*B == B^T*D ? False
+  orientation B*D == D*B^T ? True
+  ||S - S^T|| for S = D^{-1/2} B D^{1/2}: 4.44e-16 (symmetric? True)
+  => with the weight conjugation, B is self-adjoint (real spectrum);
+     Hilbert structure = positive-definite D; Krein = sign(B), (8,7)
+
+
+§5  ANOMALY COEFFICIENTS AT (n_A, n_F, n_s1, n_s0)
+------------------------------------------------------------
+  framework content: n_A=12=Z_A, n_F=48, n_s1=0, n_s0=36
+  vacuum energy   = 0  (vanishes? True)
+  Euler anomaly   = 0  (vanishes? True)
+  Weyl^2 anomaly  = 0  (vanishes? True)
+
+  3x4 anomaly system nullspace dim = 1
+  null ray (normalized n_A=1): [1, 4, 0, 3]
+  => ratios (n_A : n_F : n_s1 : n_s0) = (1 : 4 : 0 : 3) = (1 : sigma1 : 0 : n_c)
+
+  framework readings of the counts:
+    n_A  = 12 = Z_A
+    n_F  = 48 = sigma1 * Z_A = 48   = 3 * 16 (three gens x 16 E8 roots/curve)? True
+    n_s0 = 36 = n_c * Z_A = 36      = 42 - 6 (oriented Brandt - Z_B interface)? True
+    n_s1 = 0 (Higgs composite: no fundamental 2-derivative scalar)
+    Turok ratios n_F=4*n_A, n_s0=3*n_A  ->  multipliers (4,3) = (sigma1, n_c)
+
+
+§6  U_167 = BrandtModule(167).hecke_matrix(167) PER-SECTOR SIGNS
+------------------------------------------------------------
+  U_167^2 = I ? True
+  (N_+, N_-) = dim(U=+1), dim(U=-1) = (13, 2)   [Ch5 5.5.7: (13, 2)]
+  Tr(U_167) = N_+ - N_- = 11   [= beta_0 = 11?]
+  Eisenstein (all-ones) eigenvalue under U_167: +1
+  dim(golden T_2-eigenspace) = 2
+  orbit-a (golden) eigenvalue(s) under U_167: [-1]
+
+  RECONCILIATION (U_p convention vs bare Atkin-Lehner W = -U_p):
+    U_167 (= a_167 = root number eps):  Eisenstein +1, orbit-a [-1], orbit-b +1
+    => N_+ (U=+1) = 13 (Eisenstein + orbit-b), N_- (U=-1) = 2 (orbit-a)
+    bare W = -U_p:  Eisenstein -1, orbit-a +1, orbit-b -1
+    => bare-W split: (2_{W=+1}, 13_{W=-1})
+    Ch5 5.3.7 (orbit-a = bare-W=+1, g(X0+)=2) and 5.5.7 (eps=-U_p) both consistent.
+
+========================================================================
+ DONE
+========================================================================

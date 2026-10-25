@@ -1,0 +1,25 @@
+generator_minpoly x^2 - x - 1
+receipt28_phi_golden a + 1 = phi^2, numeric 2.618033988749895
+R3_Gram [a + 2     a     a]
+[    a a + 2     a]
+[    a     a a + 2]
+formula (phi+2)*(1+t^2) +/- 2*phi*t
+
+state t0 t= 0 t_numeric= 0.0 raw_labels= 12 distinct_vertices= 6
+ projected_norm_squared= a + 2 numeric= 3.618033988749895 count= 12
+
+state t1 t= 1 t_numeric= 1.0 raw_labels= 12 distinct_vertices= 12
+ projected_norm_squared= 4 numeric= 4.0 count= 6
+ projected_norm_squared= 4*a + 4 numeric= 10.47213595499958 count= 6
+
+state true_phi t= a t_numeric= 1.618033988749895 raw_labels= 12 distinct_vertices= 12
+ projected_norm_squared= 3*a + 3 numeric= 7.854101966249685 count= 6
+ projected_norm_squared= 7*a + 7 numeric= 18.326237921249266 count= 6
+ distinct_pair_distance_squared= [('4', 30), ('4*a + 4', 30), ('4*a + 8', 6)]
+
+state receipt_phi_golden t= a + 1 t_numeric= 2.618033988749895 raw_labels= 12 distinct_vertices= 12
+ projected_norm_squared= 8*a + 7 numeric= 19.94427190999916 count= 6
+ projected_norm_squared= 16*a + 11 numeric= 36.88854381999832 count= 6
+ distinct_pair_distance_squared= [('4', 6), ('4*a + 4', 24), ('8*a + 8', 24), ('12*a + 8', 6), ('12*a + 12', 6)]
+
+all_exact_assertions_passed

@@ -1,0 +1,20 @@
+OAI/NumberTheory/DirichletL/Continuation.lean:43:2: error: Type mismatch: After simplification, term
+  common_signal_bound J f (437 / 500 + c + ω) (β + c - σ) hJ herror
+ has type
+  f =O[atTop] fun x => x ^ max (437 / 500 + c + ω) (β + c - σ)
+but is expected to have type
+  f =O[atTop] fun x => x ^ (β + c - Supremum.continuationMargin β ω σ)
+OAI/NumberTheory/DirichletL/Continuation.lean:150:25: error: Type mismatch
+  lt_trans hboundary hs
+has type
+  7 / 8 < s.re
+but is expected to have type
+  s ∈ {s | 437 / 500 < s.re}
+OAI/NumberTheory/DirichletL/Continuation.lean:158:59: error: Application type mismatch: The argument
+  hboundary
+has type
+  7 / 8 < β - Supremum.continuationMargin β ω σ
+but is expected to have type
+  437 / 500 < β - Supremum.continuationMargin β ω σ
+in the application
+  lt_trans hboundary

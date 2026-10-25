@@ -1,0 +1,41 @@
+{
+  "scope": "exact transported two-sheet E8 model-set data and conditional electron clock phase rule",
+  "sheet_plus_roots": 240,
+  "sheet_minus_roots": 240,
+  "common_embedded_roots": 112,
+  "sheet_exchange_determinant": -1,
+  "transported_projection_identities": "R- U=R+, P- U=P+",
+  "physical_gluing_identity_and_displayed_time_reflection_both_possible": true,
+  "ambient_orientation_sign_selects_physical_time_reflection": false,
+  "Voronoi_window_transport": "Vor(U L)=U Vor(L), hence P- Vor(L-)=P+ Vor(L+)",
+  "root_edge_projected_vectors_checked": 240,
+  "nontrivial_root_triangle": [
+    [
+      "-1",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "-1",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "triangle_d1_d0_zero_on_both_sheets": true,
+  "opposite_photon_flux_same_quadratic_energy": true,
+  "within_sheet_icosahedral_generator_transported": true,
+  "conditional_E197_antiunitary_link_phase_reversal": true,
+  "single_physical_QED_copy_or_Lorentzian_CPT_derived": false,
+  "second_sheet_selected_by_thesis_dynamics": false,
+  "all_checks_pass": true
+}

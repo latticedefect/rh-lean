@@ -1,0 +1,109 @@
+========================================================================
+ THE GHOST ANGLE: Z_B/S = 6/5 ASYMMETRY IN THE COLOR PLANES
+========================================================================
+
+§1 THE COUPLING MATRIX AND ITS EIGENVECTORS
+------------------------------------------------------------
+  M₃ = [0 6 5]
+[6 0 5]
+[5 5 0]
+  eigenvalues: [10.68114574786861?, -4.681145747868608?, -6]
+
+  Eigenvectors:
+    lambda =    -6.0000: v = (-0.7071, 0.7071, 0.0000)
+    lambda =   +10.6811: v = (0.5896, 0.5896, 0.5520)
+    lambda =    -4.6811: v = (-0.3903, -0.3903, 0.8338)
+
+
+§2 COMPARISON WITH EQUAL COUPLING
+------------------------------------------------------------
+  Average coupling: (6 + 5 + 5)/3 = 16/3
+  M₃(equal) eigenvalues: [32/3, -16/3, -16/3]
+  M₃(actual) eigenvalues: [10.68114574786861?, -4.681145747868608?, -6]
+  Splitting: -4 and -6 instead of both -16/3
+  Splitting magnitude: |(-6) - (-4)| = 2 = sigma_1^(b)
+
+
+§3 THE ANGULAR STRUCTURE OF THE EIGENVECTORS
+------------------------------------------------------------
+  Miller plane azimuths: 0°, 120°, 240° (equally spaced)
+
+  lambda = +10.6811:
+    eigenvector = (0.589611, 0.589611, 0.552011)
+    2D projection: (0.018800, 0.032563), angle = 60.0000°, magnitude = 0.037600
+
+  lambda = -4.6811:
+    eigenvector = (-0.390331, -0.390331, 0.833837)
+    2D projection: (-0.612084, -1.060160), angle = -120.0000°, magnitude = 1.224168
+
+  lambda = -6.0000:
+    eigenvector = (-0.707107, 0.707107, 0.000000)
+    2D projection: (-1.060660, 0.612372), angle = 150.0000°, magnitude = 1.224745
+
+
+§4 THE GHOST ANGLE
+------------------------------------------------------------
+  Color eigenvector 1 (λ=-5): angle = -120.0000°
+  Color eigenvector 2 (λ=-6): angle = 150.0000°
+  Angle between color eigenvectors = 90.0000°
+  Deviation from 120°: 30.0000°
+
+  The ghost angle = 120° - 90.0000° = 30.0000°
+
+
+§5 TRANSMISSION PATTERN FROM R PLANE
+------------------------------------------------------------
+  Transmission amplitude from R as a function of angle θ:
+  T(θ) = Z_B·f(θ, 120°) + S·f(θ, 240°)
+
+  Peak transmission angle (near 120°): 94°
+  Ghost angle offset from 120°: 26°
+
+  Fine scan peak: 100.00°
+  Offset from 120°: 20.00°
+
+
+§6 THE COUPLING RATIO Z_B/S = 6/5
+------------------------------------------------------------
+  Z_B/S = 6/5 = 1.200000
+  1 - S/Z_B = 1 - 5/6 = 1/6 = 1/Z_B
+  Z_B - S = 1 (the Kerr shadow ratio minus unity)
+
+  (Z_B - S)/(Z_B + S) = 1/11 = 0.090909
+  × 120° = 10.9091°
+
+  (Z_B - S)/Z_A = 1/12 = 1/Z_A
+  × 120° = 10.0000°
+  10° — not 2°
+
+  arctan(1/Z_A) = arctan(1/12) = 4.7636°
+
+  arctan(1/n_c) = 18.4349°
+  arctan(1/sigma1) = 14.0362°
+  arctan(1/S) = 11.3099°
+  arctan(1/Z_B) = 9.4623°
+  arctan(1/b) = 8.1301°
+  arctan(1/Z_A) = 4.7636°
+  arctan(1/30) = 1.9092° (h(E8))
+
+  Eigenvalue splitting: sigma_1^(b) = 2
+  Relative splitting: 2/(2*S) = 1/S = 0.2
+  Angular equivalent: 120° * (1 - S/(S+1)) = 120° * 1/6 = 20°
+  Or: 120° * sigma_1^(b)/(beta_0 + sigma_1 + Z_B) = 120° * 2/21 = 11.4286°
+
+  Direct eigenvector computation:
+    lambda = +10.6811: (0.5896, 0.5896, 0.5520)
+    lambda = -4.6811: (-0.3903, -0.3903, 0.8338)
+    lambda = -6.0000: (-0.7071, 0.7071, 0.0000)
+
+  Ghost angle (rotation of λ=-4 eigenvector from symmetric):
+    cos(ghost) = -0.499764
+    sin(ghost) = -0.865617
+    ghost angle = -120.0000°
+
+    The 120° effective separation becomes: 120° + 2×-120.0000° = -120.0000°
+    Or: 120° - 2×120.0000° = -120.0000°
+
+========================================================================
+ DONE
+========================================================================

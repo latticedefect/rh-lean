@@ -1,0 +1,135 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 4096,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06RHBricksVerify.safe-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean",
+          "theorem_name": "RHClose.FrobeniusTrace.trace_frobenius_pow"
+        }
+      },
+      "source_sha256": "300a8369d69004ab3f60c558b9dc9e7c839b89bd30e46ffbc3d2c1d932e944ae",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean",
+          "theorem_name": "RHClose.FrobeniusTrace.frobTrace_photon"
+        }
+      },
+      "source_sha256": "300a8369d69004ab3f60c558b9dc9e7c839b89bd30e46ffbc3d2c1d932e944ae",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SquareWaveConvergence.lean",
+          "theorem_name": "RHClose.SquareWaveConvergence.signSeriesOp_tendsto_specOp_sgnR"
+        }
+      },
+      "source_sha256": "f38b8aaf1bf35a38b83f47b6688a1a828d3e7a24f86671599f99eb9f6d945f61",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PairCorrelationBessel.lean",
+          "theorem_name": "RiemannHypothesis.PairCorrelationKey.keyProposition_holds"
+        }
+      },
+      "source_sha256": "caae9f2aeb99c03313545424cc389c682f3e10bb5e858671f20561248da7efdb",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+========================================================================
+TEST 1: ZERO IN-PLANE EDGES AT q=2
+========================================================================
+  PASS: B₂ in-plane edges = 0
+  PASS: B₂ between-plane edges = 32 = 2σ₁²
+
+========================================================================
+TEST 2: M₁(B₂) EIGENVALUES = {11, -4, -6} EXACT
+========================================================================
+  PASS: M₁(B₂) eigenvalue 0 = 11 = β₀
+  PASS: M₁(B₂) eigenvalue 1 = -4 = -σ₁
+  PASS: M₁(B₂) eigenvalue 2 = -6 = -Z_B
+  PASS: M₁(B₂) trace = 1
+  PASS: M₁(B₂) det = 264 = Z_A·σ₁ᵇ·β₀
+
+========================================================================
+TEST 3: BLOCK SINGULAR VALUES — golden on R↔B
+========================================================================
+  PASS: R↔B sv₀² = φ+1 = φ²
+  PASS: R↔B sv₁² = 2
+  PASS: R↔B sv₂² = 2-φ = 1/φ²
+  PASS: R↔B sv₃² = 0
+  PASS: R↔B rank = 3
+  PASS: R↔B sum = S = 5
+  PASS: R↔G rank = 4 (full)
+  PASS: R↔G sum = Z_B = 6
+  PASS: B↔G sv₀² = 2 (Ramanujan)
+  PASS: B↔G sv₁² = 2 (doubly degenerate)
+  PASS: B↔G sv₂² = 1
+  PASS: B↔G sv₃² = 0
+  PASS: B↔G rank = 3
+  PASS: B↔G sum = S = 5
+
+========================================================================
+TEST 4: MESON EIGENVALUES — golden squared on B↔R
+========================================================================
+  PASS: B↔R meson eig₀ = φ² = φ+1
+  PASS: B↔R meson eig₁ = 2 = q
+  PASS: B↔R meson eig₂ = 1/φ² = 2-φ
+  PASS: B↔R meson eig₃ = 0
+  PASS: B↔R meson trace = S = 5
+  PASS: B↔R meson det = 0
+  PASS: G↔R meson det = 1 (unimodular)
+  PASS: G↔R meson trace = Z_B = 6
+
+========================================================================
+TEST 5: BARYON CIRCUIT — universal, rank 2, trace 1
+========================================================================
+  PASS: baryon trace = 1 (Bekenstein)
+  PASS: baryon det = 0
+  FAIL: baryon rank = 2 (spin-1/2)  got 3
+  PASS: baryon universal (R→G→B = G→R→B eigs)
+  PASS: baryon universal (R→G→B = B→R→G eigs)
+
+========================================================================
+TEST 6: 12-CORE PROPERTIES
+========================================================================
+  PASS: core det = 21 = n_c·b
+  PASS: core trace = 1
+  PASS: golden divides core charpoly
+  PASS: [B_core, W_core] = 0
+  PASS: core Krein balanced (6,6)
+
+========================================================================
+TEST 7: B₃ CROSSES THE COLOR BARRIER
+========================================================================
+  PASS: B₃ in-plane > 0 (strong crosses barrier)
+  PASS: B₃ in-plane = 10
+  PASS: B₂ in-plane = 0 (EM does NOT cross)
+  PASS: M₁(B₃) trace = 15 = H(167)
+  PASS: M₁(B₃) det = -48 = -|Φ(F₄)|
+
+========================================================================
+TEST 8: σ₃(B₃) = σ₂(B₃) = 72 (strong fixed point)
+========================================================================
+  PASS: σ₂(B₃) = 72 = α_s⁻²
+  PASS: σ₃(B₃) = 72 = σ₂(B₃)
+  PASS: σ₃(B₃) = σ₂(B₃) (strong walk fixed point)
+  PASS: golden divides B₃ charpoly
+  PASS: Q_b(1) at q=3 = 7 = b
+
+========================================================================
+TEST 9: WARD IDENTITY [W, T₂] = 0
+========================================================================
+  PASS: [T₂, W₁₆₇] = 0 (Ward identity)
+  PASS: W² = I (involution)
+
+========================================================================
+TEST 10: COMPRESSION LADDER M₁ TRACES ARE FRAMEWORK INTEGERS
+========================================================================
+  PASS: M₁(B_2) trace = 1
+  PASS: M₁(B_3) trace = H(167)=15
+  PASS: M₁(B_5) trace = 2Z_A=24
+  PASS: M₁(B_7) trace = S²=25
+  PASS: M₁(B_11) trace = σ₃=34
+  PASS: M₁(B_13) trace = rank²=64
+
+========================================================================
+TEST 11: FULL Γ_eff PROPERTIES
+========================================================================
+  PASS: F'''' > 0 (vacuum stable, φ⁴ bounded below)
+  PASS: full Krein (8⁺, 7⁻)
+  PASS: rank(E₈) > b (8 > 7)
+
+========================================================================
+TEST 12: DIRECTED ASYMMETRY ZERO ON CORE
+========================================================================
+  PASS: B₂|_{G→R} = (B₂|_{R→G})ᵀ
+  PASS: B₂|_{B→R} = (B₂|_{R→B})ᵀ
+  PASS: B₂|_{B→G} = (B₂|_{G→B})ᵀ
+
+========================================================================
+TEST 13: k=4 WALK PUTS HIGGS AND CAVITY ON DIFFERENT PLANES
+========================================================================
+  PASS: k=4 diagonal contains 133 = dim E₇ (Higgs)
+  PASS: k=4 diagonal contains 144 = Z_A² (cavity)
+  PASS: 133 and 144 on DIFFERENT planes
+
+========================================================================
+FINAL SCORE: 65 PASS, 1 FAIL out of 66 tests
+========================================================================
+
+  1 test(s) FAILED — investigate before committing to the chapter.

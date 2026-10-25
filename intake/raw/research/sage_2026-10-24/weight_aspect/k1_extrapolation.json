@@ -1,0 +1,55 @@
+{
+ "lagrange weights to k=1 from k=2..12": [
+  2.70703125,
+  -4.51171875,
+  5.4140625,
+  -3.8671875,
+  1.50390625,
+  -0.24609375000000006
+ ],
+ "sum": 1.0,
+ "thesis_46": {
+  "max|Arch_1(108) - Arch_108| (identity Gamma_C(s) = Gamma_R(s)Gamma_R(s+1))": 1.3322676295501878e-15,
+  "rel ||Lagrange extrapolation - Arch_1(167)||": 0.015898513111674204,
+  "rel ||Lagrange extrapolation + log(108/167) A0 - Arch_108||": 0.015898513112132886,
+  "rel ||Arch_2(167) - Arch_108||": 0.2061893342348863,
+  "min gen eig Arch_1(167), Arch_108, Arch_2(167)": [
+   -0.3066788029095461,
+   -0.7425413882038279,
+   0.9878731127549882
+  ]
+ },
+ "cosine_46": {
+  "max|Arch_1(108) - Arch_108| (identity Gamma_C(s) = Gamma_R(s)Gamma_R(s+1))": 1.865174681370263e-14,
+  "rel ||Lagrange extrapolation - Arch_1(167)||": 0.006821509799239608,
+  "rel ||Lagrange extrapolation + log(108/167) A0 - Arch_108||": 0.006821509799239719,
+  "rel ||Arch_2(167) - Arch_108||": 0.10512740150686577,
+  "min gen eig Arch_1(167), Arch_108, Arch_2(167)": [
+   -0.32342060371112785,
+   -0.7592831890036673,
+   0.9795879992576588
+  ]
+ },
+ "thesis_185": {
+  "max|Arch_1(108) - Arch_108| (identity Gamma_C(s) = Gamma_R(s)Gamma_R(s+1))": 1.5543122344752192e-15,
+  "rel ||Lagrange extrapolation - Arch_1(167)||": 0.032602985236422626,
+  "rel ||Lagrange extrapolation + log(108/167) A0 - Arch_108||": 0.03260298523698527,
+  "rel ||Arch_2(167) - Arch_108||": 0.2688287329792388,
+  "min gen eig Arch_1(167), Arch_108, Arch_2(167)": [
+   -0.8337638159581314,
+   -1.26962640125146,
+   0.7524301285133895
+  ]
+ },
+ "cosine_185": {
+  "max|Arch_1(108) - Arch_108| (identity Gamma_C(s) = Gamma_R(s)Gamma_R(s+1))": 1.9539925233402755e-14,
+  "rel ||Lagrange extrapolation - Arch_1(167)||": 0.013404302117990872,
+  "rel ||Lagrange extrapolation + log(108/167) A0 - Arch_108||": 0.01340430211799106,
+  "rel ||Arch_2(167) - Arch_108||": 0.12796634720677016,
+  "min gen eig Arch_1(167), Arch_108, Arch_2(167)": [
+   -0.8409981491312863,
+   -1.2768607344238232,
+   0.7494206753598194
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+import RHClose.PolyaCutoffMoments
+import RHClose.PolyaWeightedJumpLimit
+import RHClose.PolyaWeightedEnergyLimit
+import RHClose.PolyaLevyEnergyLimit
+import RHClose.PolyaPrimeEnergyLimit
+import RHClose.PolyaWeightedIdentity
+
+#print axioms RHClose.PolyaCutoffMoments.poleMoment_Phi
+#print axioms RHClose.PolyaCutoffMoments.poleMoment_cutoffPhi_tendsto
+#print axioms RHClose.PolyaCutoffMoments.eventually_cutoff_mul_eq_of_hasCompactSupport
+#print axioms RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_eq_of_hasCompactSupport
+#print axioms RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_sq_eq_of_hasCompactSupport
+#print axioms RHClose.PolyaWeightedJumpLimit.weightedJump_integrable
+#print axioms RHClose.PolyaWeightedJumpLimit.cutoff_mono
+#print axioms RHClose.PolyaWeightedJumpLimit.cutoffPhi_nonneg
+#print axioms RHClose.PolyaWeightedJumpLimit.cutoffPhi_mono
+#print axioms RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_nonneg
+#print axioms RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_monotone
+#print axioms RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_tendsto
+#print axioms RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy
+#print axioms RHClose.PolyaWeightedEnergyLimit.polya_mul_isWindow
+#print axioms RHClose.PolyaWeightedEnergyLimit.polya_mul_sq_isWindow
+#print axioms RHClose.PolyaWeightedEnergyLimit.eventually_cutoffWeightedEnergy_eq
+#print axioms RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_tendsto
+#print axioms RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_nonneg
+#print axioms RHClose.PolyaWeightedEnergyLimit.weilForm_polya_mul_lower_bound
+#print axioms RHClose.PolyaLevyEnergyLimit.fullWeightedLevyTerm
+#print axioms RHClose.PolyaLevyEnergyLimit.fullWeightedLevyEnergy
+#print axioms RHClose.PolyaLevyEnergyLimit.cutoff_weightedLevyIntegrand_integrableOn
+#print axioms RHClose.PolyaLevyEnergyLimit.fullWeightedLevyIntegrand_integrableOn
+#print axioms RHClose.PolyaLevyEnergyLimit.weightedLevyTerm_cutoff_tendsto
+#print axioms RHClose.PolyaLevyEnergyLimit.summable_fullWeightedLevyTerm
+#print axioms RHClose.PolyaLevyEnergyLimit.weightedLevyEnergy_cutoff_tendsto
+#print axioms RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm
+#print axioms RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergy
+#print axioms RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm_nonneg
+#print axioms RHClose.PolyaPrimeEnergyLimit.natCast_le_cutoffLevel
+#print axioms RHClose.PolyaPrimeEnergyLimit.summable_fullWeightedPrimeTerm
+#print axioms RHClose.PolyaPrimeEnergyLimit.weightedPrimeEnergy_cutoff_tendsto
+#print axioms RHClose.PolyaWeightedIdentity.polyaWeightedEnergy
+#print axioms RHClose.PolyaWeightedIdentity.polyaVarianceCorrection
+#print axioms RHClose.PolyaWeightedIdentity.cutoffWeightedEnergy_tendsto_full
+#print axioms RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction
+#print axioms RHClose.PolyaWeightedIdentity.polyaWeightedEnergy_nonneg
+#print axioms RHClose.PolyaWeightedIdentity.weilForm_polya_mul_nonneg_iff_gap
+#print axioms RHClose.PolyaWeightedIdentity.polya_pos_everywhere
+#print axioms RHClose.PolyaWeightedIdentity.polya_quotient_isWindow
+#print axioms RHClose.PolyaWeightedIdentity.polya_mul_quotient
+#print axioms RHClose.PolyaWeightedIdentity.PolyaGap
+#print axioms RHClose.PolyaWeightedIdentity.polyaGap_iff_rh

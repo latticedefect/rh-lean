@@ -1,0 +1,16 @@
+OAI/NumberTheory/DirichletL/Nonvanishing.lean:24:24: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  SevenEighths.ProbeFinalAssemblyUnconditional.dirichlet_nonzero q (NeZero.ne q) χ s hs
+OAI/NumberTheory/DirichletL/Nonvanishing.lean:31:62: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero s hs

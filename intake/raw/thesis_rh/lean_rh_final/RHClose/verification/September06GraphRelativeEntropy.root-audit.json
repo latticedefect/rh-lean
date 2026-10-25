@@ -1,0 +1,16 @@
+{
+  "count": 6,
+  "public_declarations": [
+    "RHClose.GraphRelativeEntropy.densityVelocity",
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.hasDerivAt_weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier_nonpos",
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier_nonneg"
+  ],
+  "source_sha256": "545211490db9b1c46b1282401a415060f773da4a2b10016d260aded8b02d07eb",
+  "nonstandard_axioms": [],
+  "gate_wired": true,
+  "full_gate_build_run": false,
+  "root_mcp_verified": "RHClose.GraphRelativeEntropy.hasDerivAt_weightedLogBarrier"
+}

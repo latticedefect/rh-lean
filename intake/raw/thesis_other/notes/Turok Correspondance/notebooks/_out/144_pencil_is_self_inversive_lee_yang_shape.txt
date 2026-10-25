@@ -1,0 +1,66 @@
+==============================================================================
+07  THE PENCIL IS SELF-INVERSIVE WITH NONNEGATIVE COEFFICIENTS (LEE-YANG SHAPE)
+==============================================================================
+
+(1) the functional equation  det(I - uB + q u^2 I) = q^H u^{2H} det(I - (qu)^{-1} B + q (qu)^{-2} I)
+    equivalently  c_{2H-k} = q^{H-k} c_k  on the coefficients.
+
+     p     q     H    degree   identity holds   c_{2H-k} = q^{H-k} c_k
+     --------------------------------------------------------------------------
+     167    2   15      30      True             True
+     167    3   15      30      True             True
+     167    5   15      30      True             True
+     167    7   15      30      True             True
+     197    2   17      34      True             True
+     263    2   23      46      True             True
+     349    2   29      58      True             True
+
+    proof (two lines): 1 - lambda u + q u^2 has roots with product 1/q, and
+    u^2 (1 - lambda/(qu) + q/(q u)^2) = u^2 - lambda u/q + 1/q = (1 - lambda u + q u^2)/q.
+    Taking the product over the H eigenvalues gives the displayed identity. [theorem]
+
+(2) coefficient census of  det(I + uB + q u^2 I) = pencil(-u) = sum_k e_k u^k
+
+     p     q     all e_k >= 0 ?   min e_k   e_1     e_2     e_3     e_top
+     ----------------------------------------------------------------------------
+     167    2      True                1       4      13      34        32768
+     167    3      True                1       6      27      96     14348907
+     167    5      True                1       8      39     206  30517578125
+     167    7      True                1      14     107     704 4747561509943
+     197    2      True                1       1       8      10       131072
+     263    2      True                1       2      12      26      8388608
+     349    2      True                1       3      18      46    536870912
+
+    at 167, q = 2 the full vector is
+    [1, 4, 13, 34, 77, 162, 302, 550, 918, 1546, 2458, 3969, 6078, 9433, 13760, 20129, 27520, 37732, 48624, 63504, 78656, 98944, 117504, 140800, 154624, 165888, 157696, 139264, 106496, 65536, 32768]
+    e_1 = 4 = sigma_1 ; e_2 = 13 = N_+ ; e_3 = 34 = sigma_3 ; e_30 = 2^15 = 32768
+
+(3) the corpus Lee-Yang object at 167: isingZ_diag on J167 = (B + B^T)/6, beta = 1
+    coefficients a_k = sum over |S| = k of exp(-2 beta cut(S)) :
+      a_0  = 1.0000000000e+00
+      a_1  = 2.7929638047e+00
+      a_2  = 5.0530818169e+00
+      a_3  = 7.4132918991e+00
+      a_4  = 9.8290612846e+00
+      a_5  = 1.1871932420e+01
+      a_6  = 1.3374775383e+01
+      a_7  = 1.4137975129e+01
+      a_8  = 1.4137975129e+01
+      a_9  = 1.3374775383e+01
+      a_10 = 1.1871932420e+01
+      a_11 = 9.8290612846e+00
+      a_12 = 7.4132918991e+00
+      a_13 = 5.0530818169e+00
+      a_14 = 2.7929638047e+00
+      a_15 = 1.0000000000e+00
+    self-inversive (a_k = a_{n-k}) to relative 1.421e-14   [corpus: isingZ_diag_self_inversive]
+    15 roots; all |z| = 1 to 1.058e-13 ; radii min 1.000000000000 max 1.000000000000
+
+    SIDE BY SIDE at level 167
+      object                       degree   self-inversive w.r.t.   zeros on            integer coeffs
+      --------------------------------------------------------------------------------------------
+      Ising isingZ_diag(J167)        15      |z| = 1                 |z| = 1 (Lee-Yang)   no (transcendental)
+      Ihara pencil det(I-uB+2u^2I)   30      |u| = 1/sqrt2           28/30 on |u|=1/sqrt2 yes
+    The two are different polynomials at the same level: the Ising one is Lee-Yang's
+    (ferromagnetic couplings, unit circle, real beta); the Ihara one carries graph-RH
+    (Deligne, radius 1/sqrt q, the two Eisenstein zeros off the circle).

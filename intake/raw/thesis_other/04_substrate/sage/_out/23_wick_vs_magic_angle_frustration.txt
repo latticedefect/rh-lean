@@ -1,0 +1,172 @@
+========================================================================
+ THE PENTAGONAL FRUSTRATION IS THE ORBIT-a EIGENVALUE
+========================================================================
+
+§1 THE TWO ANGLES:
+  MAGIC ANGLE (from cubic FCC lattice):
+    cos²  = 1/3 = 1/n_c
+    sin²  = 2/3
+    tan²  = 2 = q = 2 (the isogeny degree)
+    angle = arccos(1/√3) = 54.7356°
+    tan   = √2 = √q (the Ramanujan amplitude)
+
+  WICK ANGLE (from golden Elser-Sloane fold):
+    cos²  = 1/(1+φ²) = 0.276393
+    sin²  = φ²/(1+φ²) = 0.723607
+    tan²  = φ² = φ + 1 = 2.618034
+    angle = arctan(φ) = 58.2825°
+    tan   = φ (the golden ratio)
+
+§2 THE TAN²-GAP:
+  tan²(Wick) - tan²(magic) = φ² - q
+                            = (φ + 1) - 2
+                            = φ - 1
+                            = 1/φ
+  Verified: φ - 1 = 1/φ  ✓
+  Verified: tan²(Wick) - tan²(magic) = 1/φ  ✓  (EXACT)
+
+  Numerical: 2.6180339887 - 2 = 0.6180339887
+  1/φ =                            0.6180339887
+  Match: 1.11e-16
+
+  ★ THE GAP IS THE ORBIT-a EIGENVALUE 1/φ OF B₂(167) ★
+
+§3 THE ALGEBRAIC IDENTITY:
+  The golden minimal polynomial: T² + T - 1 = 0
+  At the root φ: φ² + φ - 1 = 0, hence φ² = φ + 1
+  Rearranging: φ² - 2 = φ - 1 = 1/φ
+
+  This IS the orbit-a polynomial T² + T - 1 evaluated at T = φ:
+  φ² + φ - 1 = 0  →  φ² - (2) = -(φ + 1 - 2) = -(φ - 1) = -1/φ... 
+  wait, let me be precise:
+    φ² = φ + 1   (golden recursion)
+    φ² - q = φ + 1 - 2 = φ - 1 = 1/φ  (since q = 2)
+  The isogeny degree q = 2 sits EXACTLY where the golden recursion
+  gives the orbit-a conjugate eigenvalue 1/φ as the excess.
+
+§4 THE COS²-GAP:
+  cos²(magic) - cos²(Wick) = 1/3 - 1/(1+φ²)
+                            = 1/n_c - (3-φ)/S
+  Check: (1+φ²)(3-φ) = 5 = S = 5  ✓
+  cos²(Wick) = (3-φ)/5 = (n_c - φ)/S
+  cos²(magic) = 1/3 = 1/n_c
+
+  cos²(magic) - cos²(Wick) = (3φ - 4)/15
+                            = (n_c·φ - σ₁)/H(167)
+  Numerical: 0.05694013
+  (3φ-4)/15: 0.05694013
+  Match: 6.94e-18
+
+  The cos²-gap factors as (n_c·φ - σ₁)/H(167):
+  numerator = n_c·φ - σ₁ = 3×1.618034 - 4 = 0.854102
+  denominator = H(167) = 15
+
+§5 THE ANGULAR GAP:
+  Wick - magic = 58.2825° - 54.7356° = 3.5469°
+
+  Testing framework ratios of the gap:
+    gap / (360°/Z_A) = 0.1182  (30° = 360°/Z_A = hexagonal step)
+    gap / (12°) = 0.2956  (12° = Z_A° = pentagon-hexagon mismatch)
+    gap × n_c = 10.6407°
+    gap × σ₁ = 14.1877°
+
+  Gap in radians: 0.061905
+  = arctan(φ) - arccos(1/√3)
+
+§6 THE FULL TAN-TABLE:
+                      angle           tan          tan²          cos²  source
+  --------------------------------------------------------------------------------
+             magic (54.74°)  √_sage_const_2  = √q  _sage_const_2  = q  _sage_const_1 /_sage_const_3  = _sage_const_1 /n_c  cubic FCC
+              Wick (58.28°)             φ  φ² = φ+_sage_const_1   (_sage_const_3 -φ)/S  golden fold
+                GAP (3.55°)             —  _sage_const_1 /φ  (3φ-_sage_const_4 )/_sage_const_15   ORBIT-a EIGENVALUE
+
+§7 THE TWO IRRATIONALS = THE TWO COXETER FIELDS:
+  The magic angle lives in Q(√2) — the Ramanujan/isogeny field
+  The Wick angle lives in Q(√5) — the golden/orbit-a field
+  The gap 1/φ lives in Q(√5)
+
+  From §5.5.9 (velocity spectrum), the 168 colored E₈ roots split:
+    Q(√5) family: 102 = Z_B × H(197) = 6 × 17 roots
+    Q(√2) family:  66 = σ₁^(b) × n_c × β₀ = 2 × 3 × 11 roots
+    Total: 168 = |Aut(Fano)| = p_α + 1
+
+  The magic angle (Q(√2)) governs the 66 roots at v = 1/√2
+  The Wick angle (Q(√5)) governs the 102 roots at v = 1/√5 and 2/√5
+  The gap 1/φ IS the frustration that separates the two families
+
+§8 CONNECTION TO α:
+  The frustration b = 7 in α⁻¹ = 144 - 7 is the INTEGER version
+  of the same excess.
+
+  The Hashimoto discriminant of the orbit-a polynomial T²+T-1:
+    Δ = (-1)² - 4·2 = 1 - 8 = -7
+    |Δ| = 7 = b
+
+  The golden polynomial discriminant:
+    Δ(T²+T-1) = 1² - 4·1·(-1) = 1 + 4 = 5 = S
+
+  Connection: |Hashimoto Δ| = b = 7 = 2q + n_c = 2·2 + 3
+  And: b = S + q = 5 + 2 (the coplanar + the flip)
+  And: Z_A = S + b = 5 + 7 = 12 (the total coordination)
+
+§9 VERIFICATION ON ACTUAL E₈ SHELL NORMS:
+  Shell 1 norm² = 4 = σ₁
+  Shell 2 norm² = 10.472136 = σ₁·φ²
+  Shell ratio = 2.618034
+  = φ² = 2.618034  ✓
+
+  Wick angle from shells = arctan(√(shell2/shell1)) = 58.2825°
+  Direct computation     = arctan(φ) = 58.2825°
+  Match: 0.000000°  ✓
+
+  Magic angle from q = arctan(√q) = arctan(√2) = 54.7356°
+  Direct computation = arccos(1/√3) = 54.7356°
+  Match: 0.000000°  ✓
+
+§10 THE CRYSTALLOGRAPHIC RESTRICTION:
+  The crystallographic restriction theorem: 5-fold symmetry
+  cannot tile a periodic 3D lattice.
+
+  In the framework's language:
+    tan²(Wick) > tan²(magic)
+    φ² > q
+    φ + 1 > 2
+    φ > 1
+  The quasicrystalline angle EXCEEDS the crystallographic angle
+  by exactly the orbit-a eigenvalue 1/φ.
+
+  If φ = 1 (no golden ratio), the two angles would be equal —
+  there would be no frustration, no quasicrystal, no α subtraction.
+  The golden ratio's existence (φ > 1) IS the frustration.
+
+  The INTEGER manifestation: b = 7 modes can't close in 3D,
+  giving α⁻¹ = 144 - 7 = 137.
+  The ANGULAR manifestation: the Wick angle exceeds the magic angle
+  by arctan(φ) - arccos(1/√3) = 3.55°, with tan²-gap = 1/φ.
+
+========================================================================
+ RESULT
+========================================================================
+
+  tan(magic) = sqrt(q) = sqrt(2)     [the Ramanujan amplitude]
+  tan(Wick)  = phi                    [the golden ratio]
+
+  tan2(Wick) - tan2(magic) = phi2 - q = (phi+1) - 2 = phi - 1 = 1/phi
+
+  THE TAN2-GAP IS EXACTLY THE ORBIT-a EIGENVALUE 1/phi.
+
+  The pentagonal frustration — the irreducible excess of the
+  quasicrystalline 5-fold symmetry over the crystallographic
+  q = 2 symmetry — IS the orbit-a eigenvalue of B2(167),
+  geometrically derived from the golden recursion phi2 = phi + 1
+  evaluated at the isogeny degree q = 2.
+
+  The magic angle is SET by q (the flip integer).
+  The Wick angle is SET by phi (the golden ratio).
+  The gap between them is SET by 1/phi (the orbit-a eigenvalue).
+
+  This is the geometric origin of alpha-inv = 144 - 7:
+  the cavity 144 counts the crystallographic modes (at the magic angle),
+  the frustration 7 counts the quasicrystalline excess (the gap to the Wick angle),
+  and their difference 137 is the electromagnetic coupling.
+

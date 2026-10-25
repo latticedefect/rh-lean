@@ -1,0 +1,97 @@
+roots (exact charpoly, 320 bits)
+  muon  p=263  n* = 11.07952565046653603531  x = 206.768282708467183  s = 7.691803595388175  t = 0.004836557964723766  u = 0.004836331698947993
+  tau   p=349  n* = 16.94470160162334337883  x = 3477.228275323682283  s = 11.763721827173526  t = 0.000287585423283050  u = 0.000287585375713337
+  alpha  p=167  x = 137.03599908399999662834  s = 7.098257450380833  t = 0.007298129922690562  u = 0.007297352569283802
+
+(1) HY (78)-(80): THE SATAKE ANGLE AS THE IMAGINARY CHEMICAL POTENTIAL, PLACE q = 2
+    lambda_a = 2 sqrt2 cos theta_a ;  r = sqrt2 t ;  HY factor 1 - 2 r cos theta + r^2
+  p = 167  H = 15  roots found = 15  in-band (|lam| <= 2sqrt2) = 14  max |HY factor - Ihara factor| = 0.000e+00
+  p = 263  H = 23  roots found = 23  in-band (|lam| <= 2sqrt2) = 22  max |HY factor - Ihara factor| = 0.000e+00
+  p = 349  H = 29  roots found = 29  in-band (|lam| <= 2sqrt2) = 28  max |HY factor - Ihara factor| = 0.000e+00
+
+(2) HY (99)-(100): THE CHARGED-FERMION WITTEN INDEX AT THE PLACE 2 IS THE BASS-HASHIMOTO PENCIL
+  p = 167  H = 15  deg W = 30   W == prod_a (1 - lam_a t + 2t^2) : True   det(I-uB) == W/(1+2t^2)^H : True
+  p = 197  H = 17  deg W = 34   W == prod_a (1 - lam_a t + 2t^2) : True   det(I-uB) == W/(1+2t^2)^H : True
+  p = 263  H = 23  deg W = 46   W == prod_a (1 - lam_a t + 2t^2) : True   det(I-uB) == W/(1+2t^2)^H : True
+  p = 349  H = 29  deg W = 58   W == prod_a (1 - lam_a t + 2t^2) : True   det(I-uB) == W/(1+2t^2)^H : True
+  => HY's charged fermions (their eq. 100, one 4-state Fock space per index) at the single place 2,
+     with the level's H modes in the role of HY's primes, have Witten index det(I - tB + 2t^2 I).
+     The lepton Grassmann determinant det(I - uB) is that index divided by the Jacobian (1+2t^2)^H.
+
+(3) HY (88)/(90)/(91): THE AVERAGE OVER MODES AT ONE PLACE vs HY's AVERAGE OVER STATES
+    HY average over k at fixed p ; framework sum over modes a at fixed q = 2.
+    HY (91) at p = 2:  <log(1 - c r + r^2)> = -((p-1)/2) log(1 - r^2/p) = -(1/2) log(1 - t^2)
+  level    s          mode avg (cusp)        HY (91) at p=2         Kesten-McKay int       |mode-HY|    -(trB-3)t/H_c
+  167      s*_muon    -0.000332939348314     0.000011696283275      0.000011696002396      3.446e-04    -3.455e-04  
+  167      s*_tau     -0.000020497510062     0.000000041352690      0.000000041351696      2.054e-05    -2.054e-05  
+  167      s_alpha    -0.000492769695007     0.000026632059438      0.000026631419877      5.194e-04    -5.213e-04  
+  167      s=1.5      0.046688985688823      0.066765696312261      0.066765696975365      2.008e-02    -2.525e-02  
+  167      s=3        -0.000517943187791     0.007874178484070      0.007874179583256      8.392e-03    -8.929e-03  
+  167      s=6        -0.000985352291967     0.000122085216087      0.000122082283964      1.107e-03    -1.116e-03  
+  263      s*_muon    0.000233126229153      0.000011696283275      0.000011696002396      2.214e-04    2.198e-04   
+  263      s*_tau     0.000013119054586      0.000000041352690      0.000000041351696      1.308e-05    1.307e-05   
+  263      s_alpha    0.000361967566814      0.000026632059438      0.000026631419877      3.353e-04    3.317e-04   
+  263      s=1.5      0.090830180628489      0.066765696312261      0.066765696975365      2.406e-02    1.607e-02   
+  263      s=3        0.014499740928186      0.007874178484070      0.007874179583256      6.626e-03    5.682e-03   
+  263      s=6        0.000848674371679      0.000122085216087      0.000122082283964      7.266e-04    7.102e-04   
+  349      s*_muon    0.000013375202991      0.000011696283275      0.000011696002396      1.679e-06    -0.000e+00  
+  349      s*_tau     0.000000047261915      0.000000041352690      0.000000041351696      5.909e-09    -0.000e+00  
+  349      s_alpha    0.000030464096577      0.000026632059438      0.000026631419877      3.832e-06    -0.000e+00  
+  349      s=1.5      0.076714584609462      0.066765696312261      0.066765696975365      9.949e-03    -0.000e+00  
+  349      s=3        0.009106511619172      0.007874178484070      0.007874179583256      1.232e-03    -0.000e+00  
+  349      s=6        0.000139791856874      0.000122085216087      0.000122082283964      1.771e-05    -0.000e+00  
+  the signed deviation (mode avg - HY(91)) against its leading term -(tr B - 3) t / H_cusp:
+    p = 167  tr B = 4  H_cusp = 14  s*_muon  dev = -3.446356315893567518e-04  lead = -3.454684260516975905e-04  ratio = 0.997589376048
+    p = 167  tr B = 4  H_cusp = 14  s*_tau   dev = -2.053886275106719435e-05  lead = -2.054181594878929349e-05  ratio = 0.999856234827
+    p = 167  tr B = 4  H_cusp = 14  s_alpha  dev = -5.194017544448277469e-04  lead = -5.212949944778973296e-04  ratio = 0.996368198327
+    p = 263  tr B = 2  H_cusp = 22  s*_muon  dev = +2.214299458775466540e-04  lead = +2.198435438510802750e-04  ratio = 1.007216050099
+    p = 263  tr B = 2  H_cusp = 22  s*_tau   dev = +1.307770189623281320e-05  lead = +1.307206469468409494e-05  ratio = 1.000431240334
+    p = 263  tr B = 2  H_cusp = 22  s_alpha  dev = +3.353355073760266912e-04  lead = +3.317331783041164973e-04  ratio = 1.010859116023
+    p = 349  tr B = 3  H_cusp = 28  s*_muon  dev = +1.678919716442748863e-06  lead = -0.000000000000000000e+00  ratio = -inf
+    p = 349  tr B = 3  H_cusp = 28  s*_tau   dev = +5.909225264234751820e-09  lead = -0.000000000000000000e+00  ratio = -inf
+    p = 349  tr B = 3  H_cusp = 28  s_alpha  dev = +3.832037139011551887e-06  lead = -0.000000000000000000e+00  ratio = -inf
+  large-level control (extends 11_qm/84 (1)):
+    N =  1009  H_cusp =   83  tr B =    0  s=1.5  mode avg = 0.083595086189111  HY(91) = 0.066765696312261  dev = +1.683e-02  lead = +1.278e-02
+    N =  1009  H_cusp =   83  tr B =    0  s=3    mode avg = 0.012934448018149  HY(91) = 0.007874178484070  dev = +5.060e-03  lead = +4.518e-03
+    N =  1009  H_cusp =   83  tr B =    0  s=6    mode avg = 0.000695622995172  HY(91) = 0.000122085216087  dev = +5.735e-04  lead = +5.648e-04
+    N =  2003  H_cusp =  167  tr B =    1  s=1.5  mode avg = 0.072741952989155  HY(91) = 0.066765696312261  dev = +5.976e-03  lead = +4.234e-03
+    N =  2003  H_cusp =  167  tr B =    1  s=3    mode avg = 0.009542056809207  HY(91) = 0.007874178484070  dev = +1.668e-03  lead = +1.497e-03
+    N =  2003  H_cusp =  167  tr B =    1  s=6    mode avg = 0.000311464659669  HY(91) = 0.000122085216087  dev = +1.894e-04  lead = +1.871e-04
+  the two-term expansion of the deviation:
+    dev(t) = -(tr B - 3) t / H_c  +  t^2 [ 3/2 - (tr B^2 - 9)/(2 H_c) ]  + O(t^3)
+    p = 167  tr B = 4  tr B^2 =   50  H_c = 14  c2 = +0.035714285714286  s*_muon  dev = -3.4463563158935675e-04  two-term = -3.4463298701790712e-04  ratio = 1.000007673588
+    p = 167  tr B = 4  tr B^2 =   50  H_c = 14  c2 = +0.035714285714286  s*_tau   dev = -2.0538862751067194e-05  two-term = -2.0538862185371975e-05  ratio = 1.000000027543
+    p = 167  tr B = 4  tr B^2 =   50  H_c = 14  c2 = +0.035714285714286  s_alpha  dev = -5.1940175444482775e-04  two-term = -5.1939275517902340e-04  ratio = 1.000017326514
+    p = 263  tr B = 2  tr B^2 =   72  H_c = 22  c2 = +0.068181818181818  s*_muon  dev = +2.2142994587754665e-04  two-term = +2.2143847291558933e-04  ratio = 0.999961492518
+    p = 263  tr B = 2  tr B^2 =   72  H_c = 22  c2 = +0.068181818181818  s*_tau   dev = +1.3077701896232813e-05  two-term = +1.3077703697571702e-05  ratio = 0.999999862259
+    p = 263  tr B = 2  tr B^2 =   72  H_c = 22  c2 = +0.068181818181818  s_alpha  dev = +3.3533550737602669e-04  two-term = +3.3536472605651227e-04  ratio = 0.999912874914
+    p = 349  tr B = 3  tr B^2 =   89  H_c = 28  c2 = +0.071428571428571  s*_muon  dev = +1.6789197164427489e-06  two-term = +1.6708780675809212e-06  ratio = 1.004812828068
+    p = 349  tr B = 3  tr B^2 =   89  H_c = 28  c2 = +0.071428571428571  s*_tau   dev = +5.9092252642347518e-09  two-term = +5.9075268346350775e-09  ratio = 1.000287502647
+    p = 349  tr B = 3  tr B^2 =   89  H_c = 28  c2 = +0.071428571428571  s_alpha  dev = +3.8320371390115519e-06  two-term = +3.8044785977479542e-06  ratio = 1.007243710421
+
+(4) THE ORBIT-SIDE WITTEN INDEX: det(I - uB) AS A MOBIUS-SIGNED PRODUCT OVER PRIME FLIP-ORBITS
+  p = 167  pi_d (d=1..10) = [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138]
+           all integers: True   all >= 0: True   log-series identity to O(u^14): True   prod_{d<=8} matches to O(u^9): True
+  p = 197  pi_d (d=1..10) = [1, 26, 4, 55, 30, 269, 220, 1416, 1668, 8717]
+           all integers: True   all >= 0: True   log-series identity to O(u^14): True   prod_{d<=8} matches to O(u^9): True
+  p = 263  pi_d (d=1..10) = [2, 35, 8, 77, 46, 374, 290, 1925, 1998, 11328]
+           all integers: True   all >= 0: True   log-series identity to O(u^14): True   prod_{d<=8} matches to O(u^9): True
+  p = 349  pi_d (d=1..10) = [3, 43, 6, 97, 42, 479, 310, 2472, 2356, 14573]
+           all integers: True   all >= 0: True   log-series identity to O(u^14): True   prod_{d<=8} matches to O(u^9): True
+  finite-spectrum boson/fermion duality (sum_k (-1)^k e_k u^k)(sum_k h_k u^k) = 1:
+    p = 167  signed e_k (k<=7) = [1, -4, -17, 78, 99, -578, -212, 2066]
+            h_k       (k<=7) = [1, 4, 33, 122, 638, 2234, 9523, 32084]   product == 1 to O(u^16): True
+    p = 263  signed e_k (k<=7) = [1, -2, -34, 62, 499, -810, -4146, 5802]
+            h_k       (k<=7) = [1, 2, 38, 82, 833, 1910, 13862, 33370]   product == 1 to O(u^24): True
+    p = 349  signed e_k (k<=7) = [1, -3, -40, 122, 695, -2177, -6858, 22404]
+            h_k       (k<=7) = [1, 3, 49, 145, 1334, 3916, 26752, 78216]   product == 1 to O(u^30): True
+
+(5) THE LEPTON POTENTIAL'S DETERMINANT TERM AS HY's WITTEN INDEX
+    V_det(n) = -(c/log phi) log det(I - uB) = -(c/log phi) log W + (c/log phi) H log(1 + 2t^2)
+  muon  p=263  det(I-uB) = 0.98953935744409582398   W = det(I-tB+2t^2I) = 0.99060469494503944343
+        -(c/logphi) log det K = 0.0050429125453272678065 ; -(c/logphi) log W + (c/logphi) H log(1+2t^2) = 0.0050429125453272678065 ; |diff| = 1.355e-90
+        Z_2^{(p)}(s*) = 1/W = 1.0094844140179264347
+  tau   p=349  det(I-uB) = 0.99913393856542820348   W = det(I-tB+2t^2I) = 0.99913873133389641268
+        -(c/logphi) log det K = 0.0012916850945646012570 ; -(c/logphi) log W + (c/logphi) H log(1+2t^2) = 0.0012916850945646012570 ; |diff| = 3.354e-88
+        Z_2^{(p)}(s*) = 1/W = 1.0008620110892445521
+  alpha p=167  det(I-uB) = 0.96993589576548877584   W = 0.97148689413181021912   -log det K = 0.03052529650824227156   Z_2^{(167)}(s_alpha) = 1/W = 1.0293499645135935072

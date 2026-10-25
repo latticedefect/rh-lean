@@ -1,0 +1,14 @@
+q    photon  max|cusp|   2sqrt(q)  Deligne  actual_gap  guaranteed  design_circle
+  2     3.0    2.63933   2.82843  True     0.36067    0.17157   sqrt(2)=1.4142
+  3     4.0    3.36459   3.46410  True     0.63541    0.53590   sqrt(3)=1.7321
+  5     6.0    4.20693   4.47214  True     1.79307    1.52786   sqrt(5)=2.2361
+  7     8.0    4.80620   5.29150  True     3.19380    2.70850   sqrt(7)=2.6458
+ 11    12.0    6.02331   6.63325  True     5.97669    5.36675   sqrt(11)=3.3166
+ 13    14.0    6.21896   7.21110  True     7.78104    6.78890   sqrt(13)=3.6056
+ 17    18.0    7.77387   8.24621  True    10.22613    9.75379   sqrt(17)=4.1231
+ 19    20.0    7.05395   8.71780  True    12.94605   11.28220   sqrt(19)=4.3589
+ 23    24.0    8.83766   9.59166  True    15.16234   14.40834   sqrt(23)=4.7958
+
+design theorem holds for ALL prime powers q (NN^T = qI + J, field planes);
+matter theorem holds for ALL primes q != 167 (Deligne + Jacquet-Langlands);
+the gap ladder (sqrt(q)-1)^2 is the YM mass-gap at every channel.

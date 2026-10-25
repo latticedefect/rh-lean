@@ -1,0 +1,32 @@
+OAI/NumberTheory/DirichletL/PrimeRows/MarkedHolomorphic.lean:35:80: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 < x.re
+but is expected to have type
+  7 / 8 < x.re
+in the application
+  continuedCompensatedLocal_differentiableAt_x η u (↑P) (continuedCompensatedRow._proof_2 S hS T hT P) ?m.183 x w z hx
+OAI/NumberTheory/DirichletL/PrimeRows/MarkedHolomorphic.lean:53:78: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedCompensatedLocal_differentiable_w η u ↑P ?m.198 ?m.199 x z hx
+OAI/NumberTheory/DirichletL/PrimeRows/MarkedHolomorphic.lean:82:80: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedCompensatedLocal_differentiableAt_z η u (↑P) (continuedCompensatedRow._proof_2 S hS T hT P) ?m.316 x w z hx
+OAI/NumberTheory/DirichletL/PrimeRows/MarkedHolomorphic.lean:92:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  hbound (markExclusions S T) (markedSourceExclusions S hS T) η u x w z hx

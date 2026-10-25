@@ -1,0 +1,45 @@
+======================================================================
+FOUR CONDENSATES UNDER RICCI FLOW SURGERY AT p=167
+Do all four forces produce the same IR geometry?
+======================================================================
+
+q=2 (EM): 3-regular on 15 vertices
+  Surgery: 15 -> 12 + 3
+  Core vertices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14]
+  Shed vertices: [0, 11, 12]
+  Core det: 21
+  Core trace: 1
+
+q=3 (strong): 4-regular on 15 vertices
+  Surgery: 15 -> 14 + 1
+  Core vertices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14]
+  Shed vertices: [11]
+  Core det: 382
+  Core trace: 5
+
+q=5 (weak): 6-regular on 15 vertices
+  Surgery: 15 -> 14 + 1
+  Core vertices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14]
+  Shed vertices: [11]
+  Core det: -36864
+  Core trace: 8
+
+q=7 (gravity): 8-regular on 15 vertices
+  Surgery: 15 -> 15 + 0
+  Core vertices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  Shed vertices: []
+  Core det: -62280
+  Core trace: 14
+
+======================================================================
+DO THE CORES MATCH?
+======================================================================
+
+  T_2 ∩ T_3: 12/12 and 12/14  (Jaccard=0.857)
+  T_2 ∩ T_5: 12/12 and 12/14  (Jaccard=0.857)
+  T_2 ∩ T_7: 12/12 and 12/15  (Jaccard=0.8)
+  T_3 ∩ T_5: 14/14 and 14/14  (Jaccard=1.0)
+  T_3 ∩ T_7: 14/14 and 14/15  (Jaccard=0.933)
+  T_5 ∩ T_7: 14/14 and 14/15  (Jaccard=0.933)
+
+Common core (all four forces): [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14] (size 12)

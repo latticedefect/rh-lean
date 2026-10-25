@@ -1,0 +1,43 @@
+{
+  "scope": "source-derived level-167 Ricci/golden-load pullback through receipt-187 face map",
+  "intertwiner_rank": 6,
+  "raw_adjacency_face_rank_inertia": [
+    6,
+    [
+      3,
+      3,
+      2
+    ]
+  ],
+  "raw_adjacency_face_constant_null": false,
+  "degree_tracking_face_rank_inertia": [
+    5,
+    [
+      2,
+      3,
+      3
+    ]
+  ],
+  "degree_tracking_face_constant_null": true,
+  "degree_tracking_even_odd_ranks": [
+    3,
+    2
+  ],
+  "rational_B_invariant_core_rank": 3,
+  "core_Ricci_rank_inertia": [
+    2,
+    [
+      0,
+      2,
+      6
+    ]
+  ],
+  "core_Ricci_characteristic_polynomial": "x^6 * (x^2 + 83/60*x + 137/1200)",
+  "core_golden_source_rank": 2,
+  "core_golden_source_characteristic_polynomial": "x^6 * (x^2 + (23/40*root5 + 101/40)*x + 159/800*root5 + 627/800)",
+  "core_Ricci_golden_source_commutator_rank": 2,
+  "odd_channel_rescaling_preserves_intertwiner_and_Ward": true,
+  "odd_channel_rescaling_changes_core_coefficients": true,
+  "Maxwell_cochain_or_level197_electron_map_derived": false,
+  "all_checks_pass": true
+}

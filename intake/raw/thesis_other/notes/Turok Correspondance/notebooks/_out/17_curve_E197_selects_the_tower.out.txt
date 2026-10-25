@@ -1,0 +1,70 @@
+======================================================================
+E197 = EllipticCurve('197a1')
+======================================================================
+Weierstrass equation: Elliptic Curve defined by y^2 + y = x^3 - 5*x + 4 over Rational Field
+c4 = 240
+discriminant = 197
+conductor = 197
+
+#E(F_p) for p in {2,3,5,7}:
+  #E(F_2) = 5  (expected 5)
+  #E(F_3) = 4  (expected 4)
+  #E(F_5) = 6  (expected 6)
+  #E(F_7) = 11  (expected 11)
+
+#E(F_p) for p in {167, 263, 349}:
+  #E(F_167) = 156  (expected 156)
+  #E(F_263) = 238  (expected 238)
+  #E(F_349) = 370  (expected 370)
+
+a_p for p in {3,5,11,19,29,59}:
+  a_3 = 0
+  a_5 = 0
+  a_11 = 4
+  a_19 = -3
+  a_29 = 7
+  a_59 = 0
+
+Coxeter-pair products:
+  a_7 * a_23 = -3 * -3 = 9
+  a_11 * a_19 = 4 * -3 = -12
+  a_13 * a_17 = -2 * -8 = 16
+  a_1 * a_29 = 1 * 7 = 7  (a_1 := 1)
+  expected: a_7 a_23=9, a_11 a_19=-12, a_13 a_17=16, a_1 a_29=7
+
+Sym^2 values a_p^2 - p for the first ten primes:
+  p= 2: a_p= -2  a_p^2-p = 2
+  p= 3: a_p=  0  a_p^2-p = -3
+  p= 5: a_p=  0  a_p^2-p = -5
+  p= 7: a_p= -3  a_p^2-p = 2
+  p=11: a_p=  4  a_p^2-p = 5
+  p=13: a_p= -2  a_p^2-p = -9
+  p=17: a_p= -8  a_p^2-p = 47
+  p=19: a_p= -3  a_p^2-p = -10
+  p=23: a_p= -3  a_p^2-p = -14
+  p=29: a_p=  7  a_p^2-p = 20
+  expected: [2, -3, -5, 2, 5, -9, 47, -10, -14, 20]
+
+Truncated Euler product prod_{p<=29} p/#E(F_p):
+  p= 2: #E(F_p)=  5, ratio so far = 2/5
+  p= 3: #E(F_p)=  4, ratio so far = 3/10
+  p= 5: #E(F_p)=  6, ratio so far = 1/4
+  p= 7: #E(F_p)= 11, ratio so far = 7/44
+  p=11: #E(F_p)=  8, ratio so far = 7/32
+  p=13: #E(F_p)= 16, ratio so far = 91/512
+  p=17: #E(F_p)= 26, ratio so far = 119/1024
+  p=19: #E(F_p)= 23, ratio so far = 2261/23552
+  p=23: #E(F_p)= 27, ratio so far = 2261/27648
+  p=29: #E(F_p)= 23, ratio so far = 65569/635904
+  final product = 65569/635904 = 2^-10 * 3^-3 * 7 * 17 * 19 * 23^-1 * 29
+  expected 7*17*19*29/(2^10*3^3*23) = 65569/635904 = 2^-10 * 3^-3 * 7 * 17 * 19 * 23^-1 * 29
+  match: True
+
+======================================================================
+Uniqueness scan: Cremona curves, conductor < 10000,
+good reduction at {2,3,5,7}, matching #E(F_2..7) = (5,4,6,11)
+======================================================================
+CremonaDatabase available, largest conductor = 9999
+scanned isogeny classes with good reduction at {2,3,5,7}, conductor < 10000 : 1277
+matches found: [(197, [0, 0, 1, -5, 4])]
+expected: exactly the isogeny class 197a (conductor 197, a-invariants [0,0,1,-5,4])

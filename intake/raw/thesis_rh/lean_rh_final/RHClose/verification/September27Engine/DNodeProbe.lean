@@ -1,0 +1,11 @@
+import RHClose.DNode
+
+/-! Kernel-cost probe (2026-09-27): one node value of `D` at `τ = P/2^68`, `P = 3·2^68 + 12345`. -/
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+open RHClose.DNode
+
+theorem dnode_ok : Dval 885443715538058489913 295147905179352825856 = -4359637224164909505915060208062941783533207612016545072885690 ∧ Derr 885443715538058489913 295147905179352825856 = 184132814049991504095222984652269368883663875 := by decide +kernel
+
+#print axioms dnode_ok

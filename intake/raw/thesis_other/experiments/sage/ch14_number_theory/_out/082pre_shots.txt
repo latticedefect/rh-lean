@@ -1,0 +1,18 @@
+==========================================================================
+080: the rung-world boundary (0a) + the K-scan control (0b)
+==========================================================================
+[densities] building (7-core waves; one per world/Lam)...
+   rung densities done (Lam = 8, 32, 64)
+   {inf,2} density done (Lam = 32)
+
+[shots] deficit decomposition per Lam, + Lam = 128:
+   building Lam=128 rung density (7-core waves)...
+   Lam |  c(fh0xfh0)  c(fh1xfh1)  c(sym01)   c(G)     left/||D||
+      8 | -2.19960   -1.98057   +1.73911  -0.00238   0.123
+     32 | -2.20076   -1.98209   +1.74361  -0.00238   0.124
+     64 | -2.18911   -1.97195   +1.74318  -0.00236   0.126
+    128 | -2.22118   -2.00866   +1.81741  -0.00233   0.140
+
+   c(fh0xfh0) trend: -2.19960 / -2.20076 / -2.18911 / -2.22118
+   candidates: -1/sqrt2 = -0.70711 ; -ln2 = -0.69315 ; -3/4 = -0.75 ; -1 = -1
+[JSON -> _out/082pre_shots.json]

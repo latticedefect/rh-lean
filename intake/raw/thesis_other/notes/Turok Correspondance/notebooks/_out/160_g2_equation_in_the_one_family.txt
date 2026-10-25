@@ -1,0 +1,52 @@
+==============================================================================
+05  §13.4b's TWIN-PRIME EQUATION, PLACED IN THE ONE BANACH FAMILY
+==============================================================================
+
+(1) the fixed points
+   a_e (197, c_e)        = 0.0011596521812800000000424362
+   CODATA 2018           = 0.0011596521812800000000000000   diff = 4.244e-23
+
+     variant at 199        digits                                    a_199              ppm vs a_e
+     ------------------------------------------------------------------------------------------------
+     V1 identity         [-53, 97, 60, 87, 52, 14, -45, 94]        0.0011596802523861237    +24.2065
+     V2 global sign      [53, -97, -60, -87, -52, -14, 45, -94]    0.0011632153292505299   +3072.6006
+     V3 parity (-1)^k    [-53, -97, 60, -87, 52, -14, -45, -94]    0.0011596530865279785     +0.7806
+
+(2) the equation identified
+   mu = 288 pi / alpha = 123987.25094 ;  mu * (alpha/2pi) = 144.00000000  (= 144 : True)
+   Z_p(a) - H = 0.0012309469873352376
+   Tr[aB(I-aB)^-1] = 0.0012309469873352376   |diff| = 5.338e-120
+   -a P'(a)/P(a) = 0.0012309469873352376   |diff| = 5.295e-123
+   a P'(a) + mu a P(a) - (144+delta) P(a) = 9.914e-119   (the §7.5.5 Class-B polynomial)
+
+(3) THE FAMILY — one equation, four members
+
+   member                level   coordinate        base b       inverse stiffness c     det term sign   c/b
+   ------------------------------------------------------------------------------------------------------------
+   alpha (Ch6 §6.1 / Ch10 saddle)       167      z = 1/u (linear)  137          1                      - (fermionic)   1/137
+   muon mass (Ch7 §7.3.1c)              263      n = log_phi(1/u)  144/13       3/13                   - c/log phi (Grassmann) 1/48
+   tau mass (Ch7 §7.3.1c)               349      n = log_phi(1/u)  305/18       33/46                  - c/log phi (Grassmann) 297/7015
+   g-2 / twin (Ch7 §7.5.5, Ch13 §13.4b) 197,199,263,349 u = a (fugacity)  alpha/2pi    alpha/288pi            + (bosonic)     1/144
+
+   §13.4b uses the g-2 member: the fugacity coordinate, the BOSONIC sign, base alpha/2pi,
+   inverse stiffness alpha/(288 pi) = (alpha/2pi)/N_B6. The parity transform c_k -> (-1)^k c_k
+   acts on the SOURCE delta only; the coefficient, the sign and the coordinate are unchanged.
+
+(4) the fugacity depth in bits: x = 1/a = 2^s + 2^(1-s)
+   a_e at 197                a = 0.0011596522   x = 1/a = 862.32753   s = 9.7520882 bits
+   V1 identity at 199        a = 0.0011596803   x = 1/a = 862.30666   s = 9.7520533 bits
+   V2 global sign at 199     a = 0.0011632153   x = 1/a = 859.68606   s = 9.7476622 bits
+   V3 parity (-1)^k at 199   a = 0.0011596531   x = 1/a = 862.32686   s = 9.7520871 bits
+
+(5) the same-H condition (the load-bearing one, §13.4b.3)
+     pair          H(p)   H(p')   same H ?   |p - p'|
+     --------------------------------------------------
+     (197, 199)      17     17      True       2
+     (263, 269)      23     23      True       6
+     (263, 257)      23     22      False      6
+     (349, 347)      29     30      False      2
+     (167, 173)      15     15      True       6
+
+   sigma_k(197) = [1, 53, 13, 273, 151, 1679, 1541, 11601]
+   sigma_k(199) = [4, 54, 40, 290, 354, 1878, 3042, 13402]
+   Delta sigma  = [3, 1, 27, 17, 203, 199, 1501, 1801]

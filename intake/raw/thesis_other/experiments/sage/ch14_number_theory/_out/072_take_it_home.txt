@@ -1,0 +1,28 @@
+==========================================================================
+072: TAKE IT HOME — one archimedean object, three constructions
+==========================================================================
+
+(i) classical x-space MA built (the 062 engine).  scale = 2.117
+
+(iii) the throat spectral kernel psi(1/4 + i r/2):
+   r-grid: 4320 GL nodes on [0, 220]
+   spectral matrix assembled.
+
+THE VERDICT (one affine calibration for all 325 entries):
+   alpha = +0.31830989   (registered: a clean constant)
+   beta  = -0.00000000   (the convention shift; log(4 pi)+gamma-log pi
+                      = 1.96351003 for reference)
+   rms dev = 1.770e-13   max dev = 1.442e-12   (scale 2.117)
+   relative: rms/scale = 8.36e-14
+   TRIANGLE CLOSED — the throat kernel computes the arithmetic's operator on the class.
+
+[JSON -> _out/072_take_it_home.json]
+
+THE HOME STATEMENT (when the triangle closes): the archimedean operator
+of the explicit formula — built tonight as (i) the classical Weil lag
+kernel, (ii) the q -> 1 limit of the fold ladders (070b, 0.0015), and
+(iii) the Myers-Perry throat's spectral kernel at the metaplectic index
+1/4 (071b: the index verified on the geometry, the CCM measure exact on
+the throat) — is ONE OBJECT in the engine's own matrices. Arithmetic,
+compression, and gravity each construct it; the program's claim that
+they are one thing is, at the archimedean place, no longer a claim.

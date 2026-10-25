@@ -1,0 +1,59 @@
+{
+  "level": "167",
+  "rows": [
+    {
+      "D": -15,
+      "split_symbol_D_over_167": 1,
+      "trace_zero_beta": "r",
+      "norm_beta": 15,
+      "zhu_special_cycle_index_t": 2505,
+      "order_discriminant_minus_4Pt": -1673340,
+      "conductor_factor_relative_to_D": 334,
+      "signed_kohnen_coefficient": "-1/2*s - 1/2"
+    },
+    {
+      "D": -20,
+      "split_symbol_D_over_167": 1,
+      "trace_zero_beta": "1/2*r",
+      "norm_beta": 5,
+      "zhu_special_cycle_index_t": 835,
+      "order_discriminant_minus_4Pt": -557780,
+      "conductor_factor_relative_to_D": 167,
+      "signed_kohnen_coefficient": "1"
+    },
+    {
+      "D": -40,
+      "split_symbol_D_over_167": 1,
+      "trace_zero_beta": "1/2*r",
+      "norm_beta": 10,
+      "zhu_special_cycle_index_t": 1670,
+      "order_discriminant_minus_4Pt": -1115560,
+      "conductor_factor_relative_to_D": 167,
+      "signed_kohnen_coefficient": "1/2*s + 1/2"
+    },
+    {
+      "D": -104,
+      "split_symbol_D_over_167": 1,
+      "trace_zero_beta": "1/2*r",
+      "norm_beta": 26,
+      "zhu_special_cycle_index_t": 4342,
+      "order_discriminant_minus_4Pt": -2900456,
+      "conductor_factor_relative_to_D": 167,
+      "signed_kohnen_coefficient": "-1"
+    }
+  ],
+  "signed_pair": {
+    "D": [
+      "-15",
+      "-20"
+    ],
+    "Zhu_indices": [
+      2505,
+      835
+    ],
+    "index_product_over_167_squared": "75",
+    "index_product_is_square": false,
+    "signed_cross_multiplier_at_kohnen_phi": "-1/2*s - 1/2"
+  },
+  "scope": "j=pi beta gives an incidence with Zhu Z(t); equality with a primitive signed Heegner divisor or its arithmetic Chow class is not established."
+}

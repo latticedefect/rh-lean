@@ -1,0 +1,1070 @@
+✔ [8025/8122] Built SpherePacking.ForMathlib.BoundsOnIcc (3.5s)
+✔ [8026/8122] Built SpherePacking.ModularForms.LimUnderLemmas (3.6s)
+✔ [8027/8122] Built SpherePacking.ModularForms.TendsToLemmas (3.6s)
+✔ [8028/8122] Built SpherePacking.ModularForms.BigO (3.6s)
+✔ [8029/8125] Built SpherePacking.ForMathlib.RadialSchwartz.Cutoff (3.9s)
+✔ [8030/8129] Built SpherePacking.ModularForms.CSqrt (3.0s)
+✔ [8031/8131] Built SpherePacking.ForMathlib.RadialSchwartz.Multidimensional (4.1s)
+✔ [8032/8131] Built SpherePacking.ModularForms.Equivs (4.1s)
+✔ [8033/8131] Built SpherePacking.ModularForms.IteratedDerivs (4.6s)
+✔ [8034/8131] Built ClassicalRH.LeeYang.Proof (4.8s)
+✔ [8035/8132] Built RiemannHypothesis.TaperCore (6.3s)
+✔ [8036/8132] Built RiemannHypothesis.Zeros (6.8s)
+✔ [8037/8133] Built SpherePacking.ForMathlib.AtImInfty (2.4s)
+✔ [8038/8133] Built SpherePacking.ForMathlib.Cusps (2.6s)
+✔ [8039/8133] Built SpherePacking.ModularForms.LogDerivLemmas (3.0s)
+✔ [8040/8133] Built SpherePacking.ModularForms.SlashActionAuxil (6.8s)
+✔ [8041/8134] Built SpherePacking.ModularForms.CLogArgLemmas (3.3s)
+✔ [8042/8134] Built SpherePacking.ModularForms.QExpansionLemmas.LimitsAtInfinity (3.1s)
+✔ [8043/8135] Built SpherePacking.Tactic.NormNumI (3.0s)
+✔ [8044/8135] Built SpherePacking.ForMathlib.DerivHelpers (2.9s)
+✔ [8045/8136] Built SpherePacking.MagicFunction.IntegralParametrisations (3.4s)
+✔ [8046/8139] Built ClassicalRH.LeeYang.Full (2.6s)
+✔ [8047/8139] Built SpherePacking.ForMathlib.RadialSchwartz.OneSided (3.5s)
+✔ [8048/8142] Built SpherePacking.ForMathlib.Tprod (1.9s)
+✔ [8049/8145] Built SpherePacking.ForMathlib.SpecificLimits (2.7s)
+✔ [8050/8145] Built SpherePacking.ForMathlib.ComplexI (1.5s)
+✔ [8051/8145] Built ClassicalRH.LeeYang.AsanoLemma (4.1s)
+✔ [8052/8156] Built SpherePacking.ModularForms.QExpansionLemmas.QExpansionAlgebra (2.9s)
+✔ [8053/8156] Built SpherePacking.ForMathlib.FunctionsBoundedAtInfty (2.4s)
+✔ [8054/8161] Built RiemannHypothesis.WeilForm (3.0s)
+✔ [8055/8161] Built SpherePacking.ModularForms.IsCuspForm (3.5s)
+✔ [8056/8161] Built SpherePacking.ForMathlib.SlashActions (2.5s)
+✔ [8057/8161] Built ClassicalRH.BrandtData (10s)
+✔ [8058/8161] Built SpherePacking.ModularForms.ResToImagAxis (4.1s)
+✔ [8059/8161] Built SpherePacking.ForMathlib.IteratedDeriv (4.1s)
+✔ [8060/8163] Built SpherePacking.ModularForms.TSumDerivWithin (6.6s)
+✔ [8061/8163] Built SpherePacking.ForMathlib.UpperHalfPlane (2.8s)
+✔ [8062/8163] Built SpherePacking.ForMathlib.ExpPiIMulMulI (2.5s)
+✔ [8063/8163] Built SpherePacking.Tactic.FunPropExt (2.8s)
+✔ [8064/8164] Built SpherePacking.ModularForms.DimGenCongLevels.Basic (2.7s)
+✔ [8065/8164] Built ClassicalRH.LeeYang.NSpinFull (3.6s)
+✔ [8066/8164] Built SpherePacking.ForMathlib.ScalarOneForm (2.3s)
+✔ [8067/8164] Built SpherePacking.MagicFunction.IntegralParametrisationsContinuity (2.6s)
+✔ [8068/8167] Built RiemannHypothesis.ArchWeld (4.2s)
+✔ [8069/8168] Built RiemannHypothesis.Target (3.8s)
+✔ [8070/8168] Built SpherePacking.Integration.UpperHalfPlaneComp (2.6s)
+✔ [8071/8170] Built RiemannHypothesis.TowerLimit (4.2s)
+✔ [8072/8170] Built SpherePacking.ModularForms.DimGenCongLevels.Aux (5.9s)
+✔ [8073/8171] Built SpherePacking.ModularForms.SummableLemmas.Basic (4.0s)
+✔ [8074/8171] Built SpherePacking.Integration.Measure (3.6s)
+✔ [8075/8175] Built RiemannHypothesis.PairGram (5.6s)
+✔ [8076/8175] Built ClassicalRH.LeeYang.Brandt167 (4.0s)
+✔ [8077/8179] Built RiemannHypothesis.PinningLemma (5.9s)
+ℹ [8078/8179] Built RiemannHypothesis.ExplicitFormulaWindows (6.6s)
+info: RiemannHypothesis/ExplicitFormulaWindows.lean:137:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/ExplicitFormulaWindows.lean:144:36: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/ExplicitFormulaWindows.lean:156:36: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/ExplicitFormulaWindows.lean:569:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/ExplicitFormulaWindows.lean:581:34: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8079/8186] Built RiemannHypothesis.CombFloor (6.3s)
+✔ [8080/8186] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.PowExpBounds (2.0s)
+✔ [8081/8186] Built SpherePacking.ForMathlib.IntegrablePowMulExp (3.0s)
+✔ [8082/8188] Built SpherePacking.ForMathlib.ContDiffOnByDeriv (2.5s)
+✔ [8083/8190] Built RiemannHypothesis.LineShift (17s)
+✔ [8084/8190] Built SpherePacking.ModularForms.DimGenCongLevels.FiniteDimensional (2.8s)
+✔ [8085/8203] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.BoundingAuxIci (2.7s)
+✔ [8086/8203] Built SpherePacking.Integration.InvChangeOfVariables (2.8s)
+✔ [8087/8205] Built SpherePacking.ForMathlib.ExpBounds (2.7s)
+✔ [8088/8208] Built SpherePacking.Integration.DifferentiationUnderIntegral (3.9s)
+ℹ [8089/8208] Built RiemannHypothesis.ArchKernel (9.8s)
+info: RiemannHypothesis/ArchKernel.lean:303:34: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/ArchKernel.lean:500:34: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8090/8209] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.BoundingAux (3.5s)
+✔ [8091/8210] Built SpherePacking.MagicFunction.PsiTPrimeZ1 (3.0s)
+✔ [8092/8212] Built RiemannHypothesis.ArchWeldForm (3.6s)
+✔ [8093/8213] Built RiemannHypothesis.Payment (6.2s)
+✔ [8094/8215] Built SpherePacking.ForMathlib.ExpNormSqDiv (2.2s)
+✔ [8095/8215] Built SpherePacking.Integration.J6Integrable (3.8s)
+✔ [8096/8217] Built SpherePacking.ModularForms.SummableLemmas.Cotangent (5.6s)
+✔ [8097/8218] Built SpherePacking.ModularForms.DimGenCongLevels.NormReduction (3.7s)
+✔ [8098/8218] Built SpherePacking.Integration.SmoothIntegralIciOne (4.8s)
+✔ [8099/8219] Built SpherePacking.ForMathlib.SigmaBounds (1.8s)
+✔ [8100/8220] Built SpherePacking.ForMathlib.IntegralProd (2.5s)
+✔ [8101/8222] Built SpherePacking.ForMathlib.GaussianRexpIntegral (3.2s)
+✔ [8102/8222] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.BoundsAux (2.0s)
+✔ [8103/8222] Built SpherePacking.Contour.MobiusInv.Basic (2.5s)
+✔ [8104/8222] Built SpherePacking.Integration.SmoothIntegralCommon (3.5s)
+✔ [8105/8224] Built SpherePacking.Contour.Segments (2.5s)
+✔ [8106/8227] Built RiemannHypothesis.CombBound (7.1s)
+✔ [8107/8232] Built SpherePacking.ForMathlib.GaussianFourierCommon (5.8s)
+✔ [8108/8232] Built SpherePacking.Basic.Domains.WedgeSet (2.9s)
+✔ [8109/8232] Built SpherePacking.ForMathlib.SigmaSummability (2.8s)
+✔ [8110/8237] Built SpherePacking.ModularForms.SummableLemmas.IntPNat (3.8s)
+⚠ [8111/8237] Built RiemannHypothesis.Xi (20s)
+warning: RiemannHypothesis/Xi.lean:138:13: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵ ̵at hOd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8112/8237] Built SpherePacking.ForMathlib.ScalarOneFormDiffContOnCl (3.1s)
+✔ [8113/8237] Built SpherePacking.ForMathlib.GaussianRexpIntegrable (3.3s)
+✔ [8114/8237] Built SpherePacking.ModularForms.SummableLemmas.G2 (4.4s)
+✔ [8115/8237] Built SpherePacking.Contour.MobiusInv.LineMap (3.2s)
+✔ [8116/8237] Built SpherePacking.Contour.MobiusInv.Segments (2.7s)
+✔ [8117/8239] Built SpherePacking.ModularForms.DimGenCongLevels.NormTransfer (4.8s)
+✔ [8118/8239] Built RiemannHypothesis.ArchIntegrability (6.6s)
+✔ [8119/8239] Built SpherePacking.ForMathlib.ScalarOneFormFDeriv (3.9s)
+✔ [8120/8239] Built SpherePacking.ForMathlib.FourierPhase (2.9s)
+✔ [8121/8243] Built SpherePacking.Integration.EndpointIntegrability (2.8s)
+✔ [8122/8244] Built SpherePacking.Integration.FubiniIoc01 (2.5s)
+✔ [8123/8247] Built SpherePacking.Contour.GaussianIntegral (2.8s)
+✔ [8124/8252] Built SpherePacking.Contour.MobiusInv.WedgeSet (3.1s)
+✔ [8125/8252] Built RiemannHypothesis.Domination (3.2s)
+✔ [8126/8252] Built SpherePacking.Contour.PermJ12Contour (5.4s)
+✔ [8127/8258] Built SpherePacking.Contour.MobiusInv.PermJ12PsiFourier (2.6s)
+⚠ [8128/8258] Built RiemannHypothesis.GuinandWeil (9.7s)
+warning: RiemannHypothesis/GuinandWeil.lean:78:34: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/GuinandWeil.lean:360:42: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8129/8262] Built RiemannHypothesis.XiConj (3.9s)
+✔ [8130/8262] Built SpherePacking.Contour.PermJ12CurveIntegral (2.0s)
+✔ [8131/8262] Built SpherePacking.Contour.MobiusInv.ContourChange (3.8s)
+✔ [8132/8262] Built SpherePacking.Contour.PermJ12Tendsto (4.3s)
+✔ [8133/8271] Built SpherePacking.Contour.PermJ12FourierCurveIntegral (4.7s)
+✔ [8134/8271] Built SpherePacking.Contour.PermJ12DiffContOnCl (3.8s)
+✔ [8135/8273] Built RiemannHypothesis.PairGramExpansion (5.7s)
+✔ [8136/8274] Built SpherePacking.MagicFunction.PsiTPrimeZ1Integrability (5.6s)
+✔ [8137/8277] Built SpherePacking.Contour.PermJ5Kernel (4.0s)
+✔ [8138/8280] Built RiemannHypothesis.FourLegs (5.9s)
+✔ [8139/8284] Built SpherePacking.Basic.Domains.RightHalfPlane (3.4s)
+✔ [8140/8318] Built SpherePacking.ForMathlib.IntervalIntegral (4.1s)
+✔ [8141/8319] Built SpherePacking.Contour.PermJ12Fourier (7.3s)
+✔ [8142/8322] Built SpherePacking.Contour.MobiusInv.WedgeSetContour (4.6s)
+✔ [8143/8323] Built SpherePacking.ForMathlib.CauchyGoursat.OpenRectangular (6.8s)
+✔ [8144/8325] Built RiemannHypothesis.MellinAtom (7.7s)
+✔ [8145/8325] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.ContinuationCommon (4.9s)
+✔ [8146/8329] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.Common (5.2s)
+✔ [8147/8329] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceLemmas (4.0s)
+✔ [8148/8331] Built RiemannHypothesis.Annihilator (6.2s)
+✔ [8149/8331] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralReps.ACDomain (3.2s)
+✔ [8150/8333] Built RiemannHypothesis.KnifeT2Pow (9.7s)
+✔ [8151/8334] Built ClassicalRH.GoldenIrrationality (2.6s)
+✔ [8152/8334] Built RiemannHypothesis.Oscillator (4.9s)
+✔ [8153/8335] Built RiemannHypothesis.FlankStep (4.5s)
+✔ [8154/8339] Built RiemannHypothesis.BornKreinWitness (3.5s)
+✔ [8155/8340] Built RiemannHypothesis.EMap (3.2s)
+✔ [8156/8341] Built RiemannHypothesis.MirrorSplit (3.9s)
+✔ [8157/8349] Built RiemannHypothesis.PerPlace (4.0s)
+✔ [8158/8352] Built RiemannHypothesis.RealZeros (17s)
+✔ [8159/8352] Built RiemannHypothesis.RightLineComb (5.6s)
+✔ [8160/8357] Built ClassicalRH.PerLevel (5.5s)
+✔ [8161/8362] Built RiemannHypothesis.DenseInvariance (3.4s)
+✔ [8162/8362] Built RiemannHypothesis.SpectralBridge (7.5s)
+✔ [8163/8363] Built ClassicalRH.RicciFlow (3.6s)
+✔ [8164/8363] Built RiemannHypothesis.HurwitzMembership (3.9s)
+✔ [8165/8365] Built RiemannHypothesis.PoleParity (3.1s)
+✔ [8166/8370] Built RiemannHypothesis.MassTerm (2.0s)
+✔ [8167/8373] Built ClassicalRH.Confluence.WedgeIdentity (3.1s)
+✔ [8168/8378] Built RiemannHypothesis.PerLevel (4.2s)
+✔ [8169/8383] Built RiemannHypothesis.ZetaThetaBridge (3.2s)
+✔ [8170/8385] Built ClassicalRH.Confluence.PhotonLine (3.6s)
+✔ [8171/8387] Built RiemannHypothesis.InvarianceProposition (2.7s)
+✔ [8172/8388] Built SpherePacking.ModularForms.SummableLemmas.QExpansion (21s)
+✔ [8173/8388] Built ClassicalRH.Confluence.EichlerMetric (4.7s)
+✔ [8174/8388] Built RiemannHypothesis.GoldenAlgebra (3.5s)
+✔ [8175/8390] Built RiemannHypothesis.SpectralCalculus (4.6s)
+✔ [8176/8391] Built ClassicalRH.SigmaLocalization (3.9s)
+⚠ [8177/8400] Built RHClose.Interlacing (5.7s)
+warning: RHClose/Interlacing.lean:184:55: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8179/8421] Built ClassicalRH.LeeYang.Asano (3.4s)
+warning: ClassicalRH/LeeYang/Asano.lean:97:13: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ClassicalRH/LeeYang/Asano.lean:99:19: unused variable `hij`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8180/8421] Built ClassicalRH.LeeYang.NSpin (3.2s)
+warning: ClassicalRH/LeeYang/NSpin.lean:91:5: unused variable `hJ_nonneg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: ClassicalRH/LeeYang/NSpin.lean:92:5: unused variable `hJ_le_one`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8181/8421] Built RiemannHypothesis.ArchKernelZetaResidue (4.1s)
+✔ [8182/8421] Built RiemannHypothesis.TaylorTails (4.0s)
+✔ [8183/8421] Built ClassicalRH.LeeYang.Close (2.9s)
+✔ [8184/8421] Built SpherePacking.ModularForms.MultipliableLemmas (3.4s)
+✔ [8185/8421] Built RiemannHypothesis.DegreeForm (6.1s)
+✔ [8186/8421] Built RiemannHypothesis.PrimonGasLeeYang (3.5s)
+✔ [8187/8421] Built SpherePacking.ModularForms.Cauchylems (4.6s)
+⚠ [8188/8421] Built RiemannHypothesis.Hadamard (27s)
+warning: RiemannHypothesis/Hadamard.lean:112:16: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  simp [hD, M̵e̵r̵o̵m̵o̵r̵p̵h̵i̵c̵O̵n̵.̵d̵i̵v̵i̵s̵o̵r̵_̵d̵e̵f̵,̵ ̵hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/Hadamard.lean:198:16: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  simp [hD, M̵e̵r̵o̵m̵o̵r̵p̵h̵i̵c̵O̵n̵.̵d̵i̵v̵i̵s̵o̵r̵_̵d̵e̵f̵,̵ ̵hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/Hadamard.lean:1223:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RiemannHypothesis/Hadamard.lean:1218:42: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8189/8421] Built ClassicalRH.LeeYang (2.6s)
+⚠ [8190/8421] Built RiemannHypothesis.PairCorrelationFinite (4.8s)
+warning: RiemannHypothesis/PairCorrelationFinite.lean:245:33: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵i̵m̵,̵ ̵Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/PairCorrelationFinite.lean:245:65: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵Complex.ofReal_re,
+          Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/PairCorrelationFinite.lean:257:17: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵i̵m̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲a̲d̲d̲_̲i̲m̲,̲ Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/PairCorrelationFinite.lean:257:49: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵ ̵Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: RiemannHypothesis/PairCorrelationFinite.lean:509:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: RiemannHypothesis/PairCorrelationFinite.lean:845:32: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [Finset.sum_const,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8191/8421] Built RHClose.GraphCasimir (4.5s)
+✔ [8192/8421] Built RiemannHypothesis.Transport (2.8s)
+⚠ [8193/8421] Built RiemannHypothesis.ExplicitFormula (2.0s)
+warning: RiemannHypothesis/ExplicitFormula.lean:28:8: declaration uses `sorry`
+ℹ [8194/8421] Built RHClose.WeightedJumpIdentity (8.0s)
+info: RHClose/WeightedJumpIdentity.lean:114:0: 'RHClose.WeightedJumpIdentity.weightedJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/WeightedJumpIdentity.lean:115:0: 'RHClose.WeightedJumpIdentity.weighted_jump_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/WeightedJumpIdentity.lean:116:0: 'RHClose.WeightedJumpIdentity.isWindow_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/WeightedJumpIdentity.lean:117:0: 'RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/WeightedJumpIdentity.lean:118:0: 'RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8195/8421] Built SpherePacking.ModularForms.E2.Basic (5.4s)
+✔ [8196/8421] Built RiemannHypothesis.ConfluenceBridges (4.3s)
+⚠ [8197/8421] Built RHClose.HadamardGeneral (35s)
+warning: RHClose/HadamardGeneral.lean:273:16: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  simp [hD, M̵e̵r̵o̵m̵o̵r̵p̵h̵i̵c̵O̵n̵.̵d̵i̵v̵i̵s̵o̵r̵_̵d̵e̵f̵,̵ ̵hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RHClose/HadamardGeneral.lean:358:16: This simp argument is unused:
+  MeromorphicOn.divisor_def
+
+Hint: Omit it from the simp argument list.
+  simp [hD, M̵e̵r̵o̵m̵o̵r̵p̵h̵i̵c̵O̵n̵.̵d̵i̵v̵i̵s̵o̵r̵_̵d̵e̵f̵,̵ ̵hzball]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RHClose/HadamardGeneral.lean:1382:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RHClose/HadamardGeneral.lean:1377:42: unused variable `hs`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: RHClose/HadamardGeneral.lean:3311:0: 'RHClose.HadamardGeneral.zeroCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardGeneral.lean:3312:0: 'RHClose.HadamardGeneral.hadamard_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardGeneral.lean:3313:0: 'RHClose.HadamardGeneral.hadamard_logDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8198/8421] Built SpherePacking.ModularForms.E2.Transform (3.9s)
+⚠ [8199/8421] Built RiemannHypothesis.PairCorrelationKey (9.1s)
+warning: RiemannHypothesis/PairCorrelationKey.lean:499:20: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+info: RiemannHypothesis/PairCorrelationKey.lean:752:42: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: RiemannHypothesis/PairCorrelationKey.lean:765:42: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: RiemannHypothesis/PairCorrelationKey.lean:1202:8: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/PairCorrelationKey.lean:1202:10: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8200/8421] Built ClassicalRH.DelignePSD167 (26s)
+✔ [8201/8421] Built ClassicalRH.HeckeComposition (19s)
+⚠ [8202/8421] Built RiemannHypothesis.ZeroSideSwap (12s)
+warning: RiemannHypothesis/ZeroSideSwap.lean:796:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: RiemannHypothesis/ZeroSideSwap.lean:868:50: unused variable `a₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/ZeroSideSwap.lean:916:51: unused variable `hDdef`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8203/8421] Built RHClose.CasimirTransport (10s)
+info: RHClose/CasimirTransport.lean:159:0: 'RHClose.CasimirTransport.casimir_eq_bbm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:160:0: 'RHClose.CasimirTransport.isSymmetric_casimirOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:161:0: 'RHClose.CasimirTransport.hasEigenvalue_casimirOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:162:0: 'RHClose.CasimirTransport.re_inner_casimirOf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:163:0: 'RHClose.CasimirTransport.re_inner_casimirOf_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:164:0: 'RHClose.CasimirTransport.casimir_eigenvalue_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:165:0: 'RHClose.CasimirTransport.casimirTransport_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:166:0: 'RHClose.CasimirTransport.rh_of_casimirTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirTransport.lean:167:0: 'RHClose.CasimirTransport.rh_of_transport_via_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8204/8421] Built SpherePacking.ModularForms.Eta (4.1s)
+✔ [8205/8421] Built RHClose.HeckeLiterals167 (1.5s)
+ℹ [8206/8421] Built RiemannHypothesis.PoleTerms (11s)
+info: RiemannHypothesis/PoleTerms.lean:396:0: 'RiemannHypothesis.PoleTerms.logDeriv_xi_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/PoleTerms.lean:397:0: 'RiemannHypothesis.PoleTerms.pole_lineIntegral_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/PoleTerms.lean:398:0: 'RiemannHypothesis.PoleTerms.pole_lineIntegral_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/PoleTerms.lean:399:0: 'RiemannHypothesis.PoleTerms.pole_lineIntegrals_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/PoleTerms.lean:400:0: 'RiemannHypothesis.PoleTerms.completedRiemannZeta_ne_zero_of_one_lt_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8207/8421] Built SpherePacking.ModularForms.Delta.Basic (2.4s)
+⚠ [8208/8421] Built RiemannHypothesis.PairCorrelationBessel (5.8s)
+warning: RiemannHypothesis/PairCorrelationBessel.lean:449:21: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8209/8421] Built SpherePacking.ModularForms.Delta.ImagAxis (4.2s)
+✔ [8210/8421] Built RiemannHypothesis.DigammaQuarter (23s)
+✔ [8211/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.DeltaBounds (2.3s)
+✔ [8212/8421] Built SpherePacking.ModularForms.CuspFormIsoModforms (2.5s)
+✔ [8213/8421] Built RHClose.HeckeLOperator (8.9s)
+✔ [8214/8421] Built SpherePacking.ModularForms.Eisensteinqexpansions (4.0s)
+⚠ [8215/8421] Built RHClose.FrobeniusTrace (6.7s)
+warning: RHClose/FrobeniusTrace.lean:130:86: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: RHClose/FrobeniusTrace.lean:148:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8216/8421] Built RiemannHypothesis.Assembly (14s)
+✔ [8217/8421] Built SpherePacking.ModularForms.JacobiTheta (7.8s)
+✔ [8218/8421] Built SpherePacking.ModularForms.EisensteinBase (7.6s)
+✔ [8219/8421] Built SpherePacking.ModularForms.QExpansion (2.0s)
+✔ [8220/8421] Built SpherePacking.Dim8.MagicFunction.b.Psi (3.0s)
+✔ [8221/8421] Built SpherePacking.ModularForms.Lv1Lv2Identities (2.9s)
+✔ [8222/8421] Built SpherePacking.Dim8.MagicFunction.a.Basic (3.2s)
+⚠ [8223/8421] Built RiemannHypothesis.ZeroSideForm (6.1s)
+warning: RiemannHypothesis/ZeroSideForm.lean:317:33: This simp argument is unused:
+  Complex.add_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵i̵m̵,̵ ̵Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/ZeroSideForm.lean:317:65: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵Complex.ofReal_re,
+          Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/ZeroSideForm.lean:329:17: This simp argument is unused:
+  Complex.add_re
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵a̵d̵d̵_̵i̵m̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲a̲d̲d̲_̲i̲m̲,̲ Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: RiemannHypothesis/ZeroSideForm.lean:329:49: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.add_re, Complex.add_im, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵ ̵Complex.mul_im, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Complex.ofReal_im, Complex.I_re, Complex.I_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8224/8421] Built SpherePacking.Dim8.MagicFunction.b.PsiParamRelations (3.3s)
+✔ [8225/8421] Built SpherePacking.Dim8.MagicFunction.b.Basic (3.4s)
+✔ [8226/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12Defs (3.4s)
+✔ [8227/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.ImagAxisReal (3.9s)
+✔ [8228/8421] Built SpherePacking.Dim8.MagicFunction.b.PsiBounds (3.9s)
+✔ [8229/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralPieces (2.6s)
+✔ [8230/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ24Common (2.7s)
+✔ [8231/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.PsiExpBounds.Basic (3.4s)
+✔ [8232/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ2 (2.2s)
+✔ [8233/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ4 (2.2s)
+✔ [8234/8421] Built SpherePacking.ModularForms.Derivative (9.4s)
+⚠ [8235/8421] Built RiemannHypothesis.KnifeConstruction (15s)
+warning: RiemannHypothesis/KnifeConstruction.lean:1948:8: declaration uses `sorry`
+ℹ [8236/8421] Built RHClose.MixedMellinControl (9.8s)
+info: RHClose/MixedMellinControl.lean:144:0: 'RHClose.MixedMellinControl.summable_divisor_mul_norm_mellinWindow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/MixedMellinControl.lean:145:0: 'RHClose.MixedMellinControl.abs_zeroBilinear_le_of_uniform_mellin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8237/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.ThetaAxis.QExpansion (7.7s)
+ℹ [8238/8421] Built RHClose.MixedWeilBridge (10s)
+info: RHClose/MixedWeilBridge.lean:120:0: 'RHClose.MixedWeilBridge.mellinIntegrable_of_isWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/MixedWeilBridge.lean:121:0: 'RHClose.MixedWeilBridge.summable_zeroBilinear_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/MixedWeilBridge.lean:122:0: 'RHClose.MixedWeilBridge.weilFormBilinear_eq_zeroBilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8239/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.PsiExpBounds.PsiSDecay (4.8s)
+✔ [8240/8421] Built SpherePacking.ModularForms.Eisenstein (2.9s)
+✔ [8241/8421] Built SpherePacking.ModularForms.PhiTransform (3.7s)
+✔ [8242/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ5 (4.7s)
+✔ [8243/8421] Built RiemannHypothesis.AnnihilatorLine (6.4s)
+✔ [8244/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ6.Bounds (5.1s)
+✔ [8245/8421] Built RiemannHypothesis.TaperWindow (7.2s)
+✔ [8246/8421] Built SpherePacking.ModularForms.PhiTransformLemmas (3.4s)
+✔ [8247/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ3 (3.2s)
+✔ [8248/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.SmoothJ1 (3.7s)
+✔ [8249/8421] Built SpherePacking.ModularForms.DimensionFormulas (9.4s)
+✔ [8250/8421] Built RiemannHypothesis.TaperAnnulus (4.6s)
+✔ [8251/8421] Built SpherePacking.MagicFunction.PolyFourierCoeffBound (10s)
+✔ [8252/8421] Built RiemannHypothesis.CosGaussLadder (5.4s)
+✔ [8253/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12CurveIntegrals (2.5s)
+✔ [8254/8421] Built SpherePacking.Dim8.MagicFunction.b.Schwartz.Basic (2.0s)
+✔ [8255/8421] Built ClassicalRH.SharpRamanujan167 (48s)
+✔ [8256/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.ThetaAxis.HExpansions (13s)
+✔ [8257/8421] Built SpherePacking.ModularForms.ThetaDerivIdentities (4.1s)
+✔ [8258/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I3 (3.0s)
+✔ [8259/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.Prelude (3.6s)
+✔ [8260/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12WedgeDomain (5.2s)
+✔ [8261/8421] Built SpherePacking.Dim8.MagicFunction.b.SpecialValues (4.7s)
+✔ [8262/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I5 (3.3s)
+✔ [8263/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.GaussianFourier (2.5s)
+✔ [8264/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I1 (4.3s)
+✔ [8265/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12FourierJ1Kernel (7.5s)
+✔ [8266/8421] Built RiemannHypothesis.KnifeT2 (20s)
+✔ [8267/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.ThetaAxis.InvH2Sq (8.3s)
+✔ [8268/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ5Integrability (3.4s)
+✔ [8269/8421] Built SpherePacking.ModularForms.FG.Basic (7.6s)
+✔ [8270/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12FourierJ1 (5.4s)
+✔ [8271/8421] Built SpherePacking.ModularForms.FG.AsymptoticsTools (2.9s)
+✔ [8272/8421] Built SpherePacking.Dim8.MagicFunction.a.Integrability.ComplexIntegrands (3.0s)
+✔ [8273/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ5 (5.2s)
+✔ [8274/8421] Built SpherePacking.Dim8.MagicFunction.a.Integrability.RealIntegrands (2.4s)
+✔ [8275/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12FourierJ2 (6.1s)
+✔ [8276/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.SmoothI2 (3.9s)
+✔ [8277/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.SmoothI4 (3.0s)
+✔ [8278/8421] Built SpherePacking.ModularForms.FG.Positivity (10s)
+✔ [8279/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.PsiICancellation (11s)
+✔ [8280/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.SmoothI1 (4.9s)
+✔ [8281/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I4 (4.9s)
+✔ [8282/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I2 (4.0s)
+⚠ [8283/8421] Built RiemannHypothesis.KnifeT34 (14s)
+warning: RiemannHypothesis/KnifeT34.lean:751:8: declaration uses `sorry`
+warning: RiemannHypothesis/KnifeT34.lean:1219:47: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT34.lean:1219:60: unused variable `hC₁`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8284/8421] Built RiemannHypothesis.TaperDriftBound (22s)
+info: RiemannHypothesis/TaperDriftBound.lean:624:0: 'RiemannHypothesis.TaperDrift.cosGaussWin_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:625:0: 'RiemannHypothesis.TaperDrift.integral_gaussDrift_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:626:0: 'RiemannHypothesis.TaperDrift.pow_le_factorial_div_pow_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:627:0: 'RiemannHypothesis.TaperDrift.exp_mul_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:628:0: 'RiemannHypothesis.TaperDrift.cgCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:629:0: 'RiemannHypothesis.TaperDrift.abs_iteratedDeriv_cosGaussWin_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:630:0: 'RiemannHypothesis.TaperDrift.annulusConst_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:631:0: 'RiemannHypothesis.TaperDrift.integrable_domFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:632:0: 'RiemannHypothesis.TaperDrift.integral_domFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:633:0: 'RiemannHypothesis.TaperDrift.abs_iteratedDeriv_taperWindow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:634:0: 'RiemannHypothesis.TaperDrift.integral_abs_iteratedDeriv_taperWindow_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:635:0: 'RiemannHypothesis.TaperDrift.taper_iteratedDeriv_uniform_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:636:0: 'RiemannHypothesis.TaperDrift.exists_uniform_taperWindow_L1_drift_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:637:0: 'RiemannHypothesis.TaperDrift.norm_mellinWindow_le_integral_abs_mul_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperDriftBound.lean:638:0: 'RiemannHypothesis.TaperDrift.norm_mellinWindow_iteratedDeriv_taperWindow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8285/8421] Built SpherePacking.Dim8.MagicFunction.a.IntegralEstimates.I6 (5.9s)
+✔ [8286/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.DecayI1 (5.9s)
+✔ [8287/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12Regularity (3.8s)
+✔ [8288/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12DiffContOnCl (2.5s)
+✔ [8289/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.Cancellation (4.8s)
+✔ [8290/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.SmoothI6 (3.0s)
+✔ [8291/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.PermJ12ContourDeformation (1.0s)
+✔ [8292/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.APrimeExtension (6.3s)
+✔ [8293/8421] Built SpherePacking.ModularForms.FG.L10OverAsymptotics (7.7s)
+✔ [8294/8421] Built RiemannHypothesis.KnifeT7Tail (21s)
+⚠ [8295/8421] Built RiemannHypothesis.KnifeT7Margin (6.0s)
+warning: RiemannHypothesis/KnifeT7Margin.lean:94:45: unused variable `hE`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:134:49: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:134:62: unused variable `hC₁`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:327:14: unused variable `hσ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:327:35: unused variable `hγ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:328:5: unused variable `haT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/KnifeT7Margin.lean:328:35: unused variable `haγ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8296/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.Parametric (3.5s)
+✔ [8297/8421] Built SpherePacking.Dim8.MagicFunction.b.Eigenfunction.FourierPermutations (3.5s)
+✔ [8298/8421] Built SpherePacking.Dim8.MagicFunction.a.Schwartz.Basic (5.4s)
+✔ [8299/8421] Built RiemannHypothesis.KnifeT7MarginRadius (4.2s)
+✔ [8300/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralReductions (2.2s)
+✔ [8301/8421] Built SpherePacking.ModularForms.FG.Inequalities (5.8s)
+✔ [8302/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI5Kernel (2.0s)
+✔ [8303/8421] Built SpherePacking.Dim8.MagicFunction.a.SpecialValues (5.1s)
+✔ [8304/8421] Built RiemannHypothesis.KnifeT7MarginTaper (4.7s)
+✔ [8305/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI5Integrability (4.0s)
+⚠ [8306/8421] Built RiemannHypothesis.AnnihilatorTail (11s)
+warning: RiemannHypothesis/AnnihilatorTail.lean:715:27: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8307/8421] Built RiemannHypothesis.TaperMarginRadius (3.5s)
+✔ [8308/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI5Main (3.8s)
+✔ [8309/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.BPrimeExtension (10s)
+✔ [8310/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12Prelude (2.7s)
+✔ [8311/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.Continuation (1.0s)
+✔ [8312/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12ContourAux (1.8s)
+✔ [8313/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12Fourier (2.7s)
+✔ [8314/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12ContourMain (1.6s)
+ℹ [8315/8421] Built RiemannHypothesis.TaperAssembly (9.9s)
+info: RiemannHypothesis/TaperAssembly.lean:421:0: 'RiemannHypothesis.TaperAssembly.iteratedDeriv_two_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:422:0: 'RiemannHypothesis.TaperAssembly.isWindow_iteratedDeriv_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:423:0: 'RiemannHypothesis.TaperAssembly.mellinWindow_iteratedDeriv_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:424:0: 'RiemannHypothesis.TaperAssembly.norm_mellinWindow_taperWindow_mul_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:425:0: 'RiemannHypothesis.TaperAssembly.mainConst_eq_of_beta_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:426:0: 'RiemannHypothesis.TaperAssembly.annulusConst_le_at_inv_dial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:427:0: 'RiemannHypothesis.TaperAssembly.tendsto_pow_mul_exp_neg_mul_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:428:0: 'RiemannHypothesis.TaperAssembly.tendsto_shift_pow_mul_exp_neg_mul_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:429:0: 'RiemannHypothesis.TaperAssembly.tendsto_annulusRate_atZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:430:0: 'RiemannHypothesis.TaperAssembly.annulus_net_rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:431:0: 'RiemannHypothesis.TaperAssembly.tendsto_exp_div_exp_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:432:0: 'RiemannHypothesis.TaperAssembly.margin_ceiling_lt_strip_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:433:0: 'RiemannHypothesis.TaperAssembly.norm_mellinWindow_cosGaussWin_le_of_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/TaperAssembly.lean:434:0: 'RiemannHypothesis.TaperAssembly.tendsto_annulusLeg_div_marginCeiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8316/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12FourierAux (2.8s)
+✔ [8317/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12FourierIntegrableI1 (2.9s)
+✔ [8318/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12FourierIntegrableI2 (2.5s)
+✔ [8319/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.PermI12FourierMain (3.1s)
+✔ [8320/8421] Built SpherePacking.Dim8.MagicFunction.a.Eigenfunction.FourierPermutations (3.2s)
+✔ [8321/8421] Built SpherePacking.Dim8.MagicFunction.g.Basic (2.1s)
+✔ [8322/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.Defs (1.6s)
+✔ [8323/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Core (2.0s)
+✔ [8324/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IneqCommon (2.7s)
+✔ [8325/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceB.Basic (4.7s)
+✔ [8326/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IneqB (2.0s)
+✔ [8327/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IneqA (2.1s)
+✔ [8328/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceA.Basic (6.4s)
+✔ [8329/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceB.ContourIdentities (1.9s)
+✔ [8330/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.ImagAxis (5.0s)
+✔ [8331/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceA.FiniteDifference (2.6s)
+✔ [8332/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox (4.2s)
+✔ [8333/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceB.LaplaceRepresentation (6.6s)
+✔ [8334/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceA.StripBounds (5.1s)
+⚠ [8335/8421] Built RiemannHypothesis.ZoneTwoTaper (29s)
+warning: RiemannHypothesis/ZoneTwoTaper.lean:306:56: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RiemannHypothesis/ZoneTwoTaper.lean:546:19: 'positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: RiemannHypothesis/ZoneTwoTaper.lean:546:19: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: RiemannHypothesis/ZoneTwoTaper.lean:1246:46: unused variable `hE`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: RiemannHypothesis/ZoneTwoTaper.lean:1750:0: 'RiemannHypothesis.ZoneTwoTaper.weilForm_neg_of_annihilated_near_of_dominated_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1751:0: 'RiemannHypothesis.ZoneTwoTaper.cgCoeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1752:0: 'RiemannHypothesis.ZoneTwoTaper.norm_mellinWindow_taperWindow_le_farSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1753:0: 'RiemannHypothesis.ZoneTwoTaper.drift_le_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1754:0: 'RiemannHypothesis.ZoneTwoTaper.norm_mellinWindow_taperWindow_pow_le_majorant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1755:0: 'RiemannHypothesis.ZoneTwoTaper.far_key_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1756:0: 'RiemannHypothesis.ZoneTwoTaper.far_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1757:0: 'RiemannHypothesis.ZoneTwoTaper.farConst_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1758:0: 'RiemannHypothesis.ZoneTwoTaper.tendsto_farConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1759:0: 'RiemannHypothesis.ZoneTwoTaper.neg_zeroTransform_taperWindow_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1760:0: 'RiemannHypothesis.ZoneTwoTaper.eventually_taper_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RiemannHypothesis/ZoneTwoTaper.lean:1761:0: 'RiemannHypothesis.ZoneTwoTaper.exists_window_weilForm_neg_taper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8336/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceA.TailDeformation (3.6s)
+✔ [8337/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.LaplaceA.LaplaceRepresentation (2.2s)
+⚠ [8338/8421] Built RiemannHypothesis.AnnihilatorAssembly (4.8s)
+warning: RiemannHypothesis/AnnihilatorAssembly.lean:353:41: unused variable `hξ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/AnnihilatorAssembly.lean:561:36: unused variable `hR`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8339/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralA (3.2s)
+✔ [8340/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.Integrability (11s)
+✔ [8341/8421] Built RiemannHypothesis.CriterionClosed (3.9s)
+✔ [8342/8421] Built RiemannHypothesis.PinningWire (3.0s)
+✔ [8343/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Parametric (4.3s)
+✔ [8344/8421] Built RiemannHypothesis.Closed (3.6s)
+⚠ [8345/8421] Built RiemannHypothesis.TowerLimitClosed (3.8s)
+warning: RiemannHypothesis/TowerLimitClosed.lean:417:8: declaration uses `sorry`
+✔ [8346/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Continuation (1.9s)
+✔ [8347/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.IntegralLemmas (1.9s)
+✔ [8348/8421] Built RiemannHypothesis.TheSwing (5.2s)
+✔ [8349/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.B.AnotherIntegral (2.8s)
+✔ [8350/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Representation (5.3s)
+✔ [8351/8421] Built RHClose.Core (4.7s)
+✔ [8352/8421] Built RiemannHypothesis.ConnesChainA (4.9s)
+✔ [8353/8421] Built RiemannHypothesis.NarrowWindowGate (5.4s)
+✔ [8354/8421] Built RiemannHypothesis.TheSwingBathtub (6.5s)
+✔ [8355/8421] Built RiemannHypothesis.LevyEnergy (6.7s)
+✔ [8356/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.PureImaginary (3.6s)
+✔ [8357/8421] Built RiemannHypothesis.HurwitzZeros (4.0s)
+✔ [8358/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.RealValued (2.8s)
+⚠ [8359/8421] Built RiemannHypothesis.BrandtTowerWitness (4.2s)
+warning: RiemannHypothesis/BrandtTowerWitness.lean:211:25: unused variable `bl`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8360/8421] Built RiemannHypothesis.LevyBilinear (4.4s)
+✔ [8361/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralB (8.5s)
+✔ [8362/8421] Built RiemannHypothesis.LeeYangBridge (3.5s)
+✔ [8363/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.SignConditions (2.4s)
+✔ [8364/8421] Built RHClose.WeightedWeilIdentity (3.8s)
+✔ [8365/8421] Built SpherePacking.Dim8.MagicFunction.g.CohnElkies.TheoremG1 (1.7s)
+⚠ [8366/8421] Built RiemannHypothesis.Phi4Scalar (5.6s)
+warning: RiemannHypothesis/Phi4Scalar.lean:198:35: `Matrix.toEuclideanLin_apply` has been deprecated: Use `Matrix.toLpLin_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (M : Matrix m n R) (v : WithLp p (n → R)), ((toLpLin p q) M) v = WithLp.toLp q (M *ᵥ v.ofLp)
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : EuclideanSpace 𝕜 n), (toEuclideanLin M) v = WithLp.toLp 2 (M *ᵥ v.ofLp)
+warning: RiemannHypothesis/Phi4Scalar.lean:222:8: `Matrix.toEuclideanLin_apply_piLp_toLp` has been deprecated: Use `Matrix.toLpLin_toLp` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (A : Matrix m n R) (x : n → R), ((toLpLin p q) A) (WithLp.toLp p x) = WithLp.toLp q ((toLin' A) x)
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : n → 𝕜), (toEuclideanLin M) (WithLp.toLp 2 v) = WithLp.toLp 2 (M *ᵥ v)
+✔ [8367/8421] Built RHClose.LaguerrePolya (3.0s)
+✔ [8368/8421] Built RiemannHypothesis.ThetaLeeYang (4.0s)
+✔ [8369/8421] Built RiemannHypothesis.Door (2.2s)
+⚠ [8370/8421] Built RiemannHypothesis.Certificate (1.0s)
+warning: RiemannHypothesis/Certificate.lean:83:6: declaration uses `sorry`
+warning: RiemannHypothesis/Certificate.lean:114:9: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Certificate.lean:114:14: unused variable `g`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Certificate.lean:116:9: unused variable `x`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8371/8421] Built RHClose.SpectralDoor (3.7s)
+✔ [8372/8421] Built RHClose.WaveDoor (5.3s)
+⚠ [8373/8421] Built RiemannHypothesis.Collapse (2.9s)
+warning: RiemannHypothesis/Collapse.lean:51:36: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Collapse.lean:66:42: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Collapse.lean:129:39: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Collapse.lean:162:33: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/Collapse.lean:685:8: declaration uses `sorry`
+✔ [8374/8421] Built RiemannHypothesis.StabilityBand (3.4s)
+✔ [8375/8421] Built RiemannHypothesis.GroundState (3.6s)
+⚠ [8376/8421] Built RiemannHypothesis.WidthInduction (3.6s)
+warning: RiemannHypothesis/WidthInduction.lean:164:38: unused variable `hx₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RiemannHypothesis/WidthInduction.lean:164:53: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8377/8421] Built RiemannHypothesis.WindowL2 (3.0s)
+info: RiemannHypothesis/WindowL2.lean:230:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8378/8421] Built RiemannHypothesis.TheClose (3.2s)
+✔ [8379/8421] Built RiemannHypothesis.FiniteCertificate (4.9s)
+✔ [8380/8421] Built RiemannHypothesis.KappaNoncollapsing (3.3s)
+✔ [8381/8421] Built RiemannHypothesis.MatrixBlock (3.4s)
+✔ [8382/8421] Built RiemannHypothesis.PolyaKernel (3.4s)
+✔ [8383/8421] Built RiemannHypothesis.ConcreteLevels (3.1s)
+ℹ [8384/8421] Built RHClose.verification.September21PolyaSturmDivergence (5.2s)
+info: RHClose/verification/September21PolyaSturmDivergence.lean:134:0: 'RHClose.Verification.PolyaSturmDivergence.sturm_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/verification/September21PolyaSturmDivergence.lean:135:0: 'RHClose.Verification.PolyaSturmDivergence.polya_term_eq_sturm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/verification/September21PolyaSturmDivergence.lean:136:0: 'RHClose.Verification.PolyaSturmDivergence.polya_term_eq_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/verification/September21PolyaSturmDivergence.lean:137:0: 'RHClose.Verification.PolyaSturmDivergence.polya_eq_divergence_tsum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8385/8421] Built RiemannHypothesis.BandKernel (3.5s)
+⚠ [8386/8421] Built RiemannHypothesis.PolyaKernelSchwartz (7.1s)
+info: RiemannHypothesis/PolyaKernelSchwartz.lean:717:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: RiemannHypothesis/PolyaKernelSchwartz.lean:983:53: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8387/8421] Built RHClose.verification.September21SturmDirichletForm (5.6s)
+info: RHClose/verification/September21SturmDirichletForm.lean:124:0: 'RHClose.Verification.SturmDirichletForm.integral_mul_sturm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/verification/September21SturmDirichletForm.lean:125:0: 'RHClose.Verification.SturmDirichletForm.integral_self_sturm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/verification/September21SturmDirichletForm.lean:126:0: 'RHClose.Verification.SturmDirichletForm.integral_self_sturm_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8388/8421] Built RHClose.PolyaCasimir (4.9s)
+✔ [8389/8421] Built RHClose.HankelTower (5.3s)
+✔ [8390/8421] Built RiemannHypothesis.PolyaTransform (6.2s)
+✔ [8391/8421] Built RHClose.DeBruijnNewman (6.6s)
+✔ [8392/8421] Built RHClose.PhiPositivity (3.6s)
+✔ [8393/8421] Built RHClose.Drive (3.6s)
+✔ [8394/8421] Built RHClose.PolyaMixedCutoff (4.1s)
+✔ [8395/8421] Built RHClose.RealRootedClosed (4.1s)
+✔ [8396/8421] Built RHClose.GroundEnergySequence (3.5s)
+✔ [8397/8421] Built RHClose.LevyFloor (3.7s)
+ℹ [8398/8421] Built RHClose.PolyaCutoffMoments (7.7s)
+info: RHClose/PolyaCutoffMoments.lean:144:0: 'RHClose.PolyaCutoffMoments.poleMoment_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaCutoffMoments.lean:145:0: 'RHClose.PolyaCutoffMoments.poleMoment_cutoffPhi_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaCutoffMoments.lean:146:0: 'RHClose.PolyaCutoffMoments.eventually_cutoff_mul_eq_of_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaCutoffMoments.lean:147:0: 'RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_eq_of_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaCutoffMoments.lean:148:0: 'RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_sq_eq_of_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8399/8421] Built RHClose.NewmanMonotone (6.0s)
+warning: RHClose/NewmanMonotone.lean:268:57: unused variable `hf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RHClose/NewmanMonotone.lean:940:41: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8400/8421] Built RHClose.ArchDominance (3.3s)
+ℹ [8401/8421] Built RHClose.PolyaWeightedJumpLimit (11s)
+info: RHClose/PolyaWeightedJumpLimit.lean:173:0: 'RHClose.PolyaWeightedJumpLimit.weightedJump_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:174:0: 'RHClose.PolyaWeightedJumpLimit.cutoff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:175:0: 'RHClose.PolyaWeightedJumpLimit.cutoffPhi_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:176:0: 'RHClose.PolyaWeightedJumpLimit.cutoffPhi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:177:0: 'RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:178:0: 'RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedJumpLimit.lean:179:0: 'RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8402/8421] Built RHClose.StripApproxAlgebra (4.8s)
+warning: RHClose/StripApproxAlgebra.lean:89:35: unused variable `hΔ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8403/8421] Built RHClose.XiStripApprox (5.6s)
+warning: RHClose/XiStripApprox.lean:1247:46: unused variable `hΔ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8404/8421] Built RHClose.PolyaWeightedEnergyLimit (11s)
+info: RHClose/PolyaWeightedEnergyLimit.lean:118:0: 'RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:119:0: 'RHClose.PolyaWeightedEnergyLimit.polya_mul_isWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:120:0: 'RHClose.PolyaWeightedEnergyLimit.polya_mul_sq_isWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:121:0: 'RHClose.PolyaWeightedEnergyLimit.eventually_cutoffWeightedEnergy_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:122:0: 'RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:123:0: 'RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedEnergyLimit.lean:124:0: 'RHClose.PolyaWeightedEnergyLimit.weilForm_polya_mul_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8405/8421] Built RHClose.HadamardStripGeneral (10s)
+info: RHClose/HadamardStripGeneral.lean:530:0: 'RHClose.HadamardStripGeneral.hadamard_B_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardStripGeneral.lean:531:0: 'RHClose.HadamardStripGeneral.exists_real_zeroPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardStripGeneral.lean:532:0: 'RHClose.HadamardStripGeneral.stripApprox_partialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardStripGeneral.lean:533:0: 'RHClose.HadamardStripGeneral.stripApprox_of_zeros_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/HadamardStripGeneral.lean:534:0: 'RHClose.HadamardStripGeneral.realRootedApprox_of_real_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8406/8421] Built RHClose.DeBruijnBudget (6.2s)
+warning: RHClose/DeBruijnBudget.lean:364:41: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RHClose/DeBruijnBudget.lean:364:54: unused variable `ha'`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: RHClose/DeBruijnBudget.lean:485:8: declaration uses `sorry`
+warning: RHClose/DeBruijnBudget.lean:508:8: declaration uses `sorry`
+info: RHClose/DeBruijnBudget.lean:696:0: 'RHClose.DeBruijnBudget.heightGram_eigen_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8407/8421] Built RHClose.DeBruijnStrip (5.0s)
+warning: RHClose/DeBruijnStrip.lean:510:78: unused variable `hf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8408/8421] Built RHClose.PolyaPrimeEnergyLimit (12s)
+info: RHClose/PolyaPrimeEnergyLimit.lean:237:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:238:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:239:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergyTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:240:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergyTo_eq_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:241:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:242:0: 'RHClose.PolyaPrimeEnergyLimit.natCast_le_cutoffLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:243:0: 'RHClose.PolyaPrimeEnergyLimit.summable_fullWeightedPrimeTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:244:0: 'RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergyTo_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaPrimeEnergyLimit.lean:245:0: 'RHClose.PolyaPrimeEnergyLimit.weightedPrimeEnergy_cutoff_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [8409/8421] Built RHClose.DeBruijnGeneral (5.4s)
+ℹ [8410/8421] Built RHClose.PolyaLevyEnergyLimit (12s)
+info: RHClose/PolyaLevyEnergyLimit.lean:234:0: 'RHClose.PolyaLevyEnergyLimit.fullWeightedLevyTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:235:0: 'RHClose.PolyaLevyEnergyLimit.fullWeightedLevyEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:236:0: 'RHClose.PolyaLevyEnergyLimit.cutoff_weightedLevyIntegrand_integrableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:237:0: 'RHClose.PolyaLevyEnergyLimit.fullWeightedLevyIntegrand_integrableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:238:0: 'RHClose.PolyaLevyEnergyLimit.weightedLevyTerm_cutoff_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:239:0: 'RHClose.PolyaLevyEnergyLimit.summable_fullWeightedLevyTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaLevyEnergyLimit.lean:240:0: 'RHClose.PolyaLevyEnergyLimit.weightedLevyEnergy_cutoff_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8411/8421] Built RHClose.TransformGrowth (13s)
+warning: RHClose/TransformGrowth.lean:70:41: unused variable `hKc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: RHClose/TransformGrowth.lean:245:0: 'RHClose.TransformGrowth.fenchel_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:246:0: 'RHClose.TransformGrowth.growth_of_doubleExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:247:0: 'RHClose.TransformGrowth.heat_phi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:248:0: 'RHClose.TransformGrowth.H_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:249:0: 'RHClose.TransformGrowth.H_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:250:0: 'RHClose.TransformGrowth.realRootedApprox_of_mem_realRootedTimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/TransformGrowth.lean:251:0: 'RHClose.TransformGrowth.newmanMonotone_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/TransformGrowth.lean:252:0: 'RHClose.TransformGrowth.rh_of_Lambda_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8412/8421] Built RHClose.PolyaWeightedIdentity (15s)
+info: RHClose/PolyaWeightedIdentity.lean:121:0: 'RHClose.PolyaWeightedIdentity.polyaWeightedEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:122:0: 'RHClose.PolyaWeightedIdentity.polyaVarianceCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:123:0: 'RHClose.PolyaWeightedIdentity.cutoffWeightedEnergy_tendsto_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:124:0: 'RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:125:0: 'RHClose.PolyaWeightedIdentity.polyaWeightedEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:126:0: 'RHClose.PolyaWeightedIdentity.weilForm_polya_mul_nonneg_iff_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:127:0: 'RHClose.PolyaWeightedIdentity.polya_pos_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:128:0: 'RHClose.PolyaWeightedIdentity.polya_quotient_isWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:129:0: 'RHClose.PolyaWeightedIdentity.polya_mul_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:130:0: 'RHClose.PolyaWeightedIdentity.PolyaGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaWeightedIdentity.lean:131:0: 'RHClose.PolyaWeightedIdentity.polyaGap_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8413/8421] Built RHClose.LambdaClass (2.0s)
+warning: RHClose/LambdaClass.lean:64:6: unused variable `t`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8414/8421] Built RHClose.NewmanGeneral (4.7s)
+warning: RHClose/NewmanGeneral.lean:590:76: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [8415/8421] Built RHClose.PolyaProbability (15s)
+info: RHClose/PolyaProbability.lean:217:0: 'RHClose.PolyaProbability.polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:218:0: 'RHClose.PolyaProbability.polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:219:0: 'RHClose.PolyaProbability.polyaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:220:0: 'RHClose.PolyaProbability.polyaDensity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:221:0: 'RHClose.PolyaProbability.polyaDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:222:0: 'RHClose.PolyaProbability.integral_polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:223:0: 'RHClose.PolyaProbability.polyaMeasure_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:224:0: 'RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:225:0: 'RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: RHClose/PolyaProbability.lean:226:0: 'RHClose.PolyaProbability.window_memLp_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:227:0: 'RHClose.PolyaProbability.window_integrable_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaProbability.lean:228:0: 'RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8416/8421] Built RHClose.PolyaSpectralGap (7.8s)
+info: RHClose/PolyaSpectralGap.lean:54:0: 'RHClose.PolyaSpectralGap.weilForm_eq_energy_sub_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaSpectralGap.lean:55:0: 'RHClose.PolyaSpectralGap.sharpGap_iff_polyaGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/PolyaSpectralGap.lean:56:0: 'RHClose.PolyaSpectralGap.sharpGap_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8417/8421] Built RHClose.CasimirHinge (14s)
+info: RHClose/CasimirHinge.lean:490:0: 'RHClose.CasimirHinge.creA_annA_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:491:0: 'RHClose.CasimirHinge.creA_annA_cosh_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:492:0: 'RHClose.CasimirHinge.ihara_eq_casimir_eigenfunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:493:0: 'RHClose.CasimirHinge.photon_is_ground_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:494:0: 'RHClose.CasimirHinge.sturmOp_eq_gauge_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:495:0: 'RHClose.CasimirHinge.integral_exp_sq_deriv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:496:0: 'RHClose.CasimirHinge.integral_self_sturm_le_neg_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:497:0: 'RHClose.CasimirHinge.H_zero_eq_quarter_Xi_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:498:0: 'RHClose.CasimirHinge.cosTransform_polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:499:0: 'RHClose.CasimirHinge.cosTransform_polyaDensity_zero_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:500:0: 'RHClose.CasimirHinge.termK_eq_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:501:0: 'RHClose.CasimirHinge.termK_eq_resolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:502:0: 'RHClose.CasimirHinge.archKernel_eq_archCasimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:503:0: 'RHClose.CasimirHinge.archCasimir_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:504:0: 'RHClose.CasimirHinge.archCasimir_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:505:0: 'RHClose.CasimirHinge.archKernel_zero_le_archCasimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:506:0: 'RHClose.CasimirHinge.archCasimir_term_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHinge.lean:507:0: 'RHClose.CasimirHinge.levy_mass_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8418/8421] Built RHClose.LivePathBridge (9.3s)
+info: RHClose/LivePathBridge.lean:124:0: 'RHClose.LivePathBridge.sharpGap_iff_groundEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/LivePathBridge.lean:125:0: 'RHClose.LivePathBridge.sharpGap_iff_gseq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/LivePathBridge.lean:126:0: 'RHClose.LivePathBridge.sharpGap_iff_limit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/LivePathBridge.lean:127:0: 'RHClose.LivePathBridge.groundEnergy_limit_nonneg_iff_polyaGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8419/8421] Built RHClose.CasimirHeat (8.5s)
+info: RHClose/CasimirHeat.lean:95:0: 'RHClose.CasimirHeat.stripCasimir_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:96:0: 'RHClose.CasimirHeat.stripCasimir_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:97:0: 'RHClose.CasimirHeat.stripCasimir_eq_quarter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:98:0: 'RHClose.CasimirHeat.deBruijn_strip_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:99:0: 'RHClose.CasimirHeat.heat_time_to_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:100:0: 'RHClose.CasimirHeat.realRootedApprox_of_heat_to_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHeat.lean:101:0: 'RHClose.CasimirHeat.photon_step_to_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8420/8421] Built RHClose.CasimirHub (15s)
+info: RHClose/CasimirHub.lean:81:0: 'RHClose.CasimirHub.casimirFloor_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:82:0: 'RHClose.CasimirHub.casimirFloor_iff_polyaGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:83:0: 'RHClose.CasimirHub.casimirFloor_iff_sharpGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:84:0: 'RHClose.CasimirHub.casimirFloor_iff_groundEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:85:0: 'RHClose.CasimirHub.casimirFloor_iff_lambda'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:86:0: 'RHClose.CasimirHub.casimirFloor_iff_lambdaDN' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:87:0: 'RHClose.CasimirHub.casimirFloor_iff_archDominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:88:0: 'RHClose.CasimirHub.casimirFloor_of_strip_at_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RHClose/CasimirHub.lean:89:0: 'RHClose.CasimirHub.casimirFloor_of_casimirTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8421/8421] Built RHClose.LambdaWeld (2.9s)
+Build completed successfully (8421 jobs).
+lake build RHClose.LambdaWeld RHClose.LambdaClass  1934.59s user 481.85s system 633% cpu 6:21.70 total

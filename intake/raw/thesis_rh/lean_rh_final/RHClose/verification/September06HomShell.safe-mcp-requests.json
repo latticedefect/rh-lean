@@ -1,0 +1,23 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellFinite167.lean",
+      "timeout_s": 60
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellFinite167.lean",
+      "theorem_name": "RHClose.HomShellFinite167.mem_homShell_iff"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellFinite167.lean",
+      "theorem_name": "RHClose.HomShellFinite167.homShell_card_eq_brandt"
+    }
+  }
+]

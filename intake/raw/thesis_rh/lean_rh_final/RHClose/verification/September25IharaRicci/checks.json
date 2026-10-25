@@ -1,0 +1,42 @@
+[
+  {
+    "module": "RHClose.WardTraceBound",
+    "source_sha256": "75d472502659fba38b5ea3d87dfc958f2092d060b9819eb9856c9acb2da40a4e",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-DmaxHeartbeats=4000000",
+      "-o",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/WardTraceBound.olean",
+      "-i",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/WardTraceBound.ilean",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WardTraceBound.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 6.093909978866577,
+    "log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September25IharaRicci/WardTraceBound.log"
+  },
+  {
+    "module": "RHClose.IharaRicciOperator",
+    "source_sha256": "7a0e98ca2289477240670e48b067b8c3dff28c96f490d2c59af5bb67ee2c4910",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-DmaxHeartbeats=4000000",
+      "-o",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/IharaRicciOperator.olean",
+      "-i",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/IharaRicciOperator.ilean",
+      "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/IharaRicciOperator.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 5.891402006149292,
+    "log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September25IharaRicci/IharaRicciOperator.log"
+  }
+]

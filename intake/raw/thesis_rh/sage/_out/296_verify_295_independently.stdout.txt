@@ -1,0 +1,36 @@
+############ 1. archKernel(0), two independent routes ############
+  mpmath psi(1/4)-log(pi) = -5.37218341922566558
+  closed form Gauss       = -5.37218341922566558
+  agree to 0.0
+
+############ 2. combMass, two independent algorithms ############
+       x    scan (295 method)     prime-power enum         diff
+       2     0.49012907173427     0.49012907173427          0.0
+       3      1.1244131723318      1.1244131723318          0.0
+       5      2.1907492781654      2.1907492781654          0.0
+      10      3.5375028142662      3.5375028142662     3.94e-31
+      50      11.646284381292      11.646284381292          0.0
+     100      16.896201344214      16.896201344214          0.0
+    1000      60.507756467852      60.507756467852     1.26e-29
+
+############ 3. the 295 table, recomputed from the independent combMass ############
+       x       kappa(x)      4/sqrt(x)     levy bound
+       2    6.352441563    2.828427125   -3.524014438
+      10    12.44718905    1.264911064   -11.18227798
+     100    39.16458611            0.4   -38.76458611
+
+############ 4. DIRECT TEST of the Lean theorem on an explicit window ############
+Theorem RHClose.LevyFloor.levyEnergy_ge :  4*mass/sqrt(x) <= levyEnergy g
+Window: g(w) = cos(pi*w/(2h))^2 on |w|<=h, h = log(x)/2  (smooth, supported in the half-width)
+  x=2  h=0.346574  mass=0.2599301927
+        levyTerm(0) = 0.9277604611     floor 4*mass/sqrt(x) = 0.7351936076     HOLDS: True  (slack 0.192567)
+        tail_integral_eq: int_{u>log x} 2e^{-u/2}*mass du = 0.735193607601   vs 4*mass/sqrt(x) = 0.735193607601
+  x=3  h=0.549306  mass=0.4119796083
+        levyTerm(0) = 1.377664291     floor 4*mass/sqrt(x) = 0.9514261509     HOLDS: True  (slack 0.426238)
+        tail_integral_eq: int_{u>log x} 2e^{-u/2}*mass du = 0.951426150896   vs 4*mass/sqrt(x) = 0.951426150896
+  x=5  h=0.804719  mass=0.6035392172
+        levyTerm(0) = 1.861908234     floor 4*mass/sqrt(x) = 1.079643773     HOLDS: True  (slack 0.782264)
+        tail_integral_eq: int_{u>log x} 2e^{-u/2}*mass du = 1.07964377333   vs 4*mass/sqrt(x) = 1.07964377333
+
+ALL INDEPENDENT CHECKS PASSED (asserts would have aborted otherwise).
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/296_verify_295_independently.json

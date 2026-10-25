@@ -1,0 +1,478 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 6144,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06PolyaProbabilityContraction.safe-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+          "timeout_s": 120
+        }
+      },
+      "source_sha256": "2206da1fe2a7e203dc9ae6ef903d851a1198f07e40bddb07b2fc3d01c50f77f5",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 217,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 218,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 219,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaDensity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 220,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 221,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.integral_polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 222,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaMeasure_univ' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 223,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 224,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 225,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.window_memLp_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 226,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.window_integrable_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 227,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 228,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 217,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 218,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaDensity_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 219,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaDensity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 220,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 221,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.integral_polyaDensity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 222,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaMeasure_univ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 223,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 224,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 225,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.window_memLp_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 226,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.window_integrable_polyaMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 227,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 228,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+          "theorem_name": "RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure"
+        }
+      },
+      "source_sha256": "2206da1fe2a7e203dc9ae6ef903d851a1198f07e40bddb07b2fc3d01c50f77f5",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+          "theorem_name": "RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment"
+        }
+      },
+      "source_sha256": "2206da1fe2a7e203dc9ae6ef903d851a1198f07e40bddb07b2fc3d01c50f77f5",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+          "theorem_name": "RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection"
+        }
+      },
+      "source_sha256": "2206da1fe2a7e203dc9ae6ef903d851a1198f07e40bddb07b2fc3d01c50f77f5",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+          "timeout_s": 120
+        }
+      },
+      "source_sha256": "6675e2469ff638a4083e9557ea697bb26223ba3d0a29073a332ec5fca54b9f7b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.normalContraction_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 211,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.normalContraction_hasCompactSupport' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 212,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.normalContraction_sq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 213,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.weightedJump_stronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 214,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.weightedJump_normalContraction_integrable' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 215,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.weightedJump_normalContraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 216,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.fullWeightedLevyIntegrand_normalContraction_integrableOn' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 217,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.fullWeightedLevyTerm_normalContraction_le' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 218,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.summable_fullWeightedLevyTerm_normalContraction' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 219,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.fullWeightedPrimeTerm_normalContraction_le' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 220,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.summable_fullWeightedPrimeTerm_normalContraction' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 221,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.fullWeightedLevyEnergy_normalContraction_le' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 222,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.fullWeightedPrimeEnergy_normalContraction_le' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 223,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 224,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.normalContraction_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 211,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.normalContraction_hasCompactSupport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 212,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.normalContraction_sq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 213,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.weightedJump_stronglyMeasurable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 214,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.weightedJump_normalContraction_integrable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 215,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.weightedJump_normalContraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 216,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.fullWeightedLevyIntegrand_normalContraction_integrableOn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 217,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.fullWeightedLevyTerm_normalContraction_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 218,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.summable_fullWeightedLevyTerm_normalContraction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 219,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.fullWeightedPrimeTerm_normalContraction_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 220,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.summable_fullWeightedPrimeTerm_normalContraction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 221,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.fullWeightedLevyEnergy_normalContraction_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 222,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.fullWeightedPrimeEnergy_normalContraction_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 223,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 224,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+          "theorem_name": "RHClose.PolyaContraction.fullWeightedLevyIntegrand_normalContraction_integrableOn"
+        }
+      },
+      "source_sha256": "6675e2469ff638a4083e9557ea697bb26223ba3d0a29073a332ec5fca54b9f7b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+          "theorem_name": "RHClose.PolyaContraction.summable_fullWeightedLevyTerm_normalContraction"
+        }
+      },
+      "source_sha256": "6675e2469ff638a4083e9557ea697bb26223ba3d0a29073a332ec5fca54b9f7b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+          "theorem_name": "RHClose.PolyaContraction.summable_fullWeightedPrimeTerm_normalContraction"
+        }
+      },
+      "source_sha256": "6675e2469ff638a4083e9557ea697bb26223ba3d0a29073a332ec5fca54b9f7b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+          "theorem_name": "RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le"
+        }
+      },
+      "source_sha256": "6675e2469ff638a4083e9557ea697bb26223ba3d0a29073a332ec5fca54b9f7b",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

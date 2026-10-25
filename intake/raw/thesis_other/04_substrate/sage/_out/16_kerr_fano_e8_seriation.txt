@@ -1,0 +1,141 @@
+========================================================================
+ KERR-FANO-E₈ SERIATION
+========================================================================
+
+§1 THE FANO PLANE PG(2,F₂):
+  7 points: {0,1,2,3,4,5,6}
+  7 lines:
+    L0: [0, 1, 3]
+    L1: [1, 2, 4]
+    L2: [2, 3, 5]
+    L3: [3, 4, 6]
+    L4: [0, 4, 5]
+    L5: [1, 5, 6]
+    L6: [0, 2, 6]
+  Each point on exactly 3 lines ✓
+  Each point-pair on exactly 1 line ✓
+
+  |Aut(Fano)| = |PSL(2,7)| = |GL(3,F₂)| = 168
+  168 = p_α + 1 = 167 + 1
+  168 = 8 × 21 = rank(E₈) × (n_c · b)
+  168 = Z_A × 14 = Z_A × dim(G₂)
+
+§2 FANO ↔ KERR CELL CORRESPONDENCE (§4.1.8):
+                    center point  ↔  [111] time axis = horizon (collapsed under projection)
+                3 outer vertices  ↔  3 prograde orbital directions of the 3 spins
+                3 edge-midpoints  ↔  3 retrograde orbital directions
+                3 triangle sides  ↔  3 Miller planes (each a quaternionic subalgebra)
+      3 medians (through center)  ↔  3 colors of SU(3)_C (the Fano lines through e_{[111]})
+                inscribed circle  ↔  horizon's 1st vibrational mode — dim₁ = 15 of CP³
+               7th line (curved)  ↔  non-associativity: (R₁R₂)R₃ ≠ R₁(R₂R₃) frame-dragging
+
+§3 FANO SPIN COVERAGE ACROSS THE CASCADE:
+  At d=8:  3 spins light 3 Fano medians (the 3 lines through center)
+  At d=16: 7 spins light ALL 7 Fano lines (the gauge shadow is full)
+  At d=24: 11 spins OVERFLOW the Fano (matter escapes gauge)
+
+  d= 8: S= 3=n_c   3 medians         42.9% of Fano  — 3/7 → partial: only color lines active
+  d=16: S= 7=b     all 7 lines      100.0% of Fano  — 7/7 → FULL: the complete frustration
+  d=24: S=11=β₀    overflow         100.0% of Fano  — 11/7 > 1 → rootless (Leech)
+
+  KEY: roots exist iff S ≤ 7 (the Fano can hold the spins)
+  d=8:  rootful (E₈, 240 roots) — Fano has room
+  d=16: rootful (E₈×E₈, 480 roots) — Fano exactly full
+  d=24: rootless (Leech, 0 roots) — Fano overflows
+
+§4 E₈ ROOT INNER-PRODUCT STRUCTURE ON MILLER PLANES:
+  |Φ(E₈)| = 240
+  Inner-product distribution (unordered pairs):
+    ⟨α,β⟩ =  -2:    120 pairs
+    ⟨α,β⟩ =  -1:   6720 pairs
+    ⟨α,β⟩ =   0:  15120 pairs
+    ⟨α,β⟩ =   1:   6720 pairs
+  Total pairs: 28680 = C(240,2) = 28680
+
+  Neighbors per root: 56
+  = dim(E7 fund)?  YES
+  = b * rank(E8) = 7 * 8 = 56?  YES
+
+  Undirected edges: 6720
+  = 240 * 28 = 6720?  YES
+
+§5 FOURTH MOMENT OF E₈ ROOT PAIRS:
+  For root α₀: Σ_β ⟨α₀,β⟩⁴ = 144
+  = 144 = Z_A² = N_B6?  ✓
+  Uniform across roots (first 10 checked): {144}
+  Single value 144: ✓
+  This is the Bannai-Sloane 7-design / vertex-transitivity of E₈
+
+§6 MILLER-PLANE STRUCTURE IN E₈ ROOTS:
+  The three Miller directions [110], [101], [011] in the FCC
+  correspond to projecting E₈ roots onto 2D coordinate planes.
+  Plaquette count (known): 60480 = Z_A · 7! = 12 × 5040
+  Per kissing direction: 7! = 5040
+
+§7 THE FANO AUTOMORPHISM GROUP |PSL(2,7)| = 168:
+  168 = p_α + 1 = 167 + 1
+  168 = 8 × 21 = rank(E₈) × n_c·b
+  168 = 12 × 14 = Z_A × dim(G₂)
+  168 = 24 × 7 = 2Z_A × b
+  168 = 56 × 3 = dim(E₇ fund) × n_c
+  168 = 3 × 4 × 14 = n_c × σ₁ × dim(G₂)
+  168 = 2³ × 3 × 7 = σ₁^(b)³ × n_c × b
+
+  The vacuum prime 167 is EXACTLY one less than the Fano
+  automorphism group order. p_α = |Aut(Fano)| − 1.
+  The genus formula: genus(X₀(167)) = (168-1)/12 + ε = 14 = dim G₂
+  (using g = (p-1)/12 - ... for p ≡ 11 mod 12)
+
+  H(167) = 15
+  genus(X₀(167)) = H(167) − 1 = 15 − 1 = 14 = dim(G₂)
+  168 / Z_A = 168 / 12 = 14 = dim(G₂) ✓
+
+§8 THE TWO PROJECTIONS OF THE 8D CELL:
+
+  PROJECTION 1: along [111] → Fano plane (2D)
+    Shows: color structure, gauge group, orbital topologies
+    The 3 medians = 3 colors = 3 Kerr spin planes
+    The 4 non-median lines = σ₁ matter lines = Bekenstein modes
+    Total: 7 lines = b = the frustration count
+
+  PROJECTION 2: golden φ-fold → H₄ ⊕ φH₄ (4D → 3D)
+    Shows: mass spectrum, quasicrystal, matter content
+    The rotation matrix entries = orbit-a eigenvalues {φ, 1/φ}
+    Central shell = 144 = Z_A² = the cavity backbone
+    3D hull = rhombic triacontahedron (32 = 2σ₁² vertices)
+
+  BRIDGE: the Brandt spectrum B₂(167) encodes BOTH projections
+    orbit-a {1/φ, −φ}: the rotation matrix entries AND the chirality pair
+    orbit-b (12 wild eigenvalues): the cuspidal band on |u| = √2
+    Eisenstein λ=3: the [111] axis (Fano center) AND the Perron root
+
+  The Fano kills time → gauge/color
+  The φ-fold kills perpendicular → mass/matter
+  B₂(167) sits at the intersection of both
+
+========================================================================
+ SUMMARY
+========================================================================
+
+  The Kerr-Fano-E₈ seriation:
+
+  1. The 8D Kerr cell (3 spins, golden extremality) projects to:
+     - the Fano plane along [111] (the gauge/color projection)
+     - the H₄ quasicrystal via the φ-fold (the mass/matter projection)
+
+  2. The Elser-Sloane rotation matrix has entries {0, ±1, φ, 1/φ, φ²}
+     = the Brandt spectral data of B₂(167)
+
+  3. The cascade seriation (d=8→16→24) tracks:
+     - Fano coverage: 3/7 → 7/7 → overflow (roots ↔ Fano capacity)
+     - Orbit radii: perfect squares of framework constants
+     - Entropy: 1/(S+1) gives Bekenstein (d=8) and Connes (d=24)
+
+  4. α⁻¹ = (d=24 photon sphere) − √(d=8 ISCO) = 144 − 7 = 137
+
+  5. 168 = |PSL(2,7)| = |Aut(Fano)| = p_α + 1 = 167 + 1
+     The vacuum prime is one less than the Fano symmetry group order.
+
+  6. Each E₈ root has 56 = dim(E₇ fund) neighbors at inner product 1
+     Total edges: 6720 = 240 × 28 = |Φ(E₈)| × dim SO(8)
+

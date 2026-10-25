@@ -1,0 +1,7 @@
+[p=50021    30.8s] H = 4169 classes, window N = 463, NMAX = 214419
+[p=50021    74.4s] CM cells [927, 928, 1609] (optimal embeddings / units: [(927, 2, 2), (928, 2, 2), (1609, 2, 2)]); unit counts present [2, 6]
+[p=50021    74.4s] Eichler mass sum 1/u_a = 12505/6, (p-1)/24 = 12505/6, equal: True
+[p=50021    74.9s] CM pair theta series done (6 pairs to n = 214419)
+[p=50021   199.2s] check columns done (12504 theta series to n = 60)
+[p=50021   200.9s] wrote data_50021.json
+sage rows_data.sage 50021 4  129.71s user 341.77s system 229% cpu 3:25.69 total

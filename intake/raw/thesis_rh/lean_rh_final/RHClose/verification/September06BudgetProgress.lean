@@ -1,0 +1,57 @@
+import RHClose.BudgetNormalization
+import RHClose.BudgetKernel
+import RHClose.BudgetProductLimit
+import RHClose.BudgetTransformLimit
+import RHClose.BudgetProfile
+import RHClose.BudgetDifferential
+import RHClose.PhiAsymptoticObstruction
+
+/- Verification manifest: 48 public declarations (45 theorems + 3 definitions). -/
+#print axioms RHClose.BudgetNormalization.exists_positive_normalization
+#print axioms RHClose.BudgetNormalization.log_derivative_C_mul
+#print axioms RHClose.BudgetNormalization.eval_pos_of_negative_roots
+#print axioms RHClose.BudgetNormalization.exists_budget_reduction_general
+#print axioms RHClose.BudgetKernel.kernel
+#print axioms RHClose.BudgetKernel.exponent_bound
+#print axioms RHClose.BudgetKernel.budgetPolynomial_eval_le_exp
+#print axioms RHClose.BudgetKernel.kernel_superGaussian
+#print axioms RHClose.BudgetKernel.budget_integrable
+#print axioms RHClose.BudgetKernel.budgetTransform_eq_two_transform
+#print axioms RHClose.BudgetKernel.budgetTransform_differentiable
+#print axioms RHClose.BudgetKernel.kernel_pos
+#print axioms RHClose.BudgetKernel.budgetTransform_zero_re_pos
+#print axioms RHClose.DeBruijnBudget.budgetProduct_multipliable
+#print axioms RHClose.DeBruijnBudget.budgetProduct_pos
+#print axioms RHClose.DeBruijnBudget.budgetProduct_finset_le_exp
+#print axioms RHClose.DeBruijnBudget.budgetPolynomial_eval_le_exp
+#print axioms RHClose.DeBruijnBudget.budgetPolynomial_eval_tendsto
+#print axioms RHClose.DeBruijnBudget.budgetProduct_le_exp
+#print axioms RHClose.DeBruijnBudget.budgetPolynomial_eval_tendstoUniformlyOn
+#print axioms RHClose.DeBruijnBudget.budgetProduct_complex_tendstoUniformlyOn
+#print axioms RHClose.DeBruijnBudget.budgetProduct_complex_tendstoLocallyUniformly
+#print axioms RHClose.BudgetTransformLimit.envelope
+#print axioms RHClose.BudgetTransformLimit.envelope_superGaussian
+#print axioms RHClose.BudgetTransformLimit.envelope_integrable
+#print axioms RHClose.BudgetTransformLimit.integrable_cos_of_bound
+#print axioms RHClose.BudgetTransformLimit.cosineTransform_tendstoLocallyUniformly
+#print axioms RHClose.BudgetTransformLimit.productKernel
+#print axioms RHClose.BudgetTransformLimit.productKernel_continuous
+#print axioms RHClose.BudgetTransformLimit.productKernel_pos
+#print axioms RHClose.BudgetTransformLimit.productKernel_bound
+#print axioms RHClose.BudgetTransformLimit.budgetTransform_tendstoLocallyUniformly
+#print axioms RHClose.BudgetTransformLimit.product_budgetTransform_differentiable
+#print axioms RHClose.BudgetTransformLimit.product_budgetTransform_zero_re_pos
+#print axioms RHClose.BudgetTransformLimit.deBruijn_budget_prod_of_poly
+#print axioms RHClose.BudgetProfile.eval_ratio_ge_one
+#print axioms RHClose.BudgetProfile.eval_ratio_le_exp
+#print axioms RHClose.BudgetProfile.normalized_profile_bounds
+#print axioms RHClose.BudgetDifferential.kernel_hasDerivAt_of_factor
+#print axioms RHClose.BudgetDifferential.budgetTransform_reduction_ibp_of_integrable
+#print axioms RHClose.PhiAsymptoticObstruction.lower_coefficient_pos
+#print axioms RHClose.PhiAsymptoticObstruction.phi_lower_envelope
+#print axioms RHClose.PhiAsymptoticObstruction.phi_two_sided_envelope
+#print axioms RHClose.PhiAsymptoticObstruction.budget_exponent_identity
+#print axioms RHClose.PhiAsymptoticObstruction.phi_budget_residual_envelope
+#print axioms RHClose.PhiAsymptoticObstruction.no_fifth_exponential_lower
+#print axioms RHClose.PhiAsymptoticObstruction.no_five_cosh_factors_lower
+#print axioms RHClose.PhiAsymptoticObstruction.no_positive_product_representation_at_four_pi

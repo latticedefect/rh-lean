@@ -1,0 +1,43 @@
+==========================================================================
+076: THE SHIFT-ALGEBRA EXCLUSION — theorem face + the budget gate
+==========================================================================
+
+[P-A] the spectral face at lam^2 = 6.5 (the reference window):
+   channels: 137 ; 2*SUM cw = 10.619739
+   max_theta c-hat = 10.619739 at theta = 0.00e+00  (theorem: = 2 SUM cw at 0)
+   => the minimal diagonal of ANY square family matching the ledger
+      is the FULL sum — no spectral loophole; 033/040/075 unified.
+
+[P-B] THE BUDGET GATE — minimal cost vs every budget in the program:
+   lam^2   2*SUMcw   d_arch-C0   +log5    +B_top/G   total_budget   verdict
+     2.5     6.179     2.4407   1.6094    1.5542       5.604       EXCLUDED
+     4.5     8.847     2.4407   1.6094    2.7156       6.766       EXCLUDED
+     6.5    10.620     2.4407   1.6094    3.4920       7.542       EXCLUDED
+     9.5    13.585     2.4407   1.6094    4.3548       8.405       EXCLUDED
+    16.0    16.756     2.4407   1.6094    5.6551       9.705       EXCLUDED
+    25.0    21.334     2.4407   1.6094    6.9799      11.030       EXCLUDED
+
+   the crossover window: already excluded at lam^2 = 2.5 — beyond it NO budget in the program
+   (the cost grows ~ Mertens + log(1/h); every budget is bounded:
+    the exclusion is STRUCTURAL — the certificate must leave the
+    shift algebra: divergent diagonal + canonical counterterm =
+    the renormalized compression, whose exactness = 058's anomaly.)
+
+[P-C] consistency vs 075's measured additive residuals:
+   lam^2=  2.5 : bottom(R^q)_075 =  -2.0048 ;  budget-cost =  -0.5748
+   lam^2=  4.5 : bottom(R^q)_075 =  -3.3927 ;  budget-cost =  -2.0809
+   lam^2=  6.5 : bottom(R^q)_075 =  -4.4222 ;  budget-cost =  -3.0776
+   lam^2=  9.5 : bottom(R^q)_075 =  -5.5557 ;  budget-cost =  -5.1797
+   lam^2= 16.0 : bottom(R^q)_075 =  -7.4559 ;  budget-cost =  -7.0506
+   => same sign and O(1) tracking: the measured additive failures
+      are the theorem's bound seen through the class geometry.
+
+[JSON -> _out/076_shift_exclusion.json]
+
+THE STANDING: every square assembly inside the shift algebra is excluded
+by one Bochner line; the budgets cannot help beyond the printed
+crossover. The certificate is forced to the renormalized-compression
+class (divergent diagonal, canonical subtraction) — and the canonicity
+of that subtraction at all orders is exactly the 058 anomaly clause.
+The program's kills, its surviving shape, and its final open statement
+are now one theorem-connected structure.

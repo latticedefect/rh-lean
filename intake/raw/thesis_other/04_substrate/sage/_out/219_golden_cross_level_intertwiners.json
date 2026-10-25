@@ -1,0 +1,1233 @@
+{
+  "all_pass": true,
+  "check_count": 147,
+  "checks": [
+    {
+      "name": "source_receipts_pass",
+      "passed": true
+    },
+    {
+      "name": "sweep_source_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "quartic_source_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "eleven_strict_golden_levels",
+      "passed": true
+    },
+    {
+      "name": "golden_generator_polynomial",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_23",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_23",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_23_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_23_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_23_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_23_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_23",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_67",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_67",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_67_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_67_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_67_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_67_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_67",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_107",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_107",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_107_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_107_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_107_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_107_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_107",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_167",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_167",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_167_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_167_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_167_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_167_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_167",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_191",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_191",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_191_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_191_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_191_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_191_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_191",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_199",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_199",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_199_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_199_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_199_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_199_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_199",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_251",
+      "passed": true
+    },
+    {
+      "name": "quartic_restriction_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "quartic_T3_has_degree_four",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_383",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_383",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_383_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_383_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_383_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_383_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_383",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_461",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_461",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_461_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_461_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_461_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_461_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_461",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_499",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_499",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_499_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_499_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_499_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_499_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_499",
+      "passed": true
+    },
+    {
+      "name": "one_orbit_row_677",
+      "passed": true
+    },
+    {
+      "name": "quadratic_field_677",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_677_2",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_677_3",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_677_5",
+      "passed": true
+    },
+    {
+      "name": "affine_tooth_677_7",
+      "passed": true
+    },
+    {
+      "name": "T2_is_golden_generator_677",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_23",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_67",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_107",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_167",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_191",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_199",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_251",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_383",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_461",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_499",
+      "passed": true
+    },
+    {
+      "name": "intrinsic_tooth_matrices_symmetric_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_67",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_107",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_167",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_191",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_199",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_23_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_107",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_167",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_191",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_199",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_67_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_167",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_191",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_199",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_107_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_191",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_199",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_167_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_199",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_191_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_199_251",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_199_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_199_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_199_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_199_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_251_383",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_251_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_251_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_251_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_383_461",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_383_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_383_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_461_499",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_461_677",
+      "passed": true
+    },
+    {
+      "name": "no_common_Hecke_intertwiner_499_677",
+      "passed": true
+    },
+    {
+      "name": "all_fifty_five_pairs",
+      "passed": true
+    },
+    {
+      "name": "minimal_separation_count",
+      "passed": true
+    },
+    {
+      "name": "23_to_67_T2_only_then_T3_zero",
+      "passed": true
+    }
+  ],
+  "first_separating_tooth_counts": {
+    "2": 0,
+    "3": 52,
+    "5": 2,
+    "7": 1
+  },
+  "input_sha256": {
+    "216_golden_PQ_shell_sweep.json": "7af5e388b061704b5584024a1d982a811e3ed0d6071a53aa8b90c15ddb2c40e5",
+    "218_p251_quartic_shell_all_teeth.json": "def04baf224d71e01a34cf44ce4218836ab240f8e114d9fe6488cc7400f2906c"
+  },
+  "levels": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499,
+    677
+  ],
+  "pair_count": 55,
+  "pairs": [
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 67
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 107
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 167
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 191
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 199
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 23,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 107
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 167
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 191
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 199
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 67,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 167
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 191
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 199
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 107,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 191
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 199
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 167,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 199
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 191,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 199,
+      "target_level": 251
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 199,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 199,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 199,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 199,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 251,
+      "target_level": 383
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 251,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 251,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 4,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 251,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 5,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 2,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 383,
+      "target_level": 461
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 383,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 5,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 2,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 383,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 461,
+      "target_level": 499
+    },
+    {
+      "first_separating_tooth": 7,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 2,
+        "5": 2,
+        "7": 0
+      },
+      "source_level": 461,
+      "target_level": 677
+    },
+    {
+      "first_separating_tooth": 3,
+      "nullity_after_q2_q3_q5_q7": {
+        "2": 2,
+        "3": 0,
+        "5": 0,
+        "7": 0
+      },
+      "source_level": 499,
+      "target_level": 677
+    }
+  ],
+  "scope": "Exact rational simultaneous intertwiners on intrinsic golden packets only; no claim about approximate cross-level maps or continuum convergence.",
+  "shared_good_prime_teeth": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "source_sha256": "50fedfd8cf3fe1f2c225a9694a317d5d7aff3a41814bb62fdfc39be58b543ed4"
+}

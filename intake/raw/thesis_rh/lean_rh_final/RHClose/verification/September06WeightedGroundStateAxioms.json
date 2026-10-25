@@ -1,0 +1,121 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06WeightedGroundStateAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 17.0428611250245,
+  "source_sha256": "ca19ef0284fde56f13dc31a833582289a418b9f1fdbad5f176ca9380e74bb416",
+  "output_sha256": "b61966b920017c5789cda4926193c2024d24916c9833445ea626f95414dd7b00",
+  "accepted": true,
+  "expected": [
+    "RHClose.WeightedJumpIdentity.weightedJump",
+    "RHClose.WeightedJumpIdentity.weighted_jump_identity",
+    "RHClose.WeightedJumpIdentity.isWindow_mul_right",
+    "RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump",
+    "RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump",
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm",
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy",
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy",
+    "RHClose.WeightedWeilIdentity.combEnergy_mul_sub_bilinear_eq_weightedJump",
+    "RHClose.WeightedWeilIdentity.integrableOn_bilinear_levyIntegrand",
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm_eq_sub",
+    "RHClose.WeightedWeilIdentity.summable_weightedLevyTerm",
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_eq_sub",
+    "RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder",
+    "RHClose.WeightedWeilIdentity.weightedJump_nonneg",
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_nonneg",
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy_nonneg"
+  ],
+  "axioms": {
+    "RHClose.WeightedJumpIdentity.weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.weighted_jump_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.isWindow_mul_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.combEnergy_mul_sub_bilinear_eq_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.integrableOn_bilinear_levyIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.summable_weightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedJump_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

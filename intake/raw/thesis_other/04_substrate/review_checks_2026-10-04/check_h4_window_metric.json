@@ -1,0 +1,28 @@
+{
+  "scope": "independent FLINT rational-block and coordinate replay of the full H4 result",
+  "group_order": 14400,
+  "scalar_invariant_dimension": 1,
+  "Maxwell_invariant_dimension": 1,
+  "star_vertices": 121,
+  "star_edges": 2040,
+  "star_triangles": 12720,
+  "Hodge_scalar_coefficients": [
+    "12000",
+    "4440"
+  ],
+  "free_link_corrector_gradient_exact_zero": true,
+  "free_link_Hessian_rank": 119,
+  "fundamental_spinor_multiplicity": 17,
+  "scalar_orbital_multiplicity": 10,
+  "vector_orbital_multiplicity": 7,
+  "triangle_counts_by_long_edges": {
+    "2": 4320,
+    "3": 3600,
+    "1": 3600,
+    "0": 1200
+  },
+  "all_checks_pass": true,
+  "seconds": 1.4314098749891855,
+  "input_sha256": "daefd0dd7b78baef2e68a54b55dd8c5788ae8a5ca3cdec8bd7026fa6e58f0a44",
+  "source_sha256": "f023536d1cd3517854a79120ee37d6ee8d012568d5cfbaaf8ff01be44072bd22"
+}

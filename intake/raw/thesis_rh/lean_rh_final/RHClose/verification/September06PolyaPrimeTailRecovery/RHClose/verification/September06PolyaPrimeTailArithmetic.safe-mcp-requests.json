@@ -1,0 +1,58 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeBlocks.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeBlocks.lean",
+      "theorem_name": "RHClose.PolyaPrimeBlocks.primeBlockMass_eq_psi_sub"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeBlocks.lean",
+      "theorem_name": "RHClose.PolyaPrimeBlocks.normalizedPrimeBlockMass_tendsto"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeBlocks.lean",
+      "theorem_name": "RHClose.PolyaPrimeBlocks.primeBlockMass_eventually_lower"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeAbel.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeAbel.lean",
+      "theorem_name": "RHClose.PolyaPrimeAbel.primeAbelDiscrepancy_eq"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeAbelBound.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeAbelBound.lean",
+      "theorem_name": "RHClose.PolyaPrimeAbelBound.exists_uniform_primeAbelDiscrepancy_bound"
+    }
+  }
+]

@@ -1,0 +1,58 @@
+========================================================================
+ FREUDENTHAL CORRECTION TEST
+========================================================================
+
+§1 SCAN: correction from Freudenthal ladder at each transition
+------------------------------------------------------------------------
+
+  q=2→3 (ΔR=2):
+    +dim(G₂)          period=  16  Re=1/S       d=4.6 MeV (2.54%) <<<
+    +dim(J₃(O))       period=  29  Re=2         c=1237.6 MeV (2.93%) <<<
+    +dim(F₄)          period=  54  Re=2         c=1240.1 MeV (2.74%) <<<
+    +dim(E₇_fund)     period=  58  Re=2         c=1240.3 MeV (2.72%) <<<
+    +dim(E₆)          period=  80  Re=2         c=1240.7 MeV (2.69%) <<<
+    +dim(E₇)          period= 135  Re=2         c=1241.0 MeV (2.67%) <<<
+    +dim(E₈) - rank   period= 242  Re=2         c=1241.1 MeV (2.66%) <<<
+    +dim(E₈)          period= 250  Re=2         c=1241.1 MeV (2.66%) <<<
+
+  q=3→5 (ΔR=12):
+    +dim(G₂)          period=  26  Re=1/Z_B     d=4.7 MeV (0.20%) <<<
+    +dim(J₃(O))       period=  39  Re=2ln(φ)    s=90.5 MeV (3.12%) <<<
+    +dim(F₄)          period=  64  Re=2ln(φ)    s=91.3 MeV (2.21%) <<<
+    +dim(E₇_fund)     period=  68  Re=2ln(φ)    s=91.4 MeV (2.14%) <<<
+    +dim(E₆)          period=  90  Re=2ln(φ)    s=91.6 MeV (1.93%) <<<
+    +dim(E₇)          period= 145  Re=2ln(φ)    s=91.8 MeV (1.75%) <<<
+    +dim(E₈) - rank   period= 252  Re=2ln(φ)    s=91.8 MeV (1.68%) <<<
+    +dim(E₈)          period= 260  Re=2ln(φ)    s=91.8 MeV (1.68%) <<<
+
+  q=5→7 (ΔR=22):
+
+  q=7→11 (ΔR=55):
+    +dim(G₂)          period=  69  Re=1/S       d=4.8 MeV (3.46%) <<<
+    +dim(J₃(O))       period=  82  Re=1/S       d=4.9 MeV (5.2%)
+    +dim(F₄)          period= 107  Re=1/S       d=5.0 MeV (6.9%)
+    +dim(E₇_fund)     period= 111  Re=1/S       d=5.0 MeV (7.1%)
+    +dim(E₆)          period= 133  Re=1/S       d=5.0 MeV (7.8%)
+    +dim(E₇)          period= 188  Re=1/S       d=5.1 MeV (8.6%)
+    +dim(E₈) - rank   period= 295  Re=1/S       d=5.1 MeV (9.1%)
+    +dim(E₈)          period= 303  Re=1/S       d=5.1 MeV (9.1%)
+
+  q=11→13 (ΔR=47):
+
+
+========================================================================
+ §2 BEST CORRECTION ASSIGNMENT PER QUARK
+========================================================================
+
+  BEST HIT PER QUARK:
+
+  d: q=3→5  corr=+dim(G₂)          period= 26  Re=1/Z_B     mass=4.7 MeV (PDG 4.7, 0.20%)
+  s: q=3→5  corr=+dim(E₈)          period=260  Re=2ln(φ)    mass=91.8 MeV (PDG 93.4, 1.68%)
+  c: q=2→3  corr=+dim(E₈)          period=250  Re=2         mass=1241.1 MeV (PDG 1275.0, 2.66%)
+  u: no hit within 5%
+  b: no hit within 5%
+  t: no hit within 5%
+
+========================================================================
+ DONE
+========================================================================

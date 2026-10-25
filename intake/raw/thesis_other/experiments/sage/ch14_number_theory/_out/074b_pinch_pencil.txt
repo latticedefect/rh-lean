@@ -1,0 +1,33 @@
+==========================================================================
+074b: THE PINCH PENCIL — floor + binding-subspace, degeneracy-honest
+==========================================================================
+
+[rail] bump H1/L2 constant c_b = 3.078  (enters as c_b/ell^2 -> 0)
+   heuristic cap bound: lammax(H,G) <~ (NUMAX + 1/2)^2 + c_b/ell^2;
+   pencil lammax(K2,G) <~ half of that minus 1/8.
+
+   lam^2    K  dim   pencil lammax(K2,G)   mu_min=1/lmax   q_floor-1   | subspace mu_min (r=3/6/10)        q_sub-1(r=6)
+       6.5   5   11          204.73          0.00488      0.01476    |  0.0384 / 0.0114 / 0.0050        0.0348
+      25.0   9   19          207.35          0.00482      0.01457    |  0.0879 / 0.0247 / 0.0127        0.0768
+     100.0  13   27          207.87          0.00481      0.01454    |  0.0171 / 0.0153 / 0.0151        0.0471
+     400.0  17   35          210.78          0.00474      0.01433    |  0.0166 / 0.0127 / 0.0108        0.0389
+    2500.0  22   45          210.83          0.00474      0.01433    |  0.0158 / 0.0125 / 0.0103        0.0382
+   10000.0  26   53          216.07          0.00463      0.01398    |  0.0316 / 0.0168 / 0.0157        0.0518
+
+   cap-bound check: pencil lammax vs heuristic (NUMAX+.5)^2/2 - 1/8 + c_b/2ell^2:
+     lam^2=6.5      measured   204.73   heuristic   172.76   ratio 1.185
+     lam^2=25.0     measured   207.35   heuristic   171.59   ratio 1.208
+     lam^2=100.0    measured   207.87   heuristic   171.29   ratio 1.214
+     lam^2=400.0    measured   210.78   heuristic   171.17   ratio 1.231
+     lam^2=2500.0   measured   210.83   heuristic   171.10   ratio 1.232
+     lam^2=10000.0  measured   216.07   heuristic   171.07   ratio 1.263
+
+   THE FLOOR: q_floor - 1 in [0.01398, 0.01476]  (spread x1.06 over lam^2 = 6.5 .. 10^4)
+   => P-F CONFIRMED: the floor is lam-stable — NO PINCH on the comoving class;
+      the safe-q window is set by the SPECTRAL CAP alone. 074's
+      'polynomial pinch' verdict is SUPERSEDED (it was direction
+      noise inside the degenerate null space — the 019/020 class).
+      Transport cost is PER-HEIGHT: q(nu) - 1 ~ 6/nu^2; the alias
+      towers (2 pi/(q-1)) sit far above the safe reach ((q-1)^{-1/2}).
+
+[JSON -> _out/074b_pinch_pencil.json]

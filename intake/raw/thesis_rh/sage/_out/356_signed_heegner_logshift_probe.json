@@ -1,0 +1,80 @@
+{
+  "level": 167,
+  "tooth_count_below_level": 51,
+  "grid_points": 4001,
+  "grid_range": [
+    -4.0,
+    4.0
+  ],
+  "polya_density_mass": 0.9999999999998899,
+  "places_y": [
+    1.618033988749895,
+    -0.6180339887498949
+  ],
+  "cases": [
+    {
+      "radius": 0.7,
+      "frequency": 0.0,
+      "variance": 0.023744681649395027,
+      "prime_diagonal_to_P": 0.0006757819561285724,
+      "golden_eigenline_energies_unit_norm": [
+        0.00012773834208675903,
+        0.0015959443876882957
+      ],
+      "signed_D_minus15_plus_minus20_energies_unit_norm": [
+        4.8791705010580786e-05,
+        0.004178236651122598
+      ],
+      "signed_sum_to_variance_ratios": [
+        0.0020548477225772327,
+        0.1759651577063385
+      ]
+    },
+    {
+      "radius": 1.2,
+      "frequency": 0.0,
+      "variance": 0.0022367720765907873,
+      "prime_diagonal_to_P": 6.468244852607293e-05,
+      "golden_eigenline_energies_unit_norm": [
+        6.342215185167173e-06,
+        0.00014117801185518244
+      ],
+      "signed_D_minus15_plus_minus20_energies_unit_norm": [
+        2.4225106367681527e-06,
+        0.00036960883350100325
+      ],
+      "signed_sum_to_variance_ratios": [
+        0.0010830386618830032,
+        0.16524206349372378
+      ]
+    },
+    {
+      "radius": 1.2,
+      "frequency": 5.0,
+      "variance": 0.2109246090209529,
+      "prime_diagonal_to_P": 0.002583064802676554,
+      "golden_eigenline_energies_unit_norm": [
+        0.0008969260399883203,
+        0.006665336836181114
+      ],
+      "signed_D_minus15_plus_minus20_energies_unit_norm": [
+        0.0003425952618806911,
+        0.017450078383588846
+      ],
+      "signed_sum_to_variance_ratios": [
+        0.0016242545783107661,
+        0.08273135346599307
+      ]
+    }
+  ],
+  "two_window_positive_scale_test": {
+    "variance_ratio_radius_0_7_over_1_2": 10.615601785223406,
+    "signed_place_energy_ratios": [
+      20.14096626451693,
+      11.304482664944903
+    ],
+    "target_below_both_place_ratios": true,
+    "scope": "At P=167, no fixed positive combination of these two normalized signed golden-line energies equals both tested P\u00f3lya variances."
+  },
+  "status": "floating-point finite-level diagnostic; unit eigenline norms, not Neron-Tate heights or an RH limit"
+}

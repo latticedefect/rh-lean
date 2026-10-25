@@ -1,0 +1,27 @@
+orbits: [2, 12]
+orbit 0 deg 2: 2 embeddings expanded
+orbit 1 deg 12: 12 embeddings expanded
+=== weights (relative ||f||^2 = C, weight=1/C) ===
+  orbit0 emb00: C=0.2938  w=3.404  slope=2.025
+  orbit0 emb01: C=0.1823  w=5.484  slope=1.918
+  orbit1 emb00: C=1.478  w=0.6765  slope=2.000
+  orbit1 emb01: C=0.8433  w=1.186  slope=2.021
+  orbit1 emb02: C=0.7615  w=1.313  slope=1.979
+  orbit1 emb03: C=0.7456  w=1.341  slope=1.967
+  orbit1 emb04: C=0.3726  w=2.684  slope=1.981
+  orbit1 emb05: C=0.3109  w=3.216  slope=1.989
+  orbit1 emb06: C=0.5437  w=1.839  slope=1.982
+  orbit1 emb07: C=0.3218  w=3.107  slope=1.985
+  orbit1 emb08: C=1.144  w=0.8742  slope=1.977
+  orbit1 emb09: C=0.8874  w=1.127  slope=2.013
+  orbit1 emb10: C=0.7332  w=1.364  slope=2.005
+  orbit1 emb11: C=1.537  w=0.6507  slope=1.999
+=== assembly A(m;2) ===
+  m=1: weighted(hann)=-0.009413  sign=-1 | unweighted(hann)=-1.084 | weighted(sharp3000)=-0.008726
+  m=2: weighted(hann)=-0.2029  sign=-1 | unweighted(hann)=+0.4245 | weighted(sharp3000)=-0.2053
+  m=3: weighted(hann)=-0.4286  sign=-1 | unweighted(hann)=+10.55 | weighted(sharp3000)=-0.4262
+  m=4: weighted(hann)=+2.643  sign=+1 | unweighted(hann)=-0.8065 | weighted(sharp3000)=+2.649
+  m=5: weighted(hann)=-7.545  sign=-1 | unweighted(hann)=-12.71 | weighted(sharp3000)=-7.55
+=== sign vector (weighted, m=1..5): [-1, -1, -1, 1, -1] ===
+SIGN-INDEFINITE
+saved sage/_out/249_petersson_weighted_assembly.json

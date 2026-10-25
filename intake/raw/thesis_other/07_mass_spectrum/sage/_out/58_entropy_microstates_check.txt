@@ -1,0 +1,55 @@
+================================================================================
+ENTROPY vs MICROSTATES — does it line up?
+================================================================================
+
+  Maximum entropy per curve: log₂(16) = 4.0 bits
+  Maximum entropy over 15 types: log₂(15) = 3.9069 bits
+  Maximum entropy over 240 roots: log₂(240) = 7.9069 bits
+
+  q=2: S(t=2) = 1.9974 bits
+    effective microstates 2^S = 3.99
+    fraction of 16 (per curve): 0.2496
+    fraction of 240 (total): 0.0166
+
+  q=3: S(t=2) = 1.2545 bits
+    effective microstates 2^S = 2.39
+    fraction of 16 (per curve): 0.1491
+    fraction of 240 (total): 0.0099
+
+  q=5: S(t=2) = 0.4219 bits
+    effective microstates 2^S = 1.34
+    fraction of 16 (per curve): 0.0837
+    fraction of 240 (total): 0.0056
+
+  q=7: S(t=2) = 0.0364 bits
+    effective microstates 2^S = 1.03
+    fraction of 16 (per curve): 0.0641
+    fraction of 240 (total): 0.0043
+
+  q=11: S(t=2) = 0.0001 bits
+    effective microstates 2^S = 1.00
+    fraction of 16 (per curve): 0.0625
+    fraction of 240 (total): 0.0042
+
+  q=13: S(t=2) = 0.0000 bits
+    effective microstates 2^S = 1.00
+    fraction of 16 (per curve): 0.0625
+    fraction of 240 (total): 0.0042
+
+  ENTROPY DIFFERENCES (the quark entropy costs):
+
+    transition   ΔS bits  Integer(2)**|ΔS|  ×Integer(16)   quark
+  --------------------------------------------------
+  q=2→3   -0.7429      1.67      26.8   u,d,s
+  q=3→5   -0.8326      1.78      28.5       c
+  q=5→7   -0.3856      1.31      20.9       b
+  q=7→11   -0.0362      1.03      16.4       t
+
+  Does 2^|ΔS| relate to mass ratios?
+    q=2→3: 2^|ΔS| = 1.67, m_ratio = 20.0, ratio/2^|ΔS| = 11.95
+    q=3→5: 2^|ΔS| = 1.78, m_ratio = 13.7, ratio/2^|ΔS| = 7.67
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/bin/sage-eval", line 11, in <module>
+    eval(compile(s,'<cmdline>','exec'))
+  File "<cmdline>", line 86, in <module>
+TypeError: unsupported format string passed to sage.rings.rational.Rational.__format__

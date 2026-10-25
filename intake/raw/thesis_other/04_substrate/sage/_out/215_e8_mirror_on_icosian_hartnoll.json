@@ -1,0 +1,557 @@
+{
+  "checks": [
+    {
+      "name": "fkn_basis_is_even_unimodular",
+      "passed": true
+    },
+    {
+      "name": "unique_bourbaki_to_fkn_simple_root_map",
+      "passed": true
+    },
+    {
+      "name": "root_shell_rebuilt_240",
+      "passed": true
+    },
+    {
+      "name": "four_mirrors_preserve_fkn_root_shell",
+      "passed": true
+    },
+    {
+      "name": "second_shell_rebuilt_2160",
+      "passed": true
+    },
+    {
+      "name": "four_mirrors_preserve_fkn_second_shell",
+      "passed": true
+    },
+    {
+      "name": "existing_golden_element_and_60_60_orbits",
+      "passed": true
+    },
+    {
+      "name": "all_golden_orbit_images_retain_e8_squared_norm_four",
+      "passed": true
+    },
+    {
+      "name": "first_three_folded_mirrors_fix_golden_local_phase",
+      "passed": true
+    },
+    {
+      "name": "fourth_mirror_does_not_exchange_golden_places",
+      "passed": true
+    },
+    {
+      "name": "first_three_are_F_linear_quaternion_anti_automorphisms",
+      "passed": true
+    },
+    {
+      "name": "fourth_is_not_quaternion_algebra_symmetry",
+      "passed": true
+    },
+    {
+      "name": "first_three_preserve_trace_norm_on_second_shell",
+      "passed": true
+    },
+    {
+      "name": "fivefold_product_is_quaternion_algebra_automorphism",
+      "passed": true
+    },
+    {
+      "name": "integral_E8_fivefold_and_golden_scalar_matrices",
+      "passed": true
+    },
+    {
+      "name": "fivefold_commutes_with_golden_shell_generator",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_0",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_1",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_2",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_3",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_4",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_5",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_6",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_7",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_8",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_9",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_10",
+      "passed": true
+    },
+    {
+      "name": "q_cycle_closes_at_start_11",
+      "passed": true
+    },
+    {
+      "name": "q_is_order_five_on_golden_class",
+      "passed": true
+    },
+    {
+      "name": "q_preserves_conjugate_golden_class",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_0",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_1",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_2",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_3",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_4",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_5",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_6",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_7",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_8",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_9",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_10",
+      "passed": true
+    },
+    {
+      "name": "q_conjugate_cycle_closes_11",
+      "passed": true
+    },
+    {
+      "name": "conjugate_class_has_twelve_pentagons",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_0_has_120",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_1_has_120",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_2_has_120",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_3_has_120",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_4_has_120",
+      "passed": true
+    },
+    {
+      "name": "five_right_unit_orbits_rebuilt",
+      "passed": true
+    },
+    {
+      "name": "q_permutes_five_local_right_unit_classes",
+      "passed": true
+    },
+    {
+      "name": "q_is_a_five_cycle_on_local_classes",
+      "passed": true
+    },
+    {
+      "name": "q_cycles_through_all_five_local_classes",
+      "passed": true
+    },
+    {
+      "name": "existing_golden_trace_is_in_brandt_spectrum",
+      "passed": true
+    },
+    {
+      "name": "fourth_mirror_has_no_full_level167_phase_action",
+      "passed": true
+    }
+  ],
+  "check_count": 54,
+  "all_pass": true,
+  "source_sha256": "8170b228e4bca7c25d8375eb5101f2bc127a461d9ae20f4772c1fb991fa757c0",
+  "input_sha256": {
+    "experiments/sage/icosian_cm_chemical_bridge.sage": "c8b92b28835202437c873b973eb2e3a9c4e8298bef14d780ccc568594bcd1125",
+    "04_substrate/sage/214_e8_h4_involution_mirror.sage": "fece5b89af7933d3a6e40d73892238d8f606e69756922e17c52d0df262373488",
+    "E8_CM_BPS_HARTNOLL_BRIDGE_2026-09-06.md": "4b71cba49dcd8159333b74a0f112530fe436eb4514a469064bb41dab2726d19c",
+    "notes/Turok Correspondance/notebooks/137_chemical_potentials_and_heights.sage": "716faf0896a10eaaec20554afe266c611cbc7cea74784183598a0e3f628053f7"
+  },
+  "bourbaki_to_fkn_zero_based": [
+    6,
+    7,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "mirror_quaternion_algebra_status": [
+    {
+      "pair": [
+        2,
+        5
+      ],
+      "fixes_one": true,
+      "F_linear": true,
+      "automorphism": false,
+      "anti_automorphism": true
+    },
+    {
+      "pair": [
+        4,
+        6
+      ],
+      "fixes_one": true,
+      "F_linear": true,
+      "automorphism": false,
+      "anti_automorphism": true
+    },
+    {
+      "pair": [
+        3,
+        7
+      ],
+      "fixes_one": true,
+      "F_linear": true,
+      "automorphism": false,
+      "anti_automorphism": true
+    },
+    {
+      "pair": [
+        1,
+        8
+      ],
+      "fixes_one": false,
+      "F_linear": true,
+      "automorphism": false,
+      "anti_automorphism": false
+    }
+  ],
+  "fivefold_E8_matrix_row_basis": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "golden_scalar_E8_matrix_row_basis": [
+    [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ]
+  ],
+  "golden_plus_to_mirror_images": [
+    {
+      "bourbaki_pair": [
+        2,
+        5
+      ],
+      "alpha_image": "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + 1/2*r5*k",
+      "alpha_image_e8_norm": "4",
+      "alpha_image_reduced_trace": "1/2*r5 - 1/2",
+      "alpha_image_reduced_norm": "2",
+      "plus_orbit_size": 60,
+      "images_in_same_trace_norm_class": 60,
+      "images_in_conjugate_trace_norm_class": 0,
+      "reduced_trace_distribution": {
+        "1/2*r5 - 1/2": 60
+      },
+      "reduced_norm_distribution": {
+        "2": 60
+      }
+    },
+    {
+      "bourbaki_pair": [
+        4,
+        6
+      ],
+      "alpha_image": "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (-1/4*r5 - 3/4)*j + (1/4*r5 - 1/4)*k",
+      "alpha_image_e8_norm": "4",
+      "alpha_image_reduced_trace": "1/2*r5 - 1/2",
+      "alpha_image_reduced_norm": "2",
+      "plus_orbit_size": 60,
+      "images_in_same_trace_norm_class": 60,
+      "images_in_conjugate_trace_norm_class": 0,
+      "reduced_trace_distribution": {
+        "1/2*r5 - 1/2": 60
+      },
+      "reduced_norm_distribution": {
+        "2": 60
+      }
+    },
+    {
+      "bourbaki_pair": [
+        3,
+        7
+      ],
+      "alpha_image": "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (-1/4*r5 + 1/4)*j + (-1/4*r5 - 3/4)*k",
+      "alpha_image_e8_norm": "4",
+      "alpha_image_reduced_trace": "1/2*r5 - 1/2",
+      "alpha_image_reduced_norm": "2",
+      "plus_orbit_size": 60,
+      "images_in_same_trace_norm_class": 60,
+      "images_in_conjugate_trace_norm_class": 0,
+      "reduced_trace_distribution": {
+        "1/2*r5 - 1/2": 60
+      },
+      "reduced_norm_distribution": {
+        "2": 60
+      }
+    },
+    {
+      "bourbaki_pair": [
+        1,
+        8
+      ],
+      "alpha_image": "-1/4*r5 + 3/4 + (1/4*r5 + 1/4)*i + (-1/4*r5 - 1/4)*j + (-1/4*r5 - 1/4)*k",
+      "alpha_image_e8_norm": "4",
+      "alpha_image_reduced_trace": "-1/2*r5 + 3/2",
+      "alpha_image_reduced_norm": "2",
+      "plus_orbit_size": 60,
+      "images_in_same_trace_norm_class": 5,
+      "images_in_conjugate_trace_norm_class": 0,
+      "reduced_trace_distribution": {
+        "-1": 5,
+        "-1/2*r5 + 1/2": 10,
+        "0": 10,
+        "-1/2*r5 + 3/2": 5,
+        "1/2*r5 - 1/2": 5,
+        "1": 10,
+        "1/2*r5 + 1/2": 10,
+        "2": 5
+      },
+      "reduced_norm_distribution": {
+        "2": 60
+      }
+    }
+  ],
+  "golden_q_cycle_lengths": {
+    "5": 12
+  },
+  "golden_conjugate_q_cycle_lengths": {
+    "5": 12
+  },
+  "q_permutation_of_five_right_unit_classes": [
+    1,
+    3,
+    0,
+    4,
+    2
+  ],
+  "q_cycle_right_unit_profiles": {
+    "(1, 1, 1, 1, 1)": 12
+  },
+  "fourth_mirror_trace_in_level167_spectrum": {
+    "-1": false,
+    "-1/2*r5 + 1/2": false,
+    "0": false,
+    "-1/2*r5 + 3/2": false,
+    "1/2*r5 - 1/2": true,
+    "1": false,
+    "1/2*r5 + 1/2": false,
+    "2": false
+  },
+  "scope": "Tests the four folded Weyl mirrors on the existing 60-element icosian golden trace/norm class. No induced action on the level-167 Brandt graph, Hartnoll-Yang Maa\u00df states, or Heegner points."
+}

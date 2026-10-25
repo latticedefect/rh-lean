@@ -1,0 +1,59 @@
+{
+ "167": [
+  {
+   "dim": 2,
+   "AL": 1,
+   "AL_scalar": true,
+   "FE_sign": -1,
+   "L1_vanishes_exact": true
+  },
+  {
+   "dim": 12,
+   "AL": -1,
+   "AL_scalar": true,
+   "FE_sign": 1,
+   "L1_vanishes_exact": false
+  }
+ ],
+ "197": [
+  {
+   "dim": 1,
+   "AL": 1,
+   "AL_scalar": true,
+   "FE_sign": -1,
+   "L1_vanishes_exact": true
+  },
+  {
+   "dim": 5,
+   "AL": 1,
+   "AL_scalar": true,
+   "FE_sign": -1,
+   "L1_vanishes_exact": true
+  },
+  {
+   "dim": 10,
+   "AL": -1,
+   "AL_scalar": true,
+   "FE_sign": 1,
+   "L1_vanishes_exact": false
+  }
+ ],
+ "263": [
+  {
+   "dim": 5,
+   "AL": 1,
+   "AL_scalar": true,
+   "FE_sign": -1,
+   "L1_vanishes_exact": true
+  },
+  {
+   "dim": 17,
+   "AL": -1,
+   "AL_scalar": true,
+   "FE_sign": 1,
+   "L1_vanishes_exact": false
+  }
+ ],
+ "numeric_a_L1": "0.000000000000000",
+ "numeric_b_L1": "0.882569529706961"
+}

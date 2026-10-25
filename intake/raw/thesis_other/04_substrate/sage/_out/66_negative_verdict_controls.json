@@ -1,0 +1,73 @@
+{
+ "algdep_control": [
+  {
+   "name": "phi",
+   "expect": "algebraic d=2",
+   "found": "x^2 - x - 1",
+   "maxcoeff": "1"
+  },
+  {
+   "name": "2 + sqrt3",
+   "expect": "algebraic d=2",
+   "found": "x^2 - 4*x + 1",
+   "maxcoeff": "4"
+  },
+  {
+   "name": "sqrt2 + sqrt3",
+   "expect": "algebraic d=4",
+   "found": "x^4 - 10*x^2 + 1",
+   "maxcoeff": "10"
+  },
+  {
+   "name": "2^(1/5)",
+   "expect": "algebraic d=5",
+   "found": "x^5 - 2",
+   "maxcoeff": "2"
+  },
+  {
+   "name": "pi",
+   "expect": "none",
+   "found": null,
+   "best_degree": 6,
+   "best_maxcoeff": "325792871",
+   "best_residual": "4.01e-51"
+  },
+  {
+   "name": "log 2",
+   "expect": "none",
+   "found": null,
+   "best_degree": 6,
+   "best_maxcoeff": "128614157",
+   "best_residual": "1.53e-51"
+  },
+  {
+   "name": "e/3",
+   "expect": "none",
+   "found": null,
+   "best_degree": 6,
+   "best_maxcoeff": "112761316",
+   "best_residual": "3.76e-51"
+  },
+  {
+   "name": "pi/7 + sqrt2",
+   "expect": "none",
+   "found": null,
+   "best_degree": 5,
+   "best_maxcoeff": "3748660273",
+   "best_residual": "3.17e-51"
+  },
+  {
+   "name": "log(3)/log(2) + 1/pi",
+   "expect": "none",
+   "found": null,
+   "best_degree": 6,
+   "best_maxcoeff": "295219335",
+   "best_residual": "4.01e-51"
+  }
+ ],
+ "brandt_scan": {
+  "N": 60,
+  "hits": [],
+  "max_entry": 21
+ }
+}

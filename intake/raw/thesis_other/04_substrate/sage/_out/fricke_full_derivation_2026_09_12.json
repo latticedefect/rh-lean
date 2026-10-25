@@ -1,0 +1,119 @@
+{
+  "all_pass": true,
+  "checks_passed": 29,
+  "checks": [
+    "fricke_chiral_lift_source_receipt_matches",
+    "fricke_dirac_cell_action_source_receipt_matches",
+    "fricke_existing_phase_match_source_receipt_matches",
+    "fricke_chemical_action_match_source_receipt_matches",
+    "weighted_block_adjoint",
+    "active_hopping_and_golden_polynomial",
+    "odd_subspace_invariant",
+    "even_exits_rank_two",
+    "environment_inverse_identity",
+    "self_energy_is_symmetric",
+    "self_energy_annihilates_odd_carrier",
+    "self_energy_has_even_block_form",
+    "golden_channels_mix_in_environment",
+    "zero_frequency_environment_invertible",
+    "full_zero_energy_determinant_from_exact_schur",
+    "zero_energy_even_block_is_rank_one_laplacian",
+    "zero_energy_odd_block",
+    "critical_parameter_is_exact",
+    "critical_active_parities_solve_both_blocks",
+    "critical_state_solves_full_fifteen_cell_equation",
+    "full_symbolic_block_elimination",
+    "block_eliminator_unit_determinant",
+    "coherent_111_projector",
+    "111_state_is_exact_eigenstate_at_stated_bias",
+    "111_population_ratio",
+    "same_state_in_quarter_phase_frame",
+    "quarter_phase_state_remains_stationary",
+    "quarter_phase_population_preserved",
+    "fixed_bias_limits_flip_probability"
+  ],
+  "source_sha256": "432e095d75c51d972e97db2fb3014290085e9a280e5145adb69731e53dffbd6d",
+  "input_receipt_sha256": {
+    "fricke_chiral_lift_2026_09_12.json": "1fc84e73f6f1cd6809af010ab2eca965d59f8bf37072e9a93417091f24e0b5b5",
+    "fricke_dirac_cell_action_2026_09_12.json": "3a2c92f884e1b76c8440e12f26df95800a8cbd1753a02722c8c4e9723a0327ed",
+    "fricke_existing_phase_match_2026_09_12.json": "4224a61056011cad823596f106a2a0e182984cfbe2d4d0550f317bed013e2ed2",
+    "fricke_chemical_action_match_2026_09_12.json": "c6601cbfdc4c92630d83d6b3359c3795246e98105324b600405de8602f9f0e5a"
+  },
+  "active_order": [
+    4,
+    7,
+    6,
+    8
+  ],
+  "complement_order": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "complement_characteristic_polynomial": "z^11 - 4*z^10 - 8*z^9 + 44*z^8 + 6*z^7 - 146*z^6 + 42*z^5 + 172*z^4 - 54*z^3 - 58*z^2 + 8*z + 3",
+  "self_energy_two_by_two": [
+    [
+      "(2*z^10 - 8*z^9 - 14*z^8 + 80*z^7 + 3*z^6 - 227*z^5 + 55*z^4 + 233*z^3 - 39*z^2 - 63*z)/(z^11 - 4*z^10 - 8*z^9 + 44*z^8 + 6*z^7 - 146*z^6 + 42*z^5 + 172*z^4 - 54*z^3 - 58*z^2 + 8*z + 3)",
+      "(z^7 - 3*z^6 - 7*z^5 + 24*z^4 + 4*z^3 - 31*z^2 - z + 3)/(z^11 - 4*z^10 - 8*z^9 + 44*z^8 + 6*z^7 - 146*z^6 + 42*z^5 + 172*z^4 - 54*z^3 - 58*z^2 + 8*z + 3)"
+    ],
+    [
+      "(z^7 - 3*z^6 - 7*z^5 + 24*z^4 + 4*z^3 - 31*z^2 - z + 3)/(z^11 - 4*z^10 - 8*z^9 + 44*z^8 + 6*z^7 - 146*z^6 + 42*z^5 + 172*z^4 - 54*z^3 - 58*z^2 + 8*z + 3)",
+      "(z^10 - 4*z^9 - 7*z^8 + 41*z^7 - 3*z^6 - 117*z^5 + 61*z^4 + 97*z^3 - 61*z^2 - z + 3)/(z^11 - 4*z^10 - 8*z^9 + 44*z^8 + 6*z^7 - 146*z^6 + 42*z^5 + 172*z^4 - 54*z^3 - 58*z^2 + 8*z + 3)"
+    ]
+  ],
+  "self_energy_at_z3": [
+    [
+      "27/29",
+      "2/29",
+      "27/29",
+      "2/29"
+    ],
+    [
+      "2/29",
+      "25/58",
+      "2/29",
+      "25/58"
+    ],
+    [
+      "27/29",
+      "2/29",
+      "27/29",
+      "2/29"
+    ],
+    [
+      "2/29",
+      "25/58",
+      "2/29",
+      "25/58"
+    ]
+  ],
+  "complement_determinant_at_z3": "1044",
+  "full_zero_energy_determinant": "1044*nu^4 - 5940*nu^2",
+  "critical_parameter": "1/29*root4785",
+  "critical_full_zero_vector": [
+    "43/29",
+    "43/29",
+    "33/29",
+    "53/29",
+    "1/29*root4785 + 2",
+    "43/29",
+    "-1/29*root4785 + 2",
+    "-1/29*root4785 - 3",
+    "1/29*root4785 - 3",
+    "23/29",
+    "13/29",
+    "33/29",
+    "23/29",
+    "-67/29",
+    "-27/29"
+  ],
+  "scope": "Exact finite Brandt elimination and conditional active-carrier Bloch state. No shell-to-spinor or Kerr metric identification is asserted."
+}

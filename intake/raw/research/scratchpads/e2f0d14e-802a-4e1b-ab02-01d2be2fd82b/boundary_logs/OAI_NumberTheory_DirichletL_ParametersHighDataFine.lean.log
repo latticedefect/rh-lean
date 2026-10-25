@@ -1,0 +1,12 @@
+OAI/NumberTheory/DirichletL/ParametersHighDataFine.lean:48:40: error: Application type mismatch: The argument
+  (hbounds j).right.left
+has type
+  437 / 500 * rmin ≤ ell j
+but is expected to have type
+  7 / 8 * rmin ≤ ell j
+in the application
+  And.intro (hbounds j).right.left
+OAI/NumberTheory/DirichletL/ParametersHighDataFine.lean:55:22: error: 'change' tactic failed, pattern
+  sigma + e ≤ 437 / 500 * ellMin
+is not definitionally equal to target
+  sigma + e ≤ 7 / 8 * (7 / 8 * rmin)

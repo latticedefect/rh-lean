@@ -1,0 +1,68 @@
+========================================================================
+ BRANDT MODULE B_2(p): SPECTRUM AND RAMANUJAN BOUND
+========================================================================
+
+§1  SPECTRUM AT p = 167 (H = 15)
+------------------------------------------------------------
+  Dimension H(167) = 15
+  Row sums: [3]
+
+  Eigenvalues (exact):
+    lambda_ 0 =  +3.000000  <- Eisenstein (q+1)
+    lambda_ 1 =  +2.639327
+    lambda_ 2 =  +2.411599
+    lambda_ 3 =  +1.859707
+    lambda_ 4 =  +1.604238
+    lambda_ 5 =  +1.559353
+    lambda_ 6 =  +0.618034  <- orbit-a (golden)
+    lambda_ 7 =  +0.466291
+    lambda_ 8 =  -0.068250
+    lambda_ 9 =  -0.977398
+    lambda_10 =  -1.189287
+    lambda_11 =  -1.326316
+    lambda_12 =  -1.618034  <- orbit-a (golden)
+    lambda_13 =  -2.430348
+    lambda_14 =  -2.548916
+
+§2  RAMANUJAN BOUND: |lambda_cusp| <= 2*sqrt(q) = 2.828427
+------------------------------------------------------------
+  Cuspidal eigenvalues: 14
+  max|lambda_cusp| = 2.639327
+  Ramanujan violations: 0
+  Spectral gap Delta = (sqrt(q)-1)^2 = 0.171573
+
+§3  CHARACTERISTIC POLYNOMIAL FACTORISATION
+------------------------------------------------------------
+  char(B_2(167), T) factors over Q as:
+    (T - 3)^1  (degree 1)  [Eisenstein]
+    (T^2 + T - 1)^1  (degree 2)  [orbit-a, golden pair]
+    (T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9)^1  (degree 12)  [orbit-b]
+
+  Orbit-a polynomial: T^2 + T - 1
+  Discriminant: 5
+  Roots: 1/phi = 0.618034, -phi = -1.618034
+  phi = (1+sqrt(5))/2 = 1.6180339887
+
+§4  ATKIN-LEHNER INVOLUTION W_167
+------------------------------------------------------------
+  W^2 = I: True
+  W = +1 sector: 13 modes
+  W = -1 sector: 2 modes
+  Decomposition: 15 = 13 + 2
+
+§5  RAMANUJAN BOUND ACROSS PRIMES (p = 11 to 9973)
+------------------------------------------------------------
+       p    H  max|cusp|    bound  pass?
+  ----------------------------------------
+      23    3   1.618034 2.828427    YES
+      67    6   2.618034 2.828427    YES
+     107   10   2.510504 2.828427    YES
+     167   15   2.639327 2.828427    YES
+     197   17   2.629112 2.828427    YES
+     263   23   2.570768 2.828427    YES
+     349   29   2.797427 2.828427    YES
+    9973  831   2.816818 2.828427    YES
+
+  Tested: 1221 primes
+  Passed: 1221/1221
+  Ramanujan bound holds at every prime.

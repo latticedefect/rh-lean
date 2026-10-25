@@ -1,0 +1,12 @@
+ROOTLESS SKIP: r(norm 2) = 0   r(norm 4) = 146880  (kissing 146880: True )
+validate L(18): 1.00081554297  direct: 1.00081554297
+validate LOCK at s=18: 1.20206149176  zeta*zeta(s-15): 1.20206149176
+
+THE 3617-LOCK AT ZETA ZEROS (32D, the vapor):
+  rho_1: |lock| = 3.219e-23   |lock|/|L| = 1.916e-29
+  rho_2: |lock| = 1.27e-18   |lock|/|L| = 5.666e-27
+  rho_3: |lock| = 5.191e-16   |lock|/|L| = 2.3e-25
+  CONTROL Re=0.7: |lock|/|L| = 0.1731
+
+ALSO the shifted-factor zeros: zeta(s-15)=0 at s = 15+rho: lock there too:
+  s = 15+rho_1 (Re=15.5): |lock|/|L| = 1.843e-29

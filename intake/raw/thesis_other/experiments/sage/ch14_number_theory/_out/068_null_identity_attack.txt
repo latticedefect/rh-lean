@@ -1,0 +1,45 @@
+==========================================================================
+068: THE NULL-IDENTITY ATTACK
+==========================================================================
+
+S1 — the exact zero mode and its identification:
+  lam^2 |  bottom(A)/scale |  <v0, cosh(y/2)>  |  <v0, e^{-y/2}> | shape-match prev
+    4.5 |    +4.72e-13    |      0.669892     |     0.703089    |  nan
+    6.5 |    -4.75e-14    |      0.742608     |     0.795841    |  0.823711
+    9.5 |    -1.26e-13    |      0.745919     |     0.797044    |  0.871982
+   16.0 |    -1.89e-13    |      0.744489     |     0.826753    |  0.960873
+   25.0 |    -1.66e-13    |      0.227237     |     0.020580    |  0.606124
+   36.0 |    -6.87e-14    |      0.265419     |     0.019300    |  0.987213
+
+S1b — the balance identity on the zero mode (the budget at exact zero):
+  lam^2 |  <v0|MB|v0>   <v0|MP|v0>   <v0|MA|v0>  |  balance residual
+    4.5 |   +1.38162    +0.03166    +1.34997  |  +4.27e-13
+    6.5 |   +2.24725    +0.45375    +1.79350  |  -4.82e-14
+    9.5 |   +2.80733    +0.97601    +1.83132  |  -1.64e-13
+   16.0 |   +3.87511    +1.66514    +2.20997  |  -2.86e-13
+   25.0 |   -0.51836    -1.66749    +1.14913  |  -3.25e-13
+   36.0 |   -0.69158    -1.92452    +1.23294  |  -1.85e-13
+
+S2 — the pole 2x2 Schur complement: det collapse test
+  lam^2 |  det(S)/scale^2  |  tr(S)    | soft eig | hard eig | slack ratio
+    4.5 |    +2.61e-22   |  +0.00000 | +5.63e-13 |  +0.00000 |     670.8
+    6.5 |    -1.21e-23   |  -0.00000 | -5.13e-11 |  +0.00000 |       0.0
+    9.5 |    -8.99e-24   |  -0.00000 | -5.25e-12 |  +0.00000 |       0.9
+   16.0 |    -5.87e-24   |  -0.00000 | -3.85e-11 |  -0.00000 |      -0.0
+   25.0 |    +4.48e-25   |  +0.00000 | +4.57e-13 |  +0.00000 |       7.9
+   36.0 |    -3.78e-24   |  +0.00000 | -5.16e-12 |  +0.00000 |       1.0
+
+S3 — the scalar's anatomy: tr(S) vs the coarse Chebyshev budget
+  (if tr S is O(1)-positive with wide slack while the soft eig rides
+   zero, windowed RH = [the null identity] + [det >= 0 from S2's
+   mechanism] + [ONE coarse scalar] — the fine structure is identity,
+   the inequality is Rosser-Schoenfeld-grade. Read the columns.)
+
+READING (registered): S1 passes iff bottom(A) ~ 1e-12*scale AND the zero
+mode is analytic (cosh-overlap -> 1 or another single named profile,
+shape-coherent across windows). S1b: the balance residual must equal
+bottom*norm (machine zero) — the explicit formula balancing EXACTLY on
+one direction. S2: det(S) at the noise floor at every window with the
+soft eig riding zero and the hard eig O(1). S3: slack ratio >> 1 means
+the remaining inequality is coarse. Kill branches as in the header.
+[JSON -> _out/068_null_identity.json]

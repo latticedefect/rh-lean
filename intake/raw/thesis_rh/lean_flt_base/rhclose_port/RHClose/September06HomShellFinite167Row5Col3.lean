@@ -1,0 +1,20 @@
+/-
+Copyright (c) 2026 the Brandt-FCC-Kerr framework authors.
+Released under Apache 2.0 license.
+-/
+import RHClose.September06HomShellFinite167Core
+
+namespace RHClose.HomShellFinite167
+
+open RHClose.HomShellData167
+
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 8192
+
+theorem certificate_homShell_card_eq_brandt_row_5_col_3 :
+    ((homShell (5 : ClassIndex) (3 : ClassIndex)).card : ℤ) =
+      2 * ClassicalRH.BrandtData.eichlerWeights (3 : ClassIndex) *
+        ClassicalRH.BrandtData.B167 (5 : ClassIndex) (3 : ClassIndex) :=
+  of_decide_eq_true rfl
+
+end RHClose.HomShellFinite167

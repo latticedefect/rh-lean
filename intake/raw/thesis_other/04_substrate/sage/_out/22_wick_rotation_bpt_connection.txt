@@ -1,0 +1,194 @@
+========================================================================
+ WICK ROTATION × BPT ORBIT CONNECTION
+========================================================================
+
+§1 INFLATION TABLE — EXACT VALUES:
+  For each ⟨α,β⟩ value, compute |π(α) - π(β)|² in Q(φ):
+
+  ⟨α,β⟩ =  1: 2 DISTINCT projected distances (NOT universal)
+    |Δ|²_4D = 4 + 0·φ = 4.0000  (10 pairs)
+    |Δ|²_4D = 4 + 4·φ = 10.4721  (10 pairs)
+
+  ⟨α,β⟩ =  0: 5 DISTINCT projected distances (NOT universal)
+    |Δ|²_4D = 8 + -4·φ = 1.5279  (1 pairs)
+    |Δ|²_4D = 8 + 0·φ = 8.0000  (4 pairs)
+    |Δ|²_4D = 8 + 4·φ = 14.4721  (6 pairs)
+    |Δ|²_4D = 8 + 8·φ = 20.9443  (4 pairs)
+    |Δ|²_4D = 8 + 12·φ = 27.4164  (5 pairs)
+
+  ⟨α,β⟩ = -1: 4 DISTINCT projected distances (NOT universal)
+    |Δ|²_4D = 12 + 4·φ = 18.4721  (4 pairs)
+    |Δ|²_4D = 12 + 8·φ = 24.9443  (6 pairs)
+    |Δ|²_4D = 12 + 12·φ = 31.4164  (6 pairs)
+    |Δ|²_4D = 12 + 16·φ = 37.8885  (4 pairs)
+
+  ⟨α,β⟩ = -2: 2 DISTINCT projected distances (NOT universal)
+    |Δ|²_4D = 16 + 0·φ = 16.0000  (10 pairs)
+    |Δ|²_4D = 16 + 16·φ = 41.8885  (10 pairs)
+
+
+§2 BPT ORBITAL FREQUENCIES vs INFLATION RATIOS:
+    radius  orbit            Ω·M              framework           
+  ──────────────────────────────────────────────────────────────
+  r = 1M   horizon          1/2              Z_B/Z_A
+  r = 2M   ergosphere       —                —
+  r = 4M   retro photon     1/7 = 1/b        1/b (retrograde)
+  r = 4M   pro photon       1/9 = 1/n_c²     1/h^v(F₄)
+  r = 9M   retro ISCO       1/26 = 1/2N₊     1/2N₊
+  r = 9M   pro ISCO         1/28 = 1/σ₁b     1/dim SO(8)
+
+§3 THE NEWMAN-JANIS SHIFT:
+  The Newman-Janis complex shift: z → z + ia
+  For extremal Kerr: a = M, so z → z + iM
+  In the root lattice: the shift by ia in the spin-plane direction
+  maps Shell 1 (rational, |π|² = σ₁) to Shell 2 (golden, |π|² = σ₁φ²)
+
+  The shift magnitude:
+  |Shell 2|² - |Shell 1|² = σ₁φ² - σ₁ = σ₁(φ² - 1) = σ₁·φ = 4·φ
+  = 6.4721
+
+  The shift IS σ₁·φ — the Brandt trace times the golden ratio
+  = the orbit-a eigenvalue φ weighted by the per-type neighbor count σ₁
+
+  Norm ratio: |Shell 2|²/|Shell 1|² = σ₁φ²/σ₁ = φ²
+  = φ + 1 = 2.618034
+  This IS the golden recursion φ² = φ + 1
+  The meson eigenvalue on the B↔R block (§7.7.1c)
+
+§4 THE DOUBLE COPY:
+  Kerr-Schild: g_μν = η_μν + k_μ k_ν φ(r)
+  √Kerr gauge: A_μ = c_a k_μ φ(r)
+  Double copy: k_μ → k_μ k_ν  (rapidity w → 2w)
+
+  In the shells:
+    √Kerr (gauge):   one golden shift, norm → σ₁·φ   (Shell 1½)
+    Kerr (gravity):  squared shift, norm → σ₁·φ²     (Shell 2)
+    Ratio: φ²/φ = φ  (one more golden fold for gravity)
+
+  The double-copy depth doubling n_e → 2n_e = 107 → 214:
+    EM coupling:      α ~ φ^{-107}  (one golden shift from Planck)
+    Gravity coupling: G ~ φ^{-214}  (two golden shifts = squared)
+    The gauge-to-gravity ratio is one MORE golden fold
+
+§5 KERR-SCHILD PROFILE AT BPT RADII (§4.1.6):
+  φ(r̃, θ) = 2r̃ / (r̃² + cos²θ)  at extremal a = M
+
+   r/M  orbit         angle           φ(r,θ)  = framework
+  ───────────────────────────────────────────────────────
+     1  horizon       equatorial           2  σ₁^(b)
+     1  horizon       polar                1  unit
+     2  ergosphere    equatorial           1  unit
+     2  ergosphere    polar              4/5  σ₁/S
+     4  photon        equatorial         1/2  Z_B/Z_A
+     4  photon        polar             8/17  rank(E₈)/H(197)
+     9  ISCO          equatorial         2/9  σ₁^(b)/n_c²
+     9  ISCO          polar             9/41  n_c²/(σ₁²+S²)
+
+§6 INFLATION RATIOS vs BPT FREQUENCIES:
+  From §1:
+    ip = +1 inflation: 2 = q = σ₁^(b)
+    ip =  0 inflation: 2 + φ = φ² + 1 = 3.6180
+    ip = -2 inflation: 2φ + 3 = 2φ² + 1 = 6.2361
+
+  BPT frequency denominators: {7, 9, 26, 28} = {b, n_c², 2N₊, σ₁·b}
+
+  ip = +1 inflation = 2 = 1/(horizon pro frequency 1/2)
+  ip = +1 → the HORIZON. Neighbors map to the horizon radius.
+
+  ip = 0 inflation = 2 + φ = φ² + 1
+  reciprocal = 1/(φ² + 1) = 0.276393
+  = 1/φ⁴ × φ² = φ²/(φ⁴ + φ²) ...
+  = (φ-1)/(φ+1) × 1/φ? Let's check: 0.145898
+  Actually: 1/(φ²+1) = 0.276393
+  φ - 1 = 1/φ = 0.618034
+  (3-φ)/S = 0.276393
+
+  KEY: (2+φ)(3-φ) = 5.0000 = S = 5!
+  The NORM of (2+φ) in Q(φ) is S = 5 = the coplanar count!
+  So 1/(2+φ) = (3-φ)/S
+
+  (2φ+3)(5-2φ) = 11.0000
+  = 25 - 4φ² - 6φ + ... let me compute exactly:
+  (2φ+3)(5-2φ) = 10φ - 4φ² + 15 - 6φ = 4φ - 4φ² + 15
+  Using φ² = φ+1: = 4φ - 4(φ+1) + 15 = 4φ - 4φ - 4 + 15 = 11 = β₀!
+  The NORM of (2φ+3) in Q(φ) is β₀ = 11 = the matter prime!
+
+  Norm of 2 (the neighbor inflation) = 4 = σ₁
+
+  THE PATTERN:
+    ⟨α,β⟩ = +1: inflation norm in Q(φ) = σ₁ = 4
+    ⟨α,β⟩ =  0: inflation norm in Q(φ) = S  = 5
+    ⟨α,β⟩ = -2: inflation norm in Q(φ) = β₀ = 11
+
+§7 THE INFLATION NORMS ARE (sigma1, S, beta0) = (4, 5, 11):
+  σ₁ = 4 (leg 1 of the Pythagorean triple)
+  S  = 5 (hypotenuse)
+  β₀ = 11 = 2S + 1 (the matter prime, the 24D spin count)
+
+  n_c = 3 (the other leg) is MISSING from the inflation norms —
+  because n_c is the COLOR count, and the golden fold preserves
+  the color structure (it acts within each color plane, not between them).
+
+  The inflation norms (sigma1, S, beta0) = (4, 5, 11) sum to:
+  σ₁ + S + β₀ = 20 = σ₁ · S = 20
+  = 20 = the gauge-kinetic walk count N_B2 (Ch10 §10.1.3)
+
+§8 THE WICK ROTATION ANGLE:
+  cos²θ_Wick = σ₁/(σ₁ + σ₁φ²) = 1/(1+φ²) = 0.276393
+  sin²θ_Wick = φ²/(1+φ²) = 0.723607
+  tan²θ_Wick = φ²
+  θ_Wick = arctan(φ) = 58.2825°
+
+  θ_Wick = 58.28°
+  90° - θ_Wick = 31.72°
+  2·θ_Wick = 116.57°
+  360°/θ_Wick = 6.18
+
+  The complement 90° - arctan(φ) = arctan(1/φ) = 31.72°
+  = arctan(φ-1) (since 1/φ = φ-1)
+
+  Magic angle (§4.1.3): arccos(1/√3) = 54.74°
+  Wick angle: arctan(φ) = 58.28°
+  Difference: 3.55°
+  = 3.5469° ≈ 6.48% of magic angle
+
+§9 THE ip = -1 INFLATION:
+
+========================================================================
+ SUMMARY
+========================================================================
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/04_substrate/sage/22_wick_rotation_bpt_connection.sage.py", line 371, in <module>
+    The Q(φ)-norms of the inflation ratios are {(sigma1, S, beta0)} = (4, 5, 11)
+                                                            ^^^^^
+NameError: name 'beta0' is not defined
+  = 3.5469° ≈ 6.48% of magic angle
+
+§9 THE ip = -1 INFLATION:
+
+========================================================================
+ SUMMARY
+========================================================================
+
+  THE GOLDEN FOLD INFLATION TABLE:
+
+  ⟨α,β⟩  |  inflation ratio  |  exact in Q(φ)  |  NORM in Q(φ)
+  ───────┼───────────────────┼─────────────────┼──────────────
+    +1   |  2 = q            |  2 + 0·φ        |  σ₁ = 4
+     0   |  2 + φ = φ²+1     |  2 + 1·φ        |  S  = 5
+    -2   |  2φ+3 = 2φ²+1    |  3 + 2·φ        |  β₀ = 11
+
+  The Q(phi)-norms of the inflation ratios are (sigma1, S, beta0) = (4, 5, 11)
+  = the Pythagorean triple legs + the matter prime
+  and they sum to σ₁ · S = 20 = the gauge-kinetic walk count.
+
+  The Wick rotation angle = arctan(φ) = 58.28°
+  (3.5° above the magic angle arccos(1/√3) = 54.74°)
+
+  The golden fold IS the Wick rotation of the E₈ lattice:
+  - Shell _sage_const_1  (norm σ₁, rational) = Euclidean/crystallographic
+  - Shell _sage_const_2  (norm σ₁φ², golden) = Lorentzian/quasicrystalline
+  - The Newman-Janis shift z → z+ia maps between them
+  - The shift magnitude is σ₁·φ (trace × golden ratio)
+  - The double copy squares the shift: φ → φ²
+

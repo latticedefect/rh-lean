@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']],
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The root</title>
+<link rel="next" href="ch-windows.html" title="Windows and the Weil form" />
+<link rel="prev" href="index.html" title="The Riemann Hypothesis via Weil Positivity" />
+<link rel="up" href="index.html" title="The Riemann Hypothesis via Weil Positivity" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The Riemann Hypothesis via Weil Positivity</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class=" active current">
+  <a href="ch-root.html"><span class="toc_ref">1</span> <span class="toc_entry">The root</span></a>
+ </li>
+<li class="">
+  <a href="ch-windows.html"><span class="toc_ref">2</span> <span class="toc_entry">Windows and the Weil form</span></a>
+ </li>
+<li class="">
+  <a href="ch-hadamard.html"><span class="toc_ref">3</span> <span class="toc_entry">The Hadamard layer</span></a>
+ </li>
+<li class="">
+  <a href="ch-retirement.html"><span class="toc_ref">4</span> <span class="toc_entry">Retiring the citation</span></a>
+ </li>
+<li class="">
+  <a href="ch-confluence.html"><span class="toc_ref">5</span> <span class="toc_entry">The confluence: the symmetric-operator route</span></a>
+ </li>
+<li class="">
+  <a href="ch-arch.html"><span class="toc_ref">6</span> <span class="toc_entry">The archimedean place</span></a>
+ </li>
+<li class="">
+  <a href="ch-carriers.html"><span class="toc_ref">7</span> <span class="toc_entry">Carriers, certificates, and the lattice model</span></a>
+ </li>
+<li class="">
+  <a href="ch-certificate.html"><span class="toc_ref">8</span> <span class="toc_entry">The certificate route to Stability</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref">9</span> <span class="toc_entry">The sphere-packing ground</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">10</span> <span class="toc_entry">The reconnection wave</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">11</span> <span class="toc_entry">The second route and the weld</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">12</span> <span class="toc_entry">The wave: the payment’s floor and the formula’s spine</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">13</span> <span class="toc_entry">The final wave: the formula’s four sides and the Monster</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="ch:root">1 The root</h1>
+
+<p>The tree proves the Riemann Hypothesis from two inputs and nothing else: Weil’s positivity criterion (the one citation, Weil 1952) and the Stability statement (the one open socket — the mathematics of the confluence). Everything else in this blueprint exists to support, verify, or retire those two nodes. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:rh">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">1</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-root.html#def:rh">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.RiemannHypothesis" class="lean_decl">RiemannHypothesis.RiemannHypothesis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  The <em>Riemann Hypothesis</em>: every nontrivial zero of the Riemann zeta function (a zero in the open critical strip \(0 \lt  \Re s \lt  1\)) has real part \(\tfrac 12\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:stability-hyp">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-root.html#def:stability-hyp">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.StabilityHypothesis" class="lean_decl">RiemannHypothesis.StabilityHypothesis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  <em>Vacuum stability</em>: for every level \(x \gt  1\) and every window \(g\) at level \(x\), the Weil form is nonnegative: \(0 \le W_x(g)\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:weil-criterion">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">3</span>
+    <span class="theorem_thmtitle">Weil’s criterion; the one citation</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-root.html#thm:weil-criterion">#</a>
+    
+    <a class="icon proof" href="ch-root.html#a0000000007"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.weil_criterion_windows" class="lean_decl">RiemannHypothesis.weil_criterion_windows</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Vacuum stability implies the Riemann Hypothesis. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000007">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Cited: Weil 1952 / Guinand 1948. Carried as the tree’s single named axiom. Its retirement is Chapter&#160;<a href="ch-retirement.html">4</a>: the explicit formula plus the knife localization make this a theorem, at which point the axiom is replaced by its own proof. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:stability">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">4</span>
+    <span class="theorem_thmtitle">Stability — the open socket</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-root.html#thm:stability">#</a>
+    
+    <a class="icon proof" href="ch-root.html#a0000000008"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.TheProof.stability" class="lean_decl">RiemannHypothesis.TheProof.stability</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   Vacuum stability holds: \(0 \le W_x(g)\) for every level \(x \gt  1\) and every window \(g\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000008">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> Open — the confluence’s own mathematics. The route in the tree is the certificate reduction (Theorem&#160;<a href="ch-certificate.html#thm:stability-of-certificate">83</a>, proved): it suffices to exhibit one window certificate per level. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:rh">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">5</span>
+    <span class="theorem_thmtitle">The root</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-root.html#thm:rh">#</a>
+    
+    <a class="icon proof" href="ch-root.html#a0000000009"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="/find/#doc/RiemannHypothesis.TheProof.riemann_hypothesis" class="lean_decl">RiemannHypothesis.TheProof.riemann_hypothesis</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>   The Riemann Hypothesis holds. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000009">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> One application: Weil’s criterion applied to Stability. The Lean term is literally <span class="ttfamily">vacuum_stability_implies_rh stability</span>; its kernel print is the standard trio plus the citation plus the one socket, and nothing else. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="index.html" title="The Riemann Hypothesis via Weil Positivity"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The Riemann Hypothesis via Weil Positivity"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="ch-windows.html" title="Windows and the Weil form"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

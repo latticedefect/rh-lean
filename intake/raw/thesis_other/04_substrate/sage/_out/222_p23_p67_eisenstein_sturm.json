@@ -1,0 +1,1336 @@
+{
+  "Eisenstein_form": "(p*E2(p*z)-E2(z))/24",
+  "all_pass": true,
+  "check_count": 298,
+  "checks": [
+    {
+      "name": "input_receipts_pass",
+      "passed": true
+    },
+    {
+      "name": "allprime_source_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "mod11_ideal_has_norm11",
+      "passed": true
+    },
+    {
+      "name": "phi_reduces_to_four",
+      "passed": true
+    },
+    {
+      "name": "golden_minpoly_mod11",
+      "passed": true
+    },
+    {
+      "name": "Fricke_endpoint_plus_23",
+      "passed": true
+    },
+    {
+      "name": "one_dimensional_Eisenstein_23",
+      "passed": true
+    },
+    {
+      "name": "Eisenstein_qexp_formula_23",
+      "passed": true
+    },
+    {
+      "name": "Eisenstein_constant_vanishes_mod11_23",
+      "passed": true
+    },
+    {
+      "name": "PARI_level_weight_23",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_23_0",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_23_1",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_23_2",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_23_3",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_23_4",
+      "passed": true
+    },
+    {
+      "name": "newform_normalized_23",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_golden_dim_23",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_23_1",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_23_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_23_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_23_4",
+      "passed": true
+    },
+    {
+      "name": "Fricke_endpoint_plus_67",
+      "passed": true
+    },
+    {
+      "name": "one_dimensional_Eisenstein_67",
+      "passed": true
+    },
+    {
+      "name": "Eisenstein_qexp_formula_67",
+      "passed": true
+    },
+    {
+      "name": "Eisenstein_constant_vanishes_mod11_67",
+      "passed": true
+    },
+    {
+      "name": "PARI_level_weight_67",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_0",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_1",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_2",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_3",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_4",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_5",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_6",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_7",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_8",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_9",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_10",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_11",
+      "passed": true
+    },
+    {
+      "name": "Sturm_coefficient_mod11_67_12",
+      "passed": true
+    },
+    {
+      "name": "newform_normalized_67",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_golden_dim_67",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_1",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_4",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_6",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_8",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_9",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_10",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_11",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_newform_action_67_12",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_2",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_3",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_5",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_7",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_11",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_13",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_17",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_19",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_29",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_31",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_37",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_41",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_43",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_47",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_53",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_59",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_61",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_67",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_71",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_73",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_79",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_83",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_89",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_97",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_101",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_103",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_107",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_109",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_113",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_127",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_131",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_137",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_139",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_149",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_151",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_157",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_163",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_167",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_173",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_179",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_181",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_191",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_193",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_197",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_199",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_211",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_223",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_227",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_229",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_233",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_239",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_241",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_251",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_257",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_263",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_269",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_271",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_277",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_281",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_283",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_293",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_307",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_311",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_313",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_317",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_331",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_337",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_347",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_349",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_353",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_359",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_367",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_373",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_379",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_383",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_389",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_397",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_401",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_409",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_419",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_421",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_431",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_433",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_439",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_443",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_449",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_457",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_461",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_463",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_467",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_479",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_487",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_491",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_499",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_503",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_509",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_521",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_523",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_541",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_547",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_557",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_563",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_569",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_571",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_577",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_587",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_593",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_599",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_601",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_607",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_613",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_617",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_619",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_631",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_641",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_643",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_647",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_653",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_659",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_661",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_673",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_23_677",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_2",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_3",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_5",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_7",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_11",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_13",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_17",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_19",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_23",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_29",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_31",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_37",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_41",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_43",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_47",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_53",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_59",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_61",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_71",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_73",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_79",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_83",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_89",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_97",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_101",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_103",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_107",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_109",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_113",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_127",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_131",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_137",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_139",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_149",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_151",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_157",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_163",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_167",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_173",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_179",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_181",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_191",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_193",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_197",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_199",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_211",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_223",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_227",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_229",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_233",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_239",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_241",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_251",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_257",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_263",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_269",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_271",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_277",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_281",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_283",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_293",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_307",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_311",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_313",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_317",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_331",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_337",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_347",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_349",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_353",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_359",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_367",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_373",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_379",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_383",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_389",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_397",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_401",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_409",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_419",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_421",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_431",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_433",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_439",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_443",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_449",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_457",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_461",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_463",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_467",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_479",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_487",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_491",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_499",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_503",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_509",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_521",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_523",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_541",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_547",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_557",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_563",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_569",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_571",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_577",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_587",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_593",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_599",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_601",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_607",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_613",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_617",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_619",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_631",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_641",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_643",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_647",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_653",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_659",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_661",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_673",
+      "passed": true
+    },
+    {
+      "name": "extended_prime_Eisenstein_67_677",
+      "passed": true
+    },
+    {
+      "name": "joint_good_prime_difference_ideal_is_exactly_mod11_place",
+      "passed": true
+    }
+  ],
+  "extended_prime_cutoff": 677,
+  "input_sha256": {
+    "216_golden_PQ_shell_sweep.json": "7af5e388b061704b5584024a1d982a811e3ed0d6071a53aa8b90c15ddb2c40e5",
+    "221_all_primes_to_677_cross_level.json": "1c027301427d40766b0d9c10ba6368c3b4e52c6b1cb58a8c4c9f5534ef9f3fb3"
+  },
+  "levels": [
+    {
+      "Eisenstein_constant": "11/12",
+      "P": 23,
+      "Sturm_bound": 4,
+      "coefficients_through_bound": [
+        {
+          "Eisenstein": "11/12",
+          "difference_mod_ideal_zero": true,
+          "n": 0,
+          "newform": "0"
+        },
+        {
+          "Eisenstein": "1",
+          "difference_mod_ideal_zero": true,
+          "n": 1,
+          "newform": "1"
+        },
+        {
+          "Eisenstein": "3",
+          "difference_mod_ideal_zero": true,
+          "n": 2,
+          "newform": "phi - 1"
+        },
+        {
+          "Eisenstein": "4",
+          "difference_mod_ideal_zero": true,
+          "n": 3,
+          "newform": "-2*phi + 1"
+        },
+        {
+          "Eisenstein": "7",
+          "difference_mod_ideal_zero": true,
+          "n": 4,
+          "newform": "-phi"
+        }
+      ],
+      "pari_orbit": 1,
+      "weight": 2
+    },
+    {
+      "Eisenstein_constant": "11/4",
+      "P": 67,
+      "Sturm_bound": 12,
+      "coefficients_through_bound": [
+        {
+          "Eisenstein": "11/4",
+          "difference_mod_ideal_zero": true,
+          "n": 0,
+          "newform": "0"
+        },
+        {
+          "Eisenstein": "1",
+          "difference_mod_ideal_zero": true,
+          "n": 1,
+          "newform": "1"
+        },
+        {
+          "Eisenstein": "3",
+          "difference_mod_ideal_zero": true,
+          "n": 2,
+          "newform": "phi - 1"
+        },
+        {
+          "Eisenstein": "4",
+          "difference_mod_ideal_zero": true,
+          "n": 3,
+          "newform": "phi"
+        },
+        {
+          "Eisenstein": "7",
+          "difference_mod_ideal_zero": true,
+          "n": 4,
+          "newform": "-phi"
+        },
+        {
+          "Eisenstein": "6",
+          "difference_mod_ideal_zero": true,
+          "n": 5,
+          "newform": "-2*phi + 3"
+        },
+        {
+          "Eisenstein": "12",
+          "difference_mod_ideal_zero": true,
+          "n": 6,
+          "newform": "1"
+        },
+        {
+          "Eisenstein": "8",
+          "difference_mod_ideal_zero": true,
+          "n": 7,
+          "newform": "-phi + 1"
+        },
+        {
+          "Eisenstein": "15",
+          "difference_mod_ideal_zero": true,
+          "n": 8,
+          "newform": "-2*phi + 1"
+        },
+        {
+          "Eisenstein": "13",
+          "difference_mod_ideal_zero": true,
+          "n": 9,
+          "newform": "phi - 2"
+        },
+        {
+          "Eisenstein": "18",
+          "difference_mod_ideal_zero": true,
+          "n": 10,
+          "newform": "3*phi - 5"
+        },
+        {
+          "Eisenstein": "12",
+          "difference_mod_ideal_zero": true,
+          "n": 11,
+          "newform": "1"
+        },
+        {
+          "Eisenstein": "28",
+          "difference_mod_ideal_zero": true,
+          "n": 12,
+          "newform": "-phi - 1"
+        }
+      ],
+      "pari_orbit": 2,
+      "weight": 2
+    }
+  ],
+  "prime_ideal": "(11, phi-4) in Z[phi], phi^2-phi-1=0",
+  "prime_ideal_norm": 11,
+  "scope": "Exact finite q-expansion checks through Sturm bounds 4 and 12 plus all good primes through 677. All-coefficient conclusion uses the classical Sturm theorem and modularity of the stated forms; no Lean port.",
+  "source_sha256": "39d44ef73692040900a6037cee5d3e3573f50ecc8eab50f4ecd2c6410d857713"
+}

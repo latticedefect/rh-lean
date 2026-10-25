@@ -1,0 +1,56 @@
+=== 1. even unimodular lattices in dimension 8k ===
+     d     even unimodular lattices      roots    kissing no.
+     8                          E_8        240            240
+    16           E_8+E_8 and D_16^+        480           4320
+    24 the 24 Niemeier lattices; Le          0         196560
+
+  d = 8  : exactly ONE lattice
+  d = 16 : exactly TWO  <- the only rung with a bifurcation; the heterotic pair
+  d = 24 : twenty-four, and exactly one of them (Leech) has NO roots
+  -> 16 is distinguished as the unique rung with more than one and fewer than many.
+
+=== 2. theta series: modular forms of weight d/2 for SL_2(Z) ===
+     d   weight      dim M_k      dim S_k reading
+     8        4            1            0 pure vacuum
+    16        8            1            0 pure vacuum
+    24       12            2            1 first cusp form (Delta)
+    32       16            2            1 cuspidal
+    40       20            2            1 cuspidal
+
+  the theta series of an even unimodular lattice in dim d is a modular form
+  of weight d/2 for the FULL modular group. So the lattice is determined by
+  its theta up to the cuspidal ambiguity, and:
+     d = 8, 16 : dim S = 0  -> theta is FORCED (E_4 and E_4^2 = E_8)
+     d = 24    : dim S = 1  -> a one-parameter cuspidal freedom, spanned by Delta
+  -> matter (the cuspidal part) first exists at d = 24. 8 and 16 are pure vacuum.
+
+=== 3. the fold: real dimension 8k, Z[phi]-rank 4k ===
+d = 8k          k    Z[phi]-rank         MP spins          MP axes
+     8          1              4                3                4
+    16          2              8                7                8
+    24          3             12               11               12
+
+  Z[phi]-rank == Myers-Perry equal-spin axis count at every rung : True
+  ranks 4, 8, 12 ; spins 3, 7, 11 ; axes 4, 8, 12
+  (E_8 IS the icosian ring: rank 4 over Z[phi]. Leech has the icosian
+   construction as a Z[phi]-module of rank 12 -- Wilson's construction.)
+
+=== 4. the Elser-Sloane fold at d = 8, recomputed ===
+  the two shells sit at squared radii 1 -+ 1/sqrt5 :
+     inner : 0.552786404500042061
+     outer : 1.44721359549995794
+     ratio : 2.61803398874989485    phi^2 = 2.61803398874989485
+     ratio == phi^2 ?  True
+  120 + 120 = 240, each shell a 600-cell; exchanged by sqrt5 -> -sqrt5.
+
+=== 5. the transition rung as a complexification ===
+  d =  8  =  8 real =  4 complex ; Z[phi]-rank  4
+  d = 16  = 16 real =  8 complex ; Z[phi]-rank  8
+  d = 24  = 24 real = 12 complex ; Z[phi]-rank 12
+
+  16 real = 8 complex: the transition rung is the boundary rung's dimension
+  count again, once complexified. 24 = 16 + 8 = 8 + 8 + 8.
+  STATUS: the arithmetic above is exact; reading it as bulk/boundary with
+  complex bulk time is an INTERPRETATION and is not tested here.
+
+json written

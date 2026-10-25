@@ -1,0 +1,37 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WeightedJumpIdentity.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WeightedJumpIdentity.lean",
+      "theorem_name": "RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WeightedWeilIdentity.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WeightedWeilIdentity.lean",
+      "theorem_name": "RHClose.WeightedWeilIdentity.summable_weightedLevyTerm"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/WeightedWeilIdentity.lean",
+      "theorem_name": "RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder"
+    }
+  }
+]

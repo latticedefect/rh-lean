@@ -1,0 +1,444 @@
+1 Endpoint 109 /-! ## The certificate at boundary `7/8 − 1/48000`, short length `l_y = 23/48 − 1/4000`
+1 Supremum 10 def continuationMargin (β ω σ : ℝ) : ℝ := min (β - 7 / 8 - ω) σ
+1 Supremum 13 (hω : ω < β - 7 / 8) (hσ : 0 < σ) :
+1 Supremum 18 continuationMargin β ω σ ≤ β - 7 / 8 - ω :=
+1 Supremum 26 7 / 8 < β - continuationMargin β ω σ := by
+1 Supremum 31 max (7 / 8 + c + ω) (β + c - σ) =
+1 Supremum 34 rcases le_total (β - 7 / 8 - ω) σ with h | h
+1 Supremum 42 have h : (7 / 8 : ℝ) + -(11 / 16) = 3 / 16 := by norm_num
+1 Supremum 70 (hbound : 7 / 8 < sSup S →
+1 Supremum 71 ∃ ω σ : ℝ, ω < sSup S - 7 / 8 ∧ 0 < σ ∧
+1 Supremum 73 sSup S ≤ 7 / 8 := by
+1 Supremum 81 (hbound : 7 / 8 < sSup (insert (1 / 2 : ℝ) S) →
+1 Supremum 82 ∃ ω σ : ℝ, 0 < ω ∧ ω < sSup (insert (1 / 2 : ℝ) S) - 7 / 8 ∧
+1 Supremum 85 sSup (insert (1 / 2 : ℝ) S) ≤ 7 / 8 := by
+2 Continuation 38 (hJ : J =O[atTop] (fun x : ℝ => x ^ (7 / 8 + c + ω)))
+2 Continuation 44 common_signal_bound J f (7 / 8 + c + ω) (β + c - σ) hJ herror
+2 Continuation 136 (hH : AnalyticOnNhd ℂ H {s : ℂ | 7 / 8 < s.re})
+2 Continuation 137 (hcontract : ∀ s : ℂ, 7 / 8 < s.re → ‖H s - 1‖ ≤ (1 / 2 : ℝ))
+2 Continuation 140 (hJ : J =O[atTop] (fun x : ℝ => x ^ (7 / 8 + c + ω)))
+4 ParametersCentralBudget 11 (13/16:ℝ)+t+2*t≤7/8 ∧ (7/8:ℝ)≤37/42 ∧ t≤3/16 ∧
+5 ParametersHighData 26 slots_bounds : ∀j,0<ell j ∧ (7/8)*rmin≤ell j ∧ ell j≤(1/200)*t
+5 ParametersHighData 46 window_budget : sigma+e≤(7/8)*((7/8)*rmin)
+5 ParametersHighData 55 exists_physical_slot_lengths (1/200) (7/8) t t (by norm_num) (by norm_num) ht ht
+5 ParametersHighData 63 let ellMin := (7/8:ℝ)*rmin
+5 ParametersHighData 94 window_budget:=by change sigma+e≤(7/8)*ellMin;linarith only [hsell, heell, hmin]
+226 Hecke.ZeroSupremum 65 (hbound : 7 / 8 < beta →
+226 Hecke.ZeroSupremum 66 ∃ ω σ : ℝ, 0 < ω ∧ ω < beta - 7 / 8 ∧ 0 < σ ∧
+226 Hecke.ZeroSupremum 70 beta ≤ 7 / 8 := by
+226 Hecke.Dirichlet 159 (hH : ∀ (η : Character) (s : ℂ), (7/8 : ℝ) < s.re →
+226 Hecke.Dirichlet 161 (χ : DirichletCharacter ℂ q) (s : ℂ) (hs : (7/8 : ℝ) < s.re)
+226 Hecke.Dirichlet 172 (hH : ∀ (η : Character) (s : ℂ), (7/8 : ℝ) < s.re →
+226 Hecke.Dirichlet 174 (s : ℂ) (hs : (7/8 : ℝ) < s.re) : riemannZeta s ≠ 0 := by
+228 Detector.EulerRegion 19 (hx : (7/8:ℝ) ≤ x.re) (hw : (19/20:ℝ) ≤ w.re) (hz : (33/200:ℝ) ≤ z.re) :
+228 Detector.EulerRegion 35 have hD : ‖D‖ ≤ Q ^ (-(7/8:ℝ)) :=
+229 PrincipalSlotEstimate 24 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 39 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 47 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 54 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 141 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 142 ‖principalMarked Q A η s + coordD Q η 1 s‖ ≤ 28 * Q ^ (-(7 / 8 : ℝ)) ∧
+229 PrincipalSlotEstimate 144 28 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 179 have hRT : ‖coordR Q A s (1 / 6)‖ ≤ Q ^ (-(7 / 8 : ℝ)) :=
+229 PrincipalSlotEstimate 181 have hKV : ‖coordK Q η s 1‖ * ‖coordV Q (1 / 6)‖ ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 187 Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 193 (‖coordK Q η s 1‖ * ‖coordV Q (1 / 6)‖) ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 208 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 210 720 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 224 have hVT : ‖coordV Q (1 / 6)‖ ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 226 have hDT : ‖coordD Q η 1 s‖ ≤ Q ^ (-(7 / 8 : ℝ)) :=
+229 PrincipalSlotEstimate 234 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 235 ‖principalSlot Q A η s + 1‖ ≤ 1440 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 246 _ ≤ (720 * Q ^ (-(7 / 8 : ℝ))) * 2 := mul_le_mul he hi (norm_nonneg _) (by positivity)
+229 PrincipalSlotEstimate 262 (hQ : 480 ≤ (Ideal.absNorm (Ideal.span {p}) : ℝ)) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 265 1440 * (Ideal.absNorm (Ideal.span {p}) : ℝ) ^ (-(7 / 8 : ℝ)) :=
+229 PrincipalSlotEstimate 300 (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 303 (1440 * P ^ (-(7 / 8 : ℝ))) * ∑ i ∈ S, w i := by
+229 PrincipalSlotEstimate 392 (s : ℂ) (P : ℝ) (hP : 480 ≤ P) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 400 (1 + 1440 * P ^ (-(7 / 8 : ℝ))) ^ S.card - 1 := by
+229 PrincipalSlotEstimate 410 (hQ : 480 ≤ Q) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 425 (hQ : 480 ≤ Q) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 436 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 462 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 469 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 488 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re) :
+229 PrincipalSlotEstimate 490 (Q : ℂ) ^ (-1 : ℂ) + 1‖ ≤ 1440 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 496 (s : ℂ) (P : ℝ) (hP : 480 ≤ P) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 497 (hsmall : 1440 * P ^ (-(7 / 8 : ℝ)) ≤ 1)
+229 PrincipalSlotEstimate 505 S.card * 2 ^ S.card * (1440 * P ^ (-(7 / 8 : ℝ))) :=
+229 PrincipalSlotEstimate 524 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 539 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 548 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 556 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 565 (hQ : 480 ≤ Q) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 576 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 578 ‖regionMarked Q A η s w z + coordD Q η 1 s‖ ≤ 28 * Q ^ (-(7 / 8 : ℝ)) ∧
+229 PrincipalSlotEstimate 580 28 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 601 have hRT : ‖coordR Q A s z‖ ≤ Q ^ (-(7 / 8 : ℝ)) := hR.trans (hpow _ _ (by linarith))
+229 PrincipalSlotEstimate 602 have hKV : ‖coordK Q η s w‖ * ‖coordV Q z‖ ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 607 have hBR : ‖star η * (Q : ℂ) ^ s‖ * ‖coordR Q A s z‖ ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 613 Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 629 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 632 720 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 639 have hVT : ‖coordV Q z‖ ≤ Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 641 have hDT : ‖coordD Q η 1 s‖ ≤ Q ^ (-(7 / 8 : ℝ)) :=
+229 PrincipalSlotEstimate 650 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 652 ‖regionSlot Q A η s w z + 1‖ ≤ 1440 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 663 _ ≤ (720 * Q ^ (-(7 / 8 : ℝ))) * 2 := mul_le_mul he hi (norm_nonneg _) (by positivity)
+229 PrincipalSlotEstimate 670 (hQ : 480 ≤ Q) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 682 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 709 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 717 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 737 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 740 (Q : ℂ) ^ (-w) + 1‖ ≤ 1440 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 745 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ = 1) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 747 ‖regionSlot Q A η s w z‖ ≤ 1 + 1440 * Q ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 757 (hs : 7 / 8 ≤ s.re) (hw : 19 / 20 ≤ w.re) (hz : 33 / 200 ≤ z.re) :
+229 PrincipalSlotEstimate 759 (1 + 1440 * P ^ (-(7 / 8 : ℝ))) * ∑ i ∈ S, b i * (Q i) ^ (z.re - 1) := by
+229 PrincipalSlotEstimate 763 _ ≤ ∑ i ∈ S, (1 + 1440 * P ^ (-(7 / 8 : ℝ))) * (b i * (Q i) ^ (z.re - 1)) := by
+229 PrincipalSlotEstimate 768 have he' : ‖regionSlot (Q i) (A i) (η i) s w z‖ ≤ 1 + 1440 * P ^ (-(7 / 8 : ℝ)) := by
+229 PrincipalSlotEstimate 782 (hQ : 480 ≤ (Ideal.absNorm (Ideal.span {p}) : ℝ)) (hs : 7 / 8 ≤ s.re)
+229 PrincipalSlotEstimate 786 1440 * (Ideal.absNorm (Ideal.span {p}) : ℝ) ^ (-(7 / 8 : ℝ)) :=
+229 Detector.EulerHolomorphic 46 {s : ℂ | 7/8 < s.re} := by
+229 Detector.EulerHolomorphic 55 {s : ℂ | 7/8 < s.re} := by
+229 Detector.EulerHolomorphic 62 change (7/8:ℝ) < s.re at hs
+229 Detector.EulerHolomorphic 67 change (7/8:ℝ) < s.re at hs
+229 Hecke.Signal 23 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re}) {s : ℂ} (hs : 1 < s.re) :
+229 Hecke.Signal 25 (hH.differentiableAt ((Complex.isOpen_re_gt (7/8)).mem_nhds (by linarith : (7/8 : ℝ) < s.re))).mul
+229 Hecke.Signal 30 (hH : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 78 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re}) (a : ℝ) (ha : 1 < a) :
+229 Hecke.Signal 90 (hH : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 104 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 105 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 112 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 113 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 147 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 148 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 167 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 168 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+229 Hecke.Signal 182 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 183 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) :
+229 Hecke.Signal 194 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re}) :
+229 Hecke.Signal 205 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 206 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) (c : ℝ) :
+229 Hecke.Signal 232 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 233 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) (c : ℝ) :
+229 Hecke.Signal 238 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+229 Hecke.Signal 239 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) (c a : ℝ) (ha : a < 2)
+229 Detector.GlobalRegion 10 (hx : (7/8:ℝ) ≤ x.re) (hw : (9/10:ℝ) ≤ w.re) (hz : (4/25:ℝ) ≤ z.re) :
+229 Detector.GlobalRegion 26 have hD : ‖D‖ ≤ Q ^ (-(7/8:ℝ)) :=
+230 Hecke.SignalShift 13 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re}) {a : ℝ}
+230 Hecke.SignalShift 14 (ha : (7/8 : ℝ)<a) (hβ : HeckeZeroSupremum.beta < a) :
+230 Hecke.SignalShift 17 exact ((hH.differentiableAt ((Complex.isOpen_re_gt (7/8)).mem_nhds
+230 Hecke.SignalShift 22 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+230 Hecke.SignalShift 23 {a C : ℝ} (n : ℕ) (ha : (7/8 : ℝ)<a) (_hC : 0 ≤ C)
+230 Hecke.SignalShift 40 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8<s.re})
+230 Hecke.SignalShift 41 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+230 Hecke.SignalShift 42 (c a C : ℝ) (n : ℕ) (ha : (7/8 : ℝ)<a) (ha2 : a ≤ 2)
+230 Hecke.SignalShift 77 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8<s.re})
+230 Hecke.SignalShift 78 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+230 Hecke.SignalShift 79 (c a C : ℝ) (n : ℕ) (ha : (7/8 : ℝ)<a) (ha2 : a ≤ 2)
+230 Hecke.SignalShift 105 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8<s.re})
+230 Hecke.SignalShift 106 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+230 Hecke.SignalShift 107 (c a C : ℝ) (n : ℕ) (ha : (7/8 : ℝ)<a) (ha2 : a ≤ 2)
+230 Hecke.SignalIdentity 27 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+230 Hecke.SignalIdentity 28 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+230 Hecke.SignalIdentity 48 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+230 Hecke.SignalIdentity 49 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+230 Hecke.SignalIdentity 104 (β ω σ c : ℝ) (hβ : β ≤ 1) (hω0 : 0 < ω) (hω : ω < β-7/8) (hσ : 0 < σ)
+230 Hecke.SignalIdentity 105 (hH : AnalyticOnNhd ℂ H {s : ℂ | 7/8 < s.re})
+230 Hecke.SignalIdentity 106 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2)
+230 Hecke.SignalIdentity 107 (hJ : J =O[atTop] (fun x : ℝ => x^(7/8+c+ω)))
+230 Detector.GlobalHolomorphic 61 (hx : 7/8≤x.re) (hz : 4/25≤z.re) :
+230 Detector.GlobalHolomorphic 82 AnalyticOnNhd ℂ (fun x=>unramifiedClosed Q A eta v x w z) {x : ℂ|7/8<x.re} := by
+230 Detector.GlobalHolomorphic 90 (hx : 7/8≤x.re) (hz : 4/25≤z.re) :
+230 Detector.GlobalHolomorphic 98 (hQ : 4≤Q) (hA : ‖A‖≤1) (he : ‖eta‖≤1) (hv : ‖v‖≤1) (hx : 7/8≤x.re) :
+230 Detector.PrincipalProduct 38 (hP : 4 ≤ Ideal.absNorm P.val) (s : ℂ) (hs : 7/8 < s.re) :
+230 Detector.PrincipalProduct 51 AnalyticOnNhd ℂ (principalLocal eta P) {s : ℂ | 7/8 < s.re} := by
+230 Detector.PrincipalProduct 61 AnalyticOnNhd ℂ (principalCorrection eta S) {s : ℂ | 7/8 < s.re} ∧
+230 Detector.PrincipalProduct 62 ∀ s : ℂ, 7/8 < s.re → ‖principalCorrection eta S s-1‖ ≤ 1/2 := by
+230 Detector.PrincipalProduct 111 AnalyticOnNhd ℂ (principalCorrection eta S) {s : ℂ | 7/8 < s.re} ∧
+230 Detector.PrincipalProduct 112 ∀ s : ℂ, 7/8 < s.re → ‖principalCorrection eta S s-1‖ ≤ 1/2 := by
+231 Hecke.CommonProbe 17 AnalyticOnNhd ℂ H {s : ℂ | 7/8 < s.re} ∧
+231 Hecke.CommonProbe 18 (∀ s : ℂ, 7/8 < s.re → ‖H s - 1‖ ≤ 1/2) ∧
+231 Hecke.CommonProbe 24 7/8 < beta → ∃ ω σ : ℝ,
+231 Hecke.CommonProbe 25 0 < ω ∧ ω < beta-7/8 ∧ 0 < σ ∧ PrimitiveContract ω σ
+231 Hecke.CommonProbe 27 theorem beta_le_seven_eighths (h : UniformCommonProbe) : beta ≤ 7/8 := by
+231 Hecke.CommonProbe 48 (χ : Character) (s : ℂ) (hs : (7/8 : ℝ) < s.re)
+231 Hecke.CommonProbe 53 (χ : DirichletCharacter ℂ q) (s : ℂ) (hs : (7/8 : ℝ) < s.re)
+231 Hecke.CommonProbe 62 (hs : (7/8 : ℝ) < s.re) : riemannZeta s ≠ 0 :=
+236 Hecke.SignalBounds 13 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8<s.re})
+236 Hecke.SignalBounds 14 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+236 Hecke.SignalBounds 15 (c a : ℝ) (ha : (7/8 : ℝ)<a) (ha2 : a ≤ 2)
+236 Hecke.SignalBounds 24 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8<s.re})
+236 Hecke.SignalBounds 25 (hb : ∀ s : ℂ, 7/8<s.re → ‖H s-1‖ ≤ 1/2)
+236 Hecke.SignalBounds 26 (c a : ℝ) (ha : (7/8 : ℝ)<a) (ha2 : a ≤ 2)
+246 Detector.GlobalCorrection 51 (hx : 7/8≤x.re) (hw : 9/10≤w.re) (hz : 4/25≤z.re) :
+246 Detector.GlobalCorrection 64 (hx : 7/8≤x.re) (hw : 9/10≤w.re) (hz : 4/25≤z.re) :
+246 Detector.GlobalCorrection 72 (hx : 7/8≤x.re) (hw : 9/10≤w.re) (hz : 4/25≤z.re) :
+246 Detector.GlobalCorrection 87 AnalyticOnNhd ℂ (fun x=>globalClosedCorrection η S x w z) {x : ℂ|7/8<x.re} := by
+246 Detector.GlobalCorrection 101 (hS : CorrectionTail S) (x z : ℂ) (hx : 7/8≤x.re) (hz : 4/25≤z.re) :
+246 Detector.GlobalCorrection 117 (hS : CorrectionTail S) (x w : ℂ) (hx : 7/8≤x.re) (hw : 9/10≤w.re) :
+253 PrincipalSignalComparison 48 small : 1440 * P ^ (-(7/8 : ℝ)) ≤ 1
+253 PrincipalSignalComparison 64 {s : ℂ} (hs : 7/8 ≤ s.re) :
+253 PrincipalSignalComparison 65 ‖slotRatio S T w Q A η s - 1‖ ≤ slotErrorConstant S * P ^ (-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 74 {s : ℂ} (hs : 7/8 ≤ s.re) :
+253 PrincipalSignalComparison 75 ‖slotRatio S T w Q A η s‖ ≤ 1 + slotErrorConstant S * P ^ (-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 81 (hQ : 480 ≤ Q) (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hs : 7/8 ≤ s.re) :
+253 PrincipalSignalComparison 112 (h : SlotBounds S T w Q A η P) {a : ℝ} (ha : 7/8 ≤ a) :
+253 PrincipalSignalComparison 157 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+253 PrincipalSignalComparison 158 {a Z : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 166 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s-1‖ ≤ 1/2)
+253 PrincipalSignalComparison 167 {a C Z : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hC : 0 ≤ C) (hZ : 0 < Z)
+253 PrincipalSignalComparison 182 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+253 PrincipalSignalComparison 183 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s-1‖ ≤ 1/2)
+253 PrincipalSignalComparison 184 {a C Z : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 193 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+253 PrincipalSignalComparison 194 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s-1‖ ≤ 1/2)
+253 PrincipalSignalComparison 195 {a C : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 203 Z^(a-11/16) * P^(-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 231 have he0 : 0 ≤ slotErrorConstant S * P^(-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 236 (kernelEnvelope a C Z * (slotErrorConstant S * P^(-(7/8 : ℝ)))) *
+253 PrincipalSignalComparison 241 (slotErrorConstant S * P^(-(7/8 : ℝ))) :=
+253 PrincipalSignalComparison 248 (kernelEnvelope a C Z * (slotErrorConstant S * P^(-(7/8 : ℝ)))))
+253 PrincipalSignalComparison 257 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+253 PrincipalSignalComparison 258 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s-1‖ ≤ 1/2)
+253 PrincipalSignalComparison 259 {a : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 265 D * Z^(a-11/16) * P^(-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 346 DifferentiableOn ℂ (sourceCorrection η E) {s : ℂ | 7/8 < s.re} :=
+253 PrincipalSignalComparison 350 (hE : SourceExclusions E) (s : ℂ) (hs : 7/8 < s.re) :
+253 PrincipalSignalComparison 371 (hE : SourceExclusions E) {a : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2)
+253 PrincipalSignalComparison 374 480 ≤ P → 1440 * P^(-(7/8 : ℝ)) ≤ 1 →
+253 PrincipalSignalComparison 381 D * Z^(a-11/16) * P^(-(7/8 : ℝ)) := by
+253 PrincipalSignalComparison 526 (hc0 : 0 < c0) (hsaving : saving ≤ (7/8)*ell)
+253 PrincipalSignalComparison 528 (hH : DifferentiableOn ℂ H {s : ℂ | 7/8 < s.re})
+253 PrincipalSignalComparison 529 (hb : ∀ s : ℂ, 7/8 < s.re → ‖H s-1‖ ≤ 1/2)
+253 PrincipalSignalComparison 530 {a : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 537 apply IsBigO.of_bound (D*c0^(-(7/8 : ℝ)))
+253 PrincipalSignalComparison 543 have hp : (c0*Z^ell)^(-(7/8 : ℝ)) = c0^(-(7/8 : ℝ))*Z^(ell*(-(7/8 : ℝ))) := by
+253 PrincipalSignalComparison 546 have hpow : Z^(a-11/16+ell*(-(7/8 : ℝ))) ≤ Z^(a-11/16-saving) :=
+253 PrincipalSignalComparison 549 signal χ H (-11/16) Z‖ ≤ (D*c0^(-(7/8 : ℝ)))*Z^(a-11/16-saving) := by
+253 PrincipalSignalComparison 551 _ ≤ D*Z^(a-11/16)*(c0^(-(7/8 : ℝ))*Z^(ell*(-(7/8 : ℝ)))) := he
+253 PrincipalSignalComparison 552 _ = (D*c0^(-(7/8 : ℝ)))*Z^(a-11/16+ell*(-(7/8 : ℝ))) := by
+253 PrincipalSignalComparison 559 (hc0 : 0 < c0) (hsaving : saving ≤ (7/8)*ell)
+253 PrincipalSignalComparison 561 {a : ℝ} (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a)
+253 PrincipalSignalComparison 582 (ha : 7/8 < a) (ha2 : a ≤ 2) (hβ : HeckeZeroSupremum.beta < a) (S : Finset κ) :
+253 PrincipalSignalComparison 586 480 ≤ P → 1440 * P^(-(7/8 : ℝ)) ≤ 1 →
+253 PrincipalSignalComparison 604 D * Z^(a-11/16) * P^(-(7/8 : ℝ)) := by
+253 Detector.FiniteProductBounds 32 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 42 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 49 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 56 (hQ : 4 ≤ (Ideal.absNorm P.val : ℝ)) (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 69 (hQ : 4 ≤ (Ideal.absNorm P.val : ℝ)) (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 84 (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 109 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) :
+253 Detector.FiniteProductBounds 133 (hA : ‖A‖ ≤ 1) (hη : ‖η‖ ≤ 1) (hx : 7/8 ≤ x.re)
+253 Detector.FiniteProductBounds 209 (hx : x.re ∈ Icc (7/8) Bx) (hw : 19/20 ≤ w.re)
+253 Detector.FiniteProductBounds 264 (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 270 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) :
+253 Detector.FiniteProductBounds 277 (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 288 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) :
+253 Detector.FiniteProductBounds 298 (hx : x.re ∈ Icc (7/8) Bx) (hw : 19/20 ≤ w.re) (hz : z.re ∈ Icc (33/200) Bz) :
+253 Detector.FiniteProductBounds 307 (hx : x.re ∈ Icc (7/8) Bx) (hw : 19/20 ≤ w.re) (hz : z.re ∈ Icc (33/200) Bz) :
+253 Detector.FiniteProductBounds 320 (x w z : ℂ) (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 330 (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 338 (hx : 7/8 ≤ x.re) (hw : 9/10 ≤ w.re) :
+253 Detector.FiniteProductBounds 346 (hx : x.re ∈ Icc (7/8) Bx) (hw : 19/20 ≤ w.re) (hz : z.re ∈ Icc (33/200) Bz) :
+253 Detector.FiniteProductBounds 374 (s z : ℂ) (hs : 7/8 ≤ s.re) (hz : 33/200 ≤ z.re)
+253 Detector.FiniteProductBounds 396 (s : ℂ) (hs : 7/8 ≤ s.re) (hEta : LFunction (η.excludePrimes S hS.prime) s ≠ 0)
+253 Detector.FiniteProductBounds 416 (s z : ℂ) (hs : 7/8 ≤ s.re) (hz : 4/25 ≤ z.re) :
+253 Detector.FiniteProductBounds 436 (s w : ℂ) (hs : 7/8 ≤ s.re) (hw : 9/10 ≤ w.re) :
+253 Detector.FiniteProductBounds 461 (s z : ℂ) (hs : 7/8 ≤ s.re) (hz : 33/200 ≤ z.re)
+253 Detector.FiniteProductBounds 480 (s : ℂ) (hs : 7/8 ≤ s.re) (hEta : LFunction (η.excludePrimes S hS.prime) s ≠ 0)
+253 Detector.FiniteProductBounds 530 (hs : 7/8≤s.re) (hw : 19/20≤w.re) (hz : 33/200≤z.re) :
+253 Detector.FiniteProductBounds 532 ∏ j ∈ J, (1+1440*Pmin^(-(7/8 : ℝ))) *
+253 Detector.FiniteProductBounds 547 (hs : 7/8≤s.re) (hw : 19/20≤w.re) (hz : 33/200≤z.re) :
+253 Detector.FiniteProductBounds 549 (3/2) * ∏ j ∈ J, (1+1440*Pmin^(-(7/8 : ℝ))) *
+253 Detector.FiniteProductBounds 569 (η : Character) (s : ℂ) (hs : 7/8 ≤ s.re)
+253 Detector.FiniteProductBounds 600 (η : Character) (s : ℂ) (hs : 7/8 ≤ s.re)
+253 Detector.FiniteProductBounds 623 s.re ∈ Icc (7/8) Bx → w.re ∈ Icc (19/20) Bw → z.re ∈ Icc (33/200) Bz →
+254 Detector.FiniteProductX 15 (hQ : 4 ≤ (Ideal.absNorm P.val : ℝ)) (hx : 7/8 ≤ x.re) (hz : 4/25 ≤ z.re) :
+254 Detector.FiniteProductX 32 AnalyticOnNhd ℂ (fun x => localMultiplier η P x w z) {x : ℂ | 7/8 < x.re} := by
+254 Detector.FiniteProductX 57 AnalyticOnNhd ℂ (fun x => selectedMultiplier η T x w z) {x : ℂ | 7/8 < x.re} :=
+254 Detector.FiniteProductX 64 AnalyticOnNhd ℂ (fun x => slotMultiplier η J T b x w z) {x : ℂ | 7/8 < x.re} := by
+254 Detector.FiniteProductX 75 AnalyticOnNhd ℂ (fun x => windowMultiplier η J T W scale x w z) {x : ℂ | 7/8 < x.re} :=
+254 Detector.FiniteProductX 82 {x : ℂ | 7/8 < x.re} :=
+254 Detector.FiniteProductX 91 {x : ℂ | 7/8 < x.re} :=
+254 Detector.FiniteProductX 110 {x : ℂ | max (7/8 : ℝ) HeckeZeroSupremum.beta < x.re} := by
+254 Detector.FiniteProductX 114 have hx' : (7/8 : ℝ)<x.re := lt_of_le_of_lt (le_max_left _ _) hx
+254 Detector.FiniteProductX 154 {x : ℂ | max (7/8 : ℝ) HeckeZeroSupremum.beta < x.re ∧ x≠1} := by
+254 Detector.FiniteProductX 159 have hx' : (7/8 : ℝ)<x.re := lt_of_le_of_lt (le_max_left _ _) hx.1
+254 Detector.FiniteProductX 175 (ha : 7/8<a) (hβ : HeckeZeroSupremum.beta<a) :
+255 Detector.PrincipalResidueActual 28 {a : ℝ} (ha : 7/8<a) (ha2 : a≤2) (hβ : HeckeZeroSupremum.beta<a) (S : Finset κ) :
+255 Detector.PrincipalResidueActual 36 480≤P → 1440*P^(-(7/8 : ℝ))≤1 →
+255 Detector.PrincipalResidueActual 52 D*Z^(a-11/16)*P^(-(7/8 : ℝ)) := by
+255 Detector.PrincipalContours 233 (ha : 7/8≤a) (hσ : σ∈Icc a Bs) (hξ : ξ∈Icc (33/200 : ℝ) Bz)
+255 Detector.PrincipalContours 315 (ha : 7/8≤a) (hσ : σ∈Icc a Bs) (hξ : ξ∈Icc (33/200 : ℝ) Bz)
+255 Detector.PrincipalContours 335 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ)
+255 Detector.PrincipalContours 378 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ)
+255 Detector.PrincipalContours 397 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ)
+255 Detector.PrincipalContours 436 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ)
+255 Detector.PrincipalContours 471 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (he : 0<e)
+255 Detector.PrincipalContours 499 (s : ℂ) (hs : 7/8≤s.re) (hη : LFunction (η.excludePrimes S hS.prime) s≠0)
+255 Detector.PrincipalContours 525 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (he : 0<e)
+255 Detector.PrincipalContours 539 have hs : (7/8 : ℝ)≤(((a:ℂ)+t*I) : ℂ).re := by simpa using ha
+255 Detector.PrincipalContours 573 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (he : 0<e) :
+255 Detector.PrincipalContours 640 (X Z a ξ C : ℝ) (hX : 0<X) (hZ : 0<Z) (ha : 7/8≤a) (hξ : 33/200≤ξ) (hξ1 : 6*ξ≠1)
+255 Detector.PrincipalContours 695 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ) (hξ1 : 6*ξ≠1) :
+255 Detector.PrincipalContours 721 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ) (hξ1 : 6*ξ≠1) :
+255 Detector.PrincipalContours 740 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ)
+255 Detector.PrincipalContours 757 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξ : 33/200≤ξ) (hξ1 : 6*ξ≠1) :
+255 Detector.PrincipalContours 772 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (he : 0<e) :
+255 Detector.PrincipalContours 847 (a Bs Bz cw : ℝ) (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (N : ℕ) :
+255 Detector.PrincipalContours 968 (a Bs Bz cw : ℝ) (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (N : ℕ) :
+255 Detector.PrincipalContours 1006 (a ξ : ℝ) (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a)
+255 Detector.PrincipalContours 1083 (a ξ : ℝ) (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a)
+255 Detector.PrincipalContours 1166 (a Bs Bz cw : ℝ) (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hcw : 1<cw) (N : ℕ) :
+256 Detector.PrincipalTransport 84 (ha : 7/8≤a) (hβ : HeckeZeroSupremum.beta<a) (hξlo : 1/6<ξlo) :
+256 Detector.PrincipalTransport 135 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 158 (s w : ℂ) (hs : 7/8≤s.re) (hw : 9/10≤w.re) :
+256 Detector.PrincipalTransport 180 (s w : ℂ) (hs : 7/8≤s.re) (hw : 9/10≤w.re) :
+256 Detector.PrincipalTransport 200 (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 262 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (hξ : 1/6<ξ) (hξ2 : ξ≤2) :
+256 Detector.PrincipalTransport 289 (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (hξ : 1/6<ξ) (hξ2 : ξ≤2) :
+256 Detector.PrincipalTransport 336 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (he : 0<e) (he2 : e≤11/6) :
+256 Detector.PrincipalTransport 359 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (he : 0<e) (he2 : e≤11/6) :
+256 Detector.PrincipalTransport 438 (a ξlo : ℝ) (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 490 (a ξlo : ℝ) (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 583 (a ξlo : ℝ) (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 611 (a ξlo : ℝ) (ha : 7/8≤a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a)
+256 Detector.PrincipalTransport 641 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (he : 0<e) (he2 : e≤11/6) :
+257 Detector.HighRowsFiniteBounds 17 (hx : (7/8:ℝ)≤x.re) (hw : (19/20:ℝ)≤w.re) (hz : (33/200:ℝ)≤z.re)
+257 Detector.HighRowsFiniteBounds 44 (hx : (7/8:ℝ)≤x.re) (hz : (33/200:ℝ)≤z.re) :
+257 Detector.HighRowsFiniteBounds 54 (hx : (7/8:ℝ)≤x.re) (hw : (19/20:ℝ)≤w.re) (hz : (33/200:ℝ)≤z.re)
+257 Detector.HighRowsFiniteBounds 82 (hx : (7/8:ℝ)≤x.re) (hw : (19/20:ℝ)≤w.re) (hz : (33/200:ℝ)≤z.re) (j : ℕ) :
+257 Detector.PrincipalRemainderBounds 62 (3/2)*∏_j∈J,(1+1440*(480:ℝ)^(-(7/8:ℝ)))*(128*d*B*c^(ξ-1))
+257 Detector.PrincipalRemainderBounds 80 (hs : 7/8≤s.re) (hw : 19/20≤w.re) (hz : z.re=ξ) (hzlo : 33/200≤ξ) :
+257 Detector.PrincipalRemainderBounds 109 _≤(3/2)*∏j∈J,(1+1440*(480:ℝ)^(-(7/8:ℝ)))*((128*d*B*c^(ξ-1))*(P j)^ξ) := by
+257 Detector.PrincipalRemainderBounds 133 (ha : 7/8≤a) (hυ : 19/20≤υ) (hzlo : 33/200≤ξ) (hC : 0≤C)
+257 Detector.PrincipalRemainderBounds 276 (a ξ : ℝ) (ha : a∈Icc (7/8:ℝ) 2) (hβ : HeckeZeroSupremum.beta<a)
+257 Detector.PrincipalRemainderBounds 300 (7/8) 2 (33/200) 1 (19/20) 2 (by norm_num) 8
+257 Detector.PrincipalRemainderBounds 353 (7/8) 2 (33/200) 1 1 1 (by norm_num) 5 0
+257 Detector.PrincipalRemainderBounds 473 (a e : ℝ) (ha : a∈Icc (7/8:ℝ) 2) (hβ : HeckeZeroSupremum.beta<a)
+257 Detector.PrincipalRemainderBounds 566 (a e : ℝ) (ha : a∈Icc (7/8:ℝ) 2) (hβ : HeckeZeroSupremum.beta<a)
+257 Detector.PrincipalRemainderBounds 606 (ha : HeckeZeroSupremum.beta+e∈Icc (7/8:ℝ) 2) :
+258 Detector.HighRowsRamified 21 (hx : (7/8:ℝ)≤x.re) (hw : (19/20:ℝ)≤w.re) (hz : (33/200:ℝ)≤z.re) (j : ℕ) :
+259 Detector.RayPoolThresholds 18 1≤Z ∧ 480≤c*Z^ellMin ∧ 1440*(c*Z^ellMin)^(-(7/8:ℝ))≤1 ∧
+259 Detector.RayPoolThresholds 23 have hs : Tendsto (fun Z : ℝ=>1440*(c*Z^ellMin)^(-(7/8:ℝ))) atTop (nhds 0) := by
+259 Detector.RayPoolThresholds 24 simpa only [mul_zero,Function.comp_def] using ((tendsto_rpow_neg_atTop (by norm_num : (0:ℝ)<7/8)).comp ht).const_mul (1440:ℝ)
+259 PrimeRows.Ramified 27 (hx : (7/8 : ℝ)≤x.re) (hw : (19/20 : ℝ)≤w.re) (hz : (33/200 : ℝ)≤z.re) :
+259 PrimeRows.Ramified 87 (7/8 : ℝ)≤x.re → (19/20 : ℝ)≤w.re → (33/200 : ℝ)≤z.re →
+259 Detector.HighRowsHolomorphic 66 AnalyticOnNhd ℂ (fun x=>ramifiedClosed p hp hg eta a rho x w z j) {x : ℂ|7/8<x.re} := by
+259 Detector.HighRowsHolomorphic 76 (hx : (7/8:ℝ)≤x.re) (hz : (4/25:ℝ)≤z.re) (j : ℕ) :
+259 Detector.HighRowsHolomorphic 85 (hQ : (4:ℝ)≤Ideal.absNorm (Ideal.span {p})) (ha : ‖a‖≤1) (hx : (7/8:ℝ)≤x.re) (j : ℕ) :
+260 PrimeRows.Product 20 (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) (hz : (4/25 : ℝ)≤z.re) :
+260 PrimeRows.Product 36 (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) (hz : (4/25 : ℝ)≤z.re) :
+260 PrimeRows.Product 44 (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) (hz : (4/25 : ℝ)≤z.re) :
+260 PrimeRows.Product 59 AnalyticOnNhd ℂ (fun x =>unramifiedProduct S η u x w z) {x : ℂ | 7/8<x.re} := by
+260 PrimeRows.Product 77 (η : Character) (u : FreeRow) (x z : ℂ) (hx : (7/8 : ℝ)≤x.re) (hz : (4/25 : ℝ)≤z.re) :
+260 PrimeRows.Product 97 (η : Character) (u : FreeRow) (x w : ℂ) (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) :
+261 Detector.HighRowsSelectedError 16 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+261 PrimeRows.Continuation 20 AnalyticOnNhd ℂ (fun x =>ramifiedCorrection η u P hs x w z) {x : ℂ | 7/8<x.re} := by
+261 PrimeRows.Continuation 31 (hx : (7/8 : ℝ)≤x.re) (hz : (4/25 : ℝ)≤z.re) :
+261 PrimeRows.Continuation 43 (hs : Supported P.val) (hQ : (4 : ℝ)≤P.val.absNorm) (x w : ℂ) (hx : (7/8 : ℝ)≤x.re) :
+261 PrimeRows.Continuation 65 (7/8 : ℝ)≤x.re → (19/20 : ℝ)≤w.re → (33/200 : ℝ)≤z.re →
+261 PrimeRows.Continuation 82 AnalyticOnNhd ℂ (fun x =>continuedCorrection S hS η u x w z) {x : ℂ | 7/8<x.re} := by
+261 PrimeRows.Continuation 90 (η : Character) (u : FreeRow) (x z : ℂ) (hx : (7/8 : ℝ)≤x.re) (hz : (4/25 : ℝ)≤z.re) :
+261 PrimeRows.Continuation 100 (η : Character) (u : FreeRow) (x w : ℂ) (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) :
+262 Detector.HighRowsSelectedUnramified 28 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+262 Detector.HighRowsSelectedUnramified 52 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+263 PrimeRows.Series 28 (hx : (7/8 : ℝ)<x.re) (hbeta : HeckeZeroSupremum.beta<x.re)
+263 PrimeRows.Series 36 (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)<w.re) (hz : (4/25 : ℝ)≤z.re)
+263 PrimeRows.Series 45 (hx : (7/8 : ℝ)≤x.re) (hw : (9/10 : ℝ)≤w.re) (hz : (4/25 : ℝ)<z.re)
+263 Detector.HighRowsSelectedActual 34 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+263 Detector.HighRowsSelectedTerms 44 (hx : (7/8:ℝ)≤x.re) (_hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+264 Detector.HighRowsSelectedBound 17 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+264 Detector.HighRowsSelectedBound 53 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) (j : ℕ) (hj : j<6) :
+265 Detector.HighRowsSelectedRamified 31 (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) (j : ℕ) (hj : j<6) :
+265 Detector.HighRowsSelectedRamified 67 (hx : (7/8:ℝ)≤x.re) (hz : (17/50:ℝ)≤z.re) (t : ℝ) (j : ℕ) (hj : j<6) :
+265 Detector.HighRowsSelectedRamified 79 (hx : (7/8:ℝ)≤x.re) (hw : 1≤w.re) (hz : (17/50:ℝ)≤z.re) (j : ℕ) (hj : j<6) :
+270 PrimeRows.SelectedBounds 15 (x w z : ℂ) (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+270 PrimeRows.SelectedBounds 38 (x w z : ℂ) (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+270 PrimeRows.SelectedBounds 68 (x w z : ℂ) (hx : (7/8:ℝ)≤x.re) (hw : (1/2:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re) :
+271 PrimeRows.SelectedAnalytic 29 (hx : (7/8:ℝ)<x.re) (hz : (4/25:ℝ)≤z.re) :
+271 PrimeRows.SelectedAnalytic 39 (hx : (7/8:ℝ)≤x.re) (hz : (4/25:ℝ)≤z.re) :
+271 PrimeRows.SelectedAnalytic 49 (hx : (7/8:ℝ)≤x.re) (hz : (4/25:ℝ)<z.re) :
+271 PrimeRows.SlotSums 18 (∀y,‖W y‖≤B) → ∀(x w z : ℂ),(7/8:ℝ)≤x.re → (1/2:ℝ)≤w.re → z.re=r →
+272 PrimeRows.SelectedHolomorphic 14 (hx : (7/8:ℝ)<x.re) (hz : (4/25:ℝ)≤z.re) :
+272 PrimeRows.SelectedHolomorphic 31 (hx : (7/8:ℝ)≤x.re) (hz : (4/25:ℝ)≤z.re) :
+272 PrimeRows.SelectedHolomorphic 45 (hx : (7/8:ℝ)≤x.re) (hz : (4/25:ℝ)<z.re) :
+272 PrimeRows.TupleSums 18 ∀(x w z : ℂ),(7/8:ℝ)≤x.re → (1/2:ℝ)≤w.re → z.re=r →
+273 PrimeRows.MarkedHolomorphic 22 (x w z : ℂ) (hx : (7/8:ℝ)<x.re) (hw : -(1/100:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+273 PrimeRows.MarkedHolomorphic 40 (x w z : ℂ) (hx : (7/8:ℝ)≤x.re) (hw : -(1/100:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+273 PrimeRows.MarkedHolomorphic 58 (x w z : ℂ) (hx : (7/8:ℝ)≤x.re) (hw : -(1/100:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+273 PrimeRows.MarkedHolomorphic 87 (7/8:ℝ)≤x.re → (19/20:ℝ)≤w.re → (33/200:ℝ)≤z.re →
+274 PrimeRows.PrincipalMask 60 (hx : (7/8:ℝ)≤x.re) (hw : -(1/100:ℝ)≤w.re) (hz : (17/50:ℝ)≤z.re)
+275 PrimeRows.TupleBound 21 ∀(x w z : ℂ),(7/8:ℝ)≤x.re → (1/2:ℝ)≤w.re → z.re=r →
+276 PrimeRows.WGrowth 16 (hx : (7/8:ℝ)≤x.re) (hz : (17/50:ℝ)≤z.re)
+277 PrimeRows.PhysicalBound 23 ∀(x w z : ℂ),(7/8:ℝ)≤x.re → HeckeZeroSupremum.beta+8*e≤x.re →
+277 PrimeRows.NonprincipalShift 17 (hx : (7/8:ℝ)≤x.re) (hz : (17/50:ℝ)≤z.re) (hxw : 1+eps≤x.re+1/2) :
+277 PrimeRows.NonprincipalShift 40 (hx : (7/8:ℝ)≤x.re) (hz : (17/50:ℝ)≤z.re) (hxw : 1+eps≤x.re+1/2) :
+279 PrimeRows.DyadBound 23 ∀(x w z : ℂ),(7/8:ℝ)≤x.re → HeckeZeroSupremum.beta+8*e≤x.re →
+280 PrimeRows.DyadIntegral 50 (hσ : (7/8:ℝ)≤σ) (hσβ : HeckeZeroSupremum.beta+8*e≤σ) (hυ : (1/2:ℝ)≤υ)
+281 PrimeRows.FixedIntegral 31 (hσ : (7/8:ℝ)≤σ) (hσβ : HeckeZeroSupremum.beta+8*e≤σ)
+282 PrimeRows.SmallDyad 24 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+282 PrimeRows.WZTransport 36 (hσ : (7/8:ℝ)≤σ) (hσβ : HeckeZeroSupremum.beta+8*e≤σ)
+283 PrimeRows.SourceTransport 22 (hl : (7/8:ℝ)≤l) (hlβ : HeckeZeroSupremum.beta+8*e≤l) (hlr : l≤r)
+283 PrimeRows.SourceTransport 50 (hσ : (7/8:ℝ)≤σ) (hσβ : HeckeZeroSupremum.beta+8*e≤σ) (hσ3 : σ≤3)
+284 PrimeRows.PhysicalDyad 46 (hσ : (7/8:ℝ)≤σ) (hσβ : HeckeZeroSupremum.beta+8*e≤σ) (hσ3 : σ≤3)
+284 PrimeRows.SmallTail 14 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+285 PrimeRows.PhysicalSmallTail 15 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+286 Detector.PrincipalPhysical 86 (ha : 7/8<a) (ha3 : a≤3) (hβ : HeckeZeroSupremum.beta<a) (he : 0<e) (he2 : e≤11/6) :
+287 Detector.PrincipalPhysicalRemainder 20 (ha : 7/8<HeckeZeroSupremum.beta+e) (ha2 : HeckeZeroSupremum.beta+e≤2) :
+288 Detector.PrincipalNormalized 39 (ha : 7/8<HeckeZeroSupremum.beta+e) (ha2 : HeckeZeroSupremum.beta+e≤2) :
+288 Detector.PrincipalNormalized 52 Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin)) := by
+288 Detector.PrincipalNormalized 58 let C := C0/e*‖cs⁻¹‖+D*c^(-(7/8:ℝ))+1
+288 Detector.PrincipalNormalized 86 have hpw : (c*Z^ellMin)^(-(7/8:ℝ))=c^(-(7/8:ℝ))*Z^(-(7/8:ℝ)*ellMin) := by
+288 Detector.PrincipalNormalized 92 have heq2 : D*Z^(HeckeZeroSupremum.beta+e-11/16)*(c*Z^ellMin)^(-(7/8:ℝ))=
+288 Detector.PrincipalNormalized 93 (D*c^(-(7/8:ℝ)))*Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin) := by
+288 Detector.PrincipalNormalized 95 rw [show HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin=
+288 Detector.PrincipalNormalized 96 (HeckeZeroSupremum.beta+e-11/16)+(-(7/8:ℝ)*ellMin) by ring,Real.rpow_add hZ0]
+288 Detector.PrincipalNormalized 102 have : 0≤D*c^(-(7/8:ℝ)) := by positivity
+288 Detector.PrincipalNormalized 104 have h2 : D*c^(-(7/8:ℝ))≤C := by
+288 Detector.PrincipalNormalized 110 C*Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin) := by gcongr
+292 PrimeRows.CanonicalTails 15 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+293 PrimeRows.CanonicalReduction 20 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+299 PrimeRows.CanonicalCubeReduction 16 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+301 PrimeRows.CanonicalCubeChoice 15 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+302 PrimeRows.CanonicalRayCube 21 (ha : 0<a) (hb : 0<b) (hB : 0≤B) (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+303 PrimeRows.NormalizedTransport 33 (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+303 PrimeRows.NormalizedTransport 79 Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin)) := by
+303 PrimeRows.NormalizedTransport 132 (D+Cp)*(Z^(HeckeZeroSupremum.beta-11/16-17/48000+nu)+Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin)) := by
+304 PrimeRows.NormalizedTransportSaving 24 (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+304 PrimeRows.NormalizedTransportSaving 36 (hwindow : sigma+e≤(7/8)*ellMin) (hlarge : sigma+nu≤saving+3/16) :
+304 PrimeRows.NormalizedTransportSaving 90 have h4 : Z^(HeckeZeroSupremum.beta-11/16+e-(7/8)*ellMin)≤Z^(HeckeZeroSupremum.beta-11/16-sigma) :=
+314 PrimeRows.NonfloorTransport 26 (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+314 PrimeRows.NonfloorTransport 38 (hwindow : sigma+e≤(7/8)*ellMin) (hlarge : sigma+nu≤saving+3/16)
+319 PrimeRows.HighFromMoments 54 (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+319 PrimeRows.HighFromMoments 57 (hwindow : sigma+e≤(7/8)*(dmax*rmin))
+319 PrimeRows.HighFromMoments 97 ((17/50:ℂ)+t.1.2*Complex.I) (HeckeZeroSupremum.beta-7/8)
+319 PrimeRows.HighFromMoments 113 have hΔ : 0≤HeckeZeroSupremum.beta-7/8 := by linarith
+319 PrimeRows.HighFromMoments 114 have hΔ1 : HeckeZeroSupremum.beta-7/8≤1/8 := by linarith [HeckeZeroSupremum.beta_le_one]
+319 PrimeRows.HighFromMoments 121 εm (HeckeZeroSupremum.beta-7/8) ν logCost heightCost momentCost hεm hΔ hΔ1 hν hlog hMomentHeight
+319 PrimeRows.HighFromMoments 151 have hexp : Z^(3/16+(HeckeZeroSupremum.beta-7/8)-saving+nu+dyadCost)≤
+320 Detector.FinalAssemblyHigh 55 (hβ : (7/8:ℝ)≤HeckeZeroSupremum.beta)
+320 Detector.FinalAssemblyHigh 58 (hwindow : sigma+e≤(7/8)*(dmax*rmin))
+320 Detector.FinalAssemblyHigh 98 ((17/50:ℂ)+t.1.2*Complex.I) (HeckeZeroSupremum.beta-7/8)
+320 Detector.FinalAssemblyHigh 114 have hΔ : 0≤HeckeZeroSupremum.beta-7/8 := by linarith
+320 Detector.FinalAssemblyHigh 115 have hΔ1 : HeckeZeroSupremum.beta-7/8≤1/8 := by linarith [HeckeZeroSupremum.beta_le_one]
+320 Detector.FinalAssemblyHigh 122 εm (HeckeZeroSupremum.beta-7/8) ν logCost heightCost momentCost hεm hΔ hΔ1 hν hlog hMomentHeight
+320 Detector.FinalAssemblyHigh 152 have hexp : Z^(3/16+(HeckeZeroSupremum.beta-7/8)-saving+nu+dyadCost)≤
+352 Detector.FinalAssemblySource 61 AnalyticOnNhd ℂ (sourceCorrection η S) {s : ℂ|7/8<s.re} ∧
+352 Detector.FinalAssemblySource 62 (∀s : ℂ,7/8<s.re→‖sourceCorrection η S s-1‖≤1/2) := by
+354 Detector.FinalAssemblyMomentInput 16 ∀rows : Finset FreeRow,∀d a : ℝ, (1/200:ℝ)≤d → d≤7/8 → 51/100<a → a≤1 →
+354 Detector.FinalAssemblyMomentInput 21 Z d a D.ε τ (7/8) 2 D.t D.t i z Δ
+354 Detector.FinalAssemblyMomentInput 31 (fun _ y=>(F.w y:ℂ)) Z d a D.ε τ (7/8) 2 D.t D.t i z Δ _ _ C C' height D.t
+354 Detector.FinalAssemblyMomentInput 35 ∀_hβ : (7/8:ℝ)<HeckeZeroSupremum.beta,
+354 Detector.FinalAssemblyMomentInput 36 ∀D : HighData (HeckeZeroSupremum.beta-7/8),∀F : SourceData D,
+354 Detector.FinalAssemblyMomentInput 56 theorem raw_input_chosen_height (h : RawMomentInput) (hβ : (7/8:ℝ)<HeckeZeroSupremum.beta)
+354 Detector.FinalAssemblyMomentInput 57 (D : HighData (HeckeZeroSupremum.beta-7/8)) (F : SourceData D)
+355 Detector.FinalAssemblyFixedHigh 14 theorem fixed_high_bound (hβ : (7/8:ℝ)<HeckeZeroSupremum.beta)
+355 Detector.FinalAssemblyFixedHigh 15 (D : HighData (HeckeZeroSupremum.beta-7/8)) (F : SourceData D)
+355 Detector.FinalAssemblyFixedHigh 27 have hconductor : (13/16:ℝ)+D.t+2*D.t≤7/8 := by linarith
+355 Detector.FinalAssemblyFixedHigh 29 D.e D.eps 1 2 1 D.t (1/200) (7/8) D.rmin τ D.ε D.κ D.cost D.t D.t D.t
+355 Detector.FinalAssemblyFixedHigh 50 filter_upwards [hb,sourceDyad_geometry_eventually (1/200) (7/8) D.t (13/16+D.t)

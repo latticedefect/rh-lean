@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "orbita_divides_charpoly_B2_167": true,
+    "1/phi_unit_norm_-1": true,
+    "-phi_unit_norm_-1": true,
+    "RB_is_golden": true,
+    "GB_is_doubly_ramanujan": true,
+    "RG_is_full_rank": true,
+    "phi2_is_(3+sqrt5)/2": true,
+    "phi2_satisfies_x2-3x+1": true,
+    "galois_swaps_1/phi_and_-phi": true
+  },
+  "blocks": {
+    "RB": {
+      "expect": "golden",
+      "charpoly_grammatrix": "(x - 2) * x * (x^2 - 3*x + 1)",
+      "rank": 3
+    },
+    "GB": {
+      "expect": "doubly_ramanujan",
+      "charpoly_grammatrix": "(x - 1) * x * (x - 2)^2",
+      "rank": 3
+    },
+    "RG": {
+      "expect": "full_rank",
+      "charpoly_grammatrix": "(x - 1) * (x^3 - 5*x^2 + 6*x - 1)",
+      "rank": 4
+    }
+  },
+  "golden_target": "x*(x-2)*(x^2-3x+1)",
+  "all_pass": true
+}

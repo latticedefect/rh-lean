@@ -1,0 +1,8 @@
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblySource.lean:64:4: error: Application type mismatch: The argument
+  DifferentiableOn.analyticOnNhd (sourceCorrection_differentiable η S hS) (Complex.isOpen_re_gt (7 / 8))
+has type
+  AnalyticOnNhd ℂ (sourceCorrection η S) {s | 7 / 8 < s.re}
+but is expected to have type
+  AnalyticOnNhd ℂ (sourceCorrection η S) {s | 437 / 500 < s.re}
+in the application
+  And.intro (DifferentiableOn.analyticOnNhd (sourceCorrection_differentiable η S hS) (Complex.isOpen_re_gt (7 / 8)))

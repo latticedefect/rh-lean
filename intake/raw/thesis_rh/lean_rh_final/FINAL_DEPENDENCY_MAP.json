@@ -1,0 +1,385 @@
+{
+ "schema": 1,
+ "root": "RiemannHypothesis.Close",
+ "n_modules": 38,
+ "total_lines": 9884,
+ "edge_classes": {
+  "internal": 75,
+  "corpus": 22,
+  "mathlib": 86,
+  "other": 0
+ },
+ "root_path": [
+  "RiemannHypothesis.ArchIntegrability",
+  "RiemannHypothesis.ArchKernel",
+  "RiemannHypothesis.BalanceLimit",
+  "RiemannHypothesis.Certificate",
+  "RiemannHypothesis.Close",
+  "RiemannHypothesis.Collapse",
+  "RiemannHypothesis.Door",
+  "RiemannHypothesis.GoldenTermini",
+  "RiemannHypothesis.GoldenTerminiLeech",
+  "RiemannHypothesis.MassTerm",
+  "RiemannHypothesis.Oscillator",
+  "RiemannHypothesis.Payment",
+  "RiemannHypothesis.PerPlace",
+  "RiemannHypothesis.Target",
+  "RiemannHypothesis.WeilForm",
+  "RiemannHypothesis.Zeros"
+ ],
+ "wired_off_root_path": [
+  "RiemannHypothesis.ArchWeld",
+  "RiemannHypothesis.DegreeForm",
+  "RiemannHypothesis.DenseInvariance",
+  "RiemannHypothesis.EMap",
+  "RiemannHypothesis.ExplicitFormula",
+  "RiemannHypothesis.ExplicitFormulaWindows",
+  "RiemannHypothesis.Hadamard",
+  "RiemannHypothesis.HurwitzMembership",
+  "RiemannHypothesis.InvarianceProposition",
+  "RiemannHypothesis.LatticeModel",
+  "RiemannHypothesis.MagicSpecialValues",
+  "RiemannHypothesis.MirrorSplit",
+  "RiemannHypothesis.NodeStructure",
+  "RiemannHypothesis.PackingCell",
+  "RiemannHypothesis.PerLevel",
+  "RiemannHypothesis.PoleParity",
+  "RiemannHypothesis.RankOne",
+  "RiemannHypothesis.Saturation",
+  "RiemannHypothesis.SigmaCurvature",
+  "RiemannHypothesis.Transport",
+  "RiemannHypothesis.UncertaintyDictionary",
+  "RiemannHypothesis.Xi"
+ ],
+ "corpus_edges": {
+  "RiemannHypothesis.Door": [
+   "SpherePacking.Dim8.MagicFunction.g.CohnElkies.TheoremG1",
+   "SpherePacking.Dim8.MagicFunction.g.CohnElkies.IntegralA"
+  ],
+  "RiemannHypothesis.GoldenTermini": [
+   "SpherePacking.Dim8.E8.Basic"
+  ],
+  "RiemannHypothesis.GoldenTerminiLeech": [
+   "SpherePacking.Dim24.LeechLattice.Defs"
+  ],
+  "RiemannHypothesis.LatticeModel": [
+   "SpherePacking.CohnElkies.Prereqs",
+   "SpherePacking.CohnElkies.LPBoundAux",
+   "SpherePacking.CohnElkies.DualSubmoduleDiscrete"
+  ],
+  "RiemannHypothesis.MagicSpecialValues": [
+   "SpherePacking.Dim24.MagicFunction.A.SpecialValues.Radial",
+   "SpherePacking.Dim24.MagicFunction.B.SpecialValues.Final",
+   "SpherePacking.Dim24.MagicFunction.F.SpecialValues",
+   "SpherePacking.Dim24.MagicFunction.F.Constants",
+   "SpherePacking.Dim8.MagicFunction.a.SpecialValues",
+   "SpherePacking.Dim8.MagicFunction.b.SpecialValues",
+   "SpherePacking.Dim8.MagicFunction.g.Basic"
+  ],
+  "RiemannHypothesis.NodeStructure": [
+   "SpherePacking.Dim24.MagicFunction.A.Zeros.DoubleZeros",
+   "SpherePacking.Dim24.MagicFunction.F.Sign.SignConditions"
+  ],
+  "RiemannHypothesis.PackingCell": [
+   "SpherePacking.Dim8.MagicFunction.g.Basic",
+   "SpherePacking.Dim8.MagicFunction.g.CohnElkies.SignConditions",
+   "SpherePacking.Dim8.MagicFunction.a.Eigenfunction.FourierPermutations",
+   "SpherePacking.Dim8.MagicFunction.b.Eigenfunction.FourierPermutations",
+   "SpherePacking.Dim24.MagicFunction.F.SpecialValues",
+   "SpherePacking.CohnElkies.PoissonSummationGeneral"
+  ]
+ },
+ "modules": {
+  "RiemannHypothesis": {
+   "lines": 54,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.Zeros",
+    "RiemannHypothesis.WeilForm",
+    "RiemannHypothesis.Target",
+    "RiemannHypothesis.MirrorSplit",
+    "RiemannHypothesis.SigmaCurvature",
+    "RiemannHypothesis.RankOne",
+    "RiemannHypothesis.Saturation",
+    "RiemannHypothesis.MassTerm",
+    "RiemannHypothesis.ArchWeld",
+    "RiemannHypothesis.Payment",
+    "RiemannHypothesis.ArchIntegrability",
+    "RiemannHypothesis.ExplicitFormulaWindows",
+    "RiemannHypothesis.PoleParity",
+    "RiemannHypothesis.DegreeForm",
+    "RiemannHypothesis.EMap",
+    "RiemannHypothesis.DenseInvariance",
+    "RiemannHypothesis.InvarianceProposition",
+    "RiemannHypothesis.HurwitzMembership",
+    "RiemannHypothesis.Transport",
+    "RiemannHypothesis.PerLevel",
+    "RiemannHypothesis.PackingCell",
+    "RiemannHypothesis.NodeStructure",
+    "RiemannHypothesis.MagicSpecialValues",
+    "RiemannHypothesis.UncertaintyDictionary",
+    "RiemannHypothesis.Xi",
+    "RiemannHypothesis.Hadamard",
+    "RiemannHypothesis.ExplicitFormula",
+    "RiemannHypothesis.LatticeModel",
+    "RiemannHypothesis.BalanceLimit",
+    "RiemannHypothesis.PerPlace",
+    "RiemannHypothesis.GoldenTermini",
+    "RiemannHypothesis.GoldenTerminiLeech",
+    "RiemannHypothesis.ArchKernel",
+    "RiemannHypothesis.Close",
+    "RiemannHypothesis.Door",
+    "RiemannHypothesis.Certificate",
+    "RiemannHypothesis.Oscillator",
+    "RiemannHypothesis.Collapse"
+   ]
+  },
+  "RiemannHypothesis.ArchIntegrability": {
+   "lines": 383,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.Payment",
+    "RiemannHypothesis.ArchKernel"
+   ]
+  },
+  "RiemannHypothesis.ArchKernel": {
+   "lines": 1176,
+   "sorries": 1,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.ArchWeld": {
+   "lines": 127,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.BalanceLimit": {
+   "lines": 195,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Certificate": {
+   "lines": 119,
+   "sorries": 1,
+   "internal_imports": [
+    "RiemannHypothesis.ArchIntegrability",
+    "RiemannHypothesis.Door"
+   ]
+  },
+  "RiemannHypothesis.Close": {
+   "lines": 163,
+   "sorries": 2,
+   "internal_imports": [
+    "RiemannHypothesis.Collapse",
+    "RiemannHypothesis.MassTerm",
+    "RiemannHypothesis.PerPlace",
+    "RiemannHypothesis.BalanceLimit",
+    "RiemannHypothesis.GoldenTerminiLeech"
+   ]
+  },
+  "RiemannHypothesis.Collapse": {
+   "lines": 694,
+   "sorries": 1,
+   "internal_imports": [
+    "RiemannHypothesis.Certificate",
+    "RiemannHypothesis.Oscillator"
+   ]
+  },
+  "RiemannHypothesis.DegreeForm": {
+   "lines": 121,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.PerLevel"
+   ]
+  },
+  "RiemannHypothesis.DenseInvariance": {
+   "lines": 173,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Door": {
+   "lines": 231,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.EMap": {
+   "lines": 95,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.ExplicitFormula": {
+   "lines": 64,
+   "sorries": 1,
+   "internal_imports": [
+    "RiemannHypothesis.Hadamard",
+    "RiemannHypothesis.ExplicitFormulaWindows"
+   ]
+  },
+  "RiemannHypothesis.ExplicitFormulaWindows": {
+   "lines": 683,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.GoldenTermini": {
+   "lines": 88,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.GoldenTerminiLeech": {
+   "lines": 148,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.GoldenTermini"
+   ]
+  },
+  "RiemannHypothesis.Hadamard": {
+   "lines": 1574,
+   "sorries": 2,
+   "internal_imports": [
+    "RiemannHypothesis.Xi"
+   ]
+  },
+  "RiemannHypothesis.HurwitzMembership": {
+   "lines": 195,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.InvarianceProposition": {
+   "lines": 235,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.EMap",
+    "RiemannHypothesis.DenseInvariance"
+   ]
+  },
+  "RiemannHypothesis.LatticeModel": {
+   "lines": 112,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.MagicSpecialValues": {
+   "lines": 144,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.MassTerm": {
+   "lines": 104,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.MirrorSplit": {
+   "lines": 115,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.NodeStructure": {
+   "lines": 66,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Oscillator": {
+   "lines": 224,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.PackingCell": {
+   "lines": 95,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Payment": {
+   "lines": 270,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.Target"
+   ]
+  },
+  "RiemannHypothesis.PerLevel": {
+   "lines": 86,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.PerPlace": {
+   "lines": 79,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.PoleParity": {
+   "lines": 186,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.RankOne": {
+   "lines": 196,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Saturation": {
+   "lines": 61,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.SigmaCurvature": {
+   "lines": 135,
+   "sorries": 0,
+   "internal_imports": []
+  },
+  "RiemannHypothesis.Target": {
+   "lines": 153,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.WeilForm"
+   ]
+  },
+  "RiemannHypothesis.Transport": {
+   "lines": 121,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.EMap",
+    "RiemannHypothesis.DenseInvariance",
+    "RiemannHypothesis.InvarianceProposition",
+    "RiemannHypothesis.HurwitzMembership",
+    "RiemannHypothesis.DegreeForm",
+    "RiemannHypothesis.PoleParity",
+    "RiemannHypothesis.Zeros"
+   ]
+  },
+  "RiemannHypothesis.UncertaintyDictionary": {
+   "lines": 100,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.PackingCell",
+    "RiemannHypothesis.NodeStructure",
+    "RiemannHypothesis.MagicSpecialValues"
+   ]
+  },
+  "RiemannHypothesis.WeilForm": {
+   "lines": 201,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.Zeros"
+   ]
+  },
+  "RiemannHypothesis.Xi": {
+   "lines": 931,
+   "sorries": 0,
+   "internal_imports": [
+    "RiemannHypothesis.Zeros"
+   ]
+  },
+  "RiemannHypothesis.Zeros": {
+   "lines": 41,
+   "sorries": 0,
+   "internal_imports": []
+  }
+ }
+}

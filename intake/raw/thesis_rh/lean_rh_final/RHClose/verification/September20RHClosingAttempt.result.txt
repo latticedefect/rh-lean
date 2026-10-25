@@ -1,0 +1,27 @@
+UNACCEPTED unconditional RH composition attempt — 20 September 2026.
+
+Source: September20RHClosingAttempt.lean.attempt
+First run: one serialized Lean process, -j2 -M6144; exited 134 with an interpreter memory_exception.
+Retry: one serialized Lean process, -j2 -M12288; exited 1 with the mathematical goal below unresolved.
+
+This is a failed composition/search attempt, not a proof that RH or the proposed geometric route is false.
+The sorryAx below is Lean's recovery artifact after failed elaboration. The declaration is NOT accepted.
+The source contains no explicit sorry/admit, remains outside the .lean module set, and is not imported by production modules.
+
+Complete retry output:
+
+<stdin>:37:4: error: linarith failed to find a contradiction
+case h
+x : ℝ
+hx : 1 < x
+f : ℝ → ℝ
+hf : IsWindow x f
+henergy : 0 ≤ polyaWeightedEnergy f
+hchannel : ∫ (z : ℝ × ℝ) in {z | z.1 < z.2}, endpointFourChannelNorm f z ∂ℙ.prod ℙ = Var[f; polyaMeasure] / 8
+hidentity : (weilForm x fun w => Phi w * f w) = polyaWeightedEnergy f - 1 / 8 * Var[f; polyaMeasure]
+hlimit : Tendsto (fun R => cutoffResidual R f) atTop (𝓝 (weilForm x fun w => Phi w * f w))
+a✝ : polyaWeightedEnergy f < 1 / 8 * Var[f; polyaMeasure]
+⊢ False
+failed
+'closingAttempt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+

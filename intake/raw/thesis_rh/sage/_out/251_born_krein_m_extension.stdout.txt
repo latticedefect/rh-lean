@@ -1,0 +1,10 @@
+orbit 0 deg 2 expanded
+orbit 1 deg 12 expanded
+=== A(m;2) over m=1..30 ===
+  krein_x_petersson  indefinite (15+/15-)
+  krein_sign         indefinite (14+/16-)
+  petersson          indefinite (11+/19-)
+krein_x_petersson signs: [1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, -1, -1, -1, -1, 1, -1, 1, 1, 1, 1, -1, -1]
+krein_x_petersson min = -37.32 at m=12
+krein_x_petersson values: ['+25.6', '+2.86', '+8', '+0.841', '+6.63', '-20.6', '-26.8', '-0.838', '-6.71', '-12.3', '-2.61', '-37.3', '-23.5', '+3.43', '+7.13', '+14.6', '+2.17', '+18.6', '-6.46', '-29.1', '-24.9', '-10.8', '+6.89', '-15.8', '+29.1', '+24', '+46.5', '+8.42', '-11.8', '-3.53']
+saved sage/_out/251_born_krein_m_extension.json

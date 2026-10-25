@@ -1,0 +1,15 @@
+[  104.2s] level coarse: 7325 t-nodes, 108 comb terms, 104.2s
+[  496.6s] level fine: 14625 t-nodes, 108 comb terms, 392.4s
+Z0                   inertia [15, 0, 1]  level dev 1.93e-38  lowest three ['-24.480945', '2.8596829e-6', '0.0040933436']
+zeta                 inertia [13, 2, 1]  level dev 1.01e-38  lowest three ['-25.682103', '6.1166769e-46', '5.9569223e-41']
+eta                  inertia [16, 0, 0]  level dev 6.02e-39  lowest three ['2.0848334e-15', '8.5580986e-10', '4.2182518e-5']
+H = Z0+eta+etabar    inertia [15, 0, 1]  level dev 5.94e-38  lowest three ['-23.822912', '1.0390711', '3.9178221']
+W_Z0 (pole in)       inertia [16, 0, 0]  level dev 1.92e-38  lowest three ['4.6338264e-10', '4.7056024e-6', '0.0043434348']
+W_zeta (pole in)     inertia [13, 3, 0]  level dev 8.34e-39  lowest three ['3.5751409e-52', '9.6751487e-46', '7.8590593e-41']
+W_H (pole in)        inertia [16, 0, 0]  level dev 5.89e-38  lowest three ['0.0083336762', '1.0855556', '3.9657447']
+W_eta                inertia [16, 0, 0]  level dev 6.02e-39  lowest three ['2.0848334e-15', '8.5580986e-10', '4.2182518e-5']
+[  496.6s] wrote mp_window_463.json
+
+real	8m16.647s
+user	87m47.442s
+sys	0m15.539s

@@ -1,0 +1,54 @@
+{
+ "script": "305_frobenius_exponent_vs_point_count",
+ "date": "2026-09-04",
+ "rows": [
+  {
+   "x": 10,
+   "n_primes": 4,
+   "theta_x": 5.3471075307174685,
+   "log_lcm_q_minus_1": 2.4849066497880004,
+   "log_lcm_over_x": 0.24849066497880004,
+   "log10_ratio_exponent_over_count": 0.07918124604762475
+  },
+  {
+   "x": 30,
+   "n_primes": 10,
+   "theta_x": 22.590394530115656,
+   "log_lcm_q_minus_1": 10.923056633863785,
+   "log_lcm_over_x": 0.3641018877954595,
+   "log10_ratio_exponent_over_count": 3.2667019668840878
+  },
+  {
+   "x": 100,
+   "n_primes": 25,
+   "theta_x": 83.72839039906393,
+   "log_lcm_q_minus_1": 24.3975152845052,
+   "log_lcm_over_x": 0.243975152845052,
+   "log10_ratio_exponent_over_count": 8.595706260210854
+  },
+  {
+   "x": 300,
+   "n_primes": 62,
+   "theta_x": 277.0250120753347,
+   "log_lcm_q_minus_1": 81.81439142424898,
+   "log_lcm_over_x": 0.27271463808082996,
+   "log10_ratio_exponent_over_count": 33.054417481104394
+  },
+  {
+   "x": 1000,
+   "n_primes": 168,
+   "theta_x": 956.2452651200589,
+   "log_lcm_q_minus_1": 235.63517924767297,
+   "log_lcm_over_x": 0.23563517924767297,
+   "log10_ratio_exponent_over_count": 99.335058089548
+  },
+  {
+   "x": 3000,
+   "n_primes": 430,
+   "theta_x": 2932.359211878727,
+   "log_lcm_q_minus_1": 615.2262316656418,
+   "log_lcm_over_x": 0.20507541055521392,
+   "log10_ratio_exponent_over_count": 263.71223627980015
+  }
+ ]
+}

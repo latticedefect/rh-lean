@@ -1,0 +1,30 @@
+============================================================================
+ Q5: BH information -- the finite-unitary resolution (solid) + Ch13-raw readings
+============================================================================
+
+ (1) SOLID -- finite + unitary => information preserved:
+     Hilbert space dimension = 15 (FINITE; no continuum to lose information into)
+     B_2 spectrum real? max|Im(lambda)| = 0.00e+00   (Hecke eigenvalues real -- theorem)
+     U = exp(i H^2 t) G-unitary? rel max|U^dag G U - G| = 2.03e-15 => info preserved
+     (real spectrum + diagonalizable => bounded quasi-periodic evolution, no decay)
+
+ (2) SOLID -- [W, H^2] = 0 (Q2): four-derivative ghost Krein-decoupled, physical unitary? True
+     SOLID -- Ihara-zeta path integral unitary (Q4): cuspidal poles on |u|=1/sqrt2 (graph-RH)
+
+ (3) Ch13-RAW (suggestive, NOT vetted): extremal Kerr cells, no Hawking evaporation
+     T_H(eps) = eps / (4 pi M (1+eps)^2), M=1:
+       eps =  0.100 -> T_H = 0.00658
+       eps =  0.010 -> T_H = 0.00078
+       eps =  0.001 -> T_H = 0.00008
+       eps =  0.000 -> T_H = 0.00000   (extremal: thermally dead)
+     [theorem] T_H=0 at eps=0 (extremal Kerr, standard GR); [identification, Ch13-RAW]
+     that the substrate cells ARE extremal -> no evaporation -> paradox would not arise.
+
+ (4) Ch13-RAW (suggestive, NOT vetted): Bekenstein capacity H * 2pi/ln2 = 15 * 9.0647 = 135.97
+     vs alpha^-1 = 137.036  ->  0.78% offset. A raw numerical observation only.
+
+  Bottom line: the SOLID resolution is finite + unitary (15-dim, U=exp(iH^2 t) unitary,
+  Krein ghost decoupled, Ihara path integral unitary) -- a finite-dim unitary system
+  cannot lose information.  The extremal-no-evaporation and Bekenstein~alpha readings are
+  Ch13-raw and only flagged.  OPEN: a dynamical (time-dependent) evaporation/Page analysis.
+============================================================================

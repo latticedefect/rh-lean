@@ -1,0 +1,188 @@
+{
+  "levels": [
+    {
+      "level": 23,
+      "brandt_dimension": 3,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 0,
+      "endpoint_golden_sign": 1,
+      "endpoint_odd_dimension": 0,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 67,
+      "brandt_dimension": 6,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 3,
+      "endpoint_golden_sign": 1,
+      "endpoint_odd_dimension": 2,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 107,
+      "brandt_dimension": 10,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 7,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 2,
+      "endpoint_equals_golden_reflection": true,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 167,
+      "brandt_dimension": 15,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 12,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 2,
+      "endpoint_equals_golden_reflection": true,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 191,
+      "brandt_dimension": 17,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 14,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 2,
+      "endpoint_equals_golden_reflection": true,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 199,
+      "brandt_dimension": 17,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 14,
+      "endpoint_golden_sign": 1,
+      "endpoint_odd_dimension": 4,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 251,
+      "brandt_dimension": 22,
+      "golden_dimension": 4,
+      "remaining_cusp_dimension": 17,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 4,
+      "endpoint_equals_golden_reflection": true,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 383,
+      "brandt_dimension": 33,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 30,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 8,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 461,
+      "brandt_dimension": 39,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 36,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 12,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 499,
+      "brandt_dimension": 42,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 39,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 18,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    },
+    {
+      "level": 677,
+      "brandt_dimension": 57,
+      "golden_dimension": 2,
+      "remaining_cusp_dimension": 54,
+      "endpoint_golden_sign": -1,
+      "endpoint_odd_dimension": 21,
+      "endpoint_equals_golden_reflection": false,
+      "endpoint_equals_flow_reflection": false,
+      "checked_good_primes": [
+        "3",
+        "5",
+        "7",
+        "11"
+      ]
+    }
+  ],
+  "two_involutions": {
+    "flow_reflection": "Jflow=2*Pph-I, + on photon, - on every cusp mode",
+    "golden_reflection": "Jgold=I-2*Pg, - on the golden T2 factor, + on photon and other cusp",
+    "commute": true,
+    "sector_resolution": "Pph=(I+Jflow)/2; Pg=(I-Jgold)/2; Prest=I-Pph-Pg"
+  },
+  "all_q_reason": "Pph is the common photon projector and Pg is a spectral projector of T2; all Hecke operators commute with T2 and preserve the Eichler metric.",
+  "status": "exact finite Eichler-metric comparison; not nonlinear Ricci, Hopf geometry realization, cofinal transfer, or RH"
+}

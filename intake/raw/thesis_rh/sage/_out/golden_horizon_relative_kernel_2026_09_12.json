@@ -1,0 +1,255 @@
+{
+  "status": "floating-point PNT radial-kernel probe; not a proof or RH result",
+  "levels": [
+    167,
+    1013,
+    5003,
+    20023,
+    100003
+  ],
+  "level_family": "prime and inert in Q(sqrt(5)): P mod 5 is 2 or 3",
+  "radial_coordinate": "u=log(P/n)",
+  "weight": "Lambda(n)/(sqrt(n*P)*(1-(n/P)^2)), n<P",
+  "target_kernel": "exp(-u/2)/(1-exp(-2u))",
+  "phi_terms": 8,
+  "t_domain": [
+    -4,
+    4
+  ],
+  "t_step": 0.002,
+  "u_domain": [
+    0,
+    5
+  ],
+  "u_step": 0.00125,
+  "results": [
+    {
+      "radius": 0.35,
+      "frequency": 0.0,
+      "jump_at_zero": 0.0,
+      "rows": [
+        {
+          "level": 167,
+          "level_mod_5": 2,
+          "prime_power_teeth_with_u_le_5": 51,
+          "horizon_radial_sum": 0.016731928952022676,
+          "arch_energy_u_le_5": 0.01711077355893927,
+          "ratio_to_arch": 0.9778592939932472,
+          "absolute_error": 0.0003788446069165931,
+          "interpolation_mesh_difference": 4.432135848816965e-07
+        },
+        {
+          "level": 1013,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 190,
+          "horizon_radial_sum": 0.016936992212850527,
+          "arch_energy_u_le_5": 0.01711077355893927,
+          "ratio_to_arch": 0.9898437469533368,
+          "absolute_error": 0.00017378134608874232,
+          "interpolation_mesh_difference": 1.131533133566509e-06
+        },
+        {
+          "level": 5003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 693,
+          "horizon_radial_sum": 0.017120081343422303,
+          "arch_energy_u_le_5": 0.01711077355893927,
+          "ratio_to_arch": 1.0005439721618063,
+          "absolute_error": 9.307784483034154e-06,
+          "interpolation_mesh_difference": 1.6581746900938554e-06
+        },
+        {
+          "level": 20023,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 2285,
+          "horizon_radial_sum": 0.01710775680197084,
+          "arch_energy_u_le_5": 0.01711077355893927,
+          "ratio_to_arch": 0.9998236925432951,
+          "absolute_error": 3.0167569684304285e-06,
+          "interpolation_mesh_difference": 1.5926746432734507e-06
+        },
+        {
+          "level": 100003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 9556,
+          "horizon_radial_sum": 0.017119538784268917,
+          "arch_energy_u_le_5": 0.01711077355893927,
+          "ratio_to_arch": 1.0005122635338173,
+          "absolute_error": 8.765225329648157e-06,
+          "interpolation_mesh_difference": 1.4388973119672244e-06
+        }
+      ]
+    },
+    {
+      "radius": 0.7,
+      "frequency": 0.0,
+      "jump_at_zero": 0.0,
+      "rows": [
+        {
+          "level": 167,
+          "level_mod_5": 2,
+          "prime_power_teeth_with_u_le_5": 51,
+          "horizon_radial_sum": 0.0022728321012788,
+          "arch_energy_u_le_5": 0.002293978890173941,
+          "ratio_to_arch": 0.9907816113802435,
+          "absolute_error": 2.1146788895141152e-05,
+          "interpolation_mesh_difference": 3.798917073234362e-08
+        },
+        {
+          "level": 1013,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 190,
+          "horizon_radial_sum": 0.002284009980582419,
+          "arch_energy_u_le_5": 0.002293978890173941,
+          "ratio_to_arch": 0.9956543150269505,
+          "absolute_error": 9.96890959152185e-06,
+          "interpolation_mesh_difference": 8.255087168701492e-08
+        },
+        {
+          "level": 5003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 693,
+          "horizon_radial_sum": 0.0022945553250403655,
+          "arch_energy_u_le_5": 0.002293978890173941,
+          "ratio_to_arch": 1.0002512816786997,
+          "absolute_error": 5.764348664245161e-07,
+          "interpolation_mesh_difference": 1.1937691668994707e-07
+        },
+        {
+          "level": 20023,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 2285,
+          "horizon_radial_sum": 0.0022940185093855234,
+          "arch_energy_u_le_5": 0.002293978890173941,
+          "ratio_to_arch": 1.0000172709573536,
+          "absolute_error": 3.961921158247145e-08,
+          "interpolation_mesh_difference": 1.15569718371622e-07
+        },
+        {
+          "level": 100003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 9556,
+          "horizon_radial_sum": 0.002294406742015119,
+          "arch_energy_u_le_5": 0.002293978890173941,
+          "ratio_to_arch": 1.00018651080139,
+          "absolute_error": 4.278518411782173e-07,
+          "interpolation_mesh_difference": 1.0509778786398777e-07
+        }
+      ]
+    },
+    {
+      "radius": 1.4,
+      "frequency": 0.0,
+      "jump_at_zero": 0.0,
+      "rows": [
+        {
+          "level": 167,
+          "level_mod_5": 2,
+          "prime_power_teeth_with_u_le_5": 51,
+          "horizon_radial_sum": 0.00011052978076721316,
+          "arch_energy_u_le_5": 0.00011162661353481008,
+          "ratio_to_arch": 0.9901740926033299,
+          "absolute_error": 1.0968327675969238e-06,
+          "interpolation_mesh_difference": 1.885955105924769e-09
+        },
+        {
+          "level": 1013,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 190,
+          "horizon_radial_sum": 0.0001111108845566146,
+          "arch_energy_u_le_5": 0.00011162661353481008,
+          "ratio_to_arch": 0.9953798743698817,
+          "absolute_error": 5.157289781954798e-07,
+          "interpolation_mesh_difference": 4.138841097996908e-09
+        },
+        {
+          "level": 5003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 693,
+          "horizon_radial_sum": 0.00011166020883682537,
+          "arch_energy_u_le_5": 0.00011162661353481008,
+          "ratio_to_arch": 1.000300961401152,
+          "absolute_error": 3.359530201528819e-08,
+          "interpolation_mesh_difference": 5.986500123449307e-09
+        },
+        {
+          "level": 20023,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 2285,
+          "horizon_radial_sum": 0.00011162914783399935,
+          "arch_energy_u_le_5": 0.00011162661353481008,
+          "ratio_to_arch": 1.0000227033599696,
+          "absolute_error": 2.5342991892741583e-09,
+          "interpolation_mesh_difference": 5.792971759813149e-09
+        },
+        {
+          "level": 100003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 9556,
+          "horizon_radial_sum": 0.00011164888053213723,
+          "arch_energy_u_le_5": 0.00011162661353481008,
+          "ratio_to_arch": 1.0001994774957517,
+          "absolute_error": 2.226699732715484e-08,
+          "interpolation_mesh_difference": 5.266045778300611e-09
+        }
+      ]
+    },
+    {
+      "radius": 1.4,
+      "frequency": 12.0,
+      "jump_at_zero": 0.0,
+      "rows": [
+        {
+          "level": 167,
+          "level_mod_5": 2,
+          "prime_power_teeth_with_u_le_5": 51,
+          "horizon_radial_sum": 0.0761248105326429,
+          "arch_energy_u_le_5": 0.08045911137595312,
+          "ratio_to_arch": 0.9461303913355721,
+          "absolute_error": 0.004334300843310213,
+          "interpolation_mesh_difference": 3.1036998148076256e-06
+        },
+        {
+          "level": 1013,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 190,
+          "horizon_radial_sum": 0.07890806034633924,
+          "arch_energy_u_le_5": 0.08045911137595312,
+          "ratio_to_arch": 0.980722493660582,
+          "absolute_error": 0.0015510510296138785,
+          "interpolation_mesh_difference": 9.688536901045208e-06
+        },
+        {
+          "level": 5003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 693,
+          "horizon_radial_sum": 0.08026224230649676,
+          "arch_energy_u_le_5": 0.08045911137595312,
+          "ratio_to_arch": 0.9975531786756074,
+          "absolute_error": 0.00019686906945635962,
+          "interpolation_mesh_difference": 1.4218345760777518e-05
+        },
+        {
+          "level": 20023,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 2285,
+          "horizon_radial_sum": 0.08020497460055281,
+          "arch_energy_u_le_5": 0.08045911137595312,
+          "ratio_to_arch": 0.9968414170744091,
+          "absolute_error": 0.00025413677540030155,
+          "interpolation_mesh_difference": 1.348628106467853e-05
+        },
+        {
+          "level": 100003,
+          "level_mod_5": 3,
+          "prime_power_teeth_with_u_le_5": 9556,
+          "horizon_radial_sum": 0.0806347461538966,
+          "arch_energy_u_le_5": 0.08045911137595312,
+          "ratio_to_arch": 1.0021829072548765,
+          "absolute_error": 0.00017563477794348137,
+          "interpolation_mesh_difference": 1.2104173639518323e-05
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+== (1) convergents of pi to depth 3000
+   convergent #8: p (6 digits), q (6 digits) both prime; precision 11.06 digits
+   observed prime/prime convergents: 1; expected (sum 1/(ln p ln q)): 0.34
+== (2) semiconvergents to depth 400, both prime
+   semiconvergent #1.10: p = 223, q = 71, precision 3.13 digits
+   total prime/prime semiconvergents to depth 400: 1
+== (3) brute force: primes q < 2e7, p = round(pi q) prime
+   prime/prime pairs with p = round(pi q), q < 2e7: 75807
+   top 10 by precision (digits):
+      45230587/14397343  precision 12.06  Legendre |p/q-pi| q^2 = 179.0245
+      57111349/18179107  precision 11.90  Legendre |p/q-pi| q^2 = 414.2180
+      40436969/12871487  precision 11.74  Legendre |p/q-pi| q^2 = 302.1324
+      43354453/13800151  precision 11.67  Legendre |p/q-pi| q^2 = 411.7792
+      52943819/16852541  precision 11.33  Legendre |p/q-pi| q^2 = 1334.9280
+      38144863/12141887  precision 11.17  Legendre |p/q-pi| q^2 = 1002.7516
+      833719/265381  precision 11.06  Legendre |p/q-pi| q^2 = 0.6138
+      61074443/19440599  precision 10.96  Legendre |p/q-pi| q^2 = 4178.1572
+      45441413/14464451  precision 10.88  Legendre |p/q-pi| q^2 = 2754.9225
+      13964527/4445047  precision 10.86  Legendre |p/q-pi| q^2 = 272.7021
+   top 10 by Legendre score (convergent-quality when < 1):
+      833719/265381  Legendre 0.61380  precision 11.06
+      41/13  Legendre 2.07084  precision 1.91
+      223/71  Legendre 3.76857  precision 3.13
+      1109/353  Legendre 6.28103  precision 4.30
+      53/17  Legendre 6.92028  precision 1.62
+      977/311  Legendre 10.98305  precision 3.94
+      97/31  Legendre 12.07054  precision 1.90
+      1153/367  Legendre 13.02708  precision 4.01
+      626443/199403  Legendre 19.18944  precision 9.32
+      211891/67447  Legendre 19.78418  precision 8.36

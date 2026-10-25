@@ -1,0 +1,104 @@
+================================================================================
+§1. THE KERR THROAT: BPT RADII ON THE GOLDEN SPIRAL
+================================================================================
+
+  Horizon (AL fixed point): r₀ = 1/√167 = 0.077382
+
+  BPT orbit radii as spiral turns:
+  r/M = 1 (horizon        ): θ =     0.0° = 0.000 turns = 0.00 Miller crossings
+    radius = 0.077382, mass scale = 0.0395 MeV
+  r/M = 2 (ergosphere     ): θ =   518.6° = 1.440 turns = 4.32 Miller crossings
+    radius = 0.154765, mass scale = 0.0791 MeV
+  r/M = 4 (photon sphere  ): θ =  1037.1° = 2.881 turns = 8.64 Miller crossings
+    radius = 0.309529, mass scale = 0.1582 MeV
+  r/M = 9 (ISCO           ): θ =  1643.8° = 4.566 turns = 13.70 Miller crossings
+    radius = 0.696441, mass scale = 0.3559 MeV
+
+================================================================================
+§2. THE CASCADE INSIDE THE THROAT
+================================================================================
+
+  Cascade: the throat opening from inside out
+      p    H  r₀=_sage_const_1 /√p  r₀/r₀(_sage_const_167 )        name
+     23    3    0.208514        2.6946        seed
+     67    6    0.122169        1.5788   spacetime
+    107   10    0.096674        1.2493    electron
+    167   15    0.077382        1.0000      vacuum
+
+  From the seed OUTWARD (building the throat):
+
+  WAIT — the seed r₀(23) = 0.209 > r₀(167) = 0.077
+  The seed is OUTSIDE the horizon, not inside
+  The cascade goes from OUTSIDE (seed, large r₀) INWARD to the horizon (vacuum, small r₀)
+  This IS the gravitational compression: the cascade compresses from r₀(23) inward to r₀(167)
+  Past the horizon, the spiral continues OUTWARD into the particle spectrum
+
+================================================================================
+§3. THE FULL PICTURE: INWARD (cascade) THEN OUTWARD (particles)
+================================================================================
+
+  INWARD (cascade, gravitational compression):
+    r₀(167) = 0.077382 = 1.000 × r_horizon  (mass scale 0.040 MeV, H=15)
+    r₀(107) = 0.096674 = 1.249 × r_horizon  (mass scale 0.049 MeV, H=10)
+    r₀(67) = 0.122169 = 1.579 × r_horizon  (mass scale 0.062 MeV, H=6)
+    r₀(23) = 0.208514 = 2.695 × r_horizon  (mass scale 0.107 MeV, H=3)
+
+  HORIZON: r₀(167) = 0.077382 (mass scale 0.0395 MeV)
+
+  OUTWARD (expanding into particle spectrum):
+      u: φ-power =    8.31, θ =   2992.8°, turns =   8.31, r/r_horizon =       54.6
+      d: φ-power =    9.92, θ =   3569.6°, turns =   9.92, r/r_horizon =      118.1
+      s: φ-power =   16.14, θ =   5810.8°, turns =  16.14, r/r_horizon =     2362.0
+      π: φ-power =   16.98, θ =   6111.4°, turns =  16.98, r/r_horizon =     3530.4
+      K: φ-power =   19.60, θ =   7056.4°, turns =  19.60, r/r_horizon =    12485.4
+      p: φ-power =   20.94, θ =   7536.8°, turns =  20.94, r/r_horizon =    23729.0
+      Σ: φ-power =   21.43, θ =   7714.2°, turns =  21.43, r/r_horizon =    30079.2
+      c: φ-power =   21.57, θ =   7766.2°, turns =  21.57, r/r_horizon =    32244.0
+     Σ*: φ-power =   21.74, θ =   7828.1°, turns =  21.74, r/r_horizon =    35025.8
+      Ξ: φ-power =   21.64, θ =   7789.3°, turns =  21.64, r/r_horizon =    33253.0
+     Ω⁻: φ-power =   22.14, θ =   7969.0°, turns =  22.14, r/r_horizon =    42283.8
+      b: φ-power =   24.04, θ =   8654.5°, turns =  24.04, r/r_horizon =   105709.6
+      t: φ-power =   31.77, θ =  11437.8°, turns =  31.77, r/r_horizon =  4364188.8
+
+================================================================================
+§4. DO THE BPT RADII MAP TO QUARKS?
+================================================================================
+
+  BPT radii × horizon scale:
+  BPT r=1 (horizon):
+    θ = 0.0° = 0.000 turns
+    r₀ × r_bpt × m_e = 0.0395 MeV
+    log_φ(r) = 0.0000
+  BPT r=2 (ergosphere):
+    θ = 518.6° = 1.440 turns
+    r₀ × r_bpt × m_e = 0.0791 MeV
+    log_φ(r) = 1.4404
+  BPT r=4 (photon sphere):
+    θ = 1037.1° = 2.881 turns
+    r₀ × r_bpt × m_e = 0.1582 MeV
+    log_φ(r) = 2.8808
+    *** close to u depth 3.00000000000000
+  BPT r=9 (ISCO):
+    θ = 1643.8° = 4.566 turns
+    r₀ × r_bpt × m_e = 0.3559 MeV
+    log_φ(r) = 4.5660
+    *** close to d depth 4.60000000000000
+
+  BPT radii as golden depths log_φ(r):
+    r=1: log_φ(1) = 0 (horizon)
+    r=2: log_φ(2) = 1.4404 ≈ 1.44
+    r=4: log_φ(4) = 2.8808 ≈ 2.88 ≈ n_c
+    r=9: log_φ(9) = 4.5660 ≈ 4.56 ≈ down depth (4.60)
+
+  *** r=9 (ISCO) golden depth 4.56 ≈ down quark depth 4.60 (0.8% match)
+  *** r=4 (photon sphere) golden depth 2.88 ≈ n_c = 3 (4% match)
+  *** r=2 (ergosphere) golden depth 1.44 ≈ Z_A/Z_B·(1/2) = 1
+
+  THE PICTURE:
+    horizon (r=1): the AL fixed point, the vacuum, p=167
+    ergosphere (r=2): φ-depth 1.44
+    photon sphere (r=4): φ-depth 2.88 ≈ n_c → UP QUARK
+    ISCO (r=9): φ-depth 4.56 ≈ d-depth → DOWN QUARK
+    beyond ISCO: plunging orbits → strange, charm, bottom, top
+
+DONE

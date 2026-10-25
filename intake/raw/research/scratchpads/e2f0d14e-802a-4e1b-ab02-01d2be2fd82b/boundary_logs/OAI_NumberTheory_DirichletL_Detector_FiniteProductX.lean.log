@@ -1,0 +1,45 @@
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:20:74: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) (actualAPhase η (primaryGenerator ↑P)) ((idealCoeff η) ↑P) 1 x z hQ
+    (actualAPhase_norm_le_one η (primaryGenerator ↑P)) (idealCoeff_norm_le_one η ↑P) ?m.93 hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:43:74: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ {z | 437 / 500 < z.re}
+but is expected to have type
+  7 / 8 < x.re
+in the application
+  LT.lt.le hx
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:83:2: error: Type mismatch
+  AnalyticOnNhd.mul (globalClosedCorrection_analytic_x η S hS w z hw hz) ?m.65
+has type
+  AnalyticOnNhd ℂ (fun x => globalClosedCorrection η S x w z * ?m.63 x) {x | 7 / 8 < x.re}
+but is expected to have type
+  AnalyticOnNhd ℂ (fun x => globalClosedCorrection η S x w z * selectedMultiplier η T x w z) {x | 437 / 500 < x.re}
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:92:2: error: Type mismatch
+  AnalyticOnNhd.mul (globalClosedCorrection_analytic_x η S hS w z hw hz) ?m.71
+has type
+  AnalyticOnNhd ℂ (fun x => globalClosedCorrection η S x w z * ?m.68 x) {x | 7 / 8 < x.re}
+but is expected to have type
+  AnalyticOnNhd ℂ (fun x => globalClosedCorrection η S x w z * slotMultiplier η J T b x w z) {x | 437 / 500 < x.re}
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:116:72: error: Application type mismatch: The argument
+  hx'
+has type
+  437 / 500 < x.re
+but is expected to have type
+  x ∈ {x | 7 / 8 < x.re}
+in the application
+  globalClosedCorrection_analytic_x η S hS.tail w z hw hz x hx'
+OAI/NumberTheory/DirichletL/Detector/FiniteProductX.lean:164:72: error: Application type mismatch: The argument
+  hx'
+has type
+  437 / 500 < x.re
+but is expected to have type
+  x ∈ {x | 7 / 8 < x.re}
+in the application
+  globalClosedCorrection_analytic_x η S hS.tail w z hw hz x hx'

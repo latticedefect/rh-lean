@@ -1,0 +1,30 @@
+=== (a) the self-energy split by vertex into IR (core) and UV (shed) at beta* = 137 ===
+Tr[B(bI-B)^-1] = 0.03187506540438138  (spectral value 0.03187506540438138 )
+core (12 vertices) 0.00938440 = 29.4% ; shed (3 vertices) 0.02249067 = 70.6%
+thesis sec 4.6.7 states 29% core / 71% shed ; computed 29.4% / 70.6%
+per-vertex diagonal (x1e3): [7.4611, 0.214, 0.2665, 0.1599, 0.1599, 0.1599, 0.1599, 0.1607, 0.1607, 0.1607, 0.1603, 0.1599, 14.8697, 0.161, 7.4611]
+
+=== (b) after surgery the two scales are disconnected, so the parts cannot mix ===
+core-shed adjacency in the ORIGINAL matrix: 3 edges [(1, 0), (2, 11), (9, 12)]
+after the flow those edges carry weight < 1e-6 of the max (notebook 34), so the surgered operator is block diagonal
+core spectrum in [-2.4772, 2.9005] -- bounded, so its resolvent is finite off the spectrum
+core resolvent Tr[B_core(137 I - B_core)^-1] = 0.009063004011605756
+shed block is diagonal [1, 0, 2] -> resolvent 0.022167755991285402
+
+=== (c) alpha^-1 = UV walk count - IR invariant ===
+N_B6 on the FULL graph = 144 ; per-vertex contribution to N_B6: [5, 10, 10, 8, 10, 9, 10, 13, 13, 8, 11, 4, 9, 15, 9]
+  shed vertices carry 18 of it -- the walk count needs all 15 vertices (UV)
+orbit-a Hashimoto discriminant |tr^2 - 4q| = 7 ; T^2+T-1 divides the CORE charpoly: True
+  so the 7 is computable from the 12-vertex core alone (IR)
+alpha^-1 backbone = 144 - 7 = 137
+
+=== (d) the degenerate-state sum is an integer ===
+N_Bk = sum over ALL closed non-backtracking geodesics of length k: [4, 20, 18, 38, 60, 144]
+log zeta_Ihara = sum_k N_Bk u^k / k ; the sum over degenerate configurations at each order is finite and integral
+radius of convergence: the Ramanujan circle |u| = 1/sqrt q = 0.707107 ; the series converges because the spectrum is bounded
+
+=== (e) the massless mode through the flow ===
+on the full graph B*1 = 3*1 exactly: True
+on the core the constant vector is no longer an eigenvector; Perron value 2.9005 < 3, all entries positive: True (min 8.2918e-02)
+core row sums (degrees): [2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3] -- not regular, which is why the photon deforms
+END 43

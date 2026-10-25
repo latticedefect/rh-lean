@@ -1,0 +1,39 @@
+=== d = 8 : E_8 ===
+  Coxeter order            : 30
+  M = C^6 + C^-6 integral  : False
+  M^2 + M - I = 0 EXACTLY  : True
+  charpoly of M            : (x^2 + x - 1)^4
+  eigenvalue multiplicities: 1/phi x 4 , -phi x 4
+  P idempotent |P^2-P|     : 9.34e-43
+  P symmetric  |P-P^T|     : 0.00
+  parallel rank            : 4.0000000
+  trace   [2.00000000000, 2.00000000000]
+  product [0.800000000000, 0.800000000000]
+  product CONSTANT         : True    value : 0.800000000000000
+
+=== d = 16 : E_8 + E_8 ===
+  Coxeter order            : 30
+  M = C^6 + C^-6 integral  : False
+  M^2 + M - I = 0 EXACTLY  : True
+  charpoly of M            : (x^2 + x - 1)^8
+  eigenvalue multiplicities: 1/phi x 8 , -phi x 8
+  P idempotent |P^2-P|     : 9.34e-43
+  P symmetric  |P-P^T|     : 0.00
+  parallel rank            : 8.0000000
+  trace   [2.00000000000, 2.00000000000]
+  product [0.800000000000, 0.800000000000]
+  product CONSTANT         : True    value : 0.800000000000000
+
+=== d = 16 : D_16^+ ===
+  Coxeter order            : 30
+  M = C^6 + C^-6 integral  : True
+  M^2 + M - I = 0 EXACTLY  : False
+  residual max |entry|     : 5
+  minimal polynomial of M  : (x - 2) * (x^2 + x - 1)
+
+=== verdict ===
+  E_8        golden operator exists : True
+  E_8 + E_8  golden operator exists : True
+  D_16^+     golden operator exists : False
+
+json written

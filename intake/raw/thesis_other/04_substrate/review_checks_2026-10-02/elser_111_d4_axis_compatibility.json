@@ -1,0 +1,32 @@
+{
+  "scope": "exact compatibility of Chapter 4 axes with equal-shell D4/FCC witness",
+  "H3_orbit_111_axis_up_to_sign": 10,
+  "H3_111_axis_stabilizer_size_up_to_sign": 6,
+  "H3_orbit_displayed_fourth_axis_up_to_sign": 1,
+  "H3_orbit_selected_D4_t_up_to_sign": 60,
+  "inner_outer_shell_sizes": [
+    120,
+    120
+  ],
+  "outer_shell_equals_phi_inner": true,
+  "origin_accepted_shell": "all outer 120 roots only",
+  "111_orthogonal_roots_per_shell": 8,
+  "111_orthogonal_accepted_root_hops_at_origin": 8,
+  "111_orthogonal_planar_and_fourth_split": [
+    6,
+    2
+  ],
+  "111_orthogonal_inner_moment": "[ 8 -4 -4  0]\n[-4  8 -4  0]\n[-4 -4  8  0]\n[ 0  0  0  8]",
+  "111_orthogonal_plane_normal_equalizing_weight": "3/2",
+  "fourth_orthogonal_roots_per_shell": 30,
+  "selected_D4_t_orthogonal_roots_per_shell": 12,
+  "orthogonal_pair_candidate_axes": 600,
+  "maximum_cos_squared_D4_candidate_to_111": "3/16*s5 + 9/16",
+  "maximum_cos_squared_D4_candidate_to_fourth": "3/16*s5 + 7/16",
+  "selected_D4_t_cos_squared_to_111": "1/16*s5 + 23/48",
+  "selected_D4_t_cos_squared_to_fourth": "-1/16*s5 + 3/16",
+  "selected_FCC_hops_orthogonal_to_111": 0,
+  "selected_FCC_hops_orthogonal_to_fourth": 2,
+  "physical_time_selected": false,
+  "all_checks_pass": true
+}

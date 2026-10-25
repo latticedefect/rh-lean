@@ -1,0 +1,395 @@
+{
+  "status": "EXPLORATORY FLOATING-POINT EVIDENCE; NOT A LOWER-BOUND OR RH PROOF",
+  "source_sha256": "4115e96b8d74e06d5eae2ddc2648a86dce48e89d680a6abb00a5682732d5848c",
+  "thread_policy": "Run with OPENBLAS/OMP/MKL/VECLIB/NUMEXPR thread counts all equal to 1.",
+  "normalization": {
+    "arch_kernel": "K(u)=exp(-u/2)/(1-exp(-2u))",
+    "stationary_probability": "nu(dw)=4*cosh(w/2)*Phi(w)dw on R",
+    "target": "D(f)/Var_nu(f) >= 1/8"
+  },
+  "source_inputs": {
+    "September06PolyaGapProbe.py_sha256": "0da48af73f86aaebfa4e3a7c79fbf962528f0679852a3fbf92418f865496dbe9",
+    "September06PolyaGapProbe.json_sha256": "9cb7ab5c2a118e9be21ff9cf02edf682318ea0194f2541d77ba7f25913f89062",
+    "PolyaWeightedIdentity.lean_sha256": "c96d4c39ad23a6cd5136ec5860999e55bedebb773f2198dbf6b730996326834e",
+    "WeightedWeilIdentity.lean_sha256": "37c7c9ce2237fcdcb8bec5119d11966cbf0e8ed3f6ffad4c5ba79aceda4f15ab",
+    "WeightedJumpIdentity.lean_sha256": "0f224a94078b1023d1151a2fa5523152767c3cc3171a44fdee5d6106dc43c18f"
+  },
+  "exact_pointwise_obstruction": {
+    "point": [
+      "a=0",
+      "b=log(4)"
+    ],
+    "folded_arch_kernel_left": "K(|a-b|)+K(a+b)=2*K(log 4)=16/15",
+    "product_kernel_right": "4*cosh(a/2)*cosh(b/2)=5",
+    "ratio": "16/75 < 1",
+    "general_ratio_at_a_zero": "K(b)/(2*cosh(b/2)) = q/((1-q)*(1+q)^2), q=exp(-b), tending to 0",
+    "strictly_interior_point": [
+      "a=4*log(2)",
+      "b=2*log(2)"
+    ],
+    "interior_folded_left": "K(2*log 2)+K(6*log 2)=8/15+512/4095=2696/4095",
+    "interior_product_right": "4*cosh(2*log 2)*cosh(log 2)=85/8"
+  },
+  "folded_kernel_grid": {
+    "box": [
+      0.0,
+      4.0
+    ],
+    "grid_points_per_axis": 401,
+    "minimum_ratio": 0.017992245688111964,
+    "argmin": [
+      0.0,
+      4.0
+    ],
+    "warning": "Grid exploration only; the exact analytic obstruction is recorded separately."
+  },
+  "offcenter_even_bumps": {
+    "grid_points": 401,
+    "radius": 2.6,
+    "evaluation": "12-term positive-summand log(Phi), log-sum-exp quadrature",
+    "bumps": [
+      {
+        "center": 0.5,
+        "width": 0.24,
+        "variance_nu": 0.06807430072123634,
+        "arch_rayleigh": 0.10457345410136465,
+        "prime_rayleigh_increment_by_cutoff": {
+          "2": 0.027820138847117946,
+          "4": 0.027917905754476568,
+          "8": 0.027917907122247173,
+          "16": 0.027917907122247173,
+          "64": 0.027917907122247173
+        },
+        "full_rayleigh_by_cutoff": {
+          "2": 0.1323935929484826,
+          "4": 0.1324913598558412,
+          "8": 0.13249136122361183,
+          "16": 0.13249136122361183,
+          "64": 0.13249136122361183
+        }
+      },
+      {
+        "center": 1.0,
+        "width": 0.24,
+        "variance_nu": 6.234977388509546e-06,
+        "arch_rayleigh": 0.04728755781548201,
+        "prime_rayleigh_increment_by_cutoff": {
+          "2": 0.037341224365046964,
+          "4": 0.07760560853852261,
+          "8": 0.07771761238681968,
+          "16": 0.07771761238682477,
+          "64": 0.07771761238682477
+        },
+        "full_rayleigh_by_cutoff": {
+          "2": 0.08462878218052897,
+          "4": 0.12489316635400462,
+          "8": 0.12500517020230167,
+          "16": 0.12500517020230678,
+          "64": 0.12500517020230678
+        }
+      },
+      {
+        "center": 1.5,
+        "width": 0.24,
+        "variance_nu": 1.9604686697525193e-17,
+        "arch_rayleigh": 0.02871371013591396,
+        "prime_rayleigh_increment_by_cutoff": {
+          "2": 0.0004840061206939506,
+          "4": 0.06647547889145758,
+          "8": 0.09628923448936995,
+          "16": 0.09629038909732111,
+          "64": 0.09629038909732111
+        },
+        "full_rayleigh_by_cutoff": {
+          "2": 0.02919771625660791,
+          "4": 0.09518918902737154,
+          "8": 0.1250029446252839,
+          "16": 0.12500409923323508,
+          "64": 0.12500409923323508
+        }
+      },
+      {
+        "center": 2.0,
+        "width": 0.24,
+        "variance_nu": 2.6144448724768217e-48,
+        "arch_rayleigh": 0.018375292514457315,
+        "prime_rayleigh_increment_by_cutoff": {
+          "2": 1.0647123392034915e-10,
+          "4": 0.004979421942490972,
+          "8": 0.10073558614185182,
+          "16": 0.10717045512300621,
+          "64": 0.10717045872474257
+        },
+        "full_rayleigh_by_cutoff": {
+          "2": 0.01837529262092855,
+          "4": 0.023354714456948287,
+          "8": 0.11911087865630914,
+          "16": 0.12554574763746354,
+          "64": 0.1255457512391999
+        }
+      }
+    ],
+    "warning": "Exploratory finite-grid values only; fixed finite cutoffs do not establish an asymptotic theorem."
+  },
+  "ritz_tests": [
+    {
+      "grid_points": 201,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "even_polynomials_degrees_2_to_10",
+      "retained_covariance_rank": 5,
+      "covariance_eigenvalues": [
+        1.9185279488934335e-09,
+        1.397086687583215e-07,
+        3.871503232212274e-06,
+        8.623359704882509e-05,
+        0.004158643146780269
+      ],
+      "arch_ritz_eigenvalues": [
+        0.04535215622926632,
+        0.05856765709998845,
+        0.07979122026595004,
+        0.11336306555327764,
+        0.16802613430674979
+      ],
+      "prime_ritz_eigenvalues": [
+        0.000123783483735631,
+        0.028007339380158848,
+        0.04618799685322448,
+        0.06712485765603372,
+        0.07987671880146287
+      ],
+      "full_ritz_eigenvalues": [
+        0.12495848504240631,
+        0.12499402018914381,
+        0.12500018495465626,
+        0.1273952122674217,
+        0.18407302717614568
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970622,
+        "arch_rayleigh": 0.08612599494346646,
+        "prime_rayleigh_increment": 0.038853035490051584,
+        "full_rayleigh": 0.12497903043351802
+      }
+    },
+    {
+      "grid_points": 201,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "five_even_gaussians",
+      "retained_covariance_rank": 4,
+      "covariance_eigenvalues": [
+        1.8642333069113473e-14,
+        1.5387744143923263e-10,
+        3.420804002239734e-07,
+        0.0002373637703724825,
+        0.050199442008571106
+      ],
+      "arch_ritz_eigenvalues": [
+        0.054376907745843826,
+        0.07630316120076816,
+        0.11056999341117817,
+        0.16608624390179091
+      ],
+      "prime_ritz_eigenvalues": [
+        0.00012680550960645083,
+        0.031040689189375817,
+        0.049385786987431526,
+        0.0709492231646566
+      ],
+      "full_ritz_eigenvalues": [
+        0.12496320154009155,
+        0.12499599555897249,
+        0.1262526133566602,
+        0.18262700065255816
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970622,
+        "arch_rayleigh": 0.08612599494346646,
+        "prime_rayleigh_increment": 0.038853035490051584,
+        "full_rayleigh": 0.12497903043351802
+      }
+    },
+    {
+      "grid_points": 201,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "five_compact_even_Cinf_bumps",
+      "retained_covariance_rank": 5,
+      "covariance_eigenvalues": [
+        1.5692506106903686e-10,
+        5.102022354399502e-05,
+        0.005686440520744806,
+        0.03290133035695065,
+        0.16265330961163907
+      ],
+      "arch_ritz_eigenvalues": [
+        0.03657929725089267,
+        0.05340421256552873,
+        0.09082532690609652,
+        0.13460569019132285,
+        0.20952220457888654
+      ],
+      "prime_ritz_eigenvalues": [
+        6.80848388586577e-05,
+        0.0001443626112141896,
+        0.04131822428388574,
+        0.07166681971530266,
+        0.08842322118256978
+      ],
+      "full_ritz_eigenvalues": [
+        0.12500251537109025,
+        0.12500853724045455,
+        0.12507878584170296,
+        0.14092354725046397,
+        0.21054405842084636
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970622,
+        "arch_rayleigh": 0.08612599494346646,
+        "prime_rayleigh_increment": 0.038853035490051584,
+        "full_rayleigh": 0.12497903043351802
+      }
+    },
+    {
+      "grid_points": 401,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "even_polynomials_degrees_2_to_10",
+      "retained_covariance_rank": 5,
+      "covariance_eigenvalues": [
+        1.9185279488845765e-09,
+        1.3970866875824977e-07,
+        3.8715032322121944e-06,
+        8.623359704882501e-05,
+        0.0041586431467802686
+      ],
+      "arch_ritz_eigenvalues": [
+        0.04535319235538014,
+        0.058571886216254844,
+        0.07980904554111375,
+        0.11341691084424943,
+        0.16817928039876018
+      ],
+      "prime_ritz_eigenvalues": [
+        0.0001237834837379829,
+        0.028007339380442905,
+        0.04618799685331285,
+        0.06712485765608336,
+        0.07987671880149211
+      ],
+      "full_ritz_eigenvalues": [
+        0.12499004405945494,
+        0.12499892903384709,
+        0.12500078122624894,
+        0.12742983061797433,
+        0.1842314265932673
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970624,
+        "arch_rayleigh": 0.08614172276550061,
+        "prime_rayleigh_increment": 0.03885303549005158,
+        "full_rayleigh": 0.12499475825555217
+      }
+    },
+    {
+      "grid_points": 401,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "five_even_gaussians",
+      "retained_covariance_rank": 4,
+      "covariance_eigenvalues": [
+        1.8635608488278684e-14,
+        1.5387743858168656e-10,
+        3.420804002162127e-07,
+        0.00023736377037249,
+        0.05019944200857113
+      ],
+      "arch_ritz_eigenvalues": [
+        0.05437966007768275,
+        0.07631763364857985,
+        0.11061874755720404,
+        0.16623246889679807
+      ],
+      "prime_ritz_eigenvalues": [
+        0.00012680550905229277,
+        0.031040689190681776,
+        0.049385787106090095,
+        0.07094922342383977
+      ],
+      "full_ritz_eigenvalues": [
+        0.12499099038947026,
+        0.12499914254028663,
+        0.1262823010593836,
+        0.1827785814394846
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970624,
+        "arch_rayleigh": 0.08614172276550061,
+        "prime_rayleigh_increment": 0.03885303549005158,
+        "full_rayleigh": 0.12499475825555217
+      }
+    },
+    {
+      "grid_points": 401,
+      "radius": 2.0,
+      "prime_end": 64,
+      "basis": "five_compact_even_Cinf_bumps",
+      "retained_covariance_rank": 5,
+      "covariance_eigenvalues": [
+        1.5693746703983619e-10,
+        5.101984470621927e-05,
+        0.005686551120605858,
+        0.03290125816164159,
+        0.1626525872379834
+      ],
+      "arch_ritz_eigenvalues": [
+        0.03657960233115982,
+        0.05340486603011118,
+        0.09085292212740682,
+        0.13469197573677505,
+        0.20988065808078762
+      ],
+      "prime_ritz_eigenvalues": [
+        6.809638386434899e-05,
+        0.0001443617005949162,
+        0.04131802304428494,
+        0.0716671546122504,
+        0.08842040150000091
+      ],
+      "full_ritz_eigenvalues": [
+        0.12500000288224603,
+        0.12501795861754814,
+        0.125100490590028,
+        0.14101130538660395,
+        0.21089830407081
+      ],
+      "stationary_half_mass_S": 0.2500000000000002,
+      "target": 0.12500000000000022,
+      "phi_second_over_phi": {
+        "variance": 1152.4939052970624,
+        "arch_rayleigh": 0.08614172276550061,
+        "prime_rayleigh_increment": 0.03885303549005158,
+        "full_rayleigh": 0.12499475825555217
+      }
+    }
+  ],
+  "limitations": [
+    "Ordinary trapezoid quadrature has no certified error sign or tail bound.",
+    "Every Ritz minimum is an upper bound on the full-space infimum, never a lower bound.",
+    "The 12-term Phi evaluator and prime cutoff are finite floating approximations.",
+    "The off-center tests normalize quadrature on [-2.6,2.6]; they have no certified tail error.",
+    "The Phi-second-over-Phi evaluator uses zero after numerical underflow, as in the earlier probe."
+  ]
+}

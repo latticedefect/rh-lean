@@ -1,0 +1,291 @@
+{
+  "checks": {
+    "S1 anchor: qmin(1/2) matches certified 4.8056447842e-13 (rel < 1e-9)": false,
+    "S2 M(1/2+h) = M(1/2-h) entrywise (dev < 1e-18): M-prime vanishes": true,
+    "S6 identity gate: analytic M-second-deriv = FD M-second-deriv (dev < 1e-3)": true,
+    "P-A arch block negative: v^T ARCH2 v < 0": true,
+    "P-A comb block negative (signed): v^T COMB2 v < 0": true,
+    "S6 Rayleigh total matches measured d2qmin (rel < 5%)": false
+  },
+  "data": {
+    "qmin_half": 4.805645079143558e-13,
+    "eig_gap": 1.7699591976540223e-08,
+    "measured": {
+      "0.01": {
+        "qmin_plus": -2.4117339460687704e-06,
+        "qmin_minus": -2.4117339460687704e-06,
+        "second_diff": -0.04823468853266556
+      },
+      "0.02": {
+        "qmin_plus": -1.789712155110402e-05,
+        "qmin_minus": -1.789712155110402e-05,
+        "second_diff": -0.08948561015834264
+      }
+    },
+    "fd_symmetry_dev": 7.888609052210118e-31,
+    "h_ratio": 0.5390217315087358,
+    "d2qmin_measured": -0.03448438132410654,
+    "arch2_rayleigh": -0.10062178527504878,
+    "comb2_rayleigh": -0.027594854487198492,
+    "pole2_rayleigh": 0.12553245361471324,
+    "identity_gate_entrywise_dev": 1.6289078477512712e-06,
+    "d2qmin_predicted": -0.0026841861475340087,
+    "arch_plus_comb_fraction_of_measured": 3.718107584914582,
+    "pole_fraction_of_measured": -3.640269849555311,
+    "P_C_sign_of_pole_block": "positive",
+    "receipt153_c1_convention": {
+      "table_keys": [
+        "P153d_min_displacement_grid",
+        "betas",
+        "dry_run",
+        "js",
+        "runtime_seconds",
+        "table"
+      ],
+      "raw_rows": [
+        [
+          "/betas",
+          "[0.44999999999999996, 0.39999999999999997, 0.3]"
+        ],
+        [
+          "/table/W1_bump[0]/beta",
+          0.44999999999999996
+        ],
+        [
+          "/table/W1_bump[0]/payment_online",
+          0.00017384585369146135
+        ],
+        [
+          "/table/W1_bump[0]/payment_pair",
+          0.00017383353340982984
+        ],
+        [
+          "/table/W1_bump[0]/payment_quartet",
+          0.0003476670668196597
+        ],
+        [
+          "/table/W1_bump[0]/delta_W_pair",
+          -1.23202816315218e-08
+        ],
+        [
+          "/table/W1_bump[1]/beta",
+          0.39999999999999997
+        ],
+        [
+          "/table/W1_bump[1]/payment_online",
+          0.00017384585369146135
+        ],
+        [
+          "/table/W1_bump[1]/payment_pair",
+          0.0001737959659158716
+        ],
+        [
+          "/table/W1_bump[1]/payment_quartet",
+          0.0003475919318317432
+        ],
+        [
+          "/table/W1_bump[1]/delta_W_pair",
+          -4.9887775589758675e-08
+        ],
+        [
+          "/table/W1_bump[2]/beta",
+          0.3
+        ],
+        [
+          "/table/W1_bump[2]/payment_online",
+          0.00017384585369146135
+        ],
+        [
+          "/table/W1_bump[2]/payment_pair",
+          0.00017363655536462017
+        ],
+        [
+          "/table/W1_bump[2]/payment_quartet",
+          0.00034727311072924033
+        ],
+        [
+          "/table/W1_bump[2]/delta_W_pair",
+          -2.0929832684117594e-07
+        ],
+        [
+          "/table/W1_bump[4]/beta",
+          0.44999999999999996
+        ],
+        [
+          "/table/W1_bump[4]/payment_online",
+          9.469919086117141e-06
+        ],
+        [
+          "/table/W1_bump[4]/payment_pair",
+          9.469606788929936e-06
+        ],
+        [
+          "/table/W1_bump[4]/payment_quartet",
+          1.8939213577859872e-05
+        ],
+        [
+          "/table/W1_bump[4]/delta_W_pair",
+          -3.1229718720545616e-10
+        ],
+        [
+          "/table/W1_bump[5]/beta",
+          0.39999999999999997
+        ],
+        [
+          "/table/W1_bump[5]/payment_online",
+          9.469919086117141e-06
+        ],
+        [
+          "/table/W1_bump[5]/payment_pair",
+          9.468743355456557e-06
+        ],
+        [
+          "/table/W1_bump[5]/payment_quartet",
+          1.8937486710913114e-05
+        ],
+        [
+          "/table/W1_bump[5]/delta_W_pair",
+          -1.1757306605835934e-09
+        ],
+        [
+          "/table/W1_bump[6]/beta",
+          0.3
+        ],
+        [
+          "/table/W1_bump[6]/payment_online",
+          9.469919086117141e-06
+        ],
+        [
+          "/table/W1_bump[6]/payment_pair",
+          9.466396646494172e-06
+        ],
+        [
+          "/table/W1_bump[6]/payment_quartet",
+          1.8932793292988344e-05
+        ],
+        [
+          "/table/W1_bump[6]/delta_W_pair",
+          -3.522439622970049e-09
+        ],
+        [
+          "/table/W1_bump[8]/beta",
+          0.44999999999999996
+        ],
+        [
+          "/table/W1_bump[8]/payment_online",
+          9.577015001516203e-07
+        ],
+        [
+          "/table/W1_bump[8]/payment_pair",
+          9.493637911715867e-07
+        ],
+        [
+          "/table/W1_bump[8]/payment_quartet",
+          1.8987275823431733e-06
+        ],
+        [
+          "/table/W1_bump[8]/delta_W_pair",
+          -8.337708980033615e-09
+        ],
+        [
+          "/table/W1_bump[9]/beta",
+          0.39999999999999997
+        ],
+        [
+          "/table/W1_bump[9]/payment_online",
+          9.577015001516203e-07
+        ],
+        [
+          "/table/W1_bump[9]/payment_pair",
+          9.24330506822194e-07
+        ],
+        [
+          "/table/W1_bump[9]/payment_quartet",
+          1.848661013644388e-06
+        ],
+        [
+          "/table/W1_bump[9]/delta_W_pair",
+          -3.337099332942626e-08
+        ],
+        [
+          "/table/W1_bump[10]/beta",
+          0.3
+        ],
+        [
+          "/table/W1_bump[10]/payment_online",
+          9.577015001516203e-07
+        ],
+        [
+          "/table/W1_bump[10]/payment_pair",
+          8.238951035561937e-07
+        ],
+        [
+          "/table/W1_bump[10]/payment_quartet",
+          1.6477902071123874e-06
+        ],
+        [
+          "/table/W1_bump[10]/delta_W_pair",
+          -1.3380639659542664e-07
+        ],
+        [
+          "/table/W1_bump[12]/beta",
+          0.44999999999999996
+        ],
+        [
+          "/table/W1_bump[12]/payment_online",
+          2.3324800836701386e-06
+        ],
+        [
+          "/table/W1_bump[12]/payment_pair",
+          2.3354381774600312e-06
+        ],
+        [
+          "/table/W1_bump[12]/payment_quartet",
+          4.6708763549200625e-06
+        ],
+        [
+          "/table/W1_bump[12]/delta_W_pair",
+          2.9580937898930793e-09
+        ],
+        [
+          "/table/W1_bump[13]/beta",
+          0.39999999999999997
+        ],
+        [
+          "/table/W1_bump[13]/payment_online",
+          2.3324800836701386e-06
+        ],
+        [
+          "/table/W1_bump[13]/payment_pair",
+          2.344332026646687e-06
+        ],
+        [
+          "/table/W1_bump[13]/payment_quartet",
+          4.688664053293374e-06
+        ],
+        [
+          "/table/W1_bump[13]/delta_W_pair",
+          1.1851942976548337e-08
+        ],
+        [
+          "/table/W1_bump[14]/beta",
+          0.3
+        ],
+        [
+          "/table/W1_bump[14]/payment_online",
+          2.3324800836701386e-06
+        ],
+        [
+          "/table/W1_bump[14]/payment_pair",
+          2.380201835157277e-06
+        ],
+        [
+          "/table/W1_bump[14]/payment_quartet",
+          4.760403670314554e-06
+        ]
+      ]
+    },
+    "runtime_seconds": 2.815722942352295
+  },
+  "all_pass": false
+}

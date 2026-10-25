@@ -1,0 +1,115 @@
+================================================================================
+THE CORE RESTRICTED WALK COUNTS AT EACH q
+If the backbone comes from the inter-plane structure, it should
+appear in the core-restricted spectral data.
+================================================================================
+
+  q = 2:
+    Core walk counts: σ₁=1, σ₂=33, σ₃=13, σ₄=161
+    Core det = 21
+    Core eigenvalues: [2.901, 1.975, 1.868, 1.285, 0.771, 0.618, -0.446, -0.793, -1.199, -1.618, -1.884, -2.477]
+    M₁ eigenvalues: [11.0, -4.0, -6.0]
+    M₁ trace = 1, det = 264
+
+  q = 3:
+    Core walk counts: σ₁=5, σ₂=49, σ₃=50, σ₄=377
+    Core det = 10
+    Core eigenvalues: [3.64, 2.817, 2.208, 1.718, 1.526, 0.618, 0.332, 0.064, -1.289, -1.618, -2.115, -2.901]
+    M₁ eigenvalues: [13.8066, 2.5544, -1.361]
+    M₁ trace = 15, det = -48
+
+  q = 5:
+    Core walk counts: σ₁=6, σ₂=92, σ₃=222, σ₄=1460
+    Core det = -3584
+    Core eigenvalues: [5.386, 3.965, 3.405, 2.649, 2.0, -0.62, -0.84, -1.0, -1.0, -2.086, -2.764, -3.094]
+    M₁ eigenvalues: [20.7619, 6.3993, -3.1612]
+    M₁ trace = 24, det = -420
+    *** q=5 σ₃/M₁_tr = 9.2500 ≈ d backbone 9.14 (1.21%)
+
+  q = 7:
+    Core walk counts: σ₁=11, σ₂=135, σ₃=500, σ₄=4143
+    Core det = -5580
+    Core eigenvalues: [7.494, 4.492, 3.653, 2.898, 1.882, 1.593, 0.18, -0.872, -1.382, -1.996, -3.325, -3.618]
+    M₁ eigenvalues: [29.7198, 2.033, -6.7528]
+    M₁ trace = 25, det = -408
+
+  q = 11:
+    Core walk counts: σ₁=10, σ₂=200, σ₃=1195, σ₄=14228
+    Core det = 0
+    Core eigenvalues: [10.647, 4.736, 3.414, 2.466, 1.055, 0.383, 0.0, 0.0, -1.662, -2.646, -3.844, -4.548]
+    M₁ eigenvalues: [42.0159, 2.4934, -10.5093]
+    M₁ trace = 34, det = -1101
+
+  q = 13:
+    Core walk counts: σ₁=14, σ₂=262, σ₃=1874, σ₄=23798
+    Core det = 24320
+    Core eigenvalues: [12.137, 4.898, 4.476, 4.074, 1.972, 0.716, -0.193, -1.077, -1.382, -3.151, -3.618, -4.852]
+    M₁ eigenvalues: [48.071, 12.9801, 2.9489]
+    M₁ trace = 64, det = 1840
+    *** q=13 σ₂/M₁_tr = 4.0938 ≈ u backbone 4.23 (3.15%)
+
+================================================================================
+SPECTRAL PROJECTION: orbit-a and orbit-b projections of core walks
+================================================================================
+
+  Core charpoly / (T²+T-1) = Q_b_core(T) of degree 10
+  Q_b_core'(1) = 3
+  Q_b_core(0) = -21
+  Q_b_core(1) = 6
+  Q_b_core(-1) = -4
+
+  Orbit-a (Lucas) contribution to core walk counts:
+    k=1: σ_k(core) = 1, L_k = -1.0, orbit-b = 2.0
+    k=2: σ_k(core) = 33, L_k = 3.0, orbit-b = 30.0
+    k=3: σ_k(core) = 13, L_k = -4.0, orbit-b = 17.0
+    k=4: σ_k(core) = 161, L_k = 7.0, orbit-b = 154.0
+    k=5: σ_k(core) = 131, L_k = -11.0, orbit-b = 142.0
+    k=6: σ_k(core) = 999, L_k = 18.0, orbit-b = 981.0
+
+  Orbit-b walk counts on core (σ_k - L_k):
+    k=1: orbit-b σ_k = 2.0, × m_e = 1.02 MeV
+    k=2: orbit-b σ_k = 30.0, × m_e = 15.33 MeV
+    k=3: orbit-b σ_k = 17.0, × m_e = 8.69 MeV
+    k=4: orbit-b σ_k = 154.0, × m_e = 78.69 MeV
+    k=5: orbit-b σ_k = 142.0, × m_e = 72.56 MeV
+    k=6: orbit-b σ_k = 981.0, × m_e = 501.29 MeV
+
+================================================================================
+M₁ EIGENVALUE PRODUCTS ACROSS q VALUES
+================================================================================
+
+  M₁ traces: [(2, 1), (3, 15), (5, 24), (7, 25), (11, 34), (13, 64)]
+
+  Cross-q trace products:
+
+  Cross-q trace ratios (as mass backbones):
+    Tr(q=13)/Tr(q=3) = 64/15 = 4.2667 × m_e = 2.180 MeV ≈ u (0.9%)
+
+  Cross-q det ratios:
+    |det(q=11)/det(q=2)| = |-1101/264| = 4.1705 × m_e = 2.131 MeV ≈ u (1.3%)
+    |det(q=5)/det(q=3)| = |-420/-48| = 8.7500 × m_e = 4.471 MeV ≈ d (4.3%)
+    |det(q=7)/det(q=3)| = |-408/-48| = 8.5000 × m_e = 4.343 MeV ≈ d (7.0%)
+    |det(q=13)/det(q=5)| = |1840/-420| = 4.3810 × m_e = 2.239 MeV ≈ u (3.6%)
+    |det(q=13)/det(q=7)| = |1840/-408| = 4.5098 × m_e = 2.305 MeV ≈ u (6.7%)
+
+================================================================================
+INTER-PLANE RESOLVENT AT q=3 (the strong condensate)
+The quark propagator should come from B₃ restricted to inter-plane
+================================================================================
+
+  B₃ inter-plane-only matrix (12×12, in-plane zeroed):
+  eigenvalues: [2.588, 2.0943, 1.6311, 0.8109, 0.7297, 0.0, 0.0, -0.5299, -0.9122, -1.7671, -2.1747, -2.47]
+  trace = 0
+  det = 0
+  σ_1(B₃_inter) = 0, × m_e = 0.00 MeV
+  σ_2(B₃_inter) = 30, × m_e = 15.33 MeV
+  σ_3(B₃_inter) = 0, × m_e = 0.00 MeV
+  σ_4(B₃_inter) = 142, × m_e = 72.56 MeV
+
+  B₂ inter-plane-only matrix (comparison):
+  σ_1(B₂_inter) = 0, × m_e = 0.00 MeV
+  σ_2(B₂_inter) = 32, × m_e = 16.35 MeV
+  σ_3(B₂_inter) = 6, × m_e = 3.07 MeV
+  σ_4(B₂_inter) = 152, × m_e = 77.67 MeV
+
+DONE

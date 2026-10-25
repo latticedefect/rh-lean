@@ -1,0 +1,15 @@
+{
+  "receipt": "169_colour_cycle_full_braid",
+  "checks_passed": 7,
+  "checks": {
+    "braid_relation": true,
+    "central_twist_equals_half_twist_squared": true,
+    "central_twist_nontrivial": true,
+    "central_twist_commutes_with_both_generators": true,
+    "braid_turn_permutation_order_three": true,
+    "central_twist_permutation_is_identity": true,
+    "central_twist_exponent_sum_six": true
+  },
+  "central_twist": "(s0*s1)^3",
+  "scope": "Exact abstract B3 checks. Nonzero exponent sum proves infinite order because exponent sum is a homomorphism to Z. No colour-singlet or physical-spin claim follows automatically."
+}

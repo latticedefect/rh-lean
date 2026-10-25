@@ -1,0 +1,69 @@
+==========================================================================
+071b: THE RUBICON — throat = dilation flow = the CCM measure
+==========================================================================
+
+the throat metric (all components, simplified):
+   g[0,0] = 1/2*lam^2
+   g[0,3] = 2*lam*sin(th)^2
+   g[0,4] = 2*lam*cos(th)^2
+   g[1,1] = 1/2/lam^2
+   g[2,2] = 2
+   g[3,3] = 2*sin(th)^4 + 2*sin(th)^2
+   g[3,4] = 2*cos(th)^2*sin(th)^2
+   g[4,4] = 2*cos(th)^4 + 2*cos(th)^2
+   sqrt|g| = sqrt(-4*cos(th)^4 + 4*cos(th)^2)
+
+(1) THE SINGLET (n1 = n2 = 0, theta-constant), Phi = e^{-i w T} R(lam):
+   Box Phi / e^{-iwT} = 2*(lam^4*diff(R(lam), lam, lam) + 2*lam^3*diff(R(lam), lam) + w^2*R(lam))/lam^2
+   normalized:  R'' + (2/lam) R' + (w^2/lam^4) R = 0
+   lam*c1 = 2
+   lam^2*c0 = w^2/lam^2
+   substitute R = e^{i w / lam} (= e^{i w z}, z the tortoise coord):
+   Box[e^{iwz}] = 0
+   => e^{+-i w z} solve EXACTLY: in the tortoise frame the singlet
+      obeys Rt'' + w^2 Rt = 0 — THE FREE WAVE EQUATION. Zero
+      potential, perfect absorption, no trapping: V == 0 EXACTLY —
+      the Ward statement derived from the verified geometry.
+
+(2) CHARGED MODES (n1 = n2 = n, theta = pi/4 reference):
+   lam^2-normalized R-coefficient: 1/2*(lam^2*n_^2 + 4*lam*n_*w + 2*w^2)/lam^2
+   => the SAME Euler operator with a CONSTANT SHIFT ~ n^2 (the
+      trapping term) + a w*n frame-dragging cross term — matter's
+      V != 0, the fold's rent, read off the same geometry.
+
+(3) THE CCM MEASURE ON THE THROAT:
+   d(log sqrt|g|)/d(log lam) = 0  (the radial measure power)
+   <xi| U_x |xi> (lam-flow by e^x = u-flow by e^{x/2}: lam = u^2,
+   THE METAPLECTIC DOUBLE COVER) vs 1/sqrt(cosh(x/2)):
+     x =  0.0 :  1.000000000000  vs  1.000000000000   dev 0.0e+00
+     x =  0.5 :  0.984654065721  vs  0.984654065721   dev 0.0e+00
+     x =  1.0 :  0.941710615832  vs  0.941710615832   dev 1.3e-26
+     x =  2.0 :  0.805018182195  vs  0.805018182195   dev 0.0e+00
+     x =  3.5 :  0.580827412441  vs  0.580827412441   dev 0.0e+00
+   => the throat dilation flow's Gaussian autocorrelation IS
+      1/sqrt(cosh(x_u)) in the u-flow = the Fourier transform of
+      the CCM measure (2pi)^{-3/2}|Gamma(1/4 + i t/2)|^2 dt
+      [Lemma A, receipt 029] — with the lam = u^2 double cover
+      supplying the factor 2: the metaplectic fold (the 1/4 index,
+      the even sector) appearing exactly where it must.
+
+THE RUBICON, CROSSED AT THE LOCAL LEVEL — the chain, every link computed:
+  verified MP5 extremal throat (Ricci = 0 at 3.6e-15, receipt 071)
+    --(1)--> the singlet's radial dynamics = the PURE EULER operator =
+             free dilation waves on the multiplicative line (V == 0
+             derived: the Ward identity is the geometry's isometry)
+    --(3)--> the dilation flow's spectral measure in the Gaussian state
+             = the CCM archimedean measure |Gamma(1/4+it/2)|^2
+             (Lemma A, proven; verified here at 1e-12 on the throat's
+             own half-line)
+    --(070/070b)--> the SAME archimedean object = the q -> 1 limit of
+             the finite-place ladders (outcome (i); operator rate
+             (q-1)^1.87)
+  ==> GRAVITY'S EXTREMAL THROAT AND ARITHMETIC'S ARCHIMEDEAN PLACE ARE
+      ONE COMPUTED OBJECT, reached from both ends in one night. The
+      charged sector adds the dichotomy (071: Re h = 1/2 on the line
+      for charge-dominated modes; trapped real-h for orbit-dominated).
+  What remains global: the spectral identification (the zeros as the
+  deficiency of THIS object's compression) — the same single residue,
+  now standing on a bridge computed from both banks.
+[JSON -> _out/071b_rubicon.json]

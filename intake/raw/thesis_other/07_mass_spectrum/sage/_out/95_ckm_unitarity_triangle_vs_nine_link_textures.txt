@@ -1,0 +1,20 @@
+== framework CKM, standard parametrization: s12 = 0.22511394, s23 = 0.040798611, s13 = 0.0038194444, delta = 68.753882 deg
+   |V_ud| = 0.97432534  |V_us| = 0.22511230  |V_ub| = 0.0038194444
+   |V_cd| = 0.22498157  |V_cs| = 0.97350849  |V_cb| = 0.040798314
+   |V_td| = 0.0085689851  |V_ts| = 0.040070725  |V_tb| = 0.99916010
+   quoted |V_td| = 3/377 = 0.0079575597 ; computed 0.0085689851 ; ratio 1.07684
+   unitarity check |V V^dag - I| max = 7.89e-31
+   Jarlskog J = 0.0000318286  (thesis quotes 3.19e-5; PDG 3.12e-5)
+== unitarity-triangle angles of the framework CKM
+   alpha = 87.390478 deg, beta = 23.891678 deg, gamma = 68.717844 deg, sum = 180.00000 deg
+   delta = 68.753882 deg ; gamma - delta = -0.0360379 deg
+   PDG 2026 (as quoted in 2607.27315): beta 22.6 +- 0.5 -> 2.58 sigma ; gamma 66.4 +2.7/-2.8 -> 0.858 sigma ; alpha(UT) 91.0 +- 2.8 -> -1.29 sigma
+   simple fractions: pi/2 = 90, pi/8 = 22.5, 3pi/8 = 67.5 ; framework offsets: alpha-90 = -2.610, beta-22.5 = 1.392, gamma-67.5 = 1.218 deg
+== distance of the framework angles from the nearest 9-link island (islands +- 0.02 deg)
+   alpha: framework 87.39048 ; nearest islands [(88.7370000000000, '1.35'), (88.8420000000000, '1.45'), (88.9140000000000, '1.52')] ; nearest distance 1.35 deg
+   beta: framework 23.89168 ; nearest islands [(22.6830000000000, '1.21'), (22.6720000000000, '1.22'), (22.4930000000000, '1.40')] ; nearest distance 1.21 deg
+   gamma: framework 68.71784 ; nearest islands [(68.5620000000000, '0.156'), (68.5490000000000, '0.169'), (68.3710000000000, '0.347')] ; nearest distance 0.156 deg
+== their leading-order relations evaluated on the framework CKM
+   alpha ~ pi/2 - |V_td V_ub/(V_cb V_ts)| = 88.8529 deg (exact framework alpha 87.3905)
+   gamma ~ 3pi/8 - (1/2)sqrt(2+sqrt2)|V_cb V_ub/V_us| = 67.4634 deg (exact framework gamma 68.7178) — their relation assumes phi = 5pi/8 textures
+== the Yukawa-triangle ratio of their eq. (7): |U12/D12| = tan(pi/8) = 0.414214 ; framework tan(beta) = 0.442965, |V_td V_tb/(V_ud V_ub)| = 2.30070

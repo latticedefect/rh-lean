@@ -1,0 +1,22 @@
+[
+  {
+    "module": "GoldenWindowAdapter",
+    "exit_code": 0,
+    "memory_mib": 6144,
+    "threads": 2,
+    "source_sha256": "55500cbe2e6dd20e5edbcab27cc51765f1a6c988e518dfbf475240b237c01cfd",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/GoldenWindowAdapter.attempt4.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-o",
+      ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.ilean",
+      "RHClose/GoldenWindowAdapter.lean"
+    ]
+  }
+]

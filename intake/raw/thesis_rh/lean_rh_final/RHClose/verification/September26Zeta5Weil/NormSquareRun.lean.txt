@@ -1,0 +1,22 @@
+import RHClose.verification.September26Zeta5Weil.CurrentProducerSearch
+import RHClose.Zeta5WeilTransfer
+
+open RiemannHypothesis RHClose.Zeta5WeilTransfer
+open MeasureTheory
+set_option maxHeartbeats 1200000
+
+-- Bounded constructive square attempt, with no admitted premise.
+theorem norm_square_attempt : NormIdentityExists := by
+  intro x hx g hg
+  refine ⟨Real.sqrt (weilForm x g), ?_⟩
+  symm
+  apply Real.sq_sqrt
+  rw [weilForm_eq_zeta5_weight hx hg]
+  have hweight := weightEnergy_nonneg hx hg
+  have hpole := sq_nonneg (poleMoment g)
+  have hmass : 0 ≤ ∫ w : ℝ, g w ^ 2 := integral_nonneg (fun w => sq_nonneg (g w))
+  have hfloor := RHClose.LevyFloor.levyEnergy_ge hx hg
+  rw [← weightEnergy_eq_levyEnergy hx hg] at hfloor
+  first | positivity | linarith | aesop (config := { maxRuleApplications := 300 })
+
+#print axioms norm_square_attempt

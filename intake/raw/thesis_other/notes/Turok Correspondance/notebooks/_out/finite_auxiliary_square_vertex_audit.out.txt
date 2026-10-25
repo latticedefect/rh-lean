@@ -1,0 +1,40 @@
+finite_auxiliary_square_vertex_audit
+Candidate: E(sigma)=H sigma-g Gamma_H(sigma,sigma), H=3I-B_2(167)
+EXACT CONVENTION: B*1=3*1 and G H=H^T G, G=diag(1/monodromy_weight)
+EXACT: all 225 basis-pair product-rule checks passed
+EXACT: auxiliary elimination gives 1/2 <E,E> and constant shifts leave E fixed
+EXACT: J_E[sigma]eta=H eta-2g Gamma(sigma,eta); J_E[sigma]1=0
+INDICATOR EXACT auxiliary S coefficients g^0..g^2 = [3/2, -1/2, 3/8]
+INDICATOR EXACT exponential S coefficients g^0..g^6 = [3/2, -1/2, 7/8, -1/8, 31/240, -1/80, 127/13440]
+EXACT COUNTEREXAMPLE: exponential and auxiliary squares first differ at quartic order,
+  coefficient 7/8 versus 3/8; exponential quintic coefficient is -1/8
+NUMERICAL SPECTRAL IDENTITY: V3_abc=-2 A(mu_a,mu_b,mu_c) C_abc
+  max identity residual = 1.996e-14
+  max cubic vertex with one constant leg = 2.110e-15
+EUCLIDEAN-GRAM COUNTEREXAMPLE (zero-based spectral indices):
+  (a,b,c)=(2,2,10), mu=(0.588400666219, 0.588400666219, 4.18928746449)
+  A=-3.84510565989 < 0, C=0.0353463495671, V3=0.271820897554
+LARGEST |V3| unordered nonconstant triple:
+  (a,b,c)=(11,11,11), mu=(4.32631631448, 4.32631631448, 4.32631631448)
+  A=28.0755192794, C=-0.213773299848, V3=12.0035928026
+PRODUCT-CLOSURE TEST: psi_1^2 has 13 spectral components above 1e-8
+  mode  0 mu=-2.19159480721e-16 coefficient= 0.268866428969
+  mode  1 mu= 0.360673320509 coefficient= 0.154190522234
+  mode  4 mu= 1.39576239302 coefficient=-0.111927233603
+  mode  2 mu= 0.588400666219 coefficient=-0.11090647757
+  mode  5 mu= 1.44064732317 coefficient= 0.0945229259899
+  mode  8 mu= 3.06824958336 coefficient=-0.0535100916903
+  mode  3 mu= 1.14029250717 coefficient= 0.0388531322653
+  mode 10 mu= 4.18928746449 coefficient=-0.0108325584676
+  mode 11 mu= 4.32631631448 coefficient= 0.010365239146
+  mode 14 mu= 5.54891552129 coefficient=-0.0053356127875
+  mode  7 mu= 2.5337089232 coefficient=-0.00450701655418
+  mode 13 mu= 5.43034756525 coefficient= 0.00312811414297
+  mode  9 mu= 3.97739841784 coefficient=-0.00186524680902
+QUARTIC: V4(1,1,1,1)=0.21322053937; max vertex with constant leg=5.421e-15
+FCC EXACT MOMENTS: sum d d^T=8I and
+  sum(p.d)^4 = 8*p1^4 + 24*p1^2*p2^2 + 8*p2^4 + 24*p1^2*p3^2 + 24*p2^2*p3^2 + 8*p3^4
+  h_a(p)=p^2-a^2 sum(p.d)^4/96+O(a^4)
+  Hence the inversion-symmetric FCC exponential response differs from
+  H_a sigma-g Gamma only by O(a^2) for a fixed smooth field.
+ALL ASSERTIONS PASSED

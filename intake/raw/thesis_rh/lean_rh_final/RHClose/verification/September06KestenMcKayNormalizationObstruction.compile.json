@@ -1,0 +1,54 @@
+{
+  "date": "2026-09-06",
+  "module": "RHClose.KestenMcKayNormalizationObstruction",
+  "source": "RHClose/KestenMcKayNormalizationObstruction.lean",
+  "status": "selected-file CLI passed; root MCP review pending",
+  "limits": {
+    "lean_num_threads": 2,
+    "memory_mib": 4096,
+    "serialized": true,
+    "full_build_run": false,
+    "dependency_regeneration_run": false,
+    "mcp_run_by_agent": false
+  },
+  "failed_attempt": {
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.olean -i .lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.ilean RHClose/KestenMcKayNormalizationObstruction.lean",
+    "receipt": "RHClose/verification/September06KestenMcKayNormalizationObstruction.build.out",
+    "diagnostic": "line 107 retained the syntactic factor 1 * (9 - y); repaired with simpa only [one_mul]",
+    "receipt_sha256": "6597afcba43dd044480f51ac28d5651fa6de5e3894b7cecf515c437e583edcd2"
+  },
+  "final_check": {
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.olean -i .lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.ilean RHClose/KestenMcKayNormalizationObstruction.lean",
+    "receipt": "RHClose/verification/September06KestenMcKayNormalizationObstruction.final.out",
+    "exit_code": 0,
+    "warnings": 0,
+    "receipt_sha256": "55873ec886f8930b360ab98848ccc0936d73b0ab82f6b304546cedda624f6882"
+  },
+  "hashes": {
+    "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+    "olean_sha256": "70b5ebc61be6e4252bce8c146709432b56af3ee60710e3dd355b86298d0ea69c",
+    "ilean_sha256": "060462dcd0407478f8a2caa3579a54ac71a057b1f22f1fb35a2b91ff05dcd8af"
+  },
+  "public_declaration_count": 7,
+  "public_declarations": [
+    "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass",
+    "RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass",
+    "RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass_le_one",
+    "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_le_one_of_serre",
+    "RHClose.KestenMcKayNormalizationObstruction.one_le_kmWeight_two",
+    "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two",
+    "RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two"
+  ],
+  "axiom_audit": {
+    "receipt": "RHClose/verification/September06KestenMcKayNormalizationObstruction.final.out",
+    "reports": 7,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unexpected_axioms": [],
+    "sorryAx": false,
+    "native_decide": false
+  }
+}

@@ -1,0 +1,64 @@
+(1) TRACE FORM Tr_{Q(sqrt5)/Q}(w x^2) ON Z[phi] -- GRAM, DETERMINANT, TWO-PLACE SPLIT
+  Gram(1, phi) = [[2*x0, x0 + 5*y0], [x0 + 5*y0, 3*x0 + 5*y0]]
+  equals [[2x0, x0+5y0],[x0+5y0, 3x0+5y0]] : True
+  det Gram = 5*x0^2 - 25*y0^2 ;  5 N(w) = 5*x0^2 - 25*y0^2 ;  equal : True
+  a = Tr(w) = 2*x0 ; b = Tr(w phi) = x0 + 5*y0 ; a + b = Tr(w phi^2) : True
+  norm form Tr(w x xbar) at x = phi : -2*x0  (= -Tr(w))
+  norm form Tr(w x xbar) = N(x) Tr(w) at x = 3 + 4 phi : True
+  with w = 3 + sqrt5/7 : h(phi^n) = a F_{2n-1} + b F_{2n} for n = 0..25 : True
+  h(phi^n) = h1 phi^{2n} + h2 phi^{-2n} exactly for n = 0..25 : True   (h1 = sigma1 w, h2 = sigma2 w)
+  positivity of the form <=> h1 > 0 and h2 > 0 : leading minors 2x0 > 0 and det = 5N(w) > 0
+  Gram is [[a,b],[b,a+b]] (Link 3 shape) : True
+
+(2) L'(f_6^sigma, 1) AT BOTH REAL PLACES FROM THE q-EXPANSION (no PARI lfun)
+  a_2 generates Number Field in a0 with defining polynomial x^2 + x - 1 ; a_167 = -1 ; Atkin-Lehner w_167 = -a_167 = 1 ; root number eps = -w_167 = -1
+  place 1: a_2 = -1.61803398874989490253    place 2: a_2 = 0.61803398874989490253
+  place 1 : L'(f^sigma, 1) = 0.81964228357730492843930677876522   (1151 terms)
+  place 2 : L'(f^sigma, 1) = 1.1167007730633232780191229233980   (1151 terms)
+  receipt 97 / 104a (PARI):   0.81964228357730492843930677876522 ,  1.11670077306332327801912292339801
+  |mine - PARI| = 4.967e-33 , 2.893e-33
+  place 1 root-number test at s = 3: Dirichlet 0.80958245813085 | completed eps=+1 0.82163892162516 | eps=-1 0.80958246330538 -> eps = -1
+  place 2 root-number test at s = 3: Dirichlet 0.97153343218564 | completed eps=+1 0.99313054708405 | eps=-1 0.97153343538776 -> eps = -1
+
+(3) PETERSSON NORMALISATION AND THE GROSS-ZAGIER CONSTANT, CONTROLLED ON ELLIPTIC CURVES
+    ||f||^2 = deg(phi) * Vol(E) / (4 pi^2)   [Sage: modular_degree, period_lattice]
+    GZ:  hhat(y_K) = sqrt|D| L'(E,1) L(E x chi_D, 1) / (8 pi^2 ||f||^2),  u = 1 for D < -4
+  37a1: my ||f||^2 = 0.371754147510696024228201 ; /index(38) = 0.00978300388186042169021581
+        PARI mfpetersson (receipt 105): 0.0097830038818604223756588381220015323363   |diff| = 6.85e-19
+  37a1  D = -7    GZ = 0.051111408239969   hhat(y_K) = 0.051111408239969   ratio = 1.000000000000
+  37a1  D = -11   GZ = 0.051111408239969   hhat(y_K) = 0.051111408239969   ratio = 1.000000000000
+  37a1  D = -40   GZ = 0.204445632959875   hhat(y_K) = 0.204445632959875   ratio = 1.000000000000
+  37a1  D = -47   GZ = 0.051111408239969   hhat(y_K) = 0.051111408239969   ratio = 1.000000000000
+  43a1  D = -7    GZ = 0.062816507087488   hhat(y_K) = 0.062816507087488   ratio = 1.000000000000
+  43a1  D = -8    GZ = 0.062816507087488   hhat(y_K) = 0.062816507087488   ratio = 1.000000000000
+  43a1  D = -19   GZ = 0.251266028349951   hhat(y_K) = 0.251266028349951   ratio = 1.000000000000
+  53a1  D = -11   GZ = 0.092981484638654   hhat(y_K) = 0.092981484638654   ratio = 1.000000000000
+  53a1  D = -43   GZ = 0.836833361747889   hhat(y_K) = 0.836833361747889   ratio = 1.000000000000
+
+(4) TWO-PLACE HEEGNER HEIGHTS AT LEVEL 167 (my L-values; PARI mfpetersson for <f^s,f^s>)
+  D = -15   L(f^s1 x chi_D,1) = 1.088851350144677710  L(f^s2 x chi_D,1) = 2.829461914069825834  h_1 = 0.067568049372340  h_2 = 0.369477100970832  h2/h1 = 5.468222102058841
+  D = -20   L(f^s1 x chi_D,1) = 2.468735181656863009  L(f^s2 x chi_D,1) = 0.935964126957368192  h_1 = 0.176895449810317  h_2 = 0.141127694506081  h2/h1 = 0.797802852800402
+  D = -23   L(f^s1 x chi_D,1) = 2.302107427167049192  L(f^s2 x chi_D,1) = 0.872791048728193353  h_1 = 0.176895449810317  h_2 = 0.141127694506081  h2/h1 = 0.797802852800402
+  D = -35   L(f^s1 x chi_D,1) = 1.866188383868550238  L(f^s2 x chi_D,1) = 0.707522376001966213  h_1 = 0.176895449810317  h_2 = 0.141127694506081  h2/h1 = 0.797802852800402
+  D = -39   L(f^s1 x chi_D,1) = 1.767897983648920812  L(f^s2 x chi_D,1) = 0.670257832881503535  h_1 = 0.176895449810317  h_2 = 0.141127694506081  h2/h1 = 0.797802852800402
+  D = -40   L(f^s1 x chi_D,1) = 0.666782553398750699  L(f^s2 x chi_D,1) = 1.732684484027424254  h_1 = 0.067568049372340  h_2 = 0.369477100970832  h2/h1 = 5.468222102058841
+  D = -43   L(f^s1 x chi_D,1) = 4.407888057974760798  L(f^s2 x chi_D,1) = 0.243817398580507411  h_1 = 0.463118300058611  h_2 = 0.053905982547411  h2/h1 = 0.116397867543971
+  receipt 104 values: h_1 = 0.176895449810 , h_2 = 0.141127694506 ; |diff| = 3.170e-13 , 8.121e-14
+  hhat(y_K) = h_1 + h_2 = 0.31802314431639821811  (receipt 104: 0.318023144316)
+  sqrt(h1(-15)/h1(-20)) = 0.618033988749894903   1/phi = 0.618033988749894903
+  sqrt(h2(-15)/h2(-20)) = 1.618033988749894903   phi   = 1.618033988749894903
+
+(5) REGULATOR OF THE Z[phi]-LINE AND THE BSD RATIO
+  Reg(Z[phi].y_K) = 5 h_1 h_2 = 0.12482423500173119995        (receipt 137: 0.124824235001)
+  L'(f^s1,1) L'(f^s2,1)       = 0.91529517170616405504        (receipt 137: 0.915295171706)
+  ratio                        = 7.3326719902867398600        (receipt 137: 7.332671990304)
+  BSD bookkeeping: L(A_f,s) = L(f^s1,s)L(f^s2,s), each with a simple zero at s=1, so
+    lim_{s->1} L(A_f,s)/(s-1)^2 = L'(f^s1,1)L'(f^s2,1) = L^{(2)}(A_f,1)/2! : symbolic check True
+  scaling: y_K = c P with c in Z[phi] gives [Z[phi]P : Z[phi]y_K] = |N(c)| and
+    Reg(Z[phi] y_K) = N(c)^2 Reg(Z[phi] P) : check on c = 2 + 3 phi with the form of (1):
+    c = r5 + 4 ; N(c) = 11 ; det Gram(cP)/det Gram(P) = 121 ; N(c)^2 = 121 ; equal : True
+    per-place: h_i(cP)/h_i(P) = |sigma_i(c)|^2 : True , True
+  so ratio = Omega_{A_f} |Sha| prod_p c_p / ( |A_f(Q)_tors| |A_f^dual(Q)_tors| [index]^2 ),
+  with the index = |N(c)| for y_K = c P.  The torsion factor of BSD for a non-principally
+  polarised A is |A(Q)_tors| |A^dual(Q)_tors|, and Reg is the A x A^dual pairing; the height
+  used above is the one induced by the J_0(167) polarisation restricted to A_f.

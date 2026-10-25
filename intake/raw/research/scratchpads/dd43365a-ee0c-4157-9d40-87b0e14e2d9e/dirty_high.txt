@@ -1,0 +1,450 @@
+closure in OAI: 6347 constants; statements carrying the geometry: 216
+modules: 77
+== OAI.NumberTheory.DirichletL.Detector.CentralDyadicWeight (2)
+   def OAI.SevenEighths.ProbeHighRowFamily.mixedSourceExponent
+   thm OAI.SevenEighths.ProbeHighRowFamily.mixed_source_slack
+== OAI.NumberTheory.DirichletL.Detector.CentralExponent (6)
+   thm OAI.SevenEighths.ProbeCentralExponent.physical_scale_identity
+   def OAI.SevenEighths.ProbeCentralExponent.sourceExponent
+   thm OAI.SevenEighths.ProbeCentralExponent.original_exponent_identity
+   thm OAI.SevenEighths.ProbeCentralExponent.high_source_margin
+   thm OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin
+   thm OAI.SevenEighths.ProbeCentralExponent.floor_source_margin
+== OAI.NumberTheory.DirichletL.Detector.CentralMixedMargins (4)
+   thm OAI.SevenEighths.ProbeHighRowFamily.high_mixed_margin
+   thm OAI.SevenEighths.ProbeHighRowFamily.balanced_count_range
+   thm OAI.SevenEighths.ProbeHighRowFamily.balanced_mixed_margin
+   thm OAI.SevenEighths.ProbeHighRowFamily.balanced_mixed_saving
+== OAI.NumberTheory.DirichletL.Detector.EulerRegion (1)
+   thm OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyArithmetic (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_cube_arithmetic
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyClass (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_class_from_raw_moments
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCollected (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_rows_saving
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyCountParameters (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.CountParameters.balanced
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyData (1)
+   def OAI.SevenEighths.ProbeFinalAssembly.SourceData.probe
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyFixedHigh (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.fixed_high_bound
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyHigh (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_high_probe_from_raw_moments
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyIntegral (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_cube_norm
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyMomentInput (1)
+   def OAI.SevenEighths.ProbeFinalAssembly.SourceMomentBound
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblyNormalized (1)
+   thm OAI.SevenEighths.ProbeFinalAssembly.actual_normalized_nonfloor_cube
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblySource (1)
+   def OAI.SevenEighths.ProbeFinalAssembly.normalizedProbe
+== OAI.NumberTheory.DirichletL.Detector.FinalAssemblySourceCount (2)
+   thm OAI.SevenEighths.ProbeFinalAssembly.balanced_source_count_from_raw_moments
+   thm OAI.SevenEighths.ProbeFinalAssembly.adaptive_source_count_from_raw_moments
+== OAI.NumberTheory.DirichletL.Detector.FiniteProductBounds (21)
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.correction_lower_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.correction_inverse_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.local_norm_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.slot_norm_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.global_norm_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.combined_slot_bound
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.correction_ne_zero
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.marked_differentiableAt_z
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.local_analytic_z
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.slot_analytic_z
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.combined_slot_analytic_z
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.source_multiplier_differentiable_z
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.marked_differentiableAt_w
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.local_analytic_w
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.slot_analytic_w
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.combined_slot_analytic_w
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.source_w_boundary
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.source_multiplier_differentiable_w
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.slot_norm_bound_sharp
+   thm OAI.SevenEighths.ProbeFiniteProductBounds.combined_slot_bound_sharp
+== OAI.NumberTheory.DirichletL.Detector.FiniteProductX (5)
+   thm OAI.SevenEighths.ProbeFiniteProductX.marked_differentiableAt_x
+   thm OAI.SevenEighths.ProbeFiniteProductX.local_analytic_x
+   thm OAI.SevenEighths.ProbeFiniteProductX.slot_analytic_x
+   thm OAI.SevenEighths.ProbeFiniteProductX.continued_source_analytic_x
+   thm OAI.SevenEighths.ProbeFiniteProductX.continued_source_differentiable_strip
+== OAI.NumberTheory.DirichletL.Detector.GlobalCorrection (6)
+   thm OAI.SevenEighths.ProbePhysical.idealClosedCorrection_bound
+   thm OAI.SevenEighths.ProbePhysical.globalClosedCorrection_bound
+   thm OAI.SevenEighths.ProbePhysical.globalClosedCorrection_analytic_x
+   thm OAI.SevenEighths.ProbePhysical.globalClosedCorrection_analytic_z
+   thm OAI.SevenEighths.ProbePhysical.globalClosedCorrection_analytic_w
+   thm OAI.SevenEighths.ProbePhysical.globalClosedCorrection_multipliable
+== OAI.NumberTheory.DirichletL.Detector.GlobalHolomorphic (4)
+   thm OAI.SevenEighths.ProbeEuler.open_region_denominators
+   thm OAI.SevenEighths.ProbeEuler.unramifiedClosed_analytic_x
+   thm OAI.SevenEighths.ProbeEuler.unramifiedClosed_analytic_z
+   thm OAI.SevenEighths.ProbeEuler.unramifiedClosed_analytic_w
+== OAI.NumberTheory.DirichletL.Detector.GlobalRegion (1)
+   thm OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedActual (1)
+   thm OAI.SevenEighths.ProbeEuler.actualUnramifiedSelected_bound
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedBound (2)
+   thm OAI.SevenEighths.ProbeEuler.rowBaseFinite_selected_bound
+   thm OAI.SevenEighths.ProbeEuler.rowClosedMarked_selected_bound
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedError (1)
+   thm OAI.SevenEighths.ProbeEuler.unramifiedMarked_selected_error
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedRamified (1)
+   thm OAI.SevenEighths.ProbeEuler.ramifiedSelected_bound
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedTerms (1)
+   thm OAI.SevenEighths.ProbeEuler.sourceRowTerm_selected_base
+== OAI.NumberTheory.DirichletL.Detector.HighRowsSelectedUnramified (2)
+   thm OAI.SevenEighths.ProbeEuler.unramifiedSelected_error_bound
+   thm OAI.SevenEighths.ProbeEuler.unramifiedSelected_bound
+== OAI.NumberTheory.DirichletL.Detector.PrincipalContours (16)
+   thm OAI.SevenEighths.ProbePrincipalContours.arithmetic_onLines_bound_of_gaps
+   thm OAI.SevenEighths.ProbePrincipalContours.arithmetic_onLines_bound
+   thm OAI.SevenEighths.ProbePrincipalContours.continued_source_joint_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.source_joint_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.source_joint_fubini
+   thm OAI.SevenEighths.ProbePrincipalContours.continued_source_slices
+   thm OAI.SevenEighths.ProbePrincipalContours.source_w_leftover_outer_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.source_z_boundary_any
+   thm OAI.SevenEighths.ProbePrincipalContours.source_ordered_at_height
+   thm OAI.SevenEighths.ProbePrincipalContours.source_ordered_ae
+   thm OAI.SevenEighths.ProbePrincipalContours.residue_arithmetic_bound
+   thm OAI.SevenEighths.ProbePrincipalContours.continued_residue_pair_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.residue_pair_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.residue_iterated_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.source_iterated_integrable
+   thm OAI.SevenEighths.ProbePrincipalContours.source_ordered_outer
+== OAI.NumberTheory.DirichletL.Detector.PrincipalNormalized (1)
+   thm OAI.SevenEighths.ProbePrincipalNormalized.actual_ray_principal_comparison
+== OAI.NumberTheory.DirichletL.Detector.PrincipalPhysical (1)
+   thm OAI.SevenEighths.ProbePrincipalPhysical.principal_physical_pool_ordered
+== OAI.NumberTheory.DirichletL.Detector.PrincipalPhysicalRemainder (1)
+   thm OAI.SevenEighths.ProbePrincipalPhysical.physical_principal_residue_remainder
+== OAI.NumberTheory.DirichletL.Detector.PrincipalRemainderBounds (18)
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_z_strict_exponent
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_w_strict_exponent
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_scale_identity
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_w_scale_identity
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_z_scale_identity
+   def OAI.SevenEighths.ProbePrincipalRemainderBounds.slotConstant
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.slotConstant_nonneg
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.window_sharp_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.continued_source_sharp_pointwise
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.residue_sharp_pointwise
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.residue_scale_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.residue_vertical_scale_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.full_sharp_pointwise
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.full_scale_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.full_vertical_scale_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.ordered_remainders_scale_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_remainders_power_bound
+   thm OAI.SevenEighths.ProbePrincipalRemainderBounds.source_remainders_strict_saving
+== OAI.NumberTheory.DirichletL.Detector.PrincipalResidueActual (1)
+   thm OAI.SevenEighths.ProbePrincipalResidueActual.normalized_actual_window_residue
+== OAI.NumberTheory.DirichletL.Detector.PrincipalTransport (10)
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_source_differentiable_z
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_principal_differentiable_z
+   thm OAI.SevenEighths.ProbePrincipalTransport.principal_box_majorant
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_z_shift
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_triple_z_shift
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_x_shift
+   thm OAI.SevenEighths.ProbePrincipalTransport.continued_triple_x_shift
+   thm OAI.SevenEighths.ProbePrincipalTransport.source_initial_placement
+   thm OAI.SevenEighths.ProbePrincipalTransport.source_initial_ordered_at_a
+   thm OAI.SevenEighths.ProbePrincipalTransport.source_initial_joint_ordered_at_a
+== OAI.NumberTheory.DirichletL.Detector.RayPoolThresholds (1)
+   thm OAI.SevenEighths.ProbeRaySlots.power_pool_thresholds
+== OAI.NumberTheory.DirichletL.Hecke.SignalBounds (1)
+   thm OAI.SevenEighths.HeckeSignalBounds.contour_shift_left
+== OAI.NumberTheory.DirichletL.Hecke.SignalShift (3)
+   thm OAI.SevenEighths.HeckeSignalShift.quotient_polynomial_bound
+   thm OAI.SevenEighths.HeckeSignalShift.quotient_holomorphic
+   thm OAI.SevenEighths.HeckeSignalShift.contour_shift_left
+== OAI.NumberTheory.DirichletL.ParametersHighData (2)
+   thm OAI.SevenEighths.Parameters.HighData.window_budget
+   thm OAI.SevenEighths.Parameters.HighData.slots_bounds
+== OAI.NumberTheory.DirichletL.PrimeRows.CanonicalCubeChoice (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_exists_cube
+== OAI.NumberTheory.DirichletL.PrimeRows.CanonicalCubeReduction (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_minus_cube
+== OAI.NumberTheory.DirichletL.PrimeRows.CanonicalRayCube (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_exists_ray_cube
+== OAI.NumberTheory.DirichletL.PrimeRows.CanonicalReduction (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_minus_central
+== OAI.NumberTheory.DirichletL.PrimeRows.CanonicalTails (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_large_original_tail
+   thm OAI.SevenEighths.ProbeHighRowFamily.canonical_small_original_tail
+== OAI.NumberTheory.DirichletL.PrimeRows.CentralErrorSaving (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.central_source_crude_scale
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeErrorSaving (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.original_row_cube_arbitrary_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeFiniteError (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.finite_cube_arbitrary_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeFloorCollected (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_floor_rows_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeFloorGlobalIntegral (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_global_floor_cube_norm
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeFloorNormalized (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_floor_cube
+== OAI.NumberTheory.DirichletL.PrimeRows.CubeFloorSaving (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_floor_cube_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.DyadBound (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.calibrated_physical_row_dyad
+== OAI.NumberTheory.DirichletL.PrimeRows.DyadIntegral (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.calibrated_physical_dyad_integral
+== OAI.NumberTheory.DirichletL.PrimeRows.FixedIntegral (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedPhysicalRowKernel_integrable
+== OAI.NumberTheory.DirichletL.PrimeRows.LargeDyad (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.large_physical_dyad_bound
+== OAI.NumberTheory.DirichletL.PrimeRows.LargeSaving (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.large_physical_tail_arbitrary_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.LargeTail (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.large_physical_dyads_summable
+== OAI.NumberTheory.DirichletL.PrimeRows.NonfloorExponent (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.central_class_exponent_identity
+   thm OAI.SevenEighths.ProbeHighRowFamily.adaptive_mixed_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.NonfloorTransport (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_nonfloor_probe_transport
+== OAI.NumberTheory.DirichletL.PrimeRows.NonprincipalShift (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.physicalRow_w_height_bound
+   thm OAI.SevenEighths.ProbeHighRowFamily.nonprincipal_w_integral_eq
+== OAI.NumberTheory.DirichletL.PrimeRows.NormalizedTransport (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_probe_transport
+== OAI.NumberTheory.DirichletL.PrimeRows.NormalizedTransportSaving (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_probe_transport_saving
+== OAI.NumberTheory.DirichletL.PrimeRows.PhysicalBound (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.calibrated_physical_tuple_sum
+== OAI.NumberTheory.DirichletL.PrimeRows.PhysicalDyad (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.finitePhysicalRows_eq_integral
+   thm OAI.SevenEighths.ProbeHighRowFamily.norm_finitePhysicalRows_le_absolute
+== OAI.NumberTheory.DirichletL.PrimeRows.PhysicalLargeTail (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.large_original_physical_tail
+== OAI.NumberTheory.DirichletL.PrimeRows.PhysicalSmallTail (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.small_original_physical_tail
+== OAI.NumberTheory.DirichletL.PrimeRows.Product (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.unramifiedFactor_defect
+   thm OAI.SevenEighths.ProbeHighRowFamily.unramifiedProduct_multipliable
+== OAI.NumberTheory.DirichletL.PrimeRows.SelectedBounds (3)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedLocal_unramified_bound
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedLocal_ramified_bound
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedLocal_bound
+== OAI.NumberTheory.DirichletL.PrimeRows.SlotSums (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continued_selected_slot_bound
+== OAI.NumberTheory.DirichletL.PrimeRows.SmallTail (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.small_physical_dyads_sum
+== OAI.NumberTheory.DirichletL.PrimeRows.SourceTransport (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedRowOnLines_x_transport
+   thm OAI.SevenEighths.ProbeHighRowFamily.rowIntegral_source_lines
+== OAI.NumberTheory.DirichletL.PrimeRows.TailScales (2)
+   thm OAI.SevenEighths.ProbeHighRowFamily.large_source_scale
+   thm OAI.SevenEighths.ProbeHighRowFamily.small_source_scale
+== OAI.NumberTheory.DirichletL.PrimeRows.TupleBound (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continued_selected_tuple_with_correction
+== OAI.NumberTheory.DirichletL.PrimeRows.TupleSums (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continued_selected_tuple_bound
+== OAI.NumberTheory.DirichletL.PrimeRows.WGrowth (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.calibrated_physicalRow_w_growth
+== OAI.NumberTheory.DirichletL.PrimeRows.WZTransport (1)
+   thm OAI.SevenEighths.ProbeHighRowFamily.continuedRowOnLines_z_transport
+== OAI.NumberTheory.DirichletL.PrincipalSignalComparison (23)
+   thm OAI.SevenEighths.PrincipalSignalComparison.source_power_identity
+   thm OAI.SevenEighths.PrincipalSignalComparison.normalized_source_double_residue
+   def OAI.SevenEighths.PrincipalSignalComparison.kernel
+   thm OAI.SevenEighths.PrincipalSignalComparison.raw_slot_integrable
+   thm OAI.SevenEighths.PrincipalSignalComparison.source_double_residue_integrable
+   ind OAI.SevenEighths.PrincipalSignalComparison.SlotBounds.mk
+   def OAI.SevenEighths.PrincipalSignalComparison.slotResidue
+   thm OAI.SevenEighths.PrincipalSignalComparison.sourceResidueIntegral_normalized
+   thm OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_bound
+   thm OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_differentiable
+   def OAI.SevenEighths.PrincipalSignalComparison.kernelEnvelope
+   thm OAI.SevenEighths.PrincipalSignalComparison.kernel_norm_bound
+   thm OAI.SevenEighths.PrincipalSignalComparison.slotResidue_eq_reciprocal
+   thm OAI.SevenEighths.PrincipalSignalComparison.SlotBounds.small
+   thm OAI.SevenEighths.PrincipalSignalComparison.slotRatio_error
+   thm OAI.SevenEighths.PrincipalSignalComparison.slotRatio_bound
+   thm OAI.SevenEighths.PrincipalSignalComparison.principalSlot_differentiableAt
+   thm OAI.SevenEighths.PrincipalSignalComparison.slotRatio_continuous_line
+   thm OAI.SevenEighths.PrincipalSignalComparison.kernel_continuous
+   thm OAI.SevenEighths.PrincipalSignalComparison.kernel_integrable
+   thm OAI.SevenEighths.PrincipalSignalComparison.slotResidue_bound_of_reciprocal_bound
+   thm OAI.SevenEighths.PrincipalSignalComparison.exists_slotResidue_bound
+   thm OAI.SevenEighths.PrincipalSignalComparison.exists_normalized_actual_source_bound
+== OAI.NumberTheory.DirichletL.PrincipalSlotEstimate (21)
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_defect
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_lower_bound
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_inverse_bound
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_replacement_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_ne_zero
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_slot_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.weighted_principal_slot_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.weighted_principal_product_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.weighted_principal_product_error_linear
+   thm OAI.SevenEighths.PrincipalSlotEstimate.principal_geometric_bounds
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_correction_defect
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_correction_lower_bound
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_correction_inverse_bound
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_geometric_bounds
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_replacement_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_correction_ne_zero
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_slot_error
+   thm OAI.SevenEighths.PrincipalSlotEstimate.region_slot_norm_le
+   thm OAI.SevenEighths.PrincipalSlotEstimate.weighted_region_slot_norm
+### theorems whose statement has 1/6: 154
+   OAI.SevenEighths.Parameters.HighData.slots_sum
+   OAI.SevenEighths.ProbePhysical.CorrectionTail.small
+   OAI.SevenEighths.ProbeRadialMellin.radial_mellin_one_sixth_pos
+   OAI.SevenEighths.ProbeRayNormalization.log_power_absorption
+   OAI.SevenEighths.PNT.AnnularPrimeMass.weightedPrimeAnnularSum_normalization
+   OAI.SevenEighths.PNT.AnnularPrimeMass.weightedPrimeAnnularSum_tendsto
+   OAI.SevenEighths.PNT.AnnularPrimeMass.weightedPrimeSum_tendsto
+   OAI.SevenEighths.PNT.AnnularPrimeMass.weightedPrimeSumDeleted_tendsto
+   OAI.SevenEighths.PNT.AnnularPrimeMass.weightedPrimeSumDeleted_eventually_lower_bound
+   OAI.SevenEighths.RayPrimeNormalizer.eventually_lower_bound
+   OAI.SevenEighths.ProbeRaySlots.ray_pool_mass_eventually_lower_bound
+   OAI.SevenEighths.ProbeHighRowFamily.actual_ray_normalizer_inverse
+   OAI.SevenEighths.ProbeHighRowFamily.FirstTail.small
+   OAI.SevenEighths.ProbeEuler.product_defect_le
+   OAI.SevenEighths.ProbeHighRowFamily.source_slot_length_sum
+   OAI.SevenEighths.ProbeHighRowFamily.physical_slot_widths
+   OAI.SevenEighths.ProbeHighRowFamily.actual_source_batch
+   OAI.SevenEighths.ProbeHighRowFamily.actual_source_amplitude_batches
+   OAI.SevenEighths.ProbeHighRowFamily.source_slot_weightedMean
+   OAI.SevenEighths.ProbeHighRowFamily.source_slot_product
+   OAI.SevenEighths.ProbeHighRowFamily.actual_class_cube_arithmetic
+   OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_class_from_raw_moments
+   OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_cube_arithmetic
+   OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_cube_norm
+   OAI.SevenEighths.ProbeFinalAssembly.actual_normalized_nonfloor_cube
+   OAI.SevenEighths.ProbeFinalAssembly.actual_nonfloor_rows_saving
+   OAI.SevenEighths.ProbeHighRowFamily.actual_floor_cube_arithmetic
+   OAI.SevenEighths.ProbeHighRowFamily.actual_global_floor_cube_arithmetic
+   OAI.SevenEighths.ProbeHighRowFamily.actual_global_floor_cube_norm
+   OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_floor_cube
+   OAI.SevenEighths.ProbeHighRowFamily.actual_floor_cube_saving
+   OAI.SevenEighths.ProbeHighRowFamily.actual_floor_rows_saving
+   OAI.SevenEighths.PrincipalSlotEstimate.region_slot_at_residue
+   OAI.SevenEighths.ProbeFiniteProductBounds.window_at_residue
+   OAI.SevenEighths.ProbePrincipalResidueActual.actual_window_residue
+   OAI.SevenEighths.PrincipalSignalComparison.source_power_identity
+   OAI.SevenEighths.PrincipalMellinResidues.source_double_residue
+   OAI.SevenEighths.PrincipalSignalComparison.normalized_source_double_residue
+   OAI.SevenEighths.PrincipalSignalComparison.source_double_residue_integrable
+   OAI.SevenEighths.PrincipalSignalComparison.sourceResidueIntegral_normalized
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_defect
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_lower_bound
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_inverse_bound
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_V
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_replacement_error
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_correction_ne_zero
+   OAI.SevenEighths.PrincipalSlotEstimate.principal_geometric_bounds
+   OAI.SevenEighths.PrincipalSignalComparison.exists_normalized_actual_source_bound
+   OAI.SevenEighths.ProbePrincipalResidueActual.normalized_actual_window_residue
+   OAI.SevenEighths.ProbePrincipalContours.source_w_leftover_outer_integrable
+   OAI.SevenEighths.PrincipalMellinResidues.verticalIntegral_hecke_six
+   OAI.SevenEighths.PrincipalMellinResidues.source_residue_z_shift
+   OAI.SevenEighths.PrincipalMellinResidues.source_ordered_double_shift
+   OAI.SevenEighths.ProbeMellinBoundary.source_z_boundary
+   OAI.SevenEighths.ProbePrincipalContours.source_z_boundary_any
+   OAI.SevenEighths.ProbePrincipalContours.source_ordered_at_height
+   OAI.SevenEighths.ProbePrincipalContours.source_ordered_ae
+   OAI.SevenEighths.ProbePrincipalContours.source_ordered_outer
+   OAI.SevenEighths.ProbePrincipalTransport.continued_principal_differentiable_z
+   OAI.SevenEighths.ProbePrincipalTransport.principal_box_majorant
+   OAI.SevenEighths.ProbePrincipalTransport.continued_z_shift
+   OAI.SevenEighths.ProbePrincipalTransport.continued_triple_z_shift
+   OAI.SevenEighths.ProbePrincipalTransport.continued_x_shift
+   OAI.SevenEighths.ProbePrincipalTransport.continued_triple_x_shift
+   OAI.SevenEighths.ProbePrincipalTransport.source_initial_placement
+   OAI.SevenEighths.ProbePrincipalTransport.source_initial_ordered_at_a
+   OAI.SevenEighths.ProbePrincipalTransport.source_initial_joint_ordered_at_a
+   OAI.SevenEighths.ProbePhysical.idealMarkedLocalFactor_rational
+   OAI.SevenEighths.ProbePhysical.idealHighLocalFactor_rational
+   OAI.SevenEighths.ProbePhysical.source_idealHighLocalFactor_ne_zero
+   OAI.SevenEighths.ProbePhysical.idealHighLocalFactor_eq_raw
+   OAI.SevenEighths.ProbePhysical.idealCompensatedRatio_eq_continued
+   OAI.SevenEighths.ProbePhysical.bareIdealHighSummand_summable
+   OAI.SevenEighths.ProbePhysical.highValuationTerm_summable_norm
+   OAI.SevenEighths.ProbePhysical.highPrimeTerm_summable_norm
+   OAI.SevenEighths.ProbePhysical.highPrimeTerm_tsum_eq_localFactor
+   OAI.SevenEighths.ProbePhysical.excludedHighLocalFactor
+   OAI.SevenEighths.ProbePhysical.markedIdealHighSummand_summable
+   OAI.SevenEighths.ProbePhysical.excludedIdealHighSeries_hasProd
+   OAI.SevenEighths.ProbePhysical.excludedIdealHighSeries_hasProd_outside
+   OAI.SevenEighths.ProbePhysical.principalHigh_L_factorization
+   OAI.SevenEighths.ProbePhysical.source_principalHigh_L_factorization
+   OAI.SevenEighths.ProbePhysical.markedIdealHighSeries_hasProd
+   OAI.SevenEighths.ProbePhysical.markedPrimeTerm_summable_norm
+   OAI.SevenEighths.ProbePhysical.markedPrimeTerm_tsum
+   OAI.SevenEighths.ProbePhysical.selectedLocal_outside
+   OAI.SevenEighths.ProbePhysical.markedIdealHighSeries_eq_product
+   OAI.SevenEighths.ProbePhysical.spectralCompensatedHigh_eq_product
+   OAI.SevenEighths.ProbePhysical.spectralCompensatedHigh_L_factorization
+   OAI.SevenEighths.ProbePhysical.spectralCompensatedHigh_continued
+   OAI.SevenEighths.ProbePhysical.indexedCompensatedHigh_principal_continued
+   OAI.SevenEighths.ProbePhysical.principalTuple_source_integrand
+   OAI.SevenEighths.ProbePrincipalPhysical.principal_physical_pool_ordered
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.source_scale_identity
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.source_w_scale_identity
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.source_z_scale_identity
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.ordered_remainders_scale_bound
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.source_remainders_power_bound
+   OAI.SevenEighths.ProbePrincipalRemainderBounds.source_remainders_strict_saving
+   OAI.SevenEighths.ProbePrincipalPhysical.physical_principal_residue_remainder
+   OAI.SevenEighths.ProbePrincipalNormalized.actual_ray_principal_comparison
+   OAI.SevenEighths.ProbeHighRowFamily.central_prime_tuple_count
+   OAI.SevenEighths.ProbeHighRowFamily.central_prime_product_bound
+   OAI.SevenEighths.ProbeHighRowFamily.central_arithmetic_cost_bound
+   OAI.SevenEighths.ProbeHighRowFamily.markedRowSeries_hasProd
+   OAI.SevenEighths.ProbePhysical.rowHighPrimeTerm_summable_norm
+   OAI.SevenEighths.ProbePhysical.rowHighPrimeTerm_tsum_eq_localFactor
+   OAI.SevenEighths.ProbeHighRowFamily.markedRowPrimeTerm_summable_norm
+   OAI.SevenEighths.ProbeHighRowFamily.markedRowPrimeTerm_tsum
+   OAI.SevenEighths.ProbeHighRowFamily.selectedRowLocal_outside
+   OAI.SevenEighths.ProbePhysical.excludedRowHighLocalFactor
+   OAI.SevenEighths.ProbePhysical.excludedIdealHighSeries_row_hasProd
+   OAI.SevenEighths.ProbeHighRowFamily.markedRowSeries_subset_replacement
+   OAI.SevenEighths.ProbeHighRowFamily.spectralCompensatedRow_eq_product
+   OAI.SevenEighths.ProbePhysical.excludedIdealHighSeries_row_hasProd_outside
+   OAI.SevenEighths.ProbeHighRowFamily.localCorrection_hasProd
+   OAI.SevenEighths.ProbeHighRowFamily.finite_replacement_normalized
+   OAI.SevenEighths.ProbeHighRowFamily.spectralCompensatedRow_original_L_factorization
+   OAI.SevenEighths.ProbePhysical.row_initial_geometric
+   OAI.SevenEighths.ProbePhysical.idealRowHighLocalFactor_unramified
+   OAI.SevenEighths.ProbeHighRowFamily.localCorrection_unramified
+   OAI.SevenEighths.ProbeHighRowFamily.localCorrection_unramified_ideal
+   OAI.SevenEighths.ProbeHighRowFamily.initial_marked_geometry
+   OAI.SevenEighths.ProbeHighRowFamily.localCorrection_eq_ramified
+   OAI.SevenEighths.ProbeHighRowFamily.finiteLocalCorrection_eq_initial
+   OAI.SevenEighths.ProbeHighRowFamily.continuedMarkedLocal_eq_initial
+   OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedLocal_eq_initial
+   OAI.SevenEighths.ProbeHighRowFamily.continuedCorrection_eq_initial
+   OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedRow_eq_initial
+   OAI.SevenEighths.ProbeHighRowFamily.continuedCompensatedRow_eq_indexed
+   OAI.SevenEighths.ProbePhysical.highAbsoluteMajorant_summable
+   OAI.SevenEighths.ProbePhysical.initialHighMajorant_row_summable
+   OAI.SevenEighths.ProbePhysical.highRowOnLines_bound
+   OAI.SevenEighths.ProbePhysical.highRowOnLines_continuous
+   OAI.SevenEighths.ProbeHighRowFamily.original_row_cube_arbitrary_saving
+   OAI.SevenEighths.ProbeHighRowFamily.finite_cube_arbitrary_saving
+   OAI.SevenEighths.ProbeHighRowFamily.large_source_scale
+   OAI.SevenEighths.ProbeHighRowFamily.large_physical_dyad_bound
+   OAI.SevenEighths.ProbeHighRowFamily.large_physical_dyads_summable
+   OAI.SevenEighths.ProbeHighRowFamily.large_physical_tail_arbitrary_saving
+   OAI.SevenEighths.ProbeHighRowFamily.large_original_physical_tail
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_large_original_tail
+   OAI.SevenEighths.ProbeHighRowFamily.small_source_scale
+   OAI.SevenEighths.ProbeHighRowFamily.small_physical_dyads_sum
+   OAI.SevenEighths.ProbeHighRowFamily.small_original_physical_tail
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_small_original_tail
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_minus_central
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_minus_cube
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_exists_cube
+   OAI.SevenEighths.ProbeHighRowFamily.canonical_probe_exists_ray_cube
+   OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_probe_transport
+   OAI.SevenEighths.ProbeHighRowFamily.actual_normalized_probe_transport_saving
+   OAI.SevenEighths.ProbeHighRowFamily.actual_nonfloor_probe_transport
+   OAI.SevenEighths.ProbeFinalAssembly.actual_high_probe_from_raw_moments

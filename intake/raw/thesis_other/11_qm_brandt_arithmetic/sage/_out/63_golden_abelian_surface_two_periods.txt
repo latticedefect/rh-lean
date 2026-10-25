@@ -1,0 +1,47 @@
+=== 1. newform orbits at level 167, weight 2 ===
+  orbit: degree  2   field x^2 + x - 1
+  orbit: degree 12   field x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+
+  golden orbit defining polynomial : x^2 + x - 1
+  is it x^2 + x - 1 ?              : True
+  discriminant of the field        : 5  (Q(sqrt5) has disc 5)
+  number of REAL places            : 2
+
+=== 2-3. the two real places on the Hecke eigenvalues ===
+  1/phi = 0.618033988749894848    -phi = -1.61803398874989485
+
+   q                     a_q in K                  place 1                  place 2
+   2                           a0        -1.61803398874989        0.618033988749895
+   3                      -a0 - 1        0.618033988749895        -1.61803398874989
+   5                           -1        -1.00000000000000        -1.00000000000000
+   7                       a0 - 2        -3.61803398874989        -1.38196601125011
+  11                            0         0.00000000000000         0.00000000000000
+  13                      -a0 - 3        -1.38196601125011        -3.61803398874989
+
+  the two places send a_2 to exactly {1/phi, -phi} : True
+  -> the 'golden pair' is ONE newform at TWO real places, not two modes.
+
+=== 4. the modular abelian variety cut out by the golden orbit ===
+  dim A            : 2
+  level            : 167
+  A is simple      : True
+  endomorphism ring: Endomorphism ring of Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167)
+  End rank         : n/a
+  RM field expected: Q(sqrt5), degree 2 = dim A  -> real multiplication
+  a rank-4 period lattice in C^2: TWO period pairs, one per real place.
+
+=== 5. Atkin-Lehner / root numbers ===
+  dim(W = -1) sector : 2  (the golden pair)
+  charpoly of T_2 on the W=-1 sector should be x^2 + x - 1
+  restricted charpoly: x^2 + x - 1
+  Fricke w = -eps ; golden sector has eps = -1 (odd), so L(f,1) = 0.
+
+=== 6. Turok's j(x) = 256(x-3)^3/(x-4) at the golden modulus x = 5 ===
+  j(5) = 2048
+  j(5) mod 167 = 44
+  number of supersingular j at 167 : 15  (should be 15)
+  is j(5) mod 167 supersingular    : False
+  j = 1728 mod 167 = 58  supersingular: True
+  j = 0                           supersingular: True
+
+json written

@@ -1,0 +1,72 @@
+S2 eigenvalues: [ 3.        2.639327  2.411599  1.859707  1.604238  1.559353  0.618034
+  0.466291 -0.06825  -0.977398 -1.189287 -1.326316 -1.618034 -2.430348
+ -2.548916]
+photon index 0
+resume: 119 cells on disk, 47 to compute
+p=673 done (120/166, 529s)
+p=677 done (121/166, 536s)
+p=683 done (122/166, 547s)
+p=691 done (123/166, 558s)
+p=701 done (124/166, 576s)
+p=709 done (125/166, 589s)
+p=719 done (126/166, 602s)
+p=727 done (127/166, 1150s)
+p=733 done (128/166, 1169s)
+p=739 done (129/166, 1190s)
+p=743 done (130/166, 1210s)
+p=751 done (131/166, 1237s)
+p=757 done (132/166, 1262s)
+p=761 done (133/166, 1287s)
+p=769 done (134/166, 1863s)
+p=773 done (135/166, 1890s)
+p=787 done (136/166, 1938s)
+p=809 done (137/166, 1968s)
+p=797 done (138/166, 1982s)
+p=811 done (139/166, 2000s)
+p=821 done (140/166, 2042s)
+p=823 done (141/166, 2663s)
+p=827 done (142/166, 2782s)
+p=829 done (143/166, 2983s)
+p=839 done (144/166, 3028s)
+p=853 done (145/166, 3067s)
+p=857 done (146/166, 3090s)
+p=859 done (147/166, 3134s)
+p=863 done (148/166, 3703s)
+p=877 done (149/166, 3765s)
+p=881 done (150/166, 3824s)
+p=883 done (151/166, 3876s)
+p=887 done (152/166, 3922s)
+p=907 done (153/166, 3989s)
+p=911 done (154/166, 4039s)
+p=919 done (155/166, 4646s)
+p=929 done (156/166, 4733s)
+p=937 done (157/166, 4801s)
+p=941 done (158/166, 4859s)
+p=947 done (159/166, 4917s)
+p=953 done (160/166, 4994s)
+p=967 done (161/166, 5074s)
+p=971 done (162/166, 5620s)
+p=977 done (163/166, 5696s)
+p=983 done (164/166, 5770s)
+p=991 done (165/166, 5829s)
+p=997 done (166/166, 5884s)
+primes: 166  cells: 2324  violations a_p^2 > 4p: 0
+max defect a_p^2/(4p) = 0.994033 at p=491 ; photon eigenvalue = p+1 to 5.7e-13
+max unitarity residual: 3.11e-15 ; max |offdiag| in S2 eigenbasis: 1.07e-12 ; photon log-defect |sum| max: 0.0e+00
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/303_unitary_frobenius_tower_167.sage.py", line 80, in <module>
+    json.dump({"script": "303_unitary_frobenius_tower_167", "date": "2026-09-04", "level": _sage_const_167 , "dim": n, "parallel_ncpus": _sage_const_7 ,
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Integer is not JSON serializable
+exit=1

@@ -1,0 +1,49 @@
+=== SYNTHETIC CONTROLS (validating the statistic, not the tower) ===
+  independent uniform levels (n=1998): <r> = 0.3895   [Poisson reference 0.3863]
+  random symmetric 400x400 = GOE (n=398): <r> = 0.5169   [GOE reference 0.5307; GUE 0.5996]
+
+=== CONTROL: zeta ordinates, identical statistic ===
+  first  50 ordinates: <r> = 0.6224  (n=48)   [Poisson 0.3863, GUE 0.5996]
+  first 100 ordinates: <r> = 0.6098  (n=98)   [Poisson 0.3863, GUE 0.5996]
+  first 200 ordinates: <r> = 0.6150  (n=198)   [Poisson 0.3863, GUE 0.5996]
+
+=== DIAGONAL TOWER  B_n(q) ===
+     q   dim     n   max|Im|      Perron cusp.spread      <r>   #rat  #deg
+   587    50     2  0.00e+00      3.0000      2.7687   0.3545     47     0
+   587    50     5  0.00e+00      6.0000      4.2593   0.4068     47     0
+   587    50    13  0.00e+00     14.0000      7.0404   0.4032     47     0
+   587    50    31  0.00e+00     32.0000     10.9391   0.4440     47     0
+   587    50   101  0.00e+00    102.0000     18.7736   0.3970     47     0
+   (level 587 done in 48.7s)
+   839    71     2  0.00e+00      3.0000      2.8032   0.4116     68     0
+   839    71     5  0.00e+00      6.0000      4.4146   0.3944     68     0
+   839    71    13  0.00e+00     14.0000      6.9515   0.4583     68     0
+   839    71    31  0.00e+00     32.0000     10.5343   0.3454     68     0
+   839    71   101  0.00e+00    102.0000     19.4996   0.3856     68     0
+   (level 839 done in 70.0s)
+  1187   100     2  0.00e+00      3.0000      2.7536   0.3655     97     0
+  1187   100     5  0.00e+00      6.0000      4.4462   0.4197     97     0
+  1187   100    13  2.04e-16     14.0000      7.1320   0.3547     97     1
+  1187   100    31  1.55e-15     32.0000     10.7917   0.3840     97     1
+  1187   100   101  0.00e+00    102.0000     19.2017   0.3660     97     0
+   (level 1187 done in 97.2s)
+  1523   128     2  0.00e+00      3.0000      2.7901   0.3597    125     0
+  1523   128     5  0.00e+00      6.0000      4.3916   0.4134    125     0
+  1523   128    13  0.00e+00     14.0000      6.9395   0.3844    125     0
+  1523   128    31  0.00e+00     32.0000     10.8672   0.3722    125     0
+  1523   128   101  6.53e-16    102.0000     19.6714   0.3651    125     0
+   (level 1523 done in 126.2s)
+  2003   168     2  0.00e+00      3.0000      2.8209   0.3525    165     0
+  2003   168     5  0.00e+00      6.0000      4.3992   0.3717    165     0
+  2003   168    13  1.76e-15     14.0000      7.0453   0.3695    165     0
+  2003   168    31  0.00e+00     32.0000     10.9850   0.3933    165     0
+  2003   168   101  0.00e+00    102.0000     18.3595   0.3820    165     0
+   (level 2003 done in 170.4s)
+
+=== SUMMARY ===
+  Poisson reference  <r> = 0.3863
+  GUE reference      <r> = 0.5996
+  zeta control (200) <r> = 0.6150
+  diagonal tower     <r> in [0.3454, 0.4583], mean 0.3862 over 25 matrices
+  largest levels only (dim>=90): mean <r> = 0.3769 over 15 matrices
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/294_diagonal_tower_spacing.json

@@ -1,0 +1,21 @@
+{"part": "a", "dot_111": 2, "count": 3, "vectors": [[0, 1, 1], [1, 0, 1], [1, 1, 0]]}
+{"part": "a", "dot_111": 0, "count": 6, "vectors": [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1], [1, -1, 0], [1, 0, -1]]}
+{"part": "a", "dot_111": -2, "count": 3, "vectors": [[-1, -1, 0], [-1, 0, -1], [0, -1, -1]]}
+{"part": "a_summary", "split": [3, 6, 3], "is_3_6_3": true}
+{"part": "a_summary", "equator_equals_197_normals": true}
+{"part": "b", "squeeze_invariant": true, "norms2": [2], "n60": 6, "n120": 6, "n180": 3}
+{"part": "c", "outer_r2": "2", "inner_r2": "2/3", "ratio2": "3", "ratio": "1.73205080756888", "min_angle_deg": "30.0000000000", "n_inner_dirs": 6}
+{"part": "d", "s": "1", "nE": 36, "min_d2": "2", "kappa_min": "0.333333333333333", "kappa_max": "0.400000000000000", "spread": "0.0666666666666665", "kappa_mean": "0.377777777777778", "connected": true}
+{"part": "d", "s": "9/10", "nE": 24, "min_d2": "131/75", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "3/4", "nE": 24, "min_d2": "17/12", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "1/2", "nE": 24, "min_d2": "1", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "1/3", "nE": 24, "min_d2": "22/27", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "1/4", "nE": 24, "min_d2": "3/4", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "1/10", "nE": 24, "min_d2": "17/25", "kappa_min": "-0.0833333333333333", "kappa_max": "0.333333333333333", "spread": "0.416666666666667", "kappa_mean": "0.125000000000000", "connected": true}
+{"part": "d", "s": "0", "nE": 30, "min_d2": "2/3", "kappa_min": "0.0833333333333333", "kappa_max": "0.400000000000000", "spread": "0.316666666666667", "kappa_mean": "0.253333333333333", "connected": true}
+{"part": "e", "involutive": true, "commutes": true, "sends_s_to_minus_s": true, "n_fixed_shell": 6, "fixed": [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1], [1, -1, 0], [1, 0, -1]]}
+{"part": "f", "dt": "1/10", "factor": "0.974666666666667", "contracts": true}
+{"part": "f", "dt": "1/4", "factor": "0.936666666666667", "contracts": true}
+{"part": "f", "dt": "1/2", "factor": "0.873333333333333", "contracts": true}
+{"part": "f", "dt": "1", "factor": "0.746666666666667", "contracts": true}
+{"part": "f_summary", "kappa_mean_s0": "0.253333333333333", "log3": "1.09861228866811", "logphi": "0.481211825059603", "kappa_star": -0.2176131078}

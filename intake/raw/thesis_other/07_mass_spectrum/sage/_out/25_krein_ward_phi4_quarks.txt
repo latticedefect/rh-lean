@@ -1,0 +1,165 @@
+========================================================================
+§1. KREIN ACROSS THE CASCADE: perfect squares → broken at 167
+========================================================================
+
+      p                  name   H(p)     (n₊,n₋)   n₊·n₋      √?   n₊-n₋   balanced?
+  --------------------------------------------------------------------------------
+     23                  seed      3  ( 2, 1)       2      no      +1    NO → Δ=1
+     67             spacetime      6  ( 3, 3)       9      3²      +0  YES (split)
+    107        electron-depth     10  ( 5, 5)      25      5²      +0  YES (split)
+    167      α-prime (vacuum)     15  ( 8, 7)      56      no      +1    NO → Δ=1
+
+  THE PATTERN:
+    p=23  (seed):          (2,1)  → product 2 = σ₁^(b), index +1
+    p=67  (spacetime):     (3,3)  → product 9 = n_c² = 3² ← PERFECT SQUARE, BALANCED
+    p=107 (electron depth):(5,5)  → product 25 = S² = 5² ← PERFECT SQUARE, BALANCED
+    p=167 (α-prime):       (8,7)  → product 56 = dim(E₇ fund) ← NOT a perfect square
+
+  BALANCED rungs have n₊ = n₋ (Krein-split quadratic form, ghost-free)
+  The vacuum p=167 is where the balance BREAKS: n₊ - n₋ = +1 = time
+
+========================================================================
+§2. PERFECT SQUARES = WARD IDENTITY (quantum gravity)
+========================================================================
+
+  The Ward identity [W, T₂] = 0 holds EXACTLY: True
+  W² = I (involution): True
+
+  WHY perfect squares connect to quantum gravity:
+
+  A. SPLIT QUADRATIC FORM (balanced Krein n₊ = n₋):
+     When the Krein signature is balanced, the indefinite inner product on the
+     module splits as a direct sum of hyperbolic planes H = ⟨+1,-1⟩.
+     This is the GHOST-FREE condition — the graviton propagator has equal
+     positive-norm (physical) and negative-norm (gauge/ghost) modes, so
+     the Ward identity ensures unitary S-matrix.
+
+  B. WHY THE CASCADE HAS BALANCED INTERMEDIATE RUNGS:
+     At p=67: Krein (3,3) → the 6-dim module is Krein-split
+       This IS the Lorentz group SO(3,3) — equal space and time degrees
+     At p=107: Krein (5,5) → the 10-dim module is Krein-split
+       This IS SO(5,5) — the T-duality group of string compactification
+
+  C. WHY 167 BREAKS THE BALANCE:
+     At p=167: Krein (8,7) → NOT split. n₊ - n₋ = 1.
+     The single excess positive mode IS the time direction.
+     The cascade terminates because the quadratic form can no longer split:
+     T₆ = 21 has no golden prime → no further balanced rung exists.
+     RESULT: the Ward identity of quantum gravity (balanced Krein)
+     transitions to the φ⁴ stability of particle physics (asymmetric Krein).
+
+  D. THE WARD IDENTITY AT 167 IS RESIDUAL:
+     [W, T₂] = 0 still holds (it's a Hecke-algebra theorem), but now it
+     protects the BTV fixed-point conditions β₁ = β₂ = β₃ = 0 rather than
+     the ghost-free propagator. The Ward identity PERSISTS through the
+     Krein breaking — it changes WHAT it protects, not WHETHER it holds.
+
+========================================================================
+§3. NON-PERFECT-SQUARE AT 167 = φ⁴ FIELD BOUNDED BELOW
+========================================================================
+
+  8 positive eigenvalues → F'''' contribution: 7.621285e-9
+  7 negative eigenvalues → F'''' contribution: -4.713316e-9
+  TOTAL F'''' = 2.907970e-9  →  F'''' > _sage_const_0 :  True
+
+  THE CONNECTION:
+
+  IF n₊ = n₋ (perfect square, balanced):
+    The positive and negative Hessian contributions would CANCEL.
+    F'''' ≈ 0 — no quartic stabilisation. The φ⁴ potential is flat.
+    → This is quantum gravity: no Higgs, no mass gap, no confinement.
+    → The Ward identity ensures unitarity; the absence of φ⁴ means
+      gravitons propagate without scalar condensation.
+
+  BECAUSE n₊ = 8 ≠ n₋ = 7 at p=167 (NOT a perfect square):
+    F'''' > 0 — the quartic is positive, the Higgs potential is bounded below.
+    → The EXCESS of 8 over 7 is what makes φ⁴ work.
+    → Vacuum stability IS the Krein asymmetry.
+    → The Higgs mass m_H = 133 m_p = (144 - 11) m_p exists BECAUSE 8 > 7.
+
+  ONE STRUCTURE, TWO FACES:
+    • Perfect square Krein products ↔ quantum gravity (Ward-protected, ghost-free)
+    • Non-perfect-square at the terminus ↔ φ⁴ field (quartic bounded below, Higgs)
+    • The TRANSITION from one to the other IS the cascade terminating
+    • Time (n₊ - n₋ = 1) is what the Krein breaking produces
+
+  This is Turok's point: the Ward identity (quantum gravity) and the φ⁴ field
+  (Higgs/particle physics) are connected through the Krein perfect-square structure.
+  They're not independent — one BECOMES the other at the cascade terminus.
+
+========================================================================
+§4. THE GOLDEN PAIR CARRIES BOTH: Ward AND φ⁴
+========================================================================
+
+  The orbit-a golden pair {1/φ, -φ} straddles the Krein boundary:
+    1/φ  = +0.618  (Krein-positive, contributes to n₊)
+    -φ   = -1.618  (Krein-negative, contributes to n₋)
+
+  Without the golden pair: Krein would be (7,6) → product 42 → NOT square
+  The golden pair adds (+1, +1) to make (8,7) → product 56
+
+  The golden pair is SIMULTANEOUSLY:
+    — the orbit-a chirality (W = -1 on both → fermionic, time-antisymmetric)
+    — the φ⁴ top-quark stabiliser (−φ is the dominant negative Hessian mode)
+    — the Ward identity's gauge parameter (the Atkin-Lehner involution acts
+      on them with eigenvalue -1, implementing charge conjugation)
+    — the quark mass generator (φ^n gives the BPT orbit depths)
+
+  One algebraic number — the golden ratio — carries the Ward identity,
+  the φ⁴ stability, the time mirror, AND the quark mass ladder.
+
+========================================================================
+§5. QUARK φ-DEPTHS FROM THE CELL'S ORBIT GEOMETRY
+========================================================================
+
+  BPT orbit radii r/M = {1, 2, 4, 9} of extremal 8D Kerr:
+    r/M = 1
+    r/M = 2
+    r/M = 4
+    r/M = 9
+
+  Light quarks — golden depths at BPT radii:
+    up      : φ^3 = φ^n_c   →  2.165 MeV  (PDG 2.16000000000000, 0.21%)  [spin count]
+    down    : φ^4 = φ^σ₁    →  4.670 MeV  (PDG 4.67000000000000, 0.00%)  [photon-sphere radius]
+    strange : φ^9 = φ^n_c²  →  93.222 MeV  (PDG 93.4000000000000, 0.19%)  [ISCO radius]
+
+  Heavy quarks — Freudenthal tower:
+    charm   : 1273.7 MeV  (PDG 1275, 0.11%)
+    bottom  : 4174.8 MeV  (PDG 4180, 0.13%)
+    top     : 172353.9 MeV  (PDG 172570, 0.13%)
+
+  ALL from 167 + m_e + φ. Zero lepton imports.
+
+========================================================================
+§6. SYNTHESIS
+========================================================================
+
+  Turok's perfect-square/Ward/φ⁴ connection in framework language:
+
+  ┌─────────────────────────────────┬──────────────────────────────────────┐
+  │  BALANCED KREIN (perfect sq.)   │  BROKEN KREIN (non-perfect sq.)      │
+  │  n₊ = n₋, no time dimension    │  n₊ = 8 > n₋ = 7, ONE time dim      │
+  ├─────────────────────────────────┼──────────────────────────────────────┤
+  │  Split quadratic form           │  Non-split → indefinite metric       │
+  │  Ghost-free graviton propagator │  φ⁴ quartic bounded below            │
+  │  Ward identity protects unitary │  Ward identity protects BTV β=0      │
+  │  Quantum gravity regime         │  Particle physics regime             │
+  │  p = 67: (3,3), p = 107: (5,5) │  p = 167: (8,7)                     │
+  │  Cascade intermediate rungs     │  CASCADE TERMINUS                    │
+  └─────────────────────────────────┴──────────────────────────────────────┘
+
+  The SAME golden pair {1/φ, -φ} that carries the Ward identity through
+  the Atkin-Lehner involution ALSO provides:
+    — the φ⁴ stabilisation (−φ is the dominant fermionic mode in F'''')
+    — the quark φ-depths (φ^{3,4,9} at BPT orbit radii)
+    — the lepton mass tower (φ^n at Banach-selected depths)
+    — the α backbone via 144 − 7 = 137
+
+  Perfect squares CONNECT quantum gravity and φ⁴ because they mark the
+  transition from balanced (gravity) to unbalanced (matter). The cascade
+  GROWS the Krein signature from (2,1) through balanced rungs (3,3),(5,5)
+  to the broken terminus (8,7), and that breaking IS the Higgs mechanism:
+  the extra Krein-positive mode that breaks the balance IS the Higgs VEV
+  (the condensate that picks a direction in the formerly split space).
+
+DONE

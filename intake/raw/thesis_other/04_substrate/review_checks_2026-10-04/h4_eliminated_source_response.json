@@ -1,0 +1,36 @@
+{
+  "scope": "mixed magnetic/coframe derivatives after exact block elimination, numerically evaluated on the complete H4 star",
+  "formula": "Keff_bh=L K_bh E - L K_b S_Q K_h E - L K_h S_Q K_b E",
+  "complement_inverse": "S_Q=K^-1-E*(L*K*E)^-1*L",
+  "rows": {
+    "Ricci": {
+      "mixed_reduction_identity_relative_error": 1.5113136511860003e-15,
+      "direct_mixed_kernel_norm": 16.55109956612916,
+      "eliminated_mode_contribution_norm": 1.795366418663531,
+      "complete_mixed_amputated_norm": 16.69558879457435,
+      "naive_projection_relative_difference": 0.10753537600584512,
+      "chiral_projection_relative_difference": 0.06323853982369702
+    },
+    "golden_load": {
+      "mixed_reduction_identity_relative_error": 1.4197636684142432e-15,
+      "direct_mixed_kernel_norm": 73.02113632773228,
+      "eliminated_mode_contribution_norm": 8.434337449082241,
+      "complete_mixed_amputated_norm": 73.35068048037316,
+      "naive_projection_relative_difference": 0.1149864922021966,
+      "chiral_projection_relative_difference": 0.07148537082405194
+    }
+  },
+  "base_checks": {
+    "inverse_residual": 1.2481076929323404e-15,
+    "left_inverse_residual": 1.5743535636654744e-16,
+    "free_reduction": 6.916856146973083e-16
+  },
+  "kernel_condition_number": 9.488806097033912,
+  "field_precision": "complex128 converted from exact Q(sqrt(5),i) inputs",
+  "quantum_photon_loops_or_g2_evaluated": false,
+  "all_checks_pass": true,
+  "seconds": 0.22339066601125523,
+  "input_sha256": "94354bc2de5d148ecf82989d68b8e5f4e5856af483d79855cfcccac49fc360ec",
+  "output_sha256": "d7ac70443e3d92a95612a33bbe4ebe1b4e8929c702bb4b4a251eb75a6e2e47bc",
+  "source_sha256": "3eeb724dac9202e27784d647e849e940193f30aa3e3b7bcca715df85c1ef1839"
+}

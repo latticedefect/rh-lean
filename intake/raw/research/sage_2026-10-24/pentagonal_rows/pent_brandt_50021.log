@@ -1,0 +1,9 @@
+[p=50021   16.5s] H = 4169
+[p=50021   16.5s] golden-census D non-split at p: [-43, -15]; split (no supersingular CM points): [-163, -120]
+[p=50021   30.3s] D = -15 (h = 2, (D/p) = -1): cells [2051, 2869], elements per cell [2, 2], units [2, 2], embedding classes 2m/u [2, 2], total 4 (expect 2h(1 - (D/p))/2 = 4)
+[p=50021   30.4s]   D=-15 chi=[1, 1]: C = S(1) = 4 (= #units x h? units [2, 2], h 2), matches (-15, 1) exactly for n < 3335 (window p/|D| = 3334.7); cross pairings first nonzero at [3335]
+[p=50021   30.4s]   D=-15 chi=[1, -1]: C = S(1) = 4 (= #units x h? units [2, 2], h 2), matches (-3, 5) exactly for n < 3335 (window p/|D| = 3334.7); cross pairings first nonzero at [3335]
+[p=50021   30.4s] D = -43 (h = 1, (D/p) = -1): cells [4150], elements per cell [2], units [2], embedding classes 2m/u [2], total 2 (expect 2h(1 - (D/p))/2 = 2)
+[p=50021   30.5s]   D=-43 chi=[1]: C = S(1) = 2 (= #units x h? units [2], h 1), matches (-43, 1) exactly for n < 1164 (window p/|D| = 1163.3); cross pairings first nonzero at []
+[p=50021   30.5s] wrote pent_brandt_50021.json
+sage pent_brandt.sage $p 10  36.03s user 35.11s system 207% cpu 34.295 total

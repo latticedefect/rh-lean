@@ -1,0 +1,12 @@
+GOLDEN RESIDUAL MAP (receipt 037c): R_K = B + log5*G - 2*A8 - D_K
+
+    lam2       L |     bot(R_K)      R_K/e^L | zeta 033: ~-1.8 at best split
+     2.5   0.458 |  +2.0665e-01      +0.1307 | channels=0
+     4.5   0.752 |  +4.8042e-03      +0.0023 | channels=1
+     9.5   1.126 |  -2.0470e+00      -0.6641 | channels=3
+    16.0   1.386 |  -4.0052e+00      -1.0013 | channels=4
+    36.0   1.792 |  -7.7358e+00      -1.2893 | channels=9
+   100.0   2.303 |  -1.5844e+01      -1.5844 | channels=18
+
+READING: R_K/e^L vs zeta's -1.8 quantifies whether the golden alphabet
+(odd inert flips cancelled) reduces the additive-square overdraft.

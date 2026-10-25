@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/tbids/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean",
+    "-j2",
+    "-M4096",
+    "--root=/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/Zeta5LevyKernel.olean",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Zeta5LevyKernel.lean"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 13.080799102783203,
+  "source": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Zeta5LevyKernel.lean",
+  "memory_mib": 4096
+}

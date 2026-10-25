@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "A  mean unfolded gap = 1 (unfolding sane, +-5%)": true,
+    "A2 t=0 gas strictly BETWEEN GUE and soliton (fraction in (0,1))": true,
+    "B  entropy monotone toward soliton: S_gap increases, gap variance decreases": true,
+    "B2 TRUE Lyapunov: Coulomb log-energy strictly decreases every step": true,
+    "C  closest pair is sub-mean (gap < 0.5 unfolded) -- near-degeneracy present early": true
+  },
+  "data": {
+    "unfolded_mean_gap": 1.0002833149306234,
+    "unfolded_gap_var": 0.12401890996681002,
+    "S_gap_t0": -0.0650162388741299,
+    "S_gap_GUE": -0.16782559417080956,
+    "soliton_fraction_at_t0": 0.6125964028588056,
+    "S_gap_history_head": [
+      -0.0650162388741299,
+      -0.06735213939945635,
+      -0.06698641480060244,
+      -0.0666237101866248,
+      -0.0662639784052637,
+      -0.06590717346759951,
+      -0.06555325050855913,
+      -0.0652021657491237
+    ],
+    "S_gap_final": -0.04979543329975102,
+    "gap_var_history_head": [
+      0.12401890996681002,
+      0.1324367527804328,
+      0.1319145143346913,
+      0.13139522475571602,
+      0.1308788540642806,
+      0.13036537283395105,
+      0.12985475217548198,
+      0.12934696372180218
+    ],
+    "gap_var_final": 0.10588870639326993,
+    "coulomb_E_head": [
+      -47534.92247555266,
+      -47535.33284408593,
+      -47535.742448337136,
+      -47536.151298302466,
+      -47536.55940375061,
+      -47536.966774230255
+    ],
+    "coulomb_E_final": -47558.452308602646,
+    "min_unfolded_gap": 0.38679983855617905,
+    "min_gap_pair": [
+      111.02953554316967,
+      111.87465917699264
+    ],
+    "backward_collision_time_proxy": 0.018701764388385774,
+    "note": "Lambda lower-bound mechanism: closer Lehmer pairs at higher T give tau -> 0; Lambda = 0 (RH + GUE) <=> arbitrarily close pairs exist. First-120 window proxy only."
+  },
+  "all_pass": true
+}

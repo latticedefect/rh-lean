@@ -1,0 +1,44 @@
+==============================================================================
+06  THE DIGIT REFLECTION c_k -> (-1)^k c_k, AND THE QUADRATIC TWIST
+==============================================================================
+
+(1) delta and its reflection, for the four digit arrays
+     array        digits                                    delta                     delta'                   delta'/delta
+     --------------------------------------------------------------------------------------------------------------------------
+     alpha        [1, -2, 16, -8, -97, 113, 35, -26]        +4.133099319359345714e-03  +4.202548585152050473e-03  +1.016803193058
+     muon         [0, -1, -22, 35, 9, -85, -53, 116]        -1.894198615315556198e-05  +1.575913838608747027e-05  -0.831968636164
+     tau          [0, -21, -34, -49, 89, -103, -116, 86]    -3.670574818441437468e-04  +3.621387239020033583e-04  -0.986599488676
+     electron g-2 [-53, 97, 60, 87, 52, 14, -45, 94]        -2.191449389898888211e-01  -2.225130469906140551e-01  +1.015369316838
+
+(2)(3) fixed points of  z = 137 + shift + Tr[S(zI - S)^{-1}]  at 400 bits
+
+     case                                    shift        spectrum   z*
+     ----------------------------------------------------------------------------------------------------
+     no digits                              +0.000000e+00   B         137.03186702672552044813747760254616
+     alpha digits delta                     +4.133099e-03   B         137.03599908399999785001934596267879
+     REFLECTED digits delta'                +4.202549e-03   B         137.03606851575668797684457196181652
+     alpha digits, spectrum -B (twist)      +4.133099e-03   -B        136.97758363505157942861111900480289
+     reflected digits, spectrum -B          +4.202549e-03   -B        136.97765309644149691862512477403402
+     no digits, spectrum -B                 +0.000000e+00   -B        136.97344981417555362152824756100116
+
+     CODATA alpha^-1 = 137.035999084 ;  standard saddle - CODATA = -2.150e-15
+     reflected - standard  = 6.943175669012682382e-05
+     reflected - CODATA    = 6.943175668797685091e-05
+     twist(-B) - standard  = -5.841544894841842195e-02
+     reflected == twist ?  False   |difference| = 5.848488e-02
+
+(4) the Z/12 character statement (Ch6 §6.4.6 reading, receipt 11_qm/98)
+     zeta_12^(6k) for k = 0..7 : [1, -1, 1, -1, 1, -1, 1, -1]
+     equals (-1)^k             : [1, -1, 1, -1, 1, -1, 1, -1]
+     so c_k -> (-1)^k c_k is the shift m -> m + 6 of the Z/12 = SL_2(Z)^ab character index,
+     the action of the centre -1 = S^2 = (ST)^3.  Its square root is c_k -> i^k c_k (= S).
+     zeta_12^(3k) for k = 0..7 : [1, zeta12^3, -1, -zeta12^3, 1, zeta12^3, -1, -zeta12^3]
+
+(5) algdep on the reflected quantities (two precisions; stable poly + height <= 1e4 = accept)
+     algdep(delta'(alpha)         , deg 8): height 14027 -> 448868513935   same poly: False   REJECTED (noise floor)
+     algdep(z' (reflected saddle) , deg 8): height 1248760 -> 25330111334774   same poly: False   REJECTED (noise floor)
+     algdep(z'-z (shift)          , deg 8): height 14402 -> 478135093886   same poly: False   REJECTED (noise floor)
+     algdep(z_twist               , deg 8): height 1657609 -> 22226488860829   same poly: False   REJECTED (noise floor)
+
+     note: delta' is RATIONAL by construction (a finite base-240 sum), so its algdep is
+     exact at degree 1: 5503765708800000000*x - 23129842792525813

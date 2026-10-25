@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06PolyaProbabilityContractionAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 39.35402924998198,
+  "source_sha256": "2ea0e9bd8533597b7d1261b16114a89c1bd32fadc5efc1d1dcba81f099546f64",
+  "output_sha256": "6247bddd2670c8a46871562fb95346033469ae8d2a0d42aa434e98105b67d52f",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {}
+}

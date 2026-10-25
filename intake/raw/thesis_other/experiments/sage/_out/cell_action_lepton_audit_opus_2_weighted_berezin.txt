@@ -1,0 +1,48 @@
+(5) THE WEIGHTED LOCAL FORM AND THE INDUCED BEREZIN MEASURE
+  level 167 (N = 15): monodromy weights [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+    Brandt relation B D = D B^T : True
+    G = D^-1 : T^T G = G T : True ; G symmetric positive definite : True
+    S = G^{1/2} T G^{-1/2} symmetric : max |S - S^T| = 2.26e-72
+    det[G(I - uT)] == det G * det(I - uT) identically in u : True ; det G = 1/6
+    so (det G)^-1 det[G(I-uT)] = det(I - uT) = det(I - uS) at u = 1/7 : |diff| = 9.77e-70
+    coordinate-fixed measure would give det G det(I - uT), i.e. + log det G in log Z and
+    - log det G in the effective action; it is independent of n at fixed G (det G = 1/6).
+  level 263 (N = 23): monodromy weights [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+    Brandt relation B D = D B^T : True
+    G = D^-1 : T^T G = G T : True ; G symmetric positive definite : True
+    S = G^{1/2} T G^{-1/2} symmetric : max |S - S^T| = 2.26e-72
+    det[G(I - uT)] == det G * det(I - uT) identically in u : True ; det G = 1/6
+    so (det G)^-1 det[G(I-uT)] = det(I - uT) = det(I - uS) at u = 1/7 : |diff| = 1.03e-65
+    coordinate-fixed measure would give det G det(I - uT), i.e. + log det G in log Z and
+    - log det G in the effective action; it is independent of n at fixed G (det G = 1/6).
+  level 349 (N = 29): monodromy weights [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    Brandt relation B D = D B^T : True
+    G = D^-1 : T^T G = G T : True ; G symmetric positive definite : True
+    S = G^{1/2} T G^{-1/2} symmetric : max |S - S^T| = 0.00e+00
+    det[G(I - uT)] == det G * det(I - uT) identically in u : True ; det G = 1
+    so (det G)^-1 det[G(I-uT)] = det(I - uT) = det(I - uS) at u = 1/7 : |diff| = 2.70e-64
+    coordinate-fixed measure would give det G det(I - uT), i.e. + log det G in log Z and
+    - log det G in the effective action; it is independent of n at fixed G (det G = 1).
+  Grassmann Jacobian direction, checked explicitly (exterior algebra, N = 3):
+    int dchibar dchi exp(-chibar K chi) top coefficient = -23 ; det K = 23
+    with chi = M eta, chibar = etabar M: kernel becomes M^T K M, det = det(M)^2 det K = 1127
+    int dchibar dchi = (det M)^-2 int detabar deta, so the two integrals agree: True
+
+(6) METRIC-COMPATIBLE TRANSPORT AND THE SEPARATE WARD CONDITION
+  Omega = (1/2) G^-1 Gdot with G, Gdot symmetric: Omega^T G + G Omega - Gdot = 0 (identically)
+  counterexample separating the two conditions (metric compatibility does NOT force Ward):
+    G = diag(1,2,3) ; T = [1, 1, 1, 1/2, 2, 1, 1/3, 2/3, 0]
+    T^T G = G T : True ; T.1 = [3, 7/2, 1] (not 3.1)
+    so self-adjointness for G is independent of the row-sum identity T.1 = 3.1.
+
+  two-site example G = diag(g1,g2), T = [[3-a, a], [(g1/g2)a, 3-(g1/g2)a]]:
+    T.1 = 3.1 : True
+    T^T G = G T : True
+    det[G(I-uT)] - det G det(I-uT) = 0
+    (I - uT).1 = (1-3u).1 : True
+    the Ward eigenvalue of (1-3u)I + u(3I-T) is also 1-3u : True
+    determinant force from the Eisenstein mode: d/du log(1-3u) = -3/(1-3u), i.e. the response
+    3u/(1-3u) in the n coordinate; the lepton trace uses the full spectrum, so it is included.
+  moving frame: with G(rho) and the orthonormal Ward vector G^{1/2}.1, metric compatibility
+    accounts for the moving basis and the Jacobian, but T(rho).1 = 3.1 must be imposed or
+    preserved separately -- verified by the counterexample above.

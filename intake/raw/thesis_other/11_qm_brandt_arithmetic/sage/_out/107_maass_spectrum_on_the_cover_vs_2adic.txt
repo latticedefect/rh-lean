@@ -1,0 +1,20 @@
+=== level 23 : 628 Maass forms in LMFDB; first 50 span r in [1.3933, 5.6967]; mean spacing 0.0861
+  (a) smallest r = 1.393337  ->  lambda_1 = 1/4 + r^2 = 2.1914  (Selberg 1/4: holds, far above)
+  our place-2 parameters t_k at level 23: [1.9484, 3.1448]
+     t = 1.9484 : nearest r = 1.935250 (odd, Fricke -1), |t - r| = 0.0131 ; expected for a random point 0.0215 ; ratio 0.61
+     t = 3.1448 : nearest r = 3.235742 (even, Fricke 1), |t - r| = 0.0909 ; expected for a random point 0.0215 ; ratio 4.23
+  (c) parity x Fricke among the first 50 (root number = parity sign x Fricke): {'odd,Fricke +1': 12, 'odd,Fricke -1': 15, 'even,Fricke +1': 13, 'even,Fricke -1': 10}
+=== level 67 : 296 Maass forms in LMFDB; first 50 span r in [0.6776, 3.2293]; mean spacing 0.0510
+  (a) smallest r = 0.677590  ->  lambda_1 = 1/4 + r^2 = 0.7091  (Selberg 1/4: holds, far above)
+  our place-2 parameters t_k at level 67: [1.1331, 1.9484, 2.4616, 3.1448, 3.9724]
+     t = 1.1331 : nearest r = 1.171714 (even, Fricke 1), |t - r| = 0.0386 ; expected for a random point 0.0128 ; ratio 3.03
+     t = 1.9484 : nearest r = 1.861373 (even, Fricke -1), |t - r| = 0.0870 ; expected for a random point 0.0128 ; ratio 6.82
+     t = 2.4616 : nearest r = 2.458893 (odd, Fricke -1), |t - r| = 0.0027 ; expected for a random point 0.0128 ; ratio 0.21
+     t = 3.1448 : nearest r = 3.125237 (even, Fricke 1), |t - r| = 0.0196 ; expected for a random point 0.0128 ; ratio 1.53
+     t = 3.9724 beyond the listed range
+  (c) parity x Fricke among the first 50 (root number = parity sign x Fricke): {'odd,Fricke -1': 14, 'even,Fricke +1': 15, 'odd,Fricke +1': 7, 'even,Fricke -1': 8}
+
+Dictionary (stated, not computed): HY states = weight-0 Maass forms: archimedean principal series r_k, every finite place unramified,
+  Ramanujan |c_p| <= 2 ASSUMED.  Ours = weight-2 holomorphic newforms on Gamma_0(167): archimedean discrete series (no continuous
+  parameter), place 2 unramified with Deligne |a_2| <= 2 sqrt 2 (theorem) giving t_k, place 167 Steinberg (root number).
+  The t_k are Satake parameters at 2, not Wheeler-DeWitt energies; the WDW energies on the cover are the Maass r's above, unrelated to t_k.

@@ -1,0 +1,128 @@
+========================================================================
+ HASHIMOTO PHASE HIERARCHY ACROSS THE FOUR FORCES
+========================================================================
+
+§1 THE PHASE TABLE (exact)
+------------------------------------------------------------------------
+
+     q       force    Tr  cos**_sage_const_2   sin**_sage_const_2    |Delta|        Im(mu)
+  ------------------------------------------------------------------------
+     2          EM    -1           1/8           7/8         7       sqrt(7)
+     3   YM/strong    -1          1/12         11/12        11      sqrt(11)
+     5        weak    -2           1/5           4/5        16  4 (rational)
+     7     gravity    -5         25/28          3/28         3       sqrt(3)
+
+
+§2 FRAMEWORK IDENTIFICATIONS
+------------------------------------------------------------------------
+
+  q=2 (EM):
+    cos^2 = 1/8 = 1/rank(E8)
+    sin^2 = 7/8 = b/rank(E8)
+    Im(mu)/2 = sqrt(7) = sqrt(b)
+
+  q=3 (YM/strong):
+    cos^2 = 1/12 = 1/Z_A = CONNES xi_0
+    sin^2 = 11/12 = beta_0/Z_A
+    Im(mu)/2 = sqrt(11) = sqrt(beta_0)
+
+  q=5 (weak):
+    cos^2 = 1/5 = 1/S
+    sin^2 = 4/5 = sigma_1/S
+    Im(mu)/2 = 4 = sigma_1 [RATIONAL]
+
+  q=7 (gravity):
+    cos^2 = 25/28 = S^2/dim(SO8)
+    sin^2 = 3/28 = n_c/(sigma_1*b)
+    Im(mu)/2 = sqrt(3) = sqrt(n_c)
+
+
+§3 ORBIT-A PHASE ANGLES
+------------------------------------------------------------------------
+  q=2 (        EM): theta = 1.2094292029 rad = 0.3849732719 * pi = 69.2952 deg
+  q=3 ( YM/strong): theta = 1.2779535551 rad = 0.4067852507 * pi = 73.2213 deg
+  q=5 (      weak): theta = 1.1071487178 rad = 0.3524163823 * pi = 63.4349 deg
+  q=7 (   gravity): theta = 0.3334731723 rad = 0.1061478075 * pi = 19.1066 deg
+
+
+§4 PHASE SUM
+------------------------------------------------------------------------
+  Sum of four orbit-a phases = 3.9280046480 rad
+  5*pi/4                     = 3.9269908170 rad
+  Deficit                    = 1.013831e-03 rad
+  Relative                   = 2.581699e-04
+  Deficit/pi                 = 0.0003227124
+  Status: NEAR-MISS (0.03%)
+
+
+§5 WEAK PHASE = KERR EXTREMALITY
+------------------------------------------------------------------------
+  theta(weak)       = 1.1071487178 rad = 63.434949 deg
+  arccos(1/sqrt(5)) = 1.1071487178 rad
+  arctan(2)         = 1.1071487178 rad
+  Match: True
+  theta(weak) IS the extremality angle of the d=8 Kerr cell
+
+
+§6 FULL CUSPIDAL PHASE BUDGET AT q=2
+------------------------------------------------------------------------
+  14 cuspidal eigenvalues on circle |mu| = sqrt(2)
+  Phase sum = 21.5409941593 rad = 6.8567113991 * pi
+  7*pi      = 21.9911485751 rad
+  7*pi - sum = 0.4501544158 rad = 0.1432886009 * pi
+  pi/7       = 0.4487989505 rad
+  Match to pi/b: 1.355465e-03 (0.302%)
+
+
+§7 SATO-TATE DISTRIBUTION ACROSS THE LEVEL TOWER
+------------------------------------------------------------------------
+  As p -> infinity, the cuspidal eigenvalue phases theta_p = arccos(a_p/(2*sqrt(p)))
+  become equidistributed with measure (2/pi)*sin^2(theta) d(theta).
+  The factor 2/pi IS pi appearing as the angular capacity of the Ramanujan circle.
+  pi enters the framework through the CONTINUUM LIMIT of the eigenvalue statistics.
+
+  At p = 167:
+  Phase distribution (14 cuspidal, 10 bins of pi/10):
+    [  0- 18] deg:  0                 (Sato-Tate: 0.1)
+    [ 18- 36] deg:  2 ##              (Sato-Tate: 0.6)
+    [ 36- 54] deg:  1 #               (Sato-Tate: 1.4)
+    [ 54- 72] deg:  2 ##              (Sato-Tate: 2.2)
+    [ 72- 90] deg:  2 ##              (Sato-Tate: 2.7)
+    [ 90-108] deg:  1 #               (Sato-Tate: 2.7)
+    [108-126] deg:  4 ####            (Sato-Tate: 2.2)
+    [126-144] deg:  0                 (Sato-Tate: 1.4)
+    [144-162] deg:  2 ##              (Sato-Tate: 0.6)
+    [162-180] deg:  0                 (Sato-Tate: 0.1)
+
+  14 eigenvalues is too few for a clean Sato-Tate test.
+  The real test requires summing across 100+ primes in the tower.
+
+
+========================================================================
+ SUMMARY: THE IRRATIONAL HIERARCHY
+========================================================================
+
+  Level 1 — sqrt(2): the isogeny degree q=2, the Ramanujan circle radius,
+            the quantum amplitude 1/sqrt(q). DEFINED BY the 2-isogeny flip.
+
+  Level 2 — phi (sqrt(5)): the orbit-a eigenvalue of B_2(167), the golden
+            extremality r+/a = 1/sqrt(5). DEFINED BY the Brandt spectrum.
+            Collapses at q=5 (ramification), persists at q=2,3, shifts at q=7.
+
+  Level 3 — pi: the angular capacity of the Ramanujan circle, the Sato-Tate
+            normalisation 2*sin^2(theta)/pi, the continuum limit of the walk
+            counts. DEFINED BY the graph's spectral statistics in the tower limit.
+
+  Level 4 — e: the Boltzmann/Bose-Einstein base, n_i = 1/(e^(eps_i) - 1),
+            the thermal reading of the primon gas. DEFINED BY the statistics
+            of the flip-mode occupation numbers.
+
+  Each irrational lives at a different structural level:
+    sqrt(2) = the flip (discrete)
+    phi     = the spectrum (algebraic)
+    pi      = the geometry (angular, continuum limit)
+    e       = the thermodynamics (statistical)
+
+========================================================================
+ DONE
+========================================================================

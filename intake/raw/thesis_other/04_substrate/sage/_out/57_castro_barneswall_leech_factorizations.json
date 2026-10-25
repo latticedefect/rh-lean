@@ -1,0 +1,38 @@
+{
+  "computed": {
+    "E8_kissing": 240,
+    "h_E7": 18,
+    "hvee_F4": 9
+  },
+  "constants": {
+    "b": 7,
+    "Nplus": 13,
+    "c273": 273,
+    "KISS_BW": 4320,
+    "KISS_LEECH": 196560
+  },
+  "framework_4320": "240 * h(E7)=18",
+  "castro_4320": "18 (S^8 orthoplex base) * 240 (E8 fiber)",
+  "framework_196560": "240 * 7 * 9 * 13",
+  "castro_196560": "3 * 240 * (1+16+16^2)=273",
+  "reconcile_819": "framework 7*9*13 == castro 3*273 == 819",
+  "checks": {
+    "E8_kissing_is_240": true,
+    "hE7_is_18": true,
+    "4320_eq_hE7_times_kE8": true,
+    "4320_eq_18_times_240": true,
+    "Castro_Hopf_base_2x9_eq_18": true,
+    "273_eq_1_plus_16_plus_256": true,
+    "273_factor_is_3_7_13": true,
+    "819_eq_3_times_273": true,
+    "819_eq_7_times_9_times_13": true,
+    "196560_framework_240_7_9_13": true,
+    "196560_Castro_3_240_273": true,
+    "196560_Castro_expanded": true,
+    "hvF4_is_9": true,
+    "framework_9_times_7_13_eq_3_times_273": true,
+    "E8cubed_roots_720": true,
+    "720_within_196560": true
+  },
+  "all_pass": true
+}

@@ -1,0 +1,3524 @@
+{
+  "checks": [
+    {
+      "name": "twelve_D3_contacts_with_24_edges",
+      "passed": true
+    },
+    {
+      "name": "all_contact_edges_are_E8_roots",
+      "passed": true
+    },
+    {
+      "name": "eight_triangles_six_squares",
+      "passed": true
+    },
+    {
+      "name": "frames_are_proper_E8_lattice_symmetries",
+      "passed": true
+    },
+    {
+      "name": "frames_preserve_all_240_E8_roots",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_orthogonal_conformal_rows",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_complementary_projectors",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_0",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_0",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_0",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_0",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_1",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_1",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_1",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_1",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_2",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_2",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_2",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_2",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_3",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_3",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_3",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_3",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_4",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_4",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_4",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_4",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_5",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_5",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_5",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_5",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_6",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_6",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_6",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_6",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_7",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_7",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_7",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_7",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_8",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_8",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_8",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_8",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_9",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_9",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_9",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_9",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_10",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_10",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_10",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_10",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_11",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_11",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_11",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_11",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_12",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_12",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_12",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_12",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_13",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_13",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_13",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_13",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_14",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_14",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_14",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_14",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_15",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_15",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_15",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_15",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_16",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_16",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_16",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_16",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_17",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_17",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_17",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_17",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_18",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_18",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_18",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_18",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_19",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_19",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_19",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_19",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_20",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_20",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_20",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_20",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_21",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_21",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_21",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_21",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_22",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_22",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_22",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_22",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_23",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_23",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_23",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_23",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_24",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_24",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_24",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_24",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_25",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_25",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_25",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_25",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_26",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_26",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_26",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_26",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_27",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_27",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_27",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_27",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_28",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_28",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_28",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_28",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_29",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_29",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_29",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_29",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_30",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_30",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_30",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_30",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_31",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_31",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_31",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_31",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_32",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_32",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_32",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_32",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_33",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_33",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_33",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_33",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_34",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_34",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_34",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_34",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_35",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_35",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_35",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_35",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_36",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_36",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_36",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_36",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_full_loop_37",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_position_loop_37",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_all_sector_paths_37",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_compressed_no_norm_growth_37",
+      "passed": true
+    },
+    {
+      "name": "five_shell_orthogonal_conformal_rows",
+      "passed": true
+    },
+    {
+      "name": "five_shell_complementary_projectors",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_0",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_0",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_0",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_0",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_1",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_1",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_1",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_1",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_2",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_2",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_2",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_2",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_3",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_3",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_3",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_3",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_4",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_4",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_4",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_4",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_5",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_5",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_5",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_5",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_6",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_6",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_6",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_6",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_7",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_7",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_7",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_7",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_8",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_8",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_8",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_8",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_9",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_9",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_9",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_9",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_10",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_10",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_10",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_10",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_11",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_11",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_11",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_11",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_12",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_12",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_12",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_12",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_13",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_13",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_13",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_13",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_14",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_14",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_14",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_14",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_15",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_15",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_15",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_15",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_16",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_16",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_16",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_16",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_17",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_17",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_17",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_17",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_18",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_18",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_18",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_18",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_19",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_19",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_19",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_19",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_20",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_20",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_20",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_20",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_21",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_21",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_21",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_21",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_22",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_22",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_22",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_22",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_23",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_23",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_23",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_23",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_24",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_24",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_24",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_24",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_25",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_25",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_25",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_25",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_26",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_26",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_26",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_26",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_27",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_27",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_27",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_27",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_28",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_28",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_28",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_28",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_29",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_29",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_29",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_29",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_30",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_30",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_30",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_30",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_31",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_31",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_31",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_31",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_32",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_32",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_32",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_32",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_33",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_33",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_33",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_33",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_34",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_34",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_34",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_34",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_35",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_35",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_35",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_35",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_36",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_36",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_36",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_36",
+      "passed": true
+    },
+    {
+      "name": "five_shell_full_loop_37",
+      "passed": true
+    },
+    {
+      "name": "five_shell_position_loop_37",
+      "passed": true
+    },
+    {
+      "name": "five_shell_all_sector_paths_37",
+      "passed": true
+    },
+    {
+      "name": "five_shell_compressed_no_norm_growth_37",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_orthogonal_conformal_rows",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_complementary_projectors",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_0",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_0",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_0",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_0",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_1",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_1",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_1",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_1",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_2",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_2",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_2",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_2",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_3",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_3",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_3",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_3",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_4",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_4",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_4",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_4",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_5",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_5",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_5",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_5",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_6",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_6",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_6",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_6",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_7",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_7",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_7",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_7",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_8",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_8",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_8",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_8",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_9",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_9",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_9",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_9",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_10",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_10",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_10",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_10",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_11",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_11",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_11",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_11",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_12",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_12",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_12",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_12",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_13",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_13",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_13",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_13",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_14",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_14",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_14",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_14",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_15",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_15",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_15",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_15",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_16",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_16",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_16",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_16",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_17",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_17",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_17",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_17",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_18",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_18",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_18",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_18",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_19",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_19",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_19",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_19",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_20",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_20",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_20",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_20",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_21",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_21",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_21",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_21",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_22",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_22",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_22",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_22",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_23",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_23",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_23",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_23",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_24",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_24",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_24",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_24",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_25",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_25",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_25",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_25",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_26",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_26",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_26",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_26",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_27",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_27",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_27",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_27",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_28",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_28",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_28",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_28",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_29",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_29",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_29",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_29",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_30",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_30",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_30",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_30",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_31",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_31",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_31",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_31",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_32",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_32",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_32",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_32",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_33",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_33",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_33",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_33",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_34",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_34",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_34",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_34",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_35",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_35",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_35",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_35",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_36",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_36",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_36",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_36",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_full_loop_37",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_position_loop_37",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_all_sector_paths_37",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_compressed_no_norm_growth_37",
+      "passed": true
+    },
+    {
+      "name": "imposed_negative_holonomy_is_negative_in_8D",
+      "passed": true
+    },
+    {
+      "name": "elser_sloane_negative_holonomy_survives_full_coordinate_split",
+      "passed": true
+    },
+    {
+      "name": "five_shell_negative_holonomy_survives_full_coordinate_split",
+      "passed": true
+    },
+    {
+      "name": "coordinate_control_negative_holonomy_survives_full_coordinate_split",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "checks_total": 471,
+  "sites": [
+    [
+      -1,
+      -1,
+      0
+    ],
+    [
+      -1,
+      0,
+      -1
+    ],
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      -1,
+      1,
+      0
+    ],
+    [
+      0,
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      -1
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "results": {
+    "elser_sloane": {
+      "face_loops": 14,
+      "face_compressed_mismatches": 14,
+      "face_minus_identity": 0,
+      "face_negative_determinants": 0,
+      "backtrack_mismatches": 24,
+      "loops": [
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            1,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5  3/50*s5 - 3/10 -3/50*s5 - 3/10               0]\n[-3/50*s5 - 3/10             3/5  3/50*s5 - 3/10               0]\n[ 3/50*s5 - 3/10 -3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            2,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ -1/10*s5 + 1/2  3/50*s5 - 1/10          1/5*s5               0]\n[              0   2/25*s5 + 4/5               0               0]\n[         1/5*s5 -1/50*s5 + 1/10   1/10*s5 + 1/2               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            1,
+            3,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[  1/10*s5 + 1/2          1/5*s5               0               0]\n[         1/5*s5  -1/10*s5 + 1/2               0               0]\n[-1/50*s5 + 1/10  3/50*s5 - 1/10   2/25*s5 + 4/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            2,
+            3,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[  2/25*s5 + 4/5 -1/50*s5 + 1/10  3/50*s5 - 1/10               0]\n[              0   1/10*s5 + 1/2          1/5*s5               0]\n[              0          1/5*s5  -1/10*s5 + 1/2               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            4,
+            8,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[  2/25*s5 + 4/5               0               0               0]\n[-1/50*s5 + 1/10   1/10*s5 + 1/2          1/5*s5               0]\n[ 3/50*s5 - 1/10          1/5*s5  -1/10*s5 + 1/2               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            5,
+            8,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[  1/10*s5 + 1/2          1/5*s5 -1/50*s5 + 1/10               0]\n[         1/5*s5  -1/10*s5 + 1/2  3/50*s5 - 1/10               0]\n[              0               0   2/25*s5 + 4/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            6,
+            9,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ -1/10*s5 + 1/2               0          1/5*s5               0]\n[ 3/50*s5 - 1/10   2/25*s5 + 4/5 -1/50*s5 + 1/10               0]\n[         1/5*s5               0   1/10*s5 + 1/2               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9624396134799764
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            7,
+            10,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5 -3/50*s5 - 3/10  3/50*s5 - 3/10               0]\n[ 3/50*s5 - 3/10             3/5 -3/50*s5 - 3/10               0]\n[-3/50*s5 - 3/10  3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/50*s5 + 37/50   1/50*s5 - 1/10   3/50*s5 - 7/50                0]\n[ -1/25*s5 - 7/25 -1/25*s5 + 18/25   1/25*s5 - 1/25                0]\n[  7/50*s5 - 9/50   3/50*s5 - 1/10  1/10*s5 + 39/50                0]\n[               0                0                0                0]",
+          "frobenius_identity_defect": 2.1815083505599864
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            4,
+            8,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/25*s5 + 16/25    1/25*s5 - 1/5   2/25*s5 - 6/25                0]\n[  3/50*s5 + 1/50  1/25*s5 + 23/25   1/25*s5 - 1/25                0]\n[           -7/25   3/50*s5 - 1/10  2/25*s5 + 17/25                0]\n[               0                0                0                0]",
+          "frobenius_identity_defect": 2.1815083505599864
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            1,
+            4,
+            9,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 39/50   7/50*s5 - 9/50   3/50*s5 - 1/10                0]\n[  3/50*s5 - 7/50  1/50*s5 + 37/50   1/50*s5 - 1/10                0]\n[  1/25*s5 - 1/25  -1/25*s5 - 7/25 -1/25*s5 + 18/25                0]\n[               0                0                0                0]",
+          "frobenius_identity_defect": 2.1815083505599864
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            2,
+            5,
+            10,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/25*s5 + 18/25   2/25*s5 + 2/25   3/25*s5 - 1/25                0]\n[            -1/5  3/25*s5 + 18/25   1/10*s5 - 1/10                0]\n[  1/10*s5 + 1/10   2/25*s5 - 4/25              4/5                0]\n[               0                0                0                0]",
+          "frobenius_identity_defect": 2.2939071083119806
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            3,
+            6,
+            11,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[1/50*s5 + 41/50  3/50*s5 - 3/50  1/50*s5 - 1/50               0]\n[  3/25*s5 + 1/5             3/5  2/25*s5 - 6/25               0]\n[ 3/50*s5 - 1/10  7/50*s5 - 1/10 3/50*s5 + 41/50               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 2.2939071083119806
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            8,
+            9,
+            11,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 3/25*s5 + 18/25   1/10*s5 - 1/10             -1/5                0]\n[  2/25*s5 - 4/25              4/5   1/10*s5 + 1/10                0]\n[  2/25*s5 + 2/25   3/25*s5 - 1/25 -1/25*s5 + 18/25                0]\n[               0                0                0                0]",
+          "frobenius_identity_defect": 2.2939071083119806
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            1
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            2
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 1/2              0         1/5*s5              0]\n[             0            1/5              0              0]\n[        1/5*s5              0  1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 3/10  1/10*s5 - 1/10  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 + 7/10             1/5               0]\n[ 1/10*s5 - 1/10             1/5             1/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            3
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            1/5  1/10*s5 - 1/10             1/5               0]\n[ 1/10*s5 - 1/10 -1/10*s5 + 3/10  1/10*s5 - 1/10               0]\n[            1/5  1/10*s5 - 1/10  1/10*s5 + 7/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 1/2         1/5*s5              0              0]\n[        1/5*s5 -1/10*s5 + 1/2              0              0]\n[             0              0            1/5              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            3
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 7/10             1/5  1/10*s5 - 1/10               0]\n[            1/5             1/5  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 - 1/10 -1/10*s5 + 3/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 1/2              0         1/5*s5              0]\n[             0            1/5              0              0]\n[        1/5*s5              0  1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[           1/5              0              0              0]\n[             0  1/10*s5 + 1/2         1/5*s5              0]\n[             0         1/5*s5 -1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            1/5  1/10*s5 - 1/10             1/5               0]\n[ 1/10*s5 - 1/10 -1/10*s5 + 3/10  1/10*s5 - 1/10               0]\n[            1/5  1/10*s5 - 1/10  1/10*s5 + 7/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 7/10             1/5  1/10*s5 - 1/10               0]\n[            1/5             1/5  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 - 1/10 -1/10*s5 + 3/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            8
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[           1/5              0              0              0]\n[             0  1/10*s5 + 1/2         1/5*s5              0]\n[             0         1/5*s5 -1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 7/10             1/5  1/10*s5 - 1/10               0]\n[            1/5             1/5  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 - 1/10 -1/10*s5 + 3/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            8
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 1/2         1/5*s5              0              0]\n[        1/5*s5 -1/10*s5 + 1/2              0              0]\n[             0              0            1/5              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            1/5  1/10*s5 - 1/10             1/5               0]\n[ 1/10*s5 - 1/10 -1/10*s5 + 3/10  1/10*s5 - 1/10               0]\n[            1/5  1/10*s5 - 1/10  1/10*s5 + 7/10               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 3/10  1/10*s5 - 1/10  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 + 7/10             1/5               0]\n[ 1/10*s5 - 1/10             1/5             1/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 1/2              0         1/5*s5              0]\n[             0            1/5              0              0]\n[        1/5*s5              0  1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[           1/5              0              0              0]\n[             0  1/10*s5 + 1/2         1/5*s5              0]\n[             0         1/5*s5 -1/10*s5 + 1/2              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 1/10*s5 + 1/2         1/5*s5              0              0]\n[        1/5*s5 -1/10*s5 + 1/2              0              0]\n[             0              0            1/5              0]\n[             0              0              0              0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            9,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "0",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[-1/10*s5 + 3/10  1/10*s5 - 1/10  1/10*s5 - 1/10               0]\n[ 1/10*s5 - 1/10  1/10*s5 + 7/10             1/5               0]\n[ 1/10*s5 - 1/10             1/5             1/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.04
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            10,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        }
+      ]
+    },
+    "five_shell": {
+      "face_loops": 14,
+      "face_compressed_mismatches": 14,
+      "face_minus_identity": 0,
+      "face_negative_determinants": 0,
+      "backtrack_mismatches": 24,
+      "loops": [
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            1,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5 -3/50*s5 - 3/10  3/50*s5 - 3/10               0]\n[ 3/50*s5 - 3/10             3/5 -3/50*s5 - 3/10               0]\n[-3/50*s5 - 3/10  3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            2,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5 -3/50*s5 - 3/10 -3/50*s5 + 3/10               0]\n[ 3/50*s5 - 3/10             3/5  3/50*s5 + 3/10               0]\n[ 3/50*s5 + 3/10 -3/50*s5 + 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            1,
+            3,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5 -3/50*s5 + 3/10 -3/50*s5 - 3/10               0]\n[ 3/50*s5 + 3/10             3/5 -3/50*s5 + 3/10               0]\n[ 3/50*s5 - 3/10  3/50*s5 + 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            2,
+            3,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5 -3/50*s5 + 3/10  3/50*s5 + 3/10               0]\n[ 3/50*s5 + 3/10             3/5  3/50*s5 - 3/10               0]\n[-3/50*s5 + 3/10 -3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            4,
+            8,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5  3/50*s5 + 3/10 -3/50*s5 + 3/10               0]\n[-3/50*s5 + 3/10             3/5 -3/50*s5 - 3/10               0]\n[ 3/50*s5 + 3/10  3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            5,
+            8,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5  3/50*s5 + 3/10  3/50*s5 - 3/10               0]\n[-3/50*s5 + 3/10             3/5  3/50*s5 + 3/10               0]\n[-3/50*s5 - 3/10 -3/50*s5 + 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            6,
+            9,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5  3/50*s5 - 3/10  3/50*s5 + 3/10               0]\n[-3/50*s5 - 3/10             3/5 -3/50*s5 + 3/10               0]\n[-3/50*s5 + 3/10  3/50*s5 + 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            7,
+            10,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "8/125",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            3/5  3/50*s5 - 3/10 -3/50*s5 - 3/10               0]\n[-3/50*s5 - 3/10             3/5  3/50*s5 - 3/10               0]\n[ 3/50*s5 - 3/10 -3/50*s5 - 3/10             3/5               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.7280000000000002
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[          16/25  1/25*s5 - 4/25  1/25*s5 - 2/25               0]\n[ 1/25*s5 - 4/25             4/5 -2/25*s5 - 1/25               0]\n[-1/25*s5 + 2/25  2/25*s5 + 1/25           22/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            4,
+            8,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            4/5  1/25*s5 - 4/25 -2/25*s5 - 1/25               0]\n[ 1/25*s5 - 4/25           16/25  1/25*s5 - 2/25               0]\n[ 2/25*s5 + 1/25 -1/25*s5 + 2/25           22/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            1,
+            4,
+            9,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            4/5 -2/25*s5 - 1/25  1/25*s5 - 4/25               0]\n[ 2/25*s5 + 1/25           22/25 -1/25*s5 + 2/25               0]\n[ 1/25*s5 - 4/25  1/25*s5 - 2/25           16/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            2,
+            5,
+            10,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            4/5 -2/25*s5 - 1/25 -1/25*s5 + 4/25               0]\n[ 2/25*s5 + 1/25           22/25  1/25*s5 - 2/25               0]\n[-1/25*s5 + 4/25 -1/25*s5 + 2/25           16/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            3,
+            6,
+            11,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[            4/5 -1/25*s5 + 4/25 -2/25*s5 - 1/25               0]\n[-1/25*s5 + 4/25           16/25 -1/25*s5 + 2/25               0]\n[ 2/25*s5 + 1/25  1/25*s5 - 2/25           22/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            8,
+            9,
+            11,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "16/625",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[          16/25 -1/25*s5 + 4/25 -1/25*s5 + 2/25               0]\n[-1/25*s5 + 4/25             4/5 -2/25*s5 - 1/25               0]\n[ 1/25*s5 - 2/25  2/25*s5 + 1/25           22/25               0]\n[              0               0               0               0]",
+          "frobenius_identity_defect": 1.9299566597760052
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            1
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            2
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            3
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            4
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            3
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            5
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            6
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            7
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            8
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            8
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            9
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5  1/5    0]\n[ 1/5  2/5 -1/5    0]\n[ 1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            10
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5  1/5 -1/5    0]\n[ 1/5  2/5  1/5    0]\n[-1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            9,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5  1/5    0]\n[-1/5  2/5  1/5    0]\n[ 1/5  1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            10,
+            11
+          ],
+          "compressed_is_identity": false,
+          "compressed_is_minus_identity": false,
+          "determinant": "4/25",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[ 2/5 -1/5 -1/5    0]\n[-1/5  2/5 -1/5    0]\n[-1/5 -1/5  2/5    0]\n[   0    0    0    0]",
+          "frobenius_identity_defect": 0.72
+        }
+      ]
+    },
+    "coordinate_control": {
+      "face_loops": 14,
+      "face_compressed_mismatches": 0,
+      "face_minus_identity": 0,
+      "face_negative_determinants": 0,
+      "backtrack_mismatches": 0,
+      "loops": [
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            1,
+            4
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            0,
+            2,
+            5
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            1,
+            3,
+            6
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            2,
+            3,
+            7
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            4,
+            8,
+            9
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            5,
+            8,
+            10
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            6,
+            9,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "triangle",
+          "vertices": [
+            7,
+            10,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            1,
+            3,
+            2
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            0,
+            4,
+            8,
+            5
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            1,
+            4,
+            9,
+            6
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            2,
+            5,
+            10,
+            7
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            3,
+            6,
+            11,
+            7
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "square",
+          "vertices": [
+            8,
+            9,
+            11,
+            10
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            1
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            2
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            4
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            0,
+            5
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            3
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            4
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            1,
+            6
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            3
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            5
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            2,
+            7
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            6
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            3,
+            7
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            8
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            4,
+            9
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            8
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            5,
+            10
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            9
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            6,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            10
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            7,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            9
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            8,
+            10
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            9,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        },
+        {
+          "kind": "backtrack",
+          "vertices": [
+            10,
+            11
+          ],
+          "compressed_is_identity": true,
+          "compressed_is_minus_identity": false,
+          "determinant": "1",
+          "determinant_negative": false,
+          "discarded_branch_correction": "[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]\n[0 0 0 0]",
+          "frobenius_identity_defect": 0.0
+        }
+      ]
+    }
+  },
+  "scope": "Specified pure-frame transport on the D3 contact motif; no physical acceptance window or dynamical connection supplied."
+}

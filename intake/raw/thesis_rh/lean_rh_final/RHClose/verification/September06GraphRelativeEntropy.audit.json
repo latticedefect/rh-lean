@@ -1,0 +1,29 @@
+{
+  "source": "RHClose/GraphRelativeEntropy.lean",
+  "source_sha256": "545211490db9b1c46b1282401a415060f773da4a2b10016d260aded8b02d07eb",
+  "source_lines": 176,
+  "source_bytes": 6941,
+  "manifest": "RHClose/verification/September06GraphRelativeEntropy.lean",
+  "manifest_sha256": "ab0b2108b68218aad2c9bffbeaebe8fe0452779e9776dbda1bde172284591f87",
+  "manifest_output": "RHClose/verification/September06GraphRelativeEntropy.out",
+  "manifest_output_sha256": "1fb7f2d3591f9b2f578cf3259227441b97205f9c9cf2b99c42f6902932b22bf0",
+  "selected_build_output": "RHClose/verification/September06GraphRelativeEntropy.build.out",
+  "selected_build_output_sha256": "848219aa4463d2ac5f7323cbbd9cefe43f9ed86899255e7f8984fe92433e5053",
+  "selected_build_command": "LEAN_NUM_THREADS=2 lake build --old RHClose.GraphRelativeEntropy",
+  "selected_build_exit_code": 0,
+  "full_build_run": false,
+  "gate_edited": false,
+  "public_declarations": [
+    "RHClose.GraphRelativeEntropy.densityVelocity",
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.hasDerivAt_weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier",
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier_nonpos",
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier_nonneg"
+  ],
+  "public_declaration_count": 6,
+  "missing_declarations": [],
+  "nonstandard_axioms": [],
+  "mcp_verify_conclusive": true,
+  "mcp_source_warnings": []
+}

@@ -1,0 +1,64 @@
+=== (a) the zeta-FCC ladder: zeta(-n)^-1 at odd n (Euler-Bernoulli, exact) ===
+  n    zeta(-n)^-1   integer?
+  1            -12       True
+  3            120       True
+  5           -252       True
+  7            240       True
+  9           -132       True
+ 11      32760/691      False
+ 13            -12       True
+ 15      8160/3617      False
+readings: -12 = -Z_A ; 120 = |2I| = 5! ; -252 = -Z_A n_c b ; 240 = |Phi(E8)| ; -132 = -Z_A beta_0 ; -12 again at n = 13
+break at n = 11: zeta(-11)^-1 = 32760/691 -> numerator prime 691
+break at n = 15: zeta(-15)^-1 = 8160/3617 -> denominator 3617
+the same 691 in the Leech theta ratio 65520/691 and the same 3617 in the BW32 ratio 16320/3617: 2^4 * 3^2 * 5 * 7 * 13 / 691  ;  2^6 * 3 * 5 * 17 / 3617
+
+=== (b) the Coxeter-plane projection of the 240 E8 roots (orthogonal basis: Bourbaki simple roots in R^8) ===
+simple-root norms (all 2): [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+Coxeter element orthogonal to 0.0e+00 ; order-30 check ||C^30 - I|| = 0.0e+00
+eigenvalues as zeta_30^m, m = [1, 7, 11, 13, 17, 19, 23, 29] (the E8 exponents and their complements)
+parallel projector: 4 eigenvectors, rank 4, idempotent to 1.4e-15, symmetric to 0.0e+00
+E8 roots: 240 ; all norm 2: True
+shells by projected norm^2 (norm^2 : multiplicity):
+   0.55279 : 120
+   1.44721 : 120
+multiplicities in radial order: [120, 120]
+expected from Ch13 sec 13.1.10: {24, 24, 144, 24, 24}, central shell 144 = Z_A^2 = N_B6
+shell radii^2 as multiples of the smallest: [1.0, 2.61801]  ; phi^2 = 2.618034 , phi^4 = 6.854102
+equal-sector principle: parallel exponent sum 60 = perpendicular 60 = 2h = 60
+
+=== (c) the 240 bridge and the walk-count dictionary ===
+N_Bk (k=1..7): [4, 20, 18, 38, 60, 144, 264]
+  k   N_Bk   N_Bk/240
+  1      4       1/60
+  2     20       1/12
+  3     18       3/40
+  4     38     19/120
+  5     60        1/4
+  6    144        3/5
+  7    264      11/10
+N_B6/240 = 3/5 = n_c/S = 3/5 ; unique to k = 6 among these: [6]
+alpha^-1 backbone = 240*(n_c/S) - b = 137 ; SU(5) hypercharge normalisation 5/3, sin^2 theta_W^GUT = (3/5)/(1+3/5) = 3/8
+alpha_s = 1/sqrt(Z_A Z_B) = 1/sqrt72 = 0.11785113019775793 (PDG alpha_s(M_Z) = 0.1180(9))
+
+=== (d) the exceptional ladder E8 = F4 x G2 anchored on the operator ===
+248 = (52,1) + (1,14) + (26,7): 248 = dim E8 ;  52 = dim F4, 14 = dim G2, 26*7 = 182
+|det B_2(167)| = 27 = n_c^3 = dim J3(O) = 27
+Q_b'(1) = 54 = 2 dim J3(O) = 54 ; m_p/m_e backbone = sigma_3 * Q_b'(1) = 34 * 54 = 1836
+N_B6 - beta_0 = 133 = dim E7 ;  |Phi(E8)| + rank E8 = 248 = dim E8
+Freudenthal 27 -> 56 -> 133 -> 248 with 56 = rank(E8)*b = 56 ; magic-square right column dims: [14, 52, 78, 133, 248]
+
+=== (e) the Chebyshev doubling tower T_4 = T_2^2 - 2I ===
+T_4 == T_2^2 - 2I: True
+Eisenstein orbit under lambda -> lambda^2 - 2: [3, 7, 47, 2207]  ; Lucas at powers of two L_2,4,8,16: [3, 7, 47, 2207]
+orbit-a is a 2-cycle: True and True
+doubling is 2cos(t) -> 2cos(2t); their CPT vacuum is the HALF-angle Bogoliubov rotation (2018 eq. 8) -- inverse map
+
+=== (f) equal-spin Myers-Perry extremality Sigma = S/(d-2) at even d ===
+d =  8 : S =  3 : Sigma = 1/2
+d = 16 : S =  7 : Sigma = 1/2
+d = 24 : S = 11 : Sigma = 1/2
+d = 32 : S = 15 : Sigma = 1/2
+d =  5 (odd) : S =  1 : Sigma = 1/3
+d =  7 (odd) : S =  2 : Sigma = 2/5
+END 40

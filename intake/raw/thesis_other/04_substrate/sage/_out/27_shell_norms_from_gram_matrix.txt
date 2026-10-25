@@ -1,0 +1,66 @@
+========================================================================
+ SHELL NORMS FROM THE GRAM MATRIX R^T R
+========================================================================
+
+§1 THE ROTATION MATRIX R (4×8):
+  R is 4×8 over Q(phi)
+
+  R^T R is 8×8
+
+  R^T R =
+    [ 2+1p 0+1p 0+1p 0+1p 0+1p 0+-1p     0     0 ]
+    [ 0+1p 2+1p 0+1p 0+-1p 0+1p 0+1p     0     0 ]
+    [ 0+1p 0+1p 2+1p 0+1p 0+-1p 0+1p     0     0 ]
+    [ 0+1p 0+-1p 0+1p 2+1p 0+-1p 0+-1p     0     0 ]
+    [ 0+1p 0+1p 0+-1p 0+-1p 2+1p 0+-1p     0     0 ]
+    [ 0+-1p 0+1p 0+1p 0+-1p 0+-1p 2+1p     0     0 ]
+    [     0     0     0     0     0     0 2+3p 0+1p ]
+    [     0     0     0     0     0     0 0+1p 2+-1p ]
+
+§2 EIGENVALUES OF R^T R:
+  Characteristic polynomial: x^8 + (-8*phi_a - 16)*x^7 + (120*phi_a + 120)*x^6 + (-640*phi_a - 480)*x^5 + (1200*phi_a + 800)*x^4
+  Factored: (x - 2*phi_a - 4)^4 * x^4
+
+  Eigenvalues (in Q(phi)):
+    0 + 0·phi = 0.000000  (multiplicity 4)
+      = 0 (kernel)
+    4 + 2·phi = 7.236068  (multiplicity 4)
+
+§3 EIGENSPACE DECOMPOSITION:
+
+  Eigenvalue 4 + 2·phi = 7.2361 (multiplicity 4):
+    eigenvector: (1, 0, 0, phi_a - 1, phi_a - 1, -1, 0, 0)
+    eigenvector: (0, 1, 0, -1, phi_a - 1, phi_a - 1, 0, 0)
+    eigenvector: (0, 0, 1, phi_a - 1, -1, phi_a - 1, 0, 0)
+    eigenvector: (0, 0, 0, 0, 0, 0, 1, 2*phi_a - 3)
+
+  Eigenvalue 0 + 0·phi = 0.0000 (multiplicity 4):
+    eigenvector: (1, 0, 0, -phi_a, -phi_a, -1, 0, 0)
+    eigenvector: (0, 1, 0, -1, -phi_a, -phi_a, 0, 0)
+    eigenvector: (0, 0, 1, -phi_a, -1, -phi_a, 0, 0)
+    eigenvector: (0, 0, 0, 0, 0, 0, 1, -2*phi_a - 1)
+
+§4 VERIFICATION — SHELL NORMS ARE FORCED:
+  Distinct eigenvalues of R^T R: 2
+    0 + 0·phi = 0.000000
+    4 + 2·phi = 7.236068
+
+  Verifying on actual E8 roots:
+  240 E8 roots
+
+  Projected norms |Rv|^2:
+    4 + 0·phi = 4.0000: 120 roots
+    4 + 4·phi = 10.4721: 120 roots
+
+  Shell norms vs R^T R eigenvalues:
+    4*phi_a + 4 is NOT an eigenvalue of R^T R
+    4 is NOT an eigenvalue of R^T R
+
+§5 R R^T (the 4×4 Gram matrix):
+  R R^T is 4×4
+  Eigenvalues:
+    4 + 2·phi = 7.2361 (mult 4)
+
+========================================================================
+ RESULT
+========================================================================

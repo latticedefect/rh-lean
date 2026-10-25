@@ -1,0 +1,19 @@
+{
+  "receipt": "175_jitterbug_channel_tangent_audit",
+  "checks": "exact",
+  "jitterbug_parameter_dimension": 1,
+  "endpoint_displacements_collinear": true,
+  "shear_over_compression_displacement_factor": "-1/2*sqrt5 + 1/2",
+  "second_moment": "4*(1+t^2)*I_3",
+  "normalized_second_moment": "I_3/3",
+  "traceless_quadrupole": "0",
+  "fourth_order_anisotropy": "4*(t^4-3*t^2+1)",
+  "A4_at_compression_t0": "4",
+  "A4_at_saddle_t1": "-4",
+  "A4_at_shear_tgolden": "0",
+  "observable_tangent_at_t1": [
+    "24",
+    "-8"
+  ],
+  "interpretation_boundary": "The named shear and compression endpoints are opposite branches of one t-coordinate.  A two-dimensional linear channel map requires the complex closure phase chi or another explicit lift."
+}

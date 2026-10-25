@@ -1,0 +1,51 @@
+{
+  "date": "2026-09-06",
+  "module": "RHClose.PolyaWeightedJumpLimit",
+  "source": "RHClose/PolyaWeightedJumpLimit.lean",
+  "resource_policy": {
+    "compiler_owner": "chemical_route_audit_sol",
+    "serialized": true,
+    "lean_threads": 2,
+    "memory_mib": 6144,
+    "build_or_cache_regeneration": false,
+    "mcp": false
+  },
+  "final_command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/PolyaWeightedJumpLimit.olean -i .lake/build/lib/lean/RHClose/PolyaWeightedJumpLimit.ilean RHClose/PolyaWeightedJumpLimit.lean",
+  "final_exit_code": 0,
+  "warning_free": true,
+  "public_declarations": [
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_integrable",
+    "RHClose.PolyaWeightedJumpLimit.cutoff_mono",
+    "RHClose.PolyaWeightedJumpLimit.cutoffPhi_nonneg",
+    "RHClose.PolyaWeightedJumpLimit.cutoffPhi_mono",
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_nonneg",
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_monotone",
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_tendsto"
+  ],
+  "axioms_for_every_public_declaration": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_constructs": {
+    "sorry": false,
+    "admit": false,
+    "added_axiom": false,
+    "native_decide": false
+  },
+  "sha256": {
+    "source": "fbac44c7fd4c9e39f766aa40b3faab6a43cd5e48635807a6711d76fd6c205087",
+    "olean": "4541a4c6f8cc05ac68999b2f07e91783479bc170a75b14712e9ffa5d2271917f",
+    "ilean": "6dfb1dd09d8d3d4f8b07cbfede762fb77ec4c680f0a70ba06fa423ed26a7e660",
+    "final_log": "ec949c11e24b01a7bdd4595854a664864526fc8c0c4002b54501b7243ba912d1",
+    "failed_attempt_1_log": "0432a9d923415663e8acbcd160d02534d7cb7bbe7fb4908a53c91ad0999c8425",
+    "failed_attempt_2_log": "971337de6a01f82f695173ab235c44002a0ef2481ae7e53171fd353e7fcedb36"
+  },
+  "logs": {
+    "final": "RHClose/verification/September06PolyaWeightedJumpLimit.cli.out",
+    "failed_attempt_1": "RHClose/verification/September06PolyaWeightedJumpLimit.attempt1.out",
+    "failed_attempt_2": "RHClose/verification/September06PolyaWeightedJumpLimit.attempt2.out",
+    "successful_preheader": "RHClose/verification/September06PolyaWeightedJumpLimit.preheader.out"
+  },
+  "scope": "Direct CLI verification only. Independent guarded MCP verification remains with root."
+}

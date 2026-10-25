@@ -1,0 +1,61 @@
+HYPOTHESES (registered before the run)
+  H1 cos^2 theta_q = Tr(a_q)^2/(4q) = 1/8, 1/12, 1/5, 25/28              predict HOLDS
+  H2 electron anchor x = 1: cos^2(tau_e log 2) = 1/8                     predict HOLDS
+  H3 tau_e log 2 == the q=2 orbit-a Hashimoto phase of 5.3.6b exactly    predict HOLDS
+  H4 mechanism x_e = 1 = -Tr(a_2(f_6)); holds at every golden-phi level  predict HOLDS
+  H5 eigenvalue-level cos^2 rational only for the photon                 predict HOLDS
+  H6 the eigenvalue-level Satake angles equal the orbit-trace phase      predict NO
+
+(1) THE ORBIT-a HASHIMOTO PHASE AT THE FOUR FORCES, FROM THE MATRICES B_q(167)
+  q = 2 : orbit-a block charpoly x^2 + x - 1 ; Tr(a_q) = -1 ; cos^2 = 1/8 ; sin^2 = 7/8 ; Delta = -7
+  q = 3 : orbit-a block charpoly x^2 + x - 1 ; Tr(a_q) = -1 ; cos^2 = 1/12 ; sin^2 = 11/12 ; Delta = -11
+  q = 5 : orbit-a block charpoly x^2 + 2*x + 1 ; Tr(a_q) = -2 ; cos^2 = 1/5 ; sin^2 = 4/5 ; Delta = -16
+  q = 7 : orbit-a block charpoly x^2 + 5*x + 5 ; Tr(a_q) = -5 ; cos^2 = 25/28 ; sin^2 = 3/28 ; Delta = -3
+  chapter 5.3.6b table: cos^2 = 1/8, 1/12, 1/5, 25/28 ; matches: True
+
+(2)-(3) THE ELECTRON ANCHOR x = 1 AND THE q = 2 HASHIMOTO PHASE
+  theta_EM = arccos(|Tr(a_2)|/(2 sqrt2)) = arccos(1/(2 sqrt 2)) = 1.209429202888188813642133 rad = 69.29518894536457033076 deg
+  tau_e    = theta_EM / log 2                                    = 1.744837513313081981185072
+  receipt 77/86 tau at x = 1                                     = 1.744837513313
+  x recovered from tau_e: 2 sqrt2 cos(tau_e log 2)               = 1.000000000000000000000000
+  |x - 1| = 0.00000
+  cos^2(tau_e log 2) = 0.1250000000000000000000000 ; 1/8 = 0.1250000000000000000000000 ; |difference| = 0.00000
+  Lorentz factor sec(theta_EM) = 2.828427124746190097603377 ; 2 sqrt2 (Deligne edge) = 2.828427124746190097603377
+  IDENTITY: the anchor's chemical potential tau_e log 2 IS the q=2 orbit-a Hashimoto phase,
+  because x_e = 1 = -Tr(a_2(f_6)) = -(1/phi + (-phi)) and both angles are arccos(1/(2 sqrt 2)).
+
+(4) THE MECHANISM IS LEVEL-INDEPENDENT: EVERY GOLDEN-phi LEVEL HAS Tr(a_2) = -1
+  primes 11 <= p < 400 with (T^2+T-1) | charpoly(B_2(p)): 8 of 74
+   p    dim(orbit-a eigenspace)  Tr   charpoly of the block
+     23    2   -1   x^2 + x - 1
+     67    2   -1   x^2 + x - 1
+    107    2   -1   x^2 + x - 1
+    167    2   -1   x^2 + x - 1
+    191    2   -1   x^2 + x - 1
+    199    2   -1   x^2 + x - 1
+    251    4   None   x^4 + 2*x^3 - x^2 - 2*x + 1
+    383    2   -1   x^2 + x - 1
+  every 2-dimensional golden block has Tr = -1, hence cos^2 = 1/8 and theta = theta_EM: True
+
+(5) EIGENVALUE-LEVEL cos^2 = lam^2/(4q) AT THE FOUR LEVELS, q = 2
+  level 167: charpoly factor degrees [1, 2, 12]
+    rational cos^2 from: x - 3  (deg 1)  lam = 3, cos^2 = 9/8
+  level 197: charpoly factor degrees [1, 1, 5, 10]
+    rational cos^2 from: x - 3  (deg 1)  lam = 3, cos^2 = 9/8
+    rational cos^2 from: x + 2  (deg 1)  lam = -2, cos^2 = 1/2
+  level 263: charpoly factor degrees [1, 5, 17]
+    rational cos^2 from: x - 3  (deg 1)  lam = 3, cos^2 = 9/8
+  level 349: charpoly factor degrees [1, 11, 17]
+    rational cos^2 from: x - 3  (deg 1)  lam = 3, cos^2 = 9/8
+  So the rational fractions 1/8, 1/12, 1/5, 25/28 are properties of the ORBIT TRACE (a rational),
+  not of any single Satake angle: the only eigenvalue with rational cos^2 is the photon lam = q+1
+  (cos^2 = (q+1)^2/(4q) > 1, outside the band).
+
+(6) TWO DIFFERENT ANGLES AT p = 2 (they must not be conflated)
+  eigenvalue-level Satake angles (thread, receipt 137):
+    lam = 0.618033988749894848   theta = 1.35051105294014944   theta/pi = 0.429881019551330266   cos^2 = 0.0477457514062631440
+    lam = -1.61803398874989485   theta = 2.17981324555568901   theta/pi = 0.693856106094750717   cos^2 = 0.327254248593736856
+  orbit-trace Hashimoto phase (chapter 5.3.6b): theta = 1.20942920288818881   cos^2 = 1/8
+  relation: cos(theta_EM) = -(cos theta_1 + cos theta_2) = -Tr(a_2)/(2 sqrt 2) : True
+  equal to either eigenvalue angle? [False, False]
+  mean of the two eigenvalue angles = 1.76516214924791923 (not theta_EM)

@@ -1,0 +1,620 @@
+{
+  "hecke_vs_chiral_generators": {
+    "2": {
+      "row_sum": "3",
+      "trace": "4",
+      "commutator_rank_Q1": 4,
+      "commutator_rank_Q2": 4,
+      "commutator_rank_Q": 4,
+      "active_to_outside_rank": 2,
+      "even_exit_rank": 2,
+      "even_exit_support": [
+        3,
+        5,
+        13
+      ]
+    },
+    "3": {
+      "row_sum": "4",
+      "trace": "6",
+      "commutator_rank_Q1": 4,
+      "commutator_rank_Q2": 4,
+      "commutator_rank_Q": 4,
+      "active_to_outside_rank": 2,
+      "even_exit_rank": 2,
+      "even_exit_support": [
+        1,
+        2,
+        5,
+        9,
+        12
+      ]
+    },
+    "5": {
+      "row_sum": "6",
+      "trace": "8",
+      "commutator_rank_Q1": 2,
+      "commutator_rank_Q2": 2,
+      "commutator_rank_Q": 4,
+      "active_to_outside_rank": 2,
+      "even_exit_rank": 2,
+      "even_exit_support": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "7": {
+      "row_sum": "8",
+      "trace": "14",
+      "commutator_rank_Q1": 4,
+      "commutator_rank_Q2": 4,
+      "commutator_rank_Q": 4,
+      "active_to_outside_rank": 2,
+      "even_exit_rank": 2,
+      "even_exit_support": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        13,
+        14
+      ]
+    }
+  },
+  "complex_time_responses": {
+    "2": {
+      "first_candidate_order": "3",
+      "omega1_squared_vector": [
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "omega1_squared_support": [
+        3,
+        5
+      ],
+      "omega2_squared_vector": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0"
+      ],
+      "omega2_squared_support": [
+        13
+      ],
+      "response_rank": 2
+    },
+    "3": {
+      "first_candidate_order": "3",
+      "omega1_squared_vector": [
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0"
+      ],
+      "omega1_squared_support": [
+        1,
+        12
+      ],
+      "omega2_squared_vector": [
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "omega2_squared_support": [
+        2,
+        5,
+        9
+      ],
+      "response_rank": 2
+    },
+    "5": {
+      "first_candidate_order": "3",
+      "omega1_squared_vector": [
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "1/3",
+        "1",
+        "0",
+        "0",
+        "1/3"
+      ],
+      "omega1_squared_support": [
+        1,
+        9,
+        10,
+        11,
+        14
+      ],
+      "omega2_squared_vector": [
+        "2/3",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "1/3",
+        "1/3",
+        "0"
+      ],
+      "omega2_squared_support": [
+        0,
+        2,
+        9,
+        12,
+        13
+      ],
+      "response_rank": 2
+    },
+    "7": {
+      "first_candidate_order": "3",
+      "omega1_squared_vector": [
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "1/3",
+        "1/3"
+      ],
+      "omega1_squared_support": [
+        2,
+        5,
+        10,
+        13,
+        14
+      ],
+      "omega2_squared_vector": [
+        "0",
+        "1/3",
+        "0",
+        "1/3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/3",
+        "1/3"
+      ],
+      "omega2_squared_support": [
+        1,
+        3,
+        13,
+        14
+      ],
+      "response_rank": 2
+    }
+  },
+  "q2_q7_response_comparison": {
+    "q2_rank": 2,
+    "q7_rank": 2,
+    "combined_span_rank": 4,
+    "same_response_subspace": false
+  },
+  "B7_as_polynomial_in_B2": {
+    "exists_with_degree_at_most_14": true,
+    "coefficients_low_to_high": [
+      "257623/150524",
+      "-18888341/451572",
+      "46892339/1354716",
+      "18270583/112893",
+      "-7668391/61578",
+      "-14672213/61578",
+      "92546281/677358",
+      "104855801/677358",
+      "-48157361/677358",
+      "-16196638/338679",
+      "720391/37631",
+      "1026503/150524",
+      "-3417145/1354716",
+      "-488771/1354716",
+      "86431/677358"
+    ]
+  },
+  "eight_dimensional_Krein_doorway": {
+    "signature": [
+      "8",
+      "7"
+    ],
+    "B7_commutes_with_B2": true,
+    "B7_is_Krein_self_adjoint": true,
+    "H2_squared_commutes_with_B7": true,
+    "exact_consequence": "B7 preserves the positive 8D and negative 7D spectral sectors of the G-self-adjoint B2 operator.",
+    "missing_bridge": "An explicit canonical isometry from the positive B2 sector to the E8 coordinate space on which R_ES is written; dimension equality alone does not choose this frame or identify an E8 root lattice."
+  },
+  "projection_chain": {
+    "R_ES_shape": [
+      4,
+      8
+    ],
+    "R_ES_rank": 4,
+    "R_ES_kernel_dimension": "4",
+    "R_ES_conformal_factor": "2*phi + 4",
+    "chosen_nested_ranks": [
+      "8",
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "rigor_boundary": "R_ES is exact.  Calling one selected R4 axis time and the remaining axes space is extra Lorentzian/splitting data; the further coordinate drops are exact maps but not dynamically selected by R_ES."
+  },
+  "B7_vs_D4": {
+    "B7_shape": [
+      "15",
+      "15"
+    ],
+    "D4_shape": [
+      "24",
+      "24"
+    ],
+    "shared_regularity": "8",
+    "B7_trace": "14",
+    "D4_trace": "0",
+    "B7_charpoly": "t^15 - 14*t^14 + 2*t^13 + 668*t^12 - 1670*t^11 - 11298*t^10 + 38928*t^9 + 83002*t^8 - 349690*t^7 - 264128*t^6 + 1388129*t^5 + 360212*t^4 - 2451540*t^3 - 213734*t^2 + 1562055*t + 62280",
+    "B7_charpoly_factorization": "(t - 8) * (t^2 + 5*t + 5) * (t^12 - 11*t^11 + 4*t^10 + 335*t^9 - 965*t^8 - 2308*t^7 + 11629*t^6 - 1491*t^5 - 39468*t^4 + 30443*t^3 + 38438*t^2 - 37689*t - 1557)",
+    "D4_charpoly": "t^24 - 96*t^22 - 192*t^21 + 3168*t^20 + 11520*t^19 - 38656*t^18 - 248832*t^17 - 52992*t^16 + 2109440*t^15 + 4534272*t^14 - 2260992*t^13 - 22609920*t^12 - 37748736*t^11 - 28311552*t^10 - 8388608*t^9",
+    "D4_charpoly_factorization": "(t - 8) * (t + 4)^2 * (t - 4)^4 * (t + 2)^8 * t^9",
+    "common_charpoly_factor": "t - 8",
+    "intertwiner_space_dimension": "1",
+    "intertwiner_basis_ranks": [
+      1
+    ],
+    "interpretation": "Equal valence alone is not an identification.  The exact common spectral factor and intertwiner nullity state how much equivariant linear overlap actually exists."
+  },
+  "status": {
+    "proved": [
+      "B7 is the distinct q=7 Hecke operator; Q1,Q2 are W-odd generators.",
+      "Every tested Bq commutes with W and preserves W parity.",
+      "The complex-time response and channel supports are computed exactly.",
+      "The Elser-Sloane map is a rank-4 conformal projection with a 4D kernel.",
+      "A 3+1 split and smaller nested coordinate projections can be written exactly.",
+      "The B7--D4 spectral overlap and full linear intertwiner dimension are exact.",
+      "B7 preserves the 8-positive/7-negative B2 spectral-Krein splitting."
+    ],
+    "not_proved": [
+      "B7 dynamically selects the Elser-Sloane projection.",
+      "The positive B2 sector is canonically the E8 root-coordinate space.",
+      "The selected fourth R4 coordinate is physical Lorentzian time.",
+      "The smaller coordinate projections are generated by gravity.",
+      "The finite construction satisfies the continuum Einstein equations."
+    ]
+  },
+  "checks": [
+    {
+      "name": "Brandt_dimension_is_15",
+      "passed": true
+    },
+    {
+      "name": "Atkin_Lehner_is_involution",
+      "passed": true
+    },
+    {
+      "name": "Q_generators_are_W_odd",
+      "passed": true
+    },
+    {
+      "name": "Q_planes_are_disjoint",
+      "passed": true
+    },
+    {
+      "name": "B2_has_degree_3",
+      "passed": true
+    },
+    {
+      "name": "B2_commutes_with_W",
+      "passed": true
+    },
+    {
+      "name": "B2_is_G_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "B2_odd_sector_has_no_fixed_cell_exit",
+      "passed": true
+    },
+    {
+      "name": "B3_has_degree_4",
+      "passed": true
+    },
+    {
+      "name": "B3_commutes_with_W",
+      "passed": true
+    },
+    {
+      "name": "B3_is_G_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "B3_odd_sector_has_no_fixed_cell_exit",
+      "passed": true
+    },
+    {
+      "name": "B5_has_degree_6",
+      "passed": true
+    },
+    {
+      "name": "B5_commutes_with_W",
+      "passed": true
+    },
+    {
+      "name": "B5_is_G_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "B5_odd_sector_has_no_fixed_cell_exit",
+      "passed": true
+    },
+    {
+      "name": "B7_has_degree_8",
+      "passed": true
+    },
+    {
+      "name": "B7_commutes_with_W",
+      "passed": true
+    },
+    {
+      "name": "B7_is_G_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "B7_odd_sector_has_no_fixed_cell_exit",
+      "passed": true
+    },
+    {
+      "name": "q2_no_output_at_order_1",
+      "passed": true
+    },
+    {
+      "name": "q2_no_output_at_order_2",
+      "passed": true
+    },
+    {
+      "name": "q2_cubic_response_has_no_mixed_rate",
+      "passed": true
+    },
+    {
+      "name": "q2_cubic_response_is_quadratic_only",
+      "passed": true
+    },
+    {
+      "name": "q3_no_output_at_order_1",
+      "passed": true
+    },
+    {
+      "name": "q3_no_output_at_order_2",
+      "passed": true
+    },
+    {
+      "name": "q3_cubic_response_has_no_mixed_rate",
+      "passed": true
+    },
+    {
+      "name": "q3_cubic_response_is_quadratic_only",
+      "passed": true
+    },
+    {
+      "name": "q5_no_output_at_order_1",
+      "passed": true
+    },
+    {
+      "name": "q5_no_output_at_order_2",
+      "passed": true
+    },
+    {
+      "name": "q5_cubic_response_has_no_mixed_rate",
+      "passed": true
+    },
+    {
+      "name": "q5_cubic_response_is_quadratic_only",
+      "passed": true
+    },
+    {
+      "name": "q7_no_output_at_order_1",
+      "passed": true
+    },
+    {
+      "name": "q7_no_output_at_order_2",
+      "passed": true
+    },
+    {
+      "name": "q7_cubic_response_has_no_mixed_rate",
+      "passed": true
+    },
+    {
+      "name": "q7_cubic_response_is_quadratic_only",
+      "passed": true
+    },
+    {
+      "name": "q2_response_reproduces_receipt_180",
+      "passed": true
+    },
+    {
+      "name": "B7_is_exact_polynomial_in_B2",
+      "passed": true
+    },
+    {
+      "name": "B2_Krein_form_is_symmetric",
+      "passed": true
+    },
+    {
+      "name": "B2_Krein_form_is_nondegenerate",
+      "passed": true
+    },
+    {
+      "name": "B2_Krein_signature_is_8_plus_7_minus",
+      "passed": true
+    },
+    {
+      "name": "B2_and_B7_commute",
+      "passed": true
+    },
+    {
+      "name": "B7_is_self_adjoint_for_B2_Krein_form",
+      "passed": true
+    },
+    {
+      "name": "q7_preserves_four_derivative_QG_eigenspaces",
+      "passed": true
+    },
+    {
+      "name": "Elser_Sloane_map_has_rank_4",
+      "passed": true
+    },
+    {
+      "name": "Elser_Sloane_rows_are_orthogonal_equal_norm",
+      "passed": true
+    },
+    {
+      "name": "normalized_8D_projector_is_idempotent",
+      "passed": true
+    },
+    {
+      "name": "normalized_8D_projector_has_rank_4",
+      "passed": true
+    },
+    {
+      "name": "Elser_Sloane_kernel_has_dimension_4",
+      "passed": true
+    },
+    {
+      "name": "chosen_3_plus_1_split_is_complete",
+      "passed": true
+    },
+    {
+      "name": "chosen_space_time_projectors_are_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "chosen_space_rank_is_3",
+      "passed": true
+    },
+    {
+      "name": "chosen_time_rank_is_1",
+      "passed": true
+    },
+    {
+      "name": "chosen_3_to_2_to_1_chain_has_expected_ranks",
+      "passed": true
+    },
+    {
+      "name": "D4_root_count_is_24",
+      "passed": true
+    },
+    {
+      "name": "D4_graph_is_8_regular",
+      "passed": true
+    },
+    {
+      "name": "B7_graph_is_8_regular",
+      "passed": true
+    },
+    {
+      "name": "D4_drop_to_R3_has_18_distinct_points",
+      "passed": true
+    },
+    {
+      "name": "FCC_face_diagonal_subset_has_12_points",
+      "passed": true
+    },
+    {
+      "name": "B7_and_D4_are_not_cospectral",
+      "passed": true
+    },
+    {
+      "name": "B7_D4_intertwiner_space_is_nonempty",
+      "passed": true
+    },
+    {
+      "name": "intertwiner_basis_element_satisfies_equation",
+      "passed": true
+    },
+    {
+      "name": "unique_B7_D4_intertwiner_has_rank_1",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "4dc563b7426cea00edde40a5a29515f2f0bad01f22405508ea23a3318da5b881"
+}

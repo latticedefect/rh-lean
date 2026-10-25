@@ -1,0 +1,16 @@
+OAI/NumberTheory/DirichletL/Hecke/SignalBounds.lean:20:48: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  HeckeSignalShift.contour_shift_left χ H hH
+OAI/NumberTheory/DirichletL/Hecke/SignalBounds.lean:30:49: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  HeckeSignalShift.signal_isBigO_atTop χ H hH

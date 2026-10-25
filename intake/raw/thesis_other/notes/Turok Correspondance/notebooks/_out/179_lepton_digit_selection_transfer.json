@@ -1,0 +1,7302 @@
+{
+  "alpha_control": {
+    "original": [
+      "1",
+      "-2",
+      "16",
+      "-8",
+      "-97",
+      "113",
+      "35",
+      "-26"
+    ],
+    "rhs": [
+      "32",
+      "122",
+      "243",
+      "-625",
+      "-145",
+      "-147",
+      "28",
+      "-125"
+    ],
+    "corners": [
+      "32",
+      "122",
+      "-145",
+      "-147",
+      "28",
+      "-125"
+    ],
+    "sum": "32",
+    "integer_E8_member": true,
+    "energies": {
+      "euclidean": "24404",
+      "explicit_fold_square": "233722",
+      "explicit_fold_ward_pair": "1842092",
+      "coxeter_square": "394092",
+      "coxeter_ward_pair": "1658812"
+    },
+    "placement_tests": [
+      {
+        "source_slots": [
+          5,
+          8
+        ],
+        "assigned_values": [
+          "-97",
+          "-26"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "24404",
+            "minimum_energy": "24404",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-2",
+                  "16",
+                  "-8",
+                  "-97",
+                  "113",
+                  "35",
+                  "-26"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_square": {
+            "original_energy": "233722",
+            "minimum_energy": "233722",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-2",
+                  "16",
+                  "-8",
+                  "-97",
+                  "113",
+                  "35",
+                  "-26"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "1842092",
+            "minimum_energy": "1842092",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-2",
+                  "16",
+                  "-8",
+                  "-97",
+                  "113",
+                  "35",
+                  "-26"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_square": {
+            "original_energy": "394092",
+            "minimum_energy": "394092",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-2",
+                  "16",
+                  "-8",
+                  "-97",
+                  "113",
+                  "35",
+                  "-26"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "1658812",
+            "minimum_energy": "1658812",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-2",
+                  "16",
+                  "-8",
+                  "-97",
+                  "113",
+                  "35",
+                  "-26"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "-26",
+              "-8",
+              "66",
+              "1",
+              "137",
+              "59",
+              "-100"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "-44",
+              "-26",
+              "48",
+              "1",
+              "155",
+              "77",
+              "-82"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "-118",
+              "-100",
+              "-26",
+              "1",
+              "229",
+              "151",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "137",
+              "155",
+              "229",
+              "1",
+              "-26",
+              "-104",
+              "-263"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "59",
+              "77",
+              "151",
+              "1",
+              "52",
+              "-26",
+              "-185"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-97",
+              "-100",
+              "-82",
+              "-8",
+              "1",
+              "211",
+              "133",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "-97",
+              "-79",
+              "-76",
+              "-70",
+              "208",
+              "130",
+              "42"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-76",
+              "-97",
+              "-79",
+              "-26",
+              "-20",
+              "208",
+              "130",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "-97",
+              "-79",
+              "-32",
+              "-26",
+              "208",
+              "130",
+              "-2"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-94",
+              "-97",
+              "-79",
+              "-8",
+              "-2",
+              "208",
+              "130",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "-115",
+              "-97",
+              "-94",
+              "-70",
+              "226",
+              "148",
+              "60"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-94",
+              "-115",
+              "-97",
+              "-26",
+              "-2",
+              "226",
+              "148",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "-115",
+              "-97",
+              "-50",
+              "-26",
+              "226",
+              "148",
+              "16"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-112",
+              "-115",
+              "-97",
+              "-8",
+              "16",
+              "226",
+              "148",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "-118",
+              "-100",
+              "-97",
+              "-70",
+              "229",
+              "151",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "66",
+              "-26",
+              "-8",
+              "-97",
+              "-162",
+              "137",
+              "59",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "48",
+              "-44",
+              "-26",
+              "-97",
+              "-144",
+              "155",
+              "77",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "-162",
+              "-144",
+              "-97",
+              "-26",
+              "273",
+              "195",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "229",
+              "137",
+              "155",
+              "-97",
+              "-325",
+              "-26",
+              "-104",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "151",
+              "59",
+              "77",
+              "-97",
+              "-247",
+              "52",
+              "-26",
+              "63"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-26",
+              "-8",
+              "-32",
+              "-97",
+              "137",
+              "59",
+              "-2"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-44",
+              "-26",
+              "-50",
+              "-97",
+              "155",
+              "77",
+              "16"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-20",
+              "-2",
+              "-26",
+              "-97",
+              "131",
+              "53",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "137",
+              "155",
+              "131",
+              "-97",
+              "-26",
+              "-104",
+              "-165"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "59",
+              "77",
+              "53",
+              "-97",
+              "52",
+              "-26",
+              "-87"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-2",
+              "16",
+              "-8",
+              "-97",
+              "113",
+              "35",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "208",
+              "226",
+              "229",
+              "-70",
+              "-97",
+              "-175",
+              "-263"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "229",
+              "208",
+              "226",
+              "-26",
+              "-325",
+              "-97",
+              "-175",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "208",
+              "226",
+              "273",
+              "-26",
+              "-97",
+              "-175",
+              "-307"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "211",
+              "208",
+              "226",
+              "-8",
+              "-307",
+              "-97",
+              "-175",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "130",
+              "148",
+              "151",
+              "-70",
+              "-19",
+              "-97",
+              "-185"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "151",
+              "130",
+              "148",
+              "-26",
+              "-247",
+              "-19",
+              "-97",
+              "-8"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "130",
+              "148",
+              "195",
+              "-26",
+              "-19",
+              "-97",
+              "-229"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "133",
+              "130",
+              "148",
+              "-8",
+              "-229",
+              "-19",
+              "-97",
+              "-26"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-26",
+              "42",
+              "60",
+              "63",
+              "-70",
+              "69",
+              "-9",
+              "-97"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-94",
+              "-26",
+              "-8",
+              "63",
+              "-2",
+              "137",
+              "59",
+              "-97"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-112",
+              "-44",
+              "-26",
+              "63",
+              "16",
+              "155",
+              "77",
+              "-97"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "-2",
+              "16",
+              "63",
+              "-26",
+              "113",
+              "35",
+              "-97"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "69",
+              "137",
+              "155",
+              "63",
+              "-165",
+              "-26",
+              "-104",
+              "-97"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-9",
+              "59",
+              "77",
+              "63",
+              "-87",
+              "52",
+              "-26",
+              "-97"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      }
+    ],
+    "corner_only_local_counterexamples": {
+      "euclidean": {
+        "energy": "23876",
+        "parameters": [
+          -2,
+          -2
+        ],
+        "digits": [
+          "3",
+          "2",
+          "20",
+          "-6",
+          "-99",
+          "109",
+          "31",
+          "-28"
+        ]
+      },
+      "explicit_fold_square": {
+        "energy": "226454",
+        "parameters": [
+          -2,
+          -2
+        ],
+        "digits": [
+          "3",
+          "2",
+          "20",
+          "-6",
+          "-99",
+          "109",
+          "31",
+          "-28"
+        ]
+      },
+      "explicit_fold_ward_pair": {
+        "energy": "1804764",
+        "parameters": [
+          -2,
+          -2
+        ],
+        "digits": [
+          "3",
+          "2",
+          "20",
+          "-6",
+          "-99",
+          "109",
+          "31",
+          "-28"
+        ]
+      },
+      "coxeter_square": {
+        "energy": "389736",
+        "parameters": [
+          2,
+          -2
+        ],
+        "digits": [
+          "-1",
+          "-2",
+          "16",
+          "-6",
+          "-95",
+          "113",
+          "35",
+          "-28"
+        ]
+      },
+      "coxeter_ward_pair": {
+        "energy": "1616492",
+        "parameters": [
+          -2,
+          -2
+        ],
+        "digits": [
+          "3",
+          "2",
+          "20",
+          "-6",
+          "-99",
+          "109",
+          "31",
+          "-28"
+        ]
+      }
+    }
+  },
+  "muon_digits": {
+    "original": [
+      "0",
+      "-1",
+      "-22",
+      "35",
+      "9",
+      "-85",
+      "-53",
+      "116"
+    ],
+    "rhs": [
+      "-1",
+      "131",
+      "164",
+      "-948",
+      "237",
+      "84",
+      "-18",
+      "124"
+    ],
+    "corners": [
+      "-1",
+      "131",
+      "237",
+      "84",
+      "-18",
+      "124"
+    ],
+    "sum": "-1",
+    "integer_E8_member": false,
+    "energies": {
+      "euclidean": "25281",
+      "explicit_fold_square": "849733/2",
+      "explicit_fold_ward_pair": "1699439",
+      "coxeter_square": "403497/2",
+      "coxeter_ward_pair": "1954431"
+    },
+    "placement_tests": [
+      {
+        "source_slots": [
+          5,
+          8
+        ],
+        "assigned_values": [
+          "9",
+          "116"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "25281",
+            "minimum_energy": "25281",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_square": {
+            "original_energy": "849733/2",
+            "minimum_energy": "849733/2",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "1699439",
+            "minimum_energy": "1699439",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_square": {
+            "original_energy": "403497/2",
+            "minimum_energy": "403497/2",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "1954431",
+            "minimum_energy": "1954431",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "116",
+              "95",
+              "143",
+              "0",
+              "-202",
+              "-170",
+              "8"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "137",
+              "116",
+              "164",
+              "0",
+              "-223",
+              "-191",
+              "-13"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "89",
+              "68",
+              "116",
+              "0",
+              "-175",
+              "-143",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "-202",
+              "-223",
+              "-175",
+              "0",
+              "116",
+              "148",
+              "326"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "-170",
+              "-191",
+              "-143",
+              "0",
+              "84",
+              "116",
+              "294"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "8",
+              "-13",
+              "35",
+              "0",
+              "-94",
+              "-62",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "9",
+              "-12",
+              "-71",
+              "-107",
+              "-95",
+              "-63",
+              "222"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-71",
+              "9",
+              "-12",
+              "116",
+              "80",
+              "-95",
+              "-63",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "9",
+              "-12",
+              "152",
+              "116",
+              "-95",
+              "-63",
+              "-1"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "10",
+              "9",
+              "-12",
+              "35",
+              "-1",
+              "-95",
+              "-63",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "30",
+              "9",
+              "-50",
+              "-107",
+              "-116",
+              "-84",
+              "201"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-50",
+              "30",
+              "9",
+              "116",
+              "59",
+              "-116",
+              "-84",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "30",
+              "9",
+              "173",
+              "116",
+              "-116",
+              "-84",
+              "-22"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "31",
+              "30",
+              "9",
+              "35",
+              "-22",
+              "-116",
+              "-84",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "89",
+              "68",
+              "9",
+              "-107",
+              "-175",
+              "-143",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "143",
+              "116",
+              "95",
+              "9",
+              "-134",
+              "-202",
+              "-170",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "164",
+              "137",
+              "116",
+              "9",
+              "-155",
+              "-223",
+              "-191",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "-134",
+              "-155",
+              "9",
+              "116",
+              "48",
+              "80",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-175",
+              "-202",
+              "-223",
+              "9",
+              "184",
+              "116",
+              "148",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-143",
+              "-170",
+              "-191",
+              "9",
+              "152",
+              "84",
+              "116",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "116",
+              "95",
+              "152",
+              "9",
+              "-202",
+              "-170",
+              "-1"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "137",
+              "116",
+              "173",
+              "9",
+              "-223",
+              "-191",
+              "-22"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "80",
+              "59",
+              "116",
+              "9",
+              "-166",
+              "-134",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-202",
+              "-223",
+              "-166",
+              "9",
+              "116",
+              "148",
+              "317"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-170",
+              "-191",
+              "-134",
+              "9",
+              "84",
+              "116",
+              "285"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-1",
+              "-22",
+              "35",
+              "9",
+              "-85",
+              "-53",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "-95",
+              "-116",
+              "-175",
+              "-107",
+              "9",
+              "41",
+              "326"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-175",
+              "-95",
+              "-116",
+              "116",
+              "184",
+              "9",
+              "41",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "-95",
+              "-116",
+              "48",
+              "116",
+              "9",
+              "41",
+              "103"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-94",
+              "-95",
+              "-116",
+              "35",
+              "103",
+              "9",
+              "41",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "-63",
+              "-84",
+              "-143",
+              "-107",
+              "-23",
+              "9",
+              "294"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-143",
+              "-63",
+              "-84",
+              "116",
+              "152",
+              "-23",
+              "9",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "-63",
+              "-84",
+              "80",
+              "116",
+              "-23",
+              "9",
+              "71"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-62",
+              "-63",
+              "-84",
+              "35",
+              "71",
+              "-23",
+              "9",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "222",
+              "201",
+              "142",
+              "-107",
+              "-308",
+              "-276",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "10",
+              "116",
+              "95",
+              "142",
+              "-1",
+              "-202",
+              "-170",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "31",
+              "137",
+              "116",
+              "142",
+              "-22",
+              "-223",
+              "-191",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-107",
+              "-1",
+              "-22",
+              "142",
+              "116",
+              "-85",
+              "-53",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-308",
+              "-202",
+              "-223",
+              "142",
+              "317",
+              "116",
+              "148",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-276",
+              "-170",
+              "-191",
+              "142",
+              "285",
+              "84",
+              "116",
+              "9"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      }
+    ],
+    "corner_only_local_counterexamples": {
+      "euclidean": {
+        "energy": "24801",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "explicit_fold_square": {
+        "energy": "834073/2",
+        "parameters": [
+          2,
+          -2
+        ],
+        "digits": [
+          "-2",
+          "-1",
+          "-22",
+          "37",
+          "11",
+          "-85",
+          "-53",
+          "114"
+        ]
+      },
+      "explicit_fold_ward_pair": {
+        "energy": "1663967",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "coxeter_square": {
+        "energy": "398489/2",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "coxeter_ward_pair": {
+        "energy": "1915807",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      }
+    }
+  },
+  "tau_digits": {
+    "original": [
+      "0",
+      "-21",
+      "-34",
+      "-49",
+      "89",
+      "-103",
+      "-116",
+      "86"
+    ],
+    "rhs": [
+      "-148",
+      "-26",
+      "-637",
+      "-301",
+      "161",
+      "239",
+      "-165",
+      "154"
+    ],
+    "corners": [
+      "-148",
+      "-26",
+      "161",
+      "239",
+      "-165",
+      "154"
+    ],
+    "sum": "-148",
+    "integer_E8_member": true,
+    "energies": {
+      "euclidean": "43380",
+      "explicit_fold_square": "496464",
+      "explicit_fold_ward_pair": "3181884",
+      "coxeter_square": "697518",
+      "coxeter_ward_pair": "2952108"
+    },
+    "placement_tests": [
+      {
+        "source_slots": [
+          5,
+          8
+        ],
+        "assigned_values": [
+          "89",
+          "86"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "43380",
+            "minimum_energy": "43380",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-21",
+                  "-34",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_square": {
+            "original_energy": "496464",
+            "minimum_energy": "496464",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-21",
+                  "-34",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "3181884",
+            "minimum_energy": "3181884",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-21",
+                  "-34",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_square": {
+            "original_energy": "697518",
+            "minimum_energy": "697518",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-21",
+                  "-34",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "2952108",
+            "minimum_energy": "2952108",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "0",
+                  "-21",
+                  "-34",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "86",
+              "73",
+              "-31",
+              "0",
+              "-210",
+              "-223",
+              "68"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "99",
+              "86",
+              "-18",
+              "0",
+              "-223",
+              "-236",
+              "55"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "203",
+              "190",
+              "86",
+              "0",
+              "-327",
+              "-340",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "-210",
+              "-223",
+              "-327",
+              "0",
+              "86",
+              "73",
+              "364"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "-223",
+              "-236",
+              "-340",
+              "0",
+              "99",
+              "86",
+              "377"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "68",
+              "55",
+              "-49",
+              "0",
+              "-192",
+              "-205",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "89",
+              "76",
+              "-25",
+              "3",
+              "-213",
+              "-226",
+              "62"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "89",
+              "76",
+              "86",
+              "114",
+              "-213",
+              "-226",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "89",
+              "76",
+              "58",
+              "86",
+              "-213",
+              "-226",
+              "-21"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "110",
+              "89",
+              "76",
+              "-49",
+              "-21",
+              "-213",
+              "-226",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "102",
+              "89",
+              "-12",
+              "3",
+              "-226",
+              "-239",
+              "49"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-12",
+              "102",
+              "89",
+              "86",
+              "101",
+              "-226",
+              "-239",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "102",
+              "89",
+              "71",
+              "86",
+              "-226",
+              "-239",
+              "-34"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "123",
+              "102",
+              "89",
+              "-49",
+              "-34",
+              "-226",
+              "-239",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "203",
+              "190",
+              "89",
+              "3",
+              "-327",
+              "-340",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-31",
+              "86",
+              "73",
+              "89",
+              "120",
+              "-210",
+              "-223",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-18",
+              "99",
+              "86",
+              "89",
+              "107",
+              "-223",
+              "-236",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "120",
+              "107",
+              "89",
+              "86",
+              "-244",
+              "-257",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-327",
+              "-210",
+              "-223",
+              "89",
+              "416",
+              "86",
+              "73",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-340",
+              "-223",
+              "-236",
+              "89",
+              "429",
+              "99",
+              "86",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "86",
+              "73",
+              "58",
+              "89",
+              "-210",
+              "-223",
+              "-21"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "99",
+              "86",
+              "71",
+              "89",
+              "-223",
+              "-236",
+              "-34"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "114",
+              "101",
+              "86",
+              "89",
+              "-238",
+              "-251",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-210",
+              "-223",
+              "-238",
+              "89",
+              "86",
+              "73",
+              "275"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-223",
+              "-236",
+              "-251",
+              "89",
+              "99",
+              "86",
+              "288"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "0",
+              "-21",
+              "-34",
+              "-49",
+              "89",
+              "-103",
+              "-116",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "-213",
+              "-226",
+              "-327",
+              "3",
+              "89",
+              "76",
+              "364"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-327",
+              "-213",
+              "-226",
+              "86",
+              "416",
+              "89",
+              "76",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "-213",
+              "-226",
+              "-244",
+              "86",
+              "89",
+              "76",
+              "281"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-192",
+              "-213",
+              "-226",
+              "-49",
+              "281",
+              "89",
+              "76",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "-226",
+              "-239",
+              "-340",
+              "3",
+              "102",
+              "89",
+              "377"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-340",
+              "-226",
+              "-239",
+              "86",
+              "429",
+              "102",
+              "89",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "-226",
+              "-239",
+              "-257",
+              "86",
+              "102",
+              "89",
+              "294"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-205",
+              "-226",
+              "-239",
+              "-49",
+              "294",
+              "102",
+              "89",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "62",
+              "49",
+              "-52",
+              "3",
+              "-186",
+              "-199",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "110",
+              "86",
+              "73",
+              "-52",
+              "-21",
+              "-210",
+              "-223",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "123",
+              "99",
+              "86",
+              "-52",
+              "-34",
+              "-223",
+              "-236",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "3",
+              "-21",
+              "-34",
+              "-52",
+              "86",
+              "-103",
+              "-116",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-186",
+              "-210",
+              "-223",
+              "-52",
+              "275",
+              "86",
+              "73",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-199",
+              "-223",
+              "-236",
+              "-52",
+              "288",
+              "99",
+              "86",
+              "89"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      }
+    ],
+    "corner_only_local_counterexamples": {
+      "euclidean": {
+        "energy": "43044",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-25",
+          "-38",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      },
+      "explicit_fold_square": {
+        "energy": "489184",
+        "parameters": [
+          2,
+          -2
+        ],
+        "digits": [
+          "-2",
+          "-21",
+          "-34",
+          "-47",
+          "91",
+          "-103",
+          "-116",
+          "84"
+        ]
+      },
+      "explicit_fold_ward_pair": {
+        "energy": "3155532",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-25",
+          "-38",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      },
+      "coxeter_square": {
+        "energy": "690410",
+        "parameters": [
+          -2,
+          -2
+        ],
+        "digits": [
+          "2",
+          "-17",
+          "-30",
+          "-47",
+          "87",
+          "-107",
+          "-120",
+          "84"
+        ]
+      },
+      "coxeter_ward_pair": {
+        "energy": "2913500",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-2",
+          "-25",
+          "-38",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      }
+    }
+  },
+  "muon_frustration": {
+    "original": [
+      "1",
+      "-1",
+      "-22",
+      "35",
+      "9",
+      "-85",
+      "-53",
+      "116"
+    ],
+    "rhs": [
+      "0",
+      "130",
+      "165",
+      "-947",
+      "237",
+      "85",
+      "-17",
+      "124"
+    ],
+    "corners": [
+      "0",
+      "130",
+      "237",
+      "85",
+      "-17",
+      "124"
+    ],
+    "sum": "0",
+    "integer_E8_member": true,
+    "energies": {
+      "euclidean": "25282",
+      "explicit_fold_square": "424138",
+      "explicit_fold_ward_pair": "1700358",
+      "coxeter_square": "202196",
+      "coxeter_ward_pair": "1954006"
+    },
+    "placement_tests": [
+      {
+        "source_slots": [
+          5,
+          8
+        ],
+        "assigned_values": [
+          "9",
+          "116"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "25282",
+            "minimum_energy": "25282",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_square": {
+            "original_energy": "424138",
+            "minimum_energy": "424138",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "1700358",
+            "minimum_energy": "1700358",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_square": {
+            "original_energy": "202196",
+            "minimum_energy": "202196",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "1954006",
+            "minimum_energy": "1954006",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "116",
+              "95",
+              "144",
+              "1",
+              "-202",
+              "-170",
+              "7"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "137",
+              "116",
+              "165",
+              "1",
+              "-223",
+              "-191",
+              "-14"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "88",
+              "67",
+              "116",
+              "1",
+              "-174",
+              "-142",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "-202",
+              "-223",
+              "-174",
+              "1",
+              "116",
+              "148",
+              "325"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "-170",
+              "-191",
+              "-142",
+              "1",
+              "84",
+              "116",
+              "293"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "9",
+              "7",
+              "-14",
+              "35",
+              "1",
+              "-93",
+              "-61",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "9",
+              "-12",
+              "-70",
+              "-106",
+              "-95",
+              "-63",
+              "221"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-70",
+              "9",
+              "-12",
+              "116",
+              "80",
+              "-95",
+              "-63",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "9",
+              "-12",
+              "152",
+              "116",
+              "-95",
+              "-63",
+              "-1"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "11",
+              "9",
+              "-12",
+              "35",
+              "-1",
+              "-95",
+              "-63",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "30",
+              "9",
+              "-49",
+              "-106",
+              "-116",
+              "-84",
+              "200"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-49",
+              "30",
+              "9",
+              "116",
+              "59",
+              "-116",
+              "-84",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "30",
+              "9",
+              "173",
+              "116",
+              "-116",
+              "-84",
+              "-22"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "32",
+              "30",
+              "9",
+              "35",
+              "-22",
+              "-116",
+              "-84",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "88",
+              "67",
+              "9",
+              "-106",
+              "-174",
+              "-142",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "144",
+              "116",
+              "95",
+              "9",
+              "-134",
+              "-202",
+              "-170",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "165",
+              "137",
+              "116",
+              "9",
+              "-155",
+              "-223",
+              "-191",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "-134",
+              "-155",
+              "9",
+              "116",
+              "48",
+              "80",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-174",
+              "-202",
+              "-223",
+              "9",
+              "184",
+              "116",
+              "148",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-142",
+              "-170",
+              "-191",
+              "9",
+              "152",
+              "84",
+              "116",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "116",
+              "95",
+              "152",
+              "9",
+              "-202",
+              "-170",
+              "-1"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "137",
+              "116",
+              "173",
+              "9",
+              "-223",
+              "-191",
+              "-22"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "80",
+              "59",
+              "116",
+              "9",
+              "-166",
+              "-134",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-202",
+              "-223",
+              "-166",
+              "9",
+              "116",
+              "148",
+              "317"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-170",
+              "-191",
+              "-134",
+              "9",
+              "84",
+              "116",
+              "285"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-1",
+              "-22",
+              "35",
+              "9",
+              "-85",
+              "-53",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "-95",
+              "-116",
+              "-174",
+              "-106",
+              "9",
+              "41",
+              "325"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-174",
+              "-95",
+              "-116",
+              "116",
+              "184",
+              "9",
+              "41",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "-95",
+              "-116",
+              "48",
+              "116",
+              "9",
+              "41",
+              "103"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-93",
+              "-95",
+              "-116",
+              "35",
+              "103",
+              "9",
+              "41",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "-63",
+              "-84",
+              "-142",
+              "-106",
+              "-23",
+              "9",
+              "293"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-142",
+              "-63",
+              "-84",
+              "116",
+              "152",
+              "-23",
+              "9",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "-63",
+              "-84",
+              "80",
+              "116",
+              "-23",
+              "9",
+              "71"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-61",
+              "-63",
+              "-84",
+              "35",
+              "71",
+              "-23",
+              "9",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "116",
+              "221",
+              "200",
+              "142",
+              "-106",
+              "-307",
+              "-275",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "11",
+              "116",
+              "95",
+              "142",
+              "-1",
+              "-202",
+              "-170",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "32",
+              "137",
+              "116",
+              "142",
+              "-22",
+              "-223",
+              "-191",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "-106",
+              "-1",
+              "-22",
+              "142",
+              "116",
+              "-85",
+              "-53",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-307",
+              "-202",
+              "-223",
+              "142",
+              "317",
+              "116",
+              "148",
+              "9"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-275",
+              "-170",
+              "-191",
+              "142",
+              "285",
+              "84",
+              "116",
+              "9"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      },
+      {
+        "source_slots": [
+          4,
+          7
+        ],
+        "assigned_values": [
+          "35",
+          "-53"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "25282",
+            "minimum_energy": "24190",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  7
+                ],
+                "digits": [
+                  "-25",
+                  "-1",
+                  "-22",
+                  "61",
+                  "35",
+                  "-85",
+                  "-53",
+                  "90"
+                ]
+              }
+            ],
+            "lower_candidates": 5,
+            "canonical_minimizes_all_placements": false
+          },
+          "explicit_fold_square": {
+            "original_energy": "424138",
+            "minimum_energy": "372450",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  7
+                ],
+                "digits": [
+                  "-25",
+                  "-1",
+                  "-22",
+                  "61",
+                  "35",
+                  "-85",
+                  "-53",
+                  "90"
+                ]
+              }
+            ],
+            "lower_candidates": 5,
+            "canonical_minimizes_all_placements": false
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "1700358",
+            "minimum_energy": "1665050",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  7
+                ],
+                "digits": [
+                  "-25",
+                  "-1",
+                  "-22",
+                  "61",
+                  "35",
+                  "-85",
+                  "-53",
+                  "90"
+                ]
+              }
+            ],
+            "lower_candidates": 5,
+            "canonical_minimizes_all_placements": false
+          },
+          "coxeter_square": {
+            "original_energy": "202196",
+            "minimum_energy": "202196",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  4,
+                  7
+                ],
+                "digits": [
+                  "1",
+                  "-1",
+                  "-22",
+                  "35",
+                  "9",
+                  "-85",
+                  "-53",
+                  "116"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "1954006",
+            "minimum_energy": "1809706",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  7
+                ],
+                "digits": [
+                  "-25",
+                  "-1",
+                  "-22",
+                  "61",
+                  "35",
+                  "-85",
+                  "-53",
+                  "90"
+                ]
+              }
+            ],
+            "lower_candidates": 5,
+            "canonical_minimizes_all_placements": false
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "-53",
+              "-74",
+              "-51",
+              "-25",
+              "-33",
+              "-1",
+              "202"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "-32",
+              "-53",
+              "-30",
+              "-25",
+              "-54",
+              "-22",
+              "181"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "-55",
+              "-76",
+              "-53",
+              "-25",
+              "-31",
+              "1",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "-33",
+              "-54",
+              "-31",
+              "-25",
+              "-53",
+              "-21",
+              "182"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "-1",
+              "-22",
+              "1",
+              "-25",
+              "-85",
+              "-53",
+              "150"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "35",
+              "202",
+              "181",
+              "204",
+              "-25",
+              "-288",
+              "-256",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "35",
+              "14",
+              "125",
+              "63",
+              "-121",
+              "-89",
+              "26"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "125",
+              "35",
+              "14",
+              "-53",
+              "-115",
+              "-121",
+              "-89",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "35",
+              "14",
+              "9",
+              "-53",
+              "-121",
+              "-89",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-132",
+              "35",
+              "14",
+              "204",
+              "142",
+              "-121",
+              "-89",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "56",
+              "35",
+              "146",
+              "63",
+              "-142",
+              "-110",
+              "5"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "146",
+              "56",
+              "35",
+              "-53",
+              "-136",
+              "-142",
+              "-110",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "56",
+              "35",
+              "30",
+              "-53",
+              "-142",
+              "-110",
+              "121"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-111",
+              "56",
+              "35",
+              "204",
+              "121",
+              "-142",
+              "-110",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "-55",
+              "-76",
+              "35",
+              "63",
+              "-31",
+              "1",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-51",
+              "-53",
+              "-74",
+              "35",
+              "61",
+              "-33",
+              "-1",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-30",
+              "-32",
+              "-53",
+              "35",
+              "40",
+              "-54",
+              "-22",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "61",
+              "40",
+              "35",
+              "-53",
+              "-147",
+              "-115",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-31",
+              "-33",
+              "-54",
+              "35",
+              "41",
+              "-53",
+              "-21",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-1",
+              "-22",
+              "35",
+              "9",
+              "-85",
+              "-53",
+              "116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "-53",
+              "-74",
+              "9",
+              "35",
+              "-33",
+              "-1",
+              "142"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "-32",
+              "-53",
+              "30",
+              "35",
+              "-54",
+              "-22",
+              "121"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "-115",
+              "-136",
+              "-53",
+              "35",
+              "29",
+              "61",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "-33",
+              "-54",
+              "29",
+              "35",
+              "-53",
+              "-21",
+              "122"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "-1",
+              "-22",
+              "61",
+              "35",
+              "-85",
+              "-53",
+              "90"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-25",
+              "142",
+              "121",
+              "204",
+              "35",
+              "-228",
+              "-196",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "-121",
+              "-142",
+              "-31",
+              "63",
+              "35",
+              "67",
+              "182"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-31",
+              "-121",
+              "-142",
+              "-53",
+              "41",
+              "35",
+              "67",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "-121",
+              "-142",
+              "-147",
+              "-53",
+              "35",
+              "67",
+              "298"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-288",
+              "-121",
+              "-142",
+              "204",
+              "298",
+              "35",
+              "67",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "-89",
+              "-110",
+              "1",
+              "63",
+              "3",
+              "35",
+              "150"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "1",
+              "-89",
+              "-110",
+              "-53",
+              "9",
+              "3",
+              "35",
+              "204"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "-89",
+              "-110",
+              "-115",
+              "-53",
+              "3",
+              "35",
+              "266"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-256",
+              "-89",
+              "-110",
+              "204",
+              "266",
+              "3",
+              "35",
+              "-53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-53",
+              "26",
+              "5",
+              "116",
+              "63",
+              "-112",
+              "-80",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-132",
+              "-53",
+              "-74",
+              "116",
+              "142",
+              "-33",
+              "-1",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-111",
+              "-32",
+              "-53",
+              "116",
+              "121",
+              "-54",
+              "-22",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "63",
+              "142",
+              "121",
+              "116",
+              "-53",
+              "-228",
+              "-196",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-112",
+              "-33",
+              "-54",
+              "116",
+              "122",
+              "-53",
+              "-21",
+              "35"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-80",
+              "-1",
+              "-22",
+              "116",
+              "90",
+              "-85",
+              "-53",
+              "35"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      }
+    ],
+    "corner_only_local_counterexamples": {
+      "euclidean": {
+        "energy": "24798",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-1",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "explicit_fold_square": {
+        "energy": "416226",
+        "parameters": [
+          2,
+          -2
+        ],
+        "digits": [
+          "-1",
+          "-1",
+          "-22",
+          "37",
+          "11",
+          "-85",
+          "-53",
+          "114"
+        ]
+      },
+      "explicit_fold_ward_pair": {
+        "energy": "1664506",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-1",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "coxeter_square": {
+        "energy": "199652",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-1",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      },
+      "coxeter_ward_pair": {
+        "energy": "1915082",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "-1",
+          "-5",
+          "-26",
+          "33",
+          "11",
+          "-81",
+          "-49",
+          "118"
+        ]
+      }
+    }
+  },
+  "tau_frustration": {
+    "original": [
+      "37",
+      "53",
+      "3",
+      "-49",
+      "89",
+      "-103",
+      "-116",
+      "86"
+    ],
+    "rhs": [
+      "0",
+      "-26",
+      "-341",
+      "-301",
+      "87",
+      "239",
+      "-128",
+      "228"
+    ],
+    "corners": [
+      "0",
+      "-26",
+      "87",
+      "239",
+      "-128",
+      "228"
+    ],
+    "sum": "0",
+    "integer_E8_member": true,
+    "energies": {
+      "euclidean": "45970",
+      "explicit_fold_square": "528062",
+      "explicit_fold_ward_pair": "3369622",
+      "coxeter_square": "583040",
+      "coxeter_ward_pair": "3306790"
+    },
+    "placement_tests": [
+      {
+        "source_slots": [
+          5,
+          8
+        ],
+        "assigned_values": [
+          "89",
+          "86"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 16,
+          "singular_consistent": 0
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "45970",
+            "minimum_energy": "45970",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "37",
+                  "53",
+                  "3",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_square": {
+            "original_energy": "528062",
+            "minimum_energy": "528062",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "37",
+                  "53",
+                  "3",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "3369622",
+            "minimum_energy": "3369622",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "37",
+                  "53",
+                  "3",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_square": {
+            "original_energy": "583040",
+            "minimum_energy": "583040",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "37",
+                  "53",
+                  "3",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "3306790",
+            "minimum_energy": "3306790",
+            "canonical_minimizes": true,
+            "minimizers": [
+              {
+                "slots": [
+                  5,
+                  8
+                ],
+                "digits": [
+                  "37",
+                  "53",
+                  "3",
+                  "-49",
+                  "89",
+                  "-103",
+                  "-116",
+                  "86"
+                ]
+              }
+            ],
+            "lower_candidates": 0,
+            "canonical_minimizes_all_placements": true
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "86",
+              "36",
+              "-68",
+              "37",
+              "-136",
+              "-149",
+              "105"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "136",
+              "86",
+              "-18",
+              "37",
+              "-186",
+              "-199",
+              "55"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "240",
+              "190",
+              "86",
+              "37",
+              "-290",
+              "-303",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "-136",
+              "-186",
+              "-290",
+              "37",
+              "86",
+              "73",
+              "327"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "-149",
+              "-199",
+              "-303",
+              "37",
+              "99",
+              "86",
+              "340"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "89",
+              "105",
+              "55",
+              "-49",
+              "37",
+              "-155",
+              "-168",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "89",
+              "39",
+              "-62",
+              "40",
+              "-139",
+              "-152",
+              "99"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-62",
+              "89",
+              "39",
+              "86",
+              "188",
+              "-139",
+              "-152",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "89",
+              "39",
+              "-16",
+              "86",
+              "-139",
+              "-152",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "89",
+              "39",
+              "-49",
+              "53",
+              "-139",
+              "-152",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "139",
+              "89",
+              "-12",
+              "40",
+              "-189",
+              "-202",
+              "49"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-12",
+              "139",
+              "89",
+              "86",
+              "138",
+              "-189",
+              "-202",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "139",
+              "89",
+              "34",
+              "86",
+              "-189",
+              "-202",
+              "3"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "123",
+              "139",
+              "89",
+              "-49",
+              "3",
+              "-189",
+              "-202",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "240",
+              "190",
+              "89",
+              "40",
+              "-290",
+              "-303",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-68",
+              "86",
+              "36",
+              "89",
+              "194",
+              "-136",
+              "-149",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-18",
+              "136",
+              "86",
+              "89",
+              "144",
+              "-186",
+              "-199",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "194",
+              "144",
+              "89",
+              "86",
+              "-244",
+              "-257",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-290",
+              "-136",
+              "-186",
+              "89",
+              "416",
+              "86",
+              "73",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-303",
+              "-149",
+              "-199",
+              "89",
+              "429",
+              "99",
+              "86",
+              "-52"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "86",
+              "36",
+              "-16",
+              "89",
+              "-136",
+              "-149",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "136",
+              "86",
+              "34",
+              "89",
+              "-186",
+              "-199",
+              "3"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "188",
+              "138",
+              "86",
+              "89",
+              "-238",
+              "-251",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "-136",
+              "-186",
+              "-238",
+              "89",
+              "86",
+              "73",
+              "275"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "-149",
+              "-199",
+              "-251",
+              "89",
+              "99",
+              "86",
+              "288"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "37",
+              "53",
+              "3",
+              "-49",
+              "89",
+              "-103",
+              "-116",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "-139",
+              "-189",
+              "-290",
+              "40",
+              "89",
+              "76",
+              "327"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-290",
+              "-139",
+              "-189",
+              "86",
+              "416",
+              "89",
+              "76",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "-139",
+              "-189",
+              "-244",
+              "86",
+              "89",
+              "76",
+              "281"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-155",
+              "-139",
+              "-189",
+              "-49",
+              "281",
+              "89",
+              "76",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "-152",
+              "-202",
+              "-303",
+              "40",
+              "102",
+              "89",
+              "340"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-303",
+              "-152",
+              "-202",
+              "86",
+              "429",
+              "102",
+              "89",
+              "-49"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "-152",
+              "-202",
+              "-257",
+              "86",
+              "102",
+              "89",
+              "294"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-168",
+              "-152",
+              "-202",
+              "-49",
+              "294",
+              "102",
+              "89",
+              "86"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "86",
+              "99",
+              "49",
+              "-52",
+              "40",
+              "-149",
+              "-162",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "86",
+              "36",
+              "-52",
+              "53",
+              "-136",
+              "-149",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "123",
+              "136",
+              "86",
+              "-52",
+              "3",
+              "-186",
+              "-199",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "40",
+              "53",
+              "3",
+              "-52",
+              "86",
+              "-103",
+              "-116",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-149",
+              "-136",
+              "-186",
+              "-52",
+              "275",
+              "86",
+              "73",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-162",
+              "-149",
+              "-199",
+              "-52",
+              "288",
+              "99",
+              "86",
+              "89"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {},
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      },
+      {
+        "source_slots": [
+          2,
+          7
+        ],
+        "assigned_values": [
+          "53",
+          "-116"
+        ],
+        "counts": {
+          "integer": 40,
+          "noninteger": 0,
+          "inconsistent": 14,
+          "singular_consistent": 2
+        },
+        "rankings": {
+          "euclidean": {
+            "original_energy": "45970",
+            "minimum_energy": "44848",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  8,
+                  7
+                ],
+                "digits": [
+                  "4",
+                  "53",
+                  "3",
+                  "-16",
+                  "122",
+                  "-103",
+                  "-116",
+                  "53"
+                ]
+              }
+            ],
+            "lower_candidates": 1,
+            "canonical_minimizes_all_placements": false
+          },
+          "explicit_fold_square": {
+            "original_energy": "528062",
+            "minimum_energy": "467408",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  8,
+                  7
+                ],
+                "digits": [
+                  "4",
+                  "53",
+                  "3",
+                  "-16",
+                  "122",
+                  "-103",
+                  "-116",
+                  "53"
+                ]
+              }
+            ],
+            "lower_candidates": 2,
+            "canonical_minimizes_all_placements": false
+          },
+          "explicit_fold_ward_pair": {
+            "original_energy": "3369622",
+            "minimum_energy": "3341968",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  8,
+                  7
+                ],
+                "digits": [
+                  "4",
+                  "53",
+                  "3",
+                  "-16",
+                  "122",
+                  "-103",
+                  "-116",
+                  "53"
+                ]
+              }
+            ],
+            "lower_candidates": 1,
+            "canonical_minimizes_all_placements": false
+          },
+          "coxeter_square": {
+            "original_energy": "583040",
+            "minimum_energy": "570896",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  8,
+                  7
+                ],
+                "digits": [
+                  "4",
+                  "53",
+                  "3",
+                  "-16",
+                  "122",
+                  "-103",
+                  "-116",
+                  "53"
+                ]
+              }
+            ],
+            "lower_candidates": 2,
+            "canonical_minimizes_all_placements": false
+          },
+          "coxeter_ward_pair": {
+            "original_energy": "3306790",
+            "minimum_energy": "3223696",
+            "canonical_minimizes": false,
+            "minimizers": [
+              {
+                "slots": [
+                  8,
+                  7
+                ],
+                "digits": [
+                  "4",
+                  "53",
+                  "3",
+                  "-16",
+                  "122",
+                  "-103",
+                  "-116",
+                  "53"
+                ]
+              }
+            ],
+            "lower_candidates": 1,
+            "canonical_minimizes_all_placements": false
+          }
+        },
+        "systems": [
+          {
+            "slots": [
+              1,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "-116",
+              "-166",
+              "-234",
+              "73",
+              "66",
+              "53",
+              "271"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "-66",
+              "-116",
+              "-184",
+              "73",
+              "16",
+              "3",
+              "221"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "2",
+              "-48",
+              "-116",
+              "73",
+              "-52",
+              "-65",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              5
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              1,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "66",
+              "16",
+              "-52",
+              "73",
+              "-116",
+              "-129",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "53",
+              "3",
+              "-65",
+              "73",
+              "-103",
+              "-116",
+              "102"
+            ]
+          },
+          {
+            "slots": [
+              1,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "53",
+              "271",
+              "221",
+              "153",
+              "73",
+              "-321",
+              "-334",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "53",
+              "3",
+              "104",
+              "242",
+              "-103",
+              "-116",
+              "-67"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "104",
+              "53",
+              "3",
+              "-116",
+              "22",
+              "-103",
+              "-116",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "53",
+              "3",
+              "-254",
+              "-116",
+              "-103",
+              "-116",
+              "291"
+            ]
+          },
+          {
+            "slots": [
+              2,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              2,
+              7
+            ],
+            "status": "singular_consistent"
+          },
+          {
+            "slots": [
+              2,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-165",
+              "53",
+              "3",
+              "153",
+              "291",
+              "-103",
+              "-116",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "103",
+              "53",
+              "154",
+              "242",
+              "-153",
+              "-166",
+              "-117"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "154",
+              "103",
+              "53",
+              "-116",
+              "-28",
+              "-153",
+              "-166",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "103",
+              "53",
+              "-204",
+              "-116",
+              "-153",
+              "-166",
+              "241"
+            ]
+          },
+          {
+            "slots": [
+              3,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              3,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-115",
+              "103",
+              "53",
+              "153",
+              "241",
+              "-153",
+              "-166",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "2",
+              "-48",
+              "53",
+              "242",
+              "-52",
+              "-65",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-234",
+              "-116",
+              "-166",
+              "53",
+              "360",
+              "66",
+              "53",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-184",
+              "-66",
+              "-116",
+              "53",
+              "310",
+              "16",
+              "3",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "360",
+              "310",
+              "53",
+              "-116",
+              "-410",
+              "-423",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "-52",
+              "66",
+              "16",
+              "53",
+              "178",
+              "-116",
+              "-129",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "-65",
+              "53",
+              "3",
+              "53",
+              "191",
+              "-103",
+              "-116",
+              "-16"
+            ]
+          },
+          {
+            "slots": [
+              4,
+              8
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              1
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              5,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "-116",
+              "-166",
+              "-254",
+              "53",
+              "66",
+              "53",
+              "291"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "-66",
+              "-116",
+              "-204",
+              "53",
+              "16",
+              "3",
+              "241"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "22",
+              "-28",
+              "-116",
+              "53",
+              "-72",
+              "-85",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "66",
+              "16",
+              "-72",
+              "53",
+              "-116",
+              "-129",
+              "109"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "53",
+              "3",
+              "-85",
+              "53",
+              "-103",
+              "-116",
+              "122"
+            ]
+          },
+          {
+            "slots": [
+              5,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "73",
+              "291",
+              "241",
+              "153",
+              "53",
+              "-341",
+              "-354",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "-103",
+              "-153",
+              "-52",
+              "242",
+              "53",
+              "40",
+              "89"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              2
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-52",
+              "-103",
+              "-153",
+              "-116",
+              "178",
+              "53",
+              "40",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "-103",
+              "-153",
+              "-410",
+              "-116",
+              "53",
+              "40",
+              "447"
+            ]
+          },
+          {
+            "slots": [
+              6,
+              7
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              6,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-321",
+              "-103",
+              "-153",
+              "153",
+              "447",
+              "53",
+              "40",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "-116",
+              "-166",
+              "-65",
+              "242",
+              "66",
+              "53",
+              "102"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              2
+            ],
+            "status": "singular_consistent"
+          },
+          {
+            "slots": [
+              7,
+              3
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              4
+            ],
+            "status": "integer",
+            "digits": [
+              "-65",
+              "-116",
+              "-166",
+              "-116",
+              "191",
+              "66",
+              "53",
+              "153"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "-116",
+              "-166",
+              "-423",
+              "-116",
+              "66",
+              "53",
+              "460"
+            ]
+          },
+          {
+            "slots": [
+              7,
+              6
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              7,
+              8
+            ],
+            "status": "integer",
+            "digits": [
+              "-334",
+              "-116",
+              "-166",
+              "153",
+              "460",
+              "66",
+              "53",
+              "-116"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              1
+            ],
+            "status": "integer",
+            "digits": [
+              "-116",
+              "-67",
+              "-117",
+              "-16",
+              "242",
+              "17",
+              "4",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              2
+            ],
+            "status": "integer",
+            "digits": [
+              "-165",
+              "-116",
+              "-166",
+              "-16",
+              "291",
+              "66",
+              "53",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              3
+            ],
+            "status": "integer",
+            "digits": [
+              "-115",
+              "-66",
+              "-116",
+              "-16",
+              "241",
+              "16",
+              "3",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              4
+            ],
+            "status": "inconsistent"
+          },
+          {
+            "slots": [
+              8,
+              5
+            ],
+            "status": "integer",
+            "digits": [
+              "242",
+              "291",
+              "241",
+              "-16",
+              "-116",
+              "-341",
+              "-354",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              6
+            ],
+            "status": "integer",
+            "digits": [
+              "17",
+              "66",
+              "16",
+              "-16",
+              "109",
+              "-116",
+              "-129",
+              "53"
+            ]
+          },
+          {
+            "slots": [
+              8,
+              7
+            ],
+            "status": "integer",
+            "digits": [
+              "4",
+              "53",
+              "3",
+              "-16",
+              "122",
+              "-103",
+              "-116",
+              "53"
+            ]
+          }
+        ],
+        "balanced_anchor_preserving_counterexamples": {
+          "euclidean": {
+            "energy": "45654",
+            "parameters": [
+              2,
+              -2
+            ],
+            "digits": [
+              "35",
+              "53",
+              "3",
+              "-47",
+              "91",
+              "-103",
+              "-116",
+              "84"
+            ]
+          },
+          "explicit_fold_square": {
+            "energy": "519302",
+            "parameters": [
+              2,
+              -2
+            ],
+            "digits": [
+              "35",
+              "53",
+              "3",
+              "-47",
+              "91",
+              "-103",
+              "-116",
+              "84"
+            ]
+          },
+          "explicit_fold_ward_pair": {
+            "energy": "3352322",
+            "parameters": [
+              2,
+              -2
+            ],
+            "digits": [
+              "35",
+              "53",
+              "3",
+              "-47",
+              "91",
+              "-103",
+              "-116",
+              "84"
+            ]
+          },
+          "coxeter_square": {
+            "energy": "578956",
+            "parameters": [
+              2,
+              -2
+            ],
+            "digits": [
+              "35",
+              "53",
+              "3",
+              "-47",
+              "91",
+              "-103",
+              "-116",
+              "84"
+            ]
+          },
+          "coxeter_ward_pair": {
+            "energy": "3284146",
+            "parameters": [
+              2,
+              -2
+            ],
+            "digits": [
+              "35",
+              "53",
+              "3",
+              "-47",
+              "91",
+              "-103",
+              "-116",
+              "84"
+            ]
+          }
+        },
+        "scope": "Corner values and anchor values are granted from the known array. Rankings compare full-rank integer solutions; any singular consistent families are explicitly counted, not silently discarded. A lower-energy full-rank witness already disproves global minimality."
+      }
+    ],
+    "corner_only_local_counterexamples": {
+      "euclidean": {
+        "energy": "44598",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "35",
+          "49",
+          "-1",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      },
+      "explicit_fold_square": {
+        "energy": "515350",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "35",
+          "49",
+          "-1",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      },
+      "explicit_fold_ward_pair": {
+        "energy": "3265570",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "35",
+          "49",
+          "-1",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      },
+      "coxeter_square": {
+        "energy": "578956",
+        "parameters": [
+          2,
+          -2
+        ],
+        "digits": [
+          "35",
+          "53",
+          "3",
+          "-47",
+          "91",
+          "-103",
+          "-116",
+          "84"
+        ]
+      },
+      "coxeter_ward_pair": {
+        "energy": "3188114",
+        "parameters": [
+          2,
+          2
+        ],
+        "digits": [
+          "35",
+          "49",
+          "-1",
+          "-51",
+          "91",
+          "-99",
+          "-112",
+          "88"
+        ]
+      }
+    }
+  },
+  "status": "All assertions passed. Exact finite tests; inherited inputs explicit; no experimental target or mass fit used in ranking."
+}

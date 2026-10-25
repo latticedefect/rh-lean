@@ -1,0 +1,224 @@
+{
+  "receipt": "188_pentagonal_hexagonal_cubic_sheet_selection",
+  "packing_cascade": [
+    {
+      "stage": "pentagonal",
+      "exact_object": "golden jitterbug icosahedron",
+      "local_degree": "5"
+    },
+    {
+      "stage": "hexagonal",
+      "exact_object": "six FCC roots perpendicular to [111]",
+      "directions": "6",
+      "root_system": "A2"
+    },
+    {
+      "stage": "cubic",
+      "exact_object": "FCC cuboctahedron",
+      "local_degree": "4",
+      "triangular_face_normals": "eight cube vertices"
+    },
+    {
+      "stage": "sheet",
+      "exact_object": "rank-two tetrahedral face endpoint",
+      "rank": "2",
+      "surviving_antipode_odd_modes": "2"
+    }
+  ],
+  "axis_selection": {
+    "axis": "[111]",
+    "cubic_odd_basis": [
+      "x",
+      "y",
+      "z",
+      "xyz"
+    ],
+    "surviving_transverse_modes": [
+      "x-y",
+      "y-z"
+    ],
+    "kernel_modes": [
+      "x+y+z",
+      "xyz"
+    ],
+    "quotient_dimension": "2"
+  },
+  "brandt_bridge": {
+    "equation": "W I = I A",
+    "intertwiner_rank": 6,
+    "kernel_dimension": "2",
+    "constant_image": "Brandt photon",
+    "odd_image": "two-dimensional golden sector",
+    "induced_matrix": "[ 0 -1]\n[-1 -1]",
+    "induced_characteristic_polynomial": "x^2 + x - 1"
+  },
+  "status_boundary": {
+    "exact": "the four finite geometries, the A2 [111] layer, the cubic odd-mode split, the selected rank-six intertwiner, Ward zero mode, and golden odd dynamics",
+    "identification": "the physical temporal order pentagonal to hexagonal to cubic to sheet",
+    "open": "a free energy or field equation deriving the stage order, the Lorentzian/null metric, global horizon gluing, and physical CPT"
+  },
+  "checks": [
+    {
+      "name": "golden_jitterbug_has_twelve_vertices",
+      "passed": true
+    },
+    {
+      "name": "golden_jitterbug_is_locally_pentagonal_degree_five",
+      "passed": true
+    },
+    {
+      "name": "fcc_cuboctahedron_has_twelve_vertices",
+      "passed": true
+    },
+    {
+      "name": "fcc_cuboctahedron_has_cubic_phase_degree_four",
+      "passed": true
+    },
+    {
+      "name": "six_fcc_directions_lie_in_111_plane",
+      "passed": true
+    },
+    {
+      "name": "111_layer_is_a_six_cycle",
+      "passed": true
+    },
+    {
+      "name": "111_layer_is_A2_root_hexagon",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_endpoint_is_rank_two_sheet",
+      "passed": true
+    },
+    {
+      "name": "sheet_difference_roots_are_the_same_A2_hexagon",
+      "passed": true
+    },
+    {
+      "name": "cube_normal_antipode_is_involution",
+      "passed": true
+    },
+    {
+      "name": "cube_normal_parity_is_four_even_four_odd",
+      "passed": true
+    },
+    {
+      "name": "x_y_z_xyz_span_full_cubic_odd_space",
+      "passed": true
+    },
+    {
+      "name": "hexagonal_axis_split_is_two_plus_one_plus_one",
+      "passed": true
+    },
+    {
+      "name": "coordinate_three_cycle_has_order_three",
+      "passed": true
+    },
+    {
+      "name": "hexagonal_C3_preserves_transverse_plane",
+      "passed": true
+    },
+    {
+      "name": "hexagonal_C3_fixes_longitudinal_and_pseudoscalar",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_00_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_01_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_02_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_03_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_04_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_05_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_06_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_07_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_08_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_09_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_10_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_11_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_12_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_13_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_W_column_14_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "brandt_sheet_parity_is_thirteen_plus_two",
+      "passed": true
+    },
+    {
+      "name": "brandt_odd_space_is_the_golden_sector",
+      "passed": true
+    },
+    {
+      "name": "cubic_axis_adapted_full_basis_is_invertible",
+      "passed": true
+    },
+    {
+      "name": "axis_selected_map_intertwines_antipodes",
+      "passed": true
+    },
+    {
+      "name": "axis_selected_map_has_maximal_rank_six",
+      "passed": true
+    },
+    {
+      "name": "axis_selected_kernel_is_longitudinal_plus_pseudoscalar",
+      "passed": true
+    },
+    {
+      "name": "two_transverse_modes_map_isomorphically_to_golden_sector",
+      "passed": true
+    },
+    {
+      "name": "constant_face_mode_maps_to_photon_and_Ward_zero",
+      "passed": true
+    },
+    {
+      "name": "transverse_sheet_dynamics_is_golden",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "f039e616789d011dd51c6bbb51134444ebcab6304240dc4a3d637ec2350f1ca0"
+}

@@ -1,0 +1,163 @@
+{
+  "experiment": "AM01",
+  "tier": "computation",
+  "source_sha256": "b2a61458cf5de0be8b3c1ca6dd07c5b69c05e6d728ea810bd45dff1d46ebeabc",
+  "comparator": "M_n = m_Pl sqrt(n), positive integer n, fixed unit spacing",
+  "planck_mass_GeV": "12208900000000000000",
+  "mass_inputs": "nominal observed reference values inherited from legacy script",
+  "mass_rows": [
+    {
+      "particle": "electron",
+      "nominal_mass_GeV": "5109989461/10000000000000",
+      "n_exact": "26111992291531070521/14905723921000000000000000000000000000000000000000000000000000000",
+      "n_decimal": "1.7518097363082826227933864333e-45",
+      "nominal_mass_squared_ratio_to_electron": "1"
+    },
+    {
+      "particle": "muon",
+      "nominal_mass_GeV": "211316751/2000000000",
+      "n_exact": "44654769253196001/596228956840000000000000000000000000000000000000000000000",
+      "n_decimal": "7.4895338008850273069538358049e-41",
+      "nominal_mass_squared_ratio_to_electron": "1116369231329900025000000/26111992291531070521"
+    },
+    {
+      "particle": "tau",
+      "nominal_mass_GeV": "88843/50000",
+      "n_exact": "7893078649/372643098025000000000000000000000000000000000000",
+      "n_decimal": "2.1181335950761300833836904928e-38",
+      "nominal_mass_squared_ratio_to_electron": "315723145960000000000000000/26111992291531070521"
+    },
+    {
+      "particle": "pion",
+      "nominal_mass_GeV": "13957039/100000000",
+      "n_exact": "194798937647521/1490572392100000000000000000000000000000000000000000000",
+      "n_decimal": "1.3068733775021660687311209727e-40",
+      "nominal_mass_squared_ratio_to_electron": "1947989376475210000000000/26111992291531070521"
+    },
+    {
+      "particle": "proton",
+      "nominal_mass_GeV": "117284011/125000000",
+      "n_exact": "13755539236248121/2329019362656250000000000000000000000000000000000000000",
+      "n_decimal": "5.9061506558536758236259030468e-39",
+      "nominal_mass_squared_ratio_to_electron": "88035451111987974400000000/26111992291531070521"
+    },
+    {
+      "particle": "neutron",
+      "nominal_mass_GeV": "939565421/1000000000",
+      "n_exact": "882783180338907241/149057239210000000000000000000000000000000000000000000000",
+      "n_decimal": "5.9224441900147765456523512113e-39",
+      "nominal_mass_squared_ratio_to_electron": "88278318033890724100000000/26111992291531070521"
+    },
+    {
+      "particle": "kaon",
+      "nominal_mass_GeV": "493677/1000000",
+      "n_exact": "243716980329/149057239210000000000000000000000000000000000000000",
+      "n_decimal": "1.6350563154174496265983806289e-39",
+      "nominal_mass_squared_ratio_to_electron": "24371698032900000000000000/26111992291531070521"
+    },
+    {
+      "particle": "W",
+      "nominal_mass_GeV": "8037/100",
+      "n_exact": "64593369/1490572392100000000000000000000000000000000",
+      "n_decimal": "4.3334607122970609325295311834e-35",
+      "nominal_mass_squared_ratio_to_electron": "645933690000000000000000000000/26111992291531070521"
+    },
+    {
+      "particle": "Z",
+      "nominal_mass_GeV": "227969/2500",
+      "n_exact": "51969864961/931607745062500000000000000000000000000000000",
+      "n_decimal": "5.5785136219013968144191015706e-35",
+      "nominal_mass_squared_ratio_to_electron": "831517839376000000000000000000/26111992291531070521"
+    },
+    {
+      "particle": "Higgs",
+      "nominal_mass_GeV": "501/4",
+      "n_exact": "251001/2384915827360000000000000000000000000000",
+      "n_decimal": "1.0524522380223682394606991863e-34",
+      "nominal_mass_squared_ratio_to_electron": "1568756250000000000000000000000/26111992291531070521"
+    }
+  ],
+  "checks": [
+    {
+      "name": "electron: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "muon: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "tau: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "pion: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "proton: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "neutron: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "kaon: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "W: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "Z: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "Higgs: below first positive comparator level",
+      "passed": true
+    },
+    {
+      "name": "golden ratio satisfies a polynomial over QQ",
+      "passed": true
+    },
+    {
+      "name": "sqrt(phi) has algebraic polynomial x^4-x^2-1",
+      "passed": true
+    },
+    {
+      "name": "Kerr horizon area factor",
+      "passed": true
+    },
+    {
+      "name": "Kerr temperature denominator",
+      "passed": true
+    },
+    {
+      "name": "extremal temperature numerator vanishes",
+      "passed": true
+    },
+    {
+      "name": "retrograde extremal ISCO frequency is negative",
+      "passed": true
+    },
+    {
+      "name": "one GeV gives n of order 1e-38",
+      "passed": true
+    },
+    {
+      "name": "large n increases rather than decreases mass",
+      "passed": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "boundaries": [
+    "No framework mass predictions were recomputed.",
+    "No numerical mass-ratio fit proves irrationality or transcendence.",
+    "Rational powers of an algebraic number remain algebraic.",
+    "Comparator failure does not prove a unique collective mass mechanism.",
+    "Zero Kerr temperature is not an interacting-cell stability proof."
+  ]
+}

@@ -1,0 +1,266 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+OAI.Bridge.HalfChain.Detector.PrincipalContours continued_source_slices_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_correction_ne_zero_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_slot_error_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.PrincipalSlotEstimate.regionSlot Q A η s w z + 1‖ ≤ 1440 * Q ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds combined_slot_bound_sharp_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.ProbePhysical.globalClosedCorrection η S s w z *
+      OAI.SevenEighths.ProbeFiniteProductBounds.slotMultiplier η J T (fun j P => ↑(b j P)) s w z‖ ≤
+  3 / 2 * ∏ j ∈ J, (1 + 1440 * Pmin ^ (-(1 / 2))) * ∑ P ∈ T j, b j P * ↑(Ideal.absNorm ↑P) ^ (z.re - 1)]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_z_shift_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSignalComparison exists_slotResidue_bound_half :: [DifferentiableOn ℂ H {s | 1 / 2 < s.re}, ∀ (s : ℂ), 1 / 2 < s.re → ‖H s - 1‖ ≤ 1 / 2, 1 / 2 < a, ⊢ ∃ D,
+  0 ≤ D ∧
+    ∀ (T : κ → Finset ι) (w Q : κ → ι → ℝ) (A η : κ → ι → ℂ) (P Z : ℝ),
+      OAI.SevenEighths.PrincipalSignalComparison.SlotBounds_half S T w Q A η P →
+        1 ≤ Z →
+          MeasureTheory.Integrable
+              (fun t =>
+                OAI.SevenEighths.PrincipalSignalComparison.kernel χ H a Z t *
+                  OAI.SevenEighths.PrincipalSignalComparison.slotRatio S T w Q A η (↑a + ↑t * Complex.I))
+              MeasureTheory.volume ∧
+            ‖OAI.SevenEighths.PrincipalSignalComparison.slotResidue χ H a Z S T w Q A η -
+                  OAI.SevenEighths.HeckeSignal.signal χ H (-11 / 16) Z‖ ≤
+              D * Z ^ (a - 11 / 16) * P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.PrincipalPhysicalRemainder physical_principal_residue_remainder_half :: [1 / 2 < OAI.SevenEighths.HeckeZeroSupremum.beta + e]
+OAI.Bridge.HalfChain.Detector.FiniteProductX marked_differentiableAt_x_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.GlobalHolomorphic open_region_denominators_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds full_scale_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds slot_norm_bound_sharp_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.ProbeFiniteProductBounds.slotMultiplier η J T (fun j P => ↑(b j P)) s w z‖ ≤
+  ∏ j ∈ J, (1 + 1440 * Pmin ^ (-(1 / 2))) * ∑ P ∈ T j, b j P * ↑(Ideal.absNorm ↑P) ^ (z.re - 1)]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate principal_correction_inverse_bound_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_slot_norm_le_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.PrincipalSlotEstimate.regionSlot Q A η s w z‖ ≤ 1 + 1440 * Q ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport source_initial_placement_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_ordered_at_height_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate principal_correction_ne_zero_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate weighted_principal_product_error_linear_half :: [1 / 2 ≤ s.re, 1440 * P ^ (-(1 / 2)) ≤ 1, ⊢ ‖((∏ j ∈ S, ∑ i ∈ T j, ↑(w j i) * OAI.SevenEighths.PrincipalSlotEstimate.principalSlot (Q j i) (A j i) (η j i) s) /
+        OAI.SevenEighths.PrincipalSlotEstimate.principalScalar S fun j => ∑ i ∈ T j, w j i) -
+      1‖ ≤
+  ↑S.card * 2 ^ S.card * (1440 * P ^ (-(1 / 2)))]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds slot_analytic_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalContours arithmetic_onLines_bound_of_gaps_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds local_analytic_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate principal_correction_defect_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.ProbeEuler.unramifiedClosed Q A η 1 s 1 (1 / 6) - 1‖ ≤ 1 / 2]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds full_vertical_scale_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.Detector.FiniteProductX slot_analytic_x_half :: [⊢ AnalyticOnNhd ℂ (fun x => OAI.SevenEighths.ProbeFiniteProductBounds.slotMultiplier η J T b x w z) {x | 1 / 2 < x.re}]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds slot_norm_bound_half :: [x.re ∈ Set.Icc (1 / 2) Bx]
+OAI.Bridge.HalfChain.Detector.GlobalHolomorphic unramifiedClosed_analytic_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport principal_box_majorant_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.PrincipalPhysical principal_physical_pool_ordered_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds source_multiplier_differentiable_w_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds source_multiplier_differentiable_z_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_joint_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChainMotive zeta_ne_zero_half_motive :: [OAI.Bridge.MotiveHecke.NoCommonZeroAt (1 / 2), 1 / 2 < s.re]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_ordered_outer_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChainMotive uniformCommonProbeMotive_of_chosen_half :: [OAI.Bridge.MotiveHecke.NoCommonZeroAt (1 / 2), ⊢ OAI.Bridge.MotiveEuler.UniformCommonProbeMotive (1 / 2) (-11 / 16)]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate principal_correction_lower_bound_half :: [1 / 2 ≤ s.re, ⊢ 1 / 2 ≤ ‖OAI.SevenEighths.ProbeEuler.unramifiedClosed Q A η 1 s 1 (1 / 6)‖]
+OAI.Bridge.HalfChain.Detector.PrincipalContours arithmetic_onLines_bound_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds combined_slot_analytic_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_principal_differentiable_z_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.FinalAssemblyHigh actual_high_probe_from_raw_moments_half :: [1 / 2 ≤ OAI.SevenEighths.HeckeZeroSupremum.beta, sigma + e ≤ 1 / 2 * (dmax * rmin)]
+OAI.Bridge.HalfChain.Detector.PrincipalContours continued_residue_pair_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSignalComparison slotRatio_bound_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.PrincipalSignalComparison.slotRatio S T w Q A η s‖ ≤
+  1 + OAI.SevenEighths.PrincipalSignalComparison.slotErrorConstant S * P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.GlobalCorrection globalClosedCorrection_analytic_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_correction_inverse_bound_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds source_remainders_strict_saving_half :: [OAI.SevenEighths.HeckeZeroSupremum.beta + e ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.Detector.PrincipalResidueActual normalized_actual_window_residue_half :: [1 / 2 < a, ⊢ ∃ D,
+  0 ≤ D ∧
+    ∀ (W0 W1 : SchwartzMap ℝ ℂ) (a0 b0 a1 b1 : ℝ),
+      0 < a0 →
+        0 < a1 →
+          Function.support ⇑W0 ⊆ Set.Icc a0 b0 →
+            Function.support ⇑W1 ⊆ Set.Icc a1 b1 →
+              (∀ (y : ℝ), (W0 y).im = 0) →
+                (∀ (y : ℝ), (W1 y).im = 0) →
+                  (∀ (y : ℝ), 0 ≤ (W0 y).re) →
+                    (∀ (y : ℝ), 0 ≤ (W1 y).re) →
+                      W0 ≠ 0 →
+                        W1 ≠ 0 →
+                          ∀ (T : κ → Finset OAI.SevenEighths.ProbePhysical.PrimeIdeal) (W : κ → ℝ → ℝ) (scale : κ → ℝ)
+                            (P Y Z : ℝ),
+                            480 ≤ P →
+                              1440 * P ^ (-(1 / 2)) ≤ 1 →
+                                (∀ j ∈ S, ∀ p ∈ T j, 0 ≤ W j (↑(Ideal.absNorm ↑p) / scale j)) →
+                                  (∀ j ∈ S, ∀ p ∈ T j, P ≤ ↑(Ideal.absNorm ↑p)) →
+                                    (∀ j ∈ S, ∀ p ∈ T j, IsCoprime (↑p) η.modulus) →
+                                      (∀ j ∈ S,
+                                          0 <
+                                            OAI.SevenEighths.PrincipalSignalComparison.slotMass T
+                                              (OAI.SevenEighths.ProbePrincipalResidueActual.residueWeights W scale) j) →
+                                        1 ≤ Z →
+                                          have B :=
+                                            OAI.SevenEighths.ProbeFiniteProductBounds.windowMultiplier η S T
+                                              (fun j t => ↑(W j t)) scale;
+                                          have normer :=
+                                            OAI.SevenEighths.PrincipalMellinResidues.sourceResidueConstant W0 W1
+                                                (∏ p ∈ E, p) *
+                                              ↑(OAI.SevenEighths.Probe.principalScalar S Z (1 / 6)
+                                                  (OAI.SevenEighths.PrincipalSignalComparison.slotMass T
+                                                    (OAI.SevenEighths.ProbePrincipalResidueActual.residueWeights W
+                                                      scale)));
+                                          normer ≠ 0 ∧
+                                            MeasureTheory.Integrable
+                                                (fun t =>
+                                                  OAI.SevenEighths.PrincipalMellinResidues.fixedPrincipalResidue
+                                                          (∏ p ∈ E, p) ^
+                                                        2 /
+                                                      6 *
+                                                    OAI.SevenEighths.PrincipalMellinResidues.sourceMultiplier W0 W1
+                                                      (Z ^ (17 / 48)) Y Z (η.excludePrimes E ⋯) (↑a + ↑t * Complex.I)
+                                                      (OAI.SevenEighths.ProbePhysical.globalClosedCorrection η E
+                                                        (↑a + ↑t * Complex.I))
+                                                      (B (↑a + ↑t * Complex.I)) 1 (1 / 6))
+                                                MeasureTheory.volume ∧
+                                              ‖OAI.SevenEighths.PrincipalSignalComparison.sourceResidueIntegral W0 W1
+                                                        (∏ p ∈ E, p) (η.excludePrimes E ⋯) a (Z ^ (17 / 48)) Y Z
+                                                        (OAI.SevenEighths.ProbePhysical.globalClosedCorrection η E) B /
+                                                      normer -
+                                                    OAI.SevenEighths.HeckeSignal.signal (η.excludePrimes E ⋯)
+                                                      (OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection η E)
+                                                      (-11 / 16) Z‖ ≤
+                                                D * Z ^ (a - 11 / 16) * P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport source_initial_ordered_at_a_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.GlobalHolomorphic unramifiedClosed_analytic_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds window_sharp_bound_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChainMotive riemannHypothesis_half_motive :: [OAI.Bridge.MotiveHecke.NoCommonZeroAt (1 / 2)]
+OAI.Bridge.HalfChain.PrincipalSignalComparison slotResidue_bound_of_reciprocal_bound_half :: [DifferentiableOn ℂ H {s | 1 / 2 < s.re}, ∀ (s : ℂ), 1 / 2 < s.re → ‖H s - 1‖ ≤ 1 / 2, 1 / 2 < a, ⊢ MeasureTheory.Integrable
+    (fun t =>
+      OAI.SevenEighths.PrincipalSignalComparison.kernel χ H a Z t *
+        OAI.SevenEighths.PrincipalSignalComparison.slotRatio S T w Q A η (↑a + ↑t * Complex.I))
+    MeasureTheory.volume ∧
+  ‖OAI.SevenEighths.PrincipalSignalComparison.slotResidue χ H a Z S T w Q A η -
+        OAI.SevenEighths.HeckeSignal.signal χ H (-11 / 16) Z‖ ≤
+    OAI.SevenEighths.HeckeSignalShift.infinityConstant a C 2 *
+          OAI.SevenEighths.PrincipalSignalComparison.slotErrorConstant S *
+        Z ^ (a - 11 / 16) *
+      P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds residue_vertical_scale_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds continued_source_sharp_pointwise_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate weighted_region_slot_norm_half :: [1 / 2 ≤ s.re, ⊢ ‖∑ i ∈ S, ↑(b i) * ↑(Q i) ^ (z - 1) * OAI.SevenEighths.PrincipalSlotEstimate.regionSlot (Q i) (A i) (η i) s w z‖ ≤
+  (1 + 1440 * P ^ (-(1 / 2))) * ∑ i ∈ S, b i * Q i ^ (z.re - 1)]
+OAI.Bridge.HalfChain.Detector.PrincipalContours residue_iterated_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds local_analytic_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_z_boundary_any_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.GlobalCorrection globalClosedCorrection_analytic_x_half :: [⊢ AnalyticOnNhd ℂ (fun x => OAI.SevenEighths.ProbePhysical.globalClosedCorrection η S x w z) {x | 1 / 2 < x.re}]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_x_shift_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds combined_slot_bound_half :: [x.re ∈ Set.Icc (1 / 2) Bx]
+OAI.Bridge.HalfChain.Detector.GlobalHolomorphic unramifiedClosed_analytic_x_half :: [⊢ AnalyticOnNhd ℂ (fun x => OAI.SevenEighths.ProbeEuler.unramifiedClosed Q A eta v x w z) {x | 1 / 2 < x.re}]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport source_initial_joint_ordered_at_a_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.PrimeRows.NonfloorTransport actual_nonfloor_probe_transport_half :: [δ ≤ 1 / 2, 1 / 2 ≤ OAI.SevenEighths.HeckeZeroSupremum.beta, sigma + e ≤ 1 / 2 * ellMin]
+OAI.Bridge.HalfChain.Detector.FiniteProductX continued_source_differentiable_strip_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_joint_fubini_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSignalComparison exists_normalized_actual_source_bound_half :: [1 / 2 < a, ⊢ ∃ D,
+  0 ≤ D ∧
+    ∀ (W0 W1 : SchwartzMap ℝ ℂ) (T : κ → Finset OAI.SevenEighths.ProbePhysical.PrimeIdeal)
+      (w : κ → OAI.SevenEighths.ProbePhysical.PrimeIdeal → ℝ) (P Y Z : ℝ) (B : ℂ → ℂ → ℂ → ℂ),
+      480 ≤ P →
+        1440 * P ^ (-(1 / 2)) ≤ 1 →
+          (∀ j ∈ S, ∀ p ∈ T j, 0 ≤ w j p) →
+            (∀ j ∈ S, ∀ p ∈ T j, P ≤ ↑(Ideal.absNorm ↑p)) →
+              (∀ j ∈ S, ∀ p ∈ T j, IsCoprime (↑p) η.modulus) →
+                (∀ j ∈ S, 0 < OAI.SevenEighths.PrincipalSignalComparison.slotMass T w j) →
+                  1 ≤ Z →
+                    OAI.SevenEighths.PrincipalMellinResidues.sourceResidueConstant W0 W1 (∏ p ∈ E, p) ≠ 0 →
+                      (∀ (t : ℝ),
+                          B (↑a + ↑t * Complex.I) 1 (1 / 6) =
+                            OAI.SevenEighths.PrincipalSignalComparison.slotProduct S T w
+                              (fun x p => ↑(Ideal.absNorm ↑p))
+                              (fun x p =>
+                                OAI.SevenEighths.ProbeEuler.actualAPhase η (OAI.CompletedGauss.primaryGenerator ↑p))
+                              (fun x p => (OAI.SevenEighths.HeckeFamily.idealCoeff η) ↑p) (↑a + ↑t * Complex.I)) →
+                        have normer :=
+                          OAI.SevenEighths.PrincipalMellinResidues.sourceResidueConstant W0 W1 (∏ p ∈ E, p) *
+                            ↑(OAI.SevenEighths.Probe.principalScalar S Z (1 / 6)
+                                (OAI.SevenEighths.PrincipalSignalComparison.slotMass T w));
+                        normer ≠ 0 ∧
+                          MeasureTheory.Integrable
+                              (fun t =>
+                                OAI.SevenEighths.PrincipalMellinResidues.fixedPrincipalResidue (∏ p ∈ E, p) ^ 2 / 6 *
+                                  OAI.SevenEighths.PrincipalMellinResidues.sourceMultiplier W0 W1 (Z ^ (17 / 48)) Y Z
+                                    (η.excludePrimes E ⋯) (↑a + ↑t * Complex.I)
+                                    (OAI.SevenEighths.ProbePhysical.globalClosedCorrection η E (↑a + ↑t * Complex.I))
+                                    (B (↑a + ↑t * Complex.I)) 1 (1 / 6))
+                              MeasureTheory.volume ∧
+                            ‖OAI.SevenEighths.PrincipalSignalComparison.sourceResidueIntegral W0 W1 (∏ p ∈ E, p)
+                                      (η.excludePrimes E ⋯) a (Z ^ (17 / 48)) Y Z
+                                      (OAI.SevenEighths.ProbePhysical.globalClosedCorrection η E) B /
+                                    normer -
+                                  OAI.SevenEighths.HeckeSignal.signal (η.excludePrimes E ⋯)
+                                    (OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection η E) (-11 / 16) Z‖ ≤
+                              D * Z ^ (a - 11 / 16) * P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.PrincipalSignalComparison sourceCorrection_differentiable_half :: [⊢ DifferentiableOn ℂ (OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection η E) {s | 1 / 2 < s.re}]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds full_sharp_pointwise_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_correction_defect_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.ProbeEuler.unramifiedClosed Q A η 1 s w z - 1‖ ≤ 1 / 2]
+OAI.Bridge.HalfChain.Detector.EulerRegion unramifiedClosed_second_region_bound_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductX local_analytic_x_half :: [⊢ AnalyticOnNhd ℂ (fun x => OAI.SevenEighths.ProbeFiniteProductBounds.localMultiplier η P x w z) {x | 1 / 2 < x.re}]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_w_leftover_outer_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.PrincipalContours continued_source_joint_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds residue_scale_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate weighted_principal_product_error_half :: [1 / 2 ≤ s.re, ⊢ ‖((∏ j ∈ S, ∑ i ∈ T j, ↑(w j i) * OAI.SevenEighths.PrincipalSlotEstimate.principalSlot (Q j i) (A j i) (η j i) s) /
+        OAI.SevenEighths.PrincipalSlotEstimate.principalScalar S fun j => ∑ i ∈ T j, w j i) -
+      1‖ ≤
+  (1 + 1440 * P ^ (-(1 / 2))) ^ S.card - 1]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds marked_bound_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds combined_slot_analytic_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds local_norm_bound_half :: [x.re ∈ Set.Icc (1 / 2) Bx]
+OAI.Bridge.HalfChain.Detector.PrincipalContours residue_pair_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds slot_analytic_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductX continued_source_analytic_x_half :: [⊢ AnalyticOnNhd ℂ (fun x => OAI.SevenEighths.ProbeFiniteProductX.continuedSourceMultiplier η S ⋯ J T b W0 W1 X Y Z x w z)
+  {x | max (1 / 2) OAI.SevenEighths.HeckeZeroSupremum.beta < x.re}]
+OAI.Bridge.HalfChain.Detector.PrincipalPhysical principal_physical_pool_initial_half :: []
+OAI.Bridge.HalfChain.Detector.GlobalCorrection globalClosedCorrection_analytic_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate weighted_principal_slot_error_half :: [1 / 2 ≤ s.re, ⊢ ‖∑ i ∈ S, ↑(w i) * OAI.SevenEighths.PrincipalSlotEstimate.principalSlot (Q i) (A i) (η i) s + ↑(∑ i ∈ S, w i)‖ ≤
+  1440 * P ^ (-(1 / 2)) * ∑ i ∈ S, w i]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_iterated_integrable_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrimeRows.NormalizedTransport actual_normalized_probe_transport_half :: [δ ≤ 1 / 2, 1 / 2 ≤ OAI.SevenEighths.HeckeZeroSupremum.beta]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_source_differentiable_z_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate region_correction_lower_bound_half :: [1 / 2 ≤ s.re, ⊢ 1 / 2 ≤ ‖OAI.SevenEighths.ProbeEuler.unramifiedClosed Q A η 1 s w z‖]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds source_remainders_power_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.Detector.PrincipalContours source_ordered_ae_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.PrincipalNormalized actual_ray_principal_comparison_half :: [1 / 2 < OAI.SevenEighths.HeckeZeroSupremum.beta + e]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds marked_differentiableAt_w_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalContours residue_arithmetic_bound_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.FinalAssemblyFixedHigh fixed_high_bound_half :: [1 / 2 < OAI.SevenEighths.HeckeZeroSupremum.beta, OAI.SevenEighths.Parameters.HighData_half (OAI.SevenEighths.HeckeZeroSupremum.beta - 1 / 2), OAI.SevenEighths.ProbeFinalAssembly.SourceData_half D, OAI.SevenEighths.ProbeFinalAssembly.CountParameters_half F.modulus ⊤ D.t, 4 * τ < 1 / 200 * D.cost, τ < D.t, 2 * τ ≤ D.t, τ * (2 + 4 * D.eps) < D.t, ⊢ ∃ C,
+  0 < C ∧
+    ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+      ∃ Ct,
+        0 < Ct ∧
+          ∀ᶠ (Z : ℝ) in Filter.atTop,
+            ∀ (C0 : ℝ),
+              0 ≤ C0 →
+                OAI.SevenEighths.ProbeFinalAssembly.SourceMomentBound_half F counts η Z τ (C0 * Z ^ D.t) (Z ^ (2 * τ)) →
+                  ‖F.probe η Z -
+                        OAI.SevenEighths.HeckeSignal.signal (η.excludePrimes F.S ⋯)
+                          (OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection η F.S) (-11 / 16) Z‖ ≤
+                    (Ct + C * C0 * ↑(Ideal.absNorm η.modulus) ^ (2 * D.eps)) *
+                      Z ^ (OAI.SevenEighths.HeckeZeroSupremum.beta - 11 / 16 - D.sigma)]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds ordered_remainders_scale_bound_half :: [a ∈ Set.Icc (1 / 2) 2]
+OAI.Bridge.HalfChain.PrimeRows.NormalizedTransportSaving actual_normalized_probe_transport_saving_half :: [δ ≤ 1 / 2, 1 / 2 ≤ OAI.SevenEighths.HeckeZeroSupremum.beta, sigma + e ≤ 1 / 2 * ellMin]
+OAI.Bridge.HalfChain.PrincipalSignalComparison slotRatio_error_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.PrincipalSignalComparison.slotRatio S T w Q A η s - 1‖ ≤
+  OAI.SevenEighths.PrincipalSignalComparison.slotErrorConstant S * P ^ (-(1 / 2))]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_triple_z_shift_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.Detector.PrincipalTransport continued_triple_x_shift_half :: [1 / 2 < a]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds source_w_boundary_half :: [1 / 2 ≤ s.re]
+OAI.Bridge.HalfChain.Detector.FiniteProductBounds marked_differentiableAt_z_half :: [1 / 2 ≤ x.re]
+OAI.Bridge.HalfChain.Detector.PrincipalRemainderBounds residue_sharp_pointwise_half :: [1 / 2 ≤ a]
+OAI.Bridge.HalfChain.PrincipalSlotEstimate principal_slot_error_half :: [1 / 2 ≤ s.re, ⊢ ‖OAI.SevenEighths.PrincipalSlotEstimate.principalSlot Q A η s + 1‖ ≤ 1440 * Q ^ (-(1 / 2))]

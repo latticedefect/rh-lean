@@ -1,0 +1,52 @@
+==============================================================================
+03  THE FINITE-SPECTRUM WITTEN INDEX AND THE MOEBIUS QUESTION
+==============================================================================
+
+(1) det(I - uB) = sum_k (-1)^k e_k u^k ;  1/det(I - uB) = sum_k h_k u^k ;  product = 1
+   p = 167  e_k = [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]
+            h_k = [1, 4, 33, 122, 638, 2234, 9523, 32084, 122051, 399860, 1417666, 4549687, 15398617, 48662121, 159521459, 498267098]
+   p = 167  H = 15  product = 1 to O(u^16) : True   e_1 = 4 = sigma_1   e_H = det B = -27
+   p = 197  H = 17  product = 1 to O(u^18) : True   e_1 = 1 = sigma_1   e_H = det B = 156
+   p = 263  H = 23  product = 1 to O(u^24) : True   e_1 = 2 = sigma_1   e_H = det B = 57
+   p = 349  H = 29  product = 1 to O(u^30) : True   e_1 = 3 = sigma_1   e_H = det B = 48
+
+(2) sign census: the spectrum and the e_k at 167
+   eigenvalue signs: 8 positive, 7 negative  (the Krein split of Ch11 §11.2.5)
+   e_k signs, k = 0..15 : [1, 1, -1, -1, 1, 1, -1, -1, 1, 1, 1, -1, -1, 1, 1, -1]
+   e_k negative at k = [2, 3, 6, 7, 11, 12, 15]
+
+(3) the multiplicative relation among the fifteen 'species'
+   prod_a lambda_a = det B_2(167) = -27 = -n_c^3 = -dim J_3(O)
+   e_15 = -27 ; so the fifteen eigenvalues satisfy one exact multiplicative relation over Q.
+
+(4) THREE OBSTRUCTIONS TO AN EXACT MOEBIUS/SPECTOR MAP  (hypothesis: no exact map)
+
+   (i) POSITIVITY. For a genuine primon gas the fugacities are x_p = p^-s > 0, so every
+       elementary symmetric function e_k = sum over k-subsets of products is POSITIVE.
+       Here e_k < 0 at k = [2, 3, 6, 7, 11, 12, 15]. Checked a second way: the smallest eigenvalue is -2.548915521292 < 0,
+       and a positive-fugacity gas cannot have a negative single-species weight.
+       VERDICT: FAILS (7 of the 16 e_k are negative).
+
+   (ii) FREENESS. Spector's mu(n) = (-1)^F needs the species to generate a FREE
+       multiplicative semigroup (unique factorisation). Here prod lambda_a = -27 is rational,
+       one exact relation, so the semigroup is not free. Second check: the two golden
+       eigenvalues satisfy lambda*lambda' = -1 (norm of the fundamental unit), an explicit
+       second relation: (1/phi)*(-phi) = -1.000000000000000?.
+       VERDICT: FAILS.
+
+   (iii) CARDINALITY. mu lives on the infinitely many rational primes; the index set here is
+       the H = 15 eigenvalues at ONE place (q = 2). The number of squarefree 'integers' the
+       finite gas admits is 2^15 = 32768, not infinite.
+       VERDICT: FAILS.
+
+   WHAT SURVIVES: the identity (sum (-1)^k e_k u^k)(sum h_k u^k) = 1 at every level, which is
+   the finite-spectrum form of zeta(s) * sum mu(n) n^-s = 1. It is an identity about symmetric
+   functions of the level's spectrum, not a realisation of the Moebius function.
+
+(5) the same product identity with the PENCIL (the doubled/Frobenius spectrum)
+   p = 167  pencil degree 30  product = 1 : True   e_1 = 4   e_top = det = 32768
+            pencil e_k, k=0..10 : [1, 4, 13, 34, 77, 162, 302, 550, 918, 1546, 2458]
+   p = 263  pencil degree 46  product = 1 : True   e_1 = 2   e_top = det = 8388608
+   p = 349  pencil degree 58  product = 1 : True   e_1 = 3   e_top = det = 536870912
+
+written: _out/159_witten_index_and_the_mobius_question.{txt,json}

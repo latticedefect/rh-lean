@@ -1,0 +1,115 @@
+{
+  "closures": [
+    {
+      "prime": 5,
+      "value": -1,
+      "conj_value": -1,
+      "ramanujan_frac": "0.2236",
+      "bound": "4.4721"
+    },
+    {
+      "prime": 11,
+      "value": 0,
+      "conj_value": 0,
+      "ramanujan_frac": "0.0",
+      "bound": "6.6332"
+    },
+    {
+      "prime": 47,
+      "value": 7,
+      "conj_value": 7,
+      "ramanujan_frac": "0.5105",
+      "bound": "13.7113"
+    },
+    {
+      "prime": 109,
+      "value": 2,
+      "conj_value": 2,
+      "ramanujan_frac": "0.0958",
+      "bound": "20.8806"
+    },
+    {
+      "prime": 167,
+      "value": -1,
+      "conj_value": -1,
+      "ramanujan_frac": "0.0387",
+      "bound": "25.8457"
+    },
+    {
+      "prime": 271,
+      "value": 12,
+      "conj_value": 12,
+      "ramanujan_frac": "0.3645",
+      "bound": "32.9242"
+    },
+    {
+      "prime": 283,
+      "value": 24,
+      "conj_value": 24,
+      "ramanujan_frac": "0.7133",
+      "bound": "33.6452"
+    },
+    {
+      "prime": 293,
+      "value": -10,
+      "conj_value": -10,
+      "ramanujan_frac": "0.2921",
+      "bound": "34.2345"
+    },
+    {
+      "prime": 487,
+      "value": -15,
+      "conj_value": -15,
+      "ramanujan_frac": "0.3399",
+      "bound": "44.1362"
+    },
+    {
+      "prime": 733,
+      "value": 18,
+      "conj_value": 18,
+      "ramanujan_frac": "0.3324",
+      "bound": "54.1479"
+    },
+    {
+      "prime": 911,
+      "value": 43,
+      "conj_value": 43,
+      "ramanujan_frac": "0.7123",
+      "bound": "60.3656"
+    },
+    {
+      "prime": 1021,
+      "value": 25,
+      "conj_value": 25,
+      "ramanujan_frac": "0.3912",
+      "bound": "63.9062"
+    }
+  ],
+  "golden_primes": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499,
+    677,
+    1061,
+    1319,
+    1459,
+    1657,
+    1747,
+    1811,
+    1831
+  ],
+  "overlap": [
+    167
+  ],
+  "closure_count": 12,
+  "golden_count": 18,
+  "bound": "2000",
+  "coefficient_field": "x^2 + x - 1"
+}

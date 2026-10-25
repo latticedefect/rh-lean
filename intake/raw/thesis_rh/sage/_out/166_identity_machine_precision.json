@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "P-166a comb identity: s=2 dev <= 1e-9": true,
+    "P-166a comb identity: s in {2.5,3,4} dev <= 1e-12": true,
+    "P-166b keystone identity: worst dev <= 1e-10 over the grid": true
+  },
+  "data": {
+    "n_primes": 664579,
+    "n_prime_powers": 665134,
+    "comb": {
+      "s=2.0": {
+        "prime_side": 0.5699609930805133,
+        "zeta_side": 0.5699609930945327,
+        "abs_dev": 1.4019452265756627e-11,
+        "partial": 0.5699608930805133,
+        "tail": 1e-07
+      },
+      "s=2.5": {
+        "prime_side": 0.2887406855581887,
+        "zeta_side": 0.28874068555819304,
+        "abs_dev": 4.3298697960381105e-15,
+        "partial": 0.28874068553710686,
+        "tail": 2.1081851067789195e-11
+      },
+      "s=3.0": {
+        "prime_side": 0.16482268215827717,
+        "zeta_side": 0.16482268215827722,
+        "abs_dev": 5.551115123125783e-17,
+        "partial": 0.16482268215827217,
+        "tail": 5e-15
+      },
+      "s=4.0": {
+        "prime_side": 0.06366976495537113,
+        "zeta_side": 0.06366976495537112,
+        "abs_dev": 1.3877787807814457e-17,
+        "partial": 0.06366976495537113,
+        "tail": 3.333333333333333e-22
+      }
+    },
+    "keystone_worst_dev": 1.0031404150080652e-14,
+    "keystone_points": 20,
+    "runtime_seconds": 1.6475160121917725
+  },
+  "all_pass": true
+}

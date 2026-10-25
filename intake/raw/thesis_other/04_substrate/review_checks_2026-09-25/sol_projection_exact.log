@@ -1,0 +1,103 @@
+{
+  "R_rank": 4,
+  "R_row_Gram_scale": "s + 5",
+  "R_projector_rank": 4,
+  "R_two_shell_counts": {
+    "4": 120,
+    "4phi2": 120
+  },
+  "R_root_images_distinct": 240,
+  "three_row_spatial_squared_radii_by_shell": {
+    "0": {
+      "4": 30,
+      "1/2*s + 5/2": 24,
+      "0": 2,
+      "3": 40,
+      "-1/2*s + 5/2": 24
+    },
+    "1": {
+      "2*s + 6": 30,
+      "1/2*s + 5/2": 24,
+      "0": 2,
+      "3/2*s + 9/2": 40,
+      "2*s + 5": 24
+    }
+  },
+  "galois_of_shell_4": "4",
+  "galois_of_shell_4phi2": "-2*s + 6",
+  "same_sign_inner_counterexample": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "opposite_sign_outer_counterexample": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-1",
+    "0",
+    "0"
+  ],
+  "distance_field_norms_by_inner_product": {
+    "0": [
+      "16",
+      "64",
+      "80"
+    ],
+    "-2": [
+      "256"
+    ],
+    "1": [
+      "16"
+    ],
+    "-1": [
+      "144",
+      "176",
+      "80"
+    ]
+  },
+  "five_shell_map_distinct_projector": true,
+  "five_shell_counts": {
+    "2": 24,
+    "3/2*s + 7/2": 24,
+    "-1/2*s + 3/2": 24,
+    "1/2*s + 5/2": 144,
+    "s + 3": 24
+  },
+  "Pi_same_row_projector_as_Rbar": false,
+  "Pi_vs_Rbar_projector_difference_rank": 8,
+  "Pi_shell_counts": {
+    "4": 120,
+    "-2*s + 6": 120
+  },
+  "direct_sum_minimal_root_shell_counts": {
+    "1": {
+      "inner": 120,
+      "outer": 120
+    },
+    "2": {
+      "inner": 240,
+      "outer": 240
+    },
+    "3": {
+      "inner": 360,
+      "outer": 360
+    }
+  },
+  "tensor_product_distinct_radial_shell_counts": {
+    "1": 2,
+    "2": 3,
+    "3": 4
+  },
+  "E8_plus_E8_kissing": 480,
+  "E8_cubed_kissing": 720,
+  "Barnes_Wall_16_kissing": 4320,
+  "Leech_24_kissing": 196560
+}

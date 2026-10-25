@@ -1,0 +1,106 @@
+{
+ "x": 2.0,
+ "L_log2": 0.6931471805599453,
+ "M_flat_sup": 0.6931471805599453,
+ "P_mass": 3.141592653589793,
+ "tau_s_optimal_split": 4.532360141827194,
+ "rect_extremal_moment2": 21.511834166284526,
+ "rect_extremal_moment4": 265.1413815868536,
+ "V0_second_moment_wirtinger_once": 64.53550249885357,
+ "V0_fourth_moment_wirtinger_twice": 1325.7069079342677,
+ "ratio_V0_second_over_rect_moment2": 3.0,
+ "ratio_V0_fourth_over_rect_moment4": 5.0,
+ "constraint_binds_second": true,
+ "constraint_binds_fourth": true,
+ "M_times_K_tau_s_original_bathtub_value": -4.705749922950161,
+ "escape_scan_fourth_moment": [
+  {
+   "eta": 0.5,
+   "tau_a": 7.8643532614404466,
+   "objective": -4.4835224729970475,
+   "moment4": 1653.1333988474814,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.2,
+   "tau_a": 9.88890069377124,
+   "objective": -4.592858925143442,
+   "moment4": 1592.008239686225,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.1,
+   "tau_a": 11.759951064588103,
+   "objective": -4.63847260837389,
+   "moment4": 1585.5996865386132,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.04,
+   "tau_a": 14.787355600048505,
+   "objective": -4.67275103860468,
+   "moment4": 1586.5446007174355,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.02,
+   "tau_a": 17.585228491653012,
+   "objective": -4.6868891497055785,
+   "moment4": 1588.0686604798013,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.01,
+   "tau_a": 20.91247884122233,
+   "objective": -4.69512810946425,
+   "moment4": 1589.2046552420418,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.004,
+   "tau_a": 26.296049992490016,
+   "objective": -4.7008682728416655,
+   "moment4": 1590.0837390623083,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.002,
+   "tau_a": 31.271449747536376,
+   "objective": -4.7030692152972895,
+   "moment4": 1590.4333942360483,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.001,
+   "tau_a": 37.1882305362203,
+   "objective": -4.704289536865872,
+   "moment4": 1590.6272194701164,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 0.0002,
+   "tau_a": 55.60937520811081,
+   "objective": -4.705402078457781,
+   "moment4": 1590.7993309389333,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  },
+  {
+   "eta": 5e-05,
+   "tau_a": 78.64353261440446,
+   "objective": -4.705650950895411,
+   "moment4": 1590.8353506982892,
+   "moment4_target": 1325.7069079342677,
+   "moment_ok": true
+  }
+ ]
+}

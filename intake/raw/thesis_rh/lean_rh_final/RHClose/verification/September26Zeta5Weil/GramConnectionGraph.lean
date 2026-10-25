@@ -1,0 +1,21 @@
+import RHClose.DependencyMap
+import RHClose.TwistedHorizonFixedPairLimit
+import RHClose.BrandtCuspWaveCovariance
+import RHClose.LatticeWindowHorizonExcess
+import RHClose.ClippedGlobalClose
+import RHClose.Zeta5WeilTransfer
+
+-- Use the project's existing declaration-level dependency graph command.
+#rhclose_deps 4 RHClose.TwistedHorizonFixedPairLimit.finiteResidual_tendsto_cutoff_of_fixedPairs_rank
+#rhclose_deps 4 RHClose.TwistedHorizonResidual.cutoffResidual_tendsto_weil
+#rhclose_deps 3 RHClose.LatticeWindowHorizonExcess.coherentHorizonTraceSquare_latticeWindow
+#rhclose_deps 3 RHClose.ClippedGlobalClose.riemannHypothesis_of_clippedCompleteWaveLimits
+#rhclose_deps 3 RHClose.Zeta5WeilTransfer.weilForm_eq_zeta5_weight
+
+#rhclose_type_users RHClose.TwistedCuspSynthesis.twistedCuspEnergy
+#rhclose_type_users RHClose.TwistedHorizonResidual.finiteResidual
+#rhclose_type_users RHClose.GoldenHorizonRelativeKernel.compactLowerHorizonPackingEnergy
+#rhclose_type_users RHClose.ClippedGlobalClose.ClippedCompleteWaveLimits
+
+#print axioms RHClose.TwistedHorizonFixedPairLimit.finiteResidual_tendsto_cutoff_of_fixedPairs_rank
+#print axioms RHClose.TwistedHorizonResidual.cutoffResidual_tendsto_weil

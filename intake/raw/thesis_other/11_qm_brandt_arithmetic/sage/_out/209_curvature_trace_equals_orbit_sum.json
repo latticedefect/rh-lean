@@ -1,0 +1,97 @@
+{
+  "A0_level": 167,
+  "A1_dimension_H": 15,
+  "A2_row_sums": [
+    3
+  ],
+  "B1_local_walk_counts_B2_vv": [
+    3,
+    4,
+    5
+  ],
+  "B2_local_multiset": {
+    "3": 12,
+    "4": 1,
+    "5": 2
+  },
+  "B3_mean_local_count": "10/3",
+  "B4_deviations": [
+    "-1/3",
+    "2/3",
+    "5/3"
+  ],
+  "B5_trace_B2_equals_sum_of_local": true,
+  "C1_trace_B_k": [
+    4,
+    50,
+    34,
+    278,
+    284,
+    1844,
+    2440,
+    13342,
+    21454,
+    101710,
+    190513,
+    804644
+  ],
+  "D1_prime_orbit_counts_pi_d": [
+    4,
+    23,
+    10,
+    57,
+    56,
+    294,
+    348,
+    1633,
+    2380,
+    10138,
+    17319,
+    66881
+  ],
+  "D2_pi_d_all_nonnegative_integers": true,
+  "D3_matches_chapter_values": true,
+  "D4_trace_equals_orbit_sum_all_k": true,
+  "D5_worked_k2": {
+    "tr_B2": 50,
+    "pi_1_plus_2pi_2": 50
+  },
+  "E1_log_det_equals_trace_generating_function": true,
+  "E2_euler_product_equals_inverse_det": true,
+  "F1_ihara_nonbacktracking_traces_p_k": [
+    15,
+    4,
+    20,
+    18,
+    38,
+    60,
+    144,
+    264,
+    446
+  ],
+  "F2_a0_a2_a4_a6": {
+    "a0": 15,
+    "a2": 20,
+    "a4": 38,
+    "a6": 144
+  },
+  "F3_matches_chapter_11_6_8c": true,
+  "F4_a6_is_ZA_squared": true,
+  "F5_a2_is_sigma1_times_S": true,
+  "F6_a2_from_traces": {
+    "expr": "tr(B^2) - 2*dim",
+    "value": 20,
+    "equals_a2": true
+  },
+  "F7_a4_from_traces": {
+    "expr": "tr(B^4) - 6*tr(B^2) + 4*dim",
+    "value": 38,
+    "equals_a4": true
+  },
+  "F8_a6_from_traces": {
+    "expr": "tr(B^6) - 10*tr(B^4) + 24*tr(B^2) - 8*dim",
+    "value": 144,
+    "equals_a6": true
+  },
+  "F9_summary": "tr(B^k) -> Ihara recursion -> a_{2n} (Seeley-DeWitt / Einstein-Hilbert, Ch11 11.6.8c); tr(B^k) -> Moebius inversion -> pi_d (prime orbits, Ch5 5.5.5); both are transforms of the one sequence tr(B^k), whose generating function is -log det(I-uB)."
+}

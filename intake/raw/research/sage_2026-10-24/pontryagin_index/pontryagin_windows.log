@@ -1,0 +1,233 @@
+[    0.0s] true Lambda vs joint_weil direct lists: {'max|eta_true - direct_eta| n<=1389': 0.0, 'max|Z0_true - direct_0| n<=1389': 7.105427357601002e-15}
+[    0.5s] === standard p=5003 N=46 L=3.8286 thesis M=6 cond(Nm)=2.23e+07
+[    0.5s]    gate {'Z0 row vs true max|diff| n<N': 8.881784197001252e-16, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 0.0, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [0.8464935775046262, 0.8464935797955154], 'W_H lowest vs joint_weil.json': [2.1939934859363532, 2.1939934866483832]}
+[    0.5s]    Z0                     inertia(+,0,-)=[5, 0, 1] tol=5.0e-05  low=-8.043271e+00  2nd=+9.822873e-01  cos(mirror,win)=0.9624 cos(mirror,span)=0.9984
+[    0.5s]    zeta                   inertia(+,0,-)=[3, 2, 1] tol=1.6e-05  low=-9.708125e+00  2nd=+2.523226e-09  cos(mirror,win)=0.9639 cos(mirror,span)=1.0000
+[    0.5s]    eta                    inertia(+,0,-)=[6, 0, 0] tol=2.5e-05  low=+3.938390e-04  2nd=+1.878800e+00  cos(mirror,win)=0.7873 cos(mirror,span)=0.8168
+[    0.5s]    etabar                 inertia(+,0,-)=[6, 0, 0] tol=2.5e-05  low=+3.938390e-04  2nd=+1.878800e+00  cos(mirror,win)=0.7873 cos(mirror,span)=0.8168
+[    0.5s]    eta+etabar             inertia(+,0,-)=[6, 0, 0] tol=5.0e-05  low=+7.876781e-04  2nd=+3.757599e+00  cos(mirror,win)=0.7873 cos(mirror,span)=0.8168
+[    0.5s]    H = Z0+eta+etabar      inertia(+,0,-)=[5, 0, 1] tol=1.1e-04  low=-7.011043e+00  2nd=+6.488654e+00  cos(mirror,win)=0.9529 cos(mirror,span)=0.9886
+[    0.5s]    W_Z0 (pole in)         inertia(+,0,-)=[6, 0, 0] tol=5.0e-05  low=+8.464936e-01  2nd=+1.720428e+00  cos(mirror,win)=0.3574 cos(mirror,span)=0.3708
+[    0.5s]    W_zeta (pole in)       inertia(+,0,-)=[3, 3, 0] tol=1.7e-05  low=-6.033733e-13  2nd=+4.325170e-09  cos(mirror,win)=0.5664 cos(mirror,span)=0.5876
+[    0.5s]    W_H (pole in)          inertia(+,0,-)=[6, 0, 0] tol=1.2e-04  low=+2.193993e+00  2nd=+6.625462e+00  cos(mirror,win)=0.9025 cos(mirror,span)=0.9363
+[    1.1s] === standard p=20021 N=185 L=5.2204 thesis M=6 cond(Nm)=8.69e+06
+[    1.1s]    gate {'Z0 row vs true max|diff| n<N': 8.881784197001252e-16, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 0.0, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [0.00440377213402634, 0.004403778965947469], 'W_H lowest vs joint_weil.json': [0.5152432287801375, 0.5152432328502661]}
+[    1.1s]    Z0                     inertia(+,0,-)=[5, 0, 1] tol=1.4e-05  low=-1.685325e+01  2nd=+2.346589e-01  cos(mirror,win)=0.9606 cos(mirror,span)=0.9976
+[    1.1s]    zeta                   inertia(+,0,-)=[2, 3, 1] tol=1.5e-05  low=-1.736515e+01  2nd=+8.760649e-13  cos(mirror,win)=0.9629 cos(mirror,span)=1.0000
+[    1.1s]    eta                    inertia(+,0,-)=[5, 1, 0] tol=1.9e-05  low=+1.288404e-06  2nd=+3.564562e-03  cos(mirror,win)=0.6191 cos(mirror,span)=0.6430
+[    1.1s]    etabar                 inertia(+,0,-)=[5, 1, 0] tol=1.9e-05  low=+1.288404e-06  2nd=+3.564562e-03  cos(mirror,win)=0.6191 cos(mirror,span)=0.6430
+[    1.1s]    eta+etabar             inertia(+,0,-)=[5, 1, 0] tol=3.8e-05  low=+2.576807e-06  2nd=+7.129123e-03  cos(mirror,win)=0.6191 cos(mirror,span)=0.6430
+[    1.1s]    H = Z0+eta+etabar      inertia(+,0,-)=[5, 0, 1] tol=5.1e-05  low=-1.614162e+01  2nd=+2.500775e+00  cos(mirror,win)=0.9548 cos(mirror,span)=0.9916
+[    1.1s]    W_Z0 (pole in)         inertia(+,0,-)=[6, 0, 0] tol=1.5e-05  low=+4.403772e-03  2nd=+3.032199e-01  cos(mirror,win)=0.7737 cos(mirror,span)=0.8035
+[    1.1s]    W_zeta (pole in)       inertia(+,0,-)=[2, 4, 0] tol=1.4e-05  low=-9.063499e-13  2nd=+8.255700e-13  cos(mirror,win)=0.5197 cos(mirror,span)=0.5397
+[    1.1s]    W_H (pole in)          inertia(+,0,-)=[6, 0, 0] tol=5.9e-05  low=+5.152432e-01  2nd=+2.544880e+00  cos(mirror,win)=0.9026 cos(mirror,span)=0.9374
+[    1.7s] === standard p=50021 N=463 L=6.1377 thesis M=6 cond(Nm)=5.15e+06
+[    1.7s]    gate {'Z0 row vs true max|diff| n<N': 7.105427357601002e-15, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 7.105427357601002e-15, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [0.00018557695055985732, 0.00018557672438321708], 'W_H lowest vs joint_weil.json': [0.10528846101556329, 0.10528846092316904]}
+[    1.7s]    Z0                     inertia(+,0,-)=[5, 0, 1] tol=5.5e-06  low=-2.426296e+01  2nd=+7.130277e-02  cos(mirror,win)=0.9561 cos(mirror,span)=0.9945
+[    1.7s]    zeta                   inertia(+,0,-)=[3, 2, 1] tol=7.7e-07  low=-2.549881e+01  2nd=+5.397732e-13  cos(mirror,win)=0.9614 cos(mirror,span)=1.0000
+[    1.7s]    eta                    inertia(+,0,-)=[5, 1, 0] tol=5.0e-06  low=+2.121494e-07  2nd=+6.258316e-04  cos(mirror,win)=0.5613 cos(mirror,span)=0.5838
+[    1.7s]    etabar                 inertia(+,0,-)=[5, 1, 0] tol=5.0e-06  low=+2.121494e-07  2nd=+6.258316e-04  cos(mirror,win)=0.5613 cos(mirror,span)=0.5838
+[    1.7s]    eta+etabar             inertia(+,0,-)=[5, 1, 0] tol=9.9e-06  low=+4.242988e-07  2nd=+1.251663e-03  cos(mirror,win)=0.5613 cos(mirror,span)=0.5838
+[    1.7s]    H = Z0+eta+etabar      inertia(+,0,-)=[5, 0, 1] tol=1.3e-05  low=-2.366887e+01  2nd=+2.738228e+00  cos(mirror,win)=0.9508 cos(mirror,span)=0.9890
+[    1.7s]    W_Z0 (pole in)         inertia(+,0,-)=[6, 0, 0] tol=5.2e-06  low=+1.855770e-04  2nd=+8.002256e-02  cos(mirror,win)=0.8091 cos(mirror,span)=0.8415
+[    1.7s]    W_zeta (pole in)       inertia(+,0,-)=[3, 3, 0] tol=9.3e-07  low=-1.111975e-12  2nd=+5.605879e-13  cos(mirror,win)=0.5068 cos(mirror,span)=0.5272
+[    1.7s]    W_H (pole in)          inertia(+,0,-)=[6, 0, 0] tol=1.2e-05  low=+1.052885e-01  2nd=+2.750792e+00  cos(mirror,win)=0.8544 cos(mirror,span)=0.8887
+[    3.0s] === standard p=5003 N=46 L=3.8286 cosine M=16 cond(Nm)=4.67e+01
+[    3.0s]    gate {'Z0 row vs true max|diff| n<N': 8.881784197001252e-16, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 0.0, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [0.5283204273467026, 0.5283204273466227], 'W_H lowest vs joint_weil.json': [2.1605615632972914, 2.160561563298671]}
+[    3.0s]    Z0                     inertia(+,0,-)=[15, 0, 1] tol=2.5e-10  low=-8.247739e+00  2nd=+7.511577e-01  cos(mirror,win)=0.9684 cos(mirror,span)=0.9971
+[    3.0s]    zeta                   inertia(+,0,-)=[8, 7, 1] tol=1.9e-10  low=-9.848998e+00  2nd=+1.649361e-13  cos(mirror,win)=0.9710 cos(mirror,span)=0.9998
+[    3.0s]    eta                    inertia(+,0,-)=[16, 0, 0] tol=7.0e-11  low=+3.010268e-04  2nd=+1.767121e+00  cos(mirror,win)=0.7884 cos(mirror,span)=0.8117
+[    3.0s]    etabar                 inertia(+,0,-)=[16, 0, 0] tol=7.0e-11  low=+3.010268e-04  2nd=+1.767121e+00  cos(mirror,win)=0.7884 cos(mirror,span)=0.8117
+[    3.0s]    eta+etabar             inertia(+,0,-)=[16, 0, 0] tol=1.4e-10  low=+6.020535e-04  2nd=+3.534242e+00  cos(mirror,win)=0.7884 cos(mirror,span)=0.8117
+[    3.0s]    H = Z0+eta+etabar      inertia(+,0,-)=[15, 0, 1] tol=2.5e-10  low=-7.185131e+00  2nd=+6.227001e+00  cos(mirror,win)=0.9598 cos(mirror,span)=0.9882
+[    3.0s]    W_Z0 (pole in)         inertia(+,0,-)=[16, 0, 0] tol=1.5e-10  low=+5.283204e-01  2nd=+9.596142e-01  cos(mirror,win)=0.3907 cos(mirror,span)=0.4023
+[    3.0s]    W_zeta (pole in)       inertia(+,0,-)=[8, 8, 0] tol=1.2e-10  low=-1.366565e-12  2nd=+1.651725e-13  cos(mirror,win)=0.7992 cos(mirror,span)=0.8229
+[    3.0s]    W_H (pole in)          inertia(+,0,-)=[16, 0, 0] tol=1.6e-10  low=+2.160562e+00  2nd=+6.345365e+00  cos(mirror,win)=0.9102 cos(mirror,span)=0.9371
+[    3.0s]    nested Z0                   kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    3.0s]    nested zeta                 kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    3.0s]    nested eta                  kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    3.0s]    nested eta+etabar           kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    3.0s]    nested H = Z0+eta+etabar    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    4.2s] === standard p=20021 N=185 L=5.2204 cosine M=16 cond(Nm)=1.68e+01
+[    4.2s]    gate {'Z0 row vs true max|diff| n<N': 8.881784197001252e-16, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 0.0, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [1.4241488791288216e-05, 1.4241491806120224e-05], 'W_H lowest vs joint_weil.json': [0.5036831764252194, 0.5036831764305496]}
+[    4.2s]    Z0                     inertia(+,0,-)=[15, 0, 1] tol=3.4e-10  low=-1.709303e+01  2nd=+7.421950e-03  cos(mirror,win)=0.9652 cos(mirror,span)=0.9974
+[    4.2s]    zeta                   inertia(+,0,-)=[6, 9, 1] tol=2.9e-10  low=-1.753664e+01  2nd=+1.672883e-13  cos(mirror,win)=0.9676 cos(mirror,span)=0.9999
+[    4.2s]    eta                    inertia(+,0,-)=[16, 0, 0] tol=6.0e-11  low=+5.835080e-10  2nd=+1.570613e-04  cos(mirror,win)=0.6112 cos(mirror,span)=0.6316
+[    4.2s]    etabar                 inertia(+,0,-)=[16, 0, 0] tol=6.0e-11  low=+5.835080e-10  2nd=+1.570613e-04  cos(mirror,win)=0.6112 cos(mirror,span)=0.6316
+[    4.2s]    eta+etabar             inertia(+,0,-)=[16, 0, 0] tol=1.2e-10  low=+1.167016e-09  2nd=+3.141226e-04  cos(mirror,win)=0.6112 cos(mirror,span)=0.6316
+[    4.2s]    H = Z0+eta+etabar      inertia(+,0,-)=[15, 0, 1] tol=3.1e-10  low=-1.628522e+01  2nd=+2.320865e+00  cos(mirror,win)=0.9587 cos(mirror,span)=0.9908
+[    4.2s]    W_Z0 (pole in)         inertia(+,0,-)=[16, 0, 0] tol=3.0e-10  low=+1.424149e-05  2nd=+1.103661e-02  cos(mirror,win)=0.6929 cos(mirror,span)=0.7161
+[    4.2s]    W_zeta (pole in)       inertia(+,0,-)=[7, 9, 0] tol=1.8e-10  low=-1.909530e-12  2nd=+1.672831e-13  cos(mirror,win)=0.7846 cos(mirror,span)=0.8108
+[    4.2s]    W_H (pole in)          inertia(+,0,-)=[16, 0, 0] tol=5.3e-10  low=+5.036832e-01  2nd=+2.357749e+00  cos(mirror,win)=0.9069 cos(mirror,span)=0.9372
+[    4.2s]    nested Z0                   kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    4.2s]    nested zeta                 kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    4.2s]    nested eta                  kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    4.2s]    nested eta+etabar           kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    4.2s]    nested H = Z0+eta+etabar    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    5.6s] === standard p=50021 N=463 L=6.1377 cosine M=16 cond(Nm)=1.06e+01
+[    5.6s]    gate {'Z0 row vs true max|diff| n<N': 7.105427357601002e-15, 'eta row vs true': 0.0, 'etabar row vs true': 0.0, 'D1 standard: max|comb_true20000 - comb_window| Z0': 8.881784197001252e-16, 'D1 standard: ... eta': 0.0, 'D1 standard: ... zeta': 0.0, 'W_Z0 lowest vs joint_weil.json': [4.610887628540705e-10, 4.6447274456810985e-10], 'W_H lowest vs joint_weil.json': [0.008333676196782871, 0.00833367620256969]}
+[    5.6s]    Z0                     inertia(+,0,-)=[15, 0, 1] tol=5.8e-11  low=-2.448095e+01  2nd=+2.859683e-06  cos(mirror,win)=0.9594 cos(mirror,span)=0.9942
+[    5.6s]    zeta                   inertia(+,0,-)=[6, 9, 1] tol=3.9e-11  low=-2.568210e+01  2nd=+1.549841e-13  cos(mirror,win)=0.9649 cos(mirror,span)=0.9999
+[    5.6s]    eta                    inertia(+,0,-)=[15, 1, 0] tol=6.6e-11  low=+1.145039e-13  2nd=+8.560013e-10  cos(mirror,win)=0.5095 cos(mirror,span)=0.5280
+[    5.6s]    etabar                 inertia(+,0,-)=[15, 1, 0] tol=6.6e-11  low=+1.145039e-13  2nd=+8.560013e-10  cos(mirror,win)=0.5095 cos(mirror,span)=0.5280
+[    5.6s]    eta+etabar             inertia(+,0,-)=[15, 1, 0] tol=1.3e-10  low=+2.290078e-13  2nd=+1.712003e-09  cos(mirror,win)=0.5095 cos(mirror,span)=0.5280
+[    5.6s]    H = Z0+eta+etabar      inertia(+,0,-)=[15, 0, 1] tol=1.9e-10  low=-2.382291e+01  2nd=+1.039071e+00  cos(mirror,win)=0.9534 cos(mirror,span)=0.9880
+[    5.6s]    W_Z0 (pole in)         inertia(+,0,-)=[16, 0, 0] tol=3.4e-10  low=+4.610888e-10  2nd=+4.705601e-06  cos(mirror,win)=0.6424 cos(mirror,span)=0.6657
+[    5.6s]    W_zeta (pole in)       inertia(+,0,-)=[6, 10, 0] tol=3.2e-10  low=-3.359717e-12  2nd=+1.646438e-13  cos(mirror,win)=0.7628 cos(mirror,span)=0.7905
+[    5.6s]    W_H (pole in)          inertia(+,0,-)=[16, 0, 0] tol=5.8e-10  low=+8.333676e-03  2nd=+1.085556e+00  cos(mirror,win)=0.8358 cos(mirror,span)=0.8661
+[    5.6s]    nested Z0                   kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    5.6s]    nested zeta                 kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    5.6s]    nested eta                  kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    5.6s]    nested eta+etabar           kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[    5.6s]    nested H = Z0+eta+etabar    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[    5.8s]   doubled p=5003 thesis res=lo done
+[    6.3s]   doubled p=5003 thesis res=hi done
+[    6.3s] === doubled p=5003 N=46 window length 7.6573 thesis comb reach n<2116 cond(Nm)=2.52e+06
+[    6.3s]    Z0 truncN                  inertia(+,0,-)=[4, 0, 2] tol=2.2e-06  low=-1.967802e+01  2nd=-2.471144e+00
+[    6.3s]    zeta truncN                inertia(+,0,-)=[3, 0, 3] tol=4.4e-07  low=-1.877186e+01  2nd=-3.335899e+00
+[    6.3s]    eta truncN                 inertia(+,0,-)=[4, 0, 2] tol=1.1e-06  low=-1.764012e+00  2nd=-1.013237e+00
+[    6.3s]    H truncN                   inertia(+,0,-)=[4, 0, 2] tol=2.5e-06  low=-2.244118e+01  2nd=-5.125726e-01
+[    6.3s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[4, 0, 2] tol=1.6e-06  low=-3.370543e+00  2nd=-1.346528e+00
+[    6.3s]    W_zeta (pole in) truncN    inertia(+,0,-)=[3, 0, 3] tol=2.3e-07  low=-5.238352e+00  2nd=-2.195795e+00
+[    6.3s]    Z0 true20000               inertia(+,0,-)=[5, 0, 1] tol=1.7e-06  low=-4.661867e+01  2nd=+9.612949e-02
+[    6.3s]    zeta true20000             inertia(+,0,-)=[3, 2, 1] tol=1.3e-07  low=-4.928612e+01  2nd=+3.715034e-13
+[    6.3s]    eta true20000              inertia(+,0,-)=[5, 1, 0] tol=8.7e-07  low=+2.872515e-08  2nd=+6.914788e-05
+[    6.3s]    H true20000                inertia(+,0,-)=[5, 0, 1] tol=3.8e-06  low=-4.502805e+01  2nd=+5.880068e-01
+[    6.3s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[6, 0, 0] tol=1.6e-06  low=+1.899948e-05  2nd=+1.232403e-01
+[    6.3s]    W_zeta (pole in) true20000 inertia(+,0,-)=[3, 3, 0] tol=7.0e-08  low=-1.989645e-12  2nd=+3.757873e-13
+[    6.3s]    Z0 trueN2                  inertia(+,0,-)=[5, 0, 1] tol=1.7e-06  low=-4.661867e+01  2nd=+9.612949e-02
+[    6.3s]    zeta trueN2                inertia(+,0,-)=[3, 2, 1] tol=1.3e-07  low=-4.928612e+01  2nd=+3.715034e-13
+[    6.3s]    eta trueN2                 inertia(+,0,-)=[5, 1, 0] tol=8.7e-07  low=+2.872515e-08  2nd=+6.914788e-05
+[    6.3s]    H trueN2                   inertia(+,0,-)=[5, 0, 1] tol=3.8e-06  low=-4.502805e+01  2nd=+5.880068e-01
+[    6.3s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[6, 0, 0] tol=1.6e-06  low=+1.899948e-05  2nd=+1.232403e-01
+[    6.3s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[3, 3, 0] tol=7.0e-08  low=-1.989645e-12  2nd=+3.757873e-13
+[    7.1s]   doubled p=20021 thesis res=lo done
+[    8.6s]   doubled p=20021 thesis res=hi done
+[    8.6s] === doubled p=20021 N=185 window length 10.4407 thesis comb reach n<34225 cond(Nm)=9.68e+05
+[    8.6s]    Z0 truncN                  inertia(+,0,-)=[4, 0, 2] tol=5.4e-07  low=-3.849988e+01  2nd=-3.657238e+00
+[    8.6s]    zeta truncN                inertia(+,0,-)=[3, 0, 3] tol=5.0e-07  low=-3.677924e+01  2nd=-9.230413e+00
+[    8.6s]    eta truncN                 inertia(+,0,-)=[4, 0, 2] tol=9.7e-07  low=-6.866593e-01  2nd=-2.531494e-01
+[    8.6s]    H truncN                   inertia(+,0,-)=[4, 0, 2] tol=3.5e-06  low=-3.772265e+01  2nd=-3.083862e+00
+[    8.6s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[4, 0, 2] tol=8.4e-07  low=-1.226279e+01  2nd=-8.858959e-01
+[    8.6s]    W_zeta (pole in) truncN    inertia(+,0,-)=[3, 0, 3] tol=3.9e-07  low=-1.406981e+01  2nd=-6.121802e+00
+[    8.6s]    Z0 true20000               inertia(+,0,-)=[4, 0, 2] tol=4.2e-07  low=-1.712470e+02  2nd=-1.353935e-01
+[    8.6s]    zeta true20000             inertia(+,0,-)=[2, 2, 2] tol=4.3e-07  low=-1.718400e+02  2nd=-3.984410e-01
+[    8.6s]    eta true20000              inertia(+,0,-)=[4, 2, 0] tol=9.5e-07  low=-4.706247e-08  2nd=+5.435070e-08
+[    8.6s]    H true20000                inertia(+,0,-)=[5, 0, 1] tol=1.6e-06  low=-1.699266e+02  2nd=+4.925769e-03
+[    8.6s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[5, 0, 1] tol=3.1e-07  low=-2.090785e-01  2nd=+6.680353e-07
+[    8.6s]    W_zeta (pole in) true20000 inertia(+,0,-)=[2, 3, 1] tol=4.8e-07  low=-5.886248e-01  2nd=-6.465894e-08
+[    8.6s]    Z0 trueN2                  inertia(+,0,-)=[5, 0, 1] tol=2.6e-07  low=-1.775600e+02  2nd=+2.439099e-04
+[    8.6s]    zeta trueN2                inertia(+,0,-)=[2, 3, 1] tol=1.7e-07  low=-1.782632e+02  2nd=-7.853501e-12
+[    8.6s]    eta trueN2                 inertia(+,0,-)=[4, 2, 0] tol=9.4e-07  low=+7.872894e-10  2nd=+2.913946e-07
+[    8.6s]    H trueN2                   inertia(+,0,-)=[5, 0, 1] tol=2.3e-06  low=-1.761421e+02  2nd=+2.380000e-03
+[    8.6s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[5, 1, 0] tol=2.6e-07  low=+1.794097e-08  2nd=+7.648605e-04
+[    8.6s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[2, 4, 0] tol=1.5e-07  low=-7.366851e-12  2nd=-1.614546e-12
+[   12.0s]   doubled p=50021 thesis res=lo done
+[   18.0s]   doubled p=50021 thesis res=hi done
+[   18.0s] === doubled p=50021 N=463 window length 12.2755 thesis comb reach n<214369 cond(Nm)=6.07e+05
+[   18.0s]    Z0 truncN                  inertia(+,0,-)=[4, 0, 2] tol=2.2e-07  low=-5.498210e+01  2nd=-6.991845e+00
+[   18.0s]    zeta truncN                inertia(+,0,-)=[3, 0, 3] tol=1.0e-07  low=-5.678299e+01  2nd=-1.704314e+01
+[   18.0s]    eta truncN                 inertia(+,0,-)=[3, 0, 3] tol=5.7e-08  low=-1.292115e+00  2nd=-1.163802e+00
+[   18.0s]    H truncN                   inertia(+,0,-)=[4, 0, 2] tol=4.8e-08  low=-5.718904e+01  2nd=-7.839592e+00
+[   18.0s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[4, 0, 2] tol=2.5e-07  low=-2.202406e+01  2nd=-3.430097e+00
+[   18.0s]    W_zeta (pole in) truncN    inertia(+,0,-)=[3, 0, 3] tol=2.5e-07  low=-2.535524e+01  2nd=-1.135723e+01
+[   18.0s]    Z0 true20000               inertia(+,0,-)=[4, 0, 2] tol=6.9e-07  low=-2.281286e+02  2nd=-4.161479e+01
+[   18.0s]    zeta true20000             inertia(+,0,-)=[3, 0, 3] tol=1.4e-07  low=-2.274449e+02  2nd=-4.637833e+01
+[   18.0s]    eta true20000              inertia(+,0,-)=[4, 0, 2] tol=6.3e-08  low=-5.214826e-01  2nd=-1.606707e-07
+[   18.0s]    H true20000                inertia(+,0,-)=[4, 0, 2] tol=8.4e-07  low=-2.276440e+02  2nd=-3.735674e+01
+[   18.0s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[4, 0, 2] tol=1.1e-06  low=-5.542278e+01  2nd=-5.669334e-03
+[   18.0s]    W_zeta (pole in) true20000 inertia(+,0,-)=[3, 1, 2] tol=1.9e-07  low=-5.926888e+01  2nd=-1.742212e-01
+[   18.0s]    Z0 trueN2                  inertia(+,0,-)=[5, 0, 1] tol=6.7e-07  low=-4.293493e+02  2nd=+1.080195e-05
+[   18.0s]    zeta trueN2                inertia(+,0,-)=[2, 3, 1] tol=2.6e-07  low=-4.322905e+02  2nd=-5.915719e-13
+[   18.0s]    eta trueN2                 inertia(+,0,-)=[4, 2, 0] tol=7.4e-08  low=+3.541753e-14  2nd=+2.788063e-08
+[   18.0s]    H trueN2                   inertia(+,0,-)=[5, 0, 1] tol=7.8e-07  low=-4.274152e+02  2nd=+2.866585e-03
+[   18.0s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[5, 1, 0] tol=5.8e-07  low=+1.083108e-08  2nd=+5.944011e-05
+[   18.0s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[2, 4, 0] tol=6.6e-08  low=-6.410116e-12  2nd=-3.840157e-13
+[   18.4s]   doubled p=5003 cosine res=lo done
+[   19.6s]   doubled p=5003 cosine res=hi done
+[   19.6s] === doubled p=5003 N=46 window length 7.6573 cosine comb reach n<2116 cond(Nm)=6.21e+00
+[   19.6s]    Z0 truncN                  inertia(+,0,-)=[13, 0, 3] tol=3.1e-10  low=-1.970685e+01  2nd=-3.064694e+00
+[   19.6s]    zeta truncN                inertia(+,0,-)=[8, 0, 8] tol=2.4e-10  low=-1.878746e+01  2nd=-3.341608e+00
+[   19.6s]    eta truncN                 inertia(+,0,-)=[14, 0, 2] tol=7.0e-11  low=-1.764556e+00  2nd=-1.041915e+00
+[   19.6s]    H truncN                   inertia(+,0,-)=[14, 0, 2] tol=4.2e-10  low=-2.247873e+01  2nd=-1.067440e+00
+[   19.6s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[13, 0, 3] tol=1.5e-09  low=-3.677304e+00  2nd=-1.778859e+00
+[   19.6s]    W_zeta (pole in) truncN    inertia(+,0,-)=[8, 0, 8] tol=1.6e-09  low=-5.253898e+00  2nd=-2.221015e+00
+[   19.6s]    Z0 true20000               inertia(+,0,-)=[14, 1, 1] tol=8.2e-10  low=-4.690414e+01  2nd=+9.094205e-13
+[   19.6s]    zeta true20000             inertia(+,0,-)=[5, 10, 1] tol=7.8e-10  low=-4.950378e+01  2nd=+1.918053e-13
+[   19.6s]    eta true20000              inertia(+,0,-)=[13, 3, 0] tol=6.8e-11  low=+1.556767e-13  2nd=+2.405717e-13
+[   19.6s]    H true20000                inertia(+,0,-)=[15, 0, 1] tol=8.4e-10  low=-4.533684e+01  2nd=+4.667344e-03
+[   19.6s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[14, 2, 0] tol=3.9e-10  low=-3.697468e-12  2nd=+9.421546e-13
+[   19.6s]    W_zeta (pole in) true20000 inertia(+,0,-)=[5, 11, 0] tol=5.8e-10  low=-5.949075e-12  2nd=+1.948227e-13
+[   19.6s]    Z0 trueN2                  inertia(+,0,-)=[14, 1, 1] tol=8.2e-10  low=-4.690414e+01  2nd=+9.094205e-13
+[   19.6s]    zeta trueN2                inertia(+,0,-)=[5, 10, 1] tol=7.8e-10  low=-4.950378e+01  2nd=+1.918053e-13
+[   19.6s]    eta trueN2                 inertia(+,0,-)=[13, 3, 0] tol=6.8e-11  low=+1.556767e-13  2nd=+2.405717e-13
+[   19.6s]    H trueN2                   inertia(+,0,-)=[15, 0, 1] tol=8.4e-10  low=-4.533684e+01  2nd=+4.667344e-03
+[   19.6s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[14, 2, 0] tol=3.9e-10  low=-3.697468e-12  2nd=+9.421546e-13
+[   19.6s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[5, 11, 0] tol=5.8e-10  low=-5.949075e-12  2nd=+1.948227e-13
+[   19.6s]    nested Z0 trueN2      kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   19.6s]    nested zeta trueN2    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   19.6s]    nested eta trueN2     kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[   19.6s]    nested H trueN2       kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   19.6s]    nested Z0 truncN      kappa(m)= [1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+[   19.6s]    nested zeta truncN    kappa(m)= [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
+[   19.6s]    nested eta truncN     kappa(m)= [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+[   19.6s]    nested H truncN       kappa(m)= [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+[   21.4s]   doubled p=20021 cosine res=lo done
+[   24.9s]   doubled p=20021 cosine res=hi done
+[   24.9s] === doubled p=20021 N=185 window length 10.4407 cosine comb reach n<34225 cond(Nm)=3.49e+00
+[   24.9s]    Z0 truncN                  inertia(+,0,-)=[11, 0, 5] tol=5.0e-10  low=-3.851382e+01  2nd=-3.706772e+00
+[   24.9s]    zeta truncN                inertia(+,0,-)=[8, 0, 8] tol=4.5e-10  low=-3.679440e+01  2nd=-9.244759e+00
+[   24.9s]    eta truncN                 inertia(+,0,-)=[12, 0, 4] tol=5.6e-11  low=-2.179142e+00  2nd=-9.905829e-01
+[   24.9s]    H truncN                   inertia(+,0,-)=[12, 0, 4] tol=5.0e-10  low=-3.774693e+01  2nd=-6.282547e+00
+[   24.9s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[11, 0, 5] tol=8.3e-09  low=-1.229740e+01  2nd=-2.794974e+00
+[   24.9s]    W_zeta (pole in) truncN    inertia(+,0,-)=[8, 0, 8] tol=8.4e-09  low=-1.409511e+01  2nd=-6.202394e+00
+[   24.9s]    Z0 true20000               inertia(+,0,-)=[10, 3, 3] tol=2.8e-09  low=-1.712584e+02  2nd=-1.712643e+00
+[   24.9s]    zeta true20000             inertia(+,0,-)=[3, 10, 3] tol=2.8e-09  low=-1.718530e+02  2nd=-2.964593e+00
+[   24.9s]    eta true20000              inertia(+,0,-)=[9, 5, 2] tol=5.8e-11  low=-1.346219e-02  2nd=-9.001488e-08
+[   24.9s]    H true20000                inertia(+,0,-)=[14, 0, 2] tol=2.8e-09  low=-1.699815e+02  2nd=-1.641212e-01
+[   24.9s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[10, 4, 2] tol=1.2e-09  low=-2.026656e+00  2nd=-5.875966e-09
+[   24.9s]    W_zeta (pole in) true20000 inertia(+,0,-)=[3, 11, 2] tol=1.5e-09  low=-3.297831e+00  2nd=-2.564380e-06
+[   24.9s]    Z0 trueN2                  inertia(+,0,-)=[11, 4, 1] tol=2.9e-09  low=-1.778013e+02  2nd=+2.174181e-13
+[   24.9s]    zeta trueN2                inertia(+,0,-)=[4, 11, 1] tol=2.9e-09  low=-1.785614e+02  2nd=+1.361065e-13
+[   24.9s]    eta trueN2                 inertia(+,0,-)=[11, 5, 0] tol=5.8e-11  low=+9.937250e-14  2nd=+1.738327e-13
+[   24.9s]    H trueN2                   inertia(+,0,-)=[14, 1, 1] tol=2.9e-09  low=-1.763977e+02  2nd=+2.826373e-09
+[   24.9s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[11, 5, 0] tol=8.5e-10  low=-7.187078e-12  2nd=+2.168015e-13
+[   24.9s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[4, 12, 0] tol=1.5e-09  low=-1.458294e-11  2nd=+1.366458e-13
+[   24.9s]    nested Z0 trueN2      kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   24.9s]    nested zeta trueN2    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   24.9s]    nested eta trueN2     kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[   24.9s]    nested H trueN2       kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   24.9s]    nested Z0 truncN      kappa(m)= [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5]
+[   24.9s]    nested zeta truncN    kappa(m)= [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
+[   24.9s]    nested eta truncN     kappa(m)= [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4]
+[   24.9s]    nested H truncN       kappa(m)= [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4]
+[   33.2s]   doubled p=50021 cosine res=lo done
+[   47.7s]   doubled p=50021 cosine res=hi done
+[   47.7s] === doubled p=50021 N=463 window length 12.2755 cosine comb reach n<214369 cond(Nm)=2.78e+00
+[   47.7s]    Z0 truncN                  inertia(+,0,-)=[10, 0, 6] tol=1.2e-10  low=-5.499347e+01  2nd=-7.008633e+00
+[   47.7s]    zeta truncN                inertia(+,0,-)=[8, 0, 8] tol=1.3e-10  low=-5.680136e+01  2nd=-1.706943e+01
+[   47.7s]    eta truncN                 inertia(+,0,-)=[11, 0, 5] tol=6.5e-11  low=-2.115437e+00  2nd=-1.724332e+00
+[   47.7s]    H truncN                   inertia(+,0,-)=[12, 0, 4] tol=2.1e-10  low=-5.721740e+01  2nd=-9.013369e+00
+[   47.7s]    W_Z0 (pole in) truncN      inertia(+,0,-)=[10, 0, 6] tol=1.1e-08  low=-2.207084e+01  2nd=-5.897596e+00
+[   47.7s]    W_zeta (pole in) truncN    inertia(+,0,-)=[8, 0, 8] tol=1.1e-08  low=-2.539068e+01  2nd=-1.150998e+01
+[   47.7s]    Z0 true20000               inertia(+,0,-)=[10, 1, 5] tol=4.2e-10  low=-2.282580e+02  2nd=-5.459971e+01
+[   47.7s]    zeta true20000             inertia(+,0,-)=[5, 5, 6] tol=4.9e-10  low=-2.275775e+02  2nd=-5.750930e+01
+[   47.7s]    eta true20000              inertia(+,0,-)=[9, 2, 5] tol=6.0e-11  low=-1.381754e+00  2nd=-4.853818e-02
+[   47.7s]    H true20000                inertia(+,0,-)=[12, 0, 4] tol=4.0e-10  low=-2.278434e+02  2nd=-4.928601e+01
+[   47.7s]    W_Z0 (pole in) true20000   inertia(+,0,-)=[10, 2, 4] tol=9.4e-09  low=-6.395888e+01  2nd=-2.540540e+01
+[   47.7s]    W_zeta (pole in) true20000 inertia(+,0,-)=[5, 6, 5] tol=9.6e-09  low=-6.682834e+01  2nd=-2.795125e+01
+[   47.7s]    Z0 trueN2                  inertia(+,0,-)=[10, 5, 1] tol=1.0e-09  low=-4.295037e+02  2nd=+1.937223e-13
+[   47.7s]    zeta trueN2                inertia(+,0,-)=[3, 12, 1] tol=1.1e-09  low=-4.325442e+02  2nd=-1.300857e-13
+[   47.7s]    eta trueN2                 inertia(+,0,-)=[9, 7, 0] tol=6.1e-11  low=+1.997381e-14  2nd=+1.497602e-13
+[   47.7s]    H trueN2                   inertia(+,0,-)=[13, 2, 1] tol=9.9e-10  low=-4.278371e+02  2nd=+1.120953e-12
+[   47.7s]    W_Z0 (pole in) trueN2      inertia(+,0,-)=[10, 6, 0] tol=2.3e-09  low=-2.179288e-11  2nd=+1.925285e-13
+[   47.7s]    W_zeta (pole in) trueN2    inertia(+,0,-)=[3, 13, 0] tol=3.0e-09  low=-3.007840e-11  2nd=-1.317488e-13
+[   47.7s]    nested Z0 trueN2      kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   47.7s]    nested zeta trueN2    kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   47.7s]    nested eta trueN2     kappa(m)= [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+[   47.7s]    nested H trueN2       kappa(m)= [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[   47.7s]    nested Z0 truncN      kappa(m)= [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 6]
+[   47.7s]    nested zeta truncN    kappa(m)= [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8]
+[   47.7s]    nested eta truncN     kappa(m)= [1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5]
+[   47.7s]    nested H truncN       kappa(m)= [1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4]
+[   47.7s] saved pontryagin_windows.json

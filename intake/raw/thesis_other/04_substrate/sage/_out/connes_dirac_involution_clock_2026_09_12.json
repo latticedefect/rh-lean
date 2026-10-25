@@ -1,0 +1,32 @@
+{
+  "source_sha256": "16b2ae3f05a10ffe6a82d4fde079ed969e3824240345af954fc6113bdf05a953",
+  "checks_passed": 22,
+  "checks": [
+    "53 dimensional triple",
+    "Dirac square is the Brandt Hamiltonian on vertices",
+    "weighted self adjointness",
+    "grading involution",
+    "Dirac anticommutes with grading",
+    "Dirac square commutes with grading",
+    "14 nonzero mode pairs and 25 zero directions",
+    "Fricke lift commutes with Dirac and grading",
+    "real structure linear part commutes with real D and gamma",
+    "real structure is weighted antiunitary involution",
+    "involution velocity is weighted self adjoint",
+    "squared velocity is four times Dirac square",
+    "fixed dimensionless speed norm",
+    "original grading commutes with algebra",
+    "moving grading obstruction identity",
+    "moving grading obstruction is nonzero",
+    "actual golden sector embedding",
+    "golden squared Dirac polynomial",
+    "actual Dirac frequency ratio is not phi",
+    "universal rotating block is an involution",
+    "universal rotating block anticommutes with Dirac direction",
+    "constant unitary turns block into real planar reflection"
+  ],
+  "hilbert_dimension": 53,
+  "dirac_kernel_dimension": 25,
+  "golden_frequency_ratio": "1.392389637253794?",
+  "status": "Exact finite checks; exponential identities proved analytically in note. D as physical time generator and spatial axial identification remain additional hypotheses."
+}

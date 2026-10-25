@@ -1,0 +1,41 @@
+==============================================================================
+01  LOCAL EULER FACTORS OF B_q(167) AND THE TWO DETERMINANTS
+==============================================================================
+
+(1)(2) charpoly(B_q(167)) = (T - (q+1)) * charpoly(T_q | S_2), and the pencil factorisation
+   q    H   dim S_2   eisen split   charpoly match   pencil == (1-u)(1-qu)*prod_f(1-a_f u+q u^2)
+   ----------------------------------------------------------------------------------------
+   2   15      14      True          True            True  
+   3   15      14      True          True            True  
+   5   15      14      True          True            True  
+   7   15      14      True          True            True  
+  11   15      14      True          True            True  
+  13   15      14      True          True            True  
+
+(3) the LINEAR determinant at q = 2: det(I - u B_2(167)) = (1 - 3u) prod_f (1 - a_f(2) u)
+   det(I - uB) == (1-3u) * u^14 * Q_cusp(1/u) : True
+   det(I - uB) = 27*u^15 + 324*u^14 - 1113*u^13 - 710*u^12 + 3351*u^11 + 550*u^10 - 3778*u^9 + 10*u^8 + 2066*u^7 - 212*u^6 - 578*u^5 + 99*u^4 + 78*u^3 - 17*u^2 - 4*u + 1
+   the Verschiebung q u^2 is ABSENT: pencil - linear (as polynomials) has degree 30
+
+(4) NUMERICAL: pencil(u = 2^-s) vs the actual p=2 Euler factors of zeta(s)zeta(s-1) prod_f L(f,s)
+   newform orbits at 167: [2, 12]   total embeddings: 14
+   s = 2 : pencil = 0.47375612201122408
+            Euler  = 0.47375612201122408   |diff| = 3.762e-37
+   s = 3 : pencil = 0.65150860813864068
+            Euler  = 0.65150860813864068   |diff| = 7.523e-37
+
+(5) the same pencil identity at the four levels, q = 2
+   p = 167  H = 15  dim S_2 = 14  charpoly match True   pencil deg 30  factorises True
+   p = 197  H = 17  dim S_2 = 16  charpoly match True   pencil deg 34  factorises True
+   p = 263  H = 23  dim S_2 = 22  charpoly match True   pencil deg 46  factorises True
+   p = 349  H = 29  dim S_2 = 28  charpoly match True   pencil deg 58  factorises True
+
+(6) WHAT IS PRESENT AT EACH PLACE, AND WHAT IS NOT
+   present at q: the inverse local factor of prod_f L(f,s) and of zeta(s)zeta(s-1) at s with u=q^-s.
+   the six q above give six of the infinitely many finite places; B_q(167) exists at every q != 167.
+   absent: q = 167 itself (the ramified place, B_167 is Atkin-Lehner, not a pencil),
+           the archimedean factor Gamma_C(s) = 2(2pi)^-s Gamma(s),
+           and the analytic continuation / functional equation of the assembled product.
+   B_167(167) is an involution: B^2 = I : True   eigenvalues [-1, 1]
+
+written: _out/143_local_euler_factors_at_every_place.{txt,json}

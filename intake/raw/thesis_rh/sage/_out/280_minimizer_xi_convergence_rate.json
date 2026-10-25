@@ -1,0 +1,74 @@
+{
+ "registered_predictions": {
+  "P-W4a": "sup_{|Im tau|<=0.25,|Re tau|<=30} |ghat_x(tau)/c - Xi(tau)| decays in x with fitted exponent near sigma0/2 - 1.15 = -1.025 (x = 3..7)",
+  "P-W4b": "no non-real zeros of ghat_x in Re tau in [0,30], 0 < Im tau <= 1 (grid modulus scan + Newton root search from lowest-modulus points)",
+  "derived_law": "sup on strip sigma0 ~ x^{sigma0/2 - 1.15}; predicted to converge for sigma0 < 2.30, predicted (by this lossy Cauchy-Schwarz bound only) to fail for sigma0 >= 2.30"
+ },
+ "A_strip_error": {
+  "3.0": {
+   "0.0": {
+    "max_err": 0.050686595106576714,
+    "argmax_re": 7.5
+   },
+   "0.25": {
+    "max_err": 0.05088047022139171,
+    "argmax_re": 7.5
+   },
+   "1.0": {
+    "max_err": 0.05383148236746305,
+    "argmax_re": 7.5
+   },
+   "2.0": {
+    "max_err": 0.06384193617403709,
+    "argmax_re": 7.5
+   },
+   "3.0": {
+    "max_err": 0.08426572925517362,
+    "argmax_re": 0.0
+   }
+  }
+ },
+ "B_zero_search": {
+  "3.0": {
+   "n_real_zeros_found": 3,
+   "real_zeros": [
+    14.134775568405166,
+    21.026867301529272,
+    25.051797146582977
+   ],
+   "grid_min_modulus": 5.170607210055116e-05,
+   "grid_min_re": 21.0,
+   "grid_min_im": 0.05,
+   "typical_modulus_im0p05": 0.008034656133122355,
+   "ratio_min_to_typical": 0.0064353808357020025,
+   "newton_roots": [
+    {
+     "seed_re": 17.58082143496722,
+     "seed_im": 0.3,
+     "root_re": 21.02686730153371,
+     "root_im": -5.995819382424906e-44
+    },
+    {
+     "seed_re": 23.039332224056125,
+     "seed_im": 0.3,
+     "root_re": 25.05179714657729,
+     "root_im": 5.058464012696557e-61
+    },
+    {
+     "seed_re": 21.0,
+     "seed_im": 0.05,
+     "root_re": 21.02686730153371,
+     "root_im": 3.8607539972676615e-53
+    }
+   ]
+  }
+ },
+ "meta_3.0": {
+  "a": 0.5493061443340549,
+  "lam_min": 6.089397103594479e-08,
+  "scale": 1.7556286467711104,
+  "r_norm2": 0.014246836304737238,
+  "norm2": 0.9999999999999999,
+  "elapsed_s": 361.60111594200134
+ }
+}

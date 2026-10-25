@@ -1,0 +1,12 @@
+{
+  "manifest": "September06BudgetProgress.lean",
+  "output": "September06BudgetProgress.out",
+  "reviewer": "driver",
+  "expected_declarations": 48,
+  "found_declarations": 48,
+  "missing": [],
+  "unexpected": [],
+  "nonstandard_axioms": {},
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "note": "Driver independently parsed every #print axioms request and its complete output. Earlier checker summary of 45 public declarations was a counting error: there are 45 theorems and 3 definitions."
+}

@@ -1,0 +1,25 @@
+p=167, q=2, d=32: S=15 equal spin axes, Brandt module dim 15
+
+(1) Goldstone/photon mode
+    B * 1 == (q+1) * 1 ? True   (row sums all = q+1 = 3)
+    constant vector is the unique S_N-invariant direction (photon).
+
+(2) Deligne tempered band
+    photon eigenvalue (Eisenstein) = 3.000000 = q+1
+    max |cuspidal eigenvalue|      = 2.639327
+    2*sqrt(q)                       = 2.828427
+    all 14 cuspidal in [-2sqrt q, 2sqrt q] ? True
+    photon above the band          ? True
+
+(3) tree spherical parameter lambda(s) = q^s + q^(1-s)
+    on Re(s)=1/2: |lambda| = 2 sqrt(q) |cos(t log q)| <= 2 sqrt(q)
+    sampled max |lambda| on Re(s)=1/2 over those t = 2.823842 (<= 2.828427)
+    complementary series (real s in (1/2,1)):  s -> |lambda|
+      s=0.550: |lambda| = 2.830126  (above band)
+      s=0.700: |lambda| = 2.855649  (above band)
+      s=0.900: |lambda| = 2.937839  (above band)
+      s=0.999: |lambda| = 2.999308  (above band)
+    => Re(s)=1/2 is the unique vertical line with every mode tempered.
+
+(4) extremality at d=32
+    r/a = 1/sqrt(29),  Sigma = S/(d-2) = 1/2 = 1/2 ? (1/2) == (1/2)

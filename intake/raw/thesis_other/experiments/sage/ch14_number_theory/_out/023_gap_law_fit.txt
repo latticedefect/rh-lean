@@ -1,0 +1,42 @@
+Gap-law fit  (dps = 80, N = 24)
+
+Filling data at lambda^2 in [5, 6, 8, 10, 12]:
+  lam^2  #p<=lam**_sage_const_2                    gap
+      5           3           1.47861e-14
+      6           3           2.33331e-19
+      8           4           1.60641e-28
+     10           4           3.42192e-34
+     12           5           2.26866e-38
+
+Combined gap-law data (16 points, lambda^2 in [2, 36]):
+  lam^2         lam     L=2logl   #p             gap    log10(gap)
+  -----  ----------  ----------  ---  --------------  ------------
+      2      1.4142      0.6931    1         0.07873        -1.104
+      3      1.7321      1.0986    2        1.786e-5        -4.748
+      4      2.0000      1.3863    2       5.485e-10        -9.261
+      5      2.2361      1.6094    3       1.479e-14       -13.830
+      6      2.4495      1.7918    3       2.333e-19       -18.632
+      8      2.8284      2.0794    4       1.606e-28       -27.794
+     10      3.1623      2.3026    4       3.422e-34       -33.466
+     12      3.4641      2.4849    5       2.269e-38       -37.644
+     13      3.6056      2.5649    6       5.564e-40       -39.255
+     16      4.0000      2.7726    6       5.019e-44       -43.299
+     18      4.2426      2.8904    6       1.878e-46       -45.726
+     20      4.4721      2.9957    6       1.475e-48       -47.831
+     25      5.0000      3.2189    6        2.42e-51       -50.616
+     30      5.4772      3.4012    6       3.679e-54       -53.434
+     36      6.0000      3.5835    6       1.759e-56       -55.755
+
+Linear-in-log fits of log10(gap):
+          x =      slope a    intcpt b  R**_sage_const_2     max|res|
+      lambda^2     -1.6259     -9.6143   0.82328      12.391
+        lambda    -12.8042    +12.3001   0.93429       8.770
+  L=log(lam^2)    -21.1439    +16.9976   0.98527       3.446
+     #p<=lam^2     -9.9282    +11.5245   0.94347       8.790
+
+Reading the fits:
+  - R^2 closest to 1 with smallest max|residual| identifies the dominant law.
+  - If lambda^2 wins:  gap ~ exp(-c * lambda^2)
+  - If lambda wins:    gap ~ exp(-c * lambda)        (less aggressive shrinkage)
+  - If L wins:         gap ~ exp(-c * L) = lambda^{-c}  (power law in lambda)
+  - If #primes wins:   gap depends on the Euler-product complexity

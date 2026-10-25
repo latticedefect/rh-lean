@@ -1,0 +1,134 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+✔ [6585/7061] Built OAI.NumberTheory.DirichletL.Hecke.CommonProbe (2.3s)
+✖ [6586/7061] Building OAI.NumberTheory.DirichletL.PrincipalSlotEstimate (4.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.setup.json --json
+error: OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.lean:31:40: Type mismatch
+  h
+has type
+  ‖unramifiedClosed Q A η 1 s 1 (1 / 6) - 1‖ ≤ 240 * Q ^ (-(18149 / 10000))
+but is expected to have type
+  ‖unramifiedClosed Q A η 1 s 1 (1 / 6) - 1‖ ≤ 240 * Q ^ (-(363 / 200))
+error: OAI/NumberTheory/DirichletL/PrincipalSlotEstimate.lean:531:6: Type mismatch
+  unramifiedClosed_second_region_bound Q A η 1 s w z
+    (le_of_not_gt fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.add_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 476)))
+                    (Mathlib.Tactic.Ring.Common.neg_congr
+                      (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1))))
+                        Mathlib.Tactic.Ring.Common.neg_zero))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 476))
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.negOfNat 476))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 476))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero ((Int.negOfNat 476).rawCast + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul ((Int.negOfNat 1).rawCast + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero ((Int.negOfNat 476).rawCast + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 480)))
+                    (Mathlib.Tactic.Ring.Common.atom_pf Q rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => Q ^ Nat.rawCast 1 * Nat.rawCast 1 = Q ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (Q ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.sub_pf
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul Q (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 480)
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add
+                          (Q ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 476))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 480))
+                          (Eq.refl (Int.ofNat 4)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (Q ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf Q rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => Q ^ Nat.rawCast 1 * Nat.rawCast 1 = Q ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (Q ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                          (Eq.refl (Int.negOfNat 4))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Int.negOfNat 4).rawCast
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (Q ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Meta.NormNum.IsInt.to_isNat
+                    (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 4))
+                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 4)) (Eq.refl (Int.ofNat 0))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                    (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero Q (Nat.rawCast 1)
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                          (Eq.refl (Int.ofNat 0)))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_neg
+            (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+              (Mathlib.Tactic.Linarith.mul_neg (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 476)) (Eq.refl false)))
+              (Mathlib.Tactic.Linarith.sub_nonpos_of_le hQ))
+            (Mathlib.Tactic.Linarith.sub_neg_of_lt a))))
+    hA hη (of_eq_true (Eq.trans (congrFun' (congrArg LE.le norm_one) 1) (Std.le_refl._simp_1 1))) hs hw hz
+has type
+  ‖unramifiedClosed Q A η 1 s w z - 1‖ ≤ 240 * Q ^ (-(18149 / 10000))
+but is expected to have type
+  ‖unramifiedClosed Q A η 1 s w z - 1‖ ≤ 240 * Q ^ (-(363 / 200))
+Some required targets logged failures:
+- OAI.NumberTheory.DirichletL.PrincipalSlotEstimate
+error: build failed
+EXIT 1

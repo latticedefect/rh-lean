@@ -1,0 +1,85 @@
+{
+  "date": "2026-09-06",
+  "module": "RHClose/PolyaLevyEnergyLimit.lean",
+  "mode": "direct selected-file cached CLI",
+  "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/PolyaLevyEnergyLimit.olean -i .lake/build/lib/lean/RHClose/PolyaLevyEnergyLimit.ilean RHClose/PolyaLevyEnergyLimit.lean",
+  "constraints": {
+    "single_cli_process": true,
+    "lean_num_threads": 2,
+    "memory_mib": 6144,
+    "lake_build": false,
+    "mcp": false,
+    "dependency_regeneration": false
+  },
+  "accepted": {
+    "exit_code": 0,
+    "wall_time_seconds": 14.276308416,
+    "warnings": 0,
+    "source_sha256": "2c59dccc9c85f87ec5cbb0eb73d71c2a4ac5078f2a5a3c88651b50517644e7d0",
+    "output": "RHClose/verification/September06PolyaLevyEnergyLimit.cli.out",
+    "output_sha256": "8c23d232ae11c7f4603b4c73a4c13090c52d9403a175a31b94b87241da7b6eef",
+    "olean": ".lake/build/lib/lean/RHClose/PolyaLevyEnergyLimit.olean",
+    "olean_sha256": "fceb244d3f85b2fa4bfb1a0a5cc9cc22c87144d9169f085d6fff85de581f8941",
+    "ilean": ".lake/build/lib/lean/RHClose/PolyaLevyEnergyLimit.ilean",
+    "ilean_sha256": "5b3cd4a9d93235f858b7b67b7c25852267b91d547427f771b6b0b9d9ac040fd6"
+  },
+  "public_declarations": [
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyTerm",
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyEnergy",
+    "RHClose.PolyaLevyEnergyLimit.cutoff_weightedLevyIntegrand_integrableOn",
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyIntegrand_integrableOn",
+    "RHClose.PolyaLevyEnergyLimit.weightedLevyTerm_cutoff_tendsto",
+    "RHClose.PolyaLevyEnergyLimit.summable_fullWeightedLevyTerm",
+    "RHClose.PolyaLevyEnergyLimit.weightedLevyEnergy_cutoff_tendsto"
+  ],
+  "axiom_audit": {
+    "query_count": 7,
+    "report_count": 7,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unexpected": [],
+    "sorryAx": false
+  },
+  "failed_attempts": [
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 14.86897475,
+      "output": "RHClose/verification/September06PolyaLevyEnergyLimit.failed-1.cli.out",
+      "output_sha256": "ee81a0e464227e094dd5349bf7108501ba51b8b9c55a1624ff6ca15a433d7114"
+    },
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 15.011334583,
+      "output": "RHClose/verification/September06PolyaLevyEnergyLimit.failed-2.cli.out",
+      "output_sha256": "108a6261c45378aa716f15a9e18232ed93b7b42f4da26f78bfe3e9c9ed1f1d7a"
+    },
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 14.237688458,
+      "output": "RHClose/verification/September06PolyaLevyEnergyLimit.failed-3.cli.out",
+      "output_sha256": "6e6339fb30d0e150a6c5064f50cd3a6a31f139d8c51d40a28acfe9e8904efdce"
+    },
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 14.720969542,
+      "output": "RHClose/verification/September06PolyaLevyEnergyLimit.failed-4.cli.out",
+      "output_sha256": "1699acc32d88d3f15de5b080042dfd5d2c354ee3855afe3c3838abd909c11c3f"
+    },
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 14.385851208,
+      "output": "RHClose/verification/September06PolyaLevyEnergyLimit.failed-5.cli.out",
+      "output_sha256": "6951eef0eb2b7b3b10567fa2d1acbc64d7fc1474bbaaa3368d2099881878c823"
+    }
+  ],
+  "failed_attempt_summary": "All five failures were routine algebraic normalization repairs in the first integrability helper; the Fatou, monotone-convergence, finite-subset summability, and Tannery chain elaborated once that helper was normalized.",
+  "notes": [
+    "The accepted check used cached imports and emitted the selected module artifacts explicitly.",
+    "No full project or Gate build was run.",
+    "No MCP process overlapped the CLI check.",
+    "The compiler lane was handed back to root immediately after the accepted check."
+  ]
+}

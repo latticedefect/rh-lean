@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "name": "8D_time_pullback_reverses_all_spins",
+      "passed": true
+    },
+    {
+      "name": "8D_angular_reflection_reverses_all_spins",
+      "passed": true
+    },
+    {
+      "name": "8D_combined_time_angular_involution",
+      "passed": true
+    },
+    {
+      "name": "8D_horizon_polynomial_unchanged",
+      "passed": true
+    },
+    {
+      "name": "8D_each_spin_sign_preserves_horizon",
+      "passed": true
+    },
+    {
+      "name": "8D_angular_velocities_reverse",
+      "passed": true
+    },
+    {
+      "name": "8D_angular_momenta_reverse",
+      "passed": true
+    },
+    {
+      "name": "8D_grand_rotational_energy_unchanged",
+      "passed": true
+    },
+    {
+      "name": "Kerr_radial_orbit_potential_pair_invariant",
+      "passed": true
+    },
+    {
+      "name": "Kerr_polar_orbit_potential_pair_invariant",
+      "passed": true
+    },
+    {
+      "name": "reversing_only_spin_changes_generic_radial_orbit",
+      "passed": true
+    },
+    {
+      "name": "linear_clock_trial_square_source_is_time_even",
+      "passed": true
+    },
+    {
+      "name": "balanced_axis_projector",
+      "passed": true
+    },
+    {
+      "name": "both_balanced_spin_branches_zero_alignment_energy",
+      "passed": true
+    },
+    {
+      "name": "bulk_alignment_is_time_reversal_even",
+      "passed": true
+    },
+    {
+      "name": "alignment_has_no_longitudinal_restoring_force",
+      "passed": true
+    },
+    {
+      "name": "opposite_rotation_grand_terms_equal",
+      "passed": true
+    },
+    {
+      "name": "kinetic_inertia_obstruction_survives_any_real_basis",
+      "passed": true
+    },
+    {
+      "name": "two_equal_action_branches_have_two_negative_directions",
+      "passed": true
+    },
+    {
+      "name": "time_identified_pair_doubles_kinetic_form",
+      "passed": true
+    }
+  ],
+  "exact_checks": 20,
+  "all_pass": true,
+  "source_sha256": "ebbf727b85d3f81dfeb33f2dd294d42d84549f8a9fdebe714bfa3d0e4161d39e",
+  "scope": "Classical reversal symmetry and conditional two-branch action. No selected time arrow, oscillation law or removal of a physical scalar degree of freedom."
+}

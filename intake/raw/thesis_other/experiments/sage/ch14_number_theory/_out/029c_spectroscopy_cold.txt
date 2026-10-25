@@ -1,0 +1,19 @@
+A) the 15-level ladder
+   cuspidal omegas: [1.0611 1.5864 2.4621 2.7922 2.8475 3.8968 4.0545 4.602  5.5504 5.7845
+ 5.9406 6.2896 7.5153 7.7711]
+   spectral lines (singles+transitions) in (1,55): 89
+   per-zero nearest-line distance: [ 6.3636 13.2509 17.2397 22.6537 25.1639 29.815  33.1476 35.5559 40.234
+ 42.0027]
+   mean dist = 26.5427   vs random baseline = 0.3034   ratio = 87.493
+   (ratio ~1 = no signal; <<1 = real spectroscopy)
+
+B) BH momentum vocabulary, dressed, vs zeros
+   trials = 90 candidates x 10 zeros = 900 comparisons
+   expected false hits at 20ppm tolerance ~ 0.312
+   HIT: w2(4+w2)^2/16(D4,w=1.414) x pi x 1-K = 14.134733 ~ gamma_1  (0.55 ppm)
+   HIT: (1+w^2)^2(D3,w=1.414) x pi/2 x 1-K = 14.134733 ~ gamma_1  (0.55 ppm)
+
+C) look-elsewhere on gamma_1 = (9pi/2)(1-K)
+   candidates within 1ppm of any zero: 2 / 90
+   candidates within 10ppm of any zero: 2 / 90
+   candidates within 100ppm of any zero: 2 / 90

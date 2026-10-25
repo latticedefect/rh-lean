@@ -1,0 +1,11 @@
+'RHClose.Verification.Zeta5ExistingPieces.all_pieces_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHClose.Verification.Zeta5ExistingPieces.existing_band_closes_zeta5_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHClose.Verification.Zeta5ExistingPieces.existing_band_pays_weyl_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RHClose.PolyaCutoffMoments.poleMoment_Phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

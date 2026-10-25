@@ -1,0 +1,63 @@
+========================================================================
+ ONO-SAAD TRACE FORMULA VERIFICATION AT LEVEL 167
+========================================================================
+
+§1  BRANDT TRACES Tr(B_q(167))
+------------------------------------------------------------
+     q    Tr(B_q) q+_sage_const_1    cusp trace   sigma_1(q)  match
+     2          4      3            1            3    YES
+     3          6      4            2            4    YES
+     5          8      6            2            6    YES
+     7         14      8            6            8    YES
+    11         12     12            0           12    YES
+    13         18     14            4           14    YES
+    17         16     18           -2           18    YES
+    19         20     20            0           20    YES
+    23         26     24            2           24    YES
+
+§2  MODULAR FORMS CROSS-CHECK: S_2(Gamma_0(167))
+------------------------------------------------------------
+  dim S_2(Gamma_0(167)) = 14
+  H(167) - 1 = 14
+  Match: True
+  Number of Galois orbits of newforms: 2
+    f_0: coefficient field degree 2, a_2 = a0, a_3 = -a0 - 1
+    f_1: coefficient field degree 12, a_2 = a1, a_3 = 544/933*a1^11 + 157/933*a1^10 - 10187/933*a1^9 - 1063/311*a1^8 + 68788/933*a1^7 + 7637/311*a1^6 - 200347/933*a1^5 - 23356/311*a1^4 + 76833/311*a1^3 + 80543/933*a1^2 - 60181/933*a1 - 1147/311
+
+§3  TRACE DECOMPOSITION
+------------------------------------------------------------
+     q  Brandt cusp  Newform sum  match
+     2            1            1    YES
+     3            2            2    YES
+     5            2            2    YES
+     7            6            6    YES
+    11            0            0    YES
+    13            4            4    YES
+
+§4  CHEBYSHEV POLYNOMIALS IN THE TRACE FORMULA
+------------------------------------------------------------
+  At weight k=2 (our case): U_{k-2} = U_0 = 1
+  The Chebyshev dependence drops out at weight 2.
+  This means the trace formula at weight 2 is:
+    Tr_2(Gamma_0(p), q) = (1/12)*delta(q) - (1/2)*sum H*(4q-s^2) - lambda_1(q)
+  where the U_0 = 1 factor contributes no polynomial structure.
+
+  At weight k=4: U_2(s/(2*sqrt(q))) = 4*(s/(2*sqrt(q)))^2 - 1 = s^2/q - 1
+  This IS the non-backtracking walk count at step 2.
+
+  Verification at q=2: U_2(lam/(2*sqrt(q))) = lam^2/q - 1
+         lam lam**_sage_const_2 /q - _sage_const_1   U_2(lam/2sqq)
+      2.6393       2.483023       2.483023
+      2.4116       1.907906       1.907906
+      1.8597       0.729256       0.729256
+      1.6042       0.286789       0.286789
+      1.5594       0.215790       0.215790
+
+========================================================================
+ SUMMARY
+========================================================================
+  §1: Brandt traces verified at 8 Hecke frequencies
+      Eisenstein eigenvalue q+1 = sigma_1(q) at every q
+  §2: dim S_2(Gamma_0(167)) = 14 = H(167) - 1 = 14
+  §3: Brandt cuspidal trace = newform trace sum at every q tested
+  §4: Chebyshev U_0 = 1 at weight 2 (trivial); U_2 = walk count at weight 4

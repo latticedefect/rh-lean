@@ -1,0 +1,3 @@
+import OAI.Bridge.PhotonHigh.Nonvanishing
+#check @OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_photon
+#print axioms OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_photon

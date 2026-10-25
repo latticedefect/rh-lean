@@ -1,0 +1,196 @@
+{
+  "initial_ricci": {
+    "kbar": "-3/20",
+    "flow_row_derivative": [
+      "-67/60",
+      "11/20",
+      "53/60",
+      "13/60",
+      "-7/60",
+      "13/60",
+      "-7/60",
+      "-47/60",
+      "-47/60",
+      "53/60",
+      "73/60",
+      "-9/20",
+      "-9/20",
+      "-47/60",
+      "13/60"
+    ],
+    "ward_row_derivative": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "operator_tradeoff": {
+    "rank_geometric_Krein_defect": 14,
+    "rank_row_normalized_metric_defect": 14,
+    "fixed_degree_Ward_residual": [
+      "67/60*eps",
+      "-11/20*eps",
+      "-53/60*eps",
+      "-13/60*eps",
+      "7/60*eps",
+      "-13/60*eps",
+      "7/60*eps",
+      "47/60*eps",
+      "47/60*eps",
+      "-53/60*eps",
+      "-73/60*eps",
+      "9/20*eps",
+      "9/20*eps",
+      "47/60*eps",
+      "-13/60*eps"
+    ]
+  },
+  "ward_krein_completion": {
+    "formula": "P_K [L + K^-1 L^T K]/2 P_K",
+    "ward_norm": "53/120*eps + 83/2",
+    "off_support_entries": 172,
+    "local_graph_operator": false
+  },
+  "continuum": {
+    "round_sphere_radius_squared": "R0^2 - 2*s",
+    "flat_torus_intrinsic_Ricci": "0",
+    "Goldstone_phase_mass_squared": "0 if dV/dchi=0",
+    "KK_circle_eigenvalue": "m^2/r^2"
+  },
+  "checks": [
+    {
+      "name": "brandt_ward_identity_B1_eq_3one",
+      "passed": true
+    },
+    {
+      "name": "brandt_reversible_metric_MB_symmetric",
+      "passed": true
+    },
+    {
+      "name": "total_weight_flow_preserves_edge_weight_to_first_order",
+      "passed": true
+    },
+    {
+      "name": "total_weight_flow_breaks_fixed_row_sum",
+      "passed": true
+    },
+    {
+      "name": "ward_normalized_tangent_preserves_rows",
+      "passed": true
+    },
+    {
+      "name": "tangent_difference_identity",
+      "passed": true
+    },
+    {
+      "name": "fixed_degree_hamiltonian_lifts_constant_mode",
+      "passed": true
+    },
+    {
+      "name": "actual_flow_preserves_M_self_adjointness",
+      "passed": true
+    },
+    {
+      "name": "flow_adjacency_is_comoving_Krein_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "fixed_degree_H_is_comoving_Krein_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "degree_tracking_laplacian_preserves_Ward_mode",
+      "passed": true
+    },
+    {
+      "name": "degree_tracking_laplacian_is_M_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "degree_tracking_laplacian_not_automatically_Krein_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "row_normalized_fixed_degree_H_preserves_Ward_mode",
+      "passed": true
+    },
+    {
+      "name": "row_normalization_not_fixed_M_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "K_orthogonal_Ward_projector_kills_constant",
+      "passed": true
+    },
+    {
+      "name": "K_orthogonal_Ward_projector_is_idempotent",
+      "passed": true
+    },
+    {
+      "name": "K_orthogonal_Ward_projector_is_K_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "projected_Ricci_operator_preserves_Ward_mode",
+      "passed": true
+    },
+    {
+      "name": "projected_Ricci_operator_is_K_self_adjoint",
+      "passed": true
+    },
+    {
+      "name": "projected_Ricci_operator_reduces_to_3I_minus_B",
+      "passed": true
+    },
+    {
+      "name": "projected_completion_is_nonlocal_on_B_support",
+      "passed": true
+    },
+    {
+      "name": "round_S2_Ricci_radius_law",
+      "passed": true
+    },
+    {
+      "name": "round_S2_constant_mode_stays_zero",
+      "passed": true
+    },
+    {
+      "name": "flat_T2_metric_is_constant",
+      "passed": true
+    },
+    {
+      "name": "flat_T2_intrinsic_Ricci_is_zero",
+      "passed": true
+    },
+    {
+      "name": "U1_Ward_potential_is_chi_independent",
+      "passed": true
+    },
+    {
+      "name": "U1_Goldstone_mass_is_zero",
+      "passed": true
+    },
+    {
+      "name": "generic_channel_anisotropy_breaks_Ward_and_lifts_phase",
+      "passed": true
+    },
+    {
+      "name": "KK_zero_harmonic_stays_zero",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "d9a7d888bd885697989ea96491777b9a07ab1ff6d25ffffce8007271aa060f47"
+}

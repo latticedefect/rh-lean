@@ -1,0 +1,30 @@
+=== 1. Leech ===
+  minimal vectors : 196560   distinct : True
+  basis rank : 24   det(Gram) = 8^24 : True
+
+=== 2. generators of Aut(Leech) ===
+  Golay sign-changes accepted : 3
+  M_24 permutations accepted  : 3
+  eta^2 = I : True   orthogonal : True
+  sextet found : True [[0, 1, 2, 3], [13, 18, 20, 21], [4, 7, 10, 12], [5, 14, 17, 23], [8, 15, 16, 19], [6, 9, 11, 22]]
+  xi (flip=0) preserves Leech : False
+  xi (flip=1) preserves Leech : True
+  total generators : 7
+
+=== 3. searching for a fixed-point-free order-5 isometry ===
+  random words tried : 50
+  traces of order-5 elements seen : {-6: 1, -1: 4, 4: 6}
+  fixed-point-free (trace -6) found : True
+
+=== 4. the golden operator on Leech ===
+  order of sigma      : 5   trace : -6
+  M = s + s^-1, M^2 + M - I = 0 : True
+  charpoly(M) : (x^2 + x - 1)^12
+  P idempotent : 1.61e-36   rank : 12.00000000
+  ||x_par||^2 : min 8.844582472001  max 23.155417527999
+  product     : min 204.8000000000  max 256.0000000000  spread 5.120e+01
+  rescaled to norm 4 (divide by 8): shells 1.1055728090 , 2.8944271910 ; product 3.2000000000
+  predicted shells 2 -+ 2/sqrt5 : 1.1055728090 , 2.8944271910 ; product 16/5 = 3.2
+  distinct ||x_par||^2 values and multiplicities : [(8.844582, 37800), (16.0, 120960), (23.155418, 37800)]
+
+json written

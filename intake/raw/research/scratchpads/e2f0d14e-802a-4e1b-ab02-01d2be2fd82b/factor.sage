@@ -1,0 +1,10 @@
+R,V,W,D,K,q = var('R V W D K q')
+P = ((R*(1-q) - K*V)/(1-V) + (-D + W*R))/(1-R)
+E = (1 - V*W + (1-V)*(1-W)*P)/(1-D)
+N = (E*(1-R)*(1-D)).simplify_full().expand()
+print("N =", N)
+print("coefficient of R in N:", N.coefficient(R,1).factor())
+print("N at R=0:", N.subs(R=0).factor())
+# does N factor as (1 - R*c)*(N0) + ... ?
+N0 = N.subs(R=0); N1 = N.coefficient(R,1)
+print("N - (N0 + R*N1) =", (N - N0 - R*N1).simplify_full())

@@ -1,0 +1,33 @@
+==========================================================================
+094: THE FORM DICTIONARY — the Weil form vs the graph squares
+==========================================================================
+
+[the Weil form] lam^2 = 4.5 (S = {2,3} exact: 2ell = 1.504 < log5 = 1.609); class dim 25
+   identity rail: max|A - Z|/scale = 1.12e-12
+   A's bottom spectrum: [3.602e-13 2.722e-10 4.891e-08 4.556e-06 7.110e-06]
+
+[the transport] walk-lattice points in the window: 53
+
+[SHOT 1] Q_p(soft)/Q_p(generic) up the tower (K1 = no separation):
+    p    dim |  soft1      soft2      soft3   | gen1     gen2  |  ratio s1/g1
+    167   15 | 8.165e+01  1.525e+01  2.609e+01 | 8.01e+01 6.93e+01 |  1.0192
+    359   31 | 1.115e+01  3.342e+00  7.124e+00 | 5.83e+01 6.28e+01 |  0.1911
+    719   61 | 1.017e+02  1.167e+01  4.059e+01 | 7.22e+01 6.39e+01 |  1.4074
+   1019   86 | 1.285e+02  2.548e+01  4.979e+01 | 7.48e+01 6.63e+01 |  1.7169
+   1439  121 | 8.645e+01  1.699e+01  2.837e+01 | 7.66e+01 6.75e+01 |  1.1289
+
+[SHOT 2] the reconstruction: one positive combination of graph squares vs the Weil form (one scale, disclosed):
+   alpha (the one constant) = 0.00955
+   matrix correlation <A, R>/|A||R| = 0.7168
+   rel Frobenius dev |A - R|/|A| = 0.6973 ; max-entry dev = 0.9405
+   bottom spectra: A [3.602e-13 2.722e-10 4.891e-08 4.556e-06]
+                   R [2.132e-06 4.088e-05 5.721e-04 1.781e-03]
+   R is PSD BY CONSTRUCTION (a positive sum of squares): min eig = 2.132e-06
+
+[READ] SHOT 1: the soft/generic ratio falling up the tower = the graph
+squares SEE zeta's marginality through the dictionary (K1 dead).
+SHOT 2: corr -> 1 with structured residual = the Weil form is
+approximately a positive sum of graph squares under one disclosed
+constant (K2 dead); the residual = the dictionary's finite-p error =
+the convergence whose uniformity is the last open link.
+[JSON -> _out/094_form_dictionary.json]

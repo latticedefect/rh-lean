@@ -1,0 +1,32 @@
+[    0.0s] checks p=5003: {"NMAX": 7560, "N": 46, "N0": 47, "M(p) on CM block (= 2 * permutation)": [[2, 0, 0], [0, 0, 2], [0, 2, 0]], "|G[1,2](p)| / <P,P>  (1 => W P_eta = phase P_etabar exactly)": 1.0, "phase = G[2,1](p)/<P,P>": [1.0, 0.0], "phase0 = G[0,0](p)/<P,P> (W P0 = phase0 P0)": [1.0, 0.0], "max|D(m) - phase G[1,2](m)|": 0.0, "first m with D(m) != 0": 47, "max|G[1,2](m)|, m <= N": 0.0, "max|E_hecke - E_cached| Peta": 7.105427357601002e-15, "max|Pen2_hecke - Pen2_cached| Peta over 2017 entries with q^2 mn <= NMAX": 2.842170943040401e-14, "max|Pen3_hecke - Pen3_cached| Peta over 1558 entries with q^2 mn <= NMAX": 8.526512829121202e-14, "max|E_hecke - E_cached| P0": 0.0, "max|Pen2_hecke - Pen2_cached| P0 over 2017 entries with q^2 mn <= NMAX": 0.0, "max|Pen3_hecke - Pen3_cached| P0 over 1558 entries with q^2 mn <= NMAX": 0.0}
+[    0.1s] p=5003 thesis: window ready, direct weights
+[    0.7s] p=5003 thesis: bil Peta done
+[    0.9s] p=5003 thesis: bil P0 done
+[    1.2s] p=5003 thesis: bil photon done
+[    1.2s] p=5003 thesis: lit Peta done
+[    1.4s] p=5003 thesis: lit P0 done
+[    1.6s] p=5003 thesis: lit photon done
+[    1.9s] p=5003 cosine: window ready, direct weights
+[    3.1s] p=5003 cosine: bil Peta done
+[    3.5s] p=5003 cosine: bil P0 done
+[    3.8s] p=5003 cosine: bil photon done
+[    3.9s] p=5003 cosine: lit Peta done
+[    4.1s] p=5003 cosine: lit P0 done
+[    4.5s] p=5003 cosine: lit photon done
+[    4.6s] checks p=20021: {"NMAX": 34275, "N": 185, "N0": 186, "M(p) on CM block (= 2 * permutation)": [[0, 2, 0], [2, 0, 0], [0, 0, 2]], "|G[1,2](p)| / <P,P>  (1 => W P_eta = phase P_etabar exactly)": 1.0, "phase = G[2,1](p)/<P,P>": [-0.5, 0.8660254037844387], "phase0 = G[0,0](p)/<P,P> (W P0 = phase0 P0)": [1.0, 0.0], "max|D(m) - phase G[1,2](m)|": 1.4210854715202004e-14, "first m with D(m) != 0": 186, "max|G[1,2](m)|, m <= N": 0.0, "max|E_hecke - E_cached| Peta": 1.4210854715202004e-14, "max|Pen2_hecke - Pen2_cached| Peta over 20208 entries with q^2 mn <= NMAX": 5.684341886080802e-14, "max|Pen3_hecke - Pen3_cached| Peta over 11967 entries with q^2 mn <= NMAX": 5.684341886080802e-14, "max|E_hecke - E_cached| P0": 0.0, "max|Pen2_hecke - Pen2_cached| P0 over 20208 entries with q^2 mn <= NMAX": 0.0, "max|Pen3_hecke - Pen3_cached| P0 over 11967 entries with q^2 mn <= NMAX": 0.0}
+[    4.8s] p=20021 thesis: window ready, direct weights
+[   11.4s] p=20021 thesis: bil Peta done
+[   11.7s] p=20021 thesis: bil P0 done
+[   12.0s] p=20021 thesis: bil photon done
+[   12.0s] p=20021 thesis: lit Peta done
+[   12.1s] p=20021 thesis: lit P0 done
+[   12.7s] p=20021 thesis: lit photon done
+[   13.1s] p=20021 cosine: window ready, direct weights
+[   28.7s] p=20021 cosine: bil Peta done
+[   29.1s] p=20021 cosine: bil P0 done
+[   29.5s] p=20021 cosine: bil photon done
+[   29.6s] p=20021 cosine: lit Peta done
+[   29.7s] p=20021 cosine: lit P0 done
+[   31.2s] p=20021 cosine: lit photon done
+[   31.2s] saved gram_dual.json
+python3 gram_dual.py  31.26s user 0.11s system 99% cpu 31.425 total

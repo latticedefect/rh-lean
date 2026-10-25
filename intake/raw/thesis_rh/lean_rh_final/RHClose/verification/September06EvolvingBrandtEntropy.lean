@@ -1,0 +1,12 @@
+import RHClose.EvolvingBrandtEntropy
+
+/- Verification manifest for evolving Brandt raw-rate entropy. -/
+#print axioms RHClose.EvolvingBrandtEntropy.evolvingBrandtB
+#print axioms RHClose.EvolvingBrandtEntropy.evolvingBrandtB_nonneg
+#print axioms RHClose.EvolvingBrandtEntropy.evolvingBrandt_detailed_balance
+#print axioms RHClose.EvolvingBrandtEntropy.evolvingBrandt_densityVelocity_one
+#print axioms RHClose.EvolvingBrandtEntropy.evolvingBrandt_weightedMass_velocity
+#print axioms RHClose.EvolvingBrandtEntropy.hasDerivAt_evolvingBrandtWeightedMass
+#print axioms RHClose.EvolvingBrandtEntropy.hasDerivAt_evolvingBrandtWeightedLogBarrier
+#print axioms RHClose.EvolvingBrandtEntropy.deriv_evolvingBrandtWeightedLogBarrier
+#print axioms RHClose.EvolvingBrandtEntropy.deriv_evolvingBrandtWeightedLogBarrier_nonpos

@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "scope": "Only the two new Gate import/axiom blocks were compiled, separately and serially. No full Gate or project build.",
+  "Gate_sha256": "c1c6f243b91a01212f7deaf103ef2712fcb496fc4d3144914cebd0c4fc48b466",
+  "checks": [
+    {
+      "source": "RHClose/verification/September06HomShellGateAddition.lean",
+      "receipt": "RHClose/verification/September06HomShellGateAddition.json",
+      "declarations": 53,
+      "all_names_present_once_in_Gate": true,
+      "only_standard_axioms": true,
+      "exit_code": 0,
+      "elapsed_seconds": 5.892,
+      "source_sha256": "f7f2ceed14d0a02fc72a2a4483f6b5f0b8666c13ab5ec75a40dd48822aad8805",
+      "output_sha256": "8c3fffcaae4f7b62c6782c096db8ee5afabb698ea7405b78905fa5406c3a5c7a"
+    },
+    {
+      "source": "RHClose/verification/September06PointSampleGateAddition.lean",
+      "receipt": "RHClose/verification/September06PointSampleGateAddition.json",
+      "declarations": 26,
+      "all_names_present_once_in_Gate": true,
+      "only_standard_axioms": true,
+      "exit_code": 0,
+      "elapsed_seconds": 24.555,
+      "source_sha256": "002be25d15db11b914a9e01a5cda7f6d340ff4ee6c1f7dc8b77fb78aebe45122",
+      "output_sha256": "7eb96574724b042668baad6cfbd575bc85e4f44f65d763a2ce024c9bfc9efc68"
+    }
+  ]
+}

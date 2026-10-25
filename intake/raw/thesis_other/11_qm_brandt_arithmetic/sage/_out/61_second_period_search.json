@@ -1,0 +1,53 @@
+{
+ "zeta_degree": 30,
+ "J0_167": {
+  "dim": 14,
+  "factors": [
+   {
+    "dim": 2,
+    "field": "?",
+    "a2": "?"
+   },
+   {
+    "dim": 12,
+    "field": "?",
+    "a2": "?"
+   }
+  ]
+ },
+ "newform_orbits": [
+  {
+   "field": "Number Field in a0 with defining polynomial x^2 + x - 1",
+   "degree": 2,
+   "a2": "a0"
+  },
+  {
+   "field": "Number Field in a1 with defining polynomial x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+   "degree": 12,
+   "a2": "a1"
+  }
+ ],
+ "golden_orbit_minpoly": "x^2 + x - 1",
+ "cm_cells": [
+  {
+   "name": "Gaussian  j=1728 (CM by Z[i])",
+   "curve": "Elliptic Curve defined by y^2 = x^3 - x over Rational Field",
+   "w1": "2.6220575542921198104648395898911194",
+   "w2": "2.6220575542921198104648395898911194*I",
+   "tau": "1.0000000000000000000000000000000000*I"
+  },
+  {
+   "name": "Eisenstein j=0 (CM by Z[w])",
+   "curve": "Elliptic Curve defined by y^2 + y = x^3 over Rational Field",
+   "w1": "5.2999162508563498719410684989453161",
+   "w2": "2.6499581254281749359705342494726581 + 1.5299540370571928749131941723088244*I",
+   "tau": "0.50000000000000000000000000000000000 + 0.28867513459481288225457439025097873*I"
+  }
+ ],
+ "turok_constants": {
+  "C": "8.563604112300924599586352",
+  "D": "2.182874840448840455487353",
+  "ihara_period": "9.064720283654387619255366",
+  "ratio": "1.0585169707499264445"
+ }
+}

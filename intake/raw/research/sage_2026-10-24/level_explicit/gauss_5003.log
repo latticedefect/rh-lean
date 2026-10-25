@@ -1,0 +1,16 @@
+[p=5003    0.0s] zeros: strip list 39 (Re in [0.387, 0.716]), Re s < -0.98: 1 ['-7.4614+77.9145i']
+[p=5003    0.0s] A T=10: eta strip 6, eta all found 6, triv 12 | N_sm(108) 6.00, N_sm(p/N0) 5.97, N_sm(p) 12.10 | C_eff eta strip 108.3, eta all 108.3, triv 4698 (p = 5003)
+[p=5003    0.0s] A T=20: eta strip 16, eta all found 16, triv 28 | N_sm(108) 16.16, N_sm(p/N0) 16.11, N_sm(p) 28.37 | C_eff eta strip 102.8, eta all 102.8, triv 4459 (p = 5003)
+[p=5003    0.0s] A T=30: eta strip 27, eta all found 27, triv 46 | N_sm(108) 27.98, N_sm(p/N0) 27.91, N_sm(p) 46.30 | C_eff eta strip 87.9, eta all 87.9, triv 4700 (p = 5003)
+[p=5003    0.0s] A T=40: eta strip 39, eta all found 39, triv 65 | N_sm(108) 40.89, N_sm(p/N0) 40.80, N_sm(p) 65.31 | C_eff eta strip 80.2, eta all 80.2, triv 4765 (p = 5003)
+[p=5003    0.0s] c_S = Lambda_eta on the window n < N: max |diff| = 8.9e-16; first n with c_S != Lambda_eta: 47
+[p=5003    0.4s] C c=0.5 sigma=0.25: zero side (Re rho>-1) 0.000000 | prime side 0.058274 [A_S 0.0794 A_D 0.2475 C_S 0.1701 (tail 1.5e+01) I3 -0.4388 = lead -0.3840 + J -0.0548] | residual -5.83e-02 | far-zero part 0.000e+00
+[p=5003    0.4s]      arch_p - comb_D^lead - arch_108 = 0.16666 (Gamma corr 0.16810 + log(p/108N0) hhat0/2pi -0.00144); comb_S -0.17014 vs comb_eta(1-sided) -0.11906, 2-sided -0.23812; comb_D^rem 0.05484; L(eta): zeros 0.000000 vs arch108 - 2comb 0.014430; level zero side - L(eta) zero side 0.0000
+[p=5003    0.7s] C c=0.5 sigma=0.50: zero side (Re rho>-1) 0.000000 | prime side 0.000063 [A_S 0.2456 A_D 0.5071 C_S 0.1371 (tail 3.0e-02) I3 -0.8897 = lead -0.7680 + J -0.1217] | residual -6.24e-05 | far-zero part 0.000e+00
+[p=5003    0.7s]      arch_p - comb_D^lead - arch_108 = 0.25869 (Gamma corr 0.26158 + log(p/108N0) hhat0/2pi -0.00289); comb_S -0.13709 vs comb_eta(1-sided) -0.13700, 2-sided -0.27400; comb_D^rem 0.12173; L(eta): zeros 0.000000 vs arch108 - 2comb 0.000013; level zero side - L(eta) zero side 0.0000
+[p=5003    1.0s] C c=0.5 sigma=1.00: zero side (Re rho>-1) 0.037483 | prime side 0.037483 [A_S 0.7282 A_D 1.0778 C_S 0.0556 (tail 1.4e-13) I3 -1.8241 = lead -1.5360 + J -0.2882] | residual -2.99e-13 | far-zero part 0.000e+00
+[p=5003    1.0s]      arch_p - comb_D^lead - arch_108 = 0.34384 (Gamma corr 0.34962 + log(p/108N0) hhat0/2pi -0.00578); comb_S -0.05563 vs comb_eta(1-sided) -0.05562, 2-sided -0.11124; comb_D^rem 0.28815; L(eta): zeros 0.037410 vs arch108 - 2comb 0.037410; level zero side - L(eta) zero side 0.0001
+[p=5003    1.3s] C c=1.0 sigma=0.25: zero side (Re rho>-1) -0.000000 | prime side 0.002726 [A_S 0.1904 A_D 0.1904 C_S 0.0375 (tail 2.0e-01) I3 -0.4157 = lead -0.3840 + J -0.0317] | residual -2.73e-03 | far-zero part 0.000e+00
+[p=5003    1.7s] C c=1.0 sigma=0.50: zero side (Re rho>-1) 0.000000 | prime side 0.000001 [A_S 0.4081 A_D 0.4081 C_S 0.0489 (tail 4.1e-04) I3 -0.8651 = lead -0.7680 + J -0.0972] | residual -7.08e-07 | far-zero part 0.000e+00
+[p=5003    2.0s] C c=1.0 sigma=1.00: zero side (Re rho>-1) 0.006786 | prime side 0.006786 [A_S 0.9302 A_D 0.9302 C_S 0.0199 (tail 2.1e-15) I3 -1.8736 = lead -1.5360 + J -0.3376] | residual -9.08e-14 | far-zero part 0.000e+00
+[p=5003    2.0s] done

@@ -1,0 +1,57 @@
+=== Checking bibliography/refs.bib ===
+  bib check FAILED (8 issue(s)):
+  ✗ connes2026 (@article): missing required field(s) ['journal']
+  ✗ duplicate key: hashimoto1989
+  ✗ fanfathizadehmarcolli2015 (@article): missing required field(s) ['journal']
+  ✗ singh2020 (@article): missing required field(s) ['journal']
+  ✗ singhpatel2023 (@article): missing required field(s) ['journal']
+  ✗ singh2026predictions (@article): missing required field(s) ['journal']
+  ✗ singhteli2026 (@article): missing required field(s) ['journal']
+  ✗ duplicate key: eichler1955
+make: *** [test-bib] Error 1
+=== Checking equation labels (\label /
+ef completeness) ===
+  ⚠ 283 orphan label(s) defined but never \ref'd: ['eq:111-four-readings', 'eq:137-as-8d-minus-16d', 'eq:15-charpoly-split', 'eq:235-signature', 'eq:240-factorization'] (+ 278 more)
+  ✓ 340 labels, 57 refs, all resolved
+=== Checking chapter / section / appendix cross-references ===
+  ✓ 1791 chapter / appendix reference(s) all resolve
+=== Checking [@citation] keys resolve to refs.bib ===
+  ⚠ 13 bib entries never cited: ['asante2022b', 'bass1992', 'connes2026', 'devadoss2011', 'devadoss2023'] (+ 8 more)
+  citation check FAILED (9 issue(s)):
+  ✗ 13_engagements_open_conclusions/chapter.md:3159: [@borcherds1998] not found in bibliography/refs.bib
+  ✗ 08_gauge_group_fcc/chapter.md:481: [@chamseddineconnes2011] not found in bibliography/refs.bib
+  ✗ 07_mass_spectrum/chapter.md:4136: [@frolov2017] not found in bibliography/refs.bib
+  ✗ 13_engagements_open_conclusions/chapter.md:1646: [@gubser1998] not found in bibliography/refs.bib
+  ✗ 13_engagements_open_conclusions/chapter.md:1647: [@hartlehawking1983] not found in bibliography/refs.bib
+  ✗ 07_mass_spectrum/chapter.md:3869: [@onosaad2023] not found in bibliography/refs.bib
+  ✗ 03_background_modular_lattices/chapter.md:87: [@onosaad2023] not found in bibliography/refs.bib
+  ✗ 14_number_theory/chapter.md:111: [@triple2023] not found in bibliography/refs.bib
+  ✗ 13_engagements_open_conclusions/chapter.md:1646: [@witten1998ads] not found in bibliography/refs.bib
+make: *** [test-citations] Error 1
+=== Checking internal path references (`experiments/...`, `figures/...`, etc.) ===
+  script-path check FAILED (84 issue(s)):
+  ✗ 11_qm_brandt_arithmetic/chapter.md:465: `04_substrate/sage/58` does not exist
+  ✗ 07_mass_spectrum/chapter.md:1506: `04_substrate/sage/61` does not exist
+  ✗ 07_mass_spectrum/chapter.md:1506: `04_substrate/sage/61` does not exist
+  ✗ 13_engagements_open_conclusions/chapter.md:4852: `04_substrate/sage/61` does not exist
+  ✗ 12_cosmology_gravity/chapter.md:2419: `04_substrate/sage/62` does not exist
+  ✗ 12_cosmology_gravity/chapter.md:2349: `04_substrate/sage/67` does not exist
+  ✗ 13_engagements_open_conclusions/chapter.md:4924: `04_substrate/sage/67` does not exist
+  ✗ 05_brandt_hamiltonian/chapter.md:1759: `05_brandt_hamiltonian/sage/28` does not exist
+  ✗ 05_brandt_hamiltonian/chapter.md:1293: `05_brandt_hamiltonian/sage/29` does not exist
+  ✗ 07_mass_spectrum/chapter.md:1116: `05_brandt_hamiltonian/sage/31` does not exist
+  ✗ 05_brandt_hamiltonian/chapter.md:2615: `05_brandt_hamiltonian/sage/33` does not exist
+  ✗ 05_brandt_hamiltonian/chapter.md:2845: `05_brandt_hamiltonian/sage/33` does not exist
+  ✗ 06_alpha/chapter.md:706: `06_alpha/sage/14` does not exist
+  ✗ 06_alpha/chapter.md:158: `07_mass_spectrum/sage/77` does not exist
+  ✗ 11_qm_brandt_arithmetic/chapter.md:129: `07_mass_spectrum/sage/77` does not exist
+  ✗ 07_mass_spectrum/chapter.md:2220: `07_mass_spectrum/sage/85` does not exist
+  ✗ 07_mass_spectrum/chapter.md:2227: `07_mass_spectrum/sage/85` does not exist
+  ✗ 07_mass_spectrum/chapter.md:2248: `07_mass_spectrum/sage/85` does not exist
+  ✗ 07_mass_spectrum/chapter.md:560: `07_mass_spectrum/sage/86` does not exist
+  ✗ 07_mass_spectrum/chapter.md:816: `07_mass_spectrum/sage/86` does not exist
+  (+ 64 more)
+make: *** [test-paths] Error 1
+=== Linting markdown ===
+  (markdownlint not installed — skipping; install via 'npm i -g markdownlint-cli')
+make: Target `test' not remade because of errors.

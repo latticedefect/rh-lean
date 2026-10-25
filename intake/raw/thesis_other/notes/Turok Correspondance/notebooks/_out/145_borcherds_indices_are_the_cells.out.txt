@@ -1,0 +1,68 @@
+==============================================================================
+04  THE §13.3 BORCHERDS SET AGAINST KOHNEN'S SIGN CONDITION AND THE RUNG TABLE
+==============================================================================
+
+(1) §13.3's 167-only set {2,3,7,11,12} and 163-only set {15}, read two ways
+    reading A: D = -m ;   reading B: D = -4m  (the norm-index convention m = |D|/4)
+
+      m    D = -m   discriminant?   (D/167)   status              D = -4m   (D/167)   status
+      ------------------------------------------------------------------------------------------------
+       2       -2      False        -1      inert (cell)             -8     -1      inert (cell)
+       3       -3      True         -1      inert (cell)            -12     -1      inert (cell)
+       7       -7      True         -1      inert (cell)            -28     -1      inert (cell)
+      11      -11      True         -1      inert (cell)            -44     -1      inert (cell)
+      12      -12      True         -1      inert (cell)            -48     -1      inert (cell)
+      15      -15      True         +1      split (Heegner)         -60     +1      split (Heegner)
+
+    h(-167) = 11 = beta_0 ; (-167/167) = 0 (ramified: 167 | D)
+
+(2) the ten supersingular CM discriminants at 167 (receipt 174)
+      D      |D|   framework   (D/167)   status
+      --------------------------------------------------------
+       -3      3   n_c           -1      inert (cell)
+       -4      4   sigma_1       -1      inert (cell)
+       -7      7   b             -1      inert (cell)
+       -8      8   rank E_8      -1      inert (cell)
+      -11     11   beta_0        -1      inert (cell)
+      -12     12   Z_A           -1      inert (cell)
+      -16     16   sigma_1^2     -1      inert (cell)
+      -19     19   Heegner nr    -1      inert (cell)
+      -24     24   2 Z_A         -1      inert (cell)
+      -27     27   n_c^3         -1      inert (cell)
+    census: {'split (Heegner)': 0, 'inert (cell)': 10, 'ramified': 0}
+
+(3) the receipt-141 rung table with (D/167) attached, and Kohnen's sign condition
+      rung        discriminants                                     all (D/167) = +1 ?
+      --------------------------------------------------------------------------------------
+     +2        [-52, -67, -79, -136, -184]                       True
+     +1        [-15, -40, -68, -71, -103, -111, -119, -139]      True
+     +0        [-20, -23, -35, -39, -104, -151, -164]            True
+     -1        [-43, -51, -83, -91, -131]                        True
+     -2        [-123]                                            True
+    sqrt5       [-120, -148]                                      True
+    2          [-163, -187]                                      True
+    tors       [-55, -59, -95, -143, -155, -159]                 True
+
+    Kohnen's sign condition: c(|D|) = 0 unless (D/167) = w_167 = +1.
+    every non-torsion rung discriminant is split : True
+    the torsion discriminants are split too (they are Heegner, the central value vanishes) : True
+
+(4) IS ANY §13.3 DISCRIMINANT A RUNG?
+    reading A (D = -m): rung hits = [-15]
+    reading B (D = -4m): rung hits = NONE
+
+    every §13.3 discriminant that is a discriminant at all is INERT at 167, i.e. a vacuum
+    cell, i.e. a ZERO of the Kohnen form g_6 -- not a rung. The 1 that are not discriminants
+    at all in reading A are [-2].
+
+(5) the two senses of the word 'Heegner', separated
+    Gross-Zagier / Kohnen: D is a Heegner discriminant for level N iff (D/N) = +1 (N split),
+       so that X_0(N) carries a CM point of that discriminant; these give rational points and
+       nonzero c(|D|). At 167 the smallest are -15, -20, -23, -35, -39, -40, -43.
+    Borcherds: a Heegner DIVISOR H(m) on an orthogonal Shimura variety is indexed by a NORM m
+       of a lattice vector; the principal-part index of the input form. No splitting condition
+       at any level is involved, and the index set is not the same set of integers.
+    §13.3's {2,3,7,11,12} is a Borcherds principal-part index set; every one of its members,
+       read as a discriminant, sits on the inert (vacuum-cell) side at 167.
+
+written: _out/145_borcherds_indices_are_the_cells.{txt,json}

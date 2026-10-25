@@ -1,0 +1,15 @@
+building prime table to e^16.8 ...
+  1257986 prime powers
+sweep:
+  lam^2=    36  L=1.792  mu_min=+5.522e-04
+  lam^2=   100  L=2.303  mu_min=+3.450e-04
+  lam^2=   400  L=2.996  mu_min=+1.940e-04
+  lam^2=   900  L=3.401  mu_min=+1.386e-04
+  lam^2=  2500  L=3.912  mu_min=+9.184e-05
+  lam^2=  6400  L=4.382  mu_min=+6.349e-05
+  lam^2= 14400  L=4.787  mu_min=+4.645e-05
+
+  POWER  law: s = 0.823,  SSE = 0.0032
+  TAIL   law: b = 2.911,  SSE = 0.0095
+  bump tail constant c_b = 1.220  (per sqrt(L*d))
+  => gamma_eff = (b/(2 c_b))^2 = 1.42   [prediction: ~14.13]

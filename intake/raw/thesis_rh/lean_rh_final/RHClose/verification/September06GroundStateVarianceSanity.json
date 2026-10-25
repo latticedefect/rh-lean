@@ -1,0 +1,60 @@
+{
+  "status": "exact finite diagnostic only; not Lean verified",
+  "identity": "Q(phi*f) = D_phi(f) - 2*S^2*Var_nu(f)",
+  "scope": "Potential is chosen to impose H phi = 0. No zeta operator or continuum transfer is established.",
+  "cases": {
+    "two_sites_c_1": {
+      "S": "2",
+      "potential": [
+        "-4",
+        "-4"
+      ],
+      "variance": "1",
+      "dirichlet": "4",
+      "required_gap": "8",
+      "quadratic": "-4",
+      "identity_passed": true,
+      "detailed_balance_passed": true
+    },
+    "two_sites_c_2": {
+      "S": "2",
+      "potential": [
+        "-4",
+        "-4"
+      ],
+      "variance": "1",
+      "dirichlet": "8",
+      "required_gap": "8",
+      "quadratic": "0",
+      "identity_passed": true,
+      "detailed_balance_passed": true
+    },
+    "two_sites_c_3": {
+      "S": "2",
+      "potential": [
+        "-4",
+        "-4"
+      ],
+      "variance": "1",
+      "dirichlet": "12",
+      "required_gap": "8",
+      "quadratic": "4",
+      "identity_passed": true,
+      "detailed_balance_passed": true
+    },
+    "nonconstant_positive_phi": {
+      "S": "11/2",
+      "potential": [
+        "-43/3",
+        "-17/2",
+        "-32/9"
+      ],
+      "variance": "575/242",
+      "dirichlet": "475/4",
+      "required_gap": "121/2",
+      "quadratic": "-25",
+      "identity_passed": true,
+      "detailed_balance_passed": true
+    }
+  }
+}

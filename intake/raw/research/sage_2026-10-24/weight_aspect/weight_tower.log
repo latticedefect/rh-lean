@@ -1,0 +1,14 @@
+p= 23 k= 2 dim   2 (new   2, old 0)  sage checks {}  |lambda(2)|max/2 = 0.5721  mean lambda(2) -0.3536 vs Tr/d -0.3536  [0.2s]
+p= 23 k= 4 dim   5 (new   5, old 0)  sage checks {}  |lambda(2)|max/2 = 0.8976  mean lambda(2) 0.0000 vs Tr/d 0.0000  [0.1s]
+p= 23 k= 6 dim   9 (new   9, old 0)  sage checks {}  |lambda(2)|max/2 = 0.9136  mean lambda(2) -0.0000 vs Tr/d 0.0000  [0.1s]
+p= 23 k= 8 dim  13 (new  13, old 0)  sage checks {}  |lambda(2)|max/2 = 0.9543  mean lambda(2) -0.1088 vs Tr/d -0.1088  [0.1s]
+p= 23 k=10 dim  17 (new  17, old 0)  sage checks {}  |lambda(2)|max/2 = 0.9567  mean lambda(2) 0.0832 vs Tr/d 0.0832  [0.1s]
+p= 23 k=12 dim  21 (new  19, old 2)  sage checks {}  |lambda(2)|max/2 = 0.9900  mean lambda(2) -0.0000 vs Tr/d 0.0000  [0.1s]
+p=167 k= 2 dim  14 (new  14, old 0)  sage checks {'37': [22, '22'], '43': [0, '0'], '167': [10, '10'], '181': [-26, '-26']}  |lambda(2)|max/2 = 0.9331  mean lambda(2) 0.0505 vs Tr/d 0.0505  [0.2s]
+p=167 k= 4 dim  41 (new  41, old 0)  sage checks {'37': [200, '200'], '43': [238, '238'], '167': [-1837, '-1837'], '181': [9230, '9230']}  |lambda(2)|max/2 = 0.9712  mean lambda(2) -0.0172 vs Tr/d -0.0172  [0.6s]
+p=167 k= 6 dim  69 (new  69, old 0)  sage checks {'37': [-200, '-200'], '43': [15316, '15316'], '167': [306779, '306779'], '181': [195076, '195076']}  |lambda(2)|max/2 = 0.9914  mean lambda(2) -0.0051 vs Tr/d -0.0051  [1.3s]
+p=167 k= 8 dim  97 (new  97, old 0)  sage checks {}  |lambda(2)|max/2 = 0.9935  mean lambda(2) -0.0018 vs Tr/d -0.0018  [1.6s]
+p=167 k=10 dim 125 (new 125, old 0)  sage checks {}  |lambda(2)|max/2 = 0.9899  mean lambda(2) -0.0007 vs Tr/d -0.0007  [4.4s]
+p=167 k=12 dim 153 (new 151, old 2)  sage checks {}  |lambda(2)|max/2 = 0.9972  mean lambda(2) 0.0067 vs Tr/d 0.0067  [11.5s]
+wrote weight_tower.json (20.3s)
+sage weight_tower.sage  23.61s user 0.45s system 98% cpu 24.522 total

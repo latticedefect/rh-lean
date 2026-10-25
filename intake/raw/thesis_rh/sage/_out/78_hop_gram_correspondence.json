@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "A1 BBM lattice: eta = Gram, eigenvalues = 4 sin^2(pi k/N) (< 1e-10)": true,
+    "A2 BBM lattice: kernel dim = 1 (the constant = the null/photon direction)": true,
+    "A3 half-line psi(0)=0: eta strictly > 0 (boundary removes the null mode)": true,
+    "B  BBM equation on the lattice: eta*H quasi-Hermitian (rel res < 1e-8)": true,
+    "C1 Eichler B2*D symmetric EXACT at every level": true,
+    "C2 L = 3I - B2: kernel EXACTLY 1 (photon) at every level": true,
+    "C3 spectral gap >= Deligne floor (sqrt2-1)^2 at every level": true,
+    "C4 D -> I in density: CM fraction decreasing along the tower": true,
+    "D1 FCC IR: Hessian of 12 - E(k) = 8*I (coeff 4|k|^2, isotropic, < 1e-4)": true,
+    "D2 BBM IR: d2[4 sin^2(k/2)] = 2 (coeff k^2)": true,
+    "D3 IR coefficient ratio FCC/BBM = 4 = sigma_1": true
+  },
+  "data": {
+    "bbm_lattice": [
+      {
+        "N": 64,
+        "dispersion_err": 2.6645352591003757e-15,
+        "kernel_dim": 1,
+        "halfline_min_eig": 0.38196601125010515,
+        "quasiherm_rel_res": 0.0
+      },
+      {
+        "N": 128,
+        "dispersion_err": 3.1086244689504383e-15,
+        "kernel_dim": 1,
+        "halfline_min_eig": 0.38196601125010515,
+        "quasiherm_rel_res": 0.0
+      },
+      {
+        "N": 256,
+        "dispersion_err": 3.9968028886505635e-15,
+        "kernel_dim": 1,
+        "halfline_min_eig": 0.38196601125010515,
+        "quasiherm_rel_res": 0.0
+      },
+      {
+        "N": 512,
+        "dispersion_err": 6.661338147750939e-15,
+        "kernel_dim": 1,
+        "halfline_min_eig": 0.38196601125010515,
+        "quasiherm_rel_res": 0.0
+      }
+    ],
+    "tower": [
+      {
+        "p": 23,
+        "H": 3.0,
+        "eichler_err": 0.0,
+        "L_kernel_dim": 1,
+        "gap": 2.381966011250105,
+        "deligne_floor": 0.17157287525381,
+        "cm_fraction": 0.6666666666666666
+      },
+      {
+        "p": 47,
+        "H": 5.0,
+        "eichler_err": 0.0,
+        "L_kernel_dim": 1,
+        "gap": 0.6911250460907992,
+        "deligne_floor": 0.17157287525381,
+        "cm_fraction": 0.4
+      },
+      {
+        "p": 83,
+        "H": 8.0,
+        "eichler_err": 0.0,
+        "L_kernel_dim": 1,
+        "gap": 0.37640990302417077,
+        "deligne_floor": 0.17157287525381,
+        "cm_fraction": 0.25
+      },
+      {
+        "p": 167,
+        "H": 15.0,
+        "eichler_err": 0.0,
+        "L_kernel_dim": 1,
+        "gap": 0.3606733205085737,
+        "deligne_floor": 0.17157287525381,
+        "cm_fraction": 0.13333333333333333
+      }
+    ],
+    "fcc_hessian": [
+      [
+        7.999999951380232,
+        -0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        7.999999951380232,
+        -0.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        7.999999951380232
+      ]
+    ],
+    "ir_coeff_ratio_sigma1": 4.0
+  },
+  "all_pass": true
+}

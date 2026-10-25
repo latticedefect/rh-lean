@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "A  zeta(z,x) - zeta(z,x+1) = x^{-z} exact (< 1e-22)": true,
+    "B  psi_z(0) = -zeta(z); at z = 1/2 + i gamma_1 it vanishes (< 1e-20)": true,
+    "C  growth ordering: power (s=0.3) >> log (s=0.5) >> convergent (s=0.7)": true,
+    "C2 at sigma = 1/2: N(T) - ln T bounded (Euler gamma ~ 0.577)": true,
+    "D  z=0 direction: linear eta-divergence; z=1 direction: undefined (harmonic pole)": true
+  },
+  "data": {
+    "dressing_identity_max_rel_err": 6.310887241768094e-25,
+    "boundary_identity_err": 0.0,
+    "boundary_value_at_gamma1": 1.589028783998917e-24,
+    "eta_norm_growth": [
+      {
+        "sigma": 0.3,
+        "N": {
+          "100": 13.85278848335634,
+          "1000": 37.677592036819604,
+          "10000": 97.57612170609772,
+          "100000": 248.047838551276
+        },
+        "N100k_over_N100": 17.905986137686078
+      },
+      {
+        "sigma": 0.5,
+        "N": {
+          "100": 5.187377517639621,
+          "1000": 7.485470860550345,
+          "10000": 9.787606036044382,
+          "100000": 12.090146129863427
+        },
+        "N100k_over_N100": 2.330685609202534
+      },
+      {
+        "sigma": 0.7,
+        "N": {
+          "100": 2.71011457744162,
+          "1000": 2.9478394823635883,
+          "10000": 3.0427513731037514,
+          "100000": 3.0805473279774636
+        },
+        "N100k_over_N100": 1.1366852728734207
+      }
+    ],
+    "half_line_log_marginality_dev": [
+      0.5777155815682079,
+      0.5772206648931996
+    ],
+    "z0_eta_norm": {
+      "100": 100.0,
+      "10000": 10000.0
+    },
+    "z1_definition_tail": [
+      7.485470860550345,
+      14.392726722865724
+    ]
+  },
+  "all_pass": true
+}

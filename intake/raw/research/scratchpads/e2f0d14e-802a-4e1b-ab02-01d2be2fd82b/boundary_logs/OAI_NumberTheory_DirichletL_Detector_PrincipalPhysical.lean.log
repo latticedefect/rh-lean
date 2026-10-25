@@ -1,0 +1,9 @@
+OAI/NumberTheory/DirichletL/Detector/PrincipalPhysical.lean:102:23: error: Application type mismatch: The argument
+  ha
+has type
+  437 / 500 < a
+but is expected to have type
+  7 / 8 < a
+in the application
+  ProbePrincipalTransport.source_initial_joint_ordered_at_a η S hS Finset.univ T b (fun i x p hp => hT i p hp) W0 W1 a0
+    b0 a1 b1 ha0 ha1 hW0 hW1 X Y Z a e hX hY hZ ha

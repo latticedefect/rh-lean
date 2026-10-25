@@ -1,0 +1,20 @@
+{
+  "public_declarations": [
+    "RHClose.FiniteLogGas.force",
+    "RHClose.FiniteLogGas.energy",
+    "RHClose.FiniteLogGas.hasDerivAt_energy_ordered",
+    "RHClose.FiniteLogGas.hasDerivAt_energy",
+    "RHClose.FiniteLogGas.hasDerivAt_energy_force",
+    "RHClose.FiniteLogGas.deriv_energy_force",
+    "RHClose.FiniteLogGas.deriv_energy_force_nonpos"
+  ],
+  "count": 7,
+  "missing": [],
+  "nonstandard_axioms": [],
+  "gate_wired": true,
+  "full_gate_build_run": false,
+  "source_sha256": "b7f5bf69465786213e787cb0a3f69377db9d222c5c6044fbef35a0acb0327413",
+  "root_manifest_exit_code": 0,
+  "root_mcp_theorem": "RHClose.FiniteLogGas.hasDerivAt_energy_force",
+  "root_mcp_conclusive": true
+}

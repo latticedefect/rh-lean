@@ -1,0 +1,6 @@
+# Sage preparser output and Python caches
+*.sage.py
+__pycache__/
+# caches above 5 MB (none written by the current scripts; pent_lambda.npz is 0.25 MB, all JSON < 0.2 MB)
+*.npy
+*.pkl

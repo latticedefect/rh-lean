@@ -1,0 +1,16 @@
+p=167 n=15 mode=golden pairs=[(4, 6), (7, 8)] (all Fricke pairs: 2)
+   FIT p=167: c=0.8 beta=0.5 S1=8.5e-12 r1..r5=[1.731, 0.714, 1.028, 1.176, 1.365]  zeta=[1.727, 0.737, 2.157, 0.54, 1.396]
+   max r1 over scan at p=167: 3.5532610635972723
+p=191 n=17 mode=golden pairs=[(10, 12), (14, 16)] (all Fricke pairs: 2)
+   FIT p=191: c=0.8 beta=0.4 S1=4.8e-11 r1..r5=[1.729, 0.937, 0.766, 1.063, 1.29]  zeta=[1.727, 0.737, 2.157, 0.54, 1.396]
+   max r1 over scan at p=191: 3.536764266450204
+p=173 n=15 mode=all pairs=[(1, 3), (2, 7), (4, 6), (5, 8)] (all Fricke pairs: 4)
+   FIT p=173: c=0.0 beta=1.5 S1=2.4e-15 r1..r5=[1.025, 1.039, 1.037, 0.994, 0.97]  zeta=[1.727, 0.737, 2.157, 0.54, 1.396]
+   max r1 over scan at p=173: 1.024754726291733
+p=179 n=16 mode=all pairs=[(2, 3), (4, 7), (5, 6)] (all Fricke pairs: 3)
+   FIT p=179: c=0.45 beta=0.15 S1=9.7e-10 r1..r5=[1.455, 0.992, 0.84, 0.87, 1.44]  zeta=[1.727, 0.737, 2.157, 0.54, 1.396]
+   max r1 over scan at p=179: 1.48475785352446
+p=181 n=15 mode=all pairs=[(1, 2), (3, 7), (4, 6), (5, 9), (10, 11)] (all Fricke pairs: 5)
+   FIT p=181: c=0.2 beta=1.5 S1=1.8e-15 r1..r5=[1.039, 0.985, 0.99, 1.091, 1.013]  zeta=[1.727, 0.737, 2.157, 0.54, 1.396]
+   max r1 over scan at p=181: 1.0398604236355715
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/288_fricke_pair_coupling_fit.json (96s)

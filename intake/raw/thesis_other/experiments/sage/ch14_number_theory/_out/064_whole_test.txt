@@ -1,0 +1,16 @@
+======================================================================
+064: THE WHOLE TEST
+======================================================================
+
+(A) Kepler-stiffness forward predictions: kappa(36)=1.114, kappa(50)=1.824
+   lam^2=36 : kappa = 1.2583  (predicted 1.114 ; dev +13.0%)  [rail 4.3e-12]
+   lam^2=50 : kappa = 1.5677  (predicted 1.824 ; dev -14.1%)  [rail 1.7e-11]
+
+(B) shear joint: pole-plane fraction of the off-line misfit (beta=0.6):
+   lam^2= 6.5 : pole-plane (compression) fraction = 0.0017 -> SHEAR-dominated (off-pole)
+   lam^2=25.0 : pole-plane (compression) fraction = 0.0004 -> SHEAR-dominated (off-pole)
+
+(C) linear-potential joint: the counterterm is canonical/linear in
+    log-Lambda with NO excess (058C table) = Thm 4's steady linear f. CITED.
+
+[JSON -> _out/064_whole_test.json]

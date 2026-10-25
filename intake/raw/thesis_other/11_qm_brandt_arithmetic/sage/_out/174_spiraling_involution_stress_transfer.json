@@ -1,0 +1,127 @@
+{
+  "Krein_channel_structure": {
+    "completed_gram_determinant": "64",
+    "completed_input_output_gram": "[0 0 4 0]\n[0 0 0 2]\n[4 0 0 2]\n[0 2 2 2]",
+    "completed_signature": "(2+,2-)",
+    "exact_congruent_diagonal": "diag(8,4,-8,-4)",
+    "output_gram": "[[0,0],[0,0]]",
+    "output_plane_is_totally_null": true
+  },
+  "active_cells_zero_based": [
+    4,
+    6,
+    7,
+    8
+  ],
+  "channel_A_positive_norm_squared": "2",
+  "channel_A_support_zero_based": [
+    3,
+    5
+  ],
+  "channel_B_positive_norm_squared": "1",
+  "channel_B_support_zero_based": [
+    13
+  ],
+  "chemical_drive": {
+    "B_Q_commutator_rank": 4,
+    "Q_is_conserved_charge": false,
+    "interpretation": "Q is an exact driven mixing generator, not yet the conserved Hartnoll-Yang grand-canonical charge.",
+    "rotating_frame_form": "H_mu=3I-B-mu*Q"
+  },
+  "dimension": 15,
+  "exact_checks": {
+    "completed_channels_have_signature_two_two": true,
+    "even_golden_partners_map_to_two_channels": true,
+    "independent_output_is_rank_two": true,
+    "locked_output_is_rank_one": true,
+    "odd_golden_sector_is_dark": true,
+    "output_channels_are_Krein_null": true,
+    "output_trace_is_preserved_across_cases": true,
+    "quadrature_matches_independent_output": true,
+    "single_phase_quadrature_output_is_rank_two": true,
+    "three_exit_j_matches_are_unique": true
+  },
+  "exit_CM_discriminants": {
+    "13": -27,
+    "3": -11,
+    "5": -19
+  },
+  "exit_columns_zero_based": [
+    4,
+    6,
+    7,
+    8
+  ],
+  "exit_j_invariants": {
+    "13": "27",
+    "3": "131",
+    "5": "30"
+  },
+  "exit_map_rank": 2,
+  "exit_rows_zero_based": [
+    3,
+    5,
+    13
+  ],
+  "fixed_cells_zero_based": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "general_channel_cone": {
+    "determinant": "r*s-t^2",
+    "equal_output_eigenweights_condition": "s=2*r",
+    "independent_or_quadrature_slice": "t=0",
+    "locked_boundary": "t^2=r*s",
+    "matrix": "[[r,t],[t,s]]",
+    "physical_psd_conditions": [
+      "r>=0",
+      "s>=0",
+      "t^2<=r*s"
+    ]
+  },
+  "hecke_prime": 2,
+  "independent_phases": {
+    "active_covariance_rank": 4,
+    "output_covariance_rank": 2,
+    "output_nonzero_eigenvalues": [
+      "1",
+      "1/2"
+    ]
+  },
+  "interpretation_boundary": "The thesis already defines shear/EM and compression/gravity channels. The exact basis (u,v) still requires an explicit alignment with that elastic basis and then with radial/axial Navier-Stokes fluxes.",
+  "j_identification_fingerprint_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "level": 167,
+  "locked_phase": {
+    "active_covariance_rank": 2,
+    "output_covariance_rank": 1,
+    "output_nonzero_eigenvalues": [
+      "3/2"
+    ]
+  },
+  "single_phase_quadrature": {
+    "active_covariance_rank": 2,
+    "output_covariance_rank": 2,
+    "output_nonzero_eigenvalues": [
+      "1",
+      "1/2"
+    ]
+  }
+}

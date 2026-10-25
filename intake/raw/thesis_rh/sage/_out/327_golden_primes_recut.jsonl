@@ -1,0 +1,51 @@
+{"tag": "A_split", "n_golden": 38, "pass_golden": 19.0, "n_split": 31, "pass_split": 19.0, "rate_golden": 0.5, "rate_split": 0.6129032258064516}
+{"tag": "A_exception", "p": 163.0, "rank": 6, "legendre": -1, "golden": true, "real_rooted": false}
+{"tag": "A_exception", "p": 227.0, "rank": 8, "legendre": -1, "golden": true, "real_rooted": true}
+{"tag": "A_exception", "p": 241.0, "rank": 10, "legendre": 1, "golden": false, "real_rooted": true}
+{"tag": "A_crosstab", "rank": 0, "gold_n": 2, "gold_pass": 2.0, "split_n": 4, "split_pass": 4.0}
+{"tag": "A_crosstab", "rank": 1, "gold_n": 2, "gold_pass": 2.0, "split_n": 1, "split_pass": 1.0}
+{"tag": "A_crosstab", "rank": 2, "gold_n": 5, "gold_pass": 5.0, "split_n": 3, "split_pass": 3.0}
+{"tag": "A_crosstab", "rank": 3, "gold_n": 1, "gold_pass": 1.0, "split_n": 2, "split_pass": 2.0}
+{"tag": "A_crosstab", "rank": 4, "gold_n": 2, "gold_pass": 2.0, "split_n": 0, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 5, "gold_n": 3, "gold_pass": 3.0, "split_n": 3, "split_pass": 3.0}
+{"tag": "A_crosstab", "rank": 6, "gold_n": 3, "gold_pass": 2.0, "split_n": 3, "split_pass": 3.0}
+{"tag": "A_crosstab", "rank": 7, "gold_n": 1, "gold_pass": 1.0, "split_n": 2, "split_pass": 2.0}
+{"tag": "A_crosstab", "rank": 8, "gold_n": 3, "gold_pass": 1.0, "split_n": 2, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 9, "gold_n": 0, "gold_pass": 0, "split_n": 3, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 10, "gold_n": 4, "gold_pass": 0, "split_n": 3, "split_pass": 1.0}
+{"tag": "A_crosstab", "rank": 11, "gold_n": 3, "gold_pass": 0, "split_n": 1, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 12, "gold_n": 1, "gold_pass": 0, "split_n": 0, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 13, "gold_n": 2, "gold_pass": 0, "split_n": 1, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 14, "gold_n": 4, "gold_pass": 0, "split_n": 2, "split_pass": 0}
+{"tag": "A_crosstab", "rank": 15, "gold_n": 2, "gold_pass": 0, "split_n": 1, "split_pass": 0}
+{"tag": "A_predictor", "name": "golden, (5/p) = -1", "accuracy": 0.4492753623188406}
+{"tag": "A_predictor", "name": "cycle rank <= 7", "accuracy": 0.9565217391304348}
+{"tag": "A_predictor", "name": "cycle rank <= 5", "accuracy": 0.855072463768116}
+{"tag": "A_predictor", "name": "p mod 4 == 3", "accuracy": 0.5507246376811594}
+{"tag": "A_predictor", "name": "p mod 12 == 11", "accuracy": 0.5072463768115942}
+{"tag": "A_predictor", "name": "golden AND rank <= 7", "accuracy": 0.6956521739130435}
+{"tag": "A_predictor", "name": "golden OR rank <= 7", "accuracy": 0.7101449275362319}
+{"tag": "B_golden", "p": 13.0, "p_mod_5": 3.0, "H": "None", "ord_phi": 28, "torus_order": 14.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": "None", "max_cusp_lam_sq": "None", "ramanujan": false}
+{"tag": "B_golden", "p": 17.0, "p_mod_5": 2.0, "H": 2, "ord_phi": 36, "torus_order": 18.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 0, "max_cusp_lam_sq": 0.9999999999999998, "ramanujan": true}
+{"tag": "B_golden", "p": 23.0, "p_mod_5": 3.0, "H": 3, "ord_phi": 48, "torus_order": 24.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 0, "max_cusp_lam_sq": 2.6180339887498927, "ramanujan": true}
+{"tag": "B_golden", "p": 37.0, "p_mod_5": 2.0, "H": 3, "ord_phi": 76, "torus_order": 38.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 1, "max_cusp_lam_sq": 3.999999999999999, "ramanujan": true}
+{"tag": "B_golden", "p": 43.0, "p_mod_5": 3.0, "H": 4, "ord_phi": 88, "torus_order": 44.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 1, "max_cusp_lam_sq": 4.0, "ramanujan": true}
+{"tag": "B_golden", "p": 47.0, "p_mod_5": 2.0, "H": 5, "ord_phi": 32, "torus_order": 48.0, "index": 3.0, "norm_minus_one": true, "fricke_odd_dim": 0, "max_cusp_lam_sq": 5.330903552789216, "ramanujan": true}
+{"tag": "B_golden", "p": 53.0, "p_mod_5": 3.0, "H": 5, "ord_phi": 108, "torus_order": 54.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 1, "max_cusp_lam_sq": 4.709275359436921, "ramanujan": true}
+{"tag": "B_golden", "p": 67.0, "p_mod_5": 2.0, "H": 6, "ord_phi": 136, "torus_order": 68.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 2, "max_cusp_lam_sq": 6.854101966249685, "ramanujan": true}
+{"tag": "B_golden", "p": 73.0, "p_mod_5": 3.0, "H": 6, "ord_phi": 148, "torus_order": 74.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 2, "max_cusp_lam_sq": 6.854101966249685, "ramanujan": true}
+{"tag": "B_golden", "p": 83.0, "p_mod_5": 3.0, "H": 8, "ord_phi": 168, "torus_order": 84.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 1, "max_cusp_lam_sq": 6.883224996949648, "ramanujan": true}
+{"tag": "B_golden", "p": 97.0, "p_mod_5": 2.0, "H": 8, "ord_phi": 196, "torus_order": 98.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 3, "max_cusp_lam_sq": 7.850855075327135, "ramanujan": true}
+{"tag": "B_golden", "p": 103.0, "p_mod_5": 3.0, "H": 9, "ord_phi": 208, "torus_order": 104.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 2, "max_cusp_lam_sq": 7.7402007007140705, "ramanujan": true}
+{"tag": "B_golden", "p": 107.0, "p_mod_5": 2.0, "H": 10, "ord_phi": 72, "torus_order": 108.0, "index": 3.0, "norm_minus_one": true, "fricke_odd_dim": 2, "max_cusp_lam_sq": 6.302630003859017, "ramanujan": true}
+{"tag": "B_golden", "p": 113.0, "p_mod_5": 3.0, "H": 10, "ord_phi": 76, "torus_order": 114.0, "index": 3.0, "norm_minus_one": true, "fricke_odd_dim": 3, "max_cusp_lam_sq": 6.699628148275317, "ramanujan": true}
+{"tag": "B_golden", "p": 127.0, "p_mod_5": 2.0, "H": 11, "ord_phi": 256, "torus_order": 128.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 3, "max_cusp_lam_sq": 6.4114741278097735, "ramanujan": true}
+{"tag": "B_golden", "p": 137.0, "p_mod_5": 2.0, "H": 12, "ord_phi": 276, "torus_order": 138.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 4, "max_cusp_lam_sq": 5.965763118841881, "ramanujan": true}
+{"tag": "B_golden", "p": 157.0, "p_mod_5": 2.0, "H": 13, "ord_phi": 316, "torus_order": 158.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 5, "max_cusp_lam_sq": 7.647621919692831, "ramanujan": true}
+{"tag": "B_golden", "p": 163.0, "p_mod_5": 3.0, "H": 14, "ord_phi": 328, "torus_order": 164.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 6, "max_cusp_lam_sq": 7.351140587263693, "ramanujan": true}
+{"tag": "B_golden", "p": 167.0, "p_mod_5": 2.0, "H": 15, "ord_phi": 336, "torus_order": 168.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 2, "max_cusp_lam_sq": 6.9660453210752475, "ramanujan": true}
+{"tag": "B_golden", "p": 173.0, "p_mod_5": 3.0, "H": 15, "ord_phi": 348, "torus_order": 174.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 4, "max_cusp_lam_sq": 7.454557076146157, "ramanujan": true}
+{"tag": "B_golden", "p": 193.0, "p_mod_5": 3.0, "H": 16, "ord_phi": 388, "torus_order": 194.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 7, "max_cusp_lam_sq": 6.854101966249685, "ramanujan": true}
+{"tag": "B_golden", "p": 197.0, "p_mod_5": 2.0, "H": 17, "ord_phi": 396, "torus_order": 198.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 6, "max_cusp_lam_sq": 6.912228128861116, "ramanujan": true}
+{"tag": "B_golden", "p": 223.0, "p_mod_5": 3.0, "H": 19, "ord_phi": 448, "torus_order": 224.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 6, "max_cusp_lam_sq": 7.63977850669841, "ramanujan": true}
+{"tag": "B_golden", "p": 227.0, "p_mod_5": 2.0, "H": 20, "ord_phi": 456, "torus_order": 228.0, "index": 1.0, "norm_minus_one": true, "fricke_odd_dim": 5, "max_cusp_lam_sq": 7.463206854576841, "ramanujan": true}

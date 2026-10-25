@@ -1,0 +1,21 @@
+fetching 300 chi8 zeros (lcalc)...
+chi8 zeros: 300, first 4.9000
+
+KEPLER SWEEP over Q(sqrt2)  (receipt 043):
+
+  lam2=  2.5  id=7e-12  S_soft=+6.18223e-01
+  lam2=  3.5  id=3e-12  S_soft=+2.38574e-01
+  lam2=  4.5  id=3e-12  S_soft=+1.09252e-01
+  lam2=  6.0  id=5e-12  S_soft=+2.83155e-02
+  lam2=  7.5  id=4e-12  S_soft=+4.71405e-03
+  lam2=  9.5  id=8e-12  S_soft=+6.46835e-04
+  lam2= 12.0  id=1e-11  S_soft=+6.47289e-05
+  lam2= 14.0  id=7e-12  S_soft=+1.09367e-05
+  lam2= 16.0  id=1e-11  S_soft=+1.97236e-06
+  lam2= 18.0  id=9e-12  S_soft=+5.27579e-07
+
+EXPONENT SCAN (Q(sqrt2), 10 points):
+  best p = 1.75   c = 1.3991   a = 2.8136   SSE = 0.3356
+  p=1.5 FIXED: c=2.1420 a=4.1982 SSE=0.5278
+
+REFERENCE Q(sqrt5) from 042: best p=1.40 (SSE .067); p=1.5: c=2.9904 a=4.4239 (SSE .108)

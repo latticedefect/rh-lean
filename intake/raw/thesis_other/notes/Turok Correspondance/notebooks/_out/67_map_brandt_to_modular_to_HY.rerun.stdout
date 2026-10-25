@@ -1,0 +1,57 @@
+=== 1. Jacquet-Langlands: Brandt vs modular symbols ===
+  charpoly B_2(167)        : (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  dim S_2(Gamma0(167))^+   : 14
+  hecke_polynomial(T_2)    : (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  charpoly(B)/(x-3)        : (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  EXACT MATCH (cuspidal Brandt == modular T_2) : True
+  -> the Eisenstein factor (x-3) is the only difference: q+1 = 3.
+
+=== 2. the Ihara determinant in Q[u] ===
+  degree : 30  (= 2 * dim = 30)
+  factorisation over Q :
+     deg  1  mult 1   u - 1
+     deg  1  mult 1   u - 1/2
+     deg  4  mult 1   u^4 + 1/2*u^3 + 3/4*u^2 + 1/4*u + 1/4
+     deg 24  mult 1   u^24 - u^23 + 7/4*u^22 - 11/8*u^21 + 27/16*u^20 - 35/32*u^19 + 71/64*u^18 - 87/128*u^17 + 175/256*u^16 - 223/512*u^15 + 447/1024*u^14 - 279/1024*u^13 + 989/4096*u^12 - 279/2048*u^11 + 447/4096*u^10 - 223/4096*u^9 + 175/4096*u^8 - 87/4096*u^7 + 71/4096*u^6 - 35/4096*u^5 + 27/4096*u^4 - 11/4096*u^3 + 7/4096*u^2 - 1/2048*u + 1/4096
+  Eisenstein factor 1 - 3u + 2u^2 = (2) * (u - 1) * (u - 1/2)  (poles u = 1, 1/2)
+  does it divide zeta^-1 ? : True
+  cuspidal part degree     : 28  (= 28 = 2 * 14)
+
+=== 3. Hartnoll-Yang local factor vs ours ===
+  HY (their eq 15):  1 - c_p p^{-s} + p^{-2s},  |c_p| <= 2   (Ramanujan)
+  ours:              1 - a  u      + q u^2,     |a| <= 2 sqrt q  (Deligne)
+  substitution v = sqrt(q) u, a = sqrt(q) c :
+  1 - (sqrt q c) u + q u^2  ==  1 - c v + v^2  with v = sqrt(q) u ? : True
+  so |u| = 1/sqrt q  <=>  |v| = 1  <=>  Re(s) = 1/2.  The Ramanujan circle IS
+  their critical line, in their normalisation.
+
+  golden local factor, ours   : 1 - a u + 2u^2 with a^2 + a - 1 = 0
+  golden local factor, HY     : 1 - c v +  v^2 with c = a/sqrt2, so c^2 = a^2/2
+     place 1  a = -1.61803398874989      c = a/sqrt2 = -1.14412280563537      |c| <= 2 ? True
+     place 2  a = 0.618033988749895      c = a/sqrt2 = 0.437016024448821      |c| <= 2 ? True
+
+=== 4. the two real places on a_q, exact algebraic integers ===
+    q       a_q in K         Norm      Trace        place 1        place 2
+    2             a0           -1         -1   -1.618033989   0.6180339887
+    3        -a0 - 1           -1         -1   0.6180339887   -1.618033989
+    5             -1            1         -2   -1.000000000   -1.000000000
+    7         a0 - 2            5         -5   -3.618033989   -1.381966011
+   11              0            0          0    0.000000000    0.000000000
+   13        -a0 - 3            5         -5   -1.381966011   -3.618033989
+   17         a0 - 2            5         -5   -3.618033989   -1.381966011
+   19       4*a0 + 2          -20          0   -4.472135955    4.472135955
+   23            -a0           -1          1    1.618033989  -0.6180339887
+   29      -2*a0 + 3           11          8    6.236067977    1.763932023
+   31      -2*a0 + 2            4          6    5.236067977   0.7639320225
+  Deligne |a_q| <= 2 sqrt q at both places, every q listed : True
+
+=== 5. the period matrix of A_f -- what is and is not available ===
+  golden modular-symbol space, dim : 4
+  integral_period_mapping matrix   : (29, 4) over Rational Field
+  -> this is the map to the INTEGRAL homology lattice (Z-structure),
+     NOT the complex period matrix. Sage does not expose the latter for
+     a dimension-2 modular abelian variety without further work.
+  Ms.period_mapping()      -> not available (AttributeError)
+  A.period_lattice()       -> not available (AttributeError)
+
+json written

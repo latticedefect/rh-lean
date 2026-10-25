@@ -1,0 +1,75 @@
+{
+  "receipt": "212_substrate_spectral_bridge",
+  "date": "2026-06-20",
+  "claim": "The substrate's 429 = 428 + 1 (Ch 4 §4.3.4) is the geometric realisation of the spectral 15 = 1 + 14 (Ch 14 §14.7.1). Same Goldstone +1 mode at both rungs.",
+  "movements": {
+    "M1_spectral": {
+      "tier": "theorem-grade by composition",
+      "summary": "B_2(167) row sums = q+1 = 3; the all-ones vector is the unique row-sum eigenvector; 14 cuspidal modes Deligne-tempered.",
+      "data": {
+        "N_spectral": 15,
+        "row_sum_constant": 3,
+        "photon_eigenvalues_count": 1,
+        "matter_eigenvalues_count": 14,
+        "matter_max_abs": 2.639327,
+        "deligne_bound": 2.828427,
+        "matter_within_deligne": true
+      },
+      "verdict": "PASS - already in receipt 001"
+    },
+    "M2_substrate": {
+      "tier": "theorem-grade by composition (linear algebra of Z/3 x Z/143 regular rep)",
+      "summary": "On the 429-cell color-closed unit, the constant function is the unique joint Z/3 x Z/143 invariant; matter (428-dim) is the orthogonal complement.",
+      "data": {
+        "N_substrate": 429,
+        "N_electron": 428,
+        "phase_per_color": 143,
+        "n_c": 3,
+        "color_closure_429_mod_3": 0,
+        "color_failure_428_mod_3": 2,
+        "phase_total_in_units_of_pi": 6,
+        "phase_closes_mod_2pi": true,
+        "electron_phase_deficit_pi": "2/143",
+        "joint_invariant_subspace_dim": 1,
+        "matter_complement_dim": 428,
+        "invariant_is_all_ones": true
+      },
+      "verdict": "PASS - clean structural identification."
+    },
+    "M3_bridge": {
+      "tier": "identification-grade - structural, not yet the actual cascade rotation",
+      "summary": "Any surjective averaging map R^429 -> R^15 preserves the constant function; this is a STRUCTURAL property of averaging, NOT a derivation of the specific cascade 24->16->8 folding (Leech->BW->E8).",
+      "honest_caveat": "Receipt confirms the +1 mode SURVIVES schematic projection; does NOT verify that the explicit cascade modular folding is such an averaging. The actual 24->8 folding via Leech rotation needs to be exhibited and tested.",
+      "data": {
+        "schematic_projection_preserves_constant": true,
+        "schematic_projection_preserves_matter_zero_sum": true
+      },
+      "verdict": "PASS schematically; actual cascade folding test deferred."
+    },
+    "M4_open_inch": {
+      "tier": "identification-grade - anchor only, NOT closure",
+      "summary": "In the constant-mode basis, the substrate's photon projection P_const is PSD; the constant subspace contributes <c1, P_const c1> = c^2 * N > 0 automatically; matter contributes via Deligne. This is the FINITE-PLACE positivity decomposition.",
+      "honest_caveat": "The open inch in §14.11.3 is the CONTINUUM/archimedean version. The test exhibits the structure that needs to lift, but does NOT lift it. The continuum dilation operator H = xp on a function space has not been constructed and tested here.",
+      "data": {
+        "P_const_rank": 1,
+        "constant_mode_positivity": "automatic at finite-place level",
+        "matter_mode_positivity": "Deligne-tempered at finite-place level",
+        "archimedean_closure_status": "OPEN - same as before this receipt"
+      },
+      "verdict": "PASS at finite-place level; open inch unchanged at archimedean level."
+    }
+  },
+  "overall_tier_summary": {
+    "established_theorem_grade": ["8D spectral 1+14 split", "24D substrate 1+428 algebraic structure"],
+    "established_identification_grade": ["substrate-spectral structural correspondence via constant-mode preservation", "cascade-averaging preserves +1 generically"],
+    "still_open_after_receipt": ["the exact Leech->BW->E8 cascade rotation preserves the +1 (structural argument exists; receipt did not run the actual rotation)", "the archimedean Goldstone closure (the §14.11.3 'one open inch') - receipt provides the constant-mode-basis anchor but does NOT lift it to the continuum"]
+  },
+  "implications_for_chapter_14": {
+    "what_to_write_now": "The substrate-spectral identification can land as an [identification] paragraph in §14.7.1 or §14.11.3: 'The geometric 429 = 428 + 1 of Ch 4 §4.3.4 realises the spectral 15 = 1 + 14 of §14.7.1. In both, the +1 IS the constant function, and the matter sector sums to zero across the closure unit. This is the substrate anchor for the open inch.'",
+    "what_remains_to_close_the_inch": [
+      "Exhibit the explicit cascade rotation Leech -> BW -> E8 as a linear map; check that the all-ones (constant on the closure cell of each rung) is a fixed vector at every step.",
+      "Construct the continuum dilation H = xp on L^2 of the throat; show its invariant subspace is the constant-mode (the [111] = time axis); show the matter complement decomposes by Deligne.",
+      "Connect to CCM 2025 Cor 3.8 (mu_lambda -> 0 => RH) by writing the smallest eigenvalue of QW_lambda in the constant-mode basis."
+    ]
+  }
+}

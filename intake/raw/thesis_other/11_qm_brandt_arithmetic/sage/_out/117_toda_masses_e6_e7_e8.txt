@@ -1,0 +1,11 @@
+/Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/117_toda_masses_e6_e7_e8.sage.py:17: UserWarning: Using generic algorithm for an inexact ring, which will probably give incorrect results due to numerical precision issues.
+  ev = sorted(C.change_ring(RDF).eigenvalues())
+/Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/117_toda_masses_e6_e7_e8.sage.py:17: UserWarning: Using generic algorithm for an inexact ring, which will probably give incorrect results due to numerical precision issues.
+  ev = sorted(C.change_ring(RDF).eigenvalues())
+E6 h = 12 | PF eigenvalue 2-2cos(pi/h) = 0.0681483474218636 (numeric 0.06814834742186288 ) | masses/m_1 sorted: [1.0, 1.0, 1.414214, 1.931852, 1.931852, 2.732051]
+E7 h = 18 | PF eigenvalue 2-2cos(pi/h) = 0.03038449397558396 (numeric 0.030384493975583845 ) | masses/m_1 sorted: [1.0, 1.285575, 1.879385, 1.969616, 2.532089, 2.879385, 3.701666]
+E8 h = 30 | PF eigenvalue 2-2cos(pi/h) = 0.01095620926345342 (numeric 0.01095620926345331 ) | masses/m_1 sorted: [1.0, 1.618034, 1.989044, 2.404867, 2.956295, 3.21834, 3.891157, 4.783386]
+E8: m_2/m_1 = 1.618033988749897 vs phi = 1.618033988749895 ; 2cos(pi/5) = 1.618033988749895
+E6: m_3/m_1 = 1.414213562373097 vs 2cos(pi/12) = 1.9318516525781364 ; sqrt(2)*2cos(pi/12)? 2.732050807568877 ; m_5/m_1 = 1.9318516525781386 ; m_6/m_1 = 2.7320508075688807
+Coxeter numbers E6, E7, E8 = [12, 18, 30] ; Z_A = 12 = h(E6); E6 exponents: 12 -> [1, 4, 5, 7, 8, 11]
+E8 > E6 x A2: 248 = 78 + 8 + 2*(27*3) = 248

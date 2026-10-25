@@ -1,0 +1,161 @@
+{
+  "checks": [
+    {
+      "name": "both_incidence_structures_are_Fano",
+      "passed": true
+    },
+    {
+      "name": "tau_is_involution",
+      "passed": true
+    },
+    {
+      "name": "tau_exchanges_distinct_Fano_structures",
+      "passed": true
+    },
+    {
+      "name": "exactly_three_common_central_lines",
+      "passed": true
+    },
+    {
+      "name": "first_triangle_line_only_in_first_structure",
+      "passed": true
+    },
+    {
+      "name": "opposite_triangle_line_only_in_second_structure",
+      "passed": true
+    },
+    {
+      "name": "hexagon_carrier_rank_two",
+      "passed": true
+    },
+    {
+      "name": "antipodal_intertwining",
+      "passed": true
+    },
+    {
+      "name": "six_equal_radius_vertices",
+      "passed": true
+    },
+    {
+      "name": "regular_hexagon_distance_counts",
+      "passed": true
+    },
+    {
+      "name": "balanced_three_pair_odd_mode_is_removed",
+      "passed": true
+    },
+    {
+      "name": "actual_golden_carrier",
+      "passed": true
+    },
+    {
+      "name": "Fricke_Fano_doublet_intertwiner",
+      "passed": true
+    },
+    {
+      "name": "Fricke_odd_sector_is_exactly_golden",
+      "passed": true
+    },
+    {
+      "name": "golden_H_characteristic_polynomial",
+      "passed": true
+    },
+    {
+      "name": "golden_H_ratio_is_irrational",
+      "passed": true
+    },
+    {
+      "name": "harmonic_frequency_ratio_squared_is_irrational",
+      "passed": true
+    },
+    {
+      "name": "E8_root_frame_is_60_identity",
+      "passed": true
+    },
+    {
+      "name": "two_distinct_Hamming_codes_exchanged",
+      "passed": true
+    },
+    {
+      "name": "Hamming_codes_share_dimension_three",
+      "passed": true
+    },
+    {
+      "name": "first_code_roots_are_explicitly_E8",
+      "passed": true
+    },
+    {
+      "name": "orthogonal_involution_exchanges_two_E8_realizations",
+      "passed": true
+    },
+    {
+      "name": "two_E8_realizations_share_112_roots",
+      "passed": true
+    },
+    {
+      "name": "E8_coordinate_to_Brandt_intertwiner",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "exact_checks": 24,
+  "point_order": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "Q": [
+    [
+      "0",
+      "0",
+      "0",
+      "1",
+      "-1",
+      "-1",
+      "1"
+    ],
+    [
+      "0",
+      "1",
+      "-1",
+      "0",
+      "0",
+      "-1",
+      "1"
+    ]
+  ],
+  "source_sha256": "62bb3927e15b8539f8579ff114a638c40c32d8ffdf31645858d5bb79525d6a85",
+  "scope": "Exact incidence doublet and rank-two parity intertwiner. No preservation of multiplication, metric, Hamiltonian, physical frequency, or spacetime reduction asserted."
+}

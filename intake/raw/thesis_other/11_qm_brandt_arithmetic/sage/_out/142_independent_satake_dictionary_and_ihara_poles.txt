@@ -1,0 +1,61 @@
+(1) SATAKE PARAMETERS AND CHEMICAL POTENTIALS  mu = log(alpha_p)/s
+  alpha p^-s == exp[-s(log p - log(alpha)/s)] : True
+  grand canonical Tr e^{-s(H - mu Q)} with H = omega(a+a + b+b), Q = a+a - b+b, omega = log p:
+    weight of one quantum in the alpha mode = e^{-s omega + s mu} = alpha p^-s  <=>  mu = log(alpha)/s
+
+  golden newform f_6, level 167: Satake angles theta_q with a_q = 2 sqrt q cos theta_q
+     q           a_q place1           a_q place2      theta/pi p1      theta/pi p2 Deligne 2sqrt q
+     2   -1.618033988749895    0.618033988749895   0.693856106095   0.429881019551   2.8284271247
+     3    0.618033988749895   -1.618033988749895   0.442904325954   0.654696220929   3.4641016151
+     5   -1.000000000000000   -1.000000000000000   0.571783146564   0.571783146564   4.4721359550
+     7   -3.618033988749895   -1.381966011250105   0.739649566210   0.584107337205   5.2915026221
+    11    0.000000000000000    0.000000000000000   0.500000000000   0.500000000000   6.6332495807
+    13   -1.381966011250105   -3.618033988749895   0.561381964766   0.667303283210   7.2111025509
+
+  at p = 2 (arithmetic normalisation, s = 1):
+    cuspidal place 1: alpha = sqrt2 e^{i theta}, mu = (1/2)log2 +- i theta = 0.346573590280 +- 2.179813245556 i
+    cuspidal place 2: mu = 0.346573590280 +- 1.350511052940 i
+    theta_2/pi = 0.693856106095 and 0.429881019551  (receipt 137: 0.693856106095 , 0.429881019551)
+    Eisenstein a_2 = 3 = p + 1: Satake (2, 1), mu = (log 2, 0) = (0.693147180560, 0)
+    |diff| to receipt 137: 2.493e-13 , 3.303e-13
+  Deligne: |a_p| <= 2 sqrt p  <=>  the two Satake roots of X^2 - a_p X + p are complex conjugate
+    of modulus sqrt p  <=>  Re mu_p = (1/2) log p at BOTH parameters (the remainder is imaginary).
+    max |a_q|/(2 sqrt q) over q <= 13, both places = 0.683744154944  (< 1)
+  Eisenstein Satake pair (p, 1) has |alpha| = p != sqrt p: NOT tempered; its mu is real.
+  numerical note: theta_2/pi (place 1) = 0.693856106095 vs log 2 = 0.693147180560 ; difference 7.089e-04
+
+(2) THE [111] BLOCH ODDS AND THE TWO REGULATORS
+  cos theta_111 = 1/sqrt3 ; p_0 = (1 + cos)/2 = 0.78867513459481288225457439025097872782380087563506343800930 ; p_1 = 0.21132486540518711774542560974902127217619912436493656199070
+  p_0/p_1 = 3.73205080756887729352745 ; == 2 + sqrt3 : True ; == cot(pi/12) : True
+  tan^2(theta/2) = (1-cos)/(1+cos) = 0.267949192431122706472554 ; == 2 - sqrt3 : True ; == tan(pi/12) : True
+  fundamental unit of Q(sqrt3) = a + 2 ; regulator = 1.3169578969248167954
+  log(2 + sqrt3) = 1.3169578969248167086   (chapter: 1.316957896924817)
+  fundamental unit of Q(sqrt5) = -1/2*a + 1/2 ; regulator = log phi = 0.48121182505960347076   (chapter: 0.481211825060)
+  2 log phi (height per rung) = 0.96242365011920694151
+  dephased entropy -p0 log p0 - p1 log p1 = 0.51570673646355432664 nats   (chapter: 0.515706736464)
+  Gibbs bias needed: beta[(E1-E0) - mu(N1-N0)] = log(p0/p1) = 1.3169578969248167086 (equal degeneracies)
+  cot(pi/12) = 2 + sqrt3 exactly (pi/12 = 15 deg): True
+
+(3) det(I - uB + 2u^2 I) AT LEVEL 167: FACTORS AND ZEROS IN u AND IN s = -log_2 u
+  det(I - uB + 2u^2 I) has degree 30 ; factorisation:
+    (u - 1)^1
+    (u - 1/2)^1
+    (u^4 + 1/2*u^3 + 3/4*u^2 + 1/4*u + 1/4)^1
+    (u^24 - u^23 + 7/4*u^22 - 11/8*u^21 + 27/16*u^20 - 35/32*u^19 + 71/64*u^18 - 87/128*u^17 + 175/256*u^16 - 223/512*u^15 + 447/1024*u^14 - 279/1024*u^13 + 989/4096*u^12 - 279/2048*u^11 + 447/4096*u^10 - 223/4096*u^9 + 175/4096*u^8 - 87/4096*u^7 + 71/4096*u^6 - 35/4096*u^5 + 27/4096*u^4 - 11/4096*u^3 + 7/4096*u^2 - 1/2048*u + 1/4096)^1
+  Eisenstein factor (1-u)(1-2u) divides: True
+  golden quartic (both places) = 4*u^4 + 2*u^3 + 3*u^2 + u + 1 ; divides: True
+  Ihara bridge (receipt 59): det(I - uB + 2u^2 I) == u^H charpoly(B)(1/u + 2u) : True
+
+  zeros in u, and s with u = 2^-s (so s = -log_2 u; complex u gives Re s = -log_2|u|):
+    Eisenstein (1-u)     roots u = 1.0000000000+0.0000000000i
+                                s = -0.0000000000+0.0000000000i
+    Eisenstein (1-2u)    roots u = 0.5000000000+0.0000000000i
+                                s = 1.0000000000-0.0000000000i
+    golden quartic       roots u = -0.4045084972-0.5799766165i, -0.4045084972+0.5799766165i, 0.1545084972-0.6900196550i, 0.1545084972+0.6900196550i
+                                s = 0.5000000000+3.1448057594i, 0.5000000000-3.1448057594i, 0.5000000000+1.9483755987i, 0.5000000000-1.9483755987i
+  |u| = 1/sqrt2 for every golden root (Ramanujan circle) -> Re s = 1/2 exactly: True
+  x = 1/u_lepton = 2^s + 2^{1-s} (receipt 77): the Eisenstein/Ward factor 1 - 3u_lepton vanishes
+    at x = 3, i.e. 2^s + 2^{1-s} = 3, i.e. s = 1 or s = 0: True , True
+  Julia's primon gas Z = zeta(s) has its pole at s = 1; the golden global L(f_6, s) in the
+    arithmetic normalisation Lambda(s) = eps Lambda(2-s) has its centre and its simple zero at s = 1.
+    (The LOCAL golden factor's zeros sit on Re s = 1/2, the Ramanujan circle -- a different statement.)

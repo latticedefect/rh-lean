@@ -1,0 +1,52 @@
+{
+  "all_pass": true,
+  "checks_passed": 23,
+  "checks": [
+    "active embedding is a weighted isometry",
+    "actual Fricke restricts to gamma zero",
+    "existing phase charge restricts to chirality",
+    "composite WQ restricts to the original spinor lift",
+    "existing active hopping is gamma zero times golden channel matrix",
+    "golden channel equation",
+    "active hopping anticommutes with phase charge",
+    "quarter phase is unitary",
+    "phase dressed actual Fricke equals i times spinor lift",
+    "same phase dresses hopping into pseudoscalar channel matrix",
+    "phase dressing preserves the active characteristic polynomial",
+    "stored spinor intertwiner is isometric",
+    "rank four spinor map intertwines restricted lift with WQ",
+    "existing connection gives exact chiral mass square",
+    "connection remains chirality bias in pseudoscalar frame",
+    "each golden branch has stated energy square",
+    "branch transition numerator is the golden squared mass",
+    "existing full graph resonance is retained",
+    "odd exits vanish and even exits have rank two",
+    "active four cell sector has exits",
+    "existing mirror velocity is minus twice omega times iS",
+    "locked flip functional is twice squared rate",
+    "two golden eigenvalues and irrational exchange time ratio"
+  ],
+  "source_sha256": "28fdb1c3b18fe643edf2e4025860fe8a20be214d0528f739c19044b5eee033b8",
+  "inputs": {
+    "173_spiraling_involution_brandt.sage": "a7990ec4a723f0d387f657b199c4f67ceab26cbee338fb3f92fc2e3330b6beb2",
+    "180_involution_energy_ricci_compression.sage": "90d1c869428498a89eeee05a9900ff7b72014a9d1b5c8a570642ce793c38e2cc",
+    "fricke_dirac_cell_action_2026_09_12.json": "3a2c92f884e1b76c8440e12f26df95800a8cbd1753a02722c8c4e9723a0327ed"
+  },
+  "active_basis": [
+    4,
+    7,
+    6,
+    8
+  ],
+  "golden_channel_matrix": [
+    [
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "1"
+    ]
+  ],
+  "scope": "Exact existing-operator matching: W maps to gamma0, Q to chi, WQ to S, and quarter-phase W to iS. Physical time scale, phase selection, and full-graph dynamics are not inferred from the isolated block."
+}

@@ -1,0 +1,28 @@
+========================================================================
+ SPECTRAL ACTION ACROSS THE FOUR FORCES  B_q,  q in {2,3,5,7}
+========================================================================
+
+(A) REAL STRUCTURE J=W survives every force?  W^2=I and [W,T_q]=0
+------------------------------------------------------------
+  W^2 = I ? True
+  q=2 (EM       ): [W, T_q] = 0 ? True
+  q=3 (YM/strong): [W, T_q] = 0 ? True
+  q=5 (weak     ): [W, T_q] = 0 ? True
+  q=7 (gravity  ): [W, T_q] = 0 ? True
+
+(B) SEELEY-DEWITT a_{2n} (EINSTEIN-HILBERT a_2) per force
+------------------------------------------------------------
+    q force     |  sig2   sig4    sig6 | a_2(EH)    a_4    a_6
+    2 EM        |    50    278    1844 |   20 sig1*S     38    144
+    3 YM/strong |    72    672    7848 |   27        159   1251
+    5 weak      |   136   2516   63988 |   61        851  19613
+    7 gravity   |   192   6128  300096 |   87       2831 136919
+
+(C) KREIN INDEX (signature/curvature) and Weyl-Ricci R(q) per force
+------------------------------------------------------------
+    q force     |  n+  n- index | Weyl-Ricci | a_2(EH)
+    2 EM        |   8   7     1 | R(2)=-2   -q | a_2=20 sig1*S
+    3 YM/strong |   9   6     3 | R(3)=0    RICCI-FLAT | a_2=27 
+    5 weak      |   8   7     1 | R(5)=12   Z_A | a_2=61 
+    7 gravity   |   8   7     1 | R(7)=34   sig3 | a_2=87 
+========================================================================

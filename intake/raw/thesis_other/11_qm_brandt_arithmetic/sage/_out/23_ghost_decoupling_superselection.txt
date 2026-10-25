@@ -1,0 +1,36 @@
+========================================================================
+ GHOST DECOUPLING: THE PERFECT-SQUARE THEORY IS UNITARY ON THE PHYSICAL SECTOR
+========================================================================
+
+1  FUNDAMENTAL DECOMPOSITION  P_pm = (I +/- J)/2
+------------------------------------------------------------
+  P_+ rank = 8 = rank(E_8) (physical)   idempotent? True
+  P_- rank = 7 = b (ghost)              idempotent? True
+  P_+ + P_- = I ?  True
+
+2  EVOLUTION DOES NOT MIX PHYSICAL AND GHOST
+------------------------------------------------------------
+  t=0.7 : ||[U,J]|| = 2.07e-15   ||P_+ U P_-|| = 3.42e-15   ||P_- U P_+|| = 3.37e-15
+  t=1.3 : ||[U,J]|| = 2.62e-15   ||P_+ U P_-|| = 3.41e-15   ||P_- U P_+|| = 3.45e-15
+  t=2.5 : ||[U,J]|| = 3.11e-15   ||P_+ U P_-|| = 3.43e-15   ||P_- U P_+|| = 3.47e-15
+  => U is block-diagonal in the (physical, ghost) split: zero mixing,
+     exactly (U and J are both functions of S, hence commute).
+
+3  KREIN METRIC  [x,y]=<x,Sy>  IS DEFINITE ON EACH SECTOR
+------------------------------------------------------------
+  on K_+ (physical) : Krein form positive-definite ? True   (ordinary Hilbert)
+  on K_- (ghost)    : Krein form negative-definite ? True   (pure ghost)
+  => physical sector = ordinary QM (Born rule positive, U unitary);
+     ghost sector decoupled, never produced from physical initial data.
+
+4  PHYSICAL-SECTOR BORN RULE IS CONSERVED UNDER EVOLUTION
+------------------------------------------------------------
+  t=0.0 : sum|amp|^2 = 1.000000   ghost-sector probability = 3.76e-30
+  t=1.0 : sum|amp|^2 = 1.000000   ghost-sector probability = 3.83e-30
+  t=3.0 : sum|amp|^2 = 1.000000   ghost-sector probability = 2.95e-30
+  => a physical state stays physical (zero ghost probability), total Born = 1.
+  THE PERFECT-SQUARE GHOST IS HARMLESS: decoupled superselection sector.
+
+========================================================================
+ DONE
+========================================================================

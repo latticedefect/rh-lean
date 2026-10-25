@@ -1,0 +1,57 @@
+{
+  "status": "EXPLORATORY, NOT LEAN OR INTERVAL CERTIFIED",
+  "candidate": "D_Phi(f) >= (1/8) Var_nu(f), nu=4 cosh(w/2) Phi(w) dw, even f",
+  "tests": [
+    {
+      "grid_points": 401,
+      "radius": 2.0,
+      "prime_end": 64,
+      "S": 0.2500000000000002,
+      "target_2S_squared": 0.12500000000000022,
+      "polynomial_subspace_rayleigh_eigenvalues": [
+        0.12499186049417407,
+        0.12500092574882943,
+        0.15001765948578755
+      ],
+      "Phi_second_over_Phi_rayleigh": 0.12499475825555229,
+      "formal_null_mode_mean_expected_one_quarter": 0.24999999999999842,
+      "warning": "Uncertified finite quadrature. Subspace minima are not global lower bounds."
+    },
+    {
+      "grid_points": 801,
+      "radius": 2.0,
+      "prime_end": 64,
+      "S": 0.24999999999999473,
+      "target_2S_squared": 0.12499999999999473,
+      "polynomial_subspace_rayleigh_eigenvalues": [
+        0.12499829274557997,
+        0.12500217884036816,
+        0.15003643750156886
+      ],
+      "Phi_second_over_Phi_rayleigh": 0.12499868960431786,
+      "formal_null_mode_mean_expected_one_quarter": 0.24999999999999678,
+      "warning": "Uncertified finite quadrature. Subspace minima are not global lower bounds."
+    },
+    {
+      "grid_points": 1601,
+      "radius": 2.0,
+      "prime_end": 64,
+      "S": 0.24999999999999467,
+      "target_2S_squared": 0.12499999999999467,
+      "polynomial_subspace_rayleigh_eigenvalues": [
+        0.12499962338269568,
+        0.1250027691239657,
+        0.15004113172137742
+      ],
+      "Phi_second_over_Phi_rayleigh": 0.12499967240360314,
+      "formal_null_mode_mean_expected_one_quarter": 0.24999999999999592,
+      "warning": "Uncertified finite quadrature. Subspace minima are not global lower bounds."
+    }
+  ],
+  "limitations": [
+    "No construction of the renormalized infinite Weil operator.",
+    "No proof of the proposed ground-state identity.",
+    "No certified quadrature or truncation errors.",
+    "No evidence about all even functions from this finite test space."
+  ]
+}

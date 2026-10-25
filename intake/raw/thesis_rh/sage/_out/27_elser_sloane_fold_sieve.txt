@@ -1,0 +1,57 @@
+========================================================================
+ THE ELSER-SLOANE FOLD R: R^8 -> R^4  AND THE SIEVE BOUNDARY
+========================================================================
+
+§1  THE PROJECTION MATRICES
+------------------------------------------------------------
+  R: 4x8, entries in {0,+-1,phi,1/phi,phi^2} (the Brandt orbit-a eigenvalues)
+  R R^T = (5+sqrt5) I_4 (conformal projection): True
+  Rbar = R[phi -> psi=(1-sqrt5)/2]  (Galois sqrt5->-sqrt5 = Wick, paper 5.2)
+
+§2  PROJECTION OF THE 240 E8 ROOTS
+------------------------------------------------------------
+  |R r|^2    (Euclidean shells): 2 distinct = ['4', '2*sqrt(5) + 6']
+  |Rbar r|^2 (Wick shells)     : 2 distinct = ['-2*sqrt(5) + 6', '4']
+  field norm |R r|^2*|Rbar r|^2: 1 distinct = ['16']
+  field norm FLAT (1 value): True ;  in QQ (Galois/CPT-invariant): True
+  Euclidean shell occupancy: {'10.47213595499958?': 120, '4': 120}
+
+§3  THE FOLD FACTOR (shell radius ratio)
+------------------------------------------------------------
+  Shell1 radius = sqrt(4) = 2.000000
+  Shell2 radius = sqrt(2*sqrt(5) + 6) = 3.236068
+  Shell2/Shell1 radius ratio = 1.6180339887
+  phi                        = 1.6180339887
+  fold factor == phi (the genuine r -> r/phi): True
+
+§4  THE WICK = GALOIS INVOLUTION sigma ON THE SHELLS
+------------------------------------------------------------
+  per root: sigma sends |R r|^2 -> |Rbar r|^2
+  roots with |R r|^2 == |Rbar r|^2 (sigma-FIXED, in QQ): 120 / 240
+  roots with |R r|^2 != |Rbar r|^2 (sigma-SWAPPED)     : 120 / 240
+  orbit-a eigenvalues {1/phi, -phi}: sigma swap 1/phi <-> -phi
+    1/phi          = 0.618034
+    sigma(1/phi)   = -1.618034  (= -phi)
+    fixed pts of sigma on {1/phi,-phi}: none (the pair is a 2-orbit)
+  => the sigma-invariant data lives in the fixed field QQ (the field norm, §2).
+
+§5  THE FOLD ON THE CRITICAL RADIUS r_c = 1/sqrt(q)
+------------------------------------------------------------
+     q  force     r_c=1/sqrt(q)   r_c/phi (folded)   r_c/phi < r_c
+  ----------------------------------------------------------
+     2       EM       0.707107         0.437016         True
+     3       YM       0.577350         0.356822         True
+     5     weak       0.447214         0.276393         True
+     7  gravity       0.377964         0.233595         True
+
+  Theorem 3.1: no Ihara zeros inside |u| < 1/sqrt(q); the fold sends the
+  critical circle r_c -> r_c/phi, strictly INTO the zero-free region.
+  BRIDGE (identification, paper 4.4): the shell radius (E8 geometry, §3) and
+  the spectral |u| (Ihara u-plane) are identified via the Miller-plane locus.
+  This script computes the E8 projection (§1-4); the geometry<->u-plane
+  identification is NOT computed here -- it is the named identification-grade step.
+
+========================================================================
+ RECEIPT: genuine Elser-Sloane R applied to 240 E8 roots; field norm flat;
+   fold factor = shell radius ratio; sigma = Galois/Wick involution.
+========================================================================

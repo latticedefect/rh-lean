@@ -1,0 +1,11 @@
+[p=20021     1.1s] row eta: grids done; QR nodes (S, A=1) [6040, 6320, 7440, 9000, 10520, 12080, 13600, 15160], (D, A=1.3) [6040, 6320, 7440, 9000, 10520, 12080, 13620, 15160]
+[p=20021     1.1s] row eta: alpha-independence on the 7 band-boundary rows: Lambda_S max rel 8.8e-13, Lambda_D max rel 7.3e-13
+[p=20021     1.1s] row eta: GATE (i) |Lambda_S(s) - Lambda_D(2-s)|/|Lambda_S(s)| over sigma in [-1,1.5] x t in (0,40] (200800 points): max 4.29e-11, max at distance > 0.02 from every zero of Lambda_S 1.65e-11, 99.9% quantile 4.21e-12; relative to max(|L_S|,|L_D|): 4.29e-11
+[p=20021    13.6s] row eta: GATE (ii) Lambda_S(s) [QR, A=1] vs Lambda_D(2-s) [mpmath split, Im(2-s)<0, no conjugation]: ['0.50+4.4i:1.7e-14', '0.55+2.0i:1.5e-15', '0.60+25.5i:1.7e-13', '0.70+39.9i:7.3e-14', '0.80+7.3i:4.6e-15', '1.00+33.3i:1.4e-13', '1.10+15.2i:1.0e-14', '1.20+12.0i:1.7e-14']
+[p=20021    13.6s] row eta: gate 1e-10 (away from zeros, and mpmath points): PASS
+[p=20021    14.8s] row triv: grids done; QR nodes (S, A=1) [6040, 6320, 7440, 9000, 10560, 12080, 13640, 15200], (D, A=1.3) [6060, 6340, 7440, 9000, 10560, 12080, 13640, 15200]
+[p=20021    14.8s] row triv: alpha-independence on the 7 band-boundary rows: Lambda_S max rel 8.1e-13, Lambda_D max rel 6.5e-13
+[p=20021    14.8s] row triv: GATE (i) |Lambda_S(s) - Lambda_D(2-s)|/|Lambda_S(s)| over sigma in [-1,1.5] x t in (0,40] (200800 points): max 3.22e-11, max at distance > 0.02 from every zero of Lambda_S 4.38e-12, 99.9% quantile 1.38e-12; relative to max(|L_S|,|L_D|): 3.22e-11
+[p=20021    27.4s] row triv: GATE (ii) Lambda_S(s) [QR, A=1] vs Lambda_D(2-s) [mpmath split, Im(2-s)<0, no conjugation]: ['0.50+4.4i:3.9e-15', '0.55+2.0i:5.2e-16', '0.60+25.5i:7.2e-14', '0.70+39.9i:7.1e-14', '0.80+7.3i:4.7e-15', '1.00+33.3i:1.6e-12', '1.10+15.2i:4.3e-15', '1.20+12.0i:4.6e-15']
+[p=20021    27.4s] row triv: gate 1e-10 (away from zeros, and mpmath points): PASS
+[p=20021    27.7s] done

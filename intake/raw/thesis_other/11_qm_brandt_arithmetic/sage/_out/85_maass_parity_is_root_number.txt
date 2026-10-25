@@ -1,0 +1,19 @@
+=== LMFDB Maass form 1.1 (odd), r = 9.53369526135356, 1000 coefficients, 40 digits ===
+   parity d=0  eps=+1 :  FE residual = 2.555e-06
+   parity d=0  eps=-1 :  FE residual = 5.935e-08
+   parity d=1  eps=+1 :  FE residual = 9.263e-06
+   parity d=1  eps=-1 :  FE residual = 1.005e-18
+   consistent pair: d=1, eps=-1 ; next-best residual is 5.9e+10 times larger
+   expected from parity: d=1, eps=-1  ->  AGREES
+   L(1/2) with the consistent data = 0.00000000000
+
+=== LMFDB Maass form 1.3 (even), r = 13.7797513518907, 1000 coefficients, 40 digits ===
+   parity d=0  eps=+1 :  FE residual = 4.629e-23
+   parity d=0  eps=-1 :  FE residual = 7.487e-10
+   parity d=1  eps=+1 :  FE residual = 1.629e-10
+   parity d=1  eps=-1 :  FE residual = 8.578e-09
+   consistent pair: d=0, eps=+1 ; next-best residual is 3.5e+12 times larger
+   expected from parity: d=0, eps=+1  ->  AGREES
+   L(1/2) with the consistent data = 3.4120898171
+
+parity = root number on both forms: True

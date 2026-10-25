@@ -1,0 +1,17 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpInitProbe.lean",
+      "timeout_s": 30
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06SafeMcpInitProbe.lean",
+      "theorem_name": "RHClose.Verification.safeMcpInitProbe",
+      "scan_source": true
+    }
+  }
+]

@@ -1,0 +1,54 @@
+Walk counts from B_2(167):
+  sigma_1 = 4
+  sigma_2 = 50
+  sigma_3 = 34
+  sigma_4 = 278
+  sigma_5 = 284
+  sigma_6 = 1844
+  sigma_1^(b) (orbit-b trace) = 2
+
+Constraint matrix A (8x8):
+  det(A) = -768
+  -768 = -48 * 16 = -|2O| * sigma_1^2
+
+RHS (from walk-count invariants, no alpha):
+  rhs[0] =     32  (g(1) = 2^5)
+  rhs[1] =    122  (g(-1) = sigma_1*sigma_3+1-H)
+  rhs[2] =    243  (g'(1) = n_c^5)
+  rhs[3] =   -625  (g'(-1) = -S^4)
+  rhs[4] =   -145  (Re g(i) = -(Z_A^2+1))
+  rhs[5] =   -147  (Im g(i) = -n_c*b^2)
+  rhs[6] =     28  (mod3_1 = sigma_1*b)
+  rhs[7] =   -125  (mod3_2 = -S^3)
+
+SOLUTION: c = [1, -2, 16, -8, -97, 113, 35, -26]
+  A*c = rhs verified
+  det(A) = -768 != 0 -> UNIQUE
+
+E_8 LATTICE CHECK:
+  sum c_k = 32 (even: True)
+  sum c_k^2 = 24404
+  c in D_8 subset E_8 (even coordinate sum)
+
+PARITY SUMS (E_8 -> F_4 x G_2 branching):
+  Even-index (c_2+c_4+c_6+c_8) = 77 = dim G_2^[3,0]
+  Odd-index  (c_1+c_3+c_5+c_7) = -45
+  H + |even| + |odd| = 15 + 77 + 45 = 137
+
+WALK-COUNT POLYNOMIAL CHECK:
+  c_1 =      1  poly =      1  ok
+  c_2 =     -2  poly =     -2  ok
+  c_3 =     16  poly =     16  ok
+  c_4 =     -8  poly =     -8  ok
+  c_5 =    -97  poly =    -97  ok
+  c_6 =    113  poly =    113  ok
+  c_7 =     35  poly =     35  ok
+  c_8 =    -26  poly =    -26  ok
+  All 8 digits match walk-count polynomials
+
+BASE-240 SERIES:
+  delta = sum c_k/240^(k+1) = 0.004133099319359
+
+========================================================================
+ det A = -768, c = [1, -2, 16, -8, -97, 113, 35, -26], UNIQUE, E_8 lattice, 137 = 15+77+45
+========================================================================

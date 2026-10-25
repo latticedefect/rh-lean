@@ -1,0 +1,73 @@
+{
+  "Delta": [
+    0,
+    1,
+    -24,
+    252,
+    -1472,
+    4830,
+    -6048
+  ],
+  "E4": [
+    1,
+    240,
+    2160,
+    6720,
+    17520,
+    30240,
+    60480
+  ],
+  "E4_squared": [
+    1,
+    480,
+    61920,
+    1050240,
+    7926240,
+    37500480,
+    135480960
+  ],
+  "E8_cubed": [
+    1,
+    720,
+    179280,
+    16954560,
+    396974160,
+    4632858720,
+    34413301440
+  ],
+  "Leech": [
+    1,
+    0,
+    196560,
+    16773120,
+    398034000,
+    4629381120,
+    34417656000
+  ],
+  "checks": {
+    "D16_direct_root_count": true,
+    "E8_constant": true,
+    "E8_cubed_roots": true,
+    "E8_direct_root_count": true,
+    "E8_roots": true,
+    "E8_squared_direct_root_count": true,
+    "Leech_minimal_shell": true,
+    "Leech_rootless": true,
+    "brandt_count_is_not_rank": true,
+    "cusp_exactly_changes_branch": true,
+    "golden_operator_integral_in_E8_basis": true,
+    "golden_operator_polynomial_exact": true,
+    "golden_operator_unimodular_in_E8_basis": true,
+    "rank16_4320_is_not_this_theta_shell": true,
+    "rank16_even_unimodular_kissing_is_480": true,
+    "rank16_roots": true,
+    "rank_ladder": true,
+    "weight12_cusp_dimension_one": true,
+    "weight8_cusp_dimension_zero": true
+  },
+  "golden_operator_ambient_integral": false,
+  "golden_operator_charpoly": "(x^2 + x - 1)^4",
+  "golden_operator_integral_in_E8_basis": true,
+  "golden_operator_lattice_determinant": 1,
+  "precision_q": 6
+}

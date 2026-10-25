@@ -1,0 +1,114 @@
+{
+ "weights": [
+  "2",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "1",
+  "3",
+  "1",
+  "1",
+  "1"
+ ],
+ "S_symmetry_defect": 4.440892098500626e-16,
+ "krein_inertia_167": [
+  8,
+  7,
+  0
+ ],
+ "W": {
+  "W2_is_I": true,
+  "commutes_with_B": true,
+  "charpoly": "(x + 1)^2 * (x - 1)^13",
+  "dim_plus": 13,
+  "dim_minus": 2,
+  "trace": 11
+ },
+ "cross_table": {
+  "Kp_Wp": 7,
+  "Kp_Wm": 1,
+  "Km_Wp": 6,
+  "Km_Wm": 1,
+  "involutions_coincide": false
+ },
+ "orbit_split": {
+  "Eisenstein": [
+   1,
+   0
+  ],
+  "orbit-a (golden)": [
+   1,
+   1
+  ],
+  "orbit-b (wild)": [
+   6,
+   6
+  ]
+ },
+ "H": {
+  "min": -4.746916986380545e-16,
+  "max": 5.548915521291717,
+  "n_negative": 0,
+  "psd": true,
+  "trace": 40.99999999999999,
+  "trace_sq": 160.99999999999997,
+  "deligne_cap": 5.82842712474619
+ },
+ "inertia_per_q": [
+  {
+   "q": 2,
+   "n_plus": 8,
+   "n_minus": 7,
+   "n_zero": 0,
+   "index": 1
+  },
+  {
+   "q": 3,
+   "n_plus": 9,
+   "n_minus": 6,
+   "n_zero": 0,
+   "index": 3
+  },
+  {
+   "q": 5,
+   "n_plus": 8,
+   "n_minus": 7,
+   "n_zero": 0,
+   "index": 1
+  },
+  {
+   "q": 7,
+   "n_plus": 8,
+   "n_minus": 7,
+   "n_zero": 0,
+   "index": 1
+  },
+  {
+   "q": 11,
+   "n_plus": 7,
+   "n_minus": 6,
+   "n_zero": 2,
+   "index": 1
+  },
+  {
+   "q": 13,
+   "n_plus": 8,
+   "n_minus": 7,
+   "n_zero": 0,
+   "index": 1
+  },
+  {
+   "q": 17,
+   "n_plus": 6,
+   "n_minus": 9,
+   "n_zero": 0,
+   "index": -3
+  }
+ ]
+}

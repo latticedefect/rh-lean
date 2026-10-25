@@ -1,0 +1,172 @@
+051: THE RESONANCE SCAN — NB6(p) vs the E8 shell moment 144, p < 1500
+primes scanned: 238
+
+(a) RESONANCE ROOTS: NB6(p) = 144 at p = [167, 431]
+(b) GOLDEN-SPLIT primes (T^2+T-1 | charpoly): [23, 67, 107, 167, 191, 199, 251, 383, 461, 499, 677, 1061, 1319, 1459]
+(c) FULL LOCK (resonance AND golden): [167]
+
+NB6 landscape (|NB6 - 144| <= 30):
+   p    | dim | NB6  | golden | wild-deg
+     3 |   1 |  127 |   n    |   0
+     5 |   1 |  127 |   n    |   0
+     7 |   1 |  127 |   n    |   0
+    11 |   2 |  119 |   n    |   1
+    13 |   1 |  127 |   n    |   0
+    17 |   2 |  134 |   n    |   1
+    19 |   2 |  119 |   n    |   1
+    23 |   3 |  131 |   Y    |   0
+    31 |   3 |  131 |   n    |   2
+    41 |   4 |  140 |   n    |   3
+    43 |   4 |  135 |   n    |   2
+    53 |   5 |  123 |   n    |   3
+    59 |   6 |  145 |   n    |   5
+    61 |   5 |  123 |   n    |   3
+    67 |   6 |  127 |   Y    |   2
+    73 |   6 |  134 |   n    |   2
+    79 |   7 |  126 |   n    |   5
+    83 |   8 |  143 |   n    |   6
+    89 |   8 |  152 |   n    |   5
+   113 |  10 |  134 |   n    |   3
+   127 |  11 |  136 |   n    |   7
+   131 |  12 |  171 |   n    |  10
+   149 |  13 |  149 |   n    |   9
+   163 |  14 |  117 |   n    |   7
+   167 |  15 |  144 |   Y    |  12  <== 167
+   173 |  15 |  159 |   n    |  10
+   179 |  16 |  171 |   n    |  11
+   181 |  15 |  141 |   n    |   9
+   191 |  17 |  160 |   Y    |  14
+   199 |  17 |  138 |   Y    |  10
+   227 |  20 |  161 |   n    |  10
+   229 |  19 |  149 |   n    |  11
+   239 |  21 |  152 |   n    |  17
+   241 |  20 |  142 |   n    |  12
+   257 |  22 |  134 |   n    |  14
+   269 |  23 |  153 |   n    |  16
+   271 |  23 |  134 |   n    |  16
+   281 |  24 |  148 |   n    |  16
+   283 |  24 |  131 |   n    |  14
+   293 |  25 |  123 |   n    |  16
+   307 |  26 |  167 |   n    |  10
+   311 |  27 |  146 |   n    |  22
+   313 |  26 |  172 |   n    |  12
+   337 |  28 |  140 |   n    |  15
+   349 |  29 |  115 |   n    |  17
+   353 |  30 |  132 |   n    |  14
+   359 |  31 |  162 |   n    |  24
+   373 |  31 |  149 |   n    |  17
+   383 |  33 |  148 |   Y    |  24
+   401 |  34 |  148 |   n    |  21
+   409 |  34 |  126 |   n    |  20
+   431 |  37 |  144 |   n    |  24
+   439 |  37 |  138 |   n    |  25
+   443 |  38 |  115 |   n    |  22
+   449 |  38 |  122 |   n    |  23
+   463 |  39 |  160 |   n    |  22
+   467 |  40 |  153 |   n    |  26
+   487 |  41 |  126 |   n    |  17
+   491 |  42 |  165 |   n    |  29
+   541 |  45 |  149 |   n    |  24
+   547 |  46 |  129 |   n    |  25
+   571 |  48 |  143 |   n    |  18
+   587 |  50 |  159 |   n    |  31
+   593 |  50 |  154 |   n    |  27
+   601 |  50 |  162 |   n    |  29
+   607 |  51 |  164 |   n    |  31
+   617 |  52 |  160 |   n    |  28
+   647 |  55 |  168 |   n    |  38
+   653 |  55 |  149 |   n    |  30
+   661 |  55 |  155 |   n    |  29
+   673 |  56 |  138 |   n    |  25
+   683 |  58 |  155 |   n    |  31
+   709 |  59 |  135 |   n    |  30
+   739 |  62 |  155 |   n    |  34
+   743 |  63 |  132 |   n    |  41
+   751 |  63 |  136 |   n    |  38
+   773 |  65 |  161 |   n    |  38
+   809 |  68 |  160 |   n    |  41
+   811 |  68 |  173 |   n    |  40
+   821 |  69 |  169 |   n    |  41
+   823 |  69 |  150 |   n    |  38
+   827 |  70 |  139 |   n    |  41
+   829 |  69 |  165 |   n    |  39
+   859 |  72 |  163 |   n    |  42
+   863 |  73 |  152 |   n    |  46
+   877 |  73 |  153 |   n    |  38
+   883 |  74 |  167 |   n    |  39
+   919 |  77 |  142 |   n    |  47
+   953 |  80 |  158 |   n    |  47
+   977 |  82 |  166 |   n    |  45
+   991 |  83 |  132 |   n    |  49
+  1021 |  85 |  173 |   n    |  47
+  1039 |  87 |  172 |   n    |  54
+  1069 |  89 |  171 |   n    |  51
+  1093 |  91 |  159 |   n    |  44
+  1163 |  98 |  155 |   n    |  55
+  1171 |  98 |  153 |   n    |  53
+
+crossing window (the cavity count passing the shell moment):
+   NB6 crosses 144 between p = 53 (NB6=123) and p = 59 (NB6=145)
+   NB6 crosses 144 between p = 59 (NB6=145) and p = 61 (NB6=123)
+   NB6 crosses 144 between p = 83 (NB6=143) and p = 89 (NB6=152)
+   NB6 crosses 144 between p = 103 (NB6=192) and p = 107 (NB6=113)
+   NB6 crosses 144 between p = 127 (NB6=136) and p = 131 (NB6=171)
+   NB6 crosses 144 between p = 131 (NB6=171) and p = 137 (NB6=102)
+   NB6 crosses 144 between p = 139 (NB6=107) and p = 149 (NB6=149)
+   NB6 crosses 144 between p = 149 (NB6=149) and p = 151 (NB6=82)
+   NB6 crosses 144 between p = 151 (NB6=82) and p = 157 (NB6=189)
+   NB6 crosses 144 between p = 157 (NB6=189) and p = 163 (NB6=117)
+   NB6 crosses 144 between p = 179 (NB6=171) and p = 181 (NB6=141)
+   NB6 crosses 144 between p = 181 (NB6=141) and p = 191 (NB6=160)
+   NB6 crosses 144 between p = 191 (NB6=160) and p = 193 (NB6=108)
+   NB6 crosses 144 between p = 211 (NB6=113) and p = 223 (NB6=194)
+   NB6 crosses 144 between p = 229 (NB6=149) and p = 233 (NB6=86)
+   NB6 crosses 144 between p = 233 (NB6=86) and p = 239 (NB6=152)
+   NB6 crosses 144 between p = 239 (NB6=152) and p = 241 (NB6=142)
+   NB6 crosses 144 between p = 241 (NB6=142) and p = 251 (NB6=189)
+   NB6 crosses 144 between p = 251 (NB6=189) and p = 257 (NB6=134)
+   NB6 crosses 144 between p = 263 (NB6=84) and p = 269 (NB6=153)
+   NB6 crosses 144 between p = 269 (NB6=153) and p = 271 (NB6=134)
+   NB6 crosses 144 between p = 277 (NB6=93) and p = 281 (NB6=148)
+   NB6 crosses 144 between p = 281 (NB6=148) and p = 283 (NB6=131)
+   NB6 crosses 144 between p = 293 (NB6=123) and p = 307 (NB6=167)
+   NB6 crosses 144 between p = 313 (NB6=172) and p = 317 (NB6=105)
+   NB6 crosses 144 between p = 353 (NB6=132) and p = 359 (NB6=162)
+   NB6 crosses 144 between p = 373 (NB6=149) and p = 379 (NB6=109)
+   NB6 crosses 144 between p = 379 (NB6=109) and p = 383 (NB6=148)
+   NB6 crosses 144 between p = 401 (NB6=148) and p = 409 (NB6=126)
+   NB6 crosses 144 between p = 409 (NB6=126) and p = 419 (NB6=185)
+   NB6 crosses 144 between p = 419 (NB6=185) and p = 421 (NB6=81)
+   NB6 crosses 144 between p = 433 (NB6=230) and p = 439 (NB6=138)
+   NB6 crosses 144 between p = 449 (NB6=122) and p = 457 (NB6=178)
+   NB6 crosses 144 between p = 479 (NB6=214) and p = 487 (NB6=126)
+   NB6 crosses 144 between p = 487 (NB6=126) and p = 491 (NB6=165)
+   NB6 crosses 144 between p = 491 (NB6=165) and p = 499 (NB6=107)
+   NB6 crosses 144 between p = 499 (NB6=107) and p = 503 (NB6=188)
+   NB6 crosses 144 between p = 541 (NB6=149) and p = 547 (NB6=129)
+   NB6 crosses 144 between p = 557 (NB6=109) and p = 563 (NB6=181)
+   NB6 crosses 144 between p = 569 (NB6=194) and p = 571 (NB6=143)
+   NB6 crosses 144 between p = 571 (NB6=143) and p = 577 (NB6=234)
+   NB6 crosses 144 between p = 619 (NB6=213) and p = 631 (NB6=112)
+   NB6 crosses 144 between p = 631 (NB6=112) and p = 641 (NB6=184)
+   NB6 crosses 144 between p = 661 (NB6=155) and p = 673 (NB6=138)
+   NB6 crosses 144 between p = 673 (NB6=138) and p = 677 (NB6=213)
+   NB6 crosses 144 between p = 701 (NB6=199) and p = 709 (NB6=135)
+   NB6 crosses 144 between p = 709 (NB6=135) and p = 719 (NB6=198)
+   NB6 crosses 144 between p = 739 (NB6=155) and p = 743 (NB6=132)
+   NB6 crosses 144 between p = 751 (NB6=136) and p = 757 (NB6=179)
+   NB6 crosses 144 between p = 823 (NB6=150) and p = 827 (NB6=139)
+   NB6 crosses 144 between p = 827 (NB6=139) and p = 829 (NB6=165)
+   NB6 crosses 144 between p = 911 (NB6=214) and p = 919 (NB6=142)
+   NB6 crosses 144 between p = 919 (NB6=142) and p = 929 (NB6=204)
+   NB6 crosses 144 between p = 983 (NB6=210) and p = 991 (NB6=132)
+   NB6 crosses 144 between p = 991 (NB6=132) and p = 997 (NB6=177)
+
+[JSON -> _out/051_resonance_selects_167.json]
+
+READING: if 167 is the unique full lock in range, "the vacuum prime is the
+resonance frequency of the lattice" is a computation — the prime at which
+the supersingular cavity's coherent 6-echo count rings at the E8 shell's
+own 4-moment, with the golden (orbit-a) split as the phase condition. The
+G2 face (genus 14 = dim G2 wild structure) is read off the same scan's
+wild-degree column.

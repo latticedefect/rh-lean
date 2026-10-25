@@ -1,0 +1,117 @@
+(A) Brandt module B_2(167)
+    H(167) = 15
+    charpoly factors over Q:
+      degree 1: T - 3
+      degree 2: T^2 + T - 1
+      degree 12: T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9
+    Eisenstein eigenvalue: 3.0
+    Cuspidal eigenvalues: 14
+    Eigenvalue spectrum:
+       1   -2.54891552  [cusp]
+       2   -2.43034757  [cusp]
+       3   -1.61803399  [cusp]
+       4   -1.32631631  [cusp]
+       5   -1.18928746  [cusp]
+       6   -0.97739842  [cusp]
+       7   -0.06824958  [cusp]
+       8   +0.46629108  [cusp]
+       9   +0.61803399  [cusp]
+      10   +1.55935268  [cusp]
+      11   +1.60423761  [cusp]
+      12   +1.85970749  [cusp]
+      13   +2.41159933  [cusp]
+      14   +2.63932668  [cusp]
+      15   +3.00000000  [Eis]
+
+(B) Ramanujan bound |a_ell| <= 2*sqrt(ell)
+   ell  2*sqrt(ell)  max|a_cusp|  #cusp
+  ----  -----------  -----------  -----
+     2     2.828427     2.639327     14
+     3     3.464102     3.364587     14
+     5     4.472136     4.206930     14
+     7     5.291503     4.806203     14
+    11     6.633250     6.023305     14
+    13     7.211103     6.218961     14
+    17     8.246211     7.773866     14
+    19     8.717798     7.053950     14
+    23     9.591663     8.837660     14
+    29    10.770330     9.541239     14
+
+(C) Satake parameters |alpha_ell| at unramified primes
+   ell  #cusp  max||alpha|-1|
+  ----  -----  --------------
+     2     14        0.00e-13
+     3     14        0.00e-13
+     5     14        0.00e-13
+     7     14        0.00e-13
+    11     14        0.00e-13
+    13     14        0.00e-13
+    17     14        0.00e-13
+    19     14        0.00e-13
+    23     14        0.00e-13
+    29     14        0.00e-13
+
+(D) BW_32 theta series and 240 bridge
+    Theta_BW32 = E_16 - (16320/3617) * f_16
+    Theta_BW32 first coefficients:
+      q^0:              1
+      q^1:              0
+      q^2:         146880
+      q^3:       64757760
+    Theta_Leech*E8 - Theta_BW32 first coefficients (should be 240*f_16):
+      q^0: diff =        0, 240*f_16 =        0, equal: True
+      q^1: diff =      240, 240*f_16 =      240, equal: True
+      q^2: diff =    51840, 240*f_16 =    51840, equal: True
+      q^3: diff =  -803520, 240*f_16 =  -803520, equal: True
+
+(E) Gross-Keating: representation densities at norm 2
+    BW_32 at norm 2:          0
+    Leech x E_8 at norm 2:    240
+    m_T(BW_32, norm 2) = 0
+    W'(0) = zeta_v(2)^{-2} * m_T = zeta_v(2)^{-2} * 0
+
+(F) Ihara zeros at q = 2
+    Target: |u| = 1/sqrt(2) = 0.707106781186547
+      j    lambda_j              |u_j|            Re(s_j)  ||u|-target|
+    ---    --------  -----------------  -----------------  -----------
+      1   -2.548916  0.707106781186548  0.500000000000000     1.11e-16
+      2   -2.430348  0.707106781186548  0.500000000000000     1.11e-16
+      3   -1.618034  0.707106781186548  0.500000000000000     1.11e-16
+      4   -1.326316  0.707106781186548  0.500000000000000     1.11e-16
+      5   -1.189287  0.707106781186548  0.500000000000000     1.11e-16
+      6   -0.977398  0.707106781186547  0.500000000000000     0.00e+00
+      7   -0.068250  0.707106781186548  0.500000000000000     1.11e-16
+      8   +0.466291  0.707106781186547  0.500000000000000     0.00e+00
+      9   +0.618034  0.707106781186548  0.500000000000000     1.11e-16
+     10   +1.559353  0.707106781186548  0.500000000000000     1.11e-16
+     11   +1.604238  0.707106781186548  0.500000000000000     1.11e-16
+     12   +1.859707  0.707106781186548  0.500000000000000     1.11e-16
+     13   +2.411599  0.707106781186548  0.500000000000000     1.11e-16
+     14   +2.639327  0.707106781186548  0.500000000000000     1.11e-16
+    Eisenstein: lambda = 3.0, u = 1.00000000000000 and 0.500000000000000
+
+(G) Spectral gap
+    lambda_Eis - max|lambda_cusp| = 0.3606733205
+    (sqrt(q)-1)^2                = 0.1715728753
+
+(H) Dedekind factorization
+    Q(sqrt(5)) = Q(phi), discriminant 5
+    Orbit-a eigenvalues: 0.6180339887, -1.6180339887
+    Orbit-a polynomial: T^2 + T - 1
+    zeta_{Q(sqrt5)}(s) = zeta(s) * L(s, chi_5)
+    L(1, chi_5) = 2*log(phi)/sqrt(5) = 0.4304089410
+    L(s, chi_5): Deligne-bounded (orbit-a is cuspidal)
+    zeta(s): Eisenstein sector, addressed by rootless BW_32 (section E)
+    chi_5 at small primes:
+       p  chi_5(p)   split/inert
+    ----  --------  ------------
+       2        -1         inert
+       3        -1         inert
+       5         0      ramified
+       7        -1         inert
+      11         1         split
+      13        -1         inert
+      17        -1         inert
+      19         1         split
+      23        -1         inert
+      29         1         split

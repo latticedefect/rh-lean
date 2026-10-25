@@ -1,0 +1,78 @@
+{
+  "source": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/QuadraticShellBound.lean",
+  "source_sha256": "24e86f752123bd7a5b3db7f223d56979dfcedd28fd80020137a80429d80d985e",
+  "prior_source_sha256": "08da57d82b83d2dd102c07a28ccb3f01af68845406392f69849031f39b4dbdaa",
+  "only_imports_changed": true,
+  "direct_selected_file_cli_exit": 0,
+  "all_public_axioms": {
+    "RHClose.quadraticValue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RHClose.quadraticValue_linear_combination": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RHClose.scaled_quadraticValue_eq_sum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.quadraticValue_nonneg_of_scaled_sos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.coordinate_sq_bound_of_scaled_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.int_mem_Icc_of_sq_lt_sq_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.int_mem_Icc_of_scaled_sq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.integerBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.quadraticShell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.mem_integerBox_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.mem_quadraticShell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.mem_quadraticShell_iff_of_scaled_inverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "actual_lean_mcp_diagnostics_passed": true,
+  "actual_lean_mcp_verify_passed": true,
+  "mcp_target": "compiled import manifest; direct CLI checked the actual source; no source sorry/admit/axiom declarations",
+  "mcp_receipt": "September06QuadraticShellBound.bounded-mcp.json",
+  "memory_limit_mb": 2048,
+  "threads": 2,
+  "max_simultaneous_file_workers": 2,
+  "no_full_or_dependency_builds": true,
+  "diagnosis": "Plain Mathlib.Tactic import exceeded 2048 MiB. Specific tactic imports and Int.Interval pass.",
+  "baseline_failure_exit": 134,
+  "failed_receipts_preserved": true
+}

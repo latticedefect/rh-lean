@@ -1,0 +1,251 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 4096,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06NextSwing.safe-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SupportOverlapBound.lean",
+          "timeout_s": 120
+        }
+      },
+      "source_sha256": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SupportOverlapBound.lean",
+          "theorem_name": "RHClose.SupportOverlapBound.two_abs_autocorr_le_mass_of_support"
+        }
+      },
+      "source_sha256": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SupportOverlapBound.lean",
+          "theorem_name": "RHClose.SupportOverlapBound.two_abs_tailPrimeComb_le_mass_mul_tailPrimeWeight"
+        }
+      },
+      "source_sha256": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/KestenMcKayNormalizationObstruction.lean",
+          "timeout_s": 120
+        }
+      },
+      "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 163,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 164,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass_le_one' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 165,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_le_one_of_serre' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 166,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.one_le_kmWeight_two' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 167,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 168,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\n      \"line\": 169,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 163,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 164,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.empiricalConstantMass_le_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 165,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_le_one_of_serre' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 166,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.one_le_kmWeight_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 167,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 168,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+                "line": 169,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/KestenMcKayNormalizationObstruction.lean",
+          "theorem_name": "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two"
+        }
+      },
+      "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/KestenMcKayNormalizationObstruction.lean",
+          "theorem_name": "RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two"
+        }
+      },
+      "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

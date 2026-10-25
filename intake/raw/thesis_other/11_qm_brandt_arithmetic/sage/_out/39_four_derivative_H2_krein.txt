@@ -1,0 +1,27 @@
+============================================================================
+ Q2: four-derivative quantization H^2 = (3I - B_2)^2 and the Krein structure
+============================================================================
+
+ (1) Krein signature sign(B_2):  (8+, 7-)  [zero: 0]   = (rank E_8, b) = (8, 7) ? OK
+
+ (2) photon = unique zero mode of H^2:  dim ker H^2 = 1  (photon lambda=3) ? OK
+
+ (3) orbit split: two-derivative E2=Sum(3-lambda), four-derivative E4=Sum(3-lambda)^2
+     orbit              |    # |       E2 |        E4
+     ------------------------------------------------
+     photon             |    1 |   -0.000 |     0.000
+     orbit-a (golden)   |    2 |    7.000 |    27.000  <- (box phi)^2 energy = n_c^3 = |det B_2| = 27
+     orbit-b            |   12 |   34.000 |   134.000
+     TOTAL (Tr H, Tr H^2) |   15 |   41.000 |   161.000
+       Tr H  = 41 = sig1^2 + S^2 ? OK ;  Tr H^2 = 161 = b*H(263) ? OK
+       orbit-a E4 = 27.000 = 27 = n_c^3 = |det B_2| = 27 ? OK   (the a_4 = 27+11 of Q1)
+
+ (4) real structure J = W (Atkin-Lehner) -- Krein unitarity / ghost decoupled:
+     W^2 = I ? True ;  [W, B_2] = 0 ? True ;  [W, H^2] = 0 ? True
+     => the four-derivative operator H^2 commutes with the Krein involution J=W:
+        the negative-Krein (ghost) sector is carried & decoupled (Pi_7), theory unitary.
+
+ (5) golden pair (orbit-a) straddles the Krein boundary:
+     lambda = -1.6180 (= -phi < 0, negative-Krein/ghost) and 0.6180 (= 1/phi > 0, positive)
+     the one CPT-flipping pair (eps=-1) crosses +/- norm: Galois sqrt5 -> -sqrt5.
+============================================================================

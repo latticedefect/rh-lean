@@ -1,0 +1,44 @@
+=== 1. the cylinder ===
+  u = q^-s  =>  s-plane mod 2 pi i/log q  ==  C^*  (u-coordinate)
+  period 2 pi i / log 2 = 9.06472028365438762 i
+  zeta^-1 is a polynomial in u of degree 30 -> lives on P^1, genus 0.
+  A torus needs a genus-1 (or higher) curve. The zeta alone cannot supply one.
+
+=== 2. J_0(167) and its simple factors ===
+  dim J_0(167) = 14   (= genus X_0(167))
+  number of simple isogeny factors: 2
+    factor dim 2    (newform data: Please specify a name to be used when generating names for generators of Hecke eigenvalue fields corresponding to the newforms.)
+    factor dim 12   (newform data: Please specify a name to be used when generating names for generators of Hecke eigenvalue fields corresponding to the newforms.)
+
+=== 3. period lattices ===
+  dim S_2(Gamma0(167)) = 14
+  Galois orbits of newforms: 2
+    orbit: coeff field Number Field in a0 with defining polynomial x^2 + x - 1 degree 2   a_2 = a0
+    orbit: coeff field Number Field in a1 with defining polynomial x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9 degree 12   a_2 = a1
+
+  golden test: does any orbit have a_2 satisfying x^2 + x - 1 = 0?
+    degree-2 orbit, minpoly(a_2) = x^2 + x - 1   is x^2+x-1? True
+
+=== 4. the two CM cells over Q, and their period lattices ===
+  Gaussian  j=1728 (CM by Z[i])
+     curve      : Elliptic Curve defined by y^2 = x^3 - x over Rational Field
+     w1         : 2.6220575542921198104648395898911194
+     w2         : 2.6220575542921198104648395898911194*I
+     tau = w2/w1: 1.0000000000000000000000000000000000*I
+     |tau|      : 1.0000000000000000000000000000000000
+  Eisenstein j=0 (CM by Z[w])
+     curve      : Elliptic Curve defined by y^2 + y = x^3 over Rational Field
+     w1         : 5.2999162508563498719410684989453161
+     w2         : 2.6499581254281749359705342494726581 + 1.5299540370571928749131941723088244*I
+     tau = w2/w1: 0.50000000000000000000000000000000000 + 0.28867513459481288225457439025097873*I
+     |tau|      : 0.57735026918962576450914878050195746
+
+=== Turok's C and D against the lemniscatic periods ===
+  K(1/2)                 : 1.85407467730137188
+  Gamma(1/4)^2/(4 sqrt pi): 1.85407467730137192  (= K(1/2)?)
+  C = 8K(1/2)/sqrt3      : 8.56360411230092460
+  D = 2^(1/4)G(1/4)^2/(3^(3/4) pi) : 2.18287484044884046
+  our Ihara period 2pi/log2        : 9.06472028365438762
+  ratio (2pi/log2)/C     : 1.05851697075
+
+json written

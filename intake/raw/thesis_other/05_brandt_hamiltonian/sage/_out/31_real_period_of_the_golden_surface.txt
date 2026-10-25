@@ -1,0 +1,93 @@
+HYPOTHESES (registered before the run)
+  H1 reimplementation reproduces Sage's Newform.period on rational curves   predict HOLDS
+  H2 the Gamma_0(N)-generated lattice is the optimal quotient's             predict HOLDS
+  H3 at 167 the two places give a rank-4 conjugation-stable lattice in C^2  predict HOLDS
+  H4 Omega comes out definite; L'L'/(Reg*Omega) near a small ratio          predict UNKNOWN
+
+(A) CALIBRATION ON ELLIPTIC CURVES OF PRIME CONDUCTOR
+  37a1    N =   37  eps(W_N) = +1  a_N = -1  modular degree  2  #gens  9  T =   2137
+      max |mine - Sage f.period| over 4 generators : 3.84e-28
+      covol(my lattice) = 7.33813274078957674 ; covol(E.period_lattice) = 7.33813274078957674 ; ratio = 1.00000000000000000
+      E.period_lattice().omega() (real period) = 5.98691729246391926
+      Delta > 0 (two real components): True ; Sage real_components = 2
+  43a1    N =   43  eps(W_N) = +1  a_N = -1  modular degree  2  #gens  9  T =   2760
+      max |mine - Sage f.period| over 4 generators : 3.39e-28
+      covol(my lattice) = 7.45482141768454280 ; covol(E.period_lattice) = 7.45482141768454280 ; ratio = 1.00000000000000000
+      E.period_lattice().omega() (real period) = 5.46868952996758382
+      Delta > 0 (two real components): False ; Sage real_components = 1
+  53a1    N =   53  eps(W_N) = +1  a_N = -1  modular degree  2  #gens 11  T =   3152
+      max |mine - Sage f.period| over 4 generators : 1.04e-28
+      covol(my lattice) = 7.22173606485792426 ; covol(E.period_lattice) = 7.22173606485792426 ; ratio = 1.00000000000000000
+      E.period_lattice().omega() (real period) = 4.68764104887888253
+      Delta > 0 (two real components): False ; Sage real_components = 1
+  197a1   N =  197  eps(W_N) = +1  a_N = -1  modular degree 10  #gens 35  T =  30169
+      max |mine - Sage f.period| over 4 generators : 8.84e-28
+      covol(my lattice) = 4.52919670868851846 ; covol(E.period_lattice) = 4.52919670868851846 ; ratio = 1.00000000000000000
+      E.period_lattice().omega() (real period) = 5.66956042225302994
+      Delta > 0 (two real components): True ; Sage real_components = 2
+
+(B) THE GOLDEN SURFACE A_f AT LEVEL 167, BOTH REAL PLACES
+  golden eigenform found: a_2 = Mod(y - 1, y^2 - y - 1) (coefficient field y^2 - y - 1)
+  #generators = 30 ; max |d| = 142 ; terms needed at 96 bits = 21456
+  mfcoefs(21456) took 9.62 s
+  a_167 at the two places: {'sigma1 (a_2 -> -phi, matter)': '-1.0000000', 'sigma2 (a_2 -> 1/phi, Galois)': '-1.0000000'}
+  Fricke eigenvalue eps = -a_N = +1 (prime level, weight 2)
+  embedded 21456 coefficients at sigma1 (a_2 -> -phi, matter)   in 0.0 s ; a_2 = -1.61803398875
+  embedded 21456 coefficients at sigma2 (a_2 -> 1/phi, Galois)  in 0.1 s ; a_2 = 0.618033988750
+    ... 5/30 generators, 0.1 s
+    ... 10/30 generators, 0.2 s
+    ... 15/30 generators, 0.5 s
+    ... 20/30 generators, 0.8 s
+    ... 25/30 generators, 1.4 s
+    ... 30/30 generators, 2.1 s
+  all 30 generator periods at both places in 2.1 s
+   #   d      P_{sigma1}(gamma)                              P_{sigma2}(gamma)
+   0     1   0.00000000000                                0.00000000000
+   1   -12   0.00000000000                                0.00000000000
+   2   -13   -3.35282071278 - 6.78233923944e-29*I         -2.18701583486 - 7.56446273515e-29*I
+   3   -14   0.00000000000                                0.00000000000
+   4   -16   -3.35282071278 - 6.44320609772e-29*I         -2.18701583486 - 3.81927100215e-29*I
+   5   -17   -0.640331777048 - 2.76012984232*I            -2.86284089480 - 1.04643970619*I
+   6   -20   -2.40326792124e-29 - 1.27423484868e-28*I     -4.82769752338e-29 + 9.72644036455e-29*I
+   7   -22   1.03607857934 - 1.05427578640*I              -1.76933297737 - 2.73961471798*I
+   8   -26   1.03607857934 - 1.05427578640*I              -1.76933297737 - 2.73961471798*I
+   9   -30   1.03607857934 - 1.05427578640*I              -1.76933297737 - 2.73961471798*I
+  10   -31   -1.67641035639 + 1.70585405591*I             -1.09350791743 - 1.69317501179*I
+  11   -36   -1.67641035639 + 1.70585405591*I             -1.09350791743 - 1.69317501179*I
+  12   -38   -1.03607857934 - 1.05427578640*I             1.76933297737 - 2.73961471798*I
+  13   -39   -1.03607857934 - 1.05427578640*I             1.76933297737 - 2.73961471798*I
+  14   -45   -1.03607857934 - 1.05427578640*I             1.76933297737 - 2.73961471798*I
+  15   -46   -2.71248893573 - 2.76012984232*I             0.675825059939 - 1.04643970619*I
+  16   -49   -2.71248893573 - 2.76012984232*I             0.675825059939 - 1.04643970619*I
+  17   -52   1.24352891212e-28 - 3.13445319722e-28*I      1.76969679887e-28 + 6.46263417084e-29*I
+  18   -59   0.640331777048 - 2.76012984232*I             2.86284089480 - 1.04643970619*I
+  19   -60   2.67714066660e-29 + 3.84899624808e-28*I      -2.14803310275e-28 + 8.02681195318e-29*I
+  20   -69   2.71248893573 - 2.76012984232*I              -0.675825059939 - 1.04643970619*I
+  21   -75   2.71248893573 - 2.76012984232*I              -0.675825059939 - 1.04643970619*I
+  22   -90   3.35282071278 - 6.46489146337e-29*I          2.18701583486 + 1.39027193127e-28*I
+  23   -94   3.35282071278 + 8.17555434376e-28*I          2.18701583486 + 4.74577673659e-29*I
+  24   -97   1.67641035639 + 1.70585405591*I              1.09350791743 - 1.69317501179*I
+  25  -103   4.64429423591e-30 + 1.26193877816e-28*I      1.60062164960e-28 - 1.40785389387e-28*I
+  26  -106   2.19322661015e-29 - 5.15599985633e-28*I      -1.89447710494e-28 + 5.78252078497e-29*I
+  27  -116   1.67641035639 + 1.70585405591*I              1.09350791743 - 1.69317501179*I
+  28  -142   -5.65083373437e-29 - 1.29412033797e-28*I     -1.05279160479e-27 + 8.97832717163e-28*I
+  29    -1   0.00000000000                                0.00000000000
+
+(C) THE PERIOD LATTICE IN C^2 AND THE REAL PERIOD
+  lattice basis (rows = (Re P1, Re P2, Im P1, Im P2)):
+    ['-0.640331777047887', '-2.86284089479850', '-2.76012984231502', '-1.04643970618896']
+    ['-1.03607857934010', '1.76933297736863', '-1.05427578640145', '-2.73961471798015']
+    ['0.640331777047887', '2.86284089479850', '-2.76012984231502', '-1.04643970618896']
+    ['3.35282071277598', '2.18701583485973', '8.17555434375959e-28', '4.74577673659133e-29']
+  covolume of Lambda in R^4 = 105.895129428408934
+  complex conjugation on the lattice basis, C = [0, 0, -1, 0, -1, -1, 1, -1, -1, 0, 0, 0, 0, 0, 0, 1] ; C^2 = I : True
+  rank Lambda^+ = 2 ; rank Lambda^- = 2
+  Lambda^+ basis (real parts): [['-1.28066355409577', '-5.72568178959700'], ['3.35282071277598', '2.18701583485973']]
+  covol(Lambda^+) in R^2 = 16.3963530269898280
+  component group ker(1+C)/im(1-C) order c_infty = 1
+  candidate real period Omega = c_infty * covol(Lambda^+) = 16.3963530269898280
+  L'L' = 0.915295171706164 ; Reg (receipt 104 (kappa = 1)) = 0.124824235002 ; L'L'/(Reg*Omega) = 0.447213595498995
+  L'L' = 0.915295171706164 ; Reg (theta-height in J_0(167), choice-free) = 0.0312060587500 ; L'L'/(Reg*Omega) = 1.78885438202464
+  L'L' = 0.915295171706164 ; Reg (elliptic law transported by modular degree 4) = 0.499296940007 ; L'L'/(Reg*Omega) = 0.111803398874973
+
+  total elapsed 15.1 s

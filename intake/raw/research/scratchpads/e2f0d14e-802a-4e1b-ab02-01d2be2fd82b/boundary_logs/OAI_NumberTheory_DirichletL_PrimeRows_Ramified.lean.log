@@ -1,0 +1,11 @@
+OAI/NumberTheory/DirichletL/PrimeRows/Ramified.lean:41:84: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  ramifiedClosed_bound p hp hg.left hg.right ((targetMonoid η) p) (actualACube η p)
+    ((actualSextic (Ideal.span {p}) hg.left) ((Ideal.Quotient.mk (Ideal.span {p})) (unitPart u p hp))) x w z
+    (Eq.symm hspan ▸ hQ) (targetMonoid_norm_le_one η p) ha
+    (actualSextic_unit_six p (unitPart u p hp) hg.left hg.right (unitPart_coprime u p hp)) hx

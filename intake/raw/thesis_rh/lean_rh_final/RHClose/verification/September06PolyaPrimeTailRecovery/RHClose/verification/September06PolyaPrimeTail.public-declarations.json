@@ -1,0 +1,40 @@
+{
+  "PolyaPrimeNumberTheorem": [
+    "RHClose.PolyaPrimeNumberTheorem.psi_div_self_tendsto_one",
+    "RHClose.PolyaPrimeNumberTheorem.psi_sub_id_isBigO"
+  ],
+  "PolyaContinuousPrimeTail": [
+    "RHClose.PolyaContinuousPrimeTail.continuousPrimeNumerator",
+    "RHClose.PolyaContinuousPrimeTail.Qcont",
+    "RHClose.PolyaContinuousPrimeTail.continuousPrimeIntegrand_integrableOn",
+    "RHClose.PolyaContinuousPrimeTail.continuousPrimeNumerator_eq",
+    "RHClose.PolyaContinuousPrimeTail.Qcont_tendsto"
+  ],
+  "PolyaPrimeEscape": [
+    "RHClose.PolyaPrimeEscape.primeEscapeRate",
+    "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate",
+    "RHClose.PolyaPrimeEscape.polyaEnvelope_tendsto_zero",
+    "RHClose.PolyaPrimeEscape.phi_tendsto_zero_atTop",
+    "RHClose.PolyaPrimeEscape.four_mul_cosh_half_tendsto_atTop",
+    "RHClose.PolyaPrimeEscape.primeEscapeRate_nonneg",
+    "RHClose.PolyaPrimeEscape.primeEscapeRate_tendsto_zero",
+    "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate_nonneg",
+    "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate_tendsto_zero"
+  ],
+  "PolyaPrimeBlocks": [
+    "RHClose.PolyaPrimeBlocks.primeBlockMass",
+    "RHClose.PolyaPrimeBlocks.normalizedPrimeBlockMass",
+    "RHClose.PolyaPrimeBlocks.primeBlockMass_nonneg",
+    "RHClose.PolyaPrimeBlocks.primeBlockMass_eq_psi_sub",
+    "RHClose.PolyaPrimeBlocks.normalizedPrimeBlockMass_tendsto",
+    "RHClose.PolyaPrimeBlocks.primeBlockMass_eventually_lower"
+  ],
+  "PolyaPrimeAbel": [
+    "RHClose.PolyaPrimeAbel.primeAbelDiscrepancy",
+    "RHClose.PolyaPrimeAbel.primeAbelDiscrepancy_eq"
+  ],
+  "PolyaPrimeAbelBound": [
+    "RHClose.PolyaPrimeAbelBound.primeAbelDiscrepancy_le_of_psi_bound",
+    "RHClose.PolyaPrimeAbelBound.exists_uniform_primeAbelDiscrepancy_bound"
+  ]
+}

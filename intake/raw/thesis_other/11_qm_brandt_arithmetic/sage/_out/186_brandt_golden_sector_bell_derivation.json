@@ -1,0 +1,61 @@
+{
+  "CHSH": "2*sqrt(2)",
+  "arithmetic_pauli_relations": [
+    "Z_g^2=I",
+    "X_g^2=I",
+    "{Z_g,X_g}=0"
+  ],
+  "assumptions_not_derived": [
+    "physical composition is G_C tensor G_C",
+    "the arithmetic pair-Casimir interaction is physically realized",
+    "orientation sign on G is physically fixed",
+    "Gleason/projector measure hypotheses from receipt 185 govern observations"
+  ],
+  "brandt_level": 167,
+  "canonical_state": "metric coevaluation Omega=(f0 tensor f0+f1 tensor f1)/sqrt(2)",
+  "checks_passed": 166,
+  "checks_total": 166,
+  "composite_space": "G_C tensor G_C",
+  "galois_swap": "X_g A X_g = -I-A",
+  "golden_basis_support_zero_based": [
+    [
+      4,
+      6
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "golden_kernel_dimension": 2,
+  "golden_polynomial": "A^2+A-I=0",
+  "marginals": "1/2 exactly",
+  "pair_hamiltonian": "H_pair=-(Z_g tensor Z_g+X_g tensor X_g+J tensor J)",
+  "pair_spectrum": [
+    -3,
+    1,
+    1,
+    1
+  ],
+  "receipt": 186,
+  "restricted_metric": [
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "restricted_operator": [
+    [
+      0,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ]
+}

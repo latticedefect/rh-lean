@@ -1,0 +1,6 @@
+# Sage preparser output and Python caches
+*.sage.py
+__pycache__/
+# caches above 5 MB (none written by the current scripts; all outputs here are < 200 KB)
+*.npy
+*.pkl

@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+  "public_declarations": 7,
+  "queries": 7,
+  "reports": 7,
+  "missing": [],
+  "nonstandard_axioms": [],
+  "output_sha256": "55873ec886f8930b360ab98848ccc0936d73b0ab82f6b304546cedda624f6882",
+  "scope": "Root independently reviewed all statements and proofs, matched CLI public axiom reports and standard cached artifacts. Actual q=2 mass lower bound, no exact2pi integral assumed.",
+  "guarded_mcp": "Complete diagnostics and two selected theorem verifications passed at 4096 MiB, no warnings.",
+  "guarded_mcp_verified": [
+    "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two",
+    "RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two"
+  ]
+}

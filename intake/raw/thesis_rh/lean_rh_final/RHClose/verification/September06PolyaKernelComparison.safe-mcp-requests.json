@@ -1,0 +1,16 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaKernelComparisonObstruction.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaKernelComparisonObstruction.lean",
+      "theorem_name": "RHClose.PolyaKernelComparisonObstruction.not_folded_pointwise_domination"
+    }
+  }
+]

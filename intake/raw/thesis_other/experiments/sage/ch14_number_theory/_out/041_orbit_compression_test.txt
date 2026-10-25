@@ -1,0 +1,11 @@
+ORBIT-COMPRESSION TEST (receipt 041): is the overdraft ON the orbit?
+
+    lam2  #ch   dimO |     bot(R_K)  bot(R_K|perp) lift
+     9.5    3      4 |  -2.0470e+00    -1.4395e-01 | x14.2
+    16.0    4      8 |  -4.0052e+00    -2.6006e-01 | x15.4
+    36.0    9     16 |  -7.7358e+00    -7.2491e-01 | x10.7
+   100.0   18     23 |  -1.5844e+01    -7.1984e+00 | x2.2
+
+READING: bot(R_K|perp) >> bot(R_K) (toward 0) => the overdraft is carried
+by the dilation orbit of the vacuum mode — the deficiency complement is
+where positivity already lives = Connes' compression mechanism, visible.

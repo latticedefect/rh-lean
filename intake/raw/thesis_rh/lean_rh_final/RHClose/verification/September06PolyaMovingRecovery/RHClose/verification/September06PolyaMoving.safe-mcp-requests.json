@@ -1,0 +1,75 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean",
+      "theorem_name": "RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingWeight.lean",
+      "theorem_name": "RHClose.PolyaMovingWeight.movingWeight_contDiff_one"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingIntegral.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingIntegral.lean",
+      "theorem_name": "RHClose.PolyaMovingIntegral.movingLogIntegral_eq"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean",
+      "theorem_name": "RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingPrime.lean",
+      "theorem_name": "RHClose.PolyaMovingPrime.movingPrimeSum_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean",
+      "theorem_name": "RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaMovingRate.lean",
+      "theorem_name": "RHClose.PolyaMovingRate.movingPrimeRate_tendsto"
+    }
+  }
+]

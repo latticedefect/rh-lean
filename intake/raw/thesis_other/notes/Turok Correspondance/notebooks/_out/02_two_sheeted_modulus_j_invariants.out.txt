@@ -1,0 +1,25 @@
+supersingular j over F_{p^2}: count = 15 ; F_p-rational: [0, 15, 27, 30, 58, 59, 89, 112, 131, 132, 151]  count = 11 (= tr W_167 = h(-167) = 11)
+BrandtModule(167) dimension = 15
+1728 mod 167 = 58 supersingular: True  | 0 supersingular: True
+
+x = (3k)^2/(lambda r) | m (exact) | j(m) exact | j mod 167 | supersingular at 167?
+    0 | m = -1 | j = 1728 | 58 | True
+    1 | m = -0.50000000000000000? - 0.866025403784439?*I | j = 2048/3 | 126 | False
+    1 | m = -0.50000000000000000? + 0.866025403784439?*I | j = 2048/3 | 126 | False
+    2 | m = -1*I | j = 128 | 128 | False
+    2 | m = 1*I | j = 128 | 128 | False
+    3 | m = 0.50000000000000000? - 0.866025403784439?*I | j = 0 | 0 | True
+    3 | m = 0.50000000000000000? + 0.866025403784439?*I | j = 0 | 0 | True
+    4 | m = _sage_const_1  (double root) | degenerate: their ESU boundary r = r_s = 9k^2/(4 lambda)
+    5 | m = 0.3819660112501051? | j = 2048 | 44 | False
+    5 | m = 2.618033988749895? | j = 2048 | 44 | False
+    9 | m = 0.1458980337503155? | j = 55296/5 | 104 | False
+    9 | m = 6.854101966249684? | j = 55296/5 | 104 | False
+   16 | m = 0.07179676972449083? | j = 140608/3 | 165 | False
+   16 | m = 13.92820323027551? | j = 140608/3 | 165 | False
+
+x = 5 roots in Q(sqrt5): m = phi^2 = 1/2*s5 + 3/2 and 1/phi^2 = -1/2*s5 + 3/2 ; j(phi^2) = 2048
+
+periods: K(m=-1) = 1.3110288   Gamma(1/4)^2/(4 sqrt(2 pi)) = 1.3110288
+K(1/2) = 1.8540747  Gamma(1/4)^2/(4 sqrt pi) = 1.8540747  ratio = 1.4142136
+their C = 8K(1/2)/sqrt3 = 8.5636041  D = 2^(1/4) Gamma(1/4)^2/(3^(3/4) pi) = 2.1828748

@@ -1,0 +1,176 @@
+{
+ "detA": -768,
+ "Ac_eq_rhs": true,
+ "row_identities": {
+  "row1 = chi_0": true,
+  "row2 = chi_6": true,
+  "row5 = Re chi_3": true,
+  "row6 = Im chi_3": true,
+  "row7 = (chi_0 + w^-1 chi_4 + w^-2 chi_8)/3": true,
+  "row8 = (chi_0 + w^-2 chi_4 + w^-4 chi_8)/3": true
+ },
+ "abelian_invariants": [
+  3,
+  4
+ ],
+ "images_Z12": {
+  "S": 9,
+  "T": 1,
+  "ST": 10,
+  "(ST)^2": 8,
+  "-1 = S^2": 6,
+  "(ST)^3": 6
+ },
+ "subgroups": {
+  "S": [
+   0,
+   3,
+   6,
+   9
+  ],
+  "ST": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10
+  ],
+  "rot": [
+   0,
+   4,
+   8
+  ]
+ },
+ "stabilisers": {
+  "S_fixes_i": true,
+  "ST_fixes_rho": true,
+  "ord_S": 4,
+  "ord_ST": 6
+ },
+ "character_table": [
+  [
+   0,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  [
+   1,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   2,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   3,
+   false,
+   true,
+   false,
+   true,
+   false
+  ],
+  [
+   4,
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  [
+   5,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   6,
+   false,
+   true,
+   true,
+   true,
+   false
+  ],
+  [
+   7,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   8,
+   true,
+   false,
+   true,
+   false,
+   true
+  ],
+  [
+   9,
+   false,
+   true,
+   false,
+   true,
+   false
+  ],
+  [
+   10,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   11,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ ],
+ "time_rows_eq_chars_trivial_on_rot": true,
+ "space_rows_eq_chars_trivial_on_S": true,
+ "parity_is_m_plus_6": true,
+ "wick_is_m_plus_3": true,
+ "alt_dets": {
+  "thesis (corner chars + g' at {1,-1})": "-768",
+  "corner chars {0,6,3,4} + chi_2 (Re,Im)": "216",
+  "corner chars {0,6,3,4} + chi_1 (Re,Im)": "-72*z^3 + 144*z + 108",
+  "Stab(i) chars {0,6,3} + g'(1),g'(-1) + chi_2": "1152*z^3 - 2304*z",
+  "Stab(rho) chars {0,4} + chi_2 + chi_1 + chi_6": "108"
+ },
+ "sectors": {
+  "time-cell rows (chars trivial on rot(rho))": {
+   "g(1)": 32,
+   "g(-1)": 122,
+   "Re g(i)": -145,
+   "Im g(i)": -147
+  },
+  "space-cell rows (chars trivial on S)": {
+   "mod3_1": 28,
+   "mod3_2": -125
+  },
+  "centre rows (g' at +-1 = Stab(i) cap Stab(rho))": {
+   "g'(1)": 243,
+   "g'(-1)": -625
+  }
+ }
+}

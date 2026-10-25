@@ -1,0 +1,190 @@
+{
+  "checks": {
+    "P-139a A-L eigenvalues reproduce the 138 split": false,
+    "P-139b vanishing exactly one side of the split": true
+  },
+  "data": {
+    "per_prime": [
+      {
+        "p": 23,
+        "parity_138": 1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": -1,
+            "abs_L1": [
+              0.45037937070981554,
+              0.551605785582633
+            ],
+            "vanishes": false
+          }
+        ]
+      },
+      {
+        "p": 67,
+        "parity_138": 1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": -1,
+            "abs_L1": [
+              0.594810786444131,
+              1.1308471154619324
+            ],
+            "vanishes": false
+          }
+        ]
+      },
+      {
+        "p": 107,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 167,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 191,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 199,
+        "parity_138": 1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": -1,
+            "abs_L1": [
+              1.0802655941864343,
+              1.8953258566510407
+            ],
+            "vanishes": false
+          }
+        ]
+      },
+      {
+        "p": 251,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 383,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 461,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      },
+      {
+        "p": 499,
+        "parity_138": -1,
+        "n_golden_forms": 1,
+        "forms": [
+          {
+            "atkin_lehner": 1,
+            "abs_L1": [
+              0.0,
+              0.0
+            ],
+            "vanishes": true
+          }
+        ]
+      }
+    ],
+    "plus_side_vanishing": [
+      false,
+      false,
+      false
+    ],
+    "minus_side_vanishing": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "runtime_seconds": 2.792987823486328
+  },
+  "params": {
+    "golden": [
+      "23",
+      "67",
+      "107",
+      "167",
+      "191",
+      "199",
+      "251",
+      "383",
+      "461",
+      "499"
+    ],
+    "tol": "1.00000000000000e-8"
+  }
+}

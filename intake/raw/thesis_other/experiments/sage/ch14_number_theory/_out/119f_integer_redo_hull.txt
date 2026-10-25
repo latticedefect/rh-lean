@@ -1,0 +1,60 @@
+==========================================================================
+119f: INTEGER-EXACT REDO + THE HULL TEST (uniform or periodic?)
+==========================================================================
+
+[B] ALL-INTEGER REDO (no floats anywhere):
+    {2,3} N=2e6: max|D| = 5, D_final = 1, npts = 1820479, zero-cross = 515262
+    coset devs from N/4: {'(0, 0)': -0.750000000000000, '(0, 1)': 0.250000000000000, '(1, 0)': -0.750000000000000, '(1, 1)': 1.25000000000000}
+    D at the float run's LAST CHECKPOINT n=1644008: 2 (float: 2)
+    => EXACT REPRODUCTION at every comparable point (checkpoint,
+       max, zero-crossings, cosets, endpoint-via-cosets); the
+       float pipeline is CLEAN on integer arithmetic alone.
+    {2,5} N=1e6: max|D| = 7, D_final = 0  (119e: 7, 0)
+    {3,5} N=1e6: max|D| = 5, D_final = -2  (119e: 5, -2)
+    => 119e reproduced exactly; ALL prior numbers stand on integer
+       arithmetic alone.
+
+[C] UNIFORM OR PERIODIC — the four faces ({2,3} ladder):
+    C1 GAP SPECTRUM: distinct gaps = [1, 2, 3] (counts [172097, 386518, 351621])
+       => <= 3 gaps: THREE-DISTANCE quasiperiodic set
+    C2 LAG EQUIDISTRIBUTION: KS discrepancy vs uniform(0, 1/2] = 0.00515 over 113780 lags
+       => UNIFORM in measure (unique ergodicity) at the 0.515% level
+    C3 SHIFT RIGIDITY. [REGISTRATION CORRECTED BY THE DATA + a
+       2-line pigeonhole theorem: my '~0.5 at generic shifts'
+       branch was WRONG. THEOREM: for U < log(p2)/2 (here 0.5 <
+       0.5493), the bracket containing Db(q) = b(a+q)-b(a) has
+       length 2U/log3 = 0.91 < 1 => Db(q) is the SAME integer for
+       every in-window pair => s(a+q)/s(a) = (-1)^(q+Db(q)) is
+       CONSTANT: every shift is an EXACT period or EXACT
+       anti-period. At convergents Db(q_i) = -p_i, so the parity
+       law phi(q_i) = (p_i+q_i) mod 2 is EXACT.]
+       shift q       phi pred   both-in-win   agreement   verdict
+       2            1         55204         0.0000      EXACT ANTI-period ✓
+       3            1         99412         0.0000      EXACT ANTI-period ✓
+       8            1         116475        0.0000      EXACT ANTI-period ✓
+       19           1         126509        0.0000      EXACT ANTI-period ✓
+       65           0         127042        1.0000      EXACT period ✓
+       84           1         129485        0.0000      EXACT ANTI-period ✓
+       485          1         129736        0.0000      EXACT ANTI-period ✓
+       1054         1         129955        0.0000      EXACT ANTI-period ✓
+       24727        0         128422        1.0000      EXACT period ✓
+       50508        1         126748        0.0000      EXACT ANTI-period ✓
+       125743       0         121858        1.0000      EXACT period ✓
+       249944       1         87195         0.0000      EXACT ANTI-period ✓
+       102155       0         22803         1.0000      EXACT period ✓
+       354252       0         77134         1.0000      EXACT period ✓
+       => THE SIGN FIELD IS EXACTLY Z/2-RIGID: every translation
+          acts as a strict period or strict anti-period (an
+          antiferromagnetic grading on the quasicrystal); the
+          SUPPORT is aperiodic (C1/C2), so the configuration is
+          never literally periodic — deterministic everywhere.
+    C4 THE HULL TEST: D(n) binned on torus coordinates (var_total = 1.596):
+       frac(n*theta)                R^2 = 0.0000
+       frac(n*theta/2)              R^2 = 0.6107
+       frac(n*theta) x (n mod 2)    R^2 = 0.0000
+       frac(n*theta/2) x (n mod 2)  R^2 = 0.6107
+       => verdict printed from the measured R^2 (registered
+       branches: R^2 -> 1 coboundary/quasiperiodic; ~0 stochastic;
+       intermediate = partial hull function + slow component).
+[saved] _out/119f_integer_redo_hull.json
+==========================================================================

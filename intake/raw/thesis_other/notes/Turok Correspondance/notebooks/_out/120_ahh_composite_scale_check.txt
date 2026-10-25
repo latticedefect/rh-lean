@@ -1,0 +1,9 @@
+glueball m = N*Lambda_QCD vs per-constituent energy 739 MeV:
+  f0(1500) mix   N= 7  m =  1488.2 MeV   m/739 = 2.014
+  0++            N= 8  m =  1700.8 MeV   m/739 = 2.301
+  2++            N=11  m =  2338.6 MeV   m/739 = 3.165
+  0-+            N=12  m =  2551.2 MeV   m/739 = 3.452
+primon size 0.66 fm -> hbar c / a = 299.0 MeV ; per-constituent 0.27 fm -> 737.3 MeV
+AHH thresholds: elementary allowed for S <= 1 (photons), S <= 2 (gravitons); composite forced for S >= 3/2 (charged), S >= 5/2 (gravity)
+  4D shadow, J = hbar (Ch12)     S =  1 : gravity-elementary allowed = True
+  8D cell, J_i = 15 per plane    S = 15 : gravity-elementary allowed = False

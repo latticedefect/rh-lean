@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "control: det(G_j) = 167^2 for all classes": true,
+    "control: all G_j even integral": true,
+    "P-132a rescaled dual 167*G^{-1} integral and even, all 15": true,
+    "P-132b dual map hits exactly one class per class": false
+  },
+  "data": {
+    "n_classes": 15,
+    "dets": [
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889",
+      "27889"
+    ],
+    "pi_raw": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ]
+    ],
+    "runtime_seconds": 0.19464588165283203
+  },
+  "params": {
+    "p": 167
+  },
+  "all_pass": false
+}

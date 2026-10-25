@@ -1,0 +1,18 @@
+029c: SUSY pairing via the zero-side Gram (true windowed form)
+029b engine values for comparison: delta(full) was +2e-3 .. ~1e-4
+
+  lam^2 |   E0even(Gram)   E0odd(Gram)   delta(Gram)   | zeros  scale
+--------------------------------------------------------------------------
+      4 | +5.022e-07   +1.265e-04   -1.260e-04  | 172/165  5.31e-01
+     13 | +1.376e-15   +1.172e-12   -1.171e-12  | 83/80  1.18e+00
+     36 | -1.365e-17   +1.991e-16   -2.128e-16  | 73/71  3.81e-02
+    100 | +1.566e-18   +3.879e-18   -2.313e-18  | 68/63  2.81e-03
+    400 | +1.425e-19   -6.697e-19   +8.122e-19  | 58/55  3.48e-04
+
+READING: the zero-side Gram is PSD by construction — bottoms at float-noise
+mean the families cannot resolve any margin at verified heights (032c
+mechanism: exponential evaluation grading below gamma_1). If delta(Gram)
+sits at noise for every window, 029b's sub-1e-3 closure RATES are
+completed-retracted as engine artifacts; the O(1) structural finding
+(primes restore the even/odd pairing that boundary-arch alone breaks)
+stands unchanged — it lives three orders above any floor.

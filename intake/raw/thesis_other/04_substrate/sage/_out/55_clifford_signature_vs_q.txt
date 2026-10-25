@@ -1,0 +1,14 @@
+
+# Clifford block structure on chiral vertices {0,1,2,11} vs Hecke frequency q
+# q   det(B|0,1)  det(B|2,11)   Block1 Pauli (I,x,isy,z)        Block2 Pauli           4x4-chiral sig
+  2         -2          -3     (1/2, 3/2, 1/2, 1/2)         (0, 2, -1, 0)          (2,2,0)
+  3         +0          +1     (0, 0, 0, 0)                 (1, 0, 0, 0)           (2,0,2)
+  5         +4          +0     (2, 0, 0, 0)                 (0, 0, 0, 0)           (2,0,2)
+  7         +0          +4     (0, 0, 0, 0)                 (2, 0, 0, 0)           (2,0,2)
+ 11         +0          +0     (1/2, 0, 0, -1/2)            (0, 0, 0, 0)           (2,2,0)
+ 13         +8          +4     (3, 0, 0, -1)                (2, 0, 0, 0)           (4,0,0)
+ 17         +4          +0     (2, 0, 0, 0)                 (1, 0, 0, 1)           (2,0,2)
+ 19         +0          +8     (1, 0, 0, -1)                (3, 0, 0, 1)           (3,0,1)
+
+# det(Block1)=-q and det(Block2)=-n_c at q=2 give metric diag(q,n_c,n_c,n_c)->(1,3).
+# Is the (det_block1, det_block2) signature pattern q-stable, or does it vary?

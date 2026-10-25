@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "A  CPT instanton: J = 0 exactly (g3 = 0) => j = 1728, tau = i (S fixed point)": true,
+    "B  J = -27 lam mu^2 != 0; j - 1728 = O(mu^4) (self-dual point is an extremum: doubly protected)": true,
+    "C  j = 1728 (w=2) and j = 0 (w=3) are supersingular mod 167 (direct curve test)": true,
+    "C2 167 = 3 mod 4 and 167 = 2 mod 3 (both CM points forced supersingular)": true,
+    "D  eta(i) = Gamma(1/4)/(2 pi^{3/4}) to 1e-20 (the S-fixed thermal value)": true
+  },
+  "data": {
+    "radiation_Lambda_I": "12*lam*r",
+    "radiation_Lambda_J": "0",
+    "with_matter_J": "-27*lam*mu^2",
+    "j_displacement_leading_mu4": "27/256*mu^4/(lam*r^3)",
+    "j1728_supersingular_direct": true,
+    "j0_supersingular_direct": true,
+    "j_of_curves": [
+      "58",
+      "0"
+    ],
+    "eta_i": 0.7682254223260566,
+    "gamma_quarter_closed_form": 0.7682254223260566,
+    "selfdual_rel_err": 0.0
+  },
+  "all_pass": true
+}

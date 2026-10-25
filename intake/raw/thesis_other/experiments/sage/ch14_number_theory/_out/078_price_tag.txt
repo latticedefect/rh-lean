@@ -1,0 +1,41 @@
+==========================================================================
+078: THE PRICE TAG — population vs margin, the mm's number
+==========================================================================
+
+[P-1] the S-unit window population (|log q| <= 1.10):
+   S                LH=20      LH=40     growth factor (LH=40)
+   (2,)                  2          2        --
+   (2, 3)              114        230      x115.0
+   (2, 3, 5)          2164       8530      x37.1
+   (2, 3, 5, 7)      40282     310620      x36.4
+   (2, 3, 5, 7, 11)   614088    9221504      x29.7
+   => per-place growth ~ x36.4, x29.7 ; c = ln(geo-mean) = 3.49/place
+
+[P-2] the unresolved fraction at caps:
+   nu =    18 : resolved O(nu) =    18 of  9221504 at 5 places  -> unresolved 1.0000
+   nu =    50 : resolved O(nu) =    50 of  9221504 at 5 places  -> unresolved 1.0000
+   nu =   150 : resolved O(nu) =   150 of  9221504 at 5 places  -> unresolved 1.0000
+
+[P-3] THE PRICE TAG along schedules P(nu) = nu^A:
+   (margin c_m/nu^2 with c_m ~ 1.5 [073/074b]; population at
+    |S(nu)| = pi(P(nu)) places, rate c = 3.49/place)
+   nu     A=1: |S|, gap-digits     A=2: |S|, gap-digits     A=3: |S|, gap-digits
+     18        7,    13.0             66,   102.5            765,  1162.8
+     50       15,    26.0            367,   559.9            11734, 17802.8
+    150       35,    57.3            2515,  3819.2            241867, 366898.6
+
+   READING: the gap-digits column = how many DECIMAL DIGITS of
+   cancellation the signed comma aggregate must supply at that rung
+   beyond per-term bounds — growing EXPONENTIALLY with the place count
+   along every admissible schedule, while every effective tool
+   (telescope, Thm 15.7, Baker, resolved-Farey) supplies polynomial
+   control. THE PRICE TAG: the mm = square-root cancellation of
+   mu-signed S-unit sums UNIFORM in |S| — RH's own strength, now with
+   its measured constant c = 3.49/place and its digit ledger above.
+   STRUCTURAL COROLLARY (the door's yield): nothing additive survives
+   an exponential population; the ONLY compressor of exp(c|S|) terms
+   to a polynomial target is exact multiplicativity — the Euler/orbit
+   factorization, i.e. the certificate must BE the global object it
+   certifies. The physics said it first: the photon is held by the
+   whole universe at once, or not at all.
+[JSON -> _out/078_price_tag.json]

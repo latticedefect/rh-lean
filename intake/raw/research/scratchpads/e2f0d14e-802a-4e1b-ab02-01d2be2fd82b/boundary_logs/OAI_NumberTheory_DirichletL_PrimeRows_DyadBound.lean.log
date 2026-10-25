@@ -1,0 +1,8 @@
+OAI/NumberTheory/DirichletL/PrimeRows/DyadBound.lean:44:68: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  hmain η u (hR u hu).left T hT hdis Y hY W hWS hWB x w z hx

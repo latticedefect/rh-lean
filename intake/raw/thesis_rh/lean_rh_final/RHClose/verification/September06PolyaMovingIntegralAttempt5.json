@@ -1,0 +1,25 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMovingIntegral.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMovingIntegral.ilean",
+    "RHClose/PolyaMovingIntegral.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 4.276087375008501,
+  "source_sha256": "58673a51c90c040966a9c666318fb2717e4a9a0828c5bb1102f58520620318ff",
+  "output_sha256": "21a7aab70c8f79b1bdfac987cdbdc36c67dce40ca6816114e5efe22449e6e06d",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 4096,
+  "cache_sha256": {
+    ".lake/build/lib/lean/RHClose/PolyaMovingIntegral.olean": "d9ba2d07959bcad9f9249dab3a2bc4cc7e74850f97a1f52a12dc78d6f6eabe0d",
+    ".lake/build/lib/lean/RHClose/PolyaMovingIntegral.ilean": "38fa43250fe42439101f0c82dcb4890ba72858a3512fbebfd93d8452f6c8973e"
+  }
+}

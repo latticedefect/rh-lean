@@ -1,0 +1,63 @@
+{
+  "S_CHSH": "2*s2",
+  "bell_state": [
+    "1/2*s2",
+    "0",
+    "0",
+    "1/2*s2"
+  ],
+  "born_joint_weights": {
+    "a=+1,b=+1,x=0,y=0": "1/8*s2 + 1/4",
+    "a=+1,b=+1,x=0,y=1": "1/8*s2 + 1/4",
+    "a=+1,b=+1,x=1,y=0": "1/8*s2 + 1/4",
+    "a=+1,b=+1,x=1,y=1": "-1/8*s2 + 1/4",
+    "a=+1,b=-1,x=0,y=0": "-1/8*s2 + 1/4",
+    "a=+1,b=-1,x=0,y=1": "-1/8*s2 + 1/4",
+    "a=+1,b=-1,x=1,y=0": "-1/8*s2 + 1/4",
+    "a=+1,b=-1,x=1,y=1": "1/8*s2 + 1/4",
+    "a=-1,b=+1,x=0,y=0": "-1/8*s2 + 1/4",
+    "a=-1,b=+1,x=0,y=1": "-1/8*s2 + 1/4",
+    "a=-1,b=+1,x=1,y=0": "-1/8*s2 + 1/4",
+    "a=-1,b=+1,x=1,y=1": "1/8*s2 + 1/4",
+    "a=-1,b=-1,x=0,y=0": "1/8*s2 + 1/4",
+    "a=-1,b=-1,x=0,y=1": "1/8*s2 + 1/4",
+    "a=-1,b=-1,x=1,y=0": "1/8*s2 + 1/4",
+    "a=-1,b=-1,x=1,y=1": "-1/8*s2 + 1/4"
+  },
+  "boundary": [
+    "Born weights are used, not derived from B_2(167)",
+    "the successful deterministic sampler is Bell-nonlocal/contextual",
+    "the two-qubit tensor factorization is not yet derived from B_2(167)"
+  ],
+  "checks_passed": 198,
+  "checks_total": 198,
+  "correlators": {
+    "E00": "1/2*s2",
+    "E01": "1/2*s2",
+    "E10": "1/2*s2",
+    "E11": "-1/2*s2"
+  },
+  "field": "Q(sqrt(2))",
+  "global_sampler": "xi in [0,1), terminal partition conditioned on (x,y)",
+  "local_deterministic_max": 2,
+  "local_deterministic_values": [
+    2,
+    2,
+    -2,
+    -2,
+    2,
+    -2,
+    2,
+    -2,
+    -2,
+    2,
+    -2,
+    2,
+    -2,
+    -2,
+    2,
+    2
+  ],
+  "no_signalling_marginals": "1/2",
+  "receipt": 184
+}

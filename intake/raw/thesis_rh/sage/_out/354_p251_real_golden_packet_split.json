@@ -1,0 +1,329 @@
+{
+  "experiment": "354_p251_real_golden_packet_split",
+  "P": 251,
+  "height": 22,
+  "golden_dimension": 4,
+  "T2_eigenvalues": [
+    "-1.618033988749895?",
+    "0.618033988749895?"
+  ],
+  "T3_characteristic_polynomial": "x^4 + 2*x^3 - 2*x^2 - 3*x + 1",
+  "T3_eigenvalues_within_T2_spaces_approx": [
+    [
+      -2.193527085331054,
+      1.1935270853310538
+    ],
+    [
+      -1.294962899291599,
+      0.29496289929159913
+    ]
+  ],
+  "prime_power_support_count": 69,
+  "selected_teeth_checked": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    251
+  ],
+  "checks": [
+    {
+      "label": "Brandt height 22",
+      "passed": true
+    },
+    {
+      "label": "golden multiplicity two",
+      "passed": true
+    },
+    {
+      "label": "T2 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T3 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "restricted golden polynomial",
+      "passed": true
+    },
+    {
+      "label": "restricted T2 T3 commute",
+      "passed": true
+    },
+    {
+      "label": "restricted T2 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "restricted T3 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T3 has four distinct eigenlines",
+      "passed": true
+    },
+    {
+      "label": "source golden polynomial",
+      "passed": true
+    },
+    {
+      "label": "source A2 self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "source eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "T2 eigenvalue multiplicity two",
+      "passed": true
+    },
+    {
+      "label": "T3 preserves T2 eigenspace",
+      "passed": true
+    },
+    {
+      "label": "T3 separates two real lines",
+      "passed": true
+    },
+    {
+      "label": "joint eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "joint T2 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint T3 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "joint T2 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint T3 eigenline",
+      "passed": true
+    },
+    {
+      "label": "source eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "T2 eigenvalue multiplicity two",
+      "passed": true
+    },
+    {
+      "label": "T3 preserves T2 eigenspace",
+      "passed": true
+    },
+    {
+      "label": "T3 separates two real lines",
+      "passed": true
+    },
+    {
+      "label": "joint eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "joint T2 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint T3 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint eigenline simple",
+      "passed": true
+    },
+    {
+      "label": "positive eigenline norm",
+      "passed": true
+    },
+    {
+      "label": "joint T2 eigenline",
+      "passed": true
+    },
+    {
+      "label": "joint T3 eigenline",
+      "passed": true
+    },
+    {
+      "label": "source frame A2 orthonormal",
+      "passed": true
+    },
+    {
+      "label": "target frame orthonormal",
+      "passed": true
+    },
+    {
+      "label": "packet A2 isometry",
+      "passed": true
+    },
+    {
+      "label": "packet T2 intertwiner",
+      "passed": true
+    },
+    {
+      "label": "packet T3 invariant",
+      "passed": true
+    },
+    {
+      "label": "target frame orthonormal",
+      "passed": true
+    },
+    {
+      "label": "packet A2 isometry",
+      "passed": true
+    },
+    {
+      "label": "packet T2 intertwiner",
+      "passed": true
+    },
+    {
+      "label": "packet T3 invariant",
+      "passed": true
+    },
+    {
+      "label": "same 69 prime-power teeth as sweep 216",
+      "passed": true
+    },
+    {
+      "label": "selected teeth lie in sweep support",
+      "passed": true
+    },
+    {
+      "label": "T2 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T2 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T2 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T2 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T3 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T3 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T3 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T3 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T5 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T5 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T5 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T5 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T7 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T7 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T7 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T7 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T11 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T11 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T11 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T11 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "T251 preserves golden 4-space",
+      "passed": true
+    },
+    {
+      "label": "T251 commutes with golden generator",
+      "passed": true
+    },
+    {
+      "label": "T251 commutes with separating T3",
+      "passed": true
+    },
+    {
+      "label": "T251 metric self-adjoint",
+      "passed": true
+    },
+    {
+      "label": "Fricke minus on full golden four-space",
+      "passed": true
+    }
+  ],
+  "check_count": 73,
+  "all_pass": true,
+  "source_sha256": "aeaa94bfaf1bb1290b632cfcefe9daaa2a69478575b4bdfdbbe41be49958a853",
+  "seconds": 53.68504266599848,
+  "scope": "Finite P=251 exact AA split plus rational selected-tooth commutators. Each selected 2D packet invariance and affine AA action follows from simple joint spectrum. All 69 teeth would additionally use the standard Hecke-commutativity theorem, not certified here. Pairing is not canonical. No all-level tower, E8-shell-to-Brandt correspondence, or RH proof."
+}

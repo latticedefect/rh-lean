@@ -1,0 +1,42 @@
+[
+  {
+    "module": "HeckeEnergyGram",
+    "exit_code": 0,
+    "memory_mib": 6144,
+    "threads": 2,
+    "source_sha256": "5addf74cc91888ba5f85e62d20de595a7cbbb4cfa84aa14c07920eb2f7a75ae0",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/HeckeEnergyGram.attempt3.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-o",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.ilean",
+      "RHClose/HeckeEnergyGram.lean"
+    ]
+  },
+  {
+    "module": "GoldenWindowAdapter",
+    "exit_code": 1,
+    "memory_mib": 6144,
+    "threads": 2,
+    "source_sha256": "3b72bed8978525c0301b3a7ea31eea4d55200e10a7faa4c7ee4cef4d5d2086c2",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/GoldenWindowAdapter.attempt3.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-o",
+      ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.ilean",
+      "RHClose/GoldenWindowAdapter.lean"
+    ]
+  }
+]

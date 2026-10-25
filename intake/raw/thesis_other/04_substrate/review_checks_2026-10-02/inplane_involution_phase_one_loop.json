@@ -1,0 +1,25 @@
+{
+  "scope": "finite static in-plane involution phase sector",
+  "vertices": 72,
+  "edges": 108,
+  "cycle_rank": 37,
+  "gaussian_zero_mode_removed": true,
+  "edge_effective_resistance": "71/108",
+  "edge_phase_variance_at_kappa1": "71/432",
+  "one_loop_hessian_correction": "-71/54 times L",
+  "even_vertex_coefficients_per_kappa": {
+    "2": 4,
+    "4": -16,
+    "6": 64,
+    "8": -256,
+    "10": 1024,
+    "12": -4096,
+    "14": 16384,
+    "16": -65536,
+    "18": 262144,
+    "20": -1048576,
+    "22": 4194304,
+    "24": -16777216
+  },
+  "all_checks_pass": true
+}

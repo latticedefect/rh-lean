@@ -1,0 +1,806 @@
+{
+  "sage": "10.7",
+  "source_sha256": "c8b92b28835202437c873b973eb2e3a9c4e8298bef14d780ccc568594bcd1125",
+  "star_preserves_lattice": true,
+  "basis": [
+    "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + (-1/2)*k",
+    "(1/4*r5 - 1/4)*i + (-1/4*r5 - 1/4)*j + 1/2*k",
+    "1/2*i + (1/4*r5 - 1/4)*j + (-1/4*r5 - 1/4)*k",
+    "(-1/4*r5 - 1/4)*i + 1/2*j + (1/4*r5 + 3/4)*k",
+    "(1/4*r5 + 1/4)*i + 1/2*j + (-1/4*r5 - 3/4)*k",
+    "1/2*i + (-1/4*r5 - 3/4)*j + (1/4*r5 + 1/4)*k",
+    "1/2 + (-1/4*r5 - 3/4)*i + (-1/4*r5 - 1/4)*k",
+    "(-1/2)*i + (1/4*r5 - 1/4)*j + (1/4*r5 + 1/4)*k"
+  ],
+  "gram": [
+    [
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      2,
+      -1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      2,
+      -1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1,
+      2,
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      2,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      2
+    ]
+  ],
+  "star_matrix": [
+    [
+      "-1",
+      "-2",
+      "-2",
+      "-2",
+      "-3",
+      "-2",
+      "-1",
+      "-2"
+    ],
+    [
+      "0",
+      "1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "-1",
+      "0",
+      "-1",
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-1",
+      "0",
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "1",
+      "0",
+      "-1",
+      "-1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "2",
+      "2",
+      "2",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1",
+      "0",
+      "1"
+    ]
+  ],
+  "star_root_images_in_lattice": 240,
+  "star_root_shells": {
+    "4": 120,
+    "2": 120
+  },
+  "second_shell_norm_counts": {
+    "3/2*r5 + 7/2": 120,
+    "r5 + 3": 600,
+    "1/2*r5 + 5/2": 720,
+    "2": 600,
+    "-1/2*r5 + 3/2": 120
+  },
+  "golden_candidate_count": 60,
+  "golden_charge_planes": {
+    "alpha_gram": [
+      [
+        "2",
+        "-1"
+      ],
+      [
+        "-1",
+        "4"
+      ]
+    ],
+    "star_gram": [
+      [
+        "2",
+        "0"
+      ],
+      [
+        "0",
+        "4"
+      ]
+    ],
+    "alpha_star": "-1/4*r5 - 1/4 + (-1/2)*i + j + (-1/4*r5 + 1/4)*k",
+    "alpha_star_coordinates": [
+      "-1",
+      "-1",
+      "-2",
+      "-2",
+      "-3",
+      "-3",
+      "-1",
+      "-2"
+    ]
+  },
+  "lattice_operators": {
+    "left_alpha": [
+      [
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "-1",
+        "0",
+        "0"
+      ],
+      [
+        "-1",
+        "-2",
+        "-2",
+        "-2",
+        "-3",
+        "-1",
+        "0",
+        "-2"
+      ],
+      [
+        "-1",
+        "-1",
+        "-2",
+        "-2",
+        "-1",
+        "-1",
+        "-1",
+        "0"
+      ],
+      [
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "5",
+        "3",
+        "4"
+      ],
+      [
+        "-1",
+        "-1",
+        "-1",
+        "-2",
+        "-3",
+        "-2",
+        "-2",
+        "-2"
+      ],
+      [
+        "0",
+        "-1",
+        "-3",
+        "-4",
+        "-5",
+        "-3",
+        "-1",
+        "-2"
+      ],
+      [
+        "0",
+        "-1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "2",
+        "2",
+        "4",
+        "5",
+        "3",
+        "2",
+        "2"
+      ]
+    ],
+    "real_multiplication": [
+      [
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "-1"
+      ]
+    ],
+    "charpoly_left_alpha": "x^8 + 2*x^7 + 7*x^6 + 10*x^5 + 21*x^4 + 20*x^3 + 28*x^2 + 16*x + 16",
+    "charpoly_real_multiplication": "x^8 + 4*x^7 + 2*x^6 - 8*x^5 - 5*x^4 + 8*x^3 + 2*x^2 - 4*x + 1",
+    "index": "16",
+    "smith_diagonal": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "2",
+      "2",
+      "2",
+      "2"
+    ]
+  },
+  "norm2_right_unit_orbits": [
+    {
+      "size": 120,
+      "golden_trace_count": 12
+    },
+    {
+      "size": 120,
+      "golden_trace_count": 12
+    },
+    {
+      "size": 120,
+      "golden_trace_count": 12
+    },
+    {
+      "size": 120,
+      "golden_trace_count": 12
+    },
+    {
+      "size": 120,
+      "golden_trace_count": 12
+    }
+  ],
+  "CM_order": {
+    "basis": [
+      "1",
+      "phi",
+      "alpha",
+      "phi*alpha"
+    ],
+    "trace_gram_determinant": "1025",
+    "field_discriminant": "1025",
+    "power_basis_index": "2"
+  },
+  "golden": {
+    "alpha": "1/4*r5 - 1/4 + 1/2*i + (-1/4*r5 - 1/4)*j - k",
+    "coordinates": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    "trace": "1/2*r5 - 1/2",
+    "norm": "2",
+    "quartic": "x^4 + x^3 + 3*x^2 + 2*x + 4",
+    "field_discriminant": "1025",
+    "polynomial_discriminant": "4100",
+    "signature": [
+      "0",
+      "2"
+    ],
+    "galois_group": "Galois group 4T3 (D(4)) with order 8 of x^4 + x^3 + 3*x^2 + 2*x + 4",
+    "candidates": [
+      "1/4*r5 - 1/4 + (-1/4*r5 - 3/4)*i + (-1/4*r5 + 1/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 3/4)*i + (-1/4*r5 + 1/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 3/4)*i + (1/4*r5 - 1/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 3/4)*i + (1/4*r5 - 1/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/2*r5)*i + (-1/4*r5 - 1/4)*j",
+      "1/4*r5 - 1/4 + (-1/2*r5)*i + (1/4*r5 + 1/4)*j",
+      "1/4*r5 - 1/4 - i + (-1/2)*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 - i + (-1/2)*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 - i + 1/2*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 - i + 1/2*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i - j + (-1/2)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i - j + 1/2*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + (-1/2*r5)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + 1/2*r5*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + j + (-1/2)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 - 1/4)*i + j + 1/2*k",
+      "1/4*r5 - 1/4 + (-1/2)*i + (-1/4*r5 - 1/4)*j - k",
+      "1/4*r5 - 1/4 + (-1/2)*i + (-1/4*r5 - 1/4)*j + k",
+      "1/4*r5 - 1/4 + (-1/2)*i + (1/4*r5 + 1/4)*j - k",
+      "1/4*r5 - 1/4 + (-1/2)*i + (1/4*r5 + 1/4)*j + k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (-1/4*r5 - 3/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (-1/4*r5 - 3/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (-1/4*r5 + 1/4)*j + (-1/4*r5 - 3/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (-1/4*r5 + 1/4)*j + (1/4*r5 + 3/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (1/4*r5 - 1/4)*j + (-1/4*r5 - 3/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (1/4*r5 - 1/4)*j + (1/4*r5 + 3/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (1/4*r5 + 3/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/4*r5 + 1/4)*i + (1/4*r5 + 3/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/2*r5)*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (-1/2*r5)*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + 1/2*r5*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + 1/2*r5*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (-1/4*r5 - 3/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (-1/4*r5 - 3/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (-1/4*r5 + 1/4)*j + (-1/4*r5 - 3/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (-1/4*r5 + 1/4)*j + (1/4*r5 + 3/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (1/4*r5 - 1/4)*j + (-1/4*r5 - 3/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (1/4*r5 - 1/4)*j + (1/4*r5 + 3/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (1/4*r5 + 3/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 - 1/4)*i + (1/4*r5 + 3/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + 1/2*i + (-1/4*r5 - 1/4)*j - k",
+      "1/4*r5 - 1/4 + 1/2*i + (-1/4*r5 - 1/4)*j + k",
+      "1/4*r5 - 1/4 + 1/2*i + (1/4*r5 + 1/4)*j - k",
+      "1/4*r5 - 1/4 + 1/2*i + (1/4*r5 + 1/4)*j + k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i - j + (-1/2)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i - j + 1/2*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i + (-1/2*r5)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i + 1/2*r5*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i + j + (-1/2)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 1/4)*i + j + 1/2*k",
+      "1/4*r5 - 1/4 + i + (-1/2)*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + i + (-1/2)*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + i + 1/2*j + (-1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + i + 1/2*j + (1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + 1/2*r5*i + (-1/4*r5 - 1/4)*j",
+      "1/4*r5 - 1/4 + 1/2*r5*i + (1/4*r5 + 1/4)*j",
+      "1/4*r5 - 1/4 + (1/4*r5 + 3/4)*i + (-1/4*r5 + 1/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 3/4)*i + (-1/4*r5 + 1/4)*j + (1/4*r5 - 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 3/4)*i + (1/4*r5 - 1/4)*j + (-1/4*r5 + 1/4)*k",
+      "1/4*r5 - 1/4 + (1/4*r5 + 3/4)*i + (1/4*r5 - 1/4)*j + (1/4*r5 - 1/4)*k"
+    ]
+  },
+  "golden_trace_counts": {
+    "1/2*r5 - 1/2": 60,
+    "-1/2*r5 - 1/2": 60,
+    "-1/2*r5 + 1/2": 60,
+    "1/2*r5 + 1/2": 60
+  },
+  "phases_200bit": [
+    {
+      "a": "-1.6180339887498948482045868343656381177203091798057628621354",
+      "theta": "2.1798132455556890138342891833235637063805368062247348525602",
+      "theta_over_pi": "0.69385610609475071687264564238322581354273623656178470360595",
+      "CM_root": "-0.80901699437494742410229341718281905886015458990288143106772 + 1.1599532330281795839212334875481211015650352846239613887854*I"
+    },
+    {
+      "a": "0.61803398874989484820458683436563811772030917980576286213545",
+      "theta": "1.3505110529401494391961637720929801566130270254477867949374",
+      "theta_over_pi": "0.42988101955133026615254239898383185195039534632747744795573",
+      "CM_root": "0.30901699437494742410229341718281905886015458990288143106772 + 1.3800393100152885543712928614680713520281826789744201310478*I"
+    }
+  ],
+  "fixed_root": "-1/2*r5 - 1/2",
+  "root_pair_discriminants": {
+    "root": {
+      "-4": "126",
+      "-3": "112"
+    },
+    "second": {
+      "-8": "756",
+      "-7": "1152",
+      "-4": "252"
+    }
+  },
+  "CM_reductions": [
+    {
+      "D": "-3",
+      "class_polynomial": "x",
+      "mod167": "j",
+      "j_roots": [
+        "0"
+      ],
+      "kronecker": -1,
+      "supersingular": [
+        true
+      ]
+    },
+    {
+      "D": "-4",
+      "class_polynomial": "x - 1728",
+      "mod167": "j + 109",
+      "j_roots": [
+        "58"
+      ],
+      "kronecker": -1,
+      "supersingular": [
+        true
+      ]
+    },
+    {
+      "D": "-7",
+      "class_polynomial": "x + 3375",
+      "mod167": "j + 35",
+      "j_roots": [
+        "132"
+      ],
+      "kronecker": -1,
+      "supersingular": [
+        true
+      ]
+    },
+    {
+      "D": "-8",
+      "class_polynomial": "x - 8000",
+      "mod167": "j + 16",
+      "j_roots": [
+        "151"
+      ],
+      "kronecker": -1,
+      "supersingular": [
+        true
+      ]
+    },
+    {
+      "D": "-20",
+      "class_polynomial": "x^2 - 1264000*x - 681472000",
+      "mod167": "j^2 + 23*j + 57",
+      "j_roots": [
+        "139*b167 + 86",
+        "28*b167 + 58"
+      ],
+      "kronecker": 1,
+      "supersingular": [
+        false,
+        false
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "basis_gram_even_positive_unimodular_rank8",
+      "passed": true
+    },
+    {
+      "name": "icosian_lattice_closed_under_multiplication",
+      "passed": true
+    },
+    {
+      "name": "icosian_lattice_contains_one_and_tau",
+      "passed": true
+    },
+    {
+      "name": "star_rational_involution",
+      "passed": true
+    },
+    {
+      "name": "star_not_E8_metric_isometry",
+      "passed": true
+    },
+    {
+      "name": "root_shell_240",
+      "passed": true
+    },
+    {
+      "name": "root_shell_norm_split",
+      "passed": true
+    },
+    {
+      "name": "second_shell_2160",
+      "passed": true
+    },
+    {
+      "name": "independent_theta_shell_counts",
+      "passed": true
+    },
+    {
+      "name": "golden_satake_icosian_exists",
+      "passed": true
+    },
+    {
+      "name": "explicit_golden_witness_in_enumerated_shell",
+      "passed": true
+    },
+    {
+      "name": "golden_quadratic_relation",
+      "passed": true
+    },
+    {
+      "name": "golden_E8_integral_coordinates",
+      "passed": true
+    },
+    {
+      "name": "golden_E8_charge_plane_discriminant_minus7",
+      "passed": true
+    },
+    {
+      "name": "Galois_E8_charge_plane_discriminant_minus8",
+      "passed": true
+    },
+    {
+      "name": "Galois_golden_element_lattice_membership",
+      "passed": true
+    },
+    {
+      "name": "golden_quartic_relation",
+      "passed": true
+    },
+    {
+      "name": "golden_lattice_multiplication_integral",
+      "passed": true
+    },
+    {
+      "name": "golden_E8_similarity_factor2",
+      "passed": true
+    },
+    {
+      "name": "golden_lattice_Euler_relation",
+      "passed": true
+    },
+    {
+      "name": "golden_real_multiplication_relation",
+      "passed": true
+    },
+    {
+      "name": "golden_lattice_characteristic_polynomial",
+      "passed": true
+    },
+    {
+      "name": "golden_lattice_index_smith_form",
+      "passed": true
+    },
+    {
+      "name": "norm2_shell_has_600_elements",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_0",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_1",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_2",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_3",
+      "passed": true
+    },
+    {
+      "name": "right_unit_orbit_4",
+      "passed": true
+    },
+    {
+      "name": "norm2_five_right_unit_classes",
+      "passed": true
+    },
+    {
+      "name": "golden_60_elements_one_unit_conjugacy_class",
+      "passed": true
+    },
+    {
+      "name": "golden_field_signature_CM",
+      "passed": true
+    },
+    {
+      "name": "full_CM_integer_ring_embedded",
+      "passed": true
+    },
+    {
+      "name": "CM_real_subfield_identified",
+      "passed": true
+    },
+    {
+      "name": "golden_norm_discriminant41",
+      "passed": true
+    },
+    {
+      "name": "two_real_places_both_represented",
+      "passed": true
+    },
+    {
+      "name": "two_place_Euler_product",
+      "passed": true
+    },
+    {
+      "name": "phase_identity_place_0",
+      "passed": true
+    },
+    {
+      "name": "phase_identity_place_1",
+      "passed": true
+    },
+    {
+      "name": "first_shell_CM_discriminants",
+      "passed": true
+    },
+    {
+      "name": "second_shell_CM_discriminants",
+      "passed": true
+    },
+    {
+      "name": "CM_reduction_sign_-3",
+      "passed": true
+    },
+    {
+      "name": "CM_reduction_sign_-4",
+      "passed": true
+    },
+    {
+      "name": "CM_reduction_sign_-7",
+      "passed": true
+    },
+    {
+      "name": "CM_reduction_sign_-8",
+      "passed": true
+    },
+    {
+      "name": "CM_reduction_sign_-20",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "seconds": 1.9158543329685926
+}

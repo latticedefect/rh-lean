@@ -1,0 +1,444 @@
+### CLOSED (no sorry, no open hypothesis): 2 of 97
+   OAI.Bridge.TailOpenAI.beta_le
+   OAI.SevenEighths.HalfLines.le_betaLine
+### ALL TARGETS
+== OAI.Bridge.CMLevels.riemannHypothesis_of_levels  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.CMWindow.LevelOf] (η : OAI.SevenEighths.HeckeFamily.Character) →   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → ℕ → OAI.Bridge.CMWindow.LevelOf η
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (k : ℕ), (levels η hp k).c = 6
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),   Filter.Tendsto (fun k => (levels
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ ∀
+== OAI.Bridge.CMShift.riemannHypothesis_of_shifted_levels  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.CMWindow.LevelOf] (η : OAI.SevenEighths.HeckeFamily.Character) →   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → ℕ → OAI.Bridge.CMWindow.LevelOf η
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (k : ℕ), (levels η hp k).c = 6
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),   Filter.Tendsto (fun k => (levels
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (T ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧
+== OAI.Bridge.CMTower.riemannHypothesis_of_window_bounds  [RH]
+   sorry leaves: []
+   hyp: 2 ≤ σ₀
+   hyp: [STRUCT OAI.Bridge.CMTower.Tower] (η : OAI.SevenEighths.HeckeFamily.Character) →   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.CMTower.Tower η
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),   (tower η hp).κ + 1 < σ₀
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (ω : ℝ),   0 < ω →     ∃ B X,    
+== OAI.Bridge.CMTower.riemannHypothesis_of_zeta_ne_zero  [RH]
+   sorry leaves: []
+   hyp: ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0
+== OAI.Bridge.ContractSpine.beta_le_of_photonSplit  [beta≤]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.ContractSpine.PhotonSplitAt] OAI.Bridge.ContractSpine.PhotonSplitAt θ c
+== OAI.Bridge.ContractSpine.rh_of_photonSplit_half  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.ContractSpine.PhotonSplitAt] OAI.Bridge.ContractSpine.PhotonSplitAt (1 / 2) c
+== OAI.Bridge.Corner.riemannHypothesis_of_wardBounded  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.Corner.WardBounded] OAI.Bridge.Corner.WardBounded
+== OAI.Bridge.DescentAMotive.beta_le_descA  [beta≤]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA]
+== OAI.Bridge.DescentBMotive.beta_le_descB  [beta≤]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB]
+== OAI.Bridge.EulerHalf.rh_of_photonSplitMotive_half  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.EulerHalf.PhotonSplitMotiveHalf] OAI.Bridge.EulerHalf.PhotonSplitMotiveHalf c
+== OAI.Bridge.EulerHalf.riemannHypothesis_of_photonSplitMotive_half  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.EulerHalf.PhotonSplitMotiveHalf] OAI.Bridge.EulerHalf.PhotonSplitMotiveHalf c
+== OAI.Bridge.ForceHalf.beta_le_of_probe_at  [beta≤]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.ForceHalf.UniformCommonProbeAt] OAI.Bridge.ForceHalf.UniformCommonProbeAt θ c
+== OAI.Bridge.ForceHalf.openai_through_chain  [zeta≠0]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe
+== OAI.Bridge.ForceHalf.rh_of_probe_half  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.ForceHalf.UniformCommonProbeAt] OAI.Bridge.ForceHalf.UniformCommonProbeAt (1 / 2) c
+== OAI.Bridge.ForceHalf.zeta_ne_zero_of_probe_at  [zeta≠0]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.ForceHalf.UniformCommonProbeAt] OAI.Bridge.ForceHalf.UniformCommonProbeAt θ c
+== OAI.Bridge.HalfChain.riemannHypothesis_half  [RH]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+== OAI.Bridge.HalfChainMotive.riemannHypothesis_half_motive  [RH]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+   hyp: [OPEN OAI.Bridge.MotiveHecke.NoCommonZeroAt] OAI.Bridge.MotiveHecke.NoCommonZeroAt (1 / 2)
+== OAI.Bridge.HalfChainMotive.zeta_ne_zero_half_motive  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+   hyp: [OPEN OAI.Bridge.MotiveHecke.NoCommonZeroAt] OAI.Bridge.MotiveHecke.NoCommonZeroAt (1 / 2)
+== OAI.Bridge.HalfConnect.riemannHypothesis_of_towers  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.HalfConnect.SignalTower] (η : OAI.SevenEighths.HeckeFamily.Character) →   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HalfConnect.SignalTower η
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)   (ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ (
+== OAI.Bridge.HalfFill.rh_of_probePair_half  [zeta≠0]
+   sorry leaves: []
+   hyp: 1 / 2 < OAI.SevenEighths.HeckeZeroSupremum.beta →   ∃ ω σ,     0 < ω ∧ ω < OAI.SevenEighths.HeckeZeroSupremum.beta - 1 / 2 ∧ 0 < σ ∧ OAI.Bridge.HalfFi
+== OAI.Bridge.HalfRange.riemannHypothesis_of_range  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.HalfRange.PhotonSplitZeroRange] OAI.Bridge.HalfRange.PhotonSplitZeroRange
+== OAI.Bridge.HalfRange.zeta_ne_zero_of_range  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.HalfRange.PhotonSplitZeroRange] OAI.Bridge.HalfRange.PhotonSplitZeroRange
+== OAI.Bridge.HilbertPolya.riemannHypothesis_of_lemmaA  [RH]
+   sorry leaves: []
+   hyp: CompleteSpace E
+   hyp: [STRUCT OAI.Bridge.HilbertPolya.Tower] OAI.Bridge.HilbertPolya.Tower E
+   hyp: [OPEN OAI.Bridge.HilbertPolya.LemmaA] ∀ (η : OAI.SevenEighths.HeckeFamily.Character),   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HilbertPolya.LemmaA T η c
+== OAI.Bridge.HilbertPolya.zeta_ne_zero_of_lemmaA  [zeta≠0]
+   sorry leaves: []
+   hyp: CompleteSpace E
+   hyp: [STRUCT OAI.Bridge.HilbertPolya.Tower] OAI.Bridge.HilbertPolya.Tower E
+   hyp: [OPEN OAI.Bridge.HilbertPolya.LemmaA] ∀ (η : OAI.SevenEighths.HeckeFamily.Character),   OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HilbertPolya.LemmaA T η c
+== OAI.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit  [RH]
+   sorry leaves: []
+   hyp: ∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}
+   hyp: ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0
+   hyp: TendstoLocallyUniformlyOn F (OAI.SevenEighths.HeckeFamily.LFunction OAI.Bridge.Hurwitz.η₀) Filter.atTop   {s | 1 / 2 < s.re}
+== OAI.Bridge.LeeYangPrimes.riemannHypothesis_of_tailSubordinate  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: [OPEN OAI.Bridge.LeeYangPrimes.TailSubordinate] OAI.Bridge.LeeYangPrimes.TailSubordinate levels
+== OAI.Bridge.LevelTower.riemannHypothesis_of_level_boxes  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: ∀ (ω : ℝ),   0 < ω →     ω ≤ 1 →       ∃ M,         0 ≤ M ∧           ∀ (k : ℕ),             ∃ Gt,               DifferentiableOn ℂ Gt (OAI.Bridge.Pho
+== OAI.Bridge.LowPhotonFinal.beta_le_photon  [beta≤]
+   sorry leaves: [OAI.Bridge.LowPhotonFinal.high_band, OAI.Bridge.LowPhotonTime.photon_time_split]
+== OAI.Bridge.LowPhotonFinal.riemannZeta_ne_zero_photon  [zeta≠0]
+   sorry leaves: [OAI.Bridge.LowPhotonFinal.high_band, OAI.Bridge.LowPhotonTime.photon_time_split]
+== OAI.Bridge.MotiveEuler.beta_le_of_probe_motive  [beta≤]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveEuler.UniformCommonProbeMotive] OAI.Bridge.MotiveEuler.UniformCommonProbeMotive θ c
+== OAI.Bridge.MotiveEuler.rh_of_probe_motive_half  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.MotiveEuler.UniformCommonProbeMotive] OAI.Bridge.MotiveEuler.UniformCommonProbeMotive (1 / 2) c
+== OAI.Bridge.MotiveEuler.zeta_ne_zero_of_probe_motive  [zeta≠0]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveEuler.UniformCommonProbeMotive] OAI.Bridge.MotiveEuler.UniformCommonProbeMotive θ c
+== OAI.Bridge.MotiveHecke.beta_le_of_photonSplitZeroAt  [beta≤]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveHecke.PhotonSplitZeroAt] OAI.Bridge.MotiveHecke.PhotonSplitZeroAt θ c
+== OAI.Bridge.MotiveHecke.rh_of_photonSplitZero_half  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.MotiveHecke.PhotonSplitZeroAt] OAI.Bridge.MotiveHecke.PhotonSplitZeroAt (1 / 2) c
+== OAI.Bridge.MotiveHecke.riemannHypothesis_of_photonSplitZero_half  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.MotiveHecke.PhotonSplitZeroAt] OAI.Bridge.MotiveHecke.PhotonSplitZeroAt (1 / 2) c
+== OAI.Bridge.MotiveSpine.beta_le_of_photonSplitMotiveAt  [beta≤]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveSpine.PhotonSplitMotiveAt] OAI.Bridge.MotiveSpine.PhotonSplitMotiveAt θ c
+== OAI.Bridge.MotiveSpine.beta_le_of_threeAt  [beta≤]
+   sorry leaves: []
+   hyp: 2 / 3 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveSpine.PhotonSplitThreeAt] OAI.Bridge.MotiveSpine.PhotonSplitThreeAt θ c
+== OAI.Bridge.MotiveSpine.zeta_ne_zero_of_photonSplitMotiveAt  [zeta≠0]
+   sorry leaves: []
+   hyp: 1 / 2 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveSpine.PhotonSplitMotiveAt] OAI.Bridge.MotiveSpine.PhotonSplitMotiveAt θ c
+== OAI.Bridge.MotiveSpine.zeta_ne_zero_of_threeAt  [zeta≠0]
+   sorry leaves: []
+   hyp: 2 / 3 ≤ θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: [OPEN OAI.Bridge.MotiveSpine.PhotonSplitThreeAt] OAI.Bridge.MotiveSpine.PhotonSplitThreeAt θ c
+== OAI.Bridge.PhotonCollective.riemannHypothesis_of_collective  [RH]
+   sorry leaves: []
+   hyp: ∀ (x y : ℝ), 0 < y → y < 1 / 2 → mellin (fun j => OAI.Bridge.PhotonCollective.conn j (1 + 2 * ↑x * Complex.I)) ↑y ≠ 0
+== OAI.Bridge.PhotonContinuation.riemannHypothesis_of_photonLevels_strip_only  [RH]
+   sorry leaves: []
+   hyp: ∀ (ω : ℝ),   0 < ω →     ω ≤ 17999 / 48000 →       ∃ M,         0 ≤ M ∧           ∀ (Y : ℝ),             0 ≤ Y →               ∀ᶠ (k : ℕ) in Filter.at
+== OAI.Bridge.PhotonLevelSignal.riemannHypothesis_of_photonLevels  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: ∀ (ω : ℝ),   0 < ω →     ∃ B X, 0 < X ∧ (OAI.Bridge.PhotonLevelSignal.signalTowerOfPhotonLevels levels hα hS hN hq).WindowBound 0 0 ω B X
+== OAI.Bridge.PhotonLevelsRH.riemannHypothesis_of_photonLevels_strip  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.TailOpenAI.LevelContinuation] OAI.Bridge.TailOpenAI.LevelContinuation OAI.Bridge.PhotonLevelCM.photonLevels
+   hyp: ∀ (ω : ℝ),   0 < ω →     ω ≤ 17999 / 48000 →       ∃ M,         0 ≤ M ∧           ∀ (Y : ℝ),             0 ≤ Y →               ∀ᶠ (k : ℕ) in Filter.at
+== OAI.Bridge.PhotonLevelsRH.riemannHypothesis_of_photonLevels_tail  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.TailEventually.TailEventually] OAI.Bridge.TailEventually.TailEventually OAI.Bridge.PhotonLevelCM.photonLevels
+== OAI.Bridge.PhotonLightUp.riemannHypothesis_of_levels_zeroFree  [RH]
+   sorry leaves: []
+   hyp: ∀ K ⊆ {s | 1 / 2 < s.re ∧ s.re < 1},   IsCompact K → ∀ᶠ (k : ℕ) in Filter.atTop, ∀ z ∈ K, (OAI.Bridge.PhotonLevelCM.photonLevels k).R z ≠ 0
+== OAI.Bridge.PhotonLightUp.riemannHypothesis_of_narrow  [RH]
+   sorry leaves: []
+   hyp: ∀ (s : ℂ), 1 / 2 < s.re → s.re ≤ 41999 / 48000 → OAI.SevenEighths.HeckeFamily.LFunction OAI.Bridge.Hurwitz.η₀ s ≠ 0
+== OAI.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonRenorm.RenormalizedTower] OAI.Bridge.PhotonRenorm.RenormalizedTower
+   hyp: [OPEN OAI.Bridge.PhotonRenorm.RenormalizedTower.LocallyZeroFree] T.LocallyZeroFree
+== OAI.Bridge.PhotonSector.riemannHypothesis_of_photon  [RH]
+   sorry leaves: [OAI.Bridge.PhotonSector.photonTower_exists]
+== OAI.Bridge.PhotonSector.riemannHypothesis_of_photonTower  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonSector.PhotonTower] OAI.Bridge.PhotonSector.PhotonTower
+   hyp: [OPEN OAI.Bridge.PhotonSector.PhotonTower.LocallyZeroFree] T.LocallyZeroFree
+== OAI.Bridge.PhotonSignal.PhotonSignalTower.riemannHypothesis_of_photon_signal  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonSignal.PhotonSignalTower] OAI.Bridge.PhotonSignal.PhotonSignalTower
+   hyp: ∀ (T ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ ∀ (k : ℕ), P.WindowBoundShift k c T ω B X
+== OAI.Bridge.PhotonSignal.riemannHypothesis_of_eta0_signal  [RH]
+   sorry leaves: []
+   hyp: ∀ (ω : ℝ),   0 < ω →     OAI.SevenEighths.HeckeSignal.signal OAI.Bridge.Hurwitz.η₀ (fun x => 1) c =O[Filter.atTop] fun x =>       x ^ (1 / 2 + c + ω)
+== OAI.Bridge.PhotonSignal.riemannHypothesis_of_photon_complexTime  [RH]
+   sorry leaves: [OAI.Bridge.PhotonSignal.photonSignalTower_exists]
+== OAI.Bridge.PhotonWallBox.riemannHypothesis_of_boxes  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonSignal.PhotonSignalTower] OAI.Bridge.PhotonSignal.PhotonSignalTower
+   hyp: ∀ (ω : ℝ),   0 < ω →     ω ≤ 1 →       ∃ M,         0 ≤ M ∧           ∀ (k : ℕ),             ∃ Gt,               DifferentiableOn ℂ Gt (OAI.Bridge.Pho
+== OAI.Bridge.ProbeOnly.zeta_ne_zero_of_probe_bounds  [zeta≠0]
+   sorry leaves: []
+   hyp: 2 / 3 < θ
+   hyp: θ ≤ 41999 / 48000
+   hyp: OAI.SevenEighths.ProbePhysical.SourceExclusions S
+   hyp: [STRUCT OAI.Bridge.EulerClauseTheta.TailTheta] OAI.Bridge.EulerClauseTheta.TailTheta θ S
+   hyp: [OPEN OAI.Bridge.ProbeOnly.ProbeBoundsAt] OAI.Bridge.ProbeOnly.ProbeBoundsAt θ c S hS
+== OAI.Bridge.QuadraticSwing.zeta_ne_zero_quadratic_swing  [zeta≠0]
+   sorry leaves: [OAI.Bridge.QuadraticSwing.quadraticProbe, OAI.Bridge.QuadraticSwing.quadratic_probe_high, OAI.Bridge.QuadraticSwing.quadratic_probe_low]
+== OAI.Bridge.RHTie.riemannHypothesis_of_photonWall  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonSignal.PhotonSignalTower] OAI.Bridge.PhotonSignal.PhotonSignalTower
+   hyp: [OPEN OAI.Bridge.RHTie.PhotonWall] OAI.Bridge.RHTie.PhotonWall P c
+== OAI.Bridge.RHTie.riemannHypothesis_of_zeroFree_levels  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonRenorm.RenormalizedTower] OAI.Bridge.PhotonRenorm.RenormalizedTower
+   hyp: [OPEN OAI.Bridge.PhotonRenorm.RenormalizedTower.LocallyZeroFree] T.LocallyZeroFree
+== OAI.Bridge.SymmetricLevels.riemannHypothesis_of_symmetric  [RH]
+   sorry leaves: [OAI.Bridge.SymmetricLevels.symmetricLevelTower_exists]
+== OAI.Bridge.SymmetricLevels.riemannHypothesis_of_symmetricLevels  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.SymmetricLevels.SymmetricLevelTower] OAI.Bridge.SymmetricLevels.SymmetricLevelTower
+== OAI.Bridge.TailEventually.riemannHypothesis_of_tailEventually  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: [OPEN OAI.Bridge.TailEventually.TailEventually] OAI.Bridge.TailEventually.TailEventually levels
+== OAI.Bridge.TailEventually.riemannHypothesis_of_tailGolden  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: [OPEN OAI.Bridge.TailEventually.TailGolden] OAI.Bridge.TailEventually.TailGolden levels
+== OAI.Bridge.TailOpenAI.beta_le  [beta≤]
+   sorry leaves: []
+== OAI.Bridge.TailOpenAI.riemannHypothesis_of_strip  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonLevels.PhotonLevel] ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+   hyp: α < 2
+   hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+   hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+   hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+   hyp: [OPEN OAI.Bridge.TailOpenAI.LevelContinuation] OAI.Bridge.TailOpenAI.LevelContinuation levels
+   hyp: ∀ (ω : ℝ),   0 < ω →     ω ≤ 17999 / 48000 →       ∃ M,         0 ≤ M ∧           ∀ (Y : ℝ),             0 ≤ Y →               ∀ᶠ (k : ℕ) in Filter.at
+== OAI.Bridge.TowerProbe.riemannHypothesis_at_half  [RH]
+   sorry leaves: [OAI.Bridge.TowerProbe.photon_towerZeros_exists]
+== OAI.Bridge.TowerProbe.riemannHypothesis_of_photon_towerZeros  [RH]
+   sorry leaves: []
+   hyp: [STRUCT OAI.Bridge.PhotonSignal.PhotonSignalTower] OAI.Bridge.PhotonSignal.PhotonSignalTower
+   hyp: [STRUCT OAI.Bridge.TowerProbe.TowerZeros] OAI.Bridge.TowerProbe.TowerZeros (OAI.Bridge.HalfConnect.SignalTower.ofPhoton P) c
+== OAI.Bridge.WardGrassmann.riemannHypothesis_of_wardConvergence  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.WardGrassmann.WardConvergence] OAI.Bridge.WardGrassmann.WardConvergence
+== OAI.Bridge.WardGrassmann.zeta_ne_zero_of_wardConvergence  [zeta≠0]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.WardGrassmann.WardConvergence] OAI.Bridge.WardGrassmann.WardConvergence
+== OAI.Bridge.WeilParity.riemannHypothesis_of_sectors  [RH]
+   sorry leaves: []
+   hyp: [OPEN OAI.Bridge.WeilParity.WeilCriterion] OAI.Bridge.WeilParity.WeilCriterion
+   hyp: [OPEN OAI.Bridge.WeilParity.ArchIntegrable] ∀ (g : ℝ → ℝ), OAI.Bridge.WeilParity.IsTest g → OAI.Bridge.WeilParity.ArchIntegrable (OAI.Bridge.WeilParity.conv g g)
+   hyp: [OPEN OAI.Bridge.WeilParity.EvenSectorPositive] OAI.Bridge.WeilParity.EvenSectorPositive
+   hyp: [OPEN OAI.Bridge.WeilParity.OddSectorPositive] OAI.Bridge.WeilParity.OddSectorPositive
+== OAI.SevenEighths.HalfLines.le_betaLine  [beta≤]
+   sorry leaves: []
+== OAI.SevenEighths.HeckeCommonProbe.beta_le_seven_eighths_descA  [beta≤]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_descA
+== OAI.SevenEighths.HeckeCommonProbe.beta_le_seven_eighths_descB  [beta≤]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_descB
+== OAI.SevenEighths.HeckeCommonProbe.beta_le_seven_eighths_half  [beta≤]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_half
+== OAI.SevenEighths.HeckeCommonProbe.beta_le_seven_eighths_photon  [beta≤]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_photon
+== OAI.SevenEighths.HeckeCommonProbe.zeta_of_common_probe_descA  [zeta≠0]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_descA
+== OAI.SevenEighths.HeckeCommonProbe.zeta_of_common_probe_descB  [zeta≠0]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_descB
+== OAI.SevenEighths.HeckeCommonProbe.zeta_of_common_probe_half  [zeta≠0]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_half
+== OAI.SevenEighths.HeckeCommonProbe.zeta_of_common_probe_photon  [zeta≠0]
+   sorry leaves: []
+   hyp: OAI.SevenEighths.HeckeCommonProbe.UniformCommonProbe_photon
+== OAI.SevenEighths.HeckeDirichlet.zeta_seven_eighths_of_hecke_descA  [zeta≠0]
+   sorry leaves: []
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (s : ℂ),   18001 / 24000 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → OAI.SevenEighths.HeckeFamily.LFunction η s ≠ 
+== OAI.SevenEighths.HeckeDirichlet.zeta_seven_eighths_of_hecke_descB  [zeta≠0]
+   sorry leaves: []
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (s : ℂ),   30001 / 48000 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → OAI.SevenEighths.HeckeFamily.LFunction η s ≠ 
+== OAI.SevenEighths.HeckeDirichlet.zeta_seven_eighths_of_hecke_half  [zeta≠0]
+   sorry leaves: []
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (s : ℂ),   1 / 2 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → OAI.SevenEighths.HeckeFamily.LFunction η s ≠ 0
+== OAI.SevenEighths.HeckeDirichlet.zeta_seven_eighths_of_hecke_photon  [zeta≠0]
+   sorry leaves: []
+   hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (s : ℂ),   41500 / 48000 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → OAI.SevenEighths.HeckeFamily.LFunction η s ≠ 
+== OAI.SevenEighths.ProbeFinalAssembly.zeta_of_chosen_moments_descA  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA]
+   hyp: OAI.SevenEighths.ProbeFinalAssembly.ChosenMomentInput_descA
+== OAI.SevenEighths.ProbeFinalAssembly.zeta_of_chosen_moments_descB  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_differentiable_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_bound_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB]
+   hyp: OAI.SevenEighths.ProbeFinalAssembly.ChosenMomentInput_descB
+== OAI.SevenEighths.ProbeFinalAssembly.zeta_of_chosen_moments_half  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+   hyp: OAI.SevenEighths.ProbeFinalAssembly.ChosenMomentInput_half
+== OAI.SevenEighths.ProbeFinalAssembly.zeta_of_chosen_moments_photon  [zeta≠0]
+   sorry leaves: [OAI.Bridge.LowPhotonTime.photon_time_split]
+   hyp: OAI.SevenEighths.ProbeFinalAssembly.ChosenMomentInput_photon
+== OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.zeta_of_certified_descA  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA]
+   hyp: OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.DetectorCertifiedBands_descA
+== OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.zeta_of_certified_descB  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_differentiable_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_bound_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB]
+   hyp: OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.DetectorCertifiedBands_descB
+== OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.zeta_of_certified_half  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+   hyp: OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.DetectorCertifiedBands_half
+== OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.zeta_of_certified_photon  [zeta≠0]
+   sorry leaves: [OAI.Bridge.LowPhotonTime.photon_time_split]
+   hyp: OAI.SevenEighths.ProbeFinalAssemblyCertifiedBands.DetectorCertifiedBands_photon
+== OAI.SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero_descA  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA]
+== OAI.SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero_descB  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_differentiable_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_bound_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB]
+== OAI.SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero_half  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+== OAI.SevenEighths.ProbeFinalAssemblyUnconditional.zeta_nonzero_photon  [zeta≠0]
+   sorry leaves: [OAI.Bridge.LowPhotonTime.photon_time_split]
+== OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_descA  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA]
+== OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_descB  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_differentiable_descB, OAI.SevenEighths.PrincipalSignalComparison.sourceCorrection_bound_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB]
+== OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_half  [zeta≠0]
+   sorry leaves: [OAI.SevenEighths.ProbeEuler.unramifiedClosed_open_region_bound_half, OAI.SevenEighths.ProbeFiniteProductBounds.marked_bound_half, OAI.SevenEighths.ProbeEuler.unramifiedClosed_second_region_bound_half, OAI.SevenEighths.PrincipalSlotEstimate.region_marked_error_bounds_half, OAI.SevenEighths.ProbeEuler.open_region_denominators_half, OAI.SevenEighths.PrincipalSlotEstimate.principal_marked_error_bounds_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.floor_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descA, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descA, OAI.SevenEighths.ProbePhysical.source_gram_power_descA, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_descB, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_descB, OAI.Bridge.DescentBMotive.noCommonZero_descB, OAI.SevenEighths.ProbePhysical.source_gram_power_descB, OAI.SevenEighths.ProbeCentralExponent.balanced_source_margin_half, OAI.SevenEighths.ProbeCentralExponent.high_source_margin_half, OAI.SevenEighths.ProbePhysical.source_compensated_gram_sqrt_half]
+== OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re_photon  [zeta≠0]
+   sorry leaves: [OAI.Bridge.LowPhotonTime.photon_time_split]
+### PROVIDERS of each open input (sorry leaves | own open inputs)
+== OAI.Bridge.CMWindow.LevelOf: 2 provider(s)
+   OAI.Bridge.CMWindow.LevelOf.mk  sorry [] | needs [Level]
+   OAI.Bridge.CMStrip.StripLevel.toLevelOf  sorry [] | needs [StripLevel]
+== OAI.Bridge.CMTower.Tower: 2 provider(s)
+   OAI.Bridge.CMLevels.towerOfLevels  sorry [] | needs [LevelOf]
+   OAI.Bridge.CMTower.Tower.mk  sorry [] | needs []
+== OAI.Bridge.ContractSpine.PhotonSplitAt: 0 provider(s)
+== OAI.Bridge.Corner.WardBounded: 1 provider(s)
+   OAI.Bridge.Corner.bounded_of_wardConvergence  sorry [] | needs [WardConvergence]
+== OAI.Bridge.EulerHalf.PhotonSplitMotiveHalf: 0 provider(s)
+== OAI.Bridge.ForceHalf.UniformCommonProbeAt: 4 provider(s)
+   OAI.Bridge.ContractSpine.uniformCommonProbeAt_of_photonSplit  sorry [] | needs [PhotonSplitAt]
+   OAI.Bridge.ProbeOnly.contract_of_probe_bounds  sorry [] | needs [TailTheta, ProbeBoundsAt]
+   OAI.Bridge.HalfConnect.uniformCommonProbe_half  sorry [] | needs [SignalTower]
+   OAI.Bridge.QuadraticSwing.quadratic_contract  sorry [quadraticProbe, quadratic_probe_high, quadratic_probe_low] | needs []
+== OAI.Bridge.MotiveHecke.NoCommonZeroAt: 2 provider(s)
+   OAI.Bridge.DescentBMotive.noCommonZero_descB  sorry [noCommonZero_descB] | needs []
+   OAI.Bridge.MotiveHecke.noCommonZeroAt_of_two_thirds_le  sorry [] | needs []
+== OAI.Bridge.HalfConnect.SignalTower: 4 provider(s)
+   OAI.Bridge.PhotonLevelSignal.signalTowerOfPhotonLevels  sorry [] | needs [PhotonLevel]
+   OAI.Bridge.HalfConnect.SignalTower.ofPhoton  sorry [] | needs [PhotonSignalTower]
+   OAI.Bridge.HalfConnect.SignalTower.ofTower  sorry [] | needs [Tower]
+   OAI.Bridge.HalfConnect.SignalTower.mk  sorry [] | needs []
+== OAI.Bridge.HalfRange.PhotonSplitZeroRange: 0 provider(s)
+== OAI.Bridge.HilbertPolya.Tower: 2 provider(s)
+   OAI.Bridge.JacobiTower.jacobiTower  sorry [] | needs []
+   OAI.Bridge.HilbertPolya.Tower.mk  sorry [] | needs []
+== OAI.Bridge.HilbertPolya.LemmaA: 0 provider(s)
+== OAI.Bridge.PhotonLevels.PhotonLevel: 3 provider(s)
+   OAI.Bridge.PhotonLevels.PhotonLevel.mk  sorry [] | needs [PhotonTarget]
+   OAI.Bridge.PhotonLevelCM.photonLevels  sorry [] | needs []
+   OAI.Bridge.PhotonLevelCM.photonLevel  sorry [] | needs []
+== OAI.Bridge.LeeYangPrimes.TailSubordinate: 0 provider(s)
+== OAI.Bridge.MotiveEuler.UniformCommonProbeMotive: 6 provider(s)
+   OAI.Bridge.LowPhotonFinal.uniformCommonProbeMotive_photon  sorry [high_band, photon_time_split] | needs []
+   OAI.Bridge.HalfChainMotive.uniformCommonProbeMotive_of_chosen_half  sorry [unramifiedClosed_open_region_bound_half, marked_bound_half, unramifiedClosed_second_region_bound_half, region_marked_error_bounds_half, open_region_denominators_half, principal_marked_error_bounds_half, floor_source_margin_half, floor_source_margin_descB, floor_source_margin_descA, balanced_source_margin_descA, high_source_margin_descA, source_gram_power_descA, balanced_source_margin_descB, high_source_margin_descB, noCommonZero_descB, source_gram_power_descB, balanced_source_margin_half, high_source_margin_half, source_compensated_gram_sqrt_half] | needs [NoCommonZeroAt]
+   OAI.Bridge.DescentBMotive.uniformCommonProbeMotive_of_chosen_descB  sorry [floor_source_margin_descB, floor_source_margin_descA, balanced_source_margin_descA, high_source_margin_descA, source_gram_power_descA, balanced_source_margin_descB, high_source_margin_descB, noCommonZero_descB, source_gram_power_descB] | needs []
+   OAI.Bridge.MotiveEuler.uniformAt_imp_motive  sorry [] | needs [UniformCommonProbeAt]
+   OAI.Bridge.EulerHalf.uniformCommonProbeMotive_of_split  sorry [] | needs [PhotonSplitMotiveHalf]
+   OAI.Bridge.MotiveSpine.uniformCommonProbeMotive_of_splitAt  sorry [] | needs [PhotonSplitMotiveAt]
+== OAI.Bridge.MotiveHecke.PhotonSplitZeroAt: 0 provider(s)
+== OAI.Bridge.MotiveSpine.PhotonSplitMotiveAt: 2 provider(s)
+   OAI.Bridge.MotiveSpine.photonSplitMotiveAt_of_three  sorry [] | needs [PhotonSplitThreeAt]
+   OAI.Bridge.MotiveHecke.photonSplitMotiveAt_of_zero  sorry [] | needs [PhotonSplitZeroAt]
+== OAI.Bridge.MotiveSpine.PhotonSplitThreeAt: 0 provider(s)
+== OAI.Bridge.TailOpenAI.LevelContinuation: 1 provider(s)
+   OAI.Bridge.PhotonContinuation.levelContinuation_photonLevels  sorry [] | needs []
+== OAI.Bridge.TailEventually.TailEventually: 2 provider(s)
+   OAI.Bridge.TailEventually.tailEventually_of_golden  sorry [] | needs [PhotonLevel, TailGolden]
+   OAI.Bridge.TailOpenAI.tailEventually_of_strip  sorry [] | needs [PhotonLevel, LevelContinuation]
+== OAI.Bridge.PhotonRenorm.RenormalizedTower: 4 provider(s)
+   OAI.Bridge.PhotonRenorm.RenormalizedTower.mk  sorry [] | needs []
+   OAI.Bridge.PoleCheck.constTower  sorry [] | needs []
+   OAI.Bridge.PhotonRenorm.renormalizedTower_exists  sorry [renormalizedTower_exists] | needs []
+   OAI.Bridge.PoleCheck.renormalizedTower_nonempty  sorry [] | needs []
+== OAI.Bridge.PhotonRenorm.RenormalizedTower.LocallyZeroFree: 0 provider(s)
+== OAI.Bridge.PhotonSector.PhotonTower: 4 provider(s)
+   OAI.Bridge.PhotonSector.photonTower_exists  sorry [photonTower_exists] | needs []
+   OAI.Bridge.PhotonSector.PhotonTower.mk  sorry [] | needs []
+   OAI.Bridge.SymmetricLevels.SymmetricLevelTower.toPhotonTower  sorry [] | needs [SymmetricLevelTower]
+   OAI.Bridge.PhotonRenorm.RenormalizedTower.toPhotonTower  sorry [] | needs [RenormalizedTower]
+== OAI.Bridge.PhotonSector.PhotonTower.LocallyZeroFree: 2 provider(s)
+   OAI.Bridge.PhotonRenorm.RenormalizedTower.toPhotonTower_locallyZeroFree  sorry [] | needs [RenormalizedTower, LocallyZeroFree]
+   OAI.Bridge.SymmetricLevels.SymmetricLevelTower.toPhotonTower_locallyZeroFree  sorry [] | needs [SymmetricLevelTower]
+== OAI.Bridge.PhotonSignal.PhotonSignalTower: 4 provider(s)
+   OAI.Bridge.PhotonSignal.photonSignalTower_exists  sorry [photonSignalTower_exists] | needs []
+   OAI.Bridge.LevelTower.levelTower  sorry [] | needs [PhotonLevel]
+   OAI.Bridge.PhotonSignal.PhotonSignalTower.mk  sorry [] | needs []
+   OAI.Bridge.TowerProbe.photon_towerZeros_exists  sorry [photon_towerZeros_exists] | needs []
+== OAI.Bridge.EulerClauseTheta.TailTheta: 1 provider(s)
+   OAI.Bridge.EulerClauseTheta.TailTheta.mk  sorry [] | needs []
+== OAI.Bridge.ProbeOnly.ProbeBoundsAt: 0 provider(s)
+== OAI.Bridge.RHTie.PhotonWall: 1 provider(s)
+   OAI.Bridge.PhotonWallBox.photonWall_of_boxes  sorry [] | needs [PhotonSignalTower]
+== OAI.Bridge.SymmetricLevels.SymmetricLevelTower: 2 provider(s)
+   OAI.Bridge.SymmetricLevels.symmetricLevelTower_exists  sorry [symmetricLevelTower_exists] | needs []
+   OAI.Bridge.SymmetricLevels.SymmetricLevelTower.mk  sorry [] | needs []
+== OAI.Bridge.TailEventually.TailGolden: 0 provider(s)
+== OAI.Bridge.TowerProbe.TowerZeros: 1 provider(s)
+   OAI.Bridge.TowerProbe.TowerZeros.mk  sorry [] | needs [SignalTower]
+== OAI.Bridge.WardGrassmann.WardConvergence: 1 provider(s)
+   OAI.Bridge.Corner.wardConvergence_of_bounded  sorry [] | needs [WardBounded]
+== OAI.Bridge.WeilParity.WeilCriterion: 0 provider(s)
+== OAI.Bridge.WeilParity.ArchIntegrable: 0 provider(s)
+== OAI.Bridge.WeilParity.EvenSectorPositive: 0 provider(s)
+== OAI.Bridge.WeilParity.OddSectorPositive: 0 provider(s)

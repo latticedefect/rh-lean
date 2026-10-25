@@ -1,0 +1,32 @@
+prime table: 1257986 prime powers to e^16.8000000000000
+zeros: 1200, reach gamma = 1648.3
+
+zero-side decomposition of the soft mode:
+  lam^2=   36 L=1.792  mu=+5.522e-04  zero-sum=+6.541e-06  ratio= 0.012
+        mass: peak at gamma=   14.13   centroid=   17.79   50%<   14.13   90%<   25.01
+        candidates: gamma_1=14.13   T*=2pi*lam^2=   226.2   family 5pi/L=  8.77
+  lam^2=  100 L=2.303  mu=+3.450e-04  zero-sum=+3.636e-06  ratio= 0.011
+        mass: peak at gamma=   14.13   centroid=   16.01   50%<   14.13   90%<   21.02
+        candidates: gamma_1=14.13   T*=2pi*lam^2=   628.3   family 5pi/L=  6.82
+  lam^2=  400 L=2.996  mu=+1.940e-04  zero-sum=+3.789e-06  ratio= 0.020
+        mass: peak at gamma=   14.13   centroid=   14.47   50%<   14.13   90%<   14.13
+        candidates: gamma_1=14.13   T*=2pi*lam^2=  2513.3   family 5pi/L=  5.24
+  lam^2=  900 L=3.401  mu=+1.386e-04  zero-sum=+2.886e-06  ratio= 0.021
+        mass: peak at gamma=   14.13   centroid=   14.42   50%<   14.13   90%<   14.13
+        candidates: gamma_1=14.13   T*=2pi*lam^2=  5654.9   family 5pi/L=  4.62
+
+zero-side/engine at lam^2=36: 0.0118  (NO closure -> see 032b)
+
+VERDICT TABLE (mechanism = where the mass sits):
+ lam^2      L      peak  centroid T*=2pi*l**_sage_const_2   peak/T*  peak/g1
+    36  1.792     14.13     17.79       226.2   0.0625    1.000
+   100  2.303     14.13     16.01       628.3   0.0225    1.000
+   400  2.996     14.13     14.47      2513.3   0.0056    1.000
+   900  3.401     14.13     14.42      5654.9   0.0025    1.000
+
+READING:
+  peak fixed at gamma_1 with lambda     -> mechanism (1) bump-tail
+  peak tracks T* = 2 pi lambda^2        -> mechanism (2) capacity edge / walk budget
+  peak tracks family freq ~ 5 pi / L    -> mechanism (3) family-limited
+  ratio < 1 with mass still climbing    -> mass beyond the table (also favors (2))
+

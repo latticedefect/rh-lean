@@ -1,0 +1,41 @@
+THE CASCADE COMPRESSION — TWO-PHASE FLOW
+
+p=23 (seed, dim 3):
+  Level 1: 3 -> 2 + 1  [compressed]
+  Level 2: dim 2 too small
+  Chain: 3 -> 2
+
+p=67 (space, dim 6):
+  Level 1: 6 -> 6 + 0  [static]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 6 -> 6
+
+p=107 (e-rung, dim 10):
+  Level 1: 10 -> 10 + 0  [breathing]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 10 -> 10
+
+p=167 (VACUUM, dim 15):
+  Level 1: 15 -> 12 + 3  [compressed]
+  Level 2: 12 -> 12 + 0  [breathing]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 15 -> 12 -> 12
+
+p=197 (electron, dim 17):
+  Level 1: 17 -> 16 + 1  [compressed]
+  Level 2: 16 -> 16 + 0  [breathing]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 17 -> 16 -> 16
+
+p=263 (muon, dim 23):
+  Level 1: 23 -> 21 + 2  [compressed]
+  Level 2: 21 -> 21 + 0  [breathing]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 23 -> 21 -> 21
+
+p=349 (tau, dim 29):
+  Level 1: 29 -> 27 + 2  [compressed]
+  Level 2: 27 -> 27 + 0  [static]
+  STABLE — breathing (= EM jitterbug)
+  Chain: 29 -> 27 -> 27
+

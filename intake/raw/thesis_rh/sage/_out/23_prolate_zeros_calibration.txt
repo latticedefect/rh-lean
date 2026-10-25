@@ -1,0 +1,30 @@
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/23_prolate_zeros_calibration.py:2: SyntaxWarning: invalid escape sequence '\i'
+  """
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/23_prolate_zeros_calibration.py:43: SyntaxWarning: invalid escape sequence '\i'
+  """Xi(t) = 2 \int_0^\infty k(e^w) cos(t w) dw  (k even in w = log u)."""
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/23_prolate_zeros_calibration.py:59: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  ku, kinv = float(k_of_u(np.array([u]))), float(k_of_u(np.array([1.0/u])))
+==========================================================================
+ PHASE B: prolate-route endpoint k=E(h) -> Xi -> zeros  (Connes Fact 6.2)
+==========================================================================
+
+[1] k(u) = k(1/u) check (Poisson / theta functional equation)
+----------------------------------------------------------------------
+    u=1.2 : k(u)=+0.16254727, k(1/u)=+0.16254727, diff=2.78e-17
+    u=1.5 : k(u)=+0.04104648, k(1/u)=+0.04104648, diff=1.39e-17
+    u=2.0 : k(u)=+0.00068584, k(1/u)=+0.00068584, diff=3.11e-17
+    u=3.0 : k(u)=+0.00000000, k(1/u)=+0.00000000, diff=2.05e-18
+
+[2] zeros of Xi(t) (theta-sum -> quadrature) vs true gamma_n
+----------------------------------------------------------------------
+    n     gamma_true    zero of Xi(t)       |diff|
+    1      14.134725        14.134725     1.24e-14
+    2      21.022040        21.022040     8.17e-13
+    3      25.010858        25.010858     2.61e-12
+    4      30.424876        30.424876     3.61e-10
+    5      32.935062        32.935062     2.45e-09
+    6      37.586178        37.586178     4.09e-10
+    7      40.918719        40.918719     2.06e-07
+    8      43.327073        43.327073     1.16e-07
+
+  max |Xi-zero - gamma| over first 8: 2.06e-07

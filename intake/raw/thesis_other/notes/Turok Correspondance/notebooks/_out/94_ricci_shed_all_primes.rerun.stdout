@@ -1,0 +1,480 @@
+=== p = 5  dim 1  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset False
+  class-number-one CM cells present: {-3: '0', -7: '0', -8: '0', -12: '0', -27: '0', -28: '0', -43: '0', -67: '0', -163: '0'}
+  flow: dead edges [] ; core 1 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -7, -8, -12, -27, -28, -43, -67, -163] ; shed but not CM(h=1): 0
+=== p = 7  dim 1  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset False
+  class-number-one CM cells present: {-4: '6', -7: '6', -8: '6', -11: '6', -16: '6', -28: '6', -43: '6', -67: '6', -163: '6'}
+  flow: dead edges [] ; core 1 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -7, -8, -11, -16, -28, -43, -67, -163] ; shed but not CM(h=1): 0
+=== p = 11  dim 2  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '1', -11: '1', -12: '1', -16: '0', -27: '1', -67: '0', -163: '1'}
+  flow: dead edges [] ; core 2 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -11, -12, -16, -27, -67, -163] ; shed but not CM(h=1): 0
+=== p = 13  dim 1  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '5', -8: '5', -11: '5', -19: '5', -28: '5', -67: '5', -163: '5'}
+  flow: dead edges [] ; core 1 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-7, -8, -11, -19, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 17  dim 2  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '8', -11: '8', -12: '8', -27: '8', -28: '0', -163: '8'}
+  flow: dead edges [] ; core 2 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -7, -11, -12, -27, -28, -163] ; shed but not CM(h=1): 0
+=== p = 19  dim 2  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '18', -7: '7', -11: '7', -16: '7', -19: '18', -28: '18', -43: '7', -163: '18'}
+  flow: dead edges [] ; core 2 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -7, -11, -16, -19, -28, -43, -163] ; shed but not CM(h=1): 0
+=== p = 23  dim 3  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '3', -8: '19', -12: '19', -16: '19', -27: '3', -163: '0'}
+  flow: dead edges [(1, 2)] ; core 2 ; shed [2]
+    shed vertex  2  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3, -163]
+  CM discriminants shed: [-3, -163] ; CM present but kept: [-4, -8, -12, -16, -27] ; shed but not CM(h=1): 0
+=== p = 29  dim 3  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '25', -11: '2', -12: '2', -19: '25', -27: '25', -43: '2', -163: '0'}
+  flow: dead edges [] ; core 3 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -8, -11, -12, -19, -27, -43, -163] ; shed but not CM(h=1): 0
+=== p = 31  dim 3  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '23', -7: '4', -8: '2', -16: '2', -19: '4', -28: '2', -67: '23', -163: '4'}
+  flow: dead edges [] ; core 3 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -7, -8, -16, -19, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 37  dim 3  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-8: '8', -19: '8', -43: '8', -163: '8'}
+  flow: dead edges [] ; core 3 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-8, -19, -43, -163] ; shed but not CM(h=1): 0
+=== p = 41  dim 4  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '28', -11: '32', -12: '3', -19: '3', -27: '28', -28: '32', -67: '32'}
+  flow: dead edges [] ; core 4 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -7, -11, -12, -19, -27, -28, -67] ; shed but not CM(h=1): 0
+=== p = 43  dim 4  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '8', -11: '41', -16: '41', -43: '8', -67: '41'}
+  flow: dead edges [(2, 3)] ; core 4 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -11, -16, -43, -67] ; shed but not CM(h=1): 0
+=== p = 47  dim 5  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '36', -7: '9', -8: '10', -12: '44', -16: '44', -27: '9', -28: '10'}
+  flow: dead edges [] ; core 5 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -7, -8, -12, -16, -27, -28] ; shed but not CM(h=1): 0
+=== p = 53  dim 5  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '50', -12: '46', -19: '46', -27: '50', -67: '50'}
+  flow: dead edges [(1, 2)] ; core 5 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -8, -12, -19, -27, -67] ; shed but not CM(h=1): 0
+=== p = 59  dim 6  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '17', -7: '47', -12: '15', -16: '48', -19: '28', -27: '48', -28: '15', -163: '48'}
+  flow: dead edges [] ; core 6 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -7, -12, -16, -19, -27, -28, -163] ; shed but not CM(h=1): 0
+=== p = 61  dim 5  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '41', -8: '9', -11: '50', -28: '50', -43: '9', -67: '41'}
+  flow: dead edges [(1, 3)] ; core 5 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-7, -8, -11, -28, -43, -67] ; shed but not CM(h=1): 0
+=== p = 67  dim 6  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '53', -16: '66', -19: '66', -67: '53', -163: '66'}
+  flow: dead edges [(2, 3)] ; core 6 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -16, -19, -67, -163] ; shed but not CM(h=1): 0
+=== p = 71  dim 7  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '24', -8: '48', -12: '40', -16: '17', -19: '66', -27: '41', -43: '41'}
+  flow: dead edges [] ; core 7 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -8, -12, -16, -19, -27, -43] ; shed but not CM(h=1): 0
+=== p = 73  dim 6  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '56', -11: '9', -28: '9', -43: '56', -163: '9'}
+  flow: dead edges [(2, 4)] ; core 6 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-7, -11, -28, -43, -163] ; shed but not CM(h=1): 0
+=== p = 79  dim 7  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '69', -8: '21', -11: '17', -16: '15', -19: '64', -67: '64', -163: '17'}
+  flow: dead edges [(4, 5)] ; core 7 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -8, -11, -16, -19, -67, -163] ; shed but not CM(h=1): 0
+=== p = 83  dim 8  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '68', -7: '28', -11: '17', -12: '50', -16: '67', -27: '67', -28: '50'}
+  flow: dead edges [(2, 3)] ; core 8 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -7, -11, -12, -16, -27, -28] ; shed but not CM(h=1): 0
+=== p = 89  dim 8  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '7', -12: '66', -19: '13', -27: '52', -28: '52', -43: '6', -163: '66'}
+  flow: dead edges [(2, 3)] ; core 8 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -7, -12, -19, -27, -28, -43, -163] ; shed but not CM(h=1): 0
+=== p = 97  dim 8  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '20', -19: '1', -28: '1', -67: '20'}
+  flow: dead edges [(2, 4)] ; core 8 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-7, -19, -28, -67] ; shed but not CM(h=1): 0
+=== p = 101  dim 9  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '59', -8: '21', -11: '57', -12: '66', -27: '64', -28: '3', -67: '66', -163: '21'}
+  flow: dead edges [] ; core 9 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -7, -8, -11, -12, -27, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 103  dim 9  (0s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '80', -7: '24', -8: '69', -16: '23', -19: '34', -28: '23', -163: '24'}
+  flow: dead edges [(5, 6)] ; core 9 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-4, -7, -8, -16, -19, -28, -163] ; shed but not CM(h=1): 0
+=== p = 107  dim 10  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '16', -11: '81', -12: '72', -16: '94', -19: '47', -27: '94', -163: '81'}
+  flow: dead edges [] ; core 10 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -4, -11, -12, -16, -19, -27, -163] ; shed but not CM(h=1): 0
+=== p = 109  dim 9  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-8: '43', -11: '41', -19: '17', -67: '43', -163: '41'}
+  flow: dead edges [(6, 7)] ; core 9 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-8, -11, -19, -67, -163] ; shed but not CM(h=1): 0
+=== p = 113  dim 10  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -12: '99', -19: '54', -27: '72', -43: '99', -67: '72'}
+  flow: dead edges [(8, 9)] ; core 10 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-3, -12, -19, -27, -43, -67] ; shed but not CM(h=1): 0
+=== p = 127  dim 11  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '77', -8: '126', -11: '125', -16: '95', -19: '73', -163: '77'}
+  flow: dead edges [(0, 1), (5, 6), (7, 10), (8, 9), (9, 10)] ; core 8 ; shed [0, 9, 10]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['77']  CM disc [-4, -163]
+    shed vertex  9  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['81*a + 106', '46*a + 60', '84*a + 101', '43*a + 58', '22*a + 44', '105*a + 66']  CM disc none of class number one
+    shed vertex 10  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['81*a + 106', '46*a + 60', '84*a + 101', '43*a + 58', '22*a + 44', '105*a + 66']  CM disc none of class number one
+  CM discriminants shed: [-4, -163] ; CM present but kept: [-8, -11, -16, -19] ; shed but not CM(h=1): 2
+=== p = 131  dim 12  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '25', -7: '31', -11: '113', -12: '28', -16: '82', -27: '62', -28: '50', -43: '10'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3), (5, 6), (9, 11)] ; core 8 ; shed [0, 1, 6, 11]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['25']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['82']  CM disc [-16]
+    shed vertex  6  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 11  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['31']  CM disc [-7]
+  CM discriminants shed: [-3, -4, -7, -16] ; CM present but kept: [-11, -12, -27, -28, -43] ; shed but not CM(h=1): 0
+=== p = 137  dim 12  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -12: '22', -27: '78', -43: '136', -67: '22', -163: '78'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3), (4, 8), (5, 7), (6, 9)] ; core 10 ; shed [0, 1]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '1')  -> j in ['22']  CM disc [-12, -67]
+  CM discriminants shed: [-3, -12, -67] ; CM present but kept: [-27, -43, -163] ; shed but not CM(h=1): 0
+=== p = 139  dim 12  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '60', -7: '100', -11: '36', -16: '44', -28: '65', -67: '8', -163: '8'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3), (5, 7), (6, 8), (9, 10)] ; core 9 ; shed [0, 1, 10]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['60']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['44']  CM disc [-16]
+    shed vertex 10  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['100']  CM disc [-7]
+  CM discriminants shed: [-4, -7, -16] ; CM present but kept: [-11, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 149  dim 13  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '103', -11: '12', -12: '62', -27: '30', -43: '74', -163: '68'}
+  flow: dead edges [(3, 10), (4, 6), (7, 10), (10, 12)] ; core 11 ; shed [10, 12]
+    shed vertex 10  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '1')  -> j in ['62']  CM disc [-12]
+    shed vertex 12  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -12] ; CM present but kept: [-8, -11, -27, -43, -163] ; shed but not CM(h=1): 0
+=== p = 151  dim 13  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '67', -8: '148', -11: '150', -16: '143', -19: '124', -43: '29'}
+  flow: dead edges [(0, 1), (6, 7)] ; core 12 ; shed [0]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['67']  CM disc [-4]
+  CM discriminants shed: [-4] ; CM present but kept: [-8, -11, -16, -19, -43] ; shed but not CM(h=1): 0
+=== p = 157  dim 13  (1s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '79', -8: '150', -28: '134', -43: '134', -163: '150'}
+  flow: dead edges [(7, 8), (9, 10)] ; core 13 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-7, -8, -28, -43, -163] ; shed but not CM(h=1): 0
+=== p = 163  dim 14  (2s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '98', -16: '127', -43: '127', -163: '98'}
+  flow: dead edges [(0, 1), (12, 13)] ; core 13 ; shed [0]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['98']  CM disc [-4, -163]
+  CM discriminants shed: [-4, -163] ; CM present but kept: [-16, -43] ; shed but not CM(h=1): 0
+=== p = 167  dim 15  (2s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '58', -7: '132', -8: '151', -11: '131', -12: '59', -16: '89', -19: '30', -27: '27', -28: '112'}
+  flow: dead edges [(0, 1), (2, 11), (7, 8), (9, 12)] ; core 12 ; shed [0, 11, 12]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['58']  CM disc [-4]
+    shed vertex 11  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 12  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['132']  CM disc [-7]
+  CM discriminants shed: [-3, -4, -7] ; CM present but kept: [-8, -11, -12, -16, -19, -27, -28] ; shed but not CM(h=1): 0
+=== p = 173  dim 15  (2s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '85', -8: '42', -11: '102', -12: '24', -19: '159', -27: '17', -28: '17'}
+  flow: dead edges [(2, 11), (5, 9), (7, 11), (8, 9), (9, 14), (11, 12)] ; core 11 ; shed [9, 11, 12, 14]
+    shed vertex  9  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '1')  -> j in ['24']  CM disc [-12]
+    shed vertex 11  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 3, '1')  -> j in ['17']  CM disc [-27, -28]
+    shed vertex 12  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['85']  CM disc [-7]
+    shed vertex 14  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -7, -12, -27, -28] ; CM present but kept: [-8, -11, -19] ; shed but not CM(h=1): 0
+=== p = 179  dim 16  (3s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '117', -12: '121', -16: '22', -19: '61', -27: '171', -43: '140', -67: '112'}
+  flow: dead edges [(0, 1), (5, 6), (10, 13)] ; core 14 ; shed [0, 13]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['117']  CM disc [-4]
+    shed vertex 13  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-12, -16, -19, -27, -43, -67] ; shed but not CM(h=1): 0
+=== p = 181  dim 15  (2s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '64', -8: '36', -19: '173', -28: '146', -163: '175'}
+  flow: dead edges [(3, 7), (4, 5), (5, 9), (5, 12), (6, 9), (9, 12), (10, 11), (12, 13)] ; core 11 ; shed [5, 9, 12, 13]
+    shed vertex  5  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['140*a + 85', '41*a + 102', '55*a + 178', '126*a + 36', '64*a + 107', '18*a + 161', '163*a + 52', '117*a + 1', '175']  CM disc [-163]
+    shed vertex  9  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['140*a + 85', '41*a + 102', '55*a + 178', '126*a + 36', '64*a + 107', '18*a + 161', '163*a + 52', '117*a + 1', '175']  CM disc [-163]
+    shed vertex 12  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['146']  CM disc [-28]
+    shed vertex 13  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['64']  CM disc [-7]
+  CM discriminants shed: [-7, -28, -163] ; CM present but kept: [-8, -19] ; shed but not CM(h=1): 0
+=== p = 191  dim 17  (4s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '9', -8: '169', -12: '138', -16: '41', -27: '176', -43: '66', -67: '46', -163: '16'}
+  flow: dead edges [(0, 1), (2, 6), (14, 16)] ; core 15 ; shed [0, 6]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['9']  CM disc [-4]
+    shed vertex  6  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-8, -12, -16, -27, -43, -67, -163] ; shed but not CM(h=1): 0
+=== p = 193  dim 16  (3s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-11: '42', -19: '169', -163: '169'}
+  flow: dead edges [(1, 3), (3, 8), (6, 10), (7, 8)] ; core 14 ; shed [3, 8]
+    shed vertex  3  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['127*a + 113', '66*a + 47', '155*a + 133', '38*a + 95', '168*a + 35', '51*a + 15', '142*a + 66', '25*a + 10', '95*a + 4', '98*a + 99', '184*a + 118', '9*a + 109']  CM disc none of class number one
+    shed vertex  8  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 0, '1')  -> j in ['127*a + 113', '66*a + 47', '155*a + 133', '38*a + 95', '168*a + 35', '51*a + 15', '142*a + 66', '25*a + 10', '95*a + 4', '98*a + 99', '184*a + 118', '9*a + 109']  CM disc none of class number one
+  CM discriminants shed: [] ; CM present but kept: [-11, -19, -163] ; shed but not CM(h=1): 2
+=== p = 197  dim 17  (4s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '120', -11: '131', -12: '22', -27: '72', -67: '22'}
+  flow: dead edges [(0, 1), (0, 2), (1, 3), (2, 6), (3, 6), (13, 16)] ; core 15 ; shed [0, 16]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 2, 0, 0, '1')  -> j in ['120']  CM disc [-8]
+    shed vertex 16  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -8] ; CM present but kept: [-11, -12, -27, -67] ; shed but not CM(h=1): 0
+=== p = 199  dim 17  (4s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '136', -7: '8', -8: '40', -16: '140', -28: '98', -43: '90'}
+  flow: dead edges [(0, 1), (4, 5), (6, 11), (12, 13), (14, 15)] ; core 15 ; shed [0, 11]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['136']  CM disc [-4]
+    shed vertex 11  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['8']  CM disc [-7]
+  CM discriminants shed: [-4, -7] ; CM present but kept: [-8, -16, -28, -43] ; shed but not CM(h=1): 0
+=== p = 211  dim 18  (5s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '40', -11: '148', -16: '114', -19: '198', -43: '82', -163: '114'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3)] ; core 16 ; shed [0, 1]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['40']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['114']  CM disc [-16, -163]
+  CM discriminants shed: [-4, -16, -163] ; CM present but kept: [-11, -19, -43] ; shed but not CM(h=1): 0
+=== p = 223  dim 19  (6s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '167', -7: '193', -8: '195', -16: '49', -19: '128', -28: '210', -43: '221'}
+  flow: dead edges [(0, 1), (2, 5), (8, 13), (15, 16), (17, 18)] ; core 17 ; shed [0, 5]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['167']  CM disc [-4]
+    shed vertex  5  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['193']  CM disc [-7]
+  CM discriminants shed: [-4, -7] ; CM present but kept: [-8, -16, -19, -28, -43] ; shed but not CM(h=1): 0
+=== p = 227  dim 20  (7s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '139', -7: '30', -11: '147', -12: '201', -16: '114', -19: '110', -27: '191', -28: '160', -43: '132'}
+  flow: dead edges [(0, 1), (1, 2), (1, 4), (10, 11), (12, 15), (14, 16)] ; core 16 ; shed [0, 1, 11, 15]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['139']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['114']  CM disc [-16]
+    shed vertex 11  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['30']  CM disc [-7]
+    shed vertex 15  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4, -7, -16] ; CM present but kept: [-11, -12, -19, -27, -28, -43] ; shed but not CM(h=1): 0
+=== p = 229  dim 19  (6s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '60', -8: '214', -28: '172', -67: '93', -163: '60'}
+  flow: dead edges [(5, 6), (11, 12), (15, 16), (17, 18)] ; core 18 ; shed [16]
+    shed vertex 16  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['60']  CM disc [-7, -163]
+  CM discriminants shed: [-7, -163] ; CM present but kept: [-8, -28, -67] ; shed but not CM(h=1): 0
+=== p = 233  dim 20  (8s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -11: '85', -12: '177', -27: '187', -43: '183', -67: '11', -163: '177'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3)] ; core 18 ; shed [0, 1]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '1')  -> j in ['177']  CM disc [-12, -163]
+  CM discriminants shed: [-3, -12, -163] ; CM present but kept: [-11, -27, -43, -67] ; shed but not CM(h=1): 0
+=== p = 239  dim 21  (9s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '55', -8: '113', -11: '214', -12: '225', -16: '218', -27: '185', -67: '107', -163: '192'}
+  flow: dead edges [(0, 1), (5, 10), (17, 19)] ; core 19 ; shed [0, 10]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['55']  CM disc [-4]
+    shed vertex 10  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-8, -11, -12, -16, -27, -67, -163] ; shed but not CM(h=1): 0
+=== p = 241  dim 20  (7s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '240', -11: '8', -19: '216', -28: '93', -43: '64', -163: '93'}
+  flow: dead edges [(0, 1), (1, 2), (1, 4), (9, 16), (10, 19), (12, 15)] ; core 18 ; shed [0, 1]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['240']  CM disc [-7]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['93']  CM disc [-28, -163]
+  CM discriminants shed: [-7, -28, -163] ; CM present but kept: [-11, -19, -43] ; shed but not CM(h=1): 0
+=== p = 251  dim 22  (10s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '222', -7: '139', -12: '35', -16: '101', -27: '207', -28: '64', -67: '24'}
+  flow: dead edges [(0, 1), (1, 2), (1, 5), (3, 7), (14, 15), (17, 18), (20, 21)] ; core 18 ; shed [0, 1, 15, 21]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['222']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['101']  CM disc [-16]
+    shed vertex 15  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 21  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['139']  CM disc [-7]
+  CM discriminants shed: [-3, -4, -7, -16] ; CM present but kept: [-12, -27, -28, -67] ; shed but not CM(h=1): 0
+=== p = 257  dim 22  (11s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '223', -12: '30', -19: '115', -27: '198', -28: '249', -43: '121', -163: '198'}
+  flow: dead edges [(0, 1), (17, 20), (19, 20), (20, 21)] ; core 19 ; shed [0, 20, 21]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 20  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['249']  CM disc [-28]
+    shed vertex 21  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['223']  CM disc [-7]
+  CM discriminants shed: [-3, -7, -28] ; CM present but kept: [-12, -19, -27, -43, -163] ; shed but not CM(h=1): 0
+=== p = 263  dim 23  (13s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '150', -8: '110', -11: '107', -12: '85', -16: '37', -27: '149', -43: '208'}
+  flow: dead edges [(0, 1), (12, 13), (14, 19), (20, 21)] ; core 21 ; shed [0, 19]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['150']  CM disc [-4]
+    shed vertex 19  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-8, -11, -12, -16, -27, -43] ; shed but not CM(h=1): 0
+=== p = 269  dim 23  (13s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '122', -8: '199', -12: '200', -19: '5', -27: '189', -28: '215', -163: '142'}
+  flow: dead edges [(2, 17), (8, 17), (11, 18), (17, 19)] ; core 20 ; shed [17, 18, 19]
+    shed vertex 17  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['215']  CM disc [-28]
+    shed vertex 18  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 19  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['122']  CM disc [-7]
+  CM discriminants shed: [-3, -7, -28] ; CM present but kept: [-8, -12, -19, -27, -163] ; shed but not CM(h=1): 0
+=== p = 271  dim 23  (13s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '102', -7: '148', -8: '141', -11: '23', -16: '236', -28: '240', -67: '125', -163: '98'}
+  flow: dead edges [(0, 1), (4, 5), (8, 9), (10, 15), (14, 18), (21, 22)] ; core 21 ; shed [0, 15]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['102']  CM disc [-4]
+    shed vertex 15  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['148']  CM disc [-7]
+  CM discriminants shed: [-4, -7] ; CM present but kept: [-8, -11, -16, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 277  dim 23  (13s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-8: '244', -11: '195', -43: '61', -163: '244'}
+  flow: dead edges [] ; core 23 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-8, -11, -43, -163] ; shed but not CM(h=1): 0
+=== p = 281  dim 24  (16s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -11: '109', -12: '48', -19: '133', -27: '130', -67: '249'}
+  flow: dead edges [(0, 1), (19, 22)] ; core 23 ; shed [0]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3] ; CM present but kept: [-11, -12, -19, -27, -67] ; shed but not CM(h=1): 0
+=== p = 283  dim 24  (15s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '30', -7: '21', -11: '60', -16: '251', -28: '122', -163: '21'}
+  flow: dead edges [(0, 1), (15, 19), (21, 23)] ; core 22 ; shed [0, 23]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['30']  CM disc [-4]
+    shed vertex 23  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['21']  CM disc [-7, -163]
+  CM discriminants shed: [-4, -7, -163] ; CM present but kept: [-11, -16, -28] ; shed but not CM(h=1): 0
+=== p = 293  dim 25  (19s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '141', -8: '89', -11: '48', -12: '88', -19: '124', -27: '127', -28: '212', -163: '88'}
+  flow: dead edges [(8, 22), (11, 22), (13, 14), (20, 23), (22, 24)] ; core 22 ; shed [14, 22, 24]
+    shed vertex 14  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['141']  CM disc [-7]
+    shed vertex 22  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '1')  -> j in ['88']  CM disc [-12, -163]
+    shed vertex 24  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -7, -12, -163] ; CM present but kept: [-8, -11, -19, -27, -28] ; shed but not CM(h=1): 0
+=== p = 307  dim 26  (22s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '193', -7: '2', -11: '81', -16: '144', -19: '38', -28: '305'}
+  flow: dead edges [(0, 1), (1, 2), (1, 3), (5, 6), (7, 9), (15, 24)] ; core 23 ; shed [0, 1, 24]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['193']  CM disc [-4]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 2, 0, '1')  -> j in ['144']  CM disc [-16]
+    shed vertex 24  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['2']  CM disc [-7]
+  CM discriminants shed: [-4, -7, -16] ; CM present but kept: [-11, -19, -28] ; shed but not CM(h=1): 0
+=== p = 311  dim 27  (25s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '173', -7: '46', -8: '225', -12: '197', -16: '132', -27: '232', -28: '99', -67: '32', -163: '131'}
+  flow: dead edges [(0, 1), (20, 24), (23, 26)] ; core 24 ; shed [0, 24, 26]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['173']  CM disc [-4]
+    shed vertex 24  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['46']  CM disc [-7]
+    shed vertex 26  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4, -7] ; CM present but kept: [-8, -12, -16, -27, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 313  dim 26  (22s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '68', -28: '200', -43: '129', -67: '61'}
+  flow: dead edges [(0, 1), (1, 2), (1, 4), (5, 7), (6, 8)] ; core 24 ; shed [0, 1]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['68']  CM disc [-7]
+    shed vertex  1  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['200']  CM disc [-28]
+  CM discriminants shed: [-7, -28] ; CM present but kept: [-43, -67] ; shed but not CM(h=1): 0
+=== p = 317  dim 27  (28s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '75', -12: '110', -19: '11', -27: '188', -163: '75'}
+  flow: dead edges [(10, 24), (25, 26)] ; core 26 ; shed [24]
+    shed vertex 24  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3] ; CM present but kept: [-8, -12, -19, -27, -163] ; shed but not CM(h=1): 0
+=== p = 331  dim 28  (33s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '73', -16: '188', -19: '27', -43: '189', -67: '124', -163: '124'}
+  flow: dead edges [(0, 1), (4, 10)] ; core 27 ; shed [0]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['73']  CM disc [-4]
+  CM discriminants shed: [-4] ; CM present but kept: [-16, -19, -43, -67, -163] ; shed but not CM(h=1): 0
+=== p = 337  dim 28  (34s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-11: '258', -19: '226', -67: '312', -163: '88'}
+  flow: dead edges [(3, 6)] ; core 28 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-11, -19, -67, -163] ; shed but not CM(h=1): 0
+=== p = 347  dim 30  (45s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '340', -11: '197', -12: '215', -16: '180', -27: '311', -43: '184', -67: '77'}
+  flow: dead edges [(0, 1), (28, 29)] ; core 28 ; shed [0, 29]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['340']  CM disc [-4]
+    shed vertex 29  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-11, -12, -16, -27, -43, -67] ; shed but not CM(h=1): 0
+=== p = 349  dim 29  (38s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '115', -8: '322', -11: '38', -28: '36', -43: '289', -163: '231'}
+  flow: dead edges [(13, 14), (19, 20), (23, 24), (25, 27), (26, 27), (27, 28)] ; core 27 ; shed [27, 28]
+    shed vertex 27  fingerprint (T2,T3,T5,T7,w)=(0, 0, 0, 1, '1')  -> j in ['36']  CM disc [-28]
+    shed vertex 28  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['115']  CM disc [-7]
+  CM discriminants shed: [-7, -28] ; CM present but kept: [-8, -11, -43, -163] ; shed but not CM(h=1): 0
+=== p = 353  dim 30  (44s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -7: '155', -12: '344', -27: '283', -28: '259', -67: '198', -163: '58'}
+  flow: dead edges [(0, 1), (5, 6), (7, 17), (27, 28)] ; core 28 ; shed [0, 28]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+    shed vertex 28  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['155']  CM disc [-7]
+  CM discriminants shed: [-3, -7] ; CM present but kept: [-12, -27, -28, -67, -163] ; shed but not CM(h=1): 0
+=== p = 359  dim 31  (50s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '292', -8: '102', -11: '260', -12: '150', -16: '296', -27: '211'}
+  flow: dead edges [(0, 1), (4, 7), (29, 30)] ; core 29 ; shed [0, 30]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['292']  CM disc [-4]
+    shed vertex 30  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4] ; CM present but kept: [-8, -11, -12, -16, -27] ; shed but not CM(h=1): 0
+=== p = 367  dim 31  (50s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '260', -7: '295', -8: '293', -16: '135', -28: '315', -67: '46'}
+  flow: dead edges [(0, 1), (2, 7), (19, 20), (24, 28)] ; core 29 ; shed [0, 7]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['260']  CM disc [-4]
+    shed vertex  7  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['295']  CM disc [-7]
+  CM discriminants shed: [-4, -7] ; CM present but kept: [-8, -16, -28, -67] ; shed but not CM(h=1): 0
+=== p = 373  dim 31  (52s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-8: '167', -11: '56', -19: '20', -43: '231', -67: '340'}
+  flow: dead edges [] ; core 31 ; shed []
+  CM discriminants shed: [] ; CM present but kept: [-8, -11, -19, -43, -67] ; shed but not CM(h=1): 0
+=== p = 379  dim 32  (62s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-4: '212', -16: '214', -19: '229', -67: '142'}
+  flow: dead edges [(0, 1), (30, 31)] ; core 31 ; shed [0]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['212']  CM disc [-4]
+  CM discriminants shed: [-4] ; CM present but kept: [-16, -19, -67] ; shed but not CM(h=1): 0
+=== p = 383  dim 33  (65s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -4: '196', -7: '72', -8: '340', -12: '380', -16: '246', -19: '377', -27: '172', -28: '156', -43: '128', -67: '231'}
+  flow: dead edges [(0, 1), (4, 12), (10, 13), (16, 17), (27, 32)] ; core 30 ; shed [0, 12, 32]
+    shed vertex  0  fingerprint (T2,T3,T5,T7,w)=(1, 0, 2, 0, '2')  -> j in ['196']  CM disc [-4]
+    shed vertex 12  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['72']  CM disc [-7]
+    shed vertex 32  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3, -4, -7] ; CM present but kept: [-8, -12, -16, -19, -27, -28, -43, -67] ; shed but not CM(h=1): 0
+=== p = 389  dim 33  (67s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-3: '0', -8: '220', -12: '318', -27: '121', -43: '154', -163: '318'}
+  flow: dead edges [(15, 16), (24, 32)] ; core 32 ; shed [32]
+    shed vertex 32  fingerprint (T2,T3,T5,T7,w)=(0, 1, 0, 2, '3')  -> j in ['0']  CM disc [-3]
+  CM discriminants shed: [-3] ; CM present but kept: [-8, -12, -27, -43, -163] ; shed but not CM(h=1): 0
+=== p = 397  dim 33  (68s) ===
+  Brandt vs j-module: same T2 spectrum True ; same fingerprint multiset True
+  class-number-one CM cells present: {-7: '198', -8: '60', -28: '273'}
+  flow: dead edges [(15, 16), (19, 32), (29, 30)] ; core 32 ; shed [32]
+    shed vertex 32  fingerprint (T2,T3,T5,T7,w)=(2, 0, 0, 1, '1')  -> j in ['198']  CM disc [-7]
+  CM discriminants shed: [-7] ; CM present but kept: [-8, -28] ; shed but not CM(h=1): 0
+done

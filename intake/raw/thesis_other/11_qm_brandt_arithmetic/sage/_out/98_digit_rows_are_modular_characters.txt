@@ -1,0 +1,52 @@
+det A = -768    A*c == rhs: True
+z^4 = omega: True   z^3 = i: True
+   row1 = chi_0 : True
+   row2 = chi_6 : True
+   row5 = Re chi_3 : True
+   row6 = Im chi_3 : True
+   row7 = (chi_0 + w^-1 chi_4 + w^-2 chi_8)/3 : True
+   row8 = (chi_0 + w^-2 chi_4 + w^-4 chi_8)/3 : True
+row3 = k*chi_0: True  row4 = -k*chi_6: True
+AbelianInvariants(SL_2(Z)) = [ 3, 4 ]
+images in Z/12: {'S': 9, 'T': 1, 'ST': 10, '(ST)^2': 8, '-1 = S^2': 6, '(ST)^3': 6}
+relations hold: 4S=0: True   2S = 3(ST): True   S^2 = (ST)^3: True
+<S> -> [0, 3, 6, 9]  <ST> -> [0, 2, 4, 6, 8, 10]  <(ST)^2> -> [0, 4, 8]  <S> cap <ST> -> [0, 6]
+S fixes i: True  ST fixes rho: True  ord S = 4  ord ST = 6  (ST)^3 = -I: True
+
+ m | trivial on <S>=Stab(i) | trivial on <(ST)^2>=rot(rho) | trivial on -1 | used as time-cell row | used as space-cell row
+ 0 |  True |  True |  True |  True |  True
+ 1 | False | False | False | False | False
+ 2 | False | False |  True | False | False
+ 3 | False |  True | False |  True | False
+ 4 |  True | False |  True | False |  True
+ 5 | False | False | False | False | False
+ 6 | False |  True |  True |  True | False
+ 7 | False | False | False | False | False
+ 8 |  True | False |  True | False |  True
+ 9 | False |  True | False |  True | False
+10 | False | False |  True | False | False
+11 | False | False | False | False | False
+rows {0,3,6,9} == characters trivial on the rho-rotation Z/3: True
+rows {0,4,8}   == characters trivial on S = Stab(i): True
+c_k -> (-1)^k c_k  is m -> m+6  (image of -1 = S^2): True    c_k -> i^k c_k is m -> m+3 (image of S^-1 = S^3): True
+  det[thesis (corner chars + g' at {1,-1})] = -768
+  det[corner chars {0,6,3,4} + chi_2 (Re,Im)] = 216
+  det[corner chars {0,6,3,4} + chi_1 (Re,Im)] = -72*z^3 + 144*z + 108
+  det[Stab(i) chars {0,6,3} + g'(1),g'(-1) + chi_2] = 1152*z^3 - 2304*z
+  det[Stab(rho) chars {0,4} + chi_2 + chi_1 + chi_6] = 108
+{
+ "time-cell rows (chars trivial on rot(rho))": {
+  "g(1)": 32,
+  "g(-1)": 122,
+  "Re g(i)": -145,
+  "Im g(i)": -147
+ },
+ "space-cell rows (chars trivial on S)": {
+  "mod3_1": 28,
+  "mod3_2": -125
+ },
+ "centre rows (g' at +-1 = Stab(i) cap Stab(rho))": {
+  "g'(1)": 243,
+  "g'(-1)": -625
+ }
+}

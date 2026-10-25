@@ -1,0 +1,43 @@
+% preamble.tex — additions for the Turok write-up, on top of pandoc's template.
+
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\setkeys{Gin}{keepaspectratio}
+
+% Sections carry their own numbers ("2d.", "4c.") in the heading text, so
+% LaTeX must not add a second set.
+\setcounter{secnumdepth}{0}
+
+% Tier markers: [T] theorem, [C] computation, [I] identification, [open].
+% 472 of them; they are metadata about a claim, not emphasis of it.
+\definecolor{tiergrey}{gray}{0.35}
+\newcommand{\tier}[1]{{\footnotesize\sffamily\color{tiergrey}#1}}
+
+% Ш (Tate–Shafarevich) is present in New Computer Modern; keep a named macro.
+\providecommand{\Sha}{\text{Ш}}
+
+% The prose carries formulae up to 113 characters inline. Let TeX break them.
+\relpenalty=200
+\binoppenalty=300
+\setlength{\emergencystretch}{5em}
+\tolerance=3000
+\allowdisplaybreaks
+
+% Six of the twelve tables are wide (up to 12 columns).
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em plus 0.1em minus 0.1em}
+\linespread{1.04}
+\raggedbottom
+\renewcommand{\floatpagefraction}{0.3}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\apptocmd{\tableofcontents}{\clearpage}{}{}
+
+% Keep paragraphs off the bottom of a page alone.
+\widowpenalty=10000
+\clubpenalty=10000

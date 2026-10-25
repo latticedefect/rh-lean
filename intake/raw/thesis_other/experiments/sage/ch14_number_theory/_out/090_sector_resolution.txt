@@ -1,0 +1,50 @@
+==========================================================================
+090: THE SECTOR RESOLUTION — N-ladder first; T vs D decides
+==========================================================================
+
+[P-0a] the N-LADDER at lambda^2 = 13 (ONE build at N=40, dps=120; sub-blocks for smaller N):
+   build done + CACHED.
+   N=16 : min_+ = -1.30737656119  gap = 8.60834e-32 (sign +1)  within: 4.344e-29 / 1.396e-26
+   N=20 : min_+ = -1.30737656119  gap = 2.1057e-36 (sign +1)  within: 1.557e-33 / 7.515e-31
+   N=24 : min_+ = -1.30737656119  gap = 5.56425e-40 (sign +1)  within: 5.445e-37 / 3.741e-34
+   N=28 : min_+ = -1.30737656119  gap = 2.30868e-43 (sign +1)  within: 2.537e-40 / 2.139e-37
+   N=32 : min_+ = -1.30737656119  gap = 6.70861e-46 (sign +1)  within: 1.010e-42 / 9.468e-40
+   N=36 : min_+ = -1.30737656119  gap = 2.7942e-48 (sign +1)  within: 5.007e-45 / 6.438e-42
+   N=40 : min_+ = -1.30737656119  gap = 3.54217e-50 (sign +1)  within: 7.675e-47 / 1.207e-43
+   |log10 gap| increments per dN=4: ['4.61', '3.58', '3.38', '2.54', '2.38', '1.90']
+   READ: increments shrinking -> CONVERGENT (branch T); steady/growing -> truncation (branch D).
+
+[P-1] Lanczos beta-ladders per sector at (13, N=24), dps 120:
+   even : 24 betas, min = 5.57756e-37, max = 1.34622  [O(1) and bounded away from 0 ==> irreducible Jacobi ==> SIMPLE per sector]
+   odd : 23 betas, min = 3.55784e-34, max = 1.06283  [O(1) and bounded away from 0 ==> irreducible Jacobi ==> SIMPLE per sector]
+
+[V + P-0b] lambda-sweep at N = 24, dps 80 (validation vs 023 at 13 [done above at 120] and 25):
+   lam^2= 8 : gap = 1.60641e-28 (sign +1) within: 0.0000/0.0000
+   lam^2=20 : gap = 1.47511e-48 (sign +1) within: 0.0000/0.0000
+   lam^2=25 : gap = 2.42033e-51 (sign +1) within: 0.0000/0.0000  [VALIDATION vs 023: ratio 1.0001]
+   lam^2=30 : gap = 3.67879e-54 (sign +1) within: 0.0000/0.0000
+   lam^2=13 @N24 (dps120 above): gap = 5.5642e-40  [023: 5.564e-40 -> ratio 1.0000]
+
+[P-2] the resurgence refit (023's 16 points; branch caveat from P-0a applies):
+   F0  power: -S ln(lam) + b              S =   97.371  max|ln-resid| =   7.934
+   F_L boost: -S L + p lnL + b            S =   52.347  max|ln-resid| =   7.910
+   F1  exp-lam: -S lam + p ln lam + b     S =   -4.839  max|ln-resid| =  10.419
+   F2  exp-lam2: -S lam^2 + p ln lam + b  S =   -0.486  max|ln-resid| =  10.932
+
+[P-3 — the repair, per branch (sealed after the table is read)]
+   CCM 2025 SS8's missing step #1 (their words): the smallest eigenvalue
+   must be SIMPLE with EVEN eigenvector. THE DATA above decides:
+   * Branch T (gap converges > 0): the hypothesis HOLDS AS STATED at
+     every finite lambda — the even minimum is strictly below the odd
+     (sign +1), simple within its sector (P-1's Jacobi certificate),
+     with the margin an exponentially small tunneling splitting whose
+     law P-2 fits. The filed "counterexample" becomes the QUANTIFIED
+     MARGIN of their hypothesis.
+   * Branch D (gap -> 0 with N): the limit doublet is exact; the
+     repair = simplicity PER COVER COMPONENT (P-1) + the involution
+     exchange (087a) as the degeneracy's mechanism; Thm 5.10's
+     argument must run inside one component — the CCM SS5 re-read item.
+   EITHER WAY: 009's "mixing" = the eigensolver on sub-resolution
+   gaps (the retroactive instrument lesson #11), and per-sector
+   simplicity stands as the theorem-shaped certificate.
+[JSON -> _out/090_sector_resolution.json]

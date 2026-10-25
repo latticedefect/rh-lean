@@ -1,0 +1,96 @@
+========================================================================
+ WICK ROTATION AND CLOSURE OF QUARK COMPLEX TIMES
+========================================================================
+
+§1 OSCILLATION PERIODS (from imaginary part)
+------------------------------------------------------------
+  up: Im(t) = pi/6 = 0.523599
+    oscillation period = 2*pi / Im(t) = 12.0000
+    = 12 exactly? YES
+    CLOSES after 12 steps = Z_A
+    NO DECAY — pure oscillation — lightest quark
+  down: Im(t) = pi/4 = 0.785398
+    oscillation period = 2*pi / Im(t) = 8.0000
+    = 8 exactly? YES
+    CLOSES after 8 steps = rank(E8)
+    decay per cycle = Re(t) * period = 0.5000 * 8 = 4.0000
+    = sigma1 = 4
+    exp(-decay) = exp(-4.0) = 0.018316
+  strange: Im(t) = 0 — NO OSCILLATION — pure decay
+    Re(t) = 2*ln(phi) = 0.962424
+    exp(-t) = exp(-2*ln(phi)) = 1/phi^2 = 0.381966
+
+§2 THE CLOSURE TABLE
+------------------------------------------------------------
+  quark     | oscillation | closes after | gap (real part)
+  ----------|-------------|--------------|----------------
+  up        | pi/6        | Z_A = 12     | 0 (no gap)
+  down      | pi/4        | rank = 8     | 1/2 (critical line)
+  strange   | NONE        | NEVER        | 2*ln(phi) (full decay)
+
+§3 THE DECAY PER CYCLE IS THE GAP NUMBER
+------------------------------------------------------------
+
+  Down quark: Re(t) * period = 1/2 * 8 = 4 = sigma1 = Bekenstein denom
+  The decay accumulated over one oscillation cycle IS the Brandt trace!
+
+§4 WICK ROTATION (t -> -i*t)
+------------------------------------------------------------
+  up: t = 0.000 + i*0.5236 -> Wick = 0.5236 + i*0.000
+    Wick angle = 0.5236 rad = 30.00 deg
+    360/angle = 12.000
+    12 fit, gap = -0.0000 deg
+    >>> TILES PERFECTLY — no gap
+  down: t = 0.500 + i*0.7854 -> Wick = 0.7854 + i*-0.500
+    Wick angle = 0.7854 rad = 45.00 deg
+    360/angle = 8.000
+    8 fit, gap = 0.0000 deg
+    >>> TILES PERFECTLY — no gap
+  strange: t = 0.962 + i*0.0000 -> Wick = 0.0000 + i*-0.962
+
+§5 THE QUARK GAPS AND THE TETRAHEDRAL GAP
+------------------------------------------------------------
+  Tetrahedral gap: 360 - 5*70.5288 = 7.3561 deg ~ b = 7
+
+  Up quark Wick angle: 30 deg. 12 fit exactly. Gap = 0.
+  -> lightest quark, because NO gap
+
+  Down quark Wick angle: 45 deg. 8 fit exactly.
+  But Re(t) = 1/2 gives DECAY that does NOT close.
+  Decay per cycle = 1/2 * 8 = 4 = sigma1
+  -> massive, because the decay gap = sigma1 per cycle
+
+  Strange: pure decay, no oscillation angle at all.
+  The strange quark has FULLY COLLAPSED — no tiling attempt.
+  -> heaviest light quark
+
+§6 THE GAP-TO-PERIOD RATIO IS THE CRITICAL LINE
+------------------------------------------------------------
+  Down quark: gap/period = sigma1/rank(E8) = 4/8 = 1/2
+  This IS Re(t) = 1/2 = the critical line
+  The mass IS the gap-to-period ratio
+
+  For a MASSLESS particle: gap/period = 0 (no gap, pure oscillation)
+  For the down quark: gap/period = 1/2 (half the cycle is lost to decay)
+  For the strange: gap/period = infinity (no cycle, all decay)
+
+§7 THE MASS GAP AS ANGULAR DEFICIT
+------------------------------------------------------------
+  alpha: 144 - 7 = 137 (the angular deficit is b = 7)
+  down quark: period 8, decay 4, ratio 1/2
+
+  In the quark: mass = decay gap / oscillation period
+  In alpha:     coupling = cavity - frustration
+
+  Both are: (total budget) - (gap that doesnt close)
+  The NUMBER of the gap:
+    alpha:   b = 7 (from tiling: 5 tetra leave 7.36 deg)
+    down:    sigma1 = 4 (from decay: 1/2 * rank = 4)
+    up:      0 (no gap — lightest)
+    strange: 2*ln(phi) = 0.9624 (full decay, no oscillation)
+
+  gap(alpha) / gap(down) = b / sigma1 = 7/4
+  = the ratio of frustration to Bekenstein
+  = the ratio that separates EM from gravity in the Fano partition
+
+========================================================================

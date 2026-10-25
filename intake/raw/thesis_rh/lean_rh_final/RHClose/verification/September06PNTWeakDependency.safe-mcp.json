@@ -1,0 +1,47 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 4096,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06PNTWeakDependency.safe-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PNTCite.lean",
+          "theorem_name": "RiemannHypothesis.PNTCite.psi_div_self_tendsto_one"
+        }
+      },
+      "source_sha256": "2abc1f8ec59c1a83c539d7fffd83f83460cd45e7aac72fd9e6522f55a74a758e",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": [\n    {\n      \"line\": 41,\n      \"pattern\": \"local notation\"\n    }\n  ]\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": [
+            {
+              "line": 41,
+              "pattern": "local notation"
+            }
+          ]
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

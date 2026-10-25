@@ -1,0 +1,40 @@
+=== 1. Kesten-McKay (HY eq. 88) at p = 2 vs. cuspidal Brandt spectra ===
+  int mu_2 dx over [-2,2] = 1.000000004134   (should be 1)
+  N =  1009  dim =   83  max|c| = 1.9877  KS distance to mu_2 = 0.0420   (1.0s)
+  N =  2003  dim =  167  max|c| = 1.9947  KS distance to mu_2 = 0.0242   (0.8s)
+  N =  4001  dim =  333  max|c| = 1.9807  KS distance to mu_2 = 0.0162   (1.8s)
+  N =  8011  dim =  667  max|c| = 1.9929  KS distance to mu_2 = 0.0118   (4.0s)
+  KS distance falls with N: True
+
+--- HY eq. (91): the averaged log of the local factor ---
+      s        KM integral    (p-1)/2 log(..)   graph avg N=8011 graph N=1009
+   1.00    -0.066765696975    -0.066765696312    -0.066927931151  -0.08359509
+   1.25    -0.046270598888    -0.046270599692    -0.046400983732  -0.05991985
+   1.50    -0.032269260017    -0.032269260569    -0.032369341802  -0.04338792
+   2.00    -0.015874348890    -0.015874349157    -0.015930011726  -0.02333011
+   3.00    -0.003921588546    -0.003921588731    -0.003937230243  -0.00739068
+  columns 2 and 3 agree -> HY (90)->(91) holds at p = 2 as an integral identity;
+  column 4 -> the same number is the average of -log(1 - c u + u^2) over the cuspidal
+  eigenvalues of B_2(N), i.e. -(1/dim) log det of the graph's cuspidal Ihara factor at u = 2^{-s}.
+
+=== 2. FKN (5.69): E8 as icosians, the two shells, the Galois involution ===
+  Cartan matrix from (a,b)_tau:
+      2  -1   0   0   0   0   0   0
+     -1   2  -1   0   0   0   0   0
+      0  -1   2  -1   0   0   0   0
+      0   0  -1   2  -1   0   0   0
+      0   0   0  -1   2  -1   0  -1
+      0   0   0   0  -1   2  -1   0
+      0   0   0   0   0  -1   2   0
+      0   0   0   0  -1   0   0   2
+  charpoly matches E8 Cartan matrix: True
+  number of roots generated: 240
+  quaternion norms N(a) = a abar and multiplicities: {'1/2*r5 + 3/2': 120, '1': 120}
+  tau^2 = 1/2*r5 + 3/2 ;  ratio of the two norms = phi^2 : True
+  every root has (a,a)_tau = 2 : True
+  FKN * (Galois sqrt5 -> -sqrt5, with the j<->k swap) maps 120 / 240 roots back into the root set
+  by shell (mapped in / total): {'1/2*r5 + 3/2': [0, 120], '1': [120, 120]}
+  -> the involution fixes the N = 1 shell setwise and sends the N = tau^2 shell to N = sigma^2,
+     outside the lattice: the Wick/Galois face lives on the norm field, not on the lattice.
+
+wrote _out/84_seam_numerics.{txt,json}

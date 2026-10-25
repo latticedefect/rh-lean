@@ -1,0 +1,38 @@
+{
+  "A0_orbit_degrees": [
+    2,
+    12
+  ],
+  "A1_primes_used": 2261,
+  "A2_satake_angles_collected": 31654,
+  "A3_deligne_bound_holds_everywhere": true,
+  "A4_tightest_margin_1_minus_|a|/2sqrt(q)": "0.0015708265",
+  "A5_count_of_exactly_zero_a_q": 2,
+  "A6_zero_fraction": 6.318316800404372e-05,
+  "B1_chi_square": 34.89076538359251,
+  "B2_bins": 30,
+  "B3_chi2_per_dof": 1.2031298408135347,
+  "B4_max_relative_bin_deviation": 0.5570581896420239,
+  "C1_zero_counting": [
+    {
+      "T": 50,
+      "true N(T)": 10,
+      "Riemann-von Mangoldt": 9.4228,
+      "difference S(T)-ish": 0.5772
+    },
+    {
+      "T": 100,
+      "true N(T)": 29,
+      "Riemann-von Mangoldt": 29.0023,
+      "difference S(T)-ish": -0.0023
+    },
+    {
+      "T": 200,
+      "true N(T)": 79,
+      "Riemann-von Mangoldt": 79.1932,
+      "difference S(T)-ish": -0.1932
+    }
+  ],
+  "D1_figure": "_out/220_high_prime_pattern_sato_tate.png",
+  "D2_elapsed_s": "8.1147"
+}

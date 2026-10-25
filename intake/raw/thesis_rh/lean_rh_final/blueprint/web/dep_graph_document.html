@@ -1,0 +1,4350 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dependency graph</title>
+  <meta name="generator" content="plasTeX" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles/theme-white.css" />
+  <link rel="stylesheet" href="styles/dep_graph.css" />
+  
+  <script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">  </script>
+
+
+<link rel="stylesheet" href="styles/extra_styles.css" />
+
+</head>
+
+<body>
+<header>
+  <a class="toc" href="index.html">Home</a>
+  <h1 id="doc_title">Dependencies</h1>
+</header>
+<div class="wrapper">
+<div class="content">
+  <div id="Legend">
+    <span id="legend_title" class="title">Legend
+    <div class="btn">
+       <div class="bar"></div>
+       <div class="bar"></div>
+       <div class="bar"></div>
+    </div></span> 
+    <dl class="legend">
+      
+      <dt>Boxes</dt><dd>definitions</dd>
+      
+      <dt>Ellipses</dt><dd>theorems and lemmas</dd>
+      
+      <dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+      
+      <dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+      
+      <dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+      
+      <dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+      
+      <dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+      
+      <dt>Dark green border</dt><dd>this is in Mathlib</dd>
+      
+    </dl>
+  </div>
+    <div id="graph"></div>
+<div id="statements">
+
+    
+    <div class="dep-modal-container" id="ax:pnt_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="ax:pnt" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">130</span><span class="theorem_thmtitle">PNT — vendored and RETIRED same day</span></div>
+    <div class="thm_thmcontent"><p>\(\psi (x)/x \to 1\) — classical (1896); PrimeNumberTheoremAnd vendored at the byte-identical v4.28 pin; the cite became a theorem in two hours. Trio only. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#ax:pnt">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PNTCite.psi_div_self_tendsto_one">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:certificate_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:certificate" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">82</span></div>
+    <div class="thm_thmcontent"><p>  A <em>window certificate</em> at level \(x\): sectors, nonnegative weights, and the expansion of the Weil form as \(W_x(g) = 2\, \mathrm{poleMoment}(g)^2 + \sum _i w_i\, \mathrm{sector}_i(g)^2\). </p>
+</div>
+
+    <a class="latex_link" href="ch-certificate.html#def:certificate">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.WindowCertificate">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:mirror-mode_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:mirror-mode" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">63</span><span class="definition_thmtitle">The mirror mode</span></div>
+    <div class="thm_thmcontent"><p>\(d = \cosh (w/2)\cdot \beta \) (the pole leg under a smooth edge taper): a proven window at every level, the payment carrier. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#def:mirror-mode">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Payment.mirrorMode">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:rh_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:rh" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">1</span></div>
+    <div class="thm_thmcontent"><p>  The <em>Riemann Hypothesis</em>: every nontrivial zero of the Riemann zeta function (a zero in the open critical strip \(0 \lt  \Re s \lt  1\)) has real part \(\tfrac 12\). </p>
+</div>
+
+    <a class="latex_link" href="ch-root.html#def:rh">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.RiemannHypothesis">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:stability-hyp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:stability-hyp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">2</span></div>
+    <div class="thm_thmcontent"><p>  <em>Vacuum stability</em>: for every level \(x \gt  1\) and every window \(g\) at level \(x\), the Weil form is nonnegative: \(0 \le W_x(g)\). </p>
+</div>
+
+    <a class="latex_link" href="ch-root.html#def:stability-hyp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.StabilityHypothesis">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:surplus-deficit_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:surplus-deficit" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">40</span><span class="definition_thmtitle">Surplus and deficit</span></div>
+    <div class="thm_thmcontent"><p>   The nonnegative split of the spectral side: the surplus (the multiplier’s positive part) and the deficit (its negative part), each an integral of the squared cosine transform against a nonnegative weight. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#def:surplus-deficit">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.deficitForm">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:transport_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:transport" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">43</span><span class="definition_thmtitle">The transport hypothesis</span></div>
+    <div class="thm_thmcontent"><p>   The six conditions of the confluence on one object: a symmetric operator on the Krein space whose spectrum carries the zeros, with reality forced by the signature. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#def:transport">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Transport.TransportHypothesis">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:weilform_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:weilform" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">7</span></div>
+    <div class="thm_thmcontent"><p>  The <em>Weil form</em> \(W_x(g)\): the arithmetic side of the explicit formula — prime sum, archimedean term and pole term — evaluated on the window \(g\). The pole lives <em>inside</em> \(W\) (the convention adjudicated empirically by receipt 152). </p>
+</div>
+
+    <a class="latex_link" href="ch-windows.html#def:weilform">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.weilForm">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:window_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:window" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">6</span></div>
+    <div class="thm_thmcontent"><p>  A <em>window</em> at level \(x \gt  1\): an even, continuous, nonnegative test function supported in \([-\log x, \log x]\), positive at the origin. </p>
+</div>
+
+    <a class="latex_link" href="ch-windows.html#def:window">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.IsWindow">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:xi_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:xi" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">11</span></div>
+    <div class="thm_thmcontent"><p>  \(\xi (s) = \tfrac {s(s-1)}{2}\, \Lambda _0(s) + \tfrac 12\): the entire completion of \(\zeta \), normalized so that its zeros are exactly the nontrivial zeros of \(\zeta \). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#def:xi">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:xiproduct_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:xiproduct" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">16</span></div>
+    <div class="thm_thmcontent"><p>  The genus-one canonical product \(P(s) = \prod _\rho \left[(1 - s/\rho )e^{s/\rho }\right]^{m_\rho }\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#def:xiproduct">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiProduct">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="def:zerotransform_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="def:zerotransform" style="display: none">
+    <div class="thm_thmheading">
+      <span class="definition_thmcaption">
+      Definition
+      </span>
+      <span class="definition_thmlabel">8</span></div>
+    <div class="thm_thmcontent"><p>  The <em>zero transform</em>: the payment a zero \(\rho \) extracts from the window \(g\); the summand of the explicit formula’s zero side. </p>
+</div>
+
+    <a class="latex_link" href="ch-windows.html#def:zerotransform">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.zeroTransform">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:a1_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:a1" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">25</span><span class="lemma_thmtitle">A1: the far-factor bound</span></div>
+    <div class="thm_thmcontent"><p>   \(\lVert \mathrm{xiFactor}\, \rho \, s\rVert \ge e^{-6 m_\rho \lVert s/\rho \rVert ^2}\) for \(\lVert s/\rho \rVert \le 1/3\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:a1">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.norm_xiFactor_ge">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:a2_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:a2" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">26</span><span class="lemma_thmtitle">A2: the telescoped tail</span></div>
+    <div class="thm_thmcontent"><p>   \(\sum _{\lvert \rho \rvert \gt  3r} m_\rho /\lvert \rho \rvert ^2 \le C\log r/r\): the bucket comparison with the exact telescope \(a(n) = (2n+4)2^{-n}\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:a2">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiZeros_tail_sum_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:a3_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:a3" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">27</span><span class="lemma_thmtitle">A3: the far product</span></div>
+    <div class="thm_thmcontent"><p>   The product over zeros beyond \(3r\) is at least \(e^{-Cr\log r}\) on \(\lVert s\rVert \le r\): the uniform partial-product bound passes to the limit along the product filter. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:a3">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.norm_tprod_far_ge">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:assembly_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:assembly" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">24</span><span class="lemma_thmtitle">The assembly</span></div>
+    <div class="thm_thmcontent"><p>   Given constancy of the extension, the factorization follows: equal log-derivatives on the zero-free set give proportionality, and the identity theorem extends it. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:assembly">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct_of_const">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:b_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:b" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">29</span><span class="lemma_thmtitle">B: the good radius</span></div>
+    <div class="thm_thmcontent"><p>   Every window \([r, 2r]\) contains a radius \(R\) with \(|\lVert \rho \rVert - R| \ge c/\log r\) for every zero: pigeonhole on the count. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:b">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.exists_good_radius">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:c_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:c" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">30</span><span class="lemma_thmtitle">C: the near sum</span></div>
+    <div class="thm_thmcontent"><p>   \(\sum _{\lvert \rho \rvert \le 6r} m_\rho /\lvert \rho \rvert \le C\log ^2 r\): per shell the geometric factors cancel, and only \(O(\log r)\) shells are occupied — the source of the estimate’s \(\log ^2\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:c">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiZeros_near_sum_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:cancellation_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:cancellation" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">23</span><span class="lemma_thmtitle">The pole cancellation</span></div>
+    <div class="thm_thmcontent"><p>   At every zero the two \(m_\rho /(s-\rho )\) poles of the log-derivatives cancel: \(h\) has nonnegative order everywhere. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:cancellation">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDeriv_sub_orderAt_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:constancy_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:constancy" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">33</span><span class="lemma_thmtitle">Constancy</span></div>
+    <div class="thm_thmcontent"><p>   Given the good-ball growth bound, the entire extension \(h\) is constant: Morera’s primitive, the per-ball identification \(e^g = c\, Q\) (equal log-derivatives on a ball), Borel–Carathéodory, and the Cauchy estimate on the second derivative, with \(\log ^2 r / r \to 0\) along the good radii. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:constancy">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDerivDiff_const_of_good_growth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:cos-decay_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:cos-decay" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">59</span><span class="lemma_thmtitle">Transform decay</span></div>
+    <div class="thm_thmcontent"><p>The window’s cosine transform decays quadratically: the double integration by parts against the window’s smoothness and compact support. </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#lem:cos-decay">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.cosTransform_sq_decay">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:curvature_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:curvature" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">77</span><span class="lemma_thmtitle">The curvature pair</span></div>
+    <div class="thm_thmcontent"><p>The \(\sigma \)-family kernel and the comb weights carry matching positive second derivatives \((\log n)^2\) — the convexity that pins the minimum at \(\tfrac 12\). </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:curvature">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SigmaCurvature.comb_weight_second_deriv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:decay_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:decay" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">107</span><span class="lemma_thmtitle">Vertical decay</span></div>
+    <div class="thm_thmcontent"><p>\(|M_g(\sigma +i\tau )| \le C/(1+\tau ^2)\) — the window transform’s double-IBP decay, the assembly’s floor. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#lem:decay">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.mellinWindow_decay">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:decay-uniform_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:decay-uniform" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">108</span><span class="lemma_thmtitle">Uniform vertical decay</span></div>
+    <div class="thm_thmcontent"><p>One explicit constant serves every line with real part in \([a,b]\). </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#lem:decay-uniform">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.mellinWindow_decay_uniform">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:dense_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:dense" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">72</span><span class="lemma_thmtitle">The primes are dense in dilations</span></div>
+    <div class="thm_thmcontent"><p>\(\log 2/\log 3 \notin \mathbb {Q}\); prime dilations generate a dense subgroup — the invariance proposition’s engine. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:dense">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.DenseInvariance.log_primes_dense">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:e1-taylor_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:e1-taylor" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">21</span><span class="lemma_thmtitle">The factor’s Taylor bound</span></div>
+    <div class="thm_thmcontent"><p>   \(\lVert (1-z)e^z - 1\rVert \le 3\lVert z\rVert ^2\) for \(\lVert z\rVert \le 1\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:e1-taylor">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.norm_E1_sub_one_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:engine_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:engine" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">18</span><span class="lemma_thmtitle">The engine</span></div>
+    <div class="thm_thmcontent"><p>   \(P'/P(s) = \sum _\rho m_\rho \left(\tfrac {1}{s-\rho } + \tfrac {1}{\rho }\right)\) wherever \(\xi (s) \neq 0\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:engine">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDeriv_xiProduct">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:extension_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:extension" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">19</span><span class="lemma_thmtitle">The entire extension</span></div>
+    <div class="thm_thmcontent"><p>   \(h = \xi '/\xi - P'/P\) extends to an entire function: at every zero the two \(m_\rho /(s-\rho )\) poles cancel exactly, because \(\xi \) and \(P\) carry the same divisor. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:extension">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDerivDiff_analyticOnNhd">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:fg-domination_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:fg-domination" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">128</span><span class="lemma_thmtitle">The domination model, FG-shaped</span></div>
+    <div class="thm_thmcontent"><p>Between teeth, comb growth \(\le \) pole growth — the corpus’s monotone-ratio engine transcribed onto the closed forms; reduced to <span class="ttfamily">sign_ineq</span>. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#lem:fg-domination">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PaymentFG.model_smooth_growth_domination">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:finite-split_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:finite-split" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">28</span><span class="lemma_thmtitle">The finite split</span></div>
+    <div class="thm_thmcontent"><p>   \(P = (\prod _{\rho \in F}) \cdot (\prod _{\rho \notin F})\) for every finite set \(F\) of zeros. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:finite-split">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiProduct_split_finset">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:horizontal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:horizontal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">123</span><span class="lemma_thmtitle">Horizontal segments die</span></div>
+    <div class="thm_thmcontent"><p>The rectangle’s horizontal edges decay like \(T^{-2}\). </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#lem:horizontal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.mellinWindow_horizontal_bound">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:kernel-growth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:kernel-growth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">60</span><span class="lemma_thmtitle">Kernel growth</span></div>
+    <div class="thm_thmcontent"><p>\(k\) grows logarithmically; with the transform decay this makes the archimedean integral absolutely convergent. </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#lem:kernel-growth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.archKernel_growth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:local-fact_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:local-fact" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">22</span><span class="lemma_thmtitle">Local factorization of \(\xi \)</span></div>
+    <div class="thm_thmcontent"><p>   At each zero, \(\xi =_{\mathrm{loc}} (s-\rho )^{m_\rho }\, A\) with \(A\) analytic and nonvanishing: the divisor is the local order. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:local-fact">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_locally_eq_pow_smul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:mellin-critical_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:mellin-critical" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">10</span><span class="lemma_thmtitle">The root on the line is real</span></div>
+    <div class="thm_thmcontent"><p>   On the critical line the Mellin root is the (real) cosine transform: \(\mathrm{mellinWindow}\, g\, (\tfrac 12 + i\tau ) = \widehat{g}_{\cos }(\tau )\). </p>
+</div>
+
+    <a class="latex_link" href="ch-windows.html#lem:mellin-critical">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:minmodulus_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:minmodulus" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">32</span><span class="lemma_thmtitle">The minimum modulus</span></div>
+    <div class="thm_thmcontent"><p>   On good balls, \(\lVert Q\rVert \le \exp (C\, r\log ^2 r)\): every dyadic window \([r, 2r]\) contains a radius \(R\) whose sphere avoids all zero-moduli by \(c/\log r\) (pigeonhole on the count); on that sphere the product splits at \(6r\) — far factors cost \(r\log r\) (telescoped tail), near factors cost \(r\log ^2 r\) (the gap and the first-power shell sum) — and the maximum principle carries the sphere bound into the ball. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:minmodulus">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiQuotient_growth_on_good_balls">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:mirror-margin_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:mirror-margin" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">55</span><span class="lemma_thmtitle">The mirror margin</span></div>
+    <div class="thm_thmcontent"><p>   The mirror margin is eventually nonnegative — the asymptotic half of the payment-mirror program. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#lem:mirror-margin">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.mirror_margin_eventually_nonneg">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:mirror-window_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:mirror-window" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">64</span><span class="lemma_thmtitle">Mirror mode is a window</span></div>
+    <div class="thm_thmcontent">
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:mirror-window">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Payment.isWindow_mirrorMode">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:oscillator_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:oscillator" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">61</span><span class="lemma_thmtitle">The oscillator identity</span></div>
+    <div class="thm_thmcontent"><p>With \(\theta (w) = \tanh (w/2)/2\): \(\theta ^2 + \theta ' = \tfrac 14\) — the near-band operator factors as \(A^\dagger A = -\partial _w^2 + \tfrac 14\), the Casimir/Hilbert–Pólya identity on the window space; the mirror mode \(\cosh (w/2)\) is the ground state (\(A\, \cosh (w/2)=0\)). </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#lem:oscillator">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Oscillator.th_sq_add_deriv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:payment-full_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:payment-full" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">112</span><span class="lemma_thmtitle">The payment socket, record coordinates</span></div>
+    <div class="thm_thmcontent"><p>The mirror mode’s FULL vacuum energy is eventually nonnegative — the far band kept inside, per the fourth catch. OPEN: the B-side composition (margin \(\to 2+\gamma -\ln 4\pi \)). </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#lem:payment-full">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.payment_mirror_full">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:payment-mirror_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:payment-mirror" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">54</span><span class="lemma_thmtitle">The payment mirror — off-path socket</span></div>
+    <div class="thm_thmcontent"><p>The true threshold form of the mirror-carrier payment (\(\exists L_0, \forall L \ge L_0\)): stated, measured (\(L_0 \in (9.5, 12]\)), Lean proof open — the FG three-move target. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#lem:payment-mirror">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.payment_mirror">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:pole-dominates_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:pole-dominates" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">129</span><span class="lemma_thmtitle">The payment’s arithmetic core</span></div>
+    <div class="thm_thmcontent"><p><span class="ttfamily">sign_ineq</span> fully reduced to ONE scalar inequality on three Chebyshev sums; the irreducible input is \(\psi (x)\sim x\) — the Prime Number Theorem, at the \(\sqrt x\)-margin scale. True margin measured \(+0.7\sqrt x\). </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#lem:pole-dominates">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SignReduction.sign_ineq_of_pole_dominates">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:pole-mirror_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:pole-mirror" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">65</span><span class="lemma_thmtitle">The receipt identity</span></div>
+    <div class="thm_thmcontent"><p>\(M_0(d) = \int \cosh ^2(w/2)\, \beta \) — the pole moment of the mirror mode in closed form. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:pole-mirror">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Payment.poleMoment_mirrorMode">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:pole-parity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:pole-parity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">62</span><span class="lemma_thmtitle">The pole parity split</span></div>
+    <div class="thm_thmcontent"><p>The pole term is \(2M_0M_1\): it pays \(+2M_0^2\) in the even sector and \(-2M_0^2\) in the odd — the method of images at the Fricke fixed point. </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#lem:pole-parity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PoleParity.pole_parity_even">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:product-converges_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:product-converges" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">17</span><span class="lemma_thmtitle">Local uniform convergence</span></div>
+    <div class="thm_thmcontent"><p>   The canonical product converges locally uniformly on \(\mathbb {C}\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:product-converges">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiFactor_multipliableLocallyUniformlyOn">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:quotient_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:quotient" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">20</span><span class="lemma_thmtitle">The Hadamard quotient</span></div>
+    <div class="thm_thmcontent"><p>   \(Q = \xi /P\) extends to an entire, nowhere-vanishing function: the meromorphic order of the quotient is zero at every point of \(\mathbb {C}\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:quotient">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiQuotient_ne_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:rank-one_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:rank-one" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">75</span><span class="lemma_thmtitle">Rank-one positivity</span></div>
+    <div class="thm_thmcontent"><p>PSD plus a rank-one perturbation admits no two-dimensional negative subspace — the finite Krein count. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:rank-one">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.RankOne.no_two_dim_negative_of_rank_one_psd">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:saturation_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:saturation" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">76</span><span class="lemma_thmtitle">Saturation kill</span></div>
+    <div class="thm_thmcontent"><p>A vanishing sum of one-signed terms kills every term — the equality-case forcer. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#lem:saturation">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Saturation.term_eq_zero_of_tsum_eq_zero_of_nonpos">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:summable_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:summable" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">15</span><span class="lemma_thmtitle">Convergence</span></div>
+    <div class="thm_thmcontent"><p>   \(\sum _\rho m_\rho /\lvert \rho \rvert ^2 \lt  \infty \). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:summable">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xiZeros_summable_divisor_inv_sq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:wire_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:wire" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">31</span><span class="lemma_thmtitle">The wire</span></div>
+    <div class="thm_thmcontent"><p>   \(\log \)-derivative of the quotient \(=\) the entire extension, everywhere. </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:wire">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDeriv_xiQuotient_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:xi-growth_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:xi-growth" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">13</span><span class="lemma_thmtitle">Growth</span></div>
+    <div class="thm_thmcontent"><p>   \(\lVert \xi (s)\rVert \le \exp (C\, \lVert s\rVert \log \lVert s\rVert )\) for \(\lVert s\rVert \ge 2\): order one, type \(\log \). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:xi-growth">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_growth">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:xi-zero-iff_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:xi-zero-iff" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">12</span><span class="lemma_thmtitle">Zeros</span></div>
+    <div class="thm_thmcontent"><p>   \(\xi (\rho ) = 0\) if and only if \(\rho \) is a nontrivial zero of \(\zeta \). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:xi-zero-iff">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:xi-zerocount_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:xi-zerocount" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">14</span><span class="lemma_thmtitle">Zero count</span></div>
+    <div class="thm_thmcontent"><p>   \(\sum _{\lvert \rho \rvert \le R} m_\rho \le C\, R\log R\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#lem:xi-zerocount">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_zeroCount">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="lem:zerotransform-sq_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="lem:zerotransform-sq" style="display: none">
+    <div class="thm_thmheading">
+      <span class="lemma_thmcaption">
+      Lemma
+      </span>
+      <span class="lemma_thmlabel">9</span><span class="lemma_thmtitle">The square</span></div>
+    <div class="thm_thmcontent"><p>   For every window \(g\) and every \(\rho \in \mathbb {C}\), the zero transform is a perfect square: \(\mathrm{zeroTransform}\, g\, \rho = (\mathrm{mellinWindow}\, g\, \rho )^2\). </p>
+</div>
+
+    <a class="latex_link" href="ch-windows.html#lem:zerotransform-sq">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:archweld_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:archweld" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">58</span><span class="theorem_thmtitle">The arch weld</span></div>
+    <div class="thm_thmcontent"><p>\(k(\tau ) = 2\, \Re \, \mathrm{logDeriv}\, \Gamma _\mathbb {R}(\tfrac 12 + i\tau )\): the tree’s archimedean kernel IS the explicit formula’s \(\Gamma \)-term. </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#thm:archweld">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ArchWeld.archKernel_eq_two_re_logDeriv_Gammaℝ">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:balance_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:balance" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">52</span><span class="theorem_thmtitle">The balance constant</span></div>
+    <div class="thm_thmcontent"><p>The four renormalized line limits sum to \(2 + \gamma - \log 4\pi \gt  0\) — the payment’s exact constant, the \(\lambda _1\) weld. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:balance">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.BalanceLimit.balance_constant">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:bumpdev_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:bumpdev" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">140</span><span class="theorem_thmtitle">The bump development</span></div>
+    <div class="thm_thmcontent"><p>The uniform-in-\(L\) second-derivative \(L^1\) bound for the mirror family — the input both remaining analytic leaves consume. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:bumpdev">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.BumpDev.mirror_secondDeriv_L1_uniform">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:casimir-symbol_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:casimir-symbol" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">120</span><span class="theorem_thmtitle">The Casimir is the pole symbol</span></div>
+    <div class="thm_thmcontent"><p>\((\tfrac 12+it)(1-(\tfrac 12+it)) = \tfrac 14+t^2\) — the recurring quarter tied to \(\zeta \)’s functional-equation variable. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:casimir-symbol">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ConfluenceBridges.casimir_eq_pole_symbol">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:certificate-exists_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:certificate-exists" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">84</span><span class="theorem_thmtitle">Certificate existence</span></div>
+    <div class="thm_thmcontent"><p>  Every level \(x \gt  1\) admits a window certificate. </p>
+</div>
+
+    <a class="latex_link" href="ch-certificate.html#thm:certificate-exists">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:comb-bridge_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:comb-bridge" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">98</span><span class="theorem_thmtitle">The comb bridge</span></div>
+    <div class="thm_thmcontent"><p>\(\Lambda * \sigma _1 = \log * \mathrm{id}\) — the towers’ formal touch point. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:comb-bridge">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.CombBridge.vonMangoldt_mul_sigma_one">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:comb-empty_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:comb-empty" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">109</span><span class="theorem_thmtitle">The comb is empty below the first prime</span></div>
+    <div class="thm_thmcontent"><p>For \(x \lt  2\) the comb has no teeth — Regime II’s arithmetic core. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:comb-empty">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.CombFloor.primeComb_eq_zero_of_lt_two">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:comb-floor_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:comb-floor" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">110</span><span class="theorem_thmtitle">The comb floor</span></div>
+    <div class="thm_thmcontent"><p>\(\sum _{n\le x}\Lambda (n)/\sqrt n \le 2(\log 4 + 4)\sqrt x\) — sharp constant by Abel summation against Chebyshev’s \(\psi \)-bound; zero citations. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:comb-floor">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.CombFloor.sum_vonMangoldt_div_sqrt_le">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:confluence-rh_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:confluence-rh" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">44</span><span class="theorem_thmtitle">The conditional transport</span></div>
+    <div class="thm_thmcontent"><p>   Under the transport hypothesis, every nontrivial zero has real part one half — the confluence route’s conditional RH, proved on the bare trio with no citation. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:confluence-rh">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Transport.riemann_hypothesis_confluence">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:converse_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:converse" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">37</span><span class="theorem_thmtitle">The converse half, weighted</span></div>
+    <div class="thm_thmcontent"><p>   Given the explicit formula, RH implies Stability: on the line every payment is \(m_\rho \) times the square of a real number. </p>
+</div>
+
+    <a class="latex_link" href="ch-retirement.html#thm:converse">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.stability_of_formula_of_rh">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:crit-dict_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:crit-dict" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">119</span><span class="theorem_thmtitle">The criticality dictionary</span></div>
+    <div class="thm_thmcontent"><p>Four \(\sigma = \tfrac 12\) characterizations — AM–GM per place, leg coincidence, mass-gap closure, BBM reality — formally chained as one conjunction: the confluence’s criticality as one kernel object. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:crit-dict">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ConfluenceBridges.criticality_dictionary">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:crystal-deligne_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:crystal-deligne" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">117</span><span class="theorem_thmtitle">Deligne at 167, by certificate</span></div>
+    <div class="thm_thmcontent"><p>The level-167 Ramanujan bound as an LDL\(^{\mathsf T}\) kernel certificate — the crystal’s spectral face, one witness of the generic tower. </p>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:crystal-deligne">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/ClassicalRH.Confluence.RamanujanCertificate.deligne_psd_167'">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:crystal-ward_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:crystal-ward" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">118</span><span class="theorem_thmtitle">The Ward rows</span></div>
+    <div class="thm_thmcontent"><p>Every row of the Brandt literal sums to \(3 = \sigma _1(2)\) — the photon eigenvalue as kernel arithmetic; the crystal end of the sigma spine. </p>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:crystal-ward">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/ClassicalRH.Confluence.PhotonLine.ward_row_sums">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:deficit-paid_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:deficit-paid" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">42</span><span class="theorem_thmtitle">The deficit reduction</span></div>
+    <div class="thm_thmcontent"><p>   If the deficit never exceeds the pole term plus the surplus, Stability holds. This is the socket’s sharpest proved reduction: the remaining mathematics is one integral inequality. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:deficit-paid">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.stability_of_deficit_paid">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:degree-form_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:degree-form" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">70</span><span class="theorem_thmtitle">The degree form</span></div>
+    <div class="thm_thmcontent"><p>The quadratic \(m^2 - amn + qn^2\) is PSD iff its roots lie on the critical circle — Theorem 3.1 as the Hasse Cauchy–Schwarz. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:degree-form">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.psd_iff_roots_on_circle">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:diagonal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:diagonal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">39</span><span class="theorem_thmtitle">Spectral diagonalization</span></div>
+    <div class="thm_thmcontent"><p>   For every level and window, the Weil form equals its spectral diagonal plus the pole term: the autocorrelation collapses against the Dirichlet kernel. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:diagonal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.weilForm_eq_diagonal_plus_pole">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:door-profile_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:door-profile" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">81</span><span class="theorem_thmtitle">The transported profile</span></div>
+    <div class="thm_thmcontent"><p>The magic function’s window image with its two-regime Mellin split at the critical radius \(u = 2\) — the door’s transported object, feeding the certificate program. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:door-profile">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Door.mellin_piece_split">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:emap_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:emap" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">53</span><span class="theorem_thmtitle">The E-map’s dilation intertwining</span></div>
+    <div class="thm_thmcontent"><p>Riemann’s map \(E f(u) = \sqrt u\sum _{n\ge 1} f(nu)\) intertwines every dilation exactly: \(E(f(\lambda \cdot )) = (\sqrt\lambda )^{-1} E f(\lambda \cdot )\) — the invariance proposition’s algebraic engine. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:emap">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.E_map_dilation">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:envelope-glue_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:envelope-glue" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">127</span><span class="theorem_thmtitle">The envelope discharges the socket</span></div>
+    <div class="thm_thmcontent"><p>An eventually-positive envelope floor fills <span class="ttfamily">payment_mirror_full</span>. The glue is kernel arithmetic. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:envelope-glue">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PaymentEnvelope.payment_of_envelope">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:faces_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:faces" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">45</span><span class="theorem_thmtitle">The five faces, kernel-checked</span></div>
+    <div class="thm_thmcontent"><p>   The confluence’s five pillars hold in the kernel: the faces of the one mechanism, checked as a single conjunction. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:faces">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.confluence_faces_kernel">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:formula_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:formula" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">36</span><span class="theorem_thmtitle">The explicit formula on windows</span></div>
+    <div class="thm_thmcontent"><p>   For every level \(x \gt  1\) and window \(g\): \(W_x(g) = \sum _\rho m_\rho \, \Re (\mathrm{zeroTransform}\, g\, \rho )\), with summability carried. Multiplicity-weighted — the derivable form while zero-simplicity is open. </p>
+</div>
+
+    <a class="latex_link" href="ch-retirement.html#thm:formula">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.explicit_formula_windows_weighted">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:gammaside_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:gammaside" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">139</span><span class="theorem_thmtitle">The Gamma side, through the integral</span></div>
+    <div class="thm_thmcontent"><p>The arch block IS \(\int \| M_g(\tfrac 12+i\tau )\| ^2\cdot 2\, \mathrm{Re}\,  \mathrm{logDeriv}\, \Gamma _\mathbb {R}\) — the formula’s \(\Gamma \)-term done. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:gammaside">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ArchWeldForm.archIntegral_eq_normSq_logDeriv">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:golden-e8_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:golden-e8" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">67</span><span class="theorem_thmtitle">Golden terminus, \(E_8\)</span></div>
+    <div class="thm_thmcontent"><p>The order-5 isometry of \(E_8\) with \(\theta ^2 + \theta = 1\), \(\mathrm{tr}\, \theta = -4\), stated against the corpus’s own Gram matrix and checked by the kernel. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:golden-e8">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GoldenTermini.G_E8_eq_corpus_gram">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:golden-leech_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:golden-leech" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">68</span><span class="theorem_thmtitle">Golden terminus, Leech</span></div>
+    <div class="thm_thmcontent"><p>\(\theta _L^2 + \theta _L = 1\) with \(\mathrm{tr}\, \theta _L = -12\) on the corpus’s Leech lattice — the clock at the other terminus. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:golden-leech">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GoldenTerminiLeech.theta_L_golden">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:golden-wedge_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:golden-wedge" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">104</span><span class="theorem_thmtitle">Golden wedge algebra</span></div>
+    <div class="thm_thmcontent"><p>\(\varphi ^4 + \varphi ^{-4} = 7\) — the frustration constant from the golden clock, with the unit obstruction and \(\pi = 5\arccos (\varphi /2)\) beside it. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:golden-wedge">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GoldenAlgebra.phi_pow4_add_inv_pow4">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:gram-witness_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:gram-witness" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">102</span><span class="theorem_thmtitle">The finite Gram skeleton</span></div>
+    <div class="thm_thmcontent"><p>\(M = L^{\mathsf T}L\) makes the quadratic form a sum of squares — the finite (P) shadow. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:gram-witness">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GramWitness.quadform_nonneg_of_factor_witness">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-crown24_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-crown24" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">87</span><span class="theorem_thmtitle">The crown, dimension 24, with uniqueness</span></div>
+    <div class="thm_thmcontent"><p>The packing constant in dimension 24 IS the Leech density, and any periodic packing attaining it is isometric to scaled Leech. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-crown24">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LPBoundEngine.packing_constant_24">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-crown8_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-crown8" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">86</span><span class="theorem_thmtitle">The crown, dimension 8</span></div>
+    <div class="thm_thmcontent"><p>The packing constant in dimension 8 IS the \(E_8\) density — the LP bound met exactly. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-crown8">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LPBoundEngine.packing_constant_8">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-delsarte_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-delsarte" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">92</span><span class="theorem_thmtitle">Delsarte on the sphere</span></div>
+    <div class="thm_thmcontent"><p>The Delsarte LP bound on spherical codes — the ancestor of the one-line-payment mechanism. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-delsarte">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SpherePacking.Dim24.Uniqueness.BS81.delsarte_bound_sphere24_real">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-doublezero_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-doublezero" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">96</span><span class="theorem_thmtitle">Double zeros at the nodes</span></div>
+    <div class="thm_thmcontent"><p>The magic function’s vanishing on even shells — the node anatomy the window certificate transposes. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-doublezero">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-eig_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-eig" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">94</span><span class="theorem_thmtitle">Fourier eigensector, \(+1\)</span></div>
+    <div class="thm_thmcontent"><p>\(\mathcal{F}a = a\): the \(+1\) eigensector by leg permutation — independently corroborated skeleton (external scout, 2026-07-05). </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-eig">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/MagicFunction.a.Fourier.eig_a">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-gsigns_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-gsigns" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">95</span><span class="theorem_thmtitle">The sign conditions at source</span></div>
+    <div class="thm_thmcontent"><p>The \(d{=}8\) magic function’s pointwise sign beyond \(\sqrt2\) — the LP bound’s fuel. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-gsigns">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/MagicFunction.g.CohnElkies.g_cohnElkies₁">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-laplace_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-laplace" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">93</span><span class="theorem_thmtitle">The magic function’s representation</span></div>
+    <div class="thm_thmcontent"><p>\(f\) beyond radius 2 as a Laplace transform of the modular kernel — the transported profile’s source. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-laplace">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SpherePacking.Dim24.LaplaceTmp.f_eq_laplace_A">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-lp_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-lp" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">85</span><span class="theorem_thmtitle">The LP bound, dimension-generic</span></div>
+    <div class="thm_thmcontent"><p>Cohn–Elkies: a Schwartz function with the two sign conditions caps the packing constant in every dimension. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-lp">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LPBoundEngine.lp_bound_generic">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-poisson_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-poisson" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">90</span><span class="theorem_thmtitle">Poisson summation on lattices</span></div>
+    <div class="thm_thmcontent"><p>Poisson summation for Schwartz functions over any full-rank \(\mathbb {Z}\)-lattice — the engine under every theta transform. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-poisson">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SchwartzMap.poissonSummation_lattice">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-rigidity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-rigidity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">97</span><span class="theorem_thmtitle">Rigidity at the crown</span></div>
+    <div class="thm_thmcontent"><p>The unique optimal periodic packing — the \(\forall \)-at-sharpness discharge, the mountain’s template. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-rigidity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SpherePacking.Dim24.Uniqueness.RigidityClassify.CE.leech_unique_optimal_periodic">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-simple_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-simple" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">131</span><span class="theorem_thmtitle">The ground state is simple</span></div>
+    <div class="thm_thmcontent"><p>\(\ker A = \mathrm{span}(\cosh (w/2))\) — the ladder route’s keystone, by the quotient trick. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:ground-simple">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.RouteBridges.ground_state_simple">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-spectrum_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-spectrum" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">89</span><span class="theorem_thmtitle">The sharp edge composes</span></div>
+    <div class="thm_thmcontent"><p>Vanishing forces the even shells, which force the full Leech distance spectrum — the death-by-uniqueness chain, importable whole as the confinement template. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-spectrum">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LPBoundEngine.optimality_forces_distance_spectrum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-theta_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-theta" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">91</span><span class="theorem_thmtitle">The theta S-transform</span></div>
+    <div class="thm_thmcontent"><p>\(\Theta _L(-1/\tau )\) in terms of the dual lattice — the modular transformation, by Poisson. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-theta">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/SpherePacking.Dim24.Uniqueness.RigidityClassify.thetaSeries_transform_S">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ground-vanishing_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ground-vanishing" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">88</span><span class="theorem_thmtitle">Sharpness forces vanishing</span></div>
+    <div class="thm_thmcontent"><p>Equality in the LP bound forces the magic function to vanish on every difference of distinct centers — sharpness is a rigidity statement. </p>
+</div>
+
+    <a class="latex_link" href="sect0001.html#thm:ground-vanishing">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LPBoundEngine.lp_equality_forces_vanishing">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:hadamard_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:hadamard" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">34</span><span class="theorem_thmtitle">Hadamard factorization</span></div>
+    <div class="thm_thmcontent"><p>   \(\xi (s) = e^{A + Bs} \prod _\rho \left[(1-s/\rho )e^{s/\rho }\right]^{m_\rho }\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#thm:hadamard">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:hurwitz-mem_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:hurwitz-mem" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">74</span><span class="theorem_thmtitle">Hurwitz membership</span></div>
+    <div class="thm_thmcontent"><p>The completed Hurwitz zeta is the Mellin transform of the theta kernel — the additive-sector membership through the door. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:hurwitz-mem">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.HurwitzMembership.hurwitzZetaEven_gamma_eq_mellin">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:invariance_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:invariance" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">73</span><span class="theorem_thmtitle">Dilation invariance</span></div>
+    <div class="thm_thmcontent"><p>The closed span of the E-map’s range is invariant under the full dilation group — Lemma A1’s proved half. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:invariance">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.InvarianceProposition.range_invariant_all">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:keystone_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:keystone" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">56</span><span class="theorem_thmtitle">Euler’s digamma series — the keystone</span></div>
+    <div class="thm_thmcontent"><p>\(\psi (w) = -\gamma + \sum _{n\ge 0}\left(\tfrac {1}{n+1} - \tfrac {1}{w+n}\right)\) for \(\Re w \gt  0\): the Weierstrass product for \(1/\Gamma \), assembled from Mathlib’s Euler limit and fired through the log-derivative engine. </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#thm:keystone">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ArchKernel.digamma_eq_neg_gamma_add_tail_series">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:knife_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:knife" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">38</span><span class="theorem_thmtitle">The knife localization</span></div>
+    <div class="thm_thmcontent"><p>  If some nontrivial zero lies off the critical line, there is a window whose Weil form is negative: a window family concentrating at the off-line pair makes its (genuinely negative) payment dominate the remaining zero sum. </p>
+</div>
+
+    <a class="latex_link" href="ch-retirement.html#thm:knife">LaTeX</a>
+    
+    
+  
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:knife-gauss_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:knife-gauss" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">138</span><span class="theorem_thmtitle">The quarter-turn knife</span></div>
+    <div class="thm_thmcontent"><p>At tuned width \(a_0=|\sigma \gamma |/\pi \) the pure Gaussian’s transform at an off-line zero is purely imaginary — Euler’s quarter-turn makes the payment strictly negative. The cos-modulation is the on-line concentrator, not the knife. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:knife-gauss">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.gauss_tuned_purely_imaginary">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:knife-mechanism_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:knife-mechanism" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">101</span><span class="theorem_thmtitle">The knife mechanism</span></div>
+    <div class="thm_thmcontent"><p>An off-line payment is negative iff the window root’s imaginary part beats its real part — \(\mathrm{Re}((a+bi)^2) = a^2 - b^2\), the knife’s proved core. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:knife-mechanism">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.offline_payment_neg_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:ladder-split_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:ladder-split" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">141</span><span class="theorem_thmtitle">The ladder’s base</span></div>
+    <div class="thm_thmcontent"><p>Every window Gram–Schmidts onto the mirror line; with the simple ground state the ladder route’s base is complete. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:ladder-split">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.RouteBridges.mirror_split_decomposition">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:lattice-ef_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:lattice-ef" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">71</span><span class="theorem_thmtitle">The lattice explicit formula</span></div>
+    <div class="thm_thmcontent"><p>For a Schwartz function on the lattice: sum over lattice points \(=\) pole mode \(+\) dual modes (Poisson summation in the tree’s own vocabulary) — the worked template for the \(\zeta \) explicit formula; the lattice vacuum satisfies its own RH trivially. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:lattice-ef">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.LatticeModel.lattice_explicit_formula">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:leftline_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:leftline" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">136</span><span class="theorem_thmtitle">The left line reflects</span></div>
+    <div class="thm_thmcontent"><p>Via \(\xi (1-s)=\xi (s)\) (proved at \(\xi \)-level, new to the tree) the left-line integral is minus the reflected right line. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:leftline">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.leftLine_eq_neg_rightLine_mellin">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:lineshift_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:lineshift" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">124</span><span class="theorem_thmtitle">The line shift</span></div>
+    <div class="thm_thmcontent"><p>Vertical line integrals agree across the strip for analytic window-decay integrands — the contour mechanics’ spine. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:lineshift">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.lineShift_of_differentiable">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:magic-values_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:magic-values" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">79</span><span class="theorem_thmtitle">Magic special values</span></div>
+    <div class="thm_thmcontent"><p>The \(d24\) magic function’s special values in the tree: \(a\) vanishes at the critical radius, with the simple-versus-double zero asymmetry that makes the bound tight. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:magic-values">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.MagicSpecialValues.aRadial_two">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:mass-law_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:mass-law" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">66</span><span class="theorem_thmtitle">The mass law</span></div>
+    <div class="thm_thmcontent"><p>\(\tfrac 12 = K_2/K_3\) (hexagonal over FCC kissing numbers), the mass term \(m(\sigma ) = 6(\sigma - \tfrac 12)\), and the spectral gap \(2|m(\sigma )|\) closes exactly at \(\sigma = \tfrac 12\). </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:mass-law">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.MassTerm.spectralGap_eq_zero_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:mellin-atom_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:mellin-atom" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">125</span><span class="theorem_thmtitle">The Mellin atom</span></div>
+    <div class="thm_thmcontent"><p>\((1/2\pi )\int _\tau M_g(\sigma +i\tau )e^{-i\tau u}\, d\tau = g(u)e^{(\sigma -1/2)u}\) — the formula’s per-term inversion. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:mellin-atom">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.mellinWindow_inversion">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:mirror-density_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:mirror-density" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">111</span><span class="theorem_thmtitle">The mirror’s spectral density</span></div>
+    <div class="thm_thmcontent"><p>The sharp mirror mode’s transform in closed form — the payment margin’s arch integrand is explicit. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:mirror-density">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.MirrorDensity.sharpMirror_cosTransform">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:mirror-split_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:mirror-split" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">50</span><span class="theorem_thmtitle">The mirror split — the knife’s geometry</span></div>
+    <div class="thm_thmcontent"><p>The two reflection legs \(n^{-\sigma }, n^{\sigma -1}\) coincide iff \(\sigma = \tfrac 12\); off the line they are independent and admit a strictly negative direction (\(2\langle a,x\rangle \langle b,x\rangle \lt  0\), strict Cauchy–Schwarz). The critical line is the involution’s fixed axis, as kernel mathematics. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:mirror-split">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.MirrorSplit.legs_coincide_iff_half">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:monster_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:monster" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">134</span><span class="theorem_thmtitle">The Monster bridge</span></div>
+    <div class="thm_thmcontent"><p>The rigidity-FORCED theta coefficient (196560) meets Ogg’s moonshine arithmetic (\(47\cdot 59\cdot 71+1 = 196884\), difference \(12\cdot 27\)) in one composed theorem — two proved routes, one integer. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:monster">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.MonsterBridge.leech_kissing_feeds_moonshine">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:mult-floor_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:mult-floor" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">122</span><span class="theorem_thmtitle">The multiplier’s negative region is bounded</span></div>
+    <div class="thm_thmcontent"><p>\(m_x(\tau ) \gt  0\) beyond an explicit threshold at every level — the comb bound against the arch kernel’s proved growth. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:mult-floor">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.collapsedMultiplier_pos_far">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:near-far_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:near-far" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">48</span><span class="theorem_thmtitle">Face: near/far split</span></div>
+    <div class="thm_thmcontent"><p>   If the near block and the far piece are separately nonnegative, Stability holds; the far piece’s nonnegativity is proved, the near block’s is the open face. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:near-far">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Certificate.stability_of_pieces">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:niven-pillar_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:niven-pillar" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">105</span><span class="theorem_thmtitle">The Niven pillar</span></div>
+    <div class="thm_thmcontent"><p>\(\arccos (1/3)/\pi \notin \mathbb {Q}\) — the tetrahedral gap is incommensurable with the circle; rigidity’s irrational angle. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:niven-pillar">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GoldenAlgebra.arccos_third_div_pi_irrational">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:node-structure_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:node-structure" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">80</span><span class="theorem_thmtitle">Node structure</span></div>
+    <div class="thm_thmcontent"><p>The certificate’s nodes: zeros at every admissible shell with vanishing derivative beyond the first — the interpolation anatomy (CKMRV) as kernel theorems. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:node-structure">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.NodeStructure.node_zero">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:norm-identity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:norm-identity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">47</span><span class="theorem_thmtitle">Face: norm identity</span></div>
+    <div class="thm_thmcontent"><p>   A norm identity representing the Weil form on a seminormed group forces RH through the criterion. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:norm-identity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.rh_of_norm_identity_exists">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:normid-stab_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:normid-stab" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">121</span><span class="theorem_thmtitle">NormIdentity is Stability</span></div>
+    <div class="thm_thmcontent"><p>The (P) clause and the socket are one: \(W = r^2\) pointwise iff \(W \ge 0\) — two named routes formally collapsed. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:normid-stab">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ConfluenceBridges.normIdentity_iff_stability">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:one-line-payment_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:one-line-payment" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">46</span><span class="theorem_thmtitle">Face: one-line payment</span></div>
+    <div class="thm_thmcontent"><p>   If every payment concentrates on the critical line, Stability holds. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:one-line-payment">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.stability_of_one_line_payment">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:packing-cell_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:packing-cell" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">78</span><span class="theorem_thmtitle">The packing cell, \(d = 8\)</span></div>
+    <div class="thm_thmcontent"><p>The magic function’s cell: spatial wall at \(\lVert x\rVert ^2 = 2\), spectral wall, normalization \(g(0) = 1\), and self-dual saturation — the certificate’s \(d8\) anatomy in the tree. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:packing-cell">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PackingCell.cell_saturation_self_dual">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:pentagonal_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:pentagonal" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">132</span><span class="theorem_thmtitle">The pentagonal phase witness</span></div>
+    <div class="thm_thmcontent"><p>The 12-dim pentagonal operator: annihilator \(x(x-2)(x^2+x-1)\), traces, and seven kernel vectors pin the spectrum \(\{ 2, 1/\varphi ^{\times 2}, -\varphi ^{\times 2}, 0^{\times 7}\} \) — the \(\alpha \)-cluster’s 7 emerges spectrally, plain decide. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:pentagonal">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PentagonalPhase.annihilator">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:per-level_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:per-level" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">69</span><span class="theorem_thmtitle">The per-level circle</span></div>
+    <div class="thm_thmcontent"><p>Every cuspidal eigenvalue with \(|\lambda | \le 2\sqrt q\) has its Ihara roots exactly on \(|u| = 1/\sqrt q\) — the graph RH per level, from the degree form’s discriminant. </p>
+</div>
+
+    <a class="latex_link" href="ch-carriers.html#thm:per-level">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PerLevel.cuspidal_on_critical_circle">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:per-place_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:per-place" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">51</span><span class="theorem_thmtitle">Criticality per place</span></div>
+    <div class="thm_thmcontent"><p>\(n^{-\sigma } + n^{\sigma -1} \ge 2n^{-1/2}\) with equality iff \(\sigma = \tfrac 12\) (AM–GM): every prime’s weight is minimal exactly on the critical line. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:per-place">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PerPlace.comb_weight_eq_iff">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:regime-glue_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:regime-glue" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">113</span><span class="theorem_thmtitle">The regime glue</span></div>
+    <div class="thm_thmcontent"><p>Regime I alone discharges the threshold socket — the glue is kernel arithmetic. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:regime-glue">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Payment.payment_mirror_of_large">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:rh_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:rh" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">5</span><span class="theorem_thmtitle">The root</span></div>
+    <div class="thm_thmcontent"><p>   The Riemann Hypothesis holds. </p>
+</div>
+
+    <a class="latex_link" href="ch-root.html#thm:rh">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.riemann_hypothesis">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:rightline_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:rightline" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">135</span><span class="theorem_thmtitle">The right line is the comb</span></div>
+    <div class="thm_thmcontent"><p>The vertical integral against \(-\zeta '/\zeta \)’s Dirichlet series termwise-evaluates to the prime comb — classical weights \(\Lambda (n)n^{-1/2}g(\log n)\) recovered from the atom. </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:rightline">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.GuinandWeil.rightLine_eq_comb">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:route2-close_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:route2-close" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">116</span><span class="theorem_thmtitle">The second route’s close</span></div>
+    <div class="thm_thmcontent"><p>RH from a pointwise square representation of the Weil form — 428’s assembled close, non-vacuous after the weld, on its Weil citation. </p>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:route2-close">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/ClassicalRH.Confluence.CloseTarget.rh_of_norm_identity_exists">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:s4prime_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:s4prime" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">35</span><span class="theorem_thmtitle">The log-derivative form</span></div>
+    <div class="thm_thmcontent"><p>   \(\xi '/\xi (s) = B + \sum _\rho m_\rho \left(\tfrac {1}{s-\rho } + \tfrac {1}{\rho }\right)\) wherever \(\xi (s) \ne 0\). </p>
+</div>
+
+    <a class="latex_link" href="ch-hadamard.html#thm:s4prime">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.logDeriv_xi_eq_add_tsum">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:sigma-spine_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:sigma-spine" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">100</span><span class="theorem_thmtitle">The sigma spine</span></div>
+    <div class="thm_thmcontent"><p>\(L(\sigma _k, s) = \zeta (s)\zeta (s-k)\) for every \(k\) — the whole theta-Eisenstein tower factors through \(\zeta \). </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:sigma-spine">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SigmaSpine.sigma_localization_general">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:sigma-weld_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:sigma-weld" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">99</span><span class="theorem_thmtitle">The sigma-line weld</span></div>
+    <div class="thm_thmcontent"><p>The packing’s Eisenstein \(\sigma _1\) and the comb’s \(\sigma _1\) are ONE Mathlib symbol: \(E_2\)’s q-expansion and \(\Lambda *\sigma _1 = \log *\mathrm{id}\) in one conjunction. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:sigma-weld">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PackingDictionary.sigma_line_weld">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:split-identity_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:split-identity" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">41</span><span class="theorem_thmtitle">The split identity</span></div>
+    <div class="thm_thmcontent"><p>   \(W_x(g) = 2\, \mathrm{poleMoment}(g)^2 + \mathrm{surplus} - \mathrm{deficit}\). </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:split-identity">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Collapse.weilForm_eq_pole_add_surplus_sub_deficit">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:splitsq-bridge_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:splitsq-bridge" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">133</span><span class="theorem_thmtitle">The window is the anomaly-free instance</span></div>
+    <div class="thm_thmcontent"><p>The FE involution carries the window square to itself — the split-square law’s fixed-point instance; the packing root shifts (12/36 anomaly), the window root is invariant: the critical line is the anomaly-free locus. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:splitsq-bridge">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SplitSquareBridge.window_split_square_involution">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:stability_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:stability" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">4</span><span class="theorem_thmtitle">Stability — the open socket</span></div>
+    <div class="thm_thmcontent"><p>   Vacuum stability holds: \(0 \le W_x(g)\) for every level \(x \gt  1\) and every window \(g\). </p>
+</div>
+
+    <a class="latex_link" href="ch-root.html#thm:stability">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.stability">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:stability-of-certificate_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:stability-of-certificate" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">83</span><span class="theorem_thmtitle">Delsarte assembly</span></div>
+    <div class="thm_thmcontent"><p>   If every level \(x \gt  1\) admits a window certificate, Stability holds. </p>
+</div>
+
+    <a class="latex_link" href="ch-certificate.html#thm:stability-of-certificate">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.TheProof.stability_of_certificate">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:tau0_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:tau0" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">57</span><span class="theorem_thmtitle">The unique crossing</span></div>
+    <div class="thm_thmcontent"><p>The archimedean kernel \(k(\tau ) = \Re \psi (\tfrac 14 + i\tau /2) - \log \pi \) is continuous and strictly increasing on \([0,\infty )\), negative at \(0\), unbounded above: it has exactly one root \(\tau _0\). </p>
+</div>
+
+    <a class="latex_link" href="ch-arch.html#thm:tau0">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ArchKernel.existsUnique_archKernel_root">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:uncertainty_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:uncertainty" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">49</span><span class="theorem_thmtitle">The uncertainty dictionary</span></div>
+    <div class="thm_thmcontent"><p>   The dimension-8 uncertainty cell: the packing-side positivity data (cell, parity pair, walls, self-dual saturation) ported and kernel-checked — the door’s positivity carriers. </p>
+</div>
+
+    <a class="latex_link" href="ch-confluence.html#thm:uncertainty">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.UncertaintyDictionary.d8_cell">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:weil-criterion_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:weil-criterion" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">3</span><span class="theorem_thmtitle">Weil’s criterion; the one citation</span></div>
+    <div class="thm_thmcontent"><p>   Vacuum stability implies the Riemann Hypothesis. </p>
+</div>
+
+    <a class="latex_link" href="ch-root.html#thm:weil-criterion">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.weil_criterion_windows">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:weld-stability_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:weld-stability" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">115</span><span class="theorem_thmtitle">Stability transports</span></div>
+    <div class="thm_thmcontent"><p>One Stability hypothesis across both stacks — every proved reduction on either side serves both. </p>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:weld-stability">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SmashDictionary.stability_transport">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:weld-weilform_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:weld-weilform" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">114</span><span class="theorem_thmtitle">The Weil forms are one</span></div>
+    <div class="thm_thmcontent"><p>After the paren fix, ours and 428’s Weil forms are definitionally equal (\(\mathrm{rfl}\)) — six component twins weld beneath it. </p>
+</div>
+
+    <a class="latex_link" href="sect0003.html#thm:weld-weilform">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.SmashDictionary.weilForm_eq">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:winding_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:winding" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">106</span><span class="theorem_thmtitle">The winding face</span></div>
+    <div class="thm_thmcontent"><p>Ramanujan-bounded quadratics have both roots on the critical circle — the integer winding index’s dichotomy. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:winding">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.DressingWinding.root_count_dichotomy">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:zero-entry_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:zero-entry" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">126</span><span class="theorem_thmtitle">The zero-entry is exact</span></div>
+    <div class="thm_thmcontent"><p>The mirror’s autocorrelation vanishes identically at lag \(\log x\) — each new comb tooth enters with zero weight. Proved twice blind. </p>
+</div>
+
+    <a class="latex_link" href="sect0004.html#thm:zero-entry">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.PaymentTeeth.autocorr_mirrorMode_log_self">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:zeroswap_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:zeroswap" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">137</span><span class="theorem_thmtitle">The zero-side swap</span></div>
+    <div class="thm_thmcontent"><p>The integral-sum swap over \(\xi \)’s zeros, proved modulo ONE named estimate (the log-envelope near-pole bound — Guinand–Weil absolute convergence’s analytic core, route documented). </p>
+</div>
+
+    <a class="latex_link" href="sect0005.html#thm:zeroswap">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.Xi.mellinWindow_zero_tsum_swap">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+
+
+    
+    <div class="dep-modal-container" id="thm:zeta-theta_modal">
+      <div class="dep-modal-content">
+          <button class="dep-closebtn">
+<svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        
+  <div class="thm" id="thm:zeta-theta" style="display: none">
+    <div class="thm_thmheading">
+      <span class="theorem_thmcaption">
+      Theorem
+      </span>
+      <span class="theorem_thmlabel">103</span><span class="theorem_thmtitle">Zeta from theta, rank 1</span></div>
+    <div class="thm_thmcontent"><p>\(\hat\zeta (1-s) = \hat\zeta (s)\) — the FE as the rank-1 theta transform, beside rank 4 and rank 24. </p>
+</div>
+
+    <a class="latex_link" href="sect0002.html#thm:zeta-theta">LaTeX</a>
+    
+    
+  <a class="lean_link lean_decl" href="/find/#doc/RiemannHypothesis.ZetaThetaBridge.zeta_functional_equation">Lean</a>
+    
+    
+  
+    
+  </div>
+    
+      </div>
+    </div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"thm:ground-doublezero"	[color=green,		fillcolor="#1CAC78",		label="ground-doublezero",		shape=ellipse,		style=filled];	"lem:assembly"	[color=green,		fillcolor="#1CAC78",		label=assembly,		shape=ellipse,		style=filled];	"thm:hadamard"	[color=green,		fillcolor="#1CAC78",		label=hadamard,		shape=ellipse,		style=filled];	"lem:assembly" -> "thm:hadamard";	"thm:s4prime"	[color=green,		fillcolor="#1CAC78",		label=s4prime,		shape=ellipse,		style=filled];	"thm:hadamard" -> "thm:s4prime";	"thm:formula"	[color=green,		fillcolor="#A3D6FF",		label=formula,		shape=ellipse,		style=filled];	"thm:s4prime" -> "thm:formula";	"thm:route2-close"	[color=green,		fillcolor="#1CAC78",		label="route2-close",		shape=ellipse,		style=filled];	"def:surplus-deficit"	[color=green,		fillcolor="#B0ECA3",		label="surplus-deficit",		shape=box,		style=filled];	"thm:split-identity"	[color=green,		fillcolor="#1CAC78",		label="split-identity",		shape=ellipse,		style=filled];	"def:surplus-deficit" -> "thm:split-identity";	"thm:deficit-paid"	[color=green,		fillcolor="#1CAC78",		label="deficit-paid",		shape=ellipse,		style=filled];	"thm:split-identity" -> "thm:deficit-paid";	"lem:mirror-margin"	[color=green,		fillcolor="#1CAC78",		label="mirror-margin",		shape=ellipse,		style=filled];	"thm:split-identity" -> "lem:mirror-margin";	"thm:uncertainty"	[color=green,		fillcolor="#1CAC78",		label=uncertainty,		shape=ellipse,		style=filled];	"lem:payment-mirror"	[color=green,		fillcolor="#A3D6FF",		label="payment-mirror",		shape=ellipse,		style=filled];	"thm:mass-law"	[color=green,		fillcolor="#1CAC78",		label="mass-law",		shape=ellipse,		style=filled];	"lem:minmodulus"	[color=green,		fillcolor="#1CAC78",		label=minmodulus,		shape=ellipse,		style=filled];	"lem:constancy"	[color=green,		fillcolor="#1CAC78",		label=constancy,		shape=ellipse,		style=filled];	"lem:minmodulus" -> "lem:constancy";	"lem:constancy" -> "thm:hadamard";	"lem:pole-parity"	[color=green,		fillcolor="#1CAC78",		label="pole-parity",		shape=ellipse,		style=filled];	"lem:xi-zerocount"	[color=green,		fillcolor="#1CAC78",		label="xi-zerocount",		shape=ellipse,		style=filled];	"lem:b"	[color=green,		fillcolor="#1CAC78",		label=b,		shape=ellipse,		style=filled];	"lem:xi-zerocount" -> "lem:b";	"lem:summable"	[color=green,		fillcolor="#1CAC78",		label=summable,		shape=ellipse,		style=filled];	"lem:xi-zerocount" -> "lem:summable";	"lem:b" -> "lem:minmodulus";	"lem:a2"	[color=green,		fillcolor="#1CAC78",		label=a2,		shape=ellipse,		style=filled];	"lem:summable" -> "lem:a2";	"lem:c"	[color=green,		fillcolor="#1CAC78",		label=c,		shape=ellipse,		style=filled];	"lem:summable" -> "lem:c";	"lem:product-converges"	[color=green,		fillcolor="#1CAC78",		label="product-converges",		shape=ellipse,		style=filled];	"lem:summable" -> "lem:product-converges";	"lem:a3"	[color=green,		fillcolor="#1CAC78",		label=a3,		shape=ellipse,		style=filled];	"lem:a2" -> "lem:a3";	"lem:a3" -> "lem:minmodulus";	"lem:c" -> "lem:minmodulus";	"lem:finite-split"	[color=green,		fillcolor="#1CAC78",		label="finite-split",		shape=ellipse,		style=filled];	"lem:product-converges" -> "lem:finite-split";	"lem:engine"	[color=green,		fillcolor="#1CAC78",		label=engine,		shape=ellipse,		style=filled];	"lem:product-converges" -> "lem:engine";	"thm:keystone"	[color=green,		fillcolor="#1CAC78",		label=keystone,		shape=ellipse,		style=filled];	"thm:tau0"	[color=green,		fillcolor="#1CAC78",		label=tau0,		shape=ellipse,		style=filled];	"thm:keystone" -> "thm:tau0";	"thm:archweld"	[color=green,		fillcolor="#1CAC78",		label=archweld,		shape=ellipse,		style=filled];	"thm:keystone" -> "thm:archweld";	"lem:kernel-growth"	[color=green,		fillcolor="#1CAC78",		label="kernel-growth",		shape=ellipse,		style=filled];	"thm:tau0" -> "lem:kernel-growth";	"thm:archweld" -> "thm:formula";	"thm:converse"	[color=green,		fillcolor="#9CEC8B",		label=converse,		shape=ellipse,		style=filled];	"thm:formula" -> "thm:converse";	"thm:knife"	[color=blue,		fillcolor="#A3D6FF",		label=knife,		shape=ellipse,		style=filled];	"thm:formula" -> "thm:knife";	"thm:per-level"	[color=green,		fillcolor="#1CAC78",		label="per-level",		shape=ellipse,		style=filled];	"thm:degree-form"	[color=green,		fillcolor="#1CAC78",		label="degree-form",		shape=ellipse,		style=filled];	"thm:degree-form" -> "thm:per-level";	"thm:ground-simple"	[color=green,		fillcolor="#1CAC78",		label="ground-simple",		shape=ellipse,		style=filled];	"thm:ladder-split"	[color=green,		fillcolor="#1CAC78",		label="ladder-split",		shape=ellipse,		style=filled];	"thm:ground-simple" -> "thm:ladder-split";	"thm:gammaside"	[color=green,		fillcolor="#1CAC78",		label=gammaside,		shape=ellipse,		style=filled];	"thm:weld-weilform"	[color=green,		fillcolor="#1CAC78",		label="weld-weilform",		shape=ellipse,		style=filled];	"thm:weld-weilform" -> "thm:route2-close";	"thm:weld-stability"	[color=green,		fillcolor="#1CAC78",		label="weld-stability",		shape=ellipse,		style=filled];	"thm:weld-weilform" -> "thm:weld-stability";	"thm:sigma-weld"	[color=green,		fillcolor="#1CAC78",		label="sigma-weld",		shape=ellipse,		style=filled];	"lem:extension"	[color=green,		fillcolor="#1CAC78",		label=extension,		shape=ellipse,		style=filled];	"lem:quotient"	[color=green,		fillcolor="#1CAC78",		label=quotient,		shape=ellipse,		style=filled];	"lem:extension" -> "lem:quotient";	"lem:quotient" -> "lem:assembly";	"lem:wire"	[color=green,		fillcolor="#1CAC78",		label=wire,		shape=ellipse,		style=filled];	"lem:quotient" -> "lem:wire";	"lem:wire" -> "lem:minmodulus";	"thm:door-profile"	[color=green,		fillcolor="#1CAC78",		label="door-profile",		shape=ellipse,		style=filled];	"thm:certificate-exists"	[color=blue,		fillcolor="#A3D6FF",		label="certificate-exists",		shape=ellipse,		style=filled];	"thm:winding"	[color=green,		fillcolor="#1CAC78",		label=winding,		shape=ellipse,		style=filled];	"lem:finite-split" -> "lem:a3";	"lem:dense"	[color=green,		fillcolor="#1CAC78",		label=dense,		shape=ellipse,		style=filled];	"thm:invariance"	[color=green,		fillcolor="#1CAC78",		label=invariance,		shape=ellipse,		style=filled];	"lem:dense" -> "thm:invariance";	"thm:node-structure"	[color=green,		fillcolor="#1CAC78",		label="node-structure",		shape=ellipse,		style=filled];	"thm:casimir-symbol"	[color=green,		fillcolor="#1CAC78",		label="casimir-symbol",		shape=ellipse,		style=filled];	"thm:envelope-glue"	[color=green,		fillcolor="#9CEC8B",		label="envelope-glue",		shape=ellipse,		style=filled];	"ax:pnt"	[color=green,		fillcolor="#1CAC78",		label=pnt,		shape=ellipse,		style=filled];	"thm:golden-wedge"	[color=green,		fillcolor="#1CAC78",		label="golden-wedge",		shape=ellipse,		style=filled];	"thm:pentagonal"	[color=green,		fillcolor="#1CAC78",		label=pentagonal,		shape=ellipse,		style=filled];	"thm:golden-wedge" -> "thm:pentagonal";	"thm:monster"	[color=green,		fillcolor="#1CAC78",		label=monster,		shape=ellipse,		style=filled];	"thm:pentagonal" -> "thm:monster";	"thm:normid-stab"	[color=green,		fillcolor="#1CAC78",		label="normid-stab",		shape=ellipse,		style=filled];	"thm:sigma-spine"	[color=green,		fillcolor="#1CAC78",		label="sigma-spine",		shape=ellipse,		style=filled];	"thm:crystal-ward"	[color=green,		fillcolor="#1CAC78",		label="crystal-ward",		shape=ellipse,		style=filled];	"thm:sigma-spine" -> "thm:crystal-ward";	"lem:a1"	[color=green,		fillcolor="#1CAC78",		label=a1,		shape=ellipse,		style=filled];	"lem:a1" -> "lem:a3";	"thm:lattice-ef"	[color=green,		fillcolor="#1CAC78",		label="lattice-ef",		shape=ellipse,		style=filled];	"thm:lattice-ef" -> "thm:formula";	"thm:mult-floor"	[color=green,		fillcolor="#1CAC78",		label="mult-floor",		shape=ellipse,		style=filled];	"lem:zerotransform-sq"	[color=green,		fillcolor="#1CAC78",		label="zerotransform-sq",		shape=ellipse,		style=filled];	"lem:zerotransform-sq" -> "thm:converse";	"lem:zerotransform-sq" -> "thm:knife";	"thm:splitsq-bridge"	[color=green,		fillcolor="#1CAC78",		label="splitsq-bridge",		shape=ellipse,		style=filled];	"lem:zerotransform-sq" -> "thm:splitsq-bridge";	"thm:knife-mechanism"	[color=green,		fillcolor="#1CAC78",		label="knife-mechanism",		shape=ellipse,		style=filled];	"lem:zerotransform-sq" -> "thm:knife-mechanism";	"thm:knife-gauss"	[color=green,		fillcolor="#1CAC78",		label="knife-gauss",		shape=ellipse,		style=filled];	"thm:knife-mechanism" -> "thm:knife-gauss";	"def:rh"	[color=green,		fillcolor="#B0ECA3",		label=rh,		shape=box,		style=filled];	"thm:weil-criterion"	[color=green,		fillcolor="#A3D6FF",		label="weil-criterion",		shape=ellipse,		style=filled];	"def:rh" -> "thm:weil-criterion";	"lem:xi-zero-iff"	[color=green,		fillcolor="#1CAC78",		label="xi-zero-iff",		shape=ellipse,		style=filled];	"def:rh" -> "lem:xi-zero-iff";	"thm:confluence-rh"	[color=green,		fillcolor="#1CAC78",		label="confluence-rh",		shape=ellipse,		style=filled];	"def:rh" -> "thm:confluence-rh";	"thm:norm-identity"	[color=green,		fillcolor="#9CEC8B",		label="norm-identity",		shape=ellipse,		style=filled];	"thm:weil-criterion" -> "thm:norm-identity";	"thm:rh"	[color=green,		fillcolor="#9CEC8B",		label=rh,		shape=ellipse,		style=filled];	"thm:weil-criterion" -> "thm:rh";	"lem:xi-zero-iff" -> "lem:extension";	"lem:local-fact"	[color=green,		fillcolor="#1CAC78",		label="local-fact",		shape=ellipse,		style=filled];	"lem:xi-zero-iff" -> "lem:local-fact";	"lem:cancellation"	[color=green,		fillcolor="#1CAC78",		label=cancellation,		shape=ellipse,		style=filled];	"lem:local-fact" -> "lem:cancellation";	"def:weilform"	[color=green,		fillcolor="#B0ECA3",		label=weilform,		shape=box,		style=filled];	"def:weilform" -> "lem:pole-parity";	"def:weilform" -> "thm:formula";	"thm:near-far"	[color=green,		fillcolor="#1CAC78",		label="near-far",		shape=ellipse,		style=filled];	"def:weilform" -> "thm:near-far";	"thm:diagonal"	[color=green,		fillcolor="#1CAC78",		label=diagonal,		shape=ellipse,		style=filled];	"def:weilform" -> "thm:diagonal";	"thm:diagonal" -> "thm:split-identity";	"def:stability-hyp"	[color=green,		fillcolor="#B0ECA3",		label="stability-hyp",		shape=box,		style=filled];	"def:stability-hyp" -> "thm:deficit-paid";	"def:stability-hyp" -> "thm:normid-stab";	"def:stability-hyp" -> "thm:converse";	"def:stability-hyp" -> "thm:weil-criterion";	"def:stability-hyp" -> "thm:near-far";	"thm:stability-of-certificate"	[color=green,		fillcolor="#1CAC78",		label="stability-of-certificate",		shape=ellipse,		style=filled];	"def:stability-hyp" -> "thm:stability-of-certificate";	"thm:one-line-payment"	[color=green,		fillcolor="#1CAC78",		label="one-line-payment",		shape=ellipse,		style=filled];	"def:stability-hyp" -> "thm:one-line-payment";	"thm:stability"	[color=green,		fillcolor="#A3D6FF",		label=stability,		shape=ellipse,		style=filled];	"thm:stability-of-certificate" -> "thm:stability";	"thm:stability" -> "thm:rh";	"def:window"	[color=green,		fillcolor="#B0ECA3",		label=window,		shape=box,		style=filled];	"def:window" -> "lem:zerotransform-sq";	"def:window" -> "thm:diagonal";	"lem:cos-decay"	[color=green,		fillcolor="#1CAC78",		label="cos-decay",		shape=ellipse,		style=filled];	"def:window" -> "lem:cos-decay";	"lem:mirror-window"	[color=green,		fillcolor="#1CAC78",		label="mirror-window",		shape=ellipse,		style=filled];	"def:window" -> "lem:mirror-window";	"lem:mellin-critical"	[color=green,		fillcolor="#1CAC78",		label="mellin-critical",		shape=ellipse,		style=filled];	"def:window" -> "lem:mellin-critical";	"lem:cos-decay" -> "thm:formula";	"lem:mellin-critical" -> "thm:converse";	"def:transport"	[color=green,		fillcolor="#B0ECA3",		label=transport,		shape=box,		style=filled];	"def:transport" -> "thm:confluence-rh";	"thm:faces"	[color=green,		fillcolor="#1CAC78",		label=faces,		shape=ellipse,		style=filled];	"def:transport" -> "thm:faces";	"lem:decay-uniform"	[color=green,		fillcolor="#1CAC78",		label="decay-uniform",		shape=ellipse,		style=filled];	"lem:horizontal"	[color=green,		fillcolor="#1CAC78",		label=horizontal,		shape=ellipse,		style=filled];	"lem:decay-uniform" -> "lem:horizontal";	"thm:lineshift"	[color=green,		fillcolor="#1CAC78",		label=lineshift,		shape=ellipse,		style=filled];	"lem:horizontal" -> "thm:lineshift";	"thm:zero-entry"	[color=green,		fillcolor="#1CAC78",		label="zero-entry",		shape=ellipse,		style=filled];	"thm:zeroswap"	[color=green,		fillcolor="#A3D6FF",		label=zeroswap,		shape=ellipse,		style=filled];	"thm:magic-values"	[color=green,		fillcolor="#1CAC78",		label="magic-values",		shape=ellipse,		style=filled];	"lem:fg-domination"	[color=green,		fillcolor="#1CAC78",		label="fg-domination",		shape=ellipse,		style=filled];	"lem:pole-dominates"	[color=green,		fillcolor="#1CAC78",		label="pole-dominates",		shape=ellipse,		style=filled];	"lem:fg-domination" -> "lem:pole-dominates";	"thm:ground-poisson"	[color=green,		fillcolor="#1CAC78",		label="ground-poisson",		shape=ellipse,		style=filled];	"thm:ground-theta"	[color=green,		fillcolor="#1CAC78",		label="ground-theta",		shape=ellipse,		style=filled];	"thm:ground-poisson" -> "thm:ground-theta";	"thm:zeta-theta"	[color=green,		fillcolor="#1CAC78",		label="zeta-theta",		shape=ellipse,		style=filled];	"thm:ground-theta" -> "thm:zeta-theta";	"thm:ground-gsigns"	[color=green,		fillcolor="#1CAC78",		label="ground-gsigns",		shape=ellipse,		style=filled];	"lem:pole-mirror"	[color=green,		fillcolor="#1CAC78",		label="pole-mirror",		shape=ellipse,		style=filled];	"thm:per-place"	[color=green,		fillcolor="#1CAC78",		label="per-place",		shape=ellipse,		style=filled];	"thm:crit-dict"	[color=green,		fillcolor="#1CAC78",		label="crit-dict",		shape=ellipse,		style=filled];	"thm:per-place" -> "thm:crit-dict";	"lem:saturation"	[color=green,		fillcolor="#1CAC78",		label=saturation,		shape=ellipse,		style=filled];	"thm:emap"	[color=green,		fillcolor="#1CAC78",		label=emap,		shape=ellipse,		style=filled];	"lem:e1-taylor"	[color=green,		fillcolor="#1CAC78",		label="e1-taylor",		shape=ellipse,		style=filled];	"lem:e1-taylor" -> "lem:a1";	"thm:ground-spectrum"	[color=green,		fillcolor="#1CAC78",		label="ground-spectrum",		shape=ellipse,		style=filled];	"thm:ground-rigidity"	[color=green,		fillcolor="#1CAC78",		label="ground-rigidity",		shape=ellipse,		style=filled];	"thm:ground-spectrum" -> "thm:ground-rigidity";	"thm:ground-delsarte"	[color=green,		fillcolor="#1CAC78",		label="ground-delsarte",		shape=ellipse,		style=filled];	"thm:bumpdev"	[color=green,		fillcolor="#1CAC78",		label=bumpdev,		shape=ellipse,		style=filled];	"lem:decay"	[color=green,		fillcolor="#1CAC78",		label=decay,		shape=ellipse,		style=filled];	"lem:decay" -> "lem:decay-uniform";	"lem:decay" -> "thm:zeroswap";	"thm:mellin-atom"	[color=green,		fillcolor="#1CAC78",		label="mellin-atom",		shape=ellipse,		style=filled];	"lem:decay" -> "thm:mellin-atom";	"thm:rightline"	[color=green,		fillcolor="#1CAC78",		label=rightline,		shape=ellipse,		style=filled];	"thm:mellin-atom" -> "thm:rightline";	"thm:mirror-density"	[color=green,		fillcolor="#1CAC78",		label="mirror-density",		shape=ellipse,		style=filled];	"thm:mirror-density" -> "lem:fg-domination";	"lem:payment-full"	[color=green,		fillcolor="#A3D6FF",		label="payment-full",		shape=ellipse,		style=filled];	"thm:mirror-density" -> "lem:payment-full";	"lem:payment-full" -> "thm:envelope-glue";	"def:certificate"	[color=green,		fillcolor="#B0ECA3",		label=certificate,		shape=box,		style=filled];	"def:certificate" -> "thm:certificate-exists";	"def:certificate" -> "thm:stability-of-certificate";	"thm:regime-glue"	[color=green,		fillcolor="#1CAC78",		label="regime-glue",		shape=ellipse,		style=filled];	"thm:golden-e8"	[color=green,		fillcolor="#1CAC78",		label="golden-e8",		shape=ellipse,		style=filled];	"thm:golden-leech"	[color=green,		fillcolor="#1CAC78",		label="golden-leech",		shape=ellipse,		style=filled];	"thm:packing-cell"	[color=green,		fillcolor="#1CAC78",		label="packing-cell",		shape=ellipse,		style=filled];	"thm:packing-cell" -> "thm:door-profile";	"thm:ground-crown8"	[color=green,		fillcolor="#1CAC78",		label="ground-crown8",		shape=ellipse,		style=filled];	"thm:ground-crown24"	[color=green,		fillcolor="#1CAC78",		label="ground-crown24",		shape=ellipse,		style=filled];	"thm:ground-crown24" -> "thm:monster";	"thm:ground-vanishing"	[color=green,		fillcolor="#1CAC78",		label="ground-vanishing",		shape=ellipse,		style=filled];	"thm:ground-crown24" -> "thm:ground-vanishing";	"thm:ground-vanishing" -> "thm:ground-spectrum";	"thm:ground-lp"	[color=green,		fillcolor="#1CAC78",		label="ground-lp",		shape=ellipse,		style=filled];	"thm:ground-lp" -> "thm:ground-crown8";	"thm:ground-lp" -> "thm:ground-crown24";	"thm:crystal-deligne"	[color=green,		fillcolor="#1CAC78",		label="crystal-deligne",		shape=ellipse,		style=filled];	"thm:mirror-split"	[color=green,		fillcolor="#1CAC78",		label="mirror-split",		shape=ellipse,		style=filled];	"thm:mirror-split" -> "thm:splitsq-bridge";	"thm:mirror-split" -> "thm:crit-dict";	"thm:balance"	[color=green,		fillcolor="#1CAC78",		label=balance,		shape=ellipse,		style=filled];	"thm:balance" -> "lem:payment-mirror";	"thm:balance" -> "lem:payment-full";	"lem:engine" -> "lem:extension";	"lem:engine" -> "lem:cancellation";	"def:xiproduct"	[color=green,		fillcolor="#B0ECA3",		label=xiproduct,		shape=box,		style=filled];	"def:xiproduct" -> "lem:product-converges";	"thm:leftline"	[color=green,		fillcolor="#1CAC78",		label=leftline,		shape=ellipse,		style=filled];	"thm:comb-floor"	[color=green,		fillcolor="#1CAC78",		label="comb-floor",		shape=ellipse,		style=filled];	"thm:comb-floor" -> "thm:mult-floor";	"thm:comb-floor" -> "lem:pole-dominates";	"thm:comb-floor" -> "lem:payment-full";	"lem:rank-one"	[color=green,		fillcolor="#1CAC78",		label="rank-one",		shape=ellipse,		style=filled];	"def:zerotransform"	[color=green,		fillcolor="#B0ECA3",		label=zerotransform,		shape=box,		style=filled];	"def:zerotransform" -> "thm:formula";	"def:zerotransform" -> "lem:zerotransform-sq";	"def:zerotransform" -> "lem:mellin-critical";	"def:mirror-mode"	[color=green,		fillcolor="#B0ECA3",		label="mirror-mode",		shape=box,		style=filled];	"def:mirror-mode" -> "lem:payment-mirror";	"def:mirror-mode" -> "thm:ground-simple";	"def:mirror-mode" -> "lem:mirror-window";	"def:mirror-mode" -> "thm:zero-entry";	"def:mirror-mode" -> "lem:pole-mirror";	"def:mirror-mode" -> "thm:bumpdev";	"def:mirror-mode" -> "lem:payment-full";	"lem:xi-growth"	[color=green,		fillcolor="#1CAC78",		label="xi-growth",		shape=ellipse,		style=filled];	"lem:xi-growth" -> "lem:xi-zerocount";	"lem:curvature"	[color=green,		fillcolor="#1CAC78",		label=curvature,		shape=ellipse,		style=filled];	"thm:niven-pillar"	[color=green,		fillcolor="#1CAC78",		label="niven-pillar",		shape=ellipse,		style=filled];	"thm:gram-witness"	[color=green,		fillcolor="#1CAC78",		label="gram-witness",		shape=ellipse,		style=filled];	"def:xi"	[color=green,		fillcolor="#B0ECA3",		label=xi,		shape=box,		style=filled];	"def:xi" -> "lem:xi-zero-iff";	"def:xi" -> "lem:xi-growth";	"lem:oscillator"	[color=green,		fillcolor="#1CAC78",		label=oscillator,		shape=ellipse,		style=filled];	"thm:hurwitz-mem"	[color=green,		fillcolor="#1CAC78",		label="hurwitz-mem",		shape=ellipse,		style=filled];	"thm:ground-eig"	[color=green,		fillcolor="#1CAC78",		label="ground-eig",		shape=ellipse,		style=filled];	"thm:comb-bridge"	[color=green,		fillcolor="#1CAC78",		label="comb-bridge",		shape=ellipse,		style=filled];	"thm:comb-bridge" -> "thm:sigma-weld";	"thm:comb-empty"	[color=green,		fillcolor="#1CAC78",		label="comb-empty",		shape=ellipse,		style=filled];	"thm:comb-empty" -> "lem:payment-full";	"thm:ground-laplace"	[color=green,		fillcolor="#1CAC78",		label="ground-laplace",		shape=ellipse,		style=filled];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+
+</body>
+</html>

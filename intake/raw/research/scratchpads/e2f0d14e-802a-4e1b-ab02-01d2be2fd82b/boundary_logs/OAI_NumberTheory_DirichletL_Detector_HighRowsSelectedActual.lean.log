@@ -1,0 +1,10 @@
+OAI/NumberTheory/DirichletL/Detector/HighRowsSelectedActual.lean:42:93: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  unramifiedSelected_bound (↑(Ideal.absNorm (Ideal.span {p}))) (actualAPhase eta p) (HeckeFamily.elementCoeff eta p)
+    ((actualSextic (Ideal.span {p}) hg) ((Ideal.Quotient.mk (Ideal.span {p})) u)) x w z hQ
+    (actualAPhase_norm_le_one eta p) heta hv hx

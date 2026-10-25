@@ -1,0 +1,45 @@
+[p=20021] cells [25, 32, 1209], units [2, 2, 2], window N = 185, NMAX = 34275
+[p=20021] diagonal pairings G_r(n) are rational integers for all n <= NMAX (exact): True
+[p=20021] G_eta == G_etabar for all n <= NMAX (exact): True
+[p=20021] row 1: G_r(n) = 6 a_eta(n) [a_eta from zeta_{Q(2^(1/3))}/zeta] exactly for 1 <= n < 186 (window N = 185); next failures: [186, 187, 188, 190, 191, 193, 195, 196]
+[p=20021] row 2: G_r(n) = 6 a_eta(n) [a_eta from zeta_{Q(2^(1/3))}/zeta] exactly for 1 <= n < 186 (window N = 185); next failures: [186, 187, 188, 190, 191, 193, 195, 196]
+[p=20021] reduced primitive forms of disc -108: ['x^2 + 27*y^2', '4*x^2 - 2*x*y + 7*y^2', '4*x^2 + 2*x*y + 7*y^2']
+[p=20021] row 0 (trivial): G_0(n) = 3 sum_Q r_Q(n) (class-sum theta of disc -108) exactly for 1 <= n < 186 (window N = 185)
+[p=20021] Dirichlet quotient (G_0/6) / zeta_K on n < N, nonzero terms: [(1, 1.00000000000000), (3, -1.00000000000000), (4, 2.00000000000000), (9, 3.00000000000000), (12, -2.00000000000000), (36, 6.00000000000000)]
+[p=20021] row 0 (trivial): G_0(n) = 6 sum_{d|n} chi_-3(d) [zeta_{Q(omega)} = L(eta_0)] exactly for n < 3; failures: [3, 4, 9, 12, 16, 21, 27, 28]
+[p=20021] row 0 vs the 2,3-removed zeta_K (0 at gcd(n,6) > 1): first failure n = 4
+[p=20021] cross pairings <P_r, M(n) P_s>, r != s: first nonzero n = {'01': 186, '02': 186, '10': 186, '12': 186, '20': 186, '21': 186}
+[p=20021] table n: G_0, 6 zK, G_eta, 6 a_eta, cross01 (X,Y)
+[p=20021]   n=1: 6 6 6 6 (0,0)
+[p=20021]   n=2: 0 0 0 0 (0,0)
+[p=20021]   n=3: 0 6 0 0 (0,0)
+[p=20021]   n=4: 18 6 0 0 (0,0)
+[p=20021]   n=5: 0 0 0 0 (0,0)
+[p=20021]   n=6: 0 0 0 0 (0,0)
+[p=20021]   n=7: 12 12 -6 -6 (0,0)
+[p=20021]   n=8: 0 0 0 0 (0,0)
+[p=20021]   n=9: 18 6 0 0 (0,0)
+[p=20021]   n=10: 0 0 0 0 (0,0)
+[p=20021]   n=11: 0 0 0 0 (0,0)
+[p=20021]   n=12: 0 6 0 0 (0,0)
+[p=20021]   n=184: 0 0 0 0 (0,0)
+[p=20021]   n=185: 0 0 0 0 (0,0)
+[p=20021]   n=186: 4 0 -2 0 (2,2)
+[p=20021]   n=370: 8 0 8 0 (-8,-8)
+[p=20021]   n=555: 0 0 0 0 (0,0)
+[p=20021] photon check: sum_b M(n)_{ab}/u_b = sigma_1(n) for a in cells, 1 <= n <= 60: exact, all
+[p=20021] Hecke relation <T(m)P_r, T(n)P_s> = sum_{d|(m,n)} d <P_r, T(mn/d^2) P_s>, all r, s, m, n <= 30: max |dev| = 9.61e-14 (worst (0, 2, 24, 24))
+[p=20021] row 0: <P,P> = 6, photon weight |<v,P>|^2/<v,v> = 0.01078921079, cusp mass = 5.98921078921; max_{2<=n<=34275} |cusp(n)|/(d(n) sqrt(n) cuspmass) = 0.4988 at n = 4; violations: 0
+[p=20021]     max ratio over 2 <= n <= 185: 0.4988
+[p=20021]     max ratio over 2 <= n <= 740: 0.4988
+[p=20021]     max ratio over 2 <= n <= 34275: 0.4988
+[p=20021] row 1: <P,P> = 6, photon weight |<v,P>|^2/<v,v> = 0, cusp mass = 6; max_{2<=n<=34275} |cusp(n)|/(d(n) sqrt(n) cuspmass) = 0.1890 at n = 7; violations: 0
+[p=20021]     max ratio over 2 <= n <= 185: 0.1890
+[p=20021]     max ratio over 2 <= n <= 740: 0.1890
+[p=20021]     max ratio over 2 <= n <= 34275: 0.1890
+[p=20021] row 2: <P,P> = 6, photon weight |<v,P>|^2/<v,v> = 0, cusp mass = 6; max_{2<=n<=34275} |cusp(n)|/(d(n) sqrt(n) cuspmass) = 0.1890 at n = 7; violations: 0
+[p=20021]     max ratio over 2 <= n <= 185: 0.1890
+[p=20021]     max ratio over 2 <= n <= 740: 0.1890
+[p=20021]     max ratio over 2 <= n <= 34275: 0.1890
+[p=20021] cusp(0): photon constant check G_0(0) - 9*mass/mass = 0 (theta constant term of the cusp part)
+[p=20021] wrote rows_20021.npz

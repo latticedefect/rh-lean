@@ -1,0 +1,15 @@
+loading 40 zeta zeros...
+  done, 1.4s
+t=-0.500  prime=1.4759918648e-06  zero=1.4759918648e-06  rel=5.09e-20  (77.5s, total 78.9s)
+t=-0.300  prime=5.0383264791e-07  zero=5.0383264791e-07  rel=1.74e-19  (58.5s, total 137.4s)
+t=-0.150  prime=1.2080141031e-07  zero=1.2080141031e-07  rel=8.77e-19  (14.2s, total 151.6s)
+t=-0.050  prime=1.3040997443e-08  zero=1.3040997443e-08  rel=7.02e-18  (13.7s, total 165.3s)
+t=+0.000  prime=7.1893627458e-26  zero=1.4585182629e-48  rel=4.93e+22  (13.7s, total 179.0s)
+t=+0.050  prime=1.2660344019e-08  zero=1.2660344019e-08  rel=4.84e-18  (13.7s, total 192.7s)
+t=+0.150  prime=1.1052573528e-07  zero=1.1052573528e-07  rel=9.79e-19  (13.3s, total 206.1s)
+t=+0.300  prime=4.2168035974e-07  zero=4.2168035974e-07  rel=1.56e-19  (16.6s, total 222.7s)
+t=+0.500  prime=1.0962397923e-06  zero=1.0962397923e-06  rel=8.66e-20  (13.6s, total 236.3s)
+prime fit c0..c4: [np.float64(2.6802242159163645e-15), np.float64(-2.5329750459496064e-11), np.float64(5.140224534329643e-06), np.float64(-1.5210591891546219e-06), np.float64(1.6826301422880535e-08)]
+zero  fit c0..c4: [np.float64(2.6802242159163645e-15), np.float64(-2.5329750459496064e-11), np.float64(5.140224534329643e-06), np.float64(-1.5210591891546219e-06), np.float64(1.6826301422880535e-08)]
+c4 prime=1.682630e-08  c4 zero=1.682630e-08  rel=0.00e+00
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/281_compression_well_family.json  236.5s

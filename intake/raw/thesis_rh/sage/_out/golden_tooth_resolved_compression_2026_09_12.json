@@ -1,0 +1,3796 @@
+{
+  "all_pass": true,
+  "checks_passed": 924,
+  "checks": [
+    "23_golden_nonempty",
+    "23_golden_even_dimension",
+    "23_golden_metric_positive",
+    "23_2_invariant",
+    "23_2_selfadjoint",
+    "23_2_whitened_symmetric",
+    "23_2_golden_laplacian_nonnegative",
+    "23_4_invariant",
+    "23_4_selfadjoint",
+    "23_4_whitened_symmetric",
+    "23_4_golden_laplacian_nonnegative",
+    "23_8_invariant",
+    "23_8_selfadjoint",
+    "23_8_whitened_symmetric",
+    "23_8_golden_laplacian_nonnegative",
+    "23_16_invariant",
+    "23_16_selfadjoint",
+    "23_16_whitened_symmetric",
+    "23_16_golden_laplacian_nonnegative",
+    "23_3_invariant",
+    "23_3_selfadjoint",
+    "23_3_whitened_symmetric",
+    "23_3_golden_laplacian_nonnegative",
+    "23_9_invariant",
+    "23_9_selfadjoint",
+    "23_9_whitened_symmetric",
+    "23_9_golden_laplacian_nonnegative",
+    "23_5_invariant",
+    "23_5_selfadjoint",
+    "23_5_whitened_symmetric",
+    "23_5_golden_laplacian_nonnegative",
+    "23_7_invariant",
+    "23_7_selfadjoint",
+    "23_7_whitened_symmetric",
+    "23_7_golden_laplacian_nonnegative",
+    "23_11_invariant",
+    "23_11_selfadjoint",
+    "23_11_whitened_symmetric",
+    "23_11_golden_laplacian_nonnegative",
+    "23_13_invariant",
+    "23_13_selfadjoint",
+    "23_13_whitened_symmetric",
+    "23_13_golden_laplacian_nonnegative",
+    "23_17_invariant",
+    "23_17_selfadjoint",
+    "23_17_whitened_symmetric",
+    "23_17_golden_laplacian_nonnegative",
+    "23_19_invariant",
+    "23_19_selfadjoint",
+    "23_19_whitened_symmetric",
+    "23_19_golden_laplacian_nonnegative",
+    "23_23_invariant",
+    "23_23_selfadjoint",
+    "23_23_whitened_symmetric",
+    "23_23_golden_laplacian_nonnegative",
+    "23_all_saved_targets_fan_pall_feasible",
+    "67_golden_nonempty",
+    "67_golden_even_dimension",
+    "67_golden_metric_positive",
+    "67_2_invariant",
+    "67_2_selfadjoint",
+    "67_2_whitened_symmetric",
+    "67_2_golden_laplacian_nonnegative",
+    "67_4_invariant",
+    "67_4_selfadjoint",
+    "67_4_whitened_symmetric",
+    "67_4_golden_laplacian_nonnegative",
+    "67_8_invariant",
+    "67_8_selfadjoint",
+    "67_8_whitened_symmetric",
+    "67_8_golden_laplacian_nonnegative",
+    "67_16_invariant",
+    "67_16_selfadjoint",
+    "67_16_whitened_symmetric",
+    "67_16_golden_laplacian_nonnegative",
+    "67_32_invariant",
+    "67_32_selfadjoint",
+    "67_32_whitened_symmetric",
+    "67_32_golden_laplacian_nonnegative",
+    "67_64_invariant",
+    "67_64_selfadjoint",
+    "67_64_whitened_symmetric",
+    "67_64_golden_laplacian_nonnegative",
+    "67_3_invariant",
+    "67_3_selfadjoint",
+    "67_3_whitened_symmetric",
+    "67_3_golden_laplacian_nonnegative",
+    "67_9_invariant",
+    "67_9_selfadjoint",
+    "67_9_whitened_symmetric",
+    "67_9_golden_laplacian_nonnegative",
+    "67_27_invariant",
+    "67_27_selfadjoint",
+    "67_27_whitened_symmetric",
+    "67_27_golden_laplacian_nonnegative",
+    "67_5_invariant",
+    "67_5_selfadjoint",
+    "67_5_whitened_symmetric",
+    "67_5_golden_laplacian_nonnegative",
+    "67_25_invariant",
+    "67_25_selfadjoint",
+    "67_25_whitened_symmetric",
+    "67_25_golden_laplacian_nonnegative",
+    "67_7_invariant",
+    "67_7_selfadjoint",
+    "67_7_whitened_symmetric",
+    "67_7_golden_laplacian_nonnegative",
+    "67_49_invariant",
+    "67_49_selfadjoint",
+    "67_49_whitened_symmetric",
+    "67_49_golden_laplacian_nonnegative",
+    "67_11_invariant",
+    "67_11_selfadjoint",
+    "67_11_whitened_symmetric",
+    "67_11_golden_laplacian_nonnegative",
+    "67_13_invariant",
+    "67_13_selfadjoint",
+    "67_13_whitened_symmetric",
+    "67_13_golden_laplacian_nonnegative",
+    "67_17_invariant",
+    "67_17_selfadjoint",
+    "67_17_whitened_symmetric",
+    "67_17_golden_laplacian_nonnegative",
+    "67_19_invariant",
+    "67_19_selfadjoint",
+    "67_19_whitened_symmetric",
+    "67_19_golden_laplacian_nonnegative",
+    "67_23_invariant",
+    "67_23_selfadjoint",
+    "67_23_whitened_symmetric",
+    "67_23_golden_laplacian_nonnegative",
+    "67_29_invariant",
+    "67_29_selfadjoint",
+    "67_29_whitened_symmetric",
+    "67_29_golden_laplacian_nonnegative",
+    "67_31_invariant",
+    "67_31_selfadjoint",
+    "67_31_whitened_symmetric",
+    "67_31_golden_laplacian_nonnegative",
+    "67_37_invariant",
+    "67_37_selfadjoint",
+    "67_37_whitened_symmetric",
+    "67_37_golden_laplacian_nonnegative",
+    "67_41_invariant",
+    "67_41_selfadjoint",
+    "67_41_whitened_symmetric",
+    "67_41_golden_laplacian_nonnegative",
+    "67_43_invariant",
+    "67_43_selfadjoint",
+    "67_43_whitened_symmetric",
+    "67_43_golden_laplacian_nonnegative",
+    "67_47_invariant",
+    "67_47_selfadjoint",
+    "67_47_whitened_symmetric",
+    "67_47_golden_laplacian_nonnegative",
+    "67_53_invariant",
+    "67_53_selfadjoint",
+    "67_53_whitened_symmetric",
+    "67_53_golden_laplacian_nonnegative",
+    "67_59_invariant",
+    "67_59_selfadjoint",
+    "67_59_whitened_symmetric",
+    "67_59_golden_laplacian_nonnegative",
+    "67_61_invariant",
+    "67_61_selfadjoint",
+    "67_61_whitened_symmetric",
+    "67_61_golden_laplacian_nonnegative",
+    "67_67_invariant",
+    "67_67_selfadjoint",
+    "67_67_whitened_symmetric",
+    "67_67_golden_laplacian_nonnegative",
+    "67_all_saved_targets_fan_pall_feasible",
+    "107_golden_nonempty",
+    "107_golden_even_dimension",
+    "107_golden_metric_positive",
+    "107_2_invariant",
+    "107_2_selfadjoint",
+    "107_2_whitened_symmetric",
+    "107_2_golden_laplacian_nonnegative",
+    "107_4_invariant",
+    "107_4_selfadjoint",
+    "107_4_whitened_symmetric",
+    "107_4_golden_laplacian_nonnegative",
+    "107_8_invariant",
+    "107_8_selfadjoint",
+    "107_8_whitened_symmetric",
+    "107_8_golden_laplacian_nonnegative",
+    "107_16_invariant",
+    "107_16_selfadjoint",
+    "107_16_whitened_symmetric",
+    "107_16_golden_laplacian_nonnegative",
+    "107_32_invariant",
+    "107_32_selfadjoint",
+    "107_32_whitened_symmetric",
+    "107_32_golden_laplacian_nonnegative",
+    "107_64_invariant",
+    "107_64_selfadjoint",
+    "107_64_whitened_symmetric",
+    "107_64_golden_laplacian_nonnegative",
+    "107_3_invariant",
+    "107_3_selfadjoint",
+    "107_3_whitened_symmetric",
+    "107_3_golden_laplacian_nonnegative",
+    "107_9_invariant",
+    "107_9_selfadjoint",
+    "107_9_whitened_symmetric",
+    "107_9_golden_laplacian_nonnegative",
+    "107_27_invariant",
+    "107_27_selfadjoint",
+    "107_27_whitened_symmetric",
+    "107_27_golden_laplacian_nonnegative",
+    "107_81_invariant",
+    "107_81_selfadjoint",
+    "107_81_whitened_symmetric",
+    "107_81_golden_laplacian_nonnegative",
+    "107_5_invariant",
+    "107_5_selfadjoint",
+    "107_5_whitened_symmetric",
+    "107_5_golden_laplacian_nonnegative",
+    "107_25_invariant",
+    "107_25_selfadjoint",
+    "107_25_whitened_symmetric",
+    "107_25_golden_laplacian_nonnegative",
+    "107_7_invariant",
+    "107_7_selfadjoint",
+    "107_7_whitened_symmetric",
+    "107_7_golden_laplacian_nonnegative",
+    "107_49_invariant",
+    "107_49_selfadjoint",
+    "107_49_whitened_symmetric",
+    "107_49_golden_laplacian_nonnegative",
+    "107_11_invariant",
+    "107_11_selfadjoint",
+    "107_11_whitened_symmetric",
+    "107_11_golden_laplacian_nonnegative",
+    "107_13_invariant",
+    "107_13_selfadjoint",
+    "107_13_whitened_symmetric",
+    "107_13_golden_laplacian_nonnegative",
+    "107_17_invariant",
+    "107_17_selfadjoint",
+    "107_17_whitened_symmetric",
+    "107_17_golden_laplacian_nonnegative",
+    "107_19_invariant",
+    "107_19_selfadjoint",
+    "107_19_whitened_symmetric",
+    "107_19_golden_laplacian_nonnegative",
+    "107_23_invariant",
+    "107_23_selfadjoint",
+    "107_23_whitened_symmetric",
+    "107_23_golden_laplacian_nonnegative",
+    "107_29_invariant",
+    "107_29_selfadjoint",
+    "107_29_whitened_symmetric",
+    "107_29_golden_laplacian_nonnegative",
+    "107_31_invariant",
+    "107_31_selfadjoint",
+    "107_31_whitened_symmetric",
+    "107_31_golden_laplacian_nonnegative",
+    "107_37_invariant",
+    "107_37_selfadjoint",
+    "107_37_whitened_symmetric",
+    "107_37_golden_laplacian_nonnegative",
+    "107_41_invariant",
+    "107_41_selfadjoint",
+    "107_41_whitened_symmetric",
+    "107_41_golden_laplacian_nonnegative",
+    "107_43_invariant",
+    "107_43_selfadjoint",
+    "107_43_whitened_symmetric",
+    "107_43_golden_laplacian_nonnegative",
+    "107_47_invariant",
+    "107_47_selfadjoint",
+    "107_47_whitened_symmetric",
+    "107_47_golden_laplacian_nonnegative",
+    "107_53_invariant",
+    "107_53_selfadjoint",
+    "107_53_whitened_symmetric",
+    "107_53_golden_laplacian_nonnegative",
+    "107_59_invariant",
+    "107_59_selfadjoint",
+    "107_59_whitened_symmetric",
+    "107_59_golden_laplacian_nonnegative",
+    "107_61_invariant",
+    "107_61_selfadjoint",
+    "107_61_whitened_symmetric",
+    "107_61_golden_laplacian_nonnegative",
+    "107_67_invariant",
+    "107_67_selfadjoint",
+    "107_67_whitened_symmetric",
+    "107_67_golden_laplacian_nonnegative",
+    "107_71_invariant",
+    "107_71_selfadjoint",
+    "107_71_whitened_symmetric",
+    "107_71_golden_laplacian_nonnegative",
+    "107_73_invariant",
+    "107_73_selfadjoint",
+    "107_73_whitened_symmetric",
+    "107_73_golden_laplacian_nonnegative",
+    "107_79_invariant",
+    "107_79_selfadjoint",
+    "107_79_whitened_symmetric",
+    "107_79_golden_laplacian_nonnegative",
+    "107_83_invariant",
+    "107_83_selfadjoint",
+    "107_83_whitened_symmetric",
+    "107_83_golden_laplacian_nonnegative",
+    "107_89_invariant",
+    "107_89_selfadjoint",
+    "107_89_whitened_symmetric",
+    "107_89_golden_laplacian_nonnegative",
+    "107_97_invariant",
+    "107_97_selfadjoint",
+    "107_97_whitened_symmetric",
+    "107_97_golden_laplacian_nonnegative",
+    "107_101_invariant",
+    "107_101_selfadjoint",
+    "107_101_whitened_symmetric",
+    "107_101_golden_laplacian_nonnegative",
+    "107_103_invariant",
+    "107_103_selfadjoint",
+    "107_103_whitened_symmetric",
+    "107_103_golden_laplacian_nonnegative",
+    "107_107_invariant",
+    "107_107_selfadjoint",
+    "107_107_whitened_symmetric",
+    "107_107_golden_laplacian_nonnegative",
+    "107_all_saved_targets_fan_pall_feasible",
+    "167_golden_nonempty",
+    "167_golden_even_dimension",
+    "167_golden_metric_positive",
+    "167_2_invariant",
+    "167_2_selfadjoint",
+    "167_2_whitened_symmetric",
+    "167_2_golden_laplacian_nonnegative",
+    "167_4_invariant",
+    "167_4_selfadjoint",
+    "167_4_whitened_symmetric",
+    "167_4_golden_laplacian_nonnegative",
+    "167_8_invariant",
+    "167_8_selfadjoint",
+    "167_8_whitened_symmetric",
+    "167_8_golden_laplacian_nonnegative",
+    "167_16_invariant",
+    "167_16_selfadjoint",
+    "167_16_whitened_symmetric",
+    "167_16_golden_laplacian_nonnegative",
+    "167_32_invariant",
+    "167_32_selfadjoint",
+    "167_32_whitened_symmetric",
+    "167_32_golden_laplacian_nonnegative",
+    "167_64_invariant",
+    "167_64_selfadjoint",
+    "167_64_whitened_symmetric",
+    "167_64_golden_laplacian_nonnegative",
+    "167_128_invariant",
+    "167_128_selfadjoint",
+    "167_128_whitened_symmetric",
+    "167_128_golden_laplacian_nonnegative",
+    "167_3_invariant",
+    "167_3_selfadjoint",
+    "167_3_whitened_symmetric",
+    "167_3_golden_laplacian_nonnegative",
+    "167_9_invariant",
+    "167_9_selfadjoint",
+    "167_9_whitened_symmetric",
+    "167_9_golden_laplacian_nonnegative",
+    "167_27_invariant",
+    "167_27_selfadjoint",
+    "167_27_whitened_symmetric",
+    "167_27_golden_laplacian_nonnegative",
+    "167_81_invariant",
+    "167_81_selfadjoint",
+    "167_81_whitened_symmetric",
+    "167_81_golden_laplacian_nonnegative",
+    "167_5_invariant",
+    "167_5_selfadjoint",
+    "167_5_whitened_symmetric",
+    "167_5_golden_laplacian_nonnegative",
+    "167_25_invariant",
+    "167_25_selfadjoint",
+    "167_25_whitened_symmetric",
+    "167_25_golden_laplacian_nonnegative",
+    "167_125_invariant",
+    "167_125_selfadjoint",
+    "167_125_whitened_symmetric",
+    "167_125_golden_laplacian_nonnegative",
+    "167_7_invariant",
+    "167_7_selfadjoint",
+    "167_7_whitened_symmetric",
+    "167_7_golden_laplacian_nonnegative",
+    "167_49_invariant",
+    "167_49_selfadjoint",
+    "167_49_whitened_symmetric",
+    "167_49_golden_laplacian_nonnegative",
+    "167_11_invariant",
+    "167_11_selfadjoint",
+    "167_11_whitened_symmetric",
+    "167_11_golden_laplacian_nonnegative",
+    "167_121_invariant",
+    "167_121_selfadjoint",
+    "167_121_whitened_symmetric",
+    "167_121_golden_laplacian_nonnegative",
+    "167_13_invariant",
+    "167_13_selfadjoint",
+    "167_13_whitened_symmetric",
+    "167_13_golden_laplacian_nonnegative",
+    "167_17_invariant",
+    "167_17_selfadjoint",
+    "167_17_whitened_symmetric",
+    "167_17_golden_laplacian_nonnegative",
+    "167_19_invariant",
+    "167_19_selfadjoint",
+    "167_19_whitened_symmetric",
+    "167_19_golden_laplacian_nonnegative",
+    "167_23_invariant",
+    "167_23_selfadjoint",
+    "167_23_whitened_symmetric",
+    "167_23_golden_laplacian_nonnegative",
+    "167_29_invariant",
+    "167_29_selfadjoint",
+    "167_29_whitened_symmetric",
+    "167_29_golden_laplacian_nonnegative",
+    "167_31_invariant",
+    "167_31_selfadjoint",
+    "167_31_whitened_symmetric",
+    "167_31_golden_laplacian_nonnegative",
+    "167_37_invariant",
+    "167_37_selfadjoint",
+    "167_37_whitened_symmetric",
+    "167_37_golden_laplacian_nonnegative",
+    "167_41_invariant",
+    "167_41_selfadjoint",
+    "167_41_whitened_symmetric",
+    "167_41_golden_laplacian_nonnegative",
+    "167_43_invariant",
+    "167_43_selfadjoint",
+    "167_43_whitened_symmetric",
+    "167_43_golden_laplacian_nonnegative",
+    "167_47_invariant",
+    "167_47_selfadjoint",
+    "167_47_whitened_symmetric",
+    "167_47_golden_laplacian_nonnegative",
+    "167_53_invariant",
+    "167_53_selfadjoint",
+    "167_53_whitened_symmetric",
+    "167_53_golden_laplacian_nonnegative",
+    "167_59_invariant",
+    "167_59_selfadjoint",
+    "167_59_whitened_symmetric",
+    "167_59_golden_laplacian_nonnegative",
+    "167_61_invariant",
+    "167_61_selfadjoint",
+    "167_61_whitened_symmetric",
+    "167_61_golden_laplacian_nonnegative",
+    "167_67_invariant",
+    "167_67_selfadjoint",
+    "167_67_whitened_symmetric",
+    "167_67_golden_laplacian_nonnegative",
+    "167_71_invariant",
+    "167_71_selfadjoint",
+    "167_71_whitened_symmetric",
+    "167_71_golden_laplacian_nonnegative",
+    "167_73_invariant",
+    "167_73_selfadjoint",
+    "167_73_whitened_symmetric",
+    "167_73_golden_laplacian_nonnegative",
+    "167_79_invariant",
+    "167_79_selfadjoint",
+    "167_79_whitened_symmetric",
+    "167_79_golden_laplacian_nonnegative",
+    "167_83_invariant",
+    "167_83_selfadjoint",
+    "167_83_whitened_symmetric",
+    "167_83_golden_laplacian_nonnegative",
+    "167_89_invariant",
+    "167_89_selfadjoint",
+    "167_89_whitened_symmetric",
+    "167_89_golden_laplacian_nonnegative",
+    "167_97_invariant",
+    "167_97_selfadjoint",
+    "167_97_whitened_symmetric",
+    "167_97_golden_laplacian_nonnegative",
+    "167_101_invariant",
+    "167_101_selfadjoint",
+    "167_101_whitened_symmetric",
+    "167_101_golden_laplacian_nonnegative",
+    "167_103_invariant",
+    "167_103_selfadjoint",
+    "167_103_whitened_symmetric",
+    "167_103_golden_laplacian_nonnegative",
+    "167_107_invariant",
+    "167_107_selfadjoint",
+    "167_107_whitened_symmetric",
+    "167_107_golden_laplacian_nonnegative",
+    "167_109_invariant",
+    "167_109_selfadjoint",
+    "167_109_whitened_symmetric",
+    "167_109_golden_laplacian_nonnegative",
+    "167_113_invariant",
+    "167_113_selfadjoint",
+    "167_113_whitened_symmetric",
+    "167_113_golden_laplacian_nonnegative",
+    "167_127_invariant",
+    "167_127_selfadjoint",
+    "167_127_whitened_symmetric",
+    "167_127_golden_laplacian_nonnegative",
+    "167_131_invariant",
+    "167_131_selfadjoint",
+    "167_131_whitened_symmetric",
+    "167_131_golden_laplacian_nonnegative",
+    "167_137_invariant",
+    "167_137_selfadjoint",
+    "167_137_whitened_symmetric",
+    "167_137_golden_laplacian_nonnegative",
+    "167_139_invariant",
+    "167_139_selfadjoint",
+    "167_139_whitened_symmetric",
+    "167_139_golden_laplacian_nonnegative",
+    "167_149_invariant",
+    "167_149_selfadjoint",
+    "167_149_whitened_symmetric",
+    "167_149_golden_laplacian_nonnegative",
+    "167_151_invariant",
+    "167_151_selfadjoint",
+    "167_151_whitened_symmetric",
+    "167_151_golden_laplacian_nonnegative",
+    "167_157_invariant",
+    "167_157_selfadjoint",
+    "167_157_whitened_symmetric",
+    "167_157_golden_laplacian_nonnegative",
+    "167_163_invariant",
+    "167_163_selfadjoint",
+    "167_163_whitened_symmetric",
+    "167_163_golden_laplacian_nonnegative",
+    "167_167_invariant",
+    "167_167_selfadjoint",
+    "167_167_whitened_symmetric",
+    "167_167_golden_laplacian_nonnegative",
+    "167_all_saved_targets_fan_pall_feasible",
+    "383_golden_nonempty",
+    "383_golden_even_dimension",
+    "383_golden_metric_positive",
+    "383_2_invariant",
+    "383_2_selfadjoint",
+    "383_2_whitened_symmetric",
+    "383_2_golden_laplacian_nonnegative",
+    "383_4_invariant",
+    "383_4_selfadjoint",
+    "383_4_whitened_symmetric",
+    "383_4_golden_laplacian_nonnegative",
+    "383_8_invariant",
+    "383_8_selfadjoint",
+    "383_8_whitened_symmetric",
+    "383_8_golden_laplacian_nonnegative",
+    "383_16_invariant",
+    "383_16_selfadjoint",
+    "383_16_whitened_symmetric",
+    "383_16_golden_laplacian_nonnegative",
+    "383_32_invariant",
+    "383_32_selfadjoint",
+    "383_32_whitened_symmetric",
+    "383_32_golden_laplacian_nonnegative",
+    "383_64_invariant",
+    "383_64_selfadjoint",
+    "383_64_whitened_symmetric",
+    "383_64_golden_laplacian_nonnegative",
+    "383_128_invariant",
+    "383_128_selfadjoint",
+    "383_128_whitened_symmetric",
+    "383_128_golden_laplacian_nonnegative",
+    "383_256_invariant",
+    "383_256_selfadjoint",
+    "383_256_whitened_symmetric",
+    "383_256_golden_laplacian_nonnegative",
+    "383_3_invariant",
+    "383_3_selfadjoint",
+    "383_3_whitened_symmetric",
+    "383_3_golden_laplacian_nonnegative",
+    "383_9_invariant",
+    "383_9_selfadjoint",
+    "383_9_whitened_symmetric",
+    "383_9_golden_laplacian_nonnegative",
+    "383_27_invariant",
+    "383_27_selfadjoint",
+    "383_27_whitened_symmetric",
+    "383_27_golden_laplacian_nonnegative",
+    "383_81_invariant",
+    "383_81_selfadjoint",
+    "383_81_whitened_symmetric",
+    "383_81_golden_laplacian_nonnegative",
+    "383_243_invariant",
+    "383_243_selfadjoint",
+    "383_243_whitened_symmetric",
+    "383_243_golden_laplacian_nonnegative",
+    "383_5_invariant",
+    "383_5_selfadjoint",
+    "383_5_whitened_symmetric",
+    "383_5_golden_laplacian_nonnegative",
+    "383_25_invariant",
+    "383_25_selfadjoint",
+    "383_25_whitened_symmetric",
+    "383_25_golden_laplacian_nonnegative",
+    "383_125_invariant",
+    "383_125_selfadjoint",
+    "383_125_whitened_symmetric",
+    "383_125_golden_laplacian_nonnegative",
+    "383_7_invariant",
+    "383_7_selfadjoint",
+    "383_7_whitened_symmetric",
+    "383_7_golden_laplacian_nonnegative",
+    "383_49_invariant",
+    "383_49_selfadjoint",
+    "383_49_whitened_symmetric",
+    "383_49_golden_laplacian_nonnegative",
+    "383_343_invariant",
+    "383_343_selfadjoint",
+    "383_343_whitened_symmetric",
+    "383_343_golden_laplacian_nonnegative",
+    "383_11_invariant",
+    "383_11_selfadjoint",
+    "383_11_whitened_symmetric",
+    "383_11_golden_laplacian_nonnegative",
+    "383_121_invariant",
+    "383_121_selfadjoint",
+    "383_121_whitened_symmetric",
+    "383_121_golden_laplacian_nonnegative",
+    "383_13_invariant",
+    "383_13_selfadjoint",
+    "383_13_whitened_symmetric",
+    "383_13_golden_laplacian_nonnegative",
+    "383_169_invariant",
+    "383_169_selfadjoint",
+    "383_169_whitened_symmetric",
+    "383_169_golden_laplacian_nonnegative",
+    "383_17_invariant",
+    "383_17_selfadjoint",
+    "383_17_whitened_symmetric",
+    "383_17_golden_laplacian_nonnegative",
+    "383_289_invariant",
+    "383_289_selfadjoint",
+    "383_289_whitened_symmetric",
+    "383_289_golden_laplacian_nonnegative",
+    "383_19_invariant",
+    "383_19_selfadjoint",
+    "383_19_whitened_symmetric",
+    "383_19_golden_laplacian_nonnegative",
+    "383_361_invariant",
+    "383_361_selfadjoint",
+    "383_361_whitened_symmetric",
+    "383_361_golden_laplacian_nonnegative",
+    "383_23_invariant",
+    "383_23_selfadjoint",
+    "383_23_whitened_symmetric",
+    "383_23_golden_laplacian_nonnegative",
+    "383_29_invariant",
+    "383_29_selfadjoint",
+    "383_29_whitened_symmetric",
+    "383_29_golden_laplacian_nonnegative",
+    "383_31_invariant",
+    "383_31_selfadjoint",
+    "383_31_whitened_symmetric",
+    "383_31_golden_laplacian_nonnegative",
+    "383_37_invariant",
+    "383_37_selfadjoint",
+    "383_37_whitened_symmetric",
+    "383_37_golden_laplacian_nonnegative",
+    "383_41_invariant",
+    "383_41_selfadjoint",
+    "383_41_whitened_symmetric",
+    "383_41_golden_laplacian_nonnegative",
+    "383_43_invariant",
+    "383_43_selfadjoint",
+    "383_43_whitened_symmetric",
+    "383_43_golden_laplacian_nonnegative",
+    "383_47_invariant",
+    "383_47_selfadjoint",
+    "383_47_whitened_symmetric",
+    "383_47_golden_laplacian_nonnegative",
+    "383_53_invariant",
+    "383_53_selfadjoint",
+    "383_53_whitened_symmetric",
+    "383_53_golden_laplacian_nonnegative",
+    "383_59_invariant",
+    "383_59_selfadjoint",
+    "383_59_whitened_symmetric",
+    "383_59_golden_laplacian_nonnegative",
+    "383_61_invariant",
+    "383_61_selfadjoint",
+    "383_61_whitened_symmetric",
+    "383_61_golden_laplacian_nonnegative",
+    "383_67_invariant",
+    "383_67_selfadjoint",
+    "383_67_whitened_symmetric",
+    "383_67_golden_laplacian_nonnegative",
+    "383_71_invariant",
+    "383_71_selfadjoint",
+    "383_71_whitened_symmetric",
+    "383_71_golden_laplacian_nonnegative",
+    "383_73_invariant",
+    "383_73_selfadjoint",
+    "383_73_whitened_symmetric",
+    "383_73_golden_laplacian_nonnegative",
+    "383_79_invariant",
+    "383_79_selfadjoint",
+    "383_79_whitened_symmetric",
+    "383_79_golden_laplacian_nonnegative",
+    "383_83_invariant",
+    "383_83_selfadjoint",
+    "383_83_whitened_symmetric",
+    "383_83_golden_laplacian_nonnegative",
+    "383_89_invariant",
+    "383_89_selfadjoint",
+    "383_89_whitened_symmetric",
+    "383_89_golden_laplacian_nonnegative",
+    "383_97_invariant",
+    "383_97_selfadjoint",
+    "383_97_whitened_symmetric",
+    "383_97_golden_laplacian_nonnegative",
+    "383_101_invariant",
+    "383_101_selfadjoint",
+    "383_101_whitened_symmetric",
+    "383_101_golden_laplacian_nonnegative",
+    "383_103_invariant",
+    "383_103_selfadjoint",
+    "383_103_whitened_symmetric",
+    "383_103_golden_laplacian_nonnegative",
+    "383_107_invariant",
+    "383_107_selfadjoint",
+    "383_107_whitened_symmetric",
+    "383_107_golden_laplacian_nonnegative",
+    "383_109_invariant",
+    "383_109_selfadjoint",
+    "383_109_whitened_symmetric",
+    "383_109_golden_laplacian_nonnegative",
+    "383_113_invariant",
+    "383_113_selfadjoint",
+    "383_113_whitened_symmetric",
+    "383_113_golden_laplacian_nonnegative",
+    "383_127_invariant",
+    "383_127_selfadjoint",
+    "383_127_whitened_symmetric",
+    "383_127_golden_laplacian_nonnegative",
+    "383_131_invariant",
+    "383_131_selfadjoint",
+    "383_131_whitened_symmetric",
+    "383_131_golden_laplacian_nonnegative",
+    "383_137_invariant",
+    "383_137_selfadjoint",
+    "383_137_whitened_symmetric",
+    "383_137_golden_laplacian_nonnegative",
+    "383_139_invariant",
+    "383_139_selfadjoint",
+    "383_139_whitened_symmetric",
+    "383_139_golden_laplacian_nonnegative",
+    "383_149_invariant",
+    "383_149_selfadjoint",
+    "383_149_whitened_symmetric",
+    "383_149_golden_laplacian_nonnegative",
+    "383_151_invariant",
+    "383_151_selfadjoint",
+    "383_151_whitened_symmetric",
+    "383_151_golden_laplacian_nonnegative",
+    "383_157_invariant",
+    "383_157_selfadjoint",
+    "383_157_whitened_symmetric",
+    "383_157_golden_laplacian_nonnegative",
+    "383_163_invariant",
+    "383_163_selfadjoint",
+    "383_163_whitened_symmetric",
+    "383_163_golden_laplacian_nonnegative",
+    "383_167_invariant",
+    "383_167_selfadjoint",
+    "383_167_whitened_symmetric",
+    "383_167_golden_laplacian_nonnegative",
+    "383_173_invariant",
+    "383_173_selfadjoint",
+    "383_173_whitened_symmetric",
+    "383_173_golden_laplacian_nonnegative",
+    "383_179_invariant",
+    "383_179_selfadjoint",
+    "383_179_whitened_symmetric",
+    "383_179_golden_laplacian_nonnegative",
+    "383_181_invariant",
+    "383_181_selfadjoint",
+    "383_181_whitened_symmetric",
+    "383_181_golden_laplacian_nonnegative",
+    "383_191_invariant",
+    "383_191_selfadjoint",
+    "383_191_whitened_symmetric",
+    "383_191_golden_laplacian_nonnegative",
+    "383_193_invariant",
+    "383_193_selfadjoint",
+    "383_193_whitened_symmetric",
+    "383_193_golden_laplacian_nonnegative",
+    "383_197_invariant",
+    "383_197_selfadjoint",
+    "383_197_whitened_symmetric",
+    "383_197_golden_laplacian_nonnegative",
+    "383_199_invariant",
+    "383_199_selfadjoint",
+    "383_199_whitened_symmetric",
+    "383_199_golden_laplacian_nonnegative",
+    "383_211_invariant",
+    "383_211_selfadjoint",
+    "383_211_whitened_symmetric",
+    "383_211_golden_laplacian_nonnegative",
+    "383_223_invariant",
+    "383_223_selfadjoint",
+    "383_223_whitened_symmetric",
+    "383_223_golden_laplacian_nonnegative",
+    "383_227_invariant",
+    "383_227_selfadjoint",
+    "383_227_whitened_symmetric",
+    "383_227_golden_laplacian_nonnegative",
+    "383_229_invariant",
+    "383_229_selfadjoint",
+    "383_229_whitened_symmetric",
+    "383_229_golden_laplacian_nonnegative",
+    "383_233_invariant",
+    "383_233_selfadjoint",
+    "383_233_whitened_symmetric",
+    "383_233_golden_laplacian_nonnegative",
+    "383_239_invariant",
+    "383_239_selfadjoint",
+    "383_239_whitened_symmetric",
+    "383_239_golden_laplacian_nonnegative",
+    "383_241_invariant",
+    "383_241_selfadjoint",
+    "383_241_whitened_symmetric",
+    "383_241_golden_laplacian_nonnegative",
+    "383_251_invariant",
+    "383_251_selfadjoint",
+    "383_251_whitened_symmetric",
+    "383_251_golden_laplacian_nonnegative",
+    "383_257_invariant",
+    "383_257_selfadjoint",
+    "383_257_whitened_symmetric",
+    "383_257_golden_laplacian_nonnegative",
+    "383_263_invariant",
+    "383_263_selfadjoint",
+    "383_263_whitened_symmetric",
+    "383_263_golden_laplacian_nonnegative",
+    "383_269_invariant",
+    "383_269_selfadjoint",
+    "383_269_whitened_symmetric",
+    "383_269_golden_laplacian_nonnegative",
+    "383_271_invariant",
+    "383_271_selfadjoint",
+    "383_271_whitened_symmetric",
+    "383_271_golden_laplacian_nonnegative",
+    "383_277_invariant",
+    "383_277_selfadjoint",
+    "383_277_whitened_symmetric",
+    "383_277_golden_laplacian_nonnegative",
+    "383_281_invariant",
+    "383_281_selfadjoint",
+    "383_281_whitened_symmetric",
+    "383_281_golden_laplacian_nonnegative",
+    "383_283_invariant",
+    "383_283_selfadjoint",
+    "383_283_whitened_symmetric",
+    "383_283_golden_laplacian_nonnegative",
+    "383_293_invariant",
+    "383_293_selfadjoint",
+    "383_293_whitened_symmetric",
+    "383_293_golden_laplacian_nonnegative",
+    "383_307_invariant",
+    "383_307_selfadjoint",
+    "383_307_whitened_symmetric",
+    "383_307_golden_laplacian_nonnegative",
+    "383_311_invariant",
+    "383_311_selfadjoint",
+    "383_311_whitened_symmetric",
+    "383_311_golden_laplacian_nonnegative",
+    "383_313_invariant",
+    "383_313_selfadjoint",
+    "383_313_whitened_symmetric",
+    "383_313_golden_laplacian_nonnegative",
+    "383_317_invariant",
+    "383_317_selfadjoint",
+    "383_317_whitened_symmetric",
+    "383_317_golden_laplacian_nonnegative",
+    "383_331_invariant",
+    "383_331_selfadjoint",
+    "383_331_whitened_symmetric",
+    "383_331_golden_laplacian_nonnegative",
+    "383_337_invariant",
+    "383_337_selfadjoint",
+    "383_337_whitened_symmetric",
+    "383_337_golden_laplacian_nonnegative",
+    "383_347_invariant",
+    "383_347_selfadjoint",
+    "383_347_whitened_symmetric",
+    "383_347_golden_laplacian_nonnegative",
+    "383_349_invariant",
+    "383_349_selfadjoint",
+    "383_349_whitened_symmetric",
+    "383_349_golden_laplacian_nonnegative",
+    "383_353_invariant",
+    "383_353_selfadjoint",
+    "383_353_whitened_symmetric",
+    "383_353_golden_laplacian_nonnegative",
+    "383_359_invariant",
+    "383_359_selfadjoint",
+    "383_359_whitened_symmetric",
+    "383_359_golden_laplacian_nonnegative",
+    "383_367_invariant",
+    "383_367_selfadjoint",
+    "383_367_whitened_symmetric",
+    "383_367_golden_laplacian_nonnegative",
+    "383_373_invariant",
+    "383_373_selfadjoint",
+    "383_373_whitened_symmetric",
+    "383_373_golden_laplacian_nonnegative",
+    "383_379_invariant",
+    "383_379_selfadjoint",
+    "383_379_whitened_symmetric",
+    "383_379_golden_laplacian_nonnegative",
+    "383_383_invariant",
+    "383_383_selfadjoint",
+    "383_383_whitened_symmetric",
+    "383_383_golden_laplacian_nonnegative",
+    "383_all_saved_targets_fan_pall_feasible"
+  ],
+  "source_sha256": "57663cbd13cf0aab088debf7406a111e3ed0d8ad1835adc1dc0f2d2db6942de4",
+  "target_source": "lean_rh_final/RHClose/verification/September06PolyaComparisonProbe.json",
+  "target_source_sha256": "34ffa9b38d3d69d6b93d39466b71325c5fe2abb5afe2a59aa16e137232ea70ce",
+  "target_probe_source": "lean_rh_final/RHClose/verification/September06PolyaComparisonProbe.py",
+  "target_probe_source_sha256": "4115e96b8d74e06d5eae2ddc2648a86dce48e89d680a6abb00a5682732d5848c",
+  "targets": [
+    {
+      "basis": "even_polynomials_degrees_2_to_10",
+      "rank": 5,
+      "eigenvalues": [
+        0.12499004405945494,
+        0.12499892903384709,
+        0.12500078122624894,
+        0.12742983061797433,
+        0.1842314265932673
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    },
+    {
+      "basis": "five_even_gaussians",
+      "rank": 4,
+      "eigenvalues": [
+        0.12499099038947026,
+        0.12499914254028663,
+        0.1262823010593836,
+        0.1827785814394846
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    },
+    {
+      "basis": "five_compact_even_Cinf_bumps",
+      "rank": 5,
+      "eigenvalues": [
+        0.12500000288224603,
+        0.12501795861754814,
+        0.125100490590028,
+        0.14101130538660395,
+        0.21089830407081
+      ],
+      "radius": 2.0,
+      "prime_end": 64
+    },
+    {
+      "basis": "combined_span_of_all_three_saved_families",
+      "rank": 11,
+      "eigenvalues": [
+        0.12498901755096142,
+        0.1249983496982905,
+        0.12499991949053894,
+        0.12500000386878188,
+        0.12500754082237506,
+        0.1257050922168661,
+        0.13023147605549212,
+        0.14684781357737733,
+        0.18201029090445953,
+        0.21224042528326953,
+        0.2715848644212818
+      ],
+      "radius": 2,
+      "prime_end": 64
+    }
+  ],
+  "carrier": "Orthogonal direct sum over every prime power n<=P of the positive spectral support of the golden restriction of beta_n*(d_n I-T_n), with one Eichler norm block per retained tooth direction.",
+  "comparison": "Fan-Pall necessary-and-sufficient eigenvalue interlacing for an isometric compression, with one positive scale per level and tooth-dependent lift coordinates.",
+  "gap_normalization": "For each tooth positive support, weight its norm by eight times its least positive energy eigenvalue. The resulting generalized tooth spectrum starts exactly at 1/8; a further common scale alpha is shift-admissible only when alpha>=1.",
+  "rows": [
+    {
+      "level": 23,
+      "brandt_dimension": 3,
+      "golden_dimension_per_tooth": 2,
+      "prime_power_teeth": 13,
+      "direct_sum_dimension": 24,
+      "spectrum_min": 1.1188340364067877,
+      "spectrum_max": 14.861013843336243,
+      "spectrum_condition": 13.28259005335895,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.013544315749121967,
+          "upper": 0.05629936774100402,
+          "feasible": true
+        },
+        "five_even_gaussians": {
+          "lower": 0.012299199998487552,
+          "upper": 0.05709427131678907,
+          "feasible": true
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.014191380634866841,
+          "upper": 0.05655995568414408,
+          "feasible": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.020117200085624364,
+          "upper": 0.03798054407676638,
+          "feasible": true
+        }
+      },
+      "gap_normalized_spectrum_min": 0.125,
+      "gap_normalized_spectrum_max": 0.4419152706817991,
+      "gap_normalized_fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.7404772030125671,
+          "upper": 0.9999203524756395,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_even_gaussians": {
+          "lower": 0.5210878043404468,
+          "upper": 0.9999279231157621,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.7405362019616525,
+          "upper": 1.0000000230579682,
+          "feasible": true,
+          "admissible_scale_at_least_one": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.9999867975863238,
+          "upper": 0.9999121404076914,
+          "feasible": false,
+          "admissible_scale_at_least_one": false
+        }
+      },
+      "teeth": [
+        {
+          "n": 2,
+          "prime": 2,
+          "exponent": 1,
+          "degree": 3,
+          "weighted_eigenvalues": [
+            1.1674707899966037,
+            2.2634327121433104
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 4,
+          "prime": 2,
+          "exponent": 2,
+          "degree": 7,
+          "weighted_eigenvalues": [
+            2.2118208735637053,
+            2.9867829806358825
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 8,
+          "prime": 2,
+          "exponent": 3,
+          "degree": 15,
+          "weighted_eigenvalues": [
+            3.1279870769336986,
+            4.2239489990804024
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 16,
+          "prime": 2,
+          "exponent": 4,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.050599261745419,
+            6.213042422353689
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 3,
+          "prime": 3,
+          "exponent": 1,
+          "degree": 4,
+          "weighted_eigenvalues": [
+            1.1188340364067877,
+            3.9554387683737233
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 9,
+          "prime": 3,
+          "exponent": 2,
+          "degree": 13,
+          "weighted_eigenvalues": [
+            4.028245058449735,
+            4.028245058449736
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 5,
+          "prime": 5,
+          "exponent": 1,
+          "degree": 6,
+          "weighted_eigenvalues": [
+            3.428899696441101,
+            6.647775521309302
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 7,
+          "prime": 7,
+          "exponent": 1,
+          "degree": 8,
+          "weighted_eigenvalues": [
+            3.503800086283486,
+            6.792988569870486
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 11,
+          "prime": 11,
+          "exponent": 1,
+          "degree": 12,
+          "weighted_eigenvalues": [
+            9.22822875474958,
+            12.461550080993412
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 13,
+          "prime": 13,
+          "exponent": 1,
+          "degree": 14,
+          "weighted_eigenvalues": [
+            7.825278515404292,
+            7.825278515404293
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 17,
+          "prime": 17,
+          "exponent": 1,
+          "degree": 18,
+          "weighted_eigenvalues": [
+            8.770801869369201,
+            11.843853208489397
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 19,
+          "prime": 19,
+          "exponent": 1,
+          "degree": 20,
+          "weighted_eigenvalues": [
+            14.86101384333624,
+            14.861013843336243
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 23,
+          "prime": 23,
+          "exponent": 1,
+          "degree": 1,
+          "weighted_eigenvalues": [
+            0.0,
+            0.0
+          ],
+          "positive_support_dimension": 0
+        }
+      ]
+    },
+    {
+      "level": 67,
+      "brandt_dimension": 6,
+      "golden_dimension_per_tooth": 2,
+      "prime_power_teeth": 28,
+      "direct_sum_dimension": 54,
+      "spectrum_min": 1.1674707899966041,
+      "spectrum_max": 36.7672499592682,
+      "spectrum_condition": 31.49307911967129,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.005010748065122197,
+          "upper": 0.05761308799507723,
+          "feasible": true
+        },
+        "five_even_gaussians": {
+          "lower": 0.0049712334113095735,
+          "upper": 0.08263715367917211,
+          "feasible": true
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.005736036943324538,
+          "upper": 0.06375349246044744,
+          "feasible": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.007386597167918493,
+          "upper": 0.0429152770701423,
+          "feasible": true
+        }
+      },
+      "gap_normalized_spectrum_min": 0.125,
+      "gap_normalized_spectrum_max": 0.44191527068179903,
+      "gap_normalized_fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.6533442285944955,
+          "upper": 0.9999203524756395,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_even_gaussians": {
+          "lower": 0.5157930144155899,
+          "upper": 0.9999279231157621,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.6533962850558169,
+          "upper": 1.0000000230579682,
+          "feasible": true,
+          "admissible_scale_at_least_one": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.8529103982333957,
+          "upper": 0.9999121404076914,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        }
+      },
+      "teeth": [
+        {
+          "n": 2,
+          "prime": 2,
+          "exponent": 1,
+          "degree": 3,
+          "weighted_eigenvalues": [
+            1.1674707899966041,
+            2.263432712143311
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 4,
+          "prime": 2,
+          "exponent": 2,
+          "degree": 7,
+          "weighted_eigenvalues": [
+            2.2118208735637053,
+            2.9867829806358834
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 8,
+          "prime": 2,
+          "exponent": 3,
+          "degree": 15,
+          "weighted_eigenvalues": [
+            3.1279870769336986,
+            4.223948999080403
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 16,
+          "prime": 2,
+          "exponent": 4,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.05059926174542,
+            6.21304242235369
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 32,
+          "prime": 2,
+          "exponent": 5,
+          "degree": 63,
+          "weighted_eigenvalues": [
+            7.03114243384541,
+            7.3051329143820904
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 64,
+          "prime": 2,
+          "exponent": 6,
+          "degree": 127,
+          "weighted_eigenvalues": [
+            10.6366841694811,
+            11.02416522301719
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 3,
+          "prime": 3,
+          "exponent": 1,
+          "degree": 4,
+          "weighted_eigenvalues": [
+            1.51084316909974,
+            2.929145535083208
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 9,
+          "prime": 3,
+          "exponent": 2,
+          "degree": 13,
+          "weighted_eigenvalues": [
+            4.900530768832779,
+            5.719388021625617
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 27,
+          "prime": 3,
+          "exponent": 3,
+          "degree": 40,
+          "weighted_eigenvalues": [
+            7.723014464177731,
+            9.61408428548902
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 5,
+          "prime": 5,
+          "exponent": 1,
+          "degree": 6,
+          "weighted_eigenvalues": [
+            1.2696121497803012,
+            4.488487974648501
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 25,
+          "prime": 5,
+          "exponent": 2,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.81191466492974,
+            11.570014789358543
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 7,
+          "prime": 7,
+          "exponent": 1,
+          "degree": 8,
+          "weighted_eigenvalues": [
+            4.693839659185737,
+            6.338433900979234
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 49,
+          "prime": 7,
+          "exponent": 2,
+          "degree": 57,
+          "weighted_eigenvalues": [
+            17.063398661465694,
+            17.684996857379183
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 11,
+          "prime": 11,
+          "exponent": 1,
+          "degree": 12,
+          "weighted_eigenvalues": [
+            7.952918906439099,
+            7.952918906439102
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 13,
+          "prime": 13,
+          "exponent": 1,
+          "degree": 14,
+          "weighted_eigenvalues": [
+            9.519782829245996,
+            11.110496893183509
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 17,
+          "prime": 17,
+          "exponent": 1,
+          "degree": 18,
+          "weighted_eigenvalues": [
+            8.770801869369201,
+            11.8438532084894
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 19,
+          "prime": 19,
+          "exponent": 1,
+          "degree": 20,
+          "weighted_eigenvalues": [
+            16.47003338277007,
+            17.98049870860031
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 23,
+          "prime": 23,
+          "exponent": 1,
+          "degree": 24,
+          "weighted_eigenvalues": [
+            13.421030047781716,
+            19.26875691290897
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 29,
+          "prime": 29,
+          "exponent": 1,
+          "degree": 30,
+          "weighted_eigenvalues": [
+            12.835891467180627,
+            18.428665427395117
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 31,
+          "prime": 31,
+          "exponent": 1,
+          "degree": 32,
+          "weighted_eigenvalues": [
+            15.599026541794832,
+            23.87376123533382
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 37,
+          "prime": 37,
+          "exponent": 1,
+          "degree": 38,
+          "weighted_eigenvalues": [
+            21.003840642835083,
+            22.331240467113332
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 41,
+          "prime": 41,
+          "exponent": 1,
+          "degree": 42,
+          "weighted_eigenvalues": [
+            19.666430482078045,
+            26.150608574352887
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 43,
+          "prime": 43,
+          "exponent": 1,
+          "degree": 44,
+          "weighted_eigenvalues": [
+            24.61211907268926,
+            31.024912043986006
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 47,
+          "prime": 47,
+          "exponent": 1,
+          "degree": 48,
+          "weighted_eigenvalues": [
+            28.294600138738744,
+            29.55037982173616
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 53,
+          "prime": 53,
+          "exponent": 1,
+          "degree": 54,
+          "weighted_eigenvalues": [
+            25.791126557117114,
+            33.107919361818304
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 59,
+          "prime": 59,
+          "exponent": 1,
+          "degree": 60,
+          "weighted_eigenvalues": [
+            35.03611051417078,
+            35.03611051417078
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 61,
+          "prime": 61,
+          "exponent": 1,
+          "degree": 62,
+          "weighted_eigenvalues": [
+            33.23643066846811,
+            36.7672499592682
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 67,
+          "prime": 67,
+          "exponent": 1,
+          "degree": 1,
+          "weighted_eigenvalues": [
+            0.0,
+            0.0
+          ],
+          "positive_support_dimension": 0
+        }
+      ]
+    },
+    {
+      "level": 107,
+      "brandt_dimension": 10,
+      "golden_dimension_per_tooth": 2,
+      "prime_power_teeth": 38,
+      "direct_sum_dimension": 76,
+      "spectrum_min": 0.9034788282678086,
+      "spectrum_max": 51.4230224593186,
+      "spectrum_condition": 56.916687862967635,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.0035826642966973613,
+          "upper": 0.057613087995077236,
+          "feasible": true
+        },
+        "five_even_gaussians": {
+          "lower": 0.003554411481434858,
+          "upper": 0.08263715367917213,
+          "feasible": true
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.0041012428671934695,
+          "upper": 0.06375349246044745,
+          "feasible": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.005281386651983282,
+          "upper": 0.04360259078072218,
+          "feasible": true
+        }
+      },
+      "gap_normalized_spectrum_min": 0.125,
+      "gap_normalized_spectrum_max": 0.26143660974484817,
+      "gap_normalized_fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.70468870741963,
+          "upper": 0.9999203524756395,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_even_gaussians": {
+          "lower": 0.6991315470999616,
+          "upper": 0.9999279231157621,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.8066900204858013,
+          "upper": 1.0000000230579682,
+          "feasible": true,
+          "admissible_scale_at_least_one": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 1.0388172669709035,
+          "upper": 0.9999121404076914,
+          "feasible": false,
+          "admissible_scale_at_least_one": false
+        }
+      },
+      "teeth": [
+        {
+          "n": 2,
+          "prime": 2,
+          "exponent": 1,
+          "degree": 3,
+          "weighted_eigenvalues": [
+            1.1674707899966041,
+            2.263432712143311
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 4,
+          "prime": 2,
+          "exponent": 2,
+          "degree": 7,
+          "weighted_eigenvalues": [
+            2.211820873563705,
+            2.9867829806358843
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 8,
+          "prime": 2,
+          "exponent": 3,
+          "degree": 15,
+          "weighted_eigenvalues": [
+            3.127987076933698,
+            4.223948999080405
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 16,
+          "prime": 2,
+          "exponent": 4,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.050599261745421,
+            6.21304242235369
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 32,
+          "prime": 2,
+          "exponent": 5,
+          "degree": 63,
+          "weighted_eigenvalues": [
+            7.031142433845413,
+            7.305132914382089
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 64,
+          "prime": 2,
+          "exponent": 6,
+          "degree": 127,
+          "weighted_eigenvalues": [
+            10.6366841694811,
+            11.02416522301719
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 3,
+          "prime": 3,
+          "exponent": 1,
+          "degree": 4,
+          "weighted_eigenvalues": [
+            2.779411370294868,
+            4.197713736278336
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 9,
+          "prime": 3,
+          "exponent": 2,
+          "degree": 13,
+          "weighted_eigenvalues": [
+            3.3492653235945333,
+            5.805837081973048
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 27,
+          "prime": 3,
+          "exponent": 3,
+          "degree": 40,
+          "weighted_eigenvalues": [
+            7.984353885973032,
+            8.929888796628676
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 81,
+          "prime": 3,
+          "exponent": 4,
+          "degree": 121,
+          "weighted_eigenvalues": [
+            13.82930659611529,
+            15.467021101700968
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 5,
+          "prime": 5,
+          "exponent": 1,
+          "degree": 6,
+          "weighted_eigenvalues": [
+            4.593499910434952,
+            6.202937822869053
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 25,
+          "prime": 5,
+          "exponent": 2,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            9.38170265749125,
+            11.540990204152052
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 7,
+          "prime": 7,
+          "exponent": 1,
+          "degree": 8,
+          "weighted_eigenvalues": [
+            5.710254798316482,
+            8.999443281903481
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 49,
+          "prime": 7,
+          "exponent": 2,
+          "degree": 57,
+          "weighted_eigenvalues": [
+            12.802901244637786,
+            17.775686811945704
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 11,
+          "prime": 11,
+          "exponent": 1,
+          "degree": 12,
+          "weighted_eigenvalues": [
+            5.61326561545908,
+            8.84658694170292
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 13,
+          "prime": 13,
+          "exponent": 1,
+          "degree": 14,
+          "weighted_eigenvalues": [
+            14.2277791189169,
+            14.2277791189169
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 17,
+          "prime": 17,
+          "exponent": 1,
+          "degree": 18,
+          "weighted_eigenvalues": [
+            12.631262965828045,
+            14.167788635388144
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 19,
+          "prime": 19,
+          "exponent": 1,
+          "degree": 20,
+          "weighted_eigenvalues": [
+            8.303115978117859,
+            17.365907933099294
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 23,
+          "prime": 23,
+          "exponent": 1,
+          "degree": 24,
+          "weighted_eigenvalues": [
+            10.805847090926461,
+            16.653573956053712
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 29,
+          "prime": 29,
+          "exponent": 1,
+          "degree": 30,
+          "weighted_eigenvalues": [
+            16.587638294529718,
+            22.180412254744205
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 31,
+          "prime": 31,
+          "exponent": 1,
+          "degree": 32,
+          "weighted_eigenvalues": [
+            17.59491129973563,
+            23.11140109542829
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 37,
+          "prime": 37,
+          "exponent": 1,
+          "degree": 38,
+          "weighted_eigenvalues": [
+            24.42549080320872,
+            28.407690276043454
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 41,
+          "prime": 41,
+          "exponent": 1,
+          "degree": 42,
+          "weighted_eigenvalues": [
+            20.161777610506356,
+            22.755448847416286
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 43,
+          "prime": 43,
+          "exponent": 1,
+          "degree": 44,
+          "weighted_eigenvalues": [
+            20.732478903545747,
+            24.5801546863238
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 47,
+          "prime": 47,
+          "exponent": 1,
+          "degree": 48,
+          "weighted_eigenvalues": [
+            29.632316412401796,
+            32.143875778396655
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 53,
+          "prime": 53,
+          "exponent": 1,
+          "degree": 54,
+          "weighted_eigenvalues": [
+            26.207745698526242,
+            35.96346943812782
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 59,
+          "prime": 59,
+          "exponent": 1,
+          "degree": 60,
+          "weighted_eigenvalues": [
+            25.71315763004585,
+            36.39631100871144
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 61,
+          "prime": 61,
+          "exponent": 1,
+          "degree": 62,
+          "weighted_eigenvalues": [
+            34.28911759520099,
+            37.819936886001074
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 67,
+          "prime": 67,
+          "exponent": 1,
+          "degree": 68,
+          "weighted_eigenvalues": [
+            36.350367661188336,
+            38.64763664481922
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 71,
+          "prime": 71,
+          "exponent": 1,
+          "degree": 72,
+          "weighted_eigenvalues": [
+            32.09230661341167,
+            42.273086691110876
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 73,
+          "prime": 73,
+          "exponent": 1,
+          "degree": 74,
+          "weighted_eigenvalues": [
+            35.79990934365704,
+            42.53709667485737
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 79,
+          "prime": 79,
+          "exponent": 1,
+          "degree": 80,
+          "weighted_eigenvalues": [
+            37.43342179707066,
+            40.73118351228106
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 83,
+          "prime": 83,
+          "exponent": 1,
+          "degree": 84,
+          "weighted_eigenvalues": [
+            38.38819581240102,
+            41.641881126584856
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 89,
+          "prime": 89,
+          "exponent": 1,
+          "degree": 90,
+          "weighted_eigenvalues": [
+            36.999651434905786,
+            39.1274691416624
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 97,
+          "prime": 97,
+          "exponent": 1,
+          "degree": 98,
+          "weighted_eigenvalues": [
+            45.19121471193738,
+            51.4230224593186
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 101,
+          "prime": 101,
+          "exponent": 1,
+          "degree": 102,
+          "weighted_eigenvalues": [
+            43.7600563128885,
+            49.921161338898784
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 103,
+          "prime": 103,
+          "exponent": 1,
+          "degree": 104,
+          "weighted_eigenvalues": [
+            44.363949187640344,
+            47.42740759839423
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 107,
+          "prime": 107,
+          "exponent": 1,
+          "degree": 1,
+          "weighted_eigenvalues": [
+            0.9034788282678086,
+            0.9034788282678086
+          ],
+          "positive_support_dimension": 2
+        }
+      ]
+    },
+    {
+      "level": 167,
+      "brandt_dimension": 15,
+      "golden_dimension_per_tooth": 2,
+      "prime_power_teeth": 52,
+      "direct_sum_dimension": 104,
+      "spectrum_min": 0.7920845032028089,
+      "spectrum_max": 67.46267479152563,
+      "spectrum_condition": 85.17105753077988,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.0027308645434320914,
+          "upper": 0.0594043217939026,
+          "feasible": true
+        },
+        "five_even_gaussians": {
+          "lower": 0.002709329003101497,
+          "upper": 0.08520640431058259,
+          "feasible": true
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.0031261479732686516,
+          "upper": 0.06573563600564448,
+          "feasible": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.004025705551411032,
+          "upper": 0.04360259078072218,
+          "feasible": true
+        }
+      },
+      "gap_normalized_spectrum_min": 0.125,
+      "gap_normalized_spectrum_max": 0.24234361274146896,
+      "gap_normalized_fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.7602074777592943,
+          "upper": 0.9999203524756395,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_even_gaussians": {
+          "lower": 0.7542124975848732,
+          "upper": 0.9999279231157621,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.8702449455344026,
+          "upper": 1.0000000230579682,
+          "feasible": true,
+          "admissible_scale_at_least_one": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 1.120660294484457,
+          "upper": 0.9999121404076914,
+          "feasible": false,
+          "admissible_scale_at_least_one": false
+        }
+      },
+      "teeth": [
+        {
+          "n": 2,
+          "prime": 2,
+          "exponent": 1,
+          "degree": 3,
+          "weighted_eigenvalues": [
+            1.1674707899966041,
+            2.263432712143311
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 4,
+          "prime": 2,
+          "exponent": 2,
+          "degree": 7,
+          "weighted_eigenvalues": [
+            2.211820873563705,
+            2.9867829806358843
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 8,
+          "prime": 2,
+          "exponent": 3,
+          "degree": 15,
+          "weighted_eigenvalues": [
+            3.127987076933698,
+            4.223948999080405
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 16,
+          "prime": 2,
+          "exponent": 4,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.050599261745421,
+            6.21304242235369
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 32,
+          "prime": 2,
+          "exponent": 5,
+          "degree": 63,
+          "weighted_eigenvalues": [
+            7.031142433845413,
+            7.305132914382089
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 64,
+          "prime": 2,
+          "exponent": 6,
+          "degree": 127,
+          "weighted_eigenvalues": [
+            10.6366841694811,
+            11.02416522301719
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 128,
+          "prime": 2,
+          "exponent": 7,
+          "degree": 255,
+          "weighted_eigenvalues": [
+            16.320193215980602,
+            16.457188456248943
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 3,
+          "prime": 3,
+          "exponent": 1,
+          "degree": 4,
+          "weighted_eigenvalues": [
+            2.145127269697304,
+            3.563429635680772
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 9,
+          "prime": 3,
+          "exponent": 2,
+          "degree": 13,
+          "weighted_eigenvalues": [
+            4.900530768832778,
+            5.719388021625617
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 27,
+          "prime": 3,
+          "exponent": 3,
+          "degree": 40,
+          "weighted_eigenvalues": [
+            7.300158397112687,
+            9.191228218423978
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 81,
+          "prime": 3,
+          "exponent": 4,
+          "degree": 121,
+          "weighted_eigenvalues": [
+            14.07344266026376,
+            15.711157165849437
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 5,
+          "prime": 5,
+          "exponent": 1,
+          "degree": 6,
+          "weighted_eigenvalues": [
+            5.038337608875202,
+            5.038337608875202
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 25,
+          "prime": 5,
+          "exponent": 2,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            11.2660653870387,
+            11.2660653870387
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 125,
+          "prime": 5,
+          "exponent": 3,
+          "degree": 156,
+          "weighted_eigenvalues": [
+            21.161017957275853,
+            21.161017957275853
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 7,
+          "prime": 7,
+          "exponent": 1,
+          "degree": 8,
+          "weighted_eigenvalues": [
+            6.900294371218731,
+            8.544888613012231
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 49,
+          "prime": 7,
+          "exponent": 2,
+          "degree": 57,
+          "weighted_eigenvalues": [
+            14.152279284734162,
+            17.26027026430161
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 11,
+          "prime": 11,
+          "exponent": 1,
+          "degree": 12,
+          "weighted_eigenvalues": [
+            8.6759115342972,
+            8.6759115342972
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 121,
+          "prime": 11,
+          "exponent": 2,
+          "degree": 133,
+          "weighted_eigenvalues": [
+            31.390629025724127,
+            31.390629025724127
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 13,
+          "prime": 13,
+          "exponent": 1,
+          "degree": 14,
+          "weighted_eigenvalues": [
+            10.942560741137687,
+            12.533274805075196
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 17,
+          "prime": 17,
+          "exponent": 1,
+          "degree": 18,
+          "weighted_eigenvalues": [
+            13.318418135089997,
+            14.854943804650096
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 19,
+          "prime": 19,
+          "exponent": 1,
+          "degree": 20,
+          "weighted_eigenvalues": [
+            10.489081933190654,
+            16.53094323651161
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 23,
+          "prime": 23,
+          "exponent": 1,
+          "degree": 24,
+          "weighted_eigenvalues": [
+            14.633234013383714,
+            16.09516572966553
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 29,
+          "prime": 29,
+          "exponent": 1,
+          "degree": 30,
+          "weighted_eigenvalues": [
+            14.859376095125766,
+            17.65576307523301
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 31,
+          "prime": 31,
+          "exponent": 1,
+          "degree": 32,
+          "weighted_eigenvalues": [
+            16.506984512588254,
+            19.265229410434586
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 37,
+          "prime": 37,
+          "exponent": 1,
+          "degree": 38,
+          "weighted_eigenvalues": [
+            24.792375091307107,
+            27.447174739863588
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 41,
+          "prime": 41,
+          "exponent": 1,
+          "degree": 42,
+          "weighted_eigenvalues": [
+            18.591120833948082,
+            28.965805781587818
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 43,
+          "prime": 43,
+          "exponent": 1,
+          "degree": 44,
+          "weighted_eigenvalues": [
+            21.827914720733087,
+            32.08838347480789
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 47,
+          "prime": 47,
+          "exponent": 1,
+          "degree": 48,
+          "weighted_eigenvalues": [
+            23.02567163475215,
+            23.02567163475215
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 53,
+          "prime": 53,
+          "exponent": 1,
+          "degree": 54,
+          "weighted_eigenvalues": [
+            30.956865173449714,
+            33.395796108350105
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 59,
+          "prime": 59,
+          "exponent": 1,
+          "degree": 60,
+          "weighted_eigenvalues": [
+            31.194842675568736,
+            33.568876759716645
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 61,
+          "prime": 61,
+          "exponent": 1,
+          "degree": 62,
+          "weighted_eigenvalues": [
+            31.456354965119154,
+            33.81023449231921
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 67,
+          "prime": 67,
+          "exponent": 1,
+          "degree": 68,
+          "weighted_eigenvalues": [
+            34.809312778188186,
+            37.106581761819065
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 71,
+          "prime": 71,
+          "exponent": 1,
+          "degree": 72,
+          "weighted_eigenvalues": [
+            36.378250303363586,
+            42.034239235418696
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 73,
+          "prime": 73,
+          "exponent": 1,
+          "degree": 74,
+          "weighted_eigenvalues": [
+            40.246087798904746,
+            43.61468146450491
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 79,
+          "prime": 79,
+          "exponent": 1,
+          "degree": 80,
+          "weighted_eigenvalues": [
+            36.63799419890871,
+            41.035009819189234
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 83,
+          "prime": 83,
+          "exponent": 1,
+          "degree": 84,
+          "weighted_eigenvalues": [
+            36.889368307232466,
+            45.56586247838935
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 89,
+          "prime": 89,
+          "exponent": 1,
+          "degree": 90,
+          "weighted_eigenvalues": [
+            37.977755561031614,
+            48.6168440948147
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 97,
+          "prime": 97,
+          "exponent": 1,
+          "degree": 98,
+          "weighted_eigenvalues": [
+            48.839378510660815,
+            51.95528238435143
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 101,
+          "prime": 101,
+          "exponent": 1,
+          "degree": 102,
+          "weighted_eigenvalues": [
+            41.22154143666707,
+            43.27524311200382
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 103,
+          "prime": 103,
+          "exponent": 1,
+          "degree": 104,
+          "weighted_eigenvalues": [
+            40.520399450362305,
+            55.83769150413171
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 107,
+          "prime": 107,
+          "exponent": 1,
+          "degree": 108,
+          "weighted_eigenvalues": [
+            46.10259481638601,
+            54.18355512134073
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 109,
+          "prime": 109,
+          "exponent": 1,
+          "degree": 110,
+          "weighted_eigenvalues": [
+            48.52976019892908,
+            48.52976019892908
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 113,
+          "prime": 113,
+          "exponent": 1,
+          "degree": 114,
+          "weighted_eigenvalues": [
+            52.71114719734789,
+            56.68880120317788
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 127,
+          "prime": 127,
+          "exponent": 1,
+          "degree": 128,
+          "weighted_eigenvalues": [
+            51.27782838433505,
+            57.0448994044274
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 131,
+          "prime": 131,
+          "exponent": 1,
+          "degree": 132,
+          "weighted_eigenvalues": [
+            47.729909663690364,
+            55.34949855126351
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 137,
+          "prime": 137,
+          "exponent": 1,
+          "degree": 138,
+          "weighted_eigenvalues": [
+            55.28672988221287,
+            59.04638604839223
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 139,
+          "prime": 139,
+          "exponent": 1,
+          "degree": 140,
+          "weighted_eigenvalues": [
+            54.2732176146889,
+            60.82435189189663
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 149,
+          "prime": 149,
+          "exponent": 1,
+          "degree": 150,
+          "weighted_eigenvalues": [
+            59.21068060392333,
+            67.46054895604685
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 151,
+          "prime": 151,
+          "exponent": 1,
+          "degree": 152,
+          "weighted_eigenvalues": [
+            52.248394023874724,
+            64.11723210644438
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 157,
+          "prime": 157,
+          "exponent": 1,
+          "degree": 158,
+          "weighted_eigenvalues": [
+            58.43941721953329,
+            67.46267479152563
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 163,
+          "prime": 163,
+          "exponent": 1,
+          "degree": 164,
+          "weighted_eigenvalues": [
+            64.14051767623945,
+            65.92478054953153
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 167,
+          "prime": 167,
+          "exponent": 1,
+          "degree": 1,
+          "weighted_eigenvalues": [
+            0.7920845032028089,
+            0.7920845032028089
+          ],
+          "positive_support_dimension": 2
+        }
+      ]
+    },
+    {
+      "level": 383,
+      "brandt_dimension": 33,
+      "golden_dimension_per_tooth": 2,
+      "prime_power_teeth": 95,
+      "direct_sum_dimension": 190,
+      "spectrum_min": 0.6078607803411421,
+      "spectrum_max": 117.48482879511076,
+      "spectrum_condition": 193.27588256175406,
+      "fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.0015681295064451273,
+          "upper": 0.057613087995077195,
+          "feasible": true
+        },
+        "five_even_gaussians": {
+          "lower": 0.0015557632701516191,
+          "upper": 0.08263715367917206,
+          "feasible": true
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.00179511096227249,
+          "upper": 0.0637534924604474,
+          "feasible": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 0.002311659021905849,
+          "upper": 0.043602590780722164,
+          "feasible": true
+        }
+      },
+      "gap_normalized_spectrum_min": 0.125,
+      "gap_normalized_spectrum_max": 0.24234361274146896,
+      "gap_normalized_fan_pall_scale_intervals": {
+        "even_polynomials_degrees_2_to_10": {
+          "lower": 0.7602074777592943,
+          "upper": 0.9999203524756395,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_even_gaussians": {
+          "lower": 0.7542124975848732,
+          "upper": 0.9999279231157621,
+          "feasible": true,
+          "admissible_scale_at_least_one": false
+        },
+        "five_compact_even_Cinf_bumps": {
+          "lower": 0.8702449455344026,
+          "upper": 1.0000000230579682,
+          "feasible": true,
+          "admissible_scale_at_least_one": true
+        },
+        "combined_span_of_all_three_saved_families": {
+          "lower": 1.120660294484457,
+          "upper": 0.9999121404076914,
+          "feasible": false,
+          "admissible_scale_at_least_one": false
+        }
+      },
+      "teeth": [
+        {
+          "n": 2,
+          "prime": 2,
+          "exponent": 1,
+          "degree": 3,
+          "weighted_eigenvalues": [
+            1.1674707899966044,
+            2.2634327121433113
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 4,
+          "prime": 2,
+          "exponent": 2,
+          "degree": 7,
+          "weighted_eigenvalues": [
+            2.2118208735637066,
+            2.9867829806358857
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 8,
+          "prime": 2,
+          "exponent": 3,
+          "degree": 15,
+          "weighted_eigenvalues": [
+            3.1279870769337004,
+            4.223948999080407
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 16,
+          "prime": 2,
+          "exponent": 4,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            5.050599261745423,
+            6.213042422353691
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 32,
+          "prime": 2,
+          "exponent": 5,
+          "degree": 63,
+          "weighted_eigenvalues": [
+            7.031142433845414,
+            7.3051329143820904
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 64,
+          "prime": 2,
+          "exponent": 6,
+          "degree": 127,
+          "weighted_eigenvalues": [
+            10.636684169481104,
+            11.024165223017194
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 128,
+          "prime": 2,
+          "exponent": 7,
+          "degree": 255,
+          "weighted_eigenvalues": [
+            16.32019321598061,
+            16.457188456248943
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 256,
+          "prime": 2,
+          "exponent": 8,
+          "degree": 511,
+          "weighted_eigenvalues": [
+            21.54984594815767,
+            22.421678318613875
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 3,
+          "prime": 3,
+          "exponent": 1,
+          "degree": 4,
+          "weighted_eigenvalues": [
+            2.7794113702948686,
+            4.197713736278338
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 9,
+          "prime": 3,
+          "exponent": 2,
+          "degree": 13,
+          "weighted_eigenvalues": [
+            3.3492653235945338,
+            5.805837081973051
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 27,
+          "prime": 3,
+          "exponent": 3,
+          "degree": 40,
+          "weighted_eigenvalues": [
+            7.984353885973033,
+            8.92988879662868
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 81,
+          "prime": 3,
+          "exponent": 4,
+          "degree": 121,
+          "weighted_eigenvalues": [
+            13.829306596115295,
+            15.467021101700972
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 243,
+          "prime": 3,
+          "exponent": 5,
+          "degree": 364,
+          "weighted_eigenvalues": [
+            24.12728793911597,
+            26.33353606397914
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 5,
+          "prime": 5,
+          "exponent": 1,
+          "degree": 6,
+          "weighted_eigenvalues": [
+            3.1539748793277527,
+            4.763412791761854
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 25,
+          "prime": 5,
+          "exponent": 2,
+          "degree": 31,
+          "weighted_eigenvalues": [
+            10.745240338018494,
+            11.465002853572098
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 125,
+          "prime": 5,
+          "exponent": 3,
+          "degree": 156,
+          "weighted_eigenvalues": [
+            21.60089766465722,
+            24.17599832455178
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 7,
+          "prime": 7,
+          "exponent": 1,
+          "degree": 8,
+          "weighted_eigenvalues": [
+            5.710254798316484,
+            8.999443281903485
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 49,
+          "prime": 7,
+          "exponent": 2,
+          "degree": 57,
+          "weighted_eigenvalues": [
+            12.80290124463779,
+            17.775686811945707
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 343,
+          "prime": 7,
+          "exponent": 3,
+          "degree": 400,
+          "weighted_eigenvalues": [
+            42.37357541701841,
+            43.78322762426998
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 11,
+          "prime": 11,
+          "exponent": 1,
+          "degree": 12,
+          "weighted_eigenvalues": [
+            6.060099633090993,
+            7.676760296212913
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 121,
+          "prime": 11,
+          "exponent": 2,
+          "degree": 133,
+          "weighted_eigenvalues": [
+            28.53709660497467,
+            30.974304256294012
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 13,
+          "prime": 13,
+          "exponent": 1,
+          "degree": 14,
+          "weighted_eigenvalues": [
+            9.95944538324183,
+            9.959445383241833
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 169,
+          "prime": 13,
+          "exponent": 2,
+          "degree": 183,
+          "weighted_eigenvalues": [
+            38.671544158650875,
+            38.671544158650875
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 17,
+          "prime": 17,
+          "exponent": 1,
+          "degree": 18,
+          "weighted_eigenvalues": [
+            14.268043223464835,
+            17.341094562585038
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 289,
+          "prime": 17,
+          "exponent": 2,
+          "degree": 307,
+          "weighted_eigenvalues": [
+            45.27130275481387,
+            52.724547027836465
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 19,
+          "prime": 19,
+          "exponent": 1,
+          "degree": 20,
+          "weighted_eigenvalues": [
+            13.092530236557295,
+            14.602995562387534
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 361,
+          "prime": 19,
+          "exponent": 2,
+          "degree": 381,
+          "weighted_eigenvalues": [
+            61.58247107059573,
+            61.92899558180709
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 23,
+          "prime": 23,
+          "exponent": 1,
+          "degree": 24,
+          "weighted_eigenvalues": [
+            15.287029752597537,
+            16.748961468879347
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 29,
+          "prime": 29,
+          "exponent": 1,
+          "degree": 30,
+          "weighted_eigenvalues": [
+            17.985831784583343,
+            20.78221876469059
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 31,
+          "prime": 31,
+          "exponent": 1,
+          "degree": 32,
+          "weighted_eigenvalues": [
+            13.894337445629828,
+            19.410827241322483
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 37,
+          "prime": 37,
+          "exponent": 1,
+          "degree": 38,
+          "weighted_eigenvalues": [
+            24.42549080320873,
+            28.407690276043464
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 41,
+          "prime": 41,
+          "exponent": 1,
+          "degree": 42,
+          "weighted_eigenvalues": [
+            22.260101718987986,
+            23.556937337442957
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 43,
+          "prime": 43,
+          "exponent": 1,
+          "degree": 44,
+          "weighted_eigenvalues": [
+            25.32110002657052,
+            29.168775809348574
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 47,
+          "prime": 47,
+          "exponent": 1,
+          "degree": 48,
+          "weighted_eigenvalues": [
+            25.568527993459,
+            30.591646725448705
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 53,
+          "prime": 53,
+          "exponent": 1,
+          "degree": 54,
+          "weighted_eigenvalues": [
+            32.93000174789092,
+            34.14946721534111
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 59,
+          "prime": 59,
+          "exponent": 1,
+          "degree": 60,
+          "weighted_eigenvalues": [
+            29.602292197651888,
+            31.9763262817998
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 61,
+          "prime": 61,
+          "exponent": 1,
+          "degree": 62,
+          "weighted_eigenvalues": [
+            32.26053621811774,
+            39.322174799717914
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 67,
+          "prime": 67,
+          "exponent": 1,
+          "degree": 68,
+          "weighted_eigenvalues": [
+            29.03751363737228,
+            33.63205160463406
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 71,
+          "prime": 71,
+          "exponent": 1,
+          "degree": 72,
+          "weighted_eigenvalues": [
+            34.59354964192591,
+            35.72474742833694
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 73,
+          "prime": 73,
+          "exponent": 1,
+          "degree": 74,
+          "weighted_eigenvalues": [
+            34.293428458685625,
+            41.03061578988595
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 79,
+          "prime": 79,
+          "exponent": 1,
+          "degree": 80,
+          "weighted_eigenvalues": [
+            35.11886266436784,
+            45.01214780999905
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 83,
+          "prime": 83,
+          "exponent": 1,
+          "degree": 84,
+          "weighted_eigenvalues": [
+            33.42338788638893,
+            38.84619674336198
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 89,
+          "prime": 89,
+          "exponent": 1,
+          "degree": 90,
+          "weighted_eigenvalues": [
+            41.75759647094131,
+            43.88541417769793
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 97,
+          "prime": 97,
+          "exponent": 1,
+          "degree": 98,
+          "weighted_eigenvalues": [
+            48.839378510660836,
+            51.95528238435144
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 101,
+          "prime": 101,
+          "exponent": 1,
+          "degree": 102,
+          "weighted_eigenvalues": [
+            44.26068595885828,
+            45.28753679652665
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 103,
+          "prime": 103,
+          "exponent": 1,
+          "degree": 104,
+          "weighted_eigenvalues": [
+            47.735096829038575,
+            51.819708043377084
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 107,
+          "prime": 107,
+          "exponent": 1,
+          "degree": 108,
+          "weighted_eigenvalues": [
+            51.28501079156205,
+            55.325490944039394
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 109,
+          "prime": 109,
+          "exponent": 1,
+          "degree": 110,
+          "weighted_eigenvalues": [
+            50.221081666123595,
+            52.23063430939339
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 113,
+          "prime": 113,
+          "exponent": 1,
+          "degree": 114,
+          "weighted_eigenvalues": [
+            48.94345924483086,
+            56.898767256490856
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 127,
+          "prime": 127,
+          "exponent": 1,
+          "degree": 128,
+          "weighted_eigenvalues": [
+            59.48377791710486,
+            60.44495642045361
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 131,
+          "prime": 131,
+          "exponent": 1,
+          "degree": 132,
+          "weighted_eigenvalues": [
+            54.545077148976596,
+            62.164666036549725
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 137,
+          "prime": 137,
+          "exponent": 1,
+          "degree": 138,
+          "weighted_eigenvalues": [
+            48.905790322567995,
+            62.0645869041958
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 139,
+          "prime": 139,
+          "exponent": 1,
+          "degree": 140,
+          "weighted_eigenvalues": [
+            60.23153333665533,
+            64.91091496323226
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 149,
+          "prime": 149,
+          "exponent": 1,
+          "degree": 150,
+          "weighted_eigenvalues": [
+            61.490888135907866,
+            61.49088813590788
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 151,
+          "prime": 151,
+          "exponent": 1,
+          "degree": 152,
+          "weighted_eigenvalues": [
+            53.762455330626324,
+            60.15336814431768
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 157,
+          "prime": 157,
+          "exponent": 1,
+          "degree": 158,
+          "weighted_eigenvalues": [
+            68.50523778735891,
+            70.30988930175738
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 163,
+          "prime": 163,
+          "exponent": 1,
+          "degree": 164,
+          "weighted_eigenvalues": [
+            63.74154436879846,
+            65.52580724209052
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 167,
+          "prime": 167,
+          "exponent": 1,
+          "degree": 168,
+          "weighted_eigenvalues": [
+            65.27554929913313,
+            74.13132326456127
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 173,
+          "prime": 173,
+          "exponent": 1,
+          "degree": 174,
+          "weighted_eigenvalues": [
+            68.86386999136182,
+            70.61604169943081
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 179,
+          "prime": 179,
+          "exponent": 1,
+          "degree": 180,
+          "weighted_eigenvalues": [
+            78.855951243711,
+            79.72292716527124
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 181,
+          "prime": 181,
+          "exponent": 1,
+          "degree": 182,
+          "weighted_eigenvalues": [
+            62.04969932732601,
+            72.41793263196004
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 191,
+          "prime": 191,
+          "exponent": 1,
+          "degree": 192,
+          "weighted_eigenvalues": [
+            72.2290007475206,
+            79.02738382143067
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 193,
+          "prime": 193,
+          "exponent": 1,
+          "degree": 194,
+          "weighted_eigenvalues": [
+            72.1962529600124,
+            82.3609724427895
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 197,
+          "prime": 197,
+          "exponent": 1,
+          "degree": 198,
+          "weighted_eigenvalues": [
+            66.78979799765509,
+            74.36495706148474
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 199,
+          "prime": 199,
+          "exponent": 1,
+          "degree": 200,
+          "weighted_eigenvalues": [
+            70.53077318890534,
+            81.43836106749373
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 211,
+          "prime": 211,
+          "exponent": 1,
+          "degree": 212,
+          "weighted_eigenvalues": [
+            72.85088157814778,
+            85.20863787113925
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 223,
+          "prime": 223,
+          "exponent": 1,
+          "degree": 224,
+          "weighted_eigenvalues": [
+            75.22945066567843,
+            76.84877086202708
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 227,
+          "prime": 227,
+          "exponent": 1,
+          "degree": 228,
+          "weighted_eigenvalues": [
+            78.32451386272187,
+            81.54504725177662
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 229,
+          "prime": 229,
+          "exponent": 1,
+          "degree": 230,
+          "weighted_eigenvalues": [
+            75.76386641963062,
+            75.76386641963062
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 233,
+          "prime": 233,
+          "exponent": 1,
+          "degree": 234,
+          "weighted_eigenvalues": [
+            87.05039213727265,
+            88.64743393645882
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 239,
+          "prime": 239,
+          "exponent": 1,
+          "degree": 240,
+          "weighted_eigenvalues": [
+            82.15242900758103,
+            86.11298591310592
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 241,
+          "prime": 241,
+          "exponent": 1,
+          "degree": 242,
+          "weighted_eigenvalues": [
+            86.12346182723219,
+            87.7034979999792
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 251,
+          "prime": 251,
+          "exponent": 1,
+          "degree": 252,
+          "weighted_eigenvalues": [
+            83.72267519779543,
+            89.96154629626699
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 257,
+          "prime": 257,
+          "exponent": 1,
+          "degree": 258,
+          "weighted_eigenvalues": [
+            87.22774769195667,
+            87.22774769195668
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 263,
+          "prime": 263,
+          "exponent": 1,
+          "degree": 264,
+          "weighted_eigenvalues": [
+            90.97122883013927,
+            92.50782673535238
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 269,
+          "prime": 269,
+          "exponent": 1,
+          "degree": 270,
+          "weighted_eigenvalues": [
+            81.564641433324,
+            93.76876319103758
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 271,
+          "prime": 271,
+          "exponent": 1,
+          "degree": 272,
+          "weighted_eigenvalues": [
+            89.79797760393146,
+            103.49496883748084
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 277,
+          "prime": 277,
+          "exponent": 1,
+          "degree": 278,
+          "weighted_eigenvalues": [
+            88.08543413265274,
+            93.37463208967927
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 281,
+          "prime": 281,
+          "exponent": 1,
+          "degree": 282,
+          "weighted_eigenvalues": [
+            84.93927235466099,
+            87.94773223551667
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 283,
+          "prime": 283,
+          "exponent": 1,
+          "degree": 284,
+          "weighted_eigenvalues": [
+            88.35729993465706,
+            92.85967179537953
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 293,
+          "prime": 293,
+          "exponent": 1,
+          "degree": 294,
+          "weighted_eigenvalues": [
+            88.8246543011741,
+            94.01875978566451
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 307,
+          "prime": 307,
+          "exponent": 1,
+          "degree": 308,
+          "weighted_eigenvalues": [
+            90.92977441563112,
+            98.96918365868821
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 311,
+          "prime": 311,
+          "exponent": 1,
+          "degree": 312,
+          "weighted_eigenvalues": [
+            92.81444595786085,
+            110.28120274367011
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 313,
+          "prime": 313,
+          "exponent": 1,
+          "degree": 314,
+          "weighted_eigenvalues": [
+            103.05466437741316,
+            107.41224130443774
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 317,
+          "prime": 317,
+          "exponent": 1,
+          "degree": 318,
+          "weighted_eigenvalues": [
+            92.96119936943572,
+            108.87294117318233
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 331,
+          "prime": 331,
+          "exponent": 1,
+          "degree": 332,
+          "weighted_eigenvalues": [
+            100.24959627969562,
+            110.23316073240593
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 337,
+          "prime": 337,
+          "exponent": 1,
+          "degree": 338,
+          "weighted_eigenvalues": [
+            109.86323529980201,
+            112.69892833170795
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 347,
+          "prime": 347,
+          "exponent": 1,
+          "degree": 348,
+          "weighted_eigenvalues": [
+            102.08766531285528,
+            113.32196444145464
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 349,
+          "prime": 349,
+          "exponent": 1,
+          "degree": 350,
+          "weighted_eigenvalues": [
+            115.3823783046441,
+            117.48482879511076
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 353,
+          "prime": 353,
+          "exponent": 1,
+          "degree": 354,
+          "weighted_eigenvalues": [
+            102.37600434595745,
+            114.94344562989372
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 359,
+          "prime": 359,
+          "exponent": 1,
+          "degree": 360,
+          "weighted_eigenvalues": [
+            106.92330825697691,
+            116.64380503468486
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 367,
+          "prime": 367,
+          "exponent": 1,
+          "degree": 368,
+          "weighted_eigenvalues": [
+            104.10760753944905,
+            114.44687435843902
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 373,
+          "prime": 373,
+          "exponent": 1,
+          "degree": 374,
+          "weighted_eigenvalues": [
+            105.25591088200792,
+            109.36948495156508
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 379,
+          "prime": 379,
+          "exponent": 1,
+          "degree": 380,
+          "weighted_eigenvalues": [
+            106.61976144144256,
+            114.80352199628491
+          ],
+          "positive_support_dimension": 2
+        },
+        {
+          "n": 383,
+          "prime": 383,
+          "exponent": 1,
+          "degree": 1,
+          "weighted_eigenvalues": [
+            0.6078607803411421,
+            0.6078607803411422
+          ],
+          "positive_support_dimension": 2
+        }
+      ]
+    }
+  ],
+  "scope": "Exact Brandt/golden invariance and self-adjointness checks plus floating-point spectra. The saved Polya target uses uncertified quadrature. Feasibility constructs no canonical vertex map, proves no cross-level convergence, and does not prove RH."
+}

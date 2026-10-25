@@ -1,0 +1,24 @@
+=== flip sign sgn(a_f(2)) per embedded form ===
+  orbit0 emb00: a2=-1.6180  flip=-1  (C=0.294)
+  orbit0 emb01: a2=+0.6180  flip=+1  (C=0.182)
+  orbit1 emb00: a2=-2.5489  flip=-1  (C=1.48)
+  orbit1 emb01: a2=-2.4303  flip=-1  (C=0.843)
+  orbit1 emb02: a2=-1.3263  flip=-1  (C=0.762)
+  orbit1 emb03: a2=-1.1893  flip=-1  (C=0.746)
+  orbit1 emb04: a2=-0.9774  flip=-1  (C=0.373)
+  orbit1 emb05: a2=-0.0682  flip=-1  (C=0.311)
+  orbit1 emb06: a2=+0.4663  flip=+1  (C=0.544)
+  orbit1 emb07: a2=+1.5594  flip=+1  (C=0.322)
+  orbit1 emb08: a2=+1.6042  flip=+1  (C=1.14)
+  orbit1 emb09: a2=+1.8597  flip=+1  (C=0.887)
+  orbit1 emb10: a2=+2.4116  flip=+1  (C=0.733)
+  orbit1 emb11: a2=+2.6393  flip=+1  (C=1.54)
+=== Krein signature check ===
+  cuspidal split: 7(+) / 7(-) / 0(0)
+  with photon(+): (8, 7)   [target (8,7)]
+=== assemblies A(m;2), m=1..5 ===
+  unweighted         [-1.084 +0.4245 +10.55 -0.8065 -12.71]  signs=[-1, 1, 1, -1, -1]  sign-indefinite
+  petersson          [-0.009413 -0.2029 -0.4286 +2.643 -7.545]  signs=[-1, -1, -1, 1, -1]  sign-indefinite
+  krein_sign         [+14.61 +4.232 +7.841 -1.208 +9.385]  signs=[1, 1, 1, -1, 1]  sign-indefinite
+  krein_x_petersson  [+25.64 +2.86 +8.004 +0.8407 +6.627]  signs=[1, 1, 1, 1, 1]  SIGN-DEFINITE
+saved sage/_out/250_born_krein_weighted_assembly.json

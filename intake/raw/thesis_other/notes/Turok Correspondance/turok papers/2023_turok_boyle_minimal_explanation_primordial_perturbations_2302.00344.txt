@@ -1,0 +1,419 @@
+                                                     A Minimal Explanation of the Primordial Cosmological Perturbations
+
+                                                                                   Neil Turok1, 2, ∗ and Latham Boyle2, †
+                                                       1
+                                                           Higgs Centre for Theoretical Physics, James Clerk Maxwell Building, Edinburgh EH9 3FD, UK
+                                                                2
+                                                                  Perimeter Institute for Theoretical Physics, Waterloo, Ontario, Canada, N2L 2Y5
+
+
+
+                                                       We outline a new explanation for the primordial density perturbations in cosmology. Dimension
+                                                       zero fields are a minimal addition to the Standard Model of particle physics: if the Higgs doublet
+                                                       is emergent, they cancel the vacuum energy and both Weyl anomalies without introducing any new
+                                                       particles. Furthermore, the cancellation explains why there are three generations of elementary
+                                                       particles, including RH neutrinos. We show how quantum zero point fluctuations of dimension zero
+                                                       fields seed nearly scale-invariant, Gaussian, adiabatic density perturbations. We determine their
+                                                       amplitude in terms of Standard Model couplings and find it is consistent with observation. Subject
+                                                       to two simple theoretical assumptions, both the amplitude and the tilt we compute ab initio agree
+
+
+
+
+arXiv:2302.00344v1 [hep-ph] 1 Feb 2023
+                                                       with the measured values inferred from large scale structure observations, with no free parameters.
+
+
+                                                             I.   INTRODUCTION                            perfect fluid equations, where the fluid has a traceless
+                                                                                                          stress tensor, i.e., P = 13 ρ, and the line element takes
+                                            Observations of the universe reveal a surprising sim-         the local form ds2E = η 2 −dη 2 + hij (η, x)dxi dxj , with
+                                         plicity. The vast array of new data (e.g., Refs. [1–3])          hij (η, x) = h0ij (x) + h2ij (x)η 2 + . . . near η = 0 and h0ij (x)
+                                         appears compatible with a vanilla ΛCDM model: as yet,            an arbitrary, regular spatial metric [12–14]. Such a sin-
+                                         no conclusive discrepancy has emerged. Just three pa-            gularity is purely conformal, i.e., gµν (x) = Ω2 (x)ĝµν (x),
+                                         rameters – the primordial baryon asymmetry, the dark             with ĝµν the metric on M̂, a regular spacetime. The
+                                         matter density and the cosmological constant – suffice           conformal factor Ω(x) smoothly changes sign across a 3-
+                                         to describe the energy content. Two more – the primor-           surface Σ̂ ∈ M̂, dividing M̂ into two halves. The above
+                                         dial amplitude of scalar perturbations and a small, red          solutions have an isometry T : η → −η which protects
+                                         spectral tilt – account for large scale structure. We have       the conformal character of the singularity: perturba-
+                                         recently proposed a new theoretical framework [4–10], ca-        tions with this symmetry obey reflecting boundary con-
+                                         pable of accounting for all features of the ΛCDM model,          ditions at η = 0 and remain regular there [4]. If the ex-
+                                         without requiring either inflation or any particles beyond       tended cosmology is described by a gravitational path in-
+                                         those already present in the Standard Model (including           tegral whose initial and final states are related via CP T ,
+                                         RH neutrinos). Instead of postulating an early epoch of          such metrics appear to be legitimate saddles [16]. More
+                                         inflation, we suppose that the radiation-dominated epoch         “generic” GR solutions with Kasner-type singularities or
+                                         extended all the way back to the initial singularity. In         BKL chaos [15] would be excluded because they are sin-
+                                         this Letter, we present a new explanation for the primor-        gular and therefore not genuine stationary points of the
+                                         dial density perturbations and calculate their amplitude         action. Interference between such paths would cause
+                                         and spectral tilt in terms of Standard Model couplings.          them to cancel out of the path integral. Thus, it does
+                                         The amplitude is directly compatible with the observa-           not seem unreasonable to suppose that the only CP T -
+                                         tions. Under two simple theoretical assumptions, our             symmetric cosmological saddles are spacetimes with a
+                                         ab initio calculations of both the amplitude and the tilt        conformal singularity, but nothing worse [6, 7].
+                                         agree with the observations, with no free parameters.
+                                            Our basic hypothesis is that the universe does not               Penrose has long emphasized [11] that the big bang
+                                         spontaneously break CP T symmetry [4, 5]. We impose              seems to have been a special type of singularity, quite
+                                         CP T symmetry by analytically extending the spacetime            different from the more generic type found inside black
+                                         to a “mirror” universe on the other side of the bang,            holes. Metrics of the above form are analytic functions
+                                         so that the extended spacetime possesses a natural time          of the conformal time, meaning that all curvature invari-
+                                         reversal isometry. Within classical GR, such an exten-           ants are meromorphic and all Weyl-invariant quantities
+                                         sion is possible if the material content of the universe is      are finite. In Refs. [4–10], our approach has been to take
+                                         Weyl (or locally conformal) invariant so that, in effect         seriously the cosmological solutions of the Einstein equa-
+                                         the matter does not “see” space shrinking away as we go          tion, including their maximal analytic extensions, both
+                                         back to the bang. In fact, it is well known that there           along the real time axis and more generally in the com-
+                                         is a class of regular solutions to the Einstein-relativistic     plex time plane. Even if the Einstein equations are no
+                                                                                                          longer valid in the immediate vicinity of the bang, i.e., in
+                                                                                                          the Planckian regime, the meromorphicity of the space-
+                                                                                                          time and the fields living on it allows us to reason about
+                                         ∗ neil.turok@ed.ac.uk                                            them without ever coming too close to the singular point.
+                                         † lboyle@perimeterinstitute.ca
+                                                                                                             Our recent calculation of the gravitational entropy for
+                                                                                                                             2
+
+cosmological spacetimes lends strong support this ap-             For later convenience, we rescaled ϕ to put a factor of
+proach. We find that homogeneous, isotropic and flat              a in front of the kinetic term. The a and c terms in (2)
+universes like ours, with a small, positive cosmological          reproduce the trace anomaly (1), because the (E − 23 R)
+constant, are entropically favoured [9, 10]. Invoking             term in (2) is not Weyl invariant and thus contributes to
+CP T -symmetry also makes viable a remarkably simple              Tλϕλ , as we shall see. In the same vein, we couple ϕ to
+candidate for the cosmic dark matter: a stable, right-            the Standard Model’s high temperature quantum trace
+handed (RH) neutrino [4, 5]. Although such a particle             anomaly TβSM in order to cancel the “global” part of the
+was never in thermal equilibrium, imposing CP T sym-              trace anomaly, arising from running couplings. To see
+metry on its vacuum state fixes its abundance today.              how all this works, calculate the stress tensor from (2):
+Matching the dark matter density then fixes its mass to
+be ≈ 4.8 × 108 GeV. The stability of this RH neutrino                                    2g αβ δ∆Γϕ
+implies that one of the LH neutrinos is massless, a pre-                       T λϕλ = − √          = 2a∆4 ϕ
+                                                                                           −g δg αβ
+diction which will be closely tested by galaxy surveys in                                2
+the next 3-5 years [17, 18].                                                   = a(E − R) + c C 2 + d TβSM .              (3)
+                                                                                         3
+                                                                  where we used the equation of motion for the ϕ. The
+          II.   DIMENSION ZERO FIELDS                                                                               1
+                                                                  global anomaly is cancelled if d = −1/N0 = − 36     (we
+                                                                  assume the dimension zero fields couple identically to
+   If the big bang singularity is only conformal then,            TβSM ). Using a classically non-Weyl invariant term to
+for Weyl-invariant matter, the matter evolution is well-          cancel a quantum trace anomaly in this way is a familiar
+defined throughout the extended spacetime. Therefore, a           procedure in the sigma model approach to string theory,
+crucial question is whether the Standard Model is in fact         a 2d model of quantum gravity (for a review, see [24]).
+consistent with Weyl symmetry at high temperatures,
+densities and spacetime curvatures. There are at least
+two obstacles – two contributions to the trace anomaly,           III.   TRACE ANOMALY IN THE SM AT HIGH T
+associated with the violation of local and global scale
+invariance, respectively. First, even at the level of free
+fields on curved spacetime, we have the “local” contribu-            The Standard Model fails to be Weyl-invariant at high
+tion, the Weyl anomaly [19]. Second, when interactions            temperature, due to its running couplings. From stan-
+are included, we have the “global” contribution, arising          dard thermodynamic relations, the thermal average of
+from the running couplings in the Standard Model. We              the stress tensor’s trace, Tβ ≡ hTλλ iβ = 3P − ρ =
+proceed by cancelling both types of anomaly at leading            T (dF/dT ) − 4F , with F (T ) the free energy density. For
+order and high temperatures.                                      the Standard Model, F (T ) has been calculated using a
+   AR dimension  zero scalar has classical action S0 [ϕ] =        combination of perturbative and non-perturbative meth-
+          √                                                       ods [25–31]. A term ∝ T 4 makes no contribution to Tβ ,
+− 21 d4 x −g ϕ∆4 ϕ with ∆4 the Paneitz operator [20–
+22]. Although    this action is classically Weyl-invariant        but a term AT 4 ln(T /Λ), with Λ some fixed renormal-
+          √                                                       ization scale, contributes AT 4 . The leading perturbative
+(because −g∆4 is), the stress tensor for ϕ has a quan-
+tum anomalous trace called the Weyl anomaly,                      contributions to TβSM are (see Ref. [26], Eq. (5.1))
+
+                         2
+                                                                                                   
+          hTλϕλ i = a(E − R) + c C 2 + ξR,               (1)                    125 2   95    49
+                         3                                           TβSM =           αY − α22 − α32 T 4 ≡ cSM
+                                                                                                            β T
+                                                                                                                4
+                                                                                                                           (4)
+                                                                                  108     72    6
+where E is the Euler density, R the Ricci scalar and C the
+                                                                                     2
+Weyl curvature tensor, a = 90(4π)  7              1
+                                     2 , c = − 15(4π)2 and ξ =
+                                                                  where αY,2,3 ≡ gY,2,3  /(4π). In their notation, for U (1)Y ,
+                                                                  dA =1, CA = 0, SF = i Yi2 = 5. For SU (2)L , dA =3,
+                                                                                           P
+    16
+135(4π)2 [23]. We recently pointed out that adding N0 =
+                                                                  CA = 2, SF = 3 and for SU (3), dA = 8, CA = 3, SF = 3.
+36 such fields to the Standard Model precisely cancels
+the “local” anomalies proportional to E − 23 R and C 2 ,            RThe √action for a relativistic fluid is SF             =
+provided the Higgs doublet is not a fundamental field.            − d4 x −gρ(x) where ρ(x) is its energy density [32].
+(The R contribution may be cancelled by adding a local           In local thermal equilibrium, and to lowest order in
+R2 counterterm to the action, so we shall omit it in the          couplings, the density is related to the temperature by
+                                                                        2
+discussion below.) Remarkably, the same 36 dimension              ρ = π30 Nef f T 4 where Nef f is the effective number of rel-
+zero fields also cancel the vacuum energy in the SM, at           ativistic degrees of freedom. For the Standard Model’s
+free field order, iff there are 3 generations of fermions [8].    gauge fields and 3 generations of fermions, including RH
+   The trace anomaly contributed by a dimension zero              neutrinos, Nef f = 108. If one RH neutrino is stable dark
+fieldR is reproduced by an effective action Γϕ =                  matter, and thus decoupled from the hot plasma, Nef f
+− 21 a ϕ∆4 ϕ + ∆Γϕ , with                                         is reduced by 7/4. Similarly, including the Higgs dou-
+                Z                                                 blet would raise Nef f by 4. Combining SF with the last
+         ϕ    1 h            2                      i             term in (2) and re-expressing the temperature in terms
+     ∆Γ =            a(E − R) + cC 2 + dTβSM ϕ,            (2)   of the density, the effective action for the fluid, including
+              2              3
+                                                                                                                           3
+
+its coupling to the dimension zero fields, becomes             with σ(x) = 21 cχ δχ(x).
+                                                                 The comoving curvature perturbation R may be found
+                  √                           15 cSM
+           Z
+                                                  β            by gauge transforming to a comoving, synchronous gauge
+  SF,ϕ = − d4 x −gρ(x)(1 + cχ χ); cχ = 2             , (5)
+                                             π Nef f
+                                                                         ds2 ≈ −dt2s + a(ts )2 1 + 2α(x) dx2 .
+                                                                                                        
+                                                                                                                  (9)
+                 PN0
+where χ ≡ N0−1 j=1     ϕj .
+                                                               For long wavelengths, α(x) is a local dilation of space
+                                                               which is conserved by the Einstein equations (see, e.g.,
+ IV.   LONG WAVELENGTH PERTURBATIONS                           [35]). The comoving curvature R is defined to be the
+                                                               coordinate invariant quantity which equals α in such a
+                                                               gauge. (The Ricci curvature of the line element 1 +
+   We now combine the fluid action (5) with the Ein-                 
+stein action for gravity in order to study the influence       2α(x) dx2 is R(3) ≈ −4∇2 α, to linear order in α.)
+of the scalar fluctuations δϕ on long wavelength modes            We transform the line element (8) into the form (9) as
+                                                                                                 Rt
+in the early universe. The comoving modes of inter-            follows. First, we define ts = t+ 0 dtσ. Next,
+                                                                                                          R we identify
+est for large scale structure today were far outside the       a(t)(1 + σ) with a(ts )(1 + α) ≈ a(t)(1 + H Rσ + α), where
+Hubble horizon at early times, i.e., deep in the radia-        H = (da/dt)/a. Thus, we obtain α = σ−H σ. Dividing
+tion era. Provided their amplitude is sufficiently small,      by H, differentiating, and using the background equation
+their evolution can be accurately tracked in a local ap-       dH/dt = − 32 H 2 (1 + w) with w ≡ P/ρ, we find
+proximation where derivatives are subdominant. The
+quadratic action for the fields ϕ, which determines their                                   2(σ − H −1 ∂t σ)
+                                                                             R≡α≈σ−                          .          (10)
+quantum fluctuations, is Weyl invariant so it makes sense                                      3(1 + w)
+to work in conformal coordinates for the background:
+ds2 ≈ a(η)2 (−dη 2 + dx2 ). The linear coupling of the         For w = 13 and ∂t σ small, as we expect for long wave-
+ϕ to Tβ drives a classical background solution ϕC but,         lengths, R ≈ 21 σ = 14 cχ δχ(x). This is our prediction
+since the action is only quadratic, writing ϕ = ϕC + δϕ        for the long-wavelength, comoving curvature perturba-
+the fluctuations δϕ completely decouple from ϕC . In the       tion which will later seed large scale structure formation.
+vacuum, which is their only physical state [33, 34], they         It is straightforward to show that α is equivalent to
+possess scale-invariant equal-time correlations [8]            the usual expression for R derived in Newtonian gauge,
+                                                    0          where the line element is −dt2N (1 + 2Φ) + a(tN )2 (1 −
+                                       d3 k eik·(x−x )
+                                    Z
+     hδϕi (η, x)δϕj (η, x0 )i = δij                    , (6)   2Φ)dx2 . Starting from (9), we pass to Newtonian gauge
+                                      (2π)3 4ak 3              by setting dts ≈ dtN (1 + Φ) and a(ts )(1 + α) ≈ a(tN )(1 −
+                                                               Φ), to first order in Φ. Synchronizing tN and ts at zero,
+where we use the same normalization as in (2). The linear                          Rt                       Rt
+                         PN0                                   we find tN ≈ ts − 0 dtΦ and α ≈ −Φ − H 0 dtΦ. Divid-
+combination δχ ≡ N0−1 j=1      δϕj has the same correlator     ing this last equation by H and using ∂t α ≈ 0 yields
+but with δij replaced by 1/N0 . Since only χ appears in
+the action (5), it is the only combination appearing at                                    2(Φ + H −1 ∂t Φ)
+linear order in cosmological perturbation theory, and the                     R ≈ −Φ −                      ,           (11)
+                                                                                              3(1 + w)
+resulting perturbations will be adiabatic.
+   The comoving modes of observational interest today          the usual definition [36]. For superhorizon adiabatic
+have wavelengths far outside the Hubble horizon at early       modes in the matter era (w = 0), Φ is nearly constant so
+times, so it is reasonable in a first approximation to ig-     R ≈ − 53 Φ, a result we shall use later.
+nore spatial derivatives. Likewise, for wavelengths out-          Note that this description of the evolution of long wave-
+side the Hubble horizon, it is reasonable to ignore the        length modes is insensitive to higher derivative terms
+time evolution of δχ. Writing the perturbed  √    line ele-    such as may arise for the fluid (e.g., viscosity), for gravity
+ment as ds2 ≈ a(η, x)2 (−dη 2 + dx2 ), the −gGηη Ein-          (higher powers of the curvature), or from the effective ac-
+stein equation, i.e., the Friedmann equation, becomes          tion for the dimension zero fields. The only requirements
+                                                               are that i) the perturbations are adiabatic and ii) the
+                        8πG 4
+            (∂η a)2 ≈      ρ a (1 + cχ δχ(x)).          (7)    total stress tensor is conserved (see, e.g., [35]).
+                         3
+Since the background quantity ρ a4 is nearly constant
+in the radiation era near the bang, and assuming                    V.   THE PERTURBATION AMPLITUDE
+cχ δχ(x)  1, the approximate solution is a(η, x) ≈
+cr η(1 + 21 cχ δχ(x)), with cr a constant. Thus the solu-        We now combine the results of previous sections. From
+tion is a conformal perturbation of the four dimensional       R ≈ 14 cχ δχ(x), given below (10), with cχ from (5) and
+cosmological line   element. In terms of proper time for       the δχ correlator explained below (6), we find
+                         η
+the background, t ≡ 0 cr ηdη = 12 cr η 2 , we obtain
+                       R
+                                                                                                   c2χ
+           ds2 ≈ (1 + 2σ(x)) − dt2 + a(t)2 dx2 ,
+                                                
+                                                      (8)                         h|Rk |2 i =             .             (12)
+                                                                                                64k 3 aN0
+                                                                                                                            4
+
+The power spectrum of primordial perturbations is usu-               From this discussion, it is clear that the two factors of
+ally presented in terms of PR ≡Rh|Rk |2 ik 3 /(2π 2 ), so that    α appearing in Tβ have different origins. The first factor
+the real-space variance hR2 i = PR d ln k, i.e, PR is the         (coming from hF 2 iT ) is due to interactions in the plasma,
+variance per logarithmic interval in comoving wavenum-            and is a background quantity which should be calculated
+ber k. From (12), with N0 = 36, we obtain                         at the high temperature scale T . However, the second
+                                           !2                     is associated with the running of α. It is plausible that
+                       32 53       cSM                            this factor depends on the spatial wavelength at which
+                                    β
+                 PR =                           ,         (13)    δχ couples to the plasma. This being the case, PR (k)
+                      7(2π)4       Nef f
+                                                                  runs with scale as two powers of α, as we change the
+                                                                  spatial wavelength at a fixed time (or temperature) so
+where cSM
+        β  is given in (4) and, with one stable RH neu-           that (using βα for QCD with nf = 6)
+trino and no Higgs at the Planck scale, Nef f = 106 14 .
+                                                                                       d ln PR (k)  2       7α3
+                                                                            ns − 1 =               = βα ≈ −     ,        (15)
+                                                                                          d ln k    α        π
+             VI.    THE SPECTRAL TILT
+                                                                  to leading order. We now make our final, key assump-
+                                                                  tion. It seems most natural that the expressions we have
+   The second important parameter characterizing the              derived above, involving α3 evaluated at the Planck scale,
+large scale primordial perturbations is the spectral tilt.        correctly describe the amplitude and spectral tilt on co-
+Namely, observations indicate that PR has a modest de-            moving spatial scales comparable to the Planck length at
+pendence on comoving wavenumber k: modelling this as              the Planck time. Thus, ns represents the scaling dimen-
+a power law, one finds                                            sion of the operator R. If, at high temperature, ns is a
+                                                                  constant with respect to length scale (as it would be, e.g.,
+               PR (k) ≈ PR (k∗ )(k/k∗ )ns −1 ,            (14)    if R is an operator in a conformal field theory) then we
+                                                                  can use it to extrapolate our results to arbitrarily large
+with ns − 1  1 and k∗ a convenient pivot scale.                  comoving scales, including those observed today.
+   It is not hard to see how a tilt might arise, in our
+derivation. The constant cβ is dominated by the fourth
+power of the SU (3) coupling, which increases with dis-              VII.   COMPARISON WITH OBSERVATION
+tance. Hence one naturally expects more power on long
+wavelengths, i.e., a red spectral tilt. We shall now give
+                                                                    Let us compare these predictions with observation.
+a heuristic analysis which, as it turns out, gives a re-
+                                                                  Following the above discussion, we regard the prediction
+markably accurate match to the observations. However,
+                                                                  for PR in (13), with cβ evaluated at the Planck scale,
+we caution the reader that our result rests on some key
+                                                                  as being valid on a comoving length scale of the Planck
+theoretical assumptions which we have yet to verify.
+                                                                  length at the Planck temperature, about one mm today.
+   To understand the scale dependence of cβ , we return to
+                                                                  Using the gauge coupling constants at the Planck scale,
+a more microscopic picture of the global Weyl anomaly.
+                                                                  αY = 0.0181; α2 = 0.0203; α3 = 0.0189, from [37],
+We focus on the dominant, SU (3) contribution and leave
+                                                                  and (4), we find cβ = −0.0031. The SU (3) contribution
+the number of flavors nf as a free parameter. We pro-
+                                                                  comprises 95% of the total. From (15), we infer
+ceed by calculating the high temperature trace Tβ in two
+steps. As is well known, a heuristic derivation of the                          ns ≈ 1 − 7α3 (MP )/π = 0.958,            (16)
+trace anomaly is, first, to rescale the vector     potential to
+                         R 1 2
+re-express the action (− 4 F ) as
+                                        R  1 2 2
+                                            − 4 F̃ /g . The       compared to the Planck satellite’s estimate ns = 0.9587±
+                                                                  0.0056 [38] when the first and second logarithmic deriva-
+only dependence of the action on scale is then through            tives of ns are treated as additional parameters (neither
+the factor 1/g 2 . TakingR µ∂µ of the action where µ is a        are found to be significantly different from zero).
+                               1 2
+mass scale, one obtains        4 F βα /α , where βα ≡ µ∂µ α.         We then use (13) and (14) to express our prediction
+By relating this to the usual derivation of the stress ten-       for PR (k) in terms of the pivot scale used by the Planck
+sor, one finds Tλλ = 14 F 2 βα /α. For QCD with nf flavors        satellite, k∗ = 0.05 Mpc−1 today [1], and the comoving
+(nf = 6 in the SM), βα = −(11 − 32 nf )(α2 /2π). Let              wavenumber kP ≈ 2π/(1 mm) today, corresponding to
+us now interpret the high temperature anomaly, general-           the Planck scale at the Planck time:
+ized to nf flavors, in the light of this result. From [26],                        ns −1  ns −1            ns −1
+Tβ = −(12 + 5nf )(11 − 23 nf )α2 T 4 /36, where α = α3 ,             PR (k) = PR
+                                                                                     k∗          k
+                                                                                                          ≡A
+                                                                                                                 k
+                                                                                                                        .
+the QCD coupling. The result clearly factorizes, with                               kP          k∗              k∗
+the second factor proportional to β/α. The first is ac-                                                                (17)
+counted for if hF 2 iT ∼ 2π                    4
+                              9 α(12 + 5nf )T . This inter-       From the Planck satellite’s estimate of ns , we obtain
+pretation is consistent with the fact that, for free gauge        (k∗ /kP )ns −1 = 14.8 ± 5.1. From (17), we then pre-
+fields, hF 2 iT ∝ hE 2 − B 2 iT = 0 by equipartition. hF 2 iT     dict A = 12.9 ± 4.5 × 10−10 . Planck’s measured value
+is only nonzero due to interactions: because the theory is        A = 21 ± 0.3 × 10−10 [2] is less than 2σ away. (To intu-
+invariant under g → −g, the lowest allowed order is g 2 .         itively estimate the associated CMB anisotropy, see [39]).
+                                                                                                                                5
+
+   The agreement between the observations and our cal-           have not discussed the evolution of the dimension zero
+culated values for both the scalar amplitude and the spec-       fields beyond linear order or at late times. Presumably,
+tral tilt is remarkable, all the more so in view of the sig-     they play a role in the emergence and condensation of the
+nificant remaining uncertainties. Our result is based on         Higgs field, for example. While the results of this paper
+an extrapolation all the way back to the Planck time,            are very encouraging, much remains to be understood.
+and over more than 30 orders of magnitude in comoving               Acknowledgements: We thank Sam Bateman,
+length scale. As we indicated, if ns represents an approx-       Astrid Eichhorn, Steven Gratton, Chris Herzog, Slava
+imately constant scaling dimension that vast extrapola-          Mukhanov, Malcolm Perry, Andreas Stergiou, Kostas
+tion would nevertheless be justified. Here, there is po-         Tsanavaris and Roman Zwicky for helpful discussions.
+tential overlap between our ideas and those of asymptotic        The work of NT is supported by the STFC Consoli-
+safety, for example [40–42]. Second, we only included the        dated Grant ‘Particle Physics at the Higgs Centre’ and
+leading order coupling constant dependence: this should          by the Higgs Chair. Research at Perimeter Institute is
+clearly be extended to higher orders. Third, we neglected        supported by the Government of Canada, through In-
+the influence on dimension zero field correlations of the        novation, Science and Economic Development, Canada
+global structure of cosmological instantons [10] as well as      and by the Province of Ontario through the Ministry of
+potential boundary effects [43] at the bang. Finally, we         Research, Innovation and Science.
+
+
+
+
+ [1] N. Aghanim et al. [Planck], “Planck 2018 results.                Press, 1979).
+     I. Overview and the cosmological legacy of Planck,”         [12] V. A. Belinsky, I. M. Khalatnikov and E. M. Lifshitz,
+     Astron. Astrophys. 641, A1 (2020) doi:10.1051/0004-              “A General Solution of the Einstein Equations with
+     6361/201833880 [arXiv:1807.06205 [astro-ph.CO]].                 a Time Singularity,” Adv. Phys. 31, 639-667 (1982)
+ [2] N. Aghanim et al. [Planck], Astron. Astrophys. 641, A6           doi:10.1080/00018738200101428
+     (2020) [erratum: Astron. Astrophys. 652, C4 (2021)]         [13] R. P. A. C. Newman, “On the Structure of conformal sin-
+     doi:10.1051/0004-6361/201833910        [arXiv:1807.06209         gularities in classical general relativity,” Proc. Roy. Soc.
+     [astro-ph.CO]].                                                  Lond. A 443, 473-492 (1993) doi:10.1098/rspa.1993.0158
+ [3] H. Gil-Marı́n, L. Verde, J. Noreña, A. J. Cuesta,          [14] R. P. A. C. Newman, “On the Structure of conformal
+     L. Samushia, W. J. Percival, C. Wagner, M. Manera and            singularities in classical general relativity. 2. Evolution
+     D. P. Schneider, “The power spectrum and bispectrum              equations and a conjecture of K.P. Tod,” Proc. Roy. Soc.
+     of SDSS DR11 BOSS galaxies – II. Cosmological inter-             Lond. A 443, 493-515 (1993) doi:10.1098/rspa.1993.0159
+     pretation,” Mon. Not. Roy. Astron. Soc. 452, no.2, 1914-    [15] V. A. Belinskii, I. M. Khalatnikov and E. M. Lifshitz,
+     1921 (2015) doi:10.1093/mnras/stv1359 [arXiv:1408.0027           “Oscillatory Approach to a Singular Point in the Rela-
+     [astro-ph.CO]].                                                  tivistic Cosmology,” Adv. Phys. 19, 525 (1970).
+ [4] L. Boyle, K. Finn and N. Turok, “CPT-Symmetric Uni-         [16] Treating the quantum fluctuations about such a classical
+     verse,” Phys. Rev. Lett. 121, no.25, 251301 (2018)               background correctly is still a delicate matter because
+     doi:10.1103/PhysRevLett.121.251301 [arXiv:1803.08928             they may become strongly coupled near the bang.
+     [hep-ph]].                                                  [17] S. F. Chen, H. Lee and C. Dvorkin, “Precise and ac-
+ [5] L. Boyle, K. Finn and N. Turok, “The Big Bang, CPT,              curate cosmology with CMB×LSS power spectra and
+     and neutrino dark matter,” Annals Phys. 438, 168767              bispectra,” JCAP 05, 030 (2021) doi:10.1088/1475-
+     (2022) doi:10.1016/j.aop.2022.168767 [arXiv:1803.08930           7516/2021/05/030 [arXiv:2103.01229 [astro-ph.CO]].
+     [hep-ph]].                                                  [18] S. Alam et al. [eBOSS], “Completed SDSS-IV extended
+ [6] L. Boyle and N. Turok, “Two-Sheeted Universe, Analyt-            Baryon Oscillation Spectroscopic Survey: Cosmological
+     icity and the Arrow of Time,” [arXiv:2109.06204 [hep-            implications from two decades of spectroscopic surveys
+     th]].                                                            at the Apache Point Observatory,” Phys. Rev. D 103,
+ [7] L. Boyle, M. Teuscher and N. Turok, “The Big Bang                no.8, 083533 (2021) doi:10.1103/PhysRevD.103.083533
+     as a Mirror: a Solution of the Strong CP Problem,”               [arXiv:2007.08991 [astro-ph.CO]].
+     [arXiv:2208.10396 [hep-ph]].                                [19] M. J. Duff, “Twenty years of the Weyl anomaly,” Class.
+ [8] L. Boyle and N. Turok, “Cancelling the vacuum en-                Quant. Grav. 11, 1387-1404 (1994) doi:10.1088/0264-
+     ergy and Weyl anomaly in the standard model with                 9381/11/6/004 [arXiv:hep-th/9308075 [hep-th]].
+     dimension-zero scalar fields,” [arXiv:2110.06258 [hep-      [20] E. S. Fradkin and A. A. Tseytlin, “One Loop Beta Func-
+     th]].                                                            tion in Conformal Supergravities,” Nucl. Phys. B 203,
+ [9] N. Turok and L. Boyle, “Gravitational entropy                    157-178 (1982) doi:10.1016/0550-3213(82)90481-3
+     and the flatness, homogeneity and isotropy puzzles,”        [21] E. S. Fradkin and A. A. Tseytlin, “Asymptotic Freedom
+     [arXiv:2201.07279 [hep-th]].                                     in Extended Conformal Supergravities,” Phys. Lett. B
+[10] L. Boyle and N. Turok, “Thermodynamic solution of the            110, 117-122 (1982) doi:10.1016/0370-2693(82)91018-8
+     homogeneity, isotropy and flatness puzzles (and a clue to   [22] S. M. Paneitz, “A Quartic Conformally Covariant Differ-
+     the cosmological constant),” [arXiv:2210.01142 [gr-qc]].         ential Operator for Arbitrary Pseudo-Riemannian Mani-
+[11] R. Penrose, “Singularities and time-asymmetry,” in Gen-          folds (Summary),” preprint (1983), see [arXiv:0803.4331
+     eral Relativity: An Einstein Centenary Survey, eds.              [math.DG]].
+     S. W. Hawking and W. Israel (Cambridge University           [23] E. S. Fradkin and A. A. Tseytlin, “Conformal Anomaly
+                                                                                                                              6
+
+     in Weyl Theory and Anomaly Free Superconformal The-               Nauka Publishers, Moscow (1987).
+     ories,” Phys. Lett. B 134, 187 (1984)                        [34] V. O. Rivelles, “Triviality of higher derivative
+[24] C. G. Callan, Jr. and L. Thorlacius, “Sigma Models and            theories,” Phys. Lett. B 577, 137-142 (2003)
+     String Theory,” Print-89-0232 (PRINCETON).                        doi:10.1016/j.physletb.2003.10.039            [arXiv:hep-
+[25] R. R. Parwani, “The Free energy of hot QED at fifth               th/0304073 [hep-th]].
+     order,” Phys. Lett. B 334, 420-426 (1994) [erratum:          [35] D. H. Lyth, K. A. Malik and M. Sasaki, “A Gen-
+     Phys. Lett. B 342, 454-454 (1995)] doi:10.1016/0370-              eral proof of the conservation of the curvature per-
+     2693(94)90708-0 [arXiv:hep-ph/9406318 [hep-ph]].                  turbation,” JCAP 05, 004 (2005) doi:10.1088/1475-
+[26] P. B. Arnold and C. x. Zhai, “The Three loop                      7516/2005/05/004 [arXiv:astro-ph/0411220 [astro-ph]].
+     free energy for high temperature QED and QCD                 [36] V. F. Mukhanov, H. A. Feldman and R. H. Branden-
+     with fermions,” Phys. Rev. D 51, 1906-1918 (1995)                 berger, “Theory of cosmological perturbations. Part 1.
+     doi:10.1103/PhysRevD.51.1906 [arXiv:hep-ph/9410360                Classical perturbations. Part 2. Quantum theory of per-
+     [hep-ph]].                                                        turbations. Part 3. Extensions,” Phys. Rept. 215, 203-
+[27] J. O. Andersen, “The free energy of high temperature              333 (1992) doi:10.1016/0370-1573(92)90044-Z
+     QED to order e5 from effective field theory,” Phys. Rev.     [37] D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giu-
+     D 53, 7286-7292 (1996) doi:10.1103/PhysRevD.53.7286               dice, F. Sala, A. Salvio and A. Strumia, “Investigating
+     [arXiv:hep-ph/9509409 [hep-ph]].                                  the near-criticality of the Higgs boson,” JHEP 12, 089
+[28] J. O. Andersen, M. Strickland and N. Su, “Three-                  (2013) doi:10.1007/JHEP12(2013)089 [arXiv:1307.3536
+     loop HTL Free Energy for QED,” Phys. Rev. D                       [hep-ph]].
+     80, 085015 (2009) doi:10.1103/PhysRevD.80.085015             [38] Y. Akrami et al. [Planck], “Planck 2018 results.
+     [arXiv:0906.2936 [hep-ph]].                                       X. Constraints on inflation,” Astron. Astrophys.
+[29] A. Gynther and M. Vepsalainen, “Pressure of the stan-             641, A10 (2020) doi:10.1051/0004-6361/201833887
+     dard model at high temperatures,” JHEP 01, 060                    [arXiv:1807.06211 [astro-ph.CO]].
+     (2006) doi:10.1088/1126-6708/2006/01/060 [arXiv:hep-         [39] In rough magnitude, the large scale CMB anisotropy
+     ph/0510375 [hep-ph]].                                             is given by the Sachs-Wolfe formula δT /T = 31 Φ ≈
+[30] K. Kajantie, M. Laine, K. Rummukainen and                         − 15 R in the matter era (see below Eq. (11)). From the
+     Y. Schroder, “The Pressure of hot QCD up to                       Planck satellite’s 1measured value for A it follows that
+     g 6 ln(1/g),” Phys. Rev. D 67, 105008 (2003)                      (δT /T )rms ≈ 51 PR2 ≈ 10−5 on large scales.
+     doi:10.1103/PhysRevD.67.105008                 [arXiv:hep-   [40] M. Reuter, Phys. Rev. D 57, 971-985 (1998)
+     ph/0211321 [hep-ph]].                                             doi:10.1103/PhysRevD.57.971        [arXiv:hep-th/9605030
+[31] A. Hietanen, K. Kajantie, M. Laine, K. Rummukainen                [hep-th]].
+     and Y. Schroder, “Three-dimensional physics and the          [41] A. Bonanno, A. Eichhorn, H. Gies, J. M. Pawlowski,
+     pressure of hot QCD,” Phys. Rev. D 79, 045018 (2009)              R. Percacci,       M. Reuter,       F. Saueressig and
+     doi:10.1103/PhysRevD.79.045018 [arXiv:0811.4664 [hep-             G. P. Vacca, “Critical reflections on asymptoti-
+     lat]].                                                            cally safe gravity,” Front. in Phys. 8, 269 (2020)
+[32] V. Fock, The Theory of Space, Time and Gravitation,               doi:10.3389/fphy.2020.00269 [arXiv:2004.06810 [gr-qc]].
+     Pergamon Press, London (1964).                               [42] A. Eichhorn and M. Schiffer, “Asymptotic safety of grav-
+[33] N. N. Bogolubov, A. A. Logunov, A. I. Oksak and                   ity with matter,” [arXiv:2212.07456 [hep-th]].
+     I. T. Todorov, General Principles of Quantum Field The-      [43] A. Chalabi, C. P. Herzog, K. Ray, B. Robinson, J. Sisti
+     ory, Kluwer Academic Publishers, Dordrecht (1990), Sec-           and A. Stergiou, “Boundaries in Free Higher Derivative
+     tion 10.2. Translation of the original Russian monograph,         Conformal Field Theories,” [arXiv:2211.14335 [hep-th]].
+

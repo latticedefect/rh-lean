@@ -1,0 +1,127 @@
+{
+  "involution_energy": {
+    "definition": "Tr_G([A,W]^dagger_G [A,W])/8",
+    "exact_value": "omega1^2 + omega2^2",
+    "interpretation": "Natural positive kinetic functional of the involution; choosing this functional as physical energy is a model postulate."
+  },
+  "channel_transfer": {
+    "first_nonzero_complex_time_order": "3",
+    "coefficient": "(omega1^2 channel_A + omega2^2 channel_B)/3",
+    "channel_A_support": [
+      "3",
+      "5"
+    ],
+    "channel_B_support": [
+      "13"
+    ],
+    "physical_assignment": "The thesis proposes A=shear/EM and B=compression/gravity; the exact Brandt calculation alone proves two channels, not those continuum labels."
+  },
+  "conditional_Ricci_coupling": {
+    "assumption": "dW/dtau = gamma * omega2^2 * RicciVectorField(W)",
+    "initial_kbar": "-3/20",
+    "curvature_plus_one_third_factor": "-29/60",
+    "curvature_minus_two_thirds_factor": "31/60",
+    "Ward_result": "[D(W)-W] 1 = 0 exactly",
+    "rigor_boundary": "The implication is exact after the coupling and channel assignment are stated; neither is derived from B_2(167) alone."
+  },
+  "checks": [
+    {
+      "name": "Atkin_Lehner_is_involution",
+      "passed": true
+    },
+    {
+      "name": "two_generators_are_W_odd",
+      "passed": true
+    },
+    {
+      "name": "rate_planes_are_disjoint",
+      "passed": true
+    },
+    {
+      "name": "positive_metric_symmetrizes_B",
+      "passed": true
+    },
+    {
+      "name": "W_is_G_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "spiraling_operator_is_exact_involution",
+      "passed": true
+    },
+    {
+      "name": "flip_speed_is_twice_rate_times_involution",
+      "passed": true
+    },
+    {
+      "name": "flip_speed_norm_exact",
+      "passed": true
+    },
+    {
+      "name": "normalized_flip_energy_exact",
+      "passed": true
+    },
+    {
+      "name": "flip_energy_even_in_each_orientation",
+      "passed": true
+    },
+    {
+      "name": "no_output_at_complex_time_order_1",
+      "passed": true
+    },
+    {
+      "name": "no_output_at_complex_time_order_2",
+      "passed": true
+    },
+    {
+      "name": "first_output_is_exactly_quadratic",
+      "passed": true
+    },
+    {
+      "name": "complex_time_leading_output_exact",
+      "passed": true
+    },
+    {
+      "name": "channel_A_B_are_linearly_independent",
+      "passed": true
+    },
+    {
+      "name": "weighted_mean_curvature_exact",
+      "passed": true
+    },
+    {
+      "name": "Ricci_tangent_preserves_total_edge_weight",
+      "passed": true
+    },
+    {
+      "name": "positive_curvature_edges_shrink",
+      "passed": true
+    },
+    {
+      "name": "most_negative_curvature_edges_grow",
+      "passed": true
+    },
+    {
+      "name": "extreme_Ricci_factors_exact",
+      "passed": true
+    },
+    {
+      "name": "energy_driven_geometric_Laplacian_has_exact_Ward_mode",
+      "passed": true
+    },
+    {
+      "name": "reversing_compression_flip_does_not_reverse_Ricci_direction",
+      "passed": true
+    },
+    {
+      "name": "zero_compression_rate_stops_conditional_Ricci_motion",
+      "passed": true
+    },
+    {
+      "name": "channel_B_is_Krein_null",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "90d1c869428498a89eeee05a9900ff7b72014a9d1b5c8a570642ce793c38e2cc"
+}

@@ -1,0 +1,608 @@
+{
+  "field_of_definition": {
+    "B2_factorization_over_Q": "(t - 3) * (t^2 + t - 1) * (t^12 - 2*t^11 - 17*t^10 + 33*t^9 + 103*t^8 - 189*t^7 - 277*t^6 + 447*t^5 + 363*t^4 - 433*t^3 - 205*t^2 + 120*t + 9)",
+    "B7_factorization_over_Q": "(t - 8) * (t^2 + 5*t + 5) * (t^12 - 11*t^11 + 4*t^10 + 335*t^9 - 965*t^8 - 2308*t^7 + 11629*t^6 - 1491*t^5 - 39468*t^4 + 30443*t^3 + 38438*t^2 - 37689*t - 1557)",
+    "B2_factorization_over_Qphi": "(t - 3) * (t - phi + 1) * (t + phi) * (t^12 - 2*t^11 - 17*t^10 + 33*t^9 + 103*t^8 - 189*t^7 - 277*t^6 + 447*t^5 + 363*t^4 - 433*t^3 - 205*t^2 + 120*t + 9)",
+    "B7_factorization_over_Qphi": "(t - 8) * (t - phi + 3) * (t + phi + 2) * (t^12 - 11*t^11 + 4*t^10 + 335*t^9 - 965*t^8 - 2308*t^7 + 11629*t^6 - 1491*t^5 - 39468*t^4 + 30443*t^3 + 38438*t^2 - 37689*t - 1557)",
+    "irreducible_degrees_over_Q": [
+      "1",
+      "2",
+      "12"
+    ],
+    "irreducible_degrees_over_Qphi": [
+      "1",
+      "1",
+      "1",
+      "12"
+    ],
+    "possible_invariant_dimensions": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "real_Krein_signature": [
+      "8",
+      "7"
+    ],
+    "wild_B2_root_signs": [
+      6,
+      6
+    ],
+    "conclusion": "The real positive 8D sector exists and is B7-invariant, but is not a Q(phi)-rational submodule.  No rank-8 or rank-4 static linear Hecke-equivariant projection or quotient exists over Q(phi)."
+  },
+  "Elser_Sloane_entry_audit": {
+    "distinct_entries": [
+      "-1",
+      "0",
+      "phi - 1",
+      "1",
+      "phi",
+      "phi + 1"
+    ],
+    "literal_B2_eigenvalue": {
+      "-1": false,
+      "0": false,
+      "phi - 1": true,
+      "1": false,
+      "phi": false,
+      "phi + 1": false
+    },
+    "B2_eigenvalue_up_to_sign": {
+      "-1": false,
+      "0": false,
+      "phi - 1": true,
+      "1": false,
+      "phi": true,
+      "phi + 1": false
+    },
+    "conclusion": "The entry set contains 1/phi literally and phi as the negative of the -phi eigenvalue.  The other entries are units, zero, or derived golden powers; entry coincidence does not construct an intertwiner."
+  },
+  "E8_partition_audit": {
+    "class_sizes": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "interblock_matrix": [
+      [
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0,
+        64
+      ],
+      [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0
+      ]
+    ],
+    "off_diagonal_values": [
+      64
+    ],
+    "interblock_row_sum": 896,
+    "interblock_spectrum": {
+      "896": "1",
+      "-64": "14"
+    },
+    "conclusion": "The displayed E8 partition exists and its exact inter-block coupling is 64*(J-I).  Rechecking against the current full 15D B2 confirms that this uniform coupling is not the Brandt operator."
+  },
+  "q7_channel_stress_field_equation_test": {
+    "channel_1": [
+      "0",
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "1/3",
+      "1/3"
+    ],
+    "channel_2": [
+      "0",
+      "1/3",
+      "0",
+      "1/3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/3",
+      "1/3"
+    ],
+    "stress_definition": "T_channel = C*C^T with C=[c1 c2]",
+    "rank": 2,
+    "trace": "1",
+    "diagonal_density": [
+      "0",
+      "1/9",
+      "1/9",
+      "1/9",
+      "0",
+      "1/9",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/9",
+      "0",
+      "0",
+      "2/9",
+      "2/9"
+    ],
+    "mean_edge_curvature": "1/6",
+    "vertex_Ricci_scalar": [
+      "-3/8",
+      "1/8",
+      "3/8",
+      "1/2",
+      "17/8",
+      "1/2",
+      "17/8",
+      "7/4",
+      "7/4",
+      "1/4",
+      "5/4",
+      "-3/8",
+      "0",
+      "11/8",
+      "13/8"
+    ],
+    "Einstein_scalar": [
+      "-97/120",
+      "-37/120",
+      "-7/120",
+      "1/15",
+      "203/120",
+      "1/15",
+      "203/120",
+      "79/60",
+      "79/60",
+      "-11/60",
+      "49/60",
+      "-97/120",
+      "-13/30",
+      "113/120",
+      "143/120"
+    ],
+    "rank_of_columns_1_T_G": 3,
+    "Pearson_G_vs_T": 0.1039799793966428,
+    "edge_source_nonzero_count": "4",
+    "edge_count": 39,
+    "edge_affine_rank_1_T_kappa": 3,
+    "Pearson_kappa_vs_edge_source": 0.031769746146079525,
+    "conclusion": "The channel stress is an exact normalized PSD rank-2 object, but its diagonal is not affinely proportional to the q=7 local Einstein scalar.  A tensor/coarse-grained source map remains to be defined."
+  },
+  "logical_conclusion": {
+    "ruled_out": [
+      "A Q(phi)-linear B2- or B7-invariant 8D E8 carrier inside V15.",
+      "A rank-8 or rank-4 Q(phi)-linear Hecke-equivariant quotient of V15.",
+      "The existing 15x16 E8-root partition as an already-proved Brandt intertwiner.",
+      "The literal claim that all Elser-Sloane entries are B2 eigenvalues.",
+      "A local affine scalar Einstein equation sourced by the natural q=7 channel diagonal."
+    ],
+    "still_open": [
+      "A nonlinear or flow-dependent Brandt-to-E8 map.",
+      "A symmetry-breaking projection after Ricci surgery.",
+      "A coarse-grained tensor source built from off-diagonal channel transport.",
+      "A correspondence of observables that is not a linear Hecke intertwiner."
+    ],
+    "physical_reading": "If gravity is dimensional compression in this framework, it cannot be a static symmetry-preserving projection of the undeformed Hecke operator.  The reduction must occur through the changing Ricci-flow geometry, symmetry breaking, or a nonlinear coarse-graining."
+  },
+  "checks": [
+    {
+      "name": "B2_minpoly_equals_charpoly",
+      "passed": true
+    },
+    {
+      "name": "B7_minpoly_equals_charpoly",
+      "passed": true
+    },
+    {
+      "name": "B2_charpoly_is_squarefree",
+      "passed": true
+    },
+    {
+      "name": "B7_charpoly_is_squarefree",
+      "passed": true
+    },
+    {
+      "name": "B2_irreducible_degrees_over_Q_are_1_2_12",
+      "passed": true
+    },
+    {
+      "name": "B7_irreducible_degrees_over_Q_are_1_2_12",
+      "passed": true
+    },
+    {
+      "name": "B2_wild_degree_12_factor_has_6_positive_6_negative_roots",
+      "passed": true
+    },
+    {
+      "name": "B2_irreducible_degrees_over_golden_field_are_1_1_1_12",
+      "passed": true
+    },
+    {
+      "name": "B7_irreducible_degrees_over_golden_field_are_1_1_1_12",
+      "passed": true
+    },
+    {
+      "name": "possible_Q_invariant_dimensions_exact",
+      "passed": true
+    },
+    {
+      "name": "possible_golden_invariant_dimensions_exact",
+      "passed": true
+    },
+    {
+      "name": "no_invariant_8D_subspace_over_golden_field",
+      "passed": true
+    },
+    {
+      "name": "no_invariant_4D_subspace_over_golden_field",
+      "passed": true
+    },
+    {
+      "name": "no_rank_8_equivariant_quotient_over_golden_field",
+      "passed": true
+    },
+    {
+      "name": "no_rank_4_equivariant_quotient_over_golden_field",
+      "passed": true
+    },
+    {
+      "name": "real_Krein_inertia_is_8_7",
+      "passed": true
+    },
+    {
+      "name": "B7_commutes_with_B2",
+      "passed": true
+    },
+    {
+      "name": "only_one_ES_entry_is_literal_B2_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "only_two_ES_entries_match_B2_eigenvalues_up_to_sign",
+      "passed": true
+    },
+    {
+      "name": "E8_root_count_is_240",
+      "passed": true
+    },
+    {
+      "name": "E8_root_graph_is_56_regular",
+      "passed": true
+    },
+    {
+      "name": "all_240_greedy_E8_roots_are_placed",
+      "passed": true
+    },
+    {
+      "name": "E8_partition_has_15_classes_of_16",
+      "passed": true
+    },
+    {
+      "name": "E8_partition_classes_are_independent",
+      "passed": true
+    },
+    {
+      "name": "E8_interblock_adjacency_is_exactly_64_times_J_minus_I",
+      "passed": true
+    },
+    {
+      "name": "E8_interblock_row_sums_are_uniform",
+      "passed": true
+    },
+    {
+      "name": "uniform_E8_interblock_matrix_is_not_B2",
+      "passed": true
+    },
+    {
+      "name": "current_B2_is_full_15_dimensional",
+      "passed": true
+    },
+    {
+      "name": "current_B2_has_row_sum_3",
+      "passed": true
+    },
+    {
+      "name": "q7_channel_stress_is_rank_2",
+      "passed": true
+    },
+    {
+      "name": "q7_channel_stress_has_unit_trace",
+      "passed": true
+    },
+    {
+      "name": "q7_channel_stress_is_W_even",
+      "passed": true
+    },
+    {
+      "name": "q7_channel_density_is_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "q7_channel_density_does_not_satisfy_affine_local_field_equation",
+      "passed": true
+    },
+    {
+      "name": "q7_mean_edge_curvature_is_one_sixth",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "62d437d8cc848eda8f2f84d8fdeb0006c5a7c45687d6417a736aab26429737e2"
+}

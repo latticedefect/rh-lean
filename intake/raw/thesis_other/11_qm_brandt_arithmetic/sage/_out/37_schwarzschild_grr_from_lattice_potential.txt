@@ -1,0 +1,27 @@
+==========================================================================
+ Path D: g_rr and g00 from the SAME lattice potential phi(r)=G(r) (FCC Poisson)
+==========================================================================
+       r |     phi(r)       -g00       g_rr |  (-g00)*g_rr
+  ----------------------------------------------------------
+   1.414 |   -0.01701    0.96599    1.03401 |     0.998843
+   2.000 |   -0.00763    0.98474    1.01526 |     0.999767
+   2.449 |   -0.00494    0.99013    1.00987 |     0.999903
+   2.828 |   -0.00307    0.99386    1.00614 |     0.999962
+   3.162 |   -0.00150    0.99701    1.00299 |     0.999991
+   3.464 |   -0.00070    0.99861    1.00139 |     0.999998
+   3.742 |   -0.00003    0.99994    1.00006 |     1.000000
+   4.000 |   +0.00054    1.00107    0.99893 |     0.999999
+   4.243 |   +0.00088    1.00176    0.99824 |     0.999997
+   4.472 |   +0.00119    1.00238    0.99762 |     0.999994
+   4.690 |   +0.00149    1.00297    0.99703 |     0.999991
+   4.899 |   +0.00155    1.00310    0.99690 |     0.999990
+   5.099 |   +0.00171    1.00342    0.99658 |     0.999988
+   5.477 |   +0.00188    1.00377    0.99623 |     0.999986
+
+  g_rr is the SAME potential phi as g00 -- not an independent observable.
+  (-g00)*g_rr = 1 - 4 phi^2 -> 1 as phi -> 0 (large r): the weak-field Schwarzschild
+  relation, exact to O(phi^2). Deviations are largest near the source (strong field).
+  Script 26's resolvent-decay rho(q) was the WRONG proxy for g_rr; the metric g_rr is
+  fixed by the one Green's function. Full-Schwarzschild g_rr=1/g00 (the horizon) is the
+  gap-ladder continuation of 11.6.8b, beyond the weak-field lattice.
+==========================================================================

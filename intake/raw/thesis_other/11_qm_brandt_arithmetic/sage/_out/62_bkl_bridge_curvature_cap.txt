@@ -1,0 +1,39 @@
+=== 1-2. curvature = 3 - lambda, against the Deligne cap 3 + 2 sqrt 2 ===
+  Deligne cap 3 + 2 sqrt2 = 5.82842712474619010
+
+     p    dim     lambda_min       max curv            cap     margin
+    23      3      -1.618034       4.618034       5.828427   1.210393
+    67      6      -2.618034       5.618034       5.828427   0.210393
+   107     10      -2.510504       5.510504       5.828427   0.317923
+   167     15      -2.548916       5.548916       5.828427   0.279512
+   197     17      -2.629112       5.629112       5.828427   0.199315
+   263     23      -2.570768       5.570768       5.828427   0.257659
+   349     29      -2.600702       5.600702       5.828427   0.227725
+
+  every level is UNDER the cap : True
+  the cap is level-independent -- it does not grow with dim.
+  -> curvature cannot diverge on this object. BKL's unbounded oscillation
+     has no representation here; it is excluded by Deligne, not by a boundary condition.
+
+=== 3. the 12-vertex core at 167: cuboctahedron in structure, or only in count? ===
+  core vertices : 12
+  core row sums (degrees, self-loops included) : [2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3]
+  core off-diagonal degrees                    : [2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 2]
+  core edge count (off-diagonal, halved)       : 16
+
+  a cuboctahedron: 12 vertices, 24 edges, 4-REGULAR, 14 faces (8 triangles + 6 squares)
+  our core:        12 vertices, 16 edges, degrees [2, 3]
+  is the core a cuboctahedron?  : False
+  -> the identification is on the VERTEX COUNT (12 = Z_A), not the graph structure.
+
+=== 4. Fuller's jitterbug v(t) = {(+-1, +-t, 0) and cyclic} ===
+  octahedron   t=0       distinct vertices:  6   norms: ['1']
+  small icosa  t=1/phi   distinct vertices: 12   norms: ['-1/2*r5 + 5/2']
+  cuboctahedron t=1      distinct vertices: 12   norms: ['2']
+  icosahedron  t=phi     distinct vertices: 12   norms: ['1/2*r5 + 5/2']
+
+  laminated kissing numbers  Lambda_n, n = 24,16,8,4,3,2,1 :
+    196560, 4320, 240, 24, 12, 6, 2   -- the coordination cascade 12 -> 6 -> 2 -> 0
+  the jitterbug interpolates within a rung; the cascade compresses between rungs.
+
+json written

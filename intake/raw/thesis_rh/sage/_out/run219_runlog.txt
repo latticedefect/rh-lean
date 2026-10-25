@@ -1,0 +1,16 @@
+  new best P9 height 7814798286 at accept 1 (try 4)
+  new best P9 height 3341941 at accept 2 (try 13)
+  new best P9 height 246525 at accept 22 (try 73)
+  new best P9 height 7149 at accept 218 (try 710)
+  new best P9 height 1204 at accept 343 (try 1089)
+  new best P9 height 605 at accept 505 (try 1528)
+  new best P9 height 472 at accept 3816 (try 11123)
+  new best P9 height 26 at accept 4224 (try 12334)
+CONFIG: P9 height 26, pts=[(0, 4), (-2, 0), (4, -4), (4, -3), (-1, -4), (-2, 5), (2, 2), (-3, -3)], P9=(-26/7, 24/7) (accepted 12175 of 35667 tries)
+scan 348 fibers; eps=-1: 153; top: [(3, 8, 39.9), (2, 25, 36.9), (3, -47, 36.0), (2, -77, 35.9), (2, -37, 35.7), (1, -58, 35.4), (1, 11, 34.5), (1, 18, 34.2)]
+HUNT (3:-47) -> unable to convert '8.09088120617272984e-31-2.273677835434045
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/219_short_p9_engine_rank9.sage.py", line 95, in <module>
+    res={"uv":[int(a[_sage_const_0 ][_sage_const_0 ]),int(a[_sage_const_0 ][_sage_const_1 ])],"error":str(res)[:_sage_const_40 ]}
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable

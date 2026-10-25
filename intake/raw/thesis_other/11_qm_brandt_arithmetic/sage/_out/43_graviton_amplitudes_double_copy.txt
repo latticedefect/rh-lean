@@ -1,0 +1,26 @@
+============================================================================
+ P1: graviton vertices = double copy of the walk-count (gauge) Feynman rules
+============================================================================
+
+ (1) gauge Feynman rules N_m (closed non-backtracking walk counts):
+     N_m (m=1..6) = [4, 20, 18, 38, 60, 144]
+     N_B2 = 20 = sigma_1*S = 20  (gauge kinetic) ? True
+     N_B3 = 18 = n_c*Z_B  = 18  (cubic vertex)  ? True
+     N_B6 = 144 = Z_A^2    = 144  (cavity -> alpha) ? True
+
+ (2) BCJ double copy of the vertices (gauge color x kinematic -> graviton kinematic^2):
+     vertex         | gauge (color*kin)  | graviton (kin^2)  
+     --------------------------------------------------------
+     kinetic (2pt)  | sigma_1*S = 20     | S^2     = 25        <- alpha_G numerator
+     cubic (3pt)    | n_c*Z_B   = 18     | Z_B^2   = 36        = n_c*Z_A = BTV UV-finite
+     graviton cubic Z_B^2 = 36 = n_c*Z_A = 36 (BTV Fradkin-Tseytlin) ? True
+
+ (3) double-copy coupling (depth-doubling n_e=107 -> 2n_e=214):
+     alpha_G = phi^-214 * (S^2/n_c^3) = phi^-214 * (25/27) = 1.7507e-45
+     measured (m_e/m_Pl)^2 = 1.7518e-45   -> 0.06% (Q3)
+     the graviton kinetic S^2 = 25 IS the alpha_G numerator (kinematic^2 = the coupling)
+
+  SOLID: walk counts (Ihara), the 0.06%% coupling (Q3).  IDENTIFICATION: the color/kinematic
+  split of each walk count, hence the kinematic^2 graviton vertices.  OPEN: the rigorous
+  kinematic graviton amplitude (momenta, polarizations, 4-point and beyond).
+============================================================================

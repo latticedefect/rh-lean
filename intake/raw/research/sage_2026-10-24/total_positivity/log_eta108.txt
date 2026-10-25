@@ -1,0 +1,50 @@
+[    0.2s] eta108: grid 1601 pts in 0.2s; phi>=0: True, >0: True; int phi = 1.231394741329498685619969; ||phi_o||_1/||phi_e||_1 = 0.000e+00
+[    0.3s] eta108: evenness, direct sum at -u vs phi(u), u in [0.1,1.5]: max rel dev 1.9e-80
+[    0.3s] eta108: check: int phi = 1.231394741329498685619969 vs lfunlambda(L(eta),1/2)/2 = 1.2313947413294986855 (PARI's Lambda = Gamma_R(s)Gamma_R(s+1) 108^{s/2} L = 2 x ours)
+[    0.7s] eta108: coalescent D_2(x), x in [-8,8] step .05: min normalised 3.083e-7 at x = -8.00; negative at 0 points []
+[    0.7s] eta108: coalescent D_3(x), x in [-8,8] step .05: min normalised 5.883e-20 at x = -8.00; negative at 0 points []
+[    0.8s] eta108: coalescent D_4(x), x in [-8,8] step .05: min normalised -0.2011 at x = -0.15; negative at 18 points [[-0.5, -0.1], [0.1, 0.5]]
+[    0.9s] eta108: coalescent D_5(x), x in [-8,8] step .05: min normalised 2.322e-63 at x = -8.00; negative at 0 points []
+[    1.0s] eta108: coalescent D_6(x), x in [-8,8] step .05: min normalised -0.0004049 at x = 0.00; negative at 29 points [[-1.3, -1.05], [-0.4, 0.4], [1.05, 1.3]]
+[    1.1s] eta108: R=3 PF_2: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 1.39687e-35 (rand; u=[-2.88, -2.8] v=[1.4, 2.5]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.2s] eta108: R=3 PF_3: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 7.75929e-67 (rand; u=[2.02, 2.49, 2.71] v=[-2.93, -2.75, -1.35]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.6s] eta108: R=3 PF_4: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.00228028 (struct; u=[-2.25, -1.5, -0.75, 0.0] v=[-2.25, -1.5, -0.75, 0.0]); negatives 355 (confirmed in recheck 8 of 8)
+[    2.1s] eta108: R=3 PF_5: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.00163359 (struct; u=[-2.5, -1.75, -1.0, -0.25, 0.5] v=[-2.5, -1.75, -1.0, -0.25, 0.5]); negatives 136 (confirmed in recheck 8 of 8)
+[    2.9s] eta108: R=3 PF_6: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.000286508 (struct; u=[-2.75, -1.75, -0.75, 0.25, 1.25, 2.25] v=[-2.75, -1.75, -0.75, 0.25, 1.25, 2.25]); negatives 334 (confirmed in recheck 8 of 8)
+[    2.9s] eta108: U=0.5 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.00113898 (struct; u=[0.35, 0.4] v=[0.35, 0.4]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.9s] eta108: U=0.5 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.3326e-9 (struct; u=[-0.35, -0.3, -0.25] v=[-0.35, -0.3, -0.25]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.0s] eta108: U=0.5 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -2.4771e-7 (rand; u=[-0.5, -0.35, 0.15, 0.49] v=[-0.5, -0.11, 0.3, 0.48]); negatives 530 (confirmed in recheck 8 of 8)
+[    3.2s] eta108: U=0.5 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.0669e-12 (rand; u=[-0.47, -0.38, 0.02, 0.29, 0.45] v=[-0.48, -0.35, -0.06, 0.29, 0.49]); negatives 266 (confirmed in recheck 8 of 8)
+[    3.5s] eta108: U=0.5 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -5.76973e-18 (struct; u=[-0.5, -0.3, -0.1, 0.1, 0.3, 0.5] v=[-0.5, -0.3, -0.1, 0.1, 0.3, 0.5]); negatives 563 (confirmed in recheck 8 of 8)
+[    3.5s] eta108: U=1 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.00113898 (struct; u=[0.2, 0.25] v=[0.2, 0.25]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.5s] eta108: U=1 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.3326e-9 (struct; u=[-1.0, -0.95, -0.9] v=[-1.0, -0.95, -0.9]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.6s] eta108: U=1 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000420542 (rand; u=[-0.98, -0.65, 0.1, 1.0] v=[-0.91, -0.62, 0.27, 0.77]); negatives 352 (confirmed in recheck 8 of 8)
+[    3.8s] eta108: U=1 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -4.31777e-9 (rand; u=[-0.98, -0.81, 0.46, 0.94, 1.0] v=[-0.98, -0.51, 0.2, 0.84, 1.0]); negatives 57 (confirmed in recheck 8 of 8)
+[    4.0s] eta108: U=1 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.18382e-11 (rand; u=[-1.0, -0.45, -0.08, 0.29, 0.85, 0.98] v=[-0.95, -0.63, -0.37, -0.15, 0.05, 0.7]); negatives 280 (confirmed in recheck 8 of 8)
+[    4.1s] eta108: U=2 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.07542e-5 (rand; u=[-1.48, -1.33] v=[0.54, 1.94]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.1s] eta108: U=2 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.3326e-9 (struct; u=[0.08, 0.13, 0.18] v=[0.08, 0.13, 0.18]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.2s] eta108: U=2 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00228028 (struct; u=[-0.88, -0.13, 0.62, 1.37] v=[-0.88, -0.13, 0.62, 1.37]); negatives 159 (confirmed in recheck 8 of 8)
+[    4.3s] eta108: U=2 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00163359 (struct; u=[-1.84, -1.09, -0.34, 0.41, 1.16] v=[-1.84, -1.09, -0.34, 0.41, 1.16]); negatives 63 (confirmed in recheck 8 of 8)
+[    4.6s] eta108: U=2 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00022693 (struct; u=[-2.0, -1.25, -0.5, 0.25, 1.0, 1.75] v=[-2.0, -1.25, -0.5, 0.25, 1.0, 1.75]); negatives 149 (confirmed in recheck 8 of 8)
+[    4.6s] eta108: U=4 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.06796e-183 (rand; u=[3.86, 3.92] v=[-3.72, -3.28]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.6s] eta108: U=4 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 3.82032e-432 (rand; u=[3.26, 3.34, 3.91] v=[-3.96, -3.68, -2.74]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.7s] eta108: U=4 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00228028 (struct; u=[-1.03, -0.28, 0.47, 1.22] v=[-1.03, -0.28, 0.47, 1.22]); negatives 79 (confirmed in recheck 8 of 8)
+[    4.9s] eta108: U=4 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.00163359 (struct; u=[-0.04, 0.71, 1.46, 2.21, 2.96] v=[-0.04, 0.71, 1.46, 2.21, 2.96]); negatives 36 (confirmed in recheck 8 of 8)
+[    5.1s] eta108: U=4 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000286508 (struct; u=[-4.0, -3.0, -2.0, -1.0, 0.0, 1.0] v=[-4.0, -3.0, -2.0, -1.0, 0.0, 1.0]); negatives 72 (confirmed in recheck 8 of 8)
+[    5.2s] eta108: Toeplitz delta=0.05 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 6 (recheck at 160 digits: 6, normalised det -3.512e-35)
+[    5.2s] eta108: Toeplitz delta=0.10 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 5 (recheck at 160 digits: 5, normalised det -1.0485e-20)
+[    5.3s] eta108: Toeplitz delta=0.15 shift=0.0: N<=54 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.5082e-12)
+[    5.3s] eta108: Toeplitz delta=0.20 shift=0.0: N<=41 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.0191e-10)
+[    5.3s] eta108: Toeplitz delta=0.30 shift=0.0: N<=27 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -7.0806e-8)
+[    5.3s] eta108: Toeplitz delta=0.40 shift=0.0: N<=21 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -3.9753e-6)
+[    5.3s] eta108: Toeplitz delta=0.50 shift=0.0: N<=17 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -7.3671e-5)
+[    5.3s] eta108: Toeplitz delta=0.75 shift=0.0: N<=11 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -0.0022803)
+[    5.3s] eta108: Toeplitz delta=1.00 shift=0.0: N<=9 (precision floor at N=None), first N with det T_N < 0: 6 (recheck at 160 digits: 6, normalised det -0.00028651)
+[    5.8s] eta108: b_0..3 = ['1.23139474133', '0.892717030205', '1.64895277203', '4.48436621528']; c_0..3 = ['0.0', '0.0', '0.0', '0.0']
+[    6.1s] eta108: Jensen A (even part): 126 (d,n) pairs, non-hyperbolic: []
+[    6.2s] eta108: ASWE A PF_2: 1546 minors (542 nonzero), negatives 0, min normalised 3.3992e-79 at ([40, 41], [0, 35])
+[    6.2s] eta108: ASWE A PF_3: 1545 minors (425 nonzero), negatives 0, min normalised 3.2068e-122 at ([38, 44, 46], [5, 11, 37])
+[    6.4s] eta108: ASWE A PF_4: 1544 minors (374 nonzero), negatives 0, min normalised 5.9287e-151 at ([30, 41, 44, 46], [0, 2, 28, 37])
+[    6.5s] eta108: ASWE A PF_5: 1543 minors (331 nonzero), negatives 0, min normalised 6.6333e-192 at ([37, 38, 42, 43, 46], [3, 7, 11, 30, 36])
+[    6.8s] eta108: ASWE A PF_6: 1542 minors (280 nonzero), negatives 0, min normalised 3.2464e-220 at ([36, 39, 43, 44, 45, 46], [1, 2, 15, 33, 35, 42])
+[    6.8s] eta108: done, 6.8s

@@ -1,0 +1,38 @@
+L=4  P=44.6160 comb=22.2242 W=0.1676 e=10.2638 nsup=5
+L=6  P=292.6894 comb=146.0748 W=0.5397 e=41.5840 nsup=12
+GATE (*) T_2^2=T_4+2I, T_3^2=T_9+3I via hecke_mult: True
+L=4  |support(a_k)|=17  |support(a_k^(1))|=24  max index=49/98
+L=6  |support(a_k)|=78  |support(a_k^(1))|=93  max index=361/722
+p=101 dim=9 matrix-gate |Tr(T2^2)-(Tr T4 + 2 dim)| = 0.00e+00
+p= 101 L=4  TrZ2 direct=124.280068 recon=124.280068 (d=2.8e-14)  QE=2.2720/2.2720  S_sq=7.9622 S_B=89.1571 C(p)=-1.9470 QE_inf_pred=3.9811 (266=3.9811)  M1 direct=317.197597 recon=317.197597 (d=5.7e-14)  QJ_direct=-0.7266 QJ_resolv=-0.7290  W=0.1676 F_p=-0.8942 (F_inf_266=0.3859)
+p= 101 L=6  TrZ2 direct=1789.168159 recon=1789.168159 (d=4.5e-13)  QE=7.1927/7.1927  S_sq=29.2127 S_B=1603.7815 C(p)=-63.6671 QE_inf_pred=14.6064 (266=14.6060)  M1 direct=5232.636822 recon=5232.636822 (d=0.0e+00)  QJ_direct=1.5115 QJ_resolv=1.4715  W=0.5397 F_p=0.9718 (F_inf_266=1.4043)
+p=211 dim=18 matrix-gate |Tr(T2^2)-(Tr T4 + 2 dim)| = 0.00e+00
+p= 211 L=4  TrZ2 direct=161.808421 recon=161.808421 (d=0.0e+00)  QE=3.2264/3.2264  S_sq=7.9622 S_B=89.1571 C(p)=-2.9819 QE_inf_pred=3.9811 (266=3.9811)  M1 direct=315.215390 recon=315.215390 (d=5.7e-14)  QJ_direct=-0.0458 QJ_resolv=-0.0470  W=0.1676 F_p=-0.2135 (F_inf_266=0.3859)
+p= 211 L=6  TrZ2 direct=1902.509014 recon=1902.509014 (d=4.5e-13)  QE=9.9017/9.9017  S_sq=29.2127 S_B=1603.7815 C(p)=-43.1163 QE_inf_pred=14.6064 (266=14.6060)  M1 direct=5112.851437 recon=5112.851437 (d=2.7e-12)  QJ_direct=-1.7724 QJ_resolv=-1.7910  W=0.5397 F_p=-2.3121 (F_inf_266=1.4043)
+p=499 dim=42 matrix-gate |Tr(T2^2)-(Tr T4 + 2 dim)| = 0.00e+00
+p= 499 L=4  TrZ2 direct=251.241508 recon=251.241508 (d=2.8e-14)  QE=3.5155/3.5155  S_sq=7.9622 S_B=89.1571 C(p)=3.1318 QE_inf_pred=3.9811 (266=3.9811)  M1 direct=358.263756 recon=358.263756 (d=1.1e-13)  QJ_direct=0.5787 QJ_resolv=0.5782  W=0.1676 F_p=0.4111 (F_inf_266=0.3859)
+p= 499 L=6  TrZ2 direct=2171.841017 recon=2171.841017 (d=4.5e-13)  QE=10.6653/10.6653  S_sq=29.2127 S_B=1603.7815 C(p)=38.1042 QE_inf_pred=14.6064 (266=14.6060)  M1 direct=5261.028104 recon=5261.028104 (d=1.8e-12)  QJ_direct=1.4694 QJ_resolv=1.4613  W=0.5397 F_p=0.9297 (F_inf_266=1.4043)
+VERDICTS: {
+ "gate_star": true,
+ "P_W3a_max_gate": 4.547473508864641e-13,
+ "P_W3a_pass": true,
+ "P_W3e_max_gate": 2.7284841053187847e-12,
+ "P_W3e_pass": true,
+ "P_W3b_max_dev": 0.0003563471862246814,
+ "P_W3b_pass": true,
+ "P_W3c_max_ratio": 0.01984904806433175,
+ "P_W3c_pass": true,
+ "P_W3d_Fp_L4": [
+  -0.8942220397560388,
+  -0.21345469675149523,
+  0.411102373863966
+ ],
+ "P_W3d_Fp_L6": [
+  0.9718203438539239,
+  -2.3121436330827043,
+  0.9297027415101782
+ ],
+ "P_W3d_F_inf_266_L4": 0.3858692951715955,
+ "P_W3d_F_inf_266_L6": 1.404297918720471
+}
+279 DONE

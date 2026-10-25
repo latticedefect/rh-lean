@@ -1,0 +1,97 @@
+{
+ "level": 167,
+ "core": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  13,
+  14
+ ],
+ "shed": [
+  "0",
+  "11",
+  "12"
+ ],
+ "dead_edges": [
+  [
+   "0",
+   "1"
+  ],
+  [
+   "2",
+   "11"
+  ],
+  [
+   "7",
+   "8"
+  ],
+  [
+   "9",
+   "12"
+  ]
+ ],
+ "golden_dim": 2,
+ "golden_int_basis": [
+  [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   -1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "charpoly_has_golden_factor": true,
+ "golden_support": [
+  4,
+  6,
+  7,
+  8
+ ],
+ "golden_shed_hits": [],
+ "golden_inside_core": true,
+ "golden_core_fractions": [
+  "1",
+  "1"
+ ],
+ "photon_is_eigenvector": true,
+ "photon_core_fraction": "4/5",
+ "det_core": 21,
+ "tr_core": 1,
+ "tr_shed": 3,
+ "tr_full": 4,
+ "det_full": -27
+}

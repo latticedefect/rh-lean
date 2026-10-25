@@ -1,0 +1,14 @@
+charpoly factors over Z: [('x - 3', 1), ('x^2 + x - 1', 1), ('x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9', 1)]
+Q_b(T) = x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+Q_b(0) = 9  Q_b(3) = 8217  Q_b'(1) = 54
+Galois group of Q_b: order 479001600  is S_12: True
+|det B_2(167)| = 27  tr = 4
+weights |Aut|/2 by vertex: [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+symmetry defect of D^{-1/2} B D^{1/2}: 4.44e-16 ; of D^{1/2} B D^{-1/2}: 4.62e+00
+Krein form <x, S y>: inertia (n+, n-, n0) = (8, 7, 0) ; det S = -27.000000
+J = sign(S): ||J^2 - I|| = 1.66e-15 ; tr J = 1.000000
+U(t) = exp(-iSt): ||U U^dag - I|| = 1.39e-15 ; ||U^dag S U - S|| = 2.94e-15 ; ||[U, J]|| = 6.61e-16
+rank P_+ = 8, rank P_- = 7 ; ||P_+ U P_-|| = 4.21e-16
+two-way table (Krein sign, root number epsilon=U): (+,+)=7 (+,-)=1 (-,+)=6 (-,-)=1
+eigenvalues with root number -1: [(-1.618, -1), (0.618, -1)]
+Krein norm [v,v] = eigenvalue for unit eigenvectors: 1/phi -> 0.618034 ; -phi -> -1.618034 ; photon -> 3.000000

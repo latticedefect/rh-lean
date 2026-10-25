@@ -1,0 +1,99 @@
+[    0.0s] gumbel: grid 1601 pts in 0.0s; phi>=0: True, >0: True; int phi = 0.9996662675903093532272994; ||phi_o||_1/||phi_e||_1 = 2.640e-01
+[    0.1s] gumbel: coalescent D_2(x), x in [-8,8] step .05: min normalised 1.127e-7 at x = 8.00; negative at 0 points []
+[    0.2s] gumbel: coalescent D_3(x), x in [-8,8] step .05: min normalised 2.869e-21 at x = 8.00; negative at 0 points []
+[    0.2s] gumbel: coalescent D_4(x), x in [-8,8] step .05: min normalised 2.48e-41 at x = 8.00; negative at 0 points []
+[    0.3s] gumbel: coalescent D_5(x), x in [-8,8] step .05: min normalised 9.735e-68 at x = 8.00; negative at 0 points []
+[    0.4s] gumbel: coalescent D_6(x), x in [-8,8] step .05: min normalised 2.173e-100 at x = 8.00; negative at 0 points []
+[    0.5s] gumbel: R=3 PF_2: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 5.04693e-80 (rand; u=[2.58, 2.64] v=[-2.96, -1.68]); negatives 0 (confirmed in recheck 0 of 1)
+[    0.7s] gumbel: R=3 PF_3: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 2.76971e-116 (rand; u=[2.37, 2.64, 2.89] v=[-2.99, -2.43, -1.43]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.0s] gumbel: R=3 PF_4: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 6.208e-118 (rand; u=[1.9, 2.39, 2.51, 2.64] v=[-2.84, -2.76, -1.73, -1.01]); negatives 0 (confirmed in recheck 0 of 1)
+[    1.5s] gumbel: R=3 PF_5: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 2.45639e-108 (rand; u=[1.75, 2.74, 2.87, 2.93, 2.99] v=[-2.94, -2.89, -2.82, -2.49, -2.44]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.2s] gumbel: R=3 PF_6: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 3.36542e-163 (rand; u=[1.07, 2.13, 2.35, 2.42, 2.69, 2.76] v=[-2.93, -2.87, -2.4, -2.32, -2.07, -1.27]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.3s] gumbel: U=0.5 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.000534161 (struct; u=[-0.45, -0.4] v=[0.4, 0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.3s] gumbel: U=0.5 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.03973e-10 (struct; u=[-0.5, -0.45, -0.4] v=[0.4, 0.45, 0.5]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.4s] gumbel: U=0.5 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.5075e-18 (struct; u=[-0.5, -0.45, -0.4, -0.35] v=[0.3, 0.35, 0.4, 0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.5s] gumbel: U=0.5 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.72693e-29 (struct; u=[-0.5, -0.45, -0.4, -0.35, -0.3] v=[0.25, 0.3, 0.35, 0.4, 0.45]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.7s] gumbel: U=0.5 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.95728e-42 (struct; u=[-0.5, -0.45, -0.4, -0.35, -0.3, -0.25] v=[0.25, 0.3, 0.35, 0.4, 0.45, 0.5]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.7s] gumbel: U=1 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.000347393 (struct; u=[-0.6, -0.55] v=[0.68, 0.73]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.8s] gumbel: U=1 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.40365e-11 (struct; u=[-1.0, -0.95, -0.9] v=[0.84, 0.89, 0.94]); negatives 0 (confirmed in recheck 0 of 1)
+[    2.9s] gumbel: U=1 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.72768e-21 (struct; u=[-0.92, -0.87, -0.82, -0.77] v=[0.84, 0.89, 0.94, 0.99]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.0s] gumbel: U=1 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.22465e-32 (struct; u=[-1.0, -0.95, -0.9, -0.85, -0.8] v=[0.52, 0.57, 0.62, 0.67, 0.72]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.2s] gumbel: U=1 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.17956e-47 (struct; u=[-1.0, -0.95, -0.9, -0.85, -0.8, -0.75] v=[0.44, 0.49, 0.54, 0.59, 0.64, 0.69]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.2s] gumbel: U=2 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.71604e-9 (rand; u=[1.52, 1.61] v=[-1.91, -0.75]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.3s] gumbel: U=2 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.56113e-13 (struct; u=[-2.0, -1.95, -1.9] v=[1.04, 1.09, 1.14]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.4s] gumbel: U=2 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.2221e-25 (struct; u=[-2.0, -1.95, -1.9, -1.85] v=[1.52, 1.57, 1.62, 1.67]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.5s] gumbel: U=2 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.50856e-38 (struct; u=[-2.0, -1.95, -1.9, -1.85, -1.8] v=[0.88, 0.93, 0.98, 1.03, 1.08]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.7s] gumbel: U=2 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.89075e-59 (struct; u=[-1.68, -1.63, -1.58, -1.53, -1.48, -1.43] v=[1.68, 1.73, 1.78, 1.83, 1.88, 1.93]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.8s] gumbel: U=4 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 5.46752e-230 (rand; u=[3.02, 3.22] v=[-3.51, -2.03]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.8s] gumbel: U=4 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.93802e-822 (rand; u=[3.63, 3.77, 3.94] v=[-3.99, -3.9, -3.34]); negatives 0 (confirmed in recheck 0 of 1)
+[    3.9s] gumbel: U=4 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 9.36594e-1073 (rand; u=[3.44, 3.5, 3.56, 3.88] v=[-3.86, -3.65, -2.62, -2.04]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.0s] gumbel: U=4 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 4.94927e-711 (rand; u=[2.33, 2.46, 2.72, 3.53, 3.8] v=[-3.77, -3.6, -3.53, -2.8, -1.47]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.2s] gumbel: U=4 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.91073e-414 (rand; u=[2.36, 2.65, 2.83, 3.13, 3.38, 3.69] v=[-3.44, -2.94, -2.89, -2.44, -1.78, -1.4]); negatives 0 (confirmed in recheck 0 of 1)
+[    4.6s] gumbel: Toeplitz delta=0.05 shift=-2.0: N<=80 (precision floor at N=None), first N with det T_N < 0: None 
+[    5.1s] gumbel: Toeplitz delta=0.05 shift=-1.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 53 (recheck at 160 digits: None, normalised det 3.2569e-1494)
+[    5.4s] gumbel: Toeplitz delta=0.05 shift=0.0: N<=80 (precision floor at N=34), first N with det T_N < 0: None 
+[    5.6s] gumbel: Toeplitz delta=0.05 shift=1.0: N<=80 (precision floor at N=25), first N with det T_N < 0: None 
+[    5.8s] gumbel: Toeplitz delta=0.05 shift=2.0: N<=80 (precision floor at N=20), first N with det T_N < 0: None 
+[    5.9s] gumbel: Toeplitz delta=0.05 shift=3.0: N<=80 (precision floor at N=17), first N with det T_N < 0: None 
+[    6.1s] gumbel: Toeplitz delta=0.10 shift=-2.0: N<=61 (precision floor at N=None), first N with det T_N < 0: None 
+[    6.3s] gumbel: Toeplitz delta=0.10 shift=-1.0: N<=71 (precision floor at N=None), first N with det T_N < 0: None 
+[    6.9s] gumbel: Toeplitz delta=0.10 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 52 (recheck at 160 digits: None, normalised det 3.8069e-1128)
+[    7.2s] gumbel: Toeplitz delta=0.10 shift=1.0: N<=71 (precision floor at N=None), first N with det T_N < 0: 41 (recheck at 160 digits: None, normalised det 6.7872e-1137)
+[    7.3s] gumbel: Toeplitz delta=0.10 shift=2.0: N<=61 (precision floor at N=29), first N with det T_N < 0: None 
+[    7.3s] gumbel: Toeplitz delta=0.10 shift=3.0: N<=51 (precision floor at N=22), first N with det T_N < 0: None 
+[    7.4s] gumbel: Toeplitz delta=0.15 shift=-2.0: N<=41 (precision floor at N=None), first N with det T_N < 0: None 
+[    7.4s] gumbel: Toeplitz delta=0.15 shift=-1.0: N<=47 (precision floor at N=None), first N with det T_N < 0: None 
+[    7.5s] gumbel: Toeplitz delta=0.15 shift=0.0: N<=54 (precision floor at N=None), first N with det T_N < 0: None 
+[    7.7s] gumbel: Toeplitz delta=0.15 shift=1.0: N<=47 (precision floor at N=None), first N with det T_N < 0: 45 (recheck at 160 digits: None, normalised det 2.0975e-907)
+[    7.8s] gumbel: Toeplitz delta=0.15 shift=2.0: N<=41 (precision floor at N=None), first N with det T_N < 0: 37 (recheck at 160 digits: None, normalised det 1.0495e-965)
+[    7.9s] gumbel: Toeplitz delta=0.15 shift=3.0: N<=34 (precision floor at N=30), first N with det T_N < 0: None 
+[    7.9s] gumbel: Toeplitz delta=0.20 shift=-2.0: N<=31 (precision floor at N=None), first N with det T_N < 0: None 
+[    7.9s] gumbel: Toeplitz delta=0.20 shift=-1.0: N<=36 (precision floor at N=None), first N with det T_N < 0: None 
+[    7.9s] gumbel: Toeplitz delta=0.20 shift=0.0: N<=41 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.20 shift=1.0: N<=36 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.20 shift=2.0: N<=31 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.20 shift=3.0: N<=26 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=-2.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=-1.0: N<=24 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=0.0: N<=27 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=1.0: N<=24 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=2.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.30 shift=3.0: N<=17 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.0s] gumbel: Toeplitz delta=0.40 shift=-2.0: N<=16 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.40 shift=-1.0: N<=18 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.40 shift=0.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.40 shift=1.0: N<=18 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.40 shift=2.0: N<=16 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.40 shift=3.0: N<=13 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=-2.0: N<=13 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=-1.0: N<=15 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=0.0: N<=17 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=1.0: N<=15 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=2.0: N<=13 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.50 shift=3.0: N<=11 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=-2.0: N<=9 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=-1.0: N<=10 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=0.0: N<=11 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=1.0: N<=10 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=2.0: N<=9 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=0.75 shift=3.0: N<=7 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=-2.0: N<=7 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=-1.0: N<=8 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=0.0: N<=9 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=1.0: N<=8 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=2.0: N<=7 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.1s] gumbel: Toeplitz delta=1.00 shift=3.0: N<=6 (precision floor at N=None), first N with det T_N < 0: None 
+[    8.5s] gumbel: b_0..3 = ['0.99966626759', '1.95071531209', '21.1774590208', '489.899781737']; c_0..3 = ['-0.574210373922', '-5.19148631148', '-94.9485846117', '-2740.63891543']
+[    8.8s] gumbel: Jensen A (even part): 126 (d,n) pairs, non-hyperbolic: ['2,0', '2,1', '2,2', '3,0', '3,1', '3,2', '4,0', '4,1', '4,2', '4,3', '5,0', '5,1', '5,2', '5,3', '6,0', '6,1', '6,2', '6,3']
+[    8.8s] gumbel: ASWE A PF_2: 1546 minors (608 nonzero), negatives 0, min normalised 8.0633e-60 at ([44, 45], [0, 41])
+[    8.9s] gumbel: ASWE A PF_3: 1545 minors (451 nonzero), negatives 1, min normalised -0.033037 at 1
+[    9.0s] gumbel: ASWE A PF_4: 1544 minors (386 nonzero), negatives 0, min normalised 8.734e-101 at ([28, 36, 38, 46], [0, 3, 4, 28])
+[    9.2s] gumbel: ASWE A PF_5: 1543 minors (344 nonzero), negatives 0, min normalised 5.7241e-114 at ([35, 36, 39, 42, 46], [0, 7, 12, 21, 34])
+[    9.4s] gumbel: ASWE A PF_6: 1542 minors (320 nonzero), negatives 2, min normalised -0.0021854 at 1
+[    9.7s] gumbel: Jensen B/z (odd part): 126 (d,n) pairs, non-hyperbolic: ['2,0', '2,1', '2,2', '3,0', '3,1', '3,2', '4,0', '4,1', '4,2', '4,3', '5,0', '5,1', '5,2', '5,3', '6,0', '6,1', '6,2', '6,3']
+[    9.7s] gumbel: ASWE B PF_2: 1546 minors (555 nonzero), negatives 0, min normalised 2.5392e-46 at ([42, 44], [2, 30])
+[    9.8s] gumbel: ASWE B PF_3: 1545 minors (455 nonzero), negatives 455, min normalised -1.0 at ([6, 43, 45], [0, 18, 44])
+[    9.9s] gumbel: ASWE B PF_4: 1544 minors (394 nonzero), negatives 1, min normalised -0.00038407 at 2
+[   10.1s] gumbel: ASWE B PF_5: 1543 minors (311 nonzero), negatives 311, min normalised -1.0 at ([5, 12, 22, 32, 44], [1, 8, 22, 28, 39])
+[   10.3s] gumbel: ASWE B PF_6: 1542 minors (302 nonzero), negatives 0, min normalised 1.7903e-104 at ([19, 27, 34, 35, 36, 40], [0, 1, 5, 11, 12, 29])
+[   10.3s] gumbel: done, 10.3s

@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "actual_golden_embedding",
+      "passed": true
+    },
+    {
+      "name": "positive_golden_B_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_B_eigenvalue",
+      "passed": true
+    },
+    {
+      "name": "G_orthogonal_modes",
+      "passed": true
+    },
+    {
+      "name": "negative_mode_G_norm",
+      "passed": true
+    },
+    {
+      "name": "Krein_signs",
+      "passed": true
+    },
+    {
+      "name": "linear_H_squared_does_not_mix",
+      "passed": true
+    },
+    {
+      "name": "exact_interaction_directional_derivative",
+      "passed": true
+    },
+    {
+      "name": "mixing_coefficient_is_nonzero",
+      "passed": true
+    },
+    {
+      "name": "mixing_disappears_in_free_action",
+      "passed": true
+    },
+    {
+      "name": "mixing_is_even_in_interaction_sign",
+      "passed": true
+    },
+    {
+      "name": "negative_mode_gradient_coefficient",
+      "passed": true
+    }
+  ],
+  "exact_checks": 12,
+  "all_pass": true,
+  "positive_vector": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "-1",
+    "-1/2*q + 1/2",
+    "1/2*q - 1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "negative_vector": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "-1",
+    "1/2*q + 1/2",
+    "-1/2*q - 1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "directional_derivative": "(25/2*q - 53/2)*eps^3*lam^2",
+  "source_sha256": "7801ef6e29c0e924f629826289cccdb8e8db3432c7796f76e8a56dc8fea754af",
+  "linear_receipt_sha256": "cce17b73aadadfa2d925e7346b82f1c7bedc2fe96e6577848c773a3ed7b7f984",
+  "scope": "An interaction coefficient in the specific real finite action and failure of invariance for its G-gradient force. Does not invalidate the linear spectral theorem or establish a continuum physical ghost identification."
+}

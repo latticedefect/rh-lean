@@ -1,0 +1,18 @@
+======================================================================
+ #1  SUPERCHARGE ASSEMBLY  A_lambda = {Q, Q†},  Q = a_inf (+) d
+======================================================================
+
+[a,a†] metaplectic (2N+1) diagonal: [ 1  3  5  7  9 11 13 15] ...  min eig = 0 >0
+{d,d†} = H = 3I-B_2 : min eig = -8.34e-18  PSD = True  photon ker = 1
+{Q,Q†} = block : min eig = -8.34e-18  PSD = True   -> A_lambda >= 0 IF A_lambda = {Q,Q†}
+
+ARCHIMEDEAN: is the Weil term a†a (positive square) or the SIGNED digamma?
+  standard digamma D(r): D(0)=-0.8550  min=-0.8550  -> SIGNED (negative near 0)
+  framework |Gamma|^2   : min=7.2469e-28  -> POSITIVE everywhere (a†a autocorrelation)
+  they are DIFFERENT functions: max|Dsig - c*Dpos| cannot be made 0 (one signed, one positive).
+
+RESULT (honest): {Q,Q†} >= 0 is automatic (both blocks PSD). The closure A_lambda = {Q,Q†}
+  holds ONLY IF the Weil archimedean is the framework's positive a†a (|Gamma|^2), NOT the
+  standard signed digamma. That identification is the open step -- 21/39 (standard/naive
+  archimedean) give mu<0; a POSITIVE-square archimedean would give A_lambda>=0. Whether the
+  foundation FORCES the positive form is not settled by this computation.

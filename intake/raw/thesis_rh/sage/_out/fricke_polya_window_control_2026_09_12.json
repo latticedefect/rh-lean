@@ -1,0 +1,70 @@
+{
+  "all_pass": true,
+  "checks_passed": 22,
+  "checks": [
+    "three_bump_autocorrelation_coefficients",
+    "smooth_window_fits_x_nine_halves",
+    "shift_log_three_has_no_overlap",
+    "distinct_bump_shifts_do_not_overlap",
+    "brandt_detailed_balance",
+    "brandt_nonnegative_regular",
+    "prime_power_hecke_recursion",
+    "four_laplacian_polynomial",
+    "signed_window_exact_negative_square_identity",
+    "strict_negative_prefactor",
+    "only_photon_kernel_in_base_laplacian",
+    "signed_window_operator_rank_fourteen",
+    "explicit_negative_quadratic_witness",
+    "weighted_jump_identity_hecke_2",
+    "weighted_jump_matrix_constant_kernel_2",
+    "weighted_jump_matrix_is_symmetric_2",
+    "weighted_jump_identity_hecke_3",
+    "weighted_jump_matrix_constant_kernel_3",
+    "weighted_jump_matrix_is_symmetric_3",
+    "weighted_jump_identity_hecke_4",
+    "weighted_jump_matrix_constant_kernel_4",
+    "weighted_jump_matrix_is_symmetric_4"
+  ],
+  "source_sha256": "5ce0b0ae2be354397d010a4afbe5f9512c521863fefc34644452c9e718d4ddd0",
+  "input_sha256": {
+    "sage/343_spectral_triple_reentry.sage": "8071994fcfbafba81883127c3b761afdc3929d13e10eb291d3660ab346b9337d",
+    "lean_rh_final/RHClose/WeightedJumpIdentity.lean": "0f224a94078b1023d1151a2fa5523152767c3cc3171a44fdee5d6106dc43c18f"
+  },
+  "window_x": "9/2",
+  "bump_half_width": "1/100",
+  "bump_amplitudes": [
+    -1,
+    3,
+    -1
+  ],
+  "autocorrelation_div_bump_norm": {
+    "0": "11",
+    "1": "-6",
+    "2": "1"
+  },
+  "operator_div_log2_bump_norm": "-3*(sqrt(2)-1)*L2 - (1/2)*L2^2",
+  "negative_witness_vector": [
+    "1",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "negative_witness_form_div_log2_bump_norm": "-18*sqrt2 + 5",
+  "ground_state_checked_indices": [
+    2,
+    3,
+    4
+  ],
+  "scope": "Exact extension control for the signed autocorrelation-weighted carrier; confirms receipt 343 profile restriction. Weighted jump identity is an existing algebraic identity specialized to finite Brandt operators. No conclusion against RH or the P\u00f3lya gap."
+}

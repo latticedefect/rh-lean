@@ -1,0 +1,52 @@
+=== A. GOLDEN-PHI CENSUS TO p=2000 ===
+  p=   23 dim=  3        -   T_2
+  p=   67 dim=  6        -   T_3
+  p=  107 dim= 10        -   T_4
+  p=  167 dim= 15   GP(-3)   T_5
+  p=  191 dim= 17        -     -
+  p=  199 dim= 17        -     -
+  p=  251 dim= 22    GP(4)     -
+  p=  383 dim= 33        -     -
+  p=  461 dim= 39        -     -
+  p=  499 dim= 42        -     -
+  p=  677 dim= 57   GP(-6)     -
+  p= 1061 dim= 89        -     -
+  p= 1319 dim=111        -     -
+  p= 1459 dim=122        -     -
+  p= 1657 dim=138        -     -
+  p= 1747 dim=146        -     -
+  p= 1811 dim=152        -     -
+  p= 1831 dim=153        -  T_17
+
+Total: 18
+
+=== B. CASCADE EMBEDDING {23,67,107,167} ===
+  p=23 (dim=3): [3.0, 0.618, -1.618]
+  p=67 (dim=6): [3.0, 2.0, 0.618, -0.382, -1.618, -2.618]
+  p=107 (dim=10): [3.0, 2.2176, 1.6957, 1.0795, 0.618, -0.4007, -0.8966, -1.618, -2.185, -2.5105]
+  p=167 (dim=15): [3.0, 2.6393, 2.4116, 1.8597, 1.6042, 1.5594, 0.618, 0.4663, -0.0682, -0.9774, -1.1893, -1.3263, -1.618, -2.4303, -2.5489]
+  23 → 67: 3 exact, 0 close, 0 miss
+  23 → 107: 3 exact, 0 close, 0 miss
+  23 → 167: 3 exact, 0 close, 0 miss
+  67 → 107: 3 exact, 3 close, 0 miss
+  67 → 167: 3 exact, 2 close, 1 miss
+  107 → 167: 3 exact, 5 close, 2 miss
+
+=== C. TUNNELING ===
+  167 →   191 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →   199 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →   251 (   GP(4)): 3 exact, 12 close, 0 miss
+  167 →   383 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →   461 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →   499 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →   677 (  GP(-6)): 3 exact, 12 close, 0 miss
+  167 →  1061 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →  1319 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →  1459 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →  1657 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →  1747 (  tunnel): 2 exact, 13 close, 0 miss
+  167 →  1811 (  tunnel): 3 exact, 12 close, 0 miss
+  167 →  1831 (  tunnel): 3 exact, 12 close, 0 miss
+
+Saved to /Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/_out/160_cascade_census.json
+DONE

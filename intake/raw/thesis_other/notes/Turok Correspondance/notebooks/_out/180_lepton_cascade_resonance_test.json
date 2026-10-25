@@ -1,0 +1,266 @@
+{
+  "root_graphs": {
+    "E8": {
+      "rank": 8,
+      "root_count": 240,
+      "degree": 56,
+      "coordinate_eigenvalue": 28,
+      "coordinate_laplacian_eigenvalue": 28,
+      "coordinate_squared_laplacian_eigenvalue": 784,
+      "adjacency_spectrum": [
+        [
+          -4,
+          84
+        ],
+        [
+          -2,
+          112
+        ],
+        [
+          8,
+          35
+        ],
+        [
+          28,
+          8
+        ],
+        [
+          56,
+          1
+        ]
+      ]
+    },
+    "D16": {
+      "rank": 16,
+      "root_count": 480,
+      "degree": 56,
+      "coordinate_eigenvalue": 28,
+      "coordinate_laplacian_eigenvalue": 28,
+      "coordinate_squared_laplacian_eigenvalue": 784,
+      "adjacency_spectrum": [
+        [
+          -4,
+          104
+        ],
+        [
+          -2,
+          224
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          24,
+          15
+        ],
+        [
+          28,
+          16
+        ],
+        [
+          56,
+          1
+        ]
+      ]
+    }
+  },
+  "direct_sums": [
+    {
+      "rank": 8,
+      "copies": 1,
+      "coordinate_mode_dimension": 8,
+      "coordinate_laplacian_eigenvalue": 28,
+      "root_count": 240
+    },
+    {
+      "rank": 16,
+      "copies": 2,
+      "coordinate_mode_dimension": 16,
+      "coordinate_laplacian_eigenvalue": 28,
+      "root_count": 480
+    },
+    {
+      "rank": 24,
+      "copies": 3,
+      "coordinate_mode_dimension": 24,
+      "coordinate_laplacian_eigenvalue": 28,
+      "root_count": 720
+    }
+  ],
+  "theta_control": {
+    "e8_cubed_norm2": 720,
+    "leech_norm2": 0,
+    "leech_norm4": 196560,
+    "scope": "Theta coefficient checks, not an excitation Hamiltonian for Leech"
+  },
+  "uncoupled_graph_frequency_bounds": {
+    "positive_laplacian_min": 28,
+    "positive_laplacian_max": 60,
+    "maximum_frequency_ratio_for_laplacian_potential": "sqrt(15/7)",
+    "maximum_frequency_ratio_for_squared_laplacian_potential": "15/7",
+    "scope": "Common kinetic normalization and graph scale, positive modes only, E8 direct sums and D16 root graph; not Leech or defect-modified graphs"
+  },
+  "brandt_levels": {
+    "167": {
+      "dimension": 15,
+      "golden_remainder": "0",
+      "trace_square": 50,
+      "spectral_radius": 3
+    },
+    "197": {
+      "dimension": 17,
+      "golden_remainder": "-93*spectral_variable + 59",
+      "trace_square": 53,
+      "spectral_radius": 3
+    },
+    "263": {
+      "dimension": 23,
+      "golden_remainder": "-392*spectral_variable - 419",
+      "trace_square": 72,
+      "spectral_radius": 3
+    },
+    "349": {
+      "dimension": 29,
+      "golden_remainder": "-59456*spectral_variable + 36688",
+      "trace_square": 89,
+      "spectral_radius": 3
+    }
+  },
+  "leptons": {
+    "muon": {
+      "depth": "11.0795256504665356663710496652512088431667375218402413085246040775093975570839001986027024117774",
+      "mass_ratio": "206.768282708467179689269975204385424637309424891079171801046898506197618674433695484326172984819",
+      "mass_MeV": "105.658375357329884930678283595966987384969246944445321157204574037423551635136010237110415852761",
+      "fixed_point_slope": "-0.00144924308776934240245000758192584535167514106343963588859580414177820798813175153922551915169768",
+      "response_to_additive_depth": "0.998552854178309736497229745292673124458405852563235689686450454954283307712624807578683879078913",
+      "unit_potential_curvature": "1.00144924308776934240245000758192584535167514106343963588859580414177820798813175153922551915170",
+      "determinant_normalized_action_curvature": "2.08827327787357044054720216957988233023297243280588700441017157322622210517588239969436060836983",
+      "ward_factor": "0.985491004903156020981914916276763030647058525476126468557209104646158141759352661029209707072098",
+      "determinant": "0.989539357444095817364672701896987116308656944318084867338684224512432910755741303020188793307431",
+      "residual": "2.58076472717136494344800767769076774181251678546361596476422426962962856049998895878020862424832e-91",
+      "level": 263,
+      "backbone": "144/13",
+      "stiffness": "3/13",
+      "digits": [
+        0,
+        -1,
+        -22,
+        35,
+        9,
+        -85,
+        -53,
+        116
+      ]
+    },
+    "tau_integer_rule": {
+      "depth": "16.9446917089136498468136159628773681072971556515228759304133324792622534091795551133990633417798",
+      "mass_ratio": "3477.21172205652092428898619817155856898208927688502155234175252423833582369101477021216551402286",
+      "mass_MeV": "1776.85153889857403296470144383015834861335018929450528397400558104563915565349367201290785489189",
+      "fixed_point_slope": "-0.000298120136638385042240013571604094371564142027778392079166917327486321304105264685022170186936621",
+      "response_to_additive_depth": "0.999701968712489770021338682281326258315481631039415330647210591845185119729631331681692523810867",
+      "unit_potential_curvature": "1.00029812013663838504224001357160409437156414202777839207916691732748632130410526468502217018694",
+      "determinant_normalized_action_curvature": "0.681788467821919476677051921036929150086836504045567512190312366717115840151753555620812267138533",
+      "ward_factor": "0.999137239765709257552618446811911820526291631905709293529793420929069059477851162375859973002397",
+      "determinant": "0.999133934426821413968719508572781166573527512609373807457103166940784768028583903925420703798044",
+      "residual": "1.79177117446779814376908668767199269683787773222330983882855613530144588764867314585152498453023e-92",
+      "level": 349,
+      "backbone": "305/18",
+      "stiffness": "305/432",
+      "digits": [
+        0,
+        -21,
+        -34,
+        -49,
+        89,
+        -103,
+        -116,
+        86
+      ]
+    },
+    "tau_historical": {
+      "depth": "16.9447016016233445112328180515101425091442700608536586008380299091673459111843550188285203185039",
+      "mass_ratio": "3477.22827532368215249317686671390252293068916711789514166756763896114447141295466651750370854769",
+      "mass_MeV": "1776.85999760071249005775326105509413961993308717361894360222831256312391569032485098804455168897",
+      "fixed_point_slope": "-0.000302920890689900765490152308353392622422605042346805736255623025248295125506907577099190985423696",
+      "response_to_additive_depth": "0.999697170842588189292373424609689261281537540684268611283379446465812159348550039502412378906082",
+      "unit_potential_curvature": "1.00030292089068990076549015230835339262242260504234680573625562302524829512550690757709919098542",
+      "determinant_normalized_action_curvature": "0.670983313091394142516524323610679592284494191432761421565164963232106942847876712562278346117361",
+      "ward_factor": "0.999137243872859988969320501611081374868884851312939263714549080767963588471530284251823926631506",
+      "determinant": "0.999133938565428194669639381330890828795611856306666106195113776236657708284672372872262279039889",
+      "residual": "2.77005426554427990621157298119190175288732100909774238461036813894011157714247211260825225451203e-92",
+      "level": 349,
+      "backbone": "305/18",
+      "stiffness": "33/46",
+      "digits": [
+        0,
+        -21,
+        -34,
+        -49,
+        89,
+        -103,
+        -116,
+        86
+      ]
+    }
+  },
+  "conditional_oscillator_test": {
+    "assumption": "Common kinetic coefficient and common energy conversion in the n coordinate of the determinant-normalized action; not derived by the thesis mass equation",
+    "action": "A(n) = log(phi)/(2c) * (n-b-delta)^2 - log det(I-phi^(-n) B)",
+    "equal_kinetic_frequency_ratio": "0.571388058714260908874726893045455229890375294050392349757879265219747171046470432110706857604588",
+    "target_mass_ratio": "16.8169492753354902867284978753521669974228162072026107769485634975549279428199728565537994846572",
+    "required_tau_to_muon_kinetic_ratio": "0.00115443076353188756803902739490091785578201945298829551652972207462942726953956432613286052802668",
+    "unit_potential_equal_kinetic_frequency_ratio": "0.999425106194375138867252067686144902385881621183570771512714664710586817229568393373859363431543"
+  },
+  "checks": {
+    "E8_distinct": true,
+    "E8_norms": true,
+    "E8_degree": true,
+    "E8_coordinate_gram": true,
+    "E8_coordinate_eigenvalue": true,
+    "E8_integer_spectrum_complete": true,
+    "E8_positive_laplacian_extrema": true,
+    "D16_distinct": true,
+    "D16_norms": true,
+    "D16_degree": true,
+    "D16_coordinate_gram": true,
+    "D16_coordinate_eigenvalue": true,
+    "D16_integer_spectrum_complete": true,
+    "D16_positive_laplacian_extrema": true,
+    "rank8_gram": true,
+    "rank8_coordinate_mode": true,
+    "rank16_gram": true,
+    "rank16_coordinate_mode": true,
+    "rank24_gram": true,
+    "rank24_coordinate_mode": true,
+    "rank16_norm2_count": true,
+    "rank24_direct_sum_norm2_count": true,
+    "leech_rootless": true,
+    "leech_norm4_count": true,
+    "weight8_cusp_dimension": true,
+    "weight12_cusp_dimension": true,
+    "level167_nonnegative": true,
+    "level167_spectral_radius_three": true,
+    "level167_positive_closed_walk": true,
+    "level167_golden_membership": true,
+    "level197_nonnegative": true,
+    "level197_spectral_radius_three": true,
+    "level197_positive_closed_walk": true,
+    "level197_golden_membership": true,
+    "level263_nonnegative": true,
+    "level263_spectral_radius_three": true,
+    "level263_positive_closed_walk": true,
+    "level263_golden_membership": true,
+    "level349_nonnegative": true,
+    "level349_spectral_radius_three": true,
+    "level349_positive_closed_walk": true,
+    "level349_golden_membership": true,
+    "muon_precision_crosscheck": true,
+    "muon_positive_determinant": true,
+    "tau_integer_rule_precision_crosscheck": true,
+    "tau_integer_rule_positive_determinant": true,
+    "tau_historical_precision_crosscheck": true,
+    "tau_historical_positive_determinant": true
+  },
+  "status": "Exact finite checks and conditional numerical controls; no lepton excitation spectrum or physical kinetic term derived"
+}

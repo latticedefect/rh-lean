@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Tom Blackburn" />
+  <title>Results Announcement — RH as a Confluence on B₂(167)</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Results Announcement — RH as a Confluence on
+B₂(167)</h1>
+<p class="author">Tom Blackburn</p>
+</header>
+<h1 id="results-announcement-the-riemann-hypothesis-as-a-confluence-on-b₂167-architecture-measurements-and-a-one-statement-finish">Results
+Announcement — The Riemann Hypothesis as a Confluence on B₂(167):
+Architecture, Measurements, and a One-Statement Finish</h1>
+<p><strong>Tom Blackburn</strong> · 2026-07-01 · (announcement of
+results; full paper in preparation)</p>
+<p>All computations are reproducible from the SageMath scripts and JSON
+receipts in the project repository
+(<code>thesis_final/16_riemann_hypothesis/sage/</code>, receipts in
+<code>_out/</code>); the working ledger (<code>proof.md</code>) records
+every claim with an honest tier: <strong>[theorem]</strong> (composition
+of published results), <strong>[computation]</strong> (Sage-verified to
+stated precision), <strong>[identification]</strong> (structural
+reading), or <strong>[cite]</strong>. Registered negatives are
+retained.</p>
+<h2 id="the-architecture-what-kind-of-statement-rh-is-here">1. The
+architecture (what kind of statement RH is here)</h2>
+<p>RH is treated as a <strong>confluence, not a chain</strong>: six
+conditions holding simultaneously on one operator — self-adjointness,
+positivity, the Born rule, zeros trapped on the critical circle,
+functional-equation symmetry, unitary S-matrix. The operator is the
+Brandt/Hecke matrix <strong>B₂(167)</strong> (2-isogeny adjacency of the
+15 supersingular curves mod 167), self-adjoint under the Eichler mass
+pairing D = diag(wᵢ), wᵢ = |Aut Eᵢ|/2. Guiding principle: Rodgers–Tao’s
+Λ ≥ 0 shows RH is <em>barely true</em> — a zero-margin statement — so
+only exact structures (identities, integer indices, conservation laws)
+can close it; estimate-based routes are structurally excluded.</p>
+<h2 id="results-each-with-its-receipt">2. Results (each with its
+receipt)</h2>
+<p><strong>R1 — First discrete Ricci flow on supersingular isogeny
+graphs</strong> (earlier work, restated): Ollivier–Ricci curvatures of
+B₂(167) computed exactly over ℚ; normalized flow produces the surgery
+<strong>15 = 12 + 3</strong> (cuboctahedron core + CM shed {0,11,12},
+Deuring), W-entropy monotone. The anomaly-cancellation field content of
+Boyle–Turok–Vaibhav (n_A, n_F, n_{s,0}) = (12, 48, 36) coincides with
+the surgery counts (12 core; 48 = 3×16 shed root content; 36 = n_c·Z_A).
+<em>[computation + theorem (Deuring); the BTV coincidence:
+computation]</em></p>
+<p><strong>R2 — The Brandt matrix is packing data</strong> (script 68,
+20/20): B_n(167)<em>{ij} = r</em>{ij}(n)/(2w_j) <strong>exactly, 225/225
+entries at n ∈ {2,3,5,7,11,13}</strong>, where r_{ij}(n) are the shell
+counts of the rank-4 quaternion Hom-lattices L_{ij} = I_i·Ī_j. The
+Eichler relation B·D = D·Bᵀ follows from r_{ij} = r_{ji} (conjugation).
+<em>[computation; the identities: theorem]</em></p>
+<p><strong>R3 — Theorem 3.1 = Hasse’s bound, structurally</strong>
+(script 68): the Ihara local factor’s numerator IS the Frobenius degree
+form: Res_T(T²−aT+q, m−nT) = m²−amn+qn². Zeros on |u| = 1/√q ⟺ the
+degree form is PSD ⟺ |a| ≤ 2√q. The critical circle is the
+positive-semidefiniteness boundary of deg(ψ) = ψ∘ψ̂ — the Born round
+trip. <em>[theorem]</em></p>
+<p><strong>R4 — Poisson duality on the operator’s own lattices IS the
+Fricke involution</strong> (script 70, 10/10): dual(L_{ij}) ≅ L_{π(i),j}
+exactly (225/225 rep numbers + global isometry), π = the Fricke
+permutation; every Hom-lattice has covolume p/4 = p/σ₁ (one genus, det =
+p²/16). The functional equation s ↦ 1−s acts as lattice duality.
+<em>[computation]</em></p>
+<p><strong>R5 — Level-universality</strong> (script 72, 70 primes
+23–397): the genus, covolume law, one-sided 𝔡-twist duality, and Born
+measure hold at every level; <strong>trace(W_p) = the
+imaginary-quadratic class number in three residue branches</strong> (p ≡
+7(8): h(−p); p ≡ 3(8): 2h(−p); p ≡ 1(4): h(−4p)/2), 70/70 exact. At p =
+167: trace(W₁₆₇) = h(−167) = 11. <em>[computation; the trace law is
+classical Eichler–Deuring, recovered from data]</em></p>
+<p><strong>R6 — The keystone closed</strong> (certificate, script 73,
+29/29 in one self-contained run): the sphere-packing positivity
+(Viazovska’s ĝ ≥ 0; formalized in Lean elsewhere) and the arithmetic
+positivity (Ramanujan/Deligne) are <strong>two Poisson-dual faces of one
+positivity</strong>, welded by one involution θ = quaternion conjugation
+= Rosati = Atkin–Lehner = Wick. Viazovska’s construction carries the
+framework’s integers ({12, 36, 144}; pentagonal {2,5}; the ±1 Fourier
+split = the computed Krein signature (8,7)). All six confluence
+conditions verified simultaneously on B₂(167). <em>[computation + cite;
+the weld: computation-grade in construction, one Lean weld
+outstanding]</em></p>
+<p><strong>R7 — The transfer re-mapped and measured</strong> (scripts
+74–77): a two-sided-validated truncated Weil form (prime side =
+2Σ_{γ&gt;0}|ĝ(γ)|², agreement 3×10⁻⁴, later 1.8×10⁻⁶); the restricted
+Riemann k-function’s transform reproduces <strong>γ₁…γ₅ to ~10⁻⁵ at
+every support level</strong>; the true constrained minimizer at x = 5 is
+<strong>even (parity 0.999) and simple (ε₁/ε₀ ≈ 2×10³)</strong> with
+Mellin zeros at γ₁, γ₂ to 3×10⁻⁶, 3×10⁻⁵ (dps-30 arithmetic); merged
+even/odd minuscule ladders show <strong>Slepian parity interlacing at
+7/7 levels</strong>. One prediction (an odd-sector gap at double
+precision) was refuted and is retained as a registered negative.
+<em>[computation]</em></p>
+<p><strong>R8 — The native method</strong> (Ch11 + scripts 35/78): the
+classical Hilbert–Pólya obstruction is a domain problem (xp has
+deficiency indices (1,1)); on the finite object the defect is absent
+((0,0)) because the Eichler pairing fixes it. The Eichler relation IS
+the Bender–Brody–Müller pseudo-Hermiticity equation (η̂Ĥ = Δ̂†(x̂p̂+p̂x̂)Δ̂ ↔︎
+D·B₂ symmetric — the same equation), and the <strong>hop-Gram
+correspondence is exact at both ends</strong> (script 78, 11/11): same
+equation (residual 0.0 at both stops), same one-dimensional kernel (the
+photon ↔︎ removal = ζ’s pole via ψ(0) = 0), IR quadratic forms meeting at
+the coefficient ratio σ₁ = 4, and the CM mass-correction thinning to
+identity along the tower. <em>[computation; BBM: cite]</em></p>
+<p><strong>R9 — The constants of the reflection are
+framework-derived</strong> (scripts 61/62): Euler’s identity e^{iπ} = −1
+is the golden-spiral half-turn (G = φ·e^{iπ/2}, G² = −φ²), and <strong>π
+= 5·arccos(φ/2)</strong> (matched to 36 digits) — the pentagonal closure
+of φ. The π appearing in Euler’s reflection formula Γ(s)Γ(1−s) =
+π/sin(πs) — the archimedean engine of the functional equation — is
+thereby produced from the framework’s own constants (φ and S = 5), not
+imported. <em>[computation; the identities are exact]</em></p>
+<p><strong>R10 — The finish assembled and machine-checked to one
+statement (2026-07-01/02, scripts 80–86 + the Lean Confluence
+chain):</strong> the <strong>Invariance Proposition is proved</strong>
+(the theta sector’s closure is invariant under the full dilation group,
+via the exact intertwining identity E(f(λ·)) = λ^{−1/2}E(f)(λ·), valid
+for every λ &gt; 0; the restricted flow is a strongly continuous unitary
+group — no Trotter–Kato, no estimate). The <strong>membership is
+classical</strong>: the Berry–Keating eigenfunctions are Hurwitz zeta
+functions, inside the theta/periodization sector by Hurwitz’s 1882
+formula, with the two sector polarizations exchanged by Poisson
+summation as the Stone–von Neumann intertwiner. The <strong>dressing
+identity</strong> ζ(z,x) − ζ(z,x+1) = x^{−z} (exact) carries the
+eigenfunctions to pure Mellin characters; the boundary value is ψ_z(0) =
+−ζ(z); the η-norm is log-marginal exactly on the critical line (constant
+= Euler’s γ, measured) — so the open statement reduces to a <strong>von
+Neumann deficiency-index computation, and both candidate defect
+directions are measured dead</strong> (z = 0 by divergence, z = 1 by ζ’s
+pole). Independently, the <strong>topological face</strong>: the winding
+number of the Ihara local factor jumps 2 → 0 exactly at σ = ½ (argument
+principle, all 14 cuspidal eigenvalues) — zeros as edge states of an
+integer index. <em>[proposition: theorem-grade; membership: cite
+(Hurwitz 1882, Stone–von Neumann/Weil); dressing/index data: computation
+— scripts 84–85]</em></p>
+<h2 id="the-finish-stated-exactly-not-claimed">3. The finish (stated
+exactly; not claimed)</h2>
+<blockquote>
+<p><strong>Eichler self-adjointness</strong> (exact, every level) ⟹
+<strong>Born conservation</strong> (Lean theorem) ⟹ <strong>Invariance
+Proposition</strong> (proved) ⟹ <strong>membership</strong> (Hurwitz
+1882) ⟹ <strong>THE TRANSPORT STATEMENT (open)</strong>: the dressed
+Berry–Keating operator, pole direction removed (ψ(0) = 0), is
+self-adjoint in the η-weighted completion — equivalently, deficiency
+indices (0, 0) ⟹ the BBM eigenvalue i(2z−1) is real ⟹ Re z = ½ for every
+nontrivial zero ⟹ <strong>RH</strong>.</p>
+</blockquote>
+<p>Every link is an identity, a proved proposition, a computation above,
+or a citation — except the <strong>transport statement</strong>, which
+is open and is the entire remaining content: one half-line index
+theorem, whose two candidate defect directions are measured dead (R10).
+Its physical form is Goldstone/anomaly-cancellation protection of the
+photon (lossless exact scale invariance; the cancellation integers are
+R1’s 12/48/36). A parallel analytic route (Slepian-interlacing pinning,
+margins measured in R7) and the topological face (R10) are maintained;
+no route is claimed closed.</p>
+<h2 id="priority-note">4. Priority note</h2>
+<p>The results above, their scripts, receipts, and the working ledger
+are committed with timestamps in the project repository (2026-05 —
+2026-07-02; 50+ commits on 2026-07-01/02 alone). <strong>The Lean
+formalization is landed</strong>: the Confluence chain in
+<strong><code>lean_rh_v428</code></strong> (Lean/Mathlib v4.28,
+compatible with the vendored sorry-free SpherePacking formalization)
+contains eight modules — Eichler metric (concrete B·D symmetry and 3D −
+B·D ⪰ 0 kernel-checked from exact rational LDLᵀ data), the E-map
+dilation identity, log-prime density and dense-invariance, the
+Invariance Proposition, the Hurwitz membership (unwrapped from Mathlib’s
+own theta-Mellin construction), the degree form (full equivalence), the
+pole parity, and the transport — seven sorry-free on standard axioms
+only, and <code>#print axioms riemann_hypothesis_confluence</code>
+returns <strong>exactly one project axiom</strong>
+(<code>bbm_eigenvalue_real</code> — §3’s transport statement verbatim).
+All embedded integer data audited against a fresh independent Sage
+rebuild (script 86, 6/6). The earlier <code>lean_clean</code> chain
+(axiom-free per-level theorems; σ-localization L(σ₁, s) = ζ(s)ζ(s−1)) is
+retained as the prior stage.</p>
+<p><em>Correspondence: Tom Blackburn. The full paper (“The Riemann
+Hypothesis as Vacuum Stability: the Confluence on B₂(167)”) is in
+preparation; its blueprint is in the repository.</em></p>
+</body>
+</html>

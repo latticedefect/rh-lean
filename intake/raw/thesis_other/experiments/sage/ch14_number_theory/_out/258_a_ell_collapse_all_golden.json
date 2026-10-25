@@ -1,0 +1,709 @@
+{
+  "receipt": "258",
+  "title": "a_ell collapse survey \u2014 all golden primes 11..500",
+  "golden_primes": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499
+  ],
+  "n_golden": 10,
+  "ell_tested": [
+    "3",
+    "5",
+    "7"
+  ],
+  "results": [
+    {
+      "p": 23,
+      "H_p": 3,
+      "legendre": {
+        "5|p": -1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 1",
+            "rational_part": -1,
+            "golden_part": -2
+          },
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi + 1",
+            "rational_part": 1,
+            "golden_part": 2
+          }
+        ],
+        "5": [
+          {
+            "value": -1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi",
+            "rational_part": 0,
+            "golden_part": 2
+          },
+          {
+            "value": -1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 2",
+            "rational_part": -2,
+            "golden_part": -2
+          }
+        ],
+        "7": [
+          {
+            "value": 1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi + 2",
+            "rational_part": 2,
+            "golden_part": 2
+          },
+          {
+            "value": 1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi",
+            "rational_part": 0,
+            "golden_part": -2
+          }
+        ]
+      },
+      "elapsed_s": "0.08"
+    },
+    {
+      "p": 67,
+      "H_p": 6,
+      "legendre": {
+        "5|p": -1,
+        "-3|p": 1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi + 1",
+            "rational_part": 1,
+            "golden_part": 1
+          },
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi",
+            "rational_part": 0,
+            "golden_part": -1
+          }
+        ],
+        "5": [
+          {
+            "value": 2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi + 1",
+            "rational_part": 1,
+            "golden_part": -2
+          },
+          {
+            "value": 2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi + 3",
+            "rational_part": 3,
+            "golden_part": 2
+          }
+        ],
+        "7": [
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi",
+            "rational_part": 0,
+            "golden_part": -1
+          },
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi + 1",
+            "rational_part": 1,
+            "golden_part": 1
+          }
+        ]
+      },
+      "elapsed_s": "0.11"
+    },
+    {
+      "p": 107,
+      "H_p": 10,
+      "legendre": {
+        "5|p": -1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 2",
+            "rational_part": -2,
+            "golden_part": -1
+          },
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 1",
+            "rational_part": -1,
+            "golden_part": 1
+          }
+        ],
+        "5": [
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 2",
+            "rational_part": -2,
+            "golden_part": -1
+          },
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 1",
+            "rational_part": -1,
+            "golden_part": 1
+          }
+        ],
+        "7": [
+          {
+            "value": -2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi - 1",
+            "rational_part": -1,
+            "golden_part": 2
+          },
+          {
+            "value": -2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 3",
+            "rational_part": -3,
+            "golden_part": -2
+          }
+        ]
+      },
+      "elapsed_s": "0.16"
+    },
+    {
+      "p": 167,
+      "H_p": 15,
+      "legendre": {
+        "5|p": -1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 1",
+            "rational_part": -1,
+            "golden_part": -1
+          },
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi",
+            "rational_part": 0,
+            "golden_part": 1
+          }
+        ],
+        "5": [
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          },
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          }
+        ],
+        "7": [
+          {
+            "value": -2.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 2",
+            "rational_part": -2,
+            "golden_part": 1
+          },
+          {
+            "value": -2.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 3",
+            "rational_part": -3,
+            "golden_part": -1
+          }
+        ]
+      },
+      "elapsed_s": "0.24"
+    },
+    {
+      "p": 191,
+      "H_p": 17,
+      "legendre": {
+        "5|p": 1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          },
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          }
+        ],
+        "5": [
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 1",
+            "rational_part": -1,
+            "golden_part": -1
+          },
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi",
+            "rational_part": 0,
+            "golden_part": 1
+          }
+        ],
+        "7": [
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 1",
+            "rational_part": -1,
+            "golden_part": -1
+          },
+          {
+            "value": -0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi",
+            "rational_part": 0,
+            "golden_part": 1
+          }
+        ]
+      },
+      "elapsed_s": "0.26"
+    },
+    {
+      "p": 199,
+      "H_p": 17,
+      "legendre": {
+        "5|p": 1,
+        "-3|p": 1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": 2,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "2"
+          },
+          {
+            "value": 2,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "2"
+          }
+        ],
+        "5": [
+          {
+            "value": 3,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "3"
+          },
+          {
+            "value": 3,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "3"
+          }
+        ],
+        "7": [
+          {
+            "value": 0,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "0"
+          },
+          {
+            "value": 0,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "0"
+          }
+        ]
+      },
+      "elapsed_s": "0.29"
+    },
+    {
+      "p": 251,
+      "H_p": 22,
+      "legendre": {
+        "5|p": 1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": 0,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "0"
+          },
+          {
+            "value": 0,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "0"
+          }
+        ],
+        "5": [
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 2",
+            "rational_part": -2,
+            "golden_part": -1
+          },
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 1",
+            "rational_part": -1,
+            "golden_part": 1
+          }
+        ],
+        "7": [
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          },
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          }
+        ]
+      },
+      "elapsed_s": "0.36"
+    },
+    {
+      "p": 383,
+      "H_p": 33,
+      "legendre": {
+        "5|p": -1,
+        "-3|p": -1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 1",
+            "rational_part": -1,
+            "golden_part": 1
+          },
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 2",
+            "rational_part": -2,
+            "golden_part": -1
+          }
+        ],
+        "5": [
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi + 1",
+            "rational_part": 1,
+            "golden_part": 1
+          },
+          {
+            "value": 0.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi",
+            "rational_part": 0,
+            "golden_part": -1
+          }
+        ],
+        "7": [
+          {
+            "value": -2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 3",
+            "rational_part": -3,
+            "golden_part": -2
+          },
+          {
+            "value": -2.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi - 1",
+            "rational_part": -1,
+            "golden_part": 2
+          }
+        ]
+      },
+      "elapsed_s": "0.57"
+    },
+    {
+      "p": 461,
+      "H_p": 39,
+      "legendre": {
+        "5|p": 1,
+        "-3|p": -1,
+        "-1|p": 1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 1",
+            "rational_part": -1,
+            "golden_part": 1
+          },
+          {
+            "value": -1.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 2",
+            "rational_part": -2,
+            "golden_part": -1
+          }
+        ],
+        "5": [
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi + 1",
+            "rational_part": 1,
+            "golden_part": 2
+          },
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 1",
+            "rational_part": -1,
+            "golden_part": -2
+          }
+        ],
+        "7": [
+          {
+            "value": -1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 2",
+            "rational_part": -2,
+            "golden_part": -2
+          },
+          {
+            "value": -1.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi",
+            "rational_part": 0,
+            "golden_part": 2
+          }
+        ]
+      },
+      "elapsed_s": "0.68"
+    },
+    {
+      "p": 499,
+      "H_p": 42,
+      "legendre": {
+        "5|p": 1,
+        "-3|p": 1,
+        "-1|p": -1
+      },
+      "golden_eigenvalues_T2": [
+        "phi",
+        "-phi - 1"
+      ],
+      "a_ell": {
+        "3": [
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "2*phi + 1",
+            "rational_part": 1,
+            "golden_part": 2
+          },
+          {
+            "value": 0.0,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-2*phi - 1",
+            "rational_part": -1,
+            "golden_part": -2
+          }
+        ],
+        "5": [
+          {
+            "value": -2.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "-phi - 3",
+            "rational_part": -3,
+            "golden_part": -1
+          },
+          {
+            "value": -2.5,
+            "collapsed": false,
+            "is_eigenvector": true,
+            "exact": "phi - 2",
+            "rational_part": -2,
+            "golden_part": 1
+          }
+        ],
+        "7": [
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          },
+          {
+            "value": -1,
+            "collapsed": true,
+            "is_eigenvector": true,
+            "exact": "-1"
+          }
+        ]
+      },
+      "elapsed_s": "0.9"
+    }
+  ],
+  "summary": {
+    "a3_collapsed_primes": [
+      191,
+      199,
+      251
+    ],
+    "a5_collapsed_primes": [
+      167,
+      199
+    ],
+    "a7_collapsed_primes": [
+      199,
+      251,
+      499
+    ],
+    "note_p199": "p=199 golden component is a rational newform (all a_ell in Z). Among generic golden primes, p=167 is unique for a_5 collapse."
+  }
+}

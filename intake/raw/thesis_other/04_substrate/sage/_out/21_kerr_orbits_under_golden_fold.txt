@@ -1,0 +1,68 @@
+========================================================================
+ KERR ORBITS UNDER THE GOLDEN FOLD
+========================================================================
+
+§1 SETUP:
+  240 E₈ roots, rotation matrix R (4×8 over Q(φ))
+
+§2 PROJECTION TO 4D:
+  Shells by |π_∥|²:
+    |π_∥|² =     4.0000:  120 roots  σ₁ = BPT photon sphere (d=8)
+    |π_∥|² =    10.4721:  120 roots  4φ² = σ₁·φ²
+
+§3 EXACT NORM² VALUES IN Q(φ):
+    4 + 0·φ =     4.0000:  120 roots  (4 = σ₁)
+    4 + 4·φ =    10.4721:  120 roots
+
+§4 PROGRADE / RETROGRADE SPLIT:
+  [111] in 8D → projected 4D: (phi_alg + 1, phi_alg + 1, phi_alg + 1, 0)
+  |π([111])|² = 20.5623
+
+  Miller plane projections:
+    [110] → |π|² = 10.4721, cos²([111]) = 0.8727
+    [101] → |π|² = 10.4721, cos²([111]) = 0.8727
+    [011] → |π|² = 10.4721, cos²([111]) = 0.8727
+
+§5 BPT ORBIT RADII {1, 2, 4, 9} IN THE PROJECTION:
+  Root-pair distances → orbit radii:
+    ⟨α,β⟩ = +1: |α-β|² = 2  → r/M = 1 (horizon)
+    ⟨α,β⟩ =  0: |α-β|² = 4  → r/M = 2 (ergosphere)
+    ⟨α,β⟩ = -1: |α-β|² = 6  → r/M = 3 (not BPT)
+    ⟨α,β⟩ = -2: |α-β|² = 8  → r/M = 4 = σ₁ (photon sphere)
+
+  Projected distances at each inner product:
+    ⟨α₀,αᵢ⟩ =  1: |Δ|²_8D = 2.0, |Δ|²_4D = 4.0000, ratio = 2.0000
+    ⟨α₀,αᵢ⟩ =  0: |Δ|²_8D = 4.0, |Δ|²_4D = 14.4721, ratio = 3.6180
+    ⟨α₀,αᵢ⟩ = -1: |Δ|²_8D = 6.0, |Δ|²_4D = 18.4721, ratio = 3.0787
+    ⟨α₀,αᵢ⟩ = -2: |Δ|²_8D = 8.0, |Δ|²_4D = 41.8885, ratio = 5.2361
+
+§6 ORBIT-a EIGENVALUE CONTENT PER SHELL:
+  Per-shell golden content (|φ-coefficient| summed over components):
+    |π|² =     4.0000:  120 roots, mean |rational| = 2.267, mean |φ| = 1.600, φ/rat = 0.706
+    |π|² =    10.4721:  120 roots, mean |rational| = 1.600, mean |φ| = 2.267, φ/rat = 1.417
+
+§7 ANTIPODAL STRUCTURE (α, -α) UNDER PROJECTION:
+  Shell 1 (4.0000): 120 roots
+  Shell 2 (10.4721): 120 roots
+  Antipodal pairs in SAME shell: 120
+  Antipodal pairs ACROSS shells: 0
+
+§8 INNER-PRODUCT STRUCTURE WITHIN SHELLS:
+
+  Shell |π|² = 4.0000 (120 roots):
+    ⟨α,β⟩ =  -2:    60 pairs  (antipodal)
+    ⟨α,β⟩ =  -1:  1920 pairs  (obtuse)
+    ⟨α,β⟩ =   0:  3240 pairs  (orthogonal)
+    ⟨α,β⟩ =   1:  1920 pairs  (neighbors = edges)
+    Edges within shell: 1920/7140 (26.9%)
+
+  Shell |π|² = 10.4721 (120 roots):
+    ⟨α,β⟩ =  -2:    60 pairs  (antipodal)
+    ⟨α,β⟩ =  -1:  1920 pairs  (obtuse)
+    ⟨α,β⟩ =   0:  3240 pairs  (orthogonal)
+    ⟨α,β⟩ =   1:  1920 pairs  (neighbors = edges)
+    Edges within shell: 1920/7140 (26.9%)
+
+========================================================================
+ KEY RESULTS
+========================================================================

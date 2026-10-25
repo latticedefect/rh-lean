@@ -1,0 +1,25 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaWeightedEnergyLimit.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaWeightedEnergyLimit.ilean",
+    "RHClose/PolyaWeightedEnergyLimit.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 14.181864209007472,
+  "source_sha256": "f737b4b67254bef00b4708a95be0f859bb097b5161dcc14f5102eb6de8f0f03d",
+  "output_sha256": "2c7b9f2c1fb340a299ab90dfc83d3fe479b932ad29c4e95c5cee1d7049d83a32",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {
+    ".lake/build/lib/lean/RHClose/PolyaWeightedEnergyLimit.olean": "ddaa87c06b557a0deacaa087c4f66eb8a5f1e87bae35cff5b718c64a4f291021",
+    ".lake/build/lib/lean/RHClose/PolyaWeightedEnergyLimit.ilean": "e179a2d47cd4aa838c0fa19af65bd90a2b9aae48608e5a03ef62132962d5990c"
+  }
+}

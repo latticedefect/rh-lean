@@ -1,0 +1,17 @@
+OAI/NumberTheory/DirichletL/Detector/PrincipalNormalized.lean:55:70: error: Application type mismatch: The argument
+  ha
+has type
+  437 / 500 < HeckeZeroSupremum.beta + e
+but is expected to have type
+  7 / 8 < HeckeZeroSupremum.beta + e
+in the application
+  ProbePrincipalPhysical.physical_principal_residue_remainder η S hS c d B hc hd hB W0 W1 a0 b0 a1 b1 ha0 ha1 hW0 hW1 e
+    he hehi ha
+OAI/NumberTheory/DirichletL/Detector/PrincipalNormalized.lean:56:64: error: Application type mismatch: The argument
+  ha
+has type
+  437 / 500 < HeckeZeroSupremum.beta + e
+but is expected to have type
+  7 / 8 < HeckeZeroSupremum.beta + e
+in the application
+  normalized_actual_window_residue S hS η ha

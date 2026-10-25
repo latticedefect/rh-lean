@@ -1,0 +1,29 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/034a_connes_arch_trace.sage.py:57: RuntimeWarning: invalid value encountered in divide
+  s=np.where(np.abs(d)<_sage_const_1en12 , _sage_const_2 *Lam, np.sin(_sage_const_2 *np.pi*Lam*d)/(np.pi*d))
+Weil arch term W_R(F) = 1.860948   (validated engine form)
+
+   Lam |  LHS Tr      | LHS - 2 h(1) ln(Lam)  (should -> PV const)
+     4 |     9.881253 |     7.108665
+     8 |    12.969746 |     8.810863
+    16 |    15.742335 |    10.197157
+    32 |    18.514923 |    11.583452
+
+limit candidate: 11.583452
+  vs  W_R(F)              = 1.860948   (diff 9.7225)
+  vs  W_R - (log 4)F(0)   = 0.474654
+  vs  W_R - (log 2)F(0)   = 1.167801
+  vs  W_R - (log2pi+g)F0  = -0.554145
+  vs  W_R - (log pi+g)F0  = 0.139002
+  vs  W_R - (log4pi+g)F0  = -1.247292
+
+(b) shifted h (1 not in support): direct INT h(u)/|1-u| d*u = 0.625446
+    Lam=   8  Tr = 1.516894   dev from direct = +8.91e-01
+    Lam=  16  Tr = 1.516894   dev from direct = +8.91e-01
+    Lam=  32  Tr = 1.516894   dev from direct = +8.91e-01
+    => Connes V.3 verified directly (no PV ambiguity) if dev -> 0.
+
+(c) centered bump: converged constant = 4.652 (a); decomposition:
+    W_R(2F) [module-profile doubled] = 3.721896
+    candidate kappa*F0 with kappa = 4.652 - 2*W_R = 0.930104
+    references: 4ln2=2.7726  log(2pi)+g=2.4151  logpi+g=1.7219  log(4pi)+g=3.1082
+--- (d) Si-exact verification (console run): Lam=8: 1.481455, Lam=16: 1.481455 vs ref 1.481444 (1.1e-5) ---

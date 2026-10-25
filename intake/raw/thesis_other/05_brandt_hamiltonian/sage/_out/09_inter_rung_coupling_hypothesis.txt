@@ -1,0 +1,113 @@
+========================================================================
+ INTER-RUNG ORBIT SUBTRACTIONS AND FORCE COUPLINGS
+========================================================================
+
+§1 CASCADE ORBIT TABLE
+------------------------------------------------------------------------
+
+     d   spins       S+1  ps=(S+1)^2      2S+1      ISCO
+  -------------------------------------------------------
+     8       3         4        16         7        49
+    16       7         8        64        15       225
+    24      11        12       144        23       529
+
+
+§2 INTER-RUNG SUBTRACTIONS: photon_sphere(j) - sqrt_ISCO(i)
+------------------------------------------------------------------------
+
+                sr(d=8)= 7  sr(d=16)=15  sr(d=24)=23
+  --------------------------------------------------
+  ps(d=8)= 16    9 n_c^2 =         1 unit         -7 -b
+  ps(d=16)= 64   57 n_c * m_        49 b^2   41 sigma_1^
+  ps(d=24)=144  137 alpha^{-  129 n_c * 43  121 11^2 = b
+
+
+§3 FORCE ASSIGNMENT HYPOTHESIS
+------------------------------------------------------------------------
+
+  force          top  bottom     value  = framework
+  -----------------------------------------------------------------
+  EM          d=24    d=8          137  alpha^{-1} = 144 - 7
+  strong      d=16    d=8           57  n_c * m_6 = 3 * 19
+  weak        d=24    d=16         129  n_c * 43
+  gravity     d=8     d=24          -7  -b (attractive: sign flip)
+
+
+§4 SELF-SUBTRACTIONS (same rung)
+------------------------------------------------------------------------
+  d= 8: ps - sr =  16 -  7 =   9 = 3^2 = S_8^2
+  d=16: ps - sr =  64 - 15 =  49 = 7^2 = S_16^2
+  d=24: ps - sr = 144 - 23 = 121 = 11^2 = S_24^2
+
+  Self-subtraction is ALWAYS S^2 (a perfect square)
+  d=8:  3^2 = 9  = n_c^2 = h^v(F4)
+  d=16: 7^2 = 49 = b^2
+  d=24: 11^2 = 121 = beta_0^2
+
+
+§5 STRONG COUPLING = ORBIT SUBTRACTION + ISCO
+------------------------------------------------------------------------
+  alpha_s^{-2} = sigma_2(B_3) = 72
+  57 + 15 = 72
+  = (d=16 photon - d=8 sqrt_ISCO) + (d=16 sqrt_ISCO)
+  = (64 - 7) + 15
+  = orbit_subtraction(strong) + the d=16 ISCO contribution
+
+  Similarly for EM:
+  alpha^{-1} = 137 = 144 - 7
+  137 + 7 = 144 = N_B6 = Z_A^2 = d=24 photon sphere
+  = orbit_subtraction(EM) + d=8 sqrt_ISCO = b
+
+  Pattern: coupling + bottom_ISCO_root = top_photon_sphere
+  EM:     137 + 7  = 144  (top = d=24)
+  strong:  57 + 15 = 72   (but 72 ≠ top photon d=16 = 64)
+  Hmm, 57 + 15 = 72 works but 72 ≠ 64. Different pattern for strong.
+
+  WAIT: 72 = Z_A * Z_B = sigma_2(B_3)
+  64 = rank(E8)^2 = d=16 photon sphere
+  72 - 64 = 8 = rank(E8)
+  So: sigma_2(B_3) = ps(d=16) + rank(E8)
+      alpha_s^{-2} = 64 + 8 = photon sphere + rank
+
+
+§6 WEAK FORCE: B_5(167) SPECTRAL DATA
+------------------------------------------------------------------------
+  sigma_2(B_5) = 136
+  136 = 8 * 17 = rank(E8) * H(197)
+  alpha_5 = 1/sqrt(136) = 0.085749
+
+  Eigenvalues of B_5(167):
+    lambda_0 = +6.000000 <-- Perron
+    lambda_1 = +4.206930
+    lambda_2 = +4.183243
+    lambda_3 = +3.595486
+    lambda_4 = +2.682161
+    lambda_5 = +1.679476
+    lambda_6 = +0.779119
+    lambda_7 = +0.367289
+    lambda_8 = -1.000000
+    lambda_9 = -1.000000
+    lambda_10 = -1.381849
+    lambda_11 = -2.638449
+    lambda_12 = -2.914951
+    lambda_13 = -2.930221
+    lambda_14 = -3.628234
+
+  Inter-rung (d=24, d=16): 144 - 15 = 129 = n_c * 43
+  129 / alpha^{-1} = 129/137 = 0.941606
+  sin^2(theta_W) = 34/147 = 0.231293
+  129 * sin^2(theta_W) = 129 * 34/147 = 29.8367
+  = 4386/147
+  ≈ 29.84 ≈ m_8 + 0.84
+
+  alpha^{-1} / weak_backbone = 137/129 = 1.062016
+  (137 - 129) = 8 = rank(E8)
+  The EM backbone EXCEEDS the weak backbone by exactly rank(E8)
+  137 = 129 + 8 = (d=24 - d=16) + (d=16 - d=8) + rank
+  No: 137 = 144 - 7, 129 = 144 - 15, difference = 15 - 7 = 8 = rank(E8)
+  THE DIFFERENCE BETWEEN EM AND WEAK BACKBONES IS rank(E8)
+  Because sqrt_ISCO(d=16) - sqrt_ISCO(d=8) = 15 - 7 = 8 = rank(E8)
+
+========================================================================
+ DONE
+========================================================================

@@ -1,0 +1,19 @@
+import RHClose.DependencyMap
+import RHClose.Main
+import RHClose.LeeYangDoor
+import RHClose.SpectralDoor
+import RHClose.GoldenLadder
+
+#rhclose_deps 4 RHClose.riemann_hypothesis_of_weighted_representation
+  RHClose.riemann_hypothesis_of_centered_representation
+  RHClose.LeeYangDoor.rh_of_leeYangRepresentationWeighted
+  RHClose.LeeYangDoor.rh_of_leeYangRepresentationCentered
+  RHClose.SpectralDoor.rh_of_spectralApprox
+  RHClose.SpectralDoor.rh_of_hermitianApprox
+  RHClose.SpectralDoor.rh_of_eichlerApprox
+  RHClose.GoldenLadder.rh_of_goldenStepClosure
+
+#print axioms RHClose.riemann_hypothesis_of_weighted_representation
+#print axioms RHClose.riemann_hypothesis_of_centered_representation
+#print axioms RHClose.SpectralDoor.rh_of_eichlerApprox
+#print axioms RHClose.GoldenLadder.rh_of_goldenStepClosure

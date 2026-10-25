@@ -1,0 +1,5 @@
+OpenAI parametric copy: theta* = 0.8749570399610086  exact LP value 696932647505/796533561849  viol -1.1102230246251565e-16
+  lx 0.3550749105517494 ly 0.4780865826256183 ell 0.16683850682263232 M+l 1.0
+  binding: ['low branch 0', 'low branch M+l-1', 'high bin delta=0.390067 y=0.000', 'high bin delta=0.388033 y=0.000']
+runtime 3.0s
+sage run_openai.sage  5.68s user 0.43s system 78% cpu 7.748 total

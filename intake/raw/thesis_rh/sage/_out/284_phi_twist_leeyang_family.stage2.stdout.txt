@@ -1,0 +1,62 @@
+computing Xi(t) grid (200 pts, mpmath 30 digits, t in [0, 50.0217]) ...
+Xi(0) = (0.4971207781883141+0j) (target 0.497120778...)
+Xi(gamma1) = (-1.1624670316582245e-18+1.5088855194667435e-40j) (target ~0)
+max |Im Xi(t)| on grid = 5.847e-32 (should be 0 -- Xi is real on the critical line)
+======================================================================
+STAGE 2: golden primes [23, 67, 107, 191, 199, 251], members A, C, C', F
+======================================================================
+--- p=23 ---
+  n=3 golden dim=2 verified=True
+  Fricke transpositions: [] ; golden-cycle pairs: []
+  [A] control at p=23 (exact, D=6, 60-digit)
+  [C] golden twist at p=23 (dim=2)
+  [C'] Fricke-pair rescale at p=23
+    no Fricke-golden pairs found at p=23 -- skipping C'
+  [F] golden Wick on temperature at p=23
+    no Fricke-golden pairs at p=23 -- skipping F
+  p=23 done: A=12 C=84 C'=0 F=0 (0.5s)
+--- p=67 ---
+  n=6 golden dim=2 verified=True
+  Fricke transpositions: [(2, 3), (4, 5)] ; golden-cycle pairs: []
+  [A] control at p=67 (exact, D=6, 60-digit)
+  [C] golden twist at p=67 (dim=2)
+  [C'] Fricke-pair rescale at p=67
+    no Fricke-golden pairs found at p=67 -- skipping C'
+  [F] golden Wick on temperature at p=67
+    no Fricke-golden pairs at p=67 -- skipping F
+  p=67 done: A=12 C=84 C'=0 F=0 (1.1s)
+--- p=107 ---
+  n=10 golden dim=2 verified=True
+  Fricke transpositions: [(2, 3), (5, 6)] ; golden-cycle pairs: [(2, 3), (5, 6)]
+  [A] control at p=107 (exact, D=6, 60-digit)
+  [C] golden twist at p=107 (dim=2)
+  [C'] Fricke-pair rescale at p=107
+  [F] golden Wick on temperature at p=107
+  p=107 done: A=12 C=84 C'=48 F=12 (3.1s)
+--- p=191 ---
+  n=17 golden dim=2 verified=True
+  Fricke transpositions: [(10, 12), (14, 16)] ; golden-cycle pairs: [(10, 12), (14, 16)]
+  [A] control at p=191 (exact, D=6, 60-digit)
+  [C] golden twist at p=191 (dim=2)
+  [C'] Fricke-pair rescale at p=191
+  [F] golden Wick on temperature at p=191
+  p=191 done: A=12 C=84 C'=48 F=12 (10.9s)
+--- p=199 ---
+  n=17 golden dim=2 verified=True
+  Fricke transpositions: [(4, 5), (8, 9), (12, 13), (14, 15)] ; golden-cycle pairs: []
+  [A] control at p=199 (exact, D=6, 60-digit)
+  [C] golden twist at p=199 (dim=2)
+  [C'] Fricke-pair rescale at p=199
+    no Fricke-golden pairs found at p=199 -- skipping C'
+  [F] golden Wick on temperature at p=199
+    no Fricke-golden pairs at p=199 -- skipping F
+  p=199 done: A=12 C=84 C'=0 F=0 (16.0s)
+--- p=251 ---
+  n=22 golden dim=4 verified=True
+  Fricke transpositions: [(2, 5), (3, 7), (10, 13), (17, 18)] ; golden-cycle pairs: [(2, 5), (3, 7), (10, 13), (17, 18)]
+  [A] control at p=251 (exact, D=6, 60-digit)
+  [C] golden twist at p=251 (dim=4)
+  [C'] Fricke-pair rescale at p=251
+  [F] golden Wick on temperature at p=251
+  p=251 done: A=12 C=84 C'=48 F=12 (49.5s)
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/284_phi_twist_leeyang_family.stage2.jsonl (756 rows, 49.5s)

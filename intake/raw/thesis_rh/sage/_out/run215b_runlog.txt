@@ -1,0 +1,31 @@
+scan: 1357 fibers 1270s | eps=-1: 701, eps=+1: 656, eps=?: 0
+top eps=-1 by nagao: [(5, 37, 35.0), (2, 153, 34.1), (3, -164, 34.1), (5, 38, 34.0), (1, -180, 33.8), (1, -38, 33.7), (1, -155, 33.7), (1, 185, 33.6), (5, 46, 33.6), (5, 147, 32.9), (1, 204, 32.8), (1, -133, 32.8)]
+HUNT (5:37) nagao=35.0 found=0 RANK>=8 (27s)
+HUNT (2:153) nagao=34.1 found=0 RANK>=8 (31s)
+HUNT (3:-164) nagao=34.1 found=0 RANK>=8 (243s)
+HUNT (5:38) nagao=34.0 found=0 RANK>=8 (261s)
+------------------------------------------------------------------------
+0   signals.cpython-312-darwin.so       0x0000000100f58468 sigdie + 76
+1   signals.cpython-312-darwin.so       0x0000000100f5831c cysigs_signal_handler + 360
+2   libsystem_platform.dylib            0x000000018efcd7a4 _sigtramp + 56
+3   python3.12                          0x0000000100885384 PyTraceBack_Here + 44
+4   mwrank.cpython-312-darwin.so        0x0000000153adf9c0 _ZL18__Pyx_AddTracebackPKciiS0_ + 376
+5   mwrank.cpython-312-darwin.so        0x0000000153ae7f7c _ZL51__pyx_pf_4sage_4libs_5eclib_6mwrank_3_mw_14saturateP40__pyx_obj_4sage_4libs_5eclib_6mwrank__mwii + 604
+6   mwrank.cpython-312-darwin.so        0x0000000153ae6b1c _ZL51__pyx_pw_4sage_4libs_5eclib_6mwrank_3_mw_15saturateP7_objectPKS0_lS0_ + 548
+7   python3.12                          0x00000001006d10e0 PyObject_Vectorcall + 88
+8   python3.12                          0x000000010080031c _PyEval_EvalFrameDefault + 51080
+9   python3.12                          0x00000001007f2c6c PyEval_EvalCode + 276
+10  python3.12                          0x000000010086be28 run_mod + 228
+11  python3.12                          0x000000010086b8f8 _PyRun_SimpleFileObject + 1512
+12  python3.12                          0x000000010086ab34 _PyRun_AnyFileObject + 280
+13  python3.12                          0x0000000100897efc pymain_run_file + 368
+14  python3.12                          0x0000000100897884 Py_RunMain + 2628
+15  python3.12                          0x00000001008988f4 pymain_main + 668
+16  python3.12                          0x0000000100668f90 main + 56
+17  dyld                                0x000000018ec07da4 start + 6992
+------------------------------------------------------------------------
+Unhandled SIGSEGV: A segmentation fault occurred.
+This probably occurred because a *compiled* module has a bug
+in it and is not properly wrapped with sig_on(), sig_off().
+Python will now terminate.
+------------------------------------------------------------------------

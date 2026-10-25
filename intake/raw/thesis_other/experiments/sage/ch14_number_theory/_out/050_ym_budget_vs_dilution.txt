@@ -1,0 +1,157 @@
+==========================================================================
+050: THE FRAMEWORK PAYS THE DILUTION — per-prime budget vs YM gaps
+==========================================================================
+
+PART 0 — Brandt channels at level 167 (pure Sage, receipt-001 conv):
+  q=2: photon=3 EXACT  max|cusp|=2.6393 (2sqrt q=2.8284)  gap_167=0.3607  floor=(sqrt q-1)^2=0.1716
+  q=3: photon=4 EXACT  max|cusp|=3.3646 (2sqrt q=3.4641)  gap_167=0.6354  floor=(sqrt q-1)^2=0.5359
+  q=5: photon=6 EXACT  max|cusp|=4.2069 (2sqrt q=4.4721)  gap_167=1.7931  floor=(sqrt q-1)^2=1.5279
+  q=7: photon=8 EXACT  max|cusp|=4.8062 (2sqrt q=5.2915)  gap_167=3.1938  floor=(sqrt q-1)^2=2.7085
+  ch9 SS9.3.7 quoted gaps {0.361, 0.635, 1.793, 3.194}: 0.361 0.635 1.793 3.194
+  Satake power-sum rail (matrix recursion == Chebyshev, m<=3): OK
+
+--------------------------------------------------------------------------
+lam^2 = 2.5  (2L = 0.916)   prime channels in reach: {2}
+PART A   IDENTITY: max|A_arith - A_gram| = 1.03e-12  (205 zeros)  
+PART B   [soft] boundary = +1.20266  arch = +1.19764  zeroside = +6.7303e-05
+           P_2 = +0.004960   (share of prime total: 1.000)
+           028d shares of boundary: primes 0.004  arch 0.996
+PART B   [bump] boundary = +1.36337  arch = +1.33469  zeroside = +1.6127e-02
+           P_2 = +0.012547   (share of prime total: 1.000)
+           028d shares of boundary: primes 0.009  arch 0.979
+           per-lag payments (soft): n=2: +0.00496
+PART C   bottom(A) = +6.7293e-05 ;  drop-q bottoms:  q=2: -1.1988e-01 ;  no-prime: -1.1988e-01
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +1.1995e-01
+
+--------------------------------------------------------------------------
+lam^2 = 4.5  (2L = 1.504)   prime channels in reach: {2,3,4}
+PART A   IDENTITY: max|A_arith - A_gram| = 1.19e-12  (120 zeros)  
+PART B   [soft] boundary = +1.38163  arch = +1.34997  zeroside = +3.9631e-13
+           P_2 = +0.031633   (share of prime total: 0.999)
+           P_3 = +0.000025   (share of prime total: 0.001)
+           028d shares of boundary: primes 0.023  arch 0.977
+PART B   [bump] boundary = +2.25489  arch = +1.91945  zeroside = +3.1952e-03
+           P_2 = +0.305219   (share of prime total: 0.919)
+           P_3 = +0.027022   (share of prime total: 0.081)
+           028d shares of boundary: primes 0.147  arch 0.851
+           per-lag payments (soft): n=2: +0.03163  n=3: +0.00003  n=4: +0.00000
+PART C   bottom(A) = +3.9585e-13 ;  drop-q bottoms:  q=2: -4.8881e-01  q=3: -4.5390e-01 ;  no-prime: -7.0014e-01
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +4.8881e-01  q=3: +4.5390e-01
+
+--------------------------------------------------------------------------
+lam^2 = 6.5  (2L = 1.872)   prime channels in reach: {2,3,4,5}
+PART A   IDENTITY: max|A_arith - A_gram| = 1.10e-12  (93 zeros)  <- THREE-prime support trick
+PART B   [soft] boundary = -0.02708  arch = +0.26408  zeroside = -8.6676e-15
+           P_2 = -0.285822   (share of prime total: 0.982)
+           P_3 = -0.005332   (share of prime total: 0.018)
+           P_5 = -0.000000   (share of prime total: 0.000)
+PART B   [bump] boundary = +2.82442  arch = +2.18752  zeroside = +5.4155e-04
+           P_2 = +0.472021   (share of prime total: 0.742)
+           P_3 = +0.163935   (share of prime total: 0.258)
+           P_5 = +0.000408   (share of prime total: 0.001)
+           028d shares of boundary: primes 0.225  arch 0.775
+           per-lag payments (soft): n=2: -0.28582  n=3: -0.00533  n=4: -0.00000  n=5: -0.00000
+PART C   bottom(A) = -8.6299e-15 ;  drop-q bottoms:  q=2: -5.2079e-01  q=3: -6.3059e-01  q=5: -2.3872e-01 ;  no-prime: -1.0218e+00
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +5.2079e-01  q=3: +6.3059e-01  q=5: +2.3872e-01
+
+--------------------------------------------------------------------------
+lam^2 = 6.9  (2L = 1.932)   prime channels in reach: {2,3,4,5}
+PART A   IDENTITY: max|A_arith - A_gram| = 2.17e-12  (89 zeros)  <- THREE-prime support trick
+PART B   [soft] boundary = -0.03194  arch = +0.27362  zeroside = -1.4941e-14
+           P_2 = -0.298364   (share of prime total: 0.976)
+           P_3 = -0.007200   (share of prime total: 0.024)
+           P_5 = -0.000000   (share of prime total: 0.000)
+PART B   [bump] boundary = +2.91796  arch = +2.22644  zeroside = +8.6554e-04
+           P_2 = +0.498616   (share of prime total: 0.722)
+           P_3 = +0.190432   (share of prime total: 0.276)
+           P_5 = +0.001610   (share of prime total: 0.002)
+           028d shares of boundary: primes 0.237  arch 0.763
+           per-lag payments (soft): n=2: -0.29836  n=3: -0.00720  n=4: -0.00001  n=5: -0.00000
+PART C   bottom(A) = -1.5468e-14 ;  drop-q bottoms:  q=2: -5.2730e-01  q=3: -6.3281e-01  q=5: -3.6954e-01 ;  no-prime: -1.0746e+00
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +5.2730e-01  q=3: +6.3281e-01  q=5: +3.6954e-01
+
+--------------------------------------------------------------------------
+lam^2 = 12.0  (2L = 2.485)   prime channels in reach: {2,3,4,5,7,8,9,11}
+PART A   IDENTITY: max|A_arith - A_gram| = 1.20e-11  (68 zeros)  <- THREE-prime support trick
+PART B   [soft] boundary = -0.17866  arch = +0.74950  zeroside = -3.8417e-13
+           P_2 = -0.257688   (share of prime total: 0.278)
+           P_3 = -0.621708   (share of prime total: 0.670)
+           P_5 = -0.048706   (share of prime total: 0.052)
+           P_7 = -0.000062   (share of prime total: 0.000)
+           P_11 = +0.000000   (share of prime total: -0.000)
+PART B   [bump] boundary = +3.80105  arch = +2.54125  zeroside = +3.8759e-04
+           P_2 = +0.732995   (share of prime total: 0.582)
+           P_3 = +0.419631   (share of prime total: 0.333)
+           P_5 = +0.097717   (share of prime total: 0.078)
+           P_7 = +0.009074   (share of prime total: 0.007)
+           P_11 = +0.000000   (share of prime total: 0.000)
+           028d shares of boundary: primes 0.331  arch 0.669
+           per-lag payments (soft): n=2: -0.08658  n=3: -0.62171  n=4: -0.17111  n=5: -0.04871  n=7: -0.00006  n=8: -0.00000  n=9: -0.00000  n=11: +0.00000
+PART C   bottom(A) = -4.2856e-13 ;  drop-q bottoms:  q=2: -5.4600e-01  q=3: -6.4993e-01  q=5: -7.1833e-01  q=7: -6.4829e-01  q=11: -4.2820e-13 ;  no-prime: -1.6027e+00
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +5.4600e-01  q=3: +6.4993e-01  q=5: +7.1833e-01  q=7: +6.4829e-01  q=11: -3.6354e-16
+
+--------------------------------------------------------------------------
+lam^2 = 25.0  (2L = 3.219)   prime channels in reach: {2,3,4,5,7,8,9,11,13,16,17,19,23}
+PART A   IDENTITY: max|A_arith - A_gram| = 1.65e-11  (50 zeros)  <- THREE-prime support trick
+PART B   [soft] boundary = +0.55819  arch = -0.07354  zeroside = -1.4745e-13
+           P_2 = +0.748576   (share of prime total: 1.185)
+           P_3 = -0.059899   (share of prime total: -0.095)
+           P_5 = -0.351896   (share of prime total: -0.557)
+           P_7 = +0.283706   (share of prime total: 0.449)
+           P_11 = +0.010802   (share of prime total: 0.017)
+           P_13 = +0.000448   (share of prime total: 0.001)
+           P_17 = +0.000000   (share of prime total: 0.000)
+           P_19 = +0.000000   (share of prime total: 0.000)
+           P_23 = +0.000000   (share of prime total: 0.000)
+           028d shares of boundary: primes 1.132  arch -0.132
+PART B   [bump] boundary = +5.02620  arch = +2.86453  zeroside = +7.1412e-05
+           P_2 = +0.994049   (share of prime total: 0.460)
+           P_3 = +0.663621   (share of prime total: 0.307)
+           P_5 = +0.328307   (share of prime total: 0.152)
+           P_7 = +0.149168   (share of prime total: 0.069)
+           P_11 = +0.020817   (share of prime total: 0.010)
+           P_13 = +0.005559   (share of prime total: 0.003)
+           P_17 = +0.000085   (share of prime total: 0.000)
+           P_19 = +0.000002   (share of prime total: 0.000)
+           P_23 = -0.000000   (share of prime total: -0.000)
+           028d shares of boundary: primes 0.430  arch 0.570
+           per-lag payments (soft): n=2: +0.48867  n=3: -0.12072  n=4: +0.17386  n=5: -0.35190  n=7: +0.28371  n=8: +0.08605  n=9: +0.06083  n=11: +0.01080  n=13: +0.00045  n=16: +0.00000  n=17: +0.00000  n=19: +0.00000  n=23: +0.00000
+PART C   bottom(A) = -1.0490e-12 ;  drop-q bottoms:  q=2: -5.5873e-01  q=3: -7.3238e-01  q=5: -7.1976e-01  q=7: -7.3548e-01  q=11: -7.1795e-01  q=13: -6.8049e-01  q=17: -2.8918e-01  q=19: -2.1853e-03  q=23: -1.0497e-12 ;  no-prime: -2.5127e+00
+         d_q = bottom(A) - bottom(A+P_q)  (q's protection): q=2: +5.5873e-01  q=3: +7.3238e-01  q=5: +7.1976e-01  q=7: +7.3548e-01  q=11: +7.1795e-01  q=13: +6.8049e-01  q=17: +2.8918e-01  q=19: +2.1853e-03  q=23: +7.6310e-16
+
+==========================================================================
+PART D — THE LADDER TEST (ratios normalized at q=2)
+  YM floor (sqrt q-1)^2    : q=2: 1.000  q=3: 3.123  q=5: 8.905
+  at-167 gap (q+1)-max     : q=2: 1.000  q=3: 1.762  q=5: 4.971
+  Euler vol (1-1/q)^-1     : q=2: 1.000  q=3: 0.750  q=5: 0.625
+  lam^2= 6.5 measured P_q [soft]: q=2: 1.000  q=3: 0.019  q=5: 0.000
+  lam^2= 6.5 measured P_q [bump]: q=2: 1.000  q=3: 0.347  q=5: 0.001
+  lam^2= 6.5 measured d_q [loo] : q=2: 1.000  q=3: 1.211  q=5: 0.458
+           d_q/(sqrt q-1)^2 : q=2: 3.035  q=3: 1.177  q=5: 0.156
+           d_q/gap_167(q)   : q=2: 1.444  q=3: 0.992  q=5: 0.133
+  lam^2= 6.9 measured P_q [soft]: q=2: 1.000  q=3: 0.024  q=5: 0.000
+  lam^2= 6.9 measured P_q [bump]: q=2: 1.000  q=3: 0.382  q=5: 0.003
+  lam^2= 6.9 measured d_q [loo] : q=2: 1.000  q=3: 1.200  q=5: 0.701
+           d_q/(sqrt q-1)^2 : q=2: 3.073  q=3: 1.181  q=5: 0.242
+           d_q/gap_167(q)   : q=2: 1.462  q=3: 0.996  q=5: 0.206
+  lam^2=12.0 measured P_q [soft]: q=2: 1.000  q=3: 2.413  q=5: 0.189  q=7: 0.000  q=11: -0.000
+  lam^2=12.0 measured P_q [bump]: q=2: 1.000  q=3: 0.572  q=5: 0.133  q=7: 0.012  q=11: 0.000
+  lam^2=12.0 measured d_q [loo] : q=2: 1.000  q=3: 1.190  q=5: 1.316  q=7: 1.187  q=11: -0.000
+           d_q/(sqrt q-1)^2 : q=2: 3.182  q=3: 1.213  q=5: 0.470  q=7: 0.239  q=11: -0.000
+           d_q/gap_167(q)   : q=2: 1.514  q=3: 1.023  q=5: 0.401  q=7: 0.203  q=11: -0.000
+  lam^2=25.0 measured P_q [soft]: q=2: 1.000  q=3: -0.080  q=5: -0.470  q=7: 0.379  q=11: 0.014  q=13: 0.001  q=17: 0.000  q=19: 0.000  q=23: 0.000
+  lam^2=25.0 measured P_q [bump]: q=2: 1.000  q=3: 0.668  q=5: 0.330  q=7: 0.150  q=11: 0.021  q=13: 0.006  q=17: 0.000  q=19: 0.000  q=23: -0.000
+  lam^2=25.0 measured d_q [loo] : q=2: 1.000  q=3: 1.311  q=5: 1.288  q=7: 1.316  q=11: 1.285  q=13: 1.218  q=17: 0.518  q=19: 0.004  q=23: 0.000
+           d_q/(sqrt q-1)^2 : q=2: 3.257  q=3: 1.367  q=5: 0.471  q=7: 0.272  q=11: 0.134  q=13: 0.100  q=17: 0.030  q=19: 0.000  q=23: 0.000
+           d_q/gap_167(q)   : q=2: 1.549  q=3: 1.153  q=5: 0.401  q=7: 0.230  q=11: 0.120  q=13: 0.084  q=17: 0.027  q=19: 0.000  q=23: 0.000
+
+[JSON -> _out/050_ym_budget_vs_dilution.json]
+
+READING RULE (registered): the budget claim survives iff the measured
+per-prime quantities (P_q on the soft mode, or d_q at the bottom) are
+channel-uniform against ONE of the gap ladders — i.e. RISE with q at the
+gap ratios — and the bump control does NOT (else it's generic window
+geometry, not framework structure). If the measured ratios FALL with q
+(tracking the bare Weil weights / Euler volumes), the per-channel-gap
+budget mechanism is killed at these windows and the dilution is paid by
+the prime tower's aggregate, not channel-by-channel.

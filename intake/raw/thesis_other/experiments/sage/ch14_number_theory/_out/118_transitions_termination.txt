@@ -1,0 +1,139 @@
+==========================================================================
+118: TRANSITIONS + TERMINATION LEDGER (equal-spin MP, both families)
+==========================================================================
+
+[A] double-root extremality per parity family (exact symbolic):
+   d   family  s(planes)  unpaired-axis  (r+/a)^2   1/ratio   Omega_H*a
+   4   even    1          yes (time/[111]) 1          1        1/2  <-- r+ = a TERMINATION
+   5   odd     2          no             1          1        1/2  <-- r+ = a TERMINATION
+   6   even    2          yes (time/[111]) 1/3        3        3/4
+   7   odd     3          no             1/2        2        2/3
+   8   even    3          yes (time/[111]) 1/5        5        5/6  <-- GOLDEN (cell)
+   9   odd     4          no             1/3        3        3/4
+   10  even    4          yes (time/[111]) 1/7        7        7/8
+   11  odd     5          no             1/4        4        4/5
+   12  even    5          yes (time/[111]) 1/9        9        9/10
+   13  odd     6          no             1/5        5        5/6
+   14  even    6          yes (time/[111]) 1/11       11       11/12
+   15  odd     7          no             1/6        6        6/7
+   16  even    7          yes (time/[111]) 1/13       13       13/14
+   17  odd     8          no             1/7        7        7/8
+   18  even    8          yes (time/[111]) 1/15       15       15/16
+
+   EXACT LAWS (asserted s = 1..8):
+     even d=2s+2: (r+/a)^2 = 1/(2s-1) = 1/(d-3)
+     odd  d=2s+1: (r+/a)^2 = 1/(s-1)  = 2/(d-3)
+   RAIL d=4 (even, s=1): ratio 1 — extremal Kerr r+ = a = m  OK
+   RAIL d=5 (odd,  s=2): ratio 1 — 071's Delta=(r^2-1)^2 at (m,a)=(2,1)
+   => CORRECTION to 117 P-1: d=5 is r+/a = 1 (family bottom), NOT
+      1/sqrt2; the 1/sqrt2 station is d=7 (odd, s=3 planes, Born).
+      The even cascade is UNCHANGED: d=8->1/5 GOLDEN (unique),
+      16->1/13, 24->1/21, 32->1/29;  D_cascade = {5,13,21,29} = 8k+5.
+
+   THE 3-PLANE PAIR (s=3 both): d=7 (no unpaired axis) 1/sqrt2 Born
+   vs d=8 (+unpaired/time axis) 1/sqrt5 GOLDEN — adding the time-
+   projection axis at fixed 3 working planes maps Born -> golden.
+
+   d=3: no asymptotically-flat vacuum rotating hole exists (no
+   local DOF in 3D vacuum GR; BTZ needs Lambda<0): NO VENUE — the
+   cascade terminates at the 3+1 screen. [standard fact, cited]
+
+[B] prograde equatorial light ring vs horizon (the ROOM):
+    metric 3-block in one rotation plane (theta = pi/2):
+      even: f(r) = 2m/((r^2+a^2)^(s-1) r);  odd: f(r) = 2m/(r^2+a^2)^(s-1)
+      g_tt = -1+f, g_tph = -a f, g_phph = (r^2+a^2) + a^2 f
+
+    rails:
+      d=4 block == extremal Kerr equatorial (m=1, a=1)  OK
+      d=5 block == 071's verified MP5 at theta=pi/2 (m=2, a=1)  OK
+
+    the room ladder (a = 1, extremal; ring = argmin of b_pro):
+    d   r+         r_ph        room=(r_ph-r+)/r+   b_ph       verdict
+    4   1.0        1.0         1.0e-9              2.0        TERMINATED — ring ON horizon (light can't move there)
+    5   1.0        1.0         1.0e-9              2.0        TERMINATED — ring ON horizon (light can't move there)
+    6   0.57735    0.57735     1.0e-9              1.33333    TERMINATED — ring ON horizon (light can't move there)
+    7   0.707107   0.707107    1.0e-9              1.5        TERMINATED — ring ON horizon (light can't move there)
+    8   0.447214   0.447214    1.0e-9              1.2        TERMINATED — ring ON horizon (light can't move there)
+    16  0.27735    0.27735     1.0e-9              1.07692    TERMINATED — ring ON horizon (light can't move there)
+
+[B2] mechanism + the rooms that DO discriminate the rungs:
+    (a) b_min vs 1/Omega_H (exact: b_ph = 1 + 1/D_family):
+        d=4   b_ph = 2.0       vs 1+1/D = 2.0        OK
+        d=5   b_ph = 2.0       vs 1+1/D = 2.0        OK
+        d=6   b_ph = 1.333333  vs 1+1/D = 1.333333   OK
+        d=7   b_ph = 1.5       vs 1+1/D = 1.5        OK
+        d=8   b_ph = 1.2       vs 1+1/D = 1.2        OK
+        d=16  b_ph = 1.076923  vs 1+1/D = 1.076923   OK
+        => at extremality the prograde critical orbit IS the horizon
+           generator at EVERY rung — the throat swallows the light
+           ring (BL r_ph = r+; proper distance infinite: the ring
+           lives INSIDE the throat). Extremality property, not a
+           bottom-rung discriminator. [registered branch (iii)]
+    (b) interior stationary points of b_pro(r) (sign changes of db/dr):
+        d=4   sign changes: 0  (monotone to horizon)
+        d=5   sign changes: 0  (monotone to horizon)
+        d=6   sign changes: 0  (monotone to horizon)
+        d=7   sign changes: 0  (monotone to horizon)
+        d=8   sign changes: 0  (monotone to horizon)
+        d=16  sign changes: 0  (monotone to horizon)
+    (c) THE SPIN BAND (a - r+)/a — the working room (exact):
+        d    family  planes  band = 1 - 1/sqrt(D)   verdict
+        4    even    1       0.0                   CLOSED — TERMINATION (light can't move there: horizon meets spin scale)
+        5    odd     2       0.0                   CLOSED — TERMINATION (light can't move there: horizon meets spin scale)
+        6    even    2       0.42265               open
+        7    odd     3       0.292893              open
+        8    even    3       0.552786              OPEN — golden band 1 - 1/sqrt(5)
+        16   even    7       0.72265               open
+    (d) the ergosphere band r_E/r+ (equatorial g_tt = 0):
+        d=4   r_E/r+ = 2.0  (band persists)
+        d=5   r_E/r+ = 1.732051  (band persists)
+        d=6   r_E/r+ = 2.126769  (band persists)
+        d=7   r_E/r+ = 1.787779  (band persists)
+        d=8   r_E/r+ = 2.21032  (band persists)
+        d=16  r_E/r+ = 2.403879  (band persists)
+    (e) THE FOLD LEDGER through the drop 8 -> 6 -> 4 -> 3:
+        d=8: 3 planes working + time axis; band OPEN (golden 0.553)
+        d=6: 2 planes working + time axis; band open (0.423); 1 plane FOLDED
+        d=4: 1 plane working + time axis; band CLOSED (0); 2 planes FOLDED
+             r+ = a: horizon meets the spin scale — TERMINATION;
+             the prograde ring merges with the horizon generator;
+             light cannot orbit-and-work, only fall through/along.
+        d=3: 0 planes; NO vacuum rotating hole — no venue at all.
+        (odd shadow family: d=7 Born 1/sqrt2 with the SAME 3 planes,
+         no time axis; its bottom d=5 terminates identically.)
+
+[C] THE UPWARD LADDER (exact; even family carries the cascade):
+    band = 1 - 1/sqrt(d-3); trapped share = r+/a = 1/sqrt(d-3);
+    Omega_H*a = (d-3)/(d-2); b_ph = 1 + 1/(d-3).
+    d     s(planes)  band       trapped=r+/a  Omega_H*a   b_ph      note
+    8     3          0.552786   0.447214      5  /6       1+1/5     the cell (golden)
+    16    7          0.722650   0.277350      13 /14      1+1/13    heterotic
+    24    11         0.781782   0.218218      21 /22      1+1/21    Leech (labels' summit)
+    32    15         0.814305   0.185695      29 /30      1+1/29    vapor; s=15 FIRST COMPOSITE — matter labels end
+    64    31         0.871963   0.128037      61 /62      1+1/61    
+    128   63         0.910557   0.089443      125/126     1+1/125   
+    1024  511        0.968704   0.031296      1021/1022    1+1/1021  
+    => NO second termination going up: the band OPENS monotonically
+       toward 1 (all working room, no trap) as d -> infinity — the
+       ladder is ONE-WAY: slams shut at the 3+1 screen (d=4/5),
+       opens to the continuum at the top (the photon-home/vapor
+       limit; the locality axiom's third coordinate d->oo).
+       Deficit laws: trapped ~ d^(-1/2) (sqrt law);
+       Omega-deficit = 1/(d-2) and b_ph excess = 1/(d-3) (linear).
+
+    THE CLOCK IDENTITIES (even = +time axis vs odd = none, SAME s):
+      (i)  Omega-deficit ratio even/odd = 1/2 EXACTLY at every s
+           (the clock HALVES the rotation deficit — the flip factor)
+      (ii) trapped-share ratio even/odd = sqrt((s-1)/(2s-1)) -> 1/sqrt2
+           (the Born amplitude) monotonically from below:
+           s=3   ratio = 0.632456
+           s=7   ratio = 0.679366
+           s=11  ratio = 0.690066
+           s=15  ratio = 0.694808
+           s=50  ratio = 0.703526
+      flag only (053b): trapped^2 = 1/(2s-1) vs Omega-deficit = 1/(2s)
+      agree at O(1/s^2) — amplitude^2 ~ probability shape in the
+      ladder asymptotics; recorded, not claimed.
+
+[saved] _out/118_transitions_termination.json
+==========================================================================

@@ -1,0 +1,65 @@
+=== A. MULTIPLICATIVITY (shared eigenbasis) ===
+  a_6 = a_2 * a_3           ALL EXACT
+  a_10 = a_2 * a_5          ALL EXACT
+  a_15 = a_3 * a_5          ALL EXACT
+  a_21 = a_3 * a_7          ALL EXACT
+  a_35 = a_5 * a_7          ALL EXACT
+  a_4 = a_2^2 - 2           ALL EXACT
+  a_9 = a_3^2 - 3           ALL EXACT
+  a_25 = a_5^2 - 5          ALL EXACT
+
+=== B. GOLDEN EIGENFORM f_6 (T_2 = phi) ===
+  a_ 2(f_6) =   0.61803399
+  a_ 3(f_6) =  -1.61803399
+  a_ 4(f_6) =  -1.61803399
+  a_ 5(f_6) =  -1.00000000
+  a_ 6(f_6) =  -1.00000000
+  a_ 7(f_6) =  -1.38196601
+  a_ 8(f_6) =  -2.23606798
+  a_ 9(f_6) =  -0.38196601
+  a_10(f_6) =  -0.61803399
+  a_11(f_6) =   0.00000000
+  a_12(f_6) =   2.61803399
+  a_13(f_6) =  -3.61803399
+  a_15(f_6) =   1.61803399
+  a_21(f_6) =   2.23606798
+  a_25(f_6) =  -4.00000000
+  a_35(f_6) =   1.38196601
+
+=== C. ROOT NUMBERS (T_167 in shared eigenbasis) ===
+  f_ 0: a_167=  +1, eps=  +1 (trivial)
+  f_ 1: a_167=  +1, eps=  +1 (wild)
+  f_ 2: a_167=  +1, eps=  +1 (wild)
+  f_ 3: a_167=  +1, eps=  +1 (wild)
+  f_ 4: a_167=  +1, eps=  +1 (wild)
+  f_ 5: a_167=  +1, eps=  +1 (wild)
+  f_ 6: a_167=  -1, eps=  -1 (golden)
+  f_ 7: a_167=  +1, eps=  +1 (wild)
+  f_ 8: a_167=  +1, eps=  +1 (wild)
+  f_ 9: a_167=  +1, eps=  +1 (wild)
+  f_10: a_167=  +1, eps=  +1 (wild)
+  f_11: a_167=  +1, eps=  +1 (wild)
+  f_12: a_167=  -1, eps=  -1 (golden)
+  f_13: a_167=  +1, eps=  +1 (wild)
+  f_14: a_167=  +1, eps=  +1 (wild)
+
+=== D. L-VALUES (Dokchitser) ===
+  class 0: L(f,1) = 0.000000000000000, L'(f,1) = 0.8196422836
+    field: x^2 + x - 1
+  class 1: L(f,1) = 0.882569529706961, L'(f,1) = -0.1270054400
+    field: x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9
+
+=== E. PHI-CLOSURE PRIMES ===
+  a_ 5 =   -1  *** CLOSURE
+  a_11 =    0  *** CLOSURE
+  a_47 =    7  *** CLOSURE
+
+=== F. PER-EIGENFORM EULER PRODUCTS ===
+  S={2,3}: gold=0.8325, wild=16.7564, frac=0.0473
+  S={2,3,5}: gold=0.5947, wild=16.4372, frac=0.0349
+  S={2,3,5,7}: gold=0.4043, wild=17.7081, frac=0.0223
+  S={2,3,5,7,11}: gold=0.3706, wild=17.0257, frac=0.0213
+  S={2,3,5,7,11,13}: gold=0.2897, wild=15.6762, frac=0.0181
+
+Saved to /Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/_out/159_multiplicativity_and_roots.json
+DONE

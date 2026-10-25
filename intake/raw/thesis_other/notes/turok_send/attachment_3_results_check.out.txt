@@ -1,0 +1,31 @@
+== [1] BrandtModule(167): T_2 is 15 x 15  row sums = {3}
+charpoly factors: (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+sigma_k = Tr(B^k): {1: 4, 2: 50, 3: 34, 4: 278}    Q_b'(1) = 54    sigma_3 * Q_b'(1) = 1836
+N_B6 (non-backtracking 6-walks, Chebyshev f_k = B f_{k-1} - 2 f_{k-2}): [4, 20, 18, 38, 60, 144]
+orbit-a space ker(B^2+B-I): dim 2
+   B|orbit-a charpoly: x^2 + x - 1    (3I-B)^2 energy Tr = 27  = 27 = |det B|: 27
+Weyl-Ricci  R(q) = (q^2-3q+1) + Norm(a_q),  Norm(a_q) = det(T_q | orbit-a):
+   q=2: Weyl  -1  Ricci  -1  R =  -2
+   q=3: Weyl   1  Ricci  -1  R =   0
+   q=5: Weyl  11  Ricci   1  R =  12
+   q=7: Weyl  29  Ricci   5  R =  34
+Eichler weights D (B D = D B^T exactly): [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+   S = D^-1/2 B D^1/2 symmetric to 6.661338147750939e-16; inertia (n+, n-) = (8, 7)   min|lambda| = 0.06824958335541345
+BrandtModule(167,2): dim = 42 ; T_2 charpoly multiplicity of (x-1): 6  of (x+1): 7  ; 42 - 6 = 36
+
+== [2] numerics (inputs: m_e; CODATA 2018 G, hbar, c; PDG/Planck for comparison)
+   provenance: Brandt = from BrandtModule(167) above; FCC/E8 = lattice/Lie integers (Z_A=12, rank=8, |Phi|=240, n_c=3, S=5, b=7); phi = golden ratio; depths 107/214/47/55 = framework golden depths (Ch12)
+  alpha_G = phi^-214 * 25/27   pred 1.75074e-45   meas 1.75181e-45   offset -0.061%   [phi, depth 214=2*107; 25=S^2 (FCC), 27=|det B| (Brandt)]
+  m_Pl = m_e phi^107 sqrt(27/25) pred 1.22126e+19 GeV  meas 1.22089e+19 GeV  offset +0.031%   [same]
+  primon spacing a = hbar c pi / m_p = 0.6607 fm
+  u_Lambda (5/3)phi^-214(m_p/pi)/a^3 pred 5.2283e-10 J/m^3  meas 5.2447e-10 J/m^3  offset -0.313%   [phi, depth 214; 5/3=S/n_c (FCC); m_p from Brandt backbone]
+     (Planck 2018 TT,TE,EE+lowE+lensing: H0 = 67.36, Omega_L = 0.6847)
+  Omega_Lambda = 13/19         pred 0.684211   meas 0.6847   offset -0.071%  (0.07 sigma)   [13=N_+ (Atkin-Lehner count, Brandt), 19=H(167)+sigma_1]
+  Omega_DM/Omega_b = 16/3      pred 5.33333   meas 5.36433   offset -0.578%  (0.62 sigma)   [16=dim S+(D5) (E8), 3=n_c]
+  n_s = 27/28                  pred 0.964286   meas 0.9649   offset -0.064%  (0.15 sigma)   [27=orbit-a (3I-B)^2 energy (Brandt), 28=sigma_1*b]
+  eta_B = (65/16) phi^-47      pred 6.11469e-10   meas 6.12e-10   offset -0.087%  (0.13 sigma)   [phi, depth 47=L_8; 65/16 = sigma_1 + n_c/(4 Z_A)]
+  m_dm = 3 phi^55 m_e          pred 4.78477e+08 GeV  meas 4.8e+08 GeV  offset -0.317%   [phi, depth 55=F_10; 3=n_c; BFT value is 2 s.f.]
+  m_p/m_e backbone 34*54       pred 1836   meas 1836.15   offset -0.008%   [Brandt: sigma_3 * Q_b'(1); digits (Ch6/7 engine) not rerun here]
+  sin^2 theta_W tree = 34/147  pred 0.231293   meas 0.23122   offset +0.031%  (2.42 sigma)   [34=sigma_3 (Brandt), 147=n_c*b^2; tree level]
+  sin^2 theta_W corrected      pred 0.231219   meas 0.23122   offset -0.000%  (0.03 sigma)   [(34/147)(1 - delta_W/N_+), delta_W=sum c_k/240^k=0.004133 (Ch6 digits), N_+=13 (Ch7 7.6.2)]
+  alpha_s(M_Z) = 1/sqrt(72)    pred 0.117851   meas 0.118   offset -0.126%  (0.17 sigma)   [72=Z_A*Z_B (FCC)]

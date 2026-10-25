@@ -1,0 +1,216 @@
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/bin/sage-eval", line 5, in <module>
+    from sage.all import *
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/all.py", line 217, in <module>
+    sage.misc.lazy_import.save_cache_file()
+  File "sage/misc/lazy_import.pyx", line 1147, in sage.misc.lazy_import.save_cache_file (build/cythonized/sage/misc/lazy_import.c:11790)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/misc/temporary_file.py", line 347, in __enter__
+    fd, name = tempfile.mkstemp(dir=self.tmpdir)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/tempfile.py", line 357, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/tempfile.py", line 256, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/Users/tbids/.sage/cache/tmphq2e04rv'
+
+RERUN WITH WRITABLE DOT_SAGE; initial startup failure retained above.
+167: section 2 generators, antiunitary candidate, and kinetic inverse
+B =
+[1 2 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[1 0 1 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 1 0 1 0 0 0]
+[0 1 0 0 1 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 1 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 1 0 1 0 0 0 1 0 0 0 0]
+[0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 1 0 0 0 0 1 0]
+[0 0 0 0 1 0 0 1 0 0 0 0 0 1 0]
+[0 0 1 0 0 0 0 0 0 0 1 0 1 0 0]
+[0 0 0 0 0 1 0 0 0 1 0 0 0 0 1]
+[0 0 3 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 2 0 0]
+[0 0 0 0 0 0 0 1 1 0 0 0 0 0 1]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 1 1]
+B_167 =
+[1 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 1 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 1 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 1 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 1 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 1 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 1 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+monodromy weights = (2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1)
+pi = (3/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 2/83, 6/83, 6/83, 6/83)
+EXACT: fixed Pi^(1/2) B Pi^(-1/2) convention; symmetry and similarity PASS
+charpoly B = (spectral - 3) * (spectral^2 + spectral - 1) * (spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+EXACT: inertia S=(8,7,0); h,h^2=(14,0,1); golden traces h=7, h^2=27
+EXACT: h^2 is not affine in h on the full space; golden restriction h^2=7h-11I
+S, h, h^2 eigenvalues (decimal displays of exact AA roots):
+  -2.548915521292  5.548915521292  30.790463462432
+  -2.430347565250  5.430347565250  29.488674679414
+  -1.618033988750  4.618033988750  21.326237921249
+  -1.326316314479  4.326316314479  18.717012852929
+  -1.189287464491  4.189287464491  17.550129460143
+  -0.977398417842  3.977398417842  15.819698174249
+  -0.068249583355  3.068249583355  9.414155505761
+  0.466291076803  2.533708923197  6.419680907488
+  0.618033988750  2.381966011250  5.673762078751
+  1.559352676827  1.440647323173  2.075464709765
+  1.604237606979  1.395762393021  1.948152657772
+  1.859707492827  1.140292507173  1.300267001914
+  2.411599333781  0.588400666219  0.346215344007
+  2.639326679491  0.360673320509  0.130085244127
+  3.000000000000  0.000000000000  0.000000000000
+gaps h, h^2 = 0.360673320509, 0.130085244127
+EXACT: generator adjoint/commutator identities and diagonal J functional calculus PASS
+EXACT: Theta=UK, Theta^2=I, antilinearity, Theta A Theta^-1=A and i -> -i PASS
+EXACT: actual-matrix polynomial resolvent and squared shifted inverse identities PASS
+EXACT: -d_mu (h+mu I)^-1 = (h+mu I)^-2; poles simple in z versus double in mu
+EXACT: P0/z versus P0/mu^2; projected inverse h^+ and (h^2)^+=(h^+)^2 PASS
+NUMERICAL: independent matrix exponentials at t=-0.7,0,0.7,1.3; tolerance 1e-10
+Maximum absolute matrix-entry defect = 8.216e-15
+ALL ASSERTIONS PASSED; no continuum, physical CPT, or interacting ghost theorem asserted.
+
+FINAL RUN: added exponent and golden-subspace checks.
+167: section 2 generators, antiunitary candidate, and kinetic inverse
+B =
+[1 2 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[1 0 1 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 1 0 1 0 0 0]
+[0 1 0 0 1 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 1 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 1 0 1 0 0 0 1 0 0 0 0]
+[0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 1 0 0 0 0 1 0]
+[0 0 0 0 1 0 0 1 0 0 0 0 0 1 0]
+[0 0 1 0 0 0 0 0 0 0 1 0 1 0 0]
+[0 0 0 0 0 1 0 0 0 1 0 0 0 0 1]
+[0 0 3 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 2 0 0]
+[0 0 0 0 0 0 0 1 1 0 0 0 0 0 1]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 1 1]
+B_167 =
+[1 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 1 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 1 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 1 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 1 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 1 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 1 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+monodromy weights = (2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1)
+pi = (3/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 2/83, 6/83, 6/83, 6/83)
+EXACT: fixed Pi^(1/2) B Pi^(-1/2) convention; symmetry and similarity PASS
+charpoly B = (spectral - 3) * (spectral^2 + spectral - 1) * (spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+EXACT: inertia S=(8,7,0); h,h^2=(14,0,1); golden traces h=7, h^2=27
+EXACT: h^2 is not affine in h on the full space; golden restriction h^2=7h-11I
+S, h, h^2 eigenvalues (decimal displays of exact AA roots):
+  -2.548915521292  5.548915521292  30.790463462432
+  -2.430347565250  5.430347565250  29.488674679414
+  -1.618033988750  4.618033988750  21.326237921249
+  -1.326316314479  4.326316314479  18.717012852929
+  -1.189287464491  4.189287464491  17.550129460143
+  -0.977398417842  3.977398417842  15.819698174249
+  -0.068249583355  3.068249583355  9.414155505761
+  0.466291076803  2.533708923197  6.419680907488
+  0.618033988750  2.381966011250  5.673762078751
+  1.559352676827  1.440647323173  2.075464709765
+  1.604237606979  1.395762393021  1.948152657772
+  1.859707492827  1.140292507173  1.300267001914
+  2.411599333781  0.588400666219  0.346215344007
+  2.639326679491  0.360673320509  0.130085244127
+  3.000000000000  0.000000000000  0.000000000000
+gaps h, h^2 = 0.360673320509, 0.130085244127
+EXACT: generator adjoint/commutator identities and diagonal J functional calculus PASS
+EXACT: Theta=UK, Theta^2=I, antilinearity, Theta A Theta^-1=A and i -> -i PASS
+EXACT: commuting-exponent identities for V_h and V_(h^2) PASS
+EXACT: actual-matrix polynomial resolvent and squared shifted inverse identities PASS
+EXACT: -d_mu (h+mu I)^-1 = (h+mu I)^-2; poles simple in z versus double in mu
+EXACT: P0/z versus P0/mu^2; projected inverse h^+ and (h^2)^+=(h^+)^2 PASS
+NUMERICAL: independent matrix exponentials at t=-0.7,0,0.7,1.3; tolerance 1e-10
+Maximum absolute matrix-entry defect = 8.216e-15
+ALL ASSERTIONS PASSED; no continuum, physical CPT, or interacting ghost theorem asserted.
+
+FINAL CORRECTED RUN: explicit raw-coordinate weighted/group inverse assertions.
+167: section 2 generators, antiunitary candidate, and kinetic inverse
+B =
+[1 2 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[1 0 1 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 1 0 1 0 0 0]
+[0 1 0 0 1 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 1 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 1 0 1 0 0 0 1 0 0 0 0]
+[0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 1 0 0 0 0 1 0]
+[0 0 0 0 1 0 0 1 0 0 0 0 0 1 0]
+[0 0 1 0 0 0 0 0 0 0 1 0 1 0 0]
+[0 0 0 0 0 1 0 0 0 1 0 0 0 0 1]
+[0 0 3 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 2 0 0]
+[0 0 0 0 0 0 0 1 1 0 0 0 0 0 1]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 1 1]
+B_167 =
+[1 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 1 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 1 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 1 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 1 0 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 1 0 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 1 0]
+[0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+monodromy weights = (2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1)
+pi = (3/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 2/83, 6/83, 6/83, 6/83)
+EXACT: fixed Pi^(1/2) B Pi^(-1/2) convention; symmetry and similarity PASS
+charpoly B = (spectral - 3) * (spectral^2 + spectral - 1) * (spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+EXACT: inertia S=(8,7,0); h,h^2=(14,0,1); golden traces h=7, h^2=27
+EXACT: h^2 is not affine in h on the full space; golden restriction h^2=7h-11I
+S, h, h^2 eigenvalues (decimal displays of exact AA roots):
+  -2.548915521292  5.548915521292  30.790463462432
+  -2.430347565250  5.430347565250  29.488674679414
+  -1.618033988750  4.618033988750  21.326237921249
+  -1.326316314479  4.326316314479  18.717012852929
+  -1.189287464491  4.189287464491  17.550129460143
+  -0.977398417842  3.977398417842  15.819698174249
+  -0.068249583355  3.068249583355  9.414155505761
+  0.466291076803  2.533708923197  6.419680907488
+  0.618033988750  2.381966011250  5.673762078751
+  1.559352676827  1.440647323173  2.075464709765
+  1.604237606979  1.395762393021  1.948152657772
+  1.859707492827  1.140292507173  1.300267001914
+  2.411599333781  0.588400666219  0.346215344007
+  2.639326679491  0.360673320509  0.130085244127
+  3.000000000000  0.000000000000  0.000000000000
+gaps h, h^2 = 0.360673320509, 0.130085244127
+EXACT: generator adjoint/commutator identities and diagonal J functional calculus PASS
+EXACT: Theta=UK, Theta^2=I, antilinearity, Theta A Theta^-1=A and i -> -i PASS
+EXACT: commuting-exponent identities for V_h and V_(h^2) PASS
+EXACT: actual-matrix polynomial resolvent and squared shifted inverse identities PASS
+EXACT: -d_mu (h+mu I)^-1 = (h+mu I)^-2; poles simple in z versus double in mu
+EXACT: P0/z versus P0/mu^2; raw H group/Pi-weighted inverse, not Euclidean Moore-Penrose; (h^2)^+=(h^+)^2 in symmetrized coordinates PASS
+NUMERICAL: independent matrix exponentials at t=-0.7,0,0.7,1.3; tolerance 1e-10
+Maximum absolute matrix-entry defect = 8.216e-15
+ALL ASSERTIONS PASSED; no continuum, physical CPT, or interacting ghost theorem asserted.

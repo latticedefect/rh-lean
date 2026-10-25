@@ -1,0 +1,60 @@
+{
+  "golden_phi_primes": [
+    [
+      23,
+      3,
+      "T_2",
+      true
+    ],
+    [
+      67,
+      6,
+      "T_3",
+      true
+    ],
+    [
+      107,
+      10,
+      "T_4",
+      true
+    ],
+    [
+      167,
+      15,
+      "T_5=GP(-3) PIVOT",
+      true
+    ],
+    [
+      191,
+      17,
+      "tunnel",
+      true
+    ],
+    [
+      199,
+      17,
+      "tunnel",
+      true
+    ],
+    [
+      251,
+      22,
+      "GP(4)",
+      true
+    ]
+  ],
+  "checks": {
+    "cascade_through_167_triangular": true,
+    "167_pivot_15=T5=GP(-3)": true,
+    "past_167_GP_or_tunnel_not_triangular": true,
+    "golden_triple_exact_in_ALL": true,
+    "15_is_T5": true,
+    "15_is_GP(-3)": true,
+    "15_is_the_overlap_pivot": true,
+    "PNT_nonzero_only_at_pentagonal": true,
+    "PNT_coeffs_pm1": true,
+    "euler_partition_p(n)": true,
+    "eta_weld_deferred_to_script_53": true
+  },
+  "all_pass": true
+}

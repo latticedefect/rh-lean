@@ -1,0 +1,22 @@
+PASS: 74 saved polynomials loaded; ten relevant matrices rebuilt independently.
+Repeated-root levels: [113, 227, 251, 307, 347]
+PASS: reconstructed all eight functional rows; determinant -768; digits [1, -2, 16, -8, -97, 113, 35, -26]
+Alpha fixed 137 and delta, closest levels: [{'level': 167, 'dimension': 15, 'fixed_point': '137.03599908399999785001934596268', 'sigma_2018': -1.0238003114463434e-07, 'golden_factor': True}, {'level': 199, 'dimension': 17, 'fixed_point': '137.03621440148566167198187618993', 'sigma_2018': 10253.213602936761, 'golden_factor': True}, {'level': 223, 'dimension': 19, 'fixed_point': '137.03674467389951064777331778037', 'sigma_2018': 35504.280929078464, 'golden_factor': False}]
+Alpha level 137: dimension=12, no-digits=137.002029809708954344094, with-digits=137.00616278638988846161074715362, factors=(variable - 3) * (variable^4 + 3*variable^3 - 4*variable - 1) * (variable^7 - 10*variable^5 + 28*variable^3 + 3*variable^2 - 19*variable - 7)
+Alpha level 167: dimension=15, no-digits=137.031867026725520448137, with-digits=137.03599908399999785001934596268, factors=(variable - 3) * (variable^2 + variable - 1) * (variable^12 - 2*variable^11 - 17*variable^10 + 33*variable^9 + 103*variable^8 - 189*variable^7 - 277*variable^6 + 447*variable^5 + 363*variable^4 - 433*variable^3 - 205*variable^2 + 120*variable + 9)
+PASS: matrix response equals logarithmic characteristic-polynomial derivative; kernel determinant identity.
+Mass survivors muon / fixed / anchor 0.51099895069: [(263, -0.0)]
+Mass survivors muon / fixed / anchor 0.51099895000: [(263, -0.06203)]
+Mass survivors muon / level_dependent / anchor 0.51099895069: [(263, -0.0)]
+Mass survivors muon / level_dependent / anchor 0.51099895000: [(263, -0.06203)]
+Mass survivors tau / fixed / anchor 0.51099895069: [(13, -0.03381), (19, -0.03381), (59, -0.026204), (61, -0.030428), (83, -0.025357), (101, -0.022822), (131, -0.018596), (139, -0.021131), (157, -0.018595), (173, -0.016905), (181, -0.017749), (227, -0.010143), (229, -0.012678), (251, -0.005915), (269, -0.005071), (283, -0.004226), (293, -0.004226), (307, -0.001691), (349, 0.0), (397, 0.006762)]
+Mass survivors tau / fixed / anchor 0.51099895000: [(13, -0.03383), (19, -0.03383), (59, -0.026224), (61, -0.030448), (83, -0.025377), (101, -0.022842), (131, -0.018616), (139, -0.021151), (157, -0.018615), (173, -0.016925), (181, -0.017769), (227, -0.010163), (229, -0.012698), (251, -0.005935), (269, -0.005091), (283, -0.004246), (293, -0.004246), (307, -0.001711), (349, -2e-05), (397, 0.006742)]
+Mass survivors tau / level_dependent / anchor 0.51099895069: [(311, 0.405784), (349, -0.070489)]
+Mass survivors tau / level_dependent / anchor 0.51099895000: [(311, 0.405764), (349, -0.070509)]
+Omit count at 2: 6 candidates; 4 good at pair primes; 1 after Coxeter products.
+Omit count at 3: 4 candidates; 3 good at pair primes; 1 after Coxeter products.
+Omit count at 5: 3 candidates; 2 good at pair primes; 1 after Coxeter products.
+Omit count at 7: 7 candidates; 6 good at pair primes; 1 after Coxeter products.
+Coxeter products alone, within declared good-reduction census: [{'conductor': 197, 'ainvs': [0, 0, 1, -5, 4]}]
+Tau comparison using existing curve: {'311': {'curve_count': 339, 'mod4': 3, 'dimension': 27}, '349': {'curve_count': 370, 'mod4': 1, 'dimension': 29}}
+PASS: full Hasse-interval inverse targets still select 167,263,349.

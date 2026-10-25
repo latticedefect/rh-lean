@@ -1,0 +1,68 @@
+{
+  "level": 668,
+  "index": 1008,
+  "weight": 1.5,
+  "rows": [
+    {
+      "y_embedding": 1.618033988749895,
+      "estimates": [
+        {
+          "X": 1000,
+          "partial_sum": 941.1002199412313,
+          "scalar_petersson_norm_estimate": 0.9374463634724068
+        },
+        {
+          "X": 2000,
+          "partial_sum": 2665.621872746201,
+          "scalar_petersson_norm_estimate": 0.9387805942889008
+        },
+        {
+          "X": 3000,
+          "partial_sum": 4795.230589874905,
+          "scalar_petersson_norm_estimate": 0.9192595868796511
+        },
+        {
+          "X": 4000,
+          "partial_sum": 7629.2475842498425,
+          "scalar_petersson_norm_estimate": 0.9499533434829449
+        },
+        {
+          "X": 5000,
+          "partial_sum": 11033.489410363523,
+          "scalar_petersson_norm_estimate": 0.9830337529594693
+        }
+      ]
+    },
+    {
+      "y_embedding": -0.6180339887498949,
+      "estimates": [
+        {
+          "X": 1000,
+          "partial_sum": 531.8997800587694,
+          "scalar_petersson_norm_estimate": 0.529834659457421
+        },
+        {
+          "X": 2000,
+          "partial_sum": 1621.3781272537992,
+          "scalar_petersson_norm_estimate": 0.5710180942889008
+        },
+        {
+          "X": 3000,
+          "partial_sum": 2782.769410125094,
+          "scalar_petersson_norm_estimate": 0.5334649523913007
+        },
+        {
+          "X": 4000,
+          "partial_sum": 4498.752415750149,
+          "scalar_petersson_norm_estimate": 0.560160730353862
+        },
+        {
+          "X": 5000,
+          "partial_sum": 6335.510589636482,
+          "scalar_petersson_norm_estimate": 0.5644651950266035
+        }
+      ]
+    }
+  ],
+  "status": "finite asymptotic estimate from 5000 coefficients; not a direct Petersson integral, certified limit, or vector-valued norm"
+}

@@ -1,0 +1,11 @@
+graph                      V   E  flow solve  cons  2reg  2cov #cyc cycle lengths       
+K4                         4   6  Y(2)     Y     Y     Y     Y    4 [3, 3, 3, 3]        
+K33                        6   9  Y(1)     Y     Y     Y     Y    4 [4, 4, 4, 6]        
+prism5 (C5 x K2)          10  15  Y(3)     Y     Y     Y     Y    7 [4, 4, 4, 4, 4, 5, 5]
+theta (2v, 3 parallel)     2   3  Y(1)     Y     Y     Y     Y    3 [2, 2, 2]           
+Petersen                  10  15  Y(1)     Y     Y     Y     Y    5 [5, 5, 6, 6, 8]     
+FlowerSnark J5            20  30  Y(2)     Y     Y     Y     Y    7 [6, 6, 7, 9, 9, 11, 12]
+Blanusa-1                 18  27  Y(3)     Y     Y     Y     Y    7 [5, 6, 6, 6, 9, 10, 12]
+Blanusa-2                 18  27  Y(5)     Y     Y     Y     Y    7 [5, 5, 5, 6, 10, 11, 12]
+DoubleStarSnark           30  45  Y(2)     Y     Y     Y     Y    9 [6, 7, 7, 8, 9, 10, 11, 13, 19]
+SzekeresSnark             50  75  Y(7)     Y     Y     Y     Y   15 [5, 5, 5, 5, 5, 5, 6, 6, 6, 8, 14, 15, 16, 20, 29]

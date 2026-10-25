@@ -1,0 +1,5 @@
+import RHClose.NonnegativeSpectrumObstruction
+
+#print axioms RHClose.NonnegativeSpectrumObstruction.eval_norm_mono_of_nonnegative_roots
+#print axioms RHClose.NonnegativeSpectrumObstruction.no_pointwise_limit_of_nonnegative_root_polynomials
+#print axioms RHClose.NonnegativeSpectrumObstruction.no_locally_uniform_limit_of_nonnegative_root_polynomials

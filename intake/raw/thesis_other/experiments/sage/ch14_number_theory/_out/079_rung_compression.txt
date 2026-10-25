@@ -1,0 +1,38 @@
+==========================================================================
+079: THE RUNG COMPRESSION (F2, q* = 2^{1/50}) — fixed dressing
+==========================================================================
+[floor] alias towers at 2pi/h = 453 >> band 45 — out-of-band OK
+[floor] atom-blur: panel base 0.0033 vs Si-width 1/(2 pi Lam) = 0.0025 at Lam=64 — blur floor NAMED
+
+[0b] the F2 EM law (conventions explicit: halved c_s, c_s(0) = G):
+     L_q - INT = -(h/2) G + (h^2/24) G + O(h^4)
+   q       ||L_q - I||    ||resid after -hG+(h^2/12)G||   resid/h^4
+   1.050   4.1652e-02      7.6667e-05                      13.53
+   1.020   1.6966e-02      1.3804e-06                       8.98
+   1.010   8.5323e-03      8.3852e-08                       8.55
+   1.005   4.2786e-03      5.2309e-09                       8.45
+
+[bar i] det-class leading E-weights NEGATIVE (Moebius-flavored) — asserted at orbits a in {3, -2, 7}.
+[panels] atom-centered refinement: 155 centers, 38520 GL nodes
+
+[0a/build] the rung-world form at Lam in {8, 32, 64}, fixed dressing:
+   density+pairing done at Lam = 8
+   density+pairing done at Lam = 32
+   density+pairing done at Lam = 64
+   kappa_q = +0.08163 (fitted ONCE at Lam=64, disclosed)
+
+[bar iv] eps(8->64) = 1.2992e-02 ; eps(32->64) = 1.0011e-02 ; ratio = 1.30
+        (Lam^-2 rail pred: ratio ~ (1/64-1/4096-ish) ~ 16; read the data)
+
+[bar ii] ||Q_rung(64) - arch-world(64)||_F = 3.9994e-01  (scale 0.66)
+        the rung form vs its own q->1 shape under ONE disclosed
+        constant — the 075b morph at FORM level.
+
+[bar iii] bottoms (068 caution: ~0 = family geometry until typed):
+   Lam= 8 : bottom(Q_rung) = -3.3816e-01   (2nd -1.9398e-02)
+   Lam=32 : bottom(Q_rung) = -3.3518e-01   (2nd -1.9422e-02)
+   Lam=64 : bottom(Q_rung) = -3.2527e-01   (2nd -1.9375e-02)
+   OFF-POLE bottom(Q_rung_perp, Lam=64) = +2.9597e-05   [KILL BRANCH IF << -floors]
+   [LABELED, F1 != F2] interior-member bottom(B - T_P - MA_q*) = +1.7408e-05 on this class
+
+[JSON -> _out/079_rung_compression.json]

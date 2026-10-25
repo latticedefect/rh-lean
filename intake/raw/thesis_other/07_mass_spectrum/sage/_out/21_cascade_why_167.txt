@@ -1,0 +1,34 @@
+
+============================================================================
+  1  the cascade {23,67,107,167}: triangular dims, (3,4,5) growth
+============================================================================
+  p= 23   dim= 3=T_2   step  --   seed: 3 color-spin planes  so(3)
+  p= 67   dim= 6=T_3   step  +3   + Lorentzian boost planes  so(4)
+  p=107   dim=10=T_4   step  +4   + BPT orbit planes  so(5)   (107 = n_e, the electron depth)
+  p=167   dim=15=T_5   step  +5   completes the CP^3 horizon  so(6)=su(4)
+  steps after the seed: 3, 4, 5 = (n_c, sigma1, S) = the Pythagorean triple, one leg per rung
+
+============================================================================
+  2  WHY these primes: golden primes at triangular dims (empirical scan to 300)
+============================================================================
+  T_2 (dim  3): golden primes = [23]
+  T_3 (dim  6): golden primes = [67]
+  T_4 (dim 10): golden primes = [107]
+  T_5 (dim 15): golden primes = [167]
+  T_6 (dim 21): golden primes = []   <-- NO golden prime: CASCADE TERMINATES
+  T_7 (dim 28): golden primes = []   <-- NO golden prime: CASCADE TERMINATES
+  -> {23,67,107,167} closes at T_5=15 (SO(6)=SU(4), the cell's isometry).
+     T_6=21 would be SO(7) = the AMBIENT rotation group, not a horizon mode -- and no golden prime sits there.
+
+============================================================================
+  3  the MATTER sector (orbit-b) is grown by the SAME (3,4,5)
+============================================================================
+  rung  p     dim   = 1(Eis) + 2(orbit-a) + orbit_b     orbit_b   step   Q_b'(1)   a=3Q_b'+Q_a'
+   1     23    3    = 1 + 2 +  0                  0       --        0         3
+   2     67    6    = 1 + 2 +  3                  3       +3        0         3
+   3    107   10    = 1 + 2 +  7                  7       +4       26        81
+   4    167   15    = 1 + 2 + 12                 12       +5       54       165
+  orbit-b (matter) dim = {0, 3, 7, 12} = {0, n_c, b, Z_A} -- grows 0 -> n_c -> b -> Z_A by (3,4,5).
+  the seed (23) has NO orbit-b: pure photon + golden chirality. MATTER IS ADDED down the cascade.
+  the golden pair {1/phi,-phi} is present at EVERY rung -- carried from the seed, not invented at 167.
+  Connes Yukawa-trace a(p)=3Q_b'(1)+Q_a'(1) builds to a(167)=165=n_c*S*beta0 at the terminus.

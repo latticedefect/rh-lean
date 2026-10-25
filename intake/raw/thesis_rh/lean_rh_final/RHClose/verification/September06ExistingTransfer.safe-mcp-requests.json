@@ -1,0 +1,23 @@
+[
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/EMap.lean",
+      "theorem_name": "ClassicalRH.Confluence.E_map_dilation"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/ZetaThetaSelfDuality.lean",
+      "theorem_name": "ClassicalRH.Confluence.ZetaThetaSelfDuality.theta_transform_imaginary_axis"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/DirichletCancel.lean",
+      "theorem_name": "ClassicalRH.Confluence.DirichletCancel.vonMangoldt_unique"
+    }
+  }
+]

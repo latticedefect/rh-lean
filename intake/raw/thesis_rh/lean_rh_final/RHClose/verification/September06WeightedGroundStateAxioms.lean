@@ -1,0 +1,20 @@
+import RHClose.WeightedJumpIdentity
+import RHClose.WeightedWeilIdentity
+
+#print axioms RHClose.WeightedJumpIdentity.weightedJump
+#print axioms RHClose.WeightedJumpIdentity.weighted_jump_identity
+#print axioms RHClose.WeightedJumpIdentity.isWindow_mul_right
+#print axioms RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump
+#print axioms RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyTerm
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy
+#print axioms RHClose.WeightedWeilIdentity.weightedPrimeEnergy
+#print axioms RHClose.WeightedWeilIdentity.combEnergy_mul_sub_bilinear_eq_weightedJump
+#print axioms RHClose.WeightedWeilIdentity.integrableOn_bilinear_levyIntegrand
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyTerm_eq_sub
+#print axioms RHClose.WeightedWeilIdentity.summable_weightedLevyTerm
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy_eq_sub
+#print axioms RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder
+#print axioms RHClose.WeightedWeilIdentity.weightedJump_nonneg
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy_nonneg
+#print axioms RHClose.WeightedWeilIdentity.weightedPrimeEnergy_nonneg

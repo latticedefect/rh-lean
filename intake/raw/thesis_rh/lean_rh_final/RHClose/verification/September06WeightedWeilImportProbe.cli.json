@@ -1,0 +1,14 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "RHClose/verification/September06WeightedWeilImportProbe.lean"
+  ],
+  "exit_code": 134,
+  "seconds": 5.35189500002889,
+  "source_sha256": "494a1a435df696cdac2eb76db5f5cd05362f6a76bdb1bada02ce6fff67c59e68",
+  "output_sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+}

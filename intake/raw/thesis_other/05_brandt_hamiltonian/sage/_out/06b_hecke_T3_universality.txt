@@ -1,0 +1,67 @@
+========================================================================
+ B_3(167): THE YM/STRONG HECKE OPERATOR
+========================================================================
+
+B_2(167): 15x15, trace = 4, row sum = 3
+B_3(167): 15x15, trace = 6, row sum = 4
+
+[B_2, B_3] = 0: True  (Hecke commutativity)
+
+charpoly(B_2) factors:
+  x - 3  (deg 1)
+  x^2 + x - 1  (deg 2)
+  x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9  (deg 12)
+
+charpoly(B_3) factors:
+  x - 4  (deg 1)
+  x^2 + x - 1  (deg 2)
+  x^12 - 3*x^11 - 22*x^10 + 71*x^9 + 145*x^8 - 552*x^7 - 243*x^6 + 1577*x^5 - 122*x^4 - 1737*x^3 + 384*x^2 + 599*x - 91  (deg 12)
+
+Golden polynomial T^2+T-1 divides charpoly(B_2): True
+Golden polynomial T^2+T-1 divides charpoly(B_3): True
+
+   k     sigma_k(B2)     sigma_k(B3)                 B2 ID                 B3 ID
+  --------------------------------------------------------------------------------
+     1               4               6                sigma1                   Z_B
+     2              50              72                sigma2          alpha_s^{-2}
+     3              34              72                sigma3          alpha_s^{-2}
+     4             278             672                sigma4                   ...
+     5             284            1066                sigma5                   ...
+     6            1844            7848       sigma6(B2)=1844       sigma6(B3)=7848
+
+   k  NB_k(B2,q=_sage_const_2 )  NB_k(B3,q=_sage_const_3 )
+  ----------------------------------------
+     1               4               6
+     2              20              27
+     3              18              36
+     4              38             159
+     5              60             364
+     6             144            1251
+
+HASHIMOTO DISCRIMINANTS:
+  At q=2: orbit-a trace = -1, Delta = (-1)^2 - 4*2 = -7 = -b
+  At q=3: orbit-a trace = -1, Delta = (-1)^2 - 4*3 = -11 = -beta_0
+  At q=5: orbit-a trace = -1, Delta = (-1)^2 - 4*5 = -19
+  At q=7: orbit-a trace = -1, Delta = (-1)^2 - 4*7 = -27 = -n_c^3
+
+  Pattern: |Delta(q)| = 4q - 1 = {7, 11, 19, 27}
+  At q=2: b=7 (Fano)
+  At q=3: beta_0=11 (matter prime)
+  At q=7: n_c^3=27=|det B_2(167)| (Brandt determinant)
+
+GOLDEN EIGENFORM a_q VALUES:
+  q=  2: a_q =           a0, Tr =   -1, Norm =   -1, Delta =    -7
+  q=  3: a_q =      -a0 - 1, Tr =   -1, Norm =   -1, Delta =   -11
+  q=  5: a_q =           -1, Tr =   -2, Norm =    1, Delta =   -16
+  q=  7: a_q =       a0 - 2, Tr =   -5, Norm =    5, Delta =    -3
+  q= 11: a_q =            0, Tr =    0, Norm =    0, Delta =   -44
+  q= 13: a_q =      -a0 - 3, Tr =   -5, Norm =    5, Delta =   -27
+  q= 17: a_q =       a0 - 2, Tr =   -5, Norm =    5, Delta =   -43
+  q= 19: a_q =     4*a0 + 2, Tr =    0, Norm =  -20, Delta =   -76
+
+========================================================================
+ B_3(167) SHARES THE GOLDEN STRUCTURE WITH B_2(167)
+ charpoly = (T-4)(T^2+T-1)Q_b^(3)(T)
+ sigma_2(B3) = 72 = alpha_s^{-2}
+ |Delta_orbit-a(q=3)| = 11 = beta_0
+========================================================================

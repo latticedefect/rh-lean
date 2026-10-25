@@ -1,0 +1,29 @@
+computing Xi(t) grid (200 pts, mpmath 30 digits, t in [0, 50.0217]) ...
+Xi(0) = (0.4971207781883141+0j) (target 0.497120778...)
+Xi(gamma1) = (-1.1624670316582245e-18+1.5088855194667435e-40j) (target ~0)
+max |Im Xi(t)| on grid = 5.847e-32 (should be 0 -- Xi is real on the critical line)
+======================================================================
+STAGE 3: controls [173, 179, 181], members A, B, D, E
+======================================================================
+--- p=173 ---
+  n=15 golden dim=0 (expect 0, no golden block for a control)
+  [A] control at p=173 (exact, D=6, 60-digit)
+  [B] prime tower at p=173
+  [D] Fricke twist at p=173
+  [E] temperature mixtures at p=173 (built from A's exact coefficients)
+  p=173 done: A=12 B=72 D=24 E=10 W^2=I:True (4.5s)
+--- p=179 ---
+  n=16 golden dim=0 (expect 0, no golden block for a control)
+  [A] control at p=179 (exact, D=6, 60-digit)
+  [B] prime tower at p=179
+  [D] Fricke twist at p=179
+  [E] temperature mixtures at p=179 (built from A's exact coefficients)
+  p=179 done: A=12 B=72 D=24 E=10 W^2=I:True (9.6s)
+--- p=181 ---
+  n=15 golden dim=0 (expect 0, no golden block for a control)
+  [A] control at p=181 (exact, D=6, 60-digit)
+  [B] prime tower at p=181
+  [D] Fricke twist at p=181
+  [E] temperature mixtures at p=181 (built from A's exact coefficients)
+  p=181 done: A=12 B=72 D=24 E=10 W^2=I:True (14.0s)
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/284_phi_twist_leeyang_family.stage3.jsonl (354 rows, 14.0s)

@@ -1,0 +1,136 @@
+{
+  "receipt": "191_euler_phase_gravity_field_equations",
+  "fields": {
+    "velocity": "v(x,t), div v=0",
+    "phase_simplex": "p5,p3,p2>=0 and p5+p3+p2=1",
+    "sheet_height": "s",
+    "local_load_candidate": "u; not yet derived from local J,Q,M data"
+  },
+  "free_energy": {
+    "density": "sum_i K_i*|grad Phi_i|^2/2 + V_phase(p,u) + [sqrt(1+2s^2)-sqrt(3)]^2 + Gamma(u)*s^2/2 + U(u)",
+    "V_phase": "p5*p3*barrier + p5*p2*barrier + p3*p2*barrier - 2*p3*load - 3*p2*load + 2*p3*threshold + 2*p2*threshold + p2",
+    "Gamma": "((4*root_three - 4)*local_load + (-4*root_three + 4)*mu)/(-mu + 1)",
+    "delta_KN": "1-u"
+  },
+  "newtonian_field_equations": {
+    "continuity": "div v=0",
+    "momentum": "D_t v-nu*Delta v+grad Pi=sum_i mu_i grad p_i+mu_s grad s+mu_u grad u",
+    "phase": "D_t p_i=-M_p p_i(mu_i-sum_j p_j mu_j)",
+    "height": "D_t s=-M_s mu_s",
+    "load": "D_t u=-M_u mu_u",
+    "pressure_poisson": "Delta Pi=div(sum_a mu_a grad Phi_a)-tr((grad v)^2)",
+    "vorticity": "D_t omega=(omega.grad)v+nu Delta omega+sum_a grad(mu_a) cross grad(Phi_a)"
+  },
+  "chemical_potentials": {
+    "mu_i": "-K_p Delta p_i+partial V/partial p_i",
+    "mu_s": "-K_s Delta s+s[4(1-sqrt(3)/sqrt(1+2s^2))+Gamma(u)]",
+    "mu_u": "-K_u Delta u+U'(u)-2p3-3p2+Gamma_c*s^2/[2(1-mu)]"
+  },
+  "energy_identity": "d/dt int(|v|^2/2+f)=-int[nu|grad v|^2+M_p Var_p(mu_i)+M_s mu_s^2+M_u mu_u^2]",
+  "limits": {
+    "Euler": "nu=M_p=M_s=M_u=0; phase force zero gives unforced Euler",
+    "Navier_Stokes": "nu>0; smooth phase fields give a structured smooth force",
+    "static_phase": "homogeneous chemical equilibrium recovers receipt 189"
+  },
+  "covariant_equations": {
+    "action": "S=int sqrt(-g)[(R-2Lambda)/(2kappa)-sum_a K_a(nabla Phi_a)^2/2-W(Phi)+lambda(p5+p3+p2-1)]+S_other",
+    "Einstein": "G_mn+Lambda g_mn=kappa(T_phase_mn+T_other_mn)",
+    "phase_scalar": "K_p Box p_i-partial_i W+lambda=0, sum_i p_i=1; positivity uses the associated KKT boundary conditions",
+    "height_scalar": "K_s Box s-partial_s W=0",
+    "load_scalar": "K_u Box u-partial_u W=0",
+    "stress": "T_phase_mn=sum_a K_a partial_m Phi_a partial_n Phi_a-g_mn[sum_a K_a(partial Phi_a)^2/2+W]"
+  },
+  "conservation_boundary": {
+    "closed": "When every spacetime-dependent field is varied, its equation of motion plus the Bianchi identity gives covariant stress conservation.",
+    "obstruction": "An externally prescribed nonconstant u(x) leaves div T=-W_u grad u.  The global Kerr-Newman charge ratio is not a local covariant scalar source without an additional construction.",
+    "required_next": "derive u from Maxwell and rotational currents or provide a dynamical load field with a calibrated kinetic term and potential"
+  },
+  "status_boundary": {
+    "derived_from_specified_model": "chemical potentials, simplex preservation, Euler/phase work cancellation, energy dissipation, phase-stress force, pressure projection, vorticity source, and covariant scalar stress",
+    "not_derived": "the local Kerr-Newman load, Newton's constant, Lorentzian metric from E8, Brandt-to-continuum coarse graining, or the physical equation of state"
+  },
+  "checks": [
+    {
+      "name": "rank5_chemical_derivative",
+      "passed": true
+    },
+    {
+      "name": "rank3_chemical_derivative",
+      "passed": true
+    },
+    {
+      "name": "rank2_chemical_derivative",
+      "passed": true
+    },
+    {
+      "name": "phase_load_derivative_counts_removed_directions",
+      "passed": true
+    },
+    {
+      "name": "exact_three_spring_height_force",
+      "passed": true
+    },
+    {
+      "name": "height_hessian_is_kerr_newman_discriminant",
+      "passed": true
+    },
+    {
+      "name": "height_hessian_vanishes_at_extremality",
+      "passed": true
+    },
+    {
+      "name": "normal_energy_load_derivative",
+      "passed": true
+    },
+    {
+      "name": "replicator_transport_preserves_phase_simplex",
+      "passed": true
+    },
+    {
+      "name": "replicator_reaction_is_negative_chemical_variance",
+      "passed": true
+    },
+    {
+      "name": "weighted_variance_is_pairwise_chemical_square_sum",
+      "passed": true
+    },
+    {
+      "name": "euler_force_work_cancels_free_energy_advection",
+      "passed": true
+    },
+    {
+      "name": "total_dissipation_has_only_negative_coefficients",
+      "passed": true
+    },
+    {
+      "name": "korteweg_stress_divergence_identity",
+      "passed": true
+    },
+    {
+      "name": "chemical_force_is_minus_phase_stress_divergence",
+      "passed": true
+    },
+    {
+      "name": "complete_local_load_derivative",
+      "passed": true
+    },
+    {
+      "name": "dynamical_load_closes_stress_conservation_on_shell",
+      "passed": true
+    },
+    {
+      "name": "external_spacetime_dependent_load_leaves_source",
+      "passed": true
+    },
+    {
+      "name": "incompressible_convective_divergence_is_trace_A_squared",
+      "passed": true
+    },
+    {
+      "name": "velocity_gradient_is_trace_free",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "29078c33d868da5f4d85387bfc2096d046c30311f9105523ac969939bda000d7"
+}

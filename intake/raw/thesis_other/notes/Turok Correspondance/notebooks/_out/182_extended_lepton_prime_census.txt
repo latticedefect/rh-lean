@@ -1,0 +1,124 @@
+vacuum curve-target primes (exhaustive Hasse window): [167]
+muon curve-target primes (exhaustive Hasse window): [263]
+tau curve-target primes (exhaustive Hasse window): [349]
+muon candidate/control: {'particle': 'muon', 'prime': 263, 'dimension': 23, 'generation_factor': '3', 'integer_factor': True, 'stiffness': '3/13', 'new_range': False, 'depth': '11.0795256504665356663710496652512088431667375', 'mass_MeV': '105.658375357329884930678283595966987384969247', 'reference_error_units': '-0.0620304848127485723495795707022', 'admissible': True, 'iterations': 19}
+tau candidate/control: {'particle': 'tau', 'prime': 263, 'dimension': 23, 'generation_factor': '3', 'integer_factor': True, 'stiffness': '305/864', 'new_range': False, 'depth': '16.9442825716707202766720974534776966991574154', 'mass_MeV': '1776.50174381885579873279723562762161518655090', 'reference_error_units': '-2.98546817620167722668970310315', 'admissible': False, 'iterations': 13}
+Completed prime: 263
+muon candidate/control: {'particle': 'muon', 'prime': 311, 'dimension': 27, 'generation_factor': '5', 'integer_factor': True, 'stiffness': '5/13', 'new_range': False, 'depth': '11.0851312161200738265192330532504056467176439', 'mass_MeV': '105.943769819386353965740253144596573564550328', 'reference_error_units': '124084.486689719115539240497651', 'admissible': False, 'iterations': 22}
+tau candidate/control: {'particle': 'tau', 'prime': 311, 'dimension': 27, 'generation_factor': '5', 'integer_factor': True, 'stiffness': '1525/2592', 'new_range': False, 'depth': '16.9447585499355223164974676042092354792052963', 'mass_MeV': '1776.90869169686533184660591519851736965911757', 'reference_error_units': '0.405764140544432055049293320978', 'admissible': True, 'iterations': 15}
+Completed prime: 311
+muon candidate/control: {'particle': 'muon', 'prime': 349, 'dimension': 29, 'generation_factor': '6', 'integer_factor': True, 'stiffness': '6/13', 'new_range': False, 'depth': '11.0845418238651143996110794157747576931488390', 'mass_MeV': '105.913726040874942428142354764543193998964152', 'reference_error_units': '111021.974293453229627110767193', 'admissible': False, 'iterations': 22}
+tau candidate/control: {'particle': 'tau', 'prime': 349, 'dimension': 29, 'generation_factor': '6', 'integer_factor': True, 'stiffness': '305/432', 'new_range': False, 'depth': '16.9446917089136498468136159628773681072971557', 'mass_MeV': '1776.85153889857403296470144383015834861335019', 'reference_error_units': '-0.0705091785497252941546347486804', 'admissible': True, 'iterations': 15}
+Completed prime: 349
+Completed prime: 401
+tau candidate/control: {'particle': 'tau', 'prime': 409, 'dimension': 34, 'generation_factor': '17/2', 'integer_factor': False, 'stiffness': '5185/5184', 'new_range': True, 'depth': '16.9446612836554619926336573457646333561700127', 'mass_MeV': '1776.82552421625859472035646747511081265139031', 'reference_error_units': '-0.287298197845043997029437707410', 'admissible': True, 'iterations': 15}
+Completed prime: 409
+Completed prime: 419
+Completed prime: 421
+tau candidate/control: {'particle': 'tau', 'prime': 431, 'dimension': 37, 'generation_factor': '10', 'integer_factor': True, 'stiffness': '1525/1296', 'new_range': True, 'depth': '16.9447656516258285055399851682721039280630740', 'mass_MeV': '1776.91476414583951660638476257902689103871349', 'reference_error_units': '0.456367881995971719873021491891', 'admissible': True, 'iterations': 15}
+Completed prime: 431
+tau candidate/control: {'particle': 'tau', 'prime': 433, 'dimension': 36, 'generation_factor': '19/2', 'integer_factor': False, 'stiffness': '5795/5184', 'new_range': True, 'depth': '16.9447308798728741517945963755880104098099599', 'mass_MeV': '1776.88503202845400269039653993110764580793952', 'reference_error_units': '0.208600237116689086637832759230', 'admissible': True, 'iterations': 15}
+Completed prime: 433
+Completed prime: 439
+Completed prime: 443
+Completed prime: 449
+Completed prime: 457
+Completed prime: 461
+tau candidate/control: {'particle': 'tau', 'prime': 463, 'dimension': 39, 'generation_factor': '11', 'integer_factor': True, 'stiffness': '3355/2592', 'new_range': True, 'depth': '16.9448348805998155025120484543207587051212371', 'mass_MeV': '1776.97396091657205511431316797666550651179257', 'reference_error_units': '0.949674304767125952609733138879', 'admissible': True, 'iterations': 15}
+Completed prime: 463
+Completed prime: 467
+Completed prime: 479
+Completed prime: 487
+Completed prime: 491
+Completed prime: 499
+Completed prime: 503
+Completed prime: 509
+Completed prime: 521
+Completed prime: 523
+tau candidate/control: {'particle': 'tau', 'prime': 541, 'dimension': 45, 'generation_factor': '14', 'integer_factor': True, 'stiffness': '2135/1296', 'new_range': True, 'depth': '16.9445695744094844113048932054322995257389593', 'mass_MeV': '1776.74711184004944307446261911191560625736376', 'reference_error_units': '-0.940734666254641046144840734037', 'admissible': True, 'iterations': 15}
+Completed prime: 541
+tau candidate/control: {'particle': 'tau', 'prime': 547, 'dimension': 46, 'generation_factor': '29/2', 'integer_factor': False, 'stiffness': '8845/5184', 'new_range': True, 'depth': '16.9445882767994649840658609049477916590020173', 'mass_MeV': '1776.76310230058919300651607568023308036981580', 'reference_error_units': '-0.807480828423391612366035998058', 'admissible': True, 'iterations': 15}
+Completed prime: 547
+tau candidate/control: {'particle': 'tau', 'prime': 557, 'dimension': 47, 'generation_factor': '15', 'integer_factor': True, 'stiffness': '1525/864', 'new_range': True, 'depth': '16.9446058895378280036788322049373078700211703', 'mass_MeV': '1776.77816124540451830405495860162202564071245', 'reference_error_units': '-0.681989621629014132875344986483', 'admissible': True, 'iterations': 15}
+Completed prime: 557
+Completed prime: 563
+Completed prime: 569
+tau candidate/control: {'particle': 'tau', 'prime': 571, 'dimension': 48, 'generation_factor': '31/2', 'integer_factor': False, 'stiffness': '9455/5184', 'new_range': True, 'depth': '16.9446238031089316891548720115854151946690444', 'mass_MeV': '1776.79347753404779833955898024874165661711454', 'reference_error_units': '-0.554353882935013837008497927153', 'admissible': True, 'iterations': 15}
+Completed prime: 571
+Completed prime: 577
+Completed prime: 587
+Completed prime: 593
+Completed prime: 599
+Completed prime: 601
+Completed prime: 607
+tau candidate/control: {'particle': 'tau', 'prime': 613, 'dimension': 51, 'generation_factor': '17', 'integer_factor': True, 'stiffness': '5185/2592', 'new_range': True, 'depth': '16.9446786509964407406457693223032214845825051', 'mass_MeV': '1776.84037386637320859038591046168062597436547', 'reference_error_units': '-0.163551113556595080117412819328', 'admissible': True, 'iterations': 15}
+Completed prime: 613
+Completed prime: 617
+Completed prime: 619
+Completed prime: 631
+Completed prime: 641
+Completed prime: 643
+Completed prime: 647
+tau candidate/control: {'particle': 'tau', 'prime': 653, 'dimension': 55, 'generation_factor': '19', 'integer_factor': True, 'stiffness': '5795/2592', 'new_range': True, 'depth': '16.9447512118027884907462214894345209004502393', 'mass_MeV': '1776.90241709464327203836489070014786388332493', 'reference_error_units': '0.353475788693933653040755834566', 'admissible': True, 'iterations': 15}
+Completed prime: 653
+tau candidate/control: {'particle': 'tau', 'prime': 659, 'dimension': 56, 'generation_factor': '39/2', 'integer_factor': False, 'stiffness': '3965/1728', 'new_range': True, 'depth': '16.9447704557448378649119510801099435216933062', 'mass_MeV': '1776.91887202014283291191996508354184690902923', 'reference_error_units': '0.490600167856940932666375696182', 'admissible': True, 'iterations': 15}
+Completed prime: 659
+Completed prime: 661
+Completed prime: 673
+Completed prime: 677
+tau candidate/control: {'particle': 'tau', 'prime': 683, 'dimension': 58, 'generation_factor': '41/2', 'integer_factor': False, 'stiffness': '12505/5184', 'new_range': True, 'depth': '16.9448063831574465595121766356827834156369979', 'mass_MeV': '1776.94959289552782181736102293062468844853894', 'reference_error_units': '0.746607462731848478008524421872', 'admissible': True, 'iterations': 15}
+Completed prime: 683
+Completed prime: 691
+tau candidate/control: {'particle': 'tau', 'prime': 701, 'dimension': 59, 'generation_factor': '21', 'integer_factor': True, 'stiffness': '2135/864', 'new_range': True, 'depth': '16.9448253828231095760618570530156419399173226', 'mass_MeV': '1776.96583937788555440866753920031359101848252', 'reference_error_units': '0.881994815712953405562826669280', 'admissible': True, 'iterations': 15}
+Completed prime: 701
+tau candidate/control: {'particle': 'tau', 'prime': 709, 'dimension': 59, 'generation_factor': '21', 'integer_factor': True, 'stiffness': '2135/864', 'new_range': True, 'depth': '16.9448241575606871220740255907224456873811790', 'mass_MeV': '1776.96479166000385221620407503230344077406152', 'reference_error_units': '0.873263833365435135033958602529', 'admissible': True, 'iterations': 15}
+Completed prime: 709
+Completed prime: 719
+Completed prime: 727
+Completed prime: 733
+Completed prime: 739
+Completed prime: 743
+Completed prime: 751
+Completed prime: 757
+Completed prime: 761
+Completed prime: 769
+Completed prime: 773
+Completed prime: 787
+Completed prime: 797
+Completed prime: 809
+Completed prime: 811
+Completed prime: 821
+Completed prime: 823
+Completed prime: 827
+Completed prime: 829
+Completed prime: 839
+Completed prime: 853
+Completed prime: 857
+Completed prime: 859
+Completed prime: 863
+Completed prime: 877
+Completed prime: 881
+Completed prime: 883
+Completed prime: 887
+Completed prime: 907
+Completed prime: 911
+Completed prime: 919
+Completed prime: 929
+Completed prime: 937
+Completed prime: 941
+Completed prime: 947
+Completed prime: 953
+Completed prime: 967
+Completed prime: 971
+Completed prime: 977
+Completed prime: 983
+Completed prime: 991
+Completed prime: 997
+muon combined admissible below 1000: [263]
+muon combined integer-factor admissible below 1000: [263]
+muon integer mass rule AND prescribed curve target: [263]
+tau combined admissible below 1000: [311, 349, 409, 431, 433, 463, 541, 547, 557, 571, 613, 653, 659, 683, 701, 709]
+tau combined integer-factor admissible below 1000: [311, 349, 431, 463, 541, 557, 613, 653, 701, 709]
+tau integer mass rule AND prescribed curve target: [349]
+New primes tested: 90
+Checks passed: 189

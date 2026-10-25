@@ -1,0 +1,36 @@
+HYPOTHESES (registered before the run)
+  H1 Omega at 200 bits agrees with receipt 31 to ~28 digits          predict HOLDS
+  H2 Tr(a_n/sqrt5), Tr(phi a_n/sqrt5) integral for all n             predict HOLDS
+  H3 change of basis determinant to that Z-basis is -1/sqrt5         predict HOLDS
+  H4 Omega/sqrt5 equals the Link 3b ratio 7.3326719902867            predict HOLDS
+
+  #generators 30 ; max |d| 142 ; terms at 200 bits = 42509
+  mfcoefs(42509) in 26.0 s
+  a_167 = -1 ; Fricke eps = +1
+  embedded 42509 coefficients at sigma1 (a_2 -> -phi)   in 0.1 s
+  embedded 42509 coefficients at sigma2 (a_2 -> 1/phi)  in 0.1 s
+
+(2) THE INTEGRAL DIFFERENTIAL LATTICE IS d^{-1} f, AND ITS BASIS-CHANGE DETERMINANT IS -1/sqrt5
+  max |Tr(a_n/sqrt5) - nearest integer| and |Tr(phi a_n/sqrt5) - nearest integer|, n <= 200 : 9.957e-60
+  first ten (Tr(a_n/sqrt5), Tr(phi a_n/sqrt5)) : [(0, 1), (1, 0), (-1, -1), (-1, -1), (0, -1), (0, -1), (1, -2), (-2, -1), (1, -1), (-1, 0)]
+  change of basis (f^s1, f^s2) -> (g_1, g_2): [['-0.447213595500', '0.447213595500'], ['0.276393202250', '0.723606797750']] ; det = -0.4472135954999579392818347 ; -1/sqrt5 = -0.4472135954999579392818347
+
+(3) THE PERIODS AT 200 BITS
+    ... 5/30 generators, 0.1 s
+    ... 10/30 generators, 0.5 s
+    ... 15/30 generators, 1.0 s
+    ... 20/30 generators, 1.7 s
+    ... 25/30 generators, 2.8 s
+    ... 30/30 generators, 4.1 s
+  done in 4.1 s
+  covolume of Lambda in R^4        = 105.895129428408934197651662551
+  conjugation matrix C             = [0, 0, -1, 0, -1, -1, 1, -1, -1, 0, 0, 0, 0, 0, 0, 1] ; C^2 = I : True
+  rank Lambda^+ / Lambda^-         = 2 / 2
+  covol(Lambda^+) (eigen-basis)    = 16.3963530269898279565753688051
+  c_infty = |ker(1+C)/im(1-C)|     = 1
+  Omega_eigen = c_infty covol      = 16.3963530269898279565753688051
+  Omega = Omega_eigen / sqrt5      = 7.33267199028673986000288212067   <-- the real period in the integral differential basis
+  receipt 31 at 96 bits gave Omega_eigen = 16.3963530269898280
+  Link 3b's ratio L'L'/Reg (kappa=1) = 7.3326719902867 ; difference = 3.98600e-14
+
+  total elapsed 31.4 s

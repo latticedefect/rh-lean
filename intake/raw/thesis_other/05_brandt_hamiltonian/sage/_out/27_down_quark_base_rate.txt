@@ -1,0 +1,61 @@
+==============================================================================
+ BASE RATE FOR THE 167 DOWN-QUARK HIT
+==============================================================================
+
+  70 primes swept; mass range [0.9227, 10.8288] MeV
+
+------------------------------------------------------------------------------
+ S1  LOCAL SPACING AROUND THE TARGET
+------------------------------------------------------------------------------
+  p       mass MeV       |dev| %       
+  167     4.6605         0.203            *** 167 ***
+  181     4.8860         4.626         
+  163     4.8981         4.885         
+  151     4.4029         5.720         
+  157     4.3581         6.678         
+  149     4.2760         8.436         
+  173     5.1037         9.287         
+  131     4.0514         13.246        
+
+  bracketing values: 4.6605  <  target 4.67  <  4.8860
+  bracket width      = 0.2255 MeV
+  167's distance     = 0.009458 MeV  (0.203%)
+  distance / bracket = 0.0419
+
+  values within +-1 MeV of target: 15;  median local gap = 0.1333 MeV
+  167's distance in units of the median local gap: 0.0710
+
+------------------------------------------------------------------------------
+ S2 / S3  HOW SURPRISING IS THAT?  (uniform null on the local window)
+------------------------------------------------------------------------------
+  If the k values near the target were placed uniformly in the window,
+  P(nearest lands within d) ~ 1 - (1 - 2d/W)^k  for window width W.
+    W = 2.0 MeV, k = 15, d = 0.009458 MeV
+    P(some value within d of the target) = 0.1328   (~ 1 in 7.5)
+
+------------------------------------------------------------------------------
+ S4  CONTROL TARGETS — the honest false-positive rate
+------------------------------------------------------------------------------
+  sweep fake targets across the observed mass range; for each, ask
+  whether SOME swept prime lands within 0.203%. If that happens often,
+  the 167 hit is not evidence.
+  fake targets tested in [3.0, 8.0] MeV : 500
+  fake targets with SOME prime within 0.203%: 76  (15.2%)
+  => a randomly chosen target in this range is matched to 0.203%% by
+     some prime about 15.2% of the time.
+
+  fake targets for which 167 is the ARGMIN: 24 of 500 (4.8%)
+  (167 owns whatever share of the target axis its own mass value sits in;
+   winning is only informative if the hit is tight relative to that share.)
+
+==============================================================================
+ VERDICT
+==============================================================================
+  167's |dev| = 0.203% is 0.071 of the median local gap and 0.0419 of the
+  bracket width. Uniform null: ~1 in 7.5.
+  Control false-positive rate at the same tolerance: 15.2%.
+  -> SUGGESTIVE, not decisive. Report with the base rate attached;
+     do NOT quote the 22.8x runner-up ratio as a significance.
+
+ saved: _out/27_down_quark_base_rate.json
+==============================================================================

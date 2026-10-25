@@ -1,0 +1,35 @@
+========================================================================
+ ANGULAR SEPARATION CLOSURE  (analytic angles, checkpointed spectra)
+========================================================================
+
+[Phase 1] spectra: 661 cached, 564 to compute (batch 50, 7 cores)
+  checkpoint: 50/564 primes
+  checkpoint: 100/564 primes
+  checkpoint: 150/564 primes
+  checkpoint: 200/564 primes
+  checkpoint: 250/564 primes
+  checkpoint: 300/564 primes
+  checkpoint: 350/564 primes
+  checkpoint: 400/564 primes
+  checkpoint: 450/564 primes
+  checkpoint: 500/564 primes
+  checkpoint: 550/564 primes
+  checkpoint: 564/564 primes
+
+[Phase 2] 1221 primes (p = 23 to 9973), H = 3 to 831
+
+§1  EXACT q = 1 SEPARATION (closed form)
+------------------------------------------------------------
+  cuspidal zero  arccos(1/2) = 1.047197551196598
+  pi/3                       = 1.047197551196598
+  |difference|               = 0.00e+00
+
+§2  CUSPIDAL ZERO ANGLES  theta_j = arccos(lambda_j / 2 sqrt q)  ->  pi/3
+------------------------------------------------------------
+          q    mean t/pi     std t/pi    max|t-pi/3|        in-band
+  ----------------------------------------------------------------
+     1.1000     0.358248     0.029198       2.25e-01    265646/477420
+     1.0100     0.336063     0.003150       2.47e-02    477420/477420
+     1.0010     0.333609     0.000318       2.50e-03    477420/477420
+     1.0001     0.333361     0.000032       2.50e-04    477420/477420
+  pi/3 / pi = 0.333333

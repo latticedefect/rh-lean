@@ -1,0 +1,90 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/073_em_decompression_theorem.sage.py:131: RuntimeWarning: invalid value encountered in divide
+  dbu = np.where(inside, bu*(-_sage_const_2p0 *t/l)/(om2*om2), _sage_const_0p0 )
+==========================================================================
+073: THE DECOMPRESSION THEOREM — (b) proven with constants;
+     the slack profile; the real-q rails
+==========================================================================
+
+[P3] synthetic control f = e^{-2x} cos 3x through the EM logic:
+     exact sum (geometric) vs integral 2/13; EM constants known.
+   q=1.200  h=0.18232  D=-8.555e-02  R=D-EM12=+7.074e-05  R/h^4=+0.06402 (pred +0.0639)
+   q=1.100  h=0.09531  D=-4.614e-02  R=D-EM12=+5.275e-06  R/h^4=+0.06393 (pred +0.0639)
+   q=1.050  h=0.04879  D=-2.400e-02  R=D-EM12=+3.621e-07  R/h^4=+0.06390 (pred +0.0639)
+   q=1.020  h=0.01980  D=-9.836e-03  R=D-EM12=+9.825e-09  R/h^4=+0.06389 (pred +0.0639)
+   q=1.010  h=0.00995  D=-4.959e-03  R=D-EM12=+6.263e-10  R/h^4=+0.06389 (pred +0.0639)
+   q=1.005  h=0.00499  D=-2.490e-03  R=D-EM12=+3.953e-11  R/h^4=+0.06389 (pred +0.0639)
+   q=1.002  h=0.00200  D=-9.983e-04  R=D-EM12=+1.018e-12  R/h^4=+0.06390 (pred +0.0639)
+   => CONTROL PASSES: h^4/720 * f'''(0) = 46/720 = 0.063889 recovered.
+
+[rail] c_s''(0) two ways at (3,7): spline 4.602463 vs -2H 4.602453  (dev 1.0e-05)
+
+[rail] vectorized MA_q vs 070b's recorded rel-norms:
+   q=2.00  rel=1.7254149273  vs 070b 1.7254149273  (dev 2.2e-16)
+   q=1.01  rel=0.0015125245  vs 070b 0.0015125245  (dev 9.3e-16)
+
+[P1/P2] the EM law MA_q - MA = -(h/4)G + (h^2/12)(H/2 - G/8) + O(h^4):
+   coefficient matrices: ||G/4||_F = 0.8078 ; ||K2||_F = 1172.8791
+   K2 eig range: [0.013, 618.534] ; G eig range: [2.58e-05, 1.361]
+
+   q        h         ||D_meas||    ||R||=||D-pred||   ||R||/h^4   relR     slope
+   2        0.693147  7.888365e+00   3.993916e+01      173.020   5.06e+00   
+   1.5      0.405465  6.384553e+00   1.105756e+01      409.115   1.73e+00   0.39
+   1.2      0.182322  5.140932e+00   2.420817e+00     2190.836   4.71e-01   0.27
+   1.1      0.095310  9.405621e-01   1.100693e-01     1333.856   1.17e-01   2.62
+   1.05     0.048790  2.126000e-01   6.254431e-03     1103.719   2.94e-02   2.22
+   1.02     0.019803  2.937070e-02   1.619486e-04     1053.139   5.51e-03   2.20
+   1.01     0.009950  6.915059e-03   1.025536e-05     1046.166   1.48e-03   2.10
+   1.005    0.004988  2.867740e-03   6.462842e-07     1044.425   2.25e-04   1.27
+   1.002    0.001998  1.364669e-03   1.663952e-08     1044.135   1.22e-05   0.81
+   1.001    0.001000  7.412168e-04   1.043465e-09     1045.553   1.41e-06   0.88
+   h^4-plateau on q in [1.005, 1.05]: R/h^4 in [1044.43, 1103.72] (spread x1.06)
+   => P1 CONFIRMED: residual is h^4-grade — the two derived coefficient
+      matrices are the EM constants (entrywise, parameter-free).
+
+   G-direction projection <D, G>/||G|| (pred -> -(h/4)||G|| + (h^2/12)<K2,G>/||G||):
+   q=1.01     meas -1.156324e-03   pred -1.162196e-03   (dev 5.9e-06)
+   q=1.005    meas -2.301097e-03   pred -2.301467e-03   (dev 3.7e-07)
+   q=1.002    meas -1.336761e-03   pred -1.336770e-03   (dev 9.5e-09)
+   q=1.001    meas -7.380252e-04   pred -7.380258e-04   (dev 6.0e-10)
+   crossover (G-direction): h* = 3<G,G>/<K2,G> = 0.01163  => q* = 1.01170
+   => P2: the 070b '1.87' is the h^2 shoulder of this two-term law;
+      the norm trajectory's local slope and the q* crossover are the
+      mechanism, printed above from the derived constants.
+
+[P4] the slack profile s1(lam), s2(lam) along the zero-side soft direction
+     (identity-grade objects; NOT positivity evidence — the 032 method
+     point stands: this measures what accuracy a (c)-certificate needs).
+   lam^2   dimQsoft   bottom(Q)      s1=vGv/vv   s1/lmax(G)   s2=vK2v/vv
+     2.5    25        +1.207e-05    0.09679      0.15421      +0.7789
+     4.5    25        +3.666e-13    0.90903      0.85447      +5.6897
+     6.5    25        -5.206e-17    1.05410      0.77447      +6.0504
+     9.5    25        -2.534e-16    0.86889      0.51284      +17.4156
+    16.0    25        -2.179e-16    1.19502      0.54126      +50.3521
+    25.0    25        -5.667e-16    1.98345      0.73140      +2.4155
+    36.0    25        -6.015e-17    1.84939      0.58200      +27.7155
+   => the slack function recorded; its lam-trend is the new object
+      (the certificate's required accuracy along the soft direction is
+      o(h) * s1(lam) — uniform-in-lam iff s1 holds an O(1) floor).
+
+[P5] 058A's telescope at NON-INTEGER real p (the lemma never used
+     integrality — instances asserted exactly):
+   symbolic: Sum E_p(det) = 0 ;  Sum E_p(avg) - p/(p-1) = 0
+   p = golden_ratio : det-telescope 0 EXACT ; avg = p/(p-1) EXACT
+   p = sqrt(2)  : det-telescope 0 EXACT ; avg = p/(p-1) EXACT
+   p = 3/2      : det-telescope 0 EXACT ; avg = p/(p-1) EXACT
+   => the family's local ledger identities hold on the q-CONTINUUM;
+      (a)'s rails extend off the integers by the existing symbolic lemma.
+
+[JSON -> _out/073_em_decompression.json]
+
+THE STANDING AFTER 073 (if P1 confirmed): hypothesis (b) of capstone §17
+is a THEOREM with explicit constants — MA_q - MA = -(log q/4) G +
+(log q)^2/12 (H/2 - G/8) + O(log^4 q), classical Euler-Maclaurin on the
+fold ladder. The decompression's leading term is -G/4: a PSD multiple of
+the Gram, vanishing linearly. COROLLARY (the certificate reduction): the
+interior family A^q = A + (h/4)G - (h^2/12)K2 + O(h^4) sits strictly
+inside the PSD cone whenever A does at margin -(h/4)<vGv>; a certificate
+family for {A^q} accurate to o(h) along the soft directions implies
+A >= 0 in the limit — EXACTNESS IS NO LONGER REQUIRED. The slack budget
+s1(lam) is measured above. The residue (c) stands — now with its price
+tag printed per window.

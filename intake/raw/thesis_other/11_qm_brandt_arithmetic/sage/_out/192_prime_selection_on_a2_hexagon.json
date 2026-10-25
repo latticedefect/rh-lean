@@ -1,0 +1,120 @@
+{
+  "a2_prime_shell_formula": "r_A2(2p)=6(1+chi_3(p))",
+  "base_rate_guard": {
+    "conclusion": "mod-3 shell type classifies but does not uniquely select 167 or a lepton level",
+    "inert_prime_count": 40,
+    "prime_bound": 400,
+    "split_prime_count_excluding_3": 37
+  },
+  "cascade_dependency": "experiments/sage/ch14_number_theory/_out/160_cascade_census.json",
+  "checks_passed": 46,
+  "checks_total": 46,
+  "dependency": "191_a2_color_walk_and_confinement_energy.json",
+  "dependency_checks": "48/48",
+  "electron_depth_composition": {
+    "a2_shell_nodes_at_107": 0,
+    "absolute_phi_depth": 107,
+    "cascade_brandt_dimension": 10,
+    "cascade_level": 107,
+    "cascade_triangular_index": 4,
+    "closure_deficit_cells": 1,
+    "collective_electron_cells": 428,
+    "electron_brandt_level": 197,
+    "frobenius_orientation_at_107": "reversed",
+    "photon_closure_cells": 429,
+    "relative_lepton_depth": 0,
+    "scope": "existing depth, cascade level, collective span, and electron particle level are distinct objects"
+  },
+  "force_rows": [
+    {
+      "a2_shell_nodes": 0,
+      "a2_shell_type": "inert: no norm-p hexagon",
+      "eisenstein_orientation": "reversed",
+      "q": 2,
+      "q_mod_3": 2,
+      "role": "electromagnetic"
+    },
+    {
+      "a2_shell_nodes": 6,
+      "a2_shell_type": "ramified: one hexagon",
+      "eisenstein_orientation": "ramified",
+      "q": 3,
+      "q_mod_3": 0,
+      "role": "strong"
+    },
+    {
+      "a2_shell_nodes": 0,
+      "a2_shell_type": "inert: no norm-p hexagon",
+      "eisenstein_orientation": "reversed",
+      "q": 5,
+      "q_mod_3": 2,
+      "role": "weak"
+    },
+    {
+      "a2_shell_nodes": 12,
+      "a2_shell_type": "split: two oriented hexagons",
+      "eisenstein_orientation": "preserved",
+      "q": 7,
+      "q_mod_3": 1,
+      "role": "gravity"
+    }
+  ],
+  "frobenius_winding_action": "k maps to p*k mod 6; for odd p>3 this fixes k at p=1 mod 6 and sends k to -k at p=5 mod 6",
+  "level_rows": [
+    {
+      "a2_shell_nodes": 0,
+      "a2_shell_type": "inert: no norm-p hexagon",
+      "gaussian_corner_present": true,
+      "golden_symbol": -1,
+      "hexagon_orientation": "reversed",
+      "omega_corner_present": true,
+      "p": 167,
+      "p_mod_3": 2,
+      "p_mod_6": 5,
+      "sqrt_minus_7_symbol": -1
+    },
+    {
+      "a2_shell_nodes": 0,
+      "a2_shell_type": "inert: no norm-p hexagon",
+      "gaussian_corner_present": false,
+      "golden_symbol": -1,
+      "hexagon_orientation": "reversed",
+      "omega_corner_present": true,
+      "p": 197,
+      "p_mod_3": 2,
+      "p_mod_6": 5,
+      "sqrt_minus_7_symbol": 1
+    },
+    {
+      "a2_shell_nodes": 0,
+      "a2_shell_type": "inert: no norm-p hexagon",
+      "gaussian_corner_present": true,
+      "golden_symbol": -1,
+      "hexagon_orientation": "reversed",
+      "omega_corner_present": true,
+      "p": 263,
+      "p_mod_3": 2,
+      "p_mod_6": 5,
+      "sqrt_minus_7_symbol": 1
+    },
+    {
+      "a2_shell_nodes": 12,
+      "a2_shell_type": "split: two oriented hexagons",
+      "gaussian_corner_present": false,
+      "golden_symbol": 1,
+      "hexagon_orientation": "preserved",
+      "omega_corner_present": false,
+      "p": 349,
+      "p_mod_3": 1,
+      "p_mod_6": 1,
+      "sqrt_minus_7_symbol": -1
+    }
+  ],
+  "receipt": 192,
+  "shell_selection": {
+    "p=1 mod 3": "12 nodes: two oriented split hexagons",
+    "p=2 mod 3": "0 nodes: inert, no norm-p hexagon",
+    "p=3": "6 nodes: one ramified hexagon"
+  },
+  "status": "prime selection adds shell availability and chirality to the thesis's already-existing electron depth, generation, closure, and level data; their microscopic coupling remains open"
+}

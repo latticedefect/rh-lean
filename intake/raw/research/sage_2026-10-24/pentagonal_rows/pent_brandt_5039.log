@@ -1,0 +1,16 @@
+[p=5039    1.0s] H = 421
+[p=5039    1.0s] golden-census D non-split at p: [-163, -120, -43, -15]; split (no supersingular CM points): []
+[p=5039    2.1s] D = -15 (h = 2, (D/p) = -1): cells [117, 118], elements per cell [2, 2], units [2, 2], embedding classes 2m/u [2, 2], total 4 (expect 2h(1 - (D/p))/2 = 4)
+[p=5039    2.1s]   D=-15 chi=[1, 1]: C = S(1) = 4 (= #units x h? units [2, 2], h 2), matches (-15, 1) exactly for n < 336 (window p/|D| = 335.9); cross pairings first nonzero at [336]
+[p=5039    2.1s]   D=-15 chi=[1, -1]: C = S(1) = 4 (= #units x h? units [2, 2], h 2), matches (-3, 5) exactly for n < 336 (window p/|D| = 335.9); cross pairings first nonzero at [336]
+[p=5039    2.1s] D = -43 (h = 1, (D/p) = -1): cells [207], elements per cell [2], units [2], embedding classes 2m/u [2], total 2 (expect 2h(1 - (D/p))/2 = 2)
+[p=5039    2.1s]   D=-43 chi=[1]: C = S(1) = 2 (= #units x h? units [2], h 1), matches (-43, 1) exactly for n < 120 (window p/|D| = 117.2); cross pairings first nonzero at []
+[p=5039    2.1s] D = -120 (h = 4, (D/p) = -1): cells [35, 206, 211, 394], elements per cell [2, 2, 2, 2], units [2, 2, 2, 2], embedding classes 2m/u [2, 2, 2, 2], total 8 (expect 2h(1 - (D/p))/2 = 8)
+[p=5039    2.1s]   D=-120 chi=[1, 1, 1, 1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-120, 1) exactly for n < 42 (window p/|D| = 42.0); cross pairings first nonzero at [42, 42, 42]
+[p=5039    2.1s]   D=-120 chi=[1, -1, 1, -1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-3, 40) exactly for n < 42 (window p/|D| = 42.0); cross pairings first nonzero at [42, 42, 42]
+[p=5039    2.1s]   D=-120 chi=[1, 1, -1, -1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-24, 5) exactly for n < 42 (window p/|D| = 42.0); cross pairings first nonzero at [42, 42, 42]
+[p=5039    2.1s]   D=-120 chi=[1, -1, -1, 1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-15, 8) exactly for n < 42 (window p/|D| = 42.0); cross pairings first nonzero at [42, 42, 42]
+[p=5039    2.1s] D = -163 (h = 1, (D/p) = -1): cells [212], elements per cell [2], units [2], embedding classes 2m/u [2], total 2 (expect 2h(1 - (D/p))/2 = 2)
+[p=5039    2.2s]   D=-163 chi=[1]: C = S(1) = 2 (= #units x h? units [2], h 1), matches (-163, 1) exactly for n < 34 (window p/|D| = 30.9); cross pairings first nonzero at []
+[p=5039    2.2s] wrote pent_brandt_5039.json
+sage pent_brandt.sage $p 10  5.60s user 3.62s system 165% cpu 5.561 total

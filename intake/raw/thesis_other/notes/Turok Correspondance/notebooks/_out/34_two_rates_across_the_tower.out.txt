@@ -1,0 +1,38 @@
+Ramanujan floor for lambda_1 on a 3-regular Ramanujan graph: 1 - 2sqrt2/3 = 0.0572
+    p  dim    E  core  shed  bridges      eps      R2  lambda1   eps/l1  role; kappa on bridges
+   23    3    2     2     1        1  -0.0166  0.7073   0.7940   -0.021  seed; [0.333]
+   67    6    7     6     0        0     none    none   0.3333     none  space; []
+  107   10   13    10     0        0     none    none   0.2608     none  e-depth; []
+  167   15   19    12     3        3   0.6551  0.9998   0.1202    5.449  VACUUM; [0.333, 0.0, 0.0]
+  197   17   24    15     2        3   0.6273  0.9985   0.2430    2.582  electron; [0.0, 0.0, 0.0]
+  263   23   32    21     2        2   0.6726  1.0000   0.1658    4.057  muon; [0.333, 0.0]
+  349   29   42    27     2        2   0.6333  0.9988   0.0675    9.379  tau; [0.0, 0.0]
+   37    3    3     3     0        0     none    none   1.0000     none  ctrl; []
+   43    4    4     4     0        0     none    none   0.5286     none  ctrl; []
+   53    5    6     5     0        0     none    none   0.5063     none  ctrl; []
+   61    5    6     5     0        0     none    none   0.2766     none  ctrl; []
+   73    6    7     6     0        0     none    none   0.2324     none  ctrl; []
+   83    8    9     8     0        0     none    none   0.1255     none  ctrl; []
+   97    8   10     8     0        0     none    none   0.1638     none  ctrl; []
+  109    9   13     9     0        0     none    none   0.3176     none  ctrl; []
+  127   11   14     8     3        3   0.2537  0.9777   0.1946    1.303  ctrl; [0.333, -0.333, -0.333]
+  139   12   16     9     3        3   0.6323  0.9979   0.1734    3.647  ctrl; [0.0, 0.0, 0.0]
+  157   13   17    13     0        0     none    none   0.0782     none  ctrl; []
+  181   15   21    11     4        2   0.2946  0.9916   0.1004    2.934  ctrl; [-0.333, -0.333]
+expected at 167 (236i/241): core 12, shed 3, bridges 3, eps 0.653, lambda_1 0.120, ratio 5.4
+expected core/shed across the cascade (236j): 23:2/1 67:6/0 107:10/0 167:12/3 197:15/2 263:21/2 349:27/2
+ratios where a shed exists: [(23, -0.021), (167, 5.449), (197, 2.582), (263, 4.057), (349, 9.379), (127, 1.303), (139, 3.647), (181, 2.934)] ; min -0.021 max 9.379
+
+=== asymptotics of the fixed-kappa normalised flow: w_b(t)/Z(t) ~ exp(-(kappa_b + |kappa_min|) t) ===
+    p kappa_min  #at min   k_b     eps_inf  eps_fit  eps_inf/l1  eps_fit/l1
+   23    0.3333        1  0.33      0.0000  -0.0166       0.000      -0.021
+  167   -0.6667        5  0.00      0.6667   0.6551       5.545       5.449
+  197   -0.6667        5  0.00      0.6667   0.6273       2.744       2.582
+  263   -0.6667       14  0.00      0.6667   0.6726       4.021       4.057
+  349   -0.6667       10  0.00      0.6667   0.6333       9.873       9.379
+  127   -0.6667        1 -0.33      0.3333   0.2537       1.712       1.303
+  139   -0.6667        2  0.00      0.6667   0.6323       3.845       3.647
+  181   -0.6667        3 -0.33      0.3333   0.2946       3.320       2.934
+limit along the tower if kappa_min = -2/3 (cubic-graph bound, attained), kappa_b = 0, lambda_1 -> Ramanujan floor 0.0572 (Alon-Boppana from above):
+   eps_inf/lambda_1 -> (2/3)/(1 - 2sqrt2/3) = 2/(3 - 2sqrt2) = 6 + 4sqrt2 = 11.6569
+END 34

@@ -1,0 +1,45 @@
+SIGMA_k SIGN STRUCTURE FOR LEE-YANG
+
+T_2 (EM):
+  All entries >= 0: True
+  sigma_1 = 4 (+)
+  sigma_2 = 50 (+)
+  sigma_3 = 34 (+)
+  sigma_4 = 278 (+)
+  sigma_5 = 284 (+)
+  sigma_6 = 1844 (+)
+  sigma_7 = 2440 (+)
+  sigma_8 = 13342 (+)
+  sigma_9 = 21454 (+)
+  sigma_10 = 101710 (+)
+
+T_3 (strong):
+  All entries >= 0: True
+  sigma_1 = 6 (+)
+  sigma_2 = 72 (+)
+  sigma_3 = 72 (+)
+  sigma_4 = 672 (+)
+  sigma_5 = 1066 (+)
+  sigma_6 = 7848 (+)
+  sigma_7 = 16890 (+)
+  sigma_8 = 102016 (+)
+  sigma_9 = 271440 (+)
+  sigma_10 = 1416482 (+)
+
+THE ANSWER:
+  Lee-Yang requires J >= 0 entrywise (ferromagnetic).
+  B_q(p) >= 0 for all q, p (Eichler: entries count isogenies).
+  This IS the ferromagnetic condition. Period.
+
+  The sigma_k sign structure is a CONSEQUENCE, not a condition:
+  sigma_k = Tr(B^k) >= 0 for all k (nonneg matrix has nonneg trace powers).
+  There is no additional sign condition to check.
+
+  What is genuinely open for Lean:
+  1. Formalize Lee-Yang 1952 (a theorem about polynomials with
+     real nonneg coefficients in a specific multilinear form).
+  2. Apply it to B_q(p), which satisfies the hypothesis by Eichler.
+  3. Conclude: zeros on |z|=1 → mass gap → no phase transition.
+
+  Step 1 is the infrastructure task. Steps 2-3 are one-liners once
+  Lee-Yang is in Lean. The mathematics is fully settled.

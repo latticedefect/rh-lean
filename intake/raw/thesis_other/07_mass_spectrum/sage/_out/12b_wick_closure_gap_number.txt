@@ -1,0 +1,98 @@
+========================================================================
+ WICK ROTATION AND CLOSURE OF QUARK COMPLEX TIMES
+========================================================================
+
+§1 OSCILLATION PERIODS
+------------------------------------------------------------
+
+  up: t = 0.000 + i*pi/6
+    oscillation period = 2*pi / Im(t) = 12 = Z_A
+    closes EXACTLY after 12 steps
+    NO DECAY — pure oscillation — lightest quark
+
+  down: t = 0.500 + i*pi/4
+    oscillation period = 2*pi / Im(t) = 8 = rank(E8)
+    closes EXACTLY after 8 steps
+    decay per cycle = Re(t) * period = 0.5 * 8 = 4.0 = sigma1
+    gap/period = 4.0/8 = 1/2 = critical line
+
+  strange: t = 0.9624 (purely real)
+    NO OSCILLATION — pure decay — never closes
+    exp(-t) = 1/phi^2 = 0.381966
+
+
+§2 THE CLOSURE TABLE
+------------------------------------------------------------
+  quark     | Im(t)  | period  | gap (decay/cycle) | gap/period
+  ----------|--------|---------|-------------------|----------
+  up        | pi/6   | Z_A=12  | 0 (no gap)        | 0
+  down      | pi/4   | rank=8  | sigma1 = 4        | 1/2
+  strange   | 0      | inf     | 2*ln(phi)         | inf
+
+
+§3 THE GAP NUMBER
+------------------------------------------------------------
+  The NUMBER of the gap — the integer that prevents closure:
+
+  photon:  gap = 0       (closes at 429 cells)
+  alpha:   gap = b = 7   (tiling: 5 tetra leave 7.36 deg)
+  up:      gap = 0       (pure oscillation)
+  down:    gap = sigma1 = 4 (decay per cycle = 1/2 * rank)
+  strange: gap = 2*ln(phi) (full decay, no oscillation)
+
+  PATTERN: mass IS the gap from closure.
+  No gap = massless (photon, nearly-massless up).
+  Integer gap = massive (alpha gets b=7, down gets sigma1=4).
+  Full collapse = heaviest (strange at 2*ln(phi)).
+
+
+§4 THE RATIO OF GAPS
+------------------------------------------------------------
+  gap(alpha) / gap(down) = b / sigma1 = 7/4
+  = the Fano partition b = n_c + sigma1 = 3 + 4 = 7
+  sigma1 is the gravity/entropy side, n_c is the gauge side
+
+  The down quark's gap is the ENTROPY part of the Fano partition.
+  Alpha's gap is the FULL Fano partition.
+  The down quark sees sigma1 = 4 of the 7 frustrated modes.
+  The remaining n_c = 3 frustrated modes are the COLOR charge
+  that the quark carries but cannot close.
+
+
+§5 WICK-ROTATED ANGLES AND TILING
+------------------------------------------------------------
+  Wick rotation: t -> -i*t (imaginary becomes real angle)
+
+  up:   Wick angle = pi/6 = 30 deg -> 12 fit in 360 = Z_A tiles
+  down: Wick angle = pi/4 = 45 deg -> 8 fit in 360 = rank(E8) tiles
+
+  Both Wick angles TILE PERFECTLY.
+  The quark oscillation angles are CRYSTALLOGRAPHIC.
+  pi/6 is the hexagonal angle (j=0, Eisenstein, |Aut|=6=Z_B)
+  pi/4 is the square angle (j=1728, Gaussian, |Aut|=4=sigma1)
+
+  The two CM lattice types of the enhanced-automorphism curves
+  ARE the two quark oscillation angles.
+
+
+§6 THE CHEBYSHEV CONNECTION
+------------------------------------------------------------
+  2*cos(pi/n) at the quark time denominators:
+
+  n=6 (Z_B):    2*cos(pi/6) = sqrt(3) = 1.732051
+  n=4 (sigma1): 2*cos(pi/4) = sqrt(2) = 1.414214
+  n=5 (S):      2*cos(pi/5) = phi     = 1.618034
+
+  The quark oscillation denominators {6, 4} produce {sqrt(3), sqrt(2)}
+  through the SAME Chebyshev map that produces phi from S=5.
+  The strange quark uses phi DIRECTLY (t = 2*ln(phi)),
+  not through the Chebyshev map — it's the golden ratio itself,
+  the irrational that CAN'T tile (crystallographic restriction).
+
+  up:      tiles at Z_B = 6  -> sqrt(3) oscillation
+  down:    tiles at sigma1=4 -> sqrt(2) oscillation
+  strange: CAN'T tile (phi)  -> pure decay, no oscillation
+
+========================================================================
+ DONE
+========================================================================

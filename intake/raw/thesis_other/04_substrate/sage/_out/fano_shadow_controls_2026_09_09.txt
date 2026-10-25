@@ -1,0 +1,118 @@
+{
+  "all_pass": true,
+  "arithmetic": "exact QQ and GF(2)",
+  "checks": [
+    {
+      "name": "Fano_has_seven_points_and_seven_lines",
+      "passed": true
+    },
+    {
+      "name": "Fano_each_pair_has_one_line",
+      "passed": true
+    },
+    {
+      "name": "Fano_each_point_has_three_lines",
+      "passed": true
+    },
+    {
+      "name": "GL3_F2_has_order_168",
+      "passed": true
+    },
+    {
+      "name": "GL3_F2_preserves_Fano_incidence",
+      "passed": true
+    },
+    {
+      "name": "projected_vertices_make_centered_equilateral_triangle",
+      "passed": true
+    },
+    {
+      "name": "triangle_midpoint_radius_squared_is_one_quarter_vertex_radius_squared",
+      "passed": true
+    },
+    {
+      "name": "triangle_radius_ratio_is_not_nine",
+      "passed": true
+    },
+    {
+      "name": "midpoints_are_not_collinear_over_reals",
+      "passed": true
+    },
+    {
+      "name": "transverse_length_squared_fraction_is_one_third",
+      "passed": true
+    },
+    {
+      "name": "longitudinal_length_squared_fraction_is_two_thirds",
+      "passed": true
+    },
+    {
+      "name": "A2_Gram_and_inverse",
+      "passed": true
+    },
+    {
+      "name": "A2_metric_reconstructs_transverse_projector",
+      "passed": true
+    },
+    {
+      "name": "projected_triangle_Gram_is_transverse_projector",
+      "passed": true
+    },
+    {
+      "name": "selected_face_Gram_is_eight_times_A2_Gram",
+      "passed": true
+    },
+    {
+      "name": "selected_face_modes_orthogonal_to_removed_odd_modes",
+      "passed": true
+    },
+    {
+      "name": "specified_Brandt_pair_Euclidean_Gram_is_two_identity",
+      "passed": true
+    },
+    {
+      "name": "specified_selected_map_is_not_counting_metric_isometry",
+      "passed": true
+    },
+    {
+      "name": "spin_shear_projector_identity",
+      "passed": true
+    },
+    {
+      "name": "spin_shear_gradient_and_hessian",
+      "passed": true
+    },
+    {
+      "name": "independent_rotation_plane_generators_commute",
+      "passed": true
+    },
+    {
+      "name": "noncommuting_rotations_are_still_associative",
+      "passed": true
+    },
+    {
+      "name": "E8_root_normalisation",
+      "passed": true
+    },
+    {
+      "name": "E8_fourth_moment_at_every_root_is_144",
+      "passed": true
+    }
+  ],
+  "date": "2026-09-09",
+  "experiment": "FS-01",
+  "not_tested": [
+    "Kerr projection or orbital stability",
+    "Horizon vibration spectrum",
+    "Physical gauge action",
+    "Equivalence principle for composite matter"
+  ],
+  "outcomes": {
+    "E8_uniform_fourth_root_moment_144": "PASS",
+    "Fano_incidence_and_order_168": "PASS",
+    "literal_triangle_vertex_to_midpoint_radius_ratio_9": "FAIL; exact ratio is 2",
+    "nonassociativity_from_rotation_composition": "FAIL; matrix composition is associative",
+    "sqrt_two_thirds_as_transverse_face_diagonal_factor": "FAIL; exact factor is 1/sqrt(3)"
+  },
+  "source_sha256": "3e3110d3e75517a144eb462efe4294009447e252fbe23d8473684671f10d5a4a"
+}

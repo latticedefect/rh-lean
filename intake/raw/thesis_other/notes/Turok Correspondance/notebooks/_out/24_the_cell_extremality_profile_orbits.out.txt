@@ -1,0 +1,18 @@
+phi + 1/phi = r5 ; 1/sqrt(d-3) golden iff d - 3 = 5 iff d = 8
+d | d-3 | (r_+/a)^2 = 1/(d-3)
+ 5 |  2 | 1/2
+ 8 |  5 | 1/5
+16 | 13 | 1/13
+24 | 21 | 1/21
+32 | 29 | 1/29
+
+r/M | equatorial phi | polar phi | polar/equatorial correction 1 + 1/r^2 check
+1 | 2 | 1 | 2
+2 | 1 | 4/5 | 5/4
+4 | 1/2 | 8/17 | 17/16
+9 | 2/9 | 9/41 | 82/81
+polar phi at r = 4M: 8/17  (8/17 ; 17 = H(197), 8 = rank E8) ; frame-dragging Im[2M/(r + iM cos theta)] at (4, 0): -2/17
+
+T_H(eps) = eps/(4 pi M (1+eps)^2): T_H(0) = 0  ; series at eps=0: (1/4/pi)*eps + Order(eps^2)
+ISCO at a = 1 (extremal): prograde r = 1  retrograde r = 9
+retrograde ISCO orbital frequency at a = M, r = 9M: Omega M = 1/(r^{3/2} - a) = 1/26  (= 1/26 = 1/(2 N_+))

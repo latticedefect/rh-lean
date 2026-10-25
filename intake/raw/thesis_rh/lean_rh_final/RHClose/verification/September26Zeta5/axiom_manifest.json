@@ -1,0 +1,189 @@
+{
+  "declarations": {
+    "RHClose.Zeta5Input.realZetaFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Input.riemannZeta_five_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Input.irrational_realZetaFive": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.eulerFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.eulerFive_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.photonFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.photonFive_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.normalizedPhotonFive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.normalizedPhotonFive_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.normalizedPhotonFive_irrational_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.normalizedPhotonFive_irrational": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Photon.heckeL_five_photon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.shiftedMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.summable_shiftedMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.remainderTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.termK_quartic_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.remainderTerm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.remainderTerm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.summable_remainderTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.archKernel_quartic_expansion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.archKernel_quartic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.archKernel_quartic_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.paired_fifthMoment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Archimedean.paired_fifthMoment_irrational": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.hasSum_modFour_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.quarter_fifth_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.quarter_fifth_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.archQuarticCoefficient_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.archKernel_zetaFive_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5QuarterEvaluation.shifted_archQuarticCoefficient_irrational": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Application.photon_archimedean_weight_five_weld": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Application.photon_and_archimedean_irrational": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Zeta5Application.photon167_and_archimedean_irrational": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "standard_only": 27,
+  "with_authorized_external_sorry": 6,
+  "explicit_holes": [
+    "RHClose/Zeta5Input.lean:30"
+  ],
+  "sources": {
+    "RHClose/Zeta5Application.lean": "1acd7a3f714e62ba2bd3b853493b7cf369970f8da6eeeb4dd4c73682b9201020",
+    "RHClose/Zeta5Archimedean.lean": "aa64dbe1f245317875f269618bfc3c0109294520cebd4d0fb29a7c517800bf18",
+    "RHClose/Zeta5Input.lean": "b5390c1810965567e3b58e05d51597c48903681560fe7b0da975d184736dbc97",
+    "RHClose/Zeta5Photon.lean": "e5a471ec97967a4e305d23fd121dd2a1a529816969e124feee91159ac09b5126",
+    "RHClose/Zeta5QuarterEvaluation.lean": "5ed56fcbe42930b87f820eea0a60dfecd7b16ba831737aa5c98ca6487412cd6a"
+  },
+  "compilation": "selected cached modules only; no Lake, dependency rebuild, full Gate, or MCP compiler",
+  "all_expected": true
+}

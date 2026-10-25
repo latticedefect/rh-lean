@@ -1,0 +1,26 @@
+{
+  "source_sha256": "a62fe62721c554e6ff047b18b210946e6b4aafe844bfb6f8dab9f731e6e092ee",
+  "input_sha256": "3614870c96589dc0d5ff22468e6b91099a5eae5491cf7196c708780d10e0c63c",
+  "sigma3": "34",
+  "sigma3_dot": "-10",
+  "Qb_prime_at_1": "54",
+  "Qb_prime_at_1_dot": "-54",
+  "proton_backbone": "1836",
+  "proton_backbone_dot": "-2376",
+  "proton_backbone_dot_decimal": "-2376.00000000000",
+  "golden_polynomial_dot": "-2/9*z - 2/3",
+  "finite_differences": [
+    {
+      "h": "1/10000",
+      "derivative": "-2375.99999787926",
+      "error": "2.12074076220699e-6"
+    },
+    {
+      "h": "1/100000",
+      "derivative": "-2375.99999997879",
+      "error": "2.12074074095540e-8"
+    }
+  ],
+  "scope": "First variation of a declared continuation of the Ch7 backbone; fixed electron anchor; no vacuum digits or physical time identification.",
+  "all_assertions_passed": true
+}

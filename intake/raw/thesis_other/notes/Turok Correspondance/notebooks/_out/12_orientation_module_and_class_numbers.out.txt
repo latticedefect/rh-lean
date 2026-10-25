@@ -1,0 +1,10 @@
+p = 167: dim BrandtModule(p,2) = 42 = 1 + 2g + orient? (g = 14, 1 + 2g = 29, rest = 13) ; #(+1) = 6, #(-1) = 7 ; linear factors [('x - 5', 1), ('x - 1', 6), ('x + 1', 7)] ; dim - #(+1) = 36
+   h(Q(sqrt(-167))) = 11
+p = 197: dim BrandtModule(p,2) = 49 = 1 + 2g + orient? (g = 16, 1 + 2g = 33, rest = 16) ; #(+1) = 8, #(-1) = 8 ; linear factors [('x - 5', 1), ('x', 1), ('x + 4', 1), ('x - 1', 8), ('x + 1', 8)] ; dim - #(+1) = 41
+   h(Q(sqrt(-197))) = 10
+p = 263: dim BrandtModule(p,2) = 66 = 1 + 2g + orient? (g = 22, 1 + 2g = 45, rest = 21) ; #(+1) = 10, #(-1) = 11 ; linear factors [('x - 5', 1), ('x - 1', 10), ('x + 1', 11)] ; dim - #(+1) = 56
+   h(Q(sqrt(-263))) = 13
+p = 349: dim BrandtModule(p,2) = 87 = 1 + 2g + orient? (g = 28, 1 + 2g = 57, rest = 30) ; #(+1) = 15, #(-1) = 15 ; linear factors [('x - 5', 1), ('x - 1', 15), ('x + 1', 15)] ; dim - #(+1) = 72
+   h(Q(sqrt(-349))) = 14
+sum of class numbers: 48
+thesis quotes: dims 42, 49, 66, 87 ; splits (6,7), (8,8), (10,11), (15,15) ; 42 - 6 = 36 ; h = 11, 10, 13, 14, sum 48

@@ -1,0 +1,130 @@
+{
+  "checks": {
+    "exactly one missing entry at power 5": true,
+    "exactly two excess-automorphism classes": true,
+    "P-126a missing entry IS the excess (CM) pair": false,
+    "blocks are 1+2+12": true,
+    "projectors sum to identity": true,
+    "projectors idempotent": true,
+    "e_defect fractions sum to 1": true,
+    "e_other_cm fractions sum to 1": true,
+    "u_minus_cm fractions sum to 1": true,
+    "u_plus_cm fractions sum to 1": true,
+    "P-126b u_minus_cm 12-block fraction > 1/2": true
+  },
+  "data": {
+    "missing_entries_at_power5": [
+      [
+        11,
+        11
+      ]
+    ],
+    "weights": [
+      "2",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "3",
+      "1",
+      "1",
+      "1"
+    ],
+    "excess_classes": [
+      [
+        0,
+        "2"
+      ],
+      [
+        11,
+        "3"
+      ]
+    ],
+    "missing_is_diagonal": true,
+    "blocks": [
+      "x - 3",
+      "x^2 + x - 1",
+      "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9"
+    ],
+    "e_defect": {
+      "fractions": {
+        "x - 3": "2/83",
+        "x^2 + x - 1": "0",
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": "81/83"
+      },
+      "fractions_float": {
+        "x - 3": 0.024096385542168676,
+        "x^2 + x - 1": 0.0,
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": 0.9759036144578314
+      },
+      "D_norm2": "1/3"
+    },
+    "e_other_cm": {
+      "fractions": {
+        "x - 3": "3/83",
+        "x^2 + x - 1": "0",
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": "80/83"
+      },
+      "fractions_float": {
+        "x - 3": 0.03614457831325301,
+        "x^2 + x - 1": 0.0,
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": 0.963855421686747
+      },
+      "D_norm2": "1/2"
+    },
+    "u_minus_cm": {
+      "fractions": {
+        "x - 3": "1/415",
+        "x^2 + x - 1": "0",
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": "414/415"
+      },
+      "fractions_float": {
+        "x - 3": 0.0024096385542168677,
+        "x^2 + x - 1": 0.0,
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": 0.9975903614457832
+      },
+      "D_norm2": "5/6"
+    },
+    "u_plus_cm": {
+      "fractions": {
+        "x - 3": "5/83",
+        "x^2 + x - 1": "0",
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": "78/83"
+      },
+      "fractions_float": {
+        "x - 3": 0.060240963855421686,
+        "x^2 + x - 1": 0.0,
+        "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9": 0.9397590361445783
+      },
+      "D_norm2": "5/6"
+    },
+    "cm_graph_anatomy": {
+      "row_of_defect": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selfloop_other_cm": 1
+    },
+    "runtime_seconds": 0.2419130802154541
+  },
+  "all_pass": false
+}

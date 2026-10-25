@@ -1,0 +1,31 @@
+=== (a) the lepton ladder from the vacuum ===
+    p  H(p)   DH   step    tr B    det B    det/3
+  167    15    0              4      -27       -9
+  197    17    2              1      156       52
+  263    23    8      6       2       57       19
+  349    29   14      6       3       48       16
+gaps {2, 8, 14} = {orbit-b trace, rank E8, dim G2}, step Z_B = 6 ; traces {4,1,2,3} ; dims of G2 c Spin(7) c Spin(8) = {14, 21, 28}
+a fourth generation would need DH = 20 = dim Spin(8) - rank Spin(8) = 28 - 8: 20
+
+=== (b) Krein sign split and the quartic of Gamma_eff at the saddle ===
+signature (8, 7) = (rank E8, b) ; sum over positive 14.1585 ; over negative -10.1585
+F'''' positive sector +2.5691e-07 ; negative sector -1.6368e-07 ; total +9.3234e-08
+  ratio neg/pos = -0.6371 vs -1/phi = -0.6180 (3.1% off) ; ratio pos/neg = -1.5696 vs -phi = -1.6180 (3.0% off)
+bounded below (F'''' > 0): True ; because 8 positive modes outweigh 7 negative
+
+=== (c) finite unitarity (weights from the Eichler relation B_ij w_j = B_ji w_i, as notebook 09) ===
+mass weights |Aut|/2 by vertex: [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+symmetry defect: D^-1/2 B D^1/2 4.44e-16 ; D^1/2 B D^-1/2 4.62e+00
+spectrum of B real (max |Im|): 0.00e+00
+  t =   0.5 : ||U^dag U - I|| = 8.88e-16
+  t =   3.0 : ||U^dag U - I|| = 2.05e-15
+  t =  25.0 : ||U^dag U - I|| = 2.64e-14
+H^2 self-adjoint in the mass-weighted form => exp(i H^2 t) unitary; dim 15 finite, the evolution loses nothing
+
+=== (d) graph invariants of the object ===
+vertices 15, edges 19, regular (row sums) {3}, girth 3, diameter 5, connected True
+self-loops (diagonal): [1, 2, 1] ; trace 4
+Laplacian gap lambda_1 = 0.120224 ; adjacency gap (q+1) - max|cusp| = 0.360673 ; Ramanujan (sqrt q - 1)^2 = 0.171573
+Ihara zeta inverse det(I - uB + qu^2 I): degree 30 = 2*dim, factors [1, 1, 4, 24]
+non-backtracking closed-walk counts N_Bk, k = 1..6: [4, 20, 18, 38, 60, 144]
+END 39

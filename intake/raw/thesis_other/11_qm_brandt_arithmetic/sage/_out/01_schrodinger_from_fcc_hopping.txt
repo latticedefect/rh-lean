@@ -1,0 +1,55 @@
+========================================================================
+ SCHRÖDINGER FROM FCC LATTICE HOPPING
+========================================================================
+
+§1 THE TIGHT-FRAME IDENTITY: d·σ₁/Z_A = 1
+------------------------------------------------------------
+  d = 3 (spatial dimensions)
+  σ₁ = 4 (Brandt trace)
+  Z_A = 12 (FCC kissing number)
+  d · σ₁ / Z_A = 3 × 4 / 12 = 1
+  = 1 EXACTLY
+
+  This identity makes the lattice Laplacian's coefficient
+  EXACTLY match the continuum ∇² with no rescaling needed.
+
+
+§2 THE FCC LATTICE LAPLACIAN
+------------------------------------------------------------
+  12 FCC nearest-neighbor vectors (raw, |v|² = 2):
+     0: (1, 1, 0)
+     1: (1, -1, 0)
+     2: (1, 0, 1)
+     3: (1, 0, -1)
+     4: (-1, 1, 0)
+     5: (-1, -1, 0)
+     6: (-1, 0, 1)
+     7: (-1, 0, -1)
+     8: (0, 1, 1)
+     9: (0, 1, -1)
+    10: (0, -1, 1)
+    11: (0, -1, -1)
+
+  Tight-frame matrix Σ n̂⊗n̂ (unit vectors):
+    [4 0 0]
+[0 4 0]
+[0 0 4]
+  = 4 · I₃? True
+
+  Raw frame matrix Σ v⊗v (unnormalized, |v|²=2):
+    [8 0 0]
+[0 8 0]
+[0 0 8]
+  = 8 · I₃ = 2σ₁ · I₃
+
+  The lattice Laplacian in the continuum limit (unit vectors):
+    Σ_j [ψ(x+δ_j) - ψ] = (a_nn² · σ₁/2) · ∇²ψ + O(a⁴)
+    (1/Z_A) Σ_j [...] = (a_nn² · σ₁/(2·Z_A)) · ∇²ψ
+                      = (a_nn²/(2d)) · ∇²ψ   [using d·σ₁/Z_A = 1]
+                      = (a_nn²/6) · ∇²ψ
+
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/01_schrodinger_from_fcc_hopping.sage.py", line 118, in <module>
+    total = [sum(v[i] for v in fcc_neighbors) for i in range(_sage_const_3 )]
+                               ^^^^^^^^^^^^^
+NameError: name 'fcc_neighbors' is not defined

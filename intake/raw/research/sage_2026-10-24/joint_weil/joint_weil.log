@@ -1,0 +1,553 @@
+tau0 (zeta) = 6.289835988837   tau0_108 (root of k_108) = 0.678039807103   k_108(0) = -2.920643   k_108(tau0) = 4.682131
+gate L=0.70  max|dW|/max|W| = 8.55e-07   min eig ours 6.734544e-03  162 6.734075e-03
+gate L=2.00  max|dW|/max|W| = 5.69e-06   min eig ours 1.329450e-06  162 1.328535e-06
+gate L=3.00  max|dW|/max|W| = 3.17e-06   min eig ours 5.046244e-07  162 5.043202e-07
+gate L=4.60  max|dW|/max|W| = 8.74e-06   min eig ours 2.001038e-08  162 1.985941e-08
+gate L=7.00  max|dW|/max|W| = 3.69e-06   min eig ours 3.500086e-09  162 3.488632e-09
+EF sigma=0.25  L(eta): zeros 2.513792439654  arch-comb 2.513792439654  diff 0.0e+00 |  Z_0: zeros 3.776935566760  pole+arch-comb 3.776935566760  diff 4.4e-16 (cond-3-only diff 3.584)
+EF sigma=0.5   L(eta): zeros 1.143604819778  arch-comb 1.143604819778  diff 2.4e-15 |  Z_0: zeros 3.638177968472  pole+arch-comb 3.638177968472  diff 2.2e-15 (cond-3-only diff 3.584)
+EF sigma=1     L(eta): zeros 0.093772959901  arch-comb 0.093772959908  diff -6.6e-12 |  Z_0: zeros 2.933232011022  pole+arch-comb 2.933232011071  diff -4.9e-11 (cond-3-only diff 3.584)
+zero-side Gram p=5003: {'max|W_eta - zero sum(<=40)| / max|W_eta|': 0.00040008664874888205, 'min eig zero-sum Gram': 0.00039245978205761144, 'min eig W_eta': 0.00039383907043840716, 'ghat max at gamma=40': 0.00484775462861204}
+zero-side Gram p=20021: {'max|W_eta - zero sum(<=40)| / max|W_eta|': 0.00038136766470848457, 'min eig zero-sum Gram': 1.2814742538394338e-06, 'min eig W_eta': 1.288434565205404e-06, 'ghat max at gamma=40': 0.007427802844894128}
+zero-side Gram p=50021: {'max|W_eta - zero sum(<=40)| / max|W_eta|': 0.00044033204780896413, 'min eig zero-sum Gram': 2.1069108369094285e-07, 'min eig W_eta': 2.1214979118298605e-07, 'ghat max at gamma=40': 0.008431185256836336}
+=== p=5003 N=46 L=3.8286 basis=thesis M=6 cond(Nm)=2.2e+07
+  W_0                                                        min +8.464936e-01  max +8.975397e+00  sig(+,-,0)=(6, 0, 0)
+  W_eta                                                      min +3.938391e-04  max +6.501058e+00  sig(+,-,0)=(6, 0, 0)
+  W_joint                                                    min +2.193993e+00  max +2.103871e+01  sig(+,-,0)=(6, 0, 0)
+  W_c                                                        min +1.549365e+00  max +6.940360e+00  sig(+,-,0)=(6, 0, 0)
+  3W_c - joint                                               min -2.730410e+00  max +1.738314e+01  sig(+,-,0)=(3, 3, 0)
+  Pole_0                                                     min -2.714149e-09  max +9.721345e+00  sig(+,-,0)=(1, 0, 5)
+  Arch_108                                                   min -7.425414e-01  max +5.641951e+00  sig(+,-,0)=(5, 1, 0)
+  Comb_eta                                                   min -1.481483e+00  max +1.884413e+00  sig(+,-,0)=(3, 3, 0)
+  Comb_0                                                     min -3.911396e+00  max +7.864951e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: Knear                                                min -8.427765e-01  max +3.972938e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: Kfar (=FarA)                                         min +3.513091e-06  max +5.522396e+00  sig(+,-,0)=(6, 0, 0)
+  tau0: NearA_eta                                            min -6.458914e-01  max +3.706184e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: NearA_0                                              min -1.212307e+00  max +5.618890e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: NearA_0 - Pole_0                                     min -8.387589e+00  max +5.594558e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -1.232717e+00  max +1.134001e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -1.333179e+00  max +1.139000e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA without pole                             min -7.959624e+00  max +1.108212e+01  sig(+,-,0)=(4, 2, 0)
+  tau0: NearB_eta                                            min -1.024120e-02  max +3.701110e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: NearB_0                                              min -4.313525e-01  max +5.553790e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: Pole_0 + 2 NearB_eta                                 min -2.038284e-02  max +1.135395e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearB                                          min +5.181574e-03  max +1.122234e+01  sig(+,-,0)=(6, 0, 0)
+  tau0: Joint NearB without pole                             min -7.830112e+00  max +1.093013e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: FarB_eta                                             min +3.916339e-06  max +5.963234e+00  sig(+,-,0)=(6, 0, 0)
+  tau0: FarB_0                                               min +3.749173e-06  max +8.370995e+00  sig(+,-,0)=(6, 0, 0)
+  tau0: Joint FarB                                           min +1.189993e-05  max +1.896210e+01  sig(+,-,0)=(6, 0, 0)
+  tau0: Joint FarA = 3 Kfar                                  min +1.053927e-05  max +1.656719e+01  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Knear                                            min -1.142982e+00  max +1.875083e-12  sig(+,-,0)=(0, 3, 3)
+  tau0_108: Kfar (=FarA)                                     min +3.571996e-01  max +5.644486e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: NearA_eta                                        min -1.889568e+00  max +1.247953e+00  sig(+,-,0)=(2, 4, 0)
+  tau0_108: NearA_0                                          min -3.358729e+00  max +3.910669e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -8.912095e+00  max +3.910635e+00  sig(+,-,0)=(2, 4, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -3.681628e+00  max +9.794405e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -5.993687e+00  max +5.764357e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA without pole                         min -9.761821e+00  max +5.723373e+00  sig(+,-,0)=(2, 4, 0)
+  tau0_108: NearB_eta                                        min -5.628201e-01  max +2.038961e-02  sig(+,-,0)=(2, 1, 3)
+  tau0_108: NearB_0                                          min -2.802130e+00  max +8.072658e-01  sig(+,-,0)=(2, 1, 3)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -3.782737e-05  max +8.595889e+00  sig(+,-,0)=(2, 1, 3)
+  tau0_108: Joint NearB                                      min -3.666148e+00  max +5.863739e-01  sig(+,-,0)=(2, 1, 3)
+  tau0_108: Joint NearB without pole                         min -1.281743e+01  max +1.637175e-02  sig(+,-,0)=(1, 2, 3)
+  tau0_108: FarB_eta                                         min +3.332696e-01  max +6.501128e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: FarB_0                                           min +7.014486e-01  max +8.969244e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Joint FarB                                       min +5.523338e+00  max +2.103582e+01  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +1.071599e+00  max +1.693346e+01  sig(+,-,0)=(6, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.43505724919735905
+  tau0: NearA_eta lowest eigenvalue                                                -0.6458914121430465
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             2
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -1.2239009098600586
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.03339041505999174
+  tau0: NearB_eta lowest eigenvalue                                                -0.010241203214716318
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             1
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.020382550147638276
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -1.3135915425270055
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      0.008074248497219532
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          6.416419984893384
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       0.9460129348271581
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              0.3660793622687312
+  tau0_108: NearA_eta lowest eigenvalue                                            -1.8895677698575728
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         4
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -3.647668041442233
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              9.719978376960052
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.5628201096923234
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         1
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -3.337850337659006e-05
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -5.45146989612049
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.19964006335668646
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      6.416419984893384
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -3.8626662078235987
+  multiplier eta: argmin                                                           1.632212439103176
+  multiplier eta: |{m<0}| in [0,tau0]                                              1.5196243749029956
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      0.9259788633353417
+  multiplier 0: min on [0,tau0]                                                    -30.113171334328722
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.5002098055626685
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        1.5234958533766487
+  multiplier joint: min on [0,tau0]                                                -37.18825455574022
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.1030066628676183
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    1.2814612291232264
+=== p=20021 N=185 L=5.2204 basis=thesis M=6 cond(Nm)=8.7e+06
+  W_0                                                        min +4.403779e-03  max +6.224786e+00  sig(+,-,0)=(6, 0, 0)
+  W_eta                                                      min +1.288435e-06  max +6.995436e+00  sig(+,-,0)=(6, 0, 0)
+  W_joint                                                    min +5.152432e-01  max +1.866798e+01  sig(+,-,0)=(6, 0, 0)
+  W_c                                                        min +3.649989e-03  max +7.632383e+00  sig(+,-,0)=(6, 0, 0)
+  3W_c - joint                                               min -5.422960e+00  max +2.166502e+01  sig(+,-,0)=(3, 3, 0)
+  Pole_0                                                     min -1.636540e-10  max +1.738233e+01  sig(+,-,0)=(1, 0, 5)
+  Arch_108                                                   min -1.269626e+00  max +5.105189e+00  sig(+,-,0)=(5, 1, 0)
+  Comb_eta                                                   min -3.435179e+00  max +3.529345e+00  sig(+,-,0)=(3, 3, 0)
+  Comb_0                                                     min -4.034368e+00  max +1.615265e+01  sig(+,-,0)=(3, 3, 0)
+  tau0: Knear                                                min -1.323413e+00  max +3.963975e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: Kfar (=FarA)                                         min +3.664087e-09  max +3.752810e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: NearA_eta                                            min -8.455273e-01  max +6.403217e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: NearA_0                                              min -1.633787e-01  max +5.726124e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: NearA_0 - Pole_0                                     min -1.707104e+01  max +5.629310e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -1.519981e+00  max +1.928443e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -6.261541e-01  max +1.739451e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA without pole                             min -1.679423e+01  max +1.706205e+01  sig(+,-,0)=(4, 2, 0)
+  tau0: NearB_eta                                            min -1.933874e-01  max +6.295285e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: NearB_0                                              min -6.388378e-01  max +5.720953e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: Pole_0 + 2 NearB_eta                                 min -3.509179e-01  max +1.926186e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearB                                          min -1.827490e-01  max +1.709751e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearB without pole                             min -1.677479e+01  max +1.680028e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: FarB_eta                                             min +4.330536e-09  max +2.980524e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: FarB_0                                               min +1.801275e-09  max +5.145991e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: Joint FarB                                           min +1.131565e-08  max +1.101372e+01  sig(+,-,0)=(5, 0, 1)
+  tau0: Joint FarA = 3 Kfar                                  min +1.099226e-08  max +1.125843e+01  sig(+,-,0)=(5, 0, 1)
+  tau0_108: Knear                                            min -1.479821e+00  max +8.444371e-13  sig(+,-,0)=(0, 3, 3)
+  tau0_108: Kfar (=FarA)                                     min +1.556994e-01  max +5.108963e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: NearA_eta                                        min -3.531422e+00  max +3.358291e+00  sig(+,-,0)=(2, 4, 0)
+  tau0_108: NearA_0                                          min -3.901328e+00  max +3.985288e+00  sig(+,-,0)=(4, 2, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -1.752046e+01  max +3.955728e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -7.012961e+00  max +1.754843e+01  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -9.763869e+00  max +7.996674e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA without pole                         min -1.810055e+01  max +7.734213e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: NearB_eta                                        min -3.831355e-02  max +8.041426e-02  sig(+,-,0)=(1, 2, 3)
+  tau0_108: NearB_0                                          min -4.583706e+00  max +2.580593e+00  sig(+,-,0)=(2, 2, 2)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -6.615765e-02  max +1.753264e+01  sig(+,-,0)=(2, 1, 3)
+  tau0_108: Joint NearB                                      min -4.560314e+00  max +2.641980e+00  sig(+,-,0)=(2, 2, 2)
+  tau0_108: Joint NearB without pole                         min -1.983197e+01  max +5.373911e-01  sig(+,-,0)=(1, 3, 2)
+  tau0_108: FarB_eta                                         min -5.334650e-02  max +6.993399e+00  sig(+,-,0)=(5, 1, 0)
+  tau0_108: FarB_0                                           min +1.233088e-01  max +6.796080e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Joint FarB                                       min +2.119703e+00  max +1.853129e+01  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +4.670983e-01  max +1.532689e+01  sig(+,-,0)=(6, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  1.8167177397794168
+  tau0: NearA_eta lowest eigenvalue                                                -0.8455273281099865
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             1
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -1.5041484724876923
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  1.5456792247626743
+  tau0: NearB_eta lowest eigenvalue                                                -0.19338740555272635
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             2
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.35014652867205637
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -0.18633807423380533
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      0.3085505957949781
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          2.494975300877254
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       1.0261531500544734
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              0.19284312525908756
+  tau0_108: NearA_eta lowest eigenvalue                                            -3.5314220801427125
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         4
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -6.995775460965331
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              0.7769281280734474
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.03831355460862217
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         2
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -0.06602104704579934
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -9.6709959808443
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.11682481829041658
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      2.494975300877254
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -5.084935161578201
+  multiplier eta: argmin                                                           5.284720197820765
+  multiplier eta: |{m<0}| in [0,tau0]                                              2.3379320370506766
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      1.942460158593233
+  multiplier 0: min on [0,tau0]                                                    -57.94024555098377
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.7624959662971675
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        2.295207160759075
+  multiplier joint: min on [0,tau0]                                                -56.851295100241344
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.025641680204924
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    1.6829951414445812
+=== p=50021 N=463 L=6.1377 basis=thesis M=6 cond(Nm)=5.2e+06
+  W_0                                                        min +1.855767e-04  max +8.984108e+00  sig(+,-,0)=(6, 0, 0)
+  W_eta                                                      min +2.121498e-07  max +6.925527e+00  sig(+,-,0)=(6, 0, 0)
+  W_joint                                                    min +1.052885e-01  max +1.988384e+01  sig(+,-,0)=(6, 0, 0)
+  W_c                                                        min +2.975986e-04  max +7.982352e+00  sig(+,-,0)=(6, 0, 0)
+  3W_c - joint                                               min -6.272194e+00  max +2.332951e+01  sig(+,-,0)=(3, 3, 0)
+  Pole_0                                                     min -4.369797e-09  max +2.552010e+01  sig(+,-,0)=(1, 0, 5)
+  Arch_108                                                   min -1.518570e+00  max +4.830524e+00  sig(+,-,0)=(5, 1, 0)
+  Comb_eta                                                   min -3.380630e+00  max +2.924627e+00  sig(+,-,0)=(3, 3, 0)
+  Comb_0                                                     min -5.479976e+00  max +2.331371e+01  sig(+,-,0)=(3, 3, 0)
+  tau0: Knear                                                min -1.548926e+00  max +3.912587e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: Kfar (=FarA)                                         min +9.751016e-12  max +2.741284e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: NearA_eta                                            min -3.746581e-01  max +6.568037e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: NearA_0                                              min -8.047744e-01  max +8.241747e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: NearA_0 - Pole_0                                     min -2.443779e+01  max +7.357412e+00  sig(+,-,0)=(4, 2, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -5.753044e-01  max +2.644870e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -4.294309e-01  max +1.834987e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearA without pole                             min -2.420121e+01  max +1.830384e+01  sig(+,-,0)=(4, 2, 0)
+  tau0: NearB_eta                                            min -1.795500e-01  max +6.692865e+00  sig(+,-,0)=(4, 1, 1)
+  tau0: NearB_0                                              min -2.480781e-01  max +7.531492e+00  sig(+,-,0)=(5, 1, 0)
+  tau0: Pole_0 + 2 NearB_eta                                 min -3.398997e-01  max +2.668209e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearB                                          min -4.501094e-01  max +1.798173e+01  sig(+,-,0)=(5, 1, 0)
+  tau0: Joint NearB without pole                             min -2.415088e+01  max +1.795468e+01  sig(+,-,0)=(4, 2, 0)
+  tau0: FarB_eta                                             min +4.872513e-12  max +2.774063e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: FarB_0                                               min -9.473367e-07  max +3.381831e+00  sig(+,-,0)=(4, 1, 1)
+  tau0: Joint FarB                                           min +1.723958e-11  max +8.162692e+00  sig(+,-,0)=(5, 0, 1)
+  tau0: Joint FarA = 3 Kfar                                  min +2.925293e-11  max +8.223853e+00  sig(+,-,0)=(5, 0, 1)
+  tau0_108: Knear                                            min -1.666511e+00  max +3.300003e-13  sig(+,-,0)=(0, 3, 3)
+  tau0_108: Kfar (=FarA)                                     min +8.968799e-02  max +4.835093e+00  sig(+,-,0)=(6, 0, 0)
+  tau0_108: NearA_eta                                        min -2.936184e+00  max +3.344919e+00  sig(+,-,0)=(2, 4, 0)
+  tau0_108: NearA_0                                          min -3.611787e+00  max +6.182900e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -2.484678e+01  max +5.351016e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -5.655208e+00  max +2.529838e+01  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -8.229733e+00  max +7.888022e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: Joint NearA without pole                         min -2.553629e+01  max +7.877573e+00  sig(+,-,0)=(3, 3, 0)
+  tau0_108: NearB_eta                                        min -2.306367e-01  max +2.940206e-01  sig(+,-,0)=(2, 1, 3)
+  tau0_108: NearB_0                                          min -3.736329e+00  max +5.746317e+00  sig(+,-,0)=(3, 2, 1)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -2.298853e-04  max +2.518110e+01  sig(+,-,0)=(3, 1, 2)
+  tau0_108: Joint NearB                                      min -3.469703e+00  max +5.586138e+00  sig(+,-,0)=(3, 2, 1)
+  tau0_108: Joint NearB without pole                         min -2.635898e+01  max +3.067284e+00  sig(+,-,0)=(2, 2, 2)
+  tau0_108: FarB_eta                                         min -2.594263e-01  max +6.925372e+00  sig(+,-,0)=(5, 1, 0)
+  tau0_108: FarB_0                                           min -3.135666e-01  max +7.340493e+00  sig(+,-,0)=(5, 1, 0)
+  tau0_108: Joint FarB                                       min +8.247364e-01  max +1.963162e+01  sig(+,-,0)=(6, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +2.690640e-01  max +1.450528e+01  sig(+,-,0)=(6, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  5.479001645515848
+  tau0: NearA_eta lowest eigenvalue                                                -0.3746580552519463
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             1
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.5709332155224206
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  1.12497609344327
+  tau0: NearB_eta lowest eigenvalue                                                -0.1795500128873265
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             1
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.33958344468251794
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -0.2761193017975175
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      -0.38533248509891366
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          2.7364172086024974
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       inf
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              1.358878169849344
+  tau0_108: NearA_eta lowest eigenvalue                                            -2.936184417241093
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         4
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -5.61662924845754
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              22.646174151397602
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.23063670825489502
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         1
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -0.00022238616869294965
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -8.186198227460602
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.03414182355307761
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      2.7364172086024974
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -4.657757166448189
+  multiplier eta: argmin                                                           5.3155403941660655
+  multiplier eta: |{m<0}| in [0,tau0]                                              2.4124665935183938
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      2.3566170269079234
+  multiplier 0: min on [0,tau0]                                                    -82.78898311055815
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.7323047535507503
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        2.6690508056024034
+  multiplier joint: min on [0,tau0]                                                -87.96988483009171
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.080363253307805
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    2.032202011862327
+=== p=5003 N=46 L=3.8286 basis=cosine M=16 cond(Nm)=4.7e+01
+  W_0                                                        min +5.283204e-01  max +1.299490e+01  sig(+,-,0)=(16, 0, 0)
+  W_eta                                                      min +3.010268e-04  max +8.878903e+00  sig(+,-,0)=(16, 0, 0)
+  W_joint                                                    min +2.160562e+00  max +2.718433e+01  sig(+,-,0)=(16, 0, 0)
+  W_c                                                        min +1.356927e+00  max +8.657913e+00  sig(+,-,0)=(16, 0, 0)
+  3W_c - joint                                               min -5.491930e+00  max +1.751840e+01  sig(+,-,0)=(7, 6, 3)
+  Pole_0                                                     min -6.123904e-16  max +9.870808e+00  sig(+,-,0)=(1, 0, 15)
+  Arch_108                                                   min -7.592832e-01  max +7.571054e+00  sig(+,-,0)=(15, 1, 0)
+  Comb_eta                                                   min -2.139462e+00  max +2.052598e+00  sig(+,-,0)=(8, 8, 0)
+  Comb_0                                                     min -6.155371e+00  max +8.149166e+00  sig(+,-,0)=(10, 6, 0)
+  tau0: Knear                                                min -8.541385e-01  max +4.003666e+00  sig(+,-,0)=(7, 1, 8)
+  tau0: Kfar (=FarA)                                         min +9.992422e-09  max +7.566653e+00  sig(+,-,0)=(15, 0, 1)
+  tau0: NearA_eta                                            min -1.660323e+00  max +3.729014e+00  sig(+,-,0)=(9, 7, 0)
+  tau0: NearA_0                                              min -5.852884e+00  max +6.203927e+00  sig(+,-,0)=(8, 8, 0)
+  tau0: NearA_0 - Pole_0                                     min -8.637910e+00  max +6.200239e+00  sig(+,-,0)=(8, 8, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -3.310249e+00  max +1.144339e+01  sig(+,-,0)=(9, 7, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -4.202218e+00  max +1.146470e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: Joint NearA without pole                             min -8.076441e+00  max +1.119999e+01  sig(+,-,0)=(9, 7, 0)
+  tau0: NearB_eta                                            min -1.563428e-02  max +3.707863e+00  sig(+,-,0)=(6, 2, 8)
+  tau0: NearB_0                                              min -4.402610e-01  max +5.575220e+00  sig(+,-,0)=(6, 2, 8)
+  tau0: Pole_0 + 2 NearB_eta                                 min -3.059073e-02  max +1.142187e+01  sig(+,-,0)=(7, 1, 8)
+  tau0: Joint NearB                                          min -4.333752e-08  max +1.123987e+01  sig(+,-,0)=(7, 1, 8)
+  tau0: Joint NearB without pole                             min -8.038186e+00  max +1.096257e+01  sig(+,-,0)=(6, 1, 9)
+  tau0: FarB_eta                                             min +1.063390e-08  max +8.828800e+00  sig(+,-,0)=(15, 0, 1)
+  tau0: FarB_0                                               min +7.254070e-09  max +1.299449e+01  sig(+,-,0)=(15, 0, 1)
+  tau0: Joint FarB                                           min +3.466224e-08  max +2.709203e+01  sig(+,-,0)=(16, 0, 0)
+  tau0: Joint FarA = 3 Kfar                                  min +2.997727e-08  max +2.269996e+01  sig(+,-,0)=(15, 0, 1)
+  tau0_108: Knear                                            min -1.152619e+00  max +4.808796e-17  sig(+,-,0)=(0, 3, 13)
+  tau0_108: Kfar (=FarA)                                     min +3.494214e-01  max +7.571290e+00  sig(+,-,0)=(16, 0, 0)
+  tau0_108: NearA_eta                                        min -2.059931e+00  max +2.139219e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: NearA_0                                          min -5.861110e+00  max +6.160167e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -9.175155e+00  max +6.155314e+00  sig(+,-,0)=(6, 10, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -4.007143e+00  max +9.978357e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -6.079728e+00  max +6.762903e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Joint NearA without pole                         min -9.944045e+00  max +6.762608e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: NearB_eta                                        min -5.709662e-01  max +2.117694e-02  sig(+,-,0)=(2, 1, 13)
+  tau0_108: NearB_0                                          min -2.802285e+00  max +8.545292e-01  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -4.063612e-05  max +8.729103e+00  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Joint NearB                                      min -3.667927e+00  max +6.205403e-01  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Joint NearB without pole                         min -1.293519e+01  max +1.705856e-02  sig(+,-,0)=(1, 2, 13)
+  tau0_108: FarB_eta                                         min +3.306430e-01  max +8.880326e+00  sig(+,-,0)=(16, 0, 0)
+  tau0_108: FarB_0                                           min +3.523328e-01  max +1.299477e+01  sig(+,-,0)=(16, 0, 0)
+  tau0_108: Joint FarB                                       min +5.320931e+00  max +2.717863e+01  sig(+,-,0)=(16, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +1.048264e+00  max +2.271387e+01  sig(+,-,0)=(16, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.03965488797591952
+  tau0: NearA_eta lowest eigenvalue                                                -1.660323049078363
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             7
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -3.3065741501992827
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.15386907851936343
+  tau0: NearB_eta lowest eigenvalue                                                -0.015634278717349213
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             2
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.0305877954773946
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -4.199922785090913
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      -1.1625107185183183e-08
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          6.1691608492322345
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       1.0377068089842192
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              0.39416182018522544
+  tau0_108: NearA_eta lowest eigenvalue                                            -2.0599310316618897
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         9
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -3.963948827369958
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              9.869130919392381
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.5709662008881978
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         1
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -3.58578726565726e-05
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -5.506293216669727
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.20833051958808724
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      6.1691608492322345
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -3.8626662078235987
+  multiplier eta: argmin                                                           1.632212439103176
+  multiplier eta: |{m<0}| in [0,tau0]                                              1.5196243749029956
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      0.9259788633353417
+  multiplier 0: min on [0,tau0]                                                    -30.113171334328722
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.5002098055626685
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        1.5234958533766487
+  multiplier joint: min on [0,tau0]                                                -37.18825455574022
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.1030066628676183
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    1.2814612291232264
+=== p=20021 N=185 L=5.2204 basis=cosine M=16 cond(Nm)=1.7e+01
+  W_0                                                        min +1.424149e-05  max +1.545905e+01  sig(+,-,0)=(16, 0, 0)
+  W_eta                                                      min +5.834599e-10  max +9.207169e+00  sig(+,-,0)=(15, 0, 1)
+  W_joint                                                    min +5.036832e-01  max +2.907342e+01  sig(+,-,0)=(16, 0, 0)
+  W_c                                                        min +1.623514e-04  max +8.822837e+00  sig(+,-,0)=(16, 0, 0)
+  3W_c - joint                                               min -6.160197e+00  max +2.173691e+01  sig(+,-,0)=(9, 7, 0)
+  Pole_0                                                     min -1.341987e-15  max +1.755566e+01  sig(+,-,0)=(1, 0, 15)
+  Arch_108                                                   min -1.276861e+00  max +6.940894e+00  sig(+,-,0)=(15, 1, 0)
+  Comb_eta                                                   min -3.472001e+00  max +3.855779e+00  sig(+,-,0)=(8, 8, 0)
+  Comb_0                                                     min -8.968030e+00  max +1.642621e+01  sig(+,-,0)=(8, 8, 0)
+  tau0: Knear                                                min -1.329374e+00  max +4.209335e+00  sig(+,-,0)=(8, 1, 7)
+  tau0: Kfar (=FarA)                                         min +3.121658e-12  max +6.932853e+00  sig(+,-,0)=(14, 0, 2)
+  tau0: NearA_eta                                            min -3.585841e+00  max +6.539758e+00  sig(+,-,0)=(10, 6, 0)
+  tau0: NearA_0                                              min -6.268770e+00  max +9.017863e+00  sig(+,-,0)=(9, 7, 0)
+  tau0: NearA_0 - Pole_0                                     min -1.733189e+01  max +9.002196e+00  sig(+,-,0)=(9, 7, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -7.153139e+00  max +1.971191e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -6.553826e+00  max +1.783102e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: Joint NearA without pole                             min -1.698528e+01  max +1.749479e+01  sig(+,-,0)=(9, 7, 0)
+  tau0: NearB_eta                                            min -2.008227e-01  max +6.548055e+00  sig(+,-,0)=(6, 3, 7)
+  tau0: NearB_0                                              min -7.456921e-01  max +5.726596e+00  sig(+,-,0)=(6, 4, 6)
+  tau0: Pole_0 + 2 NearB_eta                                 min -3.654928e-01  max +1.966500e+01  sig(+,-,0)=(7, 2, 7)
+  tau0: Joint NearB                                          min -2.028025e-01  max +1.781282e+01  sig(+,-,0)=(7, 2, 7)
+  tau0: Joint NearB without pole                             min -1.691266e+01  max +1.747435e+01  sig(+,-,0)=(6, 3, 7)
+  tau0: FarB_eta                                             min +2.918639e-12  max +9.104786e+00  sig(+,-,0)=(14, 0, 2)
+  tau0: FarB_0                                               min -1.847251e-02  max +1.544628e+01  sig(+,-,0)=(13, 1, 2)
+  tau0: Joint FarB                                           min +6.570583e-12  max +2.907031e+01  sig(+,-,0)=(15, 0, 1)
+  tau0: Joint FarA = 3 Kfar                                  min +9.369843e-12  max +2.079856e+01  sig(+,-,0)=(15, 0, 1)
+  tau0_108: Knear                                            min -1.485243e+00  max +1.590530e-17  sig(+,-,0)=(0, 3, 13)
+  tau0_108: Kfar (=FarA)                                     min +1.534091e-01  max +6.941229e+00  sig(+,-,0)=(16, 0, 0)
+  tau0_108: NearA_eta                                        min -3.858656e+00  max +3.399020e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: NearA_0                                          min -6.271397e+00  max +8.980010e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -1.779085e+01  max +8.967827e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -7.661625e+00  max +1.789010e+01  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -1.005183e+01  max +9.515639e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: Joint NearA without pole                         min -1.827912e+01  max +9.508971e+00  sig(+,-,0)=(7, 9, 0)
+  tau0_108: NearB_eta                                        min -3.870154e-02  max +8.158300e-02  sig(+,-,0)=(1, 2, 13)
+  tau0_108: NearB_0                                          min -4.583984e+00  max +2.656001e+00  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -6.720483e-02  max +1.770858e+01  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Joint NearB                                      min -4.560804e+00  max +2.719181e+00  sig(+,-,0)=(2, 1, 13)
+  tau0_108: Joint NearB without pole                         min -1.993853e+01  max +5.475225e-01  sig(+,-,0)=(1, 2, 13)
+  tau0_108: FarB_eta                                         min -5.574046e-02  max +9.207004e+00  sig(+,-,0)=(15, 1, 0)
+  tau0_108: FarB_0                                           min -1.874678e-01  max +1.545003e+01  sig(+,-,0)=(15, 1, 0)
+  tau0_108: Joint FarB                                       min +2.047657e+00  max +2.907277e+01  sig(+,-,0)=(16, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +4.602274e-01  max +2.082369e+01  sig(+,-,0)=(16, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.06334889032383187
+  tau0: NearA_eta lowest eigenvalue                                                -3.5858406280640205
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             6
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -7.145496134095008
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  1.5189105434375698
+  tau0: NearB_eta lowest eigenvalue                                                -0.20082273640476742
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             3
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.36469249980678764
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -6.496870891462802
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      -0.021546944785076665
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          2.3164820787906466
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       inf
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              0.1981471583448379
+  tau0_108: NearA_eta lowest eigenvalue                                            -3.8586562419525663
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         9
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -7.640138064267299
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              0.7545168231616733
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.03870154471497723
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         2
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -0.06707111664306006
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -9.93038152875333
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.12168784782941496
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      2.3164820787906466
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -5.084935161578201
+  multiplier eta: argmin                                                           5.284720197820765
+  multiplier eta: |{m<0}| in [0,tau0]                                              2.3379320370506766
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      1.942460158593233
+  multiplier 0: min on [0,tau0]                                                    -57.94024555098377
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.7624959662971675
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        2.295207160759075
+  multiplier joint: min on [0,tau0]                                                -56.851295100241344
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.025641680204924
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    1.6829951414445812
+=== p=50021 N=463 L=6.1377 basis=cosine M=16 cond(Nm)=1.1e+01
+  W_0                                                        min +4.644727e-10  max +1.638772e+01  sig(+,-,0)=(15, 0, 1)
+  W_eta                                                      min -3.385364e-14  max +9.178179e+00  sig(+,-,0)=(14, 0, 2)
+  W_joint                                                    min +8.333676e-03  max +3.062610e+01  sig(+,-,0)=(16, 0, 0)
+  W_c                                                        min +7.503101e-10  max +8.963920e+00  sig(+,-,0)=(15, 0, 1)
+  3W_c - joint                                               min -1.248185e+01  max +2.336818e+01  sig(+,-,0)=(8, 8, 0)
+  Pole_0                                                     min -5.776268e-16  max +2.570862e+01  sig(+,-,0)=(1, 0, 15)
+  Arch_108                                                   min -1.522677e+00  max +6.611571e+00  sig(+,-,0)=(15, 1, 0)
+  Comb_eta                                                   min -3.824613e+00  max +4.624529e+00  sig(+,-,0)=(7, 9, 0)
+  Comb_0                                                     min -9.838964e+00  max +2.356183e+01  sig(+,-,0)=(8, 8, 0)
+  tau0: Knear                                                min -1.560951e+00  max +4.265572e+00  sig(+,-,0)=(9, 1, 6)
+  tau0: Kfar (=FarA)                                         min -2.197443e-13  max +6.600003e+00  sig(+,-,0)=(14, 0, 2)
+  tau0: NearA_eta                                            min -3.727999e+00  max +7.397308e+00  sig(+,-,0)=(9, 6, 1)
+  tau0: NearA_0                                              min -5.960052e+00  max +9.853185e+00  sig(+,-,0)=(9, 7, 0)
+  tau0: NearA_0 - Pole_0                                     min -2.468838e+01  max +9.853052e+00  sig(+,-,0)=(9, 7, 0)
+  tau0: Pole_0 + 2 NearA_eta                                 min -7.327756e+00  max +2.686114e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: Joint NearA = NearA_0 + 2 NearA_eta                  min -7.932760e+00  max +2.013084e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: Joint NearA without pole                             min -2.443070e+01  max +1.999679e+01  sig(+,-,0)=(10, 6, 0)
+  tau0: NearB_eta                                            min -1.800825e-01  max +7.336440e+00  sig(+,-,0)=(7, 4, 5)
+  tau0: NearB_0                                              min -7.854545e-01  max +7.748476e+00  sig(+,-,0)=(7, 4, 5)
+  tau0: Pole_0 + 2 NearB_eta                                 min -3.442430e-01  max +2.691143e+01  sig(+,-,0)=(7, 3, 6)
+  tau0: Joint NearB                                          min -6.881647e-01  max +2.008148e+01  sig(+,-,0)=(9, 2, 5)
+  tau0: Joint NearB without pole                             min -2.438437e+01  max +1.995606e+01  sig(+,-,0)=(8, 3, 5)
+  tau0: FarB_eta                                             min -3.288189e-02  max +9.177729e+00  sig(+,-,0)=(13, 1, 2)
+  tau0: FarB_0                                               min -1.604519e-01  max +1.636444e+01  sig(+,-,0)=(11, 3, 2)
+  tau0: Joint FarB                                           min -5.382705e-12  max +3.052566e+01  sig(+,-,0)=(14, 0, 2)
+  tau0: Joint FarA = 3 Kfar                                  min -6.536176e-13  max +1.980001e+01  sig(+,-,0)=(14, 0, 2)
+  tau0_108: Knear                                            min -1.669975e+00  max +4.507955e-17  sig(+,-,0)=(0, 3, 13)
+  tau0_108: Kfar (=FarA)                                     min +8.869970e-02  max +6.611977e+00  sig(+,-,0)=(16, 0, 0)
+  tau0_108: NearA_eta                                        min -4.628913e+00  max +3.824549e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: NearA_0                                          min -5.986221e+00  max +9.841558e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: NearA_0 - Pole_0                                 min -2.509081e+01  max +9.838911e+00  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Pole_0 + 2 NearA_eta                             min -9.166345e+00  max +2.564017e+01  sig(+,-,0)=(9, 7, 0)
+  tau0_108: Joint NearA = NearA_0 + 2 NearA_eta              min -1.133855e+01  max +1.100650e+01  sig(+,-,0)=(8, 8, 0)
+  tau0_108: Joint NearA without pole                         min -2.570264e+01  max +1.099804e+01  sig(+,-,0)=(8, 8, 0)
+  tau0_108: NearB_eta                                        min -2.333408e-01  max +2.950274e-01  sig(+,-,0)=(2, 1, 13)
+  tau0_108: NearB_0                                          min -3.737417e+00  max +5.849029e+00  sig(+,-,0)=(3, 1, 12)
+  tau0_108: Pole_0 + 2 NearB_eta                             min -2.346371e-04  max +2.536204e+01  sig(+,-,0)=(3, 1, 12)
+  tau0_108: Joint NearB                                      min -3.470297e+00  max +5.684563e+00  sig(+,-,0)=(3, 1, 12)
+  tau0_108: Joint NearB without pole                         min -2.647836e+01  max +3.097971e+00  sig(+,-,0)=(2, 2, 12)
+  tau0_108: FarB_eta                                         min -2.742648e-01  max +9.178179e+00  sig(+,-,0)=(15, 1, 0)
+  tau0_108: FarB_0                                           min -7.553481e-01  max +1.637306e+01  sig(+,-,0)=(15, 1, 0)
+  tau0_108: Joint FarB                                       min +3.556075e-02  max +3.058738e+01  sig(+,-,0)=(16, 0, 0)
+  tau0_108: Joint FarA = 3 Kfar                              min +2.660991e-01  max +1.983593e+01  sig(+,-,0)=(16, 0, 0)
+  tau0: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                                  0.5626241790070485
+  tau0: NearA_eta lowest eigenvalue                                                -3.7279992530862884
+  tau0: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             6
+  tau0: NearA: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)                -7.2908683429921775
+  tau0: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                                  1.0558098032204708
+  tau0: NearB_eta lowest eigenvalue                                                -0.18008251599844935
+  tau0: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)             4
+  tau0: NearB: pole multiple needed to pay 2 Near_eta                              inf
+  tau0: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)                -0.34401004317703027
+  tau0: pole-blind min of Joint NearA (compressed to M0-perp)                      -7.916469572092058
+  tau0: pole-blind min of Joint NearB (compressed to M0-perp)                      -0.6608486293903971
+  tau0: pole-blind min of W_joint (compressed to M0-perp)                          1.0366174769285832
+  tau0: pole multiple needed for NearA_0 alone                                     inf
+  tau0: pole multiple needed for NearB_0 alone                                     inf
+  tau0: pole multiple needed for Joint NearA                                       inf
+  tau0: pole multiple needed for Joint NearB                                       inf
+  tau0_108: NearA_eta lowest: pole Rayleigh 2(M0.v)^2                              0.38849571263565
+  tau0_108: NearA_eta lowest eigenvalue                                            -4.628913418447116
+  tau0_108: NearA: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         8
+  tau0_108: NearA: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearA: pole-blind min of 2 Near_eta (compressed to M0-perp)            -9.138720833854217
+  tau0_108: NearB_eta lowest: pole Rayleigh 2(M0.v)^2                              22.88488581059376
+  tau0_108: NearB_eta lowest eigenvalue                                            -0.23334083760327476
+  tau0_108: NearB: #neg eigen of 2Near_eta (rank-1 pole can fix at most 1)         1
+  tau0_108: NearB: pole multiple needed to pay 2 Near_eta                          inf
+  tau0_108: NearB: pole-blind min of 2 Near_eta (compressed to M0-perp)            -0.00022699464132335328
+  tau0_108: pole-blind min of Joint NearA (compressed to M0-perp)                  -11.338501350077532
+  tau0_108: pole-blind min of Joint NearB (compressed to M0-perp)                  -0.03488414717392004
+  tau0_108: pole-blind min of W_joint (compressed to M0-perp)                      1.0366174769285832
+  tau0_108: pole multiple needed for NearA_0 alone                                 inf
+  tau0_108: pole multiple needed for NearB_0 alone                                 inf
+  tau0_108: pole multiple needed for Joint NearA                                   inf
+  tau0_108: pole multiple needed for Joint NearB                                   inf
+  multiplier eta: min on [0,tau0]                                                  -4.657757166448189
+  multiplier eta: argmin                                                           5.3155403941660655
+  multiplier eta: |{m<0}| in [0,tau0]                                              2.4124665935183938
+  multiplier eta: L|{m<0}|/(2pi) (even cells)                                      2.3566170269079234
+  multiplier 0: min on [0,tau0]                                                    -82.78898311055815
+  multiplier 0: argmin                                                             0.0
+  multiplier 0: |{m<0}| in [0,tau0]                                                2.7323047535507503
+  multiplier 0: L|{m<0}|/(2pi) (even cells)                                        2.6690508056024034
+  multiplier joint: min on [0,tau0]                                                -87.96988483009171
+  multiplier joint: argmin                                                         0.0
+  multiplier joint: |{m<0}| in [0,tau0]                                            2.080363253307805
+  multiplier joint: L|{m<0}|/(2pi) (even cells)                                    2.032202011862327
+saved joint_weil.json

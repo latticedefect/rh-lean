@@ -1,0 +1,44 @@
+import RHClose.September06HomShellFinite167Row8Col0
+import RHClose.September06HomShellFinite167Row8Col1
+import RHClose.September06HomShellFinite167Row8Col2
+import RHClose.September06HomShellFinite167Row8Col3
+import RHClose.September06HomShellFinite167Row8Col4
+import RHClose.September06HomShellFinite167Row8Col5
+import RHClose.September06HomShellFinite167Row8Col6
+import RHClose.September06HomShellFinite167Row8Col7
+import RHClose.September06HomShellFinite167Row8Col8
+import RHClose.September06HomShellFinite167Row8Col9
+import RHClose.September06HomShellFinite167Row8Col10
+import RHClose.September06HomShellFinite167Row8Col11
+import RHClose.September06HomShellFinite167Row8Col12
+import RHClose.September06HomShellFinite167Row8Col13
+import RHClose.September06HomShellFinite167Row8Col14
+import Mathlib.Tactic.FinCases
+
+namespace RHClose.HomShellFinite167
+
+open RHClose.HomShellData167
+
+theorem certificate_homShell_card_eq_brandt_row_8 :
+    ∀ j, ((homShell (8 : ClassIndex) j).card : ℤ) =
+      2 * ClassicalRH.BrandtData.eichlerWeights j *
+        ClassicalRH.BrandtData.B167 (8 : ClassIndex) j := by
+  intro j
+  fin_cases j
+  exact certificate_homShell_card_eq_brandt_row_8_col_0
+  exact certificate_homShell_card_eq_brandt_row_8_col_1
+  exact certificate_homShell_card_eq_brandt_row_8_col_2
+  exact certificate_homShell_card_eq_brandt_row_8_col_3
+  exact certificate_homShell_card_eq_brandt_row_8_col_4
+  exact certificate_homShell_card_eq_brandt_row_8_col_5
+  exact certificate_homShell_card_eq_brandt_row_8_col_6
+  exact certificate_homShell_card_eq_brandt_row_8_col_7
+  exact certificate_homShell_card_eq_brandt_row_8_col_8
+  exact certificate_homShell_card_eq_brandt_row_8_col_9
+  exact certificate_homShell_card_eq_brandt_row_8_col_10
+  exact certificate_homShell_card_eq_brandt_row_8_col_11
+  exact certificate_homShell_card_eq_brandt_row_8_col_12
+  exact certificate_homShell_card_eq_brandt_row_8_col_13
+  exact certificate_homShell_card_eq_brandt_row_8_col_14
+
+end RHClose.HomShellFinite167

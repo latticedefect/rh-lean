@@ -1,0 +1,105 @@
+{
+  "level": "167",
+  "dimension": 15,
+  "discriminants": [
+    "-15",
+    "-20",
+    "-23",
+    "-35",
+    "-40",
+    "-43"
+  ],
+  "split_at_level": true,
+  "prime_power_T4": "T2^2-2I",
+  "lines": {
+    "kohnen_phi": {
+      "eigenvalues": {
+        "2": "1/2*s - 1/2",
+        "3": "-1/2*s - 1/2",
+        "5": "-1",
+        "7": "1/2*s - 5/2"
+      },
+      "brandt_norm_reference": "-s + 5",
+      "signed_coefficients": {
+        "-15": "-1/2*s - 1/2",
+        "-20": "1",
+        "-23": "1",
+        "-35": "-1",
+        "-40": "1/2*s + 1/2",
+        "-43": "-1/2*s + 1/2"
+      },
+      "cross_minus15_minus20_over_reference": "-1/2*s - 1/2",
+      "norm_minus15_over_reference": "1/2*s + 3/2",
+      "height_ratio_column_in_letter": "conjugate place",
+      "coherent_minus15_plus_minus20_norm_over_reference": "-1/2*s + 3/2",
+      "absolute_coefficient_pair_norm_over_reference_approx": "6.8541019662496845446137605031"
+    },
+    "kohnen_conjugate": {
+      "eigenvalues": {
+        "2": "-1/2*s - 1/2",
+        "3": "1/2*s - 1/2",
+        "5": "-1",
+        "7": "-1/2*s - 5/2"
+      },
+      "brandt_norm_reference": "s + 5",
+      "signed_coefficients": {
+        "-15": "1/2*s - 1/2",
+        "-20": "1",
+        "-23": "1",
+        "-35": "-1",
+        "-40": "-1/2*s + 1/2",
+        "-43": "1/2*s + 1/2"
+      },
+      "cross_minus15_minus20_over_reference": "1/2*s - 1/2",
+      "norm_minus15_over_reference": "-1/2*s + 3/2",
+      "height_ratio_column_in_letter": "matter place",
+      "coherent_minus15_plus_minus20_norm_over_reference": "1/2*s + 3/2",
+      "absolute_coefficient_pair_norm_over_reference_approx": "2.6180339887498948482045868344"
+    }
+  },
+  "golden_affine_laws": [
+    "T3=-T2-I",
+    "T5=-I",
+    "T7=T2-2I"
+  ],
+  "brandt_endpoint_T167_on_golden": "-1",
+  "quadratic_characters_at_q_2_3_5_7": {
+    "-15": {
+      "2": 1,
+      "3": 0,
+      "5": 0,
+      "7": -1
+    },
+    "-20": {
+      "2": 0,
+      "3": 1,
+      "5": 0,
+      "7": 1
+    },
+    "-23": {
+      "2": 1,
+      "3": 1,
+      "5": -1,
+      "7": -1
+    },
+    "-35": {
+      "2": -1,
+      "3": 1,
+      "5": 0,
+      "7": 0
+    },
+    "-40": {
+      "2": 0,
+      "3": -1,
+      "5": 0,
+      "7": 1
+    },
+    "-43": {
+      "2": -1,
+      "3": -1,
+      "5": -1,
+      "7": -1
+    }
+  },
+  "interpretation_boundary": "Brandt norm ratios follow from multiplying one eigenvector by the signed Kohnen coefficients; identifying that vector and its scale with actual Heegner heights is not checked here."
+}

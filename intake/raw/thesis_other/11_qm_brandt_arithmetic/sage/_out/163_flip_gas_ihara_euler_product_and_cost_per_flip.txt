@@ -1,0 +1,55 @@
+(i) THE FLIP GRAPH'S GAS AT 167
+  B out-degree (row sums) = [3] ; B symmetric: False ; Brandt weights w = [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+  A = B diag(w) symmetric: True ; A diagonal = [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+  A row sums (weighted degrees) = [4, 4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  handshake: sum of out-degrees = 45 = 3*15 (odd), so no undirected 3-regular multigraph on 15 vertices exists
+  vertices with weight > 1 (extra automorphisms): [0, 11]
+  Tr(B^m)                                   : [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710]
+  Tr p_m(B), p_m = B p_{m-1} - q p_{m-2}    : [4, 20, 18, 38, 60, 144, 264, 446, 1150, 1762]   (receipt 41 / Ch11 N_{B_k})
+  Tr A_m, A_2 = B^2 - (q+1)I (tailless)     : [4, 5, 14, 18, 42, 106, 204, 302, 886, 1316]
+  -u dlog det(I - uB + 2u^2 I)/du           : [4, -10, 10, -2, 24, 68, 144, 158, 622, 870]
+  Tr p_m(B) - (-u dlog det)                 : [0, 30, 8, 40, 36, 76, 120, 288, 528, 892]
+  Tr A_m    - (-u dlog det)                 : [0, 15, 4, 20, 18, 38, 60, 144, 264, 446]
+  the difference series equals u^2 Tr[(I - uB + 2u^2 I)^{-1}] = u^2 sum_m Tr p_m(B) u^m : True
+  so Tr A_m = [-u dlog det]_m + H*[m=2] + Tr p_{m-2}(B) for m >= 3, with Tr p_k(B) = a_k the
+  Seeley-DeWitt / walk counts {4, 20, 18, 38, 60, 144} of Ch11 11.6.8e-f
+
+  CONTROL: the Petersen graph (3-regular, 10 vertices, 15 edges)
+    det(I - uW) == (1-u^2)^{|E|-|V|} det(I - uA + 2u^2 I) : True
+    N_m from det(I - uW)              : [0, 0, 0, 0, 120, 120, 0, 240, 360, 1320]
+    Tr A_m (tailless convention)      : [0, 0, 0, 0, 120, 120, 120, 360, 600, 1800]
+    Tr p_m(A) (receipt-41 convention) : [0, 10, 0, 10, 120, 130, 240, 490, 840, 2290]
+    N_m == Tr A_m : False ; N_m == Tr p_m(A) : False
+    pi_m = ['0', '0', '0', '0', '24', '20', '0', '30', '40', '120'] ; all nonnegative integers: True
+    Euler product == 1/det(I - uW) to O(u^21) : True
+
+  AT 167, THE SAME QUESTIONS
+    obstruction 1: sum of out-degrees = 3*15 = 45 is odd (no undirected multigraph)
+    obstruction 2: A = B diag(w) has non-constant row sums [3, 4, 5]
+    obstruction 3: A has an odd diagonal entry A_[14,14] = 1 (half a self-loop)
+    pi_m from 1/det(I - uB + 2u^2 I) : ['4', '-7', '2', '2', '4', '12', '20', '20', '68', '86', '139', '378', '664', '1214', '2184', '4034', '7616', '14474', '27940', '52404']
+    all pi_m nonnegative integers: False ; pi_2 = -7
+    formal Euler product with these pi_m == 1/det : True
+    the regular-graph prefactor exponent r - 1 = (q-1)H/2 = 15/2 (half-integer)
+    r-1 = 15/2 : N_1..N_8 = ['4', '5', '10', '13', '24', '83', '144', '173'] pi_1..pi_8 = ['4', '1/2', '2', '2', '4', '12', '20', '20'] ; nonneg integers: False
+    r-1 = 7    : N_1..N_8 = ['4', '4', '10', '12', '24', '82', '144', '172'] pi_1..pi_8 = ['4', '0', '2', '2', '4', '12', '20', '20'] ; nonneg integers: True
+    r-1 = 8    : N_1..N_8 = ['4', '6', '10', '14', '24', '84', '144', '174'] pi_1..pi_8 = ['4', '1', '2', '2', '4', '12', '20', '20'] ; nonneg integers: True
+
+  det(I - uB + 2u^2 I) / [(1-u)(1-2u)] : remainder = 0 ; quotient degree = 28
+  u = 3/10   quotient = 1.504910691839684844 ; prod_f (1 - a_f u + 2u^2) = 1.504910691839674852 ; |diff| = 9.89e-15
+  u = 1/7    quotient = 1.011377006005031554 ; prod_f (1 - a_f u + 2u^2) = 1.011377006005029111 ; |diff| = 2.49e-15
+
+(ii) THE LEPTON DETERMINANT THROUGH THE FLIP-GAS DETERMINANT,  u = t/(1 + 2t^2)
+  p = 167  H = 15 : det(I - uB)|_{u = t/(1+2t^2)} == det(I - tB + 2t^2 I)/(1+2t^2)^H  in QQ(t) : True
+  p = 263  H = 23 : det(I - uB)|_{u = t/(1+2t^2)} == det(I - tB + 2t^2 I)/(1+2t^2)^H  in QQ(t) : True
+  p = 349  H = 29 : det(I - uB)|_{u = t/(1+2t^2)} == det(I - tB + 2t^2 I)/(1+2t^2)^H  in QQ(t) : True
+
+(iii) COST PER FLIP
+  muon  p = 263  n* = 11.079525650466536  -log u = n* log phi = 5.331598759055692 nats = 7.691871089699398 bits
+        log 3 = 1.098612288668110 nats = 1.584962500721156 bits ; excess = 4.232986470387582 nats = 6.106908588978241 bits
+        golden term -log(1 + u - u^2) = -4.801396420595014855e-03 ; -log det(I - uB) = 1.051573964806255986e-02
+  tau   p = 349  n* = 16.944701601623343  -log u = n* log phi = 8.153990782807556 nats = 11.763722065810777 bits
+        log 3 = 1.098612288668110 nats = 1.584962500721156 bits ; excess = 7.055378494139446 nats = 10.178759565089621 bits
+        golden term -log(1 + u - u^2) = -2.874613493920163271e-04 ; -log det(I - uB) = 8.664366824501540561e-04
+  photon: -log u = log 3 = 1.098612288668110 nats = 1.584962500721156 bits (u = 1/3)
+  electron anchor: -log u = 0 nats (u = 1) ; golden term -log(1 + 1 - 1) = 0.000000000000000

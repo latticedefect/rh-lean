@@ -1,0 +1,16 @@
+{"part": "ab", "stage": "octahedron", "t": "0", "min_d2": "2", "degrees": [8], "is_eigen": true, "c": "0", "c_numeric": "0.00000000000000"}
+{"part": "ab", "stage": "small icosahedron", "t": "1/2*sq5 - 1/2", "min_d2": "-2*sq5 + 6", "degrees": [5], "is_eigen": true, "c": "sq5", "c_numeric": "2.23606797749979"}
+{"part": "ab", "stage": "t = 1/2", "t": "1/2", "min_d2": "1", "degrees": [1], "is_eigen": false, "c": null, "c_numeric": null}
+{"part": "ab", "stage": "cuboctahedron", "t": "1", "min_d2": "2", "degrees": [4], "is_eigen": true, "c": "2", "c_numeric": "2.00000000000000"}
+{"part": "ab", "stage": "t = 3/2", "t": "3/2", "min_d2": "7/2", "degrees": [4], "is_eigen": false, "c": null, "c_numeric": null}
+{"part": "ab", "stage": "icosahedron", "t": "1/2*sq5 + 1/2", "min_d2": "4", "degrees": [5], "is_eigen": true, "c": "sq5", "c_numeric": "2.23606797749979"}
+{"part": "c", "c_cubocta": "2", "c_icosa": "sq5", "gap": "sq5 - 2", "gap_numeric": "0.236067977499790"}
+{"part": "d", "test": "gap == sqrt5 - 2", "holds": true}
+{"part": "d", "test": "gap == 1/phi^3  (unit_obstruction)", "holds": true}
+{"part": "d", "test": "norm(gap) == 1", "holds": false}
+{"part": "d", "test": "wedge_identity: 1/3 - 1/(2phi) == 1/(6 phi^4)", "holds": true}
+{"part": "d", "test": "gap == 6*phi*wedge", "holds": true}
+{"part": "d", "test": "phi^4 + phi^-4 == 7", "holds": true}
+{"part": "d_values", "inv_phi3": "0.236067977499790", "wedge": "0.0243163389583859", "gap_over_wedge": "3*sq5 + 3", "gap_over_wedge_num": "9.70820393249937", "gap_norm": "-1"}
+{"part": "e", "stage": "cuboctahedron", "charpoly": "(x - 4) * (x - 2)^3 * x^3 * (x + 2)^5", "linear_eigenvalue": "2"}
+{"part": "e", "stage": "icosahedron", "charpoly": "(x - 5) * (x - sq5)^3 * (x + sq5)^3 * (x + 1)^5", "linear_eigenvalue": "sq5"}

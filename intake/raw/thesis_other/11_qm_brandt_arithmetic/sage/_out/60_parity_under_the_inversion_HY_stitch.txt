@@ -1,0 +1,40 @@
+=== 1. parity decomposition under iota: u -> 1/(qu) ===
+  z+ = 1/u + qu :  iota(z+) = (2*u^2 + 1)/u    even?  True
+  z- = 1/u - qu :  iota(z-) = (2*u^2 - 1)/u    odd?   True
+
+=== 2. where does the ODD part vanish? ===
+  z- = 0  <=>  numerator -2*u^2 + 1 = 0  <=>  q u^2 = 1  <=>  |u| = 1/sqrt q
+  1/sqrt q = 0.70710678118654752440  = the Ramanujan circle radius
+  Hartnoll-Yang: xi is ODD under s -> 1-s, so xi(1/2) = 0  (their eq 18).
+  Here:          z- is ODD under the same involution, so z- = 0 on |u| = 1/sqrt q.
+  -> the fixed locus of the involution IS the zero locus of its odd eigenvector.
+
+=== 3. z- on the critical line s = 1/2 + i gamma ===
+  u = q^(-1/2 - i gamma), so
+  z- = q^(1/2 + i gamma) - q * q^(-1/2 - i gamma) = sqrt q (q^{i gamma} - q^{-i gamma})
+     = 2 i sqrt q  sin(gamma log q)     -- purely imaginary
+  closed form verified on 61 points, max |lhs - rhs| : 2.78e-60
+  zeros of z- on the critical line: gamma = n pi / log q, spacing = 4.53236014182719381
+  the imaginary PERIOD of z is 2 pi / log q = 9.06472028365438762
+  -> the odd part's zeros sit on the HALF-period lattice.
+
+=== 4. the period vs Hartnoll-Yang's primon frequency omega_p = log p (their eq 80) ===
+    p        omega_p = log p period 2 pi i / omega_p              1/omega_p
+    2   0.693147180559945309    9.06472028365438762    1.44269504088896341
+    3    1.09861228866810969    5.71920173476025454   0.910239226626837394
+    5    1.60943791243410037    3.90396253166234280   0.621334934559611811
+    7    1.94591014905531331    3.22891851416156231   0.513898342369750693
+   11    2.39789527279837054    2.62029179441479073   0.417032391424246331
+   13    2.56494935746153674    2.44963327985465201   0.389871245251280062
+  -> our imaginary period is 2 pi i / omega_q exactly: the thermal periodicity
+     of Hartnoll-Yang's primon oscillator of frequency omega_p = log p.
+
+=== 5. Kesten-McKay density, HY eq (88): mu_p(x) = (1+p) sqrt(4-x^2) / (2 pi [(sqrt p + 1/sqrt p)^2 - x^2]) ===
+  integral of mu_2 over [-2,2] : 1.0000000041339927  (should be 1)
+  x is the normalised coefficient c_p = 2 cos theta_p, |c_p| <= 2 (Ramanujan)
+  our Hashimoto parametrisation: lambda = 2 sqrt q cos theta, so x = lambda/sqrt q
+  our 15 eigenvalues as x = lambda/sqrt q :
+    [-1.8024, -1.7185, -1.1441, -0.9378, -0.841, -0.6911, -0.0483, 0.3297, 0.437, 1.1026, 1.1344, 1.315, 1.7053, 1.8663, 2.1213]
+  cuspidal ones inside [-2,2] : 14 of 15  (the photon at 2.1213 is outside)
+
+json written

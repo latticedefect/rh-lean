@@ -1,0 +1,161 @@
+{
+  "level": 167,
+  "brandt_dimension": 15,
+  "kohnen_plus_dimension": 14,
+  "golden_dimension": 2,
+  "intertwiner_space_dimension": 2,
+  "intertwiner": [
+    [
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ]
+  ],
+  "intertwiner_determinant": "1",
+  "brandt_reciprocal_eichler_metric": [
+    [
+      "2",
+      "0"
+    ],
+    [
+      "0",
+      "2"
+    ]
+  ],
+  "kohnen_pullback_of_brandt_metric": [
+    [
+      "2",
+      "0"
+    ],
+    [
+      "0",
+      "2"
+    ]
+  ],
+  "prime_actions": {
+    "3": {
+      "brandt_Tq": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "kohnen_Tq_squared": [
+        [
+          "-1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ]
+    },
+    "5": {
+      "brandt_Tq": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "kohnen_Tq_squared": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    },
+    "7": {
+      "brandt_Tq": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "-1",
+          "-3"
+        ]
+      ],
+      "kohnen_Tq_squared": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "-1",
+          "-3"
+        ]
+      ]
+    },
+    "11": {
+      "brandt_Tq": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "kohnen_Tq_squared": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    "13": {
+      "brandt_Tq": [
+        [
+          "-3",
+          "1"
+        ],
+        [
+          "1",
+          "-2"
+        ]
+      ],
+      "kohnen_Tq_squared": [
+        [
+          "-3",
+          "1"
+        ],
+        [
+          "1",
+          "-2"
+        ]
+      ]
+    }
+  },
+  "endpoint_on_brandt": [
+    [
+      "-1",
+      "0"
+    ],
+    [
+      "0",
+      "-1"
+    ]
+  ],
+  "status": "exact finite rational Hecke intertwiner; no pairing normalization or cofinal limit"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaLevyEnergyLimit.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaLevyEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyIntegrand_integrableOn"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaLevyEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaLevyEnergyLimit.weightedLevyEnergy_cutoff_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEnergyLimit.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaPrimeEnergyLimit.summable_fullWeightedPrimeTerm"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaPrimeEnergyLimit.weightedPrimeEnergy_cutoff_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedIdentity.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedIdentity.lean",
+      "theorem_name": "RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedIdentity.lean",
+      "theorem_name": "RHClose.PolyaWeightedIdentity.polya_quotient_isWindow"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedIdentity.lean",
+      "theorem_name": "RHClose.PolyaWeightedIdentity.polyaGap_iff_rh"
+    }
+  }
+]

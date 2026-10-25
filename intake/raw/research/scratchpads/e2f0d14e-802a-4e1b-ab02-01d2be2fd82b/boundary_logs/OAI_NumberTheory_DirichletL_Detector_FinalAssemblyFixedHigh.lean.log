@@ -1,0 +1,334 @@
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyFixedHigh.lean:34:12: error: Type mismatch
+  (D.slots_bounds j).right.left
+has type
+  7 / 8 * D.rmin ≤ D.ell j
+but is expected to have type
+  437 / 500 * D.rmin ≤ D.ell j
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyFixedHigh.lean:89:73: error: Application type mismatch: The argument
+  hg.right.right.right.left
+has type
+  sourceDyadConductor Z D.t k ≤ 437 / 500
+but is expected to have type
+  sourceDyadConductor Z D.t k ≤ 7 / 8
+in the application
+  hmom rows' (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) hg.right.right.left hg.right.right.right.left
+OAI/NumberTheory/DirichletL/Detector/FinalAssemblyFixedHigh.lean:89:2: error: Tactic `apply` failed: could not unify the conclusion of `hmom rows' (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j)
+  hg.right.right.left sorry ha ha' hrow' i (17 / 50 + ↑t.1.2 * Complex.I)`
+  SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η rows' D.ell (fun x y => ↑(F.w y)) Z (sourceDyadConductor Z D.t k)
+    (51 / 100 + D.e * ↑j) D.ε τ (7 / 8) 2 D.t D.t i (17 / 50 + ↑t.1.2 * Complex.I) (HeckeZeroSupremum.beta - 437 / 500)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH) (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t
+with the goal
+  SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η
+    (cubeBinRows (supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid ∩ dyadicRows 1 k) idx
+      grid i j)
+    D.ell (fun j y => ↑(F.w y)) Z (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) D.ε τ (437 / 500) 2 D.t D.t i
+    (17 / 50 + ↑t.1.2 * Complex.I) (HeckeZeroSupremum.beta - 7 / 8)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH) (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t
+
+Note: The full type of `hmom rows' (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) hg.right.right.left sorry ha ha'
+  hrow' i (17 / 50 + ↑t.1.2 * Complex.I)` is
+  (17 / 50 + ↑t.1.2 * Complex.I).re = 17 / 50 →
+    |(17 / 50 + ↑t.1.2 * Complex.I).im| ≤ Z ^ (2 * τ) →
+      SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η rows' D.ell (fun x y => ↑(F.w y)) Z (sourceDyadConductor Z D.t k)
+        (51 / 100 + D.e * ↑j) D.ε τ (7 / 8) 2 D.t D.t i (17 / 50 + ↑t.1.2 * Complex.I)
+        (HeckeZeroSupremum.beta - 437 / 500) (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+        (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH) (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t
+
+hβ : 437 / 500 < HeckeZeroSupremum.beta
+D : HighData (HeckeZeroSupremum.beta - 437 / 500)
+F : SourceData D
+counts : CountParameters F.modulus ⊤ D.t
+τ : ℝ
+hτ : 0 < τ
+hτd : τ < 1 / 200 / 2
+hτcost : 4 * τ < 1 / 200 * D.cost
+hτt : τ < D.t
+hτ2 : 2 * τ ≤ D.t
+hτeps : τ * (2 + 4 * D.eps) < D.t
+this : NeZero (∏ P ∈ F.S, P) := { out := fixedPrimeProduct_ne_zero F.S F.exclusions.prime }
+ht : 0 < D.t
+ht1 : D.t ≤ 1 / 100000000
+hconductor : 13 / 16 + D.t + 2 * D.t ≤ 437 / 500
+n : ℕ
+hn : 0 < n
+C : ℝ
+hC : 0 < C
+hbound :
+  ∀ (η : Character),
+    ∃ Ct,
+      0 < Ct ∧
+        ∀ᶠ (Z : ℝ) in atTop,
+          have Yp := fun j => Z ^ D.ell j;
+          have T := fun j => ProbeRaySlots.pool (RayQuotient.identityClass F.modulus ⊤) F.S 1 2 (Yp j);
+          have _hT := ⋯;
+          have WC := fun j y => ↑(F.w y);
+          have normer :=
+            PrincipalMellinResidues.sourceResidueConstant F.W F.W (∏ P ∈ F.S, P) *
+              ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                  (slotMass T (ProbePrincipalResidueActual.residueWeights (fun x => F.w) Yp)));
+          normer ≠ 0 ∧
+            ∃ idx grid,
+              (∀ (u : FreeRow),
+                  1 ≤ idx u ∧
+                    idx u ≤ n ∧
+                      grid u ≤ ⌊49 / 100 / D.e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ) ∧
+                (∀ (u : FreeRow),
+                    have a := 51 / 100 + D.e * ↑(grid u);
+                    51 / 100 ≤ a ∧
+                      a ≤ 1 ∧
+                        a ≤
+                            detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                              (3 * ↑(idx u) * Z ^ τ) ∧
+                          detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                                (3 * ↑(idx u) * Z ^ τ) <
+                              a + D.e ∧
+                            detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                                  (3 * ↑(idx u + 1) * Z ^ τ) <
+                                a + 2 * D.e ∧
+                              (51 / 100 < a →
+                                ∃ j s,
+                                  LFunction (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j) s = 0 ∧
+                                    ¬((sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j).residue = 1 ∧
+                                          s = 1) ∧
+                                      a ≤ s.re ∧ s.re < a + D.e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)) ∧
+                  (∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t)),
+                      (calibrationForSet F.S ⋯).residueMonoid ↑u ≠ 0 →
+                        (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)), (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1) ∧
+                          (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)),
+                              Ideal.absNorm (rayCubeFamily F.modulus ⊤ ⋯ u θ).modulus ≤
+                                conductorConstant * Ideal.absNorm F.modulus * Ideal.absNorm (Ideal.span {↑u})) ∧
+                            ∀
+                              (hnp :
+                                ∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)),
+                                  (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1),
+                              HeckeDetectorZeros.zeroMaximum (rayCubeFamily F.modulus ⊤ ⋯ u) hnp
+                                  (3 * ↑(idx u + 1) * Z ^ τ) <
+                                51 / 100 + D.e * ↑(grid u) + 2 * D.e) ∧
+                    have rows := supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid;
+                    ∀ (C0 : ℝ),
+                      0 ≤ C0 →
+                        (∀ k ∈ smallDyadicIndices (Z ^ (13 / 16 + D.t)),
+                            ∀ i ∈ Finset.range (n + 1),
+                              ∀ j ∈ Finset.range (⌊49 / 100 / D.e⌋₊ + 1),
+                                have rows' := cubeBinRows (rows ∩ dyadicRows 1 k) idx grid i j;
+                                rows'.Nonempty →
+                                  ∀ (t : HeightSpace),
+                                    (|t.1.1| ≤ ↑(3 * i + 1) * Z ^ τ ∧ |t.2| ≤ ↑(3 * i + 1) * Z ^ τ) ∧
+                                        |t.1.2| ≤ ↑(3 * i + 1) * Z ^ τ →
+                                      SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η rows' D.ell WC Z
+                                        (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) D.ε τ (437 / 500) 2 D.t D.t
+                                        i (17 / 50 + ↑t.1.2 * Complex.I) (HeckeZeroSupremum.beta - 7 / 8)
+                                        (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+                                        (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH)
+                                        (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t) →
+                          ‖compensatedPhysicalProbe η (calibrationForSet F.S ⋯) (⇑F.W) (⇑F.W)
+                                    (fun j => canonicalSlotSupport (T j)) WC Yp (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+                                  normer -
+                                HeckeSignal.signal (η.excludePrimes F.S ⋯) (sourceCorrection η F.S) (-11 / 16) Z‖ ≤
+                            (Ct + C * C0 * ↑(Ideal.absNorm η.modulus) ^ (2 * D.eps)) *
+                              Z ^ (HeckeZeroSupremum.beta - 11 / 16 - D.sigma)
+η : Character
+Ct : ℝ
+hCt : 0 < Ct
+hb :
+  ∀ᶠ (Z : ℝ) in atTop,
+    have Yp := fun j => Z ^ D.ell j;
+    have T := fun j => ProbeRaySlots.pool (RayQuotient.identityClass F.modulus ⊤) F.S 1 2 (Yp j);
+    have _hT := ⋯;
+    have WC := fun j y => ↑(F.w y);
+    have normer :=
+      PrincipalMellinResidues.sourceResidueConstant F.W F.W (∏ P ∈ F.S, P) *
+        ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+            (slotMass T (ProbePrincipalResidueActual.residueWeights (fun x => F.w) Yp)));
+    normer ≠ 0 ∧
+      ∃ idx grid,
+        (∀ (u : FreeRow),
+            1 ≤ idx u ∧
+              idx u ≤ n ∧
+                grid u ≤ ⌊49 / 100 / D.e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ) ∧
+          (∀ (u : FreeRow),
+              have a := 51 / 100 + D.e * ↑(grid u);
+              51 / 100 ≤ a ∧
+                a ≤ 1 ∧
+                  a ≤
+                      detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                        (3 * ↑(idx u) * Z ^ τ) ∧
+                    detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                          (3 * ↑(idx u) * Z ^ τ) <
+                        a + D.e ∧
+                      detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                            (3 * ↑(idx u + 1) * Z ^ τ) <
+                          a + 2 * D.e ∧
+                        (51 / 100 < a →
+                          ∃ j s,
+                            LFunction (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j) s = 0 ∧
+                              ¬((sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j).residue = 1 ∧
+                                    s = 1) ∧
+                                a ≤ s.re ∧ s.re < a + D.e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)) ∧
+            (∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t)),
+                (calibrationForSet F.S ⋯).residueMonoid ↑u ≠ 0 →
+                  (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)), (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1) ∧
+                    (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)),
+                        Ideal.absNorm (rayCubeFamily F.modulus ⊤ ⋯ u θ).modulus ≤
+                          conductorConstant * Ideal.absNorm F.modulus * Ideal.absNorm (Ideal.span {↑u})) ∧
+                      ∀
+                        (hnp :
+                          ∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)), (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1),
+                        HeckeDetectorZeros.zeroMaximum (rayCubeFamily F.modulus ⊤ ⋯ u) hnp (3 * ↑(idx u + 1) * Z ^ τ) <
+                          51 / 100 + D.e * ↑(grid u) + 2 * D.e) ∧
+              have rows := supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid;
+              ∀ (C0 : ℝ),
+                0 ≤ C0 →
+                  (∀ k ∈ smallDyadicIndices (Z ^ (13 / 16 + D.t)),
+                      ∀ i ∈ Finset.range (n + 1),
+                        ∀ j ∈ Finset.range (⌊49 / 100 / D.e⌋₊ + 1),
+                          have rows' := cubeBinRows (rows ∩ dyadicRows 1 k) idx grid i j;
+                          rows'.Nonempty →
+                            ∀ (t : HeightSpace),
+                              (|t.1.1| ≤ ↑(3 * i + 1) * Z ^ τ ∧ |t.2| ≤ ↑(3 * i + 1) * Z ^ τ) ∧
+                                  |t.1.2| ≤ ↑(3 * i + 1) * Z ^ τ →
+                                SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η rows' D.ell WC Z (sourceDyadConductor Z D.t k)
+                                  (51 / 100 + D.e * ↑j) D.ε τ (437 / 500) 2 D.t D.t i (17 / 50 + ↑t.1.2 * Complex.I)
+                                  (HeckeZeroSupremum.beta - 7 / 8)
+                                  (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+                                  (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH)
+                                  (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t) →
+                    ‖compensatedPhysicalProbe η (calibrationForSet F.S ⋯) (⇑F.W) (⇑F.W)
+                              (fun j => canonicalSlotSupport (T j)) WC Yp (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+                            normer -
+                          HeckeSignal.signal (η.excludePrimes F.S ⋯) (sourceCorrection η F.S) (-11 / 16) Z‖ ≤
+                      (Ct + C * C0 * ↑(Ideal.absNorm η.modulus) ^ (2 * D.eps)) *
+                        Z ^ (HeckeZeroSupremum.beta - 11 / 16 - D.sigma)
+Z : ℝ
+hgeo :
+  ∀ (rows : Finset FreeRow),
+    (∀ u ∈ rows, ↑u ≠ 1 ∧ Z ^ (1 / 100) ≤ rowNorm u ∧ rowNorm u ≤ Z ^ (13 / 16 + D.t)) →
+      ∀ (k : ℕ),
+        (rows ∩ dyadicRows 1 k).Nonempty →
+          0 ≤ sourceDyadExponent Z k ∧
+            sourceDyadExponent Z k ≤ 13 / 16 + D.t ∧
+              1 / 200 ≤ sourceDyadConductor Z D.t k ∧
+                sourceDyadConductor Z D.t k ≤ 437 / 500 ∧
+                  (∀ u ∈ rows ∩ dyadicRows 1 k,
+                      Z ^ sourceDyadExponent Z k ≤ rowNorm u ∧ rowNorm u ≤ 2 * Z ^ sourceDyadExponent Z k) ∧
+                    ∀ u ∈ rows ∩ dyadicRows 1 k, rowNorm u ≤ Z ^ (sourceDyadConductor Z D.t k - D.t)
+hnheight : 3 * ↑n + 1 ≤ Z ^ τ
+hZ : 1 < Z
+C0 : ℝ
+hC0 : 0 ≤ C0
+hmom : SourceMomentBound F counts η Z τ (C0 * Z ^ D.t) (Z ^ (2 * τ))
+hnorm :
+  PrincipalMellinResidues.sourceResidueConstant F.W F.W (∏ P ∈ F.S, P) *
+      ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+          (slotMass
+            (fun j => ProbeRaySlots.pool (RayQuotient.identityClass F.modulus ⊤) F.S 1 2 ((fun j => Z ^ D.ell j) j))
+            (ProbePrincipalResidueActual.residueWeights (fun x => F.w) fun j => Z ^ D.ell j))) ≠
+    0
+idx grid : FreeRow → ℕ
+hlabels :
+  ∀ (u : FreeRow),
+    1 ≤ idx u ∧ idx u ≤ n ∧ grid u ≤ ⌊49 / 100 / D.e⌋₊ ∧ ↑(3 * idx u + 1) * Z ^ τ + Z ^ τ / 2 ≤ ↑(3 * idx u + 2) * Z ^ τ
+hbins :
+  ∀ (u : FreeRow),
+    have a := 51 / 100 + D.e * ↑(grid u);
+    51 / 100 ≤ a ∧
+      a ≤ 1 ∧
+        a ≤ detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u)) (3 * ↑(idx u) * Z ^ τ) ∧
+          detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u)) (3 * ↑(idx u) * Z ^ τ) <
+              a + D.e ∧
+            detectorMaximum (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u))
+                  (3 * ↑(idx u + 1) * Z ^ τ) <
+                a + 2 * D.e ∧
+              (51 / 100 < a →
+                ∃ j s,
+                  LFunction (sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j) s = 0 ∧
+                    ¬((sourceDetectorFamily F.S ⋯ η u (rayCubeFamily F.modulus ⊤ ⋯ u) j).residue = 1 ∧ s = 1) ∧
+                      a ≤ s.re ∧ s.re < a + D.e ∧ |s.im| ≤ 3 * ↑(idx u) * Z ^ τ)
+hray :
+  ∀ u ∈ rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t)),
+    (calibrationForSet F.S ⋯).residueMonoid ↑u ≠ 0 →
+      (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)), (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1) ∧
+        (∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)),
+            Ideal.absNorm (rayCubeFamily F.modulus ⊤ ⋯ u θ).modulus ≤
+              conductorConstant * Ideal.absNorm F.modulus * Ideal.absNorm (Ideal.span {↑u})) ∧
+          ∀ (hnp : ∀ (θ : ↥(RayQuotient.Characters F.modulus ⊤)), (rayCubeFamily F.modulus ⊤ ⋯ u θ).residue ≠ 1),
+            HeckeDetectorZeros.zeroMaximum (rayCubeFamily F.modulus ⊤ ⋯ u) hnp (3 * ↑(idx u + 1) * Z ^ τ) <
+              51 / 100 + D.e * ↑(grid u) + 2 * D.e
+hestimate :
+  have rows := supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid;
+  ∀ (C0 : ℝ),
+    0 ≤ C0 →
+      (∀ k ∈ smallDyadicIndices (Z ^ (13 / 16 + D.t)),
+          ∀ i ∈ Finset.range (n + 1),
+            ∀ j ∈ Finset.range (⌊49 / 100 / D.e⌋₊ + 1),
+              have rows' := cubeBinRows (rows ∩ dyadicRows 1 k) idx grid i j;
+              rows'.Nonempty →
+                ∀ (t : HeightSpace),
+                  (|t.1.1| ≤ ↑(3 * i + 1) * Z ^ τ ∧ |t.2| ≤ ↑(3 * i + 1) * Z ^ τ) ∧ |t.1.2| ≤ ↑(3 * i + 1) * Z ^ τ →
+                    SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η rows' D.ell (fun j y => ↑(F.w y)) Z
+                      (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) D.ε τ (437 / 500) 2 D.t D.t i
+                      (17 / 50 + ↑t.1.2 * Complex.I) (HeckeZeroSupremum.beta - 7 / 8)
+                      (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+                      (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH) (C0 * Z ^ D.t)
+                      (Z ^ (2 * τ)) D.t) →
+        ‖compensatedPhysicalProbe η (calibrationForSet F.S ⋯) (⇑F.W) (⇑F.W)
+                  (fun j =>
+                    canonicalSlotSupport
+                      ((fun j =>
+                          ProbeRaySlots.pool (RayQuotient.identityClass F.modulus ⊤) F.S 1 2 ((fun j => Z ^ D.ell j) j))
+                        j))
+                  (fun j y => ↑(F.w y)) (fun j => Z ^ D.ell j) (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z /
+                (PrincipalMellinResidues.sourceResidueConstant F.W F.W (∏ P ∈ F.S, P) *
+                  ↑(Probe.principalScalar Finset.univ Z (1 / 6)
+                      (slotMass
+                        (fun j =>
+                          ProbeRaySlots.pool (RayQuotient.identityClass F.modulus ⊤) F.S 1 2 ((fun j => Z ^ D.ell j) j))
+                        (ProbePrincipalResidueActual.residueWeights (fun x => F.w) fun j => Z ^ D.ell j)))) -
+              HeckeSignal.signal (η.excludePrimes F.S ⋯) (sourceCorrection η F.S) (-11 / 16) Z‖ ≤
+          (Ct + C * C0 * ↑(Ideal.absNorm η.modulus) ^ (2 * D.eps)) * Z ^ (HeckeZeroSupremum.beta - 11 / 16 - D.sigma)
+k : ℕ
+hk : k ∈ smallDyadicIndices (Z ^ (13 / 16 + D.t))
+i : ℕ
+hi : i ∈ Finset.range (n + 1)
+j : ℕ
+hj : j ∈ Finset.range (⌊49 / 100 / D.e⌋₊ + 1)
+t : HeightSpace
+htheight : (|t.1.1| ≤ ↑(3 * i + 1) * Z ^ τ ∧ |t.2| ≤ ↑(3 * i + 1) * Z ^ τ) ∧ |t.1.2| ≤ ↑(3 * i + 1) * Z ^ τ
+rows : Finset FreeRow := supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid
+rows' : Finset FreeRow := cubeBinRows (rows ∩ dyadicRows 1 k) idx grid i j
+hsub : rows' ⊆ rows ∩ dyadicRows 1 k
+hsubr : rows' ⊆ rows
+hrows : ∀ u ∈ rows, ↑u ≠ 1 ∧ Z ^ (1 / 100) ≤ rowNorm u ∧ rowNorm u ≤ Z ^ (13 / 16 + D.t)
+hg :
+  0 ≤ sourceDyadExponent Z k ∧
+    sourceDyadExponent Z k ≤ 13 / 16 + D.t ∧
+      1 / 200 ≤ sourceDyadConductor Z D.t k ∧
+        sourceDyadConductor Z D.t k ≤ 437 / 500 ∧
+          (∀ u ∈ rows ∩ dyadicRows 1 k,
+              Z ^ sourceDyadExponent Z k ≤ rowNorm u ∧ rowNorm u ≤ 2 * Z ^ sourceDyadExponent Z k) ∧
+            ∀ u ∈ rows ∩ dyadicRows 1 k, rowNorm u ≤ Z ^ (sourceDyadConductor Z D.t k - D.t)
+u : FreeRow
+hu :
+  u ∈
+    cubeBinRows (supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid ∩ dyadicRows 1 k) idx
+      grid i j
+huj : grid u = j
+hjne : j ≠ 0
+ha : 51 / 100 < 51 / 100 + D.e * ↑j
+ha' : 51 / 100 + D.e * ↑j ≤ 1
+hrow' :
+  ∀ v ∈ rows',
+    ↑v ≠ 1 ∧
+      Z ^ (1 / 100) ≤ rowNorm v ∧
+        (calibrationForSet F.S ⋯).residueMonoid ↑v ≠ 0 ∧ rowNorm v ≤ Z ^ (sourceDyadConductor Z D.t k - D.t)
+hi' : ↑i ≤ ↑n
+hheight : ↑(3 * i + 1) * Z ^ τ ≤ Z ^ (2 * τ)
+⊢ SourceMomentsAt F.modulus ⊤ ⋯ F.S ⋯ η
+    (cubeBinRows (supportedNonfloorRows F.S ⋯ (rowBand (Z ^ (1 / 100)) (Z ^ (13 / 16 + D.t))) grid ∩ dyadicRows 1 k) idx
+      grid i j)
+    D.ell (fun j y => ↑(F.w y)) Z (sourceDyadConductor Z D.t k) (51 / 100 + D.e * ↑j) D.ε τ (437 / 500) 2 D.t D.t i
+    (17 / 50 + ↑t.1.2 * Complex.I) (HeckeZeroSupremum.beta - 7 / 8)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.cB else counts.cH)
+    (if 2 * (51 / 100 + D.e * ↑j) - 1 ≤ 5 / 6 then counts.kB else counts.kH) (C0 * Z ^ D.t) (Z ^ (2 * τ)) D.t

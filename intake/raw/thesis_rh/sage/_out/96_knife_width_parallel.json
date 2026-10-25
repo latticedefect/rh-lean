@@ -1,0 +1,102 @@
+{
+  "checks": {
+    "A  knife has finite width: some d positive, some negative (crossing bracketed)": true,
+    "B  refinement N=12,14: qmin still > 0": true,
+    "C  windows x=10,13: n_neg(A-P)=1 and qmin > 0": true
+  },
+  "data": {
+    "knife": [
+      {
+        "kind": "sigma",
+        "p": "1e-6",
+        "qmin": 4.79222413651742e-13
+      },
+      {
+        "kind": "sigma",
+        "p": "3e-6",
+        "qmin": 4.684855739753496e-13
+      },
+      {
+        "kind": "sigma",
+        "p": "1e-5",
+        "qmin": 3.4634331340793196e-13
+      },
+      {
+        "kind": "sigma",
+        "p": "3e-5",
+        "qmin": -7.282830701618243e-13
+      },
+      {
+        "kind": "sigma",
+        "p": "1e-4",
+        "qmin": -1.3060711221407875e-11
+      },
+      {
+        "kind": "sigma",
+        "p": "1e-3",
+        "qmin": -8.504409337826112e-09
+      },
+      {
+        "kind": "sigma",
+        "p": "3e-3",
+        "qmin": -2.0080945023644043e-07
+      },
+      {
+        "kind": "sigma",
+        "p": "1e-2",
+        "qmin": -2.41173394606877e-06
+      }
+    ],
+    "refine": [
+      {
+        "kind": "refine",
+        "p": 12.0,
+        "qmin": 2.5476883079096194e-17,
+        "low_eigs": [
+          2.5476883079096194e-17,
+          9.733067166184834e-12,
+          6.445937189376059e-07,
+          0.003045511506452706
+        ]
+      },
+      {
+        "kind": "refine",
+        "p": 14.0,
+        "qmin": 1.4654172002003622e-17,
+        "low_eigs": [
+          1.4654172002003622e-17,
+          8.04736494860711e-12,
+          5.911140461336827e-07,
+          0.0030439276264172576
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "kind": "window",
+        "p": 10.0,
+        "qmin": 8.015335462859635e-17,
+        "charge_2m0sq": 4.936230803873318,
+        "deficit": 4.931483208708452,
+        "alignment": 0.9999911723696325,
+        "n_neg_AP": 1
+      },
+      {
+        "kind": "window",
+        "p": 13.0,
+        "qmin": 1.3445508991146469e-18,
+        "charge_2m0sq": 5.639116789209883,
+        "deficit": 5.603032099047817,
+        "alignment": 0.9991763774806488,
+        "n_neg_AP": 1
+      }
+    ],
+    "knife_bracket": {
+      "largest_positive_d": 1e-05,
+      "smallest_negative_d": 3e-05,
+      "registered_prediction_dc": 3.3e-06
+    },
+    "runtime_seconds": 3.3422327041625977
+  },
+  "all_pass": true
+}

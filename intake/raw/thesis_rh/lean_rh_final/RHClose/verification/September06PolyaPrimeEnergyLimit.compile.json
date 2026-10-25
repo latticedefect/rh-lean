@@ -1,0 +1,51 @@
+{
+  "date": "2026-09-06",
+  "module": "RHClose.PolyaPrimeEnergyLimit",
+  "source": "RHClose/PolyaPrimeEnergyLimit.lean",
+  "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o RHClose/verification/September06PolyaPrimeEnergyLimit.olean -i RHClose/verification/September06PolyaPrimeEnergyLimit.ilean RHClose/PolyaPrimeEnergyLimit.lean",
+  "exitCode": 0,
+  "warnings": 0,
+  "resourcePolicy": {
+    "leanThreads": 2,
+    "memoryMiB": 6144,
+    "selectedFileOnly": true,
+    "cachedImportsOnly": true,
+    "buildInvoked": false,
+    "mcpInvoked": false
+  },
+  "sha256": {
+    "source": "2217faeea57e23fd2e63a21145528296cd86367f261096cbac1af40fd7754e96",
+    "olean": "ec97eab0ec9175a1b428bc23b63dc3951ed947c6526a9638655d922acf34f100",
+    "ilean": "a1bc2bd996c35f7302ef3ce0b5a66cbdec87ad03d3db8420090773fd1a13c328",
+    "cliLog": "cc73e1e18ae137726be0664487def71d9c16917ba29b2da5b236dd45273cbf1c"
+  },
+  "publicDeclarations": [
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm",
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergy",
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm_nonneg",
+    "RHClose.PolyaPrimeEnergyLimit.natCast_le_cutoffLevel",
+    "RHClose.PolyaPrimeEnergyLimit.summable_fullWeightedPrimeTerm",
+    "RHClose.PolyaPrimeEnergyLimit.weightedPrimeEnergy_cutoff_tendsto"
+  ],
+  "axiomAudit": {
+    "declarationsPrinted": 6,
+    "allowedOnly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": false,
+    "addedAxioms": false,
+    "nativeDecide": false
+  },
+  "failedLogsPreserved": [
+    "RHClose/verification/September06PolyaPrimeEnergyLimit.attempt1.out",
+    "RHClose/verification/September06PolyaPrimeEnergyLimit.attempt2.out"
+  ],
+  "successfulLog": "RHClose/verification/September06PolyaPrimeEnergyLimit.cli.out",
+  "artifactCopies": [
+    ".lake/build/lib/lean/RHClose/PolyaPrimeEnergyLimit.olean",
+    ".lake/build/lib/lean/RHClose/PolyaPrimeEnergyLimit.ilean"
+  ],
+  "independentMcpReview": "pending root-owned guarded MCP"
+}

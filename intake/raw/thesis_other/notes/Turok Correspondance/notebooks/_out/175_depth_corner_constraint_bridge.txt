@@ -1,0 +1,21 @@
+Computed depth inputs (thermal, electron, level): [47, 107, 167]
+Depth solve, no derivative RHS supplied: [1, -2, 16, -8, -97, 113, 35, -26]
+Derivative values obtained after solve: [243, -625]
+det A: -768
+det depth evaluation: 8
+det row transformation: -96
+g'(1) row in depth-system coordinates: [3/2, 3/2, 12, 12, -3, -3, 4, -4]
+g'(-1) row in depth-system coordinates: [-7/2, -7/2, 4, -4, -1, -3, 4, 4]
+Residual-family counts: {'balanced': 7645, 'thermal': 101, 'electron': 30, 'level': 118, 'level_integer_electron': 59, 'thermal_electron': 1}
+Level-only witness: [-1, -2, 16, -6, -95, 113, 35, -28]
+Witness (thermal, electron, moments): [45, 106, 243, -609]
+Level control: {'level': 47, 'dimension': 5, 'determinant': '-3', 'characteristic': '(x - 3) * (x^4 - x^3 - 5*x^2 + 5*x - 1)', 'odd_characteristic': '1', 'cm_minus_four': -1, 'cm_minus_three': -1}
+Level control: {'level': 107, 'dimension': 10, 'determinant': '-24', 'characteristic': '(x - 3) * (x^2 + x - 1) * (x^7 + x^6 - 10*x^5 - 7*x^4 + 29*x^3 + 12*x^2 - 20*x - 8)', 'odd_characteristic': 'x^2 + x - 1', 'cm_minus_four': -1, 'cm_minus_three': -1}
+Level control: {'level': 167, 'dimension': 15, 'determinant': '-27', 'characteristic': '(x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)', 'odd_characteristic': 'x^2 + x - 1', 'cm_minus_four': -1, 'cm_minus_three': -1}
+Level control: {'level': 137, 'dimension': 12, 'determinant': '-21', 'characteristic': '(x - 3) * (x^4 + 3*x^3 - 4*x - 1) * (x^7 - 10*x^5 + 28*x^3 + 3*x^2 - 19*x - 7)', 'odd_characteristic': 'x^4 + 3*x^3 - 4*x - 1', 'cm_minus_four': 1, 'cm_minus_three': -1}
+Chapter 5 electron depth from 2 tr(B197^2)+tr(B197): 107
+Gaussian corner block: [(2, 1), (1, 84)]
+Gaussian and Weil block determinants: [167, 167]
+Chapter 5: T47 on the golden subspace: 7 I
+Chapter 5: Qb(1), j(E197) mod 167: [-47, 47]
+All assertions: PASS

@@ -1,0 +1,30 @@
+{
+ "ratios": {
+  "f0(1500) mix": {
+   "N": 7,
+   "m_MeV": 1488,
+   "m_over_739": 2
+  },
+  "0++": {
+   "N": 8,
+   "m_MeV": 1700,
+   "m_over_739": 2
+  },
+  "2++": {
+   "N": 11,
+   "m_MeV": 2338,
+   "m_over_739": 3
+  },
+  "0-+": {
+   "N": 12,
+   "m_MeV": 2551,
+   "m_over_739": 3
+  }
+ },
+ "hbarc_over_a_MeV": 298,
+ "hbarc_over_a_const_MeV": 737,
+ "thresholds": {
+  "J=1_elementary": true,
+  "J=15_elementary": false
+ }
+}

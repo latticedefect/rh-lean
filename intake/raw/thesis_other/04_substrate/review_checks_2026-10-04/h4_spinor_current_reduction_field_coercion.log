@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/04_substrate/review_checks_2026-10-04/h4_spinor_current_reduction.py", line 221, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/tbids/Projects/New Physics/thesis_final/04_substrate/review_checks_2026-10-04/h4_spinor_current_reduction.py", line 92, in main
+    assert gram==diagonal_matrix(F,norms) and all(K(q)>0 for q in norms)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tbids/Projects/New Physics/thesis_final/04_substrate/review_checks_2026-10-04/h4_spinor_current_reduction.py", line 92, in <genexpr>
+    assert gram==diagonal_matrix(F,norms) and all(K(q)>0 for q in norms)
+                                                  ^^^^
+  File "sage/structure/parent.pyx", line 900, in sage.structure.parent.Parent.__call__ (build/cythonized/sage/structure/parent.c:13639)
+  File "sage/structure/coerce_maps.pyx", line 164, in sage.structure.coerce_maps.DefaultConvertMap_unique._call_ (build/cythonized/sage/structure/coerce_maps.c:7339)
+  File "sage/structure/coerce_maps.pyx", line 159, in sage.structure.coerce_maps.DefaultConvertMap_unique._call_ (build/cythonized/sage/structure/coerce_maps.c:7231)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/rings/number_field/number_field.py", line 1718, in _element_constructor_
+    return self._coerce_from_other_number_field(x)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/site-packages/sage/rings/number_field/number_field.py", line 8292, in _coerce_from_other_number_field
+    raise TypeError("No compatible natural embeddings found for %s and %s" % (KF, LF))
+TypeError: No compatible natural embeddings found for Real Lazy Field and Number Field in ii with defining polynomial z^2 + 1 over its base field

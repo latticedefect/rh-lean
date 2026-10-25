@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaProbability.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaProbability.ilean",
+    "RHClose/PolyaProbability.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 19.318999416020233,
+  "source_sha256": "93e32bd1949a3bdfc4f4ea74bdffcbe5aedd4a5d5e4bfa4022a427009fdf3249",
+  "output_sha256": "1e6c9c974f26fd5a54168eec5b3d5cb542e17e002fc4c5c700eb0b555db09912",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144
+}

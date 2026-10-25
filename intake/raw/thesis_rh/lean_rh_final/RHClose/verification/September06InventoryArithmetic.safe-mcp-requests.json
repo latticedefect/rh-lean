@@ -1,0 +1,23 @@
+[
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CombBridge.lean",
+      "theorem_name": "RiemannHypothesis.CombBridge.vonMangoldt_mul_sigma_one"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/GramWitness.lean",
+      "theorem_name": "RiemannHypothesis.GramWitness.quadform_nonneg_of_factor_witness"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/RamanujanCertificate.lean",
+      "theorem_name": "ClassicalRH.Confluence.RamanujanCertificate.deligne_of_certificate"
+    }
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "calculation": "finite_floor_free_boundary_scalar_shear_diagnostic",
+  "checks_passed": 21,
+  "checks_total": 21,
+  "checks": {
+    "isotropic_floor_balance": true,
+    "isotropic_positive_acceleration_formula": true,
+    "ecks_negative_stiff_density": true,
+    "ecks_effective_w_one": true,
+    "ecks_source_coefficient": true,
+    "phantom_canonical_momentum": true,
+    "phantom_energy_density": true,
+    "shift_charge_solution": true,
+    "negative_stiff_source_coefficient": true,
+    "fully_free_scalar_boundary_kills_charge": true,
+    "phantom_kinetic_hessian_negative": true,
+    "boundary_momentum_norm": true,
+    "zero_mean_expansion_not_zero_momentum": true,
+    "isotropic_turning_point_zero_momentum": true,
+    "anisotropic_floor_balance": true,
+    "anisotropic_positive_acceleration_formula": true,
+    "shear_to_negative_stiff_ratio_constant": true,
+    "dust_shear_exact_solution": true,
+    "dust_shear_floor_volume": true,
+    "dust_shear_bounce_acceleration": true,
+    "conserved_shear_boundary_obstruction": true
+  },
+  "derived": {
+    "source_action_in_corpus": "Einstein-Cartan plus Dirac; torsion is algebraic and yields an effective axial-axial interaction",
+    "ecks_spin_average": "s^2=(hbar*c*n)^2/8 with n=n0/a^3",
+    "ecks_effective_density_pressure": "rho_spin=p_spin=-kappa*(hbar*c*n0)^2/(32 a^6)",
+    "ecks_source_coefficient": "S_ECKS=kappa*(hbar*c*n0)^2/32",
+    "conditional_action": "S_chi=+(1/2) integral sqrt(-g) (d chi)^2 (wrong-sign scalar in mostly-plus signature)",
+    "shift_charge": "a^3 chi_dot=Q",
+    "effective_density": "rho_chi=-Q^2/(2 a^6)",
+    "source_coefficient": "S=Q^2/2",
+    "scalar_boundary_momentum": "p_chi=-Q (orientation changes only the sign)",
+    "fully_free_scalar_boundary": "p_chi=0 implies Q=0 implies S=0",
+    "anisotropic_bounce_condition": "C*S>Sigma2/3, equivalently 8*pi*G*S>Sigma2",
+    "anisotropic_effective_source": "S_eff=S-Sigma2/(3C)",
+    "metric_boundary_condition": "H=0 and sigma_i_j=0 at finite nonzero volume",
+    "shear_scaling": "sigma^2=Sigma2/a^6, the same scaling as the negative stiff term"
+  },
+  "dust_shear_samples_C_M_S_1": [
+    {
+      "shear_ratio": "0",
+      "V_min": "1",
+      "dotH_min": "3/2",
+      "Pi_TF_norm_squared": "0",
+      "status": "mean-volume bounce; free boundary only when ratio=0"
+    },
+    {
+      "shear_ratio": "1/10",
+      "V_min": "9/10",
+      "dotH_min": "5/3",
+      "Pi_TF_norm_squared": "3/5",
+      "status": "mean-volume bounce; free boundary only when ratio=0"
+    },
+    {
+      "shear_ratio": "1/2",
+      "V_min": "1/2",
+      "dotH_min": "3",
+      "Pi_TF_norm_squared": "3",
+      "status": "mean-volume bounce; free boundary only when ratio=0"
+    },
+    {
+      "shear_ratio": "9/10",
+      "V_min": "1/10",
+      "dotH_min": "15",
+      "Pi_TF_norm_squared": "27/5",
+      "status": "mean-volume bounce; free boundary only when ratio=0"
+    },
+    {
+      "shear_ratio": "1",
+      "V_min": null,
+      "dotH_min": null,
+      "Pi_TF_norm_squared": "6",
+      "status": "no positive finite floor from the a^-6 competition"
+    },
+    {
+      "shear_ratio": "11/10",
+      "V_min": null,
+      "dotH_min": null,
+      "Pi_TF_norm_squared": "33/5",
+      "status": "no positive finite floor from the a^-6 competition"
+    }
+  ],
+  "scope": {
+    "theorem_grade": "symbolic identities for the explicitly postulated Einstein plus wrong-sign scalar model",
+    "conditional": "the corpus contains the cited ECKS-Dirac action, but the thesis does not derive n0 or couple it to the Brandt operator; the scalar is only a background surrogate",
+    "stability": "the negative kinetic Hessian is a ghost warning, not a unitarity result",
+    "selection": "local Neumann data can make a chosen one-sided cut stationary but do not forbid the smooth continuation"
+  }
+}

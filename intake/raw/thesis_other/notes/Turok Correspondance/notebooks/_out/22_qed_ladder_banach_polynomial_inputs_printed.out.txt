@@ -1,0 +1,12 @@
+P_197(q) = det(I - q B_2(197)): degree 17 ; leading coeff -156 ; P(0) = 1
+INPUTS: alpha^-1 = 137.035999084 ; mu = 288 pi alpha^-1 = 123987.250944 ; digits c = [-53, 97, 60, 87, 52, 14, -45, 94]
+Petermann C_2 (analytic) = -0.328478965579194 ; C_3 (Laporta-Remiddi) = 1.1812414565872 ; C_4 (Laporta 2017) = -1.91224576492644
+
+digit string used | delta | root a_e | (a_e - CODATA)/CODATA | C_2 extracted (after Schwinger) | residual/(alpha/pi)^4 after C_2, C_3
+all 8 digits    | -0.219144939 | 0.00115965218128 | 6.21e-11 | -0.3257445603 | -1.7431934
+first 4 digits  | -0.2191449391 | 0.001159652181279473 | 6.16e-11 | -0.3257445604 | -1.7432115
+first 2 digits  | -0.2191493056 | 0.001159652146061821 | -3.03e-8 | -0.3257510876 | -2.9529697
+delta = 0       | 0 | 0.001161419676908339 | 0.00152 | 0.001843024819 | 60713.33
+
+published a_e (1+2+3+4 loops, alpha as above) = 0.001159652176358663 ; CODATA 2018 a_e = 0.001159652181208
+C_4/C_3 published = -1.6188441 ; -phi = -1.618034 ; -3 C_4 = 5.73674

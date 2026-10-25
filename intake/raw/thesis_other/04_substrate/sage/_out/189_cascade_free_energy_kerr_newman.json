@@ -1,0 +1,201 @@
+{
+  "receipt": "189_cascade_free_energy_kerr_newman",
+  "no_go": {
+    "statement": "The one-parameter jitterbug has degree 5 at t=phi and degree 4 for 1<=t<phi; it has no degree-6 full-cell hexagonal stage.",
+    "consequence": "The [111] hexagonal layer must be an independent field.",
+    "distance_classes": [
+      "2*t^2 + 2*t + 2",
+      "2*t^2 - 2*t + 2",
+      "4",
+      "4*t^2",
+      "4*t^2 + 4"
+    ]
+  },
+  "phase_free_energy": {
+    "load": "u=(J/M^2)^2+(Q/M)^2",
+    "phase_dictionary": {
+      "167": "arithmetic level of the 15-state B_2(167) lattice; not a polyhedron",
+      "E8": "rank-8 parent lattice with 240 roots",
+      "phase5": "golden/pentagonal icosahedron; 12 vertices, degree 5, spatial rank 3",
+      "phase3": "three-dimensional FCC cell; cuboctahedron at t=1 and octahedral endpoint at t=0, both spatial rank 3 and degree 4",
+      "phase2": "flattened A2 sheet; spatial rank 2 and sixfold triangular coordination"
+    },
+    "domain": "0<mu<1",
+    "branch_energies": {
+      "phase5_golden_icosahedral": "0",
+      "phase3_fcc_three_dimensional": "-2*u + 2*mu",
+      "phase2_A2_sheet": "-3*u + 2*mu + 1"
+    },
+    "barrier": "A*(p5*p3+p5*p2+p3*p2), A>0, p_i>=0, sum p_i=1",
+    "lower_envelope": [
+      "golden/pentagonal phase 5 for u<mu; spatial rank 3",
+      "FCC phase 3 for mu<u<1; spatial rank 3 through the octahedral endpoint",
+      "A2 sheet phase 2 for u>1; spatial rank 2 and height zero at u=1"
+    ],
+    "undetermined": [
+      "mu",
+      "overall energy and mobility scales"
+    ]
+  },
+  "normal_height_energy": {
+    "spring_normalization": "k=1; multiply the whole normal sector by k>0",
+    "height_variable": "y=sqrt(1+2*s^2)>=1",
+    "raw_energy": "(y-sqrt(3))^2 + Gamma(u)*(y^2-1)/4",
+    "Gamma_c": "4*root_three - 4",
+    "Gamma_u": "((4*root_three - 4)*load + (-4*root_three + 4)*threshold)/(-threshold + 1)",
+    "preferred_y": "((-4*root_three)*threshold + (4*root_three))/((4*root_three - 4)*load + (-4*root_three)*threshold + 4)",
+    "preferred_s_squared": "((32*root_three - 64)*load^2 + (-32*root_three + 96)*load*threshold + (-32*root_three + 32)*load + (32*root_three - 96)*threshold + 32)/((-64*root_three + 128)*load^2 + (64*root_three - 192)*load*threshold + 96*threshold^2 + (64*root_three - 64)*load + (-64*root_three)*threshold + 32)",
+    "sheet_hessian": "((4*root_three - 4)*load + (-4*root_three + 4))/(-threshold + 1)",
+    "sheet_hessian_as_delta_KN": "((4*root_three - 4)*load + (-4*root_three + 4))/(-threshold + 1)"
+  },
+  "field_equation": {
+    "phase": "dot p_i=-M_p p_i(partial_i F-sum_j p_j partial_j F)",
+    "height": "dot s=-M_s partial_s F",
+    "lyapunov": "dot F is minus the weighted gradient variance minus M_s*(partial_s F)^2"
+  },
+  "status_boundary": {
+    "exact": "jitterbug no-go, phase lower envelope, spring completion, soft height, proportionality of sheet Hessian to delta_KN, and Lyapunov form of the gradient equation",
+    "constitutive": "linear coupling Gamma/Gamma_c=(u-mu)/(1-mu), affine phase-branch energies, and positive mobilities",
+    "open": "derivation of mu and the coupling from Brandt/Ricci dynamics, Lorentzian/null completion, global horizon gluing, and physical CPT"
+  },
+  "checks": [
+    {
+      "name": "jitterbug_has_five_pair_distance_classes",
+      "passed": true
+    },
+    {
+      "name": "jitterbug_pentagonal_endpoint_degree_five",
+      "passed": true
+    },
+    {
+      "name": "jitterbug_open_interval_retains_degree_four",
+      "passed": true
+    },
+    {
+      "name": "jitterbug_cubic_endpoint_degree_four",
+      "passed": true
+    },
+    {
+      "name": "jitterbug_path_has_no_hexagonal_degree_six_stage",
+      "passed": true
+    },
+    {
+      "name": "open_interval_nearest_class_meets_four_only_at_golden_endpoint",
+      "passed": true
+    },
+    {
+      "name": "other_distance_classes_do_not_cross_below_open_nearest_class",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_sheet_spatial_rank_label_is_two",
+      "passed": true
+    },
+    {
+      "name": "fcc_cell_spatial_rank_label_is_three",
+      "passed": true
+    },
+    {
+      "name": "pentagonal_golden_phase_label_has_discriminant_five",
+      "passed": true
+    },
+    {
+      "name": "phase5_to_phase3_gap",
+      "passed": true
+    },
+    {
+      "name": "phase3_to_phase2_gap_is_delta_KN",
+      "passed": true
+    },
+    {
+      "name": "phase5_to_phase2_gap",
+      "passed": true
+    },
+    {
+      "name": "phase_control_phase5_golden_icosahedral",
+      "passed": true
+    },
+    {
+      "name": "phase_control_phase3_fcc_three_dimensional",
+      "passed": true
+    },
+    {
+      "name": "phase_control_phase2_A2_sheet",
+      "passed": true
+    },
+    {
+      "name": "phase5_and_phase3_coexist_at_mu",
+      "passed": true
+    },
+    {
+      "name": "phase3_and_phase2_coexist_at_extremality",
+      "passed": true
+    },
+    {
+      "name": "mixing_barrier_vanishes_at_pure_phases",
+      "passed": true
+    },
+    {
+      "name": "mixing_barrier_is_half_one_minus_purity_on_simplex",
+      "passed": true
+    },
+    {
+      "name": "final_load_starts_at_zero_on_cubic_branch",
+      "passed": true
+    },
+    {
+      "name": "final_load_reaches_one_at_extremality",
+      "passed": true
+    },
+    {
+      "name": "cubic_branch_starts_at_regular_tetrahedral_height",
+      "passed": true
+    },
+    {
+      "name": "extremality_reaches_rank_two_sheet",
+      "passed": true
+    },
+    {
+      "name": "sheet_hessian_is_exactly_kerr_newman_discriminant",
+      "passed": true
+    },
+    {
+      "name": "sheet_hessian_zero_exactly_at_extremality",
+      "passed": true
+    },
+    {
+      "name": "normal_energy_is_completed_square_up_to_load_only_constant",
+      "passed": true
+    },
+    {
+      "name": "completed_normal_energy_has_nonnegative_coefficient_on_physical_interval",
+      "passed": true
+    },
+    {
+      "name": "regular_tetrahedral_equilibrium_has_positive_curvature",
+      "passed": true
+    },
+    {
+      "name": "equilibrium_curvature_softens_to_zero_at_sheet",
+      "passed": true
+    },
+    {
+      "name": "kerr_newman_radial_polynomial",
+      "passed": true
+    },
+    {
+      "name": "extremal_circle_is_load_one",
+      "passed": true
+    },
+    {
+      "name": "replicator_flow_preserves_simplex",
+      "passed": true
+    },
+    {
+      "name": "replicator_dissipation_is_negative_weighted_variance",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "5576c23a84ca4f3494e53c2dd35452c0877895212df667a20d9b1728fded8dfa"
+}

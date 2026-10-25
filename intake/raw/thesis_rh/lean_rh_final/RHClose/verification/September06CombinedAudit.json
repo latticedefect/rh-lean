@@ -1,0 +1,38 @@
+{
+  "reviewer": "driver",
+  "total_declarations": 56,
+  "reports": [
+    {
+      "manifest": "September06BudgetProgress.lean",
+      "expected": 48,
+      "found": 48,
+      "missing": [],
+      "unexpected": [],
+      "nonstandard": {}
+    },
+    {
+      "manifest": "September06NonnegativeSpectrum.lean",
+      "expected": 3,
+      "found": 3,
+      "missing": [],
+      "unexpected": [],
+      "nonstandard": {}
+    },
+    {
+      "manifest": "September06XiFourierDecay.lean",
+      "expected": 3,
+      "found": 3,
+      "missing": [],
+      "unexpected": [],
+      "nonstandard": {}
+    },
+    {
+      "manifest": "September06HankelConvergence.lean",
+      "expected": 2,
+      "found": 2,
+      "missing": [],
+      "unexpected": [],
+      "nonstandard": {}
+    }
+  ]
+}

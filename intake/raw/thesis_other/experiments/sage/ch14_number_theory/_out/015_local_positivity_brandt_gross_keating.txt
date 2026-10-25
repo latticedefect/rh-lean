@@ -1,0 +1,31 @@
+Brandt module at p = 167, dimension H = 15
+
+(a) local intersection positivity: B_ell(167) entrywise >= 0
+     ell  all entries >= _sage_const_0    min entry  row sums = ell+_sage_const_1 
+       2              True           0              True
+       3              True           0              True
+       5              True           0              True
+       7              True           0              True
+      11              True           0              True
+      13              True           0              True
+      17              True           0              True
+      19              True           0              True
+      23              True           0              True
+      29              True           0              True
+    => local intersection numbers non-negative at all tested ell: True
+
+(b)/(c) local temperedness: cuspidal |a_ell| <= 2 sqrt(ell), photon = ell+1
+     ell   photon   max|cusp|  _sage_const_2  sqrt(ell)   tempered?
+       2    3.000      2.6393        2.8284        True
+       3    4.000      3.3646        3.4641        True
+       5    6.000      4.2069        4.4721        True
+       7    8.000      4.8062        5.2915        True
+      11   12.000      6.0233        6.6332        True
+      13   14.000      6.2190        7.2111        True
+      17   18.000      7.7739        8.2462        True
+      19   20.000      7.0540        8.7178        True
+      23   24.000      8.8377        9.5917        True
+      29   30.000      9.5412       10.7703        True
+
+local Weil positivity W_v >= 0 is manifest in (a); the global assembly
+(Connes Thm 4 -> Thm 5) + holomorphic projection (YZZ §4.5) is the open step.

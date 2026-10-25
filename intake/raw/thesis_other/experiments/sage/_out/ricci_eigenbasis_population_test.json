@@ -1,0 +1,188 @@
+{
+  "source_sha256": "495f03e4498ea2abbed1df2ce0d044627767c768483322af823094c9fd98dcc9",
+  "input_sha256": "3614870c96589dc0d5ff22468e6b91099a5eae5491cf7196c708780d10e0c63c",
+  "checks": [
+    {
+      "name": "saved_stationary_tangent",
+      "passed": true
+    },
+    {
+      "name": "row_tangent",
+      "passed": true
+    },
+    {
+      "name": "eigenvectors_move",
+      "passed": true
+    },
+    {
+      "name": "golden_even_no_mixing",
+      "passed": true
+    },
+    {
+      "name": "sheet_parity_conserved",
+      "passed": true
+    },
+    {
+      "name": "golden_projector_commutes_with_operator",
+      "passed": true
+    },
+    {
+      "name": "golden_sdot_exact",
+      "passed": true
+    },
+    {
+      "name": "golden_commutator_exact",
+      "passed": true
+    },
+    {
+      "name": "golden_offdiagonal_squared",
+      "passed": true
+    },
+    {
+      "name": "golden_transport_generator_squared",
+      "passed": true
+    },
+    {
+      "name": "diagonal_population_rate_zero",
+      "passed": true
+    },
+    {
+      "name": "coherent_population_rate_squared",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_coherent_rate_100",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_leakage_100",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_coherent_rate_200",
+      "passed": true
+    },
+    {
+      "name": "finite_difference_leakage_200",
+      "passed": true
+    }
+  ],
+  "pi": [
+    "3/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "2/83",
+    "6/83",
+    "6/83",
+    "6/83"
+  ],
+  "pidot": [
+    "-286/20667",
+    "86/6889",
+    "424/20667",
+    "92/20667",
+    "-74/20667",
+    "92/20667",
+    "-74/20667",
+    "-406/20667",
+    "-406/20667",
+    "424/20667",
+    "590/20667",
+    "-80/20667",
+    "-80/6889",
+    "-406/20667",
+    "92/20667"
+  ],
+  "commutator": {
+    "rank": 14,
+    "s_frobenius": 1.9860445750547613,
+    "max_eigenbasis_offdiagonal": 0.37259470143131745
+  },
+  "sectors": {
+    "golden_to_even_zero": true,
+    "even_to_golden_zero": true
+  },
+  "golden": {
+    "T": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "Tdot_raw": [
+      [
+        "0",
+        "2/9"
+      ],
+      [
+        "4/9",
+        "2/9"
+      ]
+    ],
+    "metric_rates": [
+      "-37/747",
+      "-203/747"
+    ],
+    "Sdot": [
+      [
+        "0",
+        "1/3"
+      ],
+      [
+        "1/3",
+        "2/9"
+      ]
+    ],
+    "commutator": [
+      [
+        "0",
+        "5/9"
+      ],
+      [
+        "-5/9",
+        "0"
+      ]
+    ],
+    "gap": "s",
+    "offdiagonal_squared": "5/81",
+    "transport_generator_squared": "1/81",
+    "diagonal_population_rate": "0",
+    "coherent_population_rate": "1/9"
+  },
+  "ward": {
+    "eigenvalue": "3",
+    "vector_derivative_norm": 0.11186258996545281,
+    "normalization_derivative": 3.469446951953614e-18
+  },
+  "finite_difference": [
+    {
+      "bits": "100",
+      "h": "1/10000",
+      "coherent_rate": "0.11111111110387517147065785489",
+      "coherent_rate_abs_error": "7.2359396404532562248170620122e-12",
+      "pure_state_leakage": "1.2345637860032843850565190480e-10",
+      "leakage_over_h2": "0.012345637860032843850565190480"
+    },
+    {
+      "bits": "200",
+      "h": "1/1000000",
+      "coherent_rate": "0.11111111111111038751714677643497360243188043727203294119575",
+      "coherent_rate_abs_error": "7.2359396433467613750867923067383907816991535726101996553307e-16",
+      "pure_state_leakage": "1.2345678600823040314050983087482959535629898281642352834454e-14",
+      "leakage_over_h2": "0.012345678600823040314050983087482959535629898281642352834454"
+    }
+  ],
+  "all_checks_passed": true
+}

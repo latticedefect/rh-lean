@@ -1,0 +1,18 @@
+import RHClose.BrandtSquaredFlowObstruction
+
+/- Verification manifest for the concrete squared-flow obstruction. -/
+#print axioms RHClose.BrandtSquaredFlowObstruction.brandtSquaredKZ
+#print axioms RHClose.BrandtSquaredFlowObstruction.brandtSquaredK
+#print axioms RHClose.BrandtSquaredFlowObstruction.brandtSquaredK_entry_zero_two
+#print axioms RHClose.BrandtSquaredFlowObstruction.brandtSquaredK_rowSum_zero
+#print axioms RHClose.BrandtSquaredFlowObstruction.brandtSquaredK_not_offDiagonal_nonneg
+#print axioms RHClose.BrandtSquaredFlowObstruction.rawDensity
+#print axioms RHClose.BrandtSquaredFlowObstruction.rawDensity_pos
+#print axioms RHClose.BrandtSquaredFlowObstruction.rawMass
+#print axioms RHClose.BrandtSquaredFlowObstruction.rawMass_eq
+#print axioms RHClose.BrandtSquaredFlowObstruction.witnessDensity
+#print axioms RHClose.BrandtSquaredFlowObstruction.witnessDensity_pos
+#print axioms RHClose.BrandtSquaredFlowObstruction.witnessDensity_mass_one
+#print axioms RHClose.BrandtSquaredFlowObstruction.squaredEntropyRate
+#print axioms RHClose.BrandtSquaredFlowObstruction.witness_squaredEntropyRate_eq
+#print axioms RHClose.BrandtSquaredFlowObstruction.witness_squaredEntropyRate_pos

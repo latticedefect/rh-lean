@@ -1,0 +1,40 @@
+TRUE margin law via the zero-side Gram (float64 GL panels):
+  lam^2=    36  L=1.792  mu_true=+1.100e-18   (engine floor said 5.5e-4)
+          V singular values: max=5.84e-02  min=4.12e-10  (grading 7.1e-09 -> Gram min ~ square of that)
+  lam^2=   100  L=2.303  mu_true=-4.928e-20   (engine floor said 3.4e-4)
+          V singular values: max=2.69e-02  min=3.60e-12  (grading 1.3e-10 -> Gram min ~ square of that)
+  lam^2=   400  L=2.996  mu_true=-9.317e-19   (engine floor said 1.9e-4)
+          V singular values: max=1.42e-02  min=6.10e-13  (grading 4.3e-11 -> Gram min ~ square of that)
+  lam^2=   900  L=3.401  mu_true=-8.629e-19   (engine floor said 1.4e-4)
+          V singular values: max=1.12e-02  min=1.94e-13  (grading 1.7e-11 -> Gram min ~ square of that)
+  lam^2=  2500  L=3.912  mu_true=-8.575e-20   (engine floor said 9.2e-5)
+          V singular values: max=8.15e-03  min=1.27e-14  (grading 1.6e-12 -> Gram min ~ square of that)
+  lam^2= 14400  L=4.787  mu_true=+1.293e-22   (engine floor said 4.6e-5)
+          V singular values: max=5.36e-03  min=4.84e-15  (grading 9.0e-13 -> Gram min ~ square of that)
+
+Gram at engine soft mode: +6.5407448434e-06  (032b precise: +6.54074514e-06)
+
+VERDICT: every family minimum is at float64 noise (max |mu| = 1.1e-18).
+  There is NO measurable margin law for this family: the K=11 windowed
+  bump x trig family admits near-null directions against the zeros at every
+  window (exponentially graded V -- see singular values above).  Fitting a
+  power/tail law to these values would be fitting noise; gated off.
+  HONEST STATEMENT for the pincer's upper jaw:
+     mu_lambda  <=  (family min)  <~  1e-16  at every window lam^2 = 36 to 14400
+  (zeros to gamma_60 = 163 included; family tail beyond < e^-60).  This
+  replaces -- and crushes -- the retracted c*sqrt(L)/lambda law (~1e-4).
+  CAVEAT (methodological, the real finding): at window heights where RH is
+  verified, boundary - primes - arch IS a sum of squares over verified
+  zeros, so windowed positivity here is an identity check, not RH evidence.
+  Positivity content lives only in the operator form (A_lambda = T*T), i.e.
+  the lower jaw -- exactly where the proof gap was already located.
+
+§B engine-arch culprit localization (lam^2=36 soft mode):
+  XC= 0.0800: engine arch = 1.74334810   (precise 1.74389381, deficit +5.46e-04)
+  XC= 0.0200: engine arch = 1.74358632   (precise 1.74389381, deficit +3.07e-04)
+  XC= 0.0050: engine arch = 1.74359686   (precise 1.74389381, deficit +2.97e-04)
+  XC= 0.0015: engine arch = 1.74374510   (precise 1.74389381, deficit +1.49e-04)
+
+If the deficit shrinks with XC -> the 0.08 sliver IS the culprit (the
+three-point rule misses curvature of gv on (0, XC)); the engine's 'margin'
+was that missing arch mass, entering Q = bnd - primes - arch with a fake +.

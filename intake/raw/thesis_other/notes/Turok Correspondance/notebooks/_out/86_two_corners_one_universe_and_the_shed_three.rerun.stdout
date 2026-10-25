@@ -1,0 +1,44 @@
+=== (a) the shape modulus of an isotropic universe, and the stabiliser of the corner ===
+  beta1 = beta2 = beta3  <=>  [
+[x == (1/2), y == -1/2*sqrt(3)],
+[x == (1/2), y == 1/2*sqrt(3)]
+]
+  so every FLRW universe sits at tau = 1/2 + i sqrt3/2 = rho, j = 0, whatever its (kappa, lambda, r).
+  reflection in Re tau = 1/2  (x -> 1-x)        : (b1,b2,b3) -> indices [1, 0, 2]  (swaps beta1 <-> beta2)
+  reflection in |tau| = 1     (tau -> 1/conj tau): (b1,b2,b3) -> indices [0, 2, 1]  (swaps beta2 <-> beta3)
+  reflection in Re tau = 0    (x -> -x)         : (b1,b2,b3) -> indices [None, None, None]  (beta1 -> -beta1: the curvature wall)
+  the two symmetry-wall reflections generate S_3 on (beta1, beta2, beta3): the Weyl group of A_2,
+  the stabiliser of the isotropic corner. Isotropy's residual symmetry is the colour permutation.
+
+=== (a') the two moduli of the flat universe ===
+  time torus of a(eta) at x = 0 (flat): j = 1728, CM by Z[i]; automorphism i : eta -> i eta is the Wick rotation
+  spatial shape of any FLRW universe : j = 0,    CM by Z[omega]; stabiliser S_3 = axis permutations
+  two corners, one universe: j = 1728 from time, j = 0 from space.
+  Turok's D = -7 cosmology: x = 63/16 gives j = -3375 = -3375 = j(D=-7); on the wall Re tau = 1/2 (beta1 = beta2)
+
+=== (b) the shed three are the CM cells of discriminant -4, -3, -7 ===
+  supersingular j over F_167 (all are F_p-rational or come in conjugate pairs; 11 rational): [0, 15, 27, 30, 58, 59, 89, 112, 131, 132, 151]
+  total supersingular j over F_167^2 : 15 = H(167)
+  Phi_2(1728, 287496) = 0   Phi_2(1728, 1728) = 0   (1728 is 2-isogenous to itself via 1+i, and to 287496)
+           j T2 loops  |Aut| CM discriminant / Turok x
+         132        2      2   D=-7               Turok x = 63/16         -> on the wall beta1 = beta2
+          58        1      4   D=-4  (Z[i])       Turok x = 0 (flat)      -> time corner
+         151        1      2   D=-8               Turok x = 8
+           0        0      6   D=-3  (Z[omega])   Turok x = 3             -> space corner (isotropy)
+  trace check: sum of loops = 4 = tr B_2 = 4 ;  H(8) + 2H(7) + 2H(4) = 1 + 2 + 1
+  Brandt diagonal (T2 loops) by vertex : [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+  Eichler weights by vertex (norm. min=1): [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+  vertices with (loops, weight): {0: (1, '2'), 11: (0, '3'), 12: (2, '1'), 14: (1, '1')}
+  shed set of the Ricci-flow surgery (receipt 236i): {0, 11, 12}
+  vertex 0  : loops 1, weight 2  -> j = 1728 (D = -4)   Turok flat, x = 0
+  vertex 11 : loops 0, weight 3  -> j = 0    (D = -3)   Turok x = 3
+  vertex 12 : loops 2, weight 1  -> j = -3375 = 132 (D = -7)   Turok x = 63/16
+  vertex 14 : loops 1, weight 1  -> j = 8000 = 151 (D = -8)   stays in the core
+  => 15 = 12 + 3 : the geometry keeps twelve cells and sheds Turok's three smallest-discriminant
+     CM cosmologies, the two corners (space and time moduli of the flat universe) and the D = -7 point.
+
+=== (c) HY's fermionic degeneracy (p-1)/2 at the electromagnetic frequency ===
+  HY eq. 92-93: degeneracy (p-1)/2 per prime; at p = 2 it is 1/2, which they say 'should strictly be
+  treated separately'. 1/2 is the Eichler weight 1/|Aut| x 2 of the j = 1728 cell (|Aut| = 4). Noted only.
+
+wrote _out/86_two_corners_one_universe_and_the_shed_three.{txt,json}

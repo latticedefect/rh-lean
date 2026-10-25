@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/tbids/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean",
+    "-j2",
+    "-M6144",
+    "--root=/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/TermKDerivBounds.olean",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/TermKDerivBounds.lean"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 4.326030731201172,
+  "source": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/TermKDerivBounds.lean",
+  "memory_mib": 6144
+}

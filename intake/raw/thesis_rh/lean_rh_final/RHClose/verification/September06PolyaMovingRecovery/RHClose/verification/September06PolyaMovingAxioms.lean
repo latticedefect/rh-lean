@@ -1,0 +1,29 @@
+import RHClose.PolyaMovingWeight
+import RHClose.PolyaMovingIntegral
+import RHClose.PolyaMovingPrime
+import RHClose.PolyaMovingRate
+
+#print axioms RHClose.PolyaMovingWeight.movingWeight
+#print axioms RHClose.PolyaMovingWeight.movingWeight_of_pos
+#print axioms RHClose.PolyaMovingWeight.movingWeight_of_nonpos
+#print axioms RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_lt_lower
+#print axioms RHClose.PolyaMovingWeight.movingWeight_eq_zero_of_upper_lt
+#print axioms RHClose.PolyaMovingWeight.movingWeight_support_subset
+#print axioms RHClose.PolyaMovingWeight.movingWeight_lower_endpoint
+#print axioms RHClose.PolyaMovingWeight.movingWeight_upper_endpoint
+#print axioms RHClose.PolyaMovingWeight.hasDerivAt_movingWeight_of_pos
+#print axioms RHClose.PolyaMovingWeight.deriv_movingWeight_of_pos
+#print axioms RHClose.PolyaMovingWeight.movingWeight_contDiff_one
+#print axioms RHClose.PolyaMovingWeight.movingWeight_hasCompactSupport
+#print axioms RHClose.PolyaMovingIntegral.movingLogIntegral_eq
+#print axioms RHClose.PolyaMovingIntegral.movingPoleIntegral_eq
+#print axioms RHClose.PolyaMovingIntegral.movingDerivativeWeightIntegral_eq
+#print axioms RHClose.PolyaMovingPrime.movingPrimeSum
+#print axioms RHClose.PolyaMovingPrime.compactPoleMoment
+#print axioms RHClose.PolyaMovingPrime.compactDerivativeMoment
+#print axioms RHClose.PolyaMovingPrime.exists_movingPrimeSum_error_bound
+#print axioms RHClose.PolyaMovingPrime.movingPrimeSum_tendsto
+#print axioms RHClose.PolyaMovingRate.movingPrimeRate
+#print axioms RHClose.PolyaMovingRate.profile_add_log_eq_zero
+#print axioms RHClose.PolyaMovingRate.movingPrimeRate_eq_movingPrimeSum
+#print axioms RHClose.PolyaMovingRate.movingPrimeRate_tendsto

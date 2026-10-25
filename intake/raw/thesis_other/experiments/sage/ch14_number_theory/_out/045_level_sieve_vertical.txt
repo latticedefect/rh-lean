@@ -1,0 +1,18 @@
+LEVEL SIEVE at q=2 over 192 prime levels p in [11, 1200)
+(1) Eisenstein = 3 EXACT at all 192 levels; Deligne bound holds on 8800 cuspidal eigenvalues
+
+(2) cumulative cuspidal mean (should -> 0 ~ matter washes out):
+    (using stored eigenvalues)
+    levels <  100 : mean(per-level cuspidal mean) = -0.35567
+    levels <  200 : mean(per-level cuspidal mean) = -0.22174
+    levels <  400 : mean(per-level cuspidal mean) = -0.14100
+    levels <  800 : mean(per-level cuspidal mean) = -0.08717
+    levels < 1200 : mean(per-level cuspidal mean) = -0.06494
+
+(3) aggregate cuspidal histogram vs q-Plancherel: sup-dev 0.0454  L2-dev 0.0306
+    (Plancherel density: the q-deformed semicircle of the (q+1)-regular tree)
+
+READING: the photon (q+1) rides EVERY level exactly; the matter sector
+equidistributes and its sieve-average vanishes -> the level tower's
+vertical average IS the sigma/zeta ledger. One level gives alpha;
+the sieve over all levels gives Riemann. (Serre 1997, verified live.)

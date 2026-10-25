@@ -1,0 +1,43 @@
+[    1.5s] p=5003 row=triv: ||phi_o||_1/||phi_e||_1 = 1.887e-16; phi > 0 on [-8.96, 8.96]; mode of phi at u = 0.0000; modes of phi_e at u = ['0.0000']
+[    1.5s]    log-concavity in u: max (log phi)'' = -0.01971; max (log phi_e)'' = -0.01971 (concave)
+[    1.5s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002493 at k=300; failures at k = []; margins (k:m) 1:0.312 2:0.231 5:0.121 10:0.0639 20:0.0331 40:0.0171 80:0.00886 150:0.00486 300:0.00249
+[    1.5s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.5302 at t = 0.900; 0 failures []
+[    1.5s]    real zeros on (0,40]: A = Re Lambda(1+it): 65; B = Im Lambda(1+it): 0; interlacing: None
+[    1.5s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 65, in the two cells straddling Re s=1: 65, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    2.0s] p=5003 row=eta: ||phi_o||_1/||phi_e||_1 = 9.952e-01; phi > 0 on [-8.96, 8.96]; mode of phi at u = 2.4349; modes of phi_e at u = ['-2.4349', '2.4349']
+[    2.0s]    log-concavity in u: max (log phi)'' = -0.9109; max (log phi_e)'' = 12.91 (violated on u in [-0.378, 0.378])
+[    2.0s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002493 at k=300; failures at k = []; margins (k:m) 1:0.753 2:0.322 5:0.125 10:0.064 20:0.0331 40:0.0171 80:0.00886 150:0.00486 300:0.00249
+[    2.0s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.6842 at t = 1.822; 0 failures []
+[    2.0s]    real zeros on (0,40]: A = Re Lambda(1+it): 65; B = Im Lambda(1+it): 65; interlacing: True
+[    2.0s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 65, in the two cells straddling Re s=1: 65, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    2.0s]    zeros of B(s) = (Lambda_S(s)-Lambda_D(s))/2i in the same box (grid): total 65, in the two cells straddling Re s=1: 65
+[    2.0s]    |Lambda_D/Lambda_S|: max over Re s > 1 (grid) 0.9555, min over Re s < 1 1.047; at sigma: 1.01:[0.866,0.956] 1.11:[0.198,0.606] 1.21:[0.0327,0.385] 1.51:[7.88e-05,0.0986] 1.99:[0.000185,0.0114] 0.99:[1.05,1.15] 0.89:[1.65,5.06] 0.49:[10.1,1.27e+04] 0.01:[87.7,5.42e+03]
+[    4.1s] p=20021 row=triv: ||phi_o||_1/||phi_e||_1 = 2.331e-16; phi > 0 on [-9.65, 9.65]; mode of phi at u = 0.0000; modes of phi_e at u = ['0.0000']
+[    4.1s]    log-concavity in u: max (log phi)'' = -0.03923; max (log phi_e)'' = -0.03923 (concave)
+[    4.1s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002554 at k=300; failures at k = []; margins (k:m) 1:0.316 2:0.237 5:0.127 10:0.0678 20:0.0348 40:0.0179 80:0.00916 150:0.005 300:0.00255
+[    4.1s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.5322 at t = 0.768; 0 failures []
+[    4.1s]    real zeros on (0,40]: A = Re Lambda(1+it): 74; B = Im Lambda(1+it): 0; interlacing: None
+[    4.1s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 74, in the two cells straddling Re s=1: 74, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    4.7s] p=20021 row=eta: ||phi_o||_1/||phi_e||_1 = 1.000e+00; phi > 0 on [-9.65, 9.65]; mode of phi at u = 3.1283; modes of phi_e at u = ['-3.1283', '3.1283']
+[    4.7s]    log-concavity in u: max (log phi)'' = -0.9109; max (log phi_e)'' = 59.54 (violated on u in [-0.223, 0.223])
+[    4.7s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002554 at k=300; failures at k = []; margins (k:m) 1:0.863 2:0.361 5:0.135 10:0.068 20:0.0348 40:0.0179 80:0.00916 150:0.005 300:0.00255
+[    4.7s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.7309 at t = 2.340; 0 failures []
+[    4.7s]    real zeros on (0,40]: A = Re Lambda(1+it): 74; B = Im Lambda(1+it): 74; interlacing: True
+[    4.7s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 74, in the two cells straddling Re s=1: 74, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    4.7s]    zeros of B(s) = (Lambda_S(s)-Lambda_D(s))/2i in the same box (grid): total 74, in the two cells straddling Re s=1: 74
+[    4.7s]    |Lambda_D/Lambda_S|: max over Re s > 1 (grid) 0.9424, min over Re s < 1 1.061; at sigma: 1.01:[0.852,0.942] 1.11:[0.167,0.52] 1.21:[0.0266,0.287] 1.51:[5.07e-05,0.0486] 1.99:[1.17e-05,0.00289] 0.99:[1.06,1.17] 0.89:[1.92,5.98] 0.49:[20.6,1.97e+04] 0.01:[346,8.52e+04]
+[    7.2s] p=50021 row=triv: ||phi_o||_1/||phi_e||_1 = 1.534e-16; phi > 0 on [-10.11, 10.11]; mode of phi at u = 0.0000; modes of phi_e at u = ['0.0000']
+[    7.2s]    log-concavity in u: max (log phi)'' = -0.02114; max (log phi_e)'' = -0.02114 (concave)
+[    7.2s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002589 at k=300; failures at k = []; margins (k:m) 1:0.323 2:0.241 5:0.13 10:0.0699 20:0.0357 40:0.0183 80:0.00934 150:0.00508 300:0.00259
+[    7.2s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.5406 at t = 0.696; 0 failures []
+[    7.2s]    real zeros on (0,40]: A = Re Lambda(1+it): 80; B = Im Lambda(1+it): 0; interlacing: None
+[    7.2s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 80, in the two cells straddling Re s=1: 80, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    8.0s] p=50021 row=eta: ||phi_o||_1/||phi_e||_1 = 1.000e+00; phi > 0 on [-10.11, 10.11]; mode of phi at u = 3.5860; modes of phi_e at u = ['-3.5860', '3.5860']
+[    8.0s]    log-concavity in u: max (log phi)'' = -0.9109; max (log phi_e)'' = 156.3 (violated on u in [-0.157, 0.157])
+[    8.0s]    Turan b_k^2 >= (2k-1)/(2k+1) b_{k-1}b_{k+1}, k=1..300: min log-margin 0.002589 at k=300; failures at k = []; margins (k:m) 1:0.911 2:0.382 5:0.141 10:0.0703 20:0.0357 40:0.0183 80:0.00934 150:0.00508 300:0.00259
+[    8.0s]    Laguerre f'^2 - f f'' >= 0 for f(t) = Re Lambda(1+it), t in (0,40] step 0.002: min relative 0.7647 at t = 2.100; 0 failures []
+[    8.0s]    real zeros on (0,40]: A = Re Lambda(1+it): 80; B = Im Lambda(1+it): 80; interlacing: True
+[    8.0s]    zeros of A(s) = (Lambda_S(s)+Lambda_D(s))/2 in [0.01,1.99]x(0.011,40.011] (grid): total 80, in the two cells straddling Re s=1: 80, elsewhere: 0 (max |W-round W| 2.2e-16)
+[    8.0s]    zeros of B(s) = (Lambda_S(s)-Lambda_D(s))/2i in the same box (grid): total 80, in the two cells straddling Re s=1: 80
+[    8.0s]    |Lambda_D/Lambda_S|: max over Re s > 1 (grid) 0.9338, min over Re s < 1 1.071; at sigma: 1.01:[0.853,0.934] 1.11:[0.174,0.471] 1.21:[0.0341,0.237] 1.51:[2.47e-05,0.0305] 1.99:[3.05e-05,0.00117] 0.99:[1.07,1.17] 0.89:[2.13,5.75] 0.49:[32.8,4.05e+04] 0.01:[856,3.27e+04]
+[    8.0s] done

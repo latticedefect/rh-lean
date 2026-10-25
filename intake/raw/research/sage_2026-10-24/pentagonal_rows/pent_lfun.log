@@ -1,0 +1,43 @@
+[   5.6s] f6: field x^2 + x - 1 a2 -> [-1.618033988749895, 0.6180339887498949] a167 = -1
+[   8.6s] D = -15: h = 2, Cl = (2,), rows [(-15, 1, True), (-3, 5, True)]
+[   8.6s] D = -43: h = 1, Cl = (), rows [(-43, 1, True)]
+[   8.6s] D = -120: h = 4, Cl = (2, 2), rows [(-120, 1, True), (-3, 40, True), (-24, 5, True), (-15, 8, True)]
+[   8.6s] D = -163: h = 1, Cl = (), rows [(-163, 1, True)]
+[   9.1s] FE f6_s1 cond 167 Gamma_C(s) w2 eps -1                                    2.86e-17
+[   9.1s] FE f6_s1 cond 167 Gamma_C(s) w2 eps +1                                    6.31e-01
+[   9.1s] FE f6_s1 cond 166 (contrast)                                              1.01e-02
+[   9.1s] FE f6_s2 cond 167 Gamma_C(s) w2 eps -1                                    2.56e-17
+[   9.1s] FE f6_s2 cond 167 Gamma_C(s) w2 eps +1                                    1.28e+00
+[   9.1s] FE f6_s2 cond 166 (contrast)                                              2.04e-02
+[   9.1s] FE zeta_Q(sqrt5) cond 5 Gamma_R^2 pole at 1                               5.42e-20
+[   9.1s] FE zeta_Q(sqrt5) cond 1 (contrast)                                        3.67e-04
+[   9.1s] FE L(chi_5) cond 5 gammaV [0]                                             5.42e-20
+[   9.1s] FE L(chi_-3) cond 3 gammaV [1]                                            1.08e-19
+[   9.1s] FE L(chi_-15) cond 15 gammaV [1]                                          5.96e-18
+[   9.1s] FE L(chi_40) cond 40 gammaV [0]                                           8.89e-18
+[   9.1s] FE L(chi_-24) cond 24 gammaV [1]                                          2.71e-19
+[   9.1s] FE L(chi_8) cond 8 gammaV [0]                                             1.08e-19
+[   9.1s] FE L(chi_-120) cond 120 gammaV [1]                                        3.95e-17
+[   9.1s] FE L(chi_-43) cond 43 gammaV [1]                                          9.36e-16
+[   9.1s] FE L(chi_-163) cond 163 gammaV [1]                                        6.19e-15
+[   9.1s] FE D=-15 row L(chi_-15)L(chi_1) cond 15 Gamma_C(s) pole at 1              1.61e-17
+[   9.1s] FE D=-15 row L(chi_-3)L(chi_5) cond 15 Gamma_C(s)                         1.34e-17
+[   9.1s] FE D=-43 row L(chi_-43)L(chi_1) cond 43 Gamma_C(s) pole at 1              6.29e-18
+[   9.1s] FE D=-120 row L(chi_-120)L(chi_1) cond 120 Gamma_C(s) pole at 1           2.02e-17
+[   9.1s] FE D=-120 row L(chi_-3)L(chi_40) cond 120 Gamma_C(s)                      3.79e-18
+[   9.1s] FE D=-120 row L(chi_-24)L(chi_5) cond 120 Gamma_C(s)                      1.47e-17
+[   9.1s] FE D=-120 row L(chi_-15)L(chi_8) cond 120 Gamma_C(s)                      1.93e-17
+[   9.1s] FE D=-163 row L(chi_-163)L(chi_1) cond 163 Gamma_C(s) pole at 1           2.78e-17
+[ 453.8s] f6_s1: FE 4.4e-60, M = 378, 43 zeros in (0,40] (+ central zero), L(1) = 0.0e+00, L'(1) = 0.819642283577, first ['2.6874874940', '4.2823728136', '6.1959544773', '7.3323465296', '8.4851615639']
+[ 896.0s] f6_s2: FE 1.0e-58, M = 378, 43 zeros in (0,40] (+ central zero), L(1) = 0.0e+00, L'(1) = 1.116700773063, first ['3.2903596035', '4.7180661798', '5.5706876998', '6.7721236419', '8.1672414485']
+[ 957.1s] L(chi_5): FE 6.7e-62, 16 zeros, L(1/2) = 0.231751, first ['6.6484533447', '9.8314444329', '11.9588456261']
+[1003.8s] L(chi_-3): FE 0.0e+00, 13 zeros, L(1/2) = 0.480868, first ['8.0397371557', '11.2492062078', '15.7046191767']
+[1071.8s] L(chi_-15): FE 3.9e-60, 23 zeros, L(1/2) = 1.847029, first ['3.0570182098', '5.3431920937', '7.2676305983']
+[1154.2s] L(chi_40): FE 2.2e-57, 29 zeros, L(1/2) = 0.972489, first ['2.4882102093', '4.0315970142', '6.3354531909']
+[1224.6s] L(chi_-24): FE 8.9e-66, 26 zeros, L(1/2) = 1.571915, first ['1.9771905144', '4.7227095058', '6.5589171595']
+[1286.9s] L(chi_8): FE 3.7e-63, 19 zeros, L(1/2) = 0.373692, first ['4.8999739970', '7.6284288418', '10.8065881639']
+[1386.9s] L(chi_-120): FE 5.8e-62, 36 zeros, L(1/2) = 1.735873, first ['1.0388845843', '2.9966989711', '4.1896225315']
+[1515.7s] L(chi_-43): FE 9.3e-57, 30 zeros, L(1/2) = 0.524774, first ['0.8364007744', '3.6953268721', '6.1302234798']
+[1745.1s] L(chi_-163): FE 1.9e-56, 38 zeros, L(1/2) = 0.068532, first ['0.2029013375', '2.3685339468', '4.0550685388']
+[1745.1s] saved pent_lfun.json, pent_lambda.npz
+sage pent_lfun.sage 40  1726.52s user 9.91s system 99% cpu 29:08.56 total

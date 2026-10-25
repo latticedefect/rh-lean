@@ -1,0 +1,26 @@
+p                                             5003
+N                                             46
+nmax                                          138
+eta_row_vs_direct_first_mismatch              47
+etabar_row_vs_direct_first_mismatch           47
+triv_row_vs_direct_first_mismatch             47
+eta_row_first_non_primepower_support          48
+triv_row_first_non_primepower_support         48
+celltrace_first_non_primepower_support        28
+eta_agree_on_window                           True
+triv_agree_on_window                          True
+etabar_equals_eta_on_window                   True
+sum_rows_vs_celltrace_first_mismatch          4
+n=  2  eta:{}  triv:{}  cell:{}
+n=  3  eta:{}  triv:{}  cell:{}
+n=  4  eta:{}  triv:{2: 6}  cell:{2: 2}
+n=  7  eta:{7: -1}  triv:{7: 2}  cell:{}
+n=  8  eta:{}  triv:{}  cell:{}
+n=  9  eta:{}  triv:{3: 6}  cell:{3: 2}
+n= 12  eta:{}  triv:{}  cell:{}
+n= 13  eta:{13: -1}  triv:{13: 2}  cell:{}
+n= 16  eta:{}  triv:{2: -6}  cell:{2: 2}
+n= 27  eta:{}  triv:{3: 9}  cell:{3: 3}
+n= 31  eta:{31: 2}  triv:{31: 2}  cell:{31: 2}
+n= 43  eta:{43: 2}  triv:{43: 2}  cell:{43: 2}
+saved lambda_5003.json

@@ -1,0 +1,169 @@
+{
+  "accepted": true,
+  "public_declarations": 31,
+  "axioms": {
+    "RHClose.WeightedJumpIdentity.weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.weighted_jump_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.isWindow_mul_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.combEnergy_mul_sub_bilinear_eq_weightedJump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.integrableOn_bilinear_levyIntegrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyTerm_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.summable_weightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedJump_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedLevyEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.WeightedWeilIdentity.weightedPrimeEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.MixedMellinControl.summable_divisor_mul_norm_mellinWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.MixedMellinControl.abs_zeroBilinear_le_of_uniform_mellin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.MixedWeilBridge.mellinIntegrable_of_isWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.MixedWeilBridge.summable_zeroBilinear_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.MixedWeilBridge.weilFormBilinear_eq_zeroBilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoffPhi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoffLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoff_eventually_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.one_lt_cutoffLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoffPhi_isWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.cutoff_mellin_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.zeroBilinear_cutoff_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaMixedCutoff.weilFormBilinear_cutoff_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "output_sha256": "56a9c9284eb0763eac4a2daebfd4a202aebb7a6a79984b96b6e6b6eadf241440",
+  "source_hashes": {
+    "WeightedJumpIdentity": "0f224a94078b1023d1151a2fa5523152767c3cc3171a44fdee5d6106dc43c18f",
+    "WeightedWeilIdentity": "37c7c9ce2237fcdcb8bec5119d11966cbf0e8ed3f6ffad4c5ba79aceda4f15ab",
+    "MixedMellinControl": "2a82b878d8a48177a514f8ad7cb4190cbda554d5540e5a9fbfbd71d7fc484f20",
+    "MixedWeilBridge": "f7a988f98f8be0cd858acbf72da6f4c39d143a7ce6dbfaf260dabdeb8390fd9c",
+    "PolyaMixedCutoff": "16ca64817c8f8d86eaac2e5fab7f567a8c3e91dad567f51288e3c9a05a7ac20c"
+  }
+}

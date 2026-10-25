@@ -1,0 +1,6 @@
+original B_2(167): Perron 3, next |eig| 2.639327, gap 0.360673 (Deligne floor 0.171573)
+fixed-point core (12 vertices, exact weights): random-walk spectrum scaled to Perron 3: next |eig| 2.941283, gap 0.058717 ; normalised-Laplacian gap 1 - lambda_2 = 0.293263 ; |lambda_min| = 0.980428
+unweighted core (surgery only): random-walk gap scaled to 3: 0.102621
+original as random walk scaled to 3: next |eig| 2.639327, gap 0.360673
+
+VERDICT: gap(fixed-point core) <= gap(original) — 0.058717 vs 0.360673 (random-walk normalisation, both scaled to Perron 3)

@@ -1,0 +1,50 @@
+==========================================================================
+075: THE RUNG CERTIFICATE — merged-lattice squares at q* = 2^{1/50}
+     (q* - 1 = 0.013959, floor-consistent at cap 18)
+==========================================================================
+
+lam^2=  2.5  L=0.458  K= 2 (dim  5)  |A_arith - A_gram| = 9.45e-11  (scale 1.00)
+   rung margins bottom(A^q):  q=1.0050: +1.419e-03  q=1.0140: +3.519e-03  q=1.0300: +6.959e-03   [bottom(A) = +1.90e-04]
+   SQUARES:  66 lattice + 0 off-lattice channels; budget (d_arch - C0) = +2.4407
+   bottom(R^q) = -2.0048e+00 (s=0.50)   vs zeta-baseline bottom(R) = -2.2768e-01 (s=0.50)
+   improvement factor 0.11 ; off-pole bottom(R^q_perp) = -1.9223e+00
+
+lam^2=  4.5  L=0.752  K= 4 (dim  9)  |A_arith - A_gram| = 5.72e-13  (scale 1.00)
+   rung margins bottom(A^q):  q=1.0050: +1.187e-03  q=1.0140: +2.939e-03  q=1.0300: +4.170e-03   [bottom(A) = +3.58e-10]
+   SQUARES: 108 lattice + 1 off-lattice channels; budget (d_arch - C0) = +2.4407
+   bottom(R^q) = -3.3927e+00 (s=0.50)   vs zeta-baseline bottom(R) = -1.5688e+00 (s=0.50)
+   improvement factor 0.46 ; off-pole bottom(R^q_perp) = -3.3336e+00
+
+lam^2=  6.5  L=0.936  K= 5 (dim 11)  |A_arith - A_gram| = 4.47e-13  (scale 1.00)
+   rung margins bottom(A^q):  q=1.0050: +1.153e-03  q=1.0140: +2.606e-03  q=1.0300: +1.731e-03   [bottom(A) = +4.79e-13]
+   SQUARES: 135 lattice + 2 off-lattice channels; budget (d_arch - C0) = +2.4407
+   bottom(R^q) = -4.4222e+00 (s=0.50)   vs zeta-baseline bottom(R) = -2.4889e+00 (s=0.50)
+   improvement factor 0.56 ; off-pole bottom(R^q_perp) = -4.2913e+00
+
+lam^2=  9.5  L=1.126  K= 6 (dim 13)  |A_arith - A_gram| = 5.16e-12  (scale 1.00)
+   rung margins bottom(A^q):  q=1.0050: +1.137e-03  q=1.0140: +2.064e-03  q=1.0300: -1.247e-03   [bottom(A) = -9.44e-14]
+   SQUARES: 162 lattice + 4 off-lattice channels; budget (d_arch - C0) = +2.4407
+   bottom(R^q) = -5.5557e+00 (s=0.50)   vs zeta-baseline bottom(R) = -3.6135e+00 (s=0.50)
+   improvement factor 0.65 ; off-pole bottom(R^q_perp) = -5.2743e+00
+
+lam^2= 16.0  L=1.386  K= 7 (dim 15)  |A_arith - A_gram| = 9.04e-12  (scale 1.39)
+   rung margins bottom(A^q):  q=1.0050: +1.104e-03  q=1.0140: +2.294e-03  q=1.0300: +1.468e-03   [bottom(A) = -2.52e-13]
+   SQUARES: 200 lattice + 6 off-lattice channels; budget (d_arch - C0) = +2.4407
+   bottom(R^q) = -7.4559e+00 (s=0.50)   vs zeta-baseline bottom(R) = -5.4815e+00 (s=0.50)
+   improvement factor 0.74 ; off-pole bottom(R^q_perp) = -6.9969e+00
+
+==========================================================================
+SUMMARY — the rung-certificate map at q* = 2^{1/50}:
+  lam^2  dim |   bot(A^q*) |     bot(R^q)  bot(R_zeta) |  improve | off-pole R^q
+    2.5    5 |  +3.519e-03 |  -2.0048e+00  -2.2768e-01 |     0.11 | -1.922e+00
+    4.5    9 |  +2.939e-03 |  -3.3927e+00  -1.5688e+00 |     0.46 | -3.334e+00
+    6.5   11 |  +2.606e-03 |  -4.4222e+00  -2.4889e+00 |     0.56 | -4.291e+00
+    9.5   13 |  +2.064e-03 |  -5.5557e+00  -3.6135e+00 |     0.65 | -5.274e+00
+   16.0   15 |  +2.294e-03 |  -7.4559e+00  -5.4815e+00 |     0.74 | -6.997e+00
+
+[JSON -> _out/075_rung_certificate.json]
+
+READING RULE (registered): R^q >= 0 anywhere = the first working
+certificate instance; R^q < 0 with |R^q| < |R_zeta| = the rung's budget
+helps, measure the factor and its pole anatomy; no improvement = the
+additive route dies at the rung too and 075b goes orbit-sum/compression.

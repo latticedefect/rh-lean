@@ -1,0 +1,161 @@
+{
+  "transport": "actual lean-lsp-mcp over MCP stdio",
+  "max_normal_file_workers": 1,
+  "max_serial_scratch_workers": 1,
+  "lean_threads_per_process": 2,
+  "lean_memory_limit_mb": 2048,
+  "dependency_builds_disabled": true,
+  "lean_stderr_log": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06QuadraticShellBound.bounded-mcp.lean-stderr.log",
+  "requests": [
+    {
+      "request": {
+        "name": "lean_diagnostic_messages",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06QuadraticShellBound.lean",
+          "timeout_s": 30
+        }
+      },
+      "source_sha256": "9d026fc0696e7d2071a00dc0eabc1878452e79be0f6bf6c22e2fa5637091a69d",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"partial\": false,\n  \"still_elaborating_lines\": null,\n  \"success\": true,\n  \"timed_out\": false,\n  \"items\": [\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.quadraticValue' depends on axioms: [propext, Quot.sound]\",\n      \"line\": 4,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.quadraticValue_linear_combination' depends on axioms: [propext, Quot.sound]\",\n      \"line\": 5,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.scaled_quadraticValue_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 6,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.quadraticValue_nonneg_of_scaled_sos' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 7,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.coordinate_sq_bound_of_scaled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 8,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.int_mem_Icc_of_sq_lt_sq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 9,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.int_mem_Icc_of_scaled_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 10,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.integerBox' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 11,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.quadraticShell' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 12,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.mem_integerBox_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 13,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.mem_quadraticShell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 14,\n      \"column\": 1,\n      \"lean_tags\": null\n    },\n    {\n      \"severity\": \"info\",\n      \"message\": \"'RHClose.mem_quadraticShell_iff_of_scaled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\",\n      \"line\": 15,\n      \"column\": 1,\n      \"lean_tags\": null\n    }\n  ],\n  \"failed_dependencies\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "partial": false,
+            "still_elaborating_lines": null,
+            "success": true,
+            "timed_out": false,
+            "items": [
+              {
+                "severity": "info",
+                "message": "'RHClose.quadraticValue' depends on axioms: [propext, Quot.sound]",
+                "line": 4,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.quadraticValue_linear_combination' depends on axioms: [propext, Quot.sound]",
+                "line": 5,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.scaled_quadraticValue_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 6,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.quadraticValue_nonneg_of_scaled_sos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 7,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.coordinate_sq_bound_of_scaled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 8,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.int_mem_Icc_of_sq_lt_sq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 9,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.int_mem_Icc_of_scaled_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 10,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.integerBox' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 11,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.quadraticShell' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 12,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.mem_integerBox_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 13,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.mem_quadraticShell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 14,
+                "column": 1,
+                "lean_tags": null
+              },
+              {
+                "severity": "info",
+                "message": "'RHClose.mem_quadraticShell_iff_of_scaled_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+                "line": 15,
+                "column": 1,
+                "lean_tags": null
+              }
+            ],
+            "failed_dependencies": []
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    },
+    {
+      "request": {
+        "name": "lean_verify",
+        "arguments": {
+          "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06QuadraticShellBound.lean",
+          "theorem_name": "RHClose.mem_quadraticShell_iff_of_scaled_inverse",
+          "scan_source": true
+        }
+      },
+      "source_sha256": "9d026fc0696e7d2071a00dc0eabc1878452e79be0f6bf6c22e2fa5637091a69d",
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "warnings": []
+        },
+        "isError": false,
+        "resultType": "complete"
+      }
+    }
+  ]
+}

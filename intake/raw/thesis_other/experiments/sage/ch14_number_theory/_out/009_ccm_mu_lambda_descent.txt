@@ -1,0 +1,18 @@
+CCM 2025 Weil quadratic form: smallest-eigenvalue characterization
+lambda^2 = 13,  precision = 40 digits
+
+(a) smallest eigenvalue mu vs truncation N (constant c(L)+w(L) included):
+       N    dim                mu     even defect      odd defect
+       8     17      -1.307376561        3.84e-22            1.18
+      12     25      -1.307376561        3.02e-15            1.14
+      16     33      -1.307376561        3.96e-10            1.11
+      20     41      -1.307376561         1.44e-5             1.1
+      24     49      -1.307376561          0.0404            1.09
+      28     57      -1.307376561           0.808           0.608
+
+(c) effect of the additive constant c(L)+w(L) on mu (N = 20):
+    c(L)+w(L)                 = 2.130732897
+    mu (constant included)    = -1.307376561
+    mu (constant omitted)     = 2.954089232
+    difference                = 4.261465793
+    2*(c(L)+w(L))             = 4.261465793

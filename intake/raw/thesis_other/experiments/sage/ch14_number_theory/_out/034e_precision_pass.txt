@@ -1,0 +1,22 @@
+034e: PRECISION PASS
+
+(i) 034c floor test — S={inf,2}, ELL=0.52, Lam=32, N'=4, slope/2=2:
+   default panels (base .015, d33)    | nodes  3780 | kappa +0.02180 | in-band rms 1.813e-03 | sub-band 1.079e-02
+   TIGHT panels  (base .006, d40)     | nodes  6276 | kappa +0.02186 | in-band rms 1.826e-03 | sub-band 1.072e-02
+   verdict: rms 1.813e-03 -> 1.826e-03  (Lambda-floor persists (o(1) or model))
+
+(ii) 034d o(1) test — S={inf,2,3}, ELL=0.60, N'=6, slope/2=1:
+   Lam=32 tight (base .008, d38)      | nodes  9576 | kappa +3.50176 | in-band rms 3.987e-03 | sub-band 3.526e-02
+   Lam=64 tight (base .008, d38)      | nodes  9576 | kappa +4.18977 | in-band rms 5.974e-03 | sub-band 2.736e-02
+
+   mixed-orbit atoms at Lam=64 (vs Lam=32: log3/2 +0.008, log6 +0.058):
+      log(3/2)  : atom =  +0.00131
+      log 6     : atom =  -0.00422
+      log 2     : atom =  +4.16174
+      log 3     : atom =  +6.59545
+
+READING: (i) decides whether 034c's 1.8e-3 floor is quadrature (drops with
+panel tightening) or a genuine Lambda-stable residual; (ii) tracks the
+S={inf,2,3} pairing grade and the mixed-orbit telescope into Lam=64 — if
+the rms falls with the mixed atoms, the few-percent grade is the named
+finite-Lambda o(1) and the atom convergence chain extends one octave.

@@ -1,0 +1,24 @@
+rung k | d = 8k | spins = rank SO(d-1) | axes d-1 | leftover = axes - spins | dim SU(spins) | dim SU(spins+1) | 1/(d-3) | (S+1)^2 | (2S+1)^2
+1 |  8 |  3 |  7 | 4 |   8 |  15 | 1/5 |  16 |  49
+2 | 16 |  7 | 15 | 8 |  48 |  63 | 1/13 |  64 | 225
+3 | 24 | 11 | 23 | 12 | 120 | 143 | 1/21 | 144 | 529
+4 | 32 | 15 | 31 | 16 | 224 | 255 | 1/29 | 256 | 961
+
+octahedron         t = 0             :  6 vertices ; min dist^2 = 2 ; NN count(s) [4] ; (NN, non-NN) = [(4, 1)]
+small icosahedron  t = 1/2*r5 - 1/2  : 12 vertices ; min dist^2 = -2*r5 + 6 ; NN count(s) [5] ; (NN, non-NN) = [(5, 6)]
+cuboctahedron      t = 1             : 12 vertices ; min dist^2 = 2 ; NN count(s) [4] ; (NN, non-NN) = [(4, 7)]
+icosahedron        t = 1/2*r5 + 1/2  : 12 vertices ; min dist^2 = 4 ; NN count(s) [5] ; (NN, non-NN) = [(5, 6)]
+
+E8 kissing number (roots of norm 2): 240
+theta series of the E8 Gram form (Sage convention): 1 + 240*q^2 + 2160*q^4 + 6720*q^6 + 17520*q^8 + 30240*q^10 + 60480*q^12 + O(q^14)
+240*sigma_3(n) for n = 1..6: [240, 2160, 6720, 17520, 30240, 60480]
+
+laminated ladder (Conway-Sloane values): n | kissing | factorisation
+24 | 196560 | Leech | 2^4 * 3^3 * 5 * 7 * 13
+16 |   4320 | Barnes-Wall | 2^5 * 3^3 * 5
+ 8 |    240 | E8 | 2^4 * 3 * 5
+ 4 |     24 | D4 | 2^3 * 3
+ 3 |     12 | FCC | 2^2 * 3
+ 2 |      6 | hexagonal | 2 * 3
+ 1 |      2 | Z | 2
+196560 = 240*7*9*13: True  ; 4320 = 240*18: True  ; 819 = 7*9*13: True

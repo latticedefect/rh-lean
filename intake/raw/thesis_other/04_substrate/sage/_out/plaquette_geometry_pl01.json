@@ -1,0 +1,123 @@
+{
+  "experiment": "PL-01",
+  "source_sha256": "046942ea38aeed47196fa03b3a922521acaf7648b55658849e46eb6931d4221a",
+  "counts": {
+    "roots": 240,
+    "degree": 56,
+    "edge_common_neighbors": 27,
+    "unordered_triples": 60480,
+    "ordered_triples": 362880,
+    "triples_through_each_root": 756
+  },
+  "frame_gram": [
+    [
+      "2",
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "2",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "2"
+    ]
+  ],
+  "gram_determinant": "4",
+  "sum_norm_squared": 12,
+  "moving_gram_determinant": "t^6 + 2*t^3 + 1",
+  "checks": [
+    {
+      "name": "240_distinct_norm_two_roots",
+      "passed": true
+    },
+    {
+      "name": "all_root_degrees_56",
+      "passed": true
+    },
+    {
+      "name": "6720_unordered_edges",
+      "passed": true
+    },
+    {
+      "name": "27_common_neighbors_on_every_edge",
+      "passed": true
+    },
+    {
+      "name": "60480_unordered_root_triples",
+      "passed": true
+    },
+    {
+      "name": "362880_ordered_root_triples",
+      "passed": true
+    },
+    {
+      "name": "756_triples_through_each_root",
+      "passed": true
+    },
+    {
+      "name": "all_triple_sum_norms_12",
+      "passed": true
+    },
+    {
+      "name": "factorization_12_times_7_factorial",
+      "passed": true
+    },
+    {
+      "name": "frame_Gram_identity_plus_all_ones",
+      "passed": true
+    },
+    {
+      "name": "frame_rank_three_and_Gram_determinant_four",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_volume_squared_one_ninth",
+      "passed": true
+    },
+    {
+      "name": "A3_simple_root_Gram",
+      "passed": true
+    },
+    {
+      "name": "face_rank_two_and_sum_zero",
+      "passed": true
+    },
+    {
+      "name": "six_face_difference_roots",
+      "passed": true
+    },
+    {
+      "name": "face_pair_inner_products_minus_one",
+      "passed": true
+    },
+    {
+      "name": "twelve_oriented_tetrahedral_edges_are_roots",
+      "passed": true
+    },
+    {
+      "name": "frame_field_sum_matches_root_sum",
+      "passed": true
+    },
+    {
+      "name": "moving_Gram",
+      "passed": true
+    },
+    {
+      "name": "moving_Gram_determinant",
+      "passed": true
+    },
+    {
+      "name": "signed_endpoint_rank_two",
+      "passed": true
+    },
+    {
+      "name": "octahedral_endpoint_rank_three",
+      "passed": true
+    }
+  ],
+  "all_pass": true
+}

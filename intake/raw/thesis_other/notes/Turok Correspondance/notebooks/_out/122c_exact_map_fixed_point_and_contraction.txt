@@ -1,0 +1,50 @@
+step  100 live 19 rel-change 2.30e-03 kappa[min,max] = [-0.29188, 0.00000]  (0s)
+step  200 live 19 rel-change 1.28e-03 kappa[min,max] = [-0.28199, 0.00000]  (1s)
+step  300 live 19 rel-change 1.03e-03 kappa[min,max] = [-0.26380, -0.00000]  (1s)
+step  400 live 19 rel-change 7.16e-04 kappa[min,max] = [-0.24757, 0.00000]  (1s)
+step  500 live 19 rel-change 5.52e-04 kappa[min,max] = [-0.23978, 0.00000]  (1s)
+step  600 live 19 rel-change 3.96e-04 kappa[min,max] = [-0.23142, 0.00000]  (1s)
+step  700 live 19 rel-change 2.54e-04 kappa[min,max] = [-0.22594, 0.00000]  (2s)
+step  800 live 19 rel-change 1.52e-04 kappa[min,max] = [-0.22249, 0.00000]  (2s)
+step  900 live 19 rel-change 8.72e-05 kappa[min,max] = [-0.22039, 0.00000]  (2s)
+step 1000 live 19 rel-change 4.86e-05 kappa[min,max] = [-0.21916, 0.00000]  (2s)
+step 1100 live 19 rel-change 2.65e-05 kappa[min,max] = [-0.21846, 0.00000]  (3s)
+step 1200 live 18 rel-change 1.43e-05 kappa[min,max] = [-0.21807, -0.01156]  (3s)
+step 1300 live 18 rel-change 7.63e-06 kappa[min,max] = [-0.21786, -0.01124]  (3s)
+step 1400 live 17 rel-change 4.05e-06 kappa[min,max] = [-0.21775, -0.01878]  (4s)
+step 1500 live 17 rel-change 2.14e-06 kappa[min,max] = [-0.21768, -0.01720]  (4s)
+step 1600 live 16 rel-change 1.13e-06 kappa[min,max] = [-0.21765, -0.01714]  (4s)
+step 1700 live 15 rel-change 5.96e-07 kappa[min,max] = [-0.21763, -0.21758]  (4s)
+step 1800 live 15 rel-change 3.14e-07 kappa[min,max] = [-0.21762, -0.21759]  (4s)
+step 1900 live 15 rel-change 1.65e-07 kappa[min,max] = [-0.21762, -0.21760]  (5s)
+step 2000 live 15 rel-change 8.69e-08 kappa[min,max] = [-0.21762, -0.21761]  (5s)
+step 2100 live 15 rel-change 4.57e-08 kappa[min,max] = [-0.21761, -0.21761]  (5s)
+step 2200 live 15 rel-change 2.39e-08 kappa[min,max] = [-0.21761, -0.21761]  (5s)
+step 2300 live 15 rel-change 1.26e-08 kappa[min,max] = [-0.21761, -0.21761]  (6s)
+step 2400 live 15 rel-change 6.60e-09 kappa[min,max] = [-0.21761, -0.21761]  (6s)
+step 2500 live 15 rel-change 3.47e-09 kappa[min,max] = [-0.21761, -0.21761]  (6s)
+step 2600 live 15 rel-change 1.82e-09 kappa[min,max] = [-0.21761, -0.21761]  (6s)
+step 2694 live 15 rel-change 9.95e-10 kappa[min,max] = [-0.21761, -0.21761]  (7s)
+
+fixed point: live edges 15 ; components: [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14], [0], [11], [12]]
+edge, kappa, w/max at the fixed point:
+  (1, 2)   -0.217613  0.241174
+  (1, 3)   -0.217613  0.305723
+  (2, 9)   -0.217613  0.294520
+  (3, 4)   -0.217613  0.307317
+  (3, 6)   -0.217613  0.307317
+  (4, 5)   -0.217613  0.537754
+  (4, 8)   -0.217613  0.530735
+  (5, 6)   -0.217613  0.537754
+  (5, 10)  -0.217613  1.000000
+  (6, 7)   -0.217613  0.530735
+  (7, 13)  -0.217613  0.519331
+  (8, 13)  -0.217613  0.519331
+  (9, 10)  -0.217613  0.568159
+  (10, 14) -0.217613  0.874537
+  (13, 14) -0.217613  0.765716
+Lemma A: curvature spread on live edges = 9.333e-08 (min -0.217613 max -0.217613)
+
+Jacobian of the one-step map at the fixed point (log-weights, mean projected out): m = 15
+  eigenvalues by modulus: [(0.99359+0j), (0.99264+0j), (0.98523+0j), (0.98128+0j), (0.97905+0j), (0.97247+0j), (0.96963+0j), (0.95678+0j)]
+  spectral radius on the simplex directions: 0.992639  -> local contraction (rho < 1)

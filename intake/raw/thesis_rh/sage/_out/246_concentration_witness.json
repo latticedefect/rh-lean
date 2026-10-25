@@ -1,0 +1,45 @@
+{
+ "tau_K_coarse_grid_search": 17.941569282136893,
+ "K_at_grid": {
+  "tau_min": 1.0,
+  "tau_max": 60.0,
+  "K_first_5": [
+   -3.5350959056245808,
+   -3.727490282973441,
+   -3.907135147208065,
+   -4.075778295380888,
+   -4.234784683653866
+  ],
+  "K_last_5": [
+   73.71562144879123,
+   73.93730911415872,
+   74.1591592796174,
+   74.38117167751157,
+   74.60334604106588
+  ]
+ },
+ "tau_K": 17.941569282136893,
+ "eps_bound_pi_over_4tauK": 0.04377533263934787,
+ "eps_used": 0.021887666319673937,
+ "L_over_2_log2_half": 0.34657359027997264,
+ "eps_used_le_L_over_2": true,
+ "window_numbers": {
+  "eps": 0.021887666319673937,
+  "S": 0.03009554118953816,
+  "mass1": 0.03283149947950415,
+  "sup_ghat_sq_true": 0.0010779073580726454,
+  "archIntegral_true": 0.16676997585947007
+ },
+ "M_crude_4eps2": 0.0019162797476855553,
+ "S_ge_eps_check": true,
+ "mass1_le_2eps_check": true,
+ "sup_ghat_sq_true_le_M_crude_check": true,
+ "tau_s": 49.33931552585431,
+ "tau_s_ge_tau_K_check": true,
+ "K_tau_s": 51.556771674827004,
+ "K_tau_s_nonneg_check": true,
+ "predicted_lower_bound_M_times_K_tau_s": 0.09879719741651928,
+ "archIntegral_true": 0.16676997585947007,
+ "archIntegral_true_ge_predicted_check": true,
+ "archIntegral_true_nonneg_check": true
+}

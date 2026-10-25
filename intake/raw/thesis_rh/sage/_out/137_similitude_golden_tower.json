@@ -1,0 +1,311 @@
+{
+  "checks": {
+    "P-137a rescaled dual integral+even, all classes all levels": true,
+    "P-137b structural law holds at every class (p <= 499)": true,
+    "P-137d termini self-dual (available constructions)": true
+  },
+  "data": {
+    "golden_full_selfsim": [
+      23,
+      67,
+      107,
+      167,
+      191,
+      199,
+      251,
+      383,
+      461,
+      499,
+      677,
+      1061
+    ],
+    "control_full_selfsim": [
+      31,
+      43,
+      59,
+      71,
+      103,
+      127,
+      163,
+      179
+    ],
+    "golden_count": "12/12",
+    "control_count": "8/8",
+    "termini": {
+      "terminus_E8": {
+        "name": "E8",
+        "dim": 8,
+        "det": 1,
+        "dual_integral": true,
+        "dual_even": true,
+        "canonical_witness_identity": true,
+        "selfsim": true
+      },
+      "terminus_Leech": {
+        "name": "Leech",
+        "unavailable": "name 'eech' is not defined"
+      }
+    },
+    "per_level": [
+      {
+        "p": 23,
+        "n_classes": 3,
+        "d_int_even_all": true,
+        "selfsim_count": 3,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 3,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 31,
+        "n_classes": 3,
+        "d_int_even_all": true,
+        "selfsim_count": 3,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 3,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 43,
+        "n_classes": 4,
+        "d_int_even_all": true,
+        "selfsim_count": 4,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 2,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 59,
+        "n_classes": 6,
+        "d_int_even_all": true,
+        "selfsim_count": 6,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 6,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 67,
+        "n_classes": 6,
+        "d_int_even_all": true,
+        "selfsim_count": 6,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 2,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 71,
+        "n_classes": 7,
+        "d_int_even_all": true,
+        "selfsim_count": 7,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 7,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 103,
+        "n_classes": 9,
+        "d_int_even_all": true,
+        "selfsim_count": 9,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 5,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 107,
+        "n_classes": 10,
+        "d_int_even_all": true,
+        "selfsim_count": 10,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 6,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 127,
+        "n_classes": 11,
+        "d_int_even_all": true,
+        "selfsim_count": 11,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 5,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 163,
+        "n_classes": 14,
+        "d_int_even_all": true,
+        "selfsim_count": 14,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 2,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 167,
+        "n_classes": 15,
+        "d_int_even_all": true,
+        "selfsim_count": 15,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 11,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 179,
+        "n_classes": 16,
+        "d_int_even_all": true,
+        "selfsim_count": 16,
+        "full_selfsim": true,
+        "law_scope": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 10,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 191,
+        "n_classes": 17,
+        "d_int_even_all": true,
+        "selfsim_count": 17,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 13,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 199,
+        "n_classes": 17,
+        "d_int_even_all": true,
+        "selfsim_count": 17,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 9,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 251,
+        "n_classes": 22,
+        "d_int_even_all": true,
+        "selfsim_count": 22,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 14,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 383,
+        "n_classes": 33,
+        "d_int_even_all": true,
+        "selfsim_count": 33,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 17,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 461,
+        "n_classes": 39,
+        "d_int_even_all": true,
+        "selfsim_count": 39,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 15,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 499,
+        "n_classes": 42,
+        "d_int_even_all": true,
+        "selfsim_count": 42,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 6,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 677,
+        "n_classes": 57,
+        "d_int_even_all": true,
+        "selfsim_count": 57,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 15,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      },
+      {
+        "p": 1061,
+        "n_classes": 89,
+        "d_int_even_all": true,
+        "selfsim_count": 89,
+        "full_selfsim": true,
+        "fricke_is_perm": true,
+        "pi_fixed": 13,
+        "law_holds_all_classes": true,
+        "law_violations": 0
+      }
+    ],
+    "cells_written": 20,
+    "runtime_seconds": 0.5707252025604248
+  },
+  "params": {
+    "golden": [
+      "23",
+      "67",
+      "107",
+      "167",
+      "191",
+      "199",
+      "251",
+      "383",
+      "461",
+      "499",
+      "677",
+      "1061"
+    ],
+    "control": [
+      "31",
+      "43",
+      "59",
+      "71",
+      "103",
+      "127",
+      "163",
+      "179"
+    ],
+    "law_max": "499",
+    "ncpus": "4",
+    "batch": "1"
+  }
+}

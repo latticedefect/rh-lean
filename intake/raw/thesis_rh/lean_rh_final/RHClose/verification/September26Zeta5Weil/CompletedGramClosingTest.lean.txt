@@ -1,0 +1,32 @@
+import RHClose.TwistedHorizonFixedPairLimit
+import RHClose.BrandtCuspWaveCovariance
+import RHClose.Zeta5WeilTransfer
+
+open RiemannHypothesis
+open RHClose.InvoluteQToP RHClose.TwistedHorizonResidual
+open RHClose.TwistedCuspSynthesis RHClose.PrimePowerLabelSupport
+open RHClose.GoldenHorizonRelativeKernel RHClose.OctantEnergyProfile
+open RHClose.PolyaMixedCutoff
+set_option maxHeartbeats 1200000
+
+-- Test the existing positive Gram against the actual finite residual.
+-- No new transport or positivity assumption is introduced.
+theorem completed_gram_closing_test {H p : ℕ}
+    (S : InvolutedHeckeTower H p) (M : HeckeEichlerMetric S)
+    {R x : ℝ} (hR : 0 < R) (hx : 1 < x)
+    {f : ℝ → ℝ} (hf : IsWindow x f) (gamma : ℝ) :
+    0 ≤ finiteResidual S M R f hf.smooth.continuous
+      (PairGramExpansion.isWindow_hasCompactSupport hf) gamma := by
+  rw [finiteResidual_eq_synthesis]
+  have hgram := twistedCuspEnergy_nonneg M (primePowerLabels p) f
+    hf.smooth.continuous (PairGramExpansion.isWindow_hasCompactSupport hf) gamma
+  have htaper : ∀ u, 0 ≤ levyTaper (1/R) R u := by
+    intro u
+    unfold levyTaper
+    exact mul_nonneg (Real.smoothTransition.nonneg _) (taper_nonneg _ _)
+  have hradial := compactLowerHorizonPackingEnergy_nonneg R p
+    (levyTaper (1/R) R) f htaper
+  first | positivity | linarith | aesop (config := { maxRuleApplications := 300 })
+
+#print axioms RHClose.TwistedCuspSynthesis.twistedCuspEnergy_nonneg
+#print axioms RHClose.TwistedHorizonResidual.cutoffResidual_tendsto_weil

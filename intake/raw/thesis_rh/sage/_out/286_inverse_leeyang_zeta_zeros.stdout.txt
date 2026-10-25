@@ -1,0 +1,17 @@
+n=2 N= 4 s=0.10461 resid=1.11e-16 off_circle=0.0e+00 angle_err=2.4871451564933977e-09 bonds>0=6/6 Jmax=0.762   0s
+   realized: [1.4786, 2.1991]  target: [1.4786, 2.1991]
+n=3 N= 6 s=0.08730 resid=9.99e-16 off_circle=9.0e-16 angle_err=4.244906204320387e-09 bonds>0=15/15 Jmax=1.081   4s
+   realized: [1.2339, 1.8352, 2.1834]  target: [1.2339, 1.8352, 2.1834]
+n=4 N= 8 s=0.07538 resid=5.11e-15 off_circle=2.0e-15 angle_err=4.311850432259234e-09 bonds>0=27/28 Jmax=1.235   5s
+   realized: [1.0654, 1.5846, 1.8853, 2.2934]  target: [1.0654, 1.5846, 1.8853, 2.2934]
+n=5 N=10 s=0.06820 resid=6.55e-15 off_circle=1.4e-14 angle_err=3.795155634200853e-09 bonds>0=45/45 Jmax=2.419   13s
+   realized: [0.964, 1.4337, 1.7058, 2.075, 2.2462]  target: [0.964, 1.4337, 1.7058, 2.075, 2.2462]
+n=6 N=12 s=0.06185 resid=5.11e-15 off_circle=1.6e-14 angle_err=4.688219590320841e-09 bonds>0=63/66 Jmax=2.419   104s
+   realized: [0.8743, 1.3003, 1.547, 1.8818, 2.0371, 2.3248]  target: [0.8743, 1.3003, 1.547, 1.8818, 2.0371, 2.3248]
+n=7 N=14 s=0.05720 resid=1.33e-14 off_circle=6.6e-14 angle_err=4.219756322143553e-09 bonds>0=72/91 Jmax=3.441   1141s
+   realized: [0.8085, 1.2024, 1.4306, 1.7403, 1.8838, 2.1499, 2.3405]  target: [0.8085, 1.2024, 1.4306, 1.7403, 1.8838, 2.1499, 2.3405]
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/286_inverse_leeyang_zeta_zeros.sage", line 94, in <module>
+    r, x, k = best
+    ^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object

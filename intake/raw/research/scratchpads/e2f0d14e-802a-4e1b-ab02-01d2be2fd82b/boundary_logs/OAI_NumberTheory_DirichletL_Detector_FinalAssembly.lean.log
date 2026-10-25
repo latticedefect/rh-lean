@@ -1,0 +1,48 @@
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:17:84: error: Application type mismatch: The argument
+  D
+has type
+  HighData (HeckeZeroSupremum.beta - 437 / 500)
+but is expected to have type
+  HighData (HeckeZeroSupremum.beta - 7 / 8)
+in the application
+  raw_input_chosen_height hmom hβ D
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:18:45: error: Application type mismatch: The argument
+  D
+has type
+  HighData (HeckeZeroSupremum.beta - 437 / 500)
+but is expected to have type
+  HighData (HeckeZeroSupremum.beta - 7 / 8)
+in the application
+  fixed_high_bound hβ D
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:22:29: error: Application type mismatch: The argument
+  hlossgap
+has type
+  loss < HeckeZeroSupremum.beta - 437 / 500
+but is expected to have type
+  loss < HeckeZeroSupremum.beta - 7 / 8
+in the application
+  And.intro hlossgap
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:39:89: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  HeckeCommonProbe.dirichlet_of_common_probe (common_probe_of_raw_moments hmom) q hq χ s hs
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:43:77: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  HeckeCommonProbe.zeta_of_common_probe (common_probe_of_raw_moments hmom) s hs
+OAI/NumberTheory/DirichletL/Detector/FinalAssembly.lean:47:88: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  HeckeCommonProbe.hecke_ne_zero_of_common_probe (common_probe_of_raw_moments hmom) χ s hs

@@ -1,0 +1,1682 @@
+{
+  "experiment": "golden_kerr_packing_walk_2026_09_12",
+  "level_P": 167,
+  "base_primes_Q_le_P": 39,
+  "prime_power_teeth_le_P": 52,
+  "selected_packing_dimension": 3,
+  "selected_sector": [
+    "uniform photon",
+    "x-y",
+    "y-z"
+  ],
+  "endpoint_matrix": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "pulled_back_metric": [
+    [
+      "83/6",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "2",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "2"
+    ]
+  ],
+  "induced_K2": [
+    [
+      "3",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-1"
+    ],
+    [
+      "0",
+      "-1",
+      "-1"
+    ]
+  ],
+  "support": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    11,
+    13,
+    16,
+    17,
+    19,
+    23,
+    25,
+    27,
+    29,
+    31,
+    32,
+    37,
+    41,
+    43,
+    47,
+    49,
+    53,
+    59,
+    61,
+    64,
+    67,
+    71,
+    73,
+    79,
+    81,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    121,
+    125,
+    127,
+    128,
+    131,
+    137,
+    139,
+    149,
+    151,
+    157,
+    163,
+    167
+  ],
+  "induced_operators": {
+    "2": [
+      [
+        "3",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-1"
+      ]
+    ],
+    "3": [
+      [
+        "4",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ]
+    ],
+    "4": [
+      [
+        "7",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "0"
+      ]
+    ],
+    "5": [
+      [
+        "6",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1"
+      ]
+    ],
+    "7": [
+      [
+        "8",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-3"
+      ]
+    ],
+    "8": [
+      [
+        "15",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "1"
+      ]
+    ],
+    "9": [
+      [
+        "13",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-2"
+      ]
+    ],
+    "11": [
+      [
+        "12",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "13": [
+      [
+        "14",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "-2"
+      ]
+    ],
+    "16": [
+      [
+        "31",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-3"
+      ],
+      [
+        "0",
+        "-3",
+        "-3"
+      ]
+    ],
+    "17": [
+      [
+        "18",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-3"
+      ]
+    ],
+    "19": [
+      [
+        "20",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "-4"
+      ],
+      [
+        "0",
+        "-4",
+        "-2"
+      ]
+    ],
+    "23": [
+      [
+        "24",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1",
+        "1"
+      ]
+    ],
+    "25": [
+      [
+        "31",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-4",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-4"
+      ]
+    ],
+    "27": [
+      [
+        "40",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "3",
+        "-4"
+      ],
+      [
+        "0",
+        "-4",
+        "-1"
+      ]
+    ],
+    "29": [
+      [
+        "30",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "3",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "5"
+      ]
+    ],
+    "31": [
+      [
+        "32",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "4"
+      ]
+    ],
+    "32": [
+      [
+        "63",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "5",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "4"
+      ]
+    ],
+    "37": [
+      [
+        "38",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-5",
+        "-2"
+      ],
+      [
+        "0",
+        "-2",
+        "-7"
+      ]
+    ],
+    "41": [
+      [
+        "42",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3",
+        "8"
+      ],
+      [
+        "0",
+        "8",
+        "5"
+      ]
+    ],
+    "43": [
+      [
+        "44",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-7",
+        "8"
+      ],
+      [
+        "0",
+        "8",
+        "1"
+      ]
+    ],
+    "47": [
+      [
+        "48",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "7",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "7"
+      ]
+    ],
+    "49": [
+      [
+        "57",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "5"
+      ],
+      [
+        "0",
+        "5",
+        "3"
+      ]
+    ],
+    "53": [
+      [
+        "54",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-4",
+        "-2"
+      ],
+      [
+        "0",
+        "-2",
+        "-6"
+      ]
+    ],
+    "59": [
+      [
+        "60",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-2",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "0"
+      ]
+    ],
+    "61": [
+      [
+        "62",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "-2"
+      ],
+      [
+        "0",
+        "-2",
+        "-1"
+      ]
+    ],
+    "64": [
+      [
+        "127",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "3"
+      ]
+    ],
+    "67": [
+      [
+        "68",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "-2"
+      ],
+      [
+        "0",
+        "-2",
+        "-3"
+      ]
+    ],
+    "71": [
+      [
+        "72",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3",
+        "-5"
+      ],
+      [
+        "0",
+        "-5",
+        "-8"
+      ]
+    ],
+    "73": [
+      [
+        "74",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-8",
+        "-3"
+      ],
+      [
+        "0",
+        "-3",
+        "-11"
+      ]
+    ],
+    "79": [
+      [
+        "80",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "4"
+      ],
+      [
+        "0",
+        "4",
+        "3"
+      ]
+    ],
+    "81": [
+      [
+        "121",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-4",
+        "6"
+      ],
+      [
+        "0",
+        "6",
+        "2"
+      ]
+    ],
+    "83": [
+      [
+        "84",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "3",
+        "-8"
+      ],
+      [
+        "0",
+        "-8",
+        "-5"
+      ]
+    ],
+    "89": [
+      [
+        "90",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "4",
+        "-10"
+      ],
+      [
+        "0",
+        "-10",
+        "-6"
+      ]
+    ],
+    "97": [
+      [
+        "98",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-9",
+        "-3"
+      ],
+      [
+        "0",
+        "-3",
+        "-12"
+      ]
+    ],
+    "101": [
+      [
+        "102",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "9",
+        "2"
+      ],
+      [
+        "0",
+        "2",
+        "11"
+      ]
+    ],
+    "103": [
+      [
+        "104",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-9",
+        "15"
+      ],
+      [
+        "0",
+        "15",
+        "6"
+      ]
+    ],
+    "107": [
+      [
+        "108",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "-8"
+      ],
+      [
+        "0",
+        "-8",
+        "-7"
+      ]
+    ],
+    "109": [
+      [
+        "110",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "2"
+      ]
+    ],
+    "113": [
+      [
+        "114",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-11",
+        "4"
+      ],
+      [
+        "0",
+        "4",
+        "-7"
+      ]
+    ],
+    "121": [
+      [
+        "133",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-11",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-11"
+      ]
+    ],
+    "125": [
+      [
+        "156",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "9",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "9"
+      ]
+    ],
+    "127": [
+      [
+        "128",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "6"
+      ],
+      [
+        "0",
+        "6",
+        "5"
+      ]
+    ],
+    "128": [
+      [
+        "255",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-12",
+        "-1"
+      ],
+      [
+        "0",
+        "-1",
+        "-13"
+      ]
+    ],
+    "131": [
+      [
+        "132",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "15",
+        "-8"
+      ],
+      [
+        "0",
+        "-8",
+        "7"
+      ]
+    ],
+    "137": [
+      [
+        "138",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "4",
+        "-4"
+      ],
+      [
+        "0",
+        "-4",
+        "0"
+      ]
+    ],
+    "139": [
+      [
+        "140",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "7"
+      ],
+      [
+        "0",
+        "7",
+        "6"
+      ]
+    ],
+    "149": [
+      [
+        "150",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-9"
+      ],
+      [
+        "0",
+        "-9",
+        "-9"
+      ]
+    ],
+    "151": [
+      [
+        "152",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "16",
+        "-13"
+      ],
+      [
+        "0",
+        "-13",
+        "3"
+      ]
+    ],
+    "157": [
+      [
+        "158",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "7",
+        "-10"
+      ],
+      [
+        "0",
+        "-10",
+        "-3"
+      ]
+    ],
+    "163": [
+      [
+        "164",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "2",
+        "-2"
+      ],
+      [
+        "0",
+        "-2",
+        "0"
+      ]
+    ],
+    "167": [
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "-1"
+      ]
+    ]
+  },
+  "off_diagonal_nonzero_pairings": 1223,
+  "off_diagonal_pairings_total": 1326,
+  "coherent_norm": "3615741927710316506194742412552379786399610201349990736804054661561716832642300251475967814058751047802166136743835034171497448885143706553837/580785635341703790080377210213199931332502038025269066913693819293902249354560108276056222400420717648027115715658108363398786603677824000000",
+  "diagonal_part": "1727676772003036147936523476280931437065918358222117017306325743287958405909093338144660145041499321399405558538583124556956935945108299016157/580785635341703790080377210213199931332502038025269066913693819293902249354560108276056222400420717648027115715658108363398786603677824000000",
+  "cross_interference": "542167320207213735805477687556994992833314534707701223775608937004183264163/166775490017503427192248124985233565795516546736409877657860033317118400000",
+  "walk": [
+    {
+      "Q": 2,
+      "norm": "1/2",
+      "cross_interference": "0"
+    },
+    {
+      "Q": 3,
+      "norm": "5/18",
+      "cross_interference": "-2/3"
+    },
+    {
+      "Q": 5,
+      "norm": "281/450",
+      "cross_interference": "-2/5"
+    },
+    {
+      "Q": 7,
+      "norm": "33809/22050",
+      "cross_interference": "32/105"
+    },
+    {
+      "Q": 11,
+      "norm": "33809/22050",
+      "cross_interference": "32/105"
+    },
+    {
+      "Q": 13,
+      "norm": "8617181/3726450",
+      "cross_interference": "1318/1365"
+    },
+    {
+      "Q": 17,
+      "norm": "3118614749/1076944050",
+      "cross_interference": "1004/663"
+    },
+    {
+      "Q": 19,
+      "norm": "1073198781269/388776802050",
+      "cross_interference": "4204/3315"
+    },
+    {
+      "Q": 23,
+      "norm": "550546208776301/205662928284450",
+      "cross_interference": "3991602/3380195"
+    },
+    {
+      "Q": 29,
+      "norm": "370458691318271321/172962522687222450",
+      "cross_interference": "36163982/58815393"
+    },
+    {
+      "Q": 31,
+      "norm": "300945018028871204561/166216984302420774450",
+      "cross_interference": "347640178/1302340845"
+    },
+    {
+      "Q": 37,
+      "norm": "547615508464404736575509/227551051510014040222050",
+      "cross_interference": "276784801642/337306278855"
+    },
+    {
+      "Q": 41,
+      "norm": "955844870503249692683436449/382513317588333601613266050",
+      "cross_interference": "11423405133454/13829557433055"
+    },
+    {
+      "Q": 43,
+      "norm": "2264771014594009122474106050941/707267124220828829382928926450",
+      "cross_interference": "23907055620590/16990599132039"
+    },
+    {
+      "Q": 47,
+      "norm": "3894465616205135677962376376303129/1562353077403810884106889998528050",
+      "cross_interference": "45760194316294/70048961333845"
+    },
+    {
+      "Q": 53,
+      "norm": "12479727783233281328392014487397168441/4388649794427304773456254005865292450",
+      "cross_interference": "77182120825106546/77964493964569485"
+    },
+    {
+      "Q": 59,
+      "norm": "45907269542190577379513335889614193343401/15276889934401447916401220194417083018450",
+      "cross_interference": "6681566149472726210/5826546515618826179"
+    },
+    {
+      "Q": 61,
+      "norm": "166417375013805759791334814527420540711312461/56845307445907787696928940343425965911652450",
+      "cross_interference": "2108384159529947146/1976748261694929905"
+    },
+    {
+      "Q": 67,
+      "norm": "767091502815361720478926936412740838590026177449/255178585124680058971514013201639160977407848050",
+      "cross_interference": "31403419554737977037174/27476648780000933761815"
+    },
+    {
+      "Q": 71,
+      "norm": "4173755796351786322811815891221797857977924441778229/1286355247613512177275402140549463010487112962020050",
+      "cross_interference": "52169713948304146043524/38136762141264453928053"
+    },
+    {
+      "Q": 73,
+      "norm": "361472844108006172877409786302905213504207816413280637/93903933075786388941104356260110799765559246227463650",
+      "cross_interference": "1200488507326373046766211166/617116372715894305312444295"
+    },
+    {
+      "Q": 79,
+      "norm": "2279105079346887904319937611070937840096820427914805745097/586054446325982853381432287419351501336855255705600639650",
+      "cross_interference": "153579365220289995465068458/77589697789743740243527479"
+    },
+    {
+      "Q": 83,
+      "norm": "15170601293971893032865002149384953363298026552973136390572853/4037329080739695876944687028031912492709595856555882806548850",
+      "cross_interference": "515742841065093860077235459458/282309213202194346041885854115"
+    },
+    {
+      "Q": 89,
+      "norm": "116511724480955001697091469942612440856819642487944163820905822733/31979683648539131041278865949040778854752708779779147710673440850",
+      "cross_interference": "268116916410213990845125996014/159280164960164788781114132935"
+    },
+    {
+      "Q": 97,
+      "norm": "1260483513922819045074207234554262315680096733078339873003917944291937/300896843449104683967392849714524688244368236908942000809726404957650",
+      "cross_interference": "36159298363586915693642868119624/16361989666776796712462579996677"
+    },
+    {
+      "Q": 101,
+      "norm": "11288399820183128164583089720176885253065105001774279149755351738054434757/3069448700024316881151374459937866344780800384708117350260019056972987650",
+      "cross_interference": "17333965158599703158749503857933644/10306380647893129189168067490506655"
+    },
+    {
+      "Q": 103,
+      "norm": "130016274542013923452199120669825554730537421185160623372817785862815177702753/32563781258557977792134931645480824051779511281368416968908542175426425978850",
+      "cross_interference": "15895741071364435748321032624372357882/8197137227930699990672085317393116335"
+    },
+    {
+      "Q": 107,
+      "norm": "1495535968307522458014146346038091104257831585807282972950481565421521094535213037/372822731629230287742152832409109954568823624660387005877033899366457151031853650",
+      "cross_interference": "227071603523283214663323046206907691622398/116653459890681791567254446151821438563385"
+    },
+    {
+      "Q": 109,
+      "norm": "17319743489273110868940504854545212179980922324483472624224358884398590600648002004437/4429506874486885048664517801852635370232193484590058016825039758372877411409453215650",
+      "cross_interference": "20591888477881737703345135157498215393274/11163500551434868552090197217338487096935"
+    },
+    {
+      "Q": 113,
+      "norm": "250368968424691387817319800034117462773170603133150879192108557873330015887132774657560513/56560373280323035186397227811856301042494878604730450816838932674663271666287308110634850",
+      "cross_interference": "51716917202209098005467179281070017513058514/22104933314977348103598046357722840904387893"
+    },
+    {
+      "Q": 127,
+      "norm": "4043402123522933426194933857133282813844588667014302580529553106038793325657665997464910964637/912262260638330234521400887377430279514399897015697441224795145109643908705547992516429495650",
+      "cross_interference": "142375430268069274872710958777671751611336946462/60825408171712669531733957561000683888574018905"
+    },
+    {
+      "Q": 131,
+      "norm": "60063276734483215078167964166135379761445127405343065427406596231723233585536929214790846619454257/15655332654814385154621760628284081026746616632686383788858709485226599117295909099574446574849650",
+      "cross_interference": "997782644839857725321269701224488940959260103826/583033790523977539657840129792030945566087547065"
+    },
+    {
+      "Q": 137,
+      "norm": "1090268627123329926230498292273062809122401521378621692632991583839662540237602065375229333089296367473/293834938598211194967095825232263916791007247578890737333089118328218038832526917889912787763353080850",
+      "cross_interference": "5180341468713808456603739973714675525182379297152554/3274900801373181840258088009041837821244713751864105"
+    },
+    {
+      "Q": 139,
+      "norm": "20989827260467682382082758493802305766938721705997831728412912487104002681695293059328469088825459391349253/5677184848656038497959258439312571136319051030471747936012614855219500728283252580551004972375744875102850",
+      "cross_interference": "47445163436850155478646584468482237052928111232892948/30347414092724818386391615550454363810201014100607373"
+    },
+    {
+      "Q": 149,
+      "norm": "473964805175722145219350147478820532001941440603141954654995602646872800459559263432362662100529879044312671253/126039180825012710693193496611178391797419251927503275927416062400728135668616490540812861391713911972158372850",
+      "cross_interference": "178591518890932082217764187556634457894372903882652926/110286943897951169257862212610187809944389051243670697"
+    },
+    {
+      "Q": 151,
+      "norm": "9570983925310217531199885291007709218818835685916119827696563099916693411414258530378127141014770399699988769924973/2873819361991114816515504916231478511372956363199002194421013638799002221380124600821074052592468906877183059352850",
+      "cross_interference": "11798606313345242775131016750321633401466638521055643735296/10241797045083235333131374374045090970485689243743479276905"
+    },
+    {
+      "Q": 157,
+      "norm": "228006353246855058900703196994915620191969344708468843396527962518474237721841647343594995579074940214321893600339589657/70836773453718989112290680680189713826832001396492205090283565182756605754798691285638654322351766085615685229988399650",
+      "cross_interference": "1653414558960340319932319624381159793453508994194869031202344/1607962136078067947301625776725079282366253211267726246474085"
+    },
+    {
+      "Q": 163,
+      "norm": "5989983100116260447285482319243848448559331951429695421594523634292604617847404449021358300071073818217401239462101553005913/1882062233891859821724451094991960506665099445103401397043744043340660258299246428768133406690564073128723140875561790300850",
+      "cross_interference": "259890451078466013824922164938580638442311964566109224262898956/262097828180725075410165001606187923025699273436639378175275855"
+    },
+    {
+      "Q": 167,
+      "norm": "168538105376328636428738308989867225755201439763284540709065491770843080792635353268653451908818631887511567284408443574205295117/52488833641010078568073216588230786570382958424488761562152977624727673943707683651914472579193141435486959675878542769700405650",
+      "cross_interference": "136500386716611192833245583649911252457043533749728998804890908/133854242526547668481643899902854382707314307840730202309697455"
+    }
+  ],
+  "checks": [
+    {
+      "name": "selected_packing_modes_are_independent",
+      "passed": true
+    },
+    {
+      "name": "selected_Brandt_image_is_independent",
+      "passed": true
+    },
+    {
+      "name": "geometric_antipode_on_selected_modes",
+      "passed": true
+    },
+    {
+      "name": "Brandt_endpoint_on_selected_modes",
+      "passed": true
+    },
+    {
+      "name": "endpoint_is_involution",
+      "passed": true
+    },
+    {
+      "name": "photon_plus_golden_image",
+      "passed": true
+    },
+    {
+      "name": "golden_B2_polynomial_on_transverse_sector",
+      "passed": true
+    },
+    {
+      "name": "T_002_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_003_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_004_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_005_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_007_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_008_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_009_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_011_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_013_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_016_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_017_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_019_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_023_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_025_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_027_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_029_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_031_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_032_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_037_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_041_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_043_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_047_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_049_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_053_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_059_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_061_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_064_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_067_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_071_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_073_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_079_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_081_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_083_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_089_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_097_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_101_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_103_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_107_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_109_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_113_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_121_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_125_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_127_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_128_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_131_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_137_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_139_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_149_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_151_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_157_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_163_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "T_167_preserves_selected_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "all_prime_shells_are_present",
+      "passed": true
+    },
+    {
+      "name": "terminal_shell_is_geometric_antipode",
+      "passed": true
+    },
+    {
+      "name": "K2_is_photon_plus_golden_block",
+      "passed": true
+    },
+    {
+      "name": "endpoint_commutes_with_every_packing_shell",
+      "passed": true
+    },
+    {
+      "name": "all_selected_packing_shells_commute",
+      "passed": true
+    },
+    {
+      "name": "all_good_prime_power_recursions_on_packing_sector",
+      "passed": true
+    },
+    {
+      "name": "selected_packing_metric_positive_definite",
+      "passed": true
+    },
+    {
+      "name": "all_packing_shells_self_adjoint_in_one_metric",
+      "passed": true
+    },
+    {
+      "name": "endpoint_is_metric_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "seed_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "every_Q_tooth_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "complete_wave_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "endpoint_interference_is_negative_complete_norm",
+      "passed": true
+    },
+    {
+      "name": "Born_square_is_endpoint_even",
+      "passed": true
+    },
+    {
+      "name": "Born_photon_load_is_complete_norm",
+      "passed": true
+    },
+    {
+      "name": "golden_one_eighth_is_endpoint_interference",
+      "passed": true
+    },
+    {
+      "name": "complete_norm_is_diagonal_plus_cross_interference",
+      "passed": true
+    },
+    {
+      "name": "cross_Q_interference_is_genuinely_present",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_002_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_003_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_005_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_007_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_011_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_013_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_017_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_019_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_023_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_029_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_031_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_037_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_041_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_043_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_047_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_053_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_059_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_061_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_067_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_071_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_073_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_079_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_083_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_089_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_097_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_101_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_103_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_107_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_109_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_113_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_127_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_131_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_137_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_139_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_149_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_151_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_157_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_163_is_endpoint_odd",
+      "passed": true
+    },
+    {
+      "name": "cumulative_walk_through_Q_167_is_endpoint_odd",
+      "passed": true
+    }
+  ],
+  "check_count": 116,
+  "all_pass": true,
+  "source_sha256": "4e83424d9e38d9e1deb5c1c79e42050814531272c94d6691700dfaaae5106131",
+  "inputs": {
+    "receipt_188": "04_substrate/sage/188_pentagonal_hexagonal_cubic_sheet_selection.sage",
+    "receipt_336": "16_riemann_hypothesis/sage/336_wave_function_across_golden_rungs.sage"
+  },
+  "status_boundary": {
+    "exact": "At P=167 the selected photon plus two transverse packing modes are invariant under every T_Q and T_(Q^e) through P; the endpoint is diag(1,-1,-1); the complete endpoint interference, Born parity, photon-load identity, and cross-Q expansion are exact.",
+    "open": "A cofinal realization at every golden P, the physical Kerr rate and coupling, and the normalized window limits identifying this finite norm and energy with P\u00f3lya variance and energy."
+  }
+}

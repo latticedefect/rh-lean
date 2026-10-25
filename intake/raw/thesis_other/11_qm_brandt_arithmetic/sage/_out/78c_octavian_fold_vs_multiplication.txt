@@ -1,0 +1,26 @@
+octavian units: 240  closed: True
+positive roots: 120
+simple roots found: 8
+Coxeter order: 30   charpoly = Phi_30 : True
+M^2 + M - I = 0 : True
+shells: 120 + 120   (par norms 0.276393202250 , 0.723606797750)
+
+=== does the fold respect octonion multiplication? ===
+  A*A -> A    7056 / 14400   = 49/100
+  A*A -> B    7344 / 14400   = 51/100
+  B*B -> A    7056 / 14400   = 49/100
+  B*B -> B    7344 / 14400   = 51/100
+  A*B -> A    7344 / 14400   = 51/100
+  A*B -> B    7056 / 14400   = 49/100
+
+=== is the fold PROJECTIVE (lossless split) or COMPRESSIVE (loses data)? ===
+  trace ||par||^2+||perp||^2 : min 1.00000000000 max 1.00000000000  (= ||u||^2 = 1)
+  product  : min 0.200000000000 max 0.200000000000  (constant => perp determined by par)
+  min ||par|| over the 240 units : 0.525731112119  -> injective, nothing collapses
+
+=== does the fold see the OCTONION basis structure? ===
+  basis units +-e_i : 16   half-integer units : 224
+    basis +-e_i    shell A:   8   shell B:   8   split 1/2
+    half-integer   shell A: 112   shell B: 112   split 1/2
+
+  the real unit +1 and -1 : shells ['B', 'B']

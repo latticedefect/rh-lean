@@ -1,0 +1,75 @@
+    p   H shed               leaves               S⊆L   L⊆S note
+   23   3 [2]                [0, 2]              True False leaf kept [0] 
+   29   3 []                 [0, 2]              True False leaf kept [0, 2] 
+   31   3 []                 [0, 2]              True False leaf kept [0, 2] 
+   37   3 []                 []                  True  True 
+   41   4 []                 [0, 3]              True False leaf kept [0, 3] 
+   43   4 []                 [0]                 True False leaf kept [0] 
+   47   5 []                 [0, 3, 4]           True False leaf kept [0, 3, 4] 
+   53   5 []                 [4]                 True False leaf kept [4] 
+   59   6 []                 [0, 4, 5]           True False leaf kept [0, 4, 5] 
+   61   5 []                 [4]                 True False leaf kept [4] 
+   67   6 []                 [0]                 True False leaf kept [0] 
+   71   7 []                 [0, 6]              True False leaf kept [0, 6] 
+   73   6 []                 [0]                 True False leaf kept [0] 
+   79   7 []                 [0]                 True False leaf kept [0] 
+   83   8 []                 [0, 6, 7]           True False leaf kept [0, 6, 7] 
+   89   8 []                 [0, 7]              True False leaf kept [0, 7] 
+   97   8 []                 [0]                 True False leaf kept [0] 
+  101   9 []                 [5, 8]              True False leaf kept [5, 8] 
+  103   9 []                 [0, 3]              True False leaf kept [0, 3] 
+  107  10 [0, 1, 8]          [0, 8]             False  True shed non-leaf [1] 
+  109   9 [0]                []                 False  True shed non-leaf [0] 
+  113  10 [0, 1]             [0]                False  True shed non-leaf [1] 
+  127  11 [0]                [0]                 True  True 
+  131  12 []                 [0, 6, 11]          True False leaf kept [0, 6, 11] 
+  137  12 [0]                [0]                 True  True 
+  139  12 [0, 1, 10]         [0, 10]            False  True shed non-leaf [1] 
+  149  13 [10, 12]           [12]               False  True shed non-leaf [10] 
+  151  13 [0]                [0]                 True  True 
+  157  13 [12]               [12]                True  True 
+  163  14 [0]                [0]                 True  True 
+  167  15 [0, 11, 12]        [0, 11, 12]         True  True 
+  173  15 [9, 11, 12, 14]    [12, 14]           False  True shed non-leaf [9, 11] 
+  179  16 [0, 13]            [0, 13]             True  True 
+  181  15 [12, 13]           [13]               False  True shed non-leaf [12] 
+  191  17 [0, 6]             [0, 6]              True  True 
+  193  16 []                 []                  True  True 
+  197  17 [16]               [16]                True  True 
+  199  17 [0, 11]            [0, 11]             True  True 
+  211  18 [0, 1]             [0]                False  True shed non-leaf [1] 
+  223  19 [0, 5]             [0, 5]              True  True 
+  227  20 [0, 1, 11, 15]     [0, 11, 15]        False  True shed non-leaf [1] 
+  229  19 [16]               [16]                True  True 
+  233  20 [0]                [0]                 True  True 
+  239  21 [0, 10]            [0, 10]             True  True 
+  241  20 [0, 1]             [0]                False  True shed non-leaf [1] 
+  251  22 [0, 1, 15, 21]     [0, 15, 21]        False  True shed non-leaf [1] 
+  257  22 [0, 20, 21]        [0, 21]            False  True shed non-leaf [20] 
+  263  23 [0, 19]            [0, 19]             True  True 
+  269  23 [14, 17, 18, 19, 20, 21, 22] [18, 19]           False  True shed non-leaf [14, 17, 20, 21, 22] 
+  271  23 [0, 15]            [0, 15]             True  True 
+  277  23 []                 []                  True  True 
+  281  24 [0]                [0]                 True  True 
+  283  24 [0, 23]            [0, 23]             True  True 
+  293  25 [14, 24]           [14, 24]            True  True 
+  307  26 [0, 24]            [0, 24]             True  True 
+  311  27 [0, 24, 26]        [0, 24, 26]         True  True 
+  313  26 [0]                [0]                 True  True 
+  317  27 [24]               [24]                True  True 
+  331  28 [0]                [0]                 True  True 
+  337  28 []                 []                  True  True 
+  347  30 [0, 24, 27, 28, 29] [0, 29]            False  True shed non-leaf [24, 27, 28] 
+  349  29 [27, 28]           [28]               False  True shed non-leaf [27] 
+  353  30 [0, 28]            [0, 28]             True  True 
+  359  31 [0, 30]            [0, 30]             True  True 
+  367  31 [0, 7]             [0, 7]              True  True 
+  373  31 []                 []                  True  True 
+  379  32 [0]                [0]                 True  True 
+  383  33 [0, 12, 32]        [0, 12, 32]         True  True 
+  389  33 [32]               [32]                True  True 
+  397  33 [32]               [32]                True  True 
+
+primes: 70 ; shed ⊆ leaves at 55 ; leaves ⊆ shed at 51 ; shed = leaves at 36
+Lemma L (loop-free leaf: bridge kappa = mu_u(u), exact PPL): 36 / 36
+exceptions: [(23, 'leaf kept [0] '), (29, 'leaf kept [0, 2] '), (31, 'leaf kept [0, 2] '), (41, 'leaf kept [0, 3] '), (43, 'leaf kept [0] '), (47, 'leaf kept [0, 3, 4] '), (53, 'leaf kept [4] '), (59, 'leaf kept [0, 4, 5] '), (61, 'leaf kept [4] '), (67, 'leaf kept [0] '), (71, 'leaf kept [0, 6] '), (73, 'leaf kept [0] '), (79, 'leaf kept [0] '), (83, 'leaf kept [0, 6, 7] '), (89, 'leaf kept [0, 7] '), (97, 'leaf kept [0] '), (101, 'leaf kept [5, 8] '), (103, 'leaf kept [0, 3] '), (107, 'shed non-leaf [1] '), (109, 'shed non-leaf [0] '), (113, 'shed non-leaf [1] '), (131, 'leaf kept [0, 6, 11] '), (139, 'shed non-leaf [1] '), (149, 'shed non-leaf [10] '), (173, 'shed non-leaf [9, 11] '), (181, 'shed non-leaf [12] '), (211, 'shed non-leaf [1] '), (227, 'shed non-leaf [1] '), (241, 'shed non-leaf [1] '), (251, 'shed non-leaf [1] '), (257, 'shed non-leaf [20] '), (269, 'shed non-leaf [14, 17, 20, 21, 22] '), (347, 'shed non-leaf [24, 27, 28] '), (349, 'shed non-leaf [27] ')]

@@ -1,0 +1,36 @@
+p = 197 dim 17 : 5 runs to do
+[row] ['p197_baseline'] -> {"label": "p197_baseline", "p": 197, "dim": 17, "mode": "A", "shed": [0, 16], "core": 15, "dead": [[0, 1], [0, 2], [1, 3], [2, 6], [3, 6], [13, 16]], "secs": "3
+[row] ['p197_selfloop_x0'] -> {"label": "p197_selfloop_x0", "p": 197, "dim": 17, "mode": "C", "shed": [0, 16], "core": 15, "dead": [[0, 1], [0, 2], [1, 3], [2, 6], [3, 6], [13, 16]], "secs":
+[row] ['p197_uniform'] -> {"label": "p197_uniform", "p": 197, "dim": 17, "mode": "B", "shed": [0, 16], "core": 15, "dead": [[0, 1], [0, 2], [1, 3], [2, 6], [3, 6], [13, 16]], "secs": "3.
+[row] ['p197_selfloop_moved_s2'] -> {"label": "p197_selfloop_moved_s2", "p": 197, "dim": 17, "mode": "D", "shed": [0, 16], "core": 15, "dead": [[0, 1], [0, 2], [1, 3], [2, 6], [3, 6], [13, 16]], "
+[row] ['p197_selfloop_moved_s1'] -> {"label": "p197_selfloop_moved_s1", "p": 197, "dim": 17, "mode": "D", "shed": [16], "core": 16, "dead": [[13, 16]], "secs": "3.7"}
+p = 263 dim 23 : 5 runs to do
+[row] ['p263_selfloop_x0'] -> {"label": "p263_selfloop_x0", "p": 263, "dim": 23, "mode": "C", "shed": [0, 19], "core": 21, "dead": [[0, 1], [12, 13], [14, 19], [20, 21]], "secs": "12.7"}
+[row] ['p263_uniform'] -> {"label": "p263_uniform", "p": 263, "dim": 23, "mode": "B", "shed": [0, 19], "core": 21, "dead": [[0, 1], [12, 13], [14, 19], [20, 21]], "secs": "12.7"}
+[row] ['p263_baseline'] -> {"label": "p263_baseline", "p": 263, "dim": 23, "mode": "A", "shed": [0, 19], "core": 21, "dead": [[0, 1], [12, 13], [14, 19], [20, 21]], "secs": "12.7"}
+[row] ['p263_selfloop_moved_s2'] -> {"label": "p263_selfloop_moved_s2", "p": 263, "dim": 23, "mode": "D", "shed": [0, 19], "core": 21, "dead": [[0, 1], [12, 13], [14, 19], [20, 21]], "secs": "12.7
+[row] ['p263_selfloop_moved_s1'] -> {"label": "p263_selfloop_moved_s1", "p": 263, "dim": 23, "mode": "D", "shed": [0, 19], "core": 21, "dead": [[0, 1], [12, 13], [14, 19], [20, 21]], "secs": "12.7
+p = 349 dim 29 : 5 runs to do
+[row] ['p349_selfloop_moved_s2'] -> {"label": "p349_selfloop_moved_s2", "p": 349, "dim": 29, "mode": "D", "shed": [27, 28], "core": 27, "dead": [[13, 14], [19, 20], [23, 24], [25, 27], [26, 27], [
+[row] ['p349_selfloop_moved_s1'] -> {"label": "p349_selfloop_moved_s1", "p": 349, "dim": 29, "mode": "D", "shed": [27, 28], "core": 27, "dead": [[13, 14], [19, 20], [23, 24], [25, 27], [26, 27], [
+[row] ['p349_selfloop_x0'] -> {"label": "p349_selfloop_x0", "p": 349, "dim": 29, "mode": "C", "shed": [27, 28], "core": 27, "dead": [[13, 14], [19, 20], [23, 24], [25, 27], [26, 27], [27, 28
+[row] ['p349_baseline'] -> {"label": "p349_baseline", "p": 349, "dim": 29, "mode": "A", "shed": [27, 28], "core": 27, "dead": [[13, 14], [19, 20], [23, 24], [25, 27], [26, 27], [27, 28]],
+[row] ['p349_uniform'] -> {"label": "p349_uniform", "p": 349, "dim": 29, "mode": "B", "shed": [27, 28], "core": 27, "dead": [[13, 14], [19, 20], [23, 24], [25, 27], [26, 27], [27, 28]], 
+
+p = 197 baseline shed [0, 16] core 15
+  p197_uniform             shed [0, 16]      core  15 
+  p197_selfloop_x0         shed [0, 16]      core  15 
+  p197_selfloop_moved_s1   shed [16]         core  16 <-- differs
+  p197_selfloop_moved_s2   shed [0, 16]      core  15 
+
+p = 263 baseline shed [0, 19] core 21
+  p263_uniform             shed [0, 19]      core  21 
+  p263_selfloop_x0         shed [0, 19]      core  21 
+  p263_selfloop_moved_s1   shed [0, 19]      core  21 
+  p263_selfloop_moved_s2   shed [0, 19]      core  21 
+
+p = 349 baseline shed [27, 28] core 27
+  p349_uniform             shed [27, 28]     core  27 
+  p349_selfloop_x0         shed [27, 28]     core  27 
+  p349_selfloop_moved_s1   shed [27, 28]     core  27 
+  p349_selfloop_moved_s2   shed [27, 28]     core  27 

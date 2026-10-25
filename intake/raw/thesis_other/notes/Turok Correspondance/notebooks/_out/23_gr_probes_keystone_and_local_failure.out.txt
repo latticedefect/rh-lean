@@ -1,0 +1,47 @@
+==============================================================================
+(1) <kappa>_Ollivier vs normalised spectral gap g = 1 - lambda_2/(q+1)
+    (post-processing 32_ricci_scalar_is_mass_gap.sage's saved raw cells)
+==============================================================================
+  raw cells found for the 8 framework primes: 281 (expected 281)
+                         condition     n        r
+                         all cells   281  +0.8999
+           drop q=p + seeds{23,47}   251  +0.9601
+                        p=167 only    39  +0.9887
+
+  r (all 281 cells): got +0.8999, expected +0.90 -- matches
+  r (q=p + seeds dropped): got +0.9601, expected +0.96 -- matches
+  r (p=167 alone): got +0.9887, expected +0.99 -- matches
+
+==============================================================================
+(2) EINSTEIN SCALAR G(v) vs CUSPIDAL MATTER DENSITY T(v), B_2(167)
+==============================================================================
+  vertices = 15, edges = 19
+  Pearson G(v) vs T(v) = -0.2577
+  Pearson G(v) vs T(v): got -0.2577, expected -0.26 -- matches
+
+==============================================================================
+(3) HELLMANN-FEYNMAN d(gap)/dw_e vs OLLIVIER kappa(e), B_2(167)
+==============================================================================
+  lambda_max = 3.0000 (Perron/photon), lambda_2 = 2.6393, gap = 0.3607
+  edges = 19
+  Pearson d lambda_2/dw_e vs kappa(e) = +0.3032
+  Pearson d(gap)/dw_e     vs kappa(e) = -0.3443
+  Pearson d(gap)/dw_e vs kappa(e): got -0.3443, expected -0.34 -- matches
+
+==============================================================================
+(4) TOWER CONVERGENCE: sigma_{2k}/dim -> KESTEN-McKAY {3,15,87}
+==============================================================================
+     p  dim     s2/d     s4/d     s6/d   KM2   KM4   KM6
+    23    3   4.0000  29.3333 249.0000     3    15    87
+    47    5   4.0000  27.2000 203.2000     3    15    87
+    67    6   3.8333  25.1667 188.8333     3    15    87
+   107   10   3.3000  18.5000 125.1000     3    15    87
+   167   15   3.3333  18.5333 122.9333     3    15    87
+   197   17   3.1176  16.0588  98.7647     3    15    87
+   263   23   3.1304  16.5217 101.7391     3    15    87
+   349   29   3.0690  16.4483 102.7931     3    15    87
+
+  largest-p (p=349) ratios to Kesten-McKay limits: 1.0230, 1.0966, 1.1815
+  expected: KM limits {3, 15, 87} (all tower values remain finite-p, not yet at the limit)
+
+END 23_gr_probes_keystone_and_local_failure.sage

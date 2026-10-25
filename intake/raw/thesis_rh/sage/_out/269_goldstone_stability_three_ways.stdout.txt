@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/269_goldstone_stability_three_ways.sage", line 156, in <module>
+    print(f"gate W(2Phi) = {mp.mpf(out['gate']['W']):.3e}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to mpf.__format__

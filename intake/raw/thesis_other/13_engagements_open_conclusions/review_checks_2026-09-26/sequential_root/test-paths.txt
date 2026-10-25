@@ -1,0 +1,6 @@
+=== Checking internal path references (`experiments/...`, `figures/...`, etc.) ===
+  script-path check FAILED (3 issue(s)):
+  ✗ 14_number_theory/chapter.md:668: `lean/Framework/NumberTheory/ExtremalityHalf.lean` does not exist
+  ✗ 15_self_energy_synthesis/chapter.md:2617: `lean/YMClosure/BrandtAsTypedHecke.lean` does not exist
+  ✗ 15_self_energy_synthesis/chapter.md:2956: `lean/YMClosure/BrandtAsTypedHecke.lean` does not exist
+make: *** [test-paths] Error 1

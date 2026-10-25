@@ -1,0 +1,4574 @@
+{
+ "ii": [
+  {
+   "label": "Deligne pointwise (weight 2, d(n)sqrt n)",
+   "params": {
+    "variant": "deligne",
+    "z": "0"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+2",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+2": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "Deligne pointwise (weight 2, d(n)sqrt n)",
+   "params": {
+    "variant": "deligne",
+    "z": "1/3"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+2",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+2": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "Deligne pointwise (weight 2, d(n)sqrt n)",
+   "params": {
+    "variant": "deligne",
+    "z": "1/2"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+2",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+2": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "Deligne on the window (weight 1, d(n))",
+   "params": {
+    "variant": "deligne_w1",
+    "z": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+1": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "Deligne on the window (weight 1, d(n))",
+   "params": {
+    "variant": "deligne_w1",
+    "z": "1/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+1": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "Deligne on the window (weight 1, d(n))",
+   "params": {
+    "variant": "deligne_w1",
+    "z": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=r+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=r+1": "1/2",
+    "low": "1"
+   }
+  }
+ ],
+ "iii": [
+  {
+   "label": "DI s=1, variant opt",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant opt",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant opt",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant DI",
+   "params": {
+    "variant": "DI",
+    "s": "1",
+    "z": "0"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+1",
+    "sieve dl>=s+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s+1": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant DI",
+   "params": {
+    "variant": "DI",
+    "s": "1",
+    "z": "1/3"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+1",
+    "sieve dl>=s+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s+1": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant DI",
+   "params": {
+    "variant": "DI",
+    "s": "1",
+    "z": "1/2"
+   },
+   "theta": "3/2",
+   "theta_float": 1.5,
+   "branch": "A",
+   "point": {
+    "th": "3/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+1",
+    "sieve dl>=s+1",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s+1": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant Lean",
+   "params": {
+    "variant": "Lean",
+    "s": "1",
+    "z": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+r",
+    "sieve dl>=s+r",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=s+r": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant Lean",
+   "params": {
+    "variant": "Lean",
+    "s": "1",
+    "z": "1/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+r",
+    "sieve dl>=s+r",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=s+r": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "DI s=1, variant Lean",
+   "params": {
+    "variant": "Lean",
+    "s": "1",
+    "z": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP+r",
+    "sieve dl>=s+r",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=r": "1",
+    "sieve dl>=s+r": "1/2",
+    "low": "1"
+   }
+  }
+ ],
+ "iv": [
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "0"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/8",
+    "z": "0"
+   },
+   "theta": "9/16",
+   "theta_float": 0.5625,
+   "branch": "A",
+   "point": {
+    "th": "9/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "0"
+   },
+   "theta": "5/8",
+   "theta_float": 0.625,
+   "branch": "A",
+   "point": {
+    "th": "5/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/8",
+    "z": "0"
+   },
+   "theta": "11/16",
+   "theta_float": 0.6875,
+   "branch": "A",
+   "point": {
+    "th": "11/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "0"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/8",
+    "z": "0"
+   },
+   "theta": "13/16",
+   "theta_float": 0.8125,
+   "branch": "A",
+   "point": {
+    "th": "13/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "0"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "7/8",
+    "z": "0"
+   },
+   "theta": "15/16",
+   "theta_float": 0.9375,
+   "branch": "A",
+   "point": {
+    "th": "15/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "7/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "9/8",
+    "z": "0"
+   },
+   "theta": "17/16",
+   "theta_float": 1.0625,
+   "branch": "A",
+   "point": {
+    "th": "17/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "9/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/4",
+    "z": "0"
+   },
+   "theta": "9/8",
+   "theta_float": 1.125,
+   "branch": "A",
+   "point": {
+    "th": "9/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "11/8",
+    "z": "0"
+   },
+   "theta": "19/16",
+   "theta_float": 1.1875,
+   "branch": "A",
+   "point": {
+    "th": "19/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "11/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/2",
+    "z": "0"
+   },
+   "theta": "5/4",
+   "theta_float": 1.25,
+   "branch": "A",
+   "point": {
+    "th": "5/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/8",
+    "z": "1/3"
+   },
+   "theta": "9/16",
+   "theta_float": 0.5625,
+   "branch": "A",
+   "point": {
+    "th": "9/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3"
+   },
+   "theta": "5/8",
+   "theta_float": 0.625,
+   "branch": "A",
+   "point": {
+    "th": "5/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/8",
+    "z": "1/3"
+   },
+   "theta": "11/16",
+   "theta_float": 0.6875,
+   "branch": "A",
+   "point": {
+    "th": "11/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/8",
+    "z": "1/3"
+   },
+   "theta": "13/16",
+   "theta_float": 0.8125,
+   "branch": "A",
+   "point": {
+    "th": "13/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "1/3"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "7/8",
+    "z": "1/3"
+   },
+   "theta": "15/16",
+   "theta_float": 0.9375,
+   "branch": "A",
+   "point": {
+    "th": "15/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "7/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "9/8",
+    "z": "1/3"
+   },
+   "theta": "17/16",
+   "theta_float": 1.0625,
+   "branch": "A",
+   "point": {
+    "th": "17/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "9/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/4",
+    "z": "1/3"
+   },
+   "theta": "9/8",
+   "theta_float": 1.125,
+   "branch": "A",
+   "point": {
+    "th": "9/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "11/8",
+    "z": "1/3"
+   },
+   "theta": "19/16",
+   "theta_float": 1.1875,
+   "branch": "A",
+   "point": {
+    "th": "19/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "11/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/2",
+    "z": "1/3"
+   },
+   "theta": "5/4",
+   "theta_float": 1.25,
+   "branch": "A",
+   "point": {
+    "th": "5/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/2"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/8",
+    "z": "1/2"
+   },
+   "theta": "9/16",
+   "theta_float": 0.5625,
+   "branch": "A",
+   "point": {
+    "th": "9/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/2"
+   },
+   "theta": "5/8",
+   "theta_float": 0.625,
+   "branch": "A",
+   "point": {
+    "th": "5/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/8",
+    "z": "1/2"
+   },
+   "theta": "11/16",
+   "theta_float": 0.6875,
+   "branch": "A",
+   "point": {
+    "th": "11/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/2"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/8",
+    "z": "1/2"
+   },
+   "theta": "13/16",
+   "theta_float": 0.8125,
+   "branch": "A",
+   "point": {
+    "th": "13/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "1/2"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "7/8",
+    "z": "1/2"
+   },
+   "theta": "15/16",
+   "theta_float": 0.9375,
+   "branch": "A",
+   "point": {
+    "th": "15/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "7/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "9/8",
+    "z": "1/2"
+   },
+   "theta": "17/16",
+   "theta_float": 1.0625,
+   "branch": "A",
+   "point": {
+    "th": "17/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "9/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "5/4",
+    "z": "1/2"
+   },
+   "theta": "9/8",
+   "theta_float": 1.125,
+   "branch": "A",
+   "point": {
+    "th": "9/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "11/8",
+    "z": "1/2"
+   },
+   "theta": "19/16",
+   "theta_float": 1.1875,
+   "branch": "A",
+   "point": {
+    "th": "19/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "11/8",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "s-grid",
+   "params": {
+    "variant": "opt",
+    "s": "3/2",
+    "z": "1/2"
+   },
+   "theta": "5/4",
+   "theta_float": 1.25,
+   "branch": "A",
+   "point": {
+    "th": "5/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  }
+ ],
+ "iv_targets": [
+  {
+   "label": "target 7/8",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "0"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "7/8",
+   "s_needed": "3/4",
+   "attained": true
+  },
+  {
+   "label": "target 7/8",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "1/3"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "7/8",
+   "s_needed": "3/4",
+   "attained": true
+  },
+  {
+   "label": "target 7/8",
+   "params": {
+    "variant": "opt",
+    "s": "3/4",
+    "z": "1/2"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "3/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "7/8",
+   "s_needed": "3/4",
+   "attained": true
+  },
+  {
+   "label": "target 5/6",
+   "params": {
+    "variant": "opt",
+    "s": "2/3",
+    "z": "0"
+   },
+   "theta": "5/6",
+   "theta_float": 0.8333333333333334,
+   "branch": "A",
+   "point": {
+    "th": "5/6",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "5/6",
+   "s_needed": "2/3",
+   "attained": true
+  },
+  {
+   "label": "target 5/6",
+   "params": {
+    "variant": "opt",
+    "s": "2/3",
+    "z": "1/3"
+   },
+   "theta": "5/6",
+   "theta_float": 0.8333333333333334,
+   "branch": "A",
+   "point": {
+    "th": "5/6",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "5/6",
+   "s_needed": "2/3",
+   "attained": true
+  },
+  {
+   "label": "target 5/6",
+   "params": {
+    "variant": "opt",
+    "s": "2/3",
+    "z": "1/2"
+   },
+   "theta": "5/6",
+   "theta_float": 0.8333333333333334,
+   "branch": "A",
+   "point": {
+    "th": "5/6",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "2/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "5/6",
+   "s_needed": "2/3",
+   "attained": true
+  },
+  {
+   "label": "target 2/3",
+   "params": {
+    "variant": "opt",
+    "s": "1/3",
+    "z": "0"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "2/3",
+   "s_needed": "1/3",
+   "attained": true
+  },
+  {
+   "label": "target 2/3",
+   "params": {
+    "variant": "opt",
+    "s": "1/3",
+    "z": "1/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "2/3",
+   "s_needed": "1/3",
+   "attained": true
+  },
+  {
+   "label": "target 2/3",
+   "params": {
+    "variant": "opt",
+    "s": "1/3",
+    "z": "1/2"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/3",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   },
+   "target": "2/3",
+   "s_needed": "1/3",
+   "attained": true
+  },
+  {
+   "label": "target 1/2",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "0"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "amp a<=r": "1",
+    "floor bin (a=1/2, all rows)": "1"
+   },
+   "target": "1/2",
+   "s_needed": "0",
+   "attained": true
+  },
+  {
+   "label": "target 1/2",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "amp a<=r": "1",
+    "floor bin (a=1/2, all rows)": "1"
+   },
+   "target": "1/2",
+   "s_needed": "0",
+   "attained": true
+  },
+  {
+   "label": "target 1/2",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/2"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "A",
+   "point": {
+    "th": "1/2",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "amp a<=r": "1",
+    "floor bin (a=1/2, all rows)": "1"
+   },
+   "target": "1/2",
+   "s_needed": "0",
+   "attained": true
+  }
+ ],
+ "v": [
+  {
+   "label": "lam_low=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_low": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_high": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=0",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_low": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=0",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_high": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=0",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_low": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_high=0",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_high": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=0",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_low": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "1/3"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_high=0",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_high": "0",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "1/3"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_low": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "17/16",
+   "theta_float": 1.0625,
+   "branch": "A",
+   "point": {
+    "th": "17/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_high": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_low": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "13/16",
+   "theta_float": 0.8125,
+   "branch": "A",
+   "point": {
+    "th": "13/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_high": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_low": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "11/16",
+   "theta_float": 0.6875,
+   "branch": "A",
+   "point": {
+    "th": "11/16",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_high": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "1/12"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_low": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "5/24",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_high=1/16",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_high": "1/16",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "1/3"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_low": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "9/8",
+   "theta_float": 1.125,
+   "branch": "A",
+   "point": {
+    "th": "9/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_high": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_low": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_high": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_low": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_high": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "1/12"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_low": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/12",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_high=1/8",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_high": "1/8",
+    "theta_euler": "2/3"
+   },
+   "theta": "2/3",
+   "theta_float": 0.6666666666666666,
+   "branch": "A",
+   "point": {
+    "th": "2/3",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "1/3"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0",
+    "euler clause th>=2/3"
+   ]
+  },
+  {
+   "label": "lam_low=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_low": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "5/4",
+   "theta_float": 1.25,
+   "branch": "A",
+   "point": {
+    "th": "5/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "lam_high": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_low": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1/2",
+    "z": "1/3",
+    "lam_high": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/2",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_low": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "A",
+   "point": {
+    "th": "7/8",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "1/4",
+    "z": "1/3",
+    "lam_high": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1/4",
+    "g": "1/4"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_low=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_low": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "lam_high=1/4",
+   "params": {
+    "variant": "opt",
+    "s": "0",
+    "z": "1/3",
+    "lam_high": "1/4",
+    "theta_euler": "2/3"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "A",
+   "point": {
+    "th": "3/4",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "0",
+    "g": "1/2"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "branch A: r<=0"
+   ]
+  }
+ ],
+ "vi": [
+  {
+   "label": "z=0 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "0",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1/2",
+    "amp a<=r": "1/2",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "z=0 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "0",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=0 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "0",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/6 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/6",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/5",
+    "amp a<=r": "2/5",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "z=1/6 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/6",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/6 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/6",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/3 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "3/4",
+    "amp a<=r": "1/4",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "z=1/3 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/3 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/3",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/2 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/2",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1"
+   }
+  },
+  {
+   "label": "z=1/2 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/2",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=1/2 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1/2",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=2/3 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "2/3",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1",
+    "branch A: r<=0": "1/6"
+   }
+  },
+  {
+   "label": "z=2/3 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "2/3",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=2/3 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "2/3",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=5/6 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "5/6",
+    "kappa": "1"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ],
+   "certificate": {
+    "g>=0": "1/2",
+    "amp a<=z r": "1",
+    "sieve dl>=s": "1/2",
+    "low": "1",
+    "branch A: r<=0": "1/3"
+   }
+  },
+  {
+   "label": "z=5/6 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "5/6",
+    "kappa": "1/2"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=5/6 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "5/6",
+    "kappa": "0"
+   },
+   "theta": "1",
+   "theta_float": 1.0,
+   "branch": "A",
+   "point": {
+    "th": "1",
+    "q": "0",
+    "P": "1",
+    "r": "0",
+    "a": "0",
+    "dl": "1",
+    "g": "0"
+   },
+   "binding": [
+    "q>=0",
+    "r>=0",
+    "a>=0",
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "sieve dl>=s",
+    "low",
+    "branch A: r<=0"
+   ]
+  },
+  {
+   "label": "z=7/8 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "7/8",
+    "kappa": "1"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "B",
+   "point": {
+    "th": "7/8",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "21/8",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low",
+    "floor bin (a=1/2, all rows)"
+   ],
+   "certificate": {
+    "g>=0": "3/8",
+    "window P>=1+q": "3/8",
+    "count r<=3q/2": "1/4",
+    "amp a<=z r": "1",
+    "sieve dl>=sP": "3/8",
+    "low": "3/4",
+    "floor bin (a=1/2, all rows)": "1/4"
+   }
+  },
+  {
+   "label": "z=7/8 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "7/8",
+    "kappa": "1/2"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "B",
+   "point": {
+    "th": "7/8",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "21/8",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  },
+  {
+   "label": "z=7/8 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "7/8",
+    "kappa": "0"
+   },
+   "theta": "7/8",
+   "theta_float": 0.875,
+   "branch": "B",
+   "point": {
+    "th": "7/8",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "21/8",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  },
+  {
+   "label": "z=11/12 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "11/12",
+    "kappa": "1"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "B",
+   "point": {
+    "th": "3/4",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "11/4",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low",
+    "floor bin (a=1/2, all rows)"
+   ],
+   "certificate": {
+    "g>=0": "1/4",
+    "window P>=1+q": "1/4",
+    "count r<=3q/2": "1/6",
+    "amp a<=z r": "1",
+    "sieve dl>=sP": "1/4",
+    "low": "1/2",
+    "floor bin (a=1/2, all rows)": "1/2"
+   }
+  },
+  {
+   "label": "z=11/12 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "11/12",
+    "kappa": "1/2"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "B",
+   "point": {
+    "th": "3/4",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "11/4",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  },
+  {
+   "label": "z=11/12 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "11/12",
+    "kappa": "0"
+   },
+   "theta": "3/4",
+   "theta_float": 0.75,
+   "branch": "B",
+   "point": {
+    "th": "3/4",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "11/4",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  },
+  {
+   "label": "z=1 kappa=1",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1",
+    "kappa": "1"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "B",
+   "point": {
+    "th": "1/2",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "3",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low",
+    "floor bin (a=1/2, all rows)",
+    "top DH bin th>=1-z/(2kappa)"
+   ],
+   "certificate": {
+    "top DH bin th>=1-z/(2kappa)": "1"
+   }
+  },
+  {
+   "label": "z=1 kappa=1/2",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1",
+    "kappa": "1/2"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "B",
+   "point": {
+    "th": "1/2",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "3",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  },
+  {
+   "label": "z=1 kappa=0",
+   "params": {
+    "variant": "opt",
+    "s": "1",
+    "z": "1",
+    "kappa": "0"
+   },
+   "theta": "1/2",
+   "theta_float": 0.5,
+   "branch": "B",
+   "point": {
+    "th": "1/2",
+    "q": "2",
+    "P": "3",
+    "r": "3",
+    "a": "3",
+    "dl": "3",
+    "g": "0"
+   },
+   "binding": [
+    "g>=0",
+    "window P>=1+q",
+    "count r<=3q/2",
+    "amp a<=z r",
+    "amp a<=r",
+    "sieve dl>=sP",
+    "collision g>=r-P",
+    "low"
+   ]
+  }
+ ]
+}

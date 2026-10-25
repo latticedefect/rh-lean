@@ -1,0 +1,32 @@
+============================================================================
+ P2: Gamma_eff = Blacker-Hartnoll four-sided banner path integral (Ch13-RAW)
+============================================================================
+
+ (1) Gram block G_167 = [[84,167],[167,334]] = BH phase matrix M_omega_k:
+     det G = 167 = p_alpha (167) ? True
+     tr  G = 418 = 2*beta_0*m_6 = 2*11*19 = 418 ? True
+     Pauli decomposition  G = 209*I + 167*sigma_x + 0*(i sigma_y) + (-125)*sigma_z
+       BH's M_omega_k = e^{iTheta}*I + e^{-iTheta}*sigma_x  -> shared axis {I, sigma_x}
+       (framework carries extra sigma_z = orbit-a gamma^5 chirality; i sigma_y coeff = 0, symmetric)
+     eigenvalues = [0.39990, 417.60]  (product 167, sum 418)
+
+ (2) BTZ banner phases e^{i pi Delta/2} (high-frequency L/R coupling, BH eq.54):
+     Delta=2 : e^{i pi Delta/2} = (-1.000, +0.000 i)   Atkin-Lehner matter sign (Fricke W=-1)
+     Delta=3 : e^{i pi Delta/2} = (+0.000, -1.000 i)   spin-1/2 / orbit-a chirality
+     Delta=4 : e^{i pi Delta/2} = (+1.000, +0.000 i)   F_4(26) target / oxidation flip
+     phase sequence {-1, -i, +1} = matter-sign -> chirality -> oxidation (framework chirality)
+
+ (3) Brandt charpoly sectors -- the four-boundary map:
+     charpoly factors: (T - 3) * (T^2 + T - 1) * (T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9)
+     (T-3) Eisenstein/photon present? True ;  (T^2+T-1) orbit-a golden present? True
+     BH boundary                | framework sector       | modes/role
+     ----------------------------------------------------------------
+     L/R external (AdS bdy)     | Eisenstein + orbit-a   | 1+2=3 propagating
+     F/P internal (singularity) | orbit-b (Q_b)          | 12 trapped matter
+     -> external/internal split of the banner = propagating/trapped split of B_2 spectrum
+
+  SOLID: Gram block (det=167, tr=418), BTZ phases {-1,-i,+1}, the 3-sector charpoly split.
+  IDENTIFICATION (Ch13-RAW, flagged): Gamma_eff = BH's four-sided path integral; G_167 = M_omega_k.
+  OPEN: the explicit discrete->continuum dictionary (harmonic-polynomial Hecke co-action;
+  the naive omega_p = ln p map fails at 100%% rel. error, 13.1.22).
+============================================================================

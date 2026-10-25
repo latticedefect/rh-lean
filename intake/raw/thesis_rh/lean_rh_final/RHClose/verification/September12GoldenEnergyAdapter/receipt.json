@@ -1,0 +1,182 @@
+{
+  "status": "verified",
+  "scope": "Finite adapter construction and canonical Hecke quadratic forms; arithmetic family, positive blocks, admissible scales, window maps, and analytic limits remain inputs. No unconditional RH claim.",
+  "modules": [
+    {
+      "module": "GoldenEnergyAdapter",
+      "exit_code": 0,
+      "memory_mib": 4096,
+      "threads": 2,
+      "source_sha256": "fe4553dd6af3178f91bdd13fd93edd7caadecdcda9b354999c1791687dad592a",
+      "log": "RHClose/verification/September12GoldenEnergyAdapter/GoldenEnergyAdapter.attempt1.log",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-M4096",
+        "-o",
+        ".lake/build/lib/lean/RHClose/GoldenEnergyAdapter.olean",
+        "-i",
+        ".lake/build/lib/lean/RHClose/GoldenEnergyAdapter.ilean",
+        "RHClose/GoldenEnergyAdapter.lean"
+      ],
+      "declarations": [
+        {
+          "name": "RHClose.GoldenEnergyAdapter.adapter_congruence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.GoldenEnergyAdapter.adapter_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.GoldenEnergyAdapter.adaptedLift_energy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "log_sha256": "2e809ef8608b48480d9d2f1e14020aec3ae43667ae623b2274afee1237f4f3d2"
+    },
+    {
+      "module": "HeckeEnergyGram",
+      "exit_code": 0,
+      "memory_mib": 6144,
+      "threads": 2,
+      "source_sha256": "5addf74cc91888ba5f85e62d20de595a7cbbb4cfa84aa14c07920eb2f7a75ae0",
+      "log": "RHClose/verification/September12GoldenEnergyAdapter/HeckeEnergyGram.attempt3.log",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-M6144",
+        "-o",
+        ".lake/build/lib/lean/RHClose/HeckeEnergyGram.olean",
+        "-i",
+        ".lake/build/lib/lean/RHClose/HeckeEnergyGram.ilean",
+        "RHClose/HeckeEnergyGram.lean"
+      ],
+      "declarations": [
+        {
+          "name": "RHClose.HeckeEnergyGram.energyGram_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.HeckeEnergyGram.embedded_energy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.HeckeEnergyGram.embedded_norm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "log_sha256": "11aec9c594559a675e0c814695b5e09b262172b2b30640ea5f263cea24953ef6"
+    },
+    {
+      "module": "GoldenWindowAdapter",
+      "exit_code": 0,
+      "memory_mib": 6144,
+      "threads": 2,
+      "source_sha256": "55500cbe2e6dd20e5edbcab27cc51765f1a6c988e518dfbf475240b237c01cfd",
+      "log": "RHClose/verification/September12GoldenEnergyAdapter/GoldenWindowAdapter.attempt4.log",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-M6144",
+        "-o",
+        ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.olean",
+        "-i",
+        ".lake/build/lib/lean/RHClose/GoldenWindowAdapter.ilean",
+        "RHClose/GoldenWindowAdapter.lean"
+      ],
+      "declarations": [
+        {
+          "name": "RHClose.GoldenWindowAdapter.block_adapter_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.GoldenWindowAdapter.EnergyBlock.ofEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.GoldenWindowAdapter.golden_carrier_admissible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "RHClose.GoldenWindowAdapter.ofEnergyBlocks",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "log_sha256": "a061366d642fa958e1a78a1372222e91124a9ae273cb32e4bda2279367dd44c0"
+    }
+  ],
+  "production_import": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "RHClose.lean"
+    ],
+    "exit_code": 0,
+    "threads": 2,
+    "memory_mib": 6144,
+    "source_sha256": "e23b603e98393f8aaad8a9c295d6ef90a404bb948852b3b400eb27317bee0143",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/production.log"
+  },
+  "direct_interface_source_sha256": {
+    "RHClose/GoldenDiagonalPencil.lean": "6afe60a8fdac66cd03ceb655323b26cc208a7da6db93cdd60262fc0aa6ae3be6"
+  },
+  "sage": {
+    "source": "../sage/golden_energy_adapter_2026_09_12.sage",
+    "source_sha256": "96b00b8757dcf6523b8733600b7c50126a874e91259c37625a7bd6f26103d446",
+    "receipt": "../sage/_out/golden_energy_adapter_2026_09_12.json",
+    "receipt_sha256": "ff4426b382433bf8c04f793dc2e5b1687cd364db7471167db31709b98adc175b",
+    "checks_passed": 30,
+    "coefficient_scope": "Exact rational control coefficients all one; not the transcendental von Mangoldt coefficients."
+  },
+  "historical_attempts": "Failed attempt logs are retained separately; only the successful matching source hashes above certify the current modules."
+}

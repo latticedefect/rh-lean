@@ -1,0 +1,50 @@
+PASS released_face_with_spokes_only_is_not_equilibrium
+PASS unstrained_face_edges_do_not_restore_equilibrium
+PASS prestressed_face_edges_restore_equilibrium
+PASS face_rest_length_deficit_is_explicit
+PASS stability_threshold_implies_positive_face_rest_length
+PASS rigid_motion_matrix_has_rank_six
+PASS full_hessian_annihilates_all_rigid_motions
+PASS full_characteristic_polynomial_factors_into_rigid_and_internal_modes
+PASS fixed_face_height_hessian_is_recovered
+PASS double_mode_product_vanishes_at_face_threshold
+PASS strong_face_and_supercritical_load_are_stable_modulo_rigid_motion
+PASS force_balanced_but_weak_face_has_double_buckling_mode
+PASS subcritical_normal_load_has_one_unflattening_mode
+PASS critical_normal_load_has_one_additional_zero_mode
+PASS critical_face_stiffness_has_two_additional_zero_modes
+==============================================================================
+{
+  "checks": 15,
+  "all_pass": true,
+  "critical_normal_load": "4*root_three - 4",
+  "critical_face_stiffness_ratio": "root_three + 5/3",
+  "sample_inertias": {
+    "stable_kf4_Gamma4": [
+      6,
+      0,
+      "6"
+    ],
+    "weak_face_kf1_Gamma4": [
+      4,
+      2,
+      "6"
+    ],
+    "normal_buckle_kf4_Gamma2": [
+      5,
+      1,
+      "6"
+    ],
+    "marginal_height": [
+      5,
+      0,
+      "7"
+    ],
+    "marginal_face": [
+      4,
+      0,
+      "8"
+    ]
+  },
+  "output": "/Users/tbids/Projects/New Physics/thesis_final/04_substrate/review_checks_2026-09-25/rerun_199/_out/199_face_deformation_sheet_stability.json"
+}

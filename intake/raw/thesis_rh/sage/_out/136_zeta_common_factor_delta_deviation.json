@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "P-136a Theta_E8 - E4 = 0 to q^20": true,
+    "P-136b Theta_Leech - E12 = -(65520/691)Delta to q^20": true,
+    "P-136c class theta - genus average cuspidal (all 15)": true,
+    "P-136d zeta (all-ones) extracted from all three lines": true
+  },
+  "data": {
+    "lock_691": "65520/691",
+    "zeta_extraction": {
+      "sigma1": true,
+      "sigma3": true,
+      "sigma11": true
+    },
+    "deviation_dims": {
+      "d8": "0",
+      "d24": "1",
+      "level167": 14
+    },
+    "runtime_seconds": 1.9685249328613281
+  },
+  "params": {
+    "prec": "21"
+  }
+}

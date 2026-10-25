@@ -1,0 +1,29 @@
+=== (a) LD identity: d/du log(1 - lambda u + q u^2) at u = 1/sqrt q, per cuspidal eigenvalue ===
+cuspidal LD at u = 1/sqrt2: min 1.414213562373 max 1.414213562373 ; sqrt2 = 1.414213562373
+photon (lambda = 3) LD at 1/sqrt2: 1.414214 (not sqrt2: the photon is off the circle)
+  radius 0.5000 : spread of LD over cuspidal modes = 5.185e+00
+  radius 0.7071 : spread of LD over cuspidal modes = 8.882e-16
+  radius 0.9000 : spread of LD over cuspidal modes = 2.676e+00
+d LD / d lambda = (q r^2 - 1)/(1 - lambda r + q r^2)^2 vanishes iff r = 1/sqrt q: numerator at r = 1/sqrt2 = -2.22044604925031e-16
+
+=== (b) sign balance of the cuspidal spectrum at four levels (photon excluded) ===
+p = 167 : cuspidal (+, -) = (7, 7) ; with photon (8, 7) ; index +1 ; balanced: True
+p = 197 : cuspidal (+, -) = (8, 8) ; with photon (9, 8) ; index +1 ; balanced: True
+p = 263 : cuspidal (+, -) = (10, 12) ; with photon (11, 12) ; index -1 ; balanced: False
+p = 349 : cuspidal (+, -) = (14, 14) ; with photon (15, 14) ; index +1 ; balanced: True
+
+=== (c) wild sector at 167 split at |lambda| = q = 2 ===
+|lambda| > 2: [2.6393, 2.4116, -2.4303, -2.5489] count 4 = sigma_1 ; |lambda| < 2: count 8 = rank E8 ; none on the threshold: True
+Ihara discriminant lambda^2 - 4q < 0 for all 14 cuspidal (on the circle): True ; photon 9 - 8 = +1 (off)
+
+=== (d) elliptic points of Gamma_0(p) and genus of X_0(p) at the seven levels ===
+    p p mod 12  nu2  nu3  genus  both CM cells
+   23       11    0    0      2           True
+   67        7    0    2      5          False
+  107       11    0    0      9           True
+  167       11    0    0     14           True
+  197        5    2    0     16          False
+  263       11    0    0     22           True
+  349        1    2    2     28          False
+nu2 = 0 iff (-1/p) = -1 iff p = 3 mod 4 ; nu3 = 0 iff (-3/p) = -1 iff p = 2 mod 3 ; both iff p = 11 mod 12
+END 38

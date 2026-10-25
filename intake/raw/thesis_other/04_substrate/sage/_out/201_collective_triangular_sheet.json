@@ -1,0 +1,272 @@
+{
+  "experiment": "SP-04",
+  "checks": [
+    {
+      "name": "FCC_primitive_basis_determinant_two",
+      "passed": true
+    },
+    {
+      "name": "FCC_generators_have_even_coordinate_sum",
+      "passed": true
+    },
+    {
+      "name": "affine_compression_determinant_s",
+      "passed": true
+    },
+    {
+      "name": "affine_compression_preserves_transverse_plane",
+      "passed": true
+    },
+    {
+      "name": "affine_compression_scales_only_normal",
+      "passed": true
+    },
+    {
+      "name": "global_compression_recovers_old_tetrahedral_Gram",
+      "passed": true
+    },
+    {
+      "name": "translated_global_compression_equals_fixed_face_height_path",
+      "passed": true
+    },
+    {
+      "name": "projection_kernel_in_primitive_coefficients",
+      "passed": true
+    },
+    {
+      "name": "primitive_normal_period_is_two_111",
+      "passed": true
+    },
+    {
+      "name": "projected_primitive_vectors_sum_zero",
+      "passed": true
+    },
+    {
+      "name": "projected_lattice_Gram",
+      "passed": true
+    },
+    {
+      "name": "projected_norm_form",
+      "passed": true
+    },
+    {
+      "name": "integer_norm_lower_bound_decomposition",
+      "passed": true
+    },
+    {
+      "name": "six_shortest_projected_vectors",
+      "passed": true
+    },
+    {
+      "name": "nearest_shell_exhaustive_reduced_box",
+      "passed": true
+    },
+    {
+      "name": "six_equilateral_triangles_meet_at_each_site",
+      "passed": true
+    },
+    {
+      "name": "single_layer_is_index_three_sublattice",
+      "passed": true
+    },
+    {
+      "name": "single_layer_generators_are_face_differences",
+      "passed": true
+    },
+    {
+      "name": "ABC_coloring_of_nearest_edges",
+      "passed": true
+    },
+    {
+      "name": "intralayer_edges_preserve_ABC_color",
+      "passed": true
+    },
+    {
+      "name": "intralayer_edge_length_squared_two",
+      "passed": true
+    },
+    {
+      "name": "twelve_FCC_bonds_project_to_six_near_and_six_far",
+      "passed": true
+    },
+    {
+      "name": "slanted_FCC_bond_length_under_compression",
+      "passed": true
+    },
+    {
+      "name": "full_compressed_FCC_second_moment_is_rank_collapsing",
+      "passed": true
+    },
+    {
+      "name": "compressed_spatial_metric_rank_two_only_at_zero",
+      "passed": true
+    },
+    {
+      "name": "signed_compression_has_mirror_parity",
+      "passed": true
+    },
+    {
+      "name": "fixed_physical_normal_transport_coefficient_is_s_squared_over_three",
+      "passed": true
+    },
+    {
+      "name": "normal_material_phase_survives_rescaling",
+      "passed": true
+    },
+    {
+      "name": "opposite_bonds_balance_force_even_with_prestress",
+      "passed": true
+    },
+    {
+      "name": "nearest_direction_second_moment",
+      "passed": true
+    },
+    {
+      "name": "single_layer_unstrained_normal_Hessian_zero",
+      "passed": true
+    },
+    {
+      "name": "ABC_normal_mode_negative_with_inherited_FCC_springs",
+      "passed": true
+    },
+    {
+      "name": "same_layer_bonds_cannot_restore_ABC_mode",
+      "passed": true
+    },
+    {
+      "name": "ABC_inplane_eigenvalues_positive",
+      "passed": true
+    },
+    {
+      "name": "periodic_unstressed_layer_70_positive_38_zero",
+      "passed": true
+    },
+    {
+      "name": "periodic_tensile_layer_105_positive_three_translations",
+      "passed": true
+    },
+    {
+      "name": "periodic_inherited_FCC_has_negative_normal_modes",
+      "passed": true
+    },
+    {
+      "name": "continuum_transverse_coefficient",
+      "passed": true
+    },
+    {
+      "name": "continuum_longitudinal_coefficient",
+      "passed": true
+    },
+    {
+      "name": "continuum_tensor_derived_from_exact_bond_sum",
+      "passed": true
+    },
+    {
+      "name": "periodic_triangle_mesh_has_36_vertices_108_edges_72_faces",
+      "passed": true
+    },
+    {
+      "name": "each_periodic_edge_shared_by_two_triangles",
+      "passed": true
+    },
+    {
+      "name": "each_periodic_vertex_has_six_triangles",
+      "passed": true
+    },
+    {
+      "name": "positive_bending_square_lifts_all_nonuniform_height_modes",
+      "passed": true
+    },
+    {
+      "name": "unstressed_out_of_plane_energy_begins_quartically",
+      "passed": true
+    },
+    {
+      "name": "transverse_threefold_action_has_no_real_eigenline",
+      "passed": true
+    },
+    {
+      "name": "golden_operator_does_not_commute_with_transverse_threefold_action",
+      "passed": true
+    },
+    {
+      "name": "threefold_commutant_is_two_dimensional",
+      "passed": true
+    },
+    {
+      "name": "identity_and_threefold_matrix_span_commutant",
+      "passed": true
+    },
+    {
+      "name": "threefold_commutant_discriminant_nonpositive",
+      "passed": true
+    },
+    {
+      "name": "golden_discriminant_positive",
+      "passed": true
+    },
+    {
+      "name": "selfadjoint_threefold_commutant_forces_scalar",
+      "passed": true
+    },
+    {
+      "name": "sixfold_turn_generates_same_threefold_constraint",
+      "passed": true
+    }
+  ],
+  "check_count": 53,
+  "all_pass": true,
+  "geometry": {
+    "FCC": "integer triples with even sum",
+    "compression": "F_s=Q+s P_n",
+    "projected_lattice": "Z p1+Z p2, p1=(1,1,-2)/3, p2=(1,-2,1)/3",
+    "projected_spacing_squared": "2/3",
+    "single_layer_spacing_squared": "2",
+    "single_layer_index": 3,
+    "projection_kernel": "2 Z (1,1,1)"
+  },
+  "periodic_grid": [
+    6,
+    6
+  ],
+  "inertia_order": [
+    "positive",
+    "negative",
+    "zero"
+  ],
+  "inertias": {
+    "unstressed_nearest": [
+      70,
+      0,
+      38
+    ],
+    "tensile_nearest": [
+      105,
+      0,
+      3
+    ],
+    "inherited_FCC": [
+      70,
+      35,
+      3
+    ]
+  },
+  "ABC_normal_eigenvalue": "-9*sqrt3 + 9",
+  "boundary_assumption": "fixed periodic cell; rigid rotations change the periodic cell",
+  "scope": "Specified central-force networks; no derived horizon or compression dynamics.",
+  "dimensional_limit": {
+    "spatial_metric": "Q+s^2 P_n",
+    "volume_ratio": "abs(s)",
+    "scalar_long_wave_symbol": "(abs(k_perp)^2+s^2*k_normal^2)/3",
+    "normal_scalar_symbol": "(1-cos(2*s*k_normal/sqrt(3)))/2",
+    "qualification": "fixed physical wave number; material modes with k_normal proportional to 1/s need a separate projection"
+  },
+  "clock_test": {
+    "assumption": "same real two-component transverse field, uniform internal generator commuting with C3",
+    "commutant": "a I+b R3",
+    "discriminant": "-3 b^2",
+    "golden_discriminant": 5,
+    "result": "incompatible under the stated symmetry hypothesis; spatial rank collapse alone does not impose it"
+  },
+  "source_sha256": "2761abc191b88f34c7b573de0908602d0bcef6bc15092d8a5829a94387d60984"
+}

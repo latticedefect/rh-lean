@@ -1,0 +1,58 @@
+{"tag": "strip", "L": 0.3, "phi_L": 0.1834871446923019, "box": 5.0, "box_int": 5, "real": 5.0, "non_real": 0, "min_abs": 0.0049980363306960825, "all_real_in_box": true, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 0.5, "phi_L": 0.030188725892174327, "box": 8.999999999999998, "box_int": 9, "real": 9.0, "non_real": 0, "min_abs": 0.0009939886629538484, "all_real_in_box": true, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 0.8, "phi_L": 0.00011401618515184488, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "min_abs": 1.5295916120969467e-06, "all_real_in_box": false, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 1.0, "phi_L": 1.3778139406356337e-07, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "min_abs": 1.176678554521746e-09, "all_real_in_box": false, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 1.3, "phi_L": 2.8227052649016824e-15, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "min_abs": 5.4481097874471797e-17, "all_real_in_box": false, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 1.8, "phi_L": 7.47560313400334e-46, "box": 12.999999999999998, "box_int": 13, "real": 13.0, "non_real": 0, "min_abs": 1.4546374119679281e-18, "all_real_in_box": true, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 2.5, "phi_L": 4.879084601292277e-197, "box": 12.999999999999998, "box_int": 13, "real": 13.0, "non_real": 0, "min_abs": 1.4546374119678326e-18, "all_real_in_box": true, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "strip", "L": 3.2, "phi_L": 0.0, "box": 13.0, "box_int": 13, "real": 13.0, "non_real": 0, "min_abs": 1.4546374119678692e-18, "all_real_in_box": true, "box_rect": [0.5, 60.0, -4.0, 4.0]}
+{"tag": "summary", "worst_non_real": 2, "box": [0.5, 60.0, -4.0, 4.0], "window_only": true}
+{"tag": "distance", "L": 0.3, "xi_L": -0.013720212816015685, "xi_full": 3.161255231372244e-22, "rel_diff": 4.3401154958500405e+19}
+{"tag": "distance", "L": 0.5, "xi_L": -0.00010155744330051575, "xi_full": 3.161255231372244e-22, "rel_diff": 3.212567030104414e+17}
+{"tag": "distance", "L": 0.8, "xi_L": -4.987862468403963e-06, "xi_full": 3.161255231372244e-22, "rel_diff": 1.5778107439426272e+16}
+{"tag": "distance", "L": 1.0, "xi_L": 1.7666254315039581e-09, "xi_full": 3.161255231372244e-22, "rel_diff": 5588366968828.333}
+{"tag": "distance", "L": 1.3, "xi_L": -6.467833578687825e-17, "xi_full": 3.161255231372244e-22, "rel_diff": 204598.00673647452}
+{"tag": "distance", "L": 1.8, "xi_L": 3.1612552318844264e-22, "xi_full": 3.161255231372244e-22, "rel_diff": 1.620186372713115e-10}
+{"tag": "distance", "L": 2.5, "xi_L": 3.161255231518658e-22, "xi_full": 3.161255231372244e-22, "rel_diff": 4.6315092174383676e-11}
+{"tag": "B_nested", "L": 0.8, "h": 0.05, "box": 11.0, "box_int": 11, "real": 11.0, "non_real": 0, "pair_inside": false, "min_abs": 2.2773096820255933e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.1, "box": 11.0, "box_int": 11, "real": 11.0, "non_real": 0, "pair_inside": false, "min_abs": 4.0463453198517424e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.15, "box": 10.999999999999998, "box_int": 11, "real": 11.0, "non_real": 0, "pair_inside": false, "min_abs": 4.110501051738931e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.2, "box": 10.999999999999998, "box_int": 11, "real": 11.0, "non_real": 0, "pair_inside": false, "min_abs": 3.4116947195073706e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.3, "box": 11.0, "box_int": 11, "real": 11.0, "non_real": 0, "pair_inside": false, "min_abs": 1.4191239974557015e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.4, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 1.5002173755713348e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.5, "box": 12.999999999999998, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 5.179808300553335e-07}
+{"tag": "B_nested", "L": 0.8, "h": 0.75, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 1.5295916120969467e-06}
+{"tag": "B_nested", "L": 0.8, "h": 1.0, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 1.5295916120969467e-06}
+{"tag": "B_nested", "L": 0.8, "h": 2.0, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 1.5295916120969467e-06}
+{"tag": "B_nested", "L": 0.8, "h": 4.0, "box": 13.0, "box_int": 13, "real": 11.0, "non_real": 2, "pair_inside": true, "min_abs": 1.5295916120969467e-06}
+{"tag": "B_result", "L": 0.8, "first_h": 0.4, "beats_half": true}
+{"tag": "B_nested", "L": 1.0, "h": 0.05, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 8.689807494950804e-11}
+{"tag": "B_nested", "L": 1.0, "h": 0.1, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 1.6858153229502284e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.15, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 2.4991684806956785e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.2, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 3.2950706597867527e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.3, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 4.803531209655487e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.4, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 6.15753878501079e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.5, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 7.31216112180913e-10}
+{"tag": "B_nested", "L": 1.0, "h": 0.75, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 7.984344900863882e-10}
+{"tag": "B_nested", "L": 1.0, "h": 1.0, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 5.151489660410487e-10}
+{"tag": "B_nested", "L": 1.0, "h": 2.0, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 1.176678554521746e-09}
+{"tag": "B_nested", "L": 1.0, "h": 4.0, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 1.176678554521746e-09}
+{"tag": "B_result", "L": 1.0, "first_h": 2.0, "beats_half": false}
+{"tag": "B_nested", "L": 1.3, "h": 0.05, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 2.870621394041697e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.1, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 5.7564437988963856e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.15, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 6.8887983715587766e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.2, "box": 12.0, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 5.985869917631414e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.3, "box": 11.999999999999998, "box_int": 12, "real": 12.0, "non_real": 0, "pair_inside": false, "min_abs": 3.755711590918533e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.4, "box": 13.999999999999998, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 3.7651609098276545e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.5, "box": 13.999999999999998, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 8.465397503982632e-18}
+{"tag": "B_nested", "L": 1.3, "h": 0.75, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 2.969632523656738e-17}
+{"tag": "B_nested", "L": 1.3, "h": 1.0, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 5.4481097874471797e-17}
+{"tag": "B_nested", "L": 1.3, "h": 2.0, "box": 13.999999999999998, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 5.4481097874471797e-17}
+{"tag": "B_nested", "L": 1.3, "h": 4.0, "box": 14.0, "box_int": 14, "real": 12.0, "non_real": 2, "pair_inside": true, "min_abs": 5.4481097874471797e-17}
+{"tag": "B_result", "L": 1.3, "first_h": 0.4, "beats_half": true}
+{"tag": "C_bound", "D": 0.1, "bound": 0.005000000000000001, "beats_eighth": true}
+{"tag": "C_bound", "D": 0.2, "bound": 0.020000000000000004, "beats_eighth": true}
+{"tag": "C_bound", "D": 0.3, "bound": 0.045, "beats_eighth": true}
+{"tag": "C_bound", "D": 0.4, "bound": 0.08000000000000002, "beats_eighth": true}
+{"tag": "C_bound", "D": 0.5, "bound": 0.125, "beats_eighth": false}
+{"tag": "C_bound", "D": 0.6, "bound": 0.18, "beats_eighth": false}

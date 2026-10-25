@@ -1,0 +1,44 @@
+{
+  "PolyaProbability": [
+    "RHClose.PolyaProbability.polyaDensity",
+    "RHClose.PolyaProbability.polyaMeasure",
+    "RHClose.PolyaProbability.polyaDensity_nonneg",
+    "RHClose.PolyaProbability.polyaDensity_continuous",
+    "RHClose.PolyaProbability.polyaDensity_integrable",
+    "RHClose.PolyaProbability.integral_polyaDensity",
+    "RHClose.PolyaProbability.polyaMeasure_univ",
+    "RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure",
+    "RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment",
+    "RHClose.PolyaProbability.window_memLp_polyaMeasure",
+    "RHClose.PolyaProbability.window_integrable_polyaMeasure",
+    "RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection"
+  ],
+  "PolyaContraction": [
+    "RHClose.PolyaContraction.normalContraction_continuous",
+    "RHClose.PolyaContraction.normalContraction_hasCompactSupport",
+    "RHClose.PolyaContraction.normalContraction_sq_sub_le",
+    "RHClose.PolyaContraction.weightedJump_stronglyMeasurable",
+    "RHClose.PolyaContraction.weightedJump_normalContraction_integrable",
+    "RHClose.PolyaContraction.weightedJump_normalContraction_le",
+    "RHClose.PolyaContraction.fullWeightedLevyIntegrand_normalContraction_integrableOn",
+    "RHClose.PolyaContraction.fullWeightedLevyTerm_normalContraction_le",
+    "RHClose.PolyaContraction.summable_fullWeightedLevyTerm_normalContraction",
+    "RHClose.PolyaContraction.fullWeightedPrimeTerm_normalContraction_le",
+    "RHClose.PolyaContraction.summable_fullWeightedPrimeTerm_normalContraction",
+    "RHClose.PolyaContraction.fullWeightedLevyEnergy_normalContraction_le",
+    "RHClose.PolyaContraction.fullWeightedPrimeEnergy_normalContraction_le",
+    "RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le"
+  ],
+  "PolyaKernelComparisonObstruction": [
+    "RHClose.PolyaKernelComparisonObstruction.candidateKernel",
+    "RHClose.PolyaKernelComparisonObstruction.foldedCandidate",
+    "RHClose.PolyaKernelComparisonObstruction.logTwo_pos",
+    "RHClose.PolyaKernelComparisonObstruction.candidateKernel_two_logTwo",
+    "RHClose.PolyaKernelComparisonObstruction.candidateKernel_six_logTwo",
+    "RHClose.PolyaKernelComparisonObstruction.cosh_logTwo",
+    "RHClose.PolyaKernelComparisonObstruction.cosh_two_logTwo",
+    "RHClose.PolyaKernelComparisonObstruction.foldedCandidate_interior_value",
+    "RHClose.PolyaKernelComparisonObstruction.productKernel_interior_value",
+    "RHClose.PolyaKernelComparisonObstruction.not_folded_pointwise_domination"
+  ]
+}

@@ -1,0 +1,31 @@
+L=0.5 x=1.649 M0=0.5026 P=0.081500 comb=0.000000 W=0.081500 e=0.0000 n_leq_x=0 n_leq_sqrtx=0
+L=0.8 x=2.226 M0=0.8108 P=0.195719 comb=0.053973 W=0.087774 e=0.0000 n_leq_x=1 n_leq_sqrtx=0
+L=1.0 x=2.718 M0=1.0211 P=0.404344 comb=0.155254 W=0.093835 e=0.0000 n_leq_x=1 n_leq_sqrtx=0
+L=1.2 x=3.320 M0=1.2367 P=0.749019 comb=0.326589 W=0.095842 e=0.0000 n_leq_x=2 n_leq_sqrtx=0
+L=1.3 x=3.669 M0=1.3467 P=0.976964 comb=0.446476 W=0.084013 e=0.0000 n_leq_x=2 n_leq_sqrtx=0
+L=4.0 x=54.598 M0=5.6269 P=44.616013 comb=22.224191 W=0.167631 e=10.2638 n_leq_x=24 n_leq_sqrtx=5
+L=6.0 x=403.429 M0=13.0179 P=292.689366 comb=146.074832 W=0.539702 e=41.5840 n_leq_x=98 n_leq_sqrtx=12
+gate: 70 rows, max diff (excl wrap-flagged) = 4.840e-08
+unitarity gate max resid = 0.000e+00
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:181: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  kappa_g[str(float(L))] = dict(R200=float(np.trapz(gh2[r_grid <= _sage_const_200p0 ], r_grid[r_grid <= _sage_const_200p0 ])),
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:182: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  R400=float(np.trapz(gh2[r_grid <= _sage_const_400p0 ], r_grid[r_grid <= _sage_const_400p0 ])),
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:183: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  R800=float(np.trapz(gh2, r_grid)))
+kappa_g: {'4.0': {'R200': 8.391278919350631, 'R400': 8.394251421964379, 'R800': 8.395740554036589}, '6.0': {'R200': 18.98810451116225, 'R400': 18.995021287244988, 'R800': 18.99847963957981}}
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:221: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  Q200 = float(np.trapz((gh2 * dvals)[m200], r_grid[m200]))
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:222: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  Q400 = float(np.trapz((gh2 * dvals)[m400], r_grid[m400]))
+/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/277_witness_archimedean_sector.sage.py:223: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  Q800 = float(np.trapz(gh2 * dvals, r_grid))
+p=  101 max_resid+=0.1623 max_resid-=0.1623 max_resid_sum=0.0294 max|diff|=0.2953 pred_bound=0.4385 ratio+=0.37 ratio-=0.37 fracneg+=1.00 Q+_L4/logp=-2.564 pred=-2.672
+p=  167 max_resid+=0.1366 max_resid-=0.1366 max_resid_sum=0.0196 max|diff|=0.2536 pred_bound=0.3782 ratio+=0.36 ratio-=0.36 fracneg+=1.00 Q+_L4/logp=-2.598 pred=-2.672
+p=  173 max_resid+=0.1350 max_resid-=0.1350 max_resid_sum=0.0191 max|diff|=0.2509 pred_bound=0.3741 ratio+=0.36 ratio-=0.36 fracneg+=1.00 Q+_L4/logp=-2.600 pred=-2.672
+p=  211 max_resid+=0.1259 max_resid-=0.1259 max_resid_sum=0.0162 max|diff|=0.2357 pred_bound=0.3518 ratio+=0.36 ratio-=0.36 fracneg+=1.00 Q+_L4/logp=-2.611 pred=-2.672
+p=  499 max_resid+=0.0927 max_resid-=0.0927 max_resid_sum=0.0079 max|diff|=0.1774 pred_bound=0.2656 ratio+=0.35 ratio-=0.35 fracneg+=1.00 Q+_L4/logp=-2.643 pred=-2.672
+p= 1009 max_resid+=0.0716 max_resid-=0.0716 max_resid_sum=0.0044 max|diff|=0.1388 pred_bound=0.2079 ratio+=0.34 ratio-=0.34 fracneg+=1.00 Q+_L4/logp=-2.660 pred=-2.672
+p= 2003 max_resid+=0.0553 max_resid-=0.0553 max_resid_sum=0.0024 max|diff|=0.1082 pred_bound=0.1622 ratio+=0.34 ratio-=0.34 fracneg+=1.00 Q+_L4/logp=-2.671 pred=-2.672
+Design C: {'M0_4': 5.626860407847019, 'M0_6': 13.017874927409903, 'e_4': 10.263835897180407, 'e_6': 41.58400334679608, 'ratio_M0_6_over_4': 2.313523703068169, 'ratio_e_6_over_4': 4.051507035319971, 'ratio_of_ratios_e_over_M0': 1.7512278045592997}
+277 DONE

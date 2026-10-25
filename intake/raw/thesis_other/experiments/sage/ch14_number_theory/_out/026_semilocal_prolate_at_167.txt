@@ -1,0 +1,118 @@
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026_semilocal_prolate_at_167.sage.py:92: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  w_arch /= np.trapz(w_arch, s_grid)      # normalize to probability
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026_semilocal_prolate_at_167.sage.py:164: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  w /= np.trapz(w, s_grid)
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026_semilocal_prolate_at_167.sage.py:318: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  wn = w / np.trapz(w, s_grid)
+/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/026_semilocal_prolate_at_167.sage.py:329: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  wn = w / np.trapz(w, s_grid)
+============================================================================
+ 026  SEMILOCAL PROLATE AT LEVEL 167 — Jacobi, sign gate, Sonin sectors
+============================================================================
+
+§A  Exact metaplectic Jacobi coefficients a_n = sqrt((n+1/2)(n+1))
+    a_0..a_7 : 0.707107 1.732051 2.738613 3.741657 4.743416 5.744563 6.745369 7.745967
+    a_0 = 1/sqrt(2) = 1/sqrt(q)?  True
+    (receipt 125's Lanczos found {0.707, 1.732, 2.739, 3.742} — a_0..a_3)
+
+    grid-Stieltjes check (archimedean, float64):
+    n   exact a_n      grid b_n       |diff|
+    0   0.70710678   0.70710678   1.11e-16
+    1   1.73205081   1.73205081   4.44e-16
+    2   2.73861279   2.73861279   4.44e-16
+    3   3.74165739   3.74165739   0.00e+00
+    4   4.74341649   4.74341649   8.88e-16
+    5   5.74456265   5.74456265   8.88e-16
+    max |alpha_n| (should be ~0, even measure): 2.41e-15
+
+§B  Semilocal Jacobi coefficients (CCM 2024 defer these; new data)
+
+    off-diagonal b_n by prime set (first 8):
+    set                        b_0       b_1       b_2       b_3       b_4       b_5       b_6       b_7
+    S = {inf}               0.7071    1.7321    2.7386    3.7417    4.7434    5.7446    6.7454    7.7460
+    S = {inf,2}             0.3969    1.0617    2.6204    5.1349    5.6807    4.8027    5.4120    7.9020
+    S = {inf,2,3}           0.2802    0.7166    2.7653    4.8908    4.4893    6.4408    6.1894    7.8394
+    S = {inf,2,3,5}         0.2256    0.5407    2.6506    4.8968    4.8014    6.4634    6.0680    8.1483
+    S = {inf,2..7}          0.1937    0.4427    2.5839    4.7714    4.7297    6.3362    5.9566    8.1983
+    S = {inf,2..11}         0.1729    0.3752    2.4697    4.8533    4.6167    6.2539    6.0330    8.4109
+    S = {inf,2..13} *FW*    0.1577    0.3274    2.3563    4.9494    4.6320    6.2062    5.9453    8.2249
+    S = {inf,2..29}         0.1232    0.2264    1.8675    4.9509    4.5615    6.2106    5.9873    8.2166
+
+    shift vs archimedean (b_n(S) − a_n), framework set:
+     -0.5494  -1.4046  -0.3823  +1.2077  -0.1114  +0.4617  -0.8001  +0.4789
+
+§C  Sign gate: which convention reproduces CCM 2022's UV zero match?
+    λ=  1.0  W+ = J^2+lN:  no negative spectrum
+    λ=  1.0  W- = lN-J^2:  dim(neg)=36, sqrt|μ| (top): [1.372 1.398 3.464 3.5   5.584 5.607]
+    λ=  4.0  W+ = J^2+lN:  no negative spectrum
+    λ=  4.0  W- = lN-J^2:  dim(neg)=33, sqrt|μ| (top): [0.637 2.323 2.359 5.24  5.268 7.997]
+    λ=  9.0  W+ = J^2+lN:  no negative spectrum
+    λ=  9.0  W- = lN-J^2:  dim(neg)=29, sqrt|μ| (top): [ 0.79   3.46   3.494  7.213  7.237 10.627]
+    λ= 13.0  W+ = J^2+lN:  no negative spectrum
+    λ= 13.0  W- = lN-J^2:  dim(neg)=27, sqrt|μ| (top): [ 0.763  3.179  3.217  7.733  7.756 11.607]
+    reference zeta ordinates: [14.1347250000000, 21.0220400000000, 25.0108580000000, 30.4248760000000, 32.9350620000000, 37.5861780000000]
+
+§D  Sonin dimension and gap — semilocal prolate, both conventions
+    (rows: prime sets; framework λ² ∈ {12,13,14}; M = 30)
+
+    --- λ = sqrt(12) treated as λ_grading = 12 ---
+    set                   W+: dim  W-: dim   max_neg     gap
+    S = {inf}                 0        19      -0.616     6.987
+    S = {inf,2}               0        19      -0.167    10.390
+    S = {inf,2,3}             0        19      -0.082     5.982
+    S = {inf,2,3,5}           0        19      -0.053     1.783
+    S = {inf,2..7}            0        19      -0.038     4.342
+    S = {inf,2..11}           0        19      -0.030     5.552
+    S = {inf,2..13} *FW*      0        19      -0.025     4.449
+    S = {inf,2..29}           0        19      -0.015     6.484
+
+    --- λ = sqrt(13) treated as λ_grading = 13 ---
+    set                   W+: dim  W-: dim   max_neg     gap
+    S = {inf}                 0        19      -0.580     8.883
+    S = {inf,2}               0        19      -0.165    11.704
+    S = {inf,2,3}             0        19      -0.081    10.738
+    S = {inf,2,3,5}           0        19      -0.052     7.382
+    S = {inf,2..7}            0        19      -0.038     9.988
+    S = {inf,2..11}           0        19      -0.030    11.099
+    S = {inf,2..13} *FW*      0        19      -0.025    10.362
+    S = {inf,2..29}           0        19      -0.015    12.351
+
+    --- λ = sqrt(14) treated as λ_grading = 14 ---
+    set                   W+: dim  W-: dim   max_neg     gap
+    S = {inf}                 0        19      -0.481    10.504
+    S = {inf,2}               0        19      -0.163    12.819
+    S = {inf,2,3}             0        19      -0.080    13.015
+    S = {inf,2,3,5}           0        19      -0.052    12.529
+    S = {inf,2..7}            0        19      -0.038    13.488
+    S = {inf,2..11}           0        19      -0.030    13.709
+    S = {inf,2..13} *FW*      0        19      -0.025    13.763
+    S = {inf,2..29}           0        19      -0.015    13.926
+
+    truncation stability at framework set, W- convention, λ=13:
+    M= 20: dim(Sonin)= 11  most_neg=  -747.481  least_neg=   -0.025  gap=   9.410
+    M= 30: dim(Sonin)= 19  most_neg= -2133.586  least_neg=   -0.025  gap=  10.362
+    M= 40: dim(Sonin)= 27  most_neg= -4326.415  least_neg=   -0.025  gap=   9.959
+
+§E  Sector decomposition of the semilocal measure (exact Brandt data)
+    orbit-a dim = 2,  orbit-b dim = 12
+    building sector measures at framework primes {2,3,5,7,11,13}...
+
+    sector Sonin data (M=30, W- = λN − J², λ ∈ {12,13,14}):
+    sector              λ=12: dim/gap      λ=13: dim/gap      λ=14: dim/gap
+    photon (zz(s-1))     19 /   6.705    19 /  12.972    19 /  13.972
+    orbit-a (golden)     19 /   9.065    19 /  12.383    19 /  13.417
+    orbit-b (S12)        22 /   0.410    21 /   5.724    20 /   8.970
+    zeta (CCM canon)     19 /   4.449    19 /  10.362    19 /  13.763
+
+    first Jacobi coefficients by sector (b_0..b_5):
+    photon (zz(s-1))      0.1083   0.1660   0.2828   4.2136   6.6520   3.9985
+    orbit-a (golden)      1.9754   0.7254   5.9231   7.8345   9.1795   2.0094
+    orbit-b (S12)        10.2932   0.4209   1.2493   5.8981   3.4659   1.9063
+    zeta (CCM canon)      0.1577   0.3274   2.3563   4.9494   4.6320   6.2062
+
+============================================================================
+ READ THE DATA — no pass/fail. Key questions:
+  (C) which sign convention shows the CCM-2022 UV zero match?
+  (D) is dim(Sonin) stable in S (Thm 4.6) and in M (open problem)?
+  (E) which sector's arithmetic controls the Sonin space?
+============================================================================

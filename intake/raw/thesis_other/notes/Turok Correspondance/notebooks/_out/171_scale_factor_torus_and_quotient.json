@@ -1,0 +1,88 @@
+{
+  "receipt": "171_scale_factor_torus_and_quotient",
+  "checks_passed": 29,
+  "checks": {
+    "full_weierstrass_j": true,
+    "quotient_weierstrass_j": true,
+    "generic_curves_not_isomorphic": true,
+    "isogeny_degree_two": true,
+    "isogeny_codomain_j": true,
+    "degree_two_quotient_map": true,
+    "quartic_birational_to_full": true,
+    "binary_quartic_j_independent": true,
+    "classical_modular_polynomial_level_two": true,
+    "full_zero_only_negative_twelve": true,
+    "full_1728_parameters": true,
+    "full_j_at_0": true,
+    "quotient_j_at_0": true,
+    "supersingularity_agrees_at_0": true,
+    "full_j_at_3": true,
+    "quotient_j_at_3": true,
+    "supersingularity_agrees_at_3": true,
+    "full_j_at_63/16": true,
+    "quotient_j_at_63/16": true,
+    "supersingularity_agrees_at_63/16": true,
+    "full_j_at_8": true,
+    "quotient_j_at_8": true,
+    "supersingularity_agrees_at_8": true,
+    "full_j_at_36": true,
+    "quotient_j_at_36": true,
+    "supersingularity_agrees_at_36": true,
+    "full_j_at_5": true,
+    "quotient_j_at_5": true,
+    "supersingularity_agrees_at_5": true
+  },
+  "full_j_of_x": "16*(x+12)^3/(x-4)^2",
+  "quotient_j_of_x": "256*(x-3)^3/(x-4)",
+  "samples": [
+    {
+      "x": "0",
+      "j_full": "1728",
+      "j_quotient": "1728",
+      "full_mod_167": 58,
+      "quotient_mod_167": 58,
+      "supersingular": true
+    },
+    {
+      "x": "3",
+      "j_full": "54000",
+      "j_quotient": "0",
+      "full_mod_167": 59,
+      "quotient_mod_167": 0,
+      "supersingular": true
+    },
+    {
+      "x": "63/16",
+      "j_full": "16581375",
+      "j_quotient": "-3375",
+      "full_mod_167": 112,
+      "quotient_mod_167": 132,
+      "supersingular": true
+    },
+    {
+      "x": "8",
+      "j_full": "8000",
+      "j_quotient": "8000",
+      "full_mod_167": 151,
+      "quotient_mod_167": 151,
+      "supersingular": true
+    },
+    {
+      "x": "36",
+      "j_full": "1728",
+      "j_quotient": "287496",
+      "full_mod_167": 58,
+      "quotient_mod_167": 89,
+      "supersingular": true
+    },
+    {
+      "x": "5",
+      "j_full": "78608",
+      "j_quotient": "2048",
+      "full_mod_167": 118,
+      "quotient_mod_167": 44,
+      "supersingular": false
+    }
+  ],
+  "scope": "Smooth curves, m not 0 or 1; physical range x>=0 with x!=4, lambda*r>0."
+}

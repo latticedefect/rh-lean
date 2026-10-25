@@ -1,0 +1,208 @@
+{
+  "checks": {
+    "at least 3 rungs resolved at >= 5 ladder points": true,
+    "INTERLACING: merged ladder alternates parity at every resolved rung, all x": true,
+    "ladder starts EVEN (the minimum is even) wherever resolved": false,
+    "MARGINS: eps_odd/eps_even > 1 at every matched resolved rung, all x": true,
+    "margins > 5 (room, not grazing) at every matched resolved rung": false,
+    "ladder shape geometric: even rung ratios within x10 of each other per x": false
+  },
+  "data": {
+    "ladder": [
+      {
+        "x": 3,
+        "eps_even": [
+          8.170160029780369e-08,
+          0.0018064196010771168,
+          0.7187034011220726,
+          1.1123698499450758
+        ],
+        "eps_odd": [
+          2.1419390478995708e-05,
+          0.1341685933116736,
+          0.8608576860459906,
+          1.11592199983229
+        ],
+        "pattern_resolved": "eoeoeoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          262.1661069173881,
+          74.27321605216899,
+          1.1977926982145626,
+          1.0031933173012462
+        ],
+        "even_rung_ratios": [
+          22109.965955289583,
+          397.86071890137276,
+          1.5477453539365378
+        ],
+        "n_resolved": 8
+      },
+      {
+        "x": 4,
+        "eps_even": [
+          4.424521764887331e-11,
+          1.4481300048550302e-06,
+          0.0074201396871253445,
+          0.7988729298768608
+        ],
+        "eps_odd": [
+          5.725653650693795e-09,
+          0.00010143873126070627,
+          0.14696588557422402,
+          0.9733116288813661
+        ],
+        "pattern_resolved": "oeoeoeo",
+        "alternates": true,
+        "starts_even": false,
+        "margins_odd_over_even": [
+          70.04808333548833,
+          19.806350253651416,
+          1.2183560019130872
+        ],
+        "even_rung_ratios": [
+          5123.9458213340195,
+          107.66278851366937
+        ],
+        "n_resolved": 7
+      },
+      {
+        "x": 5,
+        "eps_even": [
+          8.883906382778149e-12,
+          1.770240171229691e-08,
+          5.399993628768249e-05,
+          0.020478721197905836
+        ],
+        "eps_odd": [
+          5.799234248409437e-11,
+          1.0839841816936277e-06,
+          0.0037798118582225717,
+          0.5853893077846766
+        ],
+        "pattern_resolved": "eoeoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          61.233735360363106,
+          69.9965984790385,
+          28.5852472001298
+        ],
+        "even_rung_ratios": [
+          3050.4299453430453,
+          379.2360251835534
+        ],
+        "n_resolved": 6
+      },
+      {
+        "x": 6,
+        "eps_even": [
+          8.862762534955981e-12,
+          1.2303350656426347e-09,
+          1.0826775352715071e-05,
+          0.0073724497722269435
+        ],
+        "eps_odd": [
+          2.685938456940528e-12,
+          4.552375691102947e-08,
+          9.095366740423539e-05,
+          0.024926201167853143
+        ],
+        "pattern_resolved": "eoeoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          37.00110496911772,
+          8.400808591768424,
+          3.3809930128996815
+        ],
+        "even_rung_ratios": [
+          8799.859205069455,
+          680.9460372130218
+        ],
+        "n_resolved": 6
+      },
+      {
+        "x": 8,
+        "eps_even": [
+          8.607967695111852e-12,
+          5.491048703346864e-11,
+          2.1794071971019188e-07,
+          0.0005055985995753227
+        ],
+        "eps_odd": [
+          -2.4638908870317176e-13,
+          5.764014864595258e-10,
+          2.048394660310679e-06,
+          0.000543821458871109
+        ],
+        "pattern_resolved": "eoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          9.398861594265382,
+          1.0755992190799017
+        ],
+        "even_rung_ratios": [
+          2319.8904741052784
+        ],
+        "n_resolved": 4
+      },
+      {
+        "x": 10,
+        "eps_even": [
+          3.1667460131811826e-12,
+          1.8464712379467567e-11,
+          3.083749996073472e-08,
+          5.8207219478348094e-05
+        ],
+        "eps_odd": [
+          -3.249348469674947e-13,
+          3.38168231595154e-11,
+          1.7949434580739732e-07,
+          0.00030092842909453253
+        ],
+        "pattern_resolved": "eoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          5.820651675263781,
+          5.169950253447029
+        ],
+        "even_rung_ratios": [
+          1887.5466413445686
+        ],
+        "n_resolved": 4
+      },
+      {
+        "x": 13,
+        "eps_even": [
+          1.1284946995950422e-13,
+          1.538974199822808e-11,
+          1.472505140318541e-09,
+          2.6118564804940176e-06
+        ],
+        "eps_odd": [
+          -3.9208573975686346e-13,
+          5.167645889799162e-12,
+          2.6411506647451984e-08,
+          7.307719100132616e-05
+        ],
+        "pattern_resolved": "eoeo",
+        "alternates": true,
+        "starts_even": true,
+        "margins_odd_over_even": [
+          17.93644444714026,
+          27.979022410719914
+        ],
+        "even_rung_ratios": [
+          1773.7503313088641
+        ],
+        "n_resolved": 4
+      }
+    ],
+    "floor": 1e-09
+  },
+  "all_pass": false
+}

@@ -1,0 +1,19 @@
+{
+  "status": "accepted",
+  "date": "2026-09-06",
+  "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/MixedMellinControl.olean -i .lake/build/lib/lean/RHClose/MixedMellinControl.ilean RHClose/MixedMellinControl.lean",
+  "selected_file_direct_cli": true,
+  "lake_build_used": false,
+  "isolated_6144_exception": true,
+  "exit_code": 0,
+  "wall_time_seconds": 8.154629041,
+  "source_sha256": "1325d4dad51cfa98eb05a5befa554b1aafbc3f9c4fa2ce797ed18cb5d0d29080",
+  "olean_sha256": "ff81ada7f0be180253dc648e46155363f19c0bc15a2e1cd3139283861270347b",
+  "ilean_sha256": "f5f85b37851db3dbc31f4f1ab27b52620f6fe0e7d260cf7b930e9f9e633f78d9",
+  "public_declarations_audited": 2,
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unexpected_axioms": [],
+  "import_probe_4096": "September06MixedMellinControl.import-probe-4096.out",
+  "failed_full_source_4096": "September06MixedMellinControl.failed-4096.cli.out",
+  "note": "A minimal RiemannHypothesis.ZeroSideForm import exceeded 4096 MiB. Root authorized the isolated 6144 MiB selected-file retry. The final source compiled and both public theorems have standard3-only axiom output. The epsilon nonnegativity hypothesis is intentionally retained in the public statement although the uniform bound already makes it redundant whenever XiZeros is inhabited."
+}

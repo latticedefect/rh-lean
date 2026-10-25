@@ -1,0 +1,105 @@
+{
+  "OB-01": {
+    "marginal_stability_polynomial_residual": 0,
+    "meaning": "4D control only; does not validate D=8 squares.",
+    "outcome": "pass",
+    "photon_polynomial_residual": 0,
+    "r_isco_retro_over_M": 9,
+    "r_ph_retro_over_M": 4
+  },
+  "OB-02": {
+    "a": 1.0,
+    "candidate_tests": {
+      "r_over_a_eq_16": {
+        "branches": [
+          {
+            "null_residual": -0.9999872006185679,
+            "omega": 0.00018863068819720968,
+            "radial_residual": -2.117582368135751e-22,
+            "sign_q": 1
+          },
+          {
+            "null_residual": -0.9999871909556757,
+            "omega": -0.00018870187812748028,
+            "radial_residual": 0.0,
+            "sign_q": -1
+          }
+        ],
+        "r_over_a": 16.0
+      },
+      "r_over_mu_pow_1_5_eq_16": {
+        "branches": [
+          {
+            "null_residual": -0.9999966766824967,
+            "omega": 7.340590093985207e-05,
+            "radial_residual": -2.6469779601696886e-23,
+            "sign_q": 1
+          },
+          {
+            "null_residual": -0.9999966757064774,
+            "omega": -7.341667937483912e-05,
+            "radial_residual": 5.293955920339377e-23,
+            "sign_q": -1
+          }
+        ],
+        "r_over_a": 20.96648997127403
+      },
+      "r_over_rh_eq_16": {
+        "branches": [
+          {
+            "null_residual": -0.9993087202358375,
+            "omega": 0.0030772954574930784,
+            "radial_residual": 0.0,
+            "sign_q": 1
+          },
+          {
+            "null_residual": -0.999300131942961,
+            "omega": -0.003096352238851913,
+            "radial_residual": -2.710505431213761e-20,
+            "sign_q": -1
+          }
+        ],
+        "r_over_a": 7.155417527999327
+      }
+    },
+    "computed_exterior_root": {
+      "branch": "q=Omega_psi/(1-a*Omega_psi)<0; psi=-phi_source",
+      "null_residual": -4.996003610813204e-16,
+      "omega_times_a": -0.42357761871899513,
+      "r_over_a": 1.7470904477667926,
+      "r_over_mu_pow_1_5": 1.333244009968641,
+      "r_over_r_h": 3.906613004047094,
+      "radial_residual": 1.1102230246251565e-16,
+      "source_phi_omega_times_a": 0.42357761871899513
+    },
+    "mu_over_a5": 3.863925465119636,
+    "outcome_for_claim_r_eq_16": "fail",
+    "r_h_over_a": 0.4472135954999579,
+    "scope": "collective Hopf-fibre null sector; angular perturbations not tested"
+  },
+  "OB-03": {
+    "outcome": "inconclusive_deferred",
+    "reason": "needs timelike conserved-momentum solution and radial/angular stability Hessian"
+  },
+  "audit_date": "2026-09-09",
+  "claims_registered_before_results": [
+    {
+      "claim": "4D extremal Kerr: r_ph,retro/M=4 and r_ISCO,retro/M=9.",
+      "conventions": "D=4, G=c=M=1, Boyer-Lindquist r, equatorial, a=M.",
+      "id": "OB-01",
+      "test": "Evaluate the BPT closed forms exactly."
+    },
+    {
+      "claim": "D=8 equal-spin photon radius is (S+1)^2=16 for S=3.",
+      "conventions": "Asymptotically flat even-D Myers-Perry (Myers 2011 arXiv:1111.1903, eqs. 11-13); a_i=a; psi=-phi_i relative to that source, so the squared one-form is (dt-a*dpsi)^2; collective Hopf-fibre dpsi_i=dpsi, fixed direction cosines, alpha=0; a=1; extremal r_h/a=1/sqrt(5); Pi=(r^2+a^2)^3; Pi-mu*r=0.",
+      "id": "OB-02",
+      "test": "Impose N=g_tt+2g_tpsi Omega+g_psipsi Omega^2=0 and dN/dr=0; test 16 in a, r_h, and mu^(1/5) units; locate the exterior root."
+    },
+    {
+      "claim": "D=8 equal-spin timelike ISCO radius is (2S+1)^2=49.",
+      "conventions": "Needs a timelike sector, conserved momenta, and radial plus angular Hessian stability.",
+      "id": "OB-03",
+      "test": "DEFERRED: outside this narrow photon-orbit audit."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+ORBITAL BRIDGE SOL AUDIT — 2026-09-09
+Claims and assumptions registered before results:
+[OB-01] CLAIM: 4D extremal Kerr: r_ph,retro/M=4 and r_ISCO,retro/M=9.
+  conventions: D=4, G=c=M=1, Boyer-Lindquist r, equatorial, a=M.
+  test: Evaluate the BPT closed forms exactly.
+[OB-02] CLAIM: D=8 equal-spin photon radius is (S+1)^2=16 for S=3.
+  conventions: Asymptotically flat even-D Myers-Perry (Myers 2011 arXiv:1111.1903, eqs. 11-13); a_i=a; psi=-phi_i relative to that source, so the squared one-form is (dt-a*dpsi)^2; collective Hopf-fibre dpsi_i=dpsi, fixed direction cosines, alpha=0; a=1; extremal r_h/a=1/sqrt(5); Pi=(r^2+a^2)^3; Pi-mu*r=0.
+  test: Impose N=g_tt+2g_tpsi Omega+g_psipsi Omega^2=0 and dN/dr=0; test 16 in a, r_h, and mu^(1/5) units; locate the exterior root.
+[OB-03] CLAIM: D=8 equal-spin timelike ISCO radius is (2S+1)^2=49.
+  conventions: Needs a timelike sector, conserved momenta, and radial plus angular Hessian stability.
+  test: DEFERRED: outside this narrow photon-orbit audit.
+
+RESULTS
+[OB-01] PASS: r_ph,retro/M=4; r_ISCO,retro/M=9
+  BPT retrograde photon polynomial residual: 0
+  BPT retrograde marginal-stability polynomial residual: 0
+[OB-02] FAIL: claim r=16 under the three registered normalisations.
+  a=1, r_h/a=0.4472135955000, mu/a^5=3.863925465120
+  r_over_a_eq_16: r/a=16.00000000000; min |N| after dN/dr=0: 0.9999871909557
+  r_over_rh_eq_16: r/a=7.155417527999; min |N| after dN/dr=0: 0.9993001319430
+  r_over_mu_pow_1_5_eq_16: r/a=20.96648997127; min |N| after dN/dr=0: 0.9999966757065
+  exterior root: r/a=1.747090447767, r/r_h=3.906613004047, Omega*a=-0.4235776187190
+  branch: q=Omega_psi/(1-a*Omega_psi)<0; in source phi coordinates Omega_phi*a=0.4235776187190
+  root residuals: N=-4.996003610813e-16, dN/dr=1.110223024625e-16
+[OB-03] INCONCLUSIVE/DEFERRED: no timelike ISCO or full angular-stability test.
+JSON: /Users/tbids/Projects/New Physics/thesis_final/04_substrate/sage/_out/orbital_bridge_sol_audit_2026_09_09.json

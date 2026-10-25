@@ -1,0 +1,38 @@
+=== weight-4 cusp spaces at prime level, Galois orbit degrees ===
+     p     H(p)    dim S_4    genus orbit degrees                S_4 = H + 26 ?
+    23        3          5        2 [1, 4]                       
+    67        6         16        5 [7, 9]                       
+    89        8         22        7 [1, 1, 6, 14]                
+   101        9         25        8 [9, 16]                      
+   107       10         26        9 [10, 16]                     
+   127       11         31       10 [1, 13, 17]                  
+   139       12         34       11 [2, 12, 20]                  
+   151       13         37       12 [15, 22]                     
+   163       14         40       13 [19, 21]                     
+   167       15         41       14 [15, 26]                     YES
+   173       15         43       14 [18, 25]                     
+   181       15         45       14 [1, 19, 25]                  
+   191       17         47       16 [17, 30]                     
+   197       17         49       16 [22, 27]                     
+   199       17         49       16 [20, 29]                     
+   211       18         52       17 [23, 29]                     
+   223       19         55       18 [24, 31]                     
+   263       23         65       22 [26, 39]                     
+   349       29         87       28 [40, 47]                     
+
+=== base rates over 19 prime levels ===
+  exactly two Galois orbits at weight 4 : 15 / 19
+  some orbit of degree exactly 26       : 2 / 19
+  dim S_4 = H(p) + 26                   : 1 / 19
+  smaller orbit equals H(p)             : 4 / 19
+
+=== genus 14 = dim G_2, and tr T_7 ===
+     p    genus     tr T_7      equal
+   101        8          8       True
+   167       14         14       True
+   173       14         10      False
+   181       14          8      False
+  primes scanned with genus 14 : [167, 173, 181]
+  primes with tr T_7 == genus  : [101, 167] / 19
+
+json written

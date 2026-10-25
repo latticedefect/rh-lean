@@ -1,0 +1,107 @@
+HYPOTHESES (registered before the run)
+  H1 det(I-vB) factors by sector exactly                       predict HOLDS
+  H2 linear determinant = local factor of sum_k B^k 2^{-ks}    predict HOLDS
+  H3 tr(B^k) = sum_{d|k} d pi_d, pi_d in Z_{>=0}, four levels  predict HOLDS
+  H4 pi_d vs N_Bk term-by-term integer relation                predict NO RELATION
+  H5 framework integer among pi_d / partial sums beyond base   predict NO
+
+(1) THE LINEAR DETERMINANT BY SECTOR AT 167
+  charpoly factors: (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+  (T-3)(T^2+T-1)Q_b == charpoly : True   deg Q_b = 12
+  det(I - vB) == (1-3v)(1+v-v^2) * v^12 Q_b(1/v) : True
+  det(I - vB) = 27*v^15 + 324*v^14 - 1113*v^13 - 710*v^12 + 3351*v^11 + 550*v^10 - 3778*v^9 + 10*v^8 + 2066*v^7 - 212*v^6 - 578*v^5 + 99*v^4 + 78*v^3 - 17*v^2 - 4*v + 1
+  orbit-a factor 1 + v - v^2 ; at v = 1 it equals 1 (the electron anchor's value)
+
+(2) THE TWO LOCAL OBJECTS AT THE PLACE q = 2
+  (I - uB)^{-1} == sum_{k<=20} B^k u^k                      : True
+  det(I - vB + 2v^2 I) == v^H charpoly((1+2v^2)/v)          : True
+  linear determinant   1/det(I - uB)       = local factor at 2 of  sum_k B^k 2^{-ks} = (I - 2^{-s}B)^{-1}
+  Hecke local factor   1/det(I-uB+2u^2 I)  = local factor at 2 of  sum_n T_n n^{-s}
+  the two differ by the Verschiebung 2u^2: the linear object is the L-series of the Frobenius TRACE
+  degrees: linear 15 = H ; pencil 30 = 2H
+  pencil / (1-v)(1-2v): remainder 0 ; quotient degree 28
+
+(3) PRIME DIRECTED FLIP-ORBIT COUNTS pi_d, THREE INDEPENDENT WAYS
+  level 167  H = 15  #labelled edges = 45
+    tr(B^k) k=1..10                : [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710]
+    tr(E^k) edge matrix k=1..10    : [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710]   equal: True
+    pi_d d=1..12 (Mobius on tr B)  : [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+    pi_d d=1..12 (Mobius on tr E)  : [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]   equal: True
+    all pi_d nonneg integers: True ; prod (1-u^d)^{-pi_d} == 1/det(I-uB) to O(u^21): True
+  level 197  H = 17  #labelled edges = 51
+    tr(B^k) k=1..10                : [1, 53, 13, 273, 151, 1679, 1541, 11601, 15025, 87373]
+    tr(E^k) edge matrix k=1..10    : [1, 53, 13, 273, 151, 1679, 1541, 11601, 15025, 87373]   equal: True
+    pi_d d=1..12 (Mobius on tr B)  : [1, 26, 4, 55, 30, 269, 220, 1416, 1668, 8717, 13036, 58062]
+    pi_d d=1..12 (Mobius on tr E)  : [1, 26, 4, 55, 30, 269, 220, 1416, 1668, 8717, 13036, 58062]   equal: True
+    all pi_d nonneg integers: True ; prod (1-u^d)^{-pi_d} == 1/det(I-uB) to O(u^21): True
+  level 263  H = 23  #labelled edges = 69
+    tr(B^k) k=1..10                : [2, 72, 26, 380, 232, 2340, 2032, 15780, 18008, 113582]
+    tr(E^k) edge matrix k=1..10    : [2, 72, 26, 380, 232, 2340, 2032, 15780, 18008, 113582]   equal: True
+    pi_d d=1..12 (Mobius on tr B)  : [2, 35, 8, 77, 46, 374, 290, 1925, 1998, 11328, 14698, 71507]
+    pi_d d=1..12 (Mobius on tr E)  : [2, 35, 8, 77, 46, 374, 290, 1925, 1998, 11328, 14698, 71507]   equal: True
+    all pi_d nonneg integers: True ; prod (1-u^d)^{-pi_d} == 1/det(I-uB) to O(u^21): True
+  level 349  H = 29  #labelled edges = 87
+    tr(B^k) k=1..10                : [3, 89, 21, 477, 213, 2981, 2173, 20253, 21225, 146029]
+    tr(E^k) edge matrix k=1..10    : [3, 89, 21, 477, 213, 2981, 2173, 20253, 21225, 146029]   equal: True
+    pi_d d=1..12 (Mobius on tr B)  : [3, 43, 6, 97, 42, 479, 310, 2472, 2356, 14573, 18216, 91621]
+    pi_d d=1..12 (Mobius on tr E)  : [3, 43, 6, 97, 42, 479, 310, 2472, 2356, 14573, 18216, 91621]   equal: True
+    all pi_d nonneg integers: True ; prod (1-u^d)^{-pi_d} == 1/det(I-uB) to O(u^21): True
+
+  brute-force primitive closed labelled-edge walks up to rotation (independent of Mobius):
+    level 167: brute [4, 23, 10, 57, 56, 294]   Mobius [4, 23, 10, 57, 56, 294]   match: True
+    level 197: brute [1, 26, 4, 55, 30, 269]   Mobius [1, 26, 4, 55, 30, 269]   match: True
+    level 263: brute [2, 35, 8, 77, 46, 374]   Mobius [2, 35, 8, 77, 46, 374]   match: True
+    level 349: brute [3, 43, 6, 97, 42, 479]   Mobius [3, 43, 6, 97, 42, 479]   match: True
+
+(4) tr(B^k) = sum_{d|k} d pi_d
+  level 167: tr  [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710, 190513, 804644]
+            rec [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710, 190513, 804644]   equal: True
+  level 197: tr  [1, 53, 13, 273, 151, 1679, 1541, 11601, 15025, 87373, 143397, 698643]
+            rec [1, 53, 13, 273, 151, 1679, 1541, 11601, 15025, 87373, 143397, 698643]   equal: True
+  level 263: tr  [2, 72, 26, 380, 232, 2340, 2032, 15780, 18008, 113582, 161680, 860732]
+            rec [2, 72, 26, 380, 232, 2340, 2032, 15780, 18008, 113582, 161680, 860732]   equal: True
+  level 349: tr  [3, 89, 21, 477, 213, 2981, 2173, 20253, 21225, 146029, 200379, 1102821]
+            rec [3, 89, 21, 477, 213, 2981, 2173, 20253, 21225, 146029, 200379, 1102821]   equal: True
+
+(5) pi_d AGAINST THE CHEBYSHEV WALK COUNTS N_Bk = Tr p_k(B) AND THE IHARA COUNTS
+  k                 : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  pi_d       (167)  : [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+  N_Bk = Tr p_k(B)  : [4, 20, 18, 38, 60, 144, 264, 446, 1150, 1762, 3833, 8136]
+  Ihara count N_k   : [4, 5, 10, 13, 24, 83, 144, 173, 622, 885, 1533, 4627]   (E-V = 15/2)
+  pi_d == N_Bd ?  False
+  k, pi_d, N_Bk, N_k(Ihara), pi-N_B, pi-N_Ihara:
+     1         4        4          4        0          0
+     2        23       20          5        3         18
+     3        10       18         10       -8          0
+     4        57       38         13       19         44
+     5        56       60         24       -4         32
+     6       294      144         83      150        211
+     7       348      264        144       84        204
+     8      1633      446        173     1187       1460
+     9      2380     1150        622     1230       1758
+    10     10138     1762        885     8376       9253
+    11     17319     3833       1533    13486      15786
+    12     66881     8136       4627    58745      62254
+  the exact link between the two families is the change of variable u = t/(1+2t^2):
+    det(I - uB)|_{u=t/(1+2t^2)} == det(I - tB + 2t^2 I)/(1+2t^2)^H : True
+
+(6) FRAMEWORK-INTEGER CENSUS ON pi_d AND PARTIAL SUMS, WITH BASE RATE
+  named set size 118 ; largest 196883
+  pi_d        d=1..12 : [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+  named?              : [True, True, True, False, True, False, False, False, False, False, False, False]
+  partial sums d=1..12: [4, 27, 37, 94, 150, 444, 792, 2425, 4805, 14943, 32262, 99143]
+  named?              : [True, True, True, True, False, False, False, False, False, False, False, False]
+  named hadron/tower integers among pi_d (d<=20) or partial sums:
+    sigma_3 = 34         34 : absent
+    sigma_2 = 50         50 : absent
+    Z boson 97           97 : absent
+    Higgs 133           133 : absent
+    alpha^-1 137        137 : absent
+    N_B6 = 144          144 : absent
+    E8 roots 240        240 : absent
+    N_B7 = 264          264 : absent
+    pion 273            273 : absent
+    sigma_4 = 278       278 : absent
+    proton 1836        1836 : absent
+  base rate: expected named hits among pi_1..pi_20 if values were uniform in [1, pi_d] = 4.257
+  observed named hits among pi_1..pi_20 = 4 ; among partial sums = 4

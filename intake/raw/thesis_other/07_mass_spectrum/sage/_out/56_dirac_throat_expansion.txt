@@ -1,0 +1,153 @@
+================================================================================
+§1. THE TWO CLIFFORD BLOCKS — contracting and expanding
+================================================================================
+
+  Block 1 (contracting, j=1728):
+  [1 2]
+[1 0]
+  det = -2 = -q = -2
+  trace = 1
+  eigenvalues = [2.0, -1.0]
+
+  Block 2 (expanding, j=0):
+  [0 1]
+[3 0]
+  det = -3 = -n_c = -3
+  trace = 0
+  eigenvalues = [1.7320508075688772, -1.7320508075688772]
+
+  √(|det₁| × |det₂|) = √(2 × 3) = √6 = √Z_B = 2.4495
+  √Z_B = 2.4495
+
+================================================================================
+§2. THE CROSS-BLOCK COUPLING — the gamma matrices
+================================================================================
+
+  Hopping Block1 → Block2:
+  [0 0]
+[1 0]
+  This IS the γ matrix coupling left to right
+
+  Hopping Block2 → Block1:
+  [0 1]
+[0 0]
+  This IS γ† coupling right to left
+
+  Mass operator (hop₁₂ × hop₂₁) = γ·γ† :
+  [0 0]
+[0 1]
+  det = 0
+  trace = 1
+  eigenvalues = [1.0, 0.0]
+
+  Mass operator reverse (hop₂₁ × hop₁₂) = γ†·γ :
+  [1 0]
+[0 0]
+  eigenvalues = [1.0, 0.0]
+
+================================================================================
+§3. THE EXPANSION AND CONTRACTION RATES
+================================================================================
+
+  Contraction rates (Block 1): [2.0, -1.0]
+  Expansion rates (Block 2): [1.7320508075688772, -1.7320508075688772]
+  Tension component 0: 1.7321 - 2.0000 = -0.2679
+  Tension component 1: -1.7321 - -1.0000 = -0.7321
+
+================================================================================
+§4. THE FULL 4×4 CHIRAL SUBMATRIX
+================================================================================
+
+  B₂ restricted to chiral vertices {0, 1, 2, 11}:
+  [1 2 0 0]
+[1 0 1 0]
+[0 1 0 1]
+[0 0 3 0]
+  det = 6
+  trace = 1
+  eigenvalues = [2.3686, 1.5262, -0.7877, -2.1071]
+  charpoly = T^4 - T^3 - 6*T^2 + 4*T + 6
+  factors = T^4 - T^3 - 6*T^2 + 4*T + 6
+  orbit-a T²+T-1 divides? False
+
+================================================================================
+§5. THE ANTISYMMETRIC PART — the chirality operator
+================================================================================
+
+  Antisymmetric part (B - B^T)/2 on chiral vertices:
+  [   0  1/2    0    0]
+[-1/2    0    0    0]
+[   0    0    0   -1]
+[   0    0    1    0]
+
+  A² (should be ~ -η for Clifford):
+  [-1/4    0    0    0]
+[   0 -1/4    0    0]
+[   0    0   -1    0]
+[   0    0    0   -1]
+  eigenvalues of A² = [-0.25, -0.25, -1.0, -1.0]
+
+  Block 1 det × Block 2 det = -2 × -3 = 6
+  = (-2) × (-3) = 6 = Z_B
+  The product of contracting × expanding = the interface coordination
+
+================================================================================
+§6. THE MASS TERM AT EACH QUARK CROSSING
+================================================================================
+
+  Mass operator eigenvalues: [1.0, 0.0]
+  These are the SQUARED masses (in m_e units) of the chiral sector
+    √1.0000 × m_e = 0.5110 MeV
+
+  Tr(mass operator) = 1
+  This should be a framework integer
+
+================================================================================
+§7. THE EXPANSION/CONTRACTION AT EACH HECKE FREQUENCY
+================================================================================
+
+  q = 2:
+    Block 1 (contract): det=-2, trace=1
+    Block 2 (expand):   det=-3, trace=0
+    det₁ × det₂ = 6
+    Mass operator trace = 1
+    |det₂/det₁| = 1.5000 = expansion/contraction ratio
+
+  q = 3:
+    Block 1 (contract): det=0, trace=0
+    Block 2 (expand):   det=1, trace=2
+    det₁ × det₂ = 0
+    Mass operator trace = 0
+
+  q = 5:
+    Block 1 (contract): det=4, trace=4
+    Block 2 (expand):   det=0, trace=0
+    det₁ × det₂ = 0
+    Mass operator trace = 0
+
+  q = 7:
+    Block 1 (contract): det=0, trace=0
+    Block 2 (expand):   det=4, trace=4
+    det₁ × det₂ = 0
+    Mass operator trace = 0
+
+================================================================================
+§8. THE 2/3 PROJECTION — magic angle in the Dirac structure
+================================================================================
+
+  |det(Block 1)| / |det(Block 2)| = 2/3 = cos²([111],[110])
+  The RATIO of contracting to expanding IS the magic angle projection!
+  This is WHY the top quark mass is m_H × φ^(2/3):
+  the 2/3 = the det ratio of the two Dirac blocks
+  = the contraction/expansion ratio
+  = the magic angle of the time cone
+  = cos²([111],[110])
+  All the same 2/3.
+
+  Det ratio |Block1|/|Block2| at each q:
+    q=2: |det₁|/|det₂| = 2/3 = 0.6667
+    q=3: |det₁|/|det₂| = 0/1 = 0.0000
+    q=5: |det₁|/|det₂| = 4/0 = 0.0000
+    q=7: |det₁|/|det₂| = 0/4 = 0.0000
+
+DONE

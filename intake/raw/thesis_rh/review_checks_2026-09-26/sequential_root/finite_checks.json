@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "name": "eichler_BD",
+      "passed": true
+    },
+    {
+      "name": "correct_metric_GB",
+      "passed": true
+    },
+    {
+      "name": "DB_is_not_symmetric",
+      "passed": true
+    },
+    {
+      "name": "ward",
+      "passed": true
+    },
+    {
+      "name": "weighted_laplacian_Gram",
+      "passed": true
+    },
+    {
+      "name": "sign_inertia",
+      "passed": true
+    },
+    {
+      "name": "fricke_involution",
+      "passed": true
+    },
+    {
+      "name": "distinct_fricke_signature",
+      "passed": true
+    },
+    {
+      "name": "fricke_commutes",
+      "passed": true
+    },
+    {
+      "name": "cusp_Ramanujan",
+      "passed": true
+    },
+    {
+      "name": "golden_discriminant",
+      "passed": true
+    },
+    {
+      "name": "golden_norm41",
+      "passed": true
+    },
+    {
+      "name": "pencil_L_identity",
+      "passed": true
+    },
+    {
+      "name": "dual_det_0_11",
+      "passed": true
+    },
+    {
+      "name": "unscaled_dual_not_isometric_0_11",
+      "passed": true
+    },
+    {
+      "name": "scaled_dual_isometry_0_11",
+      "passed": true
+    },
+    {
+      "name": "dual_det_4_3",
+      "passed": true
+    },
+    {
+      "name": "unscaled_dual_not_isometric_4_3",
+      "passed": true
+    },
+    {
+      "name": "scaled_dual_isometry_4_3",
+      "passed": true
+    },
+    {
+      "name": "dual_det_7_8",
+      "passed": true
+    },
+    {
+      "name": "unscaled_dual_not_isometric_7_8",
+      "passed": true
+    },
+    {
+      "name": "scaled_dual_isometry_7_8",
+      "passed": true
+    },
+    {
+      "name": "conductor_counterexample_5_19",
+      "passed": true
+    },
+    {
+      "name": "conductor_counterexample_7_37",
+      "passed": true
+    },
+    {
+      "name": "idempotent_not_reflection_positivity",
+      "passed": true
+    }
+  ],
+  "data": {
+    "trace_5_19": {
+      "simplified": "65/3",
+      "actual": "20"
+    },
+    "trace_7_37": {
+      "simplified": "121/3",
+      "actual": "38"
+    }
+  },
+  "all_pass": true
+}

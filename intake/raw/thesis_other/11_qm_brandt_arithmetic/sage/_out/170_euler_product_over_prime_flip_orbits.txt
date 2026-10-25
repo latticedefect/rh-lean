@@ -1,0 +1,16 @@
+level 167  H = 15  tr(B^k) k=1..10: [4, 50, 34, 278, 284, 1844, 2440, 13342, 21454, 101710]
+  prime directed cycle counts pi_d, d=1..12: [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]   all nonneg integers: True   prod(1-u^d)^-pi_d == 1/det(I-uB) to O(u^25): True
+  brute-force primitive closed labelled-edge walks up to rotation, d=1..7: [4, 23, 10, 57, 56, 294, 348]   match Mobius: True
+  cell automorphism orders |Aut|: [4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 2, 2, 2]   Eichler mass sum 1/|Aut| = 83/12 = (p-1)/24: True
+  pencil with prefactor (1-u^2)^0: pi_d d=1..12 = [4, -7, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1] ; negative at d = [2]
+  pencil with prefactor (1-u^2)^7: pi_d d=1..12 = [4, 0, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1] ; negative at d = []
+  pencil with prefactor (1-u^2)^15/2: pi_d d=1..12 = [4, 1/2, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1, 2] ; negative at d = []
+  pencil with prefactor (1-u^2)^8: pi_d d=1..12 = [4, 1, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1] ; negative at d = []
+  pencil with prefactor (1-u^2)^83/24: pi_d d=1..12 = [4, -85/24, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1, 24] ; negative at d = [2]
+  pencil with prefactor (1-u^2)^-83/24: pi_d d=1..12 = [4, -251/24, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378] ; denominators [1, 24] ; negative at d = [2]
+level 197  H = 17  tr(B^k) k=1..10: [1, 53, 13, 273, 151, 1679, 1541, 11601, 15025, 87373]
+  prime directed cycle counts pi_d, d=1..12: [1, 26, 4, 55, 30, 269, 220, 1416, 1668, 8717, 13036, 58062]   all nonneg integers: True   prod(1-u^d)^-pi_d == 1/det(I-uB) to O(u^25): True
+level 263  H = 23  tr(B^k) k=1..10: [2, 72, 26, 380, 232, 2340, 2032, 15780, 18008, 113582]
+  prime directed cycle counts pi_d, d=1..12: [2, 35, 8, 77, 46, 374, 290, 1925, 1998, 11328, 14698, 71507]   all nonneg integers: True   prod(1-u^d)^-pi_d == 1/det(I-uB) to O(u^25): True
+level 349  H = 29  tr(B^k) k=1..10: [3, 89, 21, 477, 213, 2981, 2173, 20253, 21225, 146029]
+  prime directed cycle counts pi_d, d=1..12: [3, 43, 6, 97, 42, 479, 310, 2472, 2356, 14573, 18216, 91621]   all nonneg integers: True   prod(1-u^d)^-pi_d == 1/det(I-uB) to O(u^25): True

@@ -1,0 +1,13 @@
+name = "BrandtBridge"
+defaultTargets = ["BrandtBridge"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8"
+
+[[lean_lib]]
+name = "BrandtBridge"

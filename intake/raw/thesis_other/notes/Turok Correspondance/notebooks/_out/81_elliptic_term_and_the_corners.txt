@@ -1,0 +1,33 @@
+=== 1. the corners are fixed points of finite-order elements ===
+  S   of order 2 fixes 1.00000000000*I                    j = 1728.000000
+  TS  of order 3 fixes 0.500000000000 + 0.866025403784*I   j = 0 (|j| = 2.44e-124)
+  ST  of order 3 fixes -0.500000000000 + 0.866025403784*I   j = 0 (|j| = 2.44e-124)
+  cone angle at an order-n elliptic point : 2 pi / n
+     order 2 (j = 1728) -> pi ;  order 3 (j = 0) -> 2 pi / 3
+
+=== 2. the Selberg elliptic term across the framework levels ===
+      p  p mod 12   nu_2   nu_3 elliptic term           
+     23        11      0      0 VANISHES                
+     67         7      0      2 present                 
+    107        11      0      0 VANISHES                
+    167        11      0      0 VANISHES                
+    173         5      2      0 present                 
+    181         1      2      2 present                 
+    197         5      2      0 present                 
+    263        11      0      0 VANISHES                
+    349         1      2      2 present                 
+
+  nu_2 = 0  iff  (-1/p) = -1  iff  p = 3 mod 4
+  nu_3 = 0  iff  (-3/p) = -1  iff  p = 2 mod 3
+  both      iff  p = 11 mod 12
+
+  at 167 : index 168, genus 14, nu_2 = nu_3 = 0
+  trace formula there: identity + hyperbolic + parabolic, no elliptic term.
+
+=== 3. the limit, stated ===
+  an elliptic point is fixed by an element of the MODULAR GROUP, not by the
+  GEODESIC FLOW. It is a conical singularity of the quotient (cone angle
+  2 pi / n), not a periodic orbit. Nothing here says a trajectory at such a
+  point is non-chaotic, and no dynamical statement is claimed.
+
+json written

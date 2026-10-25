@@ -1,0 +1,28 @@
+engine: mu(lam^2=36) = +5.521826e-04   (030 said +5.522e-04)
+engine pieces at the soft mode: boundary=+3.19524496e+00  primes=+1.45134468e+00  arch=+1.74334810e+00
+engine Q(f,f) = +5.52182592e-04
+
+precise ||f||^2 = 1.0000000000  (engine normalized to 1)
+algebra check F(-u) = e^u F(u): PASS
+
+precise pieces:                 boundary=+3.19524496e+00  primes=+1.45134461e+00  arch=+1.74389381e+00
+precise Q(f,f) = +6.54074514e-06
+
+zero side: first-40 (mpmath) = +6.54074483e-06,  tail 40..1200 (numpy) = +1.096e-14
+zero side TOTAL = +6.54074484e-6
+
+========================================================================
+  engine  Q(f,f) = +5.521826e-04
+  precise Q(f,f) = +6.540745e-06
+  zero side      = +6.540745e-6
+========================================================================
+  |precise - zeroside| = 2.98e-13   (Weil identity at precision)
+  |precise - engine|   = 5.46e-04   (the engine's error at this mode)
+
+  VERDICT: ENGINE FLOOR CONFIRMED. The precise form value equals the zero-side
+  sum; the engine's mu is dominated by its quadrature/interpolation error.
+  => the 028c/030 'measured margin law' c*sqrt(L)/lambda (and the walk-formula
+  fit on top of it) measured the ENGINE, not the photon margin. RETRACT both
+  as measurements of mu_lambda. The TRUE soft-mode mass sits at gamma_1 (032),
+  i.e. mechanism (1) bump-tail -- and the true family minimum is smaller still
+  (the engine's eigenvector was contaminated by the error matrix).

@@ -1,0 +1,13 @@
+import RHClose.BanachResidualClosure
+
+#print axioms RHClose.BanachResidualClosure.tendsto_zero_of_uniform_contraction
+#print axioms RHClose.BanachResidualClosure.goldenPrimeWaveDiscrepancy
+#print axioms RHClose.BanachResidualClosure.GoldenPrimeWaveBanachMatch
+#print axioms RHClose.BanachResidualClosure.residualMatch_of_banachMatch
+#print axioms RHClose.BanachResidualClosure.rh_of_golden_prime_wave_banachMatch
+#print axioms RHClose.BanachResidualClosure.GoldenPrimeWaveFixedPointMatch
+#print axioms RHClose.BanachResidualClosure.banachMatch_of_fixedPointMatch
+#print axioms RHClose.BanachResidualClosure.rh_of_golden_prime_wave_fixedPointMatch
+#print axioms RHClose.BanachResidualClosure.GoldenPrimeWaveRicciScalingMatch
+#print axioms RHClose.BanachResidualClosure.banachMatch_of_ricciScalingMatch
+#print axioms RHClose.BanachResidualClosure.rh_of_golden_prime_wave_ricciScalingMatch

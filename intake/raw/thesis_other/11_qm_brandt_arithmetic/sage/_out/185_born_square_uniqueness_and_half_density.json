@@ -1,0 +1,43 @@
+{
+  "B2_167": {
+    "dimension": 15,
+    "row_stochastic": true,
+    "ward_eigenvalue": 3,
+    "weighted_adjoint_exact": true
+  },
+  "CHSH": "2*sqrt(2)",
+  "assumptions_not_derived": [
+    "complex Hilbert/projector event structure for the physical lattice",
+    "noncontextual finite additivity of the observable projector measure",
+    "physical path amplitudes transform as half-densities",
+    "Bell tensor factors and measurement axes arise from B_2(167)"
+  ],
+  "binary_amplitude": "1/sqrt(2)",
+  "binary_weight": "1/2",
+  "born_rule": "mu(P)=Tr(rho P)=||P psi||^2=closed projected path",
+  "born_rule_status": "conditional on the stated half-density or Gleason hypotheses",
+  "checks_passed": 382,
+  "checks_total": 382,
+  "exact_fields": [
+    "Q(zeta_8) embedded in C",
+    "Q(sqrt(5))",
+    "Q for B_2(167)"
+  ],
+  "external_theorem": "Gleason 1957; invoked, not proved by the Sage assertions",
+  "golden_generator": {
+    "M2": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "determinant": 1,
+    "discriminant": 5,
+    "trace": 3
+  },
+  "receipt": 185
+}

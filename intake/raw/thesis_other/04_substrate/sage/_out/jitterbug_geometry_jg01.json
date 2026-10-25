@@ -1,0 +1,163 @@
+{
+  "experiment": "JG-01",
+  "source_sha256": "b5fc976432a9017afbc9ddd5491150c051da1622ac04de43ea06afa1242a2227",
+  "contacts": [
+    {
+      "t": "0",
+      "distinct_vertices": 6,
+      "degree": 4,
+      "edges": 12
+    },
+    {
+      "t": "1/2",
+      "distinct_vertices": 12,
+      "degree": 1,
+      "edges": 6
+    },
+    {
+      "t": "1/2*sqrt5 - 1/2",
+      "distinct_vertices": 12,
+      "degree": 5,
+      "edges": 30
+    },
+    {
+      "t": "3/4",
+      "distinct_vertices": 12,
+      "degree": 4,
+      "edges": 24
+    },
+    {
+      "t": "1",
+      "distinct_vertices": 12,
+      "degree": 4,
+      "edges": 24
+    },
+    {
+      "t": "1/2*sqrt5 + 1/2",
+      "distinct_vertices": 12,
+      "degree": 5,
+      "edges": 30
+    }
+  ],
+  "face_twist_cos_squared": "3/16*sqrt5 + 7/16",
+  "six_sevenths_residual": "3/16*sqrt5 - 47/112",
+  "checks": [
+    {
+      "name": "FCC_12_distinct_norm_two_vertices",
+      "passed": true
+    },
+    {
+      "name": "FCC_24_edges_degree_four",
+      "passed": true
+    },
+    {
+      "name": "FCC_eight_triangles_six_squares",
+      "passed": true
+    },
+    {
+      "name": "FCC_faces_match_exact_convex_hull",
+      "passed": true
+    },
+    {
+      "name": "each_edge_separates_triangle_and_square",
+      "passed": true
+    },
+    {
+      "name": "face_adjacency_bipartite_blocks",
+      "passed": true
+    },
+    {
+      "name": "face_degrees_three_and_four",
+      "passed": true
+    },
+    {
+      "name": "face_triangle_trace_zero",
+      "passed": true
+    },
+    {
+      "name": "Euler_characteristic_two",
+      "passed": true
+    },
+    {
+      "name": "Voronoi_fourteen_vertices",
+      "passed": true
+    },
+    {
+      "name": "Voronoi_twenty_four_edges_twelve_faces",
+      "passed": true
+    },
+    {
+      "name": "Voronoi_faces_are_quadrilaterals",
+      "passed": true
+    },
+    {
+      "name": "full_second_moment",
+      "passed": true
+    },
+    {
+      "name": "five_distance_polynomials",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_0",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_1/2",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_3/4",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_1",
+      "passed": true
+    },
+    {
+      "name": "contact_degree_at_1/2*sqrt5 + 1/2",
+      "passed": true
+    },
+    {
+      "name": "centred_face_norm",
+      "passed": true
+    },
+    {
+      "name": "centred_face_dot_at_one",
+      "passed": true
+    },
+    {
+      "name": "centred_face_dot_at_zero",
+      "passed": true
+    },
+    {
+      "name": "golden_face_twist_exact",
+      "passed": true
+    },
+    {
+      "name": "six_sevenths_is_not_exact_face_twist",
+      "passed": true
+    },
+    {
+      "name": "octahedral_reference_twist_five_eighths",
+      "passed": true
+    },
+    {
+      "name": "fixed_edge_rescaling",
+      "passed": true
+    },
+    {
+      "name": "raw_face_edge_not_rigid",
+      "passed": true
+    },
+    {
+      "name": "signed_bulk_sets_agree",
+      "passed": true
+    }
+  ],
+  "all_pass": true
+}

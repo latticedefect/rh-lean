@@ -1,0 +1,437 @@
+                                                   Gravitational entropy and the flatness, homogeneity and isotropy puzzles
+
+                                                                                    Neil Turok1, 2, ∗ and Latham Boyle2, †
+                                                        1
+                                                            Higgs Centre for Theoretical Physics, James Clerk Maxwell Building, Edinburgh EH9 3FD, UK
+                                                                             2
+                                                                               Perimeter Institute, 31 Caroline St N, Ontario, Canada
+
+
+
+                                                        We suggest a new explanation for the observed large scale flatness, homogeneity and isotropy of
+                                                        the universe. The basic ingredients are elementary and well-known, namely Einstein’s theory of
+                                                        gravity and Hawking’s method of computing gravitational entropy. The new twist is provided
+                                                        by the boundary conditions we recently proposed for “big bang” type singularities dominated by
+                                                        conformal matter, enforcing CP T symmetry and analyticity. Here, we show that, besides allowing
+                                                        us to describe the big bang, these boundary conditions allow new gravitational instantons, enabling
+                                                        us to calculate the gravitational entropy of cosmologies which include radiation, dark energy and
+                                                                                                                                                     1/4
+                                                        space curvature of either sign. We find the gravitational entropy of these universes, Sg ∼ SΛ Sr ,
+
+
+
+
+arXiv:2201.07279v1 [hep-th] 18 Jan 2022
+                                                        where SΛ is the famous de Sitter entropy and Sr is the total entropy in radiation. To the extent
+                                                        that Sg exceeds SΛ , the most probable universe is flat. By analysing the perturbations about our
+                                                        new instantons, we argue it is also homogeneous and isotropic on large scales.
+
+
+                                             Pictures of the earth from space reveal it to be remark-      slicing we find the solutions describe new gravitational
+                                          ably round and smooth, with a curvature radius much              instantons, one for each value of the macroscopic param-
+                                          larger than the distances we explore in our everyday lives.      eters, allowing us to calculate the gravitational entropy.
+                                          Hence, on those scales, it is often a good approxima-            For a given, positive dark energy density, with radia-
+                                          tion to treat the earth’s surface as flat. The explanation       tion included the gravitational entropy can be arbitrarily
+                                          of this flatness involves thermodynamics. First, gravity         large. As the total entropy is raised, the most likely uni-
+                                          pulls matter inwards, so its potential energy is minimised       verse becomes progressively flatter. Furthermore, inho-
+                                          in a spherical configuration. Second, relative motions           mogeneous or anisotropic perturbations are suppressed.
+                                          of the earth’s constituent atoms generate friction: as a         Hence, to the extent that the total entropy exceeds the de
+                                          mountain is pulled downwards or a rock falls, gravita-           Sitter value, the most probable universe is not only flat,
+                                          tional potential energy is converted into heat. Even if          but also homogeneous and isotropic on large scales.
+                                          the earth is regarded as a closed, conservative system,             The partition function of a statistical ensemble can be
+                                          there are vastly more ways of distributing its internal          represented by a path integral over configurations that
+                                          energy among its ∼ 1050 atoms as heat than there are             are periodic in imaginary time. Hawking and collabo-
+                                          of creating more complicated, less spherical geometries.         rators first used these methods to investigate black hole
+                                          Taken together, gravity, friction and the earth’s many           thermodynamics, a topic which has since burgeoned into
+                                          atoms explain why it is locally flat [1].                        holographic studies [10, 11] and experimental tests us-
+                                             In this Letter, we provide a similar, entropic explana-       ing analog systems [12, 13]. We shall follow Hawking et
+                                          tion for the observed flatness, homogeneity and isotropy         al.’s original approach here [14–17]. In the cosmological
+                                          of the cosmos. Our argument rests on a new calcula-              setting, it is an excellent approximation to treat the radi-
+                                          tion of gravitational entropy, along the lines advocated         ation as a relativistic fluid, in local thermal equilibrium
+                                          by Hawking and others in the context of black hole ther-         at a temperature declining inversely with the scale fac-
+                                          modynamics [2–4]. The calculation is made possible by            tor. The instantons we present are saddle points of the
+                                          our new approach to the boundary conditions for cosmol-          path integral for gravity: real, Euclidean-signature solu-
+                                          ogy, implementing CP T symmetry and analyticity at the           tions to the Einstein equations for cosmologies with dark
+                                          bang, quantum mechanically, to solve many puzzles [5–            energy, radiation and space curvature. The associated
+                                          8]. We outline the connection to Penrose’s classical Weyl        semiclassical exponent iS/~ is real, large and positive,
+                                          curvature hypothesis [9] in the conclusion. Using these          and may be interpreted as the gravitational entropy.
+                                          new boundary conditions, we showed that cosmologies                 One of us has given a formal argument, based on
+                                          with radiation, dark energy and curvature are periodic           Picard-Lefschetz theory, that a path integral for a quan-
+                                          in imaginary proper time, with a Hawking temperature             tum gravitational transition amplitude can never yield
+                                          given by that of the corresponding de Sitter spacetime [7].      a positive semiclassical exponent [18–20]. However, for
+                                          This is a strong hint that the solutions should be inter-        a statistical ensemble, a formal argument indicates pre-
+                                          preted thermodynamically. Here, in an appropriate time           cisely the opposite. Consider, for example, the partition
+                                                                                                           function Z(β) = Tr(e−βH ). The time reparameterization
+                                                                                                           invariance of general relativity means that the Hamilto-
+                                                                                                           nian H vanishes on physical states [21]. Thus, Z = eS
+                                          ∗ neil.turok@ed.ac.uk
+                                                                                                           simply counts the number of states. If Z is approximated
+                                          † lboyle@perimeterinstitute.ca
+                                                                                                           by a saddle, the semiclassical exponent must be positive.
+                                                                                                                                                          2
+
+𝑟   i) Lorentzian
+                 𝐿±!
+                             ii) Wick rotation         𝑟   iii) Conformal+Wick rotation
+                                                            𝐶𝑊!"
+                                                                                                                 3ä/n2 + 3κa − 2λa3 = 0,              (3b)
+                                                                                      𝐶𝑊 '
+                                                                                        %(%!
+      𝐿'#   ESU        𝐿')   𝜅<0                            𝐶𝑊#" ESU        𝐶𝑊)"               respectively the Friedmann equation and the trace of the
+             𝜅>0                                                     𝜅<0                 '
+                                         𝑆$                                           𝐶𝑊%&%
+                                          𝑊'
+                                                                                           !
+                                                                                               Einstein equations, R = 4λ, to which conformal invari-
+                              𝑟                  𝜅>0       𝜅>0
+    𝜅<0
+                                         ESU                                                   ant matter, like radiation, does not contribute. The set
+                                                                                               of Lorentzian cosmologies, described by κ, r and λ are il-
+      Figure 1: Cosmological solutions for: i) a(t) in                                         lustrated in Fig. 1 i). The evolution of the scale factor in
+ Lorentzian time (see Eqs. (1),(3), with n real); ii) a(t)                                     (3a) is that of a particle moving in a potential, with r sig-
+after a Wick rotation W , setting n = −iN , with N real;                                       nifying its energy. For κ > 0 and r = 9κ2 /(4λ) ≡ rs , we
+  iii) b(t) after a conformal and a Wick rotation CW ,                                         have Einstein’s static universe (ESU) (which [22] shows
+   setting a(t) = ib(t), n = −iN with b(t) and N real.                                         is thermodynamically stable). For κ < 0, r > 0 and
+                                                                                               κ > 0, r > rs , solutions L±a (for κ ≷ 0) run “above” the
+                                                                                               potential. For κ > 0, r < rs , the “inner” and “outer”
+    In this Letter, we treat background spacetimes with                                        solutions are L+          +
+                                                                                                                i and Lo .
+                                                                                                  The line element (1) may be rendered Euclidean in two
+                 ds2 = a2 (t)(−n2 dt2 + γij (x)dxi dxj ),                              (1)     ways: i) W , the usual Wick rotation, which sets n = −iN
+where n is the lapse, which may be set constant by repa-                                       with N real and ii) a CW rotation combining W with a
+rameterizing t, and a(t) is the scale factor. Comoving                                         conformal rotation a(t) = ib(t), with b(t) real. The first
+3-space is assumed to be maximally symmetric, with met-                                        yields a metric with “all positive” signature, the second
+ric γij (x) and Ricci scalar 6κ. For κ > 0, it is S 3 , with                                   “all negative.” As we shall now explain, the second rota-
+                                                                                               tion is more generally applicable in cosmology. It is easily
+volume V = 2π 2 κ−3/2 . For κ < 0, we assume a com-
+                                                                                               seen from Fig. 1, ii), that W only yields cosmological in-
+pact subspace of H 3 , whose volume is 2π 2 |κ|−3/2 times
+                                                                                               stantons for positive κ and r ≤ rs . These cosmologies
+a topology-dependent constant. For ease of presentation,
+                                                                                               are intermediate between de Sitter and the ESU, both of
+we generally leave the constant implicit.
+                                                                                               which have static descriptions. Hence, they may be con-
+   The partition   function may be represented formally as
+                                                                                               sidered as “close to equilibrium.” On the other hand, the
+Z =Tr( dne−iHn ), with the integral enforcing the con-
+         R
+                                                                                               CW rotation yields instantons for all κ, positive or neg-
+traint that the total Hamiltonian H = 0 [21]. In the first
+                                                                                               ative, and positive r and λ. Since all these cosmologies,
+(background) approximation, the Hamiltonian for grav-
+                                                                                               except the ESU, have a horizon and a Hawking temper-
+ity, Hg depends only on the scale factor a whereas, due
+                                                                                               ature [7], they presumably have a gravitational entropy.
+to conformal invariance, the Hamiltonian for the radi-
+                                                                                               The CW rotation yields an instanton with positive en-
+ation, Hr is independent of a. (Using conformal time,
+                                                                                               tropy, for all parameter values: where there is overlap
+the Hamiltonian is dimensionless.) Hence we can trace
+                                                                                               with the W instantons, the two entropies agree.
+over the radiation at some temperature T = β −1 , using
+                                                                                                  The CW rotation actually follows from the boundary
+Trr (e−βHr ) = e−βFr = eSr −βUr where Sr is the total en-
+                                                                                               conditions we proposed in Refs. [5–7]. There, we consid-
+tropy in the radiation and Ur , expressed as a function of
+                                                                                               ered scale factors with zeros, i.e., conformal singularities,
+Sr , is the associated energy in the conformal frame. An-
+                                                                                               of a special type. All variables are classified according to
+alytically continuing to Lorentzian    time, β = i n, with
+                                                                                               whether they are even or odd about the conformal zero,
+n real, we obtain Z = eSr Trg ( dne−i(Hg +Ur )n ). Sr is
+                                  R
+                                                                                               and we insist upon analyticity there. In particular, a(t)
+an adiabatic invariant. It serves as the key parameter,
+                                                                                               is odd so it has a simple analytic zero at t = 0 and
+analogous to the Earth’s number of atoms in our opening
+                                                                                               becomes imaginary when we Wick rotate about t = 0.
+paragraph, controlling the gravitational ensemble.
+                                                                                               So, as well as continuing n to −iN with N real, we set
+   We perform the gravitational trace Trg in the semi-
+                                                                                               a(t) = ib(t) with b(t) real. Conformal invariant matter,
+classical (small ~) approximation. For general relativity
+                                                                                               which is all we consider here, does not couple to a(t) at
+coupled to radiation and a cosmological constant, the ex-
+                                                                                               all and hence it is insensitive to the conformal rotation.
+ponent in the path integral is
+                                                                                               However, the gravitational action (2) is affected by it.
+                            ȧ2                                                                For κ > 0 and r < rs , the cases intermediate between
+                  Z                                
+             −2                         2     4
+  iS/~ = iLP l V     dt −3 + n(3κa − λa − r) . (2)                                             de Sitter and ESU, we find a positive semiclassical ex-
+                             n
+                                                                                               ponent requires N > 0, the usual sign. However, for
+                             1
+Here, LP l ≡ (8πG~) 2 , ȧ ≡ da/dt and V is the comoving                                       κ < 0 or for κ > 0 and r > rs , a positive exponent re-
+volume. The proper radiation density is ρr = L−2   P l r/a
+                                                          4                                    quires N < 0. The sign of N indicates the orientation
+                2                                                                              of Euclidean time with respect to the spacelike slices.
+(with r ≡ Ur LP l /V ) and the dark energy density is ρΛ =
+L−2
+  P l λ. (r has dimensions of length squared, λ of inverse
+                                                                                               Hence, our Lorentzian ensemble uses two different Eu-
+length squared, a of length and n is dimensionless.) Since                                     clidean descriptions: one for the radiation and one for
+the exponent is odd under n → −n, saddles occur in pairs                                       gravity. We believe this to be reasonable since we re-
+with equal and opposite semiclassical exponents.                                               gard the Lorentzian description as fundamental and the
+   The equations of motion following from (2) are:                                             combined radiation/gravity ensemble is far from equilib-
+                                                                                               rium, with the radiation temperature Tr totally distinct
+                                  2
+                        3 (ȧ/n) + 3κa2 − λa4 = r,                                   (3a)      from the Hawking temperature. We emphasize that our
+                                                                                                                        3
+
+           Case      scale factor a(t) or b(t)      q        N                      Sg /SΛ         m     z±
+                   q            q
+                                                                          (1+m)E(1−m)−2mK(1−m)    −α
+           W   +       3κ
+                     λ(1+m)
+                                    κ
+                            dn( 1+m N t, 1 − m) +      1+m
+                                                             2K(1 − m)  +          (1+m)3/2
+                                                                                                 e      e±α/4
+                    q             q                 q κ
+           +
+         CWr<r          3κm
+                   i λ(1+m)   sn(i 1+m κ
+                                          N t, m)  + 1+m     2K(1 − m)  + (1+m)E(1−m)−2mK(1−m)
+                                                                                   (1+m)3/2
+                                                                                                 e−α    e±α/4
+               s
+                    q             q                 q κ
+           +
+         CWr>r s
+                        3κm
+                   i λ(1+m)   sn(i 1+m κ
+                                          N t, m)  − 1+m κ
+                                                             2K(1 − m)  − (1+m)E(1−m)−2mK(1−m)
+                                                                                   (1+m)3/2
+                                                                                                  eiθ   e±iθ/4
+                    q             q                 q
+                                      |κ|
+          CWi−          3|κ|m
+                               sn( 1+m    N t, m)  − 1+m
+                                                       |κ|
+                                                            2K(m)          2 (1+m)E(m)−(1−m)K(m)
+                                                                                    (1+m)3/2
+                                                                                                 e−α ±ie−α/4
+                    q λ(1+m)      q                   q                                     
+                                      |κ|
+          CWa−          3|κ|m
+                       λ(1+m)
+                               sn( 1+m    N t, m) −Re      1+m
+                                                            |κ|
+                                                                2K(m) Re 2 (1+m)E(m)−(1−m)K(m)
+                                                                                  (1+m)3/2
+                                                                                                  eiθ ±ie∓iθ/4
+
+Table I: Analytic forms for Euclidean instantons (Fig. 1, ii) and iii)), periodic in t with period unity, from which the
+ Lorentzian solutions (Fig. 1, i)) are obtained by analytic continuation. Here, sn(z, m), dn(z, m) are Jacobi elliptic
+    functions and K(m), E(m) are complete elliptic integrals [23]. W denotes Wick rotation and CW combined
+ conformal and Wick rotations. Superscript ± indicates κ ≶ 0; m satisfies m/(1 + m)2 = λr/(3κ)2 . For 0 < r ≤ rs ,
+m = e−α with 0 ≤ α < ∞, and for r ≥ rs , m = eiθ with 0 ≤ θ < π. z± are the two branch points pictured in Fig. 2.
+
+
+     #
+   𝐶𝑊!'!!   ∟
+          𝑧 𝐶𝑊!"!
+              #
+                 !
+                                              𝐶𝑊&%
+                                                X
+                        X        X                                                ∟𝑡
+    X      X                      𝐶𝑊$%                                                                 ∞
+                        X        X
+                                                X
+Figure 2: Branch cuts in the complex z-plane (see (4)).           Figure 3: Double periodicity and topology. Left:
+In each case, only two of four branch points are shown           contours of |b(t)| in the complex t-plane for CWa+
+      (relative to the unit circle, shown dotted).            (Table I), for θ = π/2. Zeros are dark blue, poles white.
+                                                                  Right: branch cuts in the integrand of iS on the
+                                                                   Riemann z-sphere (see (4) and ensuing text).
+new instantons would not be accessible if one insisted
+upon using a single Wick rotation to describe these cou-
+pled systems, at totally different temperatures. Indeed,                                                           +
+                                                                 For example, the W + instanton and the CWr<r          in-
+our work seems to indicate that taking a Euclidean de-                                                               s
+                                                              stantons are defined by the same branch points (see left-
+scription to be fundamental (see, for example, the recent
+                                                              most panel of Fig. 2). For the W + instanton, the solu-
+approach of Ref. [24], reviewed in Ref. [25]) may preclude
+                                                              tion runs around the cut (just above and then just below
+one from describing a realistic cosmology.                                                          +
+                                                              it) on the real z-axis. For the CWr<r      instanton, we de-
+   Our new instantons are displayed in Table I. For r > 0,                                             s
+                                                              form the contour from the imaginary z-axis into the right
+they are periodic in 0 < t ≤ 1, with topology S 3 × S 1 or
+                                                              half z-plane and around the cut, obtaining the same re-
+(compactified H 3 ) × S 1 . We choose N so the period in
+                                                              sult. As r is increased to rs , the branch points annihilate
+t is unity and the semiclassical exponent is positive. In
+                                                              and the integral vanishes, as expected since the ESU has
+fact, one can solve (3a) for ȧ/N and substitute back into
+                                                              no horizon. Increasing r further, branch points appear
+(2). Upon rescaling a via a = cz, one obtains
+                                                              above and below z = 1, moving apart on the unit circle
+                  Z     q                                     as r is increased, reaching z = e±iπ/4 at infinite r. For
+                                  2 )(z 2 − z 2 ).
+             iS ∝ dz (z 2 − z−         +               (4)    κ negative and r < rs we have the CWi− and the CWo+
+                                                              solutions shown in Fig. 1 iii). They, too, are defined by
+where c is chosen so that z+ z− = 1. The integral runs        the same branch points. As the third panel of Fig. 2
+over a closed contour, representing one period of the solu-   shows, the solution for CWi− runs between the two “in-
+tion. The lapse n has been eliminated but the orientation     ner” branch points ±ie−α/4 . Whereas the solution for
+of the z integration contour on the integrand’s Riemann       CWi− runs between the “outer” branch points ±ieα/4 ,
+surface gives the same sign ambiguity. The Laurent se-        via the point at infinity. Again, a contour deformation
+ries of the integrand about z = ∞ contains only even          shows that the two semiclassical exponents are equal. For
+powers. So, if one analytically continues to avoid that       this reason we do not show CWo− in Table I.
+singularity, there is no contribution associated with it.        Fig. 3 shows how the complex t-plane and z-plane pic-
+Hence, the contour may be deformed to run between two         tures are related. The left panel shows the double pe-
+branch points, shown in Fig. 2 and in the final column of     riodicity of a solution in the t-plane. The fundamental
+Table I. The behavior of the solutions as a function of the   domain (shown in dashed lines) is a rectangle with op-
+parameters is most easily understood from this picture.       posite sides identified, i.e., a torus. The black vector
+                                                                                                                                   4
+
+  1000
+                                                                        On shorter wavelengths, they describe gravitational
+      𝑆!
+                                                                        waves. To second       order, tensors contribute iS (2) ∼
+      𝑆
+   100 "                                                                 R 4 √           
+                                                                        i d x −γ a2 n−1 ḣ2T − n(∇hT )2 . Scalar perturba-
+                                                                        tions can be treated as the hydrodynamic modes of a
+   10                        𝜅<0        𝜅>0
+                                                                        relativistic fluid coupled to gravity (see, e.g., Ref. [27]).
+                                                                                                                               (2)
+                                                                        From their (10.62),   setting v = zζ,
+                                                                                                             we obtain iS         ∼
+    1                                                                    R 4 √         2
+                                                                                         
+                                                                                           −1 2      2    2
+                                                                        i d x −γz n ζ̇ − ncs (∇ζ) . Restoring n in their
+                                                   Ω'
+                                          max(         )                (10.43b), z is odd under n → −n (and, like a, odd under
+  0.10                                            Ω#("
+                                                                        t → −t). Thus, under our CW rotation, both a and z be-
+                                              ⁄
+                                        𝑆# ⁄𝑆"% &                       come imaginary. In our previous papers [5, 7] we showed
+  0.01
+              0.1        1         10                100       1000     that hT and ζ are both even, so remain real. Setting
+                                                                        n = −iN with N < 0, we obtain iS (2) ≤ 0 in both cases.
+Figure 4: Gravitational entropy Sg as a function of the                 Finally, consider conformal  perturbations δb(t). From
+entropy in radiation Sr . The dotted blue line shows the                                R1  ˙ 2
+ maximum size of the curvature term in the Friedmann                    (2), iS (2) ∼ − 0 dt δbN  + N (κ + 2λb20 )δb2 , with b0 (t)
+   equation, relative to the total energy density [26].                 the instanton and δb(t) periodic in t. For N < 0, a con-
+                                                                        vergent measure requires a negative kinetic term, hence
+                                                                        δb to be imaginary, as per the arguments of Refs. [14, 15].
+indicates a period: if the t-integral for iS is taken on                For κ > 0, evidently iS (2) ≤ 0. For κ < 0 and r > rs , we
+any contour connecting two points separated by a pe-                    find iS (2) ≤ 0, with a zero mode appearing at r = rs .
+riod, the same value results. Hence iS is a topological
+                                                                           Our results point to a new and remarkably economi-
+invariant. The right panel shows the Riemann z-sphere,
+                                                                        cal explanation for the large scale geometry of the uni-
+with its two square root branch cuts. Since there are two
+                                                                        verse. However, much remains to be done. We have only
+Riemann sheets, a second copy of the Riemann sphere is
+                                                                        sketched the Lorentzian gravity-matter ensemble and its
+joined to the first along the right and left edges of the
+                                                                        path integral for which we expect our instantons pro-
+branch cuts. By “opening” the cuts, one again finds a
+                                                                        vide relevant saddles. Such an ensemble could be defined
+torus. Since a(t) maps the fundamental t-plane domain
+                                                                        by tracing over the initial data. Our CP T -symmetric
+to the z-plane, one to one, the two tori are identified.
+                                      +                                 boundary conditions are closely related to those stud-
+   In the flat limit, κ → 0, the CWr>r     and CWa− solu-
+                            1/4 −iπ/4
+                                         s
+                                                                        ied in the context of Penrose’s “Weyl curvature hypoth-
+tions tend to b(t) = (r/λ) e          sn(2K( 21 )eiπ/4 t, −1).          esis” [9, 28, 29]. Newman has shown that classical Ein-
+Unsurprisingly, the curvature is dynamically unimpor-                   stein gravity coupled to a perfect radiation fluid, with
+tant in the limit. What is slightly less obvious is that                conformal singularities of just the type we consider, has
+the Euclidean solution for b(t) is actually the same func-              a well-posed Cauchy problem for which the conformal 3-
+tion as the Lorentzian solution for a(t) so the descrip-                geometry and radiation density on the singular 3-surface
+tions are self-dual. The semiclassical exponent diverges                provide initial data [30–32]. As in our analysis, all dy-
+as V ∼ κ−3/2 and we obtain for the gravitational entropy                namical quantities are either even or odd in the conformal
+                                                           1
+                                                                        factor, the natural time variable. Of course, the standard
+           Sg = iS/~ ≈ CV r3/4 λ−1/4 L−2
+                                      P l ≈ DSr SΛ ,
+                                                 4
+                                                                  (5)
+                                                                        model is not exactly conformal in the U V . However, we
+where Sr is the total entropy in radiation, SΛ        √ =               have recently shown that the leading quantum corrections
+24π 2 λ−1 L−2
+           Pl is the de Sitter entropy, C = 8K(1/2)/    3≈              to the trace anomaly may be cancelled by dimension zero
+8.56 and D = 21/4 Γ(1/4)2 /(33/4 π) ≈ 2.18 [26]. Fig. 4                 fields, without introducing any new particles. The same
+shows the gravitational entropy Sg , in units of the de Sit-            fields cancel the leading corrections to the vacuum en-
+ter entropy SΛ , versus the total entropy in radiation Sr               ergy, and could seed scale-invariant large-scale density
+              3
+in units of SΛ4 , for κ > 0 (solid line) and κ < 0 (dashed              perturbations [8]. Finally, our calculations must be ex-
+line). As mentioned, the gravitational entropy diverges                 tended to include non-conformal matter, including mas-
+with the volume in the flat limit. Hence, in the regime                 sive fields and black holes, to provide a more complete
+where Sg dominates the total entropy, the larger the to-                analysis of the thermodynamics of the universe.
+tal entropy, the smaller κ must be. For example, from                     Acknowledgements: We thank Job Feldbrugge,
+Fig. 4, if the gravitational entropy exceeds the de Sitter              Stefan Hollands, Malcolm Perry, Bill Unruh and Ro-
+entropy by a thousand, the curvature term in the Fried-                 man Zwicky for helpful feedback. The work of NT is
+mann equation is at most a hundredth the size of the                    supported by the STFC Consolidated Grant ‘Particle
+combined radiation and dark energy terms.                               Physics at the Higgs Centre’ and by the Higgs Chair of
+   We now ask whether, in backgrounds where Ωκ                          Theoretical Physics. Research at Perimeter Institute is
+is always small, our new instantons represent lo-                       supported by the Government of Canada, through In-
+cal maxima of the entropy for observable perturba-                      novation, Science and Economic Development, Canada
+tions. On wavelengths larger than the Hubble ra-                        and by the Province of Ontario through the Ministry of
+dius, tensor perturbations hT describe anisotropies.                    Research, Innovation and Science.
+                                                                                                                                 5
+
+
+
+
+ [1] For a recent study suggesting that the reduction in fric-     [17] G. W. Gibbons and S. W. Hawking, Eds.,“Euclidean
+     tion due to biomass burial 2 billion years ago led to moun-        Quantum Gravity,” World Scientific, 1993.
+     tain building, see J. Parnell and C. Brolly, Nature Com-      [18] J. Feldbrugge, J. L. Lehners and N. Turok, “Lorentzian
+     munications, Earth and Environment (2021) 2: 238.                  Quantum Cosmology,” Phys. Rev. D 95, no.10 (2017)
+ [2] S. W. Hawking, “Black Holes and Thermodynamics,”                   103508 [arXiv:1703.02076 [hep-th]].
+     Phys. Rev. D 13 (1976), 191.                                  [19] J. Feldbrugge, J. L. Lehners and N. Turok, “No smooth
+ [3] G. W. Gibbons and S. W. Hawking, “Action Integrals                 beginning for spacetime,” Phys. Rev. Lett. 119 (2017)
+     and Partition Functions in Quantum Gravity,” Phys.                 no.17, 171301 [arXiv:1705.00192 [hep-th]].
+     Rev. D 15 (1977), 2752.                                       [20] J. Feldbrugge, J. L. Lehners and N. Turok, “No rescue for
+ [4] R. M. Wald, “Quantum Field Theory in Curved Space-                 the no boundary proposal: Pointers to the future of quan-
+     time and Black Hole Thermodynamics,” Chicago Lec-                  tum cosmology,” Phys. Rev. D 97 (2018) no.2, 023509
+     tures in Physics (University of Chicago Press, 1994).              [arXiv:1708.05104 [hep-th]].
+ [5] L. Boyle, K. Finn and N. Turok, “CPT-Symmetric                [21] We only consider cosmologies in which space is compact.
+     Universe,” Phys. Rev. Lett. 121 (2018) no.25, 251301          [22] G. W. Gibbons, “The entropy and stability of the uni-
+     [arXiv:1803.08928 [hep-ph]].                                       verse,” Nucl. Phys. B 292 (1978) 784.
+ [6] L. Boyle, K. Finn and N. Turok, “The Big Bang, CPT,           [23] M. Abramowitz and I. A. Stegun, Handbook of Mathe-
+     and neutrino dark matter,” Annals of Phys., in press,              matical Functions (1964).
+     [arXiv:1803.08930 [hep-ph]].                                  [24] M. Kontsevich and G. Segal, “Wick Rotation and
+ [7] L. Boyle and N. Turok, “Two-Sheeted Universe, Analyt-              the Positivity of Energy in Quantum Field Theory,”
+     icity and the Arrow of Time,” [arXiv:2109.06204 [hep-              Quart. J. Math. Oxford Ser. 72 no.1-2 (2021) 673,
+     th]].                                                              [arXiv:2105.10161 [hep-th]].
+ [8] L. Boyle and N. Turok, “Cancelling the vacuum en-             [25] E. Witten, “A Note On Complex Spacetime Metrics,”
+     ergy and Weyl anomaly in the standard model with                   [arXiv:2111.06514 [hep-th]].
+     dimension-zero scalar fields,” [arXiv:2110.06258 [hep-        [26] For simplicity we approximate the entropy density sr by
+     th]].                                                                3/4
+                                                                        ρr , neglecting modest corrections from numerical fac-
+ [9] R. Penrose, “Singularities and time-asymmetry,” in Gen-            tors and the number of degrees of freedom.      We also use
+                                                                                                                    √
+     eral Relativity: An Einstein Centenary Survey, eds.                K(2) = e−iπ/4 K( 21 ), K( 12 ) = 4Γ( 54 )2 / π.
+     S. W. Hawking and W. Israel (Cambridge University             [27] V. F. Mukhanov, H. A. Feldman and R. H. Branden-
+     Press, 1979).                                                      berger, “Theory of cosmological perturbations. Part 1.
+[10] G. Penington, “Entanglement Wedge Reconstruction                   Classical perturbations. Part 2. Quantum theory of per-
+     and the Information Paradox,” JHEP 09 (2020), 002                  turbations. Part 3. Extensions,” Phys. Rept. 215, (1992)
+     [arXiv:1905.08255 [hep-th]].                                       203.
+[11] A. Almheiri, N. Engelhardt, D. Marolf and H. Maxfield,        [28] K.P. Tod, “Isotropic Singularities and the Polytropic
+     “The entropy of bulk quantum fields and the entangle-              Equation of States,” Class. Quant. Grav., 8 (1991) L77.
+     ment wedge of an evaporating black hole,” JHEP 12             [29] K. Anguige and K. P. Tod, “Isotropic Cosmological Sin-
+     (2019), 063 [arXiv:1905.08762 [hep-th]].                           gularities: I. Polytropic Perfect Fluid Spacetimes,” An-
+[12] S. Weinfurtner, E. W. Tedford, M. C. J. Penrice,                   nals Phys. 276 (1999), 257 [arXiv:gr-qc/9903008 [gr-qc]].
+     W. G. Unruh and G. A. Lawrence, Phys. Rev. Lett. 106          [30] R. P. A. C. Newman, “On the Structure of conformal
+     (2011), 021302 [arXiv:1008.1911 [gr-qc]].                          singularities in classical general relativity,” Proc. Roy.
+[13] V. I. Kolobov, K. Golubkov, J. R. Muñoz de Nova                   Soc. Lond. A 443 (1993), 473.
+     and J. Steinhauer, Nature Phys. 17 (2021) no.3, 362           [31] R. P. A. C. Newman, “On the Structure of conformal
+     [arXiv:1910.09363 [gr-qc]].                                        singularities in classical general relativity. 2. Evolution
+[14] G. W. Gibbons, S. W. Hawking and M. J. Perry, “Path                equations and a conjecture of K.P. Tod,” Proc. Roy. Soc.
+     Integrals and the Indefiniteness of the Gravitational Ac-          Lond. A 443 (1993), 493.
+     tion,” Nucl. Phys. B 138, (1978) 141.                         [32] C. M. Claudel and K. P. Newman, “The Cauchy prob-
+[15] S. W. Hawking, “The path integral approach to quantum              lem for quasilinear hyperbolic evolution problems with a
+     gravity,” in General Relativity: An Einstein Centenary             singularity in the time,” Proc. Roy. Soc. Lond. A 454
+     Survey, eds. S. W. Hawking and W. Israel (Cambridge                (1998), 1073.
+     University Press, 1979).
+[16] R. Schoen and S.T. Yau, Phys. Rev. Lett. 42 (1979) 547.
+

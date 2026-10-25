@@ -1,0 +1,379 @@
+                                                   Cancelling the vacuum energy and Weyl anomaly in the standard model
+                                                                      with dimension-zero scalar fields
+
+                                                                                      Latham Boyle1 and Neil Turok1,2
+                                                              1
+                                                               Perimeter Institute for Theoretical Physics, Waterloo, Ontario, Canada, N2L 2Y5
+                                                        2
+                                                          Higgs Centre for Theoretical Physics, University of Edinburgh, Edinburgh, Scotland, EH8 9YL
+                                                                                             (Dated: October 2022)
+                                                          The standard model is a remarkably consistent and complete quantum field theory but its coupling
+                                                       to gravity and the Higgs field remain problematic, as reflected in the cosmological constant problem,
+                                                       the Weyl anomaly, and the hierarchy puzzle. We point out that 36 conformally-coupled dimension-
+                                                       zero scalar fields can simultaneously cancel the vacuum energy and both terms in the Weyl anomaly,
+                                                       if the Higgs field is emergent. The cancellation is highly non-trivial: given the standard model gauge
+                                                       group SU (3)×SU (2)×U (1), it requires precisely 48 Weyl fermions, i.e., three generations of standard
+
+
+
+
+arXiv:2110.06258v2 [hep-th] 11 Oct 2022
+                                                       model fermions, including right-handed neutrinos. Due to a large additional gauge symmetry, the
+                                                       new scalars contribute no new local degrees of freedom or particle states. Their only physical state
+                                                       is their vacuum state, in which they possess a scale invariant power spectrum extending to long
+                                                       wavelengths. This suggests a new explanation for the primordial scalar perturbations in cosmology,
+                                                       not requiring inflation. We also discuss how the Higgs field might emerge as a composite object.
+
+
+                                                             INTRODUCTION                                   the Weyl anomaly, as well as the hoped-for emergence of
+                                                                                                            a composite Higgs, are strongly affected by interactions.
+                                             The standard model is a highly successful description          We comment on these matters in the Discussion.
+                                          of particle physics [1]. A remarkable feature is the non-
+                                          trivial cancellation of all local chiral anomalies (both
+                                                                                                                        DIMENSION-ZERO SCALARS
+                                          gauge and gravitational), which severely constrains the
+                                          matter content [2]. Setting the Higgs field aside momen-
+                                          tarily, the gauge/fermion sector is classically Weyl invari-        Recall that an ordinary conformally-coupled scalar
+                                          ant. As has long been noted [3–5], Weyl invariance – the          (with mass dimension one) is described by the action
+                                          freedom to change the unit of length locally – is a natural                              1
+                                                                                                                                     Z
+                                                                                                                                           √
+                                          extension of diffeomorphism and local Lorentz invariance                        S2 [ϕ] =     d4 x g ϕ ∆2 ϕ             (1)
+                                                                                                                                   2
+                                          with strong theoretical motivations (also see e.g. [6–8]).
+                                             However, when we attempt to embed the standard                 where ∆2 is the unique conformally-invariant second-
+                                          model in curved spacetime, two famous problems arise:             order differential operator [19]
+                                          the vacuum energy is badly divergent, the observed value                           1
+                                          being miniscule compared to the natural theoretical ex-                   ∆2 = − + R                 ( = g µν ∇µ ∇ν ).   (2)
+                                                                                                                             6
+                                          pectation (the cosmological constant problem [9]); and
+                                          the model’s Weyl symmetry becomes anomalous (even                 This action is invariant under the Weyl transformation
+                                          without the Higgs) [10]. In this paper, we point out that         gµν (x) → Ω2 (x)gµν (x), ϕ(x) → Ω−1 (x)ϕ(x).
+                                          one change to the standard model, namely the inclusion              By comparison, a dimension-zero conformally-coupled
+                                          of dimension-zero Weyl-invariant scalar fields, simultane-        scalar is described by the action
+                                          ously and uniquely resolves both of these issues through                                           √
+                                                                                                                                     1
+                                                                                                                                       Z
+                                          a non-trivial cancellation of the vacuum energy and both                        S4 [ϕ] = ±     d4 x ±g ϕ ∆4 ϕ        (3)
+                                                                                                                                     2
+                                          parts of the Weyl anomaly (the a-term and c-term).
+                                             Moreover, we note two remarkable side-effects: (i) the         where the upper (resp. lower) sign applies in Euclidean
+                                          cancellation requires exactly three generations of stan-          (resp. Lorentzian) signature: the Euclidean sign comes
+                                          dard model fermions (including right-handed neutrinos);           from demanding positivity of the Euclidean action, and
+                                          and (ii) these new scalar fields have no local degrees of         the Lorentzian sign follows from Wick rotation. And ∆4
+                                          freedom or particle states, but they have a scale invari-         is the unique conformally invariant fourth order differen-
+                                          ant power spectrum of vacuum fluctuations that, in the            tial operator [20]
+                                          context of our recent proposal [11–16], could explain the
+                                                                                                                                      2     1
+                                          observed primordial scalar perturbations in cosmology.                ∆4 = 2 + 2Rµν ∇µ ∇ν − R  + (∇µ R)∇µ .              (4)
+                                             This striking set of consequences, ranging from the far                                  3     3
+                                          UV to the far IR, make the idea intriguing to us. How-            This action is invariant under the Weyl transformation
+                                          ever, we emphasize that this paper is only an initial ex-         gµν (x) → Ω2 (x)gµν (x), ϕ(x) → Ω0 (x)ϕ(x). Most of this
+                                          ploration at the level of free quantum fields on a curved         paper deals with the local properties of the theory (3);
+                                          spacetime background [17, 18]. The vacuum energy and              in the Discussion we turn to its effects in cosmology.
+                                                                                                                              2
+
+  In flat spacetime, the action (3) reduces to                     thus
+                1                  1
+                  Z                  Z
+                                                                    hHi = (−∂τ2 ∂τ2′ + 2∂τ x′ ∂τ ′ + ∇2x ∇2x′ )G(x, x′ )
+                                                                                                                        
+        S4 = ±      d4 xϕ2 ϕ = ±      d4 x(ϕ)2 .          (5)                                                            x=x′
+                2                  2                                          3
+                                                                             d k
+                                                                          Z
+Since S4 is fourth-order in derivatives, one should worry               =           (~k).                                   (12)
+                                                                            (2π)3
+about the possibility of ghosts. However, in addition to
+its Weyl symmetry, as Ref. [21] clarified, the action (5) is       We see each Fourier mode contributes ~k to the vacuum
+invariant under local gauge transformations of the form            energy, twice the amount for an ordinary scalar, just as
+ϕ → ϕ + χ where χ is any harmonic function: χ = 0.                one might expect from its naive degrees of freedom [42].
+Once this symmetry is properly taken into account, the               Putting these results together with the classic results
+theory turns out to have no local degrees of freedom at            for fermions and vector fields, and restoring ~, we find
+all. All local, gauge invariant operators commute hence            that the vacuum energy per Fourier mode is given by
+the theory has only a single physical state – the ground
+                                                                               (0)     ~k
+state or vacuum (see Sec. 10.2.A in Ref. [21] for a careful                  Ek =         [n0 − 2n1/2 + 2n1 + 2n′0 ],      (13)
+derivation, and [22] for further developments). As ex-                                  2
+plained in [23], the ground state wavefunction Ψ may be            where n0 and n′0 are, respectively, the number of
+explicitly evaluated as Ψ(ϕ0 , ϕ̇0 ) = e−S4 [ϕ] where S4 [ϕ] is    dimension-one and dimension-zero real scalar fields (spin
+the Euclidean action evaluated on the classical solution           0), described by the actions (1) and (3), n1/2 is the num-
+ϕ that vanishes in the Euclidean future tE → ∞, and                ber of Weyl or Majorana spinor fields (spin 1/2), and n1
+matches the specified values (ϕ0 , ϕ̇0 ) at tE = 0.                is the number of real vector fields (spin 1). As the super-
+                                                                   script (0) emphasizes, this is the lowest order result.
+
+                   VACUUM ENERGY
+                                                                                     THE WEYL ANOMALY
+  Let’s see how the ground-state energy of a dimension
+zero scalar is determined. As a warm-up, consider an                  When fields are quantized in a curved spacetime, ad-
+ordinary scalar field with Euclidean Green’s function              ditional divergences arise. In particular, the trace of the
+                               Z 3                                 stress-energy tensor, which is zero in a Weyl-invariant
+                                  d k ik·(x−x′ )
+  G(x, x′ ) ≡ hϕ(x)ϕ(x′ )i =           e         Gk (τ, τ ′ ),     classical theory, can acquire a finite, state-independent
+                                 (2π)3                             expectation value even after renormalization. The trace
+                                                             (6)   measures the failure of Weyl invariance in the quantum
+with x ≡ (τ, x). Gk (τ, τ ′ ) obeys the classical equation of      theory. It takes the general form
+motion with a delta-function source
+                                                                                     hTµµ i = cC 2 − aE + ξR ,            (14)
+            (−∂τ2 + k2 )Gk (τ, τ ′ ) = ~ δ(τ − τ ′ ).       (7)
+The solution which is regular as |τ − τ ′ | → ∞ is                 Here C 2 = Rαβγδ Rαβγδ −2Rαβ Rαβ + 31 R2 is the square of
+                               ′
+Gk (τ, τ ′ ) = (~/(2k))e−k|τ −τ | . From (6), we calculate         the Weyl curvature and E = Rαβγδ Rαβγδ − 4Rαβ Rαβ +
+the expectation value of the Hamiltonian H = 12 [−ϕ,τ2 +           R2 is the Euler (or Gauss-Bonnet) density. For a QFT
+(∇ϕ)2 ] to be                                                      on a curved background spacetime, the coefficients a and
+                                             Z 3                   c are given at one-loop by the expressions [10, 24–33]
+                                               d k ~k
+ hHi = [(−∂τ ∂τ ′ +∇x ∇x′ )G(x, x′ )]       =         , (8)                       1          11
+                                      x=x ′   (2π)3 2                      a =          [n0 + n1/2 + 62n1 ]               (15a)
+                                                                               360(4π)2       2
+the standard result.                                                              1
+  Now consider the dimension-zero scalar field described                   c =          [n0 + 3 n1/2 + 12n1 ]             (15b)
+                                                                               120(4π)2
+by (5). Once again, we decompose the Euclidean Green’s
+function into spatial Fourier modes. Gk (τ, τ ′ ) then obeys       where n0 , n1/2 , and n1 are defined as in Eq. (13). We can
+                                                                   ignore the ξR term, since it can be removed by adding
+             (∂τ2 − k2 )2 Gk (τ, τ ′ ) = ~ δ(τ − τ ′ ),     (9)    a local counterterm (∝ R2 ) to the Lagrangian.
+whose solution, regular as |τ − τ ′ | → ∞, is                         Thus, in a field theory like the standard model, built
+                                                                   from ordinary scalars, Weyl spinors and vectors, all terms
+                             |τ − τ ′ | −k|τ −τ ′ |
+                                      
+             ′         1                                           on the right-hand side of Eqs. (15a, 15b) are positive, so
+     Gk (τ, τ ) = ~        +             e          .      (10)
+                      4k 3     4k 2                                neither of the coefficients a or c can cancel.
+                                                                      Gravitino (spin 3/2) fields famously contribute nega-
+From (5), the Hamiltonian (or energy) density is                   tively to both the a and c coefficient so that, in certain
+          1                                                        special N ≥ 5 supergravity theories, the a and c coef-
+    H=      [−(∂τ2 ϕ)2 + 2(∂τ ϕ)(∂τ ϕ) + (∇2 ϕ)2 ],       (11)    ficients both vanish [34–45]. The cancellation of Weyl
+          2
+                                                                                                                           3
+
+anomalies in these theories is associated with their im-         Planck masses) have led many physicists to speculate
+proved behavior in the UV (fewer divergences) compared           that it might be emergent or composite. If our results
+to general relativity.                                           are indeed a clue about the real world, they would ap-
+  It is less well known that dimension-zero scalars gov-         pear to support this speculation.
+erned by S4 also contribute negatively to both the a and c
+coefficients and thus provide an alternative route to can-
+celling the Weyl anomaly. Including these contributions,               SCALE INVARIANT FLUCTUATIONS
+(15a, 15b) become [42, 46–48]
+                                                                    In previous sections, we described the short distance
+             1        11                                         properties of dimension zero scalars and how these might
+       a=         [n + n +62n1 −28n′0]                  (16a)
+          360(4π)2 0 2 1/2                                       help with consistently coupling the standard model to
+             1                                                   gravity. In this section, we consider the opposite, ex-
+       c=         [n + 3 n1/2 +12n1 − 8 n′0 ]           (16b)
+          120(4π)2 0                                             treme infrared regime. From (6) and (10) we note that,
+                                                                 unlike ordinary scalars, these new dimension-zero scalars
+where n0 , n1/2 , n1 and n′0 are defined as in Eq. (13).         automatically possess a scale invariant power spectrum
+                                                                 after analytic continuation to Minkowski spacetime: at
+  APPLICATION TO THE STANDARD MODEL                              equal times,
+                                                                                               d3 k ik·(x−x′ ) 1
+                                                                                            Z
+   Now consider the standard model of particle physics,                hϕ(t, x)ϕ(t, x′ )i =         e              .  (18)
+                                                                                              (2π)3           4k 3
+with a right-handed neutrino in each generation, in a
+curved background spacetime. There are n0 = 4 ordi-              In a flat FRW spacetime, when the line element is ex-
+nary, real scalars in the usual complex Higgs doublet,           pressed in conformal time and comoving spatial coordi-
+n1/2 = 3 × 16 = 48 Weyl spinors (16 per generation),             nates, ds2 = a(t)2 (dt2 − dx2 ), as a consequence of con-
+and n1 = 8 + 3 + 1 = 12 SU (3) × SU (2) × U (1) gauge            formal invariance the scale factor does not appear in the
+fields. In this case, neither a (16a) or c (16b) cancels,        action (3). Hence, exactly the same calculation applies,
+and including additional dimension zero scalars (with n′0        and shows that the spectrum of vacuum fluctuations in
+an integer) is no help.                                          ϕ is scale invariant in the cosmological sense.
+   However, suppose for a moment that the Higgs field is            Recall that we introduced dimension zero fields ϕ in
+not actually a fundamental field, but rather a composite         order to cancel the trace anomaly and restore Weyl in-
+or emergent field, so we can drop its contributions to           variance. So far, we only dealt with the free field con-
+Eqs. (13, 16a, 16b) by setting n0 = 0. We now notice             tributions, at lowest order. However, as is well known,
+that, if we introduce n′0 = 36 dimension-zero scalars, the       interactions give rise to additional contributions to the
+coefficient a (16a) vanishes. But then we are surprised to       trace anomaly, even in flat spacetime (for a historical ac-
+                         (0)                                     count see Ref. [49]). In gauge theories the trace anomaly
+find that c (16b) and Ek (13) – completely independent
+                                                                 receives contributions proportional to the beta function
+linear combinations – vanish as well! In other words, once
+                                                                 times the Lagrangian. It is natural to attempt to can-
+we introduce n′0 = 36 dimension-zero scalars to cancel the
+                                                                 cel these contributions with terms involving dimension
+a part of the Weyl anomaly, we find that the full Weyl
+                                                                 zero fields. In particular,  one can add a classically non-
+                                                                                              √
+anomaly as well as the vacuum energy cancel for free.
+                                                                 Weyl invariant term d4 x −g 14 (E − 23 R)ϕ, which con-
+                                                                                       R
+   Let us rephrase this result. We can regard the simul-
+                                                                 tributes a term ∆4 ϕ to the trace (see, e.g., [50]). A quan-
+taneous vanishing of the vacuum energy and the Weyl
+                       (0)                                       tum trace contribution
+                                                                                    R 4 √  ∆Tλλ can be cancelled by adding
+anomaly – i.e., of Ek (13), a (16a) and c (16b) – as
+                                                                 a linear coupling d x −gϕ∆Tλλ to the action, so that
+three equations for the four unknowns {n0 , n1/2 , n1 , n′0 }.
+                                                                 from ϕ’s classical equation of motion, ∆4 ϕ receives an
+The unique solution is
+                                                                 extra term ∝ ∆Tλλ . In this way, a classical contribu-
+            n1/2 = 4n1 ,    n′0 = 3n1 ,   n0 = 0.        (17)    tion from ϕ cancels a quantum contribution from running
+                                                                 couplings, restoring Weyl symmetry. (In the context of
+   We emphasize two striking points about the result (17):       sigma models in string theory, a similar two dimensional
+   (i) First, it says that, given the standard model gauge       mechanism is well-known [51, 52]). The terms linear in
+group SU (3)×SU (2)×U (1) (so that n1 = 12), simultane-          ϕ contribute to the stress tensor and the Einstein equa-
+ous cancellation of the vacuum energy and Weyl anomaly           tions, so that quantum fluctuations of ϕ generate curva-
+requires precisely four times as many Weyl fermions, i.e.,       ture perturbations in the metric. In this way, the dimen-
+n1/2 = 48 = 3 × 16, or three standard model generations.         sion zero fields can give rise to a scale invariant spectrum
+   (ii) Moreover, cancellation requires that n0 vanishes, so     of scalar density perturbations (but no tensors), with-
+that the Higgs field does not contribute to Eqs. (13, 16a,       out inflation. This result fits very neatly with the two-
+16b). Over the years, the conundra raised by the Higgs           sheeted CPT-symmetric universe proposed in [11–15] and
+field (including the vast hierarchy between the Higgs and        will be detailed in a forthcoming paper [53].
+                                                                                                                        4
+
+   In our discussion above, we emphasized that the ac-              dimension zero fields. For example, the operator
+tion (5) for dimension zero fields in flat spacetime is             eigϕ , with ϕ normalized as above, has a mass scal-
+invariant under the local gauge symmetry ϕ → ϕ + χ                  ing dimension of g 2 /(16π 2 ). This four dimensional
+where χ is any harmonic function of the spacetime co-               mechanism is the analog of that used in string the-
+ordinates. This gauge symmetry was helpful in seeing                ory to build dimensionful vertex operators by ex-
+that the quantum theory defined by (5), despite its in-             ponentiating dimensionless world sheet coordinates
+volving four derivatives, is free of ghost instabilities and        (see e.g., Ref. [55]). An enticing possibility is that
+in fact possesses a unique physical state namely the vac-           an interacting, dimension one Higgs scalar doublet
+uum. When generalizing this result to FRW cosmology,                can be built in this way from dimension zero fields
+note that all such cosmologies are locally conformally flat         and other standard model operators. (For other
+(see, e.g., Ref. [54]). Hence, in suitable coordinates, the         related ideas, see Ref. [56].)
+action again reduces to (5) and possesses the same local
+gauge symmetry. Again, all local, gauge invariant oper-
+                                                                  • Why 36?
+ators commute so there is a unique physical state.
+                                                                    As yet, we have no conclusive answer. However,
+                                                                    we hope the reader will indulge us in a little nu-
+                     DISCUSSION
+                                                                    merology, which may be suggestive. From the par-
+                                                                    ticle physics viewpoint, dimension zero scalars can
+  In summary, we have pointed out that a set of 36                  be inserted as a “phase” for every Weyl fermion,
+conformally-coupled dimension-zero scalar fields:                   ψa → eiϕa ψa , a = 1, . . . 48. The theory would then
+   1. cancels the vacuum energy,                                    be invariant under shifts ϕa → ϕa + χa provided
+                                                                    ψa → e−iχa ψa . This is in fact the “gradient model”
+   2. cancels both terms in the Weyl anomaly,                       (for a single fermion) of Bogoliubov et al. [21]. Ap-
+   3. does so only for precisely three generations of stan-         plying this to the Dirac Lagrangian for standard
+      dard model fermion,                                           model fermions, SU (3)×SU (2)×U (1) gauge trans-
+                                                                    formations allow us to remove 12 phases, at linear
+   4. provides a new source of primordial, nearly scale             order, so only 36 gauge invariant, dimension zero
+      invariant scalar perturbations, and                           scalars remain. Adding the action (5) for each of
+                                                                    these, thus making them dynamical, produces an
+   5. achieves all this without introducing any new local
+                                                                    interesting model. Similarly, when gravity is for-
+      degrees of freedom or particles.
+                                                                    mulated as a gauge theory, a basic quantity is the
+Using dimension zero fields to restore Weyl invariance              field strength associated with the spin connection.
+lends support to our recent efforts to resolve and de-              This is a spacetime two form, in the adjoint repre-
+scribe the Big Bang singularity [11–16]. When the trace             sentation of SO(3, 1) or SO(4). As such, it has 36
+of the stress tensor is zero, the Friedmann equation im-            components. For nice reviews, see Refs. [57, 58].
+plies that the scale factor of the universe vanishes lin-
+early in conformal time. Hence the big bang is an ana-
+                                                                  • We have only considered quantum fields in a fixed
+lytic, conformal zero of the metric and one can impose
+                                                                    background spacetime (or, more correctly, a fixed
+Dirichlet or Neumann boundary conditions on all fields
+                                                                    conformal/Weyl class of background spacetimes).
+there, in a manner which respects CPT and CT symme-
+                                                                    Including dynamical spacetime is essential and,
+try [11, 13, 16]. Second, the uniqueness of the vacuum
+                                                                    most likely, will require going beyond the Euclidean
+state of the dimension-zero scalars provides a strong basis
+                                                                    approach employed here.
+for a theory of primordial perturbations that is simpler,
+more predictive and less adjustable than inflation [53].
+   Understandably, we find this idea very intriguing. But         Acknowledgements. We thank Sam Bateman, Paul
+let us end by emphasizing some important unanswered            Davies, Luigi Del Debbio, Michael Duff, Kurt Hinter-
+questions:                                                     bichler, Arkady Tseytlin, Grigory Volovik, and Roman
+                                                               Zwicky for helpful discussions and feedback. Research
+   • As mentioned above, the cancellation of all these         at Perimeter Institute is supported by the Government
+     gravitational anomalies requires that the Higgs field     of Canada, through Innovation, Science and Economic
+     is composite or emergent. Can this work in a way          Development, Canada and by the Province of Ontario
+     that agrees with the observed properties of the           through the Ministry of Research, Innovation and Sci-
+     Higgs field and electroweak symmetry breaking?            ence. The work of NT is supported by the STFC Consol-
+      As pointed out by Bogoliubov et al. (see Ch. 10,         idated Grant ‘Particle Physics at the Higgs Centre’ and
+      p. 432 of Ref. [21]), fields of nonzero scaling di-      by the Higgs Chair of Theoretical Physics at the Univer-
+      mensions can be obtained by exponentiating free          sity of Edinburgh.
+                                                                                                                             5
+
+                                                                       Publishers, Moscow (1987).
+                                                                  [22] S. Bateman, L. Boyle and N. Turok (in preparation,
+                                                                       2022).
+ [1] M.E. Peskin and D.V. Schroeder, An Introduction to           [23] S. W. Hawking and T. Hertog, “Living with ghosts,”
+     Quantum Field Theory, Westview Press (1995).                      Phys. Rev. D 65, 103515 (2002) [arXiv:hep-th/0107088
+ [2] See, e.g., J. A. Minahan, P. Ramond and R. C. Warner,             [hep-th]].
+     “A Comment on Anomaly Cancellation in the Standard           [24] D. M. Capper, M. J. Duff and L. Halpern, “Photon cor-
+     Model,” Phys. Rev. D 41, 715 (1990)                               rections to the graviton propagator,” Phys. Rev. D 10,
+ [3] H. Weyl, “Gravitation and Elektrizität,” Sitzungsber. der        461-467 (1974)
+     Kön. Preuss. Akad. der Wiss. zu Berlin, 465-480 (1918).     [25] D. M. Capper and M. J. Duff, “The One Loop Neutrino
+ [4] C. Brans and R. H. Dicke, “Mach’s principle and a rel-            Contribution to the Graviton Propagator,” Nucl. Phys.
+     ativistic theory of gravitation,” Phys. Rev. 124, 925-935         B 82, 147-154 (1974)
+     (1961)                                                       [26] D. M. Capper and M. J. Duff, “Trace anomalies in dimen-
+ [5] R. H. Dicke, “Mach’s principle and invariance under               sional regularization,” Nuovo Cim. A 23, 173-183 (1974)
+     transformation of units,” Phys. Rev. 125, 2163-2167          [27] S. Deser and P. van Nieuwenhuizen, “One Loop Di-
+     (1962)                                                            vergences of Quantized Einstein-Maxwell Fields,” Phys.
+ [6] G. ’t Hooft, “A class of elementary particle models with-         Rev. D 10, 401 (1974)
+     out any adjustable real parameters,” Found. Phys. 41,        [28] S. M. Christensen and S. A. Fulling, “Trace Anomalies
+     1829-1856 (2011) [arXiv:1104.4543 [gr-qc]].                       and the Hawking Effect,” Phys. Rev. D 15, 2088-2104
+ [7] G. ’t Hooft, “Local Conformal Symmetry: the Miss-                 (1977)
+     ing Symmetry Component for Space and Time,”                  [29] T. S. Bunch, P. C. W, Davies. “Stress tensor and confor-
+     [arXiv:1410.6675 [gr-qc]].                                        mal anomalies for massless fields in a Robertson-Walker
+ [8] G. ’t Hooft, “Local conformal symmetry in black holes,            universe,” Proc. Royal Soc. London A 356, no. 1687,
+     standard model, and quantum gravity,” Int. J. Mod.                569-574 (1977).
+     Phys. D 26, no.03, 1730006 (2016)                            [30] L. S. Brown, “Stress Tensor Trace Anomaly in a Grav-
+ [9] S. Weinberg, “The Cosmological Constant Problem,”                 itational Metric: Scalar Fields,” Phys. Rev. D 15, 1469
+     Rev. Mod. Phys. 61, 1-23 (1989)                                   (1977)
+[10] M. J. Duff, “Twenty years of the Weyl anomaly,”              [31] L. S. Brown and J. P. Cassidy, “Stress Tensor Trace
+     Class.     Quant.    Grav.     11,    1387-1404    (1994)         Anomaly in a Gravitational Metric: General Theory,
+     [arXiv:hep-th/9308075 [hep-th]].                                  Maxwell Field,” Phys. Rev. D 15, 2810 (1977)
+[11] L. Boyle, K. Finn and N. Turok, “CPT-Symmetric Uni-          [32] J. S. Dowker and R. Critchley, “The Stress Tensor Con-
+     verse,” Phys. Rev. Lett. 121, no.25, 251301 (2018)                formal Anomaly for Scalar and Spinor Fields,” Phys.
+     [arXiv:1803.08928 [hep-ph]].                                      Rev. D 16, 3390 (1977)
+[12] L. Boyle, K. Finn and N. Turok, “The Big Bang, CPT,          [33] M. J. Duff, “Observations on Conformal Anomalies,”
+     and neutrino dark matter,” Annals Phys. 438, 168767               Nucl. Phys. B 125, 334-348 (1977)
+     (2022) [arXiv:1803.08930 [hep-ph]].                          [34] S. M. Christensen and M. J. Duff, “Axial and Conformal
+[13] L. Boyle and N. Turok, “Two-Sheeted Universe, Analyt-             Anomalies for Arbitrary Spin in Gravity and Supergrav-
+     icity and the Arrow of Time,” [arXiv:2109.06204 [hep-             ity,” Phys. Lett. B 76, 571 (1978)
+     th]].                                                        [35] S. M. Christensen and M. J. Duff, “New Gravitational In-
+[14] N. Turok and L. Boyle, “Gravitational entropy                     dex Theorems and Supertheorems,” Nucl. Phys. B 154,
+     and the flatness, homogeneity and isotropy puzzles,”              301-342 (1979)
+     [arXiv:2201.07279 [hep-th]].                                 [36] S. W. Hawking and C. N. Pope, “Symmetry Breaking by
+[15] L. Boyle and N. Turok, “Thermodynamic solution of the             Instantons in Supergravity,” Nucl. Phys. B 146, 381-392
+     homogeneity, isotropy and flatness puzzles (and a clue to         (1978)
+     the cosmological constant),” [arXiv:2210.01142 [gr-qc]].     [37] T. Yoneya, “Background Metric in Supergravity Theo-
+[16] L. Boyle, M. Teuscher and N. Turok, “The Big Bang                 ries,” Phys. Rev. D 17, 2567 (1978)
+     as a Mirror: a Solution of the Strong CP Problem,”           [38] P. K. Townsend and P. van Nieuwenhuizen, “Anomalies,
+     [arXiv:2208.10396 [hep-ph]].                                      Topological Invariants and the Gauss-Bonnet Theorem
+[17] N. D. Birrell and P. C. W. Davies, Quantum fields in              in Supergravity,” Phys. Rev. D 19, 3592 (1979)
+     curved space, Cambridge University Press (1984).             [39] R. E. Kallosh, “Selfduality in Superspace,” Nucl. Phys.
+[18] V. Mukhanov and S. Winitzki, Introduction to quantum              B 165, 119 (1980)
+     effects in gravity, Cambridge University Press (2007).       [40] H. Nicolai and P. K. Townsend, “Anomalies and Super-
+[19] R. Penrose, “Conformal Treatment of Infinity,” in Rela-           symmetric Regularization by Dimensional Reduction,”
+     tivity, Groups and Topology, Eds. C. DeWitt and B.S. De-          Phys. Lett. B 93, 111-115 (1980)
+     Witt, Gordon and Breach, London (1964); republished as       [41] H. Nicolai and P. K. Townsend, “N=3 Supersymme-
+     Gen. Rel. and Grav. 43, 901 (2011) doi:10.1007/s10714-            try Multiplets with Vanishing Trace Anomaly: Building
+     010-1110-5.                                                       Blocks of the N>3 Supergravities,” Phys. Lett. B 98,
+[20] E. S. Fradkin and A. A. Tseytlin, “One Loop Beta Func-            257-260 (1981)
+     tion in Conformal Supergravities,” Nucl. Phys. B 203,        [42] E. S. Fradkin and A. A. Tseytlin, “Conformal Anomaly
+     157-178 (1982)                                                    in Weyl Theory and Anomaly Free Superconformal The-
+[21] N. N. Bogolubov, A. A. Logunov, A. I. Oksak and                   ories,” Phys. Lett. B 134, 187 (1984)
+     I. T. Todorov, General Principles of Quantum Field           [43] G. W. Gibbons and H. Nicolai, “One Loop Effects on the
+     Theory, Kluwer Academic Publishers, Dordrecht (1990).             Round Seven Sphere,” Phys. Lett. B 143, 108-114 (1984)
+     Translation of the original Russian monograph, Nauka         [44] M. J. Duff, “Ultraviolet divergences in extended super-
+                                                                                                                            6
+
+     gravity,” [arXiv:1201.0386 [hep-th]].                           String Theory,” TASI 1988, p. 795, Princeton preprint
+[45] K. A. Meissner and H. Nicolai, “Conformal Anomalies             89-0232.
+     and Gravitational Waves,” Phys. Lett. B 772, 169-173       [53] L. Boyle and N. Turok, in preparation (2021).
+     (2017)s [arXiv:1607.07312 [gr-qc]].                        [54] R. Penrose and W. Rindler, “Spinors and Space-Time
+[46] P. B. Gilkey, “The spectral geometry of the higher order        Vol. 2,” Cambridge University Press (1988), p. 229, Prop.
+     Laplacian,” Duke Math. Journal 47 (3), 511-528 (1980).          8.2.2..
+[47] R. J. Riegert, “A Nonlocal Action for the Trace            [55] M. B. Green, J. H. Schwarz and E. Witten, “Super-
+     Anomaly,” Phys. Lett. B 134, 56-60 (1984)                       string Theory Vol. 1: Introduction,” Cambridge Univer-
+[48] V. P. Gusynin, “New Algorithm for Computing the Co-             sity Press (2012), p. 41.
+     efficients in the Heat Kernel Expansion,” Phys. Lett. B    [56] J. Miller, G. E. Volovik and M. A. Zubkov, “Funda-
+     225, 233-239 (1989)                                             mental scalar field with zero dimension from anomaly
+[49] C. T. Hill, “Conjecture on the physical implications of         cancellations,” Phys. Rev. D 106, no.1, 015021 (2022)
+     the scale anomaly,” [arXiv:hep-th/0510177 [hep-th]].            [arXiv:2202.05726 [hep-th]].
+[50] E. Mottola, “Scalar Gravitational Waves in the Effec-      [57] M. Celada, D. González and M. Montesinos, “BF grav-
+     tive Theory of Gravity,” JHEP 07, 043 (2017) [erratum:          ity,” Class. Quant. Grav. 33, no.21, 213001 (2016)
+     JHEP 09, 107 (2017)] [arXiv:1606.09220 [gr-qc]].                [arXiv:1610.02020 [gr-qc]].
+[51] C. G. Callan, Jr., E. J. Martinec, M. J. Perry and         [58] K. Krasnov, Formulations of General Relativity, Cam-
+     D. Friedan, “Strings in Background Fields,” Nucl. Phys.         bridge University Press, 2020,
+     B 262, 593-609 (1985)
+[52] C. G. Callan and L. Thorlacius, “Sigma Models and
+

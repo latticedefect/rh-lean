@@ -1,0 +1,23 @@
+{
+  "diagnostics": {
+    "partial": false,
+    "still_elaborating_lines": null,
+    "success": true,
+    "timed_out": false,
+    "items": [],
+    "failed_dependencies": [],
+    "isError": false
+  },
+  "lean_verify": {
+    "RHClose.coordinate_sq_bound_of_scaled_inverse": {
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "warnings": [],
+      "isError": false
+    },
+    "RHClose.mem_quadraticShell_iff_of_scaled_inverse": {
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "warnings": [],
+      "isError": false
+    }
+  }
+}

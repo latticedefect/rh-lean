@@ -1,0 +1,151 @@
+{
+  "checks": {
+    "P-130a multiplicity >= 2 present in extension": true,
+    "P-130b any 24-block beyond 383": false
+  },
+  "data": {
+    "golden": [
+      {
+        "p": 1319,
+        "H": 111,
+        "h_minus_p": 45,
+        "mod4": 3,
+        "mod5": 4,
+        "mod8": 7,
+        "mod12": 11,
+        "gold_multiplicity": 3,
+        "factor_degrees": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          33,
+          69
+        ]
+      },
+      {
+        "p": 1459,
+        "H": 122,
+        "h_minus_p": 11,
+        "mod4": 3,
+        "mod5": 4,
+        "mod8": 3,
+        "mod12": 7,
+        "gold_multiplicity": 1,
+        "factor_degrees": [
+          1,
+          2,
+          48,
+          71
+        ]
+      },
+      {
+        "p": 1657,
+        "H": 138,
+        "h_minus_p": 16,
+        "mod4": 1,
+        "mod5": 2,
+        "mod8": 1,
+        "mod12": 1,
+        "gold_multiplicity": 1,
+        "factor_degrees": [
+          1,
+          2,
+          63,
+          72
+        ]
+      },
+      {
+        "p": 1811,
+        "H": 152,
+        "h_minus_p": 23,
+        "mod4": 3,
+        "mod5": 1,
+        "mod8": 3,
+        "mod12": 11,
+        "gold_multiplicity": 1,
+        "factor_degrees": [
+          1,
+          1,
+          2,
+          50,
+          98
+        ]
+      },
+      {
+        "p": 1831,
+        "H": 153,
+        "h_minus_p": 19,
+        "mod4": 3,
+        "mod5": 1,
+        "mod8": 7,
+        "mod12": 7,
+        "gold_multiplicity": 1,
+        "factor_degrees": [
+          1,
+          2,
+          65,
+          85
+        ]
+      },
+      {
+        "p": 2039,
+        "H": 171,
+        "h_minus_p": 45,
+        "mod4": 3,
+        "mod5": 4,
+        "mod8": 7,
+        "mod12": 11,
+        "gold_multiplicity": 3,
+        "factor_degrees": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          61,
+          99
+        ]
+      },
+      {
+        "p": 2293,
+        "H": 191,
+        "h_minus_p": 14,
+        "mod4": 1,
+        "mod5": 3,
+        "mod8": 5,
+        "mod12": 1,
+        "gold_multiplicity": 1,
+        "factor_degrees": [
+          1,
+          2,
+          92,
+          96
+        ]
+      }
+    ],
+    "scan_count": "182",
+    "nongolden_mod4_counts": {
+      "1": 87,
+      "3": 88
+    },
+    "golden_list": [
+      1319,
+      1459,
+      1657,
+      1811,
+      1831,
+      2039,
+      2293
+    ],
+    "runtime_seconds": 233.47447109222412
+  },
+  "params": {
+    "pmin": "1201",
+    "pmax": "2600"
+  },
+  "all_pass": false
+}

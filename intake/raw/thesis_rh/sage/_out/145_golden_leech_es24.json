@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "A0 sigma preserves the Gram (sig^T C sig = C)": true,
+    "A1 sigma = Coxeter^6 has order 5": true,
+    "A2 sigma fixed-point-free (1 not an eigenvalue)": true,
+    "A3 theta minpoly = x^2 + x - 1": true,
+    "A3 theta Gram-symmetric (G*th = th^T*G)": true,
+    "A3 golden pair spectrum: charpoly = (x^2+x-1)^4": true,
+    "A4 n0-marginal = Theta_E8 (240, 2160, 6720 at q = 2,4,6)": true,
+    "A5 L1 kissing = 120 (Nebe table wt 2)": true,
+    "B1 Leech generator rank 24": true,
+    "B2 Leech Gram integral even": true,
+    "B3 Leech det = 1": true,
+    "B4 Leech min 4, kissing 196560": true,
+    "B5 order-5 fpf automorphism found (charpoly Phi5^6)": true,
+    "B6 theta minpoly = x^2 + x - 1": true,
+    "B6 theta Gram-symmetric (G*th = th^T*G)": true,
+    "B6 golden pair spectrum: charpoly = (x^2+x-1)^12": true,
+    "B7 L1 kissing = 37800 at min(trQ) within the norm-4 shell": true
+  },
+  "data": {
+    "E8": {
+      "theta_minpoly": "x^2 + x - 1",
+      "n0_marginal": {
+        "2": "240",
+        "4": "2160",
+        "6": "6720",
+        "8": "17520"
+      },
+      "L1_min_n1": 4,
+      "L1_kissing": 120,
+      "pairs_low": {
+        "(2, 4)": 120,
+        "(2, 6)": 120,
+        "(4, 6)": 120,
+        "(4, 8)": 600,
+        "(4, 10)": 720,
+        "(4, 12)": 600,
+        "(4, 14)": 120,
+        "(6, 10)": 720,
+        "(6, 12)": 1200,
+        "(6, 14)": 1440,
+        "(6, 16)": 1440,
+        "(6, 18)": 1200
+      }
+    },
+    "leech_sigma": {
+      "found": true,
+      "n_qfauto_gens": 2,
+      "word_step": "2002"
+    },
+    "leech_golden": {
+      "theta_minpoly": "x^2 + x - 1",
+      "n1_dist_norm4_shell": {
+        "8": "37800",
+        "10": "120960",
+        "12": "37800"
+      }
+    },
+    "runtime_seconds": 16.719127893447876
+  }
+}

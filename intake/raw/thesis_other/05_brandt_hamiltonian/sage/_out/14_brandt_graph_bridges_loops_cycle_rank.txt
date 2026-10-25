@@ -1,0 +1,18 @@
+B_2(167) undirected multigraph structure
+vertices                 : 15
+row sums                 : [3]
+diagonal (loops)         : [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+loop vertices {v: w}     : {0: 1, 12: 2, 14: 1}
+loop weight sum          : 4
+support edges            : 19
+edges with multiplicity  : 22
+multi-edges {(i,j): m}   : {(0, 1): 2, (2, 11): 3}
+connected                : True
+simple-graph bridges     : [(0, 1), (9, 12), (2, 11)]
+multigraph bridges       : [(9, 12)]
+row 9                    : [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0]
+row 12                   : [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0]
+block minus v12: V=14 E(mult)=21 bridges=[]
+cycle rank (support)     : E-V+1 = 5
+cycle rank (mult)        : E-V+1 = 8
+cycle rank (mult+loops)  : 12

@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "phi = 2 cos(pi/5)": true,
+    "phi_minpoly_x^2-x-1": true,
+    "pi = 5*arccos(phi/2)": true,
+    "euler_with_derived_pi: e^{i*5*arccos(phi/2)} = -1": true,
+    "G^2 = e^{i pi} * phi^2 = -phi^2": true,
+    "pentagon_5_x_(pi/5)=pi": true,
+    "pi/5_is_36deg": true
+  },
+  "pi": "3.1415926535897932384626433832795029",
+  "pi_derived": "3.1415926535897932384626433832795029",
+  "all_pass": true
+}

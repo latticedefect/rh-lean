@@ -1,0 +1,24 @@
+{
+  "R_shells": {
+    "2*r5 + 6": 120,
+    "4": 120
+  },
+  "Pi_shells": {
+    "4": 120,
+    "-2*r5 + 6": 120
+  },
+  "R_RRt_scalar": "r5 + 5",
+  "R_conformal": true,
+  "Pi_PiPit_scalar": "-r5 + 5",
+  "Pi_conformal": true,
+  "galois_R_shells_eq_Pi_shells": true,
+  "ratio_R": "1/2*r5 + 3/2",
+  "ratio_Pi": "1/2*r5 + 3/2",
+  "g2": "1/2*r5 + 3/2",
+  "fieldnorm_R": [
+    "16"
+  ],
+  "fieldnorm_Pi": [
+    "16"
+  ]
+}

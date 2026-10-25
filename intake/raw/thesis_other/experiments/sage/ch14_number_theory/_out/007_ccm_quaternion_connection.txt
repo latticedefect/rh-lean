@@ -1,0 +1,72 @@
+(A) Hecke traces Tr(T_ell | S_2(Gamma_0(167))) at small primes
+    These are the cuspidal traces = sigma_1(B_ell) - (ell+1)
+
+     ell   Tr(B_ell)  ell+_sage_const_1   cusp trace
+    ----  ----------   -----  ----------
+       2           4       3           1
+       3           6       4           2
+       5           8       6           2
+       7          14       8           6
+      11          12      12           0
+      13          18      14           4
+      17          16      18          -2
+      19          20      20           0
+      23          26      24           2
+      29          32      30           2
+
+(B) Von Mangoldt weighted Hecke trace sum (the W_p input)
+    sum_{p<=x} log(p) * Tr(T_p | S_2)
+
+    x =   4: sum =     2.890372
+    x =   8: sum =    17.784708
+    x =  14: sum =    28.044506
+    x =  30: sum =    35.383659
+    x =  50: sum =   159.335248
+
+(C) Photon (democratic) Hecke expectations <1|T_ell|1>
+    <1|T_2|1> =   3.000000  (should be (ell+1)/15 * 15 = 3)
+    <1|T_3|1> =   4.000000  (should be (ell+1)/15 * 15 = 4)
+    <1|T_5|1> =   6.000000  (should be (ell+1)/15 * 15 = 6)
+    <1|T_7|1> =   8.000000  (should be (ell+1)/15 * 15 = 8)
+    <1|T_11|1> =  12.000000  (should be (ell+1)/15 * 15 = 12)
+    <1|T_13|1> =  14.000000  (should be (ell+1)/15 * 15 = 14)
+
+(D) Walk-count generating function (the Ihara zeta)
+    log Z_I(u) = sum_{k>=1} NB_k * u^k / k
+
+      k     sigma_k   NB_k (approx)
+    ---  ----------  --------------
+      1           4
+      2          50
+      3          34
+      4         278
+      5         284
+      6        1844
+      7        2440
+      8       13342
+
+(E) Brandt eigenvector inner products with democratic vector
+    If the CCM delta_N = (1/sqrt(L)) sum V_n approximates
+    evaluation at lambda, and the Brandt photon eigenvector
+    is (1,...,1)/sqrt(15), these should be related.
+
+    lambda =  +3.000000  [Eis]  |<demo|v>| = 1.000000
+    lambda =  +2.639327  [cusp]  |<demo|v>| = 0.093110
+    lambda =  +2.411599  [cusp]  |<demo|v>| = 0.113682
+    lambda =  +1.859707  [cusp]  |<demo|v>| = 0.078485
+    lambda =  +1.604238  [cusp]  |<demo|v>| = 0.020535
+    lambda =  +1.559353  [cusp]  |<demo|v>| = 0.042209
+    lambda =  +0.618034  [cusp]  |<demo|v>| = 0.000000
+    lambda =  +0.466291  [cusp]  |<demo|v>| = 0.045114
+    lambda =  -0.068250  [cusp]  |<demo|v>| = 0.140987
+    lambda =  -0.977398  [cusp]  |<demo|v>| = 0.127837
+    lambda =  -1.189287  [cusp]  |<demo|v>| = 0.025982
+    lambda =  -1.326316  [cusp]  |<demo|v>| = 0.116852
+    lambda =  -1.618034  [cusp]  |<demo|v>| = 0.000000
+    lambda =  -2.430348  [cusp]  |<demo|v>| = 0.077067
+    lambda =  -2.548916  [cusp]  |<demo|v>| = 0.047387
+
+(F) Eichler-Selberg trace formula at level 167
+    Tr(T_2 | S_2(Gamma_0(167))) = cuspidal trace of B_2(167)
+    = 4 - 3 = 1
+    = sigma_1 - (q+1) = 4 - 3 = 1

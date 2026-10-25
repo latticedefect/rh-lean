@@ -1,0 +1,16 @@
+[p=50021    50.1s] H = 4169; Hecke matrices T_2, T_3 computed
+[p=50021    50.5s] u = 2 * monodromy weights; sum 1/u = 12505/6, (p-1)/24 = 12505/6: True; unit counts present [2, 6]
+[p=50021    95.6s] E q=2: {'M_q = T_q diag(u) symmetric': True, 'T_q 1 = (q+1) 1': True, 'eig_max': 2.9999999999999902, 'eig_min': -2.823250316078099, 'photon_eig (largest |lambda|)': 2.9999999999999902, 'second_largest_|lambda|': 2.827438043663923, 'ramanujan_bound 2 sqrt q': 2.8284271247461903, 'inertia_scalar (n+, n0, n-) numeric': [4168, 0, 1], 'margin min|4q - lambda^2|': 0.005594109241927825, 'inertia_doubled_2x2 (n+, n0, n-)': [8336, 0, 1]}
+[p=50021   139.3s] E q=3: {'M_q = T_q diag(u) symmetric': True, 'T_q 1 = (q+1) 1': True, 'eig_max': 4.000000000000009, 'eig_min': -3.457523705335198, 'photon_eig (largest |lambda|)': 4.000000000000009, 'second_largest_|lambda|': 3.4617684248657303, 'ramanujan_bound 2 sqrt q': 3.4641016151377544, 'inertia_scalar (n+, n0, n-) numeric': [4168, 0, 1], 'margin min|4q - lambda^2|': 0.01615937260264033, 'inertia_doubled_2x2 (n+, n0, n-)': [8336, 0, 1]}
+[p=50021   139.4s] F: CM cells [927, 928, 1609] (units [2, 2, 2]), window N = 463
+[p=50021   200.0s] F: 12507 theta columns to n = 463
+[p=50021   200.1s] F checks: max|T_q[b, x_k] - M(q)_{b,x_k}/u_{x_k}| = 0 (q = 2, 3); M(1) diag at cells - u: 0
+[p=50021   245.3s] F photon done
+[p=50021   249.2s] F P0 done
+[p=50021   252.6s] F Peta done
+[p=50021   252.6s] F: {'N': 463, 'CM': [927, 928, 1609], 'checks': {'T_q vs theta columns': 0.0, 'M(1) at cells': 0.0}, 'photon: T_q 1 = (q+1) 1': True, 'photon E max|imag|': 0.0, 'photon Pen2 max|imag|': 0.0, 'photon Pen3 max|imag|': 0.0, 'photon E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [1, 461, 0], 'photon Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [0, 461, 1], 'photon Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [0, 461, 1], 'P0: max|<P,B(n)P> - G_r(n)| n<N': 0.0, 'P0 E max|imag|': 0.0, 'P0 Pen2 max|imag|': 0.0, 'P0 Pen3 max|imag|': 0.0, 'P0 E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [461, 1, 0], 'P0 Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [460, 1, 1], 'P0 Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [460, 1, 1], 'Peta: max|<P,B(n)P> - G_r(n)| n<N': 8.127396617584073e-17, 'Peta E max|imag|': 1.7763568394002505e-14, 'Peta Pen2 max|imag|': 1.5631940186722204e-13, 'Peta Pen3 max|imag|': 2.7844393457598926e-13, 'Peta E orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [462, 0, 0], 'Peta Pen2 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [462, 0, 0], 'Peta Pen3 orbit-Gram inertia (n+,n0,n-) tol 1e-9 rel': [462, 0, 0]}
+[p=50021   252.6s] wrote pencil_level_50021.json
+
+real	4m16.681s
+user	3m54.362s
+sys	2m13.258s

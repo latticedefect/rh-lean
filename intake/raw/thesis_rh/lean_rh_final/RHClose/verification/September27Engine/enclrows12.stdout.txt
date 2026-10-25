@@ -1,0 +1,4 @@
+start RHClose.BandEnclRows1 cap=6GB pid=30334
+start RHClose.BandEnclRows2 cap=6GB pid=30335
+{"arg": "RHClose.BandEnclRows1", "cap_gb": 6, "status": "exited", "returncode": 0, "peak_rss_gb": 0.985, "secs": 14.1}
+{"arg": "RHClose.BandEnclRows2", "cap_gb": 6, "status": "exited", "returncode": 0, "peak_rss_gb": 0.996, "secs": 14.3}

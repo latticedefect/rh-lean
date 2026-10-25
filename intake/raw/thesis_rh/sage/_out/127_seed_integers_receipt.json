@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "P-127a 5*7*13 | both d24 assembly constants": true,
+    "P-127a ratio of assembly constants = 432": true,
+    "P-127a 4095 = 5*7*9*13": true,
+    "P-127a 117 = 9*13": true,
+    "P-127a 156 = 12*13": true,
+    "P-127a 16380 = 4*5*7*9*13": true,
+    "P-127a 29 | 928 and 29 | 464": true,
+    "P-127a assembly = 4*kernel consts": true,
+    "d8: 8640 = 12^3*5 and 240 = E8 kissing": true,
+    "P-127b varphi numerator constant term = 0": true,
+    "d8 seed = 720^2 q^2 + ... (c0 = c1 = 0, c2 = 518400)": true
+  },
+  "data": {
+    "factorizations": {
+      "assembly_a_d24": "2^10 * 3^5 * 5 * 7 * 13",
+      "assembly_b_d24": "2^6 * 3^2 * 5 * 7 * 13",
+      "AKernel_const": "2^8 * 3^5 * 5 * 7 * 13",
+      "BKernel_const": "2^4 * 3^2 * 5 * 7 * 13",
+      "f_at_sqrt2_den": "2^2 * 3 * 13",
+      "fprime_at_2_den": "2^2 * 3^2 * 5 * 7 * 13",
+      "fprime_sqrt2_den": "3^2 * 5 * 7 * 13",
+      "fhatprime_sqrt2_den": "3^2 * 13",
+      "a_at_sqrt2_num": "2^8 * 3^4 * 5 * 7",
+      "aprime_sqrt2_num": "2^9 * 3^4 * 107",
+      "aprime_2_num": "2^7 * 3^3",
+      "bprime_sqrt2_num": "2^5 * 29",
+      "bprime_2_num": "2^3",
+      "d8_assembly_a": "2^6 * 3^3 * 5",
+      "d8_assembly_b": "2^4 * 3 * 5"
+    },
+    "varphi_numerator_coeffs": [
+      "0",
+      "0",
+      "0",
+      "-3657830400",
+      "-138997555200",
+      "-2567796940800",
+      "-27477621964800",
+      "-203324160614400",
+      "-1155903669043200",
+      "-5339174090342400"
+    ],
+    "d8_seed_coeffs": [
+      "0",
+      "0",
+      "518400",
+      "18662400",
+      "255052800",
+      "1870387200",
+      "9760435200",
+      "38755584000",
+      "129782476800",
+      "372202905600"
+    ],
+    "varphi_pole_order_at_infty": -1,
+    "N_order_at_q0": 3,
+    "runtime_seconds": 0.056845903396606445
+  },
+  "all_pass": true
+}

@@ -1,0 +1,17 @@
+dim odd sector = tr P_- = 2
+  k =  1 : tr(B^k | odd) = -1      Lucas L_1 = phi^k + (-1/phi)^k = 1       equal: False
+  k =  2 : tr(B^k | odd) = 3       Lucas L_2 = phi^k + (-1/phi)^k = 3       equal: True
+  k =  3 : tr(B^k | odd) = -4      Lucas L_3 = phi^k + (-1/phi)^k = 4       equal: False
+  k =  4 : tr(B^k | odd) = 7       Lucas L_4 = phi^k + (-1/phi)^k = 7       equal: True
+  k =  5 : tr(B^k | odd) = -11     Lucas L_5 = phi^k + (-1/phi)^k = 11      equal: False
+  k =  6 : tr(B^k | odd) = 18      Lucas L_6 = phi^k + (-1/phi)^k = 18      equal: True
+  k =  7 : tr(B^k | odd) = -29     Lucas L_7 = phi^k + (-1/phi)^k = 29      equal: False
+  k =  8 : tr(B^k | odd) = 47      Lucas L_8 = phi^k + (-1/phi)^k = 47      equal: True
+  k =  9 : tr(B^k | odd) = -76     Lucas L_9 = phi^k + (-1/phi)^k = 76      equal: False
+  k = 10 : tr(B^k | odd) = 123     Lucas L_10 = phi^k + (-1/phi)^k = 123     equal: True
+=> the 47 of eta_B is tr(B^8) on the CPT-odd sector: True
+prefactor sigma_1 + n_c/(sigma_1 Z_A) = 4 + 3/48 = 65/16 ; sigma_1 Z_A = 48 = n_1/2 (Ch4 4.5.6 pt 1: n_F = sigma_1 Z_A)
+eta_B = (65/16) phi^-47 = 6.1146877e-10   (thesis Ch12: 0.09% from observation; comparison is Ch13 13.6.5)
+T_47 on the odd sector: trace = 14 ; charpoly of T_47|odd = (x - 7)^2
+   (Ch4 4.5.2: a_47(f_6) = 7 = b ; both golden forms share it if rational)
+wrote _out/92_*

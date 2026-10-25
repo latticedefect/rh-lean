@@ -1,0 +1,27 @@
+E₈ root count: 240
+15 supersingular types: 240/15 = 16
+16 = dim SO(10) half-spinor ✓
+
+C₃ color decomposition:
+  240 = 72 (neutral) + 168 (colored)
+  72 = 40 (D₅ dark) + 16 (S⁺) + 16 (S⁻)
+  168 = 3 × 56 (three colored E₇-fund)
+
+Charpoly split × 16 roots per type:
+  Eisenstein (1 type): 1×16 = 16 roots
+  Orbit-a (2 types): 2×16 = 32 roots
+  Orbit-b (12 types): 12×16 = 192 roots
+  Total: 16 + 32 + 192 = 240 = 240 ✓
+
+  orbit-a 32 = S⁺(16) + S⁻(16) = the chiral spinor pair
+  Each orbit-a type carries one half-spinor = one generation of SM matter
+  Eisenstein 16 = the photon/gauge sector (one set of 16 gauge modes)
+  orbit-b 192 = 12 × 16 = the 12 FCC kissing directions × 16 matter modes each
+  12 = Z_A = the FCC coordination
+
+  CROSS-CHECK:
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/miniconda/base/bin/sage-eval", line 11, in <module>
+    eval(compile(s,'<cmdline>','exec'))
+  File "<cmdline>", line 70, in <module>
+TypeError: unsupported format string passed to sage.rings.rational.Rational.__format__

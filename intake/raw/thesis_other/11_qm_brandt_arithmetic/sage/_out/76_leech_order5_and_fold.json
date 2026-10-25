@@ -1,0 +1,32 @@
+{
+ "leech": {
+  "n_min": 196560,
+  "basis_rank": 24,
+  "det_ok": true
+ },
+ "gens": 7,
+ "search": {
+  "tries": 31,
+  "traces": {
+   "4": 7,
+   "-6": 1
+  },
+  "found": true
+ },
+ "fold24": {
+  "golden_eq": true,
+  "product_min": 204.79999999999987,
+  "product_max": 256.0,
+  "product_rescaled": 3.199999999999998,
+  "shell_values": [
+   8.844582,
+   16.0,
+   23.155418
+  ],
+  "shell_counts": [
+   37800,
+   120960,
+   37800
+  ]
+ }
+}

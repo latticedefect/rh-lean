@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "RHClose/verification/September06PolyaMovingAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 15.289412125013769,
+  "source_sha256": "62e373ef8a26a37153efcaba74c4d5c55cdb5ad10bfe6663793a84cfd556689a",
+  "output_sha256": "8ca351ae03c986c15c3f41c2b4968d3e81627746173ef04d369073911b495f70",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 4096,
+  "cache_sha256": {}
+}

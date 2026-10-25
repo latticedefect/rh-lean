@@ -1,0 +1,53 @@
+==========================================================================
+071 v2: THE MP5 THROAT (canonical Myers-Perry, b = a)
+==========================================================================
+
+(0) vacuum spot-check of the canonical form (numeric, random points):
+   max|Ric| = 2.22e-15
+   => the canonical Myers-Perry (b = a) SOLVES the vacuum equations.
+   extremal structure at (m, a) = (2, 1): Delta = (r^2 - 1)^2 ;
+   r+ = a = 1 (a/r+ = 1) ; Omega_H = a/(r+^2 + a^2) = 1/2.
+
+(2) the near-horizon limit (series in eps; poles must cancel):
+   all 1/eps^2, 1/eps poles cancel (comoving Omega_H = 1/2 correct).
+   NH metric components (T, lam, th, pht, pst):
+     g[1,1] = 1/2/lam^2
+     g[2,2] = 2
+
+   NH vacuum check:
+   max|Ric_NH| = 3.55e-15
+   => the throat solves Ricci = 0 (computed, not cited).
+
+(3) the throat weights — the radial indicial equation:
+   indicial(h; n1, n2, th, LL) = -1/4*(3*n1^2*cos(th)^4 + 3*n2^2*sin(th)^4 - n1^2*cos(th)^2 - (2*(4*hh^2 + 3*n1*n2 - 2*LL - 4*hh)*cos(th)^2 + n2^2)*sin(th)^2)/(cos(th)^2*sin(th)^2)
+   [the th-dependence inside must be absorbed by the theta
+    eigenproblem; the h-quadratic's coefficients are read off:]
+   h^2 coeff: 2
+   h^1 coeff: -2
+   h^0 (at th = pi/4 reference): -1/4*n1^2 + 3/2*n1*n2 - 1/4*n2^2 - LL
+
+   THE SINGLET (n1 = n2 = 0, LL = 0):
+   h in [0, 1] — the pole pair, from the geometry.
+
+   CHARGED MODES (equal charges n1 = n2 = n; round-ladder LL):
+    n    LL    |  h_+, h_-                  | series
+    1     0  | 0.5000-0.5000i, 0.5000+0.5000i | PRINCIPAL (on-line)
+    1     8  | -1.4365+0.0000i, 2.4365+0.0000i | complementary/real
+    1    24  | -2.9278+0.0000i, 3.9278+0.0000i | complementary/real
+    2     0  | 0.5000-1.3229i, 0.5000+1.3229i | PRINCIPAL (on-line)
+    2     8  | 2.0000+0.0000i, -1.0000+0.0000i | complementary/real
+    2    24  | -2.7016+0.0000i, 3.7016+0.0000i | complementary/real
+    3     0  | 0.5000-2.0616i, 0.5000+2.0616i | PRINCIPAL (on-line)
+    3     8  | 0.5000-0.5000i, 0.5000+0.5000i | PRINCIPAL (on-line)
+    3    24  | -2.2839+0.0000i, 3.2839+0.0000i | complementary/real
+
+[JSON -> _out/071_mp5_throat.json]
+
+READING: stage 0-2 are computed-and-verified GR (canonical metric passes
+vacuum; the throat derived by explicit series and passes vacuum). Stage
+3's singlet pair and the charged dichotomy are the throat's spectral
+statement; theta-eigenvalues carried at reference values (exact
+spectrum = 071b). THE CLOSE-ON-THE-THROAT step (next): identify the
+principal-series weight measure of this throat with the CCM archimedean
+measure |Gamma(1/4 + it/2)|^2 (receipt 029's Lemma A-throat) — the arch
+work and the Myers-Perry family meeting at one object.

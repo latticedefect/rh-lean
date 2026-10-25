@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "P": "1009",
+      "brandt_height": 84,
+      "coherent_preserving_span_relative_error_norms": {
+        "coherent_vs_quarter_variance": 0.3288677224914177,
+        "orientation_vs_polya_energy": 0.3524522663712064
+      },
+      "cusp_degree_sum": "83",
+      "prime_power_teeth": 78,
+      "two_window_span_relative_error_norms": {
+        "clipped_coherent_vs_quarter_variance": 0.3406731427812384,
+        "clipped_orientation_vs_polya_energy": 0.36355294491313106
+      },
+      "windows": {
+        "smooth_even_bump": {
+          "brandt_q2_dirichlet": 0.01812551206120241,
+          "brandt_q2_dirichlet_over_polya_energy": 5.86720486329268,
+          "class_norm": 0.0055886660306537625,
+          "class_norm_over_lower_covariance": 0.9467673842101186,
+          "coherent_photon_energy": 2.930418303003293e-06,
+          "coherent_preserving_defect_over_polya_defect": 48.03375897559936,
+          "coherent_preserving_difference_square": 7.318094788790272e-05,
+          "coherent_preserving_orientation_over_polya_energy": 0.9282105693745214,
+          "coherent_preserving_trace_over_quarter_variance": 0.9049682898514032,
+          "half_normalized_coherent_over_quarter_variance": 0.8833260338157893,
+          "half_normalized_orientation_over_polya_energy": 1.194542296925482,
+          "lower_covariance": 0.005902892435734198,
+          "orientation_over_coherent_half": "1.35299045713028",
+          "orientation_photon_energy": 0.0017968393676807077,
+          "photon_clipped_half_coherent_over_quarter_variance": 0.8830887736515862,
+          "photon_clipped_half_orientation_over_polya_energy": 0.9037250046742463,
+          "polya_energy": 0.0030892925138172795,
+          "polya_energy_over_variance": 0.12506167606659274,
+          "polya_gap_defect": 1.523531562980067e-06,
+          "polya_variance": 0.024702151858034396,
+          "unscaled_coherent_trace": 0.010910026913736427,
+          "unscaled_orientation_energy": 0.007380581150659978
+        },
+        "u_squared_times_bump": {
+          "brandt_q2_dirichlet": 0.000755918254665105,
+          "brandt_q2_dirichlet_over_polya_energy": 6.147435869598914,
+          "class_norm": 0.0002311250304927292,
+          "class_norm_over_lower_covariance": 1.0675576475008361,
+          "coherent_photon_energy": 4.4472023166797735e-08,
+          "coherent_preserving_defect_over_polya_defect": 0.34964420941886426,
+          "coherent_preserving_difference_square": 1.5373222429366222e-06,
+          "coherent_preserving_orientation_over_polya_energy": 0.952303687420349,
+          "coherent_preserving_trace_over_quarter_variance": 0.9746519166417178,
+          "half_normalized_coherent_over_quarter_variance": 0.9629204147130405,
+          "half_normalized_orientation_over_polya_energy": 0.9496797622766112,
+          "lower_covariance": 0.00021649887575982,
+          "orientation_over_coherent_half": "1.02282225922156",
+          "orientation_photon_energy": 2.341009665731889e-06,
+          "photon_clipped_half_coherent_over_quarter_variance": 0.9628266456770255,
+          "photon_clipped_half_orientation_over_polya_energy": 0.9401607390876727,
+          "polya_energy": 0.00012296480527814347,
+          "polya_energy_over_variance": 0.12963533513475117,
+          "polya_gap_defect": 4.396818827606986e-06,
+          "polya_variance": 0.0009485438916042919,
+          "unscaled_coherent_trace": 0.000456686138738563,
+          "unscaled_orientation_energy": 0.00023355437408987414
+        }
+      }
+    },
+    {
+      "P": "1601",
+      "brandt_height": 134,
+      "coherent_preserving_span_relative_error_norms": {
+        "coherent_vs_quarter_variance": 0.16016036976478878,
+        "orientation_vs_polya_energy": 0.1786114511719083
+      },
+      "cusp_degree_sum": "133",
+      "prime_power_teeth": 117,
+      "two_window_span_relative_error_norms": {
+        "clipped_coherent_vs_quarter_variance": 0.1679509282164462,
+        "clipped_orientation_vs_polya_energy": 0.18596710517595308
+      },
+      "windows": {
+        "smooth_even_bump": {
+          "brandt_q2_dirichlet": 0.016324060599226767,
+          "brandt_q2_dirichlet_over_polya_energy": 5.284077349818832,
+          "class_norm": 0.006038157549479369,
+          "class_norm_over_lower_covariance": 0.9780948875146341,
+          "coherent_photon_energy": 5.936992531728816e-05,
+          "coherent_preserving_defect_over_polya_defect": 46.40843411309206,
+          "coherent_preserving_difference_square": 7.070471415977661e-05,
+          "coherent_preserving_orientation_over_polya_energy": 1.0001589280005003,
+          "coherent_preserving_trace_over_quarter_variance": 0.9777540975670835,
+          "half_normalized_coherent_over_quarter_variance": 0.9677692921597626,
+          "half_normalized_orientation_over_polya_energy": 1.795668800754739,
+          "lower_covariance": 0.006173386270142452,
+          "orientation_over_coherent_half": "1.85638748162142",
+          "orientation_photon_energy": 0.005015848532380497,
+          "photon_clipped_half_coherent_over_quarter_variance": 0.9629624295302643,
+          "photon_clipped_half_orientation_over_polya_energy": 0.9838569522576422,
+          "polya_energy": 0.0030892925138172795,
+          "polya_energy_over_variance": 0.12506167606659274,
+          "polya_gap_defect": 1.523531562980067e-06,
+          "polya_variance": 0.024702151858034396,
+          "unscaled_coherent_trace": 0.011952992009236456,
+          "unscaled_orientation_energy": 0.011094692366933735
+        },
+        "u_squared_times_bump": {
+          "brandt_q2_dirichlet": 0.0007618926275386194,
+          "brandt_q2_dirichlet_over_polya_energy": 6.196021908994499,
+          "class_norm": 0.0002614391624154047,
+          "class_norm_over_lower_covariance": 1.0935801534786787,
+          "coherent_photon_energy": 6.533501332916993e-07,
+          "coherent_preserving_defect_over_polya_defect": 0.39029087590050493,
+          "coherent_preserving_difference_square": 1.7160382714025617e-06,
+          "coherent_preserving_orientation_over_polya_energy": 1.077020527780601,
+          "coherent_preserving_trace_over_quarter_variance": 1.102486304448083,
+          "half_normalized_coherent_over_quarter_variance": 1.0911213690566526,
+          "half_normalized_orientation_over_polya_energy": 1.1071178834818574,
+          "lower_covariance": 0.00023906721568032,
+          "orientation_over_coherent_half": "1.05228695489985",
+          "orientation_photon_energy": 1.0542371590343343e-05,
+          "photon_clipped_half_coherent_over_quarter_variance": 1.0897437836036765,
+          "photon_clipped_half_orientation_over_polya_energy": 1.0642504485011866,
+          "polya_energy": 0.00012296480527814347,
+          "polya_energy_over_variance": 0.12963533513475117,
+          "polya_gap_defect": 4.396818827606986e-06,
+          "polya_variance": 0.0009485438916042919,
+          "unscaled_coherent_trace": 0.0005174882548088,
+          "unscaled_orientation_energy": 0.00027227306992459385
+        }
+      }
+    }
+  ],
+  "scope": "Two finite post-rank levels; exact rational newform trace Grams, floating Householder coefficients and P\u00f3lya quadrature. No cofinal or all-window theorem.",
+  "source_sha256": "f43eebe58f5bf386444595a82fa508066a86ff2200e8396d8bc18b1eeefe80a0"
+}

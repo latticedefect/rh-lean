@@ -1,0 +1,104 @@
+{
+  "schema": "September06HomShellAcceptedManifest/v1",
+  "date": "2026-09-06",
+  "result": "PASS",
+  "scope": "Bounded selected-file recovery of the explicit p=167 Hom-shell data, all 225 finite counts, and quaternion arithmetic bridge; this is not a proof of RH.",
+  "resource_policy": {
+    "compiler_processes_at_once": 1,
+    "lean_threads": 2,
+    "default_memory_limit_mb": 4096,
+    "isolated_memory_limit_mb": 6144,
+    "isolated_6144_cells": [[5, 14], [12, 8], [12, 13]],
+    "full_lake_build_used": false,
+    "dependency_refresh_used": false,
+    "mcp_owner": "root via RHClose/verification/September06SafeLeanMcp.py"
+  },
+  "public_sources": {
+    "RHClose/HomShellData167.lean": "ab903bd7e9b31cc4a32df3cda124ea082f37f2b21c360733d12c51bec5a04676",
+    "RHClose/HomShellFinite167.lean": "f9e59f4f2ddfdc85f137d90eddf5b06a24a569d2ec27a19b9389782c2a59b1cd",
+    "RHClose/HomShellArithmetic167.lean": "745c0a31df5da3e8c6b5f26a85cdf6eee88591d171b7ae4ff44f8768a61db55b"
+  },
+  "core_sources": {
+    "RHClose/September06HomShellData167Types.lean": "498e21aff881bd9e8181fb7b56f8fb821fb39c3e647475e4c0aac2c49b6b3187",
+    "RHClose/September06HomShellFinite167Core.lean": "dedc5c655d5f1eb352517afcbeed563eff0843b6cd8f41e6734f6ef3d2e3ba40"
+  },
+  "provenance": {
+    "RHClose/verification/September06HomShellExport.json": "392f517792b7036c60fdde6a5f2b6b1252589c96720de47139a954fd242eee38",
+    "RHClose/verification/September06HomShellLeanData.py": "f39808586f7205eddda9299f9ebbcc8b654d7a7a1b2e7194fc8f76f97f6f0050",
+    "RHClose/verification/September06HomShellLeanData.json": "058f09ad1936e6dd6f85d45d482521295291038a1dfe3c74dbf3a89612beee7d",
+    "RHClose/verification/September06HomShellLeanData.out": "eb97896af9e7e884c8d19dac3bd1d0c4fd59b6125d781e496120cdd43081e9bb",
+    "RHClose/verification/September06HomShellRootCheck.json": "957dac3b208730cf7bb6f7450ae81e125d6fe1653ee37cb1741ed78347f80246",
+    "RHClose/verification/September06HomShellIndependentAudit.json": "a28aeaf9ce7383416a011e2daec5dc050bc2e0dc40d527ad56277b7d30d67686"
+  },
+  "direct_compilation": [
+    {
+      "source": "RHClose/HomShellData167.lean",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/HomShellData167.olean -i .lake/build/lib/lean/RHClose/HomShellData167.ilean RHClose/HomShellData167.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.40
+    },
+    {
+      "source": "RHClose/HomShellFinite167.lean",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/HomShellFinite167.olean -i .lake/build/lib/lean/RHClose/HomShellFinite167.ilean RHClose/HomShellFinite167.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 1.79
+    },
+    {
+      "source": "RHClose/HomShellArithmetic167.lean",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M4096 -o .lake/build/lib/lean/RHClose/HomShellArithmetic167.olean -i .lake/build/lib/lean/RHClose/HomShellArithmetic167.ilean RHClose/HomShellArithmetic167.lean",
+      "exit_code": 0,
+      "elapsed_seconds": 2.54
+    }
+  ],
+  "axiom_audits": {
+    "data_and_finite": {
+      "source_files": 244,
+      "public_declarations": 773,
+      "queries": 773,
+      "reports": 773,
+      "missing": [],
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "receipt": "RHClose/verification/September06HomShellRootAxiomAudit.json",
+      "receipt_sha256": "454966753710f48ece708d892477e9645a2585193d82410e900ef00df9170b3a",
+      "manifest_sha256": "ed70895ba1f59458ea05737264101f95f222e21c0f2dfe2b3ce66e332ab5709b",
+      "output_sha256": "fa307dcad394cae04858d2b8fb91045dd3c6358c08f1389b0cd8acf24d1d5b62"
+    },
+    "arithmetic": {
+      "public_declarations": 18,
+      "queries": 18,
+      "reports": 18,
+      "missing": [],
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "receipt": "RHClose/verification/September06HomShellArithmetic167.root-axiom-audit.json",
+      "receipt_sha256": "a075e3db15fcca277f927b5fe34911e12a10a61ec55a44cc686d8629c9657d3b",
+      "manifest_sha256": "04240748de199c5fdf520d29e82b865a088502b94e1cebbe64d2b594c4fc5263",
+      "output_sha256": "9ca5711f44fa35e3253ee1d1f95717427f51f79f49731d08d1fe180780343b31"
+    }
+  },
+  "guarded_mcp": {
+    "data_and_finite": {
+      "receipt": "RHClose/verification/September06HomShell.safe-mcp.json",
+      "receipt_sha256": "dc3539c4764405025ae7a83a9cafaf9358ac5e3edee993a458dfdcbb8db68be2",
+      "diagnostics_complete": true,
+      "verified": ["RHClose.HomShellFinite167.mem_homShell_iff", "RHClose.HomShellFinite167.homShell_card_eq_brandt"]
+    },
+    "arithmetic": {
+      "receipt": "RHClose/verification/September06HomShellArithmetic167.safe-mcp.json",
+      "receipt_sha256": "6b51c276b80ce03c9b71339e1cbbbb6951d81be93f58294af6443120892d35e8",
+      "diagnostics_complete": true,
+      "verified": ["RHClose.HomShellArithmetic167.mem_quaternionShell_iff", "RHClose.HomShellArithmetic167.quaternionShell_card_eq_brandt", "RHClose.HomShellArithmetic167.normalizedBrandtDirichlet_eq_quaternionShellEnergy"]
+    }
+  },
+  "forbidden_source_constructs": {
+    "patterns": ["sorry", "admit", "native_decide", "axiom", "unsafe"],
+    "matches": []
+  },
+  "failed_or_inconclusive_attempts": [
+    {
+      "receipt": "RHClose/verification/September06HomShellMcpAttempt.json",
+      "receipt_sha256": "f40e593b7065f9d43c1e27ca0160161ca8339f243a5de1aa05dc0e7c4212e332",
+      "result": "FAILED/INCONCLUSIVE",
+      "reason": "The ordinary provided MCP bypassed the safe wrapper, spawned a Lake build tree, timed out, and closed its connection; root terminated the process tree. It is not acceptance evidence."
+    }
+  ]
+}

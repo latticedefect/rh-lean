@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "psi_I matches Viazovska (49)": true,
+    "psi_S PURELY half-integer, |coeffs|=Viazovska(51)": true,
+    "psi_T flips half-integer sign vs psi_I": true,
+    "coeff_set_is_{2,5}": true,
+    "5 = S (pentagon/weak)": true,
+    "2 = GP(-1) (pentagonal)": true,
+    "5 = GP(2) (pentagonal)": true,
+    "2_and_5_are_PNT_exponents": true,
+    "a_is_Sym2_multiplicative_47": true,
+    "b_is_pentagonal_additive_51_53": true
+  },
+  "psi_I": [
+    1,
+    0,
+    144,
+    -5120,
+    70524,
+    -626688,
+    4265600
+  ],
+  "psi_S": [
+    0,
+    0,
+    0,
+    10240,
+    0,
+    1253376,
+    0
+  ],
+  "psi_T": [
+    1,
+    0,
+    144,
+    5120,
+    70524,
+    626688,
+    4265600
+  ],
+  "all_pass": true
+}

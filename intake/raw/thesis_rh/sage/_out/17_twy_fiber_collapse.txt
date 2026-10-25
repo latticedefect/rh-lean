@@ -1,0 +1,32 @@
+======================================================================
+ TWY FIBER COLLAPSE ON B_2(167)  (ref [24]; paper §6.2a)
+======================================================================
+
+(0) genus(X_0(167)) = dim S_2(Gamma_0(167)) = 14   (>= 2 so TWY applies: True)
+
+(1) spectral gap lambda_1 (I - B/(q+1)) = 0.120224
+
+(2) core<->shed bridges (the elliptic fibers): [(0, 1), (2, 11), (9, 12)]
+    bridge curvatures: ['1/3', '0', '0']
+
+(4) bridge-weight exponential decay  w ~ C exp(-eps t)
+    eps = 0.643778   R^2 = 0.999734
+    lambda_1 = 0.120224   eps/lambda_1 = 5.355
+
+(5) edge-weight evolution
+         t       bridge    core-core
+       0.0     3.000000    16.000000
+       2.0     1.388621    17.611379
+       4.0     0.472268    18.527732
+       6.0     0.139101    18.860899
+       8.0     0.038826    18.961174
+      10.0     0.010622    18.989378
+      12.0     0.002883    18.997117
+      14.0     0.000779    18.999221
+      16.0     0.000210    18.999790
+      18.0     0.000057    18.999943
+      20.0     0.000015    18.999985
+
+(6) torsion ||B - B^T||_inf = 2   det(B) = -27   det(core) = 21
+
+  saved _out/17_twy_fiber_collapse.json

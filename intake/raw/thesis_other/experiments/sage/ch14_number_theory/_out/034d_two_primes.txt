@@ -1,0 +1,62 @@
+034d: S = {inf, 2, 3} — the second prime joins the audit
+
+PART 0 — rail: S={inf,2}-mode vs the saved 034c curve (Lam=8, ELL=0.52)
+   max|paired(this impl) - 034c saved| = 1.758e-07  (scale 11.70)
+   => rail holds (E-collapse == explicit j-loop within caps).
+
+PART 1 — reference: ELL = 0.60, channels in reach = {2, 3} exactly
+   max|A3 - Z| = 2.650e-11   [bnd - W2 - W3 - arch vs 414 zeros]
+   => S={inf,2,3} functional = FULL Weil = zero Gram at 2.7e-11.
+
+PART 2 — the von Mangoldt support test (atoms vs mixed lags)
+   Lambda = 8:
+      u = log(4/3)  : atom =  +0.21772   [MIXED (zero expected)]
+      u = log(3/2)  : atom =  +0.69086   [MIXED (zero expected)]
+      u = log 2     : atom =  +2.89366   [PRIME POWER (atom expected)]
+      u = log 3     : atom =  +3.77172   [PRIME POWER (atom expected)]
+      u = log 4     : atom =  +2.89370   [PRIME POWER (atom expected)]
+      u = log 6     : atom =  +1.62411   [MIXED (zero expected)]
+      ratio atom(log3)/atom(log2) = 1.30345   [ln3/ln2 = 1.58496, (9/4)ln3/ln2 = 3.56617]
+   Lambda = 32:
+      u = log(4/3)  : atom =  -0.00043   [MIXED (zero expected)]
+      u = log(3/2)  : atom =  +0.00802   [MIXED (zero expected)]
+      u = log 2     : atom =  +4.12757   [PRIME POWER (atom expected)]
+      u = log 3     : atom =  +6.52109   [PRIME POWER (atom expected)]
+      u = log 4     : atom =  +4.12758   [PRIME POWER (atom expected)]
+      u = log 6     : atom =  +0.05823   [MIXED (zero expected)]
+      ratio atom(log3)/atom(log2) = 1.57989   [ln3/ln2 = 1.58496, (9/4)ln3/ln2 = 3.56617]
+
+PART 3 — pairing sweep (ELL = 0.60 probes)
+   8052 GL nodes
+   Lam=  8 : alpha =  -6.04286  beta =  +25.3285  rms = 3.067e-02  shape-err = 0.0442
+   Lam= 32 : alpha =  -6.21574  beta =  +42.0408  rms = 6.646e-02  shape-err = 0.0930
+   counterterm slope dbeta/dlnLam = 12.0554   (= N'*2; 034c had 8 = 4*2)
+   alpha decode: -alpha = 6.21574 vs candidates {4, 6, 8, 12}
+
+PART 4 — parameter-free with N' = 6, counterterm slope/2 = 1.0046 lnLam:
+   Lam=  8 : kappa = +0.03099 | in-band rms = 5.619e-03 | sub-band (predicted) max dev = 6.073e-02
+   Lam= 32 : kappa = -0.01147 | in-band rms = 1.188e-02 | sub-band (predicted) max dev = 4.042e-02
+   curve at Lam=32 (every 4th nu):
+      nu  |     Z      |  A3_pred   | dev
+      0.0 | +0.000996 | +0.041418 | +4.04e-02
+      4.0 | +0.001228 | +0.008458 | +7.23e-03
+      8.0 | +0.019019 | +0.020346 | +1.33e-03
+     12.0 | +0.204127 | +0.216251 | +1.21e-02
+     16.0 | +0.275436 | +0.257742 | -1.77e-02
+     20.0 | +0.334581 | +0.340608 | +6.03e-03
+     24.0 | +0.425978 | +0.430314 | +4.34e-03
+     28.0 | +0.412258 | +0.397901 | -1.44e-02
+     32.0 | +0.530688 | +0.551156 | +2.05e-02
+     36.0 | +0.483054 | +0.477183 | -5.87e-03
+     40.0 | +0.592657 | +0.586171 | -6.49e-03
+     44.0 | +0.559700 | +0.568619 | +8.92e-03
+     48.0 | +0.623691 | +0.598958 | -2.47e-02
+
+[JSON -> _out/034d_two_primes.json]
+
+READING: the S-unit orbits {+-2^a 3^b} each resonate, but the telescoping
+unit-class weights (SUM E_p(det) = 0) kill every MIXED orbit's atom — the
+trace density carries mass exactly on the prime-power lags: the von
+Mangoldt support, i.e. the folding axiom / Hecke multiplicativity, derived
+from compression geometry. The Euler product assembles place by place;
+the global Weil density is this object at all S, Lam -> inf.

@@ -1,0 +1,3 @@
+import Theorems.Thm_ModularCurve_SSLevelDatum_exists_heckeRowSums_and_adjointPair_laws
+
+#check @ModularCurve.SSLevelDatum.exists_heckeRowSums_and_adjointPair_laws

@@ -1,0 +1,76 @@
+{
+ "script": 111,
+ "date": "2026-07-02",
+ "checks": {
+  "A_pentagon_closure": {
+   "five_arccos_phi_half": "3.141592653589793238462643383279502884197",
+   "pi": "3.141592653589793238462643383279502884197",
+   "abs_dev": "5.34553e-51"
+  },
+  "B_tetrahedral_gap": {
+   "arccos_1_3_rad": "1.23095941734077468213492917825",
+   "arccos_1_3_deg": "70.528779365509308631",
+   "gap_rad": "0.128388220475713066250640875319",
+   "gap_deg": "7.3561031724534568462",
+   "two_pi_over_49": "0.128228271575093601569903811562",
+   "rel_dev_gap_vs_2pi49": "0.00124738"
+  },
+  "B_cf_arccos13_over_pi": {
+   "cf_terms": [
+    0,
+    2,
+    1,
+    1,
+    4,
+    3,
+    2,
+    2,
+    15,
+    6,
+    6,
+    2,
+    1,
+    5,
+    524,
+    3,
+    28,
+    135,
+    1,
+    3
+   ],
+   "ratio": "0.391826552030607270170855559222"
+  },
+  "C_exact_identities": {
+   "one_third_minus_half_phi_inv_eq_1_over_6phi4": true,
+   "eq_7_minus_3sqrt5_over_12": true,
+   "phi4_plus_phi_minus4_eq_7": true,
+   "norm_sqrt5_minus_2": -1
+  },
+  "D_descartes_4pi": {
+   "tetrahedron": {
+    "total_deficit_over_pi": "4",
+    "equals_4pi": true
+   },
+   "cube": {
+    "total_deficit_over_pi": "4",
+    "equals_4pi": true
+   },
+   "octahedron": {
+    "total_deficit_over_pi": "4",
+    "equals_4pi": true
+   },
+   "icosahedron": {
+    "total_deficit_over_pi": "4",
+    "equals_4pi": true
+   },
+   "cuboctahedron": {
+    "total_deficit_over_pi": "4",
+    "equals_4pi": true
+   },
+   "rhombic_dodecahedron": {
+    "total_deficit": "4*pi",
+    "equals_4pi_identically_in_alpha": true
+   }
+  }
+ }
+}

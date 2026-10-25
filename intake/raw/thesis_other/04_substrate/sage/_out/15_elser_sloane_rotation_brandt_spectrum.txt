@@ -1,0 +1,141 @@
+========================================================================
+ ELSER-SLOANE ROTATION MATRIX × BRANDT SPECTRUM
+========================================================================
+
+§1 THE ROTATION MATRIX (4×8):
+  Source: theoryofeverything.org/theToE/2013/11/18/1454/
+  R =
+    [  1,  φ,  0, -1,  φ,  0,  0,  0 ]
+    [  φ,  0,  1,  φ,  0, -1,  0,  0 ]
+    [  0,  1,  φ,  0, -1,  φ,  0,  0 ]
+    [  0,  0,  0,  0,  0,  0, φ², 1/φ ]
+
+§2 ROTATION MATRIX ENTRIES = BRANDT SPECTRAL DATA:
+  Distinct entries: [-1.0, 0.0, 0.6180339887498948, 1.0, 1.618033988749895, 2.618033988749895]
+
+  B₂(167) orbit-a eigenvalues: {1/φ, −φ} = {0.618034, -1.618034}
+  Eisenstein eigenvalue: 3 (the row sum)
+  Unit values: {0, ±1}
+  Meson-squared (§7.7.1c): {φ², 1/φ²} = {2.618034, 0.381966}
+
+  MATCH TABLE — rotation matrix entries ↔ Brandt data:
+       0 =  0.00000  ✓ IN MATRIX  — blocked direction (rank defect in inter-plane blocks)
+       1 =  1.00000  ✓ IN MATRIX  — Eisenstein unit (the self-loop, the identity)
+      -1 = -1.00000  ✓ IN MATRIX  — Eisenstein sign-flip (the Atkin-Lehner W = −1)
+       φ =  1.61803  ✓ IN MATRIX  — orbit-a eigenvalue −(−φ) (the golden singular value §7.7.1c)
+     1/φ =  0.61803  ✓ IN MATRIX  — orbit-a eigenvalue 1/φ (the golden conjugate)
+      φ² =  2.61803  ✓ IN MATRIX  — meson round-trip eigenvalue (§7.7.1c B↔R block: {φ²,2,1/φ²,0})
+
+§3 E₈ ROOT PROJECTION:
+  |Φ(E₈)| = 240
+  Distinct |π_∥|² values and counts:
+    |π_∥|² ≈    4.000  →  120 roots
+    |π_∥|² ≈   10.470  →  120 roots
+  Total: 240 (should be 240)
+
+§4 E₈ EDGE COUNT:
+  Edges (pairs with ⟨r_i, r_j⟩ = 1): 6720
+  = 240 × 28 + 0
+  Neighbors per root: {56}
+  Regular: each root has 56 neighbors
+  Directed edges = 240 × 56 = 13440
+  Undirected edges = 6720
+  56 = σ₁ × b = 4 × 7 = 28 = dim SO(8)? ✓
+
+§5 CASCADE SERIATION — KERR ORBITS × FRAMEWORK CONSTANTS:
+  Myers-Perry equal-spin: S = (d-2)/2 spins at each rung
+  Photon sphere: (S+1)²    ISCO: (2S+1)²
+
+  rung                   S  (S+_sage_const_1 )² = photon ID               (2S+_sage_const_1 )² = ISCO ID                 _sage_const_1 /(S+_sage_const_1 ) = entropy ID
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  d=8  (cell)            3        16 = σ₁² = 4²                      49 = b² = 7²                      1/4 = 1/σ₁ = Bekenstein
+  d=16 (heterotic)       7        64 = rank(E₈)² = 8²               225 = H(167)² = 15²                1/8 = 1/rank(E₈)
+  d=24 (Leech)          11       144 = Z_A² = N_B6 = THE CAVITY       529 = H(263)² = 23²               1/12 = 1/Z_A = Connes ξ₀
+  d=32 (echo)           15       256 = σ₁⁴ = 4⁴                     961 = 961 = 31^2                  1/16 = 1/σ₁²
+
+§6 α⁻¹ AS INTER-DIMENSIONAL ORBIT SUBTRACTION:
+  d=24 photon sphere: (S₂₄+1)² = (11+1)² = 144
+  d=8  ISCO:          (2S₈+1)² = (2·3+1)² = 49
+  √(d=8 ISCO):        2S₈+1 = 7 = b
+
+  α⁻¹(backbone) = 144 − 7 = 137
+  = (d=24 photon sphere) − √(d=8 ISCO)
+  = Z_A² − b = 144 − 7 = 137  ✓
+
+  Equivalently: (Monster/Leech photon sphere) − (Kerr cell confinement)
+  EM couples the d=24 gravitational scale to the d=8 cellular scale
+
+§7 FANO COVERAGE — spin planes vs Fano points:
+  Fano plane PG(2,F₂): 7 points, 7 lines
+
+  d= 8:  3 spins = n_c    ✓ fits  — 3 medians only (through center = 3 colors)
+  d=16:  7 spins = b      ✓ fits  — ALL 7 Fano points lit (full frustration)
+  d=24: 11 spins = β₀     ✗ overflows  — OVERFLOWS Fano (11 > 7: matter prime escapes gauge shadow)
+  d=32: 15 spins = n_c·S  ✗ overflows  — 15 = H(167): full class number, far beyond Fano
+
+  The Fano plane is the gauge container. d=8 partially fills it (3/7).
+  d=16 fills it exactly (7/7 = full frustration b).
+  d=24 breaks it (11 > 7 → rootless Leech → Monster).
+  Roots exist WHERE the Fano can hold the spins.
+
+§8 BEKENSTEIN AND CONNES ARE ONE FORMULA: 1/(S+1)
+  d=8:  1/(S+1) = 1/4 = 1/4 = 1/σ₁  = Bekenstein  S_BH = A/4
+  d=16: 1/(S+1) = 1/8 = 1/8 = 1/rank(E₈)
+  d=24: 1/(S+1) = 1/12 = 1/12 = 1/Z_A = Connes Higgs coupling ξ₀
+  d=32: 1/(S+1) = 1/16 = 1/16 = 1/σ₁²
+
+  The black-hole entropy coefficient and the Higgs-curvature coupling
+  are the SAME formula at different cascade rungs.
+  1/(S+1) = 1/√(photon sphere) = the reciprocal square root of the
+  Myers-Perry photon-sphere radius at each dimension.
+
+§9 FRAMEWORK CONSTANTS = √(ORBIT RADII):
+
+         σ₁ (Brandt trace) =   4 = √  16  (photon at d=8       )  ✓
+           b (frustration) =   7 = √  49  (ISCO at d=8         )  ✓
+                  rank(E₈) =   8 = √  64  (photon at d=16      )  ✓
+         Z_A (FCC kissing) =  12 = √ 144  (photon at d=24      )  ✓
+     H(167) (vacuum class) =  15 = √ 225  (ISCO at d=16        )  ✓
+       H(263) (muon class) =  23 = √ 529  (ISCO at d=24        )  ✓
+
+§10 LEECH KISSING NUMBER:
+  196560 = 144 × 1365 = Z_A² × (n_c × S × b × N₊)
+         = 144 × (3 × 5 × 7 × 13)
+         = 144 × 1365
+  ✓ Each of the 144 cavity modes carries 1365 Leech orbits
+    = the product of ALL FOUR matter constants
+
+§11 3D HULL VERTEX COUNTS:
+  Rhombic triacontahedron: 32 vertices = 2σ₁² = g_α(1)
+  Its dual (icosidodecahedron): 30 vertices = h(E₈) = Coxeter number
+  Cuboctahedron (jitterbug at t=1): 12 vertices = Z_A
+  Icosahedron (jitterbug at t=φ): 12 vertices = Z_A
+  Octahedron (jitterbug at t=0):  6 vertices = Z_B
+
+  Chain: 8D E₈ → 4D H₄⊕φH₄ → 3D rhombic triacontahedron → cuboctahedron
+         240     →  120+120   →  32 = 2σ₁²             → 12 = Z_A
+
+
+========================================================================
+ SUMMARY
+========================================================================
+
+  The Elser-Sloane rotation matrix has entries {0, ±1, φ, 1/φ, φ²}
+  = the orbit-a eigenvalues {1/φ, −φ} of B₂(167)
+  + the Eisenstein/unit values {0, ±1}
+  + the meson-squared eigenvalue φ² (§7.7.1c)
+
+  The matrix that PERFORMS the golden fold E₈ → H₄ ⊕ φH₄ is BUILT
+  from the Brandt spectrum. The arithmetic (B₂(167)) and the geometry
+  (E₈ root projection) are connected by this rotation matrix.
+
+  The cascade seriation across d ∈ {8, 16, 24, 32}:
+    - Photon sphere radii are perfect squares of framework constants
+    - ISCO radii are perfect squares of class numbers
+    - Entropy coefficients 1/(S+1) give Bekenstein (d=8) and Connes (d=24)
+    - α⁻¹ = (d=24 photon) − √(d=8 ISCO) = 144 − 7 = 137
+
+  Two complementary projections of the 8D cell:
+    [111] projection → Fano plane (color/gauge structure)
+    φ-fold projection → H₄ quasicrystal (mass/matter structure)
+

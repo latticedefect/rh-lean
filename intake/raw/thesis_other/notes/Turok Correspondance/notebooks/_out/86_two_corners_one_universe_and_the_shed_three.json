@@ -1,0 +1,65 @@
+{
+  "S3_at_rho": true,
+  "j_flat_time": 1728,
+  "j_63_16": -3375,
+  "loop_table": [
+    [
+      "132",
+      2,
+      2,
+      "D=-7               Turok x = 63/16         -> on the wall beta1 = beta2"
+    ],
+    [
+      "58",
+      1,
+      4,
+      "D=-4  (Z[i])       Turok x = 0 (flat)      -> time corner"
+    ],
+    [
+      "151",
+      1,
+      2,
+      "D=-8               Turok x = 8"
+    ],
+    [
+      "0",
+      0,
+      6,
+      "D=-3  (Z[omega])   Turok x = 3             -> space corner (isotropy)"
+    ]
+  ],
+  "brandt_diag": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1
+  ],
+  "eichler_weights": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "3",
+    "1",
+    "1",
+    "1"
+  ]
+}

@@ -1,0 +1,11 @@
+Pairwise resultant factors: [16, 4, 9, 4, 1, 1]
+Remainder-map determinant: 2304
+Constraint-to-remainder conversion determinant: -3
+Analytic determinant quotient: -768
+Corner values and added first derivatives: [{'plus_order': 1, 'minus_order': 1, 'magnitude': 8}, {'plus_order': 2, 'minus_order': 1, 'magnitude': 96}, {'plus_order': 1, 'minus_order': 2, 'magnitude': 32}, {'plus_order': 2, 'minus_order': 2, 'magnitude': 768}]
+All ordered coefficient-slot placements: {'tested': 56, 'full_rank': 40, 'integer': 40, 'balanced': 5, 'singular_consistent': 0}
+Balanced slot assignments: [{'thermal_slot': 5, 'electron_slot': 7, 'determinant': '8', 'status': 'balanced', 'digits': ['1', '59', '77', '53', '-97', '52', '-26', '-87'], 'moments': ['-489', '-381'], 'norm_square': '32578'}, {'thermal_slot': 5, 'electron_slot': 8, 'determinant': '8', 'status': 'balanced', 'digits': ['1', '-2', '16', '-8', '-97', '113', '35', '-26'], 'moments': ['243', '-625'], 'norm_square': '24404'}, {'thermal_slot': 8, 'electron_slot': 1, 'determinant': '8', 'status': 'balanced', 'digits': ['-26', '42', '60', '63', '-70', '69', '-9', '-97'], 'moments': ['-285', '-233'], 'norm_square': '29160'}, {'thermal_slot': 8, 'electron_slot': 5, 'determinant': '-8', 'status': 'balanced', 'digits': ['-70', '-2', '16', '63', '-26', '113', '35', '-97'], 'moments': ['243', '-57'], 'norm_square': '33208'}, {'thermal_slot': 8, 'electron_slot': 7, 'determinant': '-8', 'status': 'balanced', 'digits': ['-9', '59', '77', '63', '-87', '52', '-26', '-97'], 'moments': ['-489', '-301'], 'norm_square': '33818'}]
+Minimum norm over all 40 integer slot solutions: [(5, 8, '24404'), (8, 1, '29160'), (5, 4, '30524')]
+Smith diagonal: [1, 1, 1, 1, 2, 2, 8, 24]
+Two-hop trace versus square of one-hop trace: [50, 16]
+All assertions: PASS

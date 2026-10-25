@@ -1,0 +1,9 @@
+[p=5003    1.0s] H = 418
+[p=5003    1.0s] golden-census D non-split at p: [-120]; split (no supersingular CM points): [-163, -43, -15]
+[p=5003    2.0s] D = -120 (h = 4, (D/p) = -1): cells [303, 306, 392, 393], elements per cell [2, 2, 2, 2], units [2, 2, 2, 2], embedding classes 2m/u [2, 2, 2, 2], total 8 (expect 2h(1 - (D/p))/2 = 8)
+[p=5003    2.0s]   D=-120 chi=[1, 1, 1, 1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-120, 1) exactly for n < 42 (window p/|D| = 41.7); cross pairings first nonzero at [None, 42, None]
+[p=5003    2.0s]   D=-120 chi=[1, -1, 1, -1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-24, 5) exactly for n < 42 (window p/|D| = 41.7); cross pairings first nonzero at [None, None, 42]
+[p=5003    2.0s]   D=-120 chi=[1, 1, -1, -1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-3, 40) exactly for n < 42 (window p/|D| = 41.7); cross pairings first nonzero at [42, None, None]
+[p=5003    2.0s]   D=-120 chi=[1, -1, -1, 1]: C = S(1) = 8 (= #units x h? units [2, 2, 2, 2], h 4), matches (-15, 8) exactly for n < 42 (window p/|D| = 41.7); cross pairings first nonzero at [None, 42, None]
+[p=5003    2.0s] wrote pent_brandt_5003.json
+sage pent_brandt.sage 5003 10  5.36s user 3.27s system 162% cpu 5.317 total

@@ -1,0 +1,87 @@
+RHClose/XiStripApprox.lean:1283:/-- **de Bruijn's Theorem 6 for `ξ`, in the tree's class:** `Xi_line` is a locally uniform limit of real polynomials with all
+PrimeNumberTheoremAnd/FKS2.lean:15:In this file we record the implications in the paper \cite{FKS2}.  Roughly speaking, this paper has two components: a "$\psi$ to $\theta$ pipeline" that converts estimates on the error $E_\psi(x) = |\psi(x)-x|/x$ in the prime number theorem for the first Chebyshev function $\psi$ to estimates on the error $E_\theta(x) = |\theta(x)-x|/x$ in the prime number theorem for the second Chebyshev function $\theta$; and a "$\theta$ to $\pi$ pipeline" that converts estimates $E_\theta$ to estimates on the error $E_\pi(x) = |\pi(x) - \Li(x)|/(x/\log x)$ in the prime number theorem for the prime counting function $\pi$.  Each pipeline converts "admissible classical bounds" (Definitions \ref{classical-bound-psi} \ref{classical-bound-theta}, \ref{classical-bound-pi}) of one error to admissible classical bounds of the next error in the pipeline.
+PrimeNumberTheoremAnd/FKS2.lean:862:  Suppose that $E_\theta$ satisfies an admissible classical bound with parameters $A,B,C,R,x_0$.
+PrimeNumberTheoremAnd/FKS2.lean:933:  by Definition \ref{classical-bound-theta} and by $m(x_0,x) = (\log(x))^{(2B - 3)/2}$, since $B \geq 3/2$.  Finally, since $\sqrt{\log(x_1)} - \frac{C}{2\sqrt{R}} > 1$, the Dawson function decreases for all $x \geq x_1$:
+PrimeNumberTheoremAnd/FKS2.lean:1462:  classical bound with parameters $A_\psi,B,C,R,x_0$, then $E_\pi$ satisfies an admissible
+PrimeNumberTheoremAnd/FKS2.lean:1463:  classical bound with $A_\pi, B, C, R, x_1$, where
+RHClose/KroneckerHurwitz.lean:106:/-- Under Kronecker–Hurwitz the class term is bounded by `2σ₁(N)`: the explicit kernel
+ClassicalRH/OnoSaad.lean:119:4. Each |a_q(f_j)| ≤ 2√q (Ramanujan, from class number bounds)
+RHClose/GlobalWaveTraceEnergy.lean:153:/-- At every base prime in the moving wave, the positive trace deficit is the
+RHClose/BrandtPeterssonEdgeError.lean:7:# BrandtPeterssonEdgeError — a uniform class remainder for Pólya edge vectors
+RHClose/BrandtPeterssonEdgeError.lean:64:    have hclass : classBound (m * n / d ^ 2) ≤ C := hbound.trans hpoly
+RHClose/BrandtPeterssonEdgeError.lean:112:/-- The class-number remainder of a trace product is bounded by
+RHClose/BrandtPeterssonEdgeError.lean:164:weighted class-bound contraction still needing a moving-support estimate. -/
+RHClose/BrandtPeterssonEdgeError.lean:205:/-- A single separable budget for the moving Brandt class error.  Proving
+RHClose/BrandtPeterssonEdgeError.lean:324:/-- The moving class-number error vanishes for every genuine Pólya window,
+RHClose/BrandtClassRemainder.lean:17:with no mass term anywhere.  Since `BrandtSerreTrace.abs_classTerm_le` bounds every `classTerm`
+RiemannHypothesis/CosGaussLadder.lean:24:   uniform `E := exp(K·L)` toll this dispatch traces precisely. Closing
+PrimeNumberTheoremAnd/Defs.lean:71:  "classical-bound-psi"
+PrimeNumberTheoremAnd/Defs.lean:74:  We say that $E_\psi$ satisfies a \emph{classical bound} with parameters $A, B, C, R, x_0$ if for all $x \geq x_0$ we have
+PrimeNumberTheoremAnd/Defs.lean:80:def Eψ.classicalBound (A B C R x₀ : ℝ) : Prop := ∀ x ≥ x₀, Eψ x ≤ admissible_bound A B C R x
+PrimeNumberTheoremAnd/Defs.lean:101:  "classical-bound-theta"
+PrimeNumberTheoremAnd/Defs.lean:104:  We say that $E_\theta$ satisfies a \emph{classical bound} with parameters $A, B, C, R, x_0$ if for all $x \geq x_0$ we have
+PrimeNumberTheoremAnd/Defs.lean:109:def Eθ.classicalBound (A B C R x₀ : ℝ) : Prop := ∀ x ≥ x₀, Eθ x ≤ admissible_bound A B C R x
+PrimeNumberTheoremAnd/Defs.lean:113:@[blueprint "classical-bound-pi"
+PrimeNumberTheoremAnd/Defs.lean:116:  We say that $E_\pi$ satisfies a \emph{classical bound} with parameters $A, B, C, R, x_0$ if for all $x \geq x_0$ we have
+PrimeNumberTheoremAnd/Defs.lean:121:def Eπ.classicalBound (A B C R x₀ : ℝ) : Prop := ∀ x ≥ x₀, Eπ x ≤ admissible_bound A B C R x
+PrimeNumberTheoremAnd/Defs.lean:134:  If $A,B,C,R > 0$ then the classical bound is monotone decreasing for $x \geq \exp( R (2B/C)^2 )$. -/)
+PrimeNumberTheoremAnd/Defs.lean:178:  A classical bound for $x \geq x_0$ implies a numerical bound for $x \geq \max(x_0, \exp( R (2B/C)^2  ))$. -/)
+RiemannHypothesis/AnnihilatorAssembly.lean:1127:  -- uniform `E := exp(K·L)` toll this dispatch traces precisely. Closing
+RHClose/Gate.lean:381:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform
+RHClose/AnthropicFLTTraceAdapter.lean:22:quadrature proves the coherent-trace limit.  Together with the already
+RHClose/AnthropicFLTTraceAdapter.lean:92:quadrature into the coherent Brandt trace-square limit. -/
+RHClose/InvoluteQToP.lean:474:/-- The same moving-wave Gram is nonnegative on every vector, including when
+RHClose/InvoluteQToP.lean:484:/-! ## The receipt-336 trace wave, uniformly at every rung -/
+ClassicalRH/KestenMcKay.lean:9:# Kesten-McKay measure and spectral equidistribution
+ClassicalRH/KestenMcKay.lean:94:*also* `O(δ)`, uniformly in the level — is exactly the trace-formula rate's content
+RHClose/BudgetInitialStrip.lean:178:/-- **de Bruijn's Lemma 3** (the uniform initial strip), for the budget class. For every `λ > 0`
+RHClose/CanonicalHeckePacketTrace.lean:156:the existing three-moment quadrature proves the coherent trace-square limit.
+RHClose/ThreeColorHalfClose.lean:85:first uniform color quotient; the coherent Hecke trace is the second.  The
+RiemannHypothesis/Xi.lean:635:  -- classical route is a convexity/Phragmén–Lindelöf bound, or unfolding
+RHClose/BrandtSerreTrace.lean:12:The class-number part of every Brandt trace is bounded independently of the level
+RHClose/NewmanMonotone.lean:60:locally uniformly by dominated convergence (`(1 + x/n)^n ≤ e^x`). The class is closed under locally
+RHClose/NewmanMonotone.lean:265:/-- **The class is closed under `shiftDeriv`**: real-rooted `p_k → f` locally uniformly gives
+RHClose/NewmanMonotone.lean:1174:/-! ## §4 The class is closed under locally uniform limits -/
+RHClose/NewmanMonotone.lean:1176:/-- **Closure**: a locally uniform limit of functions in the class is in the class. Diagonal
+RHClose/NewmanMonotone.lean:1223:/-- **Newman's monotonicity, on the approximation class**: if `H_{t₀}` is a locally uniform limit of
+RHClose/GlobalTraceMomentObstruction.lean:12:postulating it as an axiom.  If `traceRatio k n` has the square-only limit,
+RHClose/DeBruijnGeneral.lean:49:/-- de Bruijn's class (1.4): continuous, decaying faster than every Gaussian. -/
+RiemannHypothesis/ArchKernel.lean:800:classical identity, but its Lean derivation requires the *locally uniform*
+RHClose/PolyaPeterssonEdge.lean:110:moving-support arithmetic Gram error, not a missing scalar transform. -/
+PrimeNumberTheoremAnd/PrimeInInterval.lean:179:  If $E_\theta(x)$ enjoys a classical bound for all $x \geq x_0$, $x \geq \exp( R (2B/C)^2 )$ and $(2x+h) A \left(\frac{\log x}{R}\right)^B \exp\left(-C \left(\frac{\log x}{R}\right)^{1/2}\right) < h$, then there is a prime in $(x, x+h]$. -/)
+PrimeNumberTheoremAnd/FioriKadiriSwidinsky.lean:638:  (uses := ["classical-bound-psi"])
+SpherePacking/Dim24/Uniqueness/BS81/Thm15/Lemma21/Patterns.lean:11:BS81 classify integer coordinate vectors `z : Fin 24 → ℤ` (of uniform parity) that satisfy the
+RHClose/ShellMatrixLiterals.lean:21:`shellBound n` (the `maxDiag` bound of `BrandtShellMatrix`) is uniform in the class pair and is far
+RHClose/HadamardStripGeneral.lean:13:class is closed under locally uniform limits, `StripApproxAlgebra.stripApprox_of_tendstoLocallyUniformly`). The `n`-th partial
+RHClose/BrandtVEdgeTrace.lean:9:the Brandt class-error bound. `V_q=T_q`; for exponent at least two,
+RHClose/BrandtVEdgeTrace.lean:191:/-- Every V-basis class error is bounded by at most four raw Brandt class
+RHClose/BrandtVEdgeTrace.lean:358:/-- The moving V-basis class-error contraction vanishes on the actual
+RHClose/ShellEichlerSymmetry.lean:437:forms, uniformly over the class pairs. -/
+RHClose/SignedCuspPairing.lean:8:The exact mass/class/photon split and existing uniform error bounds show
+RHClose/verification/September06PolyaEnergyLimitsRecovery/RHClose/Gate.lean:363:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform
+RHClose/OctantHeckeBridge.lean:46:  trace square equals the untwisted one.  Follows from equidistribution of
+RHClose/BrandtSquarefreeWindow.lean:7:product into `(p−1)/12 · massInner m n` plus class-number terms bounded independently
+RHClose/NewmanGeneral.lean:32:convergence against the super-Gaussian majorant), and the class is closed under locally uniform
+RHClose/NewmanGeneral.lean:39:(Newman–Wu's `Λ_DN(ρ)` for densities, on the approximation class) is upward-closed, bounded by
+RHClose/GoldenMetricTraceTransport.lean:27:continuum trace limits remain separate.
+RHClose/GoldenMetricTraceTransport.lean:246:/-- Each golden copy satisfies the exact all-`Q ≤ P` moving-wave trace
+RHClose/TwistedVEdgeTrace.lean:10:class-error estimate applies uniformly even to a level-dependent phase.
+RHClose/BudgetLeastStrip.lean:28:The one input is `InitialStripClass λ n`: some uniform strip for the admissible class of degree `n`.
+RHClose/BudgetLeastStrip.lean:568:/-- **Lemma 3 of de Bruijn (1950, p. 219), in class form.** A uniform strip for the whole
+RHClose/BudgetLeastStrip.lean:575:admissible class of its degree has some uniform strip. -/
+RHClose/TwistedHorizonResidual.lean:71:inputs are the existing twisted cusp, moving-horizon, and covariance theorems.
+RHClose/verification/September06PolyaMovingRecovery/RHClose/Gate.lean:376:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform
+RHClose/MovingDoubleSumConvergence.lean:5:# Domination for moving finite trace contractions
+RHClose/WaveDoor.lean:374:/-- **The strip class**: locally uniform limits of REAL polynomials with all roots in `|Im| ≤ Δ`. At `Δ = 0` this is
+RHClose/KreinColorHalves.lean:29:trace, or prove either continuum limit.
+RHClose/DeBruijnNewman.lean:50:  on the boundary of the real-rooted class. The remaining upper bound is substantive.
+RHClose/verification/September21TwistGramNonneg.lean:94:/-- **A size bound uniform in the twist parameter.** For EVERY `γ` the Gram is
+RHClose/WardTraceBound.lean:7:an Eichler class-number formula. With a uniform normalized rank bound this
+RHClose/WardTraceBound.lean:9:the fixed-index trace limit.
+RHClose/WardVClassBound.lean:5:# Uniform V class-error bound from Ward and rank
+RHClose/verification/September20GlobalBalanceAudit.lean:26:/-- The actual scalar ledger left after removing the class correction and
+RHClose/LaguerrePolya.lean:38:Pólya's criterion: `Ξ` lies in the Laguerre–Pólya class — the locally uniform closure of the
+RHClose/verification/September06PolyaProbabilityContractionRecovery/RHClose/Gate.lean:366:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform
+RHClose/verification/September24CuspWeld/GlobalBalanceRegression.lean:27:/-- The actual scalar ledger left after removing the class correction and
+RHClose/verification/September06PolyaPrimeTailRecovery/RHClose/Gate.lean:372:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform
+RHClose/verification/September06WeightedSwingRecovery/RHClose/Gate.lean:357:-- approximants ∫ (1 + cu²/n)^m e^{t₀u²} Φ cos(zu) du stay in the class and converge to H_{t₀+c}; closure under locally uniform

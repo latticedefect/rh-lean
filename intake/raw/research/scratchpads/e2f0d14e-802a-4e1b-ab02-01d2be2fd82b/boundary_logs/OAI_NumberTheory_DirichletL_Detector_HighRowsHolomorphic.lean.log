@@ -1,0 +1,24 @@
+OAI/NumberTheory/DirichletL/Detector/HighRowsHolomorphic.lean:70:96: error: Application type mismatch: The argument
+  hx
+has type
+  x ∈ {z | 437 / 500 < z.re}
+but is expected to have type
+  7 / 8 < x.re
+in the application
+  LT.lt.le hx
+OAI/NumberTheory/DirichletL/Detector/HighRowsHolomorphic.lean:80:96: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm (Ideal.span {p}))) (a ^ 2) 0 0 x z hQ ?m.85 ?m.86 ?m.87 hx
+OAI/NumberTheory/DirichletL/Detector/HighRowsHolomorphic.lean:90:96: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm (Ideal.span {p}))) (a ^ 2) 0 0 x z hQ ?m.94 ?m.95 ?m.96 hx

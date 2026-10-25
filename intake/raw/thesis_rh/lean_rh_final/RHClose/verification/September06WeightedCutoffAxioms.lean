@@ -1,0 +1,37 @@
+import RHClose.WeightedJumpIdentity
+import RHClose.WeightedWeilIdentity
+import RHClose.MixedMellinControl
+import RHClose.MixedWeilBridge
+import RHClose.PolyaMixedCutoff
+
+#print axioms RHClose.WeightedJumpIdentity.weightedJump
+#print axioms RHClose.WeightedJumpIdentity.weighted_jump_identity
+#print axioms RHClose.WeightedJumpIdentity.isWindow_mul_right
+#print axioms RHClose.WeightedJumpIdentity.two_mul_crossCorr_sub_autocorr_eq_weightedJump
+#print axioms RHClose.WeightedJumpIdentity.sqSubAutocorr_sub_pairSubCrossCorr_eq_half_weightedJump
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyTerm
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy
+#print axioms RHClose.WeightedWeilIdentity.weightedPrimeEnergy
+#print axioms RHClose.WeightedWeilIdentity.combEnergy_mul_sub_bilinear_eq_weightedJump
+#print axioms RHClose.WeightedWeilIdentity.integrableOn_bilinear_levyIntegrand
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyTerm_eq_sub
+#print axioms RHClose.WeightedWeilIdentity.summable_weightedLevyTerm
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy_eq_sub
+#print axioms RHClose.WeightedWeilIdentity.weilForm_mul_eq_weighted_with_remainder
+#print axioms RHClose.WeightedWeilIdentity.weightedJump_nonneg
+#print axioms RHClose.WeightedWeilIdentity.weightedLevyEnergy_nonneg
+#print axioms RHClose.WeightedWeilIdentity.weightedPrimeEnergy_nonneg
+#print axioms RHClose.MixedMellinControl.summable_divisor_mul_norm_mellinWindow
+#print axioms RHClose.MixedMellinControl.abs_zeroBilinear_le_of_uniform_mellin
+#print axioms RHClose.MixedWeilBridge.mellinIntegrable_of_isWindow
+#print axioms RHClose.MixedWeilBridge.summable_zeroBilinear_term
+#print axioms RHClose.MixedWeilBridge.weilFormBilinear_eq_zeroBilinear
+#print axioms RHClose.PolyaMixedCutoff.cutoff
+#print axioms RHClose.PolyaMixedCutoff.cutoffPhi
+#print axioms RHClose.PolyaMixedCutoff.cutoffLevel
+#print axioms RHClose.PolyaMixedCutoff.cutoff_eventually_one
+#print axioms RHClose.PolyaMixedCutoff.one_lt_cutoffLevel
+#print axioms RHClose.PolyaMixedCutoff.cutoffPhi_isWindow
+#print axioms RHClose.PolyaMixedCutoff.cutoff_mellin_tendsto_zero
+#print axioms RHClose.PolyaMixedCutoff.zeroBilinear_cutoff_tendsto_zero
+#print axioms RHClose.PolyaMixedCutoff.weilFormBilinear_cutoff_tendsto_zero

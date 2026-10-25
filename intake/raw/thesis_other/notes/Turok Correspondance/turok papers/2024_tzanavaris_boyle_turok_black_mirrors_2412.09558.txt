@@ -1,0 +1,850 @@
+                                                                Black Mirrors: CPT-Symmetric Alternatives to Black Holes
+
+                                                                             Kostas Tzanavaris,1 Latham Boyle,1, 2 and Neil Turok1, 2
+                                                         1
+                                                             Higgs Centre for Theoretical Physics, James Clerk Maxwell Building, Edinburgh EH9 3FD, UK
+                                                                  2
+                                                                    Perimeter Institute for Theoretical Physics, Waterloo, Ontario N2L 2Y5, Canada
+                                                           Einstein’s equations imply that a gravitationally collapsed object forms an event horizon. But
+                                                         what lies on the other side of this horizon? In this paper, we question the reality of the conventional
+                                                         solution (the black hole), and point out another, topologically distinct solution: the black mirror. In
+                                                         the black hole solution, the horizon connects the exterior metric to an interior metric which contains
+                                                         a curvature singularity. In the black mirror, the horizon instead connects the exterior metric to its
+                                                         own CPT mirror image, yielding a solution with smooth, bounded curvature. We give the general
+                                                         stationary (charged, rotating) black mirror solution explicitly, and also describe the general black
+                                                         mirror formed by gravitational collapse. The black mirror is the relevant stationary point when
+                                                         the quantum path integral is equipped with suitably CPT-symmetric boundary conditions, that we
+
+
+
+
+arXiv:2412.09558v2 [hep-th] 20 May 2025
+                                                         propose. It appears to avoid many vexing puzzles which plague the conventional black hole.
+
+
+                                                               I.   INTRODUCTION
+
+                                             The Einstein-Rosen bridge (the first wormhole geom-
+                                          etry) was put forth by Einstein and Rosen in [1]. One
+                                          of their motivations was to get rid of the apparent “sin-
+                                          gularity” at the event horizon r = 2m by introducing a
+                                          new coordinate u by r = 2m + u2 , and letting u extend                  FIG. 1. Penrose diagram for the eternal Schwarzschild
+                                                                                                                  (Kruskal) black hole, indicating the two exteriors (I, I ′ ), two
+                                          over −∞ < u < ∞. This describes two Schwarzschild
+                                                                                                                  interiors (II, II ′ ), two black horizons (BH), two white hori-
+                                          exteriors (regions I and I ′ in Fig. 1), glued at the radius            zons (WH), and the time-like killing vector ∂t , which points
+                                          r = 2m (the midpoint in Fig. 1). However, it was later                  upward in exterior I, and downward in exterior I ′ .
+                                          deemed to be unphysical as the papers of Oppenheimer-
+                                          Snyder [2] describing spherical collapse showed that the
+                                          singularity at r = 2m is just a coordinate singularity, and
+                                          an infalling observer following the collapsing matter will              In Schwarzschild coordinates (t, r, θ, φ) it is
+                                          not feel anything unusual happening at the event hori-
+                                          zon. This (and other developments) led to the modern                                                       dr2
+                                                                                                                                ds2 = −f (r)dt2 +          + r2 dΩ2            (1)
+                                          belief that the black hole interior really exists, and that                                                f (r)
+                                          the black hole’s horizon is completely non-singular.
+                                                                                                                  where f (r) ≡ 1−(2m/r) and dΩ2 ≡ dθ2 +sin2 θ dφ2 . This
+                                             Nevertheless, the modern black hole picture of gravi-
+                                                                                                                  solution has a horizon at r = 2m, the root of f (r). Note
+                                          tational collapse is not without its problems. Aside from
+                                                                                                                  that Schwarzschild coordinates only cover the exterior
+                                          the emergence of curvature singularities, there are other
+                                                                                                                  region r > 2m, and become singular at the horizon r =
+                                          problems that the currently accepted theories cannot ad-
+                                                                                                                  2m (which lies at t = ±∞ in these coordinates).
+                                          dress adequately, including the breakdown of causality,
+                                                                                                                     The conventional view is that the full spacetime (in-
+                                          i.e., the emergence and stability of Cauchy horizons [3],
+                                                                                                                  cluding the horizon, and what lies behind it) is the
+                                          as well as the information [4] and firewall [5] paradoxes.
+                                                                                                                  maximal analytic extension obtained by switching from
+                                             In this paper, we argue that certain natural modifi-
+                                                                                                                  Schwarzschild to Kruskal coordinates [18]. The Penrose
+                                          cations of Einstein-Rosen bridges – which we call black
+                                                                                                                  diagram of this extension is shown in Fig. 1: it has two
+                                          mirrors – are, in fact, direct consequences of CPT sym-
+                                                                                                                  exterior regions I, I ′ , two interior regions II, II ′ , two
+                                          metry, and offer novel solutions to the problems men-
+                                                                                                                  black horizons (BHs) that particles can only enter, and
+                                          tioned above, along with other merits discussed below.1
+                                                                                                                  two white horizons (WHs) that particles can only exit.
+                                                                                                                     Following the classic Gibbons-Hawking analysis [19],
+                                                                                                                  in order to extract the quantum/thermodynamic proper-
+                                           II.   THE SCHWARZSCHILD BLACK MIRROR                                   ties of this spacetime, and to define quantum field the-
+                                                                                                                  ory on it, it is standard to start in Schwarzschild co-
+                                           For simplicity, let us first consider the Schwarzschild                ordinates (the coordinates that make manifest the full
+                                          metric, describing an eternal, static, uncharged object.                isometry group of the metric) and then “Wick rotate”
+                                                                                                                  to the Euclidean Schwarzschild metric, by replacing the
+                                                                                                                  Schwarzschild coordinates, t and r, by the Euclidean time
+                                                                                                                  τ and Euclidean radius σ > 0, defined by
+                                          1 Also note several other proposals for variations to the usual black                                         h      σ 2i
+                                            hole geometry or topology [6–17] (and see Appendix B).                         t(τ ) = −iτ,      r(σ) = 2m 1 + (     ) .         (2)
+                                                                                                                                                              4m
+                                                                                                                                      2
+
+                                                                       Further evidence for the two-sided geometry in Fig. 2b
+                                                                    comes from black hole entropy. Gibbons and Hawking
+                                                                    [19] compute the entropy of the Schwarzschild black hole
+                                                                    by computing the action of the Euclidean Schwarzschild
+                                                                    metric (which comes entirely from the Gibbons-Hawking-
+                                                                    York boundary term [19, 20]). And, because they com-
+                                                                    pute this action for the one-sided (blue) spacetime, they
+FIG. 2. The Euclidean Schwarzschild metric, with σ > 0
+                                                                    obtain a non-zero answer. This is a clue that the one-
+in blue, and σ < 0 in red. (a) for generic τ period: conic
+singularity; (b) for special τ period 8πM : no conic singularity.
+                                                                    sided Euclidean metric is physically incomplete. If, in-
+                                                                    stead, we compute the action/entropy for the two-sided
+                                                                    Euclidean spacetime, the answer vanishes (as the two
+                                                                    boundary terms, on isometric but oppositely oriented
+So the Euclidean Schwarzschild metric (in τ, σ coordi-              boundaries, make equal and opposite contributions, see
+nates) is given by                                                  Appendix D). This suggests a picture in which the full
+                                                                    (blue+red) geometry corresponds to the full (pure, zero
+             2m  σ 2 2 r(σ) 2                                     entropy) quantum state, while the half (blue) geometry
+    ds2 =             dτ +    dσ + r(σ)2 dΩ2 .               (3)    corresponds to the mixed state obtained by tracing out
+            r(σ) 4m        2m
+                                                                    the other (red) half; and the black hole entropy corre-
+For small σ (which corresponds to the near-horizon limit            sponds to the entanglement entropy (i.e. the von Neu-
+in Lorentzian signature), this becomes                              mann entropy of the blue side, after tracing out the red
+                                                                    side). This in turn explains why the entropy is propor-
+                      σ2                                            tional to the area of the horizon (since the entanglement
+            ds2 ≈         dτ 2 + dσ 2 + (2m)2 dΩ2 .          (4)    entropy between two regions is characteristically propor-
+                    (4m)2
+                                                                    tional to the size of the boundary separating them).
+One recognizes this as the metric of a 2-dimensional (τ, σ)            If we Wick rotate the full Euclidean metric (3) back
+cone C 2 , with a 2-dimensional (θ, φ) sphere S 2 of radius         to Lorentzian signature using τ = it, we obtain a met-
+2m living over each point of the cone (see Fig. 2a). The            ric that now covers the full exterior r > 2m in Fig. 1a
+C 2 has angular coordinate ∝ τ , and radial coordinate              (i.e. regions I and I ′ ). This is the Einstein-Rosen bridge
+σ measuring the proper distance from the tip σ = 0.                 [1], which is incomplete as it stands, and needs to be ex-
+Note that, in the standard Euclidean analysis [19], one             tended to a complete spacetime. The conventional com-
+considers the one-sided C 2 (the blue cone in Fig. 2a),             pletion is the Kruskal extension of Fig. 1; but here we
+corresponding to the black hole exterior region I (σ > 0).          suggest a different completion. The simplest way to in-
+   Then, if the Euclidean time coordinate’s period is pre-          troduce this alternative possibility is to extend the metric
+cisely 8πm (i.e. if we identify τ ∼ τ + 8πm), the conic             across the BH (WH) by replacing t with the ingoing (out-
+singularity at σ = 0 is removed, and the one-sided C 2              going) Eddington-Finkelstein time coordinate v+ (v− ),
+(the blue cone in Fig. 2a) becomes a non-singular 2D                related by dv± = dt ± fdr  (r) , so that the metric becomes
+Euclidean surface (the blue surface in Fig. 2b). From                            2m  σ 2 2     σ
+this, one infers that the black hole’s temperature TBH is            ds2 = −              dv± ±    dσdv± + r(σ)2 dΩ2 . (5)
+                                                                                r(σ) 4m         2m
+the inverse of this natural period: TBH = 1/8πm [19].
+   After this elegant argument, we appear to be left with           Note that the ingoing coordinate v+ smoothly extends
+a smooth, complete Euclidean spacetime (the blue sur-               exterior I onto the upper BH, and exterior I ′ onto the
+face in Fig. 2b) which is usually regarded as the entire            lower BH (Fig. 3a); and for this extension to be well
+Euclidean Schwarzschild metric. But this blue surface               defined (to not assign the same (v+ , σ) coordinate to two
+corresponds purely to the Schwarzschild exterior σ > 0              distinct points) we must identify antipodal points on the
+(region I in Fig. 1a). What happened to the spacetime               upper and lower BH horizons, as shown in Fig. 3c (e.g.
+behind the event horizon at σ = 0?                                  P ∼ P ′ , Q ∼ Q′ ). Similarly, the ingoing coordinate v−
+   To answer this question, let us first take a step back           extends I onto the lower WH and I ′ onto the upper WH
+to the conical geometry of Fig. 2a. Here it is clear that           (Fig. 3b), and we must identify antipodal points on the
+the single (blue) cone naturally extends to the double              two WH horizons (e.g. R ∼ R′ , S ∼ S ′ ).2 So on the
+(blue+red cone) by letting σ extend to negative values,             “other side” of the BH horizon from exterior I is exterior
+just as Einstein and Rosen did                                      I ′ (rather than interior II); and similarly for the WH
+                              √[1] on the Lorentzian side,
+with their coordinate u = σ/ 8m. Then, when we iden-                horizon. This has glued exterior I directly to exterior I ′ ,
+tify τ ∼ τ + 8πm (removing the conical singularity), we             and removed interiors II and II ′ altogether (Fig. 3c).
+obtain the full (blue+red) Euclidean Schwarzschild met-
+ric, Fig. 2b. Note: this full geometry still has nothing
+corresponding to the black hole interior; instead, it has           2 Note that we do not identify all antipodal points in Fig. 1a, as
+
+two exteriors glued together at σ = 0 (an S 2 of area                 has sometimes been considered in the past [6]; in particular, we
+16πm2 , corresponding to the horizon).                                do not identify points in exterior I with points in exterior I ′ .
+                                                                                                                                 3
+
+
+
+
+                                                                  FIG. 4. The Penrose diagram for: a black hole formed by
+                                                                  gravitational collapse (a); a black mirror formed by gravita-
+                                                                  tional collapse, in unfolded view (b) or folded view (c); a black
+                                                                  hole which collapses, then evaporates (d), improved to show
+FIG. 3. (a) (v+ , σ) coordinates; (b) (v− , σ) coordinates; (c)   shrinking of horizon due to Hawking evaporation (e); a black
+the Penrose diagram for the eternal black mirror: exteriors I,    mirror which collapses, then evaporates (f). Some infalling
+I’ are glued together, BH to BH and WH to WH, as indicated        particle trajectories are also shown, see Appendices B, C.
+(e.g. P ∼ P ′ , R ∼ R′ ), and with antipodal inversion of the
+(θ, φ) 2-sphere (see Appendix B), so the interiors II, II’ and
+their curvature singularities (dark grey regions) are removed.
+                                                                  λ± (σ) both have simple analytic zeros at σ = 0 (while the
+                                                                  corresponding eigenvalues λ−1 ± of g
+                                                                                                       µν
+                                                                                                          have simple poles).
+                                                                     In the standard black hole solution, we are used to
+   The resulting spacetime is the simplest (Schwarzschild)        the fact that, if some eigenvalues of gµν approach zero or
+black mirror: eternal, static, uncharged. It is described         infinity as we approach the horizon, this is a mere coordi-
+by the metric (5), and covered by two coordinate patches,         nate singularity that can be removed by an appropriate
+which together form a complete atlas: the ingoing patch           change of coordinates. But in the black mirror, this is
+(−∞ < v+ < ∞, −∞ < σ < ∞) which covers everything                 not possible – in coordinates where the metric is smooth
+except the WH horizon, and the outgoing patch (−∞ <               and continuous across the horizon, the simple zeros in
+v− < ∞, −∞ < σ < ∞) which covers everything except                two eigenvalues of gµν are unavoidable: they represent
+the BH horizon. In these coordinates, all components              a genuine (but mild) singularity in the geometry, closely
+of the metric gµν and Riemann tensor Rαβγδ (and all               related to the singularity joining the two sides of the Eu-
+curvature invariants, such as the Kretschmann scalar) are         clidean Schwarzschild spacetime in Fig. 2b; and the cor-
+everywhere smooth, analytic and finite, and the vacuum            responding simple poles in g µν represent real phenomena,
+Einstein equations Rµν = 0 are satisfied.                         akin to the poles we go around in defining the Feynman
+   Note that the Lorentzian and Euclidean geometries are          propagator. We will explain their meaning below.
+now in perfect correspondence: in both, the σ = 0 surface            But first note that, although we have so far focused for
+(i.e. the origin of the double cigar in Euclidean signature,      simplicity on the Schwarzschild (i.e. 4D non-rotating,
+or the event horizon in Lorentzian signature) serves as           non-charged, asymptotically flat) black mirror, all the
+the boundary between two mirror-image exterior regions,           analysis and discussion extends directly – without any
+with no interior regions or curvature singularities.              qualitative changes – to the most general 4D stationary
+   But there is no free lunch! Although we have gotten            black mirror (including rotation, electric and magnetic
+rid of the black hole’s curvature singularity, it has been        charge, and a non-zero cosmological constant). This is
+replaced by another (milder) singularity. In particular, if       explained in detail in Appendix A. One can similarly ob-
+we compute the eigenvalues of gµν (in v, σ coordinates)           tain the spinning (A)dS black mirror in arbitrary dimen-
+then, in addition to the angular eigenvalues λθ = r2 (σ)          sions, starting from the solution in [21, 22].
+and λφ = r2 (σ)sin2 θ, we see the remaining two (positive
+and negative) eigenvalues
+                                  r               !                                   III.   DISCUSSION
+                     σ     σ        r(σ)2     σ2
+         λ± = −                ±          +              (6)
+                  4r(σ) 4m           m2     16m2                    So far, we have considered the general stationary black
+                                                                  mirror. Now let us explain how we think the gen-
+swap places across the horizon, λ+ (σ) = λ− (−σ); so              eral time-dependent case works. (Since this part of the
+                                                                                                                           4
+
+
+
+
+FIG. 5. Asymptotically flat spacetime with CPT-symmetric        FIG. 6. The Penrose diagram for: (a) an unperturbed CPT-
+boundary conditions: states |ī⟩ and |f¯⟩ are the CPT conju-    symmetric (two-sheeted) universe; (b) a perturbed CPT-
+gates of states |i⟩ and f ⟩, respectively (see Appendix B).     symmetric universe in which two black mirrors have formed.
+
+
+
+story can no longer be described explicitly analytically,       terior, but it takes infinitely long for the visual evidence
+it is correspondingly less certain and more speculative.)       to reach the exterior observer. However, taking quan-
+We start with the Penrose diagram in Fig. 4a for an             tum effects into account, the external observer sees the
+asymptotically-flat black hole formed by realistic gravita-     BH evaporate in a finite time, before the infalling object
+tional collapse, with a blue curve showing the trajectory       reaches the horizon, contradicting the standard account
+of an infalling particle (the arrow shows the direction of      and drawing the interior’s existence into question [24–26].
+flow of electric charge). The corresponding black mirror           iii) The black hole information paradox [4] and firewall
+is again obtained by identifying two CPT mirror copies          paradox [5] come from imagining that quantum informa-
+of the exterior at their respective horizons, as in Fig. 4b:    tion falls into a black hole, and asking how it can pos-
+now we see the infalling blue trajectory’s smooth analytic      sibly re-emerge (since the black hole interior is causally
+extension (the red trajectory, see Appendix C). For visu-       disconnected from future null infinity, see Figs. 4a, 4d).
+alization, it is convenient to fold the diagram in Fig. 4b      The black mirror, with no interior, suggests a resolution:
+to obtain the diagram shown in Fig. 4c. In this folded          when a (blue) particle and (red) anti-particle meet at
+picture, time runs in its usual upward direction on both        the horizon, they annihilate and the information is then
+sheets, so we can explicitly see that both sheets share a       confined to the horizon (classically, Figs. 4b, 4c), or grad-
+common future null boundary (i.e., a BH), and the pre-          ually leaks off the horizon (quantumly), until the black
+vious trajectory may now be reinterpreted as the (blue)         hole evaporates (Fig. 4f).
+particle falling into the BH from one side annihilating            iv) As a black hole settles to stationarity, we expect it
+with its CPT mirror (red) anti-particle falling in from         to approach a thermal state, which should also be CPT-
+the other. (The arrow flip is explained in Appendix B.)         symmetric [27]. The black hole (Fig. 4a) does not do
+   In the stationary case, the event horizon and apparent       this (it settles down to a spacetime with a BH and no
+horizon coincide. More generally, where they do not, we         WH, with no way for CPT to act), but the black mir-
+conjecture the correct matching surface is the apparent         ror (Fig. 4b, 4e) does (see Appendix B). (Hawking also
+horizon (which is well-defined to linear order in perturba-     argued that CPT conflicts with black hole interiors [28].)
+tions around the stationary solution [23]) since: (i) it is        v) In the standard picture, one can drop global net
+defined locally (unlike the event horizon); and (ii) it ap-     charge into a black hole, which is then erased when the
+pears to be the surface associated to dynamical black hole      hole evaporates, leading to the lore that quantum grav-
+entropy [23] which, as argued above, is also associated to      ity violates global symmetries [29–32]. By contrast, in
+the surface separating the two black mirror exteriors.          the black mirror, global charge falling in on one side is
+   Finally, some further hints favoring black mirrors:          canceled by anti-charge falling in on the other; so evapo-
+   i) It is natural to consider the path integral for our       ration does not imply violation of global symmetry.
+universe with CPT-symmetric boundary conditions as                 vi) This CPT-symmetric picture for black mirrors fits
+shown in Fig. 5 (see Appendices B, D). Whereas the black        naturally in the CPT-symmetric picture of the cosmos
+hole (Fig. 1a) and black mirror (Fig. 1b) both satisfy          advocated in [33–40] (and [41]) (see Fig. 6): the two
+these boundary condition, the black mirror seems to be          mirror-image sheets of spacetime split at the Bang, and
+the relevant saddle point as it (i) is free of curvature sin-   merge at BHs. As before, it is natural to regard the
+gularities, and (ii) has no additional boundaries (whereas      two-sheeted spacetime as representing a pure state, while
+the black hole solution has additional boundaries which         one sheet represents the mixed state obtained by tracing
+are singular and also require further data to be specified).    over the other sheet. This neatly explains why the corre-
+   ii) According to an external observer, an infalling ob-      sponding entropy, associated with the boundary surface
+ject appears to take infinitely long to reach the BH. In        separating the two sheets, is given by the horizon area (in
+the standard account [2], this is an optical illusion: the      the BH case) [19, 42, 43], and the total comoving spatial
+infalling object actually crosses the horizon into the in-      volume (in the cosmological case [38, 39]).
+                                                                                                                              5
+
+                ACKNOWLEDGMENTS                                   Centre’, and NT is supported by the Higgs Chair at the
+                                                                  University of Edinburgh. Research at Perimeter Institute
+  KT wishes to thank Mihalis Dafermos and Matt Visser             is supported by the Government of Canada, through In-
+for their helpful comments during the Strong Gravity              novation, Science and Economic Development, Canada
+conference. LB is grateful to Minhyong Kim for help-              and by the Province of Ontario through the Ministry of
+ful discussions. KT, LB, and NT are supported by the              Research, Innovation and Science.
+STFC Consolidated Grant ‘Particle Physics at the Higgs
+
+
+
+
+ [1] Albert Einstein and N. Rosen, “The Particle Problem in            dition inside a black hole,” Eur. Phys. J. C 82, 772
+     the General Theory of Relativity,” Phys. Rev. 48, 73–77           (2022), arXiv:2108.05330 [gr-qc].
+     (1935).                                                      [18] Ray d’Invemo, Introducing Einstein’s relativity (Oxford
+ [2] J. R. Oppenheimer and H. Snyder, “On continued grav-              University Press, 1992).
+     itational contraction,” Phys. Rev. 56, 455–459 (1939).       [19] G. W. Gibbons and S. W. Hawking, “Action Integrals
+ [3] Mihalis Dafermos and Jonathan Luk, “The interior of               and Partition Functions in Quantum Gravity,” Phys.
+     dynamical vacuum black holes I: The C 0 -stability of the         Rev. D 15, 2752–2756 (1977).
+     Kerr Cauchy horizon,” (2017), arXiv:1710.01722 [gr-qc].      [20] James W. York, Jr., “Role of conformal three geometry
+ [4] S. W. Hawking, “Breakdown of Predictability in Gravi-             in the dynamics of gravitation,” Phys. Rev. Lett. 28,
+     tational Collapse,” Phys. Rev. D 14, 2460–2473 (1976).            1082–1085 (1972).
+ [5] Ahmed Almheiri, Donald Marolf, Joseph Polchinski, and        [21] G. W. Gibbons, H. Lu, Don N. Page, and C. N. Pope,
+     James Sully, “Black Holes: Complementarity or Fire-               “Rotating black holes in higher dimensions with a cos-
+     walls?” JHEP 02, 062 (2013), arXiv:1207.3123 [hep-th].            mological constant,” Phys. Rev. Lett. 93, 171102 (2004),
+ [6] G. W. Gibbons, “The elliptic interpretation of black holes        arXiv:hep-th/0409155.
+     and quantum mechanics,” Nucl. Phys. B 271, 497–508           [22] G. W. Gibbons, H. Lu, Don N. Page, and C. N. Pope,
+     (1986).                                                           “The General Kerr-de Sitter metrics in all dimensions,”
+ [7] Mehdi Saravani, Niayesh Afshordi, and Robert B.                   J. Geom. Phys. 53, 49–73 (2005), arXiv:hep-th/0404008.
+     Mann, “Empty black holes, firewalls, and the origin of       [23] Stefan Hollands, Robert M. Wald, and Victor G. Zhang,
+     Bekenstein–Hawking entropy,” Int. J. Mod. Phys. D 23,             “Entropy of dynamical black holes,” Phys. Rev. D 110,
+     1443007 (2015), arXiv:1212.4176 [hep-th].                         024070 (2024), arXiv:2402.00818 [hep-th].
+ [8] Matt Visser, “Traversable wormholes:          Some sim-      [24] Tanmay Vachaspati, Dejan Stojkovic, and Lawrence M.
+     ple examples,” Phys. Rev. D 39, 3182–3184 (1989),                 Krauss, “Observation of incipient black holes and the in-
+     arXiv:0809.0907 [gr-qc].                                          formation loss problem,” Phys. Rev. D 76, 024005 (2007),
+ [9] Matt Visser, “Traversable wormholes from surgically               arXiv:gr-qc/0609024.
+     modified Schwarzschild space-times,” Nucl. Phys. B 328,      [25] Tanmay Vachaspati and Dejan Stojkovic, “Quantum ra-
+     203–212 (1989), arXiv:0809.0927 [gr-qc].                          diation from quantum gravitational collapse,” Phys. Lett.
+[10] Gerard ’t Hooft, “Black hole unitarity and antipo-                B 663, 107–110 (2008), arXiv:gr-qc/0701096.
+     dal entanglement,” Found. Phys. 46, 1185–1198 (2016),        [26] Hikaru Kawai, Yoshinori Matsuo, and Yuki Yokokura,
+     arXiv:1601.03447 [gr-qc].                                         “A Self-consistent Model of the Black Hole Evaporation,”
+[11] Gerard ’t Hooft, “The Firewall Transformation for Black           Int. J. Mod. Phys. A 28, 1350050 (2013), arXiv:1302.4733
+     Holes and Some of Its Implications,” Found. Phys. 47,             [hep-th].
+     1503–1542 (2017), arXiv:1612.08640 [gr-qc].                  [27] Geoffrey L. Sewell, “Quantum fields on manifolds: PCT
+[12] Sean M. Carroll, Matthew C. Johnson, and Lisa Randall,            and gravitationally induced thermal states,” Annals
+     “Extremal limits and black hole entropy,” JHEP 11, 109            Phys. 141, 201–224 (1982).
+     (2009), arXiv:0901.0931 [hep-th].                            [28] S. W. Hawking, “Information Preservation and Weather
+[13] F. Loran and M. M. Sheikh-Jabbari, “O-BTZ: Orien-                 Forecasting for Black Holes,” (2014), arXiv:1401.5761
+     tifolded BTZ Black Hole,” Phys. Lett. B 693, 184–187              [hep-th].
+     (2010), arXiv:1003.4089 [hep-th].                            [29] S. W. Hawking, “Particle Creation by Black Holes,”
+[14] F. Loran and M. M. Sheikh-Jabbari, “Orientifolded Lo-             Commun. Math. Phys. 43, 199–220 (1975), [Erratum:
+     cally AdS3 Geometries,” Class. Quant. Grav. 28, 025013            Commun.Math.Phys. 46, 206 (1976)].
+     (2011), arXiv:1008.0462 [hep-th].                            [30] Edward Witten, “Symmetry and Emergence,” Nature
+[15] Pascal Koiran, Hicham Zejli, J. P. Levy, Florent                  Phys. 14, 116–119 (2018), arXiv:1710.01791 [hep-th].
+     Margnat, M. F. Duval, and Hasnae Zejli, “PT-symmetry         [31] Daniel Harlow and Hirosi Ooguri, “Constraints on Sym-
+     in one-way wormholes,” Annals Phys. 470, 169765                   metries from Holography,” Phys. Rev. Lett. 122, 191601
+     (2024), arXiv:2409.02951 [gr-qc].                                 (2019), arXiv:1810.05337 [hep-th].
+[16] Mariam Bouhmadi-López, Suddhasattwa Brahma, Che-            [32] Daniel Harlow and Hirosi Ooguri, “Symmetries in quan-
+     Yu Chen, Pisin Chen,            and Dong-han Yeom,                tum field theory and quantum gravity,” Commun. Math.
+     “Annihilation-to-nothing:     a quantum gravitational             Phys. 383, 1669–1804 (2021), arXiv:1810.05338 [hep-th].
+     boundary condition for the Schwarzschild black hole,”        [33] Latham Boyle, Kieran Finn, and Neil Turok, “CPT-
+     JCAP 11, 002 (2020), arXiv:1911.02129 [gr-qc].                    Symmetric Universe,” Phys. Rev. Lett. 121, 251301
+[17] Suddhasattwa Brahma, Che-Yu Chen, and Dong-han                    (2018), arXiv:1803.08928 [hep-ph].
+     Yeom, “Annihilation-to-nothing: DeWitt boundary con-         [34] Latham Boyle, Kieran Finn, and Neil Turok, “The Big
+                                                                                                                                6
+
+     Bang, CPT, and neutrino dark matter,” Annals Phys.                 tive mass theorem. II,” Communications in Mathematical
+     438, 168767 (2022), arXiv:1803.08930 [hep-ph].                     Physics 79, 231–260 (1981).
+[35] Latham Boyle and Neil Turok, “Two-Sheeted Uni-                [56] Phillip Griffiths and Joseph Harris, Principles of alge-
+     verse, Analyticity and the Arrow of Time,” (2021),                 braic geometry, Pure and Applied Mathematics. A Wiley-
+     arXiv:2109.06204 [hep-th].                                         Interscience Publication. (John Wiley & Sons, New York,
+[36] Latham Boyle and Neil Turok, “Cancelling the vacuum                1978).
+     energy and Weyl anomaly in the standard model with            [57] Sidney Coleman, Aspects of Symmetry: Selected Erice
+     dimension-zero scalar fields,” (2021), arXiv:2110.06258            Lectures (Cambridge University Press, Cambridge, U.K.,
+     [hep-th].                                                          1985).
+[37] Latham Boyle, Martin Teuscher, and Neil Turok, “The
+     Big Bang as a Mirror: a Solution of the Strong CP Prob-
+     lem,” (2022), arXiv:2208.10396 [hep-ph].                         Appendix A: General Stationary black mirror
+[38] Neil Turok and Latham Boyle, “Gravitational entropy
+     and the flatness, homogeneity and isotropy puzzles,”
+                                                                              1.   Boyer-Lindquist coordinates
+     Phys. Lett. B 849, 138443 (2024), arXiv:2201.07279 [hep-
+     th].
+[39] Latham Boyle and Neil Turok, “Thermodynamic solution             Consider the general charged, rotating black hole exte-
+     of the homogeneity, isotropy and flatness puzzles (and a      rior in dS or AdS [44–47]. We start in generalized Boyer-
+     clue to the cosmological constant),” Phys. Lett. B 849,       Lindquist coordinates (t, r, θ, ϕ) – the generalization of
+     138442 (2024), arXiv:2210.01142 [gr-qc].                      the Schwarzschild coordinates considered Section II. We
+[40] N. Turok and L. Boyle, “A Minimal Explanation of              define the tetrad
+     the Primordial Cosmological Perturbations,” (2023),
+                                                                                         1/2
+     arXiv:2302.00344 [hep-ph].                                                    ∆r         a sin2 θ
+[41] Naman Kumar, “On the Accelerated Expansion of                            e0 =      (dt −          dϕ)                  (A1a)
+     the Universe,” Grav. Cosmol. 30, 85–88 (2024),
+                                                                                    ρ            Ξ
+                                                                                    ρ
+     arXiv:2406.04392 [gr-qc].                                                e1 =  1/2
+                                                                                        dr                                  (A1b)
+[42] J. D. Bekenstein, “Black holes and the second law,” Lett.                     ∆r
+     Nuovo Cim. 4, 737–740 (1972).                                                  ρ
+[43] Jacob D. Bekenstein, “Black holes and entropy,” Phys.                    e2 =  1/2
+                                                                                        dθ                                  (A1c)
+                                                                                   ∆θ
+     Rev. D 7, 2333–2346 (1973).
+                                                                                         1/2
+[44] B. Carter, “Hamilton-Jacobi and Schrodinger separable                              ∆θ sin θ         r2 + a2
+     solutions of Einstein’s equations,” Commun. Math. Phys.                  e3 =               (a dt −         dϕ)        (A1d)
+                                                                                           ρ                Ξ
+     10, 280–310 (1968).
+[45] B. Carter, “Black holes equilibrium states,” in Les           where we have defined
+     Houches Summer School of Theoretical Physics: Black
+     Holes (1973) pp. 57–214.                                               a2                        r2 
+[46] J. F. Plebanski and M. Demianski, “Rotating, charged,
+                                                                    ∆θ ≡ 1− 2 cos2 θ, ∆r ≡ (r2 +a2 ) 1+ 2 −2mr+q 2 ,
+                                                                            ℓ                          ℓ
+     and uniformly accelerating mass in general relativity,”                                  a2
+                                                                     2    2   2  2
+     Annals Phys. 98, 98–127 (1976).                                ρ ≡ r +a cos θ, Ξ ≡ 1 − 2 ,                (A2)
+[47] Marco M. Caldarelli, Guido Cognola, and Dietmar                                          ℓ
+     Klemm, “Thermodynamics of Kerr-Newman-AdS black               with a the rotation parameter, ℓ the AdS radius, and
+     holes and conformal field theories,” Class. Quant. Grav.                   2
+                                                                   q 2 = qe2 + qm , with qe and qm the electric and magnetic
+     17, 399–420 (2000), arXiv:hep-th/9908022.
+                                                                   charges, respectively. (To obtain the corresponding dS
+[48] Charles W. Misner and John A. Wheeler, “Classical
+     physics as geometry: Gravitation, electromagnetism, un-
+                                                                   black hole, just make the substitution ℓ2 → −ℓ2 .) Then
+     quantized charge, and mass as properties of curved empty      the line element is
+     space,” Annals Phys. 2, 525–603 (1957).
+[49] R. Sorkin, “On the Relation Between Charge and Topol-
+                                                                      ds2 = ηab ea eb             ηab = diag(−1, 1, 1, 1)   (A3a)
+     ogy,” J. Phys. A 10, 717–725 (1977).
+                                                                   and the electromagnetic potential A = Aµ dxµ and field
+[50] Domenico Giulini, “Matter from Space,” Einstein Stud.
+     14, 363–399 (2018), arXiv:0910.2574 [physics.hist-ph].
+                                                                   strength F = dA = Fµν dxµ ∧ dxν are given by
+[51] E. C. G. Stueckelberg, “La signification du temps propre                              qe r           qm cos θ
+     en mécanique ondulatoire,” Helvetica physica acta 14,                     A=−       1/2
+                                                                                                  e0 −    1/2
+                                                                                                                      e3    (A3b)
+     322–323 (1941).                                                                     ∆r ρ            ∆θ ρ sin θ
+[52] Ernst Carl Gerlach Stueckelberg Stueckelberg, “Un nou-
+     veau modele de l’électron ponctuel en théorie classique,”   and
+     Helv. Phys. Acta 14, 51–80 (1941).                                    1
+[53] E. C. G. Stueckelberg, “Remarks on the creation of pairs        F = − 4 [ q e (r2 −a2 cos2 θ)+2qm r a cos θ] e0 ∧e1
+     of particles in the theory of relativity,” Helv. Phys. Acta          ρ
+     14, 588–594 (1941).                                                   1
+                                                                         + 4 [qm (r2 −a2 cos2 θ)−2 q e r a cos θ] e2 ∧e3 . (A3c)
+[54] Richard Schoen and Shing-Tung Yau, “On the proof of                  ρ
+     the positive mass conjecture in general relativity,” Com-
+     munications in Mathematical Physics 65, 45–76 (1979).         Note that if m < mextr , where mextr is defined in Eq. (8)
+[55] Richard Schoen and Shing-Tung Yau, “Proof of the posi-        in Caldarelli, Cognola and Klemm (1999), then the black
+                                                                                                                                              7
+
+hole is super-extremal; ∆r has no real roots and hence                          and we see that, by choosing α2 = ∆  ˆ ′r (r̂+ )/(4ρ̂2+ ) we can
+no horizons, and a naked singularity. We will henceforth                        set the leading coefficient in (A9) to unity.
+assume the opposite, that m > mextr , so that the black                            As in the Schwarzschild case, we see the Euclidean met-
+hole is sub-extremal, with two real roots, r− and r+ .                          ric has the topology C 2 × S 2 of a one-sided 2-cone C 2
+The BH horizon is located at the outer root r+ , and the                        (parameterized by τ , σ, with its tip at σ = 0) times a
+horizon area is given by                                                        2-sphere S 2 (parameterized by θ, φ) – i.e. the blue side
+                                      2                                         of Fig. 2a. And, as before, we can analytically extend
+                               4π(r+    + a2 )
+                             ABH =             .             (A4)               this to a 2-sided cone by letting σ extend to negative
+                                       Ξ                                        values (the blue+red surface in Fig. 2a). Note that this
+   Boyer-Lindquist coordinates make manifest the full                           extended metric now has a new Z2 isometry σ → −σ.
+symmetry of the exterior spacetime: two Killing vectors                            In order to make the metric smooth at the cone’s tip
+∂/∂t and ∂/∂φ, and two discrete symmetries which send                           (to remove the conic singularity, as in Fig. 2b), we must
+(t, r, θ, ϕ) to, respectively, (t, r, π−θ, ϕ) and (−t, r, θ, −ϕ).               identify ω̂1 ∼ ω̂1 + 2π; and, in since this identification
+                                                                                must be θ-independent, we are forced to identify
+
+         2.            Going Euclidean, thermodynamics                                        (τ, ϕ) ∼ (τ + 2π β̂, φ + 2πiΩ̂β̂)          (A11)
+
+                                                                                where
+  To construct the Euclidean metric, we start with
+                                                                                                                 2
+Boyer-Lindquist coordinates (t, r, θ, ϕ), and make the                                                       2(r̂+   − â2 )
+Wick rotations t = iτ , a = iâ, q = iq̂, and consider                                                β̂ =                              (A12a)
+                                                                                                               ˆ ′r (r̂+ )
+                                                                                                               ∆
+real values of τ , â, and q̂, thus obtaining the new tetrad
+                                                                                                                iâΞ̂
+                    ˆ 1/2
+                    ∆           â sin2 θ                                                             Ω̂ =     2 − â2 .               (A12b)
+              ê = 0  r
+                          (dτ −           dϕ)                           (A5a)                                r̂+
+                      ρ̂            Ξ̂
+                      ρ̂                                                        Note that this same shift leaves ω2 invariant.
+              ê1 =       dr                                           (A5b)      Now, Wick-rotating back to Lorentzian signature, and
+                    ˆ 1/2
+                    ∆ r                                                         expressing everything in terms of our original Lorentzian
+                      ρ̂                                                        variables, we have the identification
+              ê2 =       dθ                                            (A5c)
+                    ˆ 1/2
+                    ∆         θ
+                                                                                              (t, ϕ) ∼ (t + 2πiβ, φ + 2πiΩβ)             (A13)
+                            ˆ 1/2
+                   3        ∆θ sin θ                  r2 − â2
+              ê        =              (−â dτ −                 dϕ)   (A5d)    where
+                                 ρ̂                      Ξ̂
+where
+                                                                                                            2
+                                                                                                         2(r+   + a2 )
+                                                                                                     β =               ,                (A14a)
+             2                               2                                                            ∆′r (r+ )
+ ˆ θ ≡ 1+ â cos2 θ, ∆  ˆ r ≡ (r2 −â2 ) 1+ r −2mr− q̂ 2 ,
+                                        
+ ∆                                                                                                         aΞ
+           ℓ2                               ℓ2                                                       Ω = 2        .                    (A14b)
+                                 â2                                                                     r+ + a2
+ ρ̂2 ≡ r2 −â2 cos2 θ, Ξ̂ = 1 + 2 .                (A6)
+                                 ℓ                                              Here β is identified as the temperature of the black hole,
+Then the Euclidean line element is                                              and Ω as the angular velocity of the horizon.
+                                  ds2 = δab êa êb                      (A7)
+Next we switch radial coordinate r → σ, by making the                                   3.   In Eddington-Finkelstein coordinates
+substitution
+                                                                                   Although the Boyer-Lindquist system has the advan-
+        r(σ) → r̂+ + α2 σ 2              ⇒     dr → 2α2 σdσ              (A8)   tage that it makes manifest the full symmetry of the
+where r̂+ is the Wick rotation of the previous horizon ra-                      metric, it has the disadvantage that it only covers the
+dius r+ (and a root of ˆ
+                       ∆r ), the constant α is determined                       exterior r > r+ , and fails to extend to (or beyond) the
+below. Then, to leading order in σ, the metric becomes                          black and white horizons (where it becomes singular). To
+                                                                                fix this, we first define new generalized ingoing/outgoing
+         4α2 ρ̂2+                      ρ̂2                                      Eddington-Finkelstein coordinates (v± , r, θ, ϕ̂) that re-
+ ds2 =              (dσ 2 +σ 2 dω̂12 )+ + (dθ2 +sin2 θ dω̂22 ) (A9)
+         ˆ
+         ∆′r (r̂+ )                    ˆ
+                                       ∆θ                                       main non-singular on one horizon or the other, by a co-
+                                                                                ordinate transformation of the form
+where
+                              ˆ ′r (r̂+ )
+                              ∆                  â sin2 θ                                            dv = dt + αt dr                   (A15a)
+                       dω̂1 =             (dτ −            dϕ)         (A10a)                        dϕ̂ = dϕ + αϕ dr                  (A15b)
+                                2ρ̂2+                Ξ̂
+                              ˆθ
+                              ∆               r2 − â2                          where αt = αt (r) and αϕ = αϕ (r) are chosen to make
+                       dω̂2 = 2 (âdτ + +               dϕ)            (A10b)
+                              ρ̂+                Ξ̂                             the dr2 term drop out of the line element ds2 in the
+                                                                                                                                 8
+
+new (Eddington-Finkelstein) coordinate system. One can                 two exterior regions (I and I’), which are identified at
+check that this implies                                                the horizon, as in Fig. 1b.
+                                                                          Note that, in these (v± , σ, θ, φ̂) coordinates, the com-
+                              r2 + a2                                  ponents of the resulting metric gµν and field strength
+                        αt ≡ ±                                (A16a)
+                                ∆r                                     Fµν , as well as the components of all curvature invari-
+                              aΞ                                       ants (such as the Kretschmann scalar Rαβγδ Rαβγδ ) are
+                       αϕ ≡ ±                                 (A16b)   again everywhere explicitly smooth, analytic and finite,
+                              ∆r
+                                                                       so the spacetime has no curvature singularities. But, as
+where the +/− sign corresponds to ingoing/outgoing                     in the Schwarzschild case, two of the eigenvalues λ± of
+Eddington-Finkelstein coordinates which cover the ex-                  the metric gµν are exchanged as we cross the horizon,
+terior and black/white horizon, respectively.                          λ+ (σ) = λ− (−σ), and both of these eigenvalues have
+  In these new coordinates, if we define the new tetrad                simple analytic zeros at σ = 0, while the corresponding
+                                                                       eigenvalues λ−1
+                                                                                     ± of g
+                                                                                            µν
+                                                                                               have simple poles).
+                                a sin2 θ
+            ẽ0 = dv −                   dϕ̂                  (A17a)
+                                   Ξ
+                 1
+            ẽ  = dr                                          (A17b)                  Appendix B: CPT symmetry
+                    ρ
+            ẽ2 =   1/2
+                        dθ                                    (A17c)
+                  ∆θ                                                     In the body of the paper, we focused for simplicity
+                      1/2                                              on the uncharged (Schwarzschild) black mirror but, to
+                     ∆θ sin θ                  r2 + a2
+            ẽ3 =                    (a dv −           dϕ̂)   (A17d)   understand the action of CP T more clearly, let us now
+                            ρ                     Ξ                    consider the charged (Reissner-Nordstrom) black mirror.
+                                                                       The natural CP T transformation of the black hole back-
+the line element is
+                                                                       ground (the unique involutive isometry which commutes
+                                         −∆
+                                                   
+                                                                       with all of the continuous isometries, and has no fixed
+                                          ρ2 ±1 0 0
+                                            r
+
+                                        ±1 0 0 0                     points) [6] sends
+     ds2 = η̃ab ẽa ẽb ,       η̃ab = 
+                                        0
+                                                     (A18a)
+                                              0 1 0
+                                          0   0 0 1                                  (t, σ, θ, φ) → (t, −σ, π − θ, π + φ).    (B1)
+
+the gauge potential is                                                 This isometry maps e.g. a point P near the upper corner
+                                                                       of exterior I (and with the angular coordinates θ, φ) to a
+                     qe r 0   qm cos θ 3                               mirror point P ′ near the lower corner of exterior I ′ (with
+           A=−           ẽ − 1/2      ẽ                     (A18b)
+                     ρ2      ∆ ρ sin θ                                 antipodal angular coordinates π − θ, π + φ); see Fig. 5.
+                                      θ
+                                                                          The black mirror is obtained from the corresponding
+(where we removed an additional term ± q∆err dr via a                  black hole by identifying each point on the BH (WH)
+gauge transformation), and the field strength is                       horizon bounding exterior I with its CPT image on the
+                                                                       BH (WH) horizon bounding exterior I ′ .
+       1
+ F = − 4 [ q e (r2 −a2 cos2 θ)+2qm r a cos θ] ẽ0 ∧ẽ1
+      ρ
+       1                                                                        1.    Orientations and CP T versus P T
+     + 4 [qm (r2 −a2 cos2 θ)−2 q e r a cos θ] ẽ2 ∧ẽ3 . (A18c)
+      ρ
+                                                                          In this subsection, let us explain why the isometry
+We see that these coordinates remain non-singular at the               φCP T : (t, σ, θ, φ) → (t, −σ, π − θ, π + φ) (which inverts
+black/white horizon r = r+ (where ∆r vanishes): the                    the angular 2-sphere) is a classical analogue of the CP T
+components of gµν , Aµ and Fµν all remain finite, and the              transformation, whereas the isometry φP T : (t, σ, θ, φ) →
+metric determinant remains finite and non-zero.                        (t, −σ, θ, φ) (which does not invert the angular 2-sphere)
+   Now, as before, we can switch from r → σ by making                  corresponds to P T .
+the substitution (A8) in Eqs. (A17, A18, A18b, A18c)                      We start by reviewing the space, time, and spacetime
+and extending σ to negative values. If we now let the                  orientations of the maximally-extended Schwarzschild
+coordinates v+ and σ (respectively, v− and σ) extend                   black hole. In null Kruskal coordinates (U, V, θ, φ), the
+from −∞ to +∞, we obtain the general stationary black                  line element is
+mirror, described in ingoing coordinates (v+ , σ, θ, φ̂) (re-
+spectively, outgoing coordinates (v− , σ, θ, φ̂)) which cover                                32m3 −r/2m
+the entire spacetime except for the black horizon (respec-                       ds2 = −         e      dU dV + r2 dΩ2        (B2)
+                                                                                               r
+tively, white horizon). Taken together, these ingoing and
+outgoing coordinate systems provide an atlas covering                  with r = r(U, V ) given by
+the complete stationary black mirror spacetime.                                                        
+   As before, the extended spacetime now has a new isom-                                              UV
+                                                                                      r = 2m 1 + W0 −                         (B3)
+etry σ → −σ that takes us back and forth between the                                                   e
+                                                                                                                                         9
+
+                                                                    CP T isometry φCP T , the pullback of ⋆F is −(⋆F ). So
+                                                                    φP T preserves the hole’s charge, while φCP T reverses it
+                                                                    (again, as we would expect for P T and CP T ).
+
+
+                                                                       2.    Total charge (and mass) of the black hole.
+
+                                                                       In the following subsection – Appendix B 3 – we will
+                                                                    show that the two sides of the black mirror have the same
+                                                                    electric charge and mass, as measured by Gauss’s Law.
+                                                                       But first, in the present subsection, we review the cor-
+                                                                    responding result for the black hole: the two sides of
+                                                                    the black hole have opposite electric charge (or mass), as
+FIG. 7. The time orientation in (a) a black hole and (b) a          measured by Gauss’s Law, so that the total charge (or
+black mirror.                                                       mass) of the maximally-extended (two-sided) black hole
+                                                                    (again, as measured by Gauss’s Law, and including the
+                                                                    contributions from both exteriors) is zero.
+                                                                       One way to obtain the black hole’s total electric charge
+where W0 is the Lambert W function, and U and V both                is to integrate the electric charge density over a complete
+run from −∞ to +∞. This spacetime has a global 4-                   Cauchy surface, e.g. the spatial 3-surface Σ shown in
+orientation, i.e., an everywhere non-vanishing 4-form µ4            Fig. 7a. But we are dealing with a vacuum solution where
+(the spacetime volume 4-form). In terms of the above                the charge density vanishes everywhere on this Cauchy
+coordinates it is given by                                          surface, so the total electric charge must vanish as well!
+                                                                       We can obtain the same conclusion via Gauss’s law. In
+           16m3 −r/2m 2
+    µ4 =       e     r sin θ dU ∧ dV ∧ dθ ∧ dφ.            (B4)     this approach, the charge is obtained by integrating ⋆F
+             r                                                      over the Cauchy surface’s spatial 2-boundary ∂Σ. This
+To determine whether an ordered tetrad of vectors is pos-           boundary has two components: ∂Σ+ (the S 2 at r = ∞ in
+itively or negatively oriented, we contract it with µ4 and          region I) and ∂Σ− (the S 2 at r = ∞ in region I ′ ). When
+check the sign of the result. In this way, we see that              expressed in (t, r, θ, φ) coordinates, we see that ⋆F ∝
+the tetrad of Kruskal coordinate vectors (∂U , ∂V , ∂θ , ∂φ )       q sin θ dθ ∧ dφ is identical in the two exteriors; but the
+is everywhere positively oriented (except at θ = 0 or               two boundary components ∂Σ+ and ∂Σ− have opposite
+π, where the spherical coordinates θ, φ on the 2-sphere             orientations3 so the two integrals cancel.
+have their usual coordinate singularity); and we can also              A closely analogous argument shows that the total Ko-
+check that the tetrad (∂t , ∂r , ∂θ , ∂φ ) is positively oriented   mar mass of the maximally-extended (two-sided) black
+in both exteriors, I and I ′ .                                      hole is zero. Again, in this case, the argument can be
+   The maximally-extended Schwarschild black hole is fo-            expressed either in terms of integrating the mass den-
+liated by global Cauchy surfaces and has a global time              sity over the complete 3D Cauchy surface Σ, or by us-
+orientation – i.e. an everywhere non-vanishing timelike             ing Gauss’s Law/Stokes’ Theorem to rephrase this in
+vector field T (which may be taken to consist of the                terms of the Cauchy surface’s two-component 2D bound-
+timelike unit normal vectors to the previously-mentioned            ary ∂Σ = ∂Σ+ + ∂Σ− . Consider the 2D (∂Σ) version
+Cauchy surfaces). For r ≫ 2m, T agrees with +∂t in ex-              of the argument: just as we computed the total (2-
+terior I, and −∂t in exterior I ′ (see Fig. 7a). The three-         sided) electric charge Qtot by starting with the poten-
+form µ3 obtained by contracting the time-orientation vec-           tial 1-form A = −(qe /r)dt, R  computing itsRfield strength
+tor T with the 4-orientation µ4 is then the 3-orientation           FA = dA, and finding Qtot ∝ ∂Σ+ ⋆FA + ∂Σ− ⋆FA = 0,
+on the black hole Cauchy surfaces.                                  we can compute the total (2-sided) Komar mass Mtot
+   Under the P T isometry φP T , one can check that: (i)            by starting with the Killing one-form k = −(1 − 2m     r )dt
+the push-forward of the vector field T is −T ; (i) the pull-        (the one-form dual to the timelike Killing vector ∂t ),
+back of the spatial orientation µ3 is −µ3 ; and (iii) the
+pullback of the spacetime orientation µ4 is +µ4 . In other
+words, φP T inverts the time orientation and the spatial
+orientation, but preserves the spacetime orientation (as            3 To  see that ∂Σ+ and ∂Σ− have opposite orientations, note
+we would expect for P T ).                                            that, when expressed in terms of (t, r, θ, φ) coordinates, the 4-
+   Now, let us return to the more general (charged) black             orientation µ4 = r2 sin θ dt ∧ dr ∧ dθ ∧ dφ is identical in the two
+                                                                      exteriors; and the orientation two-form µ2 on the 2-boundary ∂Σ
+hole, and its electromagnetic field strength two-form F .
+                                                                      is obtained by contracting this 4-orientation µ4 with the outward
+Using Gauss’s law, we obtain the electric charge of the               pointing spatial normal vector ∂r (the same in both exteriors),
+black hole (in one exterior) by integrating ⋆F over an                and the time orientation vector T , which is +∂t in exterior I and
+angular 2-sphere (in that exterior). Under the P T isom-              −∂t in exterior I ′ ; so the two orientation µ2 is ∝ sin θ dθ ∧ dφ in
+etry φP T , the pullback of ⋆F is ⋆F , whereas, under the             exterior I, and ∝ −sin θ dθ ∧ dφ in exterior I ′ .
+                                                                                                                              10
+
+computingR its “fieldR strength” Fk = dk, and finding           ward pointing normal ∂r . Analogously, we now com-
+Mtot ∝ ∂Σ+ ⋆Fk + ∂Σ− ⋆Fk = 0.                                   pute the black mirror’s 2-orientation µ̃2 by contracting
+   So, in this sense (with respect to its global time and       its spacetime 4-orientation µ̃4 with its time orientation
+spacetime orientation) the total charge (or mass) of the        T̃ and the outward pointing normal ∂r . Since T and T̃
+black hole vanishes; or, stated another way, its two exte-      differ by a sign in exterior I ′ , µ2 and µ̃2 also differ by a
+riors have equal but opposite charge (or mass).                 sign in in exterior I ′ . In other words, in the black mir-
+                                                                ror, ⋆F̃ is again ∝ +sin θ dθ ∧ dφ on both sides, but now
+                                                                (in contrast to the black hole case) the mirror’s angular
+                                                                2-orientation is also ∝ +sin θ dθ ∧ dφ on both sides.
+  3.   Total charge (and mass) of the black mirror.
+                                                                   So if we use Gauss’s law to determine the mirror’s
+                                                                total two-sided
+                                                                              R charge from R the measured electric field
+   Finally, in this section, we turn to the black mirror and    flux, Q̃tot ∝ ∂Σ+ ⋆F̃A + ∂Σ− ⋆F̃A , we find that the two
+find that something surprising happens, due to its non-         contributions are equal rather than opposite; and hence,
+trivial topology: as determined via Gauss’s Law from the        instead of the total 2-sided charge canceling (as in the
+electric field (or gravitational field) flux through a dis-     black hole case) it is non-zero, Rand twice the charge of a
+tant two-sphere, the two sides now have the same charge
+                                                                one-sided black hole: Q̃tot ∝ 2 ∂Σ+ ⋆F̃A = 2Q1−sided .
+(or mass), and hence a total two-sided charge (or mass)
+which does not cancel to zero (as it did in the two-sided          In other words, since the black mirror’s time orienta-
+black hole), but is rather twice that of an ordinary (one-      tion is flipped in exterior I ′ (relative to the black hole), its
+sided) black hole; and this is true even though, contrary       charge is also flipped in exterior I ′ (relative to the black
+to Gauss’s Law, the solution is a smooth (but topolog-          hole). This is consistent with the point, first empha-
+ically non-trivial) vacuum solution, with no “enclosed”         sized by Stueckelberg [51–53], that if an electric charge
+electric charge (or mass) localized on the mirror. This is      is −Q according to an observer with upward-pointing
+a novel incarnation of Misner and Wheeler’s idea of “mass       time orientation, it is +Q according to an observer with
+without mass” and “charge without charge” [48–50].              downward-pointing time orientation (i.e. an anti-particle
+   To understand this, let us denote the black mirror’s         is a particle moving backward in time).
+spacetime 4-orientation by µ̃4 and its electromagnetic             A closely analogous argument holds for the mass: if
+field strength by F̃A . Note that, in the coordinates           we use Gauss’s law to determine the mirror’s total (2-
+{v± , σ, θ, φ} or {t, σ, θ, φ} in which the mirror’s two-       sided) Komar mass M̃tot by starting with the Killing
+sided metric g̃µν is smooth, its spacetime 4-orientation        one-form k = −(1 − 2m     r )dt (the one-form dual to the
+µ̃4 and electromagnetic field strength F̃ are also smooth:      timelike Killing vector ∂t ), computing
+                                                                                                    R       its “field
+                                                                                                                  R strength”
+they are given by µ̃4 = 2r2 σ sin θ dt ∧ dσ ∧ dθ ∧ dφ and       F̃k = dk, and finding M̃tot ∝ ∂Σ+ ⋆F̃k + ∂Σ− ⋆F̃k , the
+F̃A = −2(qσ/r2 )dt ∧ dσ. In fact, if we express the black       contributions from both sides of the mirror are now equal
+hole quantities µ4 , FA and ⋆FA in these same coordi-           (rather than opposite, as they were for the black hole).
+nates, we see that they agree with their black mirror           In other words: in contrast to the Kruskal black hole, the
+counterparts µ̃4 , F̃A and ⋆F̃A in the exterior regions I       black mirror’s Komar mass is positive in both exteriors,
+and I ′ . But note that the black mirror quantities µ̃4 , F̃A   as expected from the positive-mass theorem [54, 55] – a
+and ⋆F̃A all vanish at the mirror itself (i.e at σ = 0), a      much healthier state of affairs!
+sign that something topologically non-trivial happens at           Now let us return to the surprising situation that, on
+the mirror, as we already knew from Fig. 2 and the metric       the one hand, the black mirror’s total 2-sided electric
+eigenvalues λ± (6) smoothly swapping signs at σ = 0.            charge Q̃tot (or total 2-sided mass M̃tot ), as determined
+   Next note that the black mirror and black hole have          by the total outward-pointing electric (or gravitational)
+different global time orientations. This may be under-          flux, is non-zero; yet, on the other hand (and contrary
+stood from Fig. 3: from the standpoint of the black hole’s      to Gauss’s Law), there is no “enclosed” charge (or mass)
+global time orientation T (see Fig. 7a), point P is to the      confined to the black mirror (i.e. no delta-function stress
+future of point Q, whereas point P ′ is to the past of          energy tensor Tµν or current density j µ living on the mir-
+point Q′ . But, since we identify P ∼ P ′ and Q ∼ Q′ in         ror at σ = 0), since the black mirror remains a smooth so-
+the black mirror, in order for them to have a consistent        lution of the vacuum Einstein-Maxwell equations across
+time ordering, we learn that the black mirror must have         σ = 0 (and, all components of the Riemann curvature
+a different global time orientation Te (see Fig. 7b). In        Rαβγδ , Ricci tensor Rµν , and Einstein tensor Gµν remain
+particular, the black mirror’s time orientation Te agrees       smooth and finite across σ = 0). Thus, the black mir-
+with the black hole’s time orientation T in exterior I, but     ror is a new incarnation of Misner and Wheeler’s idea
+differs from T by a sign in exterior I ′ .                      of “mass without mass” and “charge without charge”
+   Now let us consider the 2-orientation on the black mir-      and a new illustration of the previously-known fact that
+ror’s angular 2-boundary ∂Σ = ∂Σ+ + ∂Σ− . In the                Stokes’ Theorem can be violated in certain topologically
+previous subsection, we computed the black hole’s cor-          non-trivial circumstances [48–50]. In algebraic geometry,
+responding 2-orientation µ2 by contracting its spacetime        topologically nontrivial algebraic varieties like our black
+4-orientation µ4 with its time orientation T and the out-       mirror are studied using standard “blow-up” techniques
+                                                                                                                                 11
+                                                                                                            1   √
+[56], and in follow-up work we are studying the black                           E(3 − 2E 2 ) sinh−1 (r 2            E 2 − 1)
+                                                                            +
+mirror from this standpoint to elucidate this interesting                                  2            3
+
+                                                                                         p − 1)
+                                                                                        (E              2
+behavior.                                                                              1
+                                                                            + 2 ln(r E + 1 + r(E 2 − 1)).
+                                                                                       2                                       (C5)
+   Finally, consider a particle with electric charge q fol-
+lowing the trajectory xµ (τ ) in the region σ > 0 of the       where v0 is an arbitrary constant. Now, if we re-express
+charged Kerr black mirror, and the image of this trajec-       r in terms σ (in the units used in this appendix, r =
+tory under the CP T map φCP T , in the region σ < 0.           1 + 41 σ 2 ), we find that v(σ) is a smooth, even function of
+Given that the charge of the black mirror – as measured        σ, which “turns around” at horizon crossing.4 This con-
+by an observer in σ > 0 using Gauss’ law – is the same         clusion is unchanged when angular motion is included,
+as the charge measured by an observer in σ < 0, the in-        for any infalling geodesic intersecting the black horizon.
+variance of the particle equations of motion under CP T           Note that, for a point P on the black horizon, the
+means that the charge of the particle as measured by an        only points in its causal future are other (later) points
+observer in σ > 0 must also be the same as the charge          on the horizon (and in particular, those on the null gen-
+of the CPT-image particle measured by an observer in           erator passing through P ). So the correct physical in-
+σ < 0, as shown in Figs. 4, 5. Similarly, the unusual          terpretation of these extended (two-sided) geodesics is
+topology in the stationary case (discussed in the preced-      not that they describe particles passing from one exte-
+ing paragraphs) suggests that, although the two infalling      rior into the other; but rather, that (as shown in Figs. 4c
+“mirror particles” have he same charge, they neverthe-         and 4f) they describe a particle and its CPT mirror image
+less annihilate when they meet at the horizon. (This is        meeting (and annihilating) at the black horizon. This, in
+also the picture obtained from smoothly extending the          turn, is reflected in the fact that, although the full (two-
+solution across the horizon, in Appendix C.) In follow-up      sided) geodesic is smoothly parameterized by σ, it is not
+work (mentioned above), we apply blow-up techniques to         smoothly parameterized by the proper time τ (since, as
+the black mirror to help clarify this fascinating situation.   indicated by the arrows in Fig. 4), the proper time flows
+                                                               toward the black mirror on both sides.
+                Appendix C: Geodesics
+                                                                      Appendix D: Saddle points of the action
+   The geodesics of infalling particles in the black mir-
+ror spacetime are illustrated in Fig. 4. In this appendix        In this appendix, we show that the Schwarzchild black
+we show that, working in the coordinates (v+ , σ, θ, φ)        mirror presented in Section II is a regular saddle of the
+that smoothly cross the black horizon, massive parti-          Einstein-Hilbert action
+cle geodesics may be smoothly extended across the hori-                       Z
+zon to give mirror-symmetric trajectories like those illus-                            R
+                                                                          S=      dV      + boundary terms.        (D1)
+trated in Fig. 4.                                                               M     16π
+   For the sake of brevity, throughout this appendix we
+drop the subscript on v+ and adopt units where the             The boundary terms are needed to ensure that the varia-
+Schwarzchild radius 2m is unity. The line element is then      tion of the action yields the Einstein equations when the
+                                                               metric is held fixed on the boundary, with no constraint
+            ds2 = −f (r)dv 2 + 2dvdr + r2 dΩ2          (C1)    on its normal derivative there. The Einstein-Hilbert ac-
+with f = 1 − 1/r. Since k = ∂v is a Killing vector, we         tion does not have this property because it involves sec-
+have the conserved energy                                      ond derivatives of the metric. However, it can be reduced
+                                                               to an action involving only first derivatives by perform-
+                E = −kµ ẋµ = f (r)v̇ − ṙ,            (C2)    ing integrations by parts and discarding the boundary
+                                                               terms. The corrected action is then the appropriate one
+with E positive (E < 1 and E > 1 for a bound and an un-        for a quantum path integral between an initial and a final
+bound orbit, respectively). If, for simplicity, we restrict    three-geometry.
+attention to radial geodesics and ignore angular motion,          A general principle, discussed by Coleman [57], states
+the mass-shell constraint ẋµ ẋµ = −1 for a massive parti-    that if an action respects a symmetry G then saddles of
+cle becomes                                                    the action restricted to configurations which respect G
+                     ṙ2 = E 2 − f (r).                (C3)    are also saddles of the full action. Hence, saddles of the
+                                                               gravitational action restricted to spherically symmetric
+Combining Eqs. (C2, C3) we find, for an infalling particle,    spacetimes are also saddles of the full gravitational ac-
+                           p                                   tion. Consider the most general spherically symmetric
+             dv     1 − E/ E 2 − f (r)
+                 =                       ,           (C4)
+             dr            f (r)
+which may be integrated to yield
+                                                               4 The explicit expression may prove useful in computing path in-
+                         1  p
+                       r 2 E 1 + r(E 2 − 1)                      tegral propagators for quantum particles in a black mirror space-
+        v = v0 + r −                                             time.
+                              E2 − 1
+                                                                                                                         12
+
+line element,                                                     implies r′′ = m/r2 . Now (D4) yields a′ /a = r′′ /r′ which
+                                                                  is integrated to obtain a = A(t)r′ with A(t) an arbitrary
+ds2 = −a(t, x)2 dt2 +2S(t, x)dtdx+L(t, x)2 dx2 +r(x)2 dΩ2 .       function. Assuming it is nonzero, it can be
+                                                           (D2)                                             R t set to unity
+                                                                  by redefining the time coordinate via t̃ = dtA(t).
+Here, t and x are O(3)-invariant coordinates. We do
+not assume the metric is static and include an arbitrary             We now impose CPT symmetric boundary conditions.
+“shift” S(t, x) as well as a “lapse” function L(t, x). One        As we shall explain momentarily, CP T will imply that
+can use the residual coordinate freedom to set S(t, x)            a(x) is an odd function of x. To find the solutions ex-
+equal to zero and to choose r as the radial coordinate.           plicitly, we set
+However, r is not a good coordinate for our analytically
+extended spacetime and it is better to regard it as a func-                          x = m (2χ + sinh(2χ)) .           (D6)
+tion of a coordinate x which is.
+   In order to recover the full set of Einstein equations         The solution is then r = 2m cosh2 χ, a = tanh χ so that,
+governing such metrics, one must vary the gravitational           in the (t, χ) coordinate system, the line element is
+action before further restricting the coordinates. As we
+shall see, varying the action with respect to the shift           ds2 = −(tanh χ)2 dt2 +(cosh χ)4 (4m)2 dχ2 + (2m)2 dΩ2 ,
+                                                                                                                          
+S yields a constraint that the lapse L depends only on                                                                 (D7)
+x. (This is the crux of Birkhoff’s theorem, that every            with −∞ < t, χ < ∞. The time-like one-form e0 of
+spherically symmetric solution of the Einstein equations          the tetrad is odd in χ and has a simple zero at χ = 0,
+is static.) Similarly, varying the action with respect to L       whereas the space-like one-forms ei are even and nonzero
+yields a constraint on a and r and their first x derivatives.     throughout. The spatial metric is conformal to a cylinder
+After obtaining these constraints, we can redefine the            R × S 2 , of radius 2m. In the near-horizon limit (|χ|≪
+time coordinate to eliminate S and reparameterize x to            1) the coordinate χ ≈ σ/(4m) where σ is the proper
+set L to unity. Finally, by varying the action with respect       radial coordinate used in Eqs. (2–5); whereas far from
+to a and r we obtain the second order field equations.            the horizon (χ → ±∞) the line   element (D7) becomes
+These imply that a(t, x) has a trivial time dependence            ≈ −dt2 + m2 e±4χ dχ2 + 41 dΩ2 which, with r = m      ±2χ
+                                                                                                                    2e     ,
+which can be removed by reparameterizing t.                       is just Minkowski spacetime.
+   To calculate the action (D1) restricted to spherical              Note that, the total action (D3) – which is the sum
+symmetric spacetimes, we insert the ansatz (D2) into the          of the Einstein-Hilbert bulk action and the Gibbons-
+Einstein-Hilbert term and integrate by parts to eliminate         Hawking-York boundary terms – vanishes when we in-
+second derivatives. We need only retain terms of first or-        tegrate dx over a symmetric range from −X to +X, be-
+der in S(t, x) since it is set to zero after calculating the      cause the integrand is an odd function of x.
+first order variations. After several integrations by parts,
+                                                                     The method used here can be straightforwardly gener-
+the action reduces (up to terms of higher order in S) to
+                                                       !          alized to spherically symmetric electro-vacuum solutions
+        1
+          Z
+                          r′ (ar′ + 2ra′ )      rr′ L̇            that are asymptotically flat, de Sitter or anti-de Sitter.
+  S=        dtdx aL +                      + 2S          , (D3)   This time, after using various equations of motion ob-
+        4                         L             aL2
+                                                                  tained from the action, the line element takes the form
+where dot denotes ∂t and prime ∂x . Note that, we can
+derive this expression    by simply extending the integrand                 ds2 = −a2 (x) dt2 + dx2 + r2 (x)dΩ2 ,      (D8)
+            √
+(including −g) smoothly from x > 0 to x < 0;√ or,
+equivalently, we can use the positive square root of −g           with a = r′ and
+if we also reverse the orientation of the (θ, φ) 2-sphere
+integration as we pass from x > 0 to x < 0; see Appendix                         2          2m qe2
+B. Setting the variation with respect to S zero yields                          r′ = 1 −       + 2 − Λr2 .             (D9)
+                                                                                             r  r
+the constraint that L̇ = 0. (As will be seen later, in
+the solution r′ /a is finite and non-vanishing everywhere.)       The function a = a(r) has at most three roots: r− which
+Varying the action with respect to L and then setting it          corresponds to the Cauchy horizon, r+ which corresponds
+to unity yields the constraint                                    to the event horizon and rc which corresponds to the
+                                       2                          cosmological horizon, with rc = +∞ if Λ ≤ 0. Since
+                    2rr′ a′ = a(1 − r′ ).                (D4)
+                                                                  a2 ≥ 0 it follows that the range of r lies in the interval
+Varying the action with respect to a and r then yields            [r+ , rc ]. Moreover, CPT symmetry implies that r obeys
+the two second order field equations                              r′ (0) = 0, and therefore r(0) is a root of a = a(r). If
+                                  2
+                                                                  r(0) = rc then the function r = r(x) is a constant. Thus,
+                   r′′ = (1 − r′ )/(2r),                (D5a)     the only physical initial conditions for r are r(0) = r+
+                   a′′ = −(ar′ )′ /r.                   (D5b)     and r′ (0) = 0. Extending this solution to the horizon
+                                               2
+                                                                  by changing coordinates from Schwarzschild time t to
+Eq. (D5a) is solved by noticing that r(r′ − 1) is con-            Eddington-Finkelstein time v (v+ or v− ) again brings us
+                 2
+stant, so that r′ = 1 − 2m/r with m a constant. This              back to the black mirror discussed in the main text.
+

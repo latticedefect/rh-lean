@@ -1,0 +1,40 @@
+ClassicalRH/CascadeHecke.lean:103:/-! ## §3. The cross-condensate traces (cascade pairing) -/
+ClassicalRH/CascadeHecke.lean:106:    EM↔gravity cross-trace equals strong↔weak cross-trace.
+RiemannHypothesis/Phi4Scalar.lean:51:across Mathlib (0 hits: no ready-made "trace of `.toEuclideanLin` on a matrix power" reduction),
+RiemannHypothesis/SignResolvent.lean:52:  `LinearMap.trace_eq_sum_inner` plus `specOp`'s own symmetry to move it across the inner product.
+RHClose/KreinThreeColorClose.lean:81:      orientationEnergy_tendsto := henergy }
+RHClose/KreinThreeColorClose.lean:219:  orientationEnergy_tendsto := henergy
+RHClose/GoldenHorizonTraceClose.lean:108:  orientationEnergy_tendsto : ∀ x : ℝ, 1 < x → ∀ f : ℝ → ℝ,
+RHClose/GoldenHorizonTraceClose.lean:148:    (L.orientationEnergy_tendsto x hx f hf) (Eventually.of_forall hfinite)
+RHClose/FlowGoldenProjectorSplit.lean:207:  rw [Matrix.trace_mul_comm,
+RHClose/BrandtCuspWaveCovariance.lean:98:Brandt class covariance and the complete, cross-tooth cusp trace Gram. -/
+RHClose/OctantRealizationConverse.lean:272:  rw [Matrix.trace_mul_comm
+RHClose/ThreeColorGoldenConstructor.lean:51:  exact Matrix.trace_mul_comm _ _
+RHClose/ThreeColorGoldenConstructor.lean:202:  orientationEnergy_tendsto := henergy
+RHClose/ThreeColorGoldenConstructor.lean:350:  orientationEnergy_tendsto := henergy
+RHClose/CanonicalWickTrace.lean:174:complex-time derivative is the full cross-prime trace square. -/
+RHClose/OctantPolyaLimits.lean:85:theorem orientationEnergy_tendsto_of_packingApprox
+RHClose/OctantPolyaLimits.lean:175:    (fun x hx f hf ↦ orientationEnergy_tendsto_of_packingApprox G rung metric
+RHClose/OctantPolyaLimits.lean:178:#print axioms orientationEnergy_tendsto_of_packingApprox
+RHClose/GlobalPeterssonLift.lean:64:retains every cross-tooth covariance `⟪v m, v n⟫`; taking a first trace would
+RHClose/BrandtVPacketSynthesis.lean:75:            Matrix.trace_mul_comm _ _
+RHClose/BrandtVPhotonSplit.lean:62:    rw [Matrix.trace_mul_comm, hBP, Matrix.trace_smul, htrP]
+RHClose/AnthropicFLTTraceAdapter.lean:175:  orientationEnergy_tendsto : ∀ x : ℝ, 1 < x → ∀ f : ℝ → ℝ,
+RHClose/AnthropicFLTTraceAdapter.lean:194:  orientationEnergy_tendsto := A.orientationEnergy_tendsto
+RHClose/JacquetLanglandsAdelicLift.lean:20:only each eigenvalue—is conjugate across the lift, so its square trace and its
+RHClose/ClippedGlobalClose.lean:51:  orientation_tendsto : ∀ x : ℝ, 1 < x → ∀ f : ℝ → ℝ, IsWindow x f →
+RHClose/ClippedGlobalClose.lean:81:  have h := (L.orientation_tendsto x hx f hf).sub hcoh
+RHClose/ClippedGlobalClose.lean:115:      (L.orientation_tendsto x hx f hf) (Eventually.of_forall hfinite)
+RHClose/ClippedGlobalClose.lean:161:    orientation_tendsto := henergy
+RHClose/CanonicalHeckePacketTrace.lean:194:theorem orientationEnergy_tendsto_of_trace_and_remainderResidual
+RHClose/CanonicalHeckePacketTrace.lean:320:    (L.orientationEnergy_tendsto x hx f hf) (Eventually.of_forall hfinite)
+RHClose/CanonicalHeckePacketTrace.lean:345:#print axioms orientationEnergy_tendsto_of_trace_and_remainderResidual
+RHClose/ThreeColorHalfClose.lean:110:  orientationEnergy_tendsto : ∀ x : ℝ, 1 < x → ∀ f : ℝ → ℝ,
+RHClose/ThreeColorHalfClose.lean:163:    (L.orientationEnergy_tendsto x hx f hf) (Eventually.of_forall hfinite)
+RHClose/ThreeColorHalfClose.lean:211:  orientationEnergy_tendsto : ∀ x : ℝ, 1 < x → ∀ f : ℝ → ℝ,
+RHClose/ThreeColorHalfClose.lean:283:    (L.orientationEnergy_tendsto x hx f hf) (Eventually.of_forall hfinite)
+RHClose/CompleteWaveTraceStitch.lean:233:full trace-product Gram, retaining every cross-tooth term. -/
+RHClose/BrandtSerreTrace.lean:290:half of `orientationEnergy_tendsto_mass`. -/
+RHClose/BrandtSerreTrace.lean:333:theorem orientationEnergy_tendsto_mass
+RHClose/BrandtSerreTrace.lean:422:#print axioms orientationEnergy_tendsto_mass
+RHClose/verification/September20KreinComplexTime.lean:139:  rw [Matrix.trace_mul_comm, Matrix.mul_assoc, hAP, Matrix.mul_smul,

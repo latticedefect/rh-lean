@@ -1,0 +1,24 @@
+OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean:30:50: error: Application type mismatch: The argument
+  hω
+has type
+  ω < beta - 437 / 500
+but is expected to have type
+  ?m.61 < ?m.60 - 7 / 8
+in the application
+  Supremum.continuationMargin_pos hω
+OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean:59:4: error: Application type mismatch: The argument
+  hecke_ne_zero_of_common_probe h
+has type
+  ∀ (χ : Character) (s : ℂ), 437 / 500 < s.re → s ≠ 1 ∨ χ.residue ≠ 1 → LFunction χ s ≠ 0
+but is expected to have type
+  ∀ (η : Character) (s : ℂ), 7 / 8 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → LFunction η s ≠ 0
+in the application
+  HeckeDirichlet.dirichlet_seven_eighths_of_hecke (hecke_ne_zero_of_common_probe h)
+OAI/NumberTheory/DirichletL/Hecke/CommonProbe.lean:63:45: error: Application type mismatch: The argument
+  hecke_ne_zero_of_common_probe h
+has type
+  ∀ (χ : Character) (s : ℂ), 437 / 500 < s.re → s ≠ 1 ∨ χ.residue ≠ 1 → LFunction χ s ≠ 0
+but is expected to have type
+  ∀ (η : Character) (s : ℂ), 7 / 8 < s.re → s ≠ 1 ∨ η.residue ≠ 1 → LFunction η s ≠ 0
+in the application
+  HeckeDirichlet.zeta_seven_eighths_of_hecke (hecke_ne_zero_of_common_probe h)

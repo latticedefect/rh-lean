@@ -1,0 +1,45 @@
+     115.500 | +9.5178e-01   (-0.026)  |  +2.0966e+00
+
+PART C2 — THE WEIL CONSTRUCTION (antisymmetric two-bump, nu at the
+   off-line ordinates; phase-exact minimum; zeta control identical):
+     nu      (a, w)  ell |  min Q_dh      |  min Q_zeta   | sinh^2(eps a)
+     85.699 (3.0,1.5)  4.5 | +3.699463e+00 | +2.292916e+00 |   1.131
+     85.699 (4.0,1.5)  5.5 | +4.205199e+00 | +2.369138e+00 |   2.471
+     85.699 (5.0,2.0)  7.0 | +5.314594e+00 | +2.075591e+00 |   4.979
+     85.699 (6.0,1.5)  7.5 | +4.701864e+00 | +2.380942e+00 |   9.640
+    114.163 (3.0,1.5)  4.5 | +4.619543e+00 | +2.704384e+00 |   1.131
+    114.163 (4.0,1.5)  5.5 | +4.921045e+00 | +2.857544e+00 |   2.471
+    114.163 (5.0,2.0)  7.0 | +5.909992e+00 | +3.018485e+00 |   4.979
+    114.163 (6.0,1.5)  7.5 | +5.138552e+00 | +2.883527e+00 |   9.640
+   [C2 reading: E(sigma) ~ sinh(sigma*a) > 0 at BOTH 1/2 +- eps —
+    the antisymmetric envelope alone cannot flip the sign; the
+    Laplace transform must VANISH at sigma = 1/2.]
+
+PART C3 — THE SIGN-FLIP CONSTRUCTION ((d/dy + 1/2) two-bump):
+     nu      (a, w)  ell  phi/pi |   Q_dh total |  on-line(PSD)  quartet
+     85.699 (4.0,1.5)  5.5  0.00 | +2.78702e+00 | +2.9867e+00  -1.9973e-01
+     85.699 (5.0,1.5)  6.5  0.00 | +2.69430e+00 | +2.9119e+00  -2.1763e-01
+     85.699 (6.0,1.5)  7.5  0.00 | +2.70649e+00 | +2.9362e+00  -2.2970e-01
+     85.699 (7.0,1.5)  8.5  0.00 | +2.70030e+00 | +2.9382e+00  -2.3790e-01
+     85.699 (8.0,2.0) 10.0  0.00 | +1.74441e+00 | +2.2563e+00  -5.1185e-01
+    114.163 (4.0,1.5)  5.5  0.00 | +3.13716e+00 | +3.1922e+00  -5.5055e-02
+    114.163 (5.0,1.5)  6.5  0.00 | +3.08803e+00 | +3.1451e+00  -5.7106e-02
+    114.163 (6.0,1.5)  7.5  0.00 | +3.11336e+00 | +3.1714e+00  -5.8085e-02
+    114.163 (7.0,1.5)  8.5  0.00 | +3.10298e+00 | +3.1616e+00  -5.8569e-02
+    114.163 (8.0,2.0) 10.0  0.00 | +2.67017e+00 | +2.7926e+00  -1.2245e-01
+
+   C3 most negative: Q = +1.744411e+00 at (nu, a, w, phi/pi) = (85.699348, 8.0, 2.0, 0.25)
+   zeta control on the SAME probe: Q_zeta = +3.474300e+00  (PSD, >= 0)
+
+   most negative DH form: Q = +9.517848e-01 at (nu, ell, phi*/pi, a, w) = (115.500, 4.00, -0.026, None, None)
+
+PART D — the fingerprint at the extremal probe:
+   zero side: on-line (PSD)     : +1.990797e+00
+   zero side: quartets          : +2.323971e+00
+   conductor+const (c*g2)       : +6.794591e+00
+   ledger (DH L_n)              : -1.617024e+01
+   arch (odd)                   : +2.729853e+01
+   TOTAL geom                   : +4.333701e+00
+   composite-lag ledger share   : +7.551193e+00
+
+[JSON -> _out/056b_dh_windowed_audit.json]

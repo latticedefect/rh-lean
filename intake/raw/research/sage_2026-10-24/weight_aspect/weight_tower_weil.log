@@ -1,0 +1,38 @@
+Kloosterman table 57 n x 400 moduli (6.5s)
+k= 2 dim_new  14  Delta(1,1) = 1.002115 (J/2->J change 5.4e-05, max_n 1.1e-03)  Lambda_U(4)/log2 -0.5357  Lambda_H(4)/log2 -1.0075
+k= 4 dim_new  41  Delta(1,1) = 1.000000 (J/2->J change 9.9e-12, max_n 2.6e-08)  Lambda_U(4)/log2 -0.4817  Lambda_H(4)/log2 -1.0000
+k= 6 dim_new  69  Delta(1,1) = 1.000000 (J/2->J change 0.0e+00, max_n 3.8e-13)  Lambda_U(4)/log2 -0.5172  Lambda_H(4)/log2 -1.0000
+k= 8 dim_new  97  Delta(1,1) = 1.000000 (J/2->J change 0.0e+00, max_n 1.9e-17)  Lambda_U(4)/log2 -0.5095  Lambda_H(4)/log2 -1.0000
+k=10 dim_new 125  Delta(1,1) = 1.000000 (J/2->J change 0.0e+00, max_n 6.1e-23)  Lambda_U(4)/log2 -0.4933  Lambda_H(4)/log2 -1.0000
+k=12 dim_new 151  Delta(1,1) = 1.000000 (J/2->J change 0.0e+00, max_n 4.0e-28)  Lambda_U(4)/log2 -0.5000  Lambda_H(4)/log2 -1.0000
+kernel fit on tau in [0,20]: NNLS coeffs [0.9258 0.     0.     0.     0.     0.    ] rel res 0.083; signed LS coeffs [   5.97  -34.99  113.99 -188.32  151.61  -47.31] rel res 8.71e-03
+N= 46 thesis NNLS c=[0.8938 0.     0.     0.     0.     0.    ] res 0.170 | signed LS res 2.24e-03 c=[   5.1  -25.5   78.6 -127.9  103.4  -32.7] | +cond res 0.067 | pencil x=0.000 c=0.894 res 0.170
+    k= 2 Arch eig [0.9879, 6.0841]  CombU [-0.3361, 0.5535]  CombH [-0.7037, 0.8354]  |CU-CH| 0.7562  W_U min 1.1009 (0 neg)  W_H min 1.4985 (0 neg)  |A_k-A108|/|A108| 0.206
+    k= 4 Arch eig [2.4802, 6.1146]  CombU [-0.4941, 0.4625]  CombH [-0.8256, 0.7992]  |CU-CH| 0.6230  W_U min 2.7415 (0 neg)  W_H min 2.7400 (0 neg)  |A_k-A108|/|A108| 0.358
+    k= 6 Arch eig [3.3741, 6.1659]  CombU [-0.5089, 0.4676]  CombH [-0.8251, 0.7993]  |CU-CH| 0.5756  W_U min 3.4988 (0 neg)  W_H min 3.3586 (0 neg)  |A_k-A108|/|A108| 0.462
+    k= 8 Arch eig [4.0029, 6.2339]  CombU [-0.5401, 0.4747]  CombH [-0.8251, 0.7993]  |CU-CH| 0.5857  W_U min 4.0311 (0 neg)  W_H min 3.8341 (0 neg)  |A_k-A108|/|A108| 0.542
+    k=10 Arch eig [4.4853, 6.3143]  CombU [-0.5357, 0.4670]  CombH [-0.8251, 0.7993]  |CU-CH| 0.5853  W_U min 4.4418 (0 neg)  W_H min 4.2308 (0 neg)  |A_k-A108|/|A108| 0.609
+    k=12 Arch eig [4.8758, 6.4035]  CombU [-0.5285, 0.4758]  CombH [-0.8251, 0.7993]  |CU-CH| 0.5749  W_U min 4.7852 (0 neg)  W_H min 4.5696 (0 neg)  |A_k-A108|/|A108| 0.667
+N= 46 cosine NNLS c=[0.9308 0.     0.     0.     0.     0.    ] res 0.075 | signed LS res 1.14e-03 c=[   5.   -24.9   75.2 -120.5   96.1  -30.1] | +cond res 0.038 | pencil x=0.000 c=0.931 res 0.075
+    k= 2 Arch eig [0.9796, 8.0076]  CombU [-0.6452, 0.6318]  CombH [-0.9420, 0.8794]  |CU-CH| 1.2342  W_U min 1.0960 (0 neg)  W_H min 1.4981 (0 neg)  |A_k-A108|/|A108| 0.105
+    k= 4 Arch eig [2.4772, 8.0113]  CombU [-0.5213, 0.5252]  CombH [-0.8671, 0.8614]  |CU-CH| 0.9586  W_U min 2.7411 (0 neg)  W_H min 2.7324 (0 neg)  |A_k-A108|/|A108| 0.163
+    k= 6 Arch eig [3.3726, 8.0180]  CombU [-0.5465, 0.5189]  CombH [-0.8669, 0.8613]  |CU-CH| 0.9283  W_U min 3.4938 (0 neg)  W_H min 3.3481 (0 neg)  |A_k-A108|/|A108| 0.205
+    k= 8 Arch eig [4.0020, 8.0276]  CombU [-0.5645, 0.5180]  CombH [-0.8669, 0.8613]  |CU-CH| 0.9398  W_U min 4.0255 (0 neg)  W_H min 3.8241 (0 neg)  |A_k-A108|/|A108| 0.238
+    k=10 Arch eig [4.4847, 8.0399]  CombU [-0.5589, 0.5168]  CombH [-0.8669, 0.8613]  |CU-CH| 0.9353  W_U min 4.4362 (0 neg)  W_H min 4.2214 (0 neg)  |A_k-A108|/|A108| 0.267
+    k=12 Arch eig [4.8753, 8.0549]  CombU [-0.5531, 0.5235]  CombH [-0.8669, 0.8613]  |CU-CH| 0.9424  W_U min 4.7800 (0 neg)  W_H min 4.5608 (0 neg)  |A_k-A108|/|A108| 0.292
+N=185 thesis NNLS c=[0.8761 0.     0.     0.     0.     0.    ] res 0.231 | signed LS res 6.06e-03 c=[   5.7  -33.7  117.5 -208.8  179.2  -58.9] | +cond res 0.096 | pencil x=0.000 c=0.876 res 0.231
+    k= 2 Arch eig [0.7524, 5.5518]  CombU [-0.3714, 0.2466]  CombH [-1.1040, 0.5527]  |CU-CH| 0.9519  W_U min 0.9973 (0 neg)  W_H min 1.4728 (0 neg)  |A_k-A108|/|A108| 0.269
+    k= 4 Arch eig [2.4021, 5.6049]  CombU [-0.7779, 0.3156]  CombH [-1.3051, 0.5716]  |CU-CH| 0.6768  W_U min 2.6178 (0 neg)  W_H min 2.4126 (0 neg)  |A_k-A108|/|A108| 0.472
+    k= 6 Arch eig [3.3369, 5.6911]  CombU [-0.8821, 0.3188]  CombH [-1.3045, 0.5715]  |CU-CH| 0.5938  W_U min 3.2960 (0 neg)  W_H min 3.0643 (0 neg)  |A_k-A108|/|A108| 0.606
+    k= 8 Arch eig [3.9814, 5.7998]  CombU [-0.9086, 0.3837]  CombH [-1.3045, 0.5715]  |CU-CH| 0.5851  W_U min 3.7881 (0 neg)  W_H min 3.5888 (0 neg)  |A_k-A108|/|A108| 0.710
+    k=10 Arch eig [4.4714, 5.9222]  CombU [-0.9043, 0.3628]  CombH [-1.3045, 0.5715]  |CU-CH| 0.5819  W_U min 4.2387 (0 neg)  W_H min 4.0189 (0 neg)  |A_k-A108|/|A108| 0.796
+    k=12 Arch eig [4.8661, 6.0517]  CombU [-0.9195, 0.3414]  CombH [-1.3045, 0.5715]  |CU-CH| 0.5590  W_U min 4.6199 (0 neg)  W_H min 4.3798 (0 neg)  |A_k-A108|/|A108| 0.870
+N=185 cosine NNLS c=[0.9232 0.     0.     0.     0.     0.    ] res 0.098 | signed LS res 2.95e-03 c=[   5.2  -26.    79.7 -128.4  102.6  -32.1] | +cond res 0.052 | pencil x=0.000 c=0.923 res 0.098
+    k= 2 Arch eig [0.7494, 7.3779]  CombU [-0.8471, 0.9160]  CombH [-1.1801, 1.2533]  |CU-CH| 1.6515  W_U min 0.9963 (0 neg)  W_H min 1.4709 (0 neg)  |A_k-A108|/|A108| 0.128
+    k= 4 Arch eig [2.4012, 7.3847]  CombU [-0.7913, 0.7220]  CombH [-1.3226, 1.1459]  |CU-CH| 1.1236  W_U min 2.6132 (0 neg)  W_H min 2.4054 (0 neg)  |A_k-A108|/|A108| 0.205
+    k= 6 Arch eig [3.3365, 7.3971]  CombU [-0.8964, 0.6829]  CombH [-1.3221, 1.1468]  |CU-CH| 1.0831  W_U min 3.2917 (0 neg)  W_H min 3.0577 (0 neg)  |A_k-A108|/|A108| 0.258
+    k= 8 Arch eig [3.9812, 7.4148]  CombU [-0.9215, 0.7344]  CombH [-1.3221, 1.1468]  |CU-CH| 1.0549  W_U min 3.7811 (0 neg)  W_H min 3.5819 (0 neg)  |A_k-A108|/|A108| 0.301
+    k=10 Arch eig [4.4713, 7.4374]  CombU [-0.9191, 0.7115]  CombH [-1.3221, 1.1468]  |CU-CH| 1.0512  W_U min 4.2321 (0 neg)  W_H min 4.0102 (0 neg)  |A_k-A108|/|A108| 0.337
+    k=12 Arch eig [4.8660, 7.4646]  CombU [-0.9331, 0.7137]  CombH [-1.3221, 1.1468]  |CU-CH| 1.0680  W_U min 4.6126 (0 neg)  W_H min 4.3665 (0 neg)  |A_k-A108|/|A108| 0.369
+wrote weight_tower_weil.json (8.0s)
+python3 weight_tower.py  7.99s user 0.20s system 99% cpu 8.223 total

@@ -1,0 +1,189 @@
+{
+  "all_pass": true,
+  "checks_passed": 37,
+  "checks": [
+    "prior chiral receipt matches source",
+    "chosen frame gives Lorentzian Clifford relations",
+    "same normalized lift squares to minus one",
+    "chapter chirality convention is minus i volume",
+    "spectator involutions are commuting Hermitian",
+    "spectator projector has rank four",
+    "physical gammas and lift preserve chosen sector",
+    "four spectator sectors exhaust the original spinor space",
+    "existing chapter matrices have the same chirality convention",
+    "selected sector has a unique intertwiner up to scale",
+    "intertwiner is injective and scaled isometric",
+    "recorded intertwiner normalization is an isometry",
+    "all four gamma matrices are explicitly intertwined",
+    "the original lift restricts to gamma0 times chapter chirality",
+    "eight dimensional chirality restricts up to a recorded sign",
+    "Dirac adjoint has the required exchange law",
+    "kinetic bilinear transforms as spatial parity",
+    "scalar bilinear is exchange odd",
+    "pseudoscalar bilinear is exchange even",
+    "timelike axial bilinear is exchange odd",
+    "all Hamiltonian coefficient matrices are Hermitian",
+    "unitary interpolation leaves the Pin vector action at intermediate angle",
+    "rest Hamiltonian squares to the scalar energy",
+    "full momentum Hamiltonian is covariant with specified background signs",
+    "exact Fricke generator commutator isolates scalar mass and axial bias",
+    "obstruction matrices are independent",
+    "general propagator norm follows from a squared plus E squared b squared",
+    "chirality transition probability numerator is scalar",
+    "pure pseudoscalar propagator is a rotation by the same lift",
+    "pure exchange chirality expectation follows double angle",
+    "energy sign 1 has no diagonal chirality in pure model",
+    "energy sign -1 has no diagonal chirality in pure model",
+    "complex chiral mass equals scalar plus pseudoscalar mass",
+    "mass covariance sends complex M to minus conjugate M",
+    "actual Fricke fixes all four named chiral vertices",
+    "four vertex truncation is not a Brandt invariant space",
+    "full Brandt kinetic factor has weighted Fricke symmetry"
+  ],
+  "source_sha256": "b0621cf2f0caa156ad248d23474eb62ddeb72d3fc1c6e3644ea8395915bef4b6",
+  "input_receipt_sha256": "1fc84e73f6f1cd6809af010ab2eca965d59f8bf37072e9a93417091f24e0b5b5",
+  "field": "Cyclotomic Field of order 8 and degree 4",
+  "point_order": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "intertwiner_rows": [
+    [
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    [
+      "-zeta8",
+      "zeta8",
+      "0",
+      "0"
+    ],
+    [
+      "-zeta8",
+      "-zeta8",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "zeta8^2",
+      "-zeta8^2"
+    ],
+    [
+      "-zeta8^3",
+      "zeta8^3",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-1",
+      "-1"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "-1"
+    ],
+    [
+      "-zeta8",
+      "-zeta8",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-zeta8",
+      "zeta8"
+    ],
+    [
+      "0",
+      "0",
+      "-zeta8",
+      "-zeta8"
+    ],
+    [
+      "zeta8^2",
+      "-zeta8^2",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-zeta8^3",
+      "zeta8^3"
+    ],
+    [
+      "-1",
+      "-1",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "-1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "-zeta8",
+      "-zeta8"
+    ]
+  ],
+  "intertwiner_norm_squared": "8",
+  "eight_to_four_chirality_sign": -1,
+  "scope": "Exact Clifford restriction and conditional constant-coefficient Dirac action. No microscopic field selection, pseudoscalar coefficient, physical clock state or Kerr rate is derived."
+}

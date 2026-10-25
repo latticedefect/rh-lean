@@ -1,0 +1,19 @@
+interval 1 ; 15 primes to do ; crude ETA ~ 21 min on 6 cpus
+p= 31 H= 3 core= 3 shed=[]             yield=1      kappa*=[0.00082,0.00082] steps=24550 conv=True (6s)
+p=157 H=13 core=12 shed=[12]           yield=12/13  kappa*=[-0.15000,-0.15000] steps=5800 conv=True (14s)
+p= 71 H= 7 core= 7 shed=[]             yield=1      kappa*=[-0.00138,0.00000] steps=30000 conv=False (26s)
+p=293 H=25 core=23 shed=[14, 24]       yield=23/25  kappa*=[-0.34728,-0.34728] steps=5100 conv=True (32s)
+p=193 H=16 core=16 shed=[]             yield=1      kappa*=[-0.31877,-0.31877] steps=12800 conv=True (48s)
+p=131 H=12 core=12 shed=[]             yield=1      kappa*=[-0.00184,0.00000] steps=30000 conv=False (60s)
+p=317 H=27 core=26 shed=[24]           yield=26/27  kappa*=[-0.45293,-0.45293] steps=5575 conv=True (44s)
+p=313 H=26 core=25 shed=[0]            yield=25/26  kappa*=[-0.36849,-0.36849] steps=8350 conv=True (58s)
+p=347 H=30 core=25 shed=[0, 24, 27, 28, 29] yield=5/6    kappa*=[-0.44554,-0.44554] steps=5750 conv=True (54s)
+p=359 H=31 core=29 shed=[0, 30]        yield=29/31  kappa*=[-0.43538,-0.43538] steps=5025 conv=True (47s)
+p=281 H=24 core=23 shed=[0]            yield=23/24  kappa*=[-0.38568,-0.38568] steps=19800 conv=True (125s)
+p=379 H=32 core=31 shed=[0]            yield=31/32  kappa*=[-0.43771,-0.43771] steps=5750 conv=True (58s)
+p=331 H=28 core=27 shed=[0]            yield=27/28  kappa*=[-0.45848,-0.44628] steps=14000 conv=True (112s)
+p=389 H=33 core=32 shed=[32]           yield=32/33  kappa*=[-0.44841,-0.44841] steps=8800 conv=True (78s)
+p=367 H=31 core=29 shed=[0, 7]         yield=29/31  kappa*=[-0.39102,-0.39101] steps=30000 conv=False (222s)
+
+primes where the 30000-step decomposition differs from the 5000-step one: [347] ; still unconverged: [71, 131, 367]
+yield = 4/5 at: [] ; core = 12 at: [131, 157]

@@ -1,0 +1,38 @@
+==========================================================================
+091: THE DC APPROACH LAW — census, the H/|S| ladders, the branches
+==========================================================================
+
+[P] the census from slab geometry (per stratum, |S| = 3, H = 60):
+   measured strata (om = 1, 2, 3): {1: 0, 2: 81, 3: 1023}
+   derived  strata: om=2: 83   om=3: 1102   (om=1: O(1) — the two-prime... one-prime commas need log p <= U0: none)
+   ratios measured/derived: om=2: 0.973   om=3: 0.929
+   => the census DC (-1)^om = (N2 - N3)/(N2 + N3): derived -0.8595  vs 084's measured -0.8533
+
+[L] |S(H)| = |SUM lambda(q)| at |S| = 3, U = 0.5 (the branches: polylog vs sqrt(N) vs floor):
+    H    N(H)    S(H)     |S|/sqrtN   |S|/N      per-stratum S2, S3
+     30     276     -2.0      0.120   -0.00725       +1.0    -3.0
+     40     495     -1.0      0.045   -0.00202       +1.0    -2.0
+     50     758     -6.0      0.218   -0.00792       -1.0    -5.0
+     60    1104     +4.0      0.120   +0.00362       +1.0    +3.0
+     80    1942     +8.0      0.182   +0.00412       -1.0    +9.0
+    100    3071     +9.0      0.162   +0.00293       -1.0   +10.0
+   lattice fit: |S| ~ log^6.33 H ; random ratio |S|/sqrtN = 0.120 -> 0.162 over the ladder
+
+[L5] |S| = 5 via meet-in-the-middle (count + Liouville only):
+   H=  25 : N =     6402   S =     -14.0   |S|/sqrtN =   0.175   S/N = -0.002187
+   H=  32 : N =    16916   S =      +0.0   |S|/sqrtN =   0.000   S/N = +0.000000
+   H=  40 : N =    41429   S =     +27.0   |S|/sqrtN =   0.133   S/N = +0.000652
+
+[W] the telescope's face: E-product weighted DC at |S| = 3, H = 60, Lambda in {32, 64, 128, inf}:
+   Lam=    32 : weighted DC = +1.926e-03   (sum|w| = 2.034e-03)
+   Lam=    64 : weighted DC = +1.058e-03   (sum|w| = 1.120e-03)
+   Lam=   128 : weighted DC = +1.682e-04   (sum|w| = 1.714e-04)
+   Lam=   inf : weighted DC = +0.000e+00   (sum|w| = 0.000e+00)
+   [registered: the telescope predicts collapse with Lambda; exact zero at Lam = inf per orbit]
+
+[VERDICT — read against stab B's sealed branches] The lattice branch
+predicts |S(H)| polylog-flat; the random branch sqrt(N)-growth; the
+persistence branch a floor in S/N. The tables above are the law. (032
+standing: lattice/random = consistency at these populations; only the
+floor branch would be a discovery — the anti-RH number.)
+[JSON -> _out/091_dc_approach.json]

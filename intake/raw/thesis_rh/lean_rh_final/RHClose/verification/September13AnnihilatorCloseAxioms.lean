@@ -1,0 +1,6 @@
+import RiemannHypothesis.Closed
+
+#print axioms RiemannHypothesis.AnnihilatorAssembly.exists_window_weilForm_neg_annihilator
+#print axioms RiemannHypothesis.AnnihilatorAssembly.domination_annihilator
+#print axioms RiemannHypothesis.weil_criterion_windows_proved
+#print axioms RiemannHypothesis.Closed.riemann_hypothesis_closed_ours

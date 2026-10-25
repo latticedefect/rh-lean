@@ -1,0 +1,66 @@
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:69:68: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+in the application
+  weighted_principal_product_error_linear S T w Q A η s P h.lower hs
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:87:46: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ re ?m.102
+in the application
+  principal_geometric_bounds hQ hη hs
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:82:50: error: unsolved goals
+Q : ℝ
+A η s : ℂ
+hQ : 480 ≤ Q
+hA : ‖A‖ ≤ 1
+hη : ‖η‖ ≤ 1
+hs : 437 / 500 ≤ s.re
+hQ0 : 0 < Q
+hQ4 : 4 ≤ Q
+hQnz : ↑Q ≠ 0
+hQslit : ↑Q ∈ slitPlane
+⊢ DifferentiableAt ℂ (principalSlot Q A η) s
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:161:47: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  @HeckeSignalShift.quotient_holomorphic χ H hH
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:170:60: error: Application type mismatch: The argument
+  hb
+has type
+  ∀ (s : ℂ), 437 / 500 < s.re → ‖H s - 1‖ ≤ 1 / 2
+but is expected to have type
+  ∀ (s : ℂ), 7 / 8 < s.re → ‖H s - 1‖ ≤ 1 / 2
+in the application
+  @HeckeSignalShift.quotient_polynomial_bound χ H hb
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:219:47: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  HeckeSignalBounds.contour_shift_left χ H hH
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:347:2: error: Type mismatch
+  AnalyticOnNhd.differentiableOn (globalClosedCorrection_analytic_x η E hE.tail 1 (1 / 6) ?m.33 ?m.34)
+has type
+  DifferentiableOn ℂ (fun x => globalClosedCorrection η E x 1 (1 / 6)) {x | 7 / 8 < x.re}
+but is expected to have type
+  DifferentiableOn ℂ (sourceCorrection η E) {s | 437 / 500 < s.re}
+OAI/NumberTheory/DirichletL/PrincipalSignalComparison.lean:352:53: error: Application type mismatch: The argument
+  LT.lt.le hs
+has type
+  437 / 500 ≤ s.re
+but is expected to have type
+  7 / 8 ≤ s.re
+in the application
+  globalClosedCorrection_bound η E hE.tail s 1 (1 / 6) (LT.lt.le hs)

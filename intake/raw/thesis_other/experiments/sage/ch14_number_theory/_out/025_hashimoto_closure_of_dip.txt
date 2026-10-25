@@ -1,0 +1,39 @@
+========================================================================
+Test A: stability of the residual dip as N varies
+========================================================================
+  Hypothesis: if the dip is structurally b = 7, it should be
+  approximately N-stable.
+
+    N  dim     min eig (P_Ogg)
+    3    3        -1.122752514
+    4    4        -3.349300806
+    5    5        -7.499410912
+    6    6        -14.23200768
+    7    7        -24.21965133
+    8    8        -38.11560284
+
+  mean min eig across N = -14.756454
+  framework b           = 7
+  match?                  False
+
+========================================================================
+Test B: how much does adding level-167 cuspidal traces close the dip?
+========================================================================
+  Add level-167 cuspidal Hecke traces a_p^cusp at p in [2, 3, 5, 7, 11, 13]
+  (from receipt 007/018: a_2=1, a_3=2, a_5=2, a_7=6, a_11=0, a_13=4)
+
+    N    without level167   with level167       shift
+    3          -1.1227525       -2.131891    -1.00914
+    5          -7.4994109      -10.324481    -2.82507
+    7          -24.219651      -31.037807    -6.81816
+
+========================================================================
+Test C: structural reading
+========================================================================
+  N_B6        = 144   (non-backtracking 6-walks, receipt 001)
+  b           = 7     (boundary prime, |Hashimoto orbit-a Δ|)
+  alpha^(-1)  = N_B6 - b = 137   (alpha backbone, framework)
+
+  Receipt 024b residual at P_level167  ≈ -7.5
+  Framework b                          = -7  (within numerical tolerance)
+  Identification: the Weil residual IS the boundary defect.

@@ -1,0 +1,32 @@
+p | p mod 12 | H(p) | j=0 ss? | j=1728 ss? | vertex(j=0), |Aut| | vertex(j=1728), |Aut| | #CM(h=1) ss at p
+  23 | 11 |   3 |  True |  True | [2], |Aut| = 6 | [0], |Aut| = 4 | 7/13
+  67 |  7 |   6 | False |  True | absent | [0], |Aut| = 4 | 5/13
+ 107 | 11 |  10 |  True |  True | [8], |Aut| = 6 | [0], |Aut| = 4 | 8/13
+ 167 | 11 |  15 |  True |  True | [11], |Aut| = 6 | [0], |Aut| = 4 | 10/13
+ 197 |  5 |  17 |  True | False | [16], |Aut| = 6 | absent | 6/13
+ 263 | 11 |  23 |  True |  True | [19], |Aut| = 6 | [0], |Aut| = 4 | 8/13
+ 349 |  1 |  29 | False | False | absent | absent | 6/13
+
+Kronecker (D/p) for the 13 class-number-one D (−1 = inert = CM curve reduces supersingular):
+   D: [-3, -4, -7, -8, -11, -12, -16, -19, -27, -28, -43, -67, -163]
+  23: [-1, -1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, -1]
+  67: [1, -1, 1, 1, 1, 1, -1, -1, 1, 1, 1, 0, -1]
+ 107: [-1, -1, 1, 1, -1, -1, -1, -1, -1, 1, 1, 1, -1]
+ 167: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1]
+ 197: [-1, 1, 1, -1, -1, -1, 1, 1, -1, 1, 1, -1, 1]
+ 263: [-1, -1, 1, -1, -1, -1, -1, 1, -1, 1, -1, 1, 1]
+ 349: [1, 1, -1, -1, -1, 1, 1, 1, 1, -1, -1, 1, -1]
+
+sum over the tower of #(h=1 CM curves supersingular at p): 50
+
+primes < 20000 inert in all six small class-number-one fields {-3,-4,-7,-8,-11,-19}:
+  count: 33  first twenty: [167, 887, 1319, 1823, 2351, 2903, 3167, 3527, 4703, 6551, 8543, 8951, 9719, 9743, 10463, 10559, 11087, 12143, 12239, 12647]
+  of these, inert also in k of the three Heegner-giant fields:
+   k = 0: count 5, first: [167, 12143, 12911, 13151, 18119]
+   k = 1: count 13, first: [1823, 2351, 2903, 3527, 9719, 9743, 10559, 14087]
+   k = 2: count 11, first: [887, 1319, 4703, 6551, 8951, 10463, 11087, 12239]
+   k = 3: count 4, first: [3167, 8543, 14423, 18191]
+  167 in the all-six list: True ; position: 1
+  tower levels and their (small, giant) inert counts: [(23, 3, 1), (67, 2, 1), (107, 4, 1), (167, 6, 0), (197, 3, 1), (263, 4, 1), (349, 3, 2)]
+  first prime with (6, 3) [all thirteen h=1 CM curves supersingular]: 3167
+  expected density of the all-six condition: 1/2^6 = 1/64 ; observed: 0.014595312

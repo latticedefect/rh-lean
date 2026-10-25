@@ -1,0 +1,27 @@
+034g: CAP-STABILITY PASS — the {2,3,5} dilution row vs orbit caps
+NCPU = 11, chunk factor 3
+
+==========================================================================
+cfg0 (034f baseline) : EXP_CAP={2: 12, 3: 8, 5: 6} ORB_PRUNE=1e-08
+   orbits = 4433   -alpha = 5.4247 (pred 7.50)   kappa = +0.19059
+   in-band rms = 4.478e-02   sub-band = 3.557e-01   [row time 948s]
+   atom(log 2  ) =  +5.14351   [Lambda(2)]
+   atom(log 3  ) =  +8.14882   [Lambda(3)]
+   atom(log 5  ) = +12.11261   [Lambda(5)]
+   atom(log 6  ) =  +0.16438   [MIXED -> 0]
+   atom(log3)/atom(log2) = 1.58429  (ln3/ln2 = 1.58496)
+   atom(log5)/atom(log2) = 2.35493  (ln5/ln2 = 2.32193)
+   atom(log2)/N_S = 0.68580  (log2 = 0.69315)   [config time 1196s]
+==========================================================================
+cfg1 (deep) : EXP_CAP={2: 13, 3: 9, 5: 8} ORB_PRUNE=1e-09
+   orbits = 6525   -alpha = 5.4246 (pred 7.50)   kappa = +0.19057
+   in-band rms = 4.478e-02   sub-band = 3.557e-01   [row time 1226s]
+   atom(log 2  ) =  +5.14332   [Lambda(2)]
+   atom(log 3  ) =  +8.14863   [Lambda(3)]
+   atom(log 5  ) = +12.11261   [Lambda(5)]
+   atom(log 6  ) =  +0.16438   [MIXED -> 0]
+   atom(log3)/atom(log2) = 1.58431  (ln3/ln2 = 1.58496)
+   atom(log5)/atom(log2) = 2.35502  (ln5/ln2 = 2.32193)
+   atom(log2)/N_S = 0.68578  (log2 = 0.69315)   [config time 1582s]
+==========================================================================
+cfg2 (stress) : EXP_CAP={2: 14, 3: 10, 5: 9} ORB_PRUNE=1e-10

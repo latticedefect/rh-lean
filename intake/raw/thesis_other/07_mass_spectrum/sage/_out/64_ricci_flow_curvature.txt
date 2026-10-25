@@ -1,0 +1,60 @@
+Edges of B₂(167) with common-neighbour count:
+      edge  B[i,j]  B[j,i]  common
+  ( 0, 1)       2       1       0
+  ( 1, 2)       1       1       0
+  ( 1, 3)       1       1       0
+  ( 2, 9)       1       1       0
+  ( 2,11)       1       3       0
+  ( 3, 4)       1       1       0
+  ( 3, 6)       1       1       0
+  ( 4, 5)       1       1       0
+  ( 4, 8)       1       1       0
+  ( 5, 6)       1       1       0
+  ( 5,10)       1       1       0
+  ( 6, 7)       1       1       0
+  ( 7, 8)       1       1       1
+  ( 7,13)       1       1       1
+  ( 8,13)       1       1       1
+  ( 9,10)       1       1       0
+  ( 9,12)       1       1       0
+  (10,14)       1       1       0
+  (13,14)       1       1       0
+
+Total edges: 19
+
+Edges with common neighbours (positive κ): 3
+Edges without common neighbours (κ ≤ 0): 16
+
+Actual spectral gap: 3.0000 - 2.6393 = 0.3607
+Deligne floor (sqrt(2)-1)^2 = 0.1716
+
+Laplacian eigenvalues:
+  λ_0 = 0.000000
+  λ_1 = 0.360673
+  λ_2 = 0.588401
+  λ_3 = 1.140293
+  λ_4 = 1.395762
+  λ_5 = 1.440647
+  λ_6 = 2.381966
+  λ_7 = 2.533709
+  λ_8 = 3.068250
+  λ_9 = 3.977398
+  λ_10 = 4.189287
+  λ_11 = 4.326316
+  λ_12 = 4.618034
+  λ_13 = 5.430348
+  λ_14 = 5.548916
+Smallest nonzero: λ₁ = 0.360673
+This IS the spectral gap of the Laplacian
+
+Heat kernel convergence:
+  Rate: exp(-0.3607 * t)
+  e-folding time: 1/0.3607 = 2.7726
+  At t=10: error ≤ 14 * exp(-0.3607*10) = 3.80e-01
+
+det(L) = det(3I - B₂) = 0
+det(L) = 0 means λ=0 IS an eigenvalue (the photon)
+The multiplicity of 0: 1
+
+Rank of L = 14 (should be 14 = H-1)
+Nullity = 1 (should be 1 = photon only)

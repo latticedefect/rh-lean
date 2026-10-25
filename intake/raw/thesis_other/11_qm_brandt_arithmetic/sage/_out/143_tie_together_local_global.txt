@@ -1,0 +1,85 @@
+muon: level 263  n* = 11.079525650466535666  x = 206.768282708467180  s = 7.69180359538817521  1-3u = 0.985491004903156021
+tau: level 349  n* = 16.944701601623344511  x = 3477.22827532368215  s = 11.7637218271735256  1-3u = 0.999137243872859989
+
+(i) INTEGER-RELATION SEARCHES (hypotheses and predictions in the header)
+  inputs: h_1 = 0.176895449810317  h_2 = 0.141127694506081  hhat = 0.318023144316398  L'_1 = 0.819642283577305  L'_2 = 1.116700773063323
+          <f^s1,f^s1>_PARI = 0.003856543040282  (the chapter's 0.6474 is <f,f> in another normalisation:
+          168*<f,f>_PARI = 0.6478992308 , 0.4194778555)
+  algdep(n*_mu         , deg 8): height at 140 bits = 164517         at 560 bits = 19848095125225844569      same poly: False -> REJECTED (noise floor)
+  algdep(n*_tau        , deg 8): height at 140 bits = 154967         at 560 bits = 18855274663701055471      same poly: False -> REJECTED (noise floor)
+  algdep(s*_mu         , deg 8): height at 140 bits = 135201         at 560 bits = 12594909072485885439      same poly: False -> REJECTED (noise floor)
+  algdep(s*_tau        , deg 8): height at 140 bits = 153334         at 560 bits = 21256892006875655653      same poly: False -> REJECTED (noise floor)
+  algdep(s_tau - s_mu  , deg 6): height at 140 bits = 1521146        at 560 bits = 1361461076063470483524833  same poly: False -> REJECTED (noise floor)
+  algdep(2^{s_mu}      , deg 6): height at 140 bits = 20084897       at 560 bits = 42784602034794330879566933  same poly: False -> REJECTED (noise floor)
+  algdep(1-3u (mu)     , deg 6): height at 140 bits = 315137         at 560 bits = 527757518608375860525901  same poly: False -> REJECTED (noise floor)
+  algdep(1-3u (tau)    , deg 6): height at 140 bits = 251706         at 560 bits = 305320907515794469430597  same poly: False -> REJECTED (noise floor)
+  algdep(h2/h1         , deg 4): height at 78 bits = 15831          at 78 bits = 15831                     same poly: True  -> REJECTED (noise floor)
+  algdep(hhat          , deg 4): height at 78 bits = 10924          at 78 bits = 10924                     same poly: True  -> REJECTED (noise floor)
+  algdep(ratio 7.3327  , deg 4): height at 78 bits = 57443          at 78 bits = 57443                     same poly: True  -> REJECTED (noise floor)
+
+  lindep at 140 bits ([s*_muon] + the 7 log-basis) : max |coeff| = 451622 ; residual = 1.978e-37 -> REJECTED (coefficients at the noise floor)
+  lindep at 560 bits ([s*_muon] + the 7 log-basis) : max |coeff| = 147915072572763547 ; residual = 9.400e-123 -> REJECTED (coefficients at the noise floor)
+     basis = ['1', 'log(phi)/log2', 'log(h1)/log2', 'log(h2)/log2', 'log(hhat)/log2', "log(L'_1)/log2", "log(L'_2)/log2"]
+  lindep at 140 bits ([s*_tau] + the 7 log-basis) : max |coeff| = 431538 ; residual = 3.741e-37 -> REJECTED (coefficients at the noise floor)
+  lindep at 560 bits ([s*_tau] + the 7 log-basis) : max |coeff| = 153641660532284249 ; residual = 8.860e-122 -> REJECTED (coefficients at the noise floor)
+     basis = ['1', 'log(phi)/log2', 'log(h1)/log2', 'log(h2)/log2', 'log(hhat)/log2', "log(L'_1)/log2", "log(L'_2)/log2"]
+  the one EXACT relation in this coordinate (receipt 77, re-derived): n log phi / log 2 = s + log_2(1 + 2^{1-2s})
+    muon  : 7.6918710896993976337  vs  7.6918710896993976337   |diff| = 1.928e-180
+    tau   : 11.763722065810776602  vs  11.763722065810776602   |diff| = 3.856e-180
+
+(ii) THE BSD RATIO 7.3326719902867 : WHAT SAGE GIVES FOR A_f
+  A_f = Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167)
+  dimension 2 ; conductor 27889 = 167^2 ; modular degree 4
+  rational torsion subgroup order = 1 (multiple_of_order 1, divisor_of_order 1)
+  cuspidal subgroup order = 1
+  Tamagawa number at 167 = 1 ; bounds (lower, upper, unknown-primes) = (1, 1, ())
+  endomorphism ring = Endomorphism ring of Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167)
+  => in BSD  L'(f^s1,1)L'(f^s2,1) = Omega_{A_f} Reg |Sha| prod_p c_p / (|A(Q)_tors||A^dual(Q)_tors|)
+     with prod_p c_p = c_167 = 1 and |A(Q)_tors| = 1, the ratio
+     L'L' / Reg(Z[phi] y_K) = 7.3326719902867  =  Omega_{A_f} |Sha| / [Z[phi]P : Z[phi]y_K]^2
+     (assuming |A^dual(Q)_tors| = 1 as well; Sage's torsion routine is for the abelian SUBvariety
+      A_f of J_0(167), not for the optimal quotient, and the two can differ.)
+  WHAT SAGE CANNOT DO HERE: Newform.period(M) raises
+    TypeError: unsupported operand parent(s) for *: 'Number Field in a0 with defining polynomial x^2 + x - 1' and 'Real Field with 60 b
+  ModularAbelianVariety exposes lattice(), homology(), lseries() but no period map, so
+  Omega_{A_f} is NOT computed here; it would need a numerical integration of the two newform
+  conjugates over a basis of the integral homology of A_f (the Manin-symbol period map).
+  Reported as an open item, with the ratio now reduced to Omega |Sha| / index^2.
+
+(iii) THE EXACT WARD/EISENSTEIN AND PARTITION-FUNCTION IDENTITIES
+  1 - 3u  ==  (1 - t)(1 - 2t)/(1 + 2t^2)  identically in t : True
+    i.e. the Ward/Eisenstein factor of the lepton kernel IS the Eisenstein Euler factor of the
+    Ihara zeta at q = 2, (1 - 2^-s)(1 - 2^{1-s}), divided by the Jacobian 1 + 2^{1-2s}.
+    Its zeros are exactly t = 1 and t = 1/2, i.e. s = 0 and s = 1: the photon's two Ihara poles.
+    at s = 1: (1-t)(1-2t) = (1-1/2)(1-1) = 0 ; at s = 0: (1-1)(1-2) = 0
+    muon  : 1 - 3u = 0.985491004903156021 ; (1-t)(1-2t)/(1+2t^2) = 0.985491004903156021 ; |diff| = 2.410e-181
+    tau   : 1 - 3u = 0.999137243872859989 ; (1-t)(1-2t)/(1+2t^2) = 0.999137243872859989 ; |diff| = 2.410e-181
+  lepton domain u < 1/3  <=>  x > 3  <=>  s > 1 (principal branch): the lepton temperatures
+    sit strictly BELOW the photon's Hagedorn point in temperature (s > 1 is colder):
+    s_mu = 7.691803595388 , s_tau = 11.763721827174 , photon s = 1.
+
+  det(I - u B_2(p)) = (1+2t^2)^-H (1-t)(1-2t) prod_cusp (1 - a_f t + 2t^2)
+    level 263: det(I - tB + 2t^2 I) divisible by (1-t)(1-2t) : True ; degree 46 = 2H
+      det(I - uB) = 0.98953935744409581736 ; det(I - tB + 2t^2I)/(1+2t^2)^H = 0.98953935744409581736 ; |diff| = 2.410e-180
+      -(c/log phi) log det(I - uB) = 0.0050429125453272677243 ; (c/log phi)[H log(1+2t^2) + log Z_2(s)] = 0.0050429125453272677243 ; |diff| = 1.150e-180
+      Z_2^{(p)}(s*) = 1/det(I - tB + 2t^2 I) = 1.0094844140179265311  (the level's local primon-gas partition
+        function at the place 2, all 23 modes, at the temperature the mass sets)
+    level 349: det(I - tB + 2t^2 I) divisible by (1-t)(1-2t) : True ; degree 58 = 2H
+      det(I - uB) = 0.99913393856542819467 ; det(I - tB + 2t^2I)/(1+2t^2)^H = 0.99913393856542819467 ; |diff| = 5.061e-180
+      -(c/log phi) log det(I - uB) = 0.0012916850945646012690 ; (c/log phi)[H log(1+2t^2) + log Z_2(s)] = 0.0012916850945646012690 ; |diff| = 7.368e-180
+      Z_2^{(p)}(s*) = 1/det(I - tB + 2t^2 I) = 1.0008620110892445410  (the level's local primon-gas partition
+        function at the place 2, all 29 modes, at the temperature the mass sets)
+
+(iv) GOLDEN-SECTOR TRACE HEIGHTS L_{2n} = tr(B_2(167)^{2n}|odd) AND THE TRACE FORM AT w = 1
+  Atkin-Lehner U = T_167 : U^2 = I : True ; [U, B] = 0 : True ; rank of the odd projector = 2
+  tr(B^{2n}|odd), n = 1..7 : [3, 7, 18, 47, 123, 322, 843]
+  L_{2n} = Tr(phi^{2n})     : [3, 7, 18, 47, 123, 322, 843]
+  trace form Tr(w x^2) at w = 1, x = phi^n : [3, 7, 18, 47, 123, 322, 843]
+  all three agree: True
+  sum_{n>=0} L_{2n} u^{2n} = 2 + 3*z^2 + 7*z^4 + 18*z^6 + 47*z^8 + 123*z^10 + 322*z^12 + 843*z^14 + 2207*z^16
+  (2 - 3u^2)/(1 - 3u^2 + u^4) agrees to O(u^18) : True
+  1 - 3v^2 + v^4 = (1 - phi^2 v^2)(1 - phi^-2 v^2) : True
+  L_4 = 7 = b ; L_8 = 47 (the 47 of eta_B, section 12.1.2, = the height of the fourth rung at w = 1)
+  NOTE the two quadratics are different objects: 1 - 3u^2 + u^4 is the characteristic polynomial
+  of phi^2 (a real quadratic unit), while the golden IHARA factor at q = 2 is 4u^4+2u^3+3u^2+u+1
+  (receipt 142); they share no root: resultant = 7600

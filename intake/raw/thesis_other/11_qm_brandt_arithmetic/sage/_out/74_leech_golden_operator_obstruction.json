@@ -1,0 +1,42 @@
+{
+ "leech": {
+  "golay": [
+   24,
+   12,
+   8
+  ],
+  "octads": 759,
+  "families": [
+   [
+    "(+-2)^8 on an octad, even sign changes",
+    97152
+   ],
+   [
+    "(-+3, +-1^23)",
+    98304
+   ],
+   [
+    "(+-4^2, 0^22)",
+    1104
+   ]
+  ],
+  "total": 196560,
+  "matches_196560": true
+ },
+ "forced_spectrum": {
+  "trace": -12,
+  "det": 1
+ },
+ "prediction": {
+  "trace": 4,
+  "product": "16/5",
+  "shell_lo": "1.1055728090000841214",
+  "shell_hi": "2.8944271909999158786",
+  "shell_multiplicity_each": 98280
+ },
+ "obstruction": {
+  "reason": "Leech rootless: no Coxeter element",
+  "order5_perm_fixed_points_min": 4,
+  "resolution": "Wilson icosian construction, not built here"
+ }
+}

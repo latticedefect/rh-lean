@@ -1,0 +1,502 @@
+{
+  "author": "Tom Blackburn (scientific construction)",
+  "scope": "Level-167 drive response; lepton roots used only as scale probes; no fitted rate",
+  "dynamical_hamiltonian": "H = L - omega Q, L = 3I - B",
+  "magnetic_kernel": "K = (1-3u)I + uH = I - u(B + omega Q)",
+  "operator_correction": "Do not replace I-uB by I-uL at unchanged fugacity. The drive sign changes under the correct conversion but W conjugacy leaves the determinant response unchanged.",
+  "baseline_polynomial": "27*u^15 + 324*u^14 - 1113*u^13 - 710*u^12 + 3351*u^11 + 550*u^10 - 3778*u^9 + 10*u^8 + 2066*u^7 - 212*u^6 - 578*u^5 + 99*u^4 + 78*u^3 - 17*u^2 - 4*u + 1",
+  "locked_second_polynomial": "27*u^15 + 24*u^14 - 554*u^13 - 168*u^12 + 1510*u^11 + 204*u^10 - 1488*u^9 + 20*u^8 + 652*u^7 - 86*u^6 - 122*u^5 + 25*u^4 + 8*u^3 - 2*u^2",
+  "locked_fourth_polynomial": "3*u^15 + 8*u^14 - 58*u^13 - 54*u^12 + 172*u^11 + 42*u^10 - 146*u^9 + 6*u^8 + 44*u^7 - 8*u^6 - 4*u^5 + u^4",
+  "locked_second_factorization": "(27) * u^2 * (u^13 + 8/9*u^12 - 554/27*u^11 - 56/9*u^10 + 1510/27*u^9 + 68/9*u^8 - 496/9*u^7 + 20/27*u^6 + 652/27*u^5 - 86/27*u^4 - 122/27*u^3 + 25/27*u^2 + 8/27*u - 2/27)",
+  "locked_fourth_factorization": "(3) * u^4 * (u^11 + 8/3*u^10 - 58/3*u^9 - 18*u^8 + 172/3*u^7 + 14*u^6 - 146/3*u^5 + 2*u^4 + 44/3*u^3 - 8/3*u^2 - 4/3*u + 1/3)",
+  "quadratic_response": "(-100/9*u^29 + 1118/27*u^28 - 12098/81*u^27 - 91204/243*u^26 + 973382/729*u^25 + 311404/243*u^24 - 2231498/729*u^23 - 2120336/729*u^22 + 81374/27*u^21 + 3841144/729*u^20 - 876080/729*u^19 - 1669832/243*u^18 + 10376/81*u^17 + 4322212/729*u^16 - 74614/243*u^15 - 2397572/729*u^14 + 12808/27*u^13 + 93232/81*u^12 - 203384/729*u^11 - 59540/243*u^10 + 61376/729*u^9 + 7040/243*u^8 - 10196/729*u^7 - 982/729*u^6 + 890/729*u^5 - 4/81*u^4 - 32/729*u^3 + 4/729*u^2)/(u^30 + 24*u^29 + 554/9*u^28 - 28132/27*u^27 + 106627/81*u^26 + 1260536/243*u^25 - 6802838/729*u^24 - 2810108/243*u^23 + 18976073/729*u^22 + 10355920/729*u^21 - 1103680/27*u^20 - 6919786/729*u^19 + 29786648/729*u^18 + 1426228/729*u^17 - 20042992/729*u^16 + 1595434/729*u^15 + 3098944/243*u^14 - 1660268/729*u^13 - 110284/27*u^12 + 786454/729*u^11 + 645388/729*u^10 - 8348/27*u^9 - 123*u^8 + 40924/729*u^7 + 2306/243*u^6 - 4600/729*u^5 - 137/729*u^4 + 292/729*u^3 - 2/81*u^2 - 8/729*u + 1/729)",
+  "quadratic_response_series": "4*u^2 + 36*u^4 + 10*u^5 + 294*u^6 + 224*u^7 + 2544*u^8 + O(u^9)",
+  "quartic_response_series": "4*u^4 + 54*u^6 + 14*u^7 + 564*u^8 + O(u^9)",
+  "mixed_quadratic_response_series": "-4*u^4 - 54*u^6 - 14*u^7 - 560*u^8 + O(u^9)",
+  "pair_first_quadratic_response_series": "2*u^2 + 24*u^4 + 234*u^6 + 56*u^7 + 2184*u^8 + O(u^9)",
+  "pair_second_quadratic_response_series": "2*u^2 + 20*u^4 + 10*u^5 + 168*u^6 + 196*u^7 + 1480*u^8 + O(u^9)",
+  "comparisons": [
+    {
+      "probe_name": "electron",
+      "probe_level": 197,
+      "operator_level": 167,
+      "fugacity": "0.00115965218128000000004243619290061381973748644179745301344093671437005775350199821402861276322722467812432815070525905849",
+      "rate_label": "unit normalization control",
+      "rate_squared": "1",
+      "induced_response": "5.37924508676659155468838548218971129217580361909202761979704499086593372123593173426523786908383420232118478910006254674e-6",
+      "quadratic_approximation": "5.37923785275068847963577901732852353602201232162882538402631197187631123397489600638632850040447723954203434619621842048e-6",
+      "source_delta": "-1206122400469618153/5503765708800000000",
+      "ratio_to_source_magnitude": "0.0000245465175310974715689000562673859879230859520669889786769199907063223313560478113658991588203592108111823367415711734811",
+      "kernel_lower_bound": "0.995361391274879999999830255228397544721050054232810187946236253142519768985992007143885548947091101287502687397178963766"
+    },
+    {
+      "probe_name": "electron",
+      "probe_level": 197,
+      "operator_level": 167,
+      "fugacity": "0.00115965218128000000004243619290061381973748644179745301344093671437005775350199821402861276322722467812432815070525905849",
+      "rate_label": "existing full-graph critical rate",
+      "rate_squared": "165/29",
+      "induced_response": "0.0000306062426548597930945069942981662762814242556129457932687525447009120233099281126339732569500568314224227105375170587858",
+      "quadratic_approximation": "0.0000306060084725470206599966737192829787394355873471984892539428094951583225381330290018532483643703015353253678318060703234",
+      "source_delta": "-1206122400469618153/5503765708800000000",
+      "ratio_to_source_magnitude": "0.000139662101237354803192632070823825424193630358214757290931858509357686835064930817197622407189225564617898159024735234050",
+      "kernel_lower_bound": "0.993754925331202513992021742713778649860286114486065451574730922686200918100027930934499468263403902220855762110306780327"
+    },
+    {
+      "probe_name": "muon",
+      "probe_level": 263,
+      "operator_level": 167,
+      "fugacity": "0.00116592059000000000040081088330381823667389397932984763227175914375486014238049794411980146505100233261914957390795567997",
+      "rate_label": "unit normalization control",
+      "rate_squared": "1",
+      "induced_response": "5.43755722673491964531249619406827056058774031147099364203183282464972642334677396984063221924835972675841231766934932351e-6",
+      "quadratic_approximation": "5.43754983503305356049227791140513363956520219861084282496230018978254208115242974286846458492346705815071383459396381182e-6",
+      "source_delta": "2043214368304314403/3669177139200000000",
+      "ratio_to_source_magnitude": "9.76469281878893950460974840159986269838908983469590228551725662508527296339839782208317640499154011063181709598402226486e-6",
+      "kernel_lower_bound": "0.995336317639999999998396756466784727053304424082680609470912963424980559430478008223520794139795990669523401704368177280"
+    },
+    {
+      "probe_name": "muon",
+      "probe_level": 263,
+      "operator_level": 167,
+      "fugacity": "0.00116592059000000000040081088330381823667389397932984763227175914375486014238049794411980146505100233261914957390795567997",
+      "rate_label": "existing full-graph critical rate",
+      "rate_squared": "165/29",
+      "induced_response": "0.0000309380228311526497405694817826457921013693249481552982740477464234536548329124021647515791090146611970999341035863186523",
+      "quadratic_approximation": "0.0000309377835441535806028008915648912776044227021645099677971992941832454980479362381921826433280128298136161304382070354810",
+      "source_delta": "2043214368304314403/3669177139200000000",
+      "ratio_to_source_magnitude": "0.0000555580891878330004336511199374110519153248311959274373515117987351924782686598294636920821127328884161747906785821497140",
+      "kernel_lower_bound": "0.993721168070928375601412037716777449985120152725716222042320868022551921594239426162862800997585098692875093548779823366"
+    },
+    {
+      "probe_name": "tau",
+      "probe_level": 349,
+      "operator_level": 167,
+      "fugacity": "0.00116143880366387375823580756703761217262490507294859898318821565909169661690580340223997995428653738411948252316762940339",
+      "rate_label": "unit normalization control",
+      "rate_squared": "1",
+      "induced_response": "5.39583318619854066510522178767629732423168175350069390495530414655077239283150979590025423823090645823058212681633790021e-6",
+      "quadratic_approximation": "5.39582590749861684649691503732759663619338527498065507917284158255927641592741277632027414204400242657533131654963589758e-6",
+      "source_delta": "0",
+      "ratio_to_source_magnitude": null,
+      "kernel_lower_bound": "0.995354244785344504967056769731849551309500379708205604067247137363633213532376786391040080182853850463522069907329482387"
+    },
+    {
+      "probe_name": "tau",
+      "probe_level": 349,
+      "operator_level": 167,
+      "fugacity": "0.00116143880366387375823580756703761217262490507294859898318821565909169661690580340223997995428653738411948252316762940339",
+      "rate_label": "existing full-graph critical rate",
+      "rate_squared": "165/29",
+      "induced_response": "0.0000307006244128893152296819963543191693937836192293705967612468163113142975492383069940067287511952308077079207250088632736",
+      "quadratic_approximation": "0.0000307003887840438544714479648675535670679968472542002788987420296938717451251042451066498356357676000132734368010582732104",
+      "source_delta": "0",
+      "ratio_to_source_magnitude": null,
+      "kernel_lower_bound": "0.993745303834022280976838729358883568704361514291147357047208193007015850091928042609840919937645347341291376874641595893"
+    }
+  ],
+  "zero_source_root_controls": [
+    {
+      "rate_label": "no drive",
+      "rate_squared": "0",
+      "level_167_zero_source_root": "0.00116144774722017516873236566290899124102700414567184452419842797109330442007418339946870215283346329061906781403809854280",
+      "shift_from_no_drive": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "rate_label": "unit normalization control",
+      "rate_squared": "1",
+      "level_167_zero_source_root": "0.00116144779074155174231401807039299362095460394841116569006989693118666341003712769786514734391476409681814187841219314495",
+      "shift_from_no_drive": "4.35213765735816524074840023799275998027393211658714689600933589899629442983964451910813008061990740643740946021489100313e-11"
+    },
+    {
+      "rate_label": "existing full-graph critical rate",
+      "rate_squared": "165/29",
+      "level_167_zero_source_root": "0.00116144799484345404887100511206005621013542844054532923831210722011550600408338697923425026590748848667747784449061558859",
+      "shift_from_no_drive": "2.47623278880138639449151064969108424294873484714113679249022201584009203579765548113074025196058410030452517045791186427e-10"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Brandt metric symmetry",
+      "passed": true
+    },
+    {
+      "name": "involution is metric orthogonal",
+      "passed": true
+    },
+    {
+      "name": "involution commutes with Brandt",
+      "passed": true
+    },
+    {
+      "name": "nonnegative row sum three",
+      "passed": true
+    },
+    {
+      "name": "Laplacian has zero-energy photon",
+      "passed": true
+    },
+    {
+      "name": "locked: self-adjoint drive",
+      "passed": true
+    },
+    {
+      "name": "locked: odd under involution",
+      "passed": true
+    },
+    {
+      "name": "locked: shifted Laplacian kernel equals magnetic kernel",
+      "passed": true
+    },
+    {
+      "name": "locked: changing drive sign preserves magnetic determinant",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate -3",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate -2",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate -1",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate 0",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate 1",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate 2",
+      "passed": true
+    },
+    {
+      "name": "locked: exact determinant at rate 3",
+      "passed": true
+    },
+    {
+      "name": "locked: leading response coefficient",
+      "passed": true
+    },
+    {
+      "name": "locked: no linear fugacity response",
+      "passed": true
+    },
+    {
+      "name": "pair_first: self-adjoint drive",
+      "passed": true
+    },
+    {
+      "name": "pair_first: odd under involution",
+      "passed": true
+    },
+    {
+      "name": "pair_first: shifted Laplacian kernel equals magnetic kernel",
+      "passed": true
+    },
+    {
+      "name": "pair_first: changing drive sign preserves magnetic determinant",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate -3",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate -2",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate -1",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate 0",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate 1",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate 2",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact determinant at rate 3",
+      "passed": true
+    },
+    {
+      "name": "pair_first: leading response coefficient",
+      "passed": true
+    },
+    {
+      "name": "pair_first: no linear fugacity response",
+      "passed": true
+    },
+    {
+      "name": "pair_second: self-adjoint drive",
+      "passed": true
+    },
+    {
+      "name": "pair_second: odd under involution",
+      "passed": true
+    },
+    {
+      "name": "pair_second: shifted Laplacian kernel equals magnetic kernel",
+      "passed": true
+    },
+    {
+      "name": "pair_second: changing drive sign preserves magnetic determinant",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate -3",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate -2",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate -1",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate 0",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate 1",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate 2",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact determinant at rate 3",
+      "passed": true
+    },
+    {
+      "name": "pair_second: leading response coefficient",
+      "passed": true
+    },
+    {
+      "name": "pair_second: no linear fugacity response",
+      "passed": true
+    },
+    {
+      "name": "opposed: self-adjoint drive",
+      "passed": true
+    },
+    {
+      "name": "opposed: odd under involution",
+      "passed": true
+    },
+    {
+      "name": "opposed: shifted Laplacian kernel equals magnetic kernel",
+      "passed": true
+    },
+    {
+      "name": "opposed: changing drive sign preserves magnetic determinant",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate -3",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate -2",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate -1",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate 0",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate 1",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate 2",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact determinant at rate 3",
+      "passed": true
+    },
+    {
+      "name": "opposed: leading response coefficient",
+      "passed": true
+    },
+    {
+      "name": "opposed: no linear fugacity response",
+      "passed": true
+    },
+    {
+      "name": "full Hamiltonian determinant recovered at u=1/3",
+      "passed": true
+    },
+    {
+      "name": "opposed drive reverses mixed susceptibility",
+      "passed": true
+    },
+    {
+      "name": "no mixed rate term at leading u squared",
+      "passed": true
+    },
+    {
+      "name": "locked: log determinant susceptibility from matrix inverse",
+      "passed": true
+    },
+    {
+      "name": "locked: conjugate inverse traces equal",
+      "passed": true
+    },
+    {
+      "name": "locked: inverse convexity sign at exact probe",
+      "passed": true
+    },
+    {
+      "name": "locked: exact trace and log derivative responses agree",
+      "passed": true
+    },
+    {
+      "name": "pair_first: log determinant susceptibility from matrix inverse",
+      "passed": true
+    },
+    {
+      "name": "pair_first: conjugate inverse traces equal",
+      "passed": true
+    },
+    {
+      "name": "pair_first: inverse convexity sign at exact probe",
+      "passed": true
+    },
+    {
+      "name": "pair_first: exact trace and log derivative responses agree",
+      "passed": true
+    },
+    {
+      "name": "pair_second: log determinant susceptibility from matrix inverse",
+      "passed": true
+    },
+    {
+      "name": "pair_second: conjugate inverse traces equal",
+      "passed": true
+    },
+    {
+      "name": "pair_second: inverse convexity sign at exact probe",
+      "passed": true
+    },
+    {
+      "name": "pair_second: exact trace and log derivative responses agree",
+      "passed": true
+    },
+    {
+      "name": "opposed: log determinant susceptibility from matrix inverse",
+      "passed": true
+    },
+    {
+      "name": "opposed: conjugate inverse traces equal",
+      "passed": true
+    },
+    {
+      "name": "opposed: inverse convexity sign at exact probe",
+      "passed": true
+    },
+    {
+      "name": "opposed: exact trace and log derivative responses agree",
+      "passed": true
+    },
+    {
+      "name": "electron unit normalization control: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "electron unit normalization control: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "electron existing full-graph critical rate: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "electron existing full-graph critical rate: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "muon unit normalization control: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "muon unit normalization control: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "muon existing full-graph critical rate: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "muon existing full-graph critical rate: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "tau unit normalization control: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "tau unit normalization control: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "tau existing full-graph critical rate: kernel safely positive",
+      "passed": true
+    },
+    {
+      "name": "tau existing full-graph critical rate: induced source positive",
+      "passed": true
+    },
+    {
+      "name": "small-rate response matches susceptibility",
+      "passed": true
+    },
+    {
+      "name": "no drive: 240/400 bit roots agree",
+      "passed": true
+    },
+    {
+      "name": "unit normalization control: 240/400 bit roots agree",
+      "passed": true
+    },
+    {
+      "name": "unit normalization control: root shifts upward",
+      "passed": true
+    },
+    {
+      "name": "existing full-graph critical rate: 240/400 bit roots agree",
+      "passed": true
+    },
+    {
+      "name": "existing full-graph critical rate: root shifts upward",
+      "passed": true
+    },
+    {
+      "name": "fixed-rate shift starts at Schwinger-variable order three",
+      "passed": true
+    }
+  ],
+  "passed": 95,
+  "lean_status": "New identities not ported"
+}

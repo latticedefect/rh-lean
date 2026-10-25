@@ -1,0 +1,15 @@
+[p=20021     3.5s] H = 1669
+[p=20021     7.2s] T_2 done
+[p=20021    12.0s] T_3 done
+[p=20021    20.9s] T_5 done
+[p=20021    31.5s] T_7 done
+[p=20021    51.8s] {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True}
+[p=20021    56.2s] left-order theta to prec 40: group sizes [1, 2, 3, 4, 5, 6, 7, 8, 10, 1503], #groups 45
+[p=20021    61.3s] left-order theta to prec 80: group sizes [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 1236], #groups 90
+[p=20021    67.2s] left-order theta to prec 160: group sizes [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 20, 684], #groups 234
+[p=20021    73.9s] left-order theta to prec 320: group sizes [1, 2, 3, 4, 5, 6, 8, 10, 12], #groups 590
+[p=20021    81.0s] left-order theta to prec 640: group sizes [1, 2, 3, 4, 6], #groups 827
+[p=20021    89.3s] left-order theta to prec 1280: group sizes [1, 2], #groups 876
+[p=20021   101.8s] {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True, 'W^2 = 1': True, 'u o W = u': True, 'W T_2 = T_2 W': False, 'W T_3 = T_3 W': False, 'W T_5 = T_5 W': False, 'W T_7 = T_7 W': False, '#fixed classes (F_p-rational j)': 83, 'left-order theta precision': 1280}
+[p=20021   136.0s] theta columns done; check 0.0
+[p=20021   145.3s] saved {'T_2 diag(u) symmetric': True, 'T_2 rows sum l+1': True, 'T_2 integral': True, 'T_3 diag(u) symmetric': True, 'T_3 rows sum l+1': True, 'T_3 integral': True, 'T_5 diag(u) symmetric': True, 'T_5 rows sum l+1': True, 'T_5 integral': True, 'T_7 diag(u) symmetric': True, 'T_7 rows sum l+1': True, 'T_7 integral': True, 'T_l commute': True, 'W^2 = 1': True, 'u o W = u': True, 'W T_2 = T_2 W': False, 'W T_3 = T_3 W': False, 'W T_5 = T_5 W': False, 'W T_7 = T_7 W': False, '#fixed classes (F_p-rational j)': 83, 'left-order theta precision': 1280, 'W on CM cells': [32, 25, 1209], 'T_q vs theta columns': 0.0, 'seconds': 145.2538878917694}

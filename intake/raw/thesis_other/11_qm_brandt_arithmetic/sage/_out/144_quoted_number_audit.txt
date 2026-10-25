@@ -1,0 +1,50 @@
+QUOTED-NUMBER AUDIT (recomputed values from receipts 140/141, no PARI lfun)
+
+Chapter 7 section 7.3.1 -- the two-place height table
+  L'(f_6^sigma_1, 1)                                   quoted 0.81964228357730492843930677876522 mine 0.81964228357730492844   |diff| 0.000e+00
+  L'(f_6^sigma_2, 1)                                   quoted 1.11670077306332327801912292339801 mine 1.1167007730633232780    |diff| 1.000e-32
+  h_1(-15)                                             quoted 0.067568049372         mine 0.067568049372339958168  |diff| 3.400e-13
+  h_2(-15)                                             quoted 0.369477100971         mine 0.36947710097083240735   |diff| 1.676e-13
+  h_2/h_1 at D = -15                                   quoted 5.468222102            mine 5.4682221020588417258    |diff| 5.884e-11
+  h_1(-20) = h_1(-23) = h_1(-35)                       quoted 0.176895449810         mine 0.17689544981031700970   |diff| 3.170e-13
+  h_2(-20) = h_2(-23) = h_2(-35)                       quoted 0.141127694506         mine 0.14112769450608120841   |diff| 8.121e-14
+  h_2/h_1 at the common rung                           quoted 0.797802852800         mine 0.79780285280040181472   |diff| 4.018e-13
+  hhat(y_K) = h_1 + h_2 at D = -20                     quoted 0.318023               mine 0.31802314431639821811   |diff| 1.443e-07
+  hhat(y_K) at D = -15 (one rung up)                   quoted 0.437045               mine 0.43704515034317236551   |diff| 1.503e-07
+  rho(-15)/rho(-20) = phi^4                            quoted 6.854101966249         mine 6.8541019662496845446    |diff| 6.845e-13
+  log(h2/h1)/log(phi)  [chapter: -0.46943 mod 4]       quoted -0.46943               mine -0.46942687589856863158  |diff| 3.124e-06
+  crossing rung log(h2/h1)/(4 log phi)  [chapter: -0.1174 and -0.117] quoted -0.1174                mine -0.11735671897464215789  |diff| 4.328e-05
+    -> the crossing rung to six places is -0.11735672 ; -0.1174 is a rounding of -0.11735 and the
+       chapter's other two quotations (-0.117, 0.12) are consistent.
+
+Chapter 7 section 7.3.1 -- the 'three ingredients across the places' (these are RATIOS place2/place1)
+  L' ratio  place2/place1                              quoted 1.3624                 mine 1.3624245545136046478    |diff| 2.455e-05
+  L(x chi_{-20},1) ratio place2/place1                 quoted 0.3791                 mine 0.37912698531286240791   |diff| 2.699e-05
+  <f^s,f^s> ratio place2/place1                        quoted 0.6474                 mine 0.64744305219749691296   |diff| 4.305e-05
+    -> 0.6474 is the RATIO of the two Petersson norms, not a Petersson norm.
+       For the record: <f^s1,f^s1>_PARI = 0.0038565430402825 , <f^s2,f^s2>_PARI = 0.0024968919969315 ;
+       168*<f^s1,f^s1>_PARI = 0.6478992308 (close to, and distinct from, the ratio 0.6474430522).
+
+Chapter 7 section 7.3.1b Link 3b -- the regulator and the BSD ratio
+  Reg(Z[phi].y_K) = 5 h_1 h_2                          quoted 0.124824235001         mine 0.12482423500173119995   |diff| 7.312e-13
+  L'(f^s1,1) L'(f^s2,1)                                quoted 0.915295171706         mine 0.91529517170616405504   |diff| 1.641e-13
+  ratio L'L' / Reg                                     quoted 7.332671990304         mine 7.3326719902867398600    |diff| 1.726e-11
+    -> the quoted ratio is correct to 11 significant figures; digits 12-13 differ because
+       receipt 137 fed it the 12-digit h_1, h_2.  Recomputed: 7.3326719902867398600
+
+Chapter 4 section 4.5.2d -- the Satake and Bloch numbers
+  theta_2/pi place 1 (a_2 = -phi)                      quoted 0.693856106095         mine 0.69385610609475071687   |diff| 2.493e-13
+  theta_2/pi place 2 (a_2 = 1/phi)                     quoted 0.429881019551         mine 0.42988101955133026615   |diff| 3.303e-13
+  Re mu = (1/2) log 2                                  quoted 0.346573590280         mine 0.34657359027997265471   |diff| 2.735e-14
+  Im mu place 1                                        quoted 2.179813245556         mine 2.1798132455556890138    |diff| 3.110e-13
+  Im mu place 2                                        quoted 1.350511052940         mine 1.3505110529401494392    |diff| 1.494e-13
+  Eisenstein mu = log 2                                quoted 0.693147180560         mine 0.69314718055994530942   |diff| 5.469e-14
+  p_0/p_1 = 2 + sqrt3                                  quoted 3.732050807569         mine 3.7320508075688772935    |diff| 1.227e-13
+  log(2 + sqrt3) = regulator of Q(sqrt3)               quoted 1.316957896924817      mine 1.3169578969248167086    |diff| 2.914e-16
+  log phi = regulator of Q(sqrt5)                      quoted 0.481211825060         mine 0.48121182505960344750   |diff| 3.966e-13
+  2 log phi (height per rung)                          quoted 0.962423650119         mine 0.96242365011920689500   |diff| 2.069e-13
+  dephased entropy (nats)                              quoted 0.515706736464         mine 0.51570673646355432664   |diff| 4.457e-13
+
+Chapter 7 section 7.3.1c -- the lepton numbers (see receipts 78, 79 for the full check)
+  n* muon 11.07952565046654 -> 11.07952565046653566637 ; tau 16.94470160162334 -> 16.94470160162334451123
+  F_n -0.00144924308777 / -0.000302920890690 ; s 7.691803595388 / 11.763721827174 : all reproduced.

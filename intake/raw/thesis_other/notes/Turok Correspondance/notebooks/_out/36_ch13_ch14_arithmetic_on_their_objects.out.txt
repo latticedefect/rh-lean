@@ -1,0 +1,38 @@
+=== (a) golden pair power sums (1/phi)^k + (-phi)^k ===
+k  sum  (-1)^k L_k  Lucas L_k
+1   -1   -1    1
+2    3    3    3
+3   -4   -4    4
+4    7    7    7
+5  -11  -11   11
+6   18   18   18
+7  -29  -29   29
+8   47   47   47
+
+=== (b) E8 exponents: H4-fold parallel set vs splitting in Q(sqrt5) ===
+m   m mod 5   kronecker(5,m)   fold
+ 1        1           (m=1)   parallel
+ 7        2              -1   perp
+11        1               1   parallel
+13        3              -1   perp
+17        2              -1   perp
+19        4               1   parallel
+23        3              -1   perp
+29        4               1   parallel
+parallel = {m : m = ±1 mod 5} : True ; perp = {m : m = ±2 mod 5} : True
+sums: parallel 60 = 2h(E8) = 60 ; perp 60 ; primes among parallel split (kronecker +1), among perp inert (-1): True
+inert prime exponents sum 60 = |A5| = S*Z_A = 60 ; split prime exponents sum 59
+
+=== (c) Blacker-Hartnoll BTZ momentum at Delta = 2: |p_anti(w)|^2 = (4/pi^2)|Gamma(1+iw/2)|^4 * 4 sinh^2(pi w/2) vs 4 w^2 ===
+max |formula - 4w^2| over the 15 eigenvalues: 3.155e-29
+sum_j 4 lambda_j^2 = 200.0 ; 4*sigma_2 = 4*tr(B^2) = 200 ; sigma_1*sigma_2 = 200
+at w = sqrt2 (Ramanujan): 4w^2 = 8 = rank E8 ; Delta = 4 form w^2(4+w^2)^2/16 at sqrt2 = 9/2 = n_c^2/2
+
+=== (d) two cosmological numbers against theirs ===
+normal hierarchy, m1 = 0 exactly: m2 = 0.00868, m3 = 0.05030, Sum = 0.0590 eV
+inverted hierarchy, m3 = 0 exactly: Sum = 0.0999 eV
+ours: Sum m_nu ~ 0.06 eV normal hierarchy (Ch12 §12.5.1); DESI 2024 bound < 0.072 eV (95%)
+theirs: one exactly massless, m_tot ~ 0.05 / 0.10 eV (PRL 2018 / Annals 2022)
+r = S^2/n_c^6 = 25/729 = 0.0343 (ours, Ch13 §13.5); theirs: no primordial long-wavelength gravitational waves
+current bounds: BICEP/Keck 2021 r_0.05 < 0.036 (95%); BK18+Planck+BAO r < 0.032 (95%); LiteBIRD target sigma_r ~ 0.001
+END 36

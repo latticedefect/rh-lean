@@ -1,0 +1,48 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean",
+      "theorem_name": "RHClose.FrobeniusTrace.trace_frobenius_pow"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean",
+      "theorem_name": "RHClose.FrobeniusTrace.frobTrace_photon"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SquareWaveConvergence.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/SquareWaveConvergence.lean",
+      "theorem_name": "RHClose.SquareWaveConvergence.signSeriesOp_tendsto_specOp_sgnR"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PairCorrelationBessel.lean"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PairCorrelationBessel.lean",
+      "theorem_name": "RiemannHypothesis.PairCorrelationKey.keyProposition_holds"
+    }
+  }
+]

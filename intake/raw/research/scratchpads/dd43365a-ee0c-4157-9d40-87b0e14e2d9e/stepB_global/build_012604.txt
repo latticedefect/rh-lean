@@ -1,0 +1,356 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+ℹ [5644/5668] Replayed OAI.Bridge.DescentBGlobal
+info: OAI/Bridge/DescentBGlobal.lean:155:0: 'OAI.Bridge.DescentBGlobal.residualClosed_global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DescentBGlobal.lean:156:0: 'OAI.Bridge.DescentBGlobal.unramifiedClosed_eq_residual_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5645/5668] Replayed OAI.Bridge.GramPhotonSplit
+info: OAI/Bridge/GramPhotonSplit.lean:170:0: 'OAI.Bridge.GramPhotonSplit.inner_eq_photon_add_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/GramPhotonSplit.lean:171:0: 'OAI.Bridge.GramPhotonSplit.norm_sq_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/GramPhotonSplit.lean:172:0: 'OAI.Bridge.GramPhotonSplit.low_exponent_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5646/5668] Replayed OAI.Bridge.LowPhotonCauchy
+info: OAI/Bridge/LowPhotonCauchy.lean:85:0: 'OAI.Bridge.LowPhotonCauchy.lowSeparatedIntegrand_photon_cauchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [5647/5668] Replayed OAI.Bridge.ProbeBraid
+info: OAI/Bridge/ProbeBraid.lean:142:0: 'OAI.Bridge.ProbeBraid.lowSeparatedIntegrand_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ProbeBraid.lean:143:0: 'OAI.Bridge.ProbeBraid.lowSeparatedIntegrand_eq_photon_add_cusp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/ProbeBraid.lean:144:0: 'OAI.Bridge.ProbeBraid.probe_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5648/5668] Replayed OAI.Bridge.Front
+info: OAI/Bridge/Front.lean:66:0: 'OAI.Bridge.Front.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Front.lean:67:0: 'OAI.Bridge.Front.zero_free_below_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5650/5668] Replayed OAI.Bridge.ForceHalf
+info: OAI/Bridge/ForceHalf.lean:176:0: 'OAI.Bridge.ForceHalf.uniformCommonProbe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:177:0: 'OAI.Bridge.ForceHalf.beta_le_of_probe_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:178:0: 'OAI.Bridge.ForceHalf.rh_of_probe_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:179:0: 'OAI.Bridge.ForceHalf.openai_through_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:180:0: 'OAI.Bridge.ForceHalf.marked_plus_D_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5662/6197] Replayed OAI.Bridge.ContractProbe
+info: OAI/Bridge/ContractProbe.lean:203:0: 'OAI.Bridge.ContractProbe.markedPhysicalProbe_photon_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ContractProbe.lean:204:0: 'OAI.Bridge.ContractProbe.compensatedTuple_photon_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ContractProbe.lean:205:0: 'OAI.Bridge.ContractProbe.compensatedPhysicalProbe_photon_cusp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/ContractProbe.lean:206:0: 'OAI.Bridge.ContractProbe.sourceProbe_photon_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7074/7165] Replayed OAI.Bridge.DeBruijnLadder
+info: OAI/Bridge/DeBruijnLadder.lean:64:0: 'OAI.Bridge.DeBruijnLadder.zeta_one_sub_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DeBruijnLadder.lean:65:0: 'OAI.Bridge.DeBruijnLadder.zeros_near_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7077/7165] Replayed OAI.Bridge.HilbertPolya
+info: OAI/Bridge/HilbertPolya.lean:185:0: 'OAI.Bridge.HilbertPolya.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:186:0: 'OAI.Bridge.HilbertPolya.signal_isBigO_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:187:0: 'OAI.Bridge.HilbertPolya.zeta_ne_zero_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:188:0: 'OAI.Bridge.HilbertPolya.riemannHypothesis_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7078/7165] Replayed OAI.Bridge.CMTower
+info: OAI/Bridge/CMTower.lean:415:0: 'OAI.Bridge.CMTower.LSeries_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:416:0: 'OAI.Bridge.CMTower.complexTime_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:417:0: 'OAI.Bridge.CMTower.inverse_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:418:0: 'OAI.Bridge.CMTower.towerSignal_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:419:0: 'OAI.Bridge.CMTower.riemannHypothesis_of_zeta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:420:0: 'OAI.Bridge.CMTower.riemannHypothesis_of_window_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7079/7165] Replayed OAI.Bridge.Hurwitz
+info: OAI/Bridge/Hurwitz.lean:235:0: 'OAI.Bridge.Hurwitz.hurwitz_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:236:0: 'OAI.Bridge.Hurwitz.hurwitz_ne_zero_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:237:0: 'OAI.Bridge.Hurwitz.LFunction_ne_zero_of_locally_zeroFree_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:238:0: 'OAI.Bridge.Hurwitz.LFunction_ne_zero_of_zeroFree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:239:0: 'OAI.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7117/7165] Replayed OAI.Bridge.CMWindow
+info: OAI/Bridge/CMWindow.lean:177:0: 'OAI.Bridge.CMWindow.Level.norm_coeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMWindow.lean:178:0: 'OAI.Bridge.CMWindow.Level.norm_LSeries_sub_six_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMWindow.lean:179:0: 'OAI.Bridge.CMWindow.Level.LSeries_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7118/7165] Replayed OAI.Bridge.CMStripLevel
+info: OAI/Bridge/CMStripLevel.lean:459:0: 'OAI.Bridge.CMStrip.StripLevel.F_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStripLevel.lean:460:0: 'OAI.Bridge.CMStrip.StripLevel.F_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7119/7165] Replayed OAI.Bridge.CMStrip
+info: OAI/Bridge/CMStrip.lean:870:0: 'OAI.Bridge.CMStrip.strip_tendsto_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStrip.lean:871:0: 'OAI.Bridge.CMStrip.strip_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStrip.lean:872:0: 'OAI.Bridge.CMStrip.LFunction_ne_zero_of_strip_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7120/7165] Replayed OAI.Bridge.FrontStrip
+info: OAI/Bridge/FrontStrip.lean:64:0: 'OAI.Bridge.FrontStrip.strip_zero_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/FrontStrip.lean:65:0: 'OAI.Bridge.FrontStrip.strip_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7121/7165] Replayed OAI.Bridge.StrongFront
+info: OAI/Bridge/StrongFront.lean:326:0: 'OAI.Bridge.StrongFront.norm_F_sub_L_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFront.lean:327:0: 'OAI.Bridge.StrongFront.strip_zero_pinned_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFront.lean:328:0: 'OAI.Bridge.StrongFront.lattice_theta_exp_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7122/7165] Replayed OAI.Bridge.StrongFrontExp
+info: OAI/Bridge/StrongFrontExp.lean:129:0: 'OAI.Bridge.StrongFrontExp.norm_smallPiece_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFrontExp.lean:130:0: 'OAI.Bridge.StrongFrontExp.strip_zero_pinned_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFrontExp.lean:131:0: 'OAI.Bridge.StrongFrontExp.strip_zero_pinned_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7123/7165] Replayed OAI.Bridge.PhotonLevel
+info: OAI/Bridge/PhotonLevel.lean:518:0: 'OAI.Bridge.PhotonLevels.PhotonLevel.R_sub_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7125/7165] Replayed OAI.Bridge.PrincipalPhoton
+info: OAI/Bridge/PrincipalPhoton.lean:114:0: 'OAI.Bridge.PrincipalPhoton.LFunction_fixedSourcePrincipal_eq_photon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/PrincipalPhoton.lean:115:0: 'OAI.Bridge.PrincipalPhoton.fixedSourcePrincipal_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PrincipalPhoton.lean:116:0: 'OAI.Bridge.PrincipalPhoton.principalRowIntegral_eq_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7126/7165] Replayed OAI.Bridge.JoinUp
+info: OAI/Bridge/JoinUp.lean:80:0: 'OAI.Bridge.JoinUp.probe_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7127/7165] Replayed OAI.Bridge.ContractHigh
+info: OAI/Bridge/ContractHigh.lean:215:0: 'OAI.Bridge.ContractHigh.compensatedPhysicalProbe_high_photon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/ContractHigh.lean:216:0: 'OAI.Bridge.ContractHigh.sourceProbe_high_photon_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ContractHigh.lean:217:0: 'OAI.Bridge.ContractHigh.sourceProbe_joined_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7128/7165] Replayed OAI.Bridge.ContractSpine
+info: OAI/Bridge/ContractSpine.lean:116:0: 'OAI.Bridge.ContractSpine.primitiveContractAt_of_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ContractSpine.lean:117:0: 'OAI.Bridge.ContractSpine.rh_of_photonSplit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7129/7165] Replayed OAI.Bridge.EulerClauseTheta
+info: OAI/Bridge/EulerClauseTheta.lean:260:0: 'OAI.Bridge.EulerClauseTheta.unramifiedClosed_theta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerClauseTheta.lean:261:0: 'OAI.Bridge.EulerClauseTheta.globalCorrection_theta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerClauseTheta.lean:262:0: 'OAI.Bridge.EulerClauseTheta.globalCorrection_theta_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerClauseTheta.lean:263:0: 'OAI.Bridge.EulerClauseTheta.euler_clause_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7131/7165] Replayed OAI.Bridge.EulerHalf
+info: OAI/Bridge/EulerHalf.lean:571:0: 'OAI.Bridge.EulerHalf.euler_clause_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:572:0: 'OAI.Bridge.EulerHalf.signal_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:573:0: 'OAI.Bridge.EulerHalf.sourceCorrection_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:574:0: 'OAI.Bridge.EulerHalf.residualProduct_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:575:0: 'OAI.Bridge.EulerHalf.residualProduct_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:576:0: 'OAI.Bridge.EulerHalf.motiveProduct_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:577:0: 'OAI.Bridge.EulerHalf.euler_clause_half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:578:0: 'OAI.Bridge.EulerHalf.strict_clause_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:579:0: 'OAI.Bridge.EulerHalf.uniformCommonProbeMotive_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:580:0: 'OAI.Bridge.EulerHalf.rh_of_photonSplitMotive_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/EulerHalf.lean:581:0: 'OAI.Bridge.EulerHalf.riemannHypothesis_of_photonSplitMotive_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [7132/7165] Replayed OAI.Bridge.MotiveSpine
+info: OAI/Bridge/MotiveSpine.lean:272:0: 'OAI.Bridge.MotiveSpine.motiveProduct_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:273:0: 'OAI.Bridge.MotiveSpine.motiveClauseAt_of_two_thirds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:274:0: 'OAI.Bridge.MotiveSpine.beta_le_of_photonSplitMotiveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:275:0: 'OAI.Bridge.MotiveSpine.zeta_ne_zero_of_photonSplitMotiveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:276:0: 'OAI.Bridge.MotiveSpine.beta_le_of_threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:277:0: 'OAI.Bridge.MotiveSpine.zeta_ne_zero_of_threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:278:0: 'OAI.Bridge.MotiveSpine.motiveProduct_eq_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [11919/12251] Replayed OAI.Bridge.DescentB.Detector.CentralExponent
+warning: OAI/Bridge/DescentB/Detector/CentralExponent.lean:25:6: declaration uses `sorry`
+warning: OAI/Bridge/DescentB/Detector/CentralExponent.lean:35:6: declaration uses `sorry`
+warning: OAI/Bridge/DescentB/Detector/CentralExponent.lean:44:6: declaration uses `sorry`
+⚠ [11922/12251] Replayed OAI.Bridge.DescentB.Detector.LowGramScale
+warning: OAI/Bridge/DescentB/Detector/LowGramScale.lean:15:6: declaration uses `sorry`
+ℹ [12128/12363] Replayed OAI.Bridge.MotiveHecke
+info: OAI/Bridge/MotiveHecke.lean:681:0: 'OAI.Bridge.MotiveHecke.eisEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:682:0: 'OAI.Bridge.MotiveHecke.chiOf_unitCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:683:0: 'OAI.Bridge.MotiveHecke.series_psiO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:684:0: 'OAI.Bridge.MotiveHecke.aph_eq_psiO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:685:0: 'OAI.Bridge.MotiveHecke.aph_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:686:0: 'OAI.Bridge.MotiveHecke.motiveProduct_eq_series_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:687:0: 'OAI.Bridge.MotiveHecke.motiveContinuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:688:0: 'OAI.Bridge.MotiveHecke.motiveL_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:689:0: 'OAI.Bridge.MotiveHecke.motiveClauseAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:690:0: 'OAI.Bridge.MotiveHecke.beta_le_of_photonSplitZeroAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:691:0: 'OAI.Bridge.MotiveHecke.rh_of_photonSplitZero_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:692:0: 'OAI.Bridge.MotiveHecke.riemannHypothesis_of_photonSplitZero_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [12131/12363] Replayed OAI.Bridge.MotiveGrowth
+info: OAI/Bridge/MotiveGrowth.lean:71:0: 'OAI.Bridge.MotiveGrowth.primL_strip_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12132/12363] Replayed OAI.Bridge.DescentBGlobalCont
+info: OAI/Bridge/DescentBGlobalCont.lean:587:0: 'OAI.Bridge.DescentBGlobalCont.cont_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DescentBGlobalCont.lean:588:0: 'OAI.Bridge.DescentBGlobalCont.cont_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DescentBGlobalCont.lean:589:0: 'OAI.Bridge.DescentBGlobalCont.cont_analytic_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DescentBGlobalCont.lean:590:0: 'OAI.Bridge.DescentBGlobalCont.unramifiedClosed_defect_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [12247/12474] Replayed OAI.Bridge.DescentA.Detector.CentralExponent
+warning: OAI/Bridge/DescentA/Detector/CentralExponent.lean:25:6: declaration uses `sorry`
+warning: OAI/Bridge/DescentA/Detector/CentralExponent.lean:35:6: declaration uses `sorry`
+warning: OAI/Bridge/DescentA/Detector/CentralExponent.lean:44:6: declaration uses `sorry`
+⚠ [12265/12474] Replayed OAI.Bridge.DescentA.Detector.LowGramScale
+warning: OAI/Bridge/DescentA/Detector/LowGramScale.lean:15:6: declaration uses `sorry`
+✔ [12303/12544] Built OAI.Bridge.DescentB.Detector.EulerRegion (2.8s)
+ℹ [12334/12544] Replayed OAI.Bridge.DualCancel
+info: OAI/Bridge/DualCancel.lean:187:0: 'OAI.Bridge.DualCancel.dualCoeff_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:188:0: 'OAI.Bridge.DualCancel.sum_mul_char_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:189:0: 'OAI.Bridge.DualCancel.sum_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:190:0: 'OAI.Bridge.DualCancel.main_weight_real_char_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:191:0: 'OAI.Bridge.DualCancel.dualCoeff_char_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:192:0: 'OAI.Bridge.DualCancel.mainCoeff_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [12335/12544] Replayed OAI.Bridge.PhotonSector
+warning: OAI/Bridge/PhotonSector.lean:133:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonSector.lean:147:0: 'OAI.Bridge.PhotonSector.cm_dual_cancel_orthogonal_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:148:0: 'OAI.Bridge.PhotonSector.cm_char_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:149:0: 'OAI.Bridge.PhotonSector.photon_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:150:0: 'OAI.Bridge.PhotonSector.riemannHypothesis_of_photonTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:151:0: 'OAI.Bridge.PhotonSector.riemannHypothesis_of_photon' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+⚠ [12336/12544] Replayed OAI.Bridge.PhotonRenorm
+warning: OAI/Bridge/PhotonRenorm.lean:226:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonRenorm.lean:235:0: 'OAI.Bridge.PhotonRenorm.heckePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonRenorm.lean:236:0: 'OAI.Bridge.PhotonRenorm.E_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonRenorm.lean:237:0: 'OAI.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12337/12544] Replayed OAI.Bridge.CMLevels
+info: OAI/Bridge/CMLevels.lean:76:0: 'OAI.Bridge.CMLevels.towerSignal_eq_levelSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMLevels.lean:77:0: 'OAI.Bridge.CMLevels.riemannHypothesis_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12338/12544] Replayed OAI.Bridge.CMShift
+info: OAI/Bridge/CMShift.lean:332:0: 'OAI.Bridge.CMShift.amplitude_eulerShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:333:0: 'OAI.Bridge.CMShift.shiftedSignal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:334:0: 'OAI.Bridge.CMShift.shiftedSignal_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:335:0: 'OAI.Bridge.CMShift.levelSignalShift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:336:0: 'OAI.Bridge.CMShift.riemannHypothesis_of_shifted_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:338:0: 'OAI.Bridge.CMShift.levelSignalShift_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [12339/12544] Replayed OAI.Bridge.PhotonSignal
+warning: OAI/Bridge/PhotonSignal.lean:230:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonSignal.lean:244:0: 'OAI.Bridge.PhotonSignal.LFunction_ne_zero_of_signal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:245:0: 'OAI.Bridge.PhotonSignal.riemannHypothesis_of_eta0_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:246:0: 'OAI.Bridge.PhotonSignal.PhotonSignalTower.photonSignalShift_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:247:0: 'OAI.Bridge.PhotonSignal.PhotonSignalTower.riemannHypothesis_of_photon_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [12340/12544] Replayed OAI.Bridge.HalfConnect
+info: OAI/Bridge/HalfConnect.lean:193:0: 'OAI.Bridge.HalfConnect.SignalTower.signalShift_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:194:0: 'OAI.Bridge.HalfConnect.uniformCommonProbe_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:195:0: 'OAI.Bridge.HalfConnect.hecke_family_ne_zero_of_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:196:0: 'OAI.Bridge.HalfConnect.riemannHypothesis_of_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12341/12544] Replayed OAI.Bridge.RHTie
+info: OAI/Bridge/RHTie.lean:74:0: 'OAI.Bridge.RHTie.riemannHypothesis_of_photonWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/RHTie.lean:75:0: 'OAI.Bridge.RHTie.eta0_ne_zero_of_photonWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/RHTie.lean:76:0: 'OAI.Bridge.RHTie.riemannHypothesis_of_zeroFree_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12342/12544] Replayed OAI.Bridge.PhotonWallBox
+info: OAI/Bridge/PhotonWallBox.lean:400:0: 'OAI.Bridge.PhotonWallBox.level_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonWallBox.lean:401:0: 'OAI.Bridge.PhotonWallBox.photonWall_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonWallBox.lean:402:0: 'OAI.Bridge.PhotonWallBox.riemannHypothesis_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12343/12544] Replayed OAI.Bridge.PhotonLevelBound
+info: OAI/Bridge/PhotonLevelBound.lean:221:0: 'OAI.Bridge.PhotonLevelBound.norm_R_sub_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:222:0: 'OAI.Bridge.PhotonLevelBound.photon_zero_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:223:0: 'OAI.Bridge.PhotonLevelBound.norm_farTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:224:0: 'OAI.Bridge.PhotonLevelBound.norm_Δ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12344/12544] Replayed OAI.Bridge.PhotonFrontAny
+info: OAI/Bridge/PhotonFrontAny.lean:169:0: 'OAI.Bridge.PhotonFrontAny.norm_farTail_le_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonFrontAny.lean:170:0: 'OAI.Bridge.PhotonFrontAny.photon_zero_pinned_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonFrontAny.lean:171:0: 'OAI.Bridge.PhotonFrontAny.photon_zero_pinned_eta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12345/12544] Replayed OAI.Bridge.PhotonLevelSignal
+info: OAI/Bridge/PhotonLevelSignal.lean:667:0: 'OAI.Bridge.PhotonLevelSignal.norm_R_sub_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:668:0: 'OAI.Bridge.PhotonLevelSignal.signalTowerOfPhotonLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:669:0: 'OAI.Bridge.PhotonLevelSignal.riemannHypothesis_of_photonLevels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:670:0: 'OAI.Bridge.PhotonLevelSignal.F_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:671:0: 'OAI.Bridge.PhotonLevelSignal.LFunction_eta0_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [12346/12544] Replayed OAI.Bridge.TailEventually
+warning: OAI/Bridge/TailEventually.lean:213:4: The namespace `TailEventually` is duplicated in the declaration `OAI.Bridge.TailEventually.TailEventually`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+info: OAI/Bridge/TailEventually.lean:294:0: 'OAI.Bridge.TailEventually.window_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailEventually.lean:295:0: 'OAI.Bridge.TailEventually.riemannHypothesis_of_tailEventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/TailEventually.lean:296:0: 'OAI.Bridge.TailEventually.riemannHypothesis_of_tailGolden' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12348/12544] Replayed OAI.Bridge.ConnectPhoton
+info: OAI/Bridge/ConnectPhoton.lean:114:0: 'OAI.Bridge.ConnectPhoton.photonLevels_eventually_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ConnectPhoton.lean:115:0: 'OAI.Bridge.ConnectPhoton.photonLevels_zeroFree_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12349/12544] Replayed OAI.Bridge.PoleCheck
+info: OAI/Bridge/PoleCheck.lean:98:0: 'OAI.Bridge.PoleCheck.regularizedL_eta0_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PoleCheck.lean:99:0: 'OAI.Bridge.PoleCheck.rreg_one_ne_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PoleCheck.lean:100:0: 'OAI.Bridge.PoleCheck.renormalizedTower_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12350/12544] Replayed OAI.Bridge.TailOpenAI
+info: OAI/Bridge/TailOpenAI.lean:219:0: 'OAI.Bridge.TailOpenAI.beta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailOpenAI.lean:220:0: 'OAI.Bridge.TailOpenAI.tail_above_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailOpenAI.lean:221:0: 'OAI.Bridge.TailOpenAI.riemannHypothesis_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12357/12544] Replayed OAI.Bridge.DescentAMotive
+info: OAI/Bridge/DescentAMotive.lean:32:0: 'OAI.Bridge.DescentAMotive.beta_le_descA' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+✔ [12358/12544] Built OAI.Bridge.DescentB.Detector.GlobalRegion (2.4s)
+✔ [12359/12544] Built OAI.Bridge.DescentB.Hecke.SignalShift (4.8s)
+✔ [12360/12544] Built OAI.Bridge.DescentB.Detector.GlobalHolomorphic (2.2s)
+✔ [12361/12544] Built OAI.Bridge.DescentB.PrincipalSlotEstimate (6.0s)
+⚠ [12362/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedTerms (3.2s)
+warning: OAI/Bridge/DescentB/Detector/HighRowsSelectedTerms.lean:23:8: declaration uses `sorry`
+✔ [12363/12544] Built OAI.Bridge.DescentB.Hecke.SignalBounds (5.3s)
+✔ [12364/12544] Built OAI.Bridge.DescentB.Detector.GlobalCorrection (5.6s)
+✔ [12365/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedBound (2.7s)
+✔ [12366/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedError (5.4s)
+✔ [12367/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedRamified (3.1s)
+✔ [12368/12544] Built OAI.Bridge.DescentB.Detector.HighLFactorization (4.2s)
+✔ [12369/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedUnramified (3.9s)
+✔ [12370/12544] Built OAI.Bridge.DescentB.Detector.SourceExclusions (3.5s)
+✔ [12371/12544] Built OAI.Bridge.DescentB.Detector.HighRowsSelectedActual (3.5s)
+✖ [12372/12544] Building OAI.Bridge.DescentB.PrimeRows.Product (4.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/Bridge/DescentB/PrimeRows/Product.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/DescentB/PrimeRows/Product.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/DescentB/PrimeRows/Product.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/DescentB/PrimeRows/Product.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/DescentB/PrimeRows/Product.setup.json --json
+error: OAI/Bridge/DescentB/PrimeRows/Product.lean:24:73: Ambiguous term
+  PrimeIdeal
+Possible interpretations:
+  ProbePhysical.PrimeIdeal : Type
+  
+  HeckeInverseAmplification.PrimeIdeal : Type
+error: OAI/Bridge/DescentB/PrimeRows/Product.lean:44:31: Ambiguous term
+  PrimeIdeal
+Possible interpretations:
+  ProbePhysical.PrimeIdeal : Type
+  
+  HeckeInverseAmplification.PrimeIdeal : Type
+error: OAI/Bridge/DescentB/PrimeRows/Product.lean:45:24: Ambiguous term
+  PrimeIdeal
+Possible interpretations:
+  ProbePhysical.PrimeIdeal : Type
+  
+  HeckeInverseAmplification.PrimeIdeal : Type
+error: OAI/Bridge/DescentB/PrimeRows/Product.lean:46:24: Ambiguous term
+  PrimeIdeal
+Possible interpretations:
+  ProbePhysical.PrimeIdeal : Type
+  
+  HeckeInverseAmplification.PrimeIdeal : Type
+✔ [12381/12544] Built OAI.Bridge.DescentB.Detector.MarkedProduct (5.5s)
+✔ [12382/12544] Built OAI.Bridge.DescentB.Detector.SpectralCompensation (3.7s)
+✔ [12383/12544] Built OAI.Bridge.DescentB.Detector.CompensationActual (3.9s)
+✔ [12409/12544] Built OAI.Bridge.DescentB.Detector.TuplePrincipal (6.3s)
+✔ [12456/12544] Built OAI.Bridge.DescentB.Detector.LowSourceScales (6.3s)
+⚠ [12457/12544] Built OAI.Bridge.DescentB.PrincipalSignalComparison (6.9s)
+warning: OAI/Bridge/DescentB/PrincipalSignalComparison.lean:251:8: declaration uses `sorry`
+warning: OAI/Bridge/DescentB/PrincipalSignalComparison.lean:257:8: declaration uses `sorry`
+✔ [12458/12544] Built OAI.Bridge.DescentB.Detector.FiniteProductBounds (7.3s)
+✔ [12459/12544] Built OAI.Bridge.DescentB.Detector.LowSlotScales (4.4s)
+✔ [12460/12544] Built OAI.Bridge.DescentB.Detector.PrincipalResidueActual (5.4s)
+✔ [12477/12544] Built OAI.Bridge.DescentB.Detector.PrincipalInput (5.5s)
+✔ [12478/12544] Built OAI.Bridge.DescentB.Detector.FiniteProductX (5.6s)
+✔ [12479/12544] Built OAI.Bridge.DescentB.Detector.RayPoolGood (5.3s)
+⚠ [12495/12544] Built OAI.Bridge.DescentB.Detector.PrincipalContours (8.0s)
+warning: OAI/Bridge/DescentB/Detector/PrincipalContours.lean:141:134: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: OAI/Bridge/DescentB/Detector/PrincipalContours.lean:141:134: Unused tactic linter: `exact hjm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/Bridge/DescentB/Detector/PrincipalContours.lean:461:102: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: OAI/Bridge/DescentB/Detector/PrincipalContours.lean:461:102: Unused tactic linter: `exact hjm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [12496/12544] Built OAI.Bridge.DescentB.Detector.RayPoolThresholds (5.3s)
+✔ [12497/12544] Built OAI.Bridge.DescentB.Detector.LowCentralTuple (6.2s)
+✔ [12498/12544] Built OAI.Bridge.DescentB.Detector.PrincipalTransport (4.6s)
+✔ [12500/12544] Built OAI.Bridge.DescentB.Detector.LowGaussianDyad (4.0s)
+✔ [12501/12544] Built OAI.Bridge.DescentB.Detector.LowGaussianCentral (4.4s)
+✔ [12502/12544] Built OAI.Bridge.DescentB.Detector.PrincipalRemainderBounds (6.1s)
+✔ [12515/12544] Built OAI.Bridge.DescentB.Detector.LowGaussianSum (3.7s)
+✔ [12516/12544] Built OAI.Bridge.DescentB.Detector.LowCommonBound (4.1s)
+✔ [12517/12544] Built OAI.Bridge.DescentB.Detector.LowWindowBound (3.8s)
+Some required targets logged failures:
+- OAI.Bridge.DescentB.PrimeRows.Product
+error: build failed

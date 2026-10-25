@@ -1,0 +1,42 @@
+Bottom: m_b = 4180.0 MeV (PDG: 4180)
+  backbone = m_b/m_e = 8180.0
+  8180 * m_e = 4180.0 MeV
+
+Top: m_t = 172570 MeV (PDG: 172570)
+  backbone = m_t/m_e = 337711
+  337711 * m_e = 172570 MeV
+
+m_mu/m_e = 206.7683
+m_pi/m_e = 273.1324
+  pion backbone 273 * m_e = 139.5027 vs m_pi = 139.5704
+
+Bottom backbone formula:
+  Z_A * r_mu * 56/17 = 8173.43
+  b * r_pi / 17^2 = 6.62
+  total = 8180.04
+  8180? diff = 0.04
+
+Top backbone formula:
+  Z_A * r_mu * 56*248/(17*6) = 337835
+  S * r_pi / (Z_A-1) = 124.15
+  total = 337711
+  337711? diff = -0
+
+============================================================
+STRUCTURAL CONCLUSION
+============================================================
+
+The bottom and top backbones require:
+  H(197) = 17 (electron class number)
+  56 = dim E7_fund = rank * b
+  248 = dim E8 = rank * (h+1)
+  m_pi (the pion mass, from the 8-constraint system)
+
+These come from:
+  1. The TOWER (particle primes beyond 167)
+  2. The E8 representation theory (Freudenthal)
+  3. The 8-digit constraint system (det A = -768)
+
+NOT from the 3x3 M₁ eigenvalues alone.
+The M₁ gives light quarks; the Freudenthal tower gives heavy quarks.
+Two different mechanisms, same matrix, different depths.

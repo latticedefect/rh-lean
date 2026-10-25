@@ -1,0 +1,41 @@
+OAI/NumberTheory/DirichletL/PrimeRows/Product.lean:30:6: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/PrimeRows/Product.lean:66:6: error: Tactic `apply` failed: could not unify the conclusion of `unramifiedClosed_analytic_x`
+  AnalyticOnNhd ℂ (fun x => unramifiedClosed ?Q ?A ?eta ?v x ?w ?z) {x | 7 / 8 < x.re}
+with the goal
+  AnalyticOnNhd ℂ (fun s => idealUnramifiedCorrection η u (↑P) s w z) {z | 437 / 500 < z.re}
+
+Note: The full type of `unramifiedClosed_analytic_x` is
+  ∀ (Q : ℝ) (A eta v w z : ℂ),
+    4 ≤ Q →
+      ‖A‖ ≤ 1 →
+        ‖eta‖ ≤ 1 →
+          ‖v‖ ≤ 1 → 4 / 25 ≤ z.re → AnalyticOnNhd ℂ (fun x => unramifiedClosed Q A eta v x w z) {x | 7 / 8 < x.re}
+
+case neg
+S : Finset (Ideal O)
+hS : CorrectionTail S
+η : Character
+u : FreeRow
+w z : ℂ
+hw : 9 / 10 ≤ w.re
+hz : 4 / 25 ≤ z.re
+P : { P // ↑P ∉ S }
+h : ¬↑↑P ∣ Ideal.span {↑u}
+⊢ AnalyticOnNhd ℂ (fun s => idealUnramifiedCorrection η u (↑P) s w z) {z | 437 / 500 < z.re}
+OAI/NumberTheory/DirichletL/PrimeRows/Product.lean:90:8: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+OAI/NumberTheory/DirichletL/PrimeRows/Product.lean:112:8: error: Type mismatch
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re

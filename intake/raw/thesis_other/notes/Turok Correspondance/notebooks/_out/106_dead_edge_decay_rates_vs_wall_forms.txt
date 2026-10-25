@@ -1,0 +1,25 @@
+(a) dead-edge weights along the flow (every 150 steps):
+  step          (0, 1)         (2, 11)          (7, 8)         (9, 12)
+      0     2.0000e+00      1.0000e+00      1.0000e+00      1.0000e+00
+    150     1.6929e-01      5.2458e-02      1.9746e-02      2.0467e-01
+    300     3.0829e-03      3.3398e-04      1.0818e-03      4.2835e-03
+    450     3.0154e-05      1.7999e-06      9.9913e-07      5.0078e-05
+    600     1.9475e-07      8.0041e-09      2.6458e-08      3.4417e-07
+    750     1.3636e-09      4.2760e-11      2.4612e-11      2.4856e-09
+    900     7.4401e-12      1.8867e-13      6.5848e-13      1.3816e-11
+   1050     4.7245e-14      1.0058e-15      6.1715e-16      8.8820e-14
+   1200     2.4094e-16      4.4204e-18      2.7124e-18      4.5698e-16
+   1350     1.2833e-18      2.3544e-20      1.4447e-20      2.4340e-18
+   1500     5.6291e-21      1.0327e-22      6.3369e-23      1.0676e-20
+  edge (0, 1) : decay rate per step = 0.033485  (window 62 points, rms log-resid 1.42e-01)
+  edge (2, 11) : decay rate per step = 0.035477  (window 59 points, rms log-resid 1.25e-01)
+  edge (7, 8) : decay rate per step = 0.035230  (window 54 points, rms log-resid 5.06e-01)
+  edge (9, 12) : decay rate per step = 0.033267  (window 63 points, rms log-resid 1.42e-01)
+  rate ratios (to the slowest): {'(0, 1)': 1.0065, '(2, 11)': 1.0664, '(7, 8)': 1.059, '(9, 12)': 1.0}
+
+(b) Hartnoll-Yang eq. 3 (e^tau = 1) and DHN D=4 wall forms at the CM points of the corner cells:
+  cell 0  (i, D=-4)    beta = (0.00000, 0.70711, 0.70711)  walls: b2-b1 = 0.70711  b3-b2 = 0.00000  2 b1 = 0.00000
+  cell 11 (rho, D=-3)  beta = (0.40825, 0.40825, 0.40825)  walls: b2-b1 = 0.00000  b3-b2 = -0.00000  2 b1 = 0.81650
+  cell 12 (D=-7)       beta = (0.26726, 0.26726, 0.80178)  walls: b2-b1 = 0.00000  b3-b2 = 0.53452  2 b1 = 0.53452
+  cell 14 (D=-8)       beta = (0.00000, 0.50000, 1.00000)  walls: b2-b1 = 0.50000  b3-b2 = 0.50000  2 b1 = 0.00000
+  (the corner cells sit ON walls: at i the curvature wall and one symmetry wall vanish, at rho both symmetry walls vanish)

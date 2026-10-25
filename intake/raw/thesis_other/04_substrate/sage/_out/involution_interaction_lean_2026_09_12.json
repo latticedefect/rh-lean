@@ -1,0 +1,83 @@
+{
+  "source": "thesis_final/lean/Framework/Substrate/InvolutionInteraction.lean",
+  "source_sha256": "56c8b57cf0861c346803ca7d239ed420b15d797b4e3f9382137b6104864a7ee3",
+  "command": [
+    "/opt/homebrew/bin/lake",
+    "env",
+    "lean",
+    "/Users/tbids/Projects/New Physics/thesis_final/lean/Framework/Substrate/InvolutionInteraction.lean"
+  ],
+  "working_directory": "/Users/tbids/Projects/New Physics/archive/formalization",
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "exit_code": 0,
+  "theorems": {
+    "Framework.Substrate.InvolutionInteraction.symmetrize_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_eq_of_invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_same_zero_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.curve_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.even_hasDerivAt_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.odd_direction_derivative_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_odd_derivative_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.gradient_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.symmetrize_gradient_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Framework.Substrate.InvolutionInteraction.no_reindexing_of_opposite_parities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "theorem_count": 13,
+  "stdout": "'Framework.Substrate.InvolutionInteraction.symmetrize_invariant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_idempotent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_eq_of_invariant' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_zero_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_same_zero_set' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.curve_even' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Framework.Substrate.InvolutionInteraction.even_hasDerivAt_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.odd_direction_derivative_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_odd_derivative_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.gradient_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Framework.Substrate.InvolutionInteraction.symmetrize_gradient_fixed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Framework.Substrate.InvolutionInteraction.no_reindexing_of_opposite_parities' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "scope": "Involution averaging, zero sets, directional derivatives, gradient tangency, and reindexing obstruction. No metric reduction, Einstein equation, ODE flow theorem, or quantum stability theorem is formalized."
+}

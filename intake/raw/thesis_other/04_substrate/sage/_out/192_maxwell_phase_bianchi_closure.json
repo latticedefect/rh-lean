@@ -1,0 +1,123 @@
+{
+  "receipt": "192_maxwell_phase_bianchi_closure",
+  "independent_fields": {
+    "metric": "g_mn",
+    "gauge_potential": "A_m with F_mn=2 nabla_[m A_n]",
+    "packing_scalars": "Phi^a=(p5,p3,p2,s,u), with simplex constraint",
+    "charged_matter": "chi, varied through S_chi[g,A,chi]"
+  },
+  "action": "S=int sqrt(-g)[(R-2Lambda)/(2kappa)-sum_a K_a(nabla Phi^a)^2/2-W(Phi)-Z(Phi)F^2/4]+S_chi[g,A,chi]",
+  "field_equations": {
+    "Maxwell": "nabla_m(Z F^mn)=J^n",
+    "scalar": "K_a Box Phi^a-W_,a-Z_,a F^2/4+lambda c_a=0",
+    "Einstein": "G_mn+Lambda g_mn=kappa(T_EM_mn+T_Phi_mn+T_chi_mn)"
+  },
+  "off_shell_identities": {
+    "Maxwell_stress": "nabla^m T_EM_mn=F_nr nabla_m(Z F^mr)-F^2 nabla_n Z/4",
+    "scalar_stress": "nabla^m T_Phi_mn=sum_a(K_a Box Phi^a-W_,a)nabla_n Phi^a",
+    "total": "nabla^m T_total_mn=F_nr E_A^r+sum_a E_a nabla_n Phi^a+R_chi,n"
+  },
+  "on_shell_conservation": "nabla^m(T_EM_mn+T_Phi_mn+T_chi_mn)=0",
+  "charge": "In a source-free region, Q[S]=(1/4pi) integral_S Z(Phi) *F is homology-invariant; Q is an integrated flux, not a local scalar.",
+  "no_smuggling_audit": {
+    "coupling": "Z(Phi) is arbitrary and is not fitted to extremality",
+    "load": "u is an independent varied scalar; it is not defined from Q,J,M",
+    "rotation": "No angular momentum variable J occurs in this receipt",
+    "extremality": "M^4-M^2 Q^2-J^2=0 is neither assumed nor derived",
+    "proof_inputs": "antisymmetry of F, dF=0, the displayed common action, and explicit on-shell equations; all off-shell residuals remain visible"
+  },
+  "status_boundary": {
+    "theorem": "For the displayed action, the off-shell stress identities and on-shell total covariant conservation law",
+    "computation": "The four 3+1 component identities reduced from independent jets modulo only the four homogeneous Maxwell relations",
+    "identification": "Interpreting Phi as the thesis packing phases and u as compression",
+    "open": "rotation current, local-to-asymptotic Kerr-Newman map, Z and W from E8/Brandt data, gravitational normalization, and quantum completion"
+  },
+  "checks": [
+    {
+      "name": "four_independent_homogeneous_Maxwell_relations",
+      "passed": true
+    },
+    {
+      "name": "off_shell_Maxwell_stress_identity_component_0",
+      "passed": true
+    },
+    {
+      "name": "off_shell_Maxwell_stress_identity_component_1",
+      "passed": true
+    },
+    {
+      "name": "off_shell_Maxwell_stress_identity_component_2",
+      "passed": true
+    },
+    {
+      "name": "off_shell_Maxwell_stress_identity_component_3",
+      "passed": true
+    },
+    {
+      "name": "homogeneous_Maxwell_identity_is_used_not_smuggled",
+      "passed": true
+    },
+    {
+      "name": "Gauss_current_conservation_from_symmetric_derivatives",
+      "passed": true
+    },
+    {
+      "name": "off_shell_scalar_stress_identity_component_0",
+      "passed": true
+    },
+    {
+      "name": "scalar_gauge_exchange_split_component_0",
+      "passed": true
+    },
+    {
+      "name": "off_shell_scalar_stress_identity_component_1",
+      "passed": true
+    },
+    {
+      "name": "scalar_gauge_exchange_split_component_1",
+      "passed": true
+    },
+    {
+      "name": "off_shell_scalar_stress_identity_component_2",
+      "passed": true
+    },
+    {
+      "name": "scalar_gauge_exchange_split_component_2",
+      "passed": true
+    },
+    {
+      "name": "off_shell_scalar_stress_identity_component_3",
+      "passed": true
+    },
+    {
+      "name": "scalar_gauge_exchange_split_component_3",
+      "passed": true
+    },
+    {
+      "name": "off_shell_total_divergence_keeps_all_Euler_Lagrange_residuals",
+      "passed": true
+    },
+    {
+      "name": "on_shell_total_stress_is_conserved",
+      "passed": true
+    },
+    {
+      "name": "Maxwell_scalar_exchange_cancels_without_choosing_Z",
+      "passed": true
+    },
+    {
+      "name": "Lorentz_force_exchange_cancels_without_choosing_J",
+      "passed": true
+    },
+    {
+      "name": "simplex_multiplier_vanishes_on_tangent_constraint",
+      "passed": true
+    },
+    {
+      "name": "simplex_multiplier_not_zero_without_constraint",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "ef98489215742ab919dd5b1a87e03e4c12ae2b142a5bcae8ba49538b4faae1dc"
+}

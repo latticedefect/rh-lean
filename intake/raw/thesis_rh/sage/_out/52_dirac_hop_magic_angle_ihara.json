@@ -1,0 +1,22 @@
+{
+  "on_circle": "28",
+  "off_circle": "2",
+  "walk_counts_Tr_Bm": [
+    4,
+    50,
+    34,
+    278,
+    284,
+    1844
+  ],
+  "checks": {
+    "all_cuspidal_hops_on_magic_circle": true,
+    "photon_off_the_circle": true,
+    "this_IS_graph_RH": true,
+    "magic_angle_54.7deg": true,
+    "orbita_1/phi_is_a_hop(|cos|<=1)": true,
+    "orbita_-phi_is_a_hop(|cos|<=1)": true,
+    "walk_counts_positive": true
+  },
+  "all_pass": true
+}

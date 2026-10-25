@@ -1,0 +1,41 @@
+034f: THE S-TOWER DILUTION — measuring along the gap's axis
+
+PART A — fixed probes (ELL=0.52, W-reach = {2} only), Lam = 32:
+   S          | orbits | N_S pred | -alpha   | kappa_S   | in-band rms | sub-band
+   (2,)       |     25 |     4.00 |   3.9909 | +0.02199 | 1.824e-03   | 1.068e-02
+   (2, 3)     |    425 |     6.00 |   6.1399 | +0.00907 | 2.281e-02   | 7.201e-02
+   (2, 3, 5)  |   4433 |     7.50 |   5.4247 | +0.19059 | 4.478e-02   | 3.557e-01
+   (counterterm fixed at N_S*2 ln(Lam) via slope/N_S = 2 — the 034c lock;
+    places 3, 5 add NO Weil terms on this class: pure normalization + geometry.)
+
+PART B — atom scan, S = {2,3,5}, Lam = 32 (probe-free):
+   u = log 2     : atom =  +5.14351   [Lambda(2)]
+   u = log 3     : atom =  +8.14882   [Lambda(3)]
+   u = log 5     : atom = +12.11261   [Lambda(5)]
+   u = log 6     : atom =  +0.16438   [MIXED -> 0]
+   u = log(5/2)  : atom =  -0.09078   [MIXED -> 0]
+   u = log 10    : atom =  +0.08946   [MIXED -> 0]
+   u = log 15    : atom =  +0.09544   [MIXED -> 0]
+   ratios: atom(log3)/atom(log2) = 1.58429  (ln3/ln2 = 1.58496)
+           atom(log5)/atom(log2) = 2.35493  (ln5/ln2 = 2.32193)
+           atom(log2)/N_S = 0.68580  (log2 = 0.69315)
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/034f_par.sage.py", line 229, in <module>
+    json.dump({"dilution": rows, "atoms": {k: float(v) for k, v in atom.items()}},
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type RealLiteral is not JSON serializable

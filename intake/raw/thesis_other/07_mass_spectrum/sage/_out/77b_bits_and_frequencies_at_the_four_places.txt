@@ -1,0 +1,10 @@
+place q | Perron q+1 (bits) | edge 2sqrt(q) (bits) | depth log2((q+1)/(2sqrt q)) | gap (q+1)-2sqrt(q) | Ihara period 2pi/log q
+  2 | 1.584963 | 1.500000 | 0.084963 | 0.171573 | 9.064720
+  3 | 2.000000 | 1.792481 | 0.207519 | 0.535898 | 5.719202
+  5 | 2.584963 | 2.160964 | 0.423998 | 1.527864 | 3.903963
+  7 | 3.000000 | 2.403677 | 0.596323 | 2.708497 | 3.228919
+electron anchor x = 1: theta_e = arccos(1/(2 sqrt2)) = 1.209429202888 rad = 69.295189 deg, cos^2 = 0.125000, tau_e = theta_e/log2 = 1.744837513313
+muon: cost per flip n log(phi) = 5.331598759 nats = 7.691871090 bits; excess over log 3 = 4.232986470 nats = 6.106908589 bits
+tau: cost per flip n log(phi) = 8.153990783 nats = 11.763722066 bits; excess over log 3 = 7.055378494 nats = 10.178759565 bits
+muon: b = 11.076923076923077  delta = -1.894198615316e-05  n* - b = 2.602573543463e-03  gas term c(Z-H) = n* - b - delta = 2.621515529616e-03
+tau: b = 16.944444444444443  delta = -3.670574818441e-04  n* - b = 2.571571788956e-04  gas term c(Z-H) = n* - b - delta = 6.242146607397e-04

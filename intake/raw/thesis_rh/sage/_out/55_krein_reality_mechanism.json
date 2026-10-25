@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "all_weights_assigned": true,
+    "symmetrizable_wiBij=wjBji": true,
+    "weights_all_positive": true,
+    "S_real_symmetric_sym_err<1e-9": true,
+    "spectrum_all_real": true,
+    "ZERO_complex_pairs_unbroken_PT": true,
+    "krein_signature_(8+,7-)": true,
+    "J_trace_8-7=1_one_time_photon": true,
+    "J^2=I": true,
+    "W_cusp>=0_cuspidal_inside_2sqrtq": true,
+    "photon_3_outside_shell_Eisenstein": true,
+    "orbita_1/phi_Krein_PLUS": true,
+    "orbita_-phi_Krein_MINUS": true,
+    "Wick_swaps_signs_sigma(1/phi)=-phi": true
+  },
+  "signature": [
+    "8",
+    "7"
+  ],
+  "complex_pairs": 0,
+  "kappa": 7,
+  "sym_err": 2.220446049250313e-16,
+  "all_pass": true
+}

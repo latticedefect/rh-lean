@@ -1,0 +1,65 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+      "theorem_name": "RHClose.PolyaProbability.polyaMeasure_isProbabilityMeasure"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+      "theorem_name": "RHClose.PolyaProbability.integral_polyaMeasure_eq_four_poleMoment"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaProbability.lean",
+      "theorem_name": "RHClose.PolyaProbability.variance_eq_polyaVarianceCorrection"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+      "theorem_name": "RHClose.PolyaContraction.fullWeightedLevyIntegrand_normalContraction_integrableOn"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+      "theorem_name": "RHClose.PolyaContraction.summable_fullWeightedLevyTerm_normalContraction"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+      "theorem_name": "RHClose.PolyaContraction.summable_fullWeightedPrimeTerm_normalContraction"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContraction.lean",
+      "theorem_name": "RHClose.PolyaContraction.polyaWeightedEnergy_normalContraction_le"
+    }
+  }
+]

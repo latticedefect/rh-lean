@@ -1,0 +1,528 @@
+                                                                      The free boundary problem in general relativity
+
+                                                                     Kostas Tzanavaris ,1, 2, 3 Latham Boyle ,3, 4 and Neil Turok            3, 4
+                                                  1
+                                                      Max Planck Institute for Gravitational Physics (Albert Einstein Institute), D-30167 Hannover, Germany
+                                                                          2
+                                                                            Leibniz Universität Hannover, D-30167 Hannover, Germany
+                                                        3
+                                                          Higgs Centre for Theoretical Physics, James Clerk Maxwell Building, Edinburgh EH9 3FD, UK
+                                                               4
+                                                                 Perimeter Institute for Theoretical Physics, Waterloo, Ontario N2L 2Y5, Canada
+                                                                                                (Dated: June 17, 2026)
+                                                           We study the action principle for space-times whose boundary is singular. We suggest that it is
+                                                        natural to treat the singularity as a free boundary, where the variation is unconstrained. Demand-
+                                                        ing that the action is stationary under such free variations then implies certain (on-shell) boundary
+                                                        conditions at the singularity. We derive these boundary conditions for the case of Einstein gravity
+                                                        coupled to matter and show that, when applied to an initial spacelike singularity, they exclude
+                                                        Kasner-like or BKL space-times, but admit conformally regular space-times (including FLRW mod-
+                                                        els) sourced by fluids satisfying 0 ≤ P < ρ. For standard hot big bang FLRW cosmologies, the
+
+
+
+
+arXiv:2606.18128v1 [gr-qc] 16 Jun 2026
+                                                        admissible linear (scalar, vector, tensor) perturbations satisfy reflecting boundary conditions at the
+                                                        bang, in agreement with large-scale cosmological observations.
+
+
+                                                              INTRODUCTION                                    THE ACTION PRINCIPLE IN FIELD THEORY
+
+
+                                            The action principle [1, 2], which follows from the path         The action principle: Let (M, g) be a four-
+                                         integral formulation of quantum field theory, asserts that          dimensional space-time. Given a field φ on M with a La-
+                                         the classically-allowed field configurations φc are the sta-        grangian density L, its classically allowed configurations
+                                         tionary points of the action functional S[φ], subject to            are the critical points of its action S[φ, D] ∶= ∫D L[φ], for
+                                         some given boundary conditions. We usually imagine                  every open region D ⊂ M with compact closure.
+                                         varying the fields on a specified space-time manifold M             Here, φc is called a critical point of S[⋅, D] iff
+                                         with specified boundary ∂M. The procedure is clear
+                                         when we are path integrating over matter fields on a fixed                                    d
+                                         background M with a fixed metric g, and non-singular                          δS[φc , D] ∶=     ∣ S[φc + s δφ, D] = 0        (1)
+                                                                                                                                       ds s=0
+                                         boundary ∂M. However, quantum gravity introduces a
+                                         new wrinkle, since we are now supposed to path inte-                for every smooth variation δφ supported in D, i.e.,
+                                         grate over different configurations of the metric g, sat-           δφ(x) = 0 whenever x ∈ M ∖ D. Taking D with com-
+                                         isfying specified boundary conditions on ∂M; but this               pact closure ensures the variation δS is well defined for
+                                         inevitably involves integrating over metrics which may              any such δφ. Note that, since δφ vanishes outside D,
+                                         be singular on new boundary regions in the interior of              continuity requires it to vanish at the edge of D, when D
+                                         M, in addition to those we originally specified.                    does not intersect the boundary of M (Fig. 1a). Thus we
+                                            Here we reconsider the action principle for a space-time         recover the usual requirement that we vary the action on
+                                         M whose boundary ∂M includes such a singular com-                   an interval, while fixing the variation at the endpoints.
+                                         ponent. We explain why it is natural to treat the singu-               Now consider this action principle on a space-time
+                                         larity as a free boundary where the off-shell variation is          (M, g) with a non-empty boundary ∂M, and for simplic-
+                                         not required to vanish. Demanding S is stationary un-               ity, we assume that φ is a scalar field. Notice that now,
+                                         der such variations then yields (on-shell) boundary con-            if D intersects ∂M, continuity requires the variation δφ
+                                         ditions at the singularity. We derive these boundary con-           to vanish at the edge of D except where D intersects the
+                                         ditions for Einstein gravity and show that, when applied            space-time boundary ∂M (see Fig. 1b). Hence, under a
+                                         to space-times with a singular spacelike boundary, they             variation of φ in D, the on-shell variation of the action
+                                         exclude Kasner- or BKL-type space-times, but permit                 is δS[φ, D]∣on-shell = ∫D∩∂M P[φ, ∂µ φ] δφ, where P is the
+                                         conformally-regular space-times (including FLRW mod-                canonical momentum density, a 3-form, of φ. Hence, sta-
+                                         els) sourced by fluids satisfying 0 ≤ P < ρ. In particular,         tionarity also implies the boundary condition ι∗ P = 0,
+                                         for FLRW hot big bang cosmologies, the admissible lin-              where ι ∶ ∂M → M is the inclusion map.
+                                         ear perturbations satisfy reflecting boundary conditions               An instructive example is the relativistic open string [3]
+                                         at the bang which are just those compatible with the                whose action is S[X, M] = − 21 ∫M dτ dση ab ∂a X µ ∂β Xµ in
+                                         observed large scale cosmological perturbations.                    conformally flat gauge, where M is the string worldsheet,
+                                            We begin with a precise formulation of the action prin-          i.e., a compact surface with a boundary ∂M at σ = 0, π.
+                                         ciple in field theories, including gravity. For space-times         Varying the action about any solution of the bulk equa-
+                                         without boundary our formulation is equivalent to those             tions of motion and integrating by parts, we find a bound-
+                                         of Hawking and Ellis [1] or Christodoulou [2].                      ary contribution δS[X, M] = − ∫∂M dτ δXµ ∂σ X µ . Re-
+                                                                                                                                          2
+
+
+
+
+                                                                        FIG. 2. The gluing of two regions (D1 , g1 ) and (D2 , g2 ) at a
+                                                                        common spacelike boundary (Σ′ , h′ ).
+FIG. 1. In both cases, the variations δφ are required to vanish
+on the red portion of the boundary, and outside it. In case (a),
+the red portion coincides with the whole boundary ∂D, so all            ary ∂D, we should add to this the naturally correspond-
+boundary terms vanish. In case (b), however, the variations                                                      ⌊D/2⌋
+                                                                        ing boundary action S[∂D] = − ∫∂D ∑p=1 αp Qp , where
+δφ on D ∩ ∂M are free, as D is open and intersects ∂M.                  Qp is the Chern-Simons form corresponding to the Euler
+                                                                        density Lp (so, for any 2m-dimensional compact mani-
+                                                                        fold M with boundary ∂M, the Euler characteristic is
+quiring that this vanish, for arbitrary δXµ , imposes that              χ(M) = ∫M Lm − ∫∂M Qm , by the Chern-Gauss-Bonnet
+∂σ X µ = 0 at the string endpoints. Together with the                   theorem [6–8]; see [9] for helpful explicit formulae).
+conformally flat gauge condition (that the induced world-                  An important feature of the boundary term is empha-
+sheet metric is ∝ ηab , hence ∂τ X µ ∂τ Xµ +∂σ X µ ∂σ Xµ = 0),          sized by Hawking [10]. Consider gluing two open re-
+we infer that the trajectory of the string endpoint is null.            gions D1 and D2 together at a common boundary Σ′
+                                                                        (see Fig. 2). For the metric to be continuous, the metrics
+                                                                        on (D1 , g1 ) and (D2 , g2 ) must induce the same metric
+    THE ACTION PRINCIPLE FOR GRAVITY                                    h′ on Σ′ . It is then natural to require that the action is
+                                                                        additive, i.e., the action for D1 ∪ D2 should be the sum
+   Let us now extend this action principle to gravity cou-              of the actions for D1 and D2 . In the path integral for-
+pled to matter. To gain some mathematical perspective,                  mulation of quantum gravity, the amplitude to go from
+it is helpful to consider the gravitational action, including           spatial slice Σ1 (with metric h1 ) to spatial slice Σ2 (with
+boundary terms, in general dimension D = n+1. We write                  metric h2 ) is given by the path integral of eiS over all
+the metric as g = ηab ea ⊗ eb (a, b = 0, . . . , n), where ηab =        intervening space-times (M, g) starting at (Σ1 , h1 ) and
+diag(−1, 1, . . . , 1) is the Minkowski metric, {ea } is an or-         ending at (Σ2 , h2 ). The additivity of the action ensures
+thonormal basis of 1-forms (the “vielbein”), ω ab is the                that path integral amplitudes satisfy the usual quantum
+corresponding Levi-Civita connection 1-form (the spin                   mechanical composition rule
+connection), and Ωab = dω ab + ω ac ∧ ω cb = 21 Rabcd ec ∧ ed
+is its curvature. It is convenient to also define the form               ⟨Σ2 , h2 ∣Σ1 , h1 ⟩ = ∑ ⟨Σ2 , h2 ∣Σ′ , h′ ⟩⟨Σ′ , h′ ∣Σ1 , h1 ⟩, (2)
+                 1                                                                           (Σ′ ,h′ )
+µa0 ...am = (n−m)!    µa0 ...an eam+1 ∧ . . . ∧ ean , where µa0 ...an
+are the components of the volume form µ relative to the                 when we sum over all intermediate 3-geometries (Σ′ , h′ ).
+basis {ea }. Assuming that this basis is positively ori-                   The bulk action S[D] does not satisfy this condi-
+ented, then µa0 ...an = ϵa0 ...an , where ϵa0 ...an is the totally      tion. However, including the boundary term by defin-
+anti-symmetric symbol with ϵ01...n = +1.                                ing Sgr [D] = S[D] + S[∂D] precisely fixes the problem.
+   Lovelock [4, 5] found that the most general metric the-              Thus, this combination is the most natural gravitational
+ory of gravity yielding second-order equations of motion                action, and the one we shall consider here. Specializ-
+                                                  ⌊D/2⌋
+is described the bulk action S[D] = ∫D ∑p=0 αp Lp where                 ing to 4D space-time, the Lagrangian consists of three
+Lp = µa1 b1 ...ap bp Ωa1 b1 ∧ . . . ∧ Ωap bp is the pth Euler den-      bulk terms: L0 , L1 and L2 (the cosmological constant,
+sity, and αp is an arbitrary real coefficient. Given that               Einstein-Hilbert, and Gauss-Bonnet terms, respectively);
+any open region with compact closure D has a bound-                     and two boundary terms: Q1 and Q2 (the Gibbons-
+                                                                                                                                                                                                                      3
+
+Hawking-York term [11, 12] and Myers term [9], respec-                                                                                                           APPLICATION TO COSMOLOGY
+tively). Since both the Gauss-Bonnet term ∫ L2 and its
+counterpart Q2 are topological, they may be important                                                                                                     Let us now apply this formalism to some interesting
+quantum mechanically, but may be ignored when consid-                                                                                                  cosmological solutions of the Einstein-fluid field equa-
+ering the classical variational problem. Hence, the clas-                                                                                              tions. One class of space-times that do satisfy (6) are
+sically allowed configurations are governed by                                                                                                         radiation-dominated cosmologies with P = 31 ρ, emerging
+                                      ϵ                                                                                                                from isotropic singularities with line elements of the form
+       Sgr [g, D] ∶= SEH [g, D] +                       ∫ trg K Volg ,                                                                           (3)
+                                                                                                                                                                  g = −dt ⊗ dt + a2 (t)γij (t, x) dxi ⊗ dxj ,       (7)
+                                     8π ∂D
+                                     ´¹ ¹ ¹ ¹ ¹ ¹ ¹¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹¹ ¹ ¹ ¹ ¹ ¹ ¹¸ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹ ¹¶                        1
+                                                          =SGHY [g,D]                                                                                  with a(t) = t , γij (t, x) a Riemannian 3-metric regular
+                                                                                                                                                                      2
+
+                                                                                                                                                       at t = 0, K i j = (1/2t)δ i j + O(t), µt = t3/2 Volγ , where Volγ
+                    1
+where SEH ∶= ∫ 16π      ⋆ (R − 2Λ) is the Einstein-Hilbert                                                                                             is the volume form of the 3-metric γ, and therefore
+action, SGHY is the Gibbons-Hawking-York action, g is                                                                                                                 1
+the induced metric on ∂D, n is the outward-pointing unit                                                                                                    K i j µt = t1/2 Volγ + O(t3/2 ) → 0, as t ↓ 0+ .  (8)
+                                                                                                                                                                      2
+normal, K ∶= 12 £n g is the second fundamental form of ∂D
+and ϵ = g(n, n) = +1 (−1) for spacelike (timelike) n.                                                                                                  These are the conformally-regular geometries studied by
+   In order to properly extend (3) to a singular boundary,                                                                                             Tod, Newman and others [15–17].
+one must keep in mind that we cannot vary the action                                                                                                      A family of geometries that do not satisfy (6) consists
+with respect to the metric g at the singular boundary, as                                                                                              of space-times whose induced volume form on constant
+it may be ill-defined there. To overcome this difficulty,                                                                                              t slices, in the Constant Mean Curvature (CMC) gauge,
+we use the tetrad formalism [13, 14]. To check whether                                                                                                 satisfies µt = O(tδ ), where 0 < δ ≤ 1. Since trg K ∼ 1/t,
+a metric g that solves the bulk equations of motion also                                                                                               it follows that trg K µt = O(tδ−1 ) ≠ 0 in the limit t →
+satisfies the requisite boundary condition at its spacelike                                                                                            0. A subclass of such geometries are homogeneous (but
+singularity, we first express g in the vicinity of its singular                                                                                        anisotropic) Kasner-like geometries of the form
+boundary in a synchronous-like gauge:                                                                                                                                                     3
+                                                                                                                                                                          g = −dt ⊗ dt + ∑ t2pi ei ⊗ ei ,           (9)
+                                                      i                        j                                                                                                         i=1
+                  g = −dt ⊗ dt + gij e ⊗ e ,                                                                                                     (4)
+                                                                                                                                                       where Σ is a 3-manifold with co-frame ei , and the pi are
+where t ≥ 0, with t = 0 at the singularity and ei , i = 1, 2, 3                                                                                        functions on Σ satisfying ∑i pi = 1. Solutions like these
+are 1-forms that, together with dt, form a co-frame in any                                                                                             occur both in pure gravity (where ∑i p2i = 1) and also for
+neighborhood of the singularity. The 3-metric gij (t, x)                                                                                               stiff matter, or massless scalars, where ∑i p2i < 1 [18–21].
+is a fixed classical solution of the bulk Einstein-matter                                                                                              A much more general class of such geometries are the so-
+equations in synchronous gauge. We then consider vari-                                                                                                 called BKL spacetimes [22–25], which are conjectured to
+ations of the coframe ei , keeping dt and gij fixed. These                                                                                             represent the generic behavior of a metric near a spacelike
+variations have the form δei = f i j ej , with f i j arbitrar-                                                                                         singularity: since these geometries are locally Kasner-like
+ily chosen, smooth compactly supported functions, and                                                                                                  near the singularity, they are also incompatible with (6).
+induce corresponding metric variations δg = 2f(ij) ei ⊗ ej .                                                                                              The next result (proven in the Appendix) shows that,
+   Provided that the variation of the Lagrangian of the                                                                                                for nearly isotropic FLRW backgrounds and linear per-
+matter fields does not yield boundary terms (which is the                                                                                              turbations, (6) is equivalent to conformal regularity at
+case, for example, for perfect fluids), the on-shell varia-                                                                                            the bang together with reflecting boundary conditions
+tion of the total action is given by:                                                                                                                  for the admissible perturbations.
+                  1                                                                                                                                    Theorem. Suppose (Σ, γ) is a closed, homogeneous
+  δe S[g, D] =       lim ∫     (K i j − trg Kδ i j )f j i µt ,                                                                                   (5)   and isotropic 3-manifold without boundary and constant
+                 16π t↓0+ D∩Σt
+                                                                                                                                                       curvature K = 0, ±1, and (M, 0 g) is the corresponding
+where δe represents the variation with respect to the co-                                                                                              FLRW solution to the Einstein field equations, where
+frame {ei }, and µt is the induced volume form of the                                                                                                  the matter is modeled by a perfect fluid with equation
+constant time slice Σt . Since the matrix-valued variation                                                                                             of state P = wρ, with w a constant.
+f j i is arbitrary and smooth up to the boundary, (5) is
+                                                                                                                                                          1. If 0 ≤ w < 1, the solution (M, 0 g) satisfies (6), and
+equivalent to (K i j − trg K δ i j ) µt → 0 in the limit t → 0.
+                                                                                                                                                             is therefore a critical point of the action. For stiff
+Taking the trace of this equation yields trg K µt → 0 in
+                                                                                                                                                             fluids, w = 1, the on-shell action is not finite.
+the limit t → 0, which then gives us the condition
+                                                                                                                                                          2. For 0 ≤ w < 1, the perturbations δg that satisfy the
+                   K i j µt → 0    as              t ↓ 0+ .                                                                                      (6)         linearized version of (6) (Eq. (20) below) obey
+
+Note that one is not allowed to lower or raise indices in                                                                                                                   ∂ϕB       ∂hij
+                                                                                                                                                                                ∣   =      ∣  = 0,                 (10)
+(6), if the metric tensor is ill-defined at the singularity.                                                                                                                 ∂η η=0    ∂η η=0
+                                                                                                                          4
+
+     where η is the conformal time, ϕB is the Bardeen         ask whether the saddle-point approximation can remain
+     potential, and hij are the tensor perturbations. No      meaningful when a singular boundary is included. We
+     vector perturbations are allowed and the perturbed       find that it can, provided that the singularity satisfies the
+     geometry is conformally regular. In the special          free boundary condition (6). The admissible saddles are
+     cases of dust or perfect radiation, the perturbations    then precisely the conformally regular geometries with
+     are analytic in η at η = 0 and invariant under the       reflecting initial conditions.
+     reflection η → −η.
+                                                                By being formulated in Lorentzian signature, our pro-
+                                                              posal avoids some of the technical difficulties that the no-
+                     DISCUSSION                               boundary proposal faces [34–37]. It falls short of being a
+                                                              fully quantum prescription for the initial boundary of the
+   Motivated by the path integral formulation of quan-        universe but does, perhaps, suggest a natural route to-
+tum gravity, we have proposed that the action principle       wards such a prescription. In canonical quantum gravity,
+for general relativity be extended to space-times whose       where the 3-geometry g is the configuration variable, its
+boundary includes a spacelike singularity. This extension     conjugate momentum is given by Πij ∶= (K ij −trg K g ij )µ.
+leads to the on-shell boundary conditions (6) at a singu-     Equivalently, lowering one index with g, the relevant
+lar boundary, which restrict the admissible initial data.     mixed momentum is Πi j . To generalize (6) to quantum
+In particular, these conditions favor conformally regular     cosmology, one would have to resolve the operator or-
+geometries (like FLRW hot big bang models) and exclude        dering problem in both the boundary condition and the
+anisotropic Kasner-like and chaotic BKL-type behavior.        constraints imposed by diffeomorphism invariance.
+For linear perturbations around FLRW cosmologies, we             Note that the boundary condition (6) does not apply
+have shown that the same variational principle is equiv-      to boundaries at infinite (spacelike or timelike) geodesic
+alent to imposing reflecting boundary conditions at the       distance (such as the AdS boundary, or the asymptoti-
+big bang. Newman and others have studied the non-             cally dS boundary of our own universe), since a compact
+linear Einstein-fluid equations for a radiation-dominated     region D of a (pseudo-)Riemannian manifold has finite
+universe near conformally-regular singularities where the     volume, and hence cannot also intersect a boundary at
+freely specifiable data reduce to the initial conformal 3-    infinity. The fact that Eq. (6) constrains the past (big
+geometry [15–17, 26–28], with similar findings. This leads    bang) boundary of our universe to a special (low entropy)
+us to conjecture that the variational condition (6) selects   state, but does not constrain the future (asymptotically
+the conformally regular 4-geometries more generally.          dS) boundary, neatly accords with the second law of ther-
+   The action principle presented here provides a varia-      modynamics.
+tional underpinning for CP T -symmetric cosmologies [29–
+32]. Instead of enforcing CP T -symmetric boundary con-          However, the boundary condition (6) does apply to
+ditions at the big bang via the method of images, ap-         boundaries at finite (spacelike or timelike) geodesic dis-
+plied across the bang, the same CP T -symmetric reflect-      tance, such as those formed inside a black hole by grav-
+ing boundary conditions here emerge from the gravita-         itational collapse. Given that the geometry of spherical
+tional action principle when we treat the big bang as a       collapse is Kasner-like, and generic collapse is conjectured
+free boundary. With this boundary condition, a CP T -         to be of BKL type, these interior solutions are also in-
+symmetric universe naturally appears as the dominant          compatible with the free boundary condition (6). On the
+semi-classical saddle of the Lorentzian path integral.        other hand, the black mirror construction [38] in which
+   We are thus led to explore an alternative to Hartle        two symmetric black hole exteriors are glued at their
+and Hawking’s no-boundary proposal [33], namely the           common boundary (which, in the stationary case is the
+conjecture that the initial boundary to space-time was        event horizon), is compatible with (6) (since there is no
+free. In both cases, initial conditions at the big bang       interior). In forthcoming work, we show that the general-
+are not imposed by hand, but are derived from a sim-          ization of the boundary condition (6) for null boundaries
+ple postulate concerning the gravitational path integral.     is satisfied at the black mirror’s surface, so one can rein-
+The implementation of the two proposals are, however,         terpret the black-mirror as a one-sided solution with the
+quite different. In the no-boundary proposal, the wave-       black mirror’s surface as an internal null boundary. This
+function of the universe for a prescribed spatial closed      generalizes the black mirror’s surface in the fully dynam-
+3-geometry (Σ, h) is defined by a formal integration over     ical (non-stationary) case, where it is no longer the same
+a class of compact Euclidean 4-geometries whose only          as the event horizon. Thus, the criterion (6) acts as a
+boundary is (Σ, h). The corresponding semi-classical          filter of sorts, not ruling out all singularities, but provid-
+boundary conditions for the geometry and matter fields        ing a selection criterion. This agrees with Horowitz and
+are then obtained from this Euclidean prescription. Here,     Myers’ proposal [39] that quantum gravity should not
+by contrast, we begin with the Lorentzian gravitational       eliminate all singularities, but rather restrict the class of
+path integral in the semi-classical approximation and         “physically acceptable” singularities.
+                                                                                                                                      5
+
+                 ACKNOWLEDGMENTS                                      where
+                                                                                             1
+   We are grateful to Bruce Allen, Guillaume Bossard,                                    A = f (g(u, u) + 1) ,                     (13a)
+                                                                                             2
+Job Feldbrugge, Andrés Franco-Grisales, Badri Krish-                                    C = n dΦ + s dΘ + bi dai .                (13b)
+nan, Jean-Luc Lehners, and Hans Ringström for stim-
+ulating discussions that contributed significantly to this            Here, Φ, Θ and bi are Lagrange multipliers. The vari-
+work. LB and NT are supported by the STFC Con-                        ation with respect to the velocity u yields the Clebsch
+solidated Grant ‘Particle Physics at the Higgs Centre’,               decomposition of the velocity
+and NT is supported by the Higgs Chair at the Univer-
+sity of Edinburgh. Research at Perimeter Institute is                               (ρ + P )u♭ = ndΦ + sdΘ + bi dai ,               (14)
+supported by the Government of Canada, through In-
+                                                                      where ρ and P are the energy density and pressure, re-
+novation, Science and Economic Development, Canada
+                                                                      spectively. The variations with respect to n and s yield
+and the Province of Ontario through the Ministry of Re-
+search, Innovation and Science.                                                          µ = −£u Φ,       T = −£u Θ,                (15)
+
+                                                                      where µ and T are the chemical potential and temper-
+ Proof of the equivalence between reflecting initial                  ature of the fluid. The on-shell action and its variation
+    conditions and the free boundary condition                        are given by
+
+   Throughout, (M, g) will denote a four-dimensional                          Sm [D] = ∫ P Volg ,                                  (16a)
+                                                                                         D
+Lorentzian manifold, with the “mostly positive” signa-
+ture convention; bold letters will denote tensor fields de-                δSm [D] = ∫ Tab δea ∧ ⋆eb
+                                                                                         D
+fined on M, while non-bold letters will denote tensor
+                                                                                        +∫        (nδΦ + sδΘ + bi δai ) ⋆ u♭ ,     (16b)
+fields defined on a hypersurface of M; ea = eµa ∂µ is a                                      ∂D
+local frame (or vierbein) on the tangent bundle T M;
+ea = eaµ dxµ is the corresponding dual co-frame on the                where T = (ρ+P )u♭ ⊗u♭ +P g is the stress-energy tensor of
+cotangent bundle T ∗M satisfying ea (eb ) = eaµ eµb = δba ; D         perfect fluids. Using the conservation laws, one can im-
+is the Levi-Civita (metric-compatible, torsion-free) con-             mediately deduce that the boundary term (16b) is finite
+nection on M, and ω ab is the corresponding connec-                   at the big bang, and that Φ and Θ are the “potentials”
+tion one-form. We denote by µ the volume 4-form of                    of the thermodynamic variables µ and T , and we can al-
+M, and its interior product with elements of {ea } by                 ways fix them at the big bang without over-constraining
+µa = µ(ea , ⋅), µab = µ(ea , eb , ⋅), etc. Given any hypersur-        the physical variables. This leaves the boundary term
+                                                                                i
+                                                                      ∫∂D bi δa ⋆ u . This term can either vanish by fixing the
+                                                                                     ♭
+face, µ will denote its induced volume form, and similarly,
+µa ∶= µ(ea , ⋅), µab ∶= µ(ea , eb , ⋅), etc. Indices i, j, ... take   initial positions of the fluid parcels (δai = 0), or by setting
+values in {1, 2, 3}, while a, b, ... take values in {0, 1, 2, 3}.     bi = 0. For adiabatic fluids (s = const.), this implies that
+Lastly, given any vector u = ua ea , we denote by u♭ = ua ea          the vorticity of the fluid is zero. The vorticity is sourced
+the 1-form resulting by “lowering the index” of u.                    by vector (metric) perturbations which, as we shall show
+   To prove the theorem, we will briefly present an ac-               later, are forced to vanish by the condition (6), proving
+tion principle for perfect fluids, as formulated in [40, 41].         that the free boundary problem is self-consistent.
+The kinematic state of a one-component perfect fluid is                  Thus, to judge whether the solution is a critical point
+determined by a timelike unit vector field u, represent-              to the action, one has to determine whether the on-shell
+ing its velocity. Each worldline represents a fluid parcel.           action is finite at any region D. Taking the trace of Ein-
+Thus, interpreting a perfect fluid as a timelike congru-              stein’s field equation and assuming non-zero cosmological
+ence means that its equations of motion are derived by                constant, we have R ∼ ρ. Using cosmic time, we have
+varying each worldline individually. This is accomplished                a(t) ∼ t2/3(1+w) , ρ(t) ∼ t−2 , Vol0 g ∼ t2/(1+w) dt d3 x,
+by locally labeling each worldline with Lagrangian coor-                                                                          (17)
+dinates a1 , a2 , a3 , that are by definition conserved along         so that
+each flowline of the fluid, i.e., £u ai = 0 for all i = 1, 2, 3.
+Considering conservation of mass and entropy,                                           ρVol0 g ∼ t−2w/(1+w) dt d3 x                (18)
+
+                   div(nu♭ ) = div(su♭ ) = 0,                 (11)    which is integrable for 0 ≤ w < 1 and logarithmically
+                                                                      divergent for w = 1.
+where n and s are the particle number and entropy den-                   In order to prove (2), we derive the first order correc-
+sity, the fluid’s action is then given by                             tion to the boundary condition (6). Given that,
+
+                Lm = − [⋆(ρ + A) + C ∧ ⋆u♭ ] ,                (12)                 K i j µt = 0 K i j 0 µt + δ(K i j µt ) + ...,    (19)
+                                                                                                                                    6
+
+where the omitted terms involve higher order, it follows             Thus, the natural gauge choice is the vector gauge, in
+that the boundary condition for the perturbations is                 which E = 0 and V = B. In this gauge, one can easily
+                                                                     deduce that
+                       lim δ(K i j µt ) = 0.                  (20)
+                      t→0+
+                                                                                    δ (V ) (K i j µt ) = −a2 ∇(i Vj) Volγ .       (29)
+To correctly identify these perturbations, we will use the
+ADM ansatz                                                           It should be noted that V is unique up to a Killing vector,
+                                                                     for if ∇(i Vj) = 0, then under a gauge transformation from
+ g = −N 2 dη ⊗ dη + gij (dxi + S i dη) ⊗ (dxj + S j dη). (21)        the vector gauge to the synchronous gauge:
+                                                                                                                η
+The second fundamental form of the surfaces of constant                           B(η) → 0,      E(η) → ∫           ds V(s, ⋅),   (30)
+η is given by
+                         1                                           the vector perturbations result in a zero contribution to
+                Kij =      (∂η gij − 2∇(i Sj) ),              (22)   the metric.
+                        2N
+                                                                     Tensor perturbations.
+where ∇ is the induced
+                  √     connection, and the induced vol-
+ume form is µt = det(gij ) d3 x. A straightforward but               The tensor perturbations are automatically gauge invari-
+tedious calculation shows that for perturbations around              ant, and are given by
+FLRW, we have
+                                                                                              δgij = a2 hij ,
+                                                                                                 (T )
+                                                                                                                                  (31)
+              1 ik
+    δK i j =    g (∂η δgkj − 2∇(k δSj) )
+             2a                                                      where hij is transverse and traceless, i.e.,
+                           a′            a′
+                        − 2 g ik δgkℓ − 3 δN δ i j ,         (23a)                           hi i = ∇i hi j = 0.                  (32)
+                           a             a
+             1 kℓ          1 3 kℓ
+     δµt = g δgkℓ µt = a g δgkℓ Volγ ,                       (23b)   Then, a straightforward calculation shows
+             2             2
+                                                                                                         1
+where γ √
+        is a 3-metric of constant curvature K = 0, ±1 and                            δ (T ) (K i j µt ) = a2 ∂η hi j Volγ         (33)
+Volγ = det(γij ) d3 x is the positively-oriented volume                                                  2
+form corresponding to γ.                                                Having expressed the perturbation δ(K i j µt ) in gauge-
+Scalar perturbations.                                                invariant form, the next step is to investigate the impli-
+                                                                     cation of the conditions δ(K i j µt ) → 0 as t → 0. We will
+Because there is no anisotropic stress, the two Bardeen
+                                                                     show that these conditions imply V = 0, and that ϕB and
+potentials ϕB , ψB are equal (ϕB = ψB = ϕ), and the per-
+                                                                     hij satisfy (10). The proof is as follows. First, we show
+turbations to the metric in the longitudinal gauge are
+                                                                     that the contribution (25) of the singular scalar modes
+           δg00 = −2a2 ϕ,
+              (S)
+                                 δgij = −2a2 ϕ γij ,
+                                    (S)
+                                                              (24)   diverge, whereas the contributions (29) and (33) of singu-
+                                                                     lar vector and tensor modes are bounded. This discards
+which results in                                                     the singular scalar modes. The last step in proving (10) is
+                                                                     to show that the vector and tensor contributions cannot
+                                1                                    cancel each other out, which would imply that the singu-
+          δ (S) (K i j µt ) = − 2 ∂η (a4 ϕB ) δ i j Volγ ,    (25)
+                               a                                     lar modes must vanish individually. The regular modes,
+which is manifestly gauge-invariant.                                 i.e., those that are bounded at η = 0, are precisely those
+                                                                     that satisfy (10) (see [29, 30]). To complete the form, we
+Vector perturbations.                                                will extract a perturbation in the synchronous gauge, in
+A general vector perturbation (see [42]) is given by                 which the condition (6) was formulated.
+                                                                     Step 1. δ (S) (K i j µt ) diverges.
+            δg0i = a2 Bi ,
+               (V )                 (V )
+                                 δgij      = 2∇(i Ej) ,       (26)
+                                                                     Assuming that the perturbations are adiabatic, the equa-
+where B, E are divergence free 1-forms. The gauge sym-               tion for the Bardeen potential is of the form
+metry of vector perturbations is
+                                                                                    [∂η2 + 3(1 + w)H∂η + F̂ ] ϕB = 0,             (34)
+                B → B + ∂η ξ,        E → E + ξ,               (27)
+                                                                     where F̂ = −∆γ + f , and f is a function of η that is
+where ξ is an arbitrary, divergence-free 1-form with no              continuous at η = 0. In the limit η → 0, we have,
+time components. The gauge-invariant quantity is
+                                                                                                                    2
+                                                                                  a(η) ∼ η 2/(1+3w) ,      H∼             ,       (35)
+                         V ∶= B − ∂η E.                       (28)                                              (1 + 3w)η
+                                                                                                                                    7
+
+and therefore the asymptotic behaviour of ϕB is de-                      where K is the (constant) curvature of (Σ, γ). On the
+scribed by the equation                                                  other hand, since Σ is a closed manifold without bound-
+                                                                         ary, the divergence theorem implies
+                         6(1 + w) 1
+                (∂η2 +              ∂η ) ϕB = 0.                  (36)
+                          1 + 3w η                                                      (i j)
+                                                                             ∫ ∇(i Vj) ∇ V Volγ =
+                                                                               Σ
+The asymptotics for the derivative, and consequently                                        1
+δ (S) (K i j µt ), are derived by integrating the equation                               = − ∫ V i (∆γ + 2K) Vi Volγ = 0.         (45)
+                                                                                            2 Σ
+above. The ones whose derivative is non-zero at η = 0
+scale as                                                                 This in turn leads to, ∇(i Vj) = 0, and therefore Fij = 0.
+                                                                         Since vector modes cannot cancel the nonzero boundary
+    ∂η ϕB ∼ η −6(1+w)/(1+3w) ,       δ (S) (K i j µt ) ∼ η −2 ,   (37)   contributions of singular tensor modes, all singular modes
+                                                                         must vanish identically
+thus showing that their contribution to the boundary
+condition indeed diverges.                                               Step 5. Derivation of the explicit perturbation.
+Step 2. δ (V ) (K i j µt ) is bounded.                                   Without loss of generality, we can assume that the co-
+                                                                         frame is the coordinate co-frame, i.e., ei = dxi . The
+The vector gauge-invariant vector perturbation is ob-                    general, non-singular perturbations to {ei } are given by
+tained by integrating the equation
+                                                                                                               1
+                  ∂η ∇(i Vj) + 2H∇(i Vj) = 0                      (38)                δei = (∇i ∇j E − ϕδ i j + hi j ) dxj ,      (46)
+                                                                                                               2
+which is given by (A2.9) in [42], and the fact that there
+                                                                         where the indices raised by γij , and
+is no anisotropic stress, and gives us
+                                     1                                                                 H(η) η
+                         ∇(i Vj) =      Fij ,                     (39)       ϕ(η, ⋅) = ϕB (η, ⋅) +         ∫ ds a(s)ϕB (s, ⋅),   (47a)
+                                     a2                                                                a(η) 0
+                                                                                                η    ds    s
+where Fij is a symmetric tensor satisfying ∂η Fij = 0. Sim-                 E(η, ⋅) = − ∫               ∫ dτ a(τ )ϕB (τ, ⋅),     (47b)
+ple substitution shows                                                                      0       a(s) 0
+
+                  δ (V ) (K i j µt ) = −Fij Volγ ,                (40)   To conclude the proof, we need to show that ϕ and E are
+                                                                         finite. For sufficiently small η0 > 0, we have
+and therefore its contribution to the boundary action is
+constant.                                                                   ∣ϕ(η)∣ ≲ sup ∣ϕB (η)∣ + ηH(η) < +∞,                  (48a)
+                                                                                     0≤η≤η0
+Step 3. δ (T ) (K i j µt ) is bounded.
+The equation describing the tensor modes is given by                        ∣∇i ∇j ∇E(η, ⋅)∣ ≲ sup η 2 ∣∇i ∇j ϕB (η)∣ < +∞,      (48b)
+                                                                                                     0≤η≤η0
+                                 ˆ hij = 0,
+                   (∂η2 + 2H∂η + F)                               (41)
+                                                                         proving that the variations {δei } are well-defined, assum-
+where Fˆ = −∆γ + 2K. As with the scalar modes, the                       ing sufficiently regular initial data at η = η0 .
+asymptotic behaviour of the tensor modes is described
+by the equation
+                              4 1
+                  (∂η2 +            ∂η ) hij = 0.                 (42)
+                           1 + 3w η                                       [1] S. W. Hawking and G. F. R. Ellis, The Large Scale Struc-
+                                                                              ture of Space-Time, Cambridge Monographs on Mathe-
+Integrating this equation yields                                              matical Physics (Cambridge University Press, 1973).
+                                                                          [2] D. Christodoulou, The Action Principle and Partial Dif-
+                   ∂η hij ∼ η −4/(1+3w) ∼ a−2 ,                   (43)
+                                                                              ferential Equations, Annals of Mathematics Studies No.
+                                                                              146 (Princeton University Press, 2000).
+proving that δ (T ) (K i j µt ) is indeed bounded at η → 0.
+                                                                          [3] J. Polchinski, String theory. Vol. 1: An introduction to
+Step 4. Elimination of all singular modes.                                    the bosonic string, Cambridge Monographs on Mathe-
+                                                                              matical Physics (Cambridge University Press, 2007).
+Suppose δ (V ) (K i j µt ) = −δ (T ) (K i j µt ). Then, it follows        [4] D. Lovelock, J. Math. Phys. 12, 498 (1971).
+that the Fij is transverse-traceless, as the limit of a                   [5] D. Lovelock, J. Math. Phys. 13, 874 (1972).
+transverse-traceless tensor. Taking the contraction of the                [6] S.-S. Chern, Annals of Mathematics 45, 747 (1944).
+Riemann tensor for ∇, we have                                             [7] S.-s. Chern, Annals of Mathematics 46, 674 (1945).
+                                                                          [8] T. Eguchi, P. B. Gilkey, and A. J. Hanson, Physics re-
+                           1                                                  ports 66, 213 (1980).
+               ∇i ∇(i Vj) = (∆γ + 2K)Vj = 0,                      (44)    [9] R. C. Myers, Physical Review D 36, 392 (1987).
+                           2
+                                                                                                                          8
+
+[10] S. W. Hawking, The path integral approach to quantum       [41] K. Tzanavaris (2026), in preparation.
+     gravity, in General Relativity: An Einstein Centenary      [42] J. M. Stewart, Class. Quant. Grav. 7, 1169 (1990).
+     Survey (Cambridge University Press, 1979) pp. 746–789.
+[11] J. W. York, Phys. Rev. Lett. 28, 1082 (1972).
+[12] G. W. Gibbons and S. W. Hawking, Phys. Rev. D 15,
+     2752 (1977).
+[13] N. Straumann, General Relativity, 2nd ed., Graduate
+     Texts in Physics (Springer, 2013).
+[14] K. Krasnov, Formulations of General Relativity: Gravity,
+     Spinors and Differential Forms, Cambridge Monographs
+     on Mathematical Physics (Cambridge University Press,
+     2020).
+[15] K. P. Tod, Classical and Quantum Gravity 8, L77 (1991).
+[16] R. P. A. C. Newman, Proceedings of the Royal Society
+     of London. Series A: Mathematical and Physical Sciences
+     443, 473 (1993).
+[17] R. P. A. C. Newman, Proceedings of the Royal Society
+     of London. Series A: Mathematical and Physical Sciences
+     443, 493 (1993).
+[18] L. Andersson and A. D. Rendall, Commun. Math. Phys.
+     218, 479 (2001), arXiv:gr-qc/0001047.
+[19] G. Fournodavlos, I. Rodnianski, and J. Speck, J. Am.
+     Math. Soc. 36, 827 (2023), arXiv:2012.05888 [math.AP].
+[20] G. Fournodavlos and J. Luk, Am. J. Math. 145, 1183
+     (2023), arXiv:2003.13591 [gr-qc].
+[21] N. Athanasiou and G. Fournodavlos, Commun. Math.
+     Phys. 406, 252 (2025), arXiv:2412.16630 [math.AP].
+[22] V. A. Belinsky, I. M. Khalatnikov, and E. M. Lifshitz,
+     Adv. Phys. 19, 525 (1970).
+[23] V. a. Belinsky, I. m. Khalatnikov, and E. m. Lifshitz,
+     Adv. Phys. 31, 639 (1982).
+[24] T. Damour, M. Henneaux, B. Julia, and H. Nicolai,
+     Physics Letters B 509, 323 (2001), arXiv:hep-th/0103094
+     [hep-th].
+[25] M. J. Perry, JHEP 05 (161), arXiv:2301.03443 [hep-th].
+[26] C. M. Claudel and K. P. Newman, Proceedings of the
+     Royal Society of London Series A 454, 1073 (1998).
+[27] K. Anguige and K. P. Tod, Annals of Physics 276, 257
+     (1999), arXiv:gr-qc/9903008 [gr-qc].
+[28] K. Anguige and K. P. Tod, Annals of Physics 276, 294
+     (1999), arXiv:gr-qc/9903009 [gr-qc].
+[29] L. Boyle, K. Finn, and N. Turok, Phys. Rev. Lett. 121,
+     251301 (2018), arXiv:1803.08928 [hep-ph].
+[30] L. Boyle, K. Finn, and N. Turok, Annals of Physics 438,
+     arXiv:1803.08930 (2022), arXiv:1803.08930 [hep-ph].
+[31] N. Turok and L. Boyle, Phys. Lett. B 849, 138443 (2024),
+     arXiv:2201.07279 [hep-th].
+[32] L. Boyle and N. Turok, Phys. Lett. B 849, 138442 (2024),
+     arXiv:2210.01142 [gr-qc].
+[33] J. B. Hartle and S. W. Hawking, Phys. Rev. D 28, 2960
+     (1983).
+[34] J. Feldbrugge, J.-L. Lehners, and N. Turok, Phys. Rev.
+     D 95, 103508 (2017), arXiv:1703.02076 [hep-th].
+[35] J. Feldbrugge, J.-L. Lehners, and N. Turok, Phys. Rev.
+     Lett. 119, 171301 (2017), arXiv:1705.00192 [hep-th].
+[36] J. Feldbrugge, J.-L. Lehners, and N. Turok, Phys. Rev.
+     D 97, 023509 (2018), arXiv:1708.05104 [hep-th].
+[37] J.-L. Lehners, Phys. Rept. 1022, 1 (2023),
+     arXiv:2303.08802 [hep-th].
+[38] K. Tzanavaris, L. Boyle, and N. Turok, arXiv e-prints ,
+     arXiv:2412.09558 (2024), arXiv:2412.09558 [hep-th].
+[39] G. T. Horowitz and R. C. Myers, Gen. Rel. Grav. 27,
+     915 (1995), arXiv:gr-qc/9503062.
+[40] B. F. Schutz, Phys. Rev. D 2, 2762 (1970).
+

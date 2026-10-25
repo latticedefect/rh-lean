@@ -1,0 +1,249 @@
+{
+  "receipt": "198_golden_chiral_111_bulk_alignment",
+  "exact_geometry": {
+    "axis": "[111]",
+    "selected_plane": [
+      "x-y",
+      "y-z"
+    ],
+    "coefficient_vectors": [
+      [
+        "1",
+        "-1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "-1"
+      ]
+    ],
+    "oriented_normal": [
+      "1",
+      "1",
+      "1"
+    ],
+    "circulation": "q cross qdot=(a*bdot-b*adot)[111]",
+    "compression_velocity": "d centre/ds=-(2/3)[111]"
+  },
+  "variational_alignment": {
+    "energy": "V_perp=kappa/6*((J1-J2)^2+(J2-J3)^2+(J3-J1)^2)",
+    "projector_form": "V_perp=kappa*J^T(I-P111)J/2",
+    "Euler_equation": "kappa(I-P111)J=0",
+    "stationary_kernel": "J1=J2=J3, the [111] line"
+  },
+  "stationary_rotation": {
+    "existing_generator": "G=H-sum_i Omega_i J_i-Phi_Q Q",
+    "equal_spin_term": "-3*omega*j",
+    "time_reversal": "(omega,j)->(-omega,-j) leaves omega*j invariant",
+    "branch_difference": "G_antiparallel-G_parallel=6*omega*j"
+  },
+  "brandt_bridge": {
+    "selected_image": "the actual two-dimensional golden sector",
+    "golden_polynomial": "X^2+X-1",
+    "constant_image": "the Brandt photon",
+    "Ward_equation": "(3I-B) photon=0",
+    "static_chiral_commutator": "[B_g,J_g]=-sqrt(5)*sigma_x"
+  },
+  "status_boundary": {
+    "exact": "the [111] axial circulation of the selected transverse pair, the [111] normal direction of the tetrahedral compression flow, the S3-invariant projector square and its equal-spin kernel, time-reversal invariance of the rotational chemical pairing, the actual Brandt golden image, and the Ward photon",
+    "conditional": "using the S3-symmetric transverse shear square as a term in the bulk action and identifying the golden phase rate with the stationary Kerr angular chemical potential",
+    "open": "microscopic derivation of that shear term, Lorentzian continuum intertwiner, existence of a Kerr solution of the effective action, branch selection from boundary data, and a monotone bulk functional"
+  },
+  "checks": [
+    {
+      "name": "P111_is_rank_one_projector",
+      "passed": true
+    },
+    {
+      "name": "Q111_is_rank_two_transverse_projector",
+      "passed": true
+    },
+    {
+      "name": "selected_modes_are_transverse_to_111",
+      "passed": true
+    },
+    {
+      "name": "selected_mode_orientation_has_exact_111_normal",
+      "passed": true
+    },
+    {
+      "name": "color_cycle_preserves_transverse_plane_orientation",
+      "passed": true
+    },
+    {
+      "name": "color_reflection_reverses_transverse_chirality",
+      "passed": true
+    },
+    {
+      "name": "golden_plane_circulation_is_exactly_111_axial",
+      "passed": true
+    },
+    {
+      "name": "time_reversal_flips_chiral_axis",
+      "passed": true
+    },
+    {
+      "name": "color_decomposition_is_symmetric_plus_sum_zero",
+      "passed": true
+    },
+    {
+      "name": "nontransverse_plane_negative_control",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_compression_normal_is_111",
+      "passed": true
+    },
+    {
+      "name": "symmetric_pairwise_square_equals_projector_square",
+      "passed": true
+    },
+    {
+      "name": "Euler_gradient_is_transverse_projector",
+      "passed": true
+    },
+    {
+      "name": "stationary_kernel_is_exactly_equal_spin_line",
+      "passed": true
+    },
+    {
+      "name": "P111_is_fixed_by_all_spin_permutations",
+      "passed": true
+    },
+    {
+      "name": "111_is_the_common_fixed_line",
+      "passed": true
+    },
+    {
+      "name": "S3_equivariant_linear_flow_preserves_111",
+      "passed": true
+    },
+    {
+      "name": "nonsymmetric_flow_can_leave_111_negative_control",
+      "passed": true
+    },
+    {
+      "name": "unequal_spin_negative_control",
+      "passed": true
+    },
+    {
+      "name": "equal_spin_pairing_has_three_channels",
+      "passed": true
+    },
+    {
+      "name": "grand_generator_prefers_parallel_for_positive_product",
+      "passed": true
+    },
+    {
+      "name": "simultaneous_time_reversal_preserves_spin_pairing",
+      "passed": true
+    },
+    {
+      "name": "time_reversed_grand_generator_is_the_same_branch_energy",
+      "passed": true
+    },
+    {
+      "name": "selected_face_modes_are_x_minus_y_and_y_minus_z",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_00_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_01_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_02_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_03_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_04_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_05_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_06_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_07_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_08_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_09_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_10_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_11_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_12_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_13_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_W_column_14_is_permutation",
+      "passed": true
+    },
+    {
+      "name": "Brandt_odd_sector_is_two_dimensional_and_golden",
+      "passed": true
+    },
+    {
+      "name": "axis_adapted_face_basis_is_invertible",
+      "passed": true
+    },
+    {
+      "name": "selected_transverse_plane_maps_to_golden_sector",
+      "passed": true
+    },
+    {
+      "name": "selected_golden_dynamics_has_exact_polynomial",
+      "passed": true
+    },
+    {
+      "name": "longitudinal_and_pseudoscalar_modes_are_removed",
+      "passed": true
+    },
+    {
+      "name": "constant_face_mode_maps_to_exact_Ward_photon",
+      "passed": true
+    },
+    {
+      "name": "equal_three_channel_mode_maps_to_twice_111",
+      "passed": true
+    },
+    {
+      "name": "golden_complex_structure_squares_to_minus_identity",
+      "passed": true
+    },
+    {
+      "name": "static_Brandt_chiral_commutator_is_minus_sqrt5_sigma_x",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "d6fa49cfb41ab6b8ea9363fccf6027bd9dc9c4c99d62f9721dea0e95d15eb9e7"
+}

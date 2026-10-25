@@ -1,0 +1,46 @@
+
+================================================================================
+  1  the prime landscape (11..360): golden? triangular? -- where does matter live?
+================================================================================
+  p     dim   golden  T_k     class
+   23     3    True    T2      CASCADE  (golden gauge spine)
+   67     6    True    T3      CASCADE  (golden gauge spine)
+  107    10    True    T4      CASCADE  (golden gauge spine)
+  167    15    True    T5      CASCADE  (golden gauge spine)
+  191    17    True    --      golden OVERFLOW  (post-167 matter)
+  197    17    False   --      LEPTON LEVEL  (non-golden)
+  199    17    True    --      golden OVERFLOW  (post-167 matter)
+  251    22    True    --      golden OVERFLOW  (post-167 matter)
+  263    23    False   --      LEPTON LEVEL  (non-golden)
+  349    29    False   --      LEPTON LEVEL  (non-golden)
+
+================================================================================
+  2  the answer
+================================================================================
+  CASCADE  (golden, triangular)   : [23, 67, 107, 167]   <- gauge/vacuum, the (3,4,5) growth
+  LEPTON   (non-golden levels)    : [197, 263, 349]         <- each lepton IS its own prime
+  OVERFLOW (golden, non-triangular): [191, 199, 251]   <- post-167 golden matter
+
+  LEPTONS have primes (their non-golden levels 197/263/349, H=17/23/29=m5/m7/m8).
+  QUARK masses (script 22) are GOLDEN phi-powers from 167 -> quarks are orbit-b EXCITATIONS
+  of the golden terminus 167; they SHARE the vacuum prime, they are not separate levels.
+  The golden OVERFLOW primes are the abstract matter overflow (pentagonal, post-cascade),
+  distinct from the confined quarks-as-167-modes.  (read the data above to confirm.)
+
+================================================================================
+  3  but DO the 6 quarks map onto 6 golden primes?  (test the hypothesis honestly)
+================================================================================
+  quark phi-depths log_phi(m_q/m_e): {'u': 3.0, 'd': 4.6, 's': 10.82, 'c': 16.25, 'b': 18.72, 't': 26.45}
+  golden primes available (cascade+overflow): [23, 67, 107, 167, 191, 199, 251]
+  -> 6 quarks vs 7 golden primes; check if depths/dims line up or not (no forced match).
+
+================================================================================
+  4  perfect-square / Phi^4 confirmation in the quark ladder
+================================================================================
+  down-quark backbone     = n_c^2 = 9            PERFECT SQUARE (= h^v(F4))
+  strange golden power    = phi^9, with 9 = n_c^2 PERFECT SQUARE (retro-ISCO radius)
+  cavity carrying ALL masses = Z_A^2 = 144 = sigma1*Z_B^2 = 4*36   (Bekenstein x BTV-gravity)
+  the mass saddle  beta* = Z_A^2 - b = 144 - 7 = 137   (the Phi^4 fixed point alpha^-1)
+  cascade Krein products = {2, 9, 25, 56} = {sig1b, n_c^2, S^2, dim(E7f)}  (squares of (3,4,5))
+  => the quark ladder sits at the Phi^4 saddle beta*=144-7, whose cavity 144=4*36 is the
+     SAME perfect square that gives gravity (Bekenstein 1/4 x BTV 36).  one diagonal, two forces.

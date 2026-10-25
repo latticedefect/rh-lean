@@ -1,0 +1,16 @@
+OAI/NumberTheory/DirichletL/PrimeRows/PhysicalDyad.lean:69:96: error: Application type mismatch: The argument
+  hσ
+has type
+  437 / 500 ≤ σ
+but is expected to have type
+  7 / 8 ≤ σ
+in the application
+  rowIntegral_source_lines e σ υ r he he' hσ
+OAI/NumberTheory/DirichletL/PrimeRows/PhysicalDyad.lean:112:68: error: Application type mismatch: The argument
+  hσ
+has type
+  437 / 500 ≤ σ
+but is expected to have type
+  7 / 8 ≤ σ
+in the application
+  continuedPhysicalRowKernel_integrable e σ υ r he he' hσ

@@ -1,0 +1,510 @@
+                                           Fixed points of classical gravity coupled with a Standard-Model-like theory
+                                                                    Latham Boyle,1, 2 Neil Turok,1, 2 and Vatsalya Vaibhav1
+                                                 1
+                                                     Higgs Centre for Theoretical Physics, James Clerk Maxwell Building, Edinburgh EH9 3FD, UK
+                                                          2
+                                                            Perimeter Institute for Theoretical Physics, Waterloo, Ontario N2L 2Y5, Canada
+                                                   Coupling quantum field theory (QFT) - even free QFT - to gravity leads to well-known problems.
+                                                In particular, the stress tensor Tµν (gravity’s source) and its correlators typically diverge in the UV,
+                                                creating a conflict between the wildly inhomogeneous spacetime we expect quantum mechanically
+                                                and the weakly-curved, macroscopic spacetime we observe. Are there QFTs for which these diver-
+                                                gences cancel? Here, for simplicity, we consider free quantum fields on a classical curved background.
+                                                The aforementioned divergences are related to the running of the gravitational couplings. We cal-
+                                                culate the corresponding beta functions, identifying a special class of QFTs with UV fixed points
+                                                at which ⟨Tµν ⟩ and all its correlators ⟨T . . . T ⟩ are UV finite. An intriguing example is a theory
+                                                like the Standard Model (including right-handed neutrinos) with 12 gauge fields, 3 generations of
+                                                16 Weyl fermions and 36 four-derivative (Fradkin-Tseytlin) scalars. In the infrared, this theory has
+                                                a positive Newton’s constant G and an arbitrarily small cosmological constant Λ.
+
+
+
+
+arXiv:2509.09346v1 [hep-th] 11 Sep 2025
+                                                          I.   INTRODUCTION                           be restricted to conformally coupled fields.1 But
+                                                                                                      conventional conformally coupled fields are insuffi-
+                                                                                                      cient to cancel the other gravitational β functions.
+                                             Consider a quantum field theory (QFT) on a                  However, a new ingredient changes the story:
+                                          classical, curved spacetime background [1–3]. To            Fradkin and Tseytlin [15, 16] (and later Paneitz
+                                          renormalize it, local counterterms depending on             [17]) noticed that there are actually two ways to
+                                          the background metric and curvature are required            conformally couple a scalar field to gravity in four
+                                          in the Lagrangian. The coefficients of these “grav-         dimensions: via the conventional two-derivative
+                                          itational” terms undergo renormalization group              (“Klein-Gordon” or “KG”) action [18, 19], or via
+                                          (RG) flow [4–9] (although we are not quantizing             a four-derivative (“Fradkin-Tseytlin” or “FT”) ac-
+                                          gravity) [1–3, 10–12]. Can this flow have fixed             tion [15, 16]. Here, we extend the calculation of the
+                                          points where the corresponding gravitational beta           gravitational beta functions to include FT scalars.
+                                          functions vanish? If so, what is their significance?        Gravitational fixed points then exist, but are rare.
+                                             Recall that in flat spacetime, a QFT is only                In particular, let n1 , n1/2 , n0 and n′0 denote the
+                                          UV-complete if it flows to a UV fixed point. If             number of gauge fields, Majorana or Weyl spinors,
+                                          it does not, it can only be a low-energy effective          KG scalars and FT scalars, respectively. As we
+                                          description. Even if it is UV-complete, problems            shall see, canceling the gravitational beta functions
+                                          arise in coupling it to gravity. Correlators of the         requires n1/2 = 4n1 , n′0 = 3n1 , and n0 = 0 (no
+                                          stress tensor Tµν , gravity’s source, are typically af-     fundamental KG scalars). Since an FT scalar has
+                                          flicted by UV divergences [1, 13], raising a pro-           twice as many degrees of freedom as a KG scalar
+                                          found puzzle: why is spacetime apparently so gen-           [20], such a theory has equal numbers of bosonic
+                                          tly curved when the source for gravity diverges so          and fermionic degrees of freedom. Furthermore,
+                                          badly due to short wavelength fluctuations? And             the ratio of vector, spinor, and scalar degrees of
+                                          does a UV/continuum limit for spacetime even ex-            freedom is 1 : 4 : 6, as in maximal (N = 4) flat
+                                          ist? One possibility is that QFT is only valid up to        spacetime supersymmetry.
+                                          a cutoff of order the Planck scale mP l [14]. Even             One such fixed point is particularly intriguing
+                                          then, quantum zero-point fluctuations in the stress         from a phenomenological standpoint. Consider
+                                          tensor would be expected to be ∼ m4P l , giving rise        the SM’s n1 = 8 + 3 + 1 = 12 gauge fields
+                                          to a wildly curved spacetime at odds with the well-         and n1/2 = 3 × 16 = 48 Weyl spinors (including
+                                          ordered, macroscopic universe we observe.                   right-handed neutrinos). As previously noted [21],
+                                                                                                      adding n′0 = 36 FT scalars (and no KG scalars, as
+                                             In this Letter, we point out an alternative. We          appropriate if the SM Higgs is composite), cancels
+                                          identify a special class of QFTs which possess grav-        the leading-order vacuum energy and a and c Weyl
+                                          itational fixed points (fixed points at which all beta      anomalies. Furthermore, FT scalars can provide a
+                                          functions, including the gravitational ones, van-           non-inflationary explanation of the observed spec-
+                                          ish). As we shall explain (see Sec. VI), the stress         trum of primordial density perturbations [22]. The
+                                          tensor correlators in these theories are completely         renormalization group (RG) analysis here is more
+                                          free of UV divergences. Thus, a priori, these QFTs          powerful, allowing us to study the flow of Newton’s
+                                          have a better chance of coupling sensibly to grav-          constant G.2 We find G is constant in the IR, with
+                                          ity. Furthermore, one of them is intriguingly close         the correct sign, provided the continuation to Eu-
+                                          to the Standard Model (SM) of particle physics.
+                                             Previous work [12] computed the gravitational β
+                                          functions due to ordinary quantum matter fields,                1 Other indications that conformally coupled fields cou-
+                                          i.e., gauge fields, spinor fields, and 2-derivative         ple more consistently to gravity have previously been em-
+                                          scalars. From these results, for the β function of          phasized e.g. in Section 2.4 in [1].
+                                                                                                          2 One must carefully distinguish different definitions of
+                                          the R2 coupling to vanish, the matter content must
+                                                                                                                          2
+
+clidean signature is performed with due care, in                approximated by an FRW line element ds2 =
+accordance with realistic hot big bang cosmology.               a2 (τ )(−dτ 2 + dΩ2K ) where only the spatial line el-
+                                                                ement dΩ2K is maximally symmetric. As shown in
+                                                                [27, 28], the correct continuation depends on the
+ II. SCALE-INVARIANT MATTER ON A                                values of the conserved cosmological parameters.
+ CLASSICAL SPACETIME BACKGROUND                                 For realistic values, the universe expands from a
+                                                                radiation-dominated Big Bang in the past to an
+   Consider the Euclidean action Smat for a collec-             asymptotically de-Sitter boundary in the future.
+tion of free fields: n1 gauge fields Aµ , n1/2 Weyl or          The appropriate Wick rotation is then conformal:
+Majorana spinor fields ψ, n0 two-derivative (KG)                rotating the conformal time to imaginary values
+scalars χ, and n′0 four-derivative (FT) scalars φ, all          τ → −iτE also rotates the conformal scale factor
+conformally coupled to a classical curved spacetime             a → −iaE [27]. (This is most easily seen near the
+background with metric gµν (and tetrad eµa ):                   bang, where the universe is radiation-dominated
+                                                                and a(τ ) ∝ τ .) The difference between an ordinary
+                                                               Wick rotation in flat spacetime and a conformal
+                       √
+              Z
+                   1
+                   4
+   Smat =            Fµν F µν + iψ̄eµa γ a Dµ ψ
+                  d x g                                         one in cosmology is dramatic: the former yields
+                   4                                            a coefficient −1/16πG in the Euclidean Einstein-
+                                     
+             1     1        1                                   Hilbert action whereas the latter yields +1/16πG.
+           + χ(−□ + R)χ + φ∆4 φ                 (1)             This is why, for positive G, the Einstein-Hilbert
+             2     6        2
+                                                                term in Eq. (2) has a positive coefficient. 4
+with ∆4 = □2 +(2Rµν − 23 Rg µν )∇µ ∇ν + 13 (∇µ R)∇µ
+(the Fradkin-Tseytlin-Paneitz operator [15–17]).
+This action is invariant under the Weyl symme-                  IV.    GRAVITATIONAL BETA FUNCTIONS
+try gµν → Ω2 gµν , eµa → Ω1 eµa , Aµ → Ω0 Aµ ,
+ψ → Ω−3/2 ψ, χ → Ω−1 χ, φ → Ω0 φ.                                  The exact renormalization group equation
+  To Smat , we add the gravitational action                     (ERGE [23]) provides an elegant framework for cal-
+                                                               culating gravitational beta functions [12, 30]. In-
+                   √
+             Z
+                          1                                     stead of the usual effective action Γ, obtained by
+   Sgrav =     d4 x g         (R + 2Λ)
+                        16πG                                    integrating over all field modes, one considers Γk ,
+                                                                obtained by only integrating over the high momen-
+                                             
+                   2              2
+             +λ1 C + λ2 E + λ3 R + λ4 □R         (2)            tum modes q ≳ k. It obeys [23]
+                                                                                   "               −1        #
+where R is the Ricci scalar, Λ is the cosmological                            1         δ 2 Γk
+constant, C 2 = Rαβγδ
+                  2
+                      −2Rαβ2
+                               + 31 R2 is the square of                ∂t Γk = Tr              + Rk     ∂ t Rk   (3)
+                                                                              2        δΦδΦ
+                             2           2
+the Weyl tensor, and E = Rαβγδ      −4Rαβ    +R2 is the
+                                           3
+Euler density (or Gauss-Bonnet term). This local                where Φ stands for all fields over which we are path
+action, including only terms up to four derivatives,            integrating, t = ln k and the trace is the formal
+suffices to renormalize the UV divergences arising              sum over modes. Each inverse propagator z is re-
+from quantizing the matter and to determine all of              placed by a modified propagator Pk (z) = z + Rk
+the corresponding gravitational β-functions.                    that suppresses the propagation of modes with
+                                                                q ≲ k. The advantage of dealing with the flow
+                                                                of the action with k rather than the action itself,
+   III.   CONFORMAL WICK ROTATION                               is that the flow is finite. Furthermore, should the
+                                                                flow reveal a UV fixed point, it follows that the
+   To renormalize the theory, we analytically con-              high frequency modes cancel out so that the full
+tinue to Euclidean spacetime in which the met-                  effective action Γ is actually UV finite.
+ric has a definite signature. Conventionally, QFT                  To evaluate the rhs of (3) for the theory defined
+is studied in maximally symmetric spacetimes                    by Smat +Sgrav , the KG scalar’s inverse propagator
+(Minkowski, dS or AdS) where the continuation                                                   (0)
+                                                                z0 = −□+ R6 is replaced by Pk (z0 ) = z0 +Rk (z0 ),
+is obvious. However, the real universe is instead               with Rk (z) = (k 2 −z)Θ(k 2 −z) the “optimized cut-
+                                                                off” [31]. Similarly, for Dirac spinors, z1/2 = −□ +
+                                                                R
+                                                                 4 (the square of the Dirac operator), for gauge
+the running of the gravitational couplings, which have dif-     fields z1 = −□δνµ + Rνµ , and for ghosts zgh = −□
+ferent meaningins, and confounding them can lead to con-        (see e.g., [12]). Adding the optimized cutoff, we
+fusion. In particular, in this paper we study the run-
+ning defined by the Exact Renormalization Group Equation
+(ERGE) for the effective action [23] (see Sec. IV below),
+and with this definition the dimensionful gravitational cou-
+plings do run. By contrast, using a different definition (the       4 Note that either Wick rotation (regular or confor-
+
+running of Lorentzian scattering amplitudes with respect to     mal) yields an Euclidean Einstein-Hilbert action that is un-
+external momenta) it has been argued that the gravitational     bounded below [29]. This poses a well-known difficulty
+couplings do not run [24].                                      if one wants to path integrate over gµν ; but in this paper
+    3 The couplings λ , λ , λ are sometimes denoted λ =         we treat gravity as a classical background and only path
+                      1   2  3                           1
+1/λ, λ2 = θ/λ, and λ3 = −ω/3λ in the literature [25, 26].       integrate over the matter fields.
+                                                                                                                                                        3
+
+           (1/2)             (1)                  (gh)
+obtain Pk     , Pk and Pk , respectively. For                                                 from [32, 34]5 and the Bi (z) for the 4th-order op-
+FT scalars, z0′ = ∆4 , for which (by dimensions)                                              erator z0′ from Eqs. (28,29) in [33].
+the optimized cutoff is Rk (z) = (k 4 − z)Θ(k 4 − z)                                             Contributions to the lhs of (4) arise from the
+                 (0′ )                                                                        running of the gravitational effective action:
+and, as before, Pk is their sum.
+  In this notation, the ERGE (3) becomes                                                                   R 4 √
+                                                                                                                  
+                                                                                                                     1
+                                                                                                ∂t Γk = d x g 16π      (β1/G R + 2βΛ/G )
+                   ∂ P
+                           (0)
+                                 (z)        nD       (1/2)
+                                                 ∂t Pk     (z)
+ ∂t Γk = n20 Tr t (0)
+                   k
+                                        −    1/2
+                                             2 Tr P (1/2) (z)                           (4)                                             
+                       Pk (z)                                  k                                               2              2
+                                                                                                          +β1 C + β2 E + β3 R + β4 □R ,      (11)
+                 (1)                              (gh)                        (0′ )
+           ∂ P         (z)                  ∂ P          (z)       n′   ∂ P       (z)
+  +n21 Tr t (1)
+             k
+                             −n1 Tr t (gh)
+                                       k
+                                                               + 20 Tr t (0k′ )
+            Pk (z)                          Pk       (z)                 Pk     (z)
+                                                                                              with each beta function the t-derivative of the cor-
+                          1                                                                   responding coupling in (2). Thus, Eq. (4) yields
+for n0 KG scalars, nD
+                    1/2 = 2 n1/2 Dirac spinors (half
+                                                                                                             k4
+                                                                                                                                         
+the number n1/2 of Weyl or Majorana spinors),
+                                                                                                   βΛ/G =         n0 − 2n1/2 + 2n1 + 2n′0
+n1 gauge bosons, and n′0 FT scalars. The spinor                                                             4π
+and ghost terms have minus signs due to fermionic                                                            k2
+                                                                                                                                  
+statistics and there are two ghosts per gauge boson                                                β1/G =         n1/2 − 4n1 + n′0
+to cancel the two unphysical polarizations.                                                                 6π
+                                                                                                                3      9                  ′
+   To evaluate the traces in Eq. (4), we use heat                                                               2 n0 + 2 n1/2 + 18n1 − 12n0
+kernel methods. If A is a positive elliptic differen-                                                  β1 =
+                                                                                                                          (4π)2 180
+tial operator on a d-dimensional Riemannian man-                                                                                          ′
+                                                                                                            − 21 n0 − 11
+                                                                                                                       4 n1/2 − 31n1 + 14n0
+ifold, the trace of a function f (A) is given by                                                       β2 =
+                                                                                                                         (4π)2 180
+                             Z ∞
+               X                                                                                       β3 = 0
+    Tr f (A) =     f (λi ) =     dt K(A, t) f˜(t) (5)
+                       i                        0                                                           n0 + 3n1/2 − 18n1 + 12n′0
+                                                                                                       β4 =                             ,   (12)
+                                                                                                                      (4π)2 180
+where λi are A’s eigenvalues, K(A, t) ≡ i e−tλi
+                                              P
+is                                                                                            whose solutions are straightforwardly obtained:
+R ∞the trace
+         −λt ˜
+               of the heat kernel of A, and f (λ) =
+ 0
+     dte    f (t), with f˜ its Laplace transform. The                                          Λ(k)     Λ(0)                                     k4
+heat kernel expansion for a pth-order operator A                                                      =         + (n0 − 2n1/2 + 2n1 + 2n′0 )        ,
+                                                                                               G(k)     G(0)                                    16π
+is [32, 33]
+                                                                                                 1         1                           k2
+                                                                                                    =         + (n1/2 − 4n1 + n′0 )      ,
+               X
+                              −n         d − 2m                                                G(k)     G(0)                          12π
+   K(A, t) =       B2m (A)t         n≡             (6)
+                                            p                                                  λi (k) = λi (k0 ) + βi ln(k/k0 ), i = 1, . . . , 4 (13)
+                 m≥0
+
+                       √                                                                      with k0 an arbitrary scale.
+with B2m (A) = dd x g b2m (A) the Seeley-DeWitt
+                  R
+coefficients [32, 33]. So the trace (5) becomes
+                        X                                                                      V.    STANDARD MODEL IMPLICATIONS
+            Tr f (A) =      B2m (A)Qn (f )      (7)
+                                       m≥0
+                                                                                                 We have found the running of all terms in the
+                           R∞            −n ˜                                                 gravitational action by integrating out conformally
+where Qn (f ) ≡              0
+                                     dt t      f (t). One can check that                      coupled free fields: n0 KG and n0′ FT scalars, n1/2
+                        1
+                                     R∞                                                       Weyl or Majorana fermions and n1 gauge bosons.
+                              dz z n−1 f (z) (n > 0)
+                 
+   Qn (f ) =           Γ(n)           0                                               (8)        What does this imply for the SM? The SM is,
+                                     n (|n|)
+                       (−1) f    (0)         (n ≤ 0)                                          of course, an interacting QFT. However, when ex-
+                                                                                              trapolated to ultra-high energies (up to the Planck
+where f (|n|) (z) is the |n|th derivative of f (z).                                           scale and well beyond) SM matter-matter cou-
+   For f = ∂Pt Pkk(z)
+                   (z)
+                       , with Pk (z) = z + Rk (z) and                                         plings are small and perturbative [35], so a free
+Rk (z) = (k p − z)Θ(k p − z) (recall, p = 2 for all                                           field approximation is not entirely unreasonable.
+fields except FT scalars, for which p = 4), we have                                              The SM contains n1 = 8 + 3 + 1 = 12 gauge
+∂t Pk (z) = pk p Θ(k p − z). It follows that                                                  bosons, n0 = 4 real KG scalars, n0′ = 0 FT scalars,
+                                                                                             and either n1/2 = 3×15 = 45 or n1/2 = 3×16 = 48
+        ∂t Pk         p k np /Γ(n + 1)   (n ≥ 0)                                              Weyl fermions (depending on whether or not we
+   Qn (       )=                                    (9)
+         Pk           0                  (n < 0)                                              include right-handed neutrinos6 ). The first impli-
+
+so that (with d = 4), Eq. (7) becomes
+                                                                                                  5 In particular, see Eqs. (4.26-4.28) in [32], which are
+      ∂t Pk (z)  pk 4B0 (z) pk 2B2 (z)                                                        useful for checking the results in Table 3 of [34] and Table
+ Tr             =        +         +pB4 (z). (10)
+       Pk (z)    Γ 4 +1     Γ 2 +1                                                            1 of [32], particularly in the spin 1/2 and spin 1 cases.
+                                 p                  p                                             6 RH neutrinos provide the simplest renormalizable ex-
+
+                                                                                              planation for the observed neutrino masses and oscillations
+This result gives all terms on the rhs of (4). The                                            [36]; and they explain the dark matter [37–40] and cos-
+Seeley-Dewitt coefficients Bi (z) for the 2nd-order                                           mological matter-antimatter asymmetry [41, 42], which are
+operators z0 , z1/2 , z1 and zgh may be obtained                                              both unexplained in the RH-neutrinoless SM.
+                                                                                                                    4
+
+cation of (13) is that the vacuum energy (or cos-             where we have defined the dimensionless coupling
+mological constant) term diverges to minus infinity           λ = Λ̃G̃ = ΛG. Written in this way, the action
+in the UV. Heuristically, this would give spacetime           only depends on the four dimensionless couplings
+a huge negative “tension” (energy per 3-volume),              λ, λ1 , λ2 , λ3 (we ignore λ4 since □R is an irrele-
+causing it to be highly negatively curved on short            vant total derivative term), and the explicit integer
+distances. However, the Lorentzian continuation               powers of k̃ dictated by dimensional analysis (with
+of a “cosmological constant” term ∝ k 4 , with k              no other dimensionful couplings).
+the Euclidean cutoff, is far from clear. The result-             Now we observe that the four non-trivial cou-
+ing divergences violate Lorentz invariance [43] and           plings in this theory (λ, λ1 , λ2 , λ3 ) have a simul-
+the scale dependence suggests the effective cosmo-            taneous fixed point, and the fixed value of λ is set
+logical constant varies strongly with cosmological            to zero, provided that the matter fields are confor-
+epoch, in conflict with observation. (For an at-              mally coupled and the field content satisfies
+tempt to understand these issues in de Sitter space-
+time, see Ref. [44].) The most straightforward in-                      n1/2 = 4n1 , n′0 = 3n1 , n0 = 0.         (17)
+terpretation, which we explore here, is that such
+QFT divergences simply must cancel in order that              Note four key points about this condition:
+the matter couples consistently to gravity.                      1. Eq. (17) (needed to make the beta func-
+   Second, since (if we include right-handed neu-             tions βΛ/G , β1 , β2 , and β3 all vanish) also precisely
+trinos) n1/2 = 4n1 and n0′ = 0 in the SM, New-                implies that all stress tensor correlators ⟨T . . . T ⟩
+ton’s constant G does not run in the UV. This is              are free of UV divergences. This follows from the
+bad news because the effective dimensionless cou-             fact that the stress tensor is given by the metric
+pling in graviton exchange G̃(k) = k 2 G(k) diverges          variation of the matter action, i.e., the action ex-
+so that perturbative unitarity is violated [14, 45].7         cluding the Einstein-Hilbert term; and, similarly,
+Finally, since λ1 and λ2 are not fixed (and more-             the stress tensor correlators ⟨T . . . T ⟩ are obtained
+over diverge), the matter stress-tensor correlators           by varying the effective action Γ (again excluding
+⟨T . . . T ⟩ as inferred from the effective gravitational     the Einstein-Hilbert term). In particular, requir-
+action, have UV divergences, as we detail below.              ing no UV divergence in: ⟨Tµν ⟩ requires βΛ/G = 0;
+For all these reasons, the minimal SM does not                ⟨Tαα (x)Tµν (y)⟩ requires β3 = 0 (Eq. 8.4 in [13]),
+seem to couple consistently to gravity in the UV.             ⟨Tµν (x)Tρσ (y) also requires β1 = 0 (Eqs. 8.8, 8.12
+                                                              in [13]); and ⟨Tµν (x)Tρσ (y)Tκλ (z)⟩ also requires
+                                                              β2 = 0 (8.26, 8.34 in [13]). As these restrictions re-
+    VI.    THE FIXED POINT THEORIES                           move all divergences in the matter effective action,
+                                                              all correlators ⟨T . . . T ⟩ are free of UV divergences.
+                                                              (Note that the divergences are universal - if they
+  In the literature on asymptotic safety, e.g. [30,
+                                                              cancel in the vacuum, they cancel in any state.)
+46], it is conventional to convert any dimensionful
+                                                                 2. This set of free fields leaves us with a) a finite
+couplings (in our case Λ and G) to dimensionless
+                                                              cosmological constant and Newton’s constant of ar-
+parameters (Λ̃ = k −2 Λ and G̃ = k 2 G), and to               bitrary magnitude (set by observations) in the IR,
+study their running and fixed points. From (12),              and b) a scale-invariant theory (16) at the UV fixed
+we see that Λ̃ and G̃ do possess UV fixed points,             point with effective gravitational coupling (New-
+                3(n0 − 2n1/2 + 2n1 + 2n′0 )                   ton’s constant G) “softening” as k −2 with a break
+          Λ̃∗ =                                               at k ∼ mP l (shown in Fig. 1).
+                    4(n1/2 − 4n1 + n′0 )
+                                                                 3. The coefficient of R, i.e., the inverse of New-
+                       12π                                    ton’s constant, diverges in the UV. However, in
+          G̃∗ =                     .                 (14)
+                (n1/2 − 4n1 + n′0 )                           situations where the matter is dominated by a con-
+                                                              formal radiation (with a traceless stress tensor) –
+Next we can define the rescaled RG parameter:
+                                                              e.g. at the Big Bang – R vanishes by the equations
+                           k2     1                           of motion, hence the action remains finite.
+                  k̃ 2 =       =      ,               (15)       4. Finally, Eq. (17) is striking since, in the stan-
+                           G̃∗   G(k)
+                                                              dard model (n1 = 12), it requires n1/2 = 48, which
+which should be interpreted as the cut-off mea-               is automatically satisfied by three generations of
+sured in units of running Planck mass [47, 48]. The           standard model fermions (including right-handed
+gravitational action (2) then reads:                          neutrinos)! The price of all these cancellations is
+                         2                                   twofold: we must include 3n1 = 36 FT scalars, and
+                   4 √
+               Z
+                           k̃
+    Sgrav =       d x g       (R + 2k̃ 2 λ)                   we must not include any fundamental KG scalars.
+                          16π                                 We discuss these two points in the next section.
+                                              
+                     2              2
+               +λ1 C + λ2 E + λ3 R + λ4 □R (16)
+                                                                             VII.    DISCUSSION
+
+    7 If we don’t include RH neutrinos, things are even          In this paper, we have studied free, conformally-
+worse: in addition to the issue in footnote 6, G develops     coupled quantum matter fields. We have identi-
+a pole at the Planck scale, and becomes negative beyond it,   fied a special class of such theories (17) exhibit-
+again indicating the theory is sick at high energies.         ing gravitational UV fixed points with intriguing
+                                                                                                                  5
+
+                                                               For the standard model (with its n1 = 12 gauge
+                                                            bosons), the fixed point (17) also requires n′0 = 36
+                                                            FT scalars. The Euclidean action for FT scalars,
+                                                            even interacting, asymptotically free FT scalars
+                                                            of the kind mentioned above, is positive definite.
+                                                            So there is no problem with including FT scalars
+                                                            in the Euclidean path integral as we have done
+                                                            here. In fact, Costello [53] and Bittleston et al
+                                                            [54] have argued that such FT scalars must be in-
+                                                            cluded, for anomaly-cancellation reasons, to make
+                                                            sense of certain interesting theories in 4D space-
+                                                            time that are dual to local holomorphic field theo-
+                                                            ries on twistor space [53, 54]. The question of how
+FIG. 1. Running of Newton’s gravitational constant G        to analytically continue such FT scalar theories to
+with cut-off scale k, for free fields satisfying (17).      Lorentzian signature is a topic of lively debate (see
+                                                            e.g. [21, 22, 49, 50, 55–68]). These arguments will
+                                                            be reviewed and addressed in a forthcoming pub-
+and encouraging properties. These fixed points              lication [51].
+are certainly interesting from a theoretical stand-
+point, but fundamental questions remain about
+whether/how they might relate to the real world.                   VIII.    ACKNOWLEDGEMENTS
+Here we point out two key questions, and mention
+some related speculations.                                     We thank Sam Bateman, Roland Bittleston,
+   Eq. (17) requires n0 = 0 KG scalars, and so ap-          John Donoghue, Astrid Eichorn, Roberto Percacci,
+pears to suggest that the SM Higgs (a KG scalar)            Alessia Platania and Roman Zwicky for helpful dis-
+is not a fundamental field. One possibility is that it      cussion. VV is supported by the School of Physics
+is instead a composite field formed from FT scalars         and Astronomy Studentship at the University of
+and other SM fields. Since interacting FT scalars           Edinburgh. LB and NT are supported by STFC
+are asymptotically free [49, 50], one appealing pos-        Consolidated Grant ‘Particle Physics at the Higgs
+sibility is that the weak scale emerges quantum             Centre,’ and NT is supported by the Higgs Chair at
+mechanically in the same way that the QCD scale             the University of Edinburgh. Perimeter Institute
+does, as the scale where an asymptotically free cou-        is supported by the Government of Canada, via
+pling becomes strong. If this picture can be real-          Innovation, Science and Economic Development,
+ized, it offers an appealing solution to the gauge          Canada and by the Province of Ontario via the
+hierarchy problem [51] (for related ideas, see [52]).       Ministry of Research, Innovation and Science.
+
+
+
+
+ [1] B. S. DeWitt, Quantum Field Theory in Curved                of Chicago press, 1994).
+     Space-Time, Phys. Rept. 19, 295 (1975).                [11] S. Hollands and R. M. Wald, On the renormaliza-
+ [2] N. D. Birrell and P. C. W. Davies, Quantum                  tion group in curved space-time, Commun. Math.
+     Fields in Curved Space, Cambridge Monographs                Phys. 237, 123 (2003), arXiv:gr-qc/0209029.
+     on Mathematical Physics (Cambridge University          [12] R. Percacci, Further evidence for a gravitational
+     Press, Cambridge, UK, 1982).                                fixed point, Phys. Rev. D 73, 041501 (2006),
+ [3] V. Mukhanov and S. Winitzki, Introduction to                arXiv:hep-th/0511177.
+     quantum effects in gravity (Cambridge University       [13] H. Osborn and A. C. Petkou, Implications of
+     Press, 2007).                                               conformal invariance in field theories for gen-
+ [4] E. C. G. Stueckelberg and A. Petermann, Normal-             eral dimensions, Annals Phys. 231, 311 (1994),
+     ization of constants in the quanta theory, Helv.            arXiv:hep-th/9307010.
+     Phys. Acta 26, 499 (1953).                             [14] S. Caron-Huot and Y.-Z. Li, Gravity and a uni-
+ [5] M. Gell-Mann and F. E. Low, Quantum electro-                versal cutoff for field theory, JHEP 02, 115,
+     dynamics at small distances, Phys. Rev. 95, 1300            arXiv:2408.06440 [hep-th].
+     (1954).                                                [15] E. S. Fradkin and A. A. Tseytlin, Asymp-
+ [6] L. P. Kadanoff, Scaling laws for Ising models near          totic Freedom in Extended Conformal Supergrav-
+     T(c), Physics Physique Fizika 2, 263 (1966).                ities, Phys. Lett. B 110, 117 (1982), [Erratum:
+ [7] C. G. Callan, Jr., Broken scale invariance in scalar        Phys.Lett.B 126, (1983)].
+     field theory, Phys. Rev. D 2, 1541 (1970).             [16] E. S. Fradkin and A. A. Tseytlin, One Loop Beta
+ [8] K. Symanzik, Small distance behavior in field the-          Function in Conformal Supergravities, Nucl. Phys.
+     ory and power counting, Commun. Math. Phys.                 B 203, 157 (1982).
+     18, 227 (1970).                                        [17] S. M. Paneitz et al., A quartic conformally co-
+ [9] K. G. Wilson and J. B. Kogut, The Renormaliza-              variant differential operator for arbitrary pseudo-
+     tion group and the epsilon expansion, Phys. Rept.           riemannian manifolds (summary), SIGMA. Sym-
+     12, 75 (1974).                                              metry, Integrability and Geometry: Methods and
+[10] R. M. Wald, Quantum field theory in curved space-           Applications 4, 036 (2008 (preprint from 1983)).
+     time and black hole thermodynamics (University
+                                                                                                                   6
+
+[18] R. Penrose, Conformal treatment of infinity, in        [38] L. Boyle, K. Finn, and N. Turok, CPT-Symmetric
+     Relativity, Groups and Topology, edited by C. De-           Universe, Phys. Rev. Lett. 121, 251301 (2018),
+     Witt and B. DeWitt (1964) pp. 565–586.                      arXiv:1803.08928 [hep-ph].
+[19] C. G. Callan, Jr., S. R. Coleman, and R. Jackiw, A     [39] L. Boyle, K. Finn, and N. Turok, The Big Bang,
+     New improved energy - momentum tensor, Annals               CPT, and neutrino dark matter, Annals Phys.
+     Phys. 59, 42 (1970).                                        438, 168767 (2022), arXiv:1803.08930 [hep-ph].
+[20] E. S. Fradkin and A. A. Tseytlin, Renormaliz-          [40] M. Shaposhnikov, Sterile neutrinos as dark mat-
+     able asymptotically free quantum theory of grav-            ter, Nucl. Phys. B 1003, 116496 (2024).
+     ity, Nucl. Phys. B 201, 469 (1982).                    [41] W. Buchmuller, P. Di Bari, and M. Plumacher,
+[21] L. Boyle and N. Turok, Cancelling the vac-                  Leptogenesis for pedestrians, Annals Phys. 315,
+     uum energy and Weyl anomaly in the standard                 305 (2005), arXiv:hep-ph/0401240.
+     model with dimension-zero scalar fields (2021),        [42] S. Davidson, E. Nardi, and Y. Nir, Leptogene-
+     arXiv:2110.06258 [hep-th].                                  sis, Phys. Rept. 466, 105 (2008), arXiv:0802.2962
+[22] N. Turok and L. Boyle, A Minimal Explana-                   [hep-ph].
+     tion of the Primordial Cosmological Perturbations      [43] J. F. Koksma and T. Prokopec, The Cosmological
+     (2023), arXiv:2302.00344 [hep-ph].                          Constant and Lorentz Invariance of the Vacuum
+[23] C. Wetterich, Exact evolution equation for the ef-          State, (2011), arXiv:1105.6296 [gr-qc].
+     fective potential, Physics Letters B 301, 90 (1993).   [44] R. Ferrero, V. Naso, and R. Percacci, Quantum
+[24] J. F. Donoghue, Do ΛCC and G run?, in 64th Cra-             Fields and the Cosmological Constant, Universe
+     cow School of Theoretical Physics From the Ul-              11, 173 (2025), arXiv:2503.17203 [hep-th].
+     traViolet to the InfraRed: A panorama of mod-          [45] T. Han and S. Willenbrock, Scale of quantum
+     ern gravitational physics (2024) arXiv:2412.08773           gravity, Phys. Lett. B 616, 215 (2005), arXiv:hep-
+     [hep-th].                                                   ph/0404182.
+[25] A. Codello and R. Percacci, Fixed points of higher     [46] S. Weinberg, Ultraviolet divergences in quantum
+     derivative gravity, Phys. Rev. Lett. 97, 221301             theories of gravitation, in General Relativity: An
+     (2006), arXiv:hep-th/0607128.                               Einstein Centenary Survey, ed. S. W. Hawking
+[26] G. de Berredo-Peixoto and I. L. Shapiro, Higher             and W. Israel, isbn = ”978-0-521-29928-2”, pub-
+     derivative quantum gravity with Gauss-Bonnet                lisher = ”Cambridge University Press”, address =
+     term, Phys. Rev. D 71, 064005 (2005), arXiv:hep-            ”Cambridge, UK”, pages=790–831, year=1979 .
+     th/0412249.                                            [47] S. Coleman, Aspects of Symmetry: Selected
+[27] N. Turok and L. Boyle, Gravitational entropy                Erice Lectures (Cambridge University Press, Cam-
+     and the flatness, homogeneity and isotropy                  bridge, U.K., 1985).
+     puzzles, Phys. Lett. B 849, 138443 (2024),             [48] A. Codello, G. D’Odorico, C. Pagani, and R. Per-
+     arXiv:2201.07279 [hep-th].                                  cacci, The Renormalization Group and Weyl-
+[28] L. Boyle and N. Turok, Thermodynamic solution               invariance, Class. Quant. Grav. 30, 115015 (2013),
+     of the homogeneity, isotropy and flatness puzzles           arXiv:1210.3284 [hep-th].
+     (and a clue to the cosmological constant), Phys.       [49] B. Holdom, Running couplings and unitarity in a
+     Lett. B 849, 138442 (2024), arXiv:2210.01142 [gr-           4-derivative scalar field theory, Phys. Lett. B 843,
+     qc].                                                        138023 (2023), arXiv:2303.06723 [hep-th].
+[29] G. W. Gibbons, S. W. Hawking, and M. J. Perry,         [50] B. Holdom, UV-complete 4-derivative scalar field
+     Path Integrals and the Indefiniteness of the Grav-          theory, Nucl. Phys. B 1000, 116472 (2024),
+     itational Action, Nucl. Phys. B 138, 141 (1978).            arXiv:2402.09223 [hep-th].
+[30] R. Percacci, An Introduction to Covariant Quan-        [51] S. Bateman and N. Turok, Asymptotically free
+     tum Gravity and Asymptotic Safety, 100 Years of             Abelian Higgs model, in preparation (2025).
+     General Relativity, Vol. 3 (World Scientific, 2017).   [52] P. Romatschke, C.-W. Su, and R. Weller, Mass
+[31] D. F. Litim, Optimized renormalization group                from Nothing (2024), arXiv:2405.00088 [hep-ph].
+     flows, Phys. Rev. D 64, 105007 (2001), arXiv:hep-      [53] K. J. Costello, Quantizing local holomorphic field
+     th/0103195.                                                 theories on twistor space (2021), arXiv:2111.08879
+[32] D. V. Vassilevich, Heat kernel expansion: User’s            [hep-th].
+     manual, Phys. Rept. 388, 279 (2003), arXiv:hep-        [54] R. Bittleston, D. Skinner, and A. Sharma, Quan-
+     th/0306138.                                                 tizing the Non-linear Graviton, Commun. Math.
+[33] V. P. Gusynin, New Algorithm for Computing the              Phys. 403, 1543 (2023), arXiv:2208.12701 [hep-
+     Coefficients in the Heat Kernel Expansion, Phys.            th].
+     Lett. B 225, 233 (1989).                               [55] T. D. Lee and G. C. Wick, Negative Metric and
+[34] S. M. Christensen and M. J. Duff, New Gravita-              the Unitarity of the S Matrix, Nucl. Phys. B 9,
+     tional Index Theorems and Supertheorems, Nucl.              209 (1969).
+     Phys. B 154, 301 (1979).                               [56] T. D. Lee and G. C. Wick, Finite Theory of
+[35] D. Buttazzo, G. Degrassi, P. P. Giardino, G. F.             Quantum Electrodynamics, Phys. Rev. D 2, 1033
+     Giudice, F. Sala, A. Salvio, and A. Strumia, In-            (1970).
+     vestigating the near-criticality of the Higgs boson,   [57] N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and
+     JHEP 12, 089, arXiv:1307.3536 [hep-ph].                     I. T. Todorov, eds., General Principles of Quan-
+[36] S. Navas et al. (Particle Data Group), Review of            tum Field Theory, Mathematical Physics and Ap-
+     particle physics, Phys. Rev. D 110, 030001 (2024).          plied Mathematics, Vol. 10 (Springer, 1990).
+[37] L. Canetti, M. Drewes, T. Frossard, and M. Sha-        [58] S. W. Hawking and T. Hertog, Living with ghosts,
+     poshnikov, Dark Matter, Baryogenesis and Neu-               Phys. Rev. D 65, 103515 (2002), arXiv:hep-
+     trino Oscillations from Right Handed Neutrinos,             th/0107088.
+     Phys. Rev. D 87, 093006 (2013), arXiv:1208.4607        [59] V. O. Rivelles, Triviality of higher derivative the-
+     [hep-ph].                                                   ories, Phys. Lett. B 577, 137 (2003), arXiv:hep-
+                                                                 th/0304073.
+                                                                                                              7
+
+[60] C. M. Bender and P. D. Mannheim, No-ghost                171601 (2019), arXiv:1908.04170 [hep-th].
+     theorem for the fourth-order derivative Pais-       [65] J. F. Donoghue and G. Menezes, Ostrograd-
+     Uhlenbeck oscillator model, Phys. Rev. Lett. 100,        sky instability can be overcome by quantum
+     110402 (2008), arXiv:0706.0207 [hep-th].                 physics, Phys. Rev. D 104, 045010 (2021),
+[61] A. Salvio and A. Strumia, Quantum mechanics              arXiv:2105.00898 [hep-th].
+     of 4-derivative theories, Eur. Phys. J. C 76, 227   [66] J. F. Donoghue and G. Menezes, Causality and
+     (2016), arXiv:1512.01237 [hep-th].                       gravity, JHEP 11, 010, arXiv:2106.05912 [hep-th].
+[62] J. F. Donoghue, Quartic propagators, negative       [67] A. A. Tseytlin, Comments on a 4-derivative scalar
+     norms and the physical spectrum, Phys. Rev. D            theory in 4 dimensions, Theor. Math. Phys. 217,
+     96, 044007 (2017), arXiv:1704.01533 [hep-th].            1969 (2023), arXiv:2212.10599 [hep-th].
+[63] J. F. Donoghue and G. Menezes, Unitarity, sta-      [68] J.-L. Lehners and K. S. Stelle, Higher-order grav-
+     bility and loops of unstable ghosts, Phys. Rev. D        ity, finite action, and a safe beginning for the
+     100, 105006 (2019), arXiv:1908.02416 [hep-th].           universe, Eur. Phys. J. Plus 139, 380 (2024),
+[64] J. F. Donoghue and G. Menezes, Arrow of Causal-          arXiv:2312.14048 [hep-th].
+     ity and Quantum Gravity, Phys. Rev. Lett. 123,
+

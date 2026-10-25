@@ -1,0 +1,15 @@
+# Large receipts left in the clone (openai-math/research), > 2 MB, with sha256 (2026-10-25)
+
+fe00cdfcc7178eeee55d003ab3abaae20730449fb849a714f2ee97f720ad514b  sage_2026-10-24/pontryagin_index/pencil_level_50021.npz
+2e9853895ae0b64b937c9d9cf59d910765e0e8deae85adae82f5905398d66f97  sage_2026-10-24/pontryagin_index/pencil_level_20021.npz
+6ee88cc2cacf2fc2893118e34a0b02c799c8b5ea83839d0cdae7f1bf84b01e74  sage_2026-10-24/brandt_rows/rows_50021.npz
+3686975aff02f225031c16f00a8974e1dbff6b31f88fca5904e06791907a4cb1  sage_2026-10-24/brandt_rows/data_50021.json
+8de27896eb9007e9b73a9bfcc200c17bf97691bd8b11e937c58a0adf07c6c377  sage_2026-10-24/brandt_rows/data_20021.json
+c78a1e0e8164b01100cee81b294c8a83f0d079417ce391d3b9b73c9ad9c21e4e  sage_2026-10-24/hb_region/hbgrid_5003.npz
+e337b58a5174900777907ef6ea9b05ee259a66255456c2814dc7bf96e4e8ac52  sage_2026-10-24/hb_region/hbgrid_20021.npz
+04596dda9408fabf355dca75360f2dd3a5add5e32bce810babeebd8b89b9c109  sage_2026-10-24/hb_region/hbgrid_50021.npz
+2b1ab0b87e047bd496c09b5a7e87a2b633eead80e6d730db7da7ea7056ea6f51  sage_2026-10-24/forward_zeros/grid_50021.npz
+3ba862d10526240c4a5a8b0888dcfbd9fd4f5f543ecf84b88c5e606eb2ec6e25  sage_2026-10-24/forward_zeros/grid_20021.npz
+af9b8968dc929cde8cc3dd737cbd3ddb1e62e65dd1eb6a27e2a2fec1117e279f  sage_2026-10-24/forward_zeros/grid_5003.npz
+3c62cd2f093229e6c0dc1f237437b53f1ec51dd9edb2a81199165fa5934fcc1f  sage_2026-10-24/find_v/fv_level_5003.npz
+399d9657f373f0a401ad0bef193b2c9120f72f6c4ee82c60dd89e3786cf1bbe2  sage_2026-10-24/find_v/fv_level_20021.npz

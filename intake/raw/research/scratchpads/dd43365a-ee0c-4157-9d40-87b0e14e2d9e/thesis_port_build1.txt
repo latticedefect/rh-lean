@@ -1,0 +1,184 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+✔ [3829/3858] Built OAI.Thesis.RHProof.Substrate (5.0s)
+⚠ [3830/3858] Built OAI.Thesis.RHProof.GraphRH (5.3s)
+warning: OAI/Thesis/RHProof/GraphRH.lean:31:47: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3831/3858] Built OAI.Thesis.RHProof.OS3 (5.6s)
+✔ [3832/3858] Built OAI.Thesis.RHProof.FunctionalEquation (5.7s)
+✔ [3833/3858] Built OAI.Thesis.RHProof.ThroatMeasure (5.6s)
+✔ [3834/3858] Built OAI.Thesis.RHProof.LogDictionary (5.6s)
+✔ [3835/3858] Built OAI.Thesis.RHProof.QuartetForcing (5.7s)
+✖ [3836/3858] Building OAI.Thesis.RHProof.BW32Rootless (5.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/Thesis/RHProof/BW32Rootless.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Thesis/RHProof/BW32Rootless.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Thesis/RHProof/BW32Rootless.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Thesis/RHProof/BW32Rootless.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Thesis/RHProof/BW32Rootless.setup.json --json
+error: OAI/Thesis/RHProof/BW32Rootless.lean:52:6: Function expected at
+  ModularForm.dimension_level_one 16 ?m.14
+but this term has type
+  Module.rank ℂ (ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range ↑16) =
+    ↑(if 16 ≡ 2 [MOD 12] then 16 / 12 else 16 / 12 + 1)
+
+Note: Expected a function because this term is being applied to the argument
+  ⟨8, by norm_num⟩
+error: OAI/Thesis/RHProof/BW32Rootless.lean:51:77: unsolved goals
+⊢ Module.rank ℂ (ModularForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma 1)) ↑16) = 2
+⚠ [3840/3858] Built OAI.Thesis.RHProof.Prolate (5.8s)
+warning: OAI/Thesis/RHProof/Prolate.lean:114:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Prolate.lean:124:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Prolate.lean:132:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Prolate.lean:142:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Prolate.lean:240:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3841/3858] Built OAI.Thesis.RHProof.LeeYang (3.6s)
+✔ [3842/3858] Built OAI.Thesis.RHProof.WeilReduction (3.9s)
+⚠ [3844/3858] Built OAI.Thesis.RHProof.GramPoints (3.7s)
+warning: OAI/Thesis/RHProof/GramPoints.lean:79:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: OAI/Thesis/RHProof/GramPoints.lean:86:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: OAI/Thesis/RHProof/GramPoints.lean:112:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+⚠ [3845/3858] Built OAI.Thesis.RHProof.Sonin (3.7s)
+warning: OAI/Thesis/RHProof/Sonin.lean:122:7: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Sonin.lean:122:22: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Sonin.lean:151:7: Variable name `S` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _S
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/Sonin.lean:151:22: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3846/3858] Built OAI.Thesis.RHProof.Metaplectic (3.6s)
+warning: OAI/Thesis/RHProof/Metaplectic.lean:132:7: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3847/3858] Built OAI.Thesis.RHProof.ZeroFreeRegion (4.0s)
+⚠ [3848/3858] Built OAI.Thesis.RHProof.LeeYangProof (2.8s)
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:389:40: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:390:5: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:390:20: Variable name `hreal` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hreal
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:391:5: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:391:18: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:465:6: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:465:8: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/Thesis/RHProof/LeeYangProof.lean:465:10: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3849/3858] Built OAI.Thesis.RHProof.Transport (3.7s)
+✔ [3850/3858] Built OAI.Thesis.RHProof.CCMDiscretization (3.8s)
+✔ [3851/3858] Built OAI.Thesis.RHProof.Connes (3.8s)
+✔ [3852/3858] Built OAI.Thesis.RHProof.Pincer (3.9s)
+✔ [3853/3858] Built OAI.Thesis.RHProof.EulerProduct (3.9s)
+✔ [3854/3858] Built OAI.Thesis.RHProof.GoldenEigenform (2.1s)
+✔ [3855/3858] Built OAI.Thesis.RHProof.SumOfSquares (2.2s)
+⚠ [3856/3858] Built OAI.Thesis.RHProof.SchurClosure (2.2s)
+warning: OAI/Thesis/RHProof/SchurClosure.lean:83:43: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- OAI.Thesis.RHProof.BW32Rootless
+error: build failed

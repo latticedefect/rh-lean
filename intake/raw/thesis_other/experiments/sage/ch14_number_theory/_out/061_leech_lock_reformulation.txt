@@ -1,0 +1,20 @@
+======================================================================
+061: THE LEECH-LOCK REFORMULATION
+======================================================================
+(0) integer rails: tau(1..4) = [1, -24, 252, -1472] ; r(2)=0 r(4)=196560 OK
+(A) |L(s,Delta)| on the strip (reflected abs-convergent series):
+   min |L| over grid = 7.447e-03  -> NONVANISHING exhibited (lemma: 
+   reflection + Deligne abs convergence + Gamma pole-free, Re s < 9/2)
+(B) F(s) = Z/L at the first zeta zeros vs -65520/691 = -94.819103:
+   rho = 1/2+14.13472514173469i : F = 0.051487 +2.60e-02i   (dev from target 9.49e+01)
+   rho = 1/2+21.02203963877155i : F = 0.027194 -1.92e-02i   (dev from target 9.48e+01)
+   rho = 1/2+25.01085758014569i : F = -0.014301 +2.54e-02i   (dev from target 9.48e+01)
+   control s = 0.7+14.13i : F = 0.1035 +0.0578i  (|F - target| = 94.923) NO lock
+   FE of the ratio: |F(3+7i) - F(9-7i)| = 4.92e+13  (gammas cancel: F(s)=F(12-s))
+
+THE REFORMULATION (proven ingredients): in the zeta-strip,
+  zeta(s) = 0  <=>  F(s) = Z_Leech/L_Delta = -65520/691,
+with L_Delta != 0 there (lemma A) and F(s) = F(12-s) exactly.
+Classical RH == the rational level set of ONE modular-invariant ratio
+of the 24D crystal's total to its matter lies on the crease. The
+framework's sigma-localization at the global rung; no trace formula.

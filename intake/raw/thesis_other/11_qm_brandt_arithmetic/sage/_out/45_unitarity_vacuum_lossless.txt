@@ -1,0 +1,24 @@
+============================================================================
+ P3: the QG unitarity triad -- 'the vacuum is lossless' on B_2(167)
+============================================================================
+
+ (1) interior mixing time = the Banach renormalization cycle:
+     K_Banach = 3/(Z_A*beta_0)^2 = 3/132^2 = 1/5808 = 1.722e-04 (Ch6, Lean alpha_iteration)
+     tau_mix = -log K = log(5808) = 8.6670
+     Banach steps to 15-digit alpha ~ 8.90 (Ch10 10.1.5) -> match 2.6%   [Ch13-RAW: BH tau_mix]
+
+ (2) BELL IS DELIGNE -- Tsirelson bound = Ramanujan bound:
+     Tsirelson |S_CHSH| <= 2 sqrt2 = 2.82843
+     Ramanujan |lambda_cusp| <= 2 sqrt q = 2.82843  (same number) ? True
+     actual max |lambda_cusp| on B_2(167) = 2.63933 <= 2.82843 (Deligne holds) ? True
+
+ (3) decoherence rate = the YM mass gap:
+     mass gap Delta(q=2) = (q+1) - 2 sqrt q = 3 - 2 sqrt2 = 0.17157
+     cuspidal decay per step (sqrt q/(q+1)) = sqrt2/3 = 0.47140
+     gap between Eisenstein (lambda=3) and top cuspidal (2.6393) = 0.36067
+
+  SOLID: K=1/5808 (Ch6/Lean), the Ramanujan bound 2 sqrt2 holds on the actual spectrum,
+  the mass gap 3-2 sqrt2.  These three say the discrete QG is unitary/information-preserving
+  (slow mixing, bounded correlations, a spectral gap).  IDENTIFICATION (Ch13-RAW): the match
+  to BH's interior mixing time tau_mix.
+============================================================================

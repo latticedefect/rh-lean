@@ -1,0 +1,78 @@
+166_section2_ghost_observable: exact finite Brandt-space checks
+/Users/tbids/Projects/New Physics/thesis_final/notes/Turok Correspondance/notebooks/166_section2_ghost_observable.sage.py:11: DeprecationWarning: Use sage.version instead.
+See https://github.com/sagemath/sage/issues/39015 for details.
+  print("Sage version:", version())
+Sage version: SageMath version 10.7, Release Date: 2025-08-09
+B, acting on column vectors in the returned Brandt basis:
+[1 2 0 0 0 0 0 0 0 0 0 0 0 0 0]
+[1 0 1 1 0 0 0 0 0 0 0 0 0 0 0]
+[0 1 0 0 0 0 0 0 0 1 0 1 0 0 0]
+[0 1 0 0 1 0 1 0 0 0 0 0 0 0 0]
+[0 0 0 1 0 1 0 0 1 0 0 0 0 0 0]
+[0 0 0 0 1 0 1 0 0 0 1 0 0 0 0]
+[0 0 0 1 0 1 0 1 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 1 0 1 0 0 0 0 1 0]
+[0 0 0 0 1 0 0 1 0 0 0 0 0 1 0]
+[0 0 1 0 0 0 0 0 0 0 1 0 1 0 0]
+[0 0 0 0 0 1 0 0 0 1 0 0 0 0 1]
+[0 0 3 0 0 0 0 0 0 0 0 0 0 0 0]
+[0 0 0 0 0 0 0 0 0 1 0 0 2 0 0]
+[0 0 0 0 0 0 0 1 1 0 0 0 0 0 1]
+[0 0 0 0 0 0 0 0 0 0 1 0 0 1 1]
+pi = (3/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 6/83, 2/83, 6/83, 6/83, 6/83)
+G = diag(pi); K = G*B is the rational indefinite metric
+Characteristic polynomial: (spectral_parameter - 3) * (spectral_parameter^2 + spectral_parameter - 1) * (spectral_parameter^12 - 2*spectral_parameter^11 - 17*spectral_parameter^10 + 33*spectral_parameter^9 + 103*spectral_parameter^8 - 189*spectral_parameter^7 - 277*spectral_parameter^6 + 447*spectral_parameter^5 + 363*spectral_parameter^4 - 433*spectral_parameter^3 - 205*spectral_parameter^2 + 120*spectral_parameter + 9)
+Certified inertia: (8, 7, 0)
+Certified root enclosures, for identification only:
+-2.54891552129171141790721?
+-2.43034756524979716846130?
+-1.618033988749894848204587?
+-1.326316314479188719349613?
+-1.189287464491138649675930?
+-0.977398417841586001074904?
+-0.0682495833554140058315043?
+0.466291076803051428432475?
+0.618033988749894848204587?
+1.55935267682726334305371?
+1.604237606978819687895542?
+1.85970749282727414087819?
+2.41159933378100052676373?
+2.63932667949142683527684?
+3
+Exact eigenvalue: 3
+Exact unnormalised column v: (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+Exact indefinite norm v^T K v: 3
+Exact eigenvalue: 1/2*sqrt5 - 1/2
+Exact unnormalised column v: (0, 0, 0, 0, 1, 0, -1, -1/2*sqrt5 + 1/2, 1/2*sqrt5 - 1/2, 0, 0, 0, 0, 0, 0)
+Exact indefinite norm v^T K v: 18/83*sqrt5 - 30/83
+Exact eigenvalue: -1/2*sqrt5 - 1/2
+Exact unnormalised column v: (0, 0, 0, 0, 1, 0, -1, 1/2*sqrt5 + 1/2, -1/2*sqrt5 - 1/2, 0, 0, 0, 0, 0, 0)
+Exact indefinite norm v^T K v: -18/83*sqrt5 - 30/83
+E columns = v/sqrt(abs(v^T K v)); E^T K E = diag(1,1,-1)
+L = diag(1,1,-1) E^T K; R = E L has rank 3; wild complement rank 12
+Full J_B = sum_{lambda: charpoly(lambda)=0} sign(lambda) P_lambda(B)
+P_lambda(B) = (charpoly(t)/(t-lambda))(B)/charpoly'(lambda)
+Exact restriction J_B R = E diag(1,1,-1) L; no wild splitting field constructed
+Observable O = E (e_01 + e_10) L: O^sharp=O, [O,J_B]=0, [O,B]!=0
+tr(O^sharp O) = 2: a weight, NOT a normalized probability
+O has exact spectral projections (O^2+O)/2, (O^2-O)/2, I-O^2
+Chosen finite gate W = (I-R)+E Rot L; W^sharp W = I, [W,J_B]=0, [W,B]!=0
+Rot = [(4/5, -3/5, 0), (3/5, 4/5, 0), (0, 0, 1)]
+A = P_golden+ W P_photon = (3/5) E e_10 L
+tr(A^sharp A) = 9/25 ; tr(P_in) = 1
+Complete outgoing weights = [16/25, 9/25, 0, 0] ; sum = 1
+In letter coordinates S=G^(1/2) B G^(-1/2), A_S=G^(1/2) A G^(-1/2)
+A_S^sharp = S^(-1) A_S^* S verified, and is NOT A_S^*
+Incorrect Euclidean weight = (9/25)*3/lambda_plus > 1; correct weight = 9/25
+Opposite-sign gate Z: Z^sharp Z=I, but outgoing weights = [25/16, 0, -9/16, 0]
+Negative transition weight -9/16: pseudo-unitarity alone does NOT give positivity
+Opposite-sign self-adjoint O_bad = E(e_20-e_02)L has weight -2
+Weak example: A_weak=A+C, C=E(e_01+e_21)L != 0, C^sharp C=0, tr(A^sharp C)=0
+[A_weak,J_B]!=0 but tr(A_weak^sharp A_weak)=9/25
+Canonical even/odd weights are 34/25 and -1: C is not purely ghost-odd
+A_weak is an algebraic weak-symmetry example, NOT an identified physical transition
+Conditional on V(t)=exp(-itB), +/- positive superposition transition weight
+is sin^2((3-lambda_plus)*t/2), exactly 1/2 at t=3*pi/(2*(3-lambda_plus))
+The block diag(i,1) checks the relative phase; common phase cancels in the trace
+No physical measurement/state selection or interacting QFT has been derived
+ALL ASSERTIONS PASSED

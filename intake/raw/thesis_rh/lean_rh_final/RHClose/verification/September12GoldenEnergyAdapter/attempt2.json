@@ -1,0 +1,22 @@
+[
+  {
+    "module": "HeckeEnergyGram",
+    "exit_code": 1,
+    "memory_mib": 6144,
+    "threads": 2,
+    "source_sha256": "476109fbe6705495f3bef235e17e372c8b27461c207ed4d41b633b21c83bcc12",
+    "log": "RHClose/verification/September12GoldenEnergyAdapter/HeckeEnergyGram.attempt2.log",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M6144",
+      "-o",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.olean",
+      "-i",
+      ".lake/build/lib/lean/RHClose/HeckeEnergyGram.ilean",
+      "RHClose/HeckeEnergyGram.lean"
+    ]
+  }
+]

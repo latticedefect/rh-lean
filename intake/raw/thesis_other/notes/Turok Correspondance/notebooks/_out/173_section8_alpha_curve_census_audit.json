@@ -1,0 +1,5699 @@
+{
+  "repeated_root_levels": [
+    113,
+    227,
+    251,
+    307,
+    347
+  ],
+  "digit_system": {
+    "matrix": [
+      [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "-1",
+        "1",
+        "-1",
+        "1",
+        "-1",
+        "1",
+        "-1",
+        "1"
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      [
+        "1",
+        "-2",
+        "3",
+        "-4",
+        "5",
+        "-6",
+        "7",
+        "-8"
+      ],
+      [
+        "0",
+        "-1",
+        "0",
+        "1",
+        "0",
+        "-1",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "0",
+        "-1",
+        "0",
+        "1",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "determinant": "-768",
+    "rhs": [
+      "32",
+      "122",
+      "243",
+      "-625",
+      "-145",
+      "-147",
+      "28",
+      "-125"
+    ],
+    "digits": [
+      "1",
+      "-2",
+      "16",
+      "-8",
+      "-97",
+      "113",
+      "35",
+      "-26"
+    ],
+    "delta": "22747610304954587/5503765708800000000",
+    "homogeneous_vanishing_polynomial": "variable^8 + variable^7 - variable^5 - 2*variable^4 - variable^3 + variable + 1"
+  },
+  "alpha_fixed_inputs_census": [
+    {
+      "level": 167,
+      "dimension": 15,
+      "fixed_point": "137.03599908399999785001934596268",
+      "sigma_2018": -1.0238003114463434e-07,
+      "golden_factor": true
+    },
+    {
+      "level": 199,
+      "dimension": 17,
+      "fixed_point": "137.03621440148566167198187618993",
+      "sigma_2018": 10253.213602936761,
+      "golden_factor": true
+    },
+    {
+      "level": 223,
+      "dimension": 19,
+      "fixed_point": "137.03674467389951064777331778037",
+      "sigma_2018": 35504.280929078464,
+      "golden_factor": false
+    },
+    {
+      "level": 103,
+      "dimension": 9,
+      "fixed_point": "137.03514708537136775013343718015",
+      "sigma_2018": -40571.363268202374,
+      "golden_factor": false
+    },
+    {
+      "level": 271,
+      "dimension": 23,
+      "fixed_point": "137.03717063345567349557424473226",
+      "sigma_2018": 55788.06931778551,
+      "golden_factor": false
+    },
+    {
+      "level": 47,
+      "dimension": 5,
+      "fixed_point": "137.03439917434288079281835266177",
+      "sigma_2018": -76186.17414853368,
+      "golden_factor": false
+    },
+    {
+      "level": 31,
+      "dimension": 3,
+      "fixed_point": "137.03397427790992425866136302998",
+      "sigma_2018": -96419.33762265435,
+      "golden_factor": false
+    },
+    {
+      "level": 311,
+      "dimension": 27,
+      "fixed_point": "137.03812683835063062136953894055",
+      "sigma_2018": 101321.63574431531,
+      "golden_factor": false
+    },
+    {
+      "level": 367,
+      "dimension": 31,
+      "fixed_point": "137.03866396311499099713612298905",
+      "sigma_2018": 126899.00547576176,
+      "golden_factor": false
+    },
+    {
+      "level": 383,
+      "dimension": 33,
+      "fixed_point": "137.03887693203088709846776021250",
+      "sigma_2018": 137040.38242319517,
+      "golden_factor": true
+    },
+    {
+      "level": 397,
+      "dimension": 33,
+      "fixed_point": "137.03162739468488326635977172646",
+      "sigma_2018": -208175.68167222542,
+      "golden_factor": false
+    },
+    {
+      "level": 349,
+      "dimension": 29,
+      "fixed_point": "137.03077524259859676110258330144",
+      "sigma_2018": -248754.35244777327,
+      "golden_factor": false
+    },
+    {
+      "level": 307,
+      "dimension": 26,
+      "fixed_point": "137.03056224619874189140414383385",
+      "sigma_2018": -258897.03815514804,
+      "golden_factor": false
+    },
+    {
+      "level": 283,
+      "dimension": 24,
+      "fixed_point": "137.03024500761065187930769450670",
+      "sigma_2018": -274003.63758800575,
+      "golden_factor": false
+    },
+    {
+      "level": 293,
+      "dimension": 25,
+      "fixed_point": "137.03024497439423977599730902717",
+      "sigma_2018": -274005.2193219154,
+      "golden_factor": false
+    },
+    {
+      "level": 269,
+      "dimension": 23,
+      "fixed_point": "137.03013852464162250356928461596",
+      "sigma_2018": -279074.2551608332,
+      "golden_factor": false
+    },
+    {
+      "level": 251,
+      "dimension": 22,
+      "fixed_point": "137.03003435249046183373695150306",
+      "sigma_2018": -284034.8337875317,
+      "golden_factor": true
+    },
+    {
+      "level": 227,
+      "dimension": 20,
+      "fixed_point": "137.02949936194973180361677207360",
+      "sigma_2018": -309510.57382229506,
+      "golden_factor": false
+    },
+    {
+      "level": 229,
+      "dimension": 19,
+      "fixed_point": "137.02918212592924985715100516741",
+      "sigma_2018": -324617.05098810204,
+      "golden_factor": false
+    },
+    {
+      "level": 173,
+      "dimension": 15,
+      "fixed_point": "137.02864487993082014607444535561",
+      "sigma_2018": -350200.1937704692,
+      "golden_factor": false
+    },
+    {
+      "level": 181,
+      "dimension": 15,
+      "fixed_point": "137.02854297840795814543507907374",
+      "sigma_2018": -355052.6472400883,
+      "golden_factor": false
+    },
+    {
+      "level": 157,
+      "dimension": 13,
+      "fixed_point": "137.02843419208434638146542144696",
+      "sigma_2018": -360232.94836445805,
+      "golden_factor": false
+    },
+    {
+      "level": 131,
+      "dimension": 12,
+      "fixed_point": "137.02843191526050237452791388319",
+      "sigma_2018": -360341.368547506,
+      "golden_factor": false
+    },
+    {
+      "level": 139,
+      "dimension": 12,
+      "fixed_point": "137.02811459012156110195654135196",
+      "sigma_2018": -375452.0894494713,
+      "golden_factor": false
+    },
+    {
+      "level": 101,
+      "dimension": 9,
+      "fixed_point": "137.02789929021396517598785146091",
+      "sigma_2018": -385704.4660016583,
+      "golden_factor": false
+    },
+    {
+      "level": 83,
+      "dimension": 8,
+      "fixed_point": "137.02758430348165412266112347437",
+      "sigma_2018": -400703.83420694654,
+      "golden_factor": false
+    },
+    {
+      "level": 59,
+      "dimension": 6,
+      "fixed_point": "137.02747315857258029758314186268",
+      "sigma_2018": -405996.44892474776,
+      "golden_factor": false
+    },
+    {
+      "level": 61,
+      "dimension": 5,
+      "fixed_point": "137.02694513749198584956096989297",
+      "sigma_2018": -431140.3099054357,
+      "golden_factor": false
+    },
+    {
+      "level": 13,
+      "dimension": 1,
+      "fixed_point": "137.02651672961285004354769540808",
+      "sigma_2018": -451540.6851023789,
+      "golden_factor": false
+    },
+    {
+      "level": 19,
+      "dimension": 2,
+      "fixed_point": "137.02651672961285004354769540808",
+      "sigma_2018": -451540.6851023789,
+      "golden_factor": false
+    },
+    {
+      "level": 359,
+      "dimension": 31,
+      "fixed_point": "137.02406443762392736797241882973",
+      "sigma_2018": -568316.4940986967,
+      "golden_factor": false
+    },
+    {
+      "level": 353,
+      "dimension": 30,
+      "fixed_point": "137.02374483502822641953027463210",
+      "sigma_2018": -583535.6653225515,
+      "golden_factor": false
+    },
+    {
+      "level": 313,
+      "dimension": 26,
+      "fixed_point": "137.02321453133723239314228893628",
+      "sigma_2018": -608788.2220365527,
+      "golden_factor": false
+    },
+    {
+      "level": 263,
+      "dimension": 23,
+      "fixed_point": "137.02257527263070337492204660170",
+      "sigma_2018": -639229.1128236488,
+      "golden_factor": false
+    },
+    {
+      "level": 239,
+      "dimension": 21,
+      "fixed_point": "137.02246645014278818645167269689",
+      "sigma_2018": -644411.1360577054,
+      "golden_factor": false
+    },
+    {
+      "level": 257,
+      "dimension": 22,
+      "fixed_point": "137.02246412920015511104546509773",
+      "sigma_2018": -644521.6571354709,
+      "golden_factor": false
+    },
+    {
+      "level": 241,
+      "dimension": 20,
+      "fixed_point": "137.02204262967979658261430814211",
+      "sigma_2018": -664593.0628668295,
+      "golden_factor": false
+    },
+    {
+      "level": 191,
+      "dimension": 17,
+      "fixed_point": "137.02182723464856438260522413849",
+      "sigma_2018": -674849.9691159818,
+      "golden_factor": true
+    },
+    {
+      "level": 151,
+      "dimension": 13,
+      "fixed_point": "137.02086834351362027407713487475",
+      "sigma_2018": -720511.4517323679,
+      "golden_factor": false
+    },
+    {
+      "level": 127,
+      "dimension": 11,
+      "fixed_point": "137.02076180353050423507152809034",
+      "sigma_2018": -725584.7842617031,
+      "golden_factor": false
+    },
+    {
+      "level": 89,
+      "dimension": 8,
+      "fixed_point": "137.02044457142321107079564202175",
+      "sigma_2018": -740691.0750851871,
+      "golden_factor": false
+    },
+    {
+      "level": 97,
+      "dimension": 8,
+      "fixed_point": "137.02033571879913237899480480566",
+      "sigma_2018": -745874.5333746487,
+      "golden_factor": false
+    },
+    {
+      "level": 71,
+      "dimension": 7,
+      "fixed_point": "137.02022678758454985620368565873",
+      "sigma_2018": -751061.7340690545,
+      "golden_factor": false
+    },
+    {
+      "level": 73,
+      "dimension": 6,
+      "fixed_point": "137.02001607005025396384343364042",
+      "sigma_2018": -761095.9023688589,
+      "golden_factor": false
+    },
+    {
+      "level": 79,
+      "dimension": 7,
+      "fixed_point": "137.01991178127938476481002583410",
+      "sigma_2018": -766062.0343150112,
+      "golden_factor": false
+    },
+    {
+      "level": 41,
+      "dimension": 4,
+      "fixed_point": "137.01980067358773919325932401765",
+      "sigma_2018": -771352.8767743241,
+      "golden_factor": false
+    },
+    {
+      "level": 23,
+      "dimension": 3,
+      "fixed_point": "137.01937794165997746605824241752",
+      "sigma_2018": -791482.9685725016,
+      "golden_factor": true
+    },
+    {
+      "level": 17,
+      "dimension": 2,
+      "fixed_point": "137.01927257456664474913376180914",
+      "sigma_2018": -796500.4492073929,
+      "golden_factor": false
+    },
+    {
+      "level": 389,
+      "dimension": 33,
+      "fixed_point": "137.01703337341428259655858063740",
+      "sigma_2018": -903129.0755103525,
+      "golden_factor": false
+    },
+    {
+      "level": 373,
+      "dimension": 31,
+      "fixed_point": "137.01660480733259693302780700031",
+      "sigma_2018": -923536.9841620508,
+      "golden_factor": false
+    },
+    {
+      "level": 379,
+      "dimension": 32,
+      "fixed_point": "137.01660479638828627151830218577",
+      "sigma_2018": -923537.5053197014,
+      "golden_factor": false
+    },
+    {
+      "level": 347,
+      "dimension": 30,
+      "fixed_point": "137.01639172298625373890512591244",
+      "sigma_2018": -933683.857797441,
+      "golden_factor": false
+    },
+    {
+      "level": 331,
+      "dimension": 28,
+      "fixed_point": "137.01596550490580123059930826528",
+      "sigma_2018": -953979.9568666081,
+      "golden_factor": false
+    },
+    {
+      "level": 317,
+      "dimension": 27,
+      "fixed_point": "137.01585663324194516818752907822",
+      "sigma_2018": -959164.3218121348,
+      "golden_factor": false
+    },
+    {
+      "level": 277,
+      "dimension": 23,
+      "fixed_point": "137.01532621347391112466733428352",
+      "sigma_2018": -984422.4060042321,
+      "golden_factor": false
+    },
+    {
+      "level": 179,
+      "dimension": 16,
+      "fixed_point": "137.01436729276710505454898445606",
+      "sigma_2018": -1030085.2968045212,
+      "golden_factor": false
+    },
+    {
+      "level": 211,
+      "dimension": 18,
+      "fixed_point": "137.01436489177327276290425727289",
+      "sigma_2018": -1030199.6298441541,
+      "golden_factor": false
+    },
+    {
+      "level": 197,
+      "dimension": 17,
+      "fixed_point": "137.01426065924978909593115561258",
+      "sigma_2018": -1035163.0833433764,
+      "golden_factor": false
+    },
+    {
+      "level": 163,
+      "dimension": 14,
+      "fixed_point": "137.01393873889004513969921280935",
+      "sigma_2018": -1050492.6242835647,
+      "golden_factor": false
+    },
+    {
+      "level": 149,
+      "dimension": 13,
+      "fixed_point": "137.01383450487873253436839421826",
+      "sigma_2018": -1055456.1486317841,
+      "golden_factor": false
+    },
+    {
+      "level": 107,
+      "dimension": 10,
+      "fixed_point": "137.01319512865190978246111447086",
+      "sigma_2018": -1085902.6356233438,
+      "golden_factor": true
+    },
+    {
+      "level": 109,
+      "dimension": 9,
+      "fixed_point": "137.01287544184555638490075197655",
+      "sigma_2018": -1101125.8168782673,
+      "golden_factor": false
+    },
+    {
+      "level": 67,
+      "dimension": 6,
+      "fixed_point": "137.01266237910230107851682353453",
+      "sigma_2018": -1111271.6617951868,
+      "golden_factor": true
+    },
+    {
+      "level": 53,
+      "dimension": 5,
+      "fixed_point": "137.01234499805569754509310441536",
+      "sigma_2018": -1126385.0449667836,
+      "golden_factor": false
+    },
+    {
+      "level": 43,
+      "dimension": 4,
+      "fixed_point": "137.01234498690753787361350493234",
+      "sigma_2018": -1126385.57583153,
+      "golden_factor": false
+    },
+    {
+      "level": 29,
+      "dimension": 3,
+      "fixed_point": "137.01223614908927918245473619627",
+      "sigma_2018": -1131568.3290819437,
+      "golden_factor": false
+    },
+    {
+      "level": 11,
+      "dimension": 2,
+      "fixed_point": "137.01213189877339046107738047849",
+      "sigma_2018": -1136532.6298385495,
+      "golden_factor": false
+    },
+    {
+      "level": 37,
+      "dimension": 3,
+      "fixed_point": "137.01213189877339046107738047849",
+      "sigma_2018": -1136532.6298385495,
+      "golden_factor": false
+    },
+    {
+      "level": 337,
+      "dimension": 28,
+      "fixed_point": "137.00882704097903421428486138872",
+      "sigma_2018": -1293906.8105221803,
+      "golden_factor": false
+    },
+    {
+      "level": 281,
+      "dimension": 24,
+      "fixed_point": "137.00829191799476086935086282630",
+      "sigma_2018": -1319388.8573923395,
+      "golden_factor": false
+    },
+    {
+      "level": 233,
+      "dimension": 20,
+      "fixed_point": "137.00743698677385121932265798519",
+      "sigma_2018": -1360099.8679118466,
+      "golden_factor": false
+    },
+    {
+      "level": 193,
+      "dimension": 16,
+      "fixed_point": "137.00690415351031872104970045151",
+      "sigma_2018": -1385472.8804610132,
+      "golden_factor": false
+    },
+    {
+      "level": 137,
+      "dimension": 12,
+      "fixed_point": "137.00616278638988846161074715362",
+      "sigma_2018": -1420776.076671978,
+      "golden_factor": false
+    },
+    {
+      "level": 113,
+      "dimension": 10,
+      "fixed_point": "137.00584075075759414799031015949",
+      "sigma_2018": -1436111.106781231,
+      "golden_factor": false
+    }
+  ],
+  "alpha_within_recorded_bar": [
+    167
+  ],
+  "alpha_level_137": {
+    "no_digits": "137.00202980970895434409364450624",
+    "with_digits": "137.00616278638988846161074715362",
+    "factorization": "(variable - 3) * (variable^4 + 3*variable^3 - 4*variable - 1) * (variable^7 - 10*variable^5 + 28*variable^3 + 3*variable^2 - 19*variable - 7)",
+    "determinant_B": "-21"
+  },
+  "alpha_level_167": {
+    "no_digits": "137.03186702672552044813747760255",
+    "with_digits": "137.03599908399999785001934596268",
+    "factorization": "(variable - 3) * (variable^2 + variable - 1) * (variable^12 - 2*variable^11 - 17*variable^10 + 33*variable^9 + 103*variable^8 - 189*variable^7 - 277*variable^6 + 447*variable^5 + 363*variable^4 - 433*variable^3 - 205*variable^2 + 120*variable + 9)",
+    "determinant_B": "-27"
+  },
+  "mass_rows": [
+    {
+      "particle": "muon",
+      "level": 11,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.585495757907456916644",
+      "sigma": -31686.84438806221
+    },
+    {
+      "particle": "muon",
+      "level": 11,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.585495615335751094975",
+      "sigma": -31686.906375760394
+    },
+    {
+      "particle": "muon",
+      "level": 11,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.374189941107079621796",
+      "sigma": -123558.93864909581
+    },
+    {
+      "particle": "muon",
+      "level": 11,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.374189798820699265856",
+      "sigma": -123559.00051273945
+    },
+    {
+      "particle": "muon",
+      "level": 13,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.697772944053241547723",
+      "sigma": 17129.32350140937
+    },
+    {
+      "particle": "muon",
+      "level": 13,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.697772801329928255362",
+      "sigma": 17129.261447794892
+    },
+    {
+      "particle": "muon",
+      "level": 13,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.063470657099178751712",
+      "sigma": -258654.27952209619
+    },
+    {
+      "particle": "muon",
+      "level": 13,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.063470515232361499914",
+      "sigma": -258654.3412033211
+    },
+    {
+      "particle": "muon",
+      "level": 17,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.641378721941739287029",
+      "sigma": -7389.903503591614
+    },
+    {
+      "particle": "muon",
+      "level": 17,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.641378579294574904962",
+      "sigma": -7389.965524097867
+    },
+    {
+      "particle": "muon",
+      "level": 17,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.234062795480365007848",
+      "sigma": -184483.78457375435
+    },
+    {
+      "particle": "muon",
+      "level": 17,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.234062653383197820255",
+      "sigma": -184483.8463551314
+    },
+    {
+      "particle": "muon",
+      "level": 19,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.697772944053241547723",
+      "sigma": 17129.32350140937
+    },
+    {
+      "particle": "muon",
+      "level": 19,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.697772801329928255362",
+      "sigma": 17129.261447794892
+    },
+    {
+      "particle": "muon",
+      "level": 19,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.092388292446095168720",
+      "sigma": -246081.39458865428
+    },
+    {
+      "particle": "muon",
+      "level": 19,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.092388150540230540480",
+      "sigma": -246081.4562868563
+    },
+    {
+      "particle": "muon",
+      "level": 23,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.641923131057939812084",
+      "sigma": -7153.203887852255
+    },
+    {
+      "particle": "muon",
+      "level": 23,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.641922988410040316394",
+      "sigma": -7153.265908678123
+    },
+    {
+      "particle": "muon",
+      "level": 23,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.252216541585048247260",
+      "sigma": -176590.85148476163
+    },
+    {
+      "particle": "muon",
+      "level": 23,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.252216399463368123202",
+      "sigma": -176590.91327679646
+    },
+    {
+      "particle": "muon",
+      "level": 29,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.586036827994213623828",
+      "sigma": -31451.596524254946
+    },
+    {
+      "particle": "muon",
+      "level": 29,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.586036685421777197215",
+      "sigma": -31451.658512270784
+    },
+    {
+      "particle": "muon",
+      "level": 29,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.382995427385308546344",
+      "sigma": -119730.46635421367
+    },
+    {
+      "particle": "muon",
+      "level": 29,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.382995285087038174731",
+      "sigma": -119730.52822302688
+    },
+    {
+      "particle": "muon",
+      "level": 31,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.755235811951944799335",
+      "sigma": 42113.17910954122
+    },
+    {
+      "particle": "muon",
+      "level": 31,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.755235669151039608210",
+      "sigma": 42113.11702219113
+    },
+    {
+      "particle": "muon",
+      "level": 31,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "104.986332760649160013408",
+      "sigma": -292192.4953699304
+    },
+    {
+      "particle": "muon",
+      "level": 31,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "104.986332618886501778921",
+      "sigma": -292192.5570058688
+    },
+    {
+      "particle": "muon",
+      "level": 37,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.585495757907456916644",
+      "sigma": -31686.84438806221
+    },
+    {
+      "particle": "muon",
+      "level": 37,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.585495615335751094975",
+      "sigma": -31686.906375760394
+    },
+    {
+      "particle": "muon",
+      "level": 37,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.384262894422319840497",
+      "sigma": -119179.39372942616
+    },
+    {
+      "particle": "muon",
+      "level": 37,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.384262752122338012816",
+      "sigma": -119179.45559898348
+    },
+    {
+      "particle": "muon",
+      "level": 41,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.644104890854072475254",
+      "sigma": -6204.6126721424025
+    },
+    {
+      "particle": "muon",
+      "level": 41,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.644104748203226957352",
+      "sigma": -6204.674694249149
+    },
+    {
+      "particle": "muon",
+      "level": 41,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.266976832020815505374",
+      "sigma": -170173.33390399325
+    },
+    {
+      "particle": "muon",
+      "level": 41,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.266976689879204615534",
+      "sigma": -170173.39570469366
+    },
+    {
+      "particle": "muon",
+      "level": 43,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.586593652107194662637",
+      "sigma": -31209.499083828407
+    },
+    {
+      "particle": "muon",
+      "level": 43,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.586593509534006358476",
+      "sigma": -31209.56107217115
+    },
+    {
+      "particle": "muon",
+      "level": 43,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.391946979530083930628",
+      "sigma": -115838.48716083307
+    },
+    {
+      "particle": "muon",
+      "level": 43,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.391946837219726311142",
+      "sigma": -115838.5490349016
+    },
+    {
+      "particle": "muon",
+      "level": 47,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.757420772274251514347",
+      "sigma": 43063.16185837022
+    },
+    {
+      "particle": "muon",
+      "level": 47,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.757420629470395979351",
+      "sigma": 43063.09976973738
+    },
+    {
+      "particle": "muon",
+      "level": 47,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.059055920118255880704",
+      "sigma": -260573.73038336702
+    },
+    {
+      "particle": "muon",
+      "level": 47,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.059055778257399831983",
+      "sigma": -260573.79206200008
+    },
+    {
+      "particle": "muon",
+      "level": 53,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.586593677514631912716",
+      "sigma": -31209.48803711656
+    },
+    {
+      "particle": "muon",
+      "level": 53,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.586593534941443574248",
+      "sigma": -31209.550025459317
+    },
+    {
+      "particle": "muon",
+      "level": 53,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.402201838014822832324",
+      "sigma": -111379.85303703355
+    },
+    {
+      "particle": "muon",
+      "level": 53,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.402201695690618115217",
+      "sigma": -111379.91491712256
+    },
+    {
+      "particle": "muon",
+      "level": 59,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.702695217685039119293",
+      "sigma": 19269.442471756138
+    },
+    {
+      "particle": "muon",
+      "level": 59,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.702695074955079298986",
+      "sigma": 19269.380415251868
+    },
+    {
+      "particle": "muon",
+      "level": 59,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.198865876399152342315",
+      "sigma": -199786.79286993376
+    },
+    {
+      "particle": "muon",
+      "level": 59,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.198865734349511424851",
+      "sigma": -199786.8546306472
+    },
+    {
+      "particle": "muon",
+      "level": 61,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.699972082965292032326",
+      "sigma": 18085.470854474795
+    },
+    {
+      "particle": "muon",
+      "level": 61,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.699971940239009250796",
+      "sigma": 18085.40879956924
+    },
+    {
+      "particle": "muon",
+      "level": 61,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.174649278193475939517",
+      "sigma": -210315.7486115322
+    },
+    {
+      "particle": "muon",
+      "level": 61,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.174649136176534605368",
+      "sigma": -210315.81035802842
+    },
+    {
+      "particle": "muon",
+      "level": 67,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.588232676526350532994",
+      "sigma": -30496.879771151944
+    },
+    {
+      "particle": "muon",
+      "level": 67,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.588232533950949060200",
+      "sigma": -30496.94176045693
+    },
+    {
+      "particle": "muon",
+      "level": 67,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.409440271208531740288",
+      "sigma": -108232.7081702036
+    },
+    {
+      "particle": "muon",
+      "level": 67,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.409440128874552993515",
+      "sigma": -108232.77005454218
+    },
+    {
+      "particle": "muon",
+      "level": 71,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.646298197226670917637",
+      "sigma": -5251.001205795254
+    },
+    {
+      "particle": "muon",
+      "level": 71,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.646298054572863786223",
+      "sigma": -5251.063229189658
+    },
+    {
+      "particle": "muon",
+      "level": 71,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.322943208057232249923",
+      "sigma": -145840.12693163817
+    },
+    {
+      "particle": "muon",
+      "level": 71,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.322943065840050168767",
+      "sigma": -145840.18876519558
+    },
+    {
+      "particle": "muon",
+      "level": 73,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.645209531685436777688",
+      "sigma": -5724.334049810097
+    },
+    {
+      "particle": "muon",
+      "level": 73,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.645209389033099667342",
+      "sigma": -5724.396072565362
+    },
+    {
+      "particle": "muon",
+      "level": 73,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.304705517321910075964",
+      "sigma": -153769.55768612606
+    },
+    {
+      "particle": "muon",
+      "level": 73,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.304705375129354281399",
+      "sigma": -153769.6195089764
+    },
+    {
+      "particle": "muon",
+      "level": 79,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.644668947800728419114",
+      "sigma": -5959.3705214224265
+    },
+    {
+      "particle": "muon",
+      "level": 79,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.644668805149121257195",
+      "sigma": -5959.432543860323
+    },
+    {
+      "particle": "muon",
+      "level": 79,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.325675613794076582554",
+      "sigma": -144652.124437358
+    },
+    {
+      "particle": "muon",
+      "level": 79,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.325675471573204944001",
+      "sigma": -144652.18627251958
+    },
+    {
+      "particle": "muon",
+      "level": 83,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.703258758604006672658",
+      "sigma": 19514.460262611596
+    },
+    {
+      "particle": "muon",
+      "level": 83,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.703258615873285905125",
+      "sigma": 19514.39820577648
+    },
+    {
+      "particle": "muon",
+      "level": 83,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.257423101843370343801",
+      "sigma": -174327.12963331724
+    },
+    {
+      "particle": "muon",
+      "level": 83,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.257422959714659820612",
+      "sigma": -174327.19142840878
+    },
+    {
+      "particle": "muon",
+      "level": 89,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.647410854811757919320",
+      "sigma": -4767.237038366122
+    },
+    {
+      "particle": "muon",
+      "level": 89,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.647410712156448370469",
+      "sigma": -4767.299062413752
+    },
+    {
+      "particle": "muon",
+      "level": 89,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.341506667698083864010",
+      "sigma": -137769.05752257223
+    },
+    {
+      "particle": "muon",
+      "level": 89,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.341506525455835611710",
+      "sigma": -137769.119367028
+    },
+    {
+      "particle": "muon",
+      "level": 97,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.646854619340373484837",
+      "sigma": -5009.078547663702
+    },
+    {
+      "particle": "muon",
+      "level": 97,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.646854476685815018693",
+      "sigma": -5009.140571384774
+    },
+    {
+      "particle": "muon",
+      "level": 97,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.342346069253876692739",
+      "sigma": -137404.10032440143
+    },
+    {
+      "particle": "muon",
+      "level": 97,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.342345927010494999612",
+      "sigma": -137404.16216935
+    },
+    {
+      "particle": "muon",
+      "level": 101,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.704886259227672280523",
+      "sigma": 20222.06922942273
+    },
+    {
+      "particle": "muon",
+      "level": 101,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.704886116494753904896",
+      "sigma": 20222.007171632133
+    },
+    {
+      "particle": "muon",
+      "level": 101,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.285021991371053745556",
+      "sigma": -162327.61244736792
+    },
+    {
+      "particle": "muon",
+      "level": 101,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.285021849205076543545",
+      "sigma": -162327.67425866236
+    },
+    {
+      "particle": "muon",
+      "level": 103,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.761258959557372400770",
+      "sigma": 44731.938937988
+    },
+    {
+      "particle": "muon",
+      "level": 103,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.761258816748334175630",
+      "sigma": 44731.87684710181
+    },
+    {
+      "particle": "muon",
+      "level": 103,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.209496812803228171488",
+      "sigma": -195164.6466072921
+    },
+    {
+      "particle": "muon",
+      "level": 103,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.209496670739232339775",
+      "sigma": -195164.7083742468
+    },
+    {
+      "particle": "muon",
+      "level": 107,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.590977224948885159007",
+      "sigma": -29303.5978483108
+    },
+    {
+      "particle": "muon",
+      "level": 107,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.590977082369777732593",
+      "sigma": -29303.65983922707
+    },
+    {
+      "particle": "muon",
+      "level": 107,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.448330888297975754133",
+      "sigma": -91323.74421827141
+    },
+    {
+      "particle": "muon",
+      "level": 107,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.448330745911483150422",
+      "sigma": -91323.8061254421
+    },
+    {
+      "particle": "muon",
+      "level": 109,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.589330434947361937282",
+      "sigma": -30019.593501146985
+    },
+    {
+      "particle": "muon",
+      "level": 109,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.589330292370478165338",
+      "sigma": -30019.65549109645
+    },
+    {
+      "particle": "muon",
+      "level": 109,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.439550330286593805106",
+      "sigma": -95141.37813626356
+    },
+    {
+      "particle": "muon",
+      "level": 109,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.439550187911957556521",
+      "sigma": -95141.44003827932
+    },
+    {
+      "particle": "muon",
+      "level": 113,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.533972339407353926157",
+      "sigma": -54088.330692454816
+    },
+    {
+      "particle": "muon",
+      "level": 113,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.533972196905219986616",
+      "sigma": -54088.39264990435
+    },
+    {
+      "particle": "muon",
+      "level": 113,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.514900080877301749621",
+      "sigma": -62380.6170098688
+    },
+    {
+      "particle": "muon",
+      "level": 113,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.514899938400921010489",
+      "sigma": -62380.6789561213
+    },
+    {
+      "particle": "muon",
+      "level": 127,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.649047703199080202100",
+      "sigma": -4055.5638264868685
+    },
+    {
+      "particle": "muon",
+      "level": 127,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.649047560541560422903",
+      "sigma": -4055.6258514954684
+    },
+    {
+      "particle": "muon",
+      "level": 127,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.401124098804056472865",
+      "sigma": -111848.43530258414
+    },
+    {
+      "particle": "muon",
+      "level": 127,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.401123956481307023043",
+      "sigma": -111848.49718204043
+    },
+    {
+      "particle": "muon",
+      "level": 131,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.707624798012703196101",
+      "sigma": 21412.738266392695
+    },
+    {
+      "particle": "muon",
+      "level": 131,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.707624655276086981644",
+      "sigma": 21412.67620699434
+    },
+    {
+      "particle": "muon",
+      "level": 131,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.372852054342300088675",
+      "sigma": -124140.62854682605
+    },
+    {
+      "particle": "muon",
+      "level": 131,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.372851912057726276302",
+      "sigma": -124140.69040968423
+    },
+    {
+      "particle": "muon",
+      "level": 137,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.535628741290126592552",
+      "sigma": -53368.155960814525
+    },
+    {
+      "particle": "muon",
+      "level": 137,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.535628598785756019654",
+      "sigma": -53368.217919236515
+    },
+    {
+      "particle": "muon",
+      "level": 137,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.516453918823455837046",
+      "sigma": -61705.03529414964
+    },
+    {
+      "particle": "muon",
+      "level": 137,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.516453776344976956261",
+      "sigma": -61705.09724131437
+    },
+    {
+      "particle": "muon",
+      "level": 139,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.705989455022005363218",
+      "sigma": 20701.71957478494
+    },
+    {
+      "particle": "muon",
+      "level": 139,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.705989312287597346375",
+      "sigma": 20701.657516346673
+    },
+    {
+      "particle": "muon",
+      "level": 139,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.374223730902226447587",
+      "sigma": -123544.24743381458
+    },
+    {
+      "particle": "muon",
+      "level": 139,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.374223588615800465411",
+      "sigma": -123544.30929747806
+    },
+    {
+      "particle": "muon",
+      "level": 149,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.594270599876558918720",
+      "sigma": -27871.695705843948
+    },
+    {
+      "particle": "muon",
+      "level": 149,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.594270457293004460277",
+      "sigma": -27871.757698693713
+    },
+    {
+      "particle": "muon",
+      "level": 149,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.479070497444855380138",
+      "sigma": -77958.69676310636
+    },
+    {
+      "particle": "muon",
+      "level": 149,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.479070355016855195477",
+      "sigma": -77958.75868832383
+    },
+    {
+      "particle": "muon",
+      "level": 151,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.649595997378559668538",
+      "sigma": -3817.175052800144
+    },
+    {
+      "particle": "muon",
+      "level": 151,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.649595854720299529732",
+      "sigma": -3817.237078130639
+    },
+    {
+      "particle": "muon",
+      "level": 151,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.442125029170781940293",
+      "sigma": -94021.94383879047
+    },
+    {
+      "particle": "muon",
+      "level": 151,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.442124886792669085292",
+      "sigma": -94022.0057423178
+    },
+    {
+      "particle": "muon",
+      "level": 157,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.707632614789651533893",
+      "sigma": 21416.136865065884
+    },
+    {
+      "particle": "muon",
+      "level": 157,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.707632472053024764471",
+      "sigma": 21416.07480566294
+    },
+    {
+      "particle": "muon",
+      "level": 157,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.403330622043576024321",
+      "sigma": -110889.07737235825
+    },
+    {
+      "particle": "muon",
+      "level": 157,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.403330479717847114300",
+      "sigma": -110889.13925310996
+    },
+    {
+      "particle": "muon",
+      "level": 163,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.594811510397541850139",
+      "sigma": -27636.517218460067
+    },
+    {
+      "particle": "muon",
+      "level": 163,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.594811367813257002213",
+      "sigma": -27636.57921162739
+    },
+    {
+      "particle": "muon",
+      "level": 163,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.490327167679246457765",
+      "sigma": -73064.4923133711
+    },
+    {
+      "particle": "muon",
+      "level": 163,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.490327025236046432770",
+      "sigma": -73064.5542451972
+    },
+    {
+      "particle": "muon",
+      "level": 167,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.765635723346066116759",
+      "sigma": 46634.87971568092
+    },
+    {
+      "particle": "muon",
+      "level": 167,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.765635580531117963604",
+      "sigma": 46634.8176222252
+    },
+    {
+      "particle": "muon",
+      "level": 167,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.444880344998979807102",
+      "sigma": -92823.98043522617
+    },
+    {
+      "particle": "muon",
+      "level": 167,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.444880202617146459292",
+      "sigma": -92824.0423403711
+    },
+    {
+      "particle": "muon",
+      "level": 173,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.708719965960710635696",
+      "sigma": 21888.898243787233
+    },
+    {
+      "particle": "muon",
+      "level": 173,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.708719823222615619995",
+      "sigma": 21888.836183745923
+    },
+    {
+      "particle": "muon",
+      "level": 173,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.463906656040614906632",
+      "sigma": -84551.67128668918
+    },
+    {
+      "particle": "muon",
+      "level": 173,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.463906513633090401138",
+      "sigma": -84551.73320300417
+    },
+    {
+      "particle": "muon",
+      "level": 179,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.597014805860776982370",
+      "sigma": -26678.562669227398
+    },
+    {
+      "particle": "muon",
+      "level": 179,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.597014663273517032699",
+      "sigma": -26678.624663688246
+    },
+    {
+      "particle": "muon",
+      "level": 179,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.513190323921128751602",
+      "sigma": -63123.98959950924
+    },
+    {
+      "particle": "muon",
+      "level": 179,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.513190181447056690987",
+      "sigma": -63124.05154475796
+    },
+    {
+      "particle": "muon",
+      "level": 181,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.708188081443971410933",
+      "sigma": 21657.644106074527
+    },
+    {
+      "particle": "muon",
+      "level": 181,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.708187938706594596935",
+      "sigma": 21657.582046345477
+    },
+    {
+      "particle": "muon",
+      "level": 181,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.464084791183419964368",
+      "sigma": -84474.22122460001
+    },
+    {
+      "particle": "muon",
+      "level": 181,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.464084648775654923647",
+      "sigma": -84474.2831410196
+    },
+    {
+      "particle": "muon",
+      "level": 191,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.654530364786852044228",
+      "sigma": -1671.7979187599808
+    },
+    {
+      "particle": "muon",
+      "level": 191,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.654530222121929047294",
+      "sigma": -1671.8599469873707
+    },
+    {
+      "particle": "muon",
+      "level": 191,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.525171044548974216514",
+      "sigma": -57914.980630880775
+    },
+    {
+      "particle": "muon",
+      "level": 191,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.525170902058724632986",
+      "sigma": -57915.0425831632
+    },
+    {
+      "particle": "muon",
+      "level": 193,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.539458962820160617495",
+      "sigma": -51702.84225210408
+    },
+    {
+      "particle": "muon",
+      "level": 193,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.539458820310618110579",
+      "sigma": -51702.90421277474
+    },
+    {
+      "particle": "muon",
+      "level": 193,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.522789160442021565348",
+      "sigma": -58950.58241651236
+    },
+    {
+      "particle": "muon",
+      "level": 193,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.522789017954988231152",
+      "sigma": -58950.644367396424
+    },
+    {
+      "particle": "muon",
+      "level": 197,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.596465807890105185905",
+      "sigma": -26917.2574390847
+    },
+    {
+      "particle": "muon",
+      "level": 197,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.596465665303586546171",
+      "sigma": -26917.31943322324
+    },
+    {
+      "particle": "muon",
+      "level": 197,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.525171044548974216514",
+      "sigma": -57914.980630880775
+    },
+    {
+      "particle": "muon",
+      "level": 197,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.525170902058724632986",
+      "sigma": -57915.0425831632
+    },
+    {
+      "particle": "muon",
+      "level": 199,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.766737734391699149297",
+      "sigma": 47114.01495291267
+    },
+    {
+      "particle": "muon",
+      "level": 199,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.766737591575262954688",
+      "sigma": 47113.95285880998
+    },
+    {
+      "particle": "muon",
+      "level": 199,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.525171044548974216514",
+      "sigma": -57914.980630880775
+    },
+    {
+      "particle": "muon",
+      "level": 199,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.525170902058724632986",
+      "sigma": -57915.0425831632
+    },
+    {
+      "particle": "muon",
+      "level": 211,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.597006684548584452140",
+      "sigma": -26682.0936745285
+    },
+    {
+      "particle": "muon",
+      "level": 211,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.597006541961335468647",
+      "sigma": -26682.15566898458
+    },
+    {
+      "particle": "muon",
+      "level": 211,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.537148475689194035724",
+      "sigma": -52707.401874263465
+    },
+    {
+      "particle": "muon",
+      "level": 211,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.537148333182771371067",
+      "sigma": -52707.46383357766
+    },
+    {
+      "particle": "muon",
+      "level": 223,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.769465189982089271832",
+      "sigma": 48299.86520960403
+    },
+    {
+      "particle": "muon",
+      "level": 223,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.769465047161970203991",
+      "sigma": 48299.80311390009
+    },
+    {
+      "particle": "muon",
+      "level": 223,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.606674210686056638305",
+      "sigma": -22478.82144084494
+    },
+    {
+      "particle": "muon",
+      "level": 223,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.606674068085753629896",
+      "sigma": -22478.883440976682
+    },
+    {
+      "particle": "muon",
+      "level": 227,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.713108926859088586321",
+      "sigma": 23797.142112647212
+    },
+    {
+      "particle": "muon",
+      "level": 227,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.713108784115067172892",
+      "sigma": 23797.080050029206
+    },
+    {
+      "particle": "muon",
+      "level": 227,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.619189705437913730306",
+      "sigma": -17037.30198351577
+    },
+    {
+      "particle": "muon",
+      "level": 227,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.619189562820711095455",
+      "sigma": -17037.363990995174
+    },
+    {
+      "particle": "muon",
+      "level": 229,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.711474016821345222386",
+      "sigma": 23086.311661454445
+    },
+    {
+      "particle": "muon",
+      "level": 229,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.711473874079531421957",
+      "sigma": 23086.24959979627
+    },
+    {
+      "particle": "muon",
+      "level": 229,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.587314907778651590121",
+      "sigma": -30895.90966145583
+    },
+    {
+      "particle": "muon",
+      "level": 229,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.587314765204489377085",
+      "sigma": -30895.97165022201
+    },
+    {
+      "particle": "muon",
+      "level": 233,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.542205892606450727151",
+      "sigma": -50508.524953717075
+    },
+    {
+      "particle": "muon",
+      "level": 233,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.542205750093199051067",
+      "sigma": -50508.586916000415
+    },
+    {
+      "particle": "muon",
+      "level": 233,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.533689499774182318448",
+      "sigma": -54211.304446007685
+    },
+    {
+      "particle": "muon",
+      "level": 233,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.533689357272430296222",
+      "sigma": -54211.36640329118
+    },
+    {
+      "particle": "muon",
+      "level": 239,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.657819490657507760890",
+      "sigma": -241.74319238793004
+    },
+    {
+      "particle": "muon",
+      "level": 239,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.657819347988143469414",
+      "sigma": -241.80522254631765
+    },
+    {
+      "particle": "muon",
+      "level": 239,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.613627211976252591646",
+      "sigma": -19455.777401629308
+    },
+    {
+      "particle": "muon",
+      "level": 239,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.613627069366560971217",
+      "sigma": -19455.839405843057
+    },
+    {
+      "particle": "muon",
+      "level": 241,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.655634703559949918424",
+      "sigma": -1191.650626108731
+    },
+    {
+      "particle": "muon",
+      "level": 241,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.655634560893535736915",
+      "sigma": -1191.7126549844622
+    },
+    {
+      "particle": "muon",
+      "level": 241,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.590428285219006004980",
+      "sigma": -29542.267296084345
+    },
+    {
+      "particle": "muon",
+      "level": 241,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.590428142640639809860",
+      "sigma": -29542.329286678345
+    },
+    {
+      "particle": "muon",
+      "level": 251,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.715854897421671705552",
+      "sigma": 24991.042357248567
+    },
+    {
+      "particle": "muon",
+      "level": 251,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.715854754673942418192",
+      "sigma": 24990.98029301844
+    },
+    {
+      "particle": "muon",
+      "level": 251,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.684103287842605290840",
+      "sigma": 11185.994714176213
+    },
+    {
+      "particle": "muon",
+      "level": 251,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.684103145137750084885",
+      "sigma": 11185.932668586993
+    },
+    {
+      "particle": "muon",
+      "level": 257,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.657811563287858114578",
+      "sigma": -245.189874844298
+    },
+    {
+      "particle": "muon",
+      "level": 257,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.657811420618504527400",
+      "sigma": -245.25190499803156
+    },
+    {
+      "particle": "muon",
+      "level": 257,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.635719719507404458102",
+      "sigma": -9850.339344606757
+    },
+    {
+      "particle": "muon",
+      "level": 257,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.635719576867881406168",
+      "sigma": -9850.401361790693
+    },
+    {
+      "particle": "muon",
+      "level": 263,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.658375499999999999521",
+      "sigma": -2.0841844279857813e-13
+    },
+    {
+      "particle": "muon",
+      "level": 263,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.658375357329884930678",
+      "sigma": -0.062030484812748574
+    },
+    {
+      "particle": "muon",
+      "level": 263,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.658375499999999999521",
+      "sigma": -2.0841844279857813e-13
+    },
+    {
+      "particle": "muon",
+      "level": 263,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.658375357329884930678",
+      "sigma": -0.062030484812748574
+    },
+    {
+      "particle": "muon",
+      "level": 269,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.716394479142912120421",
+      "sigma": 25225.643105613966
+    },
+    {
+      "particle": "muon",
+      "level": 269,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.716394336394454237852",
+      "sigma": 25225.58104106706
+    },
+    {
+      "particle": "muon",
+      "level": 269,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.716394479142912120421",
+      "sigma": 25225.643105613966
+    },
+    {
+      "particle": "muon",
+      "level": 269,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.716394336394454237852",
+      "sigma": 25225.58104106706
+    },
+    {
+      "particle": "muon",
+      "level": 271,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.771653079967256967180",
+      "sigma": 49251.121724894336
+    },
+    {
+      "particle": "muon",
+      "level": 271,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.771652937144183599555",
+      "sigma": 49251.05962790591
+    },
+    {
+      "particle": "muon",
+      "level": 271,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.771653079967256967180",
+      "sigma": 49251.121724894336
+    },
+    {
+      "particle": "muon",
+      "level": 271,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.771652937144183599555",
+      "sigma": 49251.05962790591
+    },
+    {
+      "particle": "muon",
+      "level": 277,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.601953663825229489275",
+      "sigma": -24531.23311946544
+    },
+    {
+      "particle": "muon",
+      "level": 277,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.601953521231300617896",
+      "sigma": -24531.29511682582
+    },
+    {
+      "particle": "muon",
+      "level": 277,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.601953663825229489275",
+      "sigma": -24531.23311946544
+    },
+    {
+      "particle": "muon",
+      "level": 277,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.601953521231300617896",
+      "sigma": -24531.29511682582
+    },
+    {
+      "particle": "muon",
+      "level": 281,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.546608697995314692682",
+      "sigma": -48594.261741167524
+    },
+    {
+      "particle": "muon",
+      "level": 281,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.546608555476117924707",
+      "sigma": -48594.323706035684
+    },
+    {
+      "particle": "muon",
+      "level": 281,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.550180370246691846581",
+      "sigma": -47041.36076230789
+    },
+    {
+      "particle": "muon",
+      "level": 281,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.550180227722672262727",
+      "sigma": -47041.42272927293
+    },
+    {
+      "particle": "muon",
+      "level": 283,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.716941944107333530272",
+      "sigma": 25463.67135101458
+    },
+    {
+      "particle": "muon",
+      "level": 283,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.716941801358136407779",
+      "sigma": 25463.609286146264
+    },
+    {
+      "particle": "muon",
+      "level": 283,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.748862351298267636587",
+      "sigma": 39342.10926011636
+    },
+    {
+      "particle": "muon",
+      "level": 283,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.748862208505968505895",
+      "sigma": 39342.047176508044
+    },
+    {
+      "particle": "muon",
+      "level": 293,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.716941868578819855950",
+      "sigma": 25463.63851253037
+    },
+    {
+      "particle": "muon",
+      "level": 293,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.716941725829622835443",
+      "sigma": 25463.5764476621
+    },
+    {
+      "particle": "muon",
+      "level": 293,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.780770871562909548620",
+      "sigma": 53215.37894039546
+    },
+    {
+      "particle": "muon",
+      "level": 293,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.780770728727524460603",
+      "sigma": 53215.31683805411
+    },
+    {
+      "particle": "muon",
+      "level": 307,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.718576628307737825670",
+      "sigma": 26174.403612059923
+    },
+    {
+      "particle": "muon",
+      "level": 307,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.718576485556333395125",
+      "sigma": 26174.34154623191
+    },
+    {
+      "particle": "muon",
+      "level": 307,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.815115152639711741175",
+      "sigma": 68147.67506074424
+    },
+    {
+      "particle": "muon",
+      "level": 307,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.815115009757951696985",
+      "sigma": 68147.61293823986
+    },
+    {
+      "particle": "muon",
+      "level": 311,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.776567741025275243445",
+      "sigma": 51387.93088055446
+    },
+    {
+      "particle": "muon",
+      "level": 311,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.776567598195565627105",
+      "sigma": 51387.86878068071
+    },
+    {
+      "particle": "muon",
+      "level": 311,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.943769962441836125491",
+      "sigma": 124084.54888775483
+    },
+    {
+      "particle": "muon",
+      "level": 311,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.943769819386353965740",
+      "sigma": 124084.48668971911
+    },
+    {
+      "particle": "muon",
+      "level": 313,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.661664395572717457506",
+      "sigma": 1429.9545968336772
+    },
+    {
+      "particle": "muon",
+      "level": 313,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.661664252898161405092",
+      "sigma": 1429.8925644180022
+    },
+    {
+      "particle": "muon",
+      "level": 313,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.729822741137680520850",
+      "sigma": 31064.01788594805
+    },
+    {
+      "particle": "muon",
+      "level": 313,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.729822598371090505595",
+      "sigma": 31063.955813517612
+    },
+    {
+      "particle": "muon",
+      "level": 317,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.604689279378675719785",
+      "sigma": -23341.835052749688
+    },
+    {
+      "particle": "muon",
+      "level": 317,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.604689136781052956805",
+      "sigma": -23341.897051716107
+    },
+    {
+      "particle": "muon",
+      "level": 317,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.657649172996538115759",
+      "sigma": -315.794349331254
+    },
+    {
+      "particle": "muon",
+      "level": 317,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.657649030327403803593",
+      "sigma": -315.8563793896506
+    },
+    {
+      "particle": "muon",
+      "level": 331,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.605245910016327255604",
+      "sigma": -23099.82173203163
+    },
+    {
+      "particle": "muon",
+      "level": 331,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.605245767417952876325",
+      "sigma": -23099.883731324837
+    },
+    {
+      "particle": "muon",
+      "level": 331,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.671901643879032201398",
+      "sigma": 5880.932121318348
+    },
+    {
+      "particle": "muon",
+      "level": 331,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.671901501190652830322",
+      "sigma": 5880.870082892535
+    },
+    {
+      "particle": "muon",
+      "level": 337,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.549362996383823454151",
+      "sigma": -47396.740702685456
+    },
+    {
+      "particle": "muon",
+      "level": 337,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.549362853860907567213",
+      "sigma": -47396.802669170625
+    },
+    {
+      "particle": "muon",
+      "level": 337,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.569510253027561053096",
+      "sigma": -38637.06390106041
+    },
+    {
+      "particle": "muon",
+      "level": 337,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.569510110477440399757",
+      "sigma": -38637.125879373736
+    },
+    {
+      "particle": "muon",
+      "level": 347,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.607440638548728272393",
+      "sigma": -22145.591935335535
+    },
+    {
+      "particle": "muon",
+      "level": 347,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.607440495947390359265",
+      "sigma": -22145.653935917235
+    },
+    {
+      "particle": "muon",
+      "level": 347,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.703290798954617802878",
+      "sigma": 19528.390849833828
+    },
+    {
+      "particle": "muon",
+      "level": 347,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.703290656223853771378",
+      "sigma": 19528.3287929799
+    },
+    {
+      "particle": "muon",
+      "level": 349,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.719671557902650947807",
+      "sigma": 26650.459957674324
+    },
+    {
+      "particle": "muon",
+      "level": 349,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.719671415149768037865",
+      "sigma": 26650.397891203495
+    },
+    {
+      "particle": "muon",
+      "level": 349,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.913726183889856584431",
+      "sigma": 111022.03647385069
+    },
+    {
+      "particle": "muon",
+      "level": 349,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.913726040874942428142",
+      "sigma": 111021.97429345323
+    },
+    {
+      "particle": "muon",
+      "level": 353,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.664396797372598331326",
+      "sigma": 2617.955379390579
+    },
+    {
+      "particle": "muon",
+      "level": 353,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.664396654694352726831",
+      "sigma": 2617.893345370751
+    },
+    {
+      "particle": "muon",
+      "level": 353,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.826510079337741461099",
+      "sigma": 73101.99101640933
+    },
+    {
+      "particle": "muon",
+      "level": 353,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.826509936440594889381",
+      "sigma": 73101.92888721517
+    },
+    {
+      "particle": "muon",
+      "level": 359,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.666040963756352102775",
+      "sigma": 3332.8103288487405
+    },
+    {
+      "particle": "muon",
+      "level": 359,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.666040821075886386471",
+      "sigma": 3332.7482938636463
+    },
+    {
+      "particle": "muon",
+      "level": 359,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.853463050749107934579",
+      "sigma": 84820.67423874258
+    },
+    {
+      "particle": "muon",
+      "level": 359,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.853462907815566864890",
+      "sigma": 84820.61209372472
+    },
+    {
+      "particle": "muon",
+      "level": 367,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.779317960692499083908",
+      "sigma": 52583.67856195613
+    },
+    {
+      "particle": "muon",
+      "level": 367,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.779317817859075856086",
+      "sigma": 52583.61646046776
+    },
+    {
+      "particle": "muon",
+      "level": 367,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "106.117032919386714638112",
+      "sigma": 199416.26929857157
+    },
+    {
+      "particle": "muon",
+      "level": 367,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "106.117032776097276146101",
+      "sigma": 199416.2069988157
+    },
+    {
+      "particle": "muon",
+      "level": 373,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.608537900138689166599",
+      "sigma": -21668.5216788308
+    },
+    {
+      "particle": "muon",
+      "level": 373,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.608537757535869625190",
+      "sigma": -21668.583680056683
+    },
+    {
+      "particle": "muon",
+      "level": 373,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.719526304488987094037",
+      "sigma": 26587.306299559605
+    },
+    {
+      "particle": "muon",
+      "level": 373,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.719526161736300319244",
+      "sigma": 26587.244233174053
+    },
+    {
+      "particle": "muon",
+      "level": 379,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.608537875062983557130",
+      "sigma": -21668.532581311498
+    },
+    {
+      "particle": "muon",
+      "level": 379,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.608537732460164049580",
+      "sigma": -21668.59458253737
+    },
+    {
+      "particle": "muon",
+      "level": 379,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.733386391207817303337",
+      "sigma": 32613.430959920566
+    },
+    {
+      "particle": "muon",
+      "level": 379,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.733386248436415304524",
+      "sigma": 32613.36888539796
+    },
+    {
+      "particle": "muon",
+      "level": 383,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.780411617788797826346",
+      "sigma": 53059.181647303405
+    },
+    {
+      "particle": "muon",
+      "level": 383,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.780411474953897837377",
+      "sigma": 53059.11954517297
+    },
+    {
+      "particle": "muon",
+      "level": 383,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "106.204150795795772975185",
+      "sigma": 237293.6068677274
+    },
+    {
+      "particle": "muon",
+      "level": 383,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "106.204150652388699535703",
+      "sigma": 237293.54451682587
+    },
+    {
+      "particle": "muon",
+      "level": 389,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.610740438750406958431",
+      "sigma": -20710.896195475234
+    },
+    {
+      "particle": "muon",
+      "level": 389,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.610740296144613337251",
+      "sigma": -20710.9581979942
+    },
+    {
+      "particle": "muon",
+      "level": 389,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.753098900593853519885",
+      "sigma": 41184.08721471892
+    },
+    {
+      "particle": "muon",
+      "level": 389,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.753098757795833792293",
+      "sigma": 41184.02512862339
+    },
+    {
+      "particle": "muon",
+      "level": 397,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "105.724051342912984856470",
+      "sigma": 28554.714309993415
+    },
+    {
+      "particle": "muon",
+      "level": 397,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "105.724051200154187938969",
+      "sigma": 28554.652240951276
+    },
+    {
+      "particle": "muon",
+      "level": 397,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "106.054453010930265397062",
+      "sigma": 172207.6134479415
+    },
+    {
+      "particle": "muon",
+      "level": 397,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "106.054452867725328324822",
+      "sigma": 172207.55118492537
+    },
+    {
+      "particle": "tau",
+      "level": 11,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50340459133360675683",
+      "sigma": -2.971628405553277
+    },
+    {
+      "particle": "tau",
+      "level": 11,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50340219252760624970",
+      "sigma": -2.9716483956032813
+    },
+    {
+      "particle": "tau",
+      "level": 11,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.10851118571257722407",
+      "sigma": -6.2624067857285235
+    },
+    {
+      "particle": "tau",
+      "level": 11,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.10850878743979982730",
+      "sigma": -6.262426771335002
+    },
+    {
+      "particle": "tau",
+      "level": 13,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85594276696653487031",
+      "sigma": -0.03381027527887608
+    },
+    {
+      "particle": "tau",
+      "level": 13,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85594036768450336378",
+      "sigma": -0.0338302692958053
+    },
+    {
+      "particle": "tau",
+      "level": 13,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.63117551844916599202",
+      "sigma": -10.240204012923616
+    },
+    {
+      "particle": "tau",
+      "level": 13,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.63117312082093318769",
+      "sigma": -10.24022399315889
+    },
+    {
+      "particle": "tau",
+      "level": 17,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.67963172842893400561",
+      "sigma": -1.5030689297588833
+    },
+    {
+      "particle": "tau",
+      "level": 17,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.67962932938497464468",
+      "sigma": -1.503088921791878
+    },
+    {
+      "particle": "tau",
+      "level": 17,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.89164712612972360042",
+      "sigma": -8.069607282252303
+    },
+    {
+      "particle": "tau",
+      "level": 17,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.89164472814977694412",
+      "sigma": -8.069627265418525
+    },
+    {
+      "particle": "tau",
+      "level": 19,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85594276696653487031",
+      "sigma": -0.03381027527887608
+    },
+    {
+      "particle": "tau",
+      "level": 19,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85594036768450336378",
+      "sigma": -0.0338302692958053
+    },
+    {
+      "particle": "tau",
+      "level": 19,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.67463178005601789159",
+      "sigma": -9.878068499533184
+    },
+    {
+      "particle": "tau",
+      "level": 19,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.67462938236910625736",
+      "sigma": -9.878088480257448
+    },
+    {
+      "particle": "tau",
+      "level": 23,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.67973313812299680417",
+      "sigma": -1.5022238489750266
+    },
+    {
+      "particle": "tau",
+      "level": 23,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.67973073907890051010",
+      "sigma": -1.5022438410091623
+    },
+    {
+      "particle": "tau",
+      "level": 23,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.92051396124523296626",
+      "sigma": -7.829050322956392
+    },
+    {
+      "particle": "tau",
+      "level": 23,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.92051156322630752888",
+      "sigma": -7.829070306447437
+    },
+    {
+      "particle": "tau",
+      "level": 29,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50350597740167220622",
+      "sigma": -2.9707835216527316
+    },
+    {
+      "particle": "tau",
+      "level": 29,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50350357859553479785",
+      "sigma": -2.9708035117038767
+    },
+    {
+      "particle": "tau",
+      "level": 29,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.12291801071682138098",
+      "sigma": -6.142349910693155
+    },
+    {
+      "particle": "tau",
+      "level": 29,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.12291561242459050149",
+      "sigma": -6.142369896461746
+    },
+    {
+      "particle": "tau",
+      "level": 31,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03243919795599036798",
+      "sigma": 1.4369933162999198
+    },
+    {
+      "particle": "tau",
+      "level": 31,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03243679843563638111",
+      "sigma": 1.43697332029697
+    },
+    {
+      "particle": "tau",
+      "level": 31,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.51528702723813584145",
+      "sigma": -11.205941439682201
+    },
+    {
+      "particle": "tau",
+      "level": 31,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.51528462976638683974",
+      "sigma": -11.205961418613443
+    },
+    {
+      "particle": "tau",
+      "level": 37,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50340459133360675683",
+      "sigma": -2.971628405553277
+    },
+    {
+      "particle": "tau",
+      "level": 37,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50340219252760624970",
+      "sigma": -2.9716483956032813
+    },
+    {
+      "particle": "tau",
+      "level": 37,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.12303446927170540843",
+      "sigma": -6.141379422735788
+    },
+    {
+      "particle": "tau",
+      "level": 37,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.12303207097931727539",
+      "sigma": -6.1413994085056895
+    },
+    {
+      "particle": "tau",
+      "level": 41,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68013882064582500827",
+      "sigma": -1.4988431612847917
+    },
+    {
+      "particle": "tau",
+      "level": 41,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68013642160118092260",
+      "sigma": -1.4988631533234924
+    },
+    {
+      "particle": "tau",
+      "level": 41,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.94907230621387728091",
+      "sigma": -7.591064114884356
+    },
+    {
+      "particle": "tau",
+      "level": 41,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.94906990815638961557",
+      "sigma": -7.591084098696753
+    },
+    {
+      "particle": "tau",
+      "level": 43,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50360753846391719543",
+      "sigma": -2.969937179467357
+    },
+    {
+      "particle": "tau",
+      "level": 43,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50360513965764264953",
+      "sigma": -2.9699571695196445
+    },
+    {
+      "particle": "tau",
+      "level": 43,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.13734116982088469961",
+      "sigma": -6.022156918159294
+    },
+    {
+      "particle": "tau",
+      "level": 43,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.13733877150917828154",
+      "sigma": -6.022176904090181
+    },
+    {
+      "particle": "tau",
+      "level": 47,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03284480694090393538",
+      "sigma": 1.4403733911741994
+    },
+    {
+      "particle": "tau",
+      "level": 47,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03284240742000225619",
+      "sigma": 1.4403533951666854
+    },
+    {
+      "particle": "tau",
+      "level": 47,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.63077578078231813303",
+      "sigma": -10.24353516014735
+    },
+    {
+      "particle": "tau",
+      "level": 47,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.63077338315462509300",
+      "sigma": -10.243555140378124
+    },
+    {
+      "particle": "tau",
+      "level": 53,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50360753848069667568",
+      "sigma": -2.9699371793275278
+    },
+    {
+      "particle": "tau",
+      "level": 53,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50360513967442212976",
+      "sigma": -2.9699571693798155
+    },
+    {
+      "particle": "tau",
+      "level": 53,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.15188086836178763025",
+      "sigma": -5.90099276365177
+    },
+    {
+      "particle": "tau",
+      "level": 53,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.15187847003044831082",
+      "sigma": -5.901012749746264
+    },
+    {
+      "particle": "tau",
+      "level": 59,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85685557903724841670",
+      "sigma": -0.02620350802292986
+    },
+    {
+      "particle": "tau",
+      "level": 59,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85685317975398434339",
+      "sigma": -0.026223502050130472
+    },
+    {
+      "particle": "tau",
+      "level": 59,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.84762175469112300269",
+      "sigma": -8.436485377573975
+    },
+    {
+      "particle": "tau",
+      "level": 59,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.84761935677062364321",
+      "sigma": -8.436505360244803
+    },
+    {
+      "particle": "tau",
+      "level": 61,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85634858773537225477",
+      "sigma": -0.030428435538564544
+    },
+    {
+      "particle": "tau",
+      "level": 61,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85634618845279276996",
+      "sigma": -0.03044842956006025
+    },
+    {
+      "particle": "tau",
+      "level": 61,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.80459431032231247270",
+      "sigma": -8.795047413980729
+    },
+    {
+      "particle": "tau",
+      "level": 61,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.80459191245991291278",
+      "sigma": -8.795067396167392
+    },
+    {
+      "particle": "tau",
+      "level": 67,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50391187160720367956",
+      "sigma": -2.9674010699399695
+    },
+    {
+      "particle": "tau",
+      "level": 67,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50390947280051819374",
+      "sigma": -2.9674210599956816
+    },
+    {
+      "particle": "tau",
+      "level": 67,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.16614579260755704012",
+      "sigma": -5.782118394937025
+    },
+    {
+      "particle": "tau",
+      "level": 67,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.16614339425695584605",
+      "sigma": -5.782138381192035
+    },
+    {
+      "particle": "tau",
+      "level": 71,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68054463403057595789",
+      "sigma": -1.4954613830785337
+    },
+    {
+      "particle": "tau",
+      "level": 71,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68054223498538390390",
+      "sigma": -1.4954813751218008
+    },
+    {
+      "particle": "tau",
+      "level": 71,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.03580999586492507827",
+      "sigma": -6.868250034458958
+    },
+    {
+      "particle": "tau",
+      "level": 71,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.03580759769031583023",
+      "sigma": -6.868270019247368
+    },
+    {
+      "particle": "tau",
+      "level": 73,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68034181491973946521",
+      "sigma": -1.4971515423355044
+    },
+    {
+      "particle": "tau",
+      "level": 73,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68033941587482127711",
+      "sigma": -1.4971715343764893
+    },
+    {
+      "particle": "tau",
+      "level": 73,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.00693668156459713272",
+      "sigma": -7.108860986961691
+    },
+    {
+      "particle": "tau",
+      "level": 73,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.00693428342897541458",
+      "sigma": -7.108880971425205
+    },
+    {
+      "particle": "tau",
+      "level": 79,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68024044896484054392",
+      "sigma": -1.497996258626329
+    },
+    {
+      "particle": "tau",
+      "level": 79,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68023804992005922990",
+      "sigma": -1.4980162506661732
+    },
+    {
+      "particle": "tau",
+      "level": 79,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.03605964623804825486",
+      "sigma": -6.866169614682931
+    },
+    {
+      "particle": "tau",
+      "level": 79,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.03605724806310190485",
+      "sigma": -6.866189599474151
+    },
+    {
+      "particle": "tau",
+      "level": 83,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85695718719114959037",
+      "sigma": -0.025356773407086745
+    },
+    {
+      "particle": "tau",
+      "level": 83,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85695478790774831595",
+      "sigma": -0.0253767674354307
+    },
+    {
+      "particle": "tau",
+      "level": 83,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.93459744146576709334",
+      "sigma": -7.711687987785274
+    },
+    {
+      "particle": "tau",
+      "level": 83,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.93459504342782478453",
+      "sigma": -7.711707971434794
+    },
+    {
+      "particle": "tau",
+      "level": 89,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68074771578762703378",
+      "sigma": -1.493769035103108
+    },
+    {
+      "particle": "tau",
+      "level": 89,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68074531674216075924",
+      "sigma": -1.4937890271486602
+    },
+    {
+      "particle": "tau",
+      "level": 89,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.06471593915829645814",
+      "sigma": -6.627367173680863
+    },
+    {
+      "particle": "tau",
+      "level": 89,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.06471354094465562140",
+      "sigma": -6.627387158794536
+    },
+    {
+      "particle": "tau",
+      "level": 97,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68064617497652163611",
+      "sigma": -1.4946152085289863
+    },
+    {
+      "particle": "tau",
+      "level": 97,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68064377593119247175",
+      "sigma": -1.494635200573396
+    },
+    {
+      "particle": "tau",
+      "level": 97,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.06479093960448665215",
+      "sigma": -6.626742169962611
+    },
+    {
+      "particle": "tau",
+      "level": 97,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.06478854139074454258",
+      "sigma": -6.626762155077129
+    },
+    {
+      "particle": "tau",
+      "level": 101,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85726131176914835573",
+      "sigma": -0.022822401923763704
+    },
+    {
+      "particle": "tau",
+      "level": 101,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85725891248533642301",
+      "sigma": -0.02284239595552981
+    },
+    {
+      "particle": "tau",
+      "level": 101,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.97792982591219711105",
+      "sigma": -7.350584784065024
+    },
+    {
+      "particle": "tau",
+      "level": 101,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.97792742781574324320",
+      "sigma": -7.35060476820214
+    },
+    {
+      "particle": "tau",
+      "level": 103,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03355478600771427405",
+      "sigma": 1.446289883397619
+    },
+    {
+      "particle": "tau",
+      "level": 103,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03355238648585391274",
+      "sigma": 1.446269887382116
+    },
+    {
+      "particle": "tau",
+      "level": 103,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1775.86219708042544822721",
+      "sigma": -8.315024329787931
+    },
+    {
+      "particle": "tau",
+      "level": 103,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1775.86219468248526785910",
+      "sigma": -8.315044312622767
+    },
+    {
+      "particle": "tau",
+      "level": 107,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50441923892675695826",
+      "sigma": -2.963173008943692
+    },
+    {
+      "particle": "tau",
+      "level": 107,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50441684011938637623",
+      "sigma": -2.9631929990051136
+    },
+    {
+      "particle": "tau",
+      "level": 107,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.22411142539987075171",
+      "sigma": -5.299071455001077
+    },
+    {
+      "particle": "tau",
+      "level": 107,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.22410902697099877730",
+      "sigma": -5.2990914419083435
+    },
+    {
+      "particle": "tau",
+      "level": 109,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50411481853012866039",
+      "sigma": -2.965709845582261
+    },
+    {
+      "particle": "tau",
+      "level": 109,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50411241972316913609",
+      "sigma": -2.965729835640257
+    },
+    {
+      "particle": "tau",
+      "level": 109,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.20970552475007147984",
+      "sigma": -5.419120627082737
+    },
+    {
+      "particle": "tau",
+      "level": 109,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.20970312634065173999",
+      "sigma": -5.419140613827902
+    },
+    {
+      "particle": "tau",
+      "level": 113,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32797186459896157453",
+      "sigma": -4.433567795008654
+    },
+    {
+      "particle": "tau",
+      "level": 113,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32796946602984723181",
+      "sigma": -4.433587783084606
+    },
+    {
+      "particle": "tau",
+      "level": 113,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32541556703890615407",
+      "sigma": -4.454870274675782
+    },
+    {
+      "particle": "tau",
+      "level": 113,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32541316847324357052",
+      "sigma": -4.45489026272297
+    },
+    {
+      "particle": "tau",
+      "level": 127,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68105198798005653648",
+      "sigma": -1.491233433499529
+    },
+    {
+      "particle": "tau",
+      "level": 127,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68104958893417940431",
+      "sigma": -1.491253425548505
+    },
+    {
+      "particle": "tau",
+      "level": 127,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.15178109318555931997",
+      "sigma": -5.901824223453672
+    },
+    {
+      "particle": "tau",
+      "level": 127,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.15177869485435472659",
+      "sigma": -5.901844209547044
+    },
+    {
+      "particle": "tau",
+      "level": 131,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85776847724702332435",
+      "sigma": -0.018596022941472296
+    },
+    {
+      "particle": "tau",
+      "level": 131,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85776607796252656796",
+      "sigma": -0.018616016978945268
+    },
+    {
+      "particle": "tau",
+      "level": 131,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.10838651454091543878",
+      "sigma": -6.263445712159038
+    },
+    {
+      "particle": "tau",
+      "level": 131,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.10838411626830638503",
+      "sigma": -6.263465697764113
+    },
+    {
+      "particle": "tau",
+      "level": 137,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32827643286699598834",
+      "sigma": -4.431029726108367
+    },
+    {
+      "particle": "tau",
+      "level": 137,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32827403429747038821",
+      "sigma": -4.431049714187747
+    },
+    {
+      "particle": "tau",
+      "level": 137,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32555704932593290537",
+      "sigma": -4.453691255617226
+    },
+    {
+      "particle": "tau",
+      "level": 137,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32555465076007927881",
+      "sigma": -4.453711243666006
+    },
+    {
+      "particle": "tau",
+      "level": 139,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85746426540044561221",
+      "sigma": -0.021131121662953233
+    },
+    {
+      "particle": "tau",
+      "level": 139,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85746186611635963196",
+      "sigma": -0.021151115697003068
+    },
+    {
+      "particle": "tau",
+      "level": 139,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.10851136548393092565",
+      "sigma": -6.262405287633909
+    },
+    {
+      "particle": "tau",
+      "level": 139,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.10850896721115328614",
+      "sigma": -6.262425273240389
+    },
+    {
+      "particle": "tau",
+      "level": 149,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50502807926734627692",
+      "sigma": -2.958099339438781
+    },
+    {
+      "particle": "tau",
+      "level": 149,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50502568045915358001",
+      "sigma": -2.9581193295070536
+    },
+    {
+      "particle": "tau",
+      "level": 149,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.26772799864740161828",
+      "sigma": -4.935600011271653
+    },
+    {
+      "particle": "tau",
+      "level": 149,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.26772560015963434574",
+      "sigma": -4.935619998669714
+    },
+    {
+      "particle": "tau",
+      "level": 151,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68115344121685367894",
+      "sigma": -1.4903879898595527
+    },
+    {
+      "particle": "tau",
+      "level": 151,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68115104217083955485",
+      "sigma": -1.4904079819096703
+    },
+    {
+      "particle": "tau",
+      "level": 151,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.20993864894564544180",
+      "sigma": -5.417177925452955
+    },
+    {
+      "particle": "tau",
+      "level": 151,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.20993625053591091520",
+      "sigma": -5.417197912200742
+    },
+    {
+      "particle": "tau",
+      "level": 157,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85776856467531121736",
+      "sigma": -0.01859529437240652
+    },
+    {
+      "particle": "tau",
+      "level": 157,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85776616539081434292",
+      "sigma": -0.018615288409880474
+    },
+    {
+      "particle": "tau",
+      "level": 157,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.15198091667748595312",
+      "sigma": -5.900159027687617
+    },
+    {
+      "particle": "tau",
+      "level": 157,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.15197851834601153882",
+      "sigma": -5.900179013783237
+    },
+    {
+      "particle": "tau",
+      "level": 163,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50512946504076700691",
+      "sigma": -2.957254457993608
+    },
+    {
+      "particle": "tau",
+      "level": 163,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50512706623243740917",
+      "sigma": -2.9572744480630218
+    },
+    {
+      "particle": "tau",
+      "level": 163,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.28235820335257335483",
+      "sigma": -4.813681638728555
+    },
+    {
+      "particle": "tau",
+      "level": 163,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.28235580484505097080",
+      "sigma": -4.813701626291242
+    },
+    {
+      "particle": "tau",
+      "level": 167,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03436608952407869159",
+      "sigma": 1.4530507460339892
+    },
+    {
+      "particle": "tau",
+      "level": 167,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03436369000112283014",
+      "sigma": 1.4530307500093569
+    },
+    {
+      "particle": "tau",
+      "level": 167,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.21018840833542619998",
+      "sigma": -5.415096597204782
+    },
+    {
+      "particle": "tau",
+      "level": 167,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.21018600992535442420",
+      "sigma": -5.415116583955379
+    },
+    {
+      "particle": "tau",
+      "level": 173,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85797134319248486303",
+      "sigma": -0.016905473395959474
+    },
+    {
+      "particle": "tau",
+      "level": 173,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85796894390771417750",
+      "sigma": -0.01692546743571519
+    },
+    {
+      "particle": "tau",
+      "level": 173,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.23913327116124983556",
+      "sigma": -5.173889406989585
+    },
+    {
+      "particle": "tau",
+      "level": 173,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.23913087271209391818",
+      "sigma": -5.173909394065884
+    },
+    {
+      "particle": "tau",
+      "level": 179,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50553544571451662430",
+      "sigma": -2.9538712857123617
+    },
+    {
+      "particle": "tau",
+      "level": 179,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50553304690563883235",
+      "sigma": -2.953891275786343
+    },
+    {
+      "particle": "tau",
+      "level": 179,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.31165147411296524666",
+      "sigma": -4.569571049058623
+    },
+    {
+      "particle": "tau",
+      "level": 179,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.31164907556588826706",
+      "sigma": -4.569591036950931
+    },
+    {
+      "particle": "tau",
+      "level": 181,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85787008512684156301",
+      "sigma": -0.01774929060965364
+    },
+    {
+      "particle": "tau",
+      "level": 181,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85786768584220760587",
+      "sigma": -0.01776928464826995
+    },
+    {
+      "particle": "tau",
+      "level": 181,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.23914989155493252508",
+      "sigma": -5.173750903708895
+    },
+    {
+      "particle": "tau",
+      "level": 181,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.23914749310575416524",
+      "sigma": -5.173770890785382
+    },
+    {
+      "particle": "tau",
+      "level": 191,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68206651963317433194",
+      "sigma": -1.4827790030568806
+    },
+    {
+      "particle": "tau",
+      "level": 191,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68206412058592728143",
+      "sigma": -1.4827989951172726
+    },
+    {
+      "particle": "tau",
+      "level": 191,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32634787713639165661",
+      "sigma": -4.447101023863403
+    },
+    {
+      "particle": "tau",
+      "level": 191,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32634547856947017817",
+      "sigma": -4.447121011921082
+    },
+    {
+      "particle": "tau",
+      "level": 193,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32898671210389467645",
+      "sigma": -4.4251107324675445
+    },
+    {
+      "particle": "tau",
+      "level": 193,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32898431353340998888",
+      "sigma": -4.425130720554916
+    },
+    {
+      "particle": "tau",
+      "level": 193,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32613145981585112289",
+      "sigma": -4.448904501534574
+    },
+    {
+      "particle": "tau",
+      "level": 193,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32612906124922187196",
+      "sigma": -4.4489244895898175
+    },
+    {
+      "particle": "tau",
+      "level": 197,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50543397234571224151",
+      "sigma": -2.9547168971190647
+    },
+    {
+      "particle": "tau",
+      "level": 197,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50543157353697146868",
+      "sigma": -2.9547368871919044
+    },
+    {
+      "particle": "tau",
+      "level": 197,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32634787713639165661",
+      "sigma": -4.447101023863403
+    },
+    {
+      "particle": "tau",
+      "level": 197,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32634547856947017817",
+      "sigma": -4.447121011921082
+    },
+    {
+      "particle": "tau",
+      "level": 199,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03456900269880660402",
+      "sigma": 1.4547416891567218
+    },
+    {
+      "particle": "tau",
+      "level": 199,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03456660317557674965",
+      "sigma": 1.4547216931298061
+    },
+    {
+      "particle": "tau",
+      "level": 199,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32634787713639165661",
+      "sigma": -4.447101023863403
+    },
+    {
+      "particle": "tau",
+      "level": 199,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32634547856947017817",
+      "sigma": -4.447121011921082
+    },
+    {
+      "particle": "tau",
+      "level": 211,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50553535804964997472",
+      "sigma": -2.953872016252917
+    },
+    {
+      "particle": "tau",
+      "level": 211,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50553295924077230115",
+      "sigma": -2.9538920063268974
+    },
+    {
+      "particle": "tau",
+      "level": 211,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.34104414759068617992",
+      "sigma": -4.3246321034109485
+    },
+    {
+      "particle": "tau",
+      "level": 211,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.34104174900392038165",
+      "sigma": -4.324652091633997
+    },
+    {
+      "particle": "tau",
+      "level": 223,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03507597934885833387",
+      "sigma": 1.4589664945738194
+    },
+    {
+      "particle": "tau",
+      "level": 223,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03507357982494391080",
+      "sigma": 1.4589464985411993
+    },
+    {
+      "particle": "tau",
+      "level": 223,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.44261621307719840030",
+      "sigma": -3.47819822435668
+    },
+    {
+      "particle": "tau",
+      "level": 223,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.44261381435328021631",
+      "sigma": -3.478218213722665
+    },
+    {
+      "particle": "tau",
+      "level": 227,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85878289424435398816",
+      "sigma": -0.010142547963716766
+    },
+    {
+      "particle": "tau",
+      "level": 227,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85878049495848746824",
+      "sigma": -0.010162542012604431
+    },
+    {
+      "particle": "tau",
+      "level": 227,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.45736144454540248343",
+      "sigma": -3.355321295454979
+    },
+    {
+      "particle": "tau",
+      "level": 227,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.45735904580157386773",
+      "sigma": -3.3553412849868844
+    },
+    {
+      "particle": "tau",
+      "level": 229,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85847868303615157205",
+      "sigma": -0.012677641365403567
+    },
+    {
+      "particle": "tau",
+      "level": 229,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85847628375069582740",
+      "sigma": -0.012697635410868106
+    },
+    {
+      "particle": "tau",
+      "level": 229,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.41364141911443940060",
+      "sigma": -3.719654840713005
+    },
+    {
+      "particle": "tau",
+      "level": 229,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.41363902042964577412",
+      "sigma": -3.719674829752952
+    },
+    {
+      "particle": "tau",
+      "level": 233,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32949417896561537299",
+      "sigma": -4.420881841953205
+    },
+    {
+      "particle": "tau",
+      "level": 233,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32949178039444545479",
+      "sigma": -4.4209018300462875
+    },
+    {
+      "particle": "tau",
+      "level": 233,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32712198458394714028",
+      "sigma": -4.440650128467107
+    },
+    {
+      "particle": "tau",
+      "level": 233,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32711958601598038741",
+      "sigma": -4.4406701165334965
+    },
+    {
+      "particle": "tau",
+      "level": 239,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68267523775059129174",
+      "sigma": -1.477706352078406
+    },
+    {
+      "particle": "tau",
+      "level": 239,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68267283870252229139",
+      "sigma": -1.4777263441456476
+    },
+    {
+      "particle": "tau",
+      "level": 239,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.44324874845927170496",
+      "sigma": -3.472927096172736
+    },
+    {
+      "particle": "tau",
+      "level": 239,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.44324634973449941078",
+      "sigma": -3.4729470855458384
+    },
+    {
+      "particle": "tau",
+      "level": 241,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68226951326306793631",
+      "sigma": -1.4810873894744339
+    },
+    {
+      "particle": "tau",
+      "level": 241,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68226711421554678425",
+      "sigma": -1.48110738153711
+    },
+    {
+      "particle": "tau",
+      "level": 241,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.41392441273967395972",
+      "sigma": -3.717296560502717
+    },
+    {
+      "particle": "tau",
+      "level": 241,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.41392201405449820800",
+      "sigma": -3.7173165495458482
+    },
+    {
+      "particle": "tau",
+      "level": 251,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85929014601521134527",
+      "sigma": -0.005915449873238789
+    },
+    {
+      "particle": "tau",
+      "level": 251,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85928774672865988515",
+      "sigma": -0.005935443927834291
+    },
+    {
+      "particle": "tau",
+      "level": 251,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.54490646715925072254",
+      "sigma": -2.6257794403395773
+    },
+    {
+      "particle": "tau",
+      "level": 251,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.54490406829721038542",
+      "sigma": -2.62579943085658
+    },
+    {
+      "particle": "tau",
+      "level": 257,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68267515022948284328",
+      "sigma": -1.4777070814209763
+    },
+    {
+      "particle": "tau",
+      "level": 257,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68267275118141396111",
+      "sigma": -1.477727073488217
+    },
+    {
+      "particle": "tau",
+      "level": 257,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.47247270450485102452",
+      "sigma": -3.2293941291262414
+    },
+    {
+      "particle": "tau",
+      "level": 257,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.47247030574061773018",
+      "sigma": -3.2294141188281857
+    },
+    {
+      "particle": "tau",
+      "level": 263,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68277677818012056196",
+      "sigma": -1.4768601818323286
+    },
+    {
+      "particle": "tau",
+      "level": 263,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68277437913191445195",
+      "sigma": -1.476880173900713
+    },
+    {
+      "particle": "tau",
+      "level": 263,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50174621765955994407",
+      "sigma": -2.9854481861703337
+    },
+    {
+      "particle": "tau",
+      "level": 263,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50174381885579873280",
+      "sigma": -2.9854681762016773
+    },
+    {
+      "particle": "tau",
+      "level": 269,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85939149126611573143",
+      "sigma": -0.005070906115702238
+    },
+    {
+      "particle": "tau",
+      "level": 269,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85938909197942742519",
+      "sigma": -0.005090900171438124
+    },
+    {
+      "particle": "tau",
+      "level": 269,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.58866479744933347368",
+      "sigma": -2.261126687922221
+    },
+    {
+      "particle": "tau",
+      "level": 269,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.58866239852820642442",
+      "sigma": -2.2611466789316133
+    },
+    {
+      "particle": "tau",
+      "level": 271,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03548163017077971858",
+      "sigma": 1.462346918089831
+    },
+    {
+      "particle": "tau",
+      "level": 271,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03547923064631754670",
+      "sigma": 1.4623269220526462
+    },
+    {
+      "particle": "tau",
+      "level": 271,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.67532954257823647485",
+      "sigma": -1.538920478514696
+    },
+    {
+      "particle": "tau",
+      "level": 271,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.67532714354008633963",
+      "sigma": -1.5389404704992804
+    },
+    {
+      "particle": "tau",
+      "level": 277,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50644870410985176626",
+      "sigma": -2.9462607990845684
+    },
+    {
+      "particle": "tau",
+      "level": 277,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50644630529974080487",
+      "sigma": -2.9462807891688265
+    },
+    {
+      "particle": "tau",
+      "level": 277,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.41497309934633107888",
+      "sigma": -3.708557505447241
+    },
+    {
+      "particle": "tau",
+      "level": 277,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.41497070065973928949",
+      "sigma": -3.7085774945021726
+    },
+    {
+      "particle": "tau",
+      "level": 281,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.33030621275066447067",
+      "sigma": -4.414114893744463
+    },
+    {
+      "particle": "tau",
+      "level": 281,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.33030381417839806624",
+      "sigma": -4.414134881846683
+    },
+    {
+      "particle": "tau",
+      "level": 281,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.32862030450104440093",
+      "sigma": -4.428164129157963
+    },
+    {
+      "particle": "tau",
+      "level": 281,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.32861790593105447220",
+      "sigma": -4.428184117241213
+    },
+    {
+      "particle": "tau",
+      "level": 283,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85949292397799781362",
+      "sigma": -0.004225633516684886
+    },
+    {
+      "particle": "tau",
+      "level": 283,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85949052469117254316",
+      "sigma": -0.004245627573562141
+    },
+    {
+      "particle": "tau",
+      "level": 283,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.63243870990980832572",
+      "sigma": -1.8963440840849306
+    },
+    {
+      "particle": "tau",
+      "level": 283,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.63243631092957352379",
+      "sigma": -1.8963640755868874
+    },
+    {
+      "particle": "tau",
+      "level": 293,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85949292392771182815",
+      "sigma": -0.004225633935734765
+    },
+    {
+      "particle": "tau",
+      "level": 293,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85949052464088655776",
+      "sigma": -0.004245627992612019
+    },
+    {
+      "particle": "tau",
+      "level": 293,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.67616160267955216245",
+      "sigma": -1.5319866443370653
+    },
+    {
+      "particle": "tau",
+      "level": 293,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.67615920364027849953",
+      "sigma": -1.5320066363310125
+    },
+    {
+      "particle": "tau",
+      "level": 307,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85979713468222066229",
+      "sigma": -0.0016905443148278142
+    },
+    {
+      "particle": "tau",
+      "level": 307,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85979473539498461724",
+      "sigma": -0.0017105383751281897
+    },
+    {
+      "particle": "tau",
+      "level": 307,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.72010798005831045741",
+      "sigma": -1.165766832847413
+    },
+    {
+      "particle": "tau",
+      "level": 307,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.72010558095969616308",
+      "sigma": -1.1657868253358654
+    },
+    {
+      "particle": "tau",
+      "level": 311,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03639425623692259609",
+      "sigma": 1.4699521353076883
+    },
+    {
+      "particle": "tau",
+      "level": 311,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03639185671122810860",
+      "sigma": 1.4699321392602342
+    },
+    {
+      "particle": "tau",
+      "level": 311,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.90869409621859327862",
+      "sigma": 0.405784135154944
+    },
+    {
+      "particle": "tau",
+      "level": 311,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.90869169686533184661",
+      "sigma": 0.40576414054443205
+    },
+    {
+      "particle": "tau",
+      "level": 313,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68338549565147043374",
+      "sigma": -1.4717875362377464
+    },
+    {
+      "particle": "tau",
+      "level": 313,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68338309660244237477",
+      "sigma": -1.4718075283129801
+    },
+    {
+      "particle": "tau",
+      "level": 313,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.58988810972458507414",
+      "sigma": -2.250932418961791
+    },
+    {
+      "particle": "tau",
+      "level": 313,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.58988571080180619083",
+      "sigma": -2.2509524099849485
+    },
+    {
+      "particle": "tau",
+      "level": 317,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50695598175920665372",
+      "sigma": -2.9420334853399446
+    },
+    {
+      "particle": "tau",
+      "level": 317,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50695358294841071719",
+      "sigma": -2.9420534754299106
+    },
+    {
+      "particle": "tau",
+      "level": 317,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.47447006876333006742",
+      "sigma": -3.2127494269722496
+    },
+    {
+      "particle": "tau",
+      "level": 317,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.47446766999639973949",
+      "sigma": -3.212769416696669
+    },
+    {
+      "particle": "tau",
+      "level": 331,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50705754229677456488",
+      "sigma": -2.9411871475268785
+    },
+    {
+      "particle": "tau",
+      "level": 331,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50705514348584149152",
+      "sigma": -2.9412071376179876
+    },
+    {
+      "particle": "tau",
+      "level": 331,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.48937320016049764629",
+      "sigma": -3.0885566653291865
+    },
+    {
+      "particle": "tau",
+      "level": 331,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.48937080137344367495",
+      "sigma": -3.0885766552213028
+    },
+    {
+      "particle": "tau",
+      "level": 337,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.33081376603781670334",
+      "sigma": -4.409885283018194
+    },
+    {
+      "particle": "tau",
+      "level": 337,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.33081136746486495158",
+      "sigma": -4.409905271126125
+    },
+    {
+      "particle": "tau",
+      "level": 337,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.33037671229662024845",
+      "sigma": -4.413527397528164
+    },
+    {
+      "particle": "tau",
+      "level": 337,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.33037431372425864874",
+      "sigma": -4.413547385631178
+    },
+    {
+      "particle": "tau",
+      "level": 347,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50746343411842276434",
+      "sigma": -2.9378047156798104
+    },
+    {
+      "particle": "tau",
+      "level": 347,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50746103530694161676",
+      "sigma": -2.9378247057754865
+    },
+    {
+      "particle": "tau",
+      "level": 347,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.51944522349519691779",
+      "sigma": -2.837956470873359
+    },
+    {
+      "particle": "tau",
+      "level": 347,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.51944282466753680416",
+      "sigma": -2.83797646110386
+    },
+    {
+      "particle": "tau",
+      "level": 349,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.86000000000000003109",
+      "sigma": 2.591162189615515e-16
+    },
+    {
+      "particle": "tau",
+      "level": 349,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85999760071249005775",
+      "sigma": -1.9994062582852056e-05
+    },
+    {
+      "particle": "tau",
+      "level": 349,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.85154129785012118370",
+      "sigma": -0.07048918458232346
+    },
+    {
+      "particle": "tau",
+      "level": 349,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.85153889857403296470",
+      "sigma": -0.0705091785497253
+    },
+    {
+      "particle": "tau",
+      "level": 353,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68389267209182918651",
+      "sigma": -1.4675610659014235
+    },
+    {
+      "particle": "tau",
+      "level": 353,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68389027304211628906",
+      "sigma": -1.4675810579823643
+    },
+    {
+      "particle": "tau",
+      "level": 353,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.70754497260596358134",
+      "sigma": -1.2704585616169701
+    },
+    {
+      "particle": "tau",
+      "level": 353,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.70754257352431306967",
+      "sigma": -1.2704785539640577
+    },
+    {
+      "particle": "tau",
+      "level": 359,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.68419703030708480244",
+      "sigma": -1.46502474744096
+    },
+    {
+      "particle": "tau",
+      "level": 359,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.68419463125696093121",
+      "sigma": -1.4650447395253257
+    },
+    {
+      "particle": "tau",
+      "level": 359,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.73721378314277915951",
+      "sigma": -1.0232184738101737
+    },
+    {
+      "particle": "tau",
+      "level": 359,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.73721138402106696231",
+      "sigma": -1.0232384664911087
+    },
+    {
+      "particle": "tau",
+      "level": 367,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03690149361398108526",
+      "sigma": 1.4741791134498423
+    },
+    {
+      "particle": "tau",
+      "level": 367,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03689909408760167701",
+      "sigma": 1.4741591173966806
+    },
+    {
+      "particle": "tau",
+      "level": 367,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.14216080576059809648",
+      "sigma": 2.351340048004984
+    },
+    {
+      "particle": "tau",
+      "level": 367,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.14215840609208742693",
+      "sigma": 2.351320050767395
+    },
+    {
+      "particle": "tau",
+      "level": 373,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50766637989133868272",
+      "sigma": -2.936113500905511
+    },
+    {
+      "particle": "tau",
+      "level": 373,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50766398107958349820",
+      "sigma": -2.9361334910034707
+    },
+    {
+      "particle": "tau",
+      "level": 373,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.53453096037187997550",
+      "sigma": -2.712241996901
+    },
+    {
+      "particle": "tau",
+      "level": 373,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.53452856152384964696",
+      "sigma": -2.712261987301253
+    },
+    {
+      "particle": "tau",
+      "level": 379,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50766637987457145640",
+      "sigma": -2.936113501045238
+    },
+    {
+      "particle": "tau",
+      "level": 379,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50766398106281627190",
+      "sigma": -2.9361334911431975
+    },
+    {
+      "particle": "tau",
+      "level": 379,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.54940019647359420831",
+      "sigma": -2.5883316960533818
+    },
+    {
+      "particle": "tau",
+      "level": 379,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.54939779760548600506",
+      "sigma": -2.58835168662095
+    },
+    {
+      "particle": "tau",
+      "level": 383,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.03710431843468575596",
+      "sigma": 1.475869320289048
+    },
+    {
+      "particle": "tau",
+      "level": 383,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.03710191890803247410",
+      "sigma": 1.475849324233604
+    },
+    {
+      "particle": "tau",
+      "level": 383,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.25894059299135420731",
+      "sigma": 3.3245049415946184
+    },
+    {
+      "particle": "tau",
+      "level": 383,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.25893819316515622142",
+      "sigma": 3.3244849430429686
+    },
+    {
+      "particle": "tau",
+      "level": 389,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.50807235889292200135",
+      "sigma": -2.9327303425589832
+    },
+    {
+      "particle": "tau",
+      "level": 389,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.50806996008061862489",
+      "sigma": -2.9327503326615116
+    },
+    {
+      "particle": "tau",
+      "level": 389,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.56480199099768879558",
+      "sigma": -2.4599834083525933
+    },
+    {
+      "particle": "tau",
+      "level": 389,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.56479959210878360594",
+      "sigma": -2.4600033990934698
+    },
+    {
+      "particle": "tau",
+      "level": 397,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895069",
+      "mass": "1776.86081146084469119370",
+      "sigma": 0.006762173705759948
+    },
+    {
+      "particle": "tau",
+      "level": 397,
+      "scheme": "fixed",
+      "electron_anchor": "0.51099895000",
+      "mass": "1776.86080906155608550777",
+      "sigma": 0.006742179634045898
+    },
+    {
+      "particle": "tau",
+      "level": 397,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895069",
+      "mass": "1777.02763529790252686985",
+      "sigma": 1.3969608158543907
+    },
+    {
+      "particle": "tau",
+      "level": 397,
+      "scheme": "level_dependent",
+      "electron_anchor": "0.51099895000",
+      "mass": "1777.02763289838865957151",
+      "sigma": 1.3969408199054965
+    }
+  ],
+  "curve_ablation": {
+    "2": {
+      "small_count_candidates": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        },
+        {
+          "conductor": 2393,
+          "ainvs": [
+            1,
+            -1,
+            0,
+            -7,
+            -6
+          ]
+        },
+        {
+          "conductor": 4733,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            -3
+          ]
+        },
+        {
+          "conductor": 7543,
+          "ainvs": [
+            1,
+            -1,
+            1,
+            5,
+            16
+          ]
+        },
+        {
+          "conductor": 7631,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -40,
+            -220
+          ]
+        },
+        {
+          "conductor": 9127,
+          "ainvs": [
+            1,
+            -1,
+            1,
+            -40,
+            106
+          ]
+        }
+      ],
+      "pair_eligible": 4,
+      "after_pair_conditions": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        }
+      ]
+    },
+    "3": {
+      "small_count_candidates": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        },
+        {
+          "conductor": 851,
+          "ainvs": [
+            0,
+            1,
+            1,
+            -28,
+            48
+          ]
+        },
+        {
+          "conductor": 1483,
+          "ainvs": [
+            0,
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "conductor": 7067,
+          "ainvs": [
+            0,
+            1,
+            1,
+            -28,
+            6
+          ]
+        }
+      ],
+      "pair_eligible": 3,
+      "after_pair_conditions": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        }
+      ]
+    },
+    "5": {
+      "small_count_candidates": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        },
+        {
+          "conductor": 3097,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -59,
+            -178
+          ]
+        },
+        {
+          "conductor": 7867,
+          "ainvs": [
+            0,
+            0,
+            1,
+            1,
+            4
+          ]
+        }
+      ],
+      "pair_eligible": 2,
+      "after_pair_conditions": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        }
+      ]
+    },
+    "7": {
+      "small_count_candidates": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        },
+        {
+          "conductor": 2021,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -65,
+            202
+          ]
+        },
+        {
+          "conductor": 3547,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -35,
+            -80
+          ]
+        },
+        {
+          "conductor": 5813,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            2
+          ]
+        },
+        {
+          "conductor": 6283,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            -6
+          ]
+        },
+        {
+          "conductor": 6677,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            -2
+          ]
+        },
+        {
+          "conductor": 7723,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -65,
+            -202
+          ]
+        }
+      ],
+      "pair_eligible": 6,
+      "after_pair_conditions": [
+        {
+          "conductor": 197,
+          "ainvs": [
+            0,
+            0,
+            1,
+            -5,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "pair_only_candidates": [
+    {
+      "conductor": 197,
+      "ainvs": [
+        0,
+        0,
+        1,
+        -5,
+        4
+      ]
+    }
+  ],
+  "curve_census": {
+    "classes": 1277,
+    "conductor_bound_exclusive": 10000,
+    "full_matches": [
+      {
+        "conductor": 197,
+        "ainvs": [
+          0,
+          0,
+          1,
+          -5,
+          4
+        ]
+      }
+    ]
+  },
+  "tau_candidates": {
+    "311": {
+      "curve_count": 339,
+      "mod4": 3,
+      "dimension": 27
+    },
+    "349": {
+      "curve_count": 370,
+      "mod4": 1,
+      "dimension": 29
+    }
+  }
+}

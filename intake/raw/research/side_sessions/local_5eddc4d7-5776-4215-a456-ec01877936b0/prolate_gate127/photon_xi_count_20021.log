@@ -1,0 +1,11 @@
+[p=20021   12.4s] H = 1669, CM [25, 32, 1209], window N = 185, NMAX = 1473, photon constant S(0) = 9
+[p=20021   12.5s] window check S(n) = 6 b(n) = 3 sum_c R_c(n) for n < N: True
+[p=20021   12.5s] L_*(2): AFE (1.33874057863 + 0.0j)  vs  Dirichlet sum (n<=400) 1.33646170169
+[p=20021   19.7s] eps = +1: A-independence rel. error 0.924
+[p=20021   27.5s] eps = -1: A-independence rel. error 3.84e-16
+[p=20021   27.5s] chosen eps = -1
+[p=20021  327.0s] N_line (sign changes of Xi on the line, t in [0.3, 20]) = 14 at t ~ 1.14, 2.22, 4.54, 6.75, 6.85, 8.03, 10.25, 11.23, 11.33, 12.56, 14.14, 15.96, 18.18, 18.33
+[p=20021 1098.4s] N_box (argument principle on [-1/2, 3/2] x [0.3, 20]) = 16.000  (max phase step 0.26)
+[p=20021 1098.4s] CERTIFICATE p=20021: N_line = 14, N_box = 16.000 -> MISMATCH (off-line zeros or resolution)
+[p=20021 1098.4s] done
+exit 0

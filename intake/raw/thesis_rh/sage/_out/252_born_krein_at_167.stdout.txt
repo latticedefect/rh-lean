@@ -1,0 +1,31 @@
+L=4  P=44.6160 comb=22.2242 W=0.167631 e=10.2638
+L=6  P=292.6894 comb=146.0748 W=0.539702 e=41.5840
+
+p=167 dim=15  S2 spectrum: npos=8 nneg=7  photon lam=3.0000
+  L=4  Q_J=  -0.1783  Q_cusp=  -2.4669 (fwd=21.2915 bwd=23.7583)  W=0.167631  QJ-W=  -0.3460  ward_gate=1.5e-14 zphot-e=-2.0e-14 offdiag=2.2e-14
+  L=6  Q_J=  -9.0426  Q_cusp=-125.0892 (fwd=15.3329 bwd=140.4220)  W=0.539702  QJ-W=  -9.5823  ward_gate=2.5e-13 zphot-e=-8.5e-14 offdiag=4.0e-14
+
+p=173 dim=15  S2 spectrum: npos=8 nneg=7  photon lam=3.0000
+  L=4  Q_J=   0.4453  Q_cusp=   6.3833 (fwd=26.0371 bwd=19.6539)  W=0.167631  QJ-W=   0.2777  ward_gate=1.5e-15 zphot-e=-1.8e-15 offdiag=4.4e-14
+  L=6  Q_J=  -5.4469  Q_cusp= -78.0718 (fwd=25.7032 bwd=103.7750)  W=0.539702  QJ-W=  -5.9866  ward_gate=4.0e-14 zphot-e=-7.1e-15 offdiag=1.8e-14
+
+=== p=167 cuspidal modes (L=4) : a_f(2) [flip], z_f, z_f^2 ===
+  a2=-2.5489 flip=-1  z_f=+2.5795  z_f^2=6.6538
+  a2=-2.4303 flip=-1  z_f=+0.3163  z_f^2=0.1001
+  a2=-1.6180 flip=-1  z_f=-2.1520  z_f^2=4.6311  <- +-phi (orbit-a)
+  a2=-1.3263 flip=-1  z_f=+1.0945  z_f^2=1.1980
+  a2=-1.1893 flip=-1  z_f=-2.3649  z_f^2=5.5929
+  a2=-0.9774 flip=-1  z_f=-0.6135  z_f^2=0.3764
+  a2=-0.0682 flip=-1  z_f=+2.2817  z_f^2=5.2061
+  a2=+0.4663 flip=+1  z_f=+1.0521  z_f^2=1.1069
+  a2=+0.6180 flip=+1  z_f=-1.8202  z_f^2=3.3130  <- +-phi (orbit-a)
+  a2=+1.5594 flip=+1  z_f=+1.9313  z_f^2=3.7299
+  a2=+1.6042 flip=+1  z_f=+2.7680  z_f^2=7.6616
+  a2=+1.8597 flip=+1  z_f=-0.2398  z_f^2=0.0575
+  a2=+2.4116 flip=+1  z_f=+0.2685  z_f^2=0.0721
+  a2=+2.6393 flip=+1  z_f=+2.3131  z_f^2=5.3505
+
+=== cross-check 173 vs 235 receipt (L4 Q_J=0.4453, L6 Q_J=-5.4469) ===
+  L=4 Q_J=0.4453 (235 had 0.4453)
+  L=6 Q_J=-5.4469 (235 had -5.4469)
+saved sage/_out/252_born_krein_at_167.json

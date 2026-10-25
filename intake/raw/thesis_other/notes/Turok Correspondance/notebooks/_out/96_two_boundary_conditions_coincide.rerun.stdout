@@ -1,0 +1,28 @@
+=== (a) which sectors vanish at the corner cells ===
+  golden 1/phi  : amplitude at cells 0, 11, 12, 14 = [0, 0, 0, 0] ; support [4, 6, 7, 8]
+  golden -phi   : amplitude at cells 0, 11, 12, 14 = [0, 0, 0, 0] ; support [4, 6, 7, 8]
+  photon        : amplitude at cells 0, 11, 12, 14 = [1, 1, 1, 1]  (all-ones vector, B*1 = 3*1: True)
+  wild (even cuspidal, 12 modes): relative amplitude |v_c|/|v| at each cell, min and max over the 12 modes:
+     cell  0 : min 0.0305  max 0.5767  (number of modes with |v_c| < 1e-9: 0)
+     cell 11 : min 0.0970  max 0.6188  (number of modes with |v_c| < 1e-9: 0)
+     cell 12 : min 0.0141  max 0.4845  (number of modes with |v_c| < 1e-9: 0)
+     cell 14 : min 0.0033  max 0.5042  (number of modes with |v_c| < 1e-9: 0)
+  -> the sheet-swap-odd sector vanishes at the corner cells; the even sectors (photon, wild) do not:
+     Dirichlet for the odd sector only, exactly Hartnoll's split (odd Maass forms vanish on the walls, even ones and Eisenstein do not).
+
+=== (b) kappa(e) w(e) on the dead edges along the flow ===
+    step         kappa*w (0, 1)        kappa*w (2, 11)         kappa*w (7, 8)        kappa*w (9, 12)
+       0              6.667e-01              0.000e+00              3.333e-01              0.000e+00
+     150             -2.954e-02             -1.165e-17             -1.586e-02             -2.928e-02
+     300             -2.932e-04              0.000e+00              7.490e-04             -5.576e-04
+     450             -1.698e-06              0.000e+00             -7.210e-07             -3.355e-06
+     600             -7.688e-09              4.901e-17              1.834e-08             -1.530e-08
+     750             -4.146e-11              1.125e-21             -1.786e-11             -8.268e-11
+     900             -1.840e-13              2.526e-26              4.560e-13             -3.673e-13
+    1050             -9.848e-16              6.700e-31              0.000e+00             -1.967e-15
+    1200              0.000e+00              0.000e+00              0.000e+00              0.000e+00
+    1350              0.000e+00              0.000e+00              0.000e+00              0.000e+00
+    1500              0.000e+00              0.000e+00              0.000e+00              0.000e+00
+  -> kappa(e) w(e) -> 0 on every dead edge: the discrete form of Turok's K^i_j mu_t -> 0 holds at the shed cells,
+     the same cells where the odd sector satisfies Hartnoll's Dirichlet condition.
+wrote _out/96_*

@@ -1,0 +1,73 @@
+{
+  "result": "ACCEPTED",
+  "modules": {
+    "SupportOverlapBound": {
+      "source_sha256": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+      "public_declarations_audited": 7,
+      "guarded_mcp_verified": [
+        "RHClose.SupportOverlapBound.two_abs_autocorr_le_mass_of_support",
+        "RHClose.SupportOverlapBound.two_abs_tailPrimeComb_le_mass_mul_tailPrimeWeight"
+      ]
+    },
+    "KestenMcKayNormalizationObstruction": {
+      "source_sha256": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+      "public_declarations_audited": 7,
+      "guarded_mcp_verified": [
+        "RHClose.KestenMcKayNormalizationObstruction.scaledKMMass_two_ge_two",
+        "RHClose.KestenMcKayNormalizationObstruction.not_serreWeakConvergence_two"
+      ]
+    }
+  },
+  "total_public_declarations": 14,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Gate_import_and_axiom_check": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j2",
+      "-M4096",
+      "RHClose/verification/September06NextSwingGateAddition.lean"
+    ],
+    "LEAN_NUM_THREADS": "2",
+    "exit_code": 0,
+    "elapsed_seconds": 8.889,
+    "source_sha256": "86921c9d3f62f6f3b234e192ebed49de1b2dc8b7403b7da7e387cbe8ad352dd7",
+    "output_sha256": "56a825b63744cea53ddb203cf0181abb6e52e18e407436b6f57e1b4d31571309",
+    "scope": "Only the new Gate additions, not the full Gate or project."
+  },
+  "Gate_sha256_at_acceptance": "d58dd5c38c0a0571b7886e3e584c35b68c34158cfa98127298955e40d8666159",
+  "resource_scope": "Serialized cached direct Lean at -j2 -M4096; then actual root-only MCP with1normal+1scratch workers and builds disabled; no CLI/MCP overlap or full build.",
+  "files_sha256": {
+    "RHClose/SupportOverlapBound.lean": "d3a2caa8b173129c1b8dc09ec4e38e78a12475480bcf7b0997f7d54a7cbb3a38",
+    "RHClose/KestenMcKayNormalizationObstruction.lean": "512742c9a31261bbdeaf08c3e6b9fd7e6545f628b8d250358b84cc518dc7efe4",
+    "RHClose/verification/September06NextSwing.safe-mcp.json": "d35e970c7429db9bcfda5f4f71d32bf7753ee1b2f99eafc307b3b6a10d2111d5",
+    "RHClose/verification/September06NextSwingGateAddition.json": "98681e9be9930d2bbb84a50894364a09ee215888b649cde0772ac3841c835ae6",
+    "RHClose/verification/September06NextSwingGateAddition.lean": "86921c9d3f62f6f3b234e192ebed49de1b2dc8b7403b7da7e387cbe8ad352dd7",
+    "RHClose/verification/September06NextSwingGateAddition.out": "56a825b63744cea53ddb203cf0181abb6e52e18e407436b6f57e1b4d31571309",
+    "RHClose/verification/September06NextSwing.safe-mcp-requests.json": "5aaededb10970c0884decc1abe6aaec7e2e4560f4dc94caf064e37c9f4066a16",
+    "RHClose/verification/September06NextSwing.safe-mcp.out": "cee8e636b9cd5d35fe32b5476cf375916577864e122aff3e5e17cf2d72223135",
+    "RHClose/verification/September06SupportOverlapBound.compile.json": "2230d28f5e62f480a9f8e6e266d43dc9bc42aa6767ecc5e02a6f3ebfd6cda4f5",
+    "RHClose/verification/September06SupportOverlapBoundAxioms.lean": "9f387a3cab02415ef0319dbdb7748bcffdcdf050db0b51c2fa48e97d2737cf66",
+    "RHClose/verification/September06SupportOverlapBoundAxioms.out": "13a6a03a0d24ceef82e935163c5a122bab7892d27efc52050a303d85cd9d489b",
+    "RHClose/verification/September06KestenMcKayNormalizationObstruction.compile.json": "ed744c453db66f35944c77618c3b51a9186d2c1fb5f989e00ba9790c37b7db9e",
+    "RHClose/verification/September06KestenMcKayNormalizationObstruction.final.out": "55873ec886f8930b360ab98848ccc0936d73b0ab82f6b304546cedda624f6882",
+    "RHClose/verification/September06SupportOverlapBound.root-axiom-audit.json": "9f2f01930bdb2bdc787b9f954f7b298df8aec74425ad52ca2bdb459bcff772a2",
+    "RHClose/verification/September06KestenMcKayNormalizationObstruction.root-axiom-audit.json": "926798191bc3597cbc6c63f90eb72592f22ba11245810501b4224efd1c096daa"
+  },
+  "cached_artifact_sha256": {
+    ".lake/build/lib/lean/RHClose/SupportOverlapBound.olean": "6a9b4c1d4b54110cfd83717d4d33a8c013e4579ac1cc339793cf18cdd16da336",
+    ".lake/build/lib/lean/RHClose/SupportOverlapBound.ilean": "311942a7c5721cbafce2f7b82984af8721f2015bc409ad66d719c85f317517c6",
+    ".lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.olean": "70b5ebc61be6e4252bce8c146709432b56af3ee60710e3dd355b86298d0ea69c",
+    ".lake/build/lib/lean/RHClose/KestenMcKayNormalizationObstruction.ilean": "060462dcd0407478f8a2caa3579a54ac71a057b1f22f1fb35a2b91ff05dcd8af"
+  },
+  "limitations": [
+    "Support bound improves the prime tail but does not prove the all-scale Weil inequality.",
+    "KM obstruction is for the current SerreWeakConvergence definition at q=2; no corrected convergence theorem follows.",
+    "P\u00f3lya gap identity and lower bound are paper research only; numerical probes are not part of Lean acceptance."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "Selected source checks against cached dependencies; no full build",
+  "checks": [
+    {
+      "source": "RHClose/TwistedCuspSynthesis.lean",
+      "sha256": "f478b4edc251cc42fac07b1948c18f78be41e0d2a54c695bcf71d10ef548adf3",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/TwistedCuspSynthesis.olean -i .lake/build/lib/lean/RHClose/TwistedCuspSynthesis.ilean RHClose/TwistedCuspSynthesis.lean",
+      "exit_code": 0
+    },
+    {
+      "source": "RHClose/TwistedHorizonResidual.lean",
+      "sha256": "a3a9d579bf85b392f5ea34068e51e531f054c852cf9e05ba3b3b02f86e732606",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/TwistedHorizonResidual.olean -i .lake/build/lib/lean/RHClose/TwistedHorizonResidual.ilean RHClose/TwistedHorizonResidual.lean",
+      "exit_code": 0
+    },
+    {
+      "source": "RHClose/CuspVOrientation.lean",
+      "sha256": "06ceb3ace12bd5a0ae1d304fc4743dd6e98b99c5969b00bf5dad64976b5bec6b",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/CuspVOrientation.olean -i .lake/build/lib/lean/RHClose/CuspVOrientation.ilean RHClose/CuspVOrientation.lean",
+      "exit_code": 0
+    }
+  ],
+  "regression": {
+    "source": "RHClose/verification/September24CuspWeld/GlobalBalanceRegression.lean",
+    "sha256": "29ae8c748d35ae5dd47945dd020f11da75838af24d57938a24c1ff2f8170bf75",
+    "checked_as": "/tmp/rhclose-cusp-weld-regression.lean",
+    "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 /tmp/rhclose-cusp-weld-regression.lean",
+    "exit_code": 0,
+    "scope": "Unchanged September20GlobalBalanceAudit source with CuspVOrientation import and joined axiom checks"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "A1_s_equals_2_converges": [
+    {
+      "N": 10,
+      "|partial|": "1.54976773117",
+      "|partial - zeta|": "0.0951663"
+    },
+    {
+      "N": 100,
+      "|partial|": "1.63498390018",
+      "|partial - zeta|": "0.00995017"
+    },
+    {
+      "N": 1000,
+      "|partial|": "1.64393456668",
+      "|partial - zeta|": "0.000999500"
+    },
+    {
+      "N": 10000,
+      "|partial|": "1.64483407185",
+      "|partial - zeta|": "0.0000999950"
+    },
+    {
+      "N": 100000,
+      "|partial|": "1.64492406690",
+      "|partial - zeta|": "9.99995e-6"
+    }
+  ],
+  "A2_zeta2_target": "1.64493406685",
+  "B0_zeta_at_first_zero": "3.6267418e-19",
+  "B1_critical_line_partial_sums": [
+    {
+      "N": 10,
+      "|partial sum|": "0.2473569242",
+      "|partial - zeta(s)|": "0.2473569242"
+    },
+    {
+      "N": 100,
+      "|partial sum|": "0.7093859156",
+      "|partial - zeta(s)|": "0.7093859156"
+    },
+    {
+      "N": 1000,
+      "|partial sum|": "2.236419375",
+      "|partial - zeta(s)|": "2.236419375"
+    },
+    {
+      "N": 10000,
+      "|partial sum|": "7.070530119",
+      "|partial - zeta(s)|": "7.070530119"
+    },
+    {
+      "N": 100000,
+      "|partial sum|": "22.35847454",
+      "|partial - zeta(s)|": "22.35847454"
+    },
+    {
+      "N": 1000000,
+      "|partial sum|": "70.70354541",
+      "|partial - zeta(s)|": "70.70354541"
+    }
+  ],
+  "B2_partial_sums_do_not_shrink_toward_zero": true,
+  "B3_ratio_last_over_first": "285.836",
+  "C1_zero_free_half_plane_bound": [
+    {
+      "sigma": "1.100",
+      "lower_bound_zeta(2s)/zeta(s)": "0.1408238947",
+      "min_|zeta| sampled": "0.3771121117",
+      "bound_respected": true
+    },
+    {
+      "sigma": "1.250",
+      "lower_bound_zeta(2s)/zeta(s)": "0.2919378914",
+      "min_|zeta| sampled": "0.4461948544",
+      "bound_respected": true
+    },
+    {
+      "sigma": "1.500",
+      "lower_bound_zeta(2s)/zeta(s)": "0.4601394297",
+      "min_|zeta| sampled": "0.5444038328",
+      "bound_respected": true
+    },
+    {
+      "sigma": "2.000",
+      "lower_bound_zeta(2s)/zeta(s)": "0.6579736267",
+      "min_|zeta| sampled": "0.6908234220",
+      "bound_respected": true
+    }
+  ],
+  "C2_all_bounds_respected": true,
+  "C3_conclusion": "Adding works on Re(s)>1, where a positive lower bound zeta(2s)/zeta(s) forbids zeros outright. On the critical line the same addition diverges: partial sums do not approach zeta(s). The regions where one can add and where the zeros live are disjoint."
+}

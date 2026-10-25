@@ -1,0 +1,27 @@
+======================================================================
+ Path C: geodesic (light) deflection in a 1/r defect metric (lattice N=3655)
+======================================================================
+
+ (1) bending onset: fixed b=12, increasing defect strength GM
+      GM |    r_min  b-r_min     dtheta
+   ----------------------------------------
+     0.0 |   12.124   -0.124     0.0000
+     0.5 |   12.124   -0.124     0.0000
+     1.0 |   12.124   -0.124     0.0000
+     2.0 |   12.124   -0.124     0.0000
+     4.0 |   12.124   -0.124     0.0000
+     8.0 |   16.462   -4.462     1.7820
+
+ (2) deflection law: fixed strong GM=8, increasing impact parameter b
+       b |    r_min  b-r_min     dtheta |   b*dtheta
+   ----------------------------------------------------
+       6 |   15.588   -9.588     2.0944 |    12.5664
+       9 |   16.462   -7.462     2.0944 |    18.8496
+      12 |   16.462   -4.462     1.7820 |    21.3845
+      16 |   16.462   -0.462     0.4897 |     7.8344
+      20 |   19.925    0.075     0.3335 |     6.6695
+
+  Reading: if the geodesic bends toward the defect, r_min < b (b-r_min > 0) and
+  dtheta > 0, growing with GM; the lens law dtheta ~ 4GM/b makes b*dtheta roughly
+  constant. Weak fields may sit below the lattice resolution (lattice-snapped paths).
+======================================================================

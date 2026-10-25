@@ -1,0 +1,22 @@
+(0) script 33 replicated on the Brandt weights: Pearson R vs T = -0.2577 ; G vs T = -0.2577  (script 33 reported G vs T = -0.26)
+(1) fixed point: kappa on live edges in [-0.435226, -0.217613] (kappa* = -0.217613107)
+    core vertices [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14] ; degrees [2, 2, 3, 3, 3, 3, 2, 2, 2, 3, 3, 2]
+    T33 restricted to core: Pearson R vs T = -0.3277 ; G vs T = -0.3277 ; R_w vs T = +0.0565 ; G_w vs T = +0.0565
+    mean T33 on degree-2 vertices 2.8333, degree-3 vertices 3.0000  (R = kappa* deg: R more negative on degree 3)
+(2) T* from the fixed-point operator (normalised D^-1/2 W D^-1/2): Pearson R vs T* = +0.5811 ; G vs T* = +0.5811 ; R_w vs T* = +0.7559
+    T* from the raw weighted adjacency W*:                  Pearson R vs T* = -0.4682 ; G vs T* = -0.4682 ; R_w vs T* = -0.5701
+    mean T*(norm) on degree-2 1.0000, degree-3 1.0000 ; T*(raw) on degree-2 6.9973, degree-3 6.9973
+
+   v  deg |    R(v)   |   R_w(v)  |  T33(v) |  T*norm | T*raw
+   1   2  |  -0.4352 |  -0.4935 |  3.0000 |  1.0000 |  6.9973
+   2   2  |  -0.4352 |  -0.4834 |  3.0000 |  1.0000 |  6.9973
+   3   3  |  -0.6528 |  -0.8304 |  3.0000 |  1.0000 |  6.9973
+   4   3  |  -0.6886 |  -1.3211 |  3.0000 |  1.0000 |  6.9973
+   5   3  |  -0.7243 |  -2.0321 |  3.0000 |  1.0000 |  6.9973
+   6   3  |  -0.6886 |  -1.3211 |  3.0000 |  1.0000 |  6.9973
+   7   2  |  -0.6528 |  -1.4161 |  3.0000 |  1.0000 |  6.9973
+   8   2  |  -0.6528 |  -1.4161 |  3.0000 |  1.0000 |  6.9973
+   9   2  |  -0.4352 |  -0.7784 |  3.0000 |  1.0000 |  6.9973
+  10   3  |  -0.6528 |  -2.2041 |  3.0000 |  1.0000 |  6.9973
+  13   3  |  -1.0881 |  -2.5653 |  3.0000 |  1.0000 |  6.9973
+  14   2  |  -0.4352 |  -1.4800 |  2.0000 |  1.0000 |  6.9973

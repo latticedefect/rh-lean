@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-06",
+  "file": "RHClose/FiniteLogGas.lean",
+  "build_command": "LEAN_NUM_THREADS=2 lake build --old RHClose.FiniteLogGas",
+  "build_success": true,
+  "mcp_diagnostics_success": true,
+  "mcp_verify_conclusive": true,
+  "public_declarations": [
+    "RHClose.FiniteLogGas.force",
+    "RHClose.FiniteLogGas.energy",
+    "RHClose.FiniteLogGas.hasDerivAt_energy_ordered",
+    "RHClose.FiniteLogGas.hasDerivAt_energy",
+    "RHClose.FiniteLogGas.hasDerivAt_energy_force",
+    "RHClose.FiniteLogGas.deriv_energy_force",
+    "RHClose.FiniteLogGas.deriv_energy_force_nonpos"
+  ],
+  "axioms_for_each_public_declaration": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_scan_warnings": []
+}

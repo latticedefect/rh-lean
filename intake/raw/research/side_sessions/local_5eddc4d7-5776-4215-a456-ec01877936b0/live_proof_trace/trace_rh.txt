@@ -1,0 +1,257 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+=== OAI.Bridge.CMLevels.riemannHypothesis_of_levels
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (8): [OAI.Bridge.CMWindow, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.CMLevels, OAI.Bridge.DeBruijnLadder, OAI.Bridge.HalfFill, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+  hyp: ℝ
+  hyp: (η : OAI.SevenEighths.HeckeFamily.Character) →
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → ℕ → OAI.Bridge.CMWindow.LevelOf η
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (k : ℕ), (levels η hp k).c = 6
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),
+  Filter.Tendsto (fun k => (levels η hp k).N) Filter.atTop Filter.atTop
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ ∀ (k : ℕ), OAI.Bridge.CMWindow.WindowBound (levels η hp k) 3 c ω B X
+=== OAI.Bridge.CMShift.riemannHypothesis_of_shifted_levels
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (9): [OAI.Bridge.CMWindow, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.CMLevels, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.HalfFill, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+  hyp: ℝ
+  hyp: (η : OAI.SevenEighths.HeckeFamily.Character) →
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → ℕ → OAI.Bridge.CMWindow.LevelOf η
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (k : ℕ), (levels η hp k).c = 6
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),
+  Filter.Tendsto (fun k => (levels η hp k).N) Filter.atTop Filter.atTop
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (T ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ ∀ (k : ℕ), OAI.Bridge.CMShift.WindowBoundShift (levels η hp k) 3 c T 
+=== OAI.Bridge.CMTower.riemannHypothesis_of_window_bounds
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (6): [OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.DeBruijnLadder, OAI.Bridge.HalfFill, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+  hyp: ℝ
+  hyp: ℝ
+  hyp: 2 ≤ σ₀
+  hyp: (η : OAI.SevenEighths.HeckeFamily.Character) →
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.CMTower.Tower η
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue),
+  (tower η hp).κ + 1 < σ₀
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (ω : ℝ),
+  0 < ω →
+    ∃ B X,
+      0 < X ∧
+        ∀ (x : ℝ),
+          X ≤ x →
+            ∀ᶠ (k : ℕ)
+=== OAI.Bridge.CMTower.riemannHypothesis_of_zeta_ne_zero
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (3): [OAI.Bridge.HilbertPolya, OAI.Bridge.DeBruijnLadder, OAI.Bridge.CMTower]
+  hyp: ∀ (s : ℂ), 1 / 2 < s.re → riemannZeta s ≠ 0
+=== OAI.Bridge.HalfConnect.riemannHypothesis_of_towers
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (8): [OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.HalfFill, OAI.Bridge.ForceHalf, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower]
+  hyp: ℝ
+  hyp: (η : OAI.SevenEighths.HeckeFamily.Character) →
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HalfConnect.SignalTower η
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ (tower η hp).WindowBound c 0 ω B X
+=== OAI.Bridge.HilbertPolya.riemannHypothesis_of_lemmaA
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (5): [OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.DeBruijnLadder, OAI.Bridge.HalfFill, OAI.Bridge.ForceHalf]
+  hyp: Type u_1
+  hyp: NormedAddCommGroup E
+  hyp: InnerProductSpace ℂ E
+  hyp: CompleteSpace E
+  hyp: OAI.Bridge.HilbertPolya.Tower E
+  hyp: ℝ
+  hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HilbertPolya.LemmaA T η c
+=== OAI.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (4): [OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.CMTower]
+  hyp: ℕ → ℂ → ℂ
+  hyp: ∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}
+  hyp: ∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0
+  hyp: TendstoLocallyUniformlyOn F (OAI.SevenEighths.HeckeFamily.LFunction OAI.Bridge.Hurwitz.η₀) Filter.atTop
+  {s | 1 / 2 < s.re}
+=== OAI.Bridge.LeeYangPrimes.riemannHypothesis_of_tailSubordinate
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (19): [OAI.Bridge.LevelTower, OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.LeeYangPrimes, OAI.Bridge.CMTower, OAI.Bridge.RHTie]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: OAI.Bridge.LeeYangPrimes.TailSubordinate levels
+=== OAI.Bridge.LevelTower.riemannHypothesis_of_level_boxes
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (18): [OAI.Bridge.LevelTower, OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower, OAI.Bridge.RHTie]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ω ≤ 1 →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ (k : ℕ),
+            ∃ Gt,
+              DifferentiableOn ℂ Gt (OAI.Bridge.PhotonWallBox.box (1 / 2 + ω) 0 √(5 * Real.log ↑(levels k).N)) ∧
+        
+=== OAI.Bridge.PhotonLevelSignal.riemannHypothesis_of_photonLevels
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (14): [OAI.Bridge.PhotonSignal, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ∃ B X, 0 < X ∧ (OAI.Bridge.PhotonLevelSignal.signalTowerOfPhotonLevels levels hα hS hN hq).WindowBound 0 0 ω B X
+=== OAI.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (6): [OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.PhotonRenorm.RenormalizedTower
+  hyp: T.LocallyZeroFree
+=== OAI.Bridge.PhotonSector.riemannHypothesis_of_photon
+  axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  Bridge modules used (5): [OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower]
+=== OAI.Bridge.PhotonSector.riemannHypothesis_of_photonTower
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (5): [OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.PhotonSector.PhotonTower
+  hyp: T.LocallyZeroFree
+=== OAI.Bridge.PhotonSignal.PhotonSignalTower.riemannHypothesis_of_photon_signal
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (9): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.PhotonSignal.PhotonSignalTower
+  hyp: ℝ
+  hyp: ∀ (T ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ ∀ (k : ℕ), P.WindowBoundShift k c T ω B X
+=== OAI.Bridge.PhotonSignal.riemannHypothesis_of_eta0_signal
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (7): [OAI.Bridge.PhotonSignal, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+  hyp: ℝ
+  hyp: ∀ (ω : ℝ),
+  0 < ω →
+    OAI.SevenEighths.HeckeSignal.signal OAI.Bridge.Hurwitz.η₀ (fun x => 1) c =O[Filter.atTop] fun x =>
+      x ^ (1 / 2 + c + ω)
+=== OAI.Bridge.PhotonSignal.riemannHypothesis_of_photon_complexTime
+  axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  Bridge modules used (9): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.CMTower]
+=== OAI.Bridge.PhotonWallBox.riemannHypothesis_of_boxes
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (12): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower, OAI.Bridge.RHTie]
+  hyp: OAI.Bridge.PhotonSignal.PhotonSignalTower
+  hyp: ℝ
+  hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ω ≤ 1 →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ (k : ℕ),
+            ∃ Gt,
+              DifferentiableOn ℂ Gt (OAI.Bridge.PhotonWallBox.box (1 / 2 + ω) 0 (OAI.Bridge.PhotonWallBox.height P k)) ∧
+
+=== OAI.Bridge.RHTie.riemannHypothesis_of_photonWall
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (11): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower, OAI.Bridge.RHTie]
+  hyp: OAI.Bridge.PhotonSignal.PhotonSignalTower
+  hyp: ℝ
+  hyp: OAI.Bridge.RHTie.PhotonWall P c
+=== OAI.Bridge.RHTie.riemannHypothesis_of_zeroFree_levels
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (7): [OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower, OAI.Bridge.RHTie]
+  hyp: OAI.Bridge.PhotonRenorm.RenormalizedTower
+  hyp: T.LocallyZeroFree
+=== OAI.Bridge.SymmetricLevels.riemannHypothesis_of_symmetric
+  axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  Bridge modules used (7): [OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.SymmetricLevels, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower]
+=== OAI.Bridge.SymmetricLevels.riemannHypothesis_of_symmetricLevels
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (7): [OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Hurwitz, OAI.Bridge.DeBruijnLadder, OAI.Bridge.SymmetricLevels, OAI.Bridge.PhotonSector, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.SymmetricLevels.SymmetricLevelTower
+=== OAI.Bridge.TailEventually.riemannHypothesis_of_tailEventually
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (16): [OAI.Bridge.PhotonSignal, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.TailEventually, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: OAI.Bridge.TailEventually.TailEventually levels
+=== OAI.Bridge.TailEventually.riemannHypothesis_of_tailGolden
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (16): [OAI.Bridge.PhotonSignal, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.TailEventually, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.CMTower]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: OAI.Bridge.TailEventually.TailGolden levels
+=== OAI.Bridge.TailOpenAI.riemannHypothesis_of_strip
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (19): [OAI.Bridge.PhotonSignal, OAI.Bridge.PoleCheck, OAI.Bridge.CMStripLevel, OAI.Bridge.HilbertPolya, OAI.Bridge.PhotonWallBox, OAI.Bridge.TailEventually, OAI.Bridge.Socket, OAI.Bridge.CMStrip, OAI.Bridge.Hurwitz, OAI.Bridge.PhotonLevelSignal, OAI.Bridge.CMShift, OAI.Bridge.PhotonLevel, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.PhotonTargetEta0, OAI.Bridge.HalfConnect, OAI.Bridge.TailOpenAI, OAI.Bridge.CMTower, OAI.Bridge.ConnectPhoton]
+  hyp: ℕ → OAI.Bridge.PhotonLevels.PhotonLevel OAI.Bridge.PhotonEta0.photonTargetEta0
+  hyp: ℝ
+  hyp: ℝ
+  hyp: α < 2
+  hyp: ∀ (k n : ℕ), 1 ≤ n → ‖(levels k).S n‖ ≤ A * ↑n ^ α
+  hyp: Filter.Tendsto (fun k => (levels k).N) Filter.atTop Filter.atTop
+  hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+  hyp: OAI.Bridge.TailOpenAI.LevelContinuation levels
+  hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ω ≤ 17999 / 48000 →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ (Y : ℝ),
+            0 ≤ Y →
+              ∀ᶠ (k : ℕ) in Filter.atTop,
+                ∃ Gt,
+                  DifferentiableOn ℂ Gt (OA
+=== OAI.Bridge.TowerProbe.riemannHypothesis_at_half
+  axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+  Bridge modules used (11): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.HalfConnect, OAI.Bridge.TowerProbe, OAI.Bridge.CMTower]
+=== OAI.Bridge.TowerProbe.riemannHypothesis_of_photon_towerZeros
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (11): [OAI.Bridge.PhotonSignal, OAI.Bridge.PhotonRenorm, OAI.Bridge.HilbertPolya, OAI.Bridge.Socket, OAI.Bridge.Hurwitz, OAI.Bridge.CMShift, OAI.Bridge.DeBruijnLadder, OAI.Bridge.ForceHalf, OAI.Bridge.HalfConnect, OAI.Bridge.TowerProbe, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.PhotonSignal.PhotonSignalTower
+  hyp: ℝ
+  hyp: OAI.Bridge.TowerProbe.TowerZeros (OAI.Bridge.HalfConnect.SignalTower.ofPhoton P) c
+=== OAI.Bridge.WardGrassmann.riemannHypothesis_of_wardConvergence
+  axioms: [propext, Classical.choice, Quot.sound]
+  Bridge modules used (4): [OAI.Bridge.WardGrassmann, OAI.Bridge.HilbertPolya, OAI.Bridge.DeBruijnLadder, OAI.Bridge.CMTower]
+  hyp: OAI.Bridge.WardGrassmann.WardConvergence

@@ -1,0 +1,147 @@
+{
+  "chapter_sha256": "80be5af425da717d8222cfa41b8cfe624ab4dcce943eb51b4dbfadf74d5388d4",
+  "baseline_commit": "df9e46f0",
+  "baseline_lines": 11721,
+  "edited_lines": 11726,
+  "all_original_labels_retained": true,
+  "scope": "Chapter 4 manuscript corrections. Numerical receipts state their own scope; no claim of a full Lean build or physical validation.",
+  "files": [
+    {
+      "path": "review_checks_2026-09-25/exact_spot_checks.log",
+      "sha256": "270f966ea29b1009dc1ba4d20ad5e5e80de1b62f5584f260936668d7dbe260eb"
+    },
+    {
+      "path": "review_checks_2026-09-25/exact_spot_checks.sage",
+      "sha256": "34178d1ef76d2709b0dd267b1931dd242495f29466f47ec143809da7fad5977b"
+    },
+    {
+      "path": "review_checks_2026-09-25/golden_projection_injectivity.log",
+      "sha256": "b81d0aa3023987d77cb20ca819e625c749cc30dc9d9a303a217d8a43b2107a26"
+    },
+    {
+      "path": "review_checks_2026-09-25/golden_projection_injectivity.sage",
+      "sha256": "3deaa9a2b8bf599010e7886033efb167eac59e2bd9e480993ba4ad02e68d2478"
+    },
+    {
+      "path": "review_checks_2026-09-25/mechanical_baseline.log",
+      "sha256": "e245b4855831b67f09f421a9cf4ff262cbc31d3c1b748e48297436571da6ec62"
+    },
+    {
+      "path": "review_checks_2026-09-25/mechanical_comparison.json",
+      "sha256": "5903d5840a9886b7c8017547c52474d3099ea7f3feacf854d2a7574dd8783c68"
+    },
+    {
+      "path": "review_checks_2026-09-25/mechanical_edited.log",
+      "sha256": "4740d212e4b7262205ee835ab856089e3702d597fc3482bbf7f2afbc541ee309"
+    },
+    {
+      "path": "review_checks_2026-09-25/prism_zero_control.json",
+      "sha256": "19a2a4c6a779ebb84a945eb8ad47ee3613893df0b4a6fe22fc3d51dd7e102610"
+    },
+    {
+      "path": "review_checks_2026-09-25/prism_zero_control.log",
+      "sha256": "19a2a4c6a779ebb84a945eb8ad47ee3613893df0b4a6fe22fc3d51dd7e102610"
+    },
+    {
+      "path": "review_checks_2026-09-25/prism_zero_control.py",
+      "sha256": "47ed4e3044020313c879339d00a89ba37026ad08779054a9b5bae1086c833aa7"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/_out/queens_kerr_cell_geometry_proofs_2026_09_12.json",
+      "sha256": "fd73f27bf0ed40351524278310e0182ba95fbf5b5b1d1af45958015e209d0dd1"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/_out/queens_kerr_dimension_limits_2026_09_12.json",
+      "sha256": "d3719ccafc593e6259082241f6785d9f052d3b55fc609af8d805465f9826495d"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/_out/queens_kerr_radial_vacuum_derivation_2026_09_12.json",
+      "sha256": "8390552193af8d0acdd95d7613913eb60bf1d77f963c319fb36420c7c0c08368"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/queens_kerr_cell_geometry_proofs_2026_09_12.sage",
+      "sha256": "b0157a0c07bc053835b80a32a921d1a967aa01c89e1c7cb5356f59e4d73ba78e"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/queens_kerr_dimension_limits_2026_09_12.sage",
+      "sha256": "738ff0ba62ebc7dde82cc4e0bf49d471ac404e31dab78db8c1eef231761d05ec"
+    },
+    {
+      "path": "review_checks_2026-09-25/queens_rerun/queens_kerr_radial_vacuum_derivation_2026_09_12.sage",
+      "sha256": "5cb11e52bc24e4c3908858125cd08a75bd531d738b2bfc24c0cdaee1f825c57c"
+    },
+    {
+      "path": "review_checks_2026-09-25/receipt241_sol_rerun.log",
+      "sha256": "5b3ea88922262f533d505c2725181d2e8d57c8fd1ef6041e8841bd2129abc5f9"
+    },
+    {
+      "path": "review_checks_2026-09-25/rerun_199/199_face_deformation_sheet_stability.sage",
+      "sha256": "3ad856947efcf423dba6538df59af41eb4b62914f047ca96af85b07d9339b0c9"
+    },
+    {
+      "path": "review_checks_2026-09-25/rerun_199/_out/199_face_deformation_sheet_stability.json",
+      "sha256": "c5f395ab2ea95f8a26643aa58f45dbf472af9b026c06f270532a53b637cc0d31"
+    },
+    {
+      "path": "review_checks_2026-09-25/rerun_199/run.log",
+      "sha256": "87378f990197fa9e145c89c84f7bb29d349fe2c26ff6efe1074532c5c908817f"
+    },
+    {
+      "path": "review_checks_2026-09-25/resolvent_saved_census.json",
+      "sha256": "be8b56664e881b0c2a5fc8fa6a4d627a05df0f386001c78cb5573dc5039686ce"
+    },
+    {
+      "path": "review_checks_2026-09-25/root_checks.json",
+      "sha256": "b0af4e82fd11c6cd7c6c526b0420c62f2681a2447ecd4969578cb303d2ff4f20"
+    },
+    {
+      "path": "review_checks_2026-09-25/root_checks.log",
+      "sha256": "bea72c4fd96ecc0afa06e782f812997d9a8279f5d29152e0ebfda7efd7e1bd95"
+    },
+    {
+      "path": "review_checks_2026-09-25/root_checks.py",
+      "sha256": "370dcd7e2a0789a84995f320a644bb864b3c34df9efd25faff722670c3811a06"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_core_golden_distinction.log",
+      "sha256": "d612590731adb0b2793d88ca5c0a87de8b3e18784ef6703f385e2cf0d9f8f1f5"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_core_golden_distinction.sage",
+      "sha256": "065f2e74ec69d6daf18e8b3ae58bec95de62fa752a29287808bc0fa6b674fbaf"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_current_diff_provenance.md",
+      "sha256": "0ba4b3ed5e0448e06d440841f8e4b180df16030710498f3093a6eef6533b03c6"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_jitterbug_parameter_exact.log",
+      "sha256": "5a79dd87e5c2c23ca8250c89cb26e5f15d72a991302fd9ab5c58871efcc698d6"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_jitterbug_parameter_exact.sage",
+      "sha256": "fb89457561e4a6bb909826aa62337c5c8f3a170929c70641edc41d4a9961b7c2"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_jitterbug_parameter_report.md",
+      "sha256": "21b4e6e1636c199aa2ae407b5f276a970d34703558bc9b813a558691fa477b5d"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_projection_exact.json",
+      "sha256": "26ccad95c5460da56cec2b0b8730a50506cee1915e7a3051252053ab8e3fbd16"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_projection_exact.log",
+      "sha256": "166ca4232f08363fb85180680d2fbf2566ab9c36d440232570680770d5f3eeda"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_projection_exact.sage",
+      "sha256": "f415f837eed2ee8eecb828b80dcb85a1f39b284517df24df0dd1fa36fd01f485"
+    },
+    {
+      "path": "review_checks_2026-09-25/sol_projection_full_review.md",
+      "sha256": "b5a8e9d1fb74946378d8eb23b420334f88445783e724390c718cb76ecc75208a"
+    }
+  ],
+  "mechanical_log_normalization": "Trailing line whitespace removed; check results unchanged."
+}

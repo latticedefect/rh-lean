@@ -1,0 +1,50 @@
+=== 1. Eichler weights (B D = D B^T), normalised to min = 1 ===
+w        : [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+kernel dim (should be 1): 1
+implied |Aut| = 6/w * (w_min scale): [3/2, 3, 3] ...
+B*D == D*B^T : True
+max |S - S^T| : 4.440892098500626e-16
+
+=== 2. Krein inertia of [x,y] = <x, S y> ===
+eigenvalues of B : [-2.548916, -2.430348, -1.618034, -1.326316, -1.189287, -0.977398, -0.06825, 0.466291, 0.618034, 1.559353, 1.604238, 1.859707, 2.411599, 2.639327, 3.0]
+(n+, n-, n0)     : (8, 7, 0)
+NOTE: S ~ B (similar), so the Krein inertia IS the sign count of spec(B).
+
+=== 3. Atkin-Lehner W = hecke_matrix(167) ===
+W^2 == I      : True
+[W, B] == 0   : True
+charpoly W    : (x + 1)^2 * (x - 1)^13
+dim(W=+1), dim(W=-1) : 13 2
+tr W          : 11
+
+=== 4. cross-table: Krein sign (rows) vs W eigenvalue (cols) ===
+            W=+1   W=-1
+  Krein+  :    7      1
+  Krein-  :    6      1
+do the two Z_2's coincide (would need off-diagonal zeros)? : False
+W=-1 eigenvalues : ['-1.618033', '0.6180339']
+
+=== 5. per-orbit Krein split ===
+  Eisenstein         deg  1   Krein (+,-) = (1, 0)
+  orbit-a (golden)   deg  2   Krein (+,-) = (1, 1)
+  orbit-b (wild)     deg 12   Krein (+,-) = (6, 6)
+
+=== 6. H = 3I - B ===
+spectrum min, max : -0.0 5.548916
+negative eigenvalues : 0
+H positive semidefinite : True
+tr H  : 41.0    tr H^2 : 161.0
+Deligne cap 3 + 2*sqrt2 : 5.82842712474619
+
+=== 7. Krein inertia of B_q ===
+   q     n+     n-     n0    index
+   2      8      7      0        1
+   3      9      6      0        3
+   5      8      7      0        1
+   7      8      7      0        1
+  11      7      6      2        1
+  13      8      7      0        1
+  17      6      9      0       -3
+index list : [1, 3, 1, 1, 1, 1] at q = [2, 3, 5, 7, 11, 13]
+
+json written

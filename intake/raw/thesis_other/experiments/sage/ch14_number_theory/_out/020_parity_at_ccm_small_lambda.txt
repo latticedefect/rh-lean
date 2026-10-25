@@ -1,0 +1,21 @@
+Small-lambda parity-block test  (dps = 80, N = 24)
+  Tests whether the doubly-degenerate minimum (found by 019 at lambda^2=13
+  and uniformly across [13, 36] by 017's gap column) also holds at the
+  small lambda where CCM Fig 4 reports exponentially-small epsilon_lambda.
+
+  lam^2                 eps_min        gap = -__-_+      gap to 2nd     ||xi_+||     ||xi_-||
+  -----  ----------------------  ------------------  --------------  -----------  -----------
+      2       -0.36751083119723           0.0787309       0.0787309          1.0  1.27476e-80
+      3       -0.59293517711049          1.78566e-5      1.78566e-5          1.0  1.45517e-76
+      4       -0.74886162445009         5.48526e-10     5.48526e-10          1.0  3.11233e-72
+
+Reading the table:
+  - eps_min: smallest eigenvalue of full QW at this lambda.
+  - gap = min(QW_-) - min(QW_+): the inter-block gap.
+    If << precision floor at dps=80 (i.e. << 10^{-78}), the minimum is
+    degenerate to within precision (matches 019 at lambda^2=13).
+    If >> precision floor, the minimum is genuinely simple at this lambda.
+  - gap to 2nd: independent check of degeneracy via full eigsolve.
+  - ||xi_+|| / ||xi_-||: parity content of the eigsolve's eigenvector.
+    Pure even at small lambda + simple minimum  =>  CCM's hypothesis holds
+    in the small-lambda regime; degeneracy onset is somewhere in (4, 13).

@@ -1,0 +1,57 @@
+(a) kbar_w along the exact map
+   p=167: kbar_w(0) = -0.1500, max over trajectory = -0.1500, final = -0.2176 ; all 3 leaf bridges < 1e-6 by step 1604 ; |s - 1/(1-dt kbar)| max 6.7e-16 ; 2694 steps (7s)
+   p=197: kbar_w(0) = -0.2778, max over trajectory = -0.2778, final = -0.3142 ; all 1 leaf bridges < 1e-6 by step 865 ; |s - 1/(1-dt kbar)| max 6.7e-16 ; 3429 steps (12s)
+   p=263: kbar_w(0) = -0.2626, max over trajectory = -0.2626, final = -0.3792 ; all 2 leaf bridges < 1e-6 by step 880 ; |s - 1/(1-dt kbar)| max 8.9e-16 ; 2435 steps (12s)
+   p=349: kbar_w(0) = -0.3095, max over trajectory = -0.3095, final = -0.4122 ; all 1 leaf bridges < 1e-6 by step 763 ; |s - 1/(1-dt kbar)| max 1.7e-15 ; 4790 steps (36s)
+
+(b) static prediction from initial exact curvatures vs exact shed sets
+   p= 23 kbar0=5/9      shed=[2]              predicted=[0]              neither
+   p= 29 kbar0=2/9      shed=[]               predicted=[0]              S⊂P
+   p= 31 kbar0=5/9      shed=[]               predicted=[0]              S⊂P
+   p= 37 kbar0=1/2      shed=[]               predicted=[0]              S⊂P
+   p= 41 kbar0=0        shed=[]               predicted=[0, 1, 2, 3]     S⊂P
+   p= 43 kbar0=1/3      shed=[]               predicted=[0, 1, 2, 3]     S⊂P
+   p= 47 kbar0=2/15     shed=[]               predicted=[0, 4]           S⊂P
+   p= 53 kbar0=4/9      shed=[]               predicted=[0]              S⊂P
+   p= 59 kbar0=0        shed=[]               predicted=[0, 1, 4, 5]     S⊂P
+   p= 61 kbar0=4/9      shed=[]               predicted=[0]              S⊂P
+   p= 67 kbar0=5/27     shed=[]               predicted=[0, 1]           S⊂P
+   p= 71 kbar0=0        shed=[]               predicted=[0, 4, 5, 6]     S⊂P
+   p= 79 kbar0=7/30     shed=[]               predicted=[0, 4, 5]        S⊂P
+   p= 83 kbar0=1/5      shed=[]               predicted=[0, 1, 2, 3]     S⊂P
+   p= 89 kbar0=1/9      shed=[]               predicted=[2, 3]           S⊂P
+   p=101 kbar0=0        shed=[]               predicted=[0, 1, 2, 4, 5, 7, 8] S⊂P
+   p=103 kbar0=1/12     shed=[]               predicted=[0]              S⊂P
+   p=107 kbar0=1/42     shed=[0, 1, 8]        predicted=[0]              S⊃P
+   p=113 kbar0=0        shed=[0, 1]           predicted=[0, 1, 8, 9]     S⊂P
+   p=131 kbar0=-1/8     shed=[]               predicted=[0, 1, 2, 3, 6, 11] S⊂P
+   p=137 kbar0=-2/57    shed=[0]              predicted=[0, 6, 9]        S⊂P
+   p=139 kbar0=-1/51    shed=[0, 1, 10]       predicted=[0, 1, 6, 8, 10] S⊂P
+   p=149 kbar0=-7/54    shed=[10, 12]         predicted=[0, 10, 12]      S⊂P
+   p=151 kbar0=-5/57    shed=[0]              predicted=[0, 6, 7]        S⊂P
+   p=157 kbar0=-1/54    shed=[12]             predicted=[0, 7, 8, 9, 10, 11, 12] S⊂P
+   p=163 kbar0=-10/63   shed=[0]              predicted=[0, 12, 13]      S⊂P
+   p=173 kbar0=-11/60   shed=[9, 11, 12, 14]  predicted=[0, 9, 11, 12, 14] S⊂P
+   p=181 kbar0=-2/21    shed=[12, 13]         predicted=[0, 10, 11, 12, 13] S⊂P
+   p=197 kbar0=-5/18    shed=[16]             predicted=[0, 16]          S⊂P
+   p=199 kbar0=-1/9     shed=[0, 11]          predicted=[0, 11, 14, 15]  S⊂P
+   p=223 kbar0=-7/81    shed=[0, 5]           predicted=[0, 5, 8, 13, 15, 16, 17, 18] S⊂P
+   p=229 kbar0=-7/81    shed=[16]             predicted=[0, 11, 12, 16, 17, 18] S⊂P
+   p=241 kbar0=-14/87   shed=[0, 1]           predicted=[0, 1, 9, 10, 16, 19] S⊂P
+   p=269 kbar0=-29/96   shed=[14, 17, 18, 19, 20, 21, 22] predicted=[17, 18, 19]     S⊃P
+   p=271 kbar0=-17/99   shed=[0, 15]          predicted=[0, 15, 21, 22]  S⊂P
+   p=277 kbar0=-35/102  shed=[]               predicted=[0, 1, 2, 6, 12] S⊂P
+   p=307 kbar0=-16/57   shed=[0, 24]          predicted=[0, 7, 9, 24]    S⊂P
+   p=313 kbar0=-31/114  shed=[0]              predicted=[0, 6, 8]        S⊂P
+   p=317 kbar0=-47/117  shed=[24]             predicted=[0, 1, 4, 10, 24, 25, 26] S⊂P
+   p=331 kbar0=-47/126  shed=[0]              predicted=[0, 1, 4, 10]    S⊂P
+   p=337 kbar0=-8/21    shed=[]               predicted=[3, 6]           S⊂P
+   p=347 kbar0=-4/11    shed=[0, 24, 27, 28, 29] predicted=[0, 29]          S⊃P
+   p=353 kbar0=-46/135  shed=[0, 28]          predicted=[0, 1, 5, 6, 7, 14, 17, 26, 28] S⊂P
+   p=359 kbar0=-16/45   shed=[0, 30]          predicted=[0, 4, 5, 6, 7, 8, 10, 22, 27, 30] S⊂P
+   p=367 kbar0=-8/27    shed=[0, 7]           predicted=[0, 7, 24, 28]   S⊂P
+   p=373 kbar0=-65/138  shed=[]               predicted=[0, 24, 26, 28, 29] S⊂P
+   p=379 kbar0=-17/48   shed=[0]              predicted=[0, 17, 20, 30, 31] S⊂P
+   p=389 kbar0=-53/144  shed=[32]             predicted=[0, 15, 16, 32]  S⊂P
+   p=397 kbar0=-31/72   shed=[32]             predicted=[0, 15, 16, 19, 29, 30, 32] S⊂P
+   primes 70 : shed = static prediction at 21 ; shed ⊆ pred 66 ; pred ⊆ shed 24

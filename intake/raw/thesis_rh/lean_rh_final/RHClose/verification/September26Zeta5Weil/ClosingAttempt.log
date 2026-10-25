@@ -1,0 +1,11 @@
+/var/folders/z_/zfqx9tzx53qddq052t9bv_v80000gn/T/rhclose-zeta5-close-vdsdknun/ClosingAttempt.lean:11:2: error: linarith failed to find a contradiction
+case h
+x : ℝ
+hx : 1 < x
+g : ℝ → ℝ
+hg : IsWindow x g
+hweight : 0 ≤ weightEnergy g
+hpole : 0 ≤ 2 * poleMoment g ^ 2
+a✝ : (2 * poleMoment g ^ 2 + weightEnergy g + archKernel 0 * ∫ (w : ℝ), g w ^ 2) - 2 * primeComb x g < 0
+⊢ False
+failed

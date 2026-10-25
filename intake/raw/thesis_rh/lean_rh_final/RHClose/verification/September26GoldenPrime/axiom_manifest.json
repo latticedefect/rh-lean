@@ -1,0 +1,218 @@
+{
+  "date": "2026-09-26",
+  "lean": "4.28.0",
+  "scope": "Selected cached-module checks; no full rebuild",
+  "source_sha256": {
+    "RHClose/GoldenPrimeArithmetic.lean": "072722c91b1550fe7992fb59ffa4a26be8ef703ae63a395dc5ef5d844806a39f",
+    "RHClose/GoldenPrimeEnergy.lean": "9554aead788b2a4552253be22cf0311a557f3e16635095921e9377f4f4511f30",
+    "RHClose/GoldenPhotonProduct.lean": "aa22d0f4334ea6cba334173675f824cf56762a90d4ca1b0fa9253675189ca7d3"
+  },
+  "counts": {
+    "RHClose.GoldenPrimeArithmetic": {
+      "definitions": 3,
+      "theorems": 14
+    },
+    "RHClose.GoldenPrimeEnergy": {
+      "definitions": 2,
+      "theorems": 7
+    },
+    "RHClose.GoldenPhotonProduct": {
+      "definitions": 4,
+      "theorems": 7
+    }
+  },
+  "public_declarations": 37,
+  "axioms": {
+    "RHClose.GoldenPrimeArithmetic.logScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.logScale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.depth_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.logScale_mul_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.depth_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.depth_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.golden_rpow_mul_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.golden_rpow_half_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.logScale_mul_primeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_prime_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_mul_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeArithmetic.primeWeight_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.termFromWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.reconstructed_term_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.reconstructed_prime_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.energyFromWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.reconstructed_energy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.reconstructed_terms_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.reconstructed_cutoffs_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.energy_eq_of_ward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPrimeEnergy.weilForm_eq_reconstructed_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.depthExponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.depthExponential_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonTerm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonSum_eq_LSeries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.primeProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.primeProduct_eq_zeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonSum_eq_primeProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.heckeL_goldenPhoton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.GoldenPhotonProduct.photonSum_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compile_receipts": [
+    "RHClose.GoldenPrimeArithmetic.json",
+    "RHClose.GoldenPrimeEnergy.json",
+    "RHClose.GoldenPhotonProduct.json",
+    "RHClose.verification.September26GoldenPrime.Axioms.json"
+  ]
+}

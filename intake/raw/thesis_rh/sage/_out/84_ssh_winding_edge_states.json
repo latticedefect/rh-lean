@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "A  SSH: nu = -1 for sigma < 1/2, nu = 0 for sigma > 1/2 (January line 168)": true,
+    "A2 SSH gap closes at sigma = 1/2 (h(pi) = 0)": true,
+    "B  Ihara winding = 2 (sigma<1/2) / 0 (sigma>1/2) for ALL 14 cuspidal eigenvalues": true,
+    "C  Eisenstein walls: zeta factor jumps at sigma = 0, shifted factor at sigma = 1": true,
+    "D  nu(sigma) + nu(1-sigma) = 2 (palindromy = SSH duality; self-dual at 1/2)": true
+  },
+  "data": {
+    "ssh_winding": {
+      "0.200000000000000": -1,
+      "0.400000000000000": -1,
+      "0.450000000000000": -1,
+      "0.550000000000000": 0,
+      "0.800000000000000": 0
+    },
+    "ssh_gap_at_half": 6.123233995736766e-17,
+    "cuspidal_eigenvalues_q2": [
+      -2.5489155212917107,
+      -2.430347565249791,
+      -1.6180339887498938,
+      -1.3263163144791892,
+      -1.189287464491139,
+      -0.9773984178415869,
+      -0.06824958335541342,
+      0.46629107680305215,
+      0.6180339887498947,
+      1.5593526768272645,
+      1.6042376069788207,
+      1.8597074928272739,
+      2.4115993337810044,
+      2.6393266794914294
+    ],
+    "winding_walls": {
+      "zeta_factor": {
+        "below": -1,
+        "above": 0
+      },
+      "zeta_shift_factor": {
+        "below": -1,
+        "above": 0
+      }
+    }
+  },
+  "all_pass": true
+}

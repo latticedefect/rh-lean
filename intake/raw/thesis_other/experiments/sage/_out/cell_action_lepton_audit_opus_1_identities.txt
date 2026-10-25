@@ -1,0 +1,107 @@
+(1) THE STATIONARY IDENTITY
+  symbolic (4 generic eigenvalues): -u d/du log prod(1-u l) == Tr[uB(I-uB)^-1] : True
+                                    == Tr[x(xI-B)^-1] - H : True
+  muon  level 263 : d/dn log det = 0.00546651851384875059585527
+        (log phi) Tr[uB(I-uB)^-1] = 0.00546651851384875059585527   |diff| = 6.00e-31
+        (log phi)[Tr(x(xI-B)^-1)-H] = 0.00546651851384875059585527 |diff| = 5.09e-90
+        V'(n*) = n* - b - delta - c[Z_p - H] = 2.416e-90 (root)
+  tau   level 349 : d/dn log det = 0.000418710784902466878751141
+        (log phi) Tr[uB(I-uB)^-1] = 0.000418710784902466878751141   |diff| = 1.30e-30
+        (log phi)[Tr(x(xI-B)^-1)-H] = 0.000418710784902466878751141 |diff| = 5.80e-90
+        V'(n*) = n* - b - delta - c[Z_p - H] = 6.832e-91 (root)
+
+(2) THE BOSONIC GAUSSIAN ON S = (1/2) phi^T H_0^2 phi,  H_0 = 3I - B
+  H_0 eigenvalues (3 - lambda), level 167: min 0.00000000000000000 ; all >= 0 : True ; kernel dimension 1
+  H_0^2 kernel dimension 1 (the photon); det'(H_0) = 90387.0000000000000 ; det'(H_0^2) = 8.16980976900000000e9
+  one real mode: int dphi exp(-k phi^2/2) = 2*sqrt(1/2)*sqrt(pi)/sqrt(kk)  ->  Gamma = -log Z = +(1/2) log k + const
+  H-1 nonzero modes: Gamma_scalar = +(1/2) log det'(H_0^2) = + log|det' H_0| = 11.4118557307295584
+  the lepton potential needs -(c/log phi) Tr log K, i.e. the OPPOSITE sign and a different kernel.
+  Brandt weight metric G = diag(1/w_i): B^T G = G B : True ; G positive definite : True
+  G H_0^2 is symmetric : True ; positive semidefinite (eigenvalues >= 0) : True
+  => the quadratic form is PSD in BOTH metrics; the Gaussian is convergent and its sign is +1/2.
+  Krein data (receipts 39, 59): sign(B) = (8+, 7-) : (8, 7) ; W = T_167 with W^2 = I and [W,B] = 0 : True
+  The Krein indefiniteness lives in B, not in H_0^2 = (3I-B)^2, which is a square and PSD;
+  the involution W commutes with H_0^2 and only BLOCK-DIAGONALISES the determinant, it does not
+  produce a ratio of determinants.  So the Krein split does not change the +1/2 sign.
+  at u = 1/3: I - uB = I - B/3 = H_0/3 : True
+  muon  u* = phi^-n* = 0.00483633169894799301   1/3 = 0.333333333333  ratio u*/(1/3) = 0.0145089950968
+  tau   u* = phi^-n* = 0.000287585375713337010   1/3 = 0.333333333333  ratio u*/(1/3) = 0.000862756127140
+
+(3) THE GRASSMANN REPRESENTATION -- EXPLICIT BEREZIN INTEGRAL
+  (a) exterior algebra, small N: int dchibar dchi exp(-chibar K chi) = det K
+      N = 4 : Berezin top coefficient = -363 ; det K = -363 ; |equal up to sign| : True
+      N = 5 : Berezin top coefficient = -1331 ; det K = -1331 ; |equal up to sign| : True
+  (b) Pfaffian at the actual sizes: A = [[0, K^T], [-K, 0]] (2N x 2N antisymmetric),
+      int dpsi exp((1/2) psi^T A psi) = Pf(A) = (-1)^{N(N-1)/2} det K
+      muon  N = 23 : Pf(A) == (-1)^{N(N-1)/2} det K : True ; det K at u ~ u* = 0.98953935744409581736
+      tau   N = 29 : Pf(A) == (-1)^{N(N-1)/2} det K : True ; det K at u ~ u* = 0.99913393856542819467
+  (c) A_eff(n) = (log phi/(2c))(n-b-delta)^2 - log det K ; dA/dn = (log phi/c)(n-b-delta)
+      - (log phi) Tr[uS(I-uS)^-1] ; stationarity <=> n = b + delta + c Tr[uS(I-uS)^-1].
+      muon  bisection on dA_eff/dn = 0 : n = 11.07952565046653566637 ; |n - n*| = 0.00e+00 ; one multiplet, c = 3/13
+            A_eff = (log phi / c) * V  (same stationary point, curvature scaled by log phi/c = 2.0852512419249)
+      tau   bisection on dA_eff/dn = 0 : n = 16.94470160162334451123 ; |n - n*| = 0.00e+00 ; one multiplet, c = 33/46
+            A_eff = (log phi / c) * V  (same stationary point, curvature scaled by log phi/c = 0.67078011978005)
+
+(4) THE WARD / EISENSTEIN MODE
+  muon  K.1 - (1-3u).1 max component = 0.00e+00 ; 1 - 3u = 0.985491004903156021 ; 3u/(1-3u) = 0.0147226053050273906 ; 3/(x-3) = 0.0147226053050273906
+  tau   K.1 - (1-3u).1 max component = 4.91e-91 ; 1 - 3u = 0.999137243872859989 ; 3u/(1-3u) = 0.000863501118020375359 ; 3/(x-3) = 0.000863501118020375359
+  main session's values: 0.985491004903 and 0.999137243873 ; mine: 0.985491004903 and 0.999137243873
+  rewrite Tr[x(xI-S)^-1] - H == Tr[uS(I-uS)^-1] : symbolic True (it moves the H, it does not
+    project out the Eisenstein mode: the Ward mode still contributes 3/(x-3) != 0).
+  u < 1/3 on the lepton domain, so K is invertible and det K > 0: no priming/gauge fixing needed.
+  in the temperature coordinate t = 2^-s: 1 - 3u == (1-t)(1-2t)/(1+2t^2) : True ; zeros t = 1, 1/2,
+    i.e. s = 0 and s = 1 exactly.
+
+(8) K = (1-3u)I + uH_0 = I - uB ; K^2 vs H_0^2 EIGENVALUE BY EIGENVALUE (level 167)
+  K == I - uB identically in u : True
+  K^2 = (1-3u)^2 I + 2u(1-3u) H_0 + u^2 H_0^2 : True
+  eigenvalue comparison (K^2)_lambda = (1-u lambda)^2 vs (H_0^2)_lambda = (3-lambda)^2 :
+          lambda      (1-u*l)^2 at u_mu                (3-l)^2     (1-u*l)^2 at u=1/3              (3-l)^2/9
+    -2.548915521         1.024806766681        30.790463462432         3.421162606937         3.421162606937
+    -2.430347565         1.023646089678        29.488674679414         3.276519408824         3.276519408824
+    -1.618033989         1.015711934228        21.326237921249         2.369581991250         2.369581991250
+    -1.326316314         1.012870157152        18.717012852929         2.079668094770         2.079668094770
+    -1.189287464         1.011536660400        17.550129460143         1.950014384460         1.950014384460
+    -0.977398418         1.009476390647        15.819698174249         1.757744241583         1.757744241583
+    -0.068249583         1.000660264198         9.414155505761         1.046017278418         1.046017278418
+     0.466291077         0.995494809017         6.419680907488         0.713297878610         0.713297878610
+     0.618033989         0.994030899483         5.673762078751         0.630418008750         0.630418008750
+     1.559352677         0.984973781366         2.075464709765         0.230607189974         0.230607189974
+     1.604237607         0.984542945882         1.948152657772         0.216461406419         0.216461406419
+     1.859707493         0.982092570359         1.300267001914         0.144474111324         0.144474111324
+     2.411599334         0.976809443828         0.346215344007         0.038468371556         0.038468371556
+     2.639326679         0.974633617959         0.130085244127         0.014453916014         0.014453916014
+     3.000000000         0.971192520745         0.000000000000         0.000000000000         0.000000000000
+  (1-ul)^2 = (3-l)^2 forces l = 2/(1-u) or l = 4/(1+u): at most two eigenvalues for any u,
+  so K^2 != H_0^2 for every u; at u = 1/3, K = H_0/3 and K^2 = H_0^2/9, not H_0^2.
+
+(9) THE CHAPTER 10 RELATION
+  Chapter 10 section 10.1: Gamma_eff(z) = -z + log P(z) + 122 log z with P(z) = det(zI - B_2(167)).
+  muon  log det(I - B/x) = -0.01051573964806258702039 ; log det(xI-B) - H log x = -0.01051573964806258702039 ; |diff| = 2.31e-89
+        V's determinant term = -(c/log phi) log det(I - uB) = 0.005042912545327267724314
+        = -(c/log phi)[log P(x) - H log x] : the NEGATIVE, (H log x)-subtracted Chapter 10
+        determinant times c/log phi, in the coordinate n = log_phi x.  Audit's sign: CORRECT.
+  tau   log det(I - B/x) = -0.0008664366824501527006755 ; log det(xI-B) - H log x = -0.0008664366824501527006755 ; |diff| = 2.92e-88
+        V's determinant term = -(c/log phi) log det(I - uB) = 0.001291685094564601269039
+        = -(c/log phi)[log P(x) - H log x] : the NEGATIVE, (H log x)-subtracted Chapter 10
+        determinant times c/log phi, in the coordinate n = log_phi x.  Audit's sign: CORRECT.
+
+(10) THE IHARA IDENTITY det(I - uB + 2u^2 I) = u^H det((u^-1 + 2u)I - B)
+  level 167 (H = 15): identity holds exactly in Q[u] : True ; degrees 30, 30
+  level 263 (H = 23): identity holds exactly in Q[u] : True ; degrees 46, 46
+  level 349 (H = 29): identity holds exactly in Q[u] : True ; degrees 58, 58
+
+(12) THE FERMIONIC SIDE: det(I - uB) VS Z_lin = 1/det(I - uB)
+  det(I - uB) = sum_k (-1)^k e_k u^k with e_k the elementary symmetric functions of the spectrum:
+    e_k, k = 0..15 : [1, 4, -17, -78, 99, 578, -212, -2066, 10, 3778, 550, -3351, -710, 1113, 324, -27]
+  1/det(I - uB) = sum_k h_k u^k with h_k the complete homogeneous symmetric functions:
+    h_k, k = 0..15 : [1, 4, 33, 122, 638, 2234, 9523, 32084, 122051, 399860, 1417666, 4549687, 15398617, 48662121, 159521459, 498267098]
+  (sum (-1)^k e_k u^k)(sum h_k u^k) = 1 to O(u^16) : True
+  This is the finite-spectrum form of the boson/fermion duality that Julia's zeta(s) and
+  sum mu(n) n^-s realise on the primes (Spector); here the modes are the H eigenvalues at the
+  single place 2, not the primes, so the DUALITY is an identity and the 'fermionic primon gas'
+  reading is an identification.
+  Z_lin = 1/det(I - uB) has its pole at u = 1/lambda_max = 1/3 (Perron/Ward):
+    smallest root of det(I - uB) in u : 0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333
+  the lepton domain u < 1/3 is x > 3 is s > 1 (principal branch); u* = 0.00483633169895 and 0.000287585375713.
+  Gamma_F = -log det K = + log Z_lin ; Gamma_B = +(1/2) log det K = -(1/2) log Z_lin.

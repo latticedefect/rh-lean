@@ -1,0 +1,27 @@
+{
+  "status": "ordinary floating-point consistency check, not Lean proof",
+  "bloch_111": {
+    "theta_degrees": 54.735610317245346,
+    "phi_degrees": 45.0,
+    "spinor_half_angle_degrees": 27.367805158622673,
+    "born_probabilities": [
+      0.7886751345948129,
+      0.21132486540518708
+    ],
+    "population_ratio": 3.732050807568878,
+    "expected_ratio": 3.732050807568877,
+    "bloch_from_state": [
+      0.5773502691896257,
+      0.5773502691896257,
+      0.5773502691896257
+    ],
+    "dephased_binary_entropy_nats": 0.5157067364635542,
+    "log_population_ratio": 1.316957896924817
+  },
+  "geometry": {
+    "111_vs_001_cos_sq": 0.3333333333333333,
+    "111_vs_110_cos_sq": 0.6666666666666666,
+    "tetrahedral_cos": -0.3333333333333333
+  },
+  "conditional_Gibbs_bias": "beta*(E1-E0-mu*(N1-N0)) = log(2+sqrt(3)) for two nondegenerate Gibbs levels; pure-state shell identification not proved"
+}

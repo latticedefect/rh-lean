@@ -1,0 +1,77 @@
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:34:34: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  signal_locallyIntegrable χ H hH
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:34:77: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  signal_rapidDecayAtZero χ H hH
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:40:45: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  @quotient_differentiableAt χ H hH
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:45:84: error: Application type mismatch: The argument
+  hH
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  signalMellin_eq_amplitude_on_line χ H hH
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:114:47: error: Application type mismatch: The argument
+  hω
+has type
+  ω < β - 437 / 500
+but is expected to have type
+  ?m.156 < ?m.155 - 7 / 8
+in the application
+  Supremum.continuationMargin_pos hω
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:118:71: error: Application type mismatch: The argument
+  hJ
+has type
+  J =O[atTop] fun x => x ^ (437 / 500 + c + ω)
+but is expected to have type
+  J =O[atTop] fun x => x ^ (7 / 8 + c + ω)
+in the application
+  common_signal_bound_with_margin J (signal χ H c) β ω σ c hJ
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:125:4: error: Application type mismatch: The argument
+  hH
+has type
+  AnalyticOnNhd ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  AnalyticOnNhd ℂ H {s | 7 / 8 < s.re}
+in the application
+  nonzero_of_common_signal β ω σ c hω0 (LFunction χ) (regularL χ) (targetRegularizer χ) H J (signal χ H c)
+    (AnalyticOnNhd.mono (analyticOnNhd_univ_iff_differentiable.mpr (regularL_entire χ))
+      (subset_univ {s | β - Supremum.continuationMargin β ω σ < s.re}))
+    (AnalyticOnNhd.mono (analyticOnNhd_univ_iff_differentiable.mpr (targetRegularizer_entire χ))
+      (subset_univ {s | β - Supremum.continuationMargin β ω σ < s.re}))
+    hH
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:125:40: error: Application type mismatch: The argument
+  hHd
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  signal_locallyIntegrable χ H hHd
+OAI/NumberTheory/DirichletL/Hecke/SignalIdentity.lean:125:79: error: Application type mismatch: The argument
+  hHd
+has type
+  DifferentiableOn ℂ H {s | 437 / 500 < s.re}
+but is expected to have type
+  DifferentiableOn ℂ H {s | 7 / 8 < s.re}
+in the application
+  signal_rapidDecayAtZero χ H hHd

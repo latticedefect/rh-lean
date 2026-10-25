@@ -1,0 +1,106 @@
+{
+  "receipt": "169_colour_cycle_singlet_and_braid",
+  "arithmetic": "exact SymPy rational and algebraic arithmetic",
+  "sympy_version": "1.14.0",
+  "checks_passed": 43,
+  "checks": {
+    "cycle_has_order_three": true,
+    "symmetric_vector_is_cycle_fixed": true,
+    "cycle_projector_rank_one": true,
+    "fundamental_has_no_singlet": true,
+    "symmetric_vector_not_su3_singlet": true,
+    "fundamental_casimir": true,
+    "mixed_state_mean_charges_zero": true,
+    "mixed_state_charge_squared_nonzero": true,
+    "diagonal_defect_cycle_average_is_trace": true,
+    "trace_operator_commutes_with_su3": true,
+    "cycle_fixed_operator_space_dimension_three": true,
+    "su3_fixed_operator_space_dimension_one": true,
+    "cycle_operator_is_not_su3_invariant": true,
+    "trace_vector_is_singlet": true,
+    "tensor_product_has_exactly_one_singlet": true,
+    "tensor_casimir_singlet_plus_octet": true,
+    "three_combined_turns_give_spinor_sign": true,
+    "six_combined_turns_return_vector": true,
+    "combined_turn_has_order_six": true,
+    "symmetric_spinor_returns_after_two_turns": true,
+    "sl2_images_satisfy_braid_relation": true,
+    "sl2_central_twist_is_minus_identity": true,
+    "sl2_central_twist_commutes_with_generators": true,
+    "sl2_braid_turn_has_order_six": true,
+    "equal_twist_patterns_have_one_arrangement": true,
+    "unequal_twist_patterns_have_three_arrangements": true,
+    "pati_salam_four_has_one_colour_singlet": true,
+    "pati_salam_generation_has_four_colour_singlets": true,
+    "pati_salam_generation_casimir": true,
+    "e8_has_240_norm_two_roots": true,
+    "cycle_preserves_e8_roots": true,
+    "e8_fixed_root_count_72": true,
+    "a2_root_count_six": true,
+    "fixed_roots_are_exactly_a2_orthogonal": true,
+    "no_colour_ladder_connects_neutral_root": true,
+    "neutral_root_span_rank_six": true,
+    "colour_root_span_rank_two": true,
+    "root_partition_72_6_162": true,
+    "neutral_root_split_40_16_16": true,
+    "brandt_input_is_fifteen_dimensional": true,
+    "brandt_row_sums_three": true,
+    "brandt_spectrum_is_simple": true,
+    "brandt_golden_sector_dimension_two": true
+  },
+  "fundamental": {
+    "cycle_fixed_dimension": 1,
+    "su3_singlet_dimension": 0,
+    "T3_on_symmetric_vector": "Matrix([[sqrt(3)/6], [-sqrt(3)/6], [0]])",
+    "T3_action_squared_norm": "1/6",
+    "casimir": "4/3"
+  },
+  "operator_or_triplet_antitriplet": {
+    "cycle_fixed_dimension": 3,
+    "su3_singlet_dimension": 1,
+    "casimir_multiplicities": {
+      "3": 8,
+      "0": 1
+    }
+  },
+  "winding": {
+    "internal_cycle_operator_order": 3,
+    "combined_spin_half_and_cycle_operator_order": 6,
+    "assumption": "Each internal turn is also a physical 2pi spin rotation; not established by this calculation."
+  },
+  "e8": {
+    "root_count": 240,
+    "neutral_root_count": 72,
+    "neutral_rank": 6,
+    "colour_root_count": 6,
+    "mixed_root_count": 162,
+    "neutral_split": [
+      40,
+      16,
+      16
+    ],
+    "root_shift_nonmembership_checks": 864,
+    "scope": "Root generators centralize the specified A2; no lepton-state embedding or physical colour identification derived."
+  },
+  "full_braid_and_existing_matter_routes": {
+    "sl2_braid_turn": "Matrix([[0, 1], [-1, 1]])",
+    "central_twist_image": "Matrix([[-1, 0], [0, -1]])",
+    "scope": "An exact SL(2,Z) image of B3, not a faithful representation or a derivation of spatial spin.",
+    "twist_pattern_permutation_orbits": {
+      "electron": 1,
+      "neutrino": 1,
+      "down": 3,
+      "up": 3
+    },
+    "pati_salam_generation_colour_singlets": 4,
+    "pati_salam_generation_coloured_dimensions": 12,
+    "embedding_boundary": "The SU(3) inside this SO(10)/Pati-Salam matter representation cannot be the same action as an external A2 acting trivially on an entire neutral 16."
+  },
+  "brandt": {
+    "source": "168_section3_discrete_scalar_product_rule.out.txt",
+    "source_sha256": "c1bb9b1cc9b050a633051fbc1532c99041e733910036abb6ed3b7c07c4ddac95",
+    "characteristic_polynomial": "(spectral_parameter - 3)*(spectral_parameter**2 + spectral_parameter - 1)*(spectral_parameter**12 - 2*spectral_parameter**11 - 17*spectral_parameter**10 + 33*spectral_parameter**9 + 103*spectral_parameter**8 - 189*spectral_parameter**7 - 277*spectral_parameter**6 + 447*spectral_parameter**5 + 363*spectral_parameter**4 - 433*spectral_parameter**3 - 205*spectral_parameter**2 + 120*spectral_parameter + 9)",
+    "golden_kernel_dimension": 2,
+    "scope": "Simple spectrum excludes a nontrivial su3 representation commuting with this fixed operator on this same 15-dimensional space only."
+  }
+}

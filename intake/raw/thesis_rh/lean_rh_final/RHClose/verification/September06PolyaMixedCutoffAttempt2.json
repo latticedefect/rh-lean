@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMixedCutoff.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMixedCutoff.ilean",
+    "RHClose/PolyaMixedCutoff.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 4.265649625041988,
+  "source_sha256": "522ae95e33b91374a6d3b770cd34b42f4efcc29a331fd9608b4de6e1d1db7a74",
+  "output_sha256": "89c447dd2cd66ab2e877a39ae4ba083b0c3a87184cabf7b635ba22c729d800fe",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144
+}

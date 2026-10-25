@@ -1,0 +1,21 @@
+rules (mass-free):
+  V: golden ∧ balanced shed ∧ curved         -> [167, 383]
+  golden ∧ curved                            -> [107, 167, 191, 199, 251, 383]
+  balanced shed (any)                        -> [167, 311, 383]
+  H = 17                                     -> [191, 197, 199]
+  H = 17 ∧ golden absent                     -> [197]
+  H = 23                                     -> [263, 269, 271, 277]
+  H = 23 ∧ p ≡ 11 (12)                       -> [263]
+  H = 15                                     -> [167, 173, 181]
+  H = 15 ∧ golden                            -> [167]
+  H = 15 ∧ p ≡ 11 (12)                       -> [167]
+  H = 29                                     -> [349]
+single-rule attempts:
+  H ∈ E8exp ∧ golden absent                  -> [71, 79, 127, 149, 151, 157, 197, 223, 229, 263, 269, 271, 277, 349]
+  H ∈ E8exp ∧ golden absent ∧ curved         -> [127, 149, 151, 157, 197, 223, 229, 263, 269, 271, 277, 349]
+  H ∈ E8exp ∧ curved ∧ trC = 1               -> [127, 149, 151, 157, 191, 197, 199, 223, 229, 263, 269, 271, 349]
+  H ∈ E8exp ∧ curved ∧ trC = 1 ∧ golden absent -> [127, 149, 151, 157, 197, 223, 229, 263, 269, 271, 349]
+  H ∈ {15}∪E8exp ∧ curved ∧ trC = 1 ∧ rings ⊆ force rings (no covers) -> [151, 157, 167, 191, 197, 199, 223, 263, 271]
+
+levels' data: {167: {'H': 15, 'e8': False, 'golden': True, 'mod12': 11, 'curved': True, 'balanced': True, 'rings': (-7, -4, -3), 'trS': 3, 'trC': 1}, 197: {'H': 17, 'e8': True, 'golden': False, 'mod12': 5, 'curved': True, 'balanced': False, 'rings': (-3,), 'trS': 0, 'trC': 1}, 263: {'H': 23, 'e8': True, 'golden': False, 'mod12': 11, 'curved': True, 'balanced': False, 'rings': (-4, -3), 'trS': 1, 'trC': 1}, 349: {'H': 29, 'e8': True, 'golden': False, 'mod12': 1, 'curved': True, 'balanced': False, 'rings': (-28, -7), 'trS': 2, 'trC': 1}}
+383 (second golden+balanced level): H = 33 ; 33 = n_c * beta_0 = 33

@@ -1,0 +1,72 @@
+========================================================================
+ DEURING CM CLASSIFICATION AT p = 167
+========================================================================
+
+  p = 167, H(p) = 15, q = 2
+
+§1  SELF-LOOP WEIGHTS
+------------------------------------------------------------
+  Diagonal: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+  Trace(B): 4
+  Row sums: [3]
+
+§2  SUPERSINGULAR j-INVARIANTS MOD 167
+------------------------------------------------------------
+  Supersingular j in F_p (rational): 11 of H = 15
+  (remaining 4 lie in F_p^2 \ F_p)
+  Rational j-invariants: [0, 15, 27, 30, 58, 59, 89, 112, 131, 132, 151]
+
+  j = 0 supersingular: True
+  j = 1728 = 58 mod 167, supersingular: True
+  p mod 3 = 2  (j=0 ss iff p = 2 mod 3: True)
+  p mod 4 = 3  (j=1728 ss iff p = 3 mod 4: True)
+
+§3  RICCI FLOW SURGERY: SHED = {0, 11, 12}
+------------------------------------------------------------
+  Shed vertices: [0, 11, 12]
+  Shed self-loop weights: [1, 0, 2]
+  Shed trace: 3
+  q + 1 = 3
+  Shed trace = q + 1: True
+
+  Core vertices: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14]
+  Core self-loop weights: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  Core trace: 1
+
+§4  SHED SUBMATRIX
+------------------------------------------------------------
+  B_shed =
+    [1, 0, 0]
+    [0, 0, 0]
+    [0, 0, 2]
+  Trace(B_shed) = 3
+  Row sums: [1, 0, 2]
+  Eigenvalues: [2.0, 1.0, 0.0]
+
+§5  GOLDEN EIGENVECTOR WEIGHT: CORE vs SHED
+------------------------------------------------------------
+  Golden (1/phi) eigenvector:
+    Core: 100.0%
+    Shed: 0.0%
+  Eisenstein (q+1=3) eigenvector:
+    Core: 80.0%
+    Shed: 20.0%
+
+§6  EICHLER MASS FORMULA
+------------------------------------------------------------
+  (p-1)/12 = 166/12 = 83/6 = 13.833333
+  [convention: w_i = |Aut|/2 (reduced); classical Deuring sum 1/|Aut| = (p-1)/24 = 83/12]
+  Monodromy weights w_i (= |Aut(E_i)|/2): ['2', '1', '1', '1', '1', '1', '1', '1', '1', '1', '1', '3', '1', '1', '1']
+  Mass = sum 1/w_i = 83/6 = 13.833333
+  Expected (p-1)/12 = 83/6 = 13.833333
+  Match: True
+
+  CM vertices (w_i > 1): [(0, '2'), (11, '3')]
+
+========================================================================
+ SUMMARY
+========================================================================
+  H(167) = 15
+  Ricci flow shed: [0, 11, 12], trace = 3 = q+1: True
+  Golden eigenvector: 100% core, 0% shed
+  Mass formula: 83/6 = (p-1)/12 = 83/6: True

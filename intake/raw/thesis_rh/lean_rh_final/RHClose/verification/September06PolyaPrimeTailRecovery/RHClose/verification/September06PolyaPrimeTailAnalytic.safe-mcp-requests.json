@@ -1,0 +1,51 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContinuousPrimeTail.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContinuousPrimeTail.lean",
+      "theorem_name": "RHClose.PolyaContinuousPrimeTail.continuousPrimeIntegrand_integrableOn"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContinuousPrimeTail.lean",
+      "theorem_name": "RHClose.PolyaContinuousPrimeTail.continuousPrimeNumerator_eq"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaContinuousPrimeTail.lean",
+      "theorem_name": "RHClose.PolyaContinuousPrimeTail.Qcont_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEscape.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEscape.lean",
+      "theorem_name": "RHClose.PolyaPrimeEscape.phi_tendsto_zero_atTop"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaPrimeEscape.lean",
+      "theorem_name": "RHClose.PolyaPrimeEscape.finitePrimeEscapeRate_tendsto_zero"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+[   0.0s] p=5003: eta-bar row identical to eta row (S and D, fixed cell f=0): True
+[   0.1s] p=5003 row=eta: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 3.5e-16 over y in [1,4]; rel dev at y=1,1.3,2: 4.0e-15 9.0e-15 2.1e-13; first S n=1 (6), first D n=47 (4); max cancellation factor used 1.09 (t=5.94)
+[   0.1s]    sign: at t=1e-4 +1, at t=7788 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   0.1s]    log-concavity in t on (0,40]: violations []; max (log th)'' = -1.571e-10 at t = 39.99
+[   0.1s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.9109 at t = 6.807
+[   0.1s]    decay large t: -(log th)'(40) = 0.088831, at T_END 0.088831, asymptote 2 pi n1/sqrt p = 0.088831
+[   0.1s]    decay small t: t^2 (log th)' at t=1e-2 4.15507, at 1e-4 4.17486, asymptote 2 pi n0/sqrt p = 4.17506  (theta ~ 4 t^-2 e^{-4.1751/t})
+[   0.1s]    log|theta| at t: 0.001:-4159(+1) 0.01:-406.8(+1) 0.1:-35.29(+1) 0.3:-8.877(+1) 0.5:-3.859(+1) 1:-0.4096(+1) 2:0.959(+1) 5:1.27(+1) 10:0.8983(+1) 20:0.01501(+1) 40:-1.762(+1)
+[   0.2s] p=5003 row=triv: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 4.1e-16 over y in [1,4]; rel dev at y=1,1.3,2: 0.0e+00 1.1e-16 0.0e+00; first S n=1 (5.95682), first D n=1 (5.95682); max cancellation factor used 1.27 (t=1)
+[   0.2s]    sign: at t=1e-4 +1, at t=7788 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   0.2s]    log-concavity in t on (0,40]: violations [(0.07338928389843341, 39.177269814778256)]; max (log th)'' = 49.13 at t = 0.09706
+[   0.2s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.01971 at t = 1
+[   0.2s]    decay large t: -(log th)'(40) = 0.08879, at T_END 0.088831, asymptote 2 pi n1/sqrt p = 0.088831
+[   0.2s]    decay small t: t^2 (log th)' at t=1e-2 0.0688272, at 1e-4 0.088631, asymptote 2 pi n0/sqrt p = 0.088831  (theta ~ 5.95682 t^-2 e^{-0.0888/t})
+[   0.2s]    log|theta| at t: 0.001:-73.21(+1) 0.01:2.113(+1) 0.1:5.686(+1) 0.3:4.931(+1) 0.5:4.483(+1) 1:3.803(+1) 2:3.097(+1) 5:2.015(+1) 10:1.08(+1) 20:0.01766(+1) 40:-1.77(+1)
+[   0.2s] p=20021: eta-bar row identical to eta row (S and D, fixed cell f=2): True
+[   0.4s] p=20021 row=eta: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 3.9e-16 over y in [1,4]; rel dev at y=1,1.3,2: 3.6e-13 5.6e-13 6.2e-10; first S n=1 (6), first D n=186 (4); max cancellation factor used 1.31 (t=8)
+[   0.4s]    sign: at t=1e-4 +1, at t=15579 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   0.4s]    log-concavity in t on (0,40]: violations []; max (log th)'' = -1.67e-06 at t = 40
+[   0.4s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.9109 at t = 13.61
+[   0.4s]    decay large t: -(log th)'(40) = 0.0443993, at T_END 0.0444055, asymptote 2 pi n1/sqrt p = 0.0444055
+[   0.4s]    decay small t: t^2 (log th)' at t=1e-2 8.23995, at 1e-4 8.25923, asymptote 2 pi n0/sqrt p = 8.25943  (theta ~ 4 t^-2 e^{-8.2594/t})
+[   0.4s]    log|theta| at t: 0.001:-8244(+1) 0.01:-815.2(+1) 0.1:-75.66(+1) 0.3:-21.84(+1) 0.5:-11.37(+1) 1:-3.829(+1) 2:-0.4057(+1) 5:1.147(+1) 10:1.27(+1) 20:0.8986(+1) 40:0.01497(+1)
+[   0.5s] p=20021 row=triv: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 7.9e-16 over y in [1,4]; rel dev at y=1,1.3,2: 0.0e+00 8.9e-16 3.3e-16; first S n=1 (5.98921), first D n=1 (5.98921); max cancellation factor used 1.13 (t=1)
+[   0.5s]    sign: at t=1e-4 +1, at t=15579 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   0.5s]    log-concavity in t on (0,40]: violations [(0.036689116163317326, 39.999723066579634)]; max (log th)'' = 194.6 at t = 0.04849
+[   0.5s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.03923 at t = 0.3974
+[   0.5s]    decay large t: -(log th)'(40) = 0.0462633, at T_END 0.0444055, asymptote 2 pi n1/sqrt p = 0.0444055
+[   0.5s]    decay small t: t^2 (log th)' at t=1e-2 0.0244, at 1e-4 0.0442055, asymptote 2 pi n0/sqrt p = 0.0444055  (theta ~ 5.98921 t^-2 e^{-0.0444/t})
+[   0.5s]    log|theta| at t: 0.001:-28.8(+1) 0.01:6.56(+1) 0.1:6.651(+1) 0.3:5.777(+1) 0.5:5.313(+1) 1:4.651(+1) 2:3.927(+1) 5:2.911(+1) 10:2.046(+1) 20:1.098(+1) 40:0.02651(+1)
+[   0.6s] p=50021: eta-bar row identical to eta row (S and D, fixed cell f=2): True
+[   0.9s] p=50021 row=eta: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 2.4e-16 over y in [1,4]; rel dev at y=1,1.3,2: 2.6e-11 1.6e-09 1.1e-05; first S n=1 (6), first D n=464 (8); max cancellation factor used 2.04 (t=8)
+[   0.9s]    sign: at t=1e-4 +1, at t=24625 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   0.9s]    log-concavity in t on (0,40]: violations []; max (log th)'' = -3.382e-05 at t = 39.99
+[   0.9s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.9109 at t = 21.52
+[   0.9s]    decay large t: -(log th)'(40) = 0.0278938, at T_END 0.0280934, asymptote 2 pi n1/sqrt p = 0.0280934
+[   0.9s]    decay small t: t^2 (log th)' at t=1e-2 13.0162, at 1e-4 13.0351, asymptote 2 pi n0/sqrt p = 13.0353  (theta ~ 8 t^-2 e^{-13.0353/t})
+[   0.9s]    log|theta| at t: 0.001:-1.302e+04(+1) 0.01:-1292(+1) 0.1:-122.8(+1) 0.3:-37.29(+1) 0.5:-20.46(+1) 1:-8.15(+1) 2:-2.337(+1) 5:0.6492(+1) 10:1.257(+1) 20:1.194(+1) 40:0.6668(+1)
+[   1.2s] p=50021 row=triv: Fricke theta_S(1/y)=y^2 theta_D(y): max |dev|/sum|S(n)|e^{-2pi n/(y sqrt p)} = 1.4e-15 over y in [1,4]; rel dev at y=1,1.3,2: 0.0e+00 4.4e-16 0.0e+00; first S n=1 (5.99568), first D n=1 (5.99568); max cancellation factor used 1.08 (t=1)
+[   1.2s]    sign: at t=1e-4 +1, at t=24625 +1, sign changes on (0,40]: []; on (0,T_END]: []
+[   1.2s]    log-concavity in t on (0,40]: violations [(0.02321706233770903, 39.98891213039299)]; max (log th)'' = 485.2 at t = 0.03067
+[   1.2s]    log-concavity in u=log t (phi = theta(e^u) e^u) on (0,T_END]: violations (in t) []; max (log phi)'' = -0.02114 at t = 0.2564
+[   1.2s]    decay large t: -(log th)'(40) = 0.0363399, at T_END 0.0280934, asymptote 2 pi n1/sqrt p = 0.0280934
+[   1.2s]    decay small t: t^2 (log th)' at t=1e-2 0.00814058, at 1e-4 0.0278934, asymptote 2 pi n0/sqrt p = 0.0280934  (theta ~ 5.99568 t^-2 e^{-0.0281/t})
+[   1.2s]    log|theta| at t: 0.001:-12.48(+1) 0.01:8.193(+1) 0.1:7.245(+1) 0.3:6.302(+1) 0.5:5.837(+1) 1:5.169(+1) 2:4.451(+1) 5:3.444(+1) 10:2.64(+1) 20:1.734(+1) 40:0.7667(+1)
+[   1.2s] done

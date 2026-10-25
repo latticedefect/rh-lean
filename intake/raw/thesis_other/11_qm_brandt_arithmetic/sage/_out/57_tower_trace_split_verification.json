@@ -1,0 +1,109 @@
+{
+ "tower": [
+  {
+   "p": 167,
+   "dim": 15,
+   "dim_Wplus": 13,
+   "dim_Wminus": 2,
+   "tr_T2": 4,
+   "tr_W_T2": 6,
+   "Tr_plus": "5",
+   "Tr_minus": "-1",
+   "Tr_minus_gram_route": "-1",
+   "routes_agree": true
+  },
+  {
+   "p": 197,
+   "dim": 17,
+   "dim_Wplus": 11,
+   "dim_Wminus": 6,
+   "tr_T2": 1,
+   "tr_W_T2": 5,
+   "Tr_plus": "3",
+   "Tr_minus": "-2",
+   "Tr_minus_gram_route": "-2",
+   "routes_agree": true
+  },
+  {
+   "p": 263,
+   "dim": 23,
+   "dim_Wplus": 18,
+   "dim_Wminus": 5,
+   "tr_T2": 2,
+   "tr_W_T2": 6,
+   "Tr_plus": "4",
+   "Tr_minus": "-2",
+   "Tr_minus_gram_route": "-2",
+   "routes_agree": true
+  },
+  {
+   "p": 349,
+   "dim": 29,
+   "dim_Wplus": 18,
+   "dim_Wminus": 11,
+   "tr_T2": 3,
+   "tr_W_T2": 13,
+   "Tr_plus": "8",
+   "Tr_minus": "-5",
+   "Tr_minus_gram_route": "-5",
+   "routes_agree": true
+  }
+ ],
+ "sum_tr_W_T2": 30,
+ "sum_Tr_plus": "20",
+ "sum_Tr_minus": "-10",
+ "reachable_167": [
+  [
+   "0",
+   "2",
+   "2"
+  ],
+  [
+   "2",
+   "3",
+   "1"
+  ],
+  [
+   "4",
+   "4",
+   "0"
+  ],
+  [
+   "6",
+   "5",
+   "-1"
+  ]
+ ],
+ "Tq_minus_167": [
+  {
+   "q": 2,
+   "tr_Tq": "4",
+   "Tr_minus": "-1"
+  },
+  {
+   "q": 3,
+   "tr_Tq": "6",
+   "Tr_minus": "-1"
+  },
+  {
+   "q": 5,
+   "tr_Tq": "8",
+   "Tr_minus": "-2"
+  },
+  {
+   "q": 7,
+   "tr_Tq": "14",
+   "Tr_minus": "-5"
+  },
+  {
+   "q": 11,
+   "tr_Tq": "12",
+   "Tr_minus": "0"
+  },
+  {
+   "q": 13,
+   "tr_Tq": "18",
+   "Tr_minus": "-5"
+  }
+ ]
+}

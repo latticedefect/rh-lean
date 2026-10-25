@@ -1,0 +1,12 @@
+GOLDEN-FIELD AUDIT zeta_K = zeta*L(chi5)  (receipt 037b)
+
+lam2=   2.5 id=3e-12 | bottom(A_K)=+2.0665e-01 next=+1.390e+00 | 2x2: +2.223e-01 +1.524e+00
+lam2=   4.5 id=3e-12 | bottom(A_K)=+6.8372e-03 next=+3.029e-01 | 2x2: +8.421e-03 +3.435e-01
+lam2=   9.5 id=6e-12 | bottom(A_K)=+4.3391e-06 next=+1.165e-03 | 2x2: +7.121e-06 +2.208e-03
+lam2=  16.0 id=1e-11 | bottom(A_K)=+1.5576e-09 next=+1.206e-06 | 2x2: +3.106e-09 +3.616e-06
+lam2=  36.0 id=7e-12 | bottom(A_K)=-9.4734e-14 next=+3.719e-13 | 2x2: -1.484e-10 +2.034e-11
+lam2= 100.0 id=8e-12 | bottom(A_K)=-1.0268e-12 next=-9.544e-16 | 2x2: -2.570e-11 +7.363e-11
+
+channel cancellation VERIFIED: Lambda_K norm channels == zeta + chi5 sum;
+inert primes 2,3,7,13 ABSENT at odd powers in the golden audit's alphabet.
+A_K budget = rank-2 pole pair + log(disc)*Identity (conductor-discriminant).

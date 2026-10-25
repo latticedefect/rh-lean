@@ -1,0 +1,13 @@
+orbit-a space dim: 2  golden eigenvector for T2 = 1/phi found: True
+
+q | [Tq,T2]=0 | [Tq,U]=0 | tr Tq | charpoly factors (degrees) | orbit-a factor | a_q(f6) | Norm(a_q) | Hashimoto |Tr^2-4q| | gap (sqrt q-1)^2 | actual (q+1)-max|cusp| | Weyl q^2-3q+1 | R(q)=Weyl+Norm | Krein (n+,n-)
+ 2 | True | True |   4 | [1, 2, 12] | x^2 + x - 1 | 1/2*r5 - 1/2 | -1 | 7 | 0.1716 | 0.3607 | -1 | -2 | (8,7)
+ 3 | True | True |   6 | [1, 2, 12] | x^2 + x - 1 | -1/2*r5 - 1/2 | -1 | 11 | 0.5359 | 0.6354 | 1 | 0 | (9,6)
+ 5 | True | True |   8 | [1, 1, 1, 12] | x^2 + 2*x + 1 | -1 | 1 | 16 | 1.5279 | 1.7931 | 11 | 12 | (8,7)
+ 7 | True | True |  14 | [1, 2, 12] | x^2 + 5*x + 5 | 1/2*r5 - 5/2 | 5 | 3 | 2.7085 | 3.1938 | 29 | 34 | (8,7)
+11 | True | True |  12 | [1, 1, 1, 12] | x^2 | 0 | 0 | 44 | 5.3668 | 5.9767 | 89 | 89 | (7,6)
+13 | True | True |  18 | [1, 2, 12] | x^2 + 5*x + 5 | -1/2*r5 - 5/2 | 5 | 27 | 6.7889 | 7.7810 | 131 | 136 | (8,7)
+
+sum over q in {2,3,5,7} of Norm(a_q(f6)): 4
+Hecke multiplicativity on f6: a_6 == a_2 a_3: True ; a_4 == a_2^2 - 2: True
+profile g00(q) = 1 - gap(q)/gap(13), gap(q) = (sqrt q - 1)^2: [(2, 0.975), (3, 0.921), (5, 0.775), (7, 0.601), (11, 0.209), (13, 0.0)]

@@ -1,0 +1,543 @@
+% RHClose blueprint — the clean proof of the Riemann Hypothesis, authored from the root.
+% Conventions (leanblueprint): \lean{} names the kernel declaration; \leanok on a statement
+% means it is stated in the tree; \leanok on a proof means the Lean proof compiles with the
+% standard trio only (propext, Classical.choice, Quot.sound). A node without \leanok on its
+% proof is OPEN. Nothing here describes routes the proof does not use; every explored path
+% in the tree stays where it is.
+% Drafted 2026-09-03; each node is signed off by Tom before it is final.
+
+\chapter{The statement and the frame}\label{ch:frame}
+
+\begin{definition}[Nontrivial zero]
+  \label{def:nontrivial-zero}
+  \lean{RiemannHypothesis.IsNontrivialZero}
+  \leanok
+  A zero of Mathlib's $\zeta$ in the open strip $0 < \Re s < 1$.
+\end{definition}
+
+\begin{definition}[The Riemann Hypothesis]
+  \label{def:rh}
+  \lean{RiemannHypothesis.RiemannHypothesis}
+  \leanok
+  Every nontrivial zero has real part $\tfrac12$.
+\end{definition}
+
+\begin{definition}[Window]
+  \label{def:window}
+  \lean{RiemannHypothesis.IsWindow}
+  \leanok
+  A window at width $x > 1$: a smooth even real function supported in
+  $|w| \le \tfrac12\log x$.
+\end{definition}
+
+\begin{definition}[The Weil form]
+  \label{def:weilform}
+  \lean{RiemannHypothesis.weilForm}
+  \leanok
+  $W_x(g) = 2\,M_0(g)^2 + \tfrac1\pi\int_0^\infty \widehat g(\tau)^2\,k(\tau)\,d\tau
+  - 2\,C_x(g)$: pole moment, archimedean kernel
+  $k(\tau) = \Re\psi(\tfrac14 + \tfrac{i\tau}2) - \log\pi$, prime comb.
+\end{definition}
+
+\begin{definition}[Stability]
+  \label{def:stability}
+  \lean{RiemannHypothesis.StabilityHypothesis}
+  \leanok
+  $0 \le W_x(g)$ for every width $x > 1$ and every window $g$ at $x$.
+\end{definition}
+
+\begin{theorem}[The organizing fact]
+  \label{thm:stability-iff-rh}
+  \lean{RiemannHypothesis.TheSwing.stability_iff_rh}
+  \leanok
+  Stability holds if and only if the Riemann Hypothesis holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:stability, def:rh, thm:criterion-proved, thm:stability-of-rh}
+  Forward: the criterion (Chapter~\ref{ch:formula}). Backward: on the line every payment is a
+  square (Theorem~\ref{thm:stability-of-rh}).
+\end{proof}
+
+\begin{theorem}[The price]
+  \label{thm:the-price}
+  \lean{RiemannHypothesis.TheSwing.the_price}
+  \leanok
+  Every named close in the tree rests on a hypothesis equivalent to the Riemann Hypothesis.
+  There is no unconditional proof in the tree; the proof is the frame plus one missing theorem,
+  the joint (Chapter~\ref{ch:joint}).
+\end{theorem}
+\begin{proof}\leanok\uses{thm:stability-iff-rh}\end{proof}
+
+\chapter{The explicit formula, the knife, the criterion}\label{ch:formula}
+
+\begin{definition}[Zero transform]
+  \label{def:zerotransform}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.zeroTransform}
+  \leanok
+  The payment a zero $\rho$ extracts from a window $g$; the summand of the zero side.
+\end{definition}
+
+\begin{lemma}[The payment is a square]
+  \label{lem:zerotransform-sq}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq}
+  \leanok
+  $\mathrm{zeroTransform}\,g\,\rho = (M_g(\rho))^2$ with $M_g$ the Mellin transform of the window.
+\end{lemma}
+\begin{proof}\leanok\uses{def:zerotransform, def:window}\end{proof}
+
+\begin{lemma}[On the line the root is real]
+  \label{lem:mellin-critical}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical}
+  \leanok
+  $M_g(\tfrac12 + i\tau)$ is the real cosine transform of $g$.
+\end{lemma}
+\begin{proof}\leanok\uses{def:window}\end{proof}
+
+\begin{theorem}[The explicit formula on windows]
+  \label{thm:formula}
+  \lean{RiemannHypothesis.Assembly.explicit_formula_windows_weighted}
+  \leanok
+  $W_x(g) = \sum_\rho m_\rho\,\Re(\mathrm{zeroTransform}\,g\,\rho)$, the sum summable,
+  multiplicities carried.
+\end{theorem}
+\begin{proof}\leanok\uses{def:weilform, def:zerotransform}\end{proof}
+
+\begin{theorem}[RH implies Stability]
+  \label{thm:stability-of-rh}
+  \lean{RiemannHypothesis.TheSwing.stability_of_rh}
+  \leanok
+  On the line every payment is $m_\rho$ times the square of a real number.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:formula, lem:zerotransform-sq, lem:mellin-critical, def:rh}\end{proof}
+
+\begin{definition}[Domination]
+  \label{def:domination}
+  \lean{RiemannHypothesis.DominationHypothesis}
+  \leanok
+  Every off-line zero of $\xi$ buys a width $x > 1$ and a window $g$ at $x$ with $W_x(g) < 0$.
+\end{definition}
+
+\begin{theorem}[The knife]
+  \label{thm:knife}
+  \lean{RiemannHypothesis.AnnihilatorAssembly.domination_annihilator}
+  \leanok
+  Domination holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:domination, thm:formula, lem:zerotransform-sq}
+  The annihilator construction: a tapered window family concentrating at the off-line pair,
+  with the resonance-suppressed envelope dominating the remaining zero sum (closed 2026-08-30).
+\end{proof}
+
+\begin{theorem}[Weil's criterion, ours]
+  \label{thm:criterion}
+  \lean{RiemannHypothesis.weil_criterion_of_domination}
+  \leanok
+  Domination and Stability together give the Riemann Hypothesis.
+\end{theorem}
+\begin{proof}\leanok\uses{def:domination, def:stability, def:rh}
+  An off-line nontrivial zero is a zero of $\xi$; domination hands back a negative window;
+  Stability forbids it.
+\end{proof}
+
+\begin{theorem}[The criterion, unconditional]
+  \label{thm:criterion-proved}
+  \lean{RiemannHypothesis.weil_criterion_windows_proved}
+  \leanok
+  Stability implies the Riemann Hypothesis. No citation.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:criterion, thm:knife}\end{proof}
+
+\chapter{The base band}\label{ch:band}
+
+\begin{theorem}[The unconditional band]
+  \label{thm:band}
+  \lean{RiemannHypothesis.TheSwing.exists_stability_region_unconditional}
+  \leanok
+  There is $X_0 > 1$ with $0 \le W_x(g)$ for every $1 < x < X_0$ and every window $g$ at $x$.
+  No Sage input.
+\end{theorem}
+\begin{proof}\leanok\uses{def:weilform, def:stability}
+  Below $x = 2$ the comb is empty; the two-band floor from $k(0)$ and $k(\tau_1)$ with Plancherel.
+\end{proof}
+
+\begin{theorem}[The head certificate]
+  \label{thm:head-certificate}
+  \lean{RiemannHypothesis.FiniteCertificate.headCertificate_of_finite}
+  \leanok
+  Stability on $(1, x_0]$ reduces to one finite Schur block on even polynomials plus three
+  numbers. Script 265 (arb) discharges the block through $x_0 = 4.99$ (Computation-grade;
+  not a kernel node).
+\end{theorem}
+\begin{proof}\leanok\uses{def:weilform, def:stability}\end{proof}
+
+\chapter{The zero side}\label{ch:zeroside}
+
+\begin{definition}[The zero-side form]
+  \label{def:zeroform}
+  \lean{RiemannHypothesis.zeroForm}
+  \leanok
+  $\mathcal Z(g) = \sum_\rho m_\rho\,\Re\big(M_g(\rho)^2\big)$, defined for any $g$ with summable
+  pairings: no support, no smoothness.
+\end{definition}
+
+\begin{theorem}[Zero side equals Weil form on windows]
+  \label{thm:zeroform-eq}
+  \lean{RiemannHypothesis.zeroForm_eq_weilForm}
+  \leanok
+\end{theorem}
+\begin{proof}\leanok\uses{def:zeroform, thm:formula, lem:zerotransform-sq}\end{proof}
+
+\begin{theorem}[On the line, a sum of squares]
+  \label{thm:zeroform-nonneg-of-rh}
+  \lean{RiemannHypothesis.zeroForm_nonneg_of_rh}
+  \leanok
+  Under RH, $\mathcal Z(g) \ge 0$ for every even $g$.
+\end{theorem}
+\begin{proof}\leanok\uses{def:zeroform, def:rh, lem:mellin-critical}\end{proof}
+
+\begin{theorem}[The cut identity]
+  \label{thm:cut-identity}
+  \lean{RiemannHypothesis.zeroForm_cutIn_eq_cutOut}
+  \leanok
+  For $g$ null on the zeros and any measurable $I$,
+  $\mathcal Z(g\cdot 1_I) = \mathcal Z(g\cdot 1_{I^c})$.
+\end{theorem}
+\begin{proof}\leanok\uses{def:zeroform}\end{proof}
+
+\chapter{The width, the ground energy}\label{ch:width}
+
+\begin{theorem}[Stability at a width is ground energy $\ge 0$]
+  \label{thm:ground-energy}
+  \lean{RiemannHypothesis.KappaNoncollapsing.stabilityAt_iff_groundEnergy_nonneg}
+  \leanok
+  With $\lambda_{\min}(x) = \inf\{W_x(g)/\!\int g^2\}$ over windows at $x$: Stability at $x$
+  iff $\lambda_{\min}(x) \ge 0$; and $\lambda_{\min}$ is antitone in $x$.
+\end{theorem}
+\begin{proof}\leanok\uses{def:stability, def:weilform}\end{proof}
+
+\begin{definition}[Step closure]
+  \label{def:step-closure}
+  \lean{RiemannHypothesis.TheClose.StepClosure}
+  \leanok
+  For every base $x_0 > 1$ and rung $n$: the flank form at $x_0c^{n+1}$ is nonnegative and the
+  Schur cross-term bound holds on every in/out pair.
+\end{definition}
+
+\begin{theorem}[Stability from step closure]
+  \label{thm:step-closure}
+  \lean{RiemannHypothesis.TheClose.stability_of_step_closure}
+  \leanok
+  Step closure for one $c > 1$ gives Stability (base: the unconditional band).
+\end{theorem}
+\begin{proof}\leanok\uses{def:step-closure, thm:band}
+  \textbf{No slack} (2026-09-02zz erratum): the step condition at a rung is Stability at that rung
+  in disguise; the ladder does not close by induction. The ground energy decays like
+  $10^{-5(x-1.5)}$ with minimizer $\Phi$ cut to the window (Chapter~\ref{ch:phi}); no estimate
+  reaches all widths.
+\end{proof}
+
+\begin{theorem}[The $\kappa$ law]
+  \label{thm:kappa-law}
+  \lean{RiemannHypothesis.KappaNoncollapsing.rh_of_kappaLaw}
+  \leanok
+  A lower bound $\lambda_{\min}(x) \ge C e^{-\alpha x}$ for all $x > 1$ gives RH.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-energy, thm:stability-iff-rh}\end{proof}
+
+\chapter{P\'olya's $\Phi$}\label{ch:phi}
+
+\begin{definition}[P\'olya's kernel]
+  \label{def:phi}
+  \lean{RiemannHypothesis.PolyaKernel.Phi}
+  \leanok
+  $\Phi(u) = \sum_{n\ge1}\big(2\pi^2 n^4 e^{9u/2} - 3\pi n^2 e^{5u/2}\big)e^{-\pi n^2 e^{2u}}$.
+\end{definition}
+
+\begin{theorem}[The transform of $\Phi$ is $\tfrac12\,\xi$]
+  \label{thm:polya-transform}
+  \lean{RiemannHypothesis.PolyaKernel.polyaTransform_holds}
+  \leanok
+  $M_\Phi(\rho) = \tfrac12\,\xi(\rho)$ for every $\rho \in \mathbb C$.
+\end{theorem}
+\begin{proof}\leanok\uses{def:phi}
+  Mellin of the theta sums termwise, the complex Gamma integral, analyticity and evenness,
+  the identity theorem (S20, 2026-09-03).
+\end{proof}
+
+\begin{theorem}[$\Phi$ is null on the zeros; its cuts balance; it bounds the ground energy]
+  \label{thm:polya-consequences}
+  \lean{RiemannHypothesis.PolyaKernel.groundEnergy_le_tail_unconditional}
+  \leanok
+  $M_\Phi$ vanishes at every zero; $\mathcal Z(\Phi 1_I) = \mathcal Z(\Phi 1_{I^c})$; and for every
+  smooth even cutoff $\chi$ inside the window, $\lambda_{\min}(x) \le
+  \mathcal Z(\Phi(1-\chi))/\!\int(\Phi\chi)^2$.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:polya-transform, thm:cut-identity, thm:ground-energy}\end{proof}
+
+\begin{lemma}[The oscillator]
+  \label{lem:oscillator}
+  \lean{RiemannHypothesis.Oscillator.th_sq_add_deriv}
+  \leanok
+  With $\vartheta(w) = \tfrac12\tanh(w/2)$: $\vartheta^2 + \vartheta' = \tfrac14$, so
+  $A^\dagger A = -\partial_w^2 + \tfrac14$ with $A = \partial_w - \vartheta$, kernel $\cosh(w/2)$.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[$\Phi$ is the Casimir of the theta kernel]
+  \label{thm:casimir}
+  \lean{RHClose.two_polya_eq_casimir_theta}
+  \leanok
+  With $K(u) = 2e^{u/2}\sum_{n\ge1} e^{-\pi n^2 e^{2u}}$ (Jacobi's theta on the log scale,
+  $K > 0$: \texttt{RHClose.thetaKernel\_pos}): $2\Phi = -\tfrac12\,(-\partial^2 + \tfrac14)\,K$
+  exactly, pointwise on $\mathbb R$; in the oscillator's terms $2\Phi = -\tfrac12 A^\dagger A K$
+  (\texttt{RHClose.two\_polya\_eq\_neg\_half\_creA\_annA}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:phi, lem:oscillator}
+  Two chain-rule derivatives of $K$ against the $\psi$-derivative lemmas of
+  \texttt{PolyaKernelSchwartz}, then the bridge $\Phi = 3t^{5/4}\psi' + 2t^{9/4}\psi''$.
+  Script 270 had it to $2\times10^{-31}$; \texttt{RHClose/PolyaCasimir.lean} (2026-09-03).
+\end{proof}
+
+\begin{theorem}[The transform of the theta kernel is $\Lambda$]
+  \label{thm:casimir-transform}
+  \lean{RHClose.mellinWindow_thetaKernel_eq}
+  \leanok
+  For $\Re\rho > 1$: $\int K(w)\,e^{(\rho-\frac12)w}\,dw = \Lambda(\rho) =
+  \pi^{-\rho/2}\Gamma(\rho/2)\zeta(\rho)$ (Riemann 1859), and hence
+  $\xi(\rho) = \tfrac12\rho(\rho-1)\cdot\int K(w)\,e^{(\rho-\frac12)w}\,dw$ there
+  (\texttt{RHClose.xi\_eq\_casimir\_symbol\_mul\_mellinWindow\_thetaKernel}): the Casimir symbol
+  $\tfrac12\rho(\rho-1) = -\tfrac12\big(\tfrac14 - (\rho-\tfrac12)^2\big)$ multiplies the transform
+  of the positive kernel $K$. With Mathlib's $\Lambda$ as the continuation,
+  $\Xi(t) = -\tfrac12(t^2+\tfrac14)\,\Lambda(\tfrac12+it)$: the zeros of $\Xi$ are the zeros of
+  the transform of a positive kernel, off the pole factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:casimir, thm:polya-transform}
+  $t = e^{2w}$ turns the window transform of $K$ into $\operatorname{mellin}\psi(\rho/2)$
+  (the $t^{1/4}$ prefactor shifts the Mellin variable by $\tfrac14$); Mathlib's
+  \texttt{hasSum\_mellin\_pi\_mul} with weights $1$, $(n+1)^2$ evaluates it to
+  $\Gamma_{\mathbb R}(\rho)\zeta(\rho)$. \texttt{RHClose/ThetaKernelTransform.lean} (2026-09-03).
+\end{proof}
+
+\chapter{Lee--Yang}\label{ch:leeyang}
+
+\begin{theorem}[Asano contraction]
+  \label{thm:asano}
+  \lean{ClassicalRH.LeeYang.AsanoLemma.asano_general}
+  \leanok
+  The four-point contraction preserves the unit-circle property.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Lee--Yang for the $n$-spin ferromagnet]
+  \label{thm:lee-yang-n}
+  \lean{ClassicalRH.LeeYang.NSpinFull.lee_yang_n_spin_ferromagnetic}
+  \leanok
+  For $J \ge 0$ symmetric and $\beta > 0$, the partition function has no zero with all
+  fugacities inside the unit disc.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:asano}\end{proof}
+
+\begin{definition}[The Brandt ferromagnet at level 167]
+  \label{def:j167}
+  \lean{ClassicalRH.LeeYang.Brandt167.J167}
+  \leanok
+  $J_{ij} = (B_{ij} + B_{ji})/6$ from the $15\times15$ Brandt matrix $B_2(167)$; nonnegative,
+  symmetric, $\le 1$.
+\end{definition}
+
+\begin{theorem}[Its zeros lie on the circle]
+  \label{thm:brandt167-circle}
+  \lean{ClassicalRH.LeeYang.Brandt167.brandt167_zeros_on_circle}
+  \leanok
+  For every $\beta > 0$ the diagonal partition function of $J_{167}$ has all its zeros on
+  $|z| = 1$.
+\end{theorem}
+\begin{proof}\leanok\uses{def:j167, thm:lee-yang-n}\end{proof}
+
+\begin{theorem}[Hurwitz]
+  \label{thm:hurwitz}
+  \lean{RiemannHypothesis.HurwitzZeros.im_eq_zero_of_limit}
+  \leanok
+  A locally uniform limit of entire functions with real zeros, not identically zero, has real
+  zeros.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{definition}[Lee--Yang representation of $\Xi$]
+  \label{def:representation}
+  \lean{RiemannHypothesis.LeeYangBridge.LeeYangRepresentation}
+  \leanok
+  Ferromagnets $(n_k, J_k \ge 0 \text{ symmetric}, \beta_k > 0)$, scalings $s_k > 0$ and
+  normalizations $c_k \ne 0$ whose diagonal partition functions in the fugacity $e^{i s_k t}$,
+  rescaled by $c_k$, converge locally uniformly to $\Xi(t) = \xi(\tfrac12 + it)$.
+\end{definition}
+
+\begin{theorem}[Each approximant has real zeros]
+  \label{thm:approximant-real}
+  \lean{RiemannHypothesis.LeeYangBridge.approximant_zeros_real}
+  \leanok
+\end{theorem}
+\begin{proof}\leanok\uses{thm:lee-yang-n}\end{proof}
+
+\begin{theorem}[A representation implies RH]
+  \label{thm:rh-of-representation}
+  \lean{RiemannHypothesis.LeeYangBridge.rh_of_leeYangRepresentation}
+  \leanok
+  No windows anywhere.
+\end{theorem}
+\begin{proof}\leanok\uses{def:representation, thm:approximant-real, thm:hurwitz, def:rh}\end{proof}
+
+\begin{lemma}[The phase of the typed approximants]
+  \label{lem:phase}
+  \lean{RHClose.LeeYangDoor.typedApproximant_phase_real}
+  \leanok
+  For real $t$, $e^{-i s n t/2}\,Z(e^{ist})$ is real: every approximant of
+  Definition~\ref{def:representation} is the rotating phase $e^{isnt/2}$ times a real function
+  of $t$, while $\Xi$ is real and non-constant on $\mathbb R$ (ledger 2026-09-03rr~\S A: no
+  constant $c_k$ can absorb the phase, and $s_k n_k \to 0$ removes the bandwidth). The phase
+  belongs in the approximant; the two doors below carry it.
+\end{lemma}
+\begin{proof}\leanok\uses{thm:brandt167-circle}\end{proof}
+
+\begin{theorem}[The typed door cannot be entered]
+  \label{thm:typed-door-unsatisfiable}
+  \lean{RHClose.TypedDoor.typed_door_unsatisfiable}
+  \leanok
+  Definition~\ref{def:representation} is unsatisfiable: $\Xi$ is real and non-constant on
+  $\mathbb R$ (\texttt{Xi\_line\_real}, \texttt{Xi\_line\_not\_const\_on\_real}, via
+  $\Xi(i/2)=\tfrac12$, $\Xi(3i/2)=\pi/6$ and the identity theorem), each typed approximant is
+  $c_k e^{i s_k n_k t/2}$ times a real function, uniform convergence on a real interval where
+  $\lvert\Xi\rvert\ge\delta$ forces $s_k n_k\to0$ (\texttt{phase\_increment\_small}), and the
+  bandwidth bound then makes the limit constant on $\mathbb R$. So
+  Theorem~\ref{thm:rh-of-representation} has a false hypothesis; the doors below carry the phase.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:phase, def:representation}\end{proof}
+
+\begin{theorem}[Inversion identity; Lee--Yang in both halves]
+  \label{thm:inversion}
+  \lean{RHClose.LeeYangDoor.isingZ_ne_zero_of_norm_gt_one}
+  \leanok
+  For symmetric $J$ and $z_i \ne 0$, $Z(z) = (\prod_i z_i)\,Z(z^{-1})$
+  (\texttt{isingZ\_inv}); hence for $J \ge 0$, $Z(z) \ne 0$ whenever all $\lvert z_i\rvert < 1$
+  or all $\lvert z_i\rvert > 1$.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:lee-yang-n}\end{proof}
+
+\begin{definition}[Weighted Lee--Yang representation of $\Xi$]
+  \label{def:weighted-representation}
+  \lean{RHClose.LeeYangDoor.LeeYangRepresentationWeighted}
+  \leanok
+  Ferromagnets $(n_k, J_k, \beta_k)$ with site weights $\omega_{k,i} > 0$, scalings $s_k > 0$,
+  normalizations $c_k \ne 0$, whose centered partition functions
+  $c_k\,e^{-i s_k \Omega_k t/2}\,Z_k\big(e^{i s_k \omega_{k,i} t}\big)$, $\Omega_k = \sum_i \omega_{k,i}$,
+  converge locally uniformly to $\Xi$. The primon coordinates are the case $\omega_p = \log p$,
+  fugacity $p^{1/2 - s}$ (ledger rr~\S C). The centered diagonal door is $\omega \equiv 1$
+  (\texttt{LeeYangRepresentationCentered}).
+\end{definition}
+
+\begin{theorem}[The weighted door]
+  \label{thm:weighted-door}
+  \lean{RHClose.LeeYangDoor.rh_of_leeYangRepresentationWeighted}
+  \leanok
+  A weighted representation of $\Xi$ implies RH (and likewise the centered one,
+  \texttt{rh\_of\_leeYangRepresentationCentered}). Every approximant is entire with real-parameter
+  zeros: $\Im t > 0$ puts every fugacity inside the disc, $\Im t < 0$ outside, and
+  Theorem~\ref{thm:inversion} covers both; Hurwitz closes.
+\end{theorem}
+\begin{proof}\leanok\uses{def:weighted-representation, thm:inversion, thm:hurwitz, def:rh}\end{proof}
+
+\begin{theorem}[The theta chain's zero lattice]
+  \label{def:theta-zeros-lattice}
+  \lean{RHClose.ThetaZerosLattice.thetaZerosLattice_holds}
+  \leanok
+  The converse half of Jacobi's triple product, PROVED without the triple product
+  (\texttt{RHClose/ThetaZerosLattice.lean}, 2026-09-03): every zero of $\theta(z;\tau)$, $\Im\tau>0$,
+  lies on the lattice $\tfrac12 + \tfrac\tau2 + \mathbb Z + \tau\mathbb Z$. Route: the product
+  $P(z)=\prod_{m\ge0}(1+q^{2m+1}e^{2\pi i z})(1+q^{2m+1}e^{-2\pi i z})$ is entire with simple zeros
+  exactly on the lattice and the same quasi-periodicity multipliers as $\theta$; $\theta/P$ is entire
+  (removable singularities, order one against order $\ge 1$) and doubly periodic, hence constant
+  (Liouville); the constant is $\theta(0;\tau)/P(0)\ne0$.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:brandt167-circle}\end{proof}
+
+\begin{theorem}[The theta chain is Lee--Yang in the fugacity]
+  \label{thm:theta-lee-yang}
+  \lean{RHClose.ThetaZerosLattice.theta_zeros_re_half_unconditional}
+  \leanok
+  Unconditional: for imaginary $\tau$ every zero of $\theta(\cdot;\tau)$ has
+  $\Re z \in \tfrac12 + \mathbb Z$ (S16's \texttt{theta\_zeros\_re\_half} with its hypothesis
+  discharged).
+\end{theorem}
+\begin{proof}\leanok\uses{def:theta-zeros-lattice}\end{proof}
+
+\chapter{Pair correlation}\label{ch:pair}
+
+\begin{definition}[The key proposition]
+  \label{def:key-proposition}
+  \lean{RiemannHypothesis.PairCorrelationFinite.KeyProposition}
+  \leanok
+  For a Fej\'er-type kernel $K$ and every conjugation-invariant finite multiset $Z$:
+  $\#\{\text{simple real elements of } Z\} \ge 2|Z| - \Re\sum_{z,s\in Z} K(z-s)^2$.
+\end{definition}
+
+\begin{theorem}[It holds for every kernel]
+  \label{thm:key-proposition}
+  \lean{RiemannHypothesis.PairCorrelationKey.keyProposition_holds}
+  \leanok
+\end{theorem}
+\begin{proof}\leanok\uses{def:key-proposition}
+  The pair sum as a signed Gram over the block family, then Bessel doubling (S17c, 2026-09-03).
+\end{proof}
+
+\chapter{The joint, and the root}\label{ch:joint}
+
+\begin{theorem}[The joint --- OPEN]
+  \label{thm:joint}
+  A weighted (or centered) Lee--Yang representation of $\Xi$ exists
+  (Definition~\ref{def:weighted-representation}; the typed Definition~\ref{def:representation}
+  cannot be entered, Lemma~\ref{lem:phase}).
+\end{theorem}
+\begin{proof}
+  \uses{def:weighted-representation, lem:phase, thm:brandt167-circle, thm:theta-lee-yang, thm:casimir, thm:casimir-transform}
+  Open. What the record fixes about it: any representation's zero density tends to
+  $\tfrac{1}{2\pi}\log t$ and its first-gap ratio to $1.727$ along the sequence (Hurwitz);
+  the constant-coupling Brandt ferromagnet has real zeros with near-uniform spacing at every
+  level and temperature (instrument 283); the archimedean object alone, the partial sums of
+  $\Phi$, has non-real zeros (P\'olya 1926, Hejhal 1990). The candidate must carry level-167
+  couplings varying with the prime index and the temperature mixture of Theorem~\ref{thm:casimir}.
+  Written by hand first (plan 2026-09-03, Phase 2), verified once, then Lean.
+\end{proof}
+
+\begin{theorem}[RH from the joint]
+  \label{thm:rh-close}
+  \lean{RHClose.riemann_hypothesis_of_weighted_representation}
+  Under the joint, the Riemann Hypothesis holds; the Lean print is the trio
+  (\texttt{riemann\_hypothesis\_of\_representation} keeps the typed form).
+\end{theorem}
+\begin{proof}\uses{thm:weighted-door, thm:joint}\end{proof}
+
+\begin{theorem}[The meter]
+  \label{thm:meter}
+  \lean{RHClose.riemann_hypothesis_of_stability}
+  \leanok
+  Under Stability, the Riemann Hypothesis holds; every candidate for the joint is checked
+  against the explicit formula and the base band in these coordinates.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:stability-iff-rh}\end{proof}
+
+\begin{theorem}[The Riemann Hypothesis]
+  \label{thm:rh}
+  Every nontrivial zero of $\zeta$ has real part $\tfrac12$.
+\end{theorem}
+\begin{proof}
+  \uses{thm:rh-close, thm:joint}
+  OPEN: \texttt{RHClose.riemann\_hypothesis} exists when Theorem~\ref{thm:joint} is proved;
+  its print must be \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{proof}

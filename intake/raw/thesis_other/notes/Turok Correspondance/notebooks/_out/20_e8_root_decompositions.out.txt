@@ -1,0 +1,93 @@
+======================================================================
+E_8 ROOTS: RootSystem(['E',8]).ambient_space().roots()
+======================================================================
+total roots: 240
+norms: {2}
+
+======================================================================
+C_3 ACTION = cyclic permutation of coordinates (0,1,2)
+======================================================================
+C_3 preserves the root system: True
+fixed (neutral) = 72  moved (colored) = 168
+expected: 72 fixed, 168 moved
+
+======================================================================
+SPLIT OF THE FIXED 72: integer roots in coords 3-7, half-integer split by parity
+======================================================================
+D5 adjoint (integer roots, coords 3-7 only): 40
+half-integer neutral: 32 -> S+ (x0=x1=x2=+1/2): 16  S- (x0=x1=x2=-1/2): 16
+S+ all even minus-count in coords 3-7: True
+S- all odd minus-count in coords 3-7: True
+expected: 40, 16, 16
+
+======================================================================
+FOUR-WAY CLASSIFICATION: orthogonal to how many of {[110],[101],[011]}
+======================================================================
+perp to 3 (all): 40
+perp to 2: 96
+perp to 1: 66
+perp to 0 (none): 38
+sum: 240
+expected: 40, 96, 66, 38
+
+======================================================================
+FOURTH MOMENT: sum_beta (alpha.beta)^4 over all 240 beta, for every alpha
+======================================================================
+distinct values of sum_beta (alpha.beta)^4 over all 240 alpha: {144}
+expected: {144} for all 240 roots
+
+======================================================================
+NEIGHBOUR COUNT at inner product +1
+======================================================================
+distinct neighbour counts (inner product = 1): {56}
+expected: {56} (56-regular)
+
+======================================================================
+E_8 >= E_6 x SU(3): 240 = 72 + 6 + 162
+(receipt 03_colored_e8_roots.sage: formula-level identity check, NOT an
+ independent per-root coordinate classification of 6 vs 162 -- reproduced as such)
+======================================================================
+72 = colorless (same C_3-fixed 72 set found above) = 8*9 = 72  = 12*6 = 72
+6  = pure-color (SU(3)_C root count) = floor(3*4/2) = 6
+162 = mixed-color (bifundamental) = 2*81 = 162  = 2*3^4 = 162
+72 + 6 + 162 = 240  (expected 240)
+consistency with the colored=168 found above: 6 + 162 = 168  (expected 168)
+NOTE: the receipt does not itself construct the 6/162 split from root
+coordinates (unlike the SO(10) 168 = 12+60+96 split, which is a coordinate
+classification, verified separately below); only the arithmetic identity
+72+6+162=240 and 6+162=168 is checked here.
+
+======================================================================
+companion: SO(10) coordinate split of the colored 168 = 12 (B3) + 60 (mixed) + 96 (colored spinor)
+======================================================================
+B3 FCC (nonzero only coords 0-2, integer): 12
+mixed (one spatial + one internal, integer): 60
+colored spinor (half-integer): 96
+sum: 168  (expected 12, 60, 96, total 168)
+
+======================================================================
+BRANDT-SECTOR CORRESPONDENCE: 240 = 1x40 (Eisenstein->D5 adjoint)
+                                  + 2x16 (orbit-a->S+ (+) S-)
+                                  + 12x14 (orbit-b->G2 fund)
+======================================================================
+1x40 = 40  2x16 = 32  12x(168/12) = 12x14 = 168
+total = 240  (expected 240)
+168 / 12 = 14  (expected 14 = dim G2)
+
+======================================================================
+VERDICTS
+======================================================================
+  neutral fixed by C3                 matches the chapter
+  colored moved by C3                 matches the chapter
+  D5 adjoint (integer, coords 3-7)    matches the chapter
+  S+ (half-integer, even minus)       matches the chapter
+  S- (half-integer, odd minus)        matches the chapter
+  perp to 3 color refs                matches the chapter
+  perp to 2 color refs                matches the chapter
+  perp to 1 color ref                 matches the chapter
+  perp to 0 color refs                matches the chapter
+  fourth moment (single value)        matches the chapter
+  neighbour count (single value)      matches the chapter
+  B3 FCC                              matches the chapter
+  mixed                               matches the chapter
+  colored spinor                      matches the chapter

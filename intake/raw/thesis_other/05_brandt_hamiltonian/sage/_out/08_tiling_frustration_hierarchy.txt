@@ -1,0 +1,156 @@
+========================================================================
+ TILING FRUSTRATION HIERARCHY
+========================================================================
+
+§1 SIMPLEX DIHEDRAL ANGLES AND TILING GAPS
+------------------------------------------------------------------------
+  The n-simplex has dihedral angle arccos(1/n).
+  floor(2*pi / dihedral) simplices fit around an edge.
+  The GAP is 2*pi - floor(...) * dihedral.
+
+     n      dihedral       deg     fit     gap (rad)     gap (deg)
+  -----------------------------------------------------------------
+     2      1.047198   60.0000       6      0.000000        0.0000  [triangle: TILES PERFECTLY]
+     3      1.230959   70.5288       5      0.128388        7.3561  [tetrahedron: gap ~ b = 7]
+     4      1.318116   75.5225       4      1.010721       57.9100  [4-simplex]
+     5      1.369438   78.4630       4      0.805432       46.1478  [5-simplex: gap > pi/2]
+     6      1.403348   80.4059       4      0.669792       38.3763
+     7      1.427449   81.7868       4      0.573390       32.8528
+     8      1.445468   82.8192       4      0.501311       28.7230
+    11      1.479762   84.7841       4      0.364139       20.8636
+    12      1.487366   85.2198       4      0.333720       19.1208
+
+
+§2 THE TETRAHEDRAL GAP
+------------------------------------------------------------------------
+  Tetrahedral dihedral = arccos(1/3) = arccos(1/n_c)
+  = 70.52877936550931 deg
+  5 tetrahedra: 5 * 70.52877936550931 = 352.64389682754654 deg
+  Gap = 360 - 352.64389682754654 = 7.356103172453457 deg
+
+  b = 7 (the frustration count)
+  Gap in degrees: 7.356103172453457 ≈ 7.356
+  Gap / b: 1.0508718817790652
+
+  Gap / pi = 0.04086723984696365
+  Gap / (pi/S) = 0.20433619923481824
+  Gap * Z_A / pi = 0.49040687816356376
+
+  Gap / dihedral = 0.10429931211954041
+  This is the FRACTIONAL frustration per simplex face
+
+
+§3 HASHIMOTO DISCRIMINANTS ACROSS THE CASCADE
+------------------------------------------------------------------------
+
+  Computing orbit-a structure at each prime...
+
+  p = 23 (seed):
+    dim B_2(p) = 3
+    Golden T^2+T-1 divides charpoly: True
+    Trace sigma_1 = 2
+    Orbit-a trace = -1
+    Hashimoto Delta = -1^2 - 4*2 = -7
+    |Delta| = 7
+    sqrt(|Delta|) = sqrt(7)  [IRRATIONAL]
+
+  p = 67 (spacetime):
+    dim B_2(p) = 6
+    Golden T^2+T-1 divides charpoly: True
+    Trace sigma_1 = 1
+    Orbit-a trace = -1
+    Hashimoto Delta = -1^2 - 4*2 = -7
+    |Delta| = 7
+    sqrt(|Delta|) = sqrt(7)  [IRRATIONAL]
+
+  p = 107 (electron depth):
+    dim B_2(p) = 10
+    Golden T^2+T-1 divides charpoly: True
+    Trace sigma_1 = 1
+    Orbit-a trace = -1
+    Hashimoto Delta = -1^2 - 4*2 = -7
+    |Delta| = 7
+    sqrt(|Delta|) = sqrt(7)  [IRRATIONAL]
+
+  p = 167 (vacuum):
+    dim B_2(p) = 15
+    Golden T^2+T-1 divides charpoly: True
+    Trace sigma_1 = 4
+    Orbit-a trace = -1
+    Hashimoto Delta = -1^2 - 4*2 = -7
+    |Delta| = 7
+    sqrt(|Delta|) = sqrt(7)  [IRRATIONAL]
+
+  p = 197 (electron):
+    dim B_2(p) = 17
+    Golden T^2+T-1 divides charpoly: False
+    Trace sigma_1 = 1
+
+  p = 263 (muon):
+    dim B_2(p) = 23
+    Golden T^2+T-1 divides charpoly: False
+    Trace sigma_1 = 2
+
+  p = 349 (tau):
+    dim B_2(p) = 29
+    Golden T^2+T-1 divides charpoly: False
+    Trace sigma_1 = 3
+
+
+§4 HASHIMOTO FRUSTRATION vs SIMPLEX TILING GAP
+------------------------------------------------------------------------
+
+     q       force    Tr   |Delta|     dim d   simplex         gap (deg)
+  ------------------------------------------------------------------------
+     2          EM    -1         7         8       n=3            7.3561
+     3          YM    -1        11        16       n=7           32.8528
+     5        weak    -2        16        24      n=11           20.8636
+     7     gravity    -5         3        32      n=15           15.2902
+
+
+§5 COS^2 COMPARISON TABLE
+------------------------------------------------------------------------
+  Every angle in the framework has cos^2 = 1/(framework integer)
+
+  Angle                         Formula                      cos^2  = framework
+  --------------------------------------------------------------------------------
+  Magic angle (spin-[111])      arccos(1/sqrt(3))              1/3  1/n_c
+  Tet dihedral                  arccos(1/3)                    1/9  1/n_c^2 = 1/h^v(F4)
+  Hash phase q=2 (EM)           arccos(1/2sqrt2)               1/8  1/rank(E8)
+  Hash phase q=3 (YM)           arccos(1/2sqrt3)              1/12  1/Z_A = Connes xi_0
+  Hash phase q=5 (weak)         arccos(1/sqrt5)                1/5  1/S = Kerr extremality
+  Hash phase q=7 (grav)         arccos(5/2sqrt7)             25/28  S^2/dim(SO8)
+  Wick angle                    arctan(phi)              (3-phi)/5  Wick
+  Color projection              arccos(sqrt(2/3))              2/3  2/n_c
+
+
+§6 SIMPLEX GAPS AT FRAMEWORK DIMENSIONS
+------------------------------------------------------------------------
+
+  At each cascade spin count n ∈ {3, 7, 11}:
+
+  n = 3 (cascade d=8 spins):
+    dihedral = arccos(1/3) = 70.5288 deg
+    5 fit around edge, gap = 7.3561 deg = 0.128388 rad
+    gap / pi = 0.040867
+    gap / dihedral = 0.104299 (fractional waste)
+    cos^2(dihedral) = 1/3^2 = 1/9
+
+  n = 7 (cascade d=16 spins):
+    dihedral = arccos(1/7) = 81.7868 deg
+    4 fit around edge, gap = 32.8528 deg = 0.573390 rad
+    gap / pi = 0.182516
+    gap / dihedral = 0.401689 (fractional waste)
+    cos^2(dihedral) = 1/7^2 = 1/49
+
+  n = 11 (cascade d=24 spins):
+    dihedral = arccos(1/11) = 84.7841 deg
+    4 fit around edge, gap = 20.8636 deg = 0.364139 rad
+    gap / pi = 0.115909
+    gap / dihedral = 0.246080 (fractional waste)
+    cos^2(dihedral) = 1/11^2 = 1/121
+
+
+========================================================================
+ DONE
+========================================================================

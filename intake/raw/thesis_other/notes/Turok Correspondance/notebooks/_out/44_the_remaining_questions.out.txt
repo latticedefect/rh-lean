@@ -1,0 +1,37 @@
+=== (a) the trace anomaly, two ways ===
+their brackets at the SM point (n0, n_1/2, n1, n0') = (0, 48, 12, 36): [0, 0, 0] -> all vanish: True
+our expansion's coefficients (non-backtracking walk counts): a0 = H = 15 , a2 = 20 , a4 = 38 , a6 = 144
+  a2 = sigma_1 * S = 20 ; a4 = n_c^3 + beta_0 = 38 ; a6 = Z_A^2 = 144
+Connes gravitational coefficients (Ch9 sec 9.2.4): Weyl C^2 = n_c Z_B = 18 ; Pontryagin R*R* = beta_0 = 11 ; normalisation h(E8) = 30
+their a and c VANISH at the fixed point; our a4 = 38 does not -- different quantities on the same expansion (matter loops vs the vacuum operator)
+
+=== (b) Herzog's question: does the dimension-zero sector feel the boundary? ===
+full graph degrees: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3] (regular)
+core degrees: [2, 2, 3, 3, 3, 3, 3, 3, 2, 3, 3, 3] -> boundary vertices (degree < 3): [1, 2, 9]
+T^2+T-1 divides the full charpoly: True ; divides the CORE charpoly: True
+golden sector four-derivative energy sum (q+1-lambda)^2 on the FULL graph: 27 = 27
+the same sector survives the cut with the SAME eigenvalues, so the energy on the CORE is identical: 27
+  |det B| = 27 = n_c^3 ; the energy equals it: True
+=> the dimension-zero sector's four-derivative energy is INVARIANT under introducing the boundary
+by contrast the photon does feel it: eigenvalue 3 on the full graph, Perron 2.9005 on the core
+
+=== (c) the contour: how far is the saddle from the singularities? ===
+the 15 poles lie in [-2.5489, 3.0000]; the saddle is at 137
+distance from the saddle to the nearest pole: 137 - 3.0000000000000067 = 134.0
+Lipschitz constant of the Banach map on [135, 138]: K = 3/(Z_A beta_0)^2 = 3/132^2 = 1/5808 = 0.0001721763085399449
+no contour ambiguity: the integrand is a rational function with 15 known real poles, all 134 away
+
+=== (d) higher orders in the tilt ===
+n_s = 27/28 = 0.9642857142857143 ; 1 - n_s = 1/(sigma_1 b) = 1/ 28 = 0.03571428571428571
+27 = the golden sector's four-derivative energy = |det B| ; 28 = sigma_1 * b = dim SO(8)
+both integers are exact, so the quantity is a rational, not the first term of a series -- there is no higher order to compute
+theirs: n_s - 1 = -7 alpha_3/pi with alpha_3(M_P) = 0.0189 -> -0.042112397942115506 ; ours: -0.03571428571428571 ; Planck 0.9649 +- 0.0042
+
+=== (e) the seesaw and the number six ===
+their volume seesaw closes at n = 6 extra dimensions (their eq. 63)
+our cascade: d = 32 top, rank of the Lorentzian lattice II_25,1 = 26, difference = 6 = Z_B (the interface coordination)
+Z_B also: |Phi(G2)|/2 = 6 ; the step of the class-number gaps {2, 8, 14}; the polynomial-degree step {18, 24, 30}
+their relation M_EW^2 ~ M_vac M_Pl, in GeV: sqrt(M_vac * M_Pl_reduced) = 2366.5 vs M_EW = 246.2 (ratio 9.61)
+  with the full Planck mass 1.221e19: sqrt = 5299.3 GeV
+=> their relation is order-of-magnitude at this convention; we do not reproduce the seesaw and say so
+END 44

@@ -1,0 +1,46 @@
+==========================================================================
+057: THRESHOLD ANATOMY + GRAPH WARD TEST
+==========================================================================
+
+(A) binding thresholds (defect +V on one site; bound = localized
+    AND above band; root-mass compared across two sizes):
+   1D line (q=1)  band=2.000  V_c in (0.020, 0.050]   V=0.020:. V=0.050:B V=0.100:B V=0.200:B V=0.400:B V=0.700:B V=1.000:B
+   tree q=2       band=2.828  V_c in (0.800, 1.000]   V=0.100:. V=0.300:. V=0.500:. V=0.600:. V=0.707:. V=0.800:. V=1.000:B V=1.500:B
+   tree q=3       band=3.464  V_c in (1.155, 1.500]   V=0.100:. V=0.300:. V=0.577:. V=0.800:. V=1.000:. V=1.155:. V=1.500:B V=2.000:B
+   tree q=5       band=4.472  V_c in (1.789, 2.200]   V=0.200:. V=0.447:. V=0.800:. V=1.200:. V=1.500:. V=1.789:. V=2.200:B V=2.600:B
+   candidates: ch4's 1/sqrt(q) = 0.707 / 0.577 / 0.447 (q=2/3/5);
+   Green's-function derivation V_c = (q-1)/sqrt(q) = 0.707 / 1.155 / 1.789
+   (branch self-energy s = 1/sqrt(q) at band edge; G_root =
+    sqrt(q)/(q-1); V_c = 1/G. NOTE: at q = 2 and ONLY q = 2 the two
+    formulas coincide — (q-1) = 1 iff q = 2. And V_c(q->1) = 0: the
+    line/archimedean place has NO threshold.
+
+(B) B_2(167) + V|v0><v0| (CHARGED defect — row sums change):
+   V=0.000: top = 3.00000 (photon@3 moved -0.0000)  2nd = 2.63933 (band edge 2.8284)
+   V=0.200: top = 3.00856 (photon@3 moved +0.0086)  2nd = 2.64685 (band edge 2.8284)
+   V=0.500: top = 3.02909 (photon@3 moved +0.0291)  2nd = 2.67186 (band edge 2.8284)
+   V=0.707: top = 3.05327 (photon@3 moved +0.0533)  2nd = 2.70842 (band edge 2.8284)
+   V=1.000: top = 3.11539 (photon@3 moved +0.1154)  2nd = 2.78194 (band edge 2.8284)
+   V=2.000: top = 3.68249 (photon@3 moved +0.6825)  2nd = 2.90889 (band edge 2.8284)
+   -> carrying charge moves the photon line: no protection without
+      the symmetry. (finite 15-vertex graph: thresholds smeared.)
+
+(C) WARD TEST: gauge (zero-row-sum) perturbations, 40 trials x 4
+    strengths. Prediction: photon EXACTLY 3 always; Ramanujan band
+    breaks generically (inequality is arithmetic, identity is law):
+   eps=0.1: photon |dev| worst = 1.15e-14 ; band broken in 36/40 trials (max |Im| = 0.197)
+   eps=0.5: photon |dev| worst = 1.06e-13 ; band broken in 40/40 trials (max |Im| = 1.891)
+   eps=1.0: photon |dev| worst = 1.65e-13 ; band broken in 40/40 trials (max |Im| = 3.977)
+   eps=2.0: photon |dev| worst = 9.90e-14 ; band broken in 40/40 trials (max |Im| = 7.984)
+   -> PHOTON: exact at every strength (Ward identity — the conserved
+      walk number). BAND: broken generically — Deligne/graph-RH is
+      an ARITHMETIC theorem, not a stability property. Identity-
+      protection vs inequality-protection, measured.
+
+(D) fold rails:
+   q=2: lambda(0)=lambda(1)=3 (photon), lambda(1/2)=2.8284 (gluon ceiling), fold cost = 0.1716 = (sqrt q - 1)^2 = 0.1716
+   q=3: lambda(0)=lambda(1)=4 (photon), lambda(1/2)=3.4641 (gluon ceiling), fold cost = 0.5359 = (sqrt q - 1)^2 = 0.5359
+   q=5: lambda(0)=lambda(1)=6 (photon), lambda(1/2)=4.4721 (gluon ceiling), fold cost = 1.5279 = (sqrt q - 1)^2 = 1.5279
+   q=7: lambda(0)=lambda(1)=8 (photon), lambda(1/2)=5.2915 (gluon ceiling), fold cost = 2.7085 = (sqrt q - 1)^2 = 2.7085
+
+[JSON -> _out/057_threshold_ward.json]

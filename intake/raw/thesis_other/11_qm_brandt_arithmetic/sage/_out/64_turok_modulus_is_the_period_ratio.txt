@@ -1,0 +1,40 @@
+=== 1. Turok's modulus equation (1+m)^2/m = x ===
+  flat  x = 0   (1+m)^2 - 0 m = m^2 + 2*m + 1   roots m = ['-1.0000000000000000000000000000000000000000000000']
+  x = 3         (1+m)^2 - 3 m = m^2 - m + 1   roots m = ['0.50000000000000000000000000000000000000000000000 - 0.86602540378443864676372317075293618347140262691*I', '0.50000000000000000000000000000000000000000000000 + 0.86602540378443864676372317075293618347140262691*I']
+
+  x = 0 -> m = -1  (double root): the LEMNISCATIC modulus
+  x = 3 -> m^2 - m + 1 = 0 -> m = exp(+- i pi/3): the HEXAGONAL modulus
+
+=== 2. period ratio tau = i K'(m)/K(m) ===
+  m = -1        : K(m) = 1.31102877714605991
+                  K(1-m) = K(2) = 1.31102877714605991 - 1.31102877714605991*I
+                  tau = i K'/K = 1.00000000000000000 + 1.00000000000000000*I
+                  |tau| = 1.41421356237309505
+  m = e^(i pi/3): tau = i K'/K = 0.500000000000000000 + 0.866025403784438647*I
+
+=== 3. the two CM cells as elliptic curves, period lattices ===
+  Gaussian  j = 1728   Elliptic Curve defined by y^2 = x^3 - x over Rational Field tau = 1.00000000000000000*I
+                       expected: tau = i   |tau| = 1.00000000000000
+  Eisenstein j = 0     Elliptic Curve defined by y^2 + y = x^3 over Rational Field tau = 0.500000000000000000 + 0.288675134594812882*I
+                       expected: tau = rho = 1/2 + i/(2 sqrt3)   |tau| = 0.577350269189626
+
+  j(1728) curve has tau = i exactly -> the SQUARE lattice, CM by Z[i]
+  and 1728 mod 167 = 58 is supersingular; j = 0 is supersingular. Both are cells.
+
+=== 4. do the local Ihara periods share a common period? ===
+  period at p is 2 pi / log p. A common period needs log p / log p' rational.
+     p     p'             log p / log p'      rational?
+     2      3     0.63092975357145743710 no (p^m != p'^n)
+     2      5     0.43067655807339305067 no (p^m != p'^n)
+     3      5     0.68260619448598529513 no (p^m != p'^n)
+     2      7     0.35620718710802217651 no (p^m != p'^n)
+     5      7     0.82708747534691615030 no (p^m != p'^n)
+    11     13     0.93487041598805863037 no (p^m != p'^n)
+
+  log p / log p' = a/b would give p^b = p'^a, impossible by unique factorisation.
+  -> the local periods are pairwise incommensurable; the full L-function
+     has NO period in s. One Euler factor gives a circle; all of them give a solenoid.
+  -> 'cylinder vs torus' was the wrong contrast. The right one is SOLENOID vs TORUS,
+     and the obstruction is exactly Hartnoll-Yang's open adelic character (their 117).
+
+json written

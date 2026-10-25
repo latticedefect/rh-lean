@@ -1,0 +1,108 @@
+{
+  "all_pass": true,
+  "checks_passed": 30,
+  "checks": [
+    "golden_basis_dimension_two",
+    "nonorthogonal_metric",
+    "actual_golden_polynomial",
+    "weighted_golden_gram",
+    "carrier_metric_symmetry",
+    "energy_and_norm_grams_do_not_commute",
+    "restricted_carrier_positive",
+    "full_carrier_embedding_energy",
+    "root_input_symmetric_8",
+    "root_input_semidefinite_9",
+    "root_square_exact_10",
+    "root_positive_11",
+    "energy_root_invertible",
+    "root_input_symmetric_13",
+    "root_input_semidefinite_14",
+    "root_square_exact_15",
+    "root_positive_16",
+    "unscaled_square_root_cancellation",
+    "unscaled_adapter_congruence",
+    "unscaled_symbolic_full_brandt_energy_identity",
+    "unscaled_all_cross_terms_on_test_coordinates",
+    "root_input_symmetric_21",
+    "root_input_semidefinite_22",
+    "root_square_exact_23",
+    "root_positive_24",
+    "bottom_normalized_square_root_cancellation",
+    "bottom_normalized_adapter_congruence",
+    "bottom_normalized_symbolic_full_brandt_energy_identity",
+    "bottom_normalized_all_cross_terms_on_test_coordinates",
+    "normalized_shift_has_exact_kernel"
+  ],
+  "level": 167,
+  "indices": [
+    2,
+    3,
+    4,
+    167
+  ],
+  "coefficients": "all one, rational structural control",
+  "basis_change": [
+    [
+      "1",
+      "2"
+    ],
+    [
+      "0",
+      "3"
+    ]
+  ],
+  "metric": [
+    [
+      "2",
+      "4"
+    ],
+    [
+      "4",
+      "26"
+    ]
+  ],
+  "energy_gram": [
+    [
+      "36",
+      "66"
+    ],
+    [
+      "66",
+      "426"
+    ]
+  ],
+  "scales": [
+    {
+      "name": "unscaled",
+      "alpha": "1",
+      "shift_rank": 2,
+      "adapter_entries": [
+        [
+          "0.9966339142049400?",
+          "-0.00001840988775623501?"
+        ],
+        [
+          "-0.0000612008373119014?",
+          "0.9961809949386667?"
+        ]
+      ]
+    },
+    {
+      "name": "bottom_normalized",
+      "alpha": "0.007630341798667990?",
+      "shift_rank": 1,
+      "adapter_entries": [
+        [
+          "0.02984199617016739?",
+          "0.004353888564411866?"
+        ],
+        [
+          "-0.002603072408584191?",
+          "-0.0003797831461221312?"
+        ]
+      ]
+    }
+  ],
+  "source_sha256": "96b00b8757dcf6523b8733600b7c50126a874e91259c37625a7bd6f26103d446",
+  "scope": "Exact algebraic-number identities, including singular shifted Gram at normalized scale. No P\u00f3lya quadrature or continuum-window convergence is claimed."
+}

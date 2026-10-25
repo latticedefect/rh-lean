@@ -1,0 +1,72 @@
+L=4  M0=5.6269  arch=-18.7071  W=0.167631  e=10.2638  |support|=5
+L=5  M0=8.5502  arch=-29.8398  W=0.325528  e=19.7087  |support|=8
+L=6  M0=13.0179  arch=-46.2408  W=0.539702  e=41.5840  |support|=12
+p=   23 dim=   3 (2,1) ngold=2(neg 1) t=0.34s  elapsed=4.1s
+p=   67 dim=   6 (3,3) ngold=2(neg 1) t=0.68s  elapsed=4.8s
+p=  101 dim=   9 (5,3) ngold=0(neg 0) t=0.78s  elapsed=5.6s
+p=  107 dim=  10 (5,5) ngold=2(neg 1) t=0.90s  elapsed=6.5s
+p=  131 dim=  12 (6,5) ngold=0(neg 0) t=1.09s  elapsed=7.6s
+p=  167 dim=  15 (8,7) ngold=2(neg 1) t=1.38s  elapsed=9.0s
+p=  173 dim=  15 (8,7) ngold=0(neg 0) t=1.37s  elapsed=10.3s
+p=  191 dim=  17 (8,9) ngold=3(neg 2) t=1.50s  elapsed=11.8s
+p=  199 dim=  17 (9,8) ngold=2(neg 1) t=1.57s  elapsed=13.4s
+p=  211 dim=  18 (9,9) ngold=2(neg 1) t=1.67s  elapsed=15.1s
+p=  223 dim=  19 (10,9) ngold=1(neg 0) t=1.79s  elapsed=16.9s
+p=  251 dim=  22 (11,11) ngold=5(neg 3) t=2.06s  elapsed=18.9s
+p=  283 dim=  24 (14,10) ngold=2(neg 1) t=2.29s  elapsed=21.2s
+p=  373 dim=  31 (16,15) ngold=0(neg 0) t=3.04s  elapsed=24.3s
+p=  383 dim=  33 (17,16) ngold=2(neg 1) t=3.03s  elapsed=27.3s
+p=  461 dim=  39 (21,18) ngold=2(neg 1) t=3.60s  elapsed=30.9s
+p=  487 dim=  41 (19,18) ngold=0(neg 0) t=4.15s  elapsed=35.0s
+p=  499 dim=  42 (22,20) ngold=2(neg 1) t=4.21s  elapsed=39.2s
+p=  631 dim=  53 (26,27) ngold=0(neg 0) t=5.32s  elapsed=44.6s
+p=  677 dim=  57 (28,29) ngold=2(neg 1) t=5.65s  elapsed=50.2s
+p=  821 dim=  69 (34,35) ngold=0(neg 0) t=6.81s  elapsed=57.0s
+p= 1009 dim=  84 (43,41) ngold=0(neg 0) t=8.70s  elapsed=65.7s
+p= 1061 dim=  89 (45,44) ngold=3(neg 2) t=9.08s  elapsed=74.8s
+p= 1069 dim=  89 (45,44) ngold=0(neg 0) t=8.95s  elapsed=83.7s
+p= 1319 dim= 111 (54,57) ngold=6(neg 3) t=11.05s  elapsed=94.8s
+p= 1381 dim= 115 (60,55) ngold=1(neg 1) t=12.23s  elapsed=107.0s
+p= 1459 dim= 122 (61,61) ngold=2(neg 1) t=12.81s  elapsed=119.8s
+p= 1657 dim= 138 (69,69) ngold=2(neg 1) t=14.64s  elapsed=134.5s
+p= 1801 dim= 150 (76,74) ngold=1(neg 1) t=15.67s  elapsed=150.1s
+p= 1811 dim= 152 (74,77) ngold=4(neg 2) t=15.65s  elapsed=165.8s
+p= 1831 dim= 153 (77,76) ngold=5(neg 3) t=16.32s  elapsed=182.1s
+p= 2003 dim= 168 (85,83) ngold=2(neg 0) t=18.00s  elapsed=200.1s
+p= 2039 dim= 171 (84,87) ngold=7(neg 3) t=17.83s  elapsed=217.9s
+p= 2293 dim= 191 (96,95) ngold=2(neg 1) t=20.52s  elapsed=238.5s
+p= 2341 dim= 195 (100,95) ngold=2(neg 0) t=21.27s  elapsed=259.7s
+p= 2617 dim= 218 (108,110) ngold=5(neg 1) t=23.44s  elapsed=283.2s
+p= 2633 dim= 220 (108,112) ngold=5(neg 2) t=26.25s  elapsed=309.4s
+p= 2777 dim= 232 (117,115) ngold=7(neg 4) t=24.92s  elapsed=334.3s
+p= 2861 dim= 239 (121,118) ngold=5(neg 3) t=25.08s  elapsed=359.4s
+p= 3001 dim= 250 (123,127) ngold=4(neg 3) t=26.55s  elapsed=386.0s
+p= 3049 dim= 254 (124,130) ngold=7(neg 4) t=27.12s  elapsed=413.1s
+p= 3089 dim= 258 (132,126) ngold=7(neg 3) t=27.80s  elapsed=440.9s
+p= 3229 dim= 269 (132,137) ngold=4(neg 2) t=28.82s  elapsed=469.7s
+p= 3463 dim= 289 (142,147) ngold=5(neg 3) t=31.87s  elapsed=501.6s
+BUDGET: stopping before p=3583 at elapsed=501.6s (n_done=44)
+BETA_FIT (from p=499,L=4) = -0.197456
+
+=== summary: nonneg count / corr(p,resid) / mean|resid|/W, per form, per L ===
+--- L=4  (n=44 cells) ---
+  [raw ] nonneg=30/44  corr(p,resid)=+0.539  mean|resid|/W=2.448  mean_resid=-0.087
+  [F1  ] nonneg=44/44  corr(p,resid)=+0.645  mean|resid|/W=16.650  mean_resid=+2.791
+  [F2  ] nonneg=42/44  corr(p,resid)=+0.521  mean|resid|/W=7.703  mean_resid=+1.244
+  [F3  ] nonneg=43/44  corr(p,resid)=+0.671  mean|resid|/W=15.952  mean_resid=+2.659
+  [F4  ] nonneg= 4/44  corr(p,resid)=+0.224  mean|resid|/W=3.726  mean_resid=-0.560
+--- L=5  (n=44 cells) ---
+  [raw ] nonneg=37/44  corr(p,resid)=+0.542  mean|resid|/W=2.347  mean_resid=+0.174
+  [F1  ] nonneg=44/44  corr(p,resid)=+0.703  mean|resid|/W=14.727  mean_resid=+4.794
+  [F2  ] nonneg=42/44  corr(p,resid)=+0.657  mean|resid|/W=7.110  mean_resid=+2.226
+  [F3  ] nonneg=44/44  corr(p,resid)=+0.687  mean|resid|/W=14.383  mean_resid=+4.668
+  [F4  ] nonneg=12/44  corr(p,resid)=+0.355  mean|resid|/W=2.492  mean_resid=-0.768
+--- L=6  (n=44 cells) ---
+  [raw ] nonneg=33/44  corr(p,resid)=+0.519  mean|resid|/W=2.929  mean_resid=-0.534
+  [F1  ] nonneg=44/44  corr(p,resid)=+0.671  mean|resid|/W=16.977  mean_resid=+9.162
+  [F2  ] nonneg=41/44  corr(p,resid)=+0.605  mean|resid|/W=8.082  mean_resid=+3.913
+  [F3  ] nonneg=44/44  corr(p,resid)=+0.688  mean|resid|/W=16.242  mean_resid=+8.755
+  [F4  ] nonneg= 4/44  corr(p,resid)=+0.306  mean|resid|/W=4.111  mean_resid=-2.205
+
+total wall time: 501.6s, primes done: 44/45
+saved sage/_out/278b_phi4_combinations_extended_tower.json

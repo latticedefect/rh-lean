@@ -1,0 +1,1259 @@
+% The Riemann Hypothesis via Weil Positivity — the dependency blueprint.
+% Authored backwards from the root: every node carries its Lean name;
+% \leanok on a statement means it is stated in the tree, \leanok on a
+% proof means the Lean proof compiles without sorry. The two open nodes
+% are exactly the tree's two open pieces of mathematics.
+
+\chapter{The root}\label{ch:root}
+
+The tree proves the Riemann Hypothesis from two inputs and nothing else:
+Weil's positivity criterion (the one citation, Weil 1952) and the
+Stability statement (the one open socket --- the mathematics of the
+confluence). Everything else in this blueprint exists to support,
+verify, or retire those two nodes.
+
+\begin{definition}
+  \label{def:rh}
+  \lean{RiemannHypothesis.RiemannHypothesis}
+  \leanok
+  The \emph{Riemann Hypothesis}: every nontrivial zero of the Riemann
+  zeta function (a zero in the open critical strip $0 < \Re s < 1$) has
+  real part $\tfrac12$.
+\end{definition}
+
+\begin{definition}
+  \label{def:stability-hyp}
+  \lean{RiemannHypothesis.StabilityHypothesis}
+  \leanok
+  \emph{Vacuum stability}: for every level $x > 1$ and every window $g$
+  at level $x$, the Weil form is nonnegative: $0 \le W_x(g)$.
+\end{definition}
+
+\begin{theorem}[Weil's criterion; the one citation]
+  \label{thm:weil-criterion}
+  \lean{RiemannHypothesis.weil_criterion_windows}
+  \leanok
+  Vacuum stability implies the Riemann Hypothesis.
+\end{theorem}
+\begin{proof}
+  \uses{def:rh, def:stability-hyp}
+  Cited: Weil 1952 / Guinand 1948. Carried as the tree's single named
+  axiom. Its retirement is Chapter~\ref{ch:retirement}: the explicit
+  formula plus the knife localization make this a theorem, at which
+  point the axiom is replaced by its own proof.
+\end{proof}
+
+\begin{theorem}[Stability --- the open socket]
+  \label{thm:stability}
+  \lean{RiemannHypothesis.TheProof.stability}
+  \leanok
+  Vacuum stability holds: $0 \le W_x(g)$ for every level $x > 1$ and
+  every window $g$.
+\end{theorem}
+\begin{proof}
+  \uses{def:stability-hyp, thm:stability-of-certificate}
+  Open --- the confluence's own mathematics. The route in the tree is
+  the certificate reduction (Theorem~\ref{thm:stability-of-certificate},
+  proved): it suffices to exhibit one window certificate per level.
+\end{proof}
+
+\begin{theorem}[The root]
+  \label{thm:rh}
+  \lean{RiemannHypothesis.TheProof.riemann_hypothesis}
+  \leanok
+  The Riemann Hypothesis holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:weil-criterion, thm:stability}
+  One application: Weil's criterion applied to Stability. The Lean term
+  is literally \texttt{vacuum\_stability\_implies\_rh stability}; its
+  kernel print is the standard trio plus the citation plus the one
+  socket, and nothing else.
+\end{proof}
+
+\chapter{Windows and the Weil form}\label{ch:windows}
+
+\begin{definition}
+  \label{def:window}
+  \lean{RiemannHypothesis.IsWindow}
+  \leanok
+  A \emph{window} at level $x > 1$: an even, continuous, nonnegative
+  test function supported in $[-\log x, \log x]$, positive at the
+  origin.
+\end{definition}
+
+\begin{definition}
+  \label{def:weilform}
+  \lean{RiemannHypothesis.weilForm}
+  \leanok
+  The \emph{Weil form} $W_x(g)$: the arithmetic side of the explicit
+  formula --- prime sum, archimedean term and pole term --- evaluated on
+  the window $g$. The pole lives \emph{inside} $W$ (the convention
+  adjudicated empirically by receipt 152).
+\end{definition}
+
+\begin{definition}
+  \label{def:zerotransform}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.zeroTransform}
+  \leanok
+  The \emph{zero transform}: the payment a zero $\rho$ extracts from the
+  window $g$; the summand of the explicit formula's zero side.
+\end{definition}
+
+\begin{lemma}[The square]
+  \label{lem:zerotransform-sq}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq}
+  \leanok
+  For every window $g$ and every $\rho \in \mathbb{C}$, the zero
+  transform is a perfect square:
+  $\mathrm{zeroTransform}\,g\,\rho = (\mathrm{mellinWindow}\,g\,\rho)^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:zerotransform, def:window}
+  The multiplicative root-shifting square; proved in the windows layer.
+\end{proof}
+
+\begin{lemma}[The root on the line is real]
+  \label{lem:mellin-critical}
+  \lean{RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical}
+  \leanok
+  On the critical line the Mellin root is the (real) cosine transform:
+  $\mathrm{mellinWindow}\,g\,(\tfrac12 + i\tau) = \widehat{g}_{\cos}(\tau)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:zerotransform, def:window}
+\end{proof}
+
+\chapter{The Hadamard layer}\label{ch:hadamard}
+
+The completed zeta function $\xi$ factors over its zeros. This chapter
+is closed: every statement and every proof below is kernel-checked on
+the Mathlib pin, with no axiom beyond the standard trio.
+
+\begin{definition}
+  \label{def:xi}
+  \lean{RiemannHypothesis.Xi.xi}
+  \leanok
+  $\xi(s) = \tfrac{s(s-1)}{2}\,\Lambda_0(s) + \tfrac12$: the entire
+  completion of $\zeta$, normalized so that its zeros are exactly the
+  nontrivial zeros of $\zeta$.
+\end{definition}
+
+\begin{lemma}[Zeros]
+  \label{lem:xi-zero-iff}
+  \lean{RiemannHypothesis.Xi.xi_zero_iff}
+  \leanok
+  $\xi(\rho) = 0$ if and only if $\rho$ is a nontrivial zero of $\zeta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:xi, def:rh}\end{proof}
+
+\begin{lemma}[Growth]
+  \label{lem:xi-growth}
+  \lean{RiemannHypothesis.Xi.xi_growth}
+  \leanok
+  $\lVert\xi(s)\rVert \le \exp(C\,\lVert s\rVert \log \lVert s\rVert)$
+  for $\lVert s\rVert \ge 2$: order one, type $\log$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:xi}
+  Via the theta-kernel Mellin representation, split at $t = 1$, with the
+  functional equation on the small-$t$ branch.
+\end{proof}
+
+\begin{lemma}[Zero count]
+  \label{lem:xi-zerocount}
+  \lean{RiemannHypothesis.Xi.xi_zeroCount}
+  \leanok
+  $\sum_{\lvert\rho\rvert \le R} m_\rho \le C\,R\log R$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:xi-growth}
+  Jensen-style counting from the growth bound.
+\end{proof}
+
+\begin{lemma}[Convergence]
+  \label{lem:summable}
+  \lean{RiemannHypothesis.Xi.xiZeros_summable_divisor_inv_sq}
+  \leanok
+  $\sum_\rho m_\rho/\lvert\rho\rvert^2 < \infty$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:xi-zerocount}
+  Dyadic-shell (bucket) summation of the count.
+\end{proof}
+
+\begin{definition}
+  \label{def:xiproduct}
+  \lean{RiemannHypothesis.Xi.xiProduct}
+  \leanok
+  The genus-one canonical product
+  $P(s) = \prod_\rho \left[(1 - s/\rho)e^{s/\rho}\right]^{m_\rho}$.
+\end{definition}
+
+\begin{lemma}[Local uniform convergence]
+  \label{lem:product-converges}
+  \lean{RiemannHypothesis.Xi.xiFactor_multipliableLocallyUniformlyOn}
+  \leanok
+  The canonical product converges locally uniformly on $\mathbb{C}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:xiproduct, lem:summable}
+  Weierstrass M-test against the Taylor bound
+  $\lVert(1-z)e^z - 1\rVert \le 3\lVert z\rVert^2$.
+\end{proof}
+
+\begin{lemma}[The engine]
+  \label{lem:engine}
+  \lean{RiemannHypothesis.Xi.logDeriv_xiProduct}
+  \leanok
+  $P'/P(s) = \sum_\rho m_\rho\left(\tfrac{1}{s-\rho} + \tfrac{1}{\rho}\right)$
+  wherever $\xi(s) \neq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:product-converges}
+  Termwise logarithmic differentiation of the infinite product.
+\end{proof}
+
+\begin{lemma}[The entire extension]
+  \label{lem:extension}
+  \lean{RiemannHypothesis.Xi.logDerivDiff_analyticOnNhd}
+  \leanok
+  $h = \xi'/\xi - P'/P$ extends to an entire function: at every zero the
+  two $m_\rho/(s-\rho)$ poles cancel exactly, because $\xi$ and $P$
+  carry the same divisor.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:engine, lem:xi-zero-iff, def:xiproduct}\end{proof}
+
+\begin{lemma}[The Hadamard quotient]
+  \label{lem:quotient}
+  \lean{RiemannHypothesis.Xi.xiQuotient_ne_zero}
+  \leanok
+  $Q = \xi/P$ extends to an entire, nowhere-vanishing function: the
+  meromorphic order of the quotient is zero at every point of
+  $\mathbb{C}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:extension, def:xiproduct, def:xi}\end{proof}
+
+\begin{lemma}[The factor's Taylor bound]
+  \label{lem:e1-taylor}
+  \lean{RiemannHypothesis.Xi.norm_E1_sub_one_le}
+  \leanok
+  $\lVert(1-z)e^z - 1\rVert \le 3\lVert z\rVert^2$ for $\lVert z\rVert \le 1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+\end{proof}
+
+\begin{lemma}[Local factorization of $\xi$]
+  \label{lem:local-fact}
+  \lean{RiemannHypothesis.Xi.xi_locally_eq_pow_smul}
+  \leanok
+  At each zero, $\xi =_{\mathrm{loc}} (s-\rho)^{m_\rho}\,A$ with $A$
+  analytic and nonvanishing: the divisor is the local order.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:xi, lem:xi-zero-iff}\end{proof}
+
+\begin{lemma}[The pole cancellation]
+  \label{lem:cancellation}
+  \lean{RiemannHypothesis.Xi.logDeriv_sub_orderAt_nonneg}
+  \leanok
+  At every zero the two $m_\rho/(s-\rho)$ poles of the log-derivatives
+  cancel: $h$ has nonnegative order everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:local-fact, lem:engine}\end{proof}
+
+\begin{lemma}[The assembly]
+  \label{lem:assembly}
+  \lean{RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct_of_const}
+  \leanok
+  Given constancy of the extension, the factorization follows: equal
+  log-derivatives on the zero-free set give proportionality, and the
+  identity theorem extends it.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:extension, lem:quotient, lem:engine}\end{proof}
+
+\begin{lemma}[A1: the far-factor bound]
+  \label{lem:a1}
+  \lean{RiemannHypothesis.Xi.norm_xiFactor_ge}
+  \leanok
+  $\lVert \mathrm{xiFactor}\,\rho\,s\rVert \ge e^{-6 m_\rho \lVert s/\rho\rVert^2}$
+  for $\lVert s/\rho\rVert \le 1/3$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:e1-taylor}\end{proof}
+
+\begin{lemma}[A2: the telescoped tail]
+  \label{lem:a2}
+  \lean{RiemannHypothesis.Xi.xiZeros_tail_sum_le}
+  \leanok
+  $\sum_{\lvert\rho\rvert > 3r} m_\rho/\lvert\rho\rvert^2 \le C\log r/r$:
+  the bucket comparison with the exact telescope
+  $a(n) = (2n+4)2^{-n}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:xi-zerocount, lem:summable}\end{proof}
+
+\begin{lemma}[A3: the far product]
+  \label{lem:a3}
+  \lean{RiemannHypothesis.Xi.norm_tprod_far_ge}
+  \leanok
+  The product over zeros beyond $3r$ is at least $e^{-Cr\log r}$ on
+  $\lVert s\rVert \le r$: the uniform partial-product bound passes to
+  the limit along the product filter.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:a1, lem:a2, lem:finite-split}\end{proof}
+
+\begin{lemma}[The finite split]
+  \label{lem:finite-split}
+  \lean{RiemannHypothesis.Xi.xiProduct_split_finset}
+  \leanok
+  $P = (\prod_{\rho \in F}) \cdot (\prod_{\rho \notin F})$ for every
+  finite set $F$ of zeros.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:xiproduct, lem:product-converges}\end{proof}
+
+\begin{lemma}[B: the good radius]
+  \label{lem:b}
+  \lean{RiemannHypothesis.Xi.exists_good_radius}
+  \leanok
+  Every window $[r, 2r]$ contains a radius $R$ with
+  $|\lVert\rho\rVert - R| \ge c/\log r$ for every zero: pigeonhole on
+  the count.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:xi-zerocount}\end{proof}
+
+\begin{lemma}[C: the near sum]
+  \label{lem:c}
+  \lean{RiemannHypothesis.Xi.xiZeros_near_sum_le}
+  \leanok
+  $\sum_{\lvert\rho\rvert \le 6r} m_\rho/\lvert\rho\rvert \le C\log^2 r$:
+  per shell the geometric factors cancel, and only $O(\log r)$ shells
+  are occupied --- the source of the estimate's $\log^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:xi-zerocount, lem:summable}\end{proof}
+
+\begin{lemma}[The wire]
+  \label{lem:wire}
+  \lean{RiemannHypothesis.Xi.logDeriv_xiQuotient_eq}
+  \leanok
+  $\log$-derivative of the quotient $=$ the entire extension,
+  everywhere.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:quotient, lem:extension}\end{proof}
+
+\begin{lemma}[The minimum modulus]
+  \label{lem:minmodulus}
+  \lean{RiemannHypothesis.Xi.xiQuotient_growth_on_good_balls}
+  \leanok
+  On good balls, $\lVert Q\rVert \le \exp(C\,r\log^2 r)$: every dyadic
+  window $[r, 2r]$ contains a radius $R$ whose sphere avoids all
+  zero-moduli by $c/\log r$ (pigeonhole on the count); on that sphere
+  the product splits at $6r$ --- far factors cost $r\log r$ (telescoped
+  tail), near factors cost $r\log^2 r$ (the gap and the first-power
+  shell sum) --- and the maximum principle carries the sphere bound into
+  the ball.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:quotient, lem:xi-growth, lem:a3, lem:b, lem:c, lem:wire}
+  Stages A1--D of the estimate; the $\log^2$ exponent is forced by the
+  near factors' exponential parts and is the honest one.
+\end{proof}
+
+\begin{lemma}[Constancy]
+  \label{lem:constancy}
+  \lean{RiemannHypothesis.Xi.logDerivDiff_const_of_good_growth}
+  \leanok
+  Given the good-ball growth bound, the entire extension $h$ is
+  constant: Morera's primitive, the per-ball identification
+  $e^g = c\,Q$ (equal log-derivatives on a ball), Borel--Carath\'eodory,
+  and the Cauchy estimate on the second derivative, with
+  $\log^2 r / r \to 0$ along the good radii.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:minmodulus, lem:extension, lem:quotient, lem:wire}\end{proof}
+
+\begin{theorem}[Hadamard factorization]
+  \label{thm:hadamard}
+  \lean{RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct}
+  \leanok
+  $\xi(s) = e^{A + Bs} \prod_\rho \left[(1-s/\rho)e^{s/\rho}\right]^{m_\rho}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:constancy, lem:assembly}
+  Constancy of $h$ hands proportionality on the zero-free set through
+  the log-derivative rigidity; the identity theorem extends it to
+  $\mathbb{C}$; $\exp\log$ folds the constant.
+\end{proof}
+
+\begin{theorem}[The log-derivative form]
+  \label{thm:s4prime}
+  \lean{RiemannHypothesis.Xi.logDeriv_xi_eq_add_tsum}
+  \leanok
+  $\xi'/\xi(s) = B + \sum_\rho m_\rho\left(\tfrac{1}{s-\rho} + \tfrac{1}{\rho}\right)$
+  wherever $\xi(s) \ne 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:hadamard, lem:engine}
+  One composition through the factorization.
+\end{proof}
+
+\chapter{Retiring the citation}\label{ch:retirement}
+
+Weil's criterion becomes a theorem in two halves. Both stand on the
+closed Hadamard layer; neither is finished.
+
+\begin{theorem}[The explicit formula on windows]
+  \label{thm:formula}
+  \lean{RiemannHypothesis.explicit_formula_windows_weighted}
+  \leanok
+  For every level $x > 1$ and window $g$:
+  $W_x(g) = \sum_\rho m_\rho\,\Re(\mathrm{zeroTransform}\,g\,\rho)$,
+  with summability carried. Multiplicity-weighted --- the derivable
+  form while zero-simplicity is open.
+\end{theorem}
+\begin{proof}
+  \uses{thm:s4prime, def:weilform, def:zerotransform, thm:lattice-ef, thm:archweld, lem:cos-decay}
+  Open (the contour leg): integrate $(\xi'/\xi)\cdot M_g$ around the
+  rectangle from $\Re s = 1+\varepsilon$ to $-\varepsilon$; residues
+  collect the zero side; the vertical lines give the prime sum, the
+  archimedean term and the pole; the horizontal edges vanish by the
+  growth bounds along good heights (the pigeonhole transposed from
+  radii to heights).
+\end{proof}
+
+\begin{theorem}[The converse half, weighted]
+  \label{thm:converse}
+  \lean{RiemannHypothesis.stability_of_formula_of_rh}
+  \leanok
+  Given the explicit formula, RH implies Stability: on the line every
+  payment is $m_\rho$ times the square of a real number.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:formula, lem:zerotransform-sq, lem:mellin-critical, def:stability-hyp, def:rh}
+\end{proof}
+
+\begin{theorem}[The knife localization]
+  \label{thm:knife}
+  If some nontrivial zero lies off the critical line, there is a window
+  whose Weil form is negative: a window family concentrating at the
+  off-line pair makes its (genuinely negative) payment dominate the
+  remaining zero sum.
+\end{theorem}
+\begin{proof}
+  \uses{thm:formula, lem:zerotransform-sq}
+  Open; the arithmetic mechanism (an off-line payment can be negative,
+  $\Re((a+bi)^2) = a^2 - b^2$) is banked; the construction --- transform
+  decay plus density domination --- is the remaining work. Together with
+  Theorem~\ref{thm:formula} this proves
+  Theorem~\ref{thm:weil-criterion}, retiring the tree's one citation.
+\end{proof}
+
+\chapter{The confluence: the symmetric-operator route}\label{ch:confluence}
+
+Route one's own machinery, ported and proved: the spectral
+diagonalization of the Weil form, the deficit reduction of the socket,
+the conditional transport theorem, and the alternate stability faces.
+All proved nodes in this chapter print the standard trio.
+
+\begin{theorem}[Spectral diagonalization]
+  \label{thm:diagonal}
+  \lean{RiemannHypothesis.Collapse.weilForm_eq_diagonal_plus_pole}
+  \leanok
+  For every level and window, the Weil form equals its spectral
+  diagonal plus the pole term: the autocorrelation collapses against
+  the Dirichlet kernel.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:weilform, def:window}\end{proof}
+
+\begin{definition}[Surplus and deficit]
+  \label{def:surplus-deficit}
+  \lean{RiemannHypothesis.Collapse.deficitForm}
+  \leanok
+  The nonnegative split of the spectral side: the surplus
+  (the multiplier's positive part) and the deficit (its negative part),
+  each an integral of the squared cosine transform against a
+  nonnegative weight.
+\end{definition}
+
+\begin{theorem}[The split identity]
+  \label{thm:split-identity}
+  \lean{RiemannHypothesis.Collapse.weilForm_eq_pole_add_surplus_sub_deficit}
+  \leanok
+  $W_x(g) = 2\,\mathrm{poleMoment}(g)^2 + \mathrm{surplus} - \mathrm{deficit}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:diagonal, def:surplus-deficit}\end{proof}
+
+\begin{theorem}[The deficit reduction]
+  \label{thm:deficit-paid}
+  \lean{RiemannHypothesis.Collapse.stability_of_deficit_paid}
+  \leanok
+  If the deficit never exceeds the pole term plus the surplus,
+  Stability holds. This is the socket's sharpest proved reduction: the
+  remaining mathematics is one integral inequality.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:split-identity, def:stability-hyp}\end{proof}
+
+\begin{definition}[The transport hypothesis]
+  \label{def:transport}
+  \lean{RiemannHypothesis.Transport.TransportHypothesis}
+  \leanok
+  The six conditions of the confluence on one object: a symmetric
+  operator on the Krein space whose spectrum carries the zeros, with
+  reality forced by the signature.
+\end{definition}
+
+\begin{theorem}[The conditional transport]
+  \label{thm:confluence-rh}
+  \lean{RiemannHypothesis.Transport.riemann_hypothesis_confluence}
+  \leanok
+  Under the transport hypothesis, every nontrivial zero has real part
+  one half --- the confluence route's conditional RH, proved on the
+  bare trio with no citation.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:transport, def:rh}\end{proof}
+
+\begin{theorem}[The five faces, kernel-checked]
+  \label{thm:faces}
+  \lean{RiemannHypothesis.TheProof.confluence_faces_kernel}
+  \leanok
+  The confluence's five pillars hold in the kernel: the faces of the
+  one mechanism, checked as a single conjunction.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:transport}\end{proof}
+
+\begin{theorem}[Face: one-line payment]
+  \label{thm:one-line-payment}
+  \lean{RiemannHypothesis.stability_of_one_line_payment}
+  \leanok
+  If every payment concentrates on the critical line, Stability holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:stability-hyp}\end{proof}
+
+\begin{theorem}[Face: norm identity]
+  \label{thm:norm-identity}
+  \lean{RiemannHypothesis.rh_of_norm_identity_exists}
+  \leanok
+  A norm identity representing the Weil form on a seminormed group
+  forces RH through the criterion.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:weil-criterion, def:stability-hyp}\end{proof}
+
+\begin{theorem}[Face: near/far split]
+  \label{thm:near-far}
+  \lean{RiemannHypothesis.Certificate.stability_of_pieces}
+  \leanok
+  If the near block and the far piece are separately nonnegative,
+  Stability holds; the far piece's nonnegativity is proved, the near
+  block's is the open face.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:stability-hyp, def:weilform}\end{proof}
+
+\begin{theorem}[The uncertainty dictionary]
+  \label{thm:uncertainty}
+  \lean{RiemannHypothesis.UncertaintyDictionary.d8_cell}
+  \leanok
+  The dimension-8 uncertainty cell: the packing-side positivity data
+  (cell, parity pair, walls, self-dual saturation) ported and
+  kernel-checked --- the door's positivity carriers.
+\end{theorem}
+\begin{proof}
+  \leanok
+\end{proof}
+
+\begin{theorem}[The mirror split --- the knife's geometry]\label{thm:mirror-split}\lean{RiemannHypothesis.MirrorSplit.legs_coincide_iff_half}\leanok
+  The two reflection legs $n^{-\sigma}, n^{\sigma-1}$ coincide iff
+  $\sigma = \tfrac12$; off the line they are independent and admit a
+  strictly negative direction ($2\langle a,x\rangle\langle b,x\rangle < 0$,
+  strict Cauchy--Schwarz). The critical line is the involution's fixed
+  axis, as kernel mathematics.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Criticality per place]\label{thm:per-place}\lean{RiemannHypothesis.PerPlace.comb_weight_eq_iff}\leanok
+  $n^{-\sigma} + n^{\sigma-1} \ge 2n^{-1/2}$ with equality iff
+  $\sigma = \tfrac12$ (AM--GM): every prime's weight is minimal exactly
+  on the critical line.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The balance constant]\label{thm:balance}\lean{RiemannHypothesis.BalanceLimit.balance_constant}\leanok
+  The four renormalized line limits sum to $2 + \gamma - \log 4\pi > 0$
+  --- the payment's exact constant, the $\lambda_1$ weld.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The E-map's dilation intertwining]\label{thm:emap}\lean{RiemannHypothesis.E_map_dilation}\leanok
+  Riemann's map $E f(u) = \sqrt u\sum_{n\ge1} f(nu)$ intertwines every
+  dilation exactly: $E(f(\lambda\cdot)) = (\sqrt\lambda)^{-1} E f(\lambda\cdot)$
+  --- the invariance proposition's algebraic engine.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[The payment mirror --- off-path socket]\label{lem:payment-mirror}\lean{RiemannHypothesis.TheProof.payment_mirror}\leanok
+  The true threshold form of the mirror-carrier payment
+  ($\exists L_0, \forall L \ge L_0$): stated, measured
+  ($L_0 \in (9.5, 12]$), Lean proof open --- the FG three-move target.
+\end{lemma}
+\begin{proof}
+  \uses{def:mirror-mode, thm:balance}
+  Open; off the root's path.
+\end{proof}
+
+\begin{lemma}[The mirror margin]
+  \label{lem:mirror-margin}
+  \lean{RiemannHypothesis.Collapse.mirror_margin_eventually_nonneg}
+  \leanok
+  The mirror margin is eventually nonnegative --- the asymptotic half
+  of the payment-mirror program.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:split-identity}\end{proof}
+
+\chapter{The archimedean place}\label{ch:arch}
+
+The keystone package: Euler's digamma series proved from the Weierstrass
+product, the kernel's unique sign crossing, and the weld identifying the
+tree's archimedean kernel with the explicit formula's $\Gamma$-term. All
+proved on the trio.
+
+\begin{theorem}[Euler's digamma series --- the keystone]\label{thm:keystone}\lean{RiemannHypothesis.ArchKernel.digamma_eq_neg_gamma_add_tail_series}\leanok
+  $\psi(w) = -\gamma + \sum_{n\ge0}\left(\tfrac{1}{n+1} - \tfrac{1}{w+n}\right)$
+  for $\Re w > 0$: the Weierstrass product for $1/\Gamma$, assembled from
+  Mathlib's Euler limit and fired through the log-derivative engine.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The unique crossing]\label{thm:tau0}\lean{RiemannHypothesis.ArchKernel.existsUnique_archKernel_root}\leanok
+  The archimedean kernel $k(\tau) = \Re\psi(\tfrac14 + i\tau/2) - \log\pi$
+  is continuous and strictly increasing on $[0,\infty)$, negative at $0$,
+  unbounded above: it has exactly one root $\tau_0$.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:keystone}\end{proof}
+
+\begin{theorem}[The arch weld]\label{thm:archweld}\lean{RiemannHypothesis.ArchWeld.archKernel_eq_two_re_logDeriv_Gammaℝ}\leanok
+  $k(\tau) = 2\,\Re\,\mathrm{logDeriv}\,\Gamma_\mathbb{R}(\tfrac12 + i\tau)$:
+  the tree's archimedean kernel IS the explicit formula's $\Gamma$-term.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:keystone}\end{proof}
+
+\begin{lemma}[Transform decay]\label{lem:cos-decay}\lean{RiemannHypothesis.TheProof.cosTransform_sq_decay}\leanok
+  The window's cosine transform decays quadratically: the double
+  integration by parts against the window's smoothness and compact
+  support.
+\end{lemma}
+\begin{proof}\leanok\uses{def:window}\end{proof}
+
+\begin{lemma}[Kernel growth]\label{lem:kernel-growth}\lean{RiemannHypothesis.TheProof.archKernel_growth}\leanok
+  $k$ grows logarithmically; with the transform decay this makes the
+  archimedean integral absolutely convergent.
+\end{lemma}
+\begin{proof}\leanok\uses{thm:tau0}\end{proof}
+
+\begin{lemma}[The oscillator identity]\label{lem:oscillator}\lean{RiemannHypothesis.Oscillator.th_sq_add_deriv}\leanok
+  With $\theta(w) = \tanh(w/2)/2$: $\theta^2 + \theta' = \tfrac14$ ---
+  the near-band operator factors as $A^\dagger A = -\partial_w^2 +
+  \tfrac14$, the Casimir/Hilbert--P\'olya identity on the window space;
+  the mirror mode $\cosh(w/2)$ is the ground state ($A\,\cosh(w/2)=0$).
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[The pole parity split]\label{lem:pole-parity}\lean{RiemannHypothesis.PoleParity.pole_parity_even}\leanok
+  The pole term is $2M_0M_1$: it pays $+2M_0^2$ in the even sector and
+  $-2M_0^2$ in the odd --- the method of images at the Fricke fixed
+  point.
+\end{lemma}
+\begin{proof}\leanok\uses{def:weilform}\end{proof}
+
+\chapter{Carriers, certificates, and the lattice model}\label{ch:carriers}
+
+The payment carrier, the mass law, the golden termini, the per-level
+circle, and the lattice's own explicit formula --- the confluence's
+kernel-checked ground layer.
+
+\begin{definition}[The mirror mode]\label{def:mirror-mode}\lean{RiemannHypothesis.Payment.mirrorMode}\leanok
+  $d = \cosh(w/2)\cdot\beta$ (the pole leg under a smooth edge taper):
+  a proven window at every level, the payment carrier.
+\end{definition}
+
+\begin{lemma}[Mirror mode is a window]\label{lem:mirror-window}\lean{RiemannHypothesis.Payment.isWindow_mirrorMode}\leanok
+\end{lemma}
+\begin{proof}\leanok\uses{def:mirror-mode, def:window}\end{proof}
+
+\begin{lemma}[The receipt identity]\label{lem:pole-mirror}\lean{RiemannHypothesis.Payment.poleMoment_mirrorMode}\leanok
+  $M_0(d) = \int \cosh^2(w/2)\,\beta$ --- the pole moment of the mirror
+  mode in closed form.
+\end{lemma}
+\begin{proof}\leanok\uses{def:mirror-mode}\end{proof}
+
+\begin{theorem}[The mass law]\label{thm:mass-law}\lean{RiemannHypothesis.MassTerm.spectralGap_eq_zero_iff}\leanok
+  $\tfrac12 = K_2/K_3$ (hexagonal over FCC kissing numbers), the mass
+  term $m(\sigma) = 6(\sigma - \tfrac12)$, and the spectral gap
+  $2|m(\sigma)|$ closes exactly at $\sigma = \tfrac12$.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Golden terminus, $E_8$]\label{thm:golden-e8}\lean{RiemannHypothesis.GoldenTermini.G_E8_eq_corpus_gram}\leanok
+  The order-5 isometry of $E_8$ with $\theta^2 + \theta = 1$,
+  $\mathrm{tr}\,\theta = -4$, stated against the corpus's own Gram
+  matrix and checked by the kernel.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Golden terminus, Leech]\label{thm:golden-leech}\lean{RiemannHypothesis.GoldenTerminiLeech.theta_L_golden}\leanok
+  $\theta_L^2 + \theta_L = 1$ with $\mathrm{tr}\,\theta_L = -12$ on the
+  corpus's Leech lattice --- the clock at the other terminus.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The per-level circle]\label{thm:per-level}\lean{RiemannHypothesis.PerLevel.cuspidal_on_critical_circle}\leanok
+  Every cuspidal eigenvalue with $|\lambda| \le 2\sqrt q$ has its Ihara
+  roots exactly on $|u| = 1/\sqrt q$ --- the graph RH per level, from the
+  degree form's discriminant.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:degree-form}\end{proof}
+
+\begin{theorem}[The degree form]\label{thm:degree-form}\lean{RiemannHypothesis.psd_iff_roots_on_circle}\leanok
+  The quadratic $m^2 - amn + qn^2$ is PSD iff its roots lie on the
+  critical circle --- Theorem 3.1 as the Hasse Cauchy--Schwarz.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The lattice explicit formula]\label{thm:lattice-ef}\lean{RiemannHypothesis.LatticeModel.lattice_explicit_formula}\leanok
+  For a Schwartz function on the lattice: sum over lattice points $=$
+  pole mode $+$ dual modes (Poisson summation in the tree's own
+  vocabulary) --- the worked template for the $\zeta$ explicit formula;
+  the lattice vacuum satisfies its own RH trivially.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[The primes are dense in dilations]\label{lem:dense}\lean{RiemannHypothesis.DenseInvariance.log_primes_dense}\leanok
+  $\log 2/\log 3 \notin \mathbb{Q}$; prime dilations generate a dense
+  subgroup --- the invariance proposition's engine.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Dilation invariance]\label{thm:invariance}\lean{RiemannHypothesis.InvarianceProposition.range_invariant_all}\leanok
+  The closed span of the E-map's range is invariant under the full
+  dilation group --- Lemma A1's proved half.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:dense}\end{proof}
+
+\begin{theorem}[Hurwitz membership]\label{thm:hurwitz-mem}\lean{RiemannHypothesis.HurwitzMembership.hurwitzZetaEven_gamma_eq_mellin}\leanok
+  The completed Hurwitz zeta is the Mellin transform of the theta
+  kernel --- the additive-sector membership through the door.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[Rank-one positivity]\label{lem:rank-one}\lean{RiemannHypothesis.RankOne.no_two_dim_negative_of_rank_one_psd}\leanok
+  PSD plus a rank-one perturbation admits no two-dimensional negative
+  subspace --- the finite Krein count.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[Saturation kill]\label{lem:saturation}\lean{RiemannHypothesis.Saturation.term_eq_zero_of_tsum_eq_zero_of_nonpos}\leanok
+  A vanishing sum of one-signed terms kills every term --- the
+  equality-case forcer.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[The curvature pair]\label{lem:curvature}\lean{RiemannHypothesis.SigmaCurvature.comb_weight_second_deriv}\leanok
+  The $\sigma$-family kernel and the comb weights carry matching
+  positive second derivatives $(\log n)^2$ --- the convexity that pins
+  the minimum at $\tfrac12$.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The packing cell, $d = 8$]\label{thm:packing-cell}\lean{RiemannHypothesis.PackingCell.cell_saturation_self_dual}\leanok
+  The magic function's cell: spatial wall at $\lVert x\rVert^2 = 2$,
+  spectral wall, normalization $g(0) = 1$, and self-dual saturation ---
+  the certificate's $d8$ anatomy in the tree.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Magic special values]\label{thm:magic-values}\lean{RiemannHypothesis.MagicSpecialValues.aRadial_two}\leanok
+  The $d24$ magic function's special values in the tree: $a$ vanishes at
+  the critical radius, with the simple-versus-double zero asymmetry that
+  makes the bound tight.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Node structure]\label{thm:node-structure}\lean{RiemannHypothesis.NodeStructure.node_zero}\leanok
+  The certificate's nodes: zeros at every admissible shell with
+  vanishing derivative beyond the first --- the interpolation anatomy
+  (CKMRV) as kernel theorems.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The transported profile]\label{thm:door-profile}\lean{RiemannHypothesis.Door.mellin_piece_split}\leanok
+  The magic function's window image with its two-regime Mellin split at
+  the critical radius $u = 2$ --- the door's transported object,
+  feeding the certificate program.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:packing-cell}\end{proof}
+
+\chapter{The certificate route to Stability}\label{ch:certificate}
+
+The socket's own chain --- the confluence's mathematics. Independent of
+Chapters~\ref{ch:hadamard} and~\ref{ch:retirement} by design.
+
+\begin{definition}
+  \label{def:certificate}
+  \lean{RiemannHypothesis.TheProof.WindowCertificate}
+  \leanok
+  A \emph{window certificate} at level $x$: sectors, nonnegative
+  weights, and the expansion of the Weil form as
+  $W_x(g) = 2\,\mathrm{poleMoment}(g)^2 + \sum_i w_i\,\mathrm{sector}_i(g)^2$.
+\end{definition}
+
+\begin{theorem}[Delsarte assembly]
+  \label{thm:stability-of-certificate}
+  \lean{RiemannHypothesis.TheProof.stability_of_certificate}
+  \leanok
+  If every level $x > 1$ admits a window certificate, Stability holds.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:certificate, def:stability-hyp}\end{proof}
+
+\begin{theorem}[Certificate existence]
+  \label{thm:certificate-exists}
+  Every level $x > 1$ admits a window certificate.
+\end{theorem}
+\begin{proof}
+  \uses{def:certificate}
+  Open --- the expansion identity: the transport of the sphere-packing
+  certificate through the Mellin door, with the measured ground pinning
+  the target (the minimizer's zeros on the ordinates; the per-family
+  Cholesky squares). This is the load-bearing open mathematics of the
+  program; filling it closes Theorem~\ref{thm:stability} and, through
+  the root, the Riemann Hypothesis.
+\end{proof}
+
+\chapter{The sphere-packing ground}
+
+\begin{theorem}[The LP bound, dimension-generic]\label{thm:ground-lp}\lean{RiemannHypothesis.LPBoundEngine.lp_bound_generic}\leanok
+  Cohn--Elkies: a Schwartz function with the two sign conditions caps
+  the packing constant in every dimension.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The crown, dimension 8]\label{thm:ground-crown8}\lean{RiemannHypothesis.LPBoundEngine.packing_constant_8}\leanok
+  The packing constant in dimension 8 IS the $E_8$ density — the LP
+  bound met exactly.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-lp}\end{proof}
+
+\begin{theorem}[The crown, dimension 24, with uniqueness]\label{thm:ground-crown24}\lean{RiemannHypothesis.LPBoundEngine.packing_constant_24}\leanok
+  The packing constant in dimension 24 IS the Leech density, and any
+  periodic packing attaining it is isometric to scaled Leech.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-lp}\end{proof}
+
+\begin{theorem}[Sharpness forces vanishing]\label{thm:ground-vanishing}\lean{RiemannHypothesis.LPBoundEngine.lp_equality_forces_vanishing}\leanok
+  Equality in the LP bound forces the magic function to vanish on every
+  difference of distinct centers — sharpness is a rigidity statement.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-crown24}\end{proof}
+
+\begin{theorem}[The sharp edge composes]\label{thm:ground-spectrum}\lean{RiemannHypothesis.LPBoundEngine.optimality_forces_distance_spectrum}\leanok
+  Vanishing forces the even shells, which force the full Leech distance
+  spectrum — the death-by-uniqueness chain, importable whole as the
+  confinement template.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-vanishing}\end{proof}
+
+\begin{theorem}[Poisson summation on lattices]\label{thm:ground-poisson}\lean{SchwartzMap.poissonSummation_lattice}\leanok
+  Poisson summation for Schwartz functions over any full-rank
+  $\mathbb{Z}$-lattice — the engine under every theta transform.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The theta S-transform]\label{thm:ground-theta}\lean{SpherePacking.Dim24.Uniqueness.RigidityClassify.thetaSeries_transform_S}\leanok
+  $\Theta_L(-1/\tau)$ in terms of the dual lattice — the modular
+  transformation, by Poisson.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-poisson}\end{proof}
+
+\begin{theorem}[Delsarte on the sphere]\label{thm:ground-delsarte}\lean{SpherePacking.Dim24.Uniqueness.BS81.delsarte_bound_sphere24_real}\leanok
+  The Delsarte LP bound on spherical codes — the ancestor of the
+  one-line-payment mechanism.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The magic function's representation]\label{thm:ground-laplace}\lean{SpherePacking.Dim24.LaplaceTmp.f_eq_laplace_A}\leanok
+  $f$ beyond radius 2 as a Laplace transform of the modular kernel —
+  the transported profile's source.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Fourier eigensector, $+1$]\label{thm:ground-eig}\lean{MagicFunction.a.Fourier.eig_a}\leanok
+  $\mathcal{F}a = a$: the $+1$ eigensector by leg permutation —
+  independently corroborated skeleton (external scout, 2026-07-05).
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The sign conditions at source]\label{thm:ground-gsigns}\lean{MagicFunction.g.CohnElkies.g_cohnElkies₁}\leanok
+  The $d{=}8$ magic function's pointwise sign beyond $\sqrt2$ — the LP
+  bound's fuel.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Double zeros at the nodes]\label{thm:ground-doublezero}\lean{SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul}\leanok
+  The magic function's vanishing on even shells — the node anatomy the
+  window certificate transposes.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Rigidity at the crown]\label{thm:ground-rigidity}\lean{SpherePacking.Dim24.Uniqueness.RigidityClassify.CE.leech_unique_optimal_periodic}\leanok
+  The unique optimal periodic packing — the $\forall$-at-sharpness
+  discharge, the mountain's template.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-spectrum}\end{proof}
+
+\chapter{The reconnection wave}
+
+\begin{theorem}[The comb bridge]\label{thm:comb-bridge}\lean{RiemannHypothesis.CombBridge.vonMangoldt_mul_sigma_one}\leanok
+  $\Lambda * \sigma_1 = \log * \mathrm{id}$ — the towers' formal touch
+  point.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The sigma-line weld]\label{thm:sigma-weld}\lean{RiemannHypothesis.PackingDictionary.sigma_line_weld}\leanok
+  The packing's Eisenstein $\sigma_1$ and the comb's $\sigma_1$ are ONE
+  Mathlib symbol: $E_2$'s q-expansion and $\Lambda*\sigma_1 = \log*\mathrm{id}$
+  in one conjunction.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:comb-bridge}\end{proof}
+
+\begin{theorem}[The sigma spine]\label{thm:sigma-spine}\lean{RiemannHypothesis.SigmaSpine.sigma_localization_general}\leanok
+  $L(\sigma_k, s) = \zeta(s)\zeta(s-k)$ for every $k$ — the whole
+  theta-Eisenstein tower factors through $\zeta$.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The knife mechanism]\label{thm:knife-mechanism}\lean{RiemannHypothesis.offline_payment_neg_iff}\leanok
+  An off-line payment is negative iff the window root's imaginary part
+  beats its real part — $\mathrm{Re}((a+bi)^2) = a^2 - b^2$, the knife's
+  proved core.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:zerotransform-sq}\end{proof}
+
+\begin{theorem}[The finite Gram skeleton]\label{thm:gram-witness}\lean{RiemannHypothesis.GramWitness.quadform_nonneg_of_factor_witness}\leanok
+  $M = L^{\mathsf T}L$ makes the quadratic form a sum of squares — the
+  finite (P) shadow.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Zeta from theta, rank 1]\label{thm:zeta-theta}\lean{RiemannHypothesis.ZetaThetaBridge.zeta_functional_equation}\leanok
+  $\hat\zeta(1-s) = \hat\zeta(s)$ — the FE as the rank-1 theta
+  transform, beside rank 4 and rank 24.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-theta}\end{proof}
+
+\begin{theorem}[Golden wedge algebra]\label{thm:golden-wedge}\lean{RiemannHypothesis.GoldenAlgebra.phi_pow4_add_inv_pow4}\leanok
+  $\varphi^4 + \varphi^{-4} = 7$ — the frustration constant from the
+  golden clock, with the unit obstruction and
+  $\pi = 5\arccos(\varphi/2)$ beside it.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The Niven pillar]\label{thm:niven-pillar}\lean{RiemannHypothesis.GoldenAlgebra.arccos_third_div_pi_irrational}\leanok
+  $\arccos(1/3)/\pi \notin \mathbb{Q}$ — the tetrahedral gap is
+  incommensurable with the circle; rigidity's irrational angle.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The winding face]\label{thm:winding}\lean{RiemannHypothesis.DressingWinding.root_count_dichotomy}\leanok
+  Ramanujan-bounded quadratics have both roots on the critical circle —
+  the integer winding index's dichotomy.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[Vertical decay]\label{lem:decay}\lean{RiemannHypothesis.GuinandWeil.mellinWindow_decay}\leanok
+  $|M_g(\sigma+i\tau)| \le C/(1+\tau^2)$ — the window transform's
+  double-IBP decay, the assembly's floor.
+\end{lemma}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[Uniform vertical decay]\label{lem:decay-uniform}\lean{RiemannHypothesis.GuinandWeil.mellinWindow_decay_uniform}\leanok
+  One explicit constant serves every line with real part in $[a,b]$.
+\end{lemma}
+\begin{proof}\leanok\uses{lem:decay}\end{proof}
+
+\begin{theorem}[The comb is empty below the first prime]\label{thm:comb-empty}\lean{RiemannHypothesis.CombFloor.primeComb_eq_zero_of_lt_two}\leanok
+  For $x < 2$ the comb has no teeth — Regime II's arithmetic core.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The comb floor]\label{thm:comb-floor}\lean{RiemannHypothesis.CombFloor.sum_vonMangoldt_div_sqrt_le}\leanok
+  $\sum_{n\le x}\Lambda(n)/\sqrt n \le 2(\log 4 + 4)\sqrt x$ — sharp
+  constant by Abel summation against Chebyshev's $\psi$-bound; zero
+  citations.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The mirror's spectral density]\label{thm:mirror-density}\lean{RiemannHypothesis.MirrorDensity.sharpMirror_cosTransform}\leanok
+  The sharp mirror mode's transform in closed form — the payment
+  margin's arch integrand is explicit.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{lemma}[The payment socket, record coordinates]\label{lem:payment-full}\lean{RiemannHypothesis.TheProof.payment_mirror_full}\leanok
+  The mirror mode's FULL vacuum energy is eventually nonnegative — the
+  far band kept inside, per the fourth catch. OPEN: the B-side
+  composition (margin $\to 2+\gamma-\ln 4\pi$).
+\end{lemma}
+\begin{proof}
+  \uses{thm:comb-empty, thm:comb-floor, thm:mirror-density, thm:balance, def:mirror-mode}
+  Open; the three-regime skeleton and proved glue live in PaymentRegimes.
+\end{proof}
+
+\begin{theorem}[The regime glue]\label{thm:regime-glue}\lean{RiemannHypothesis.Payment.payment_mirror_of_large}\leanok
+  Regime I alone discharges the threshold socket — the glue is kernel
+  arithmetic.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\chapter{The second route and the weld}
+
+\begin{theorem}[The Weil forms are one]\label{thm:weld-weilform}\lean{RiemannHypothesis.SmashDictionary.weilForm_eq}\leanok
+  After the paren fix, ours and 428's Weil forms are definitionally
+  equal ($\mathrm{rfl}$) — six component twins weld beneath it.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[Stability transports]\label{thm:weld-stability}\lean{RiemannHypothesis.SmashDictionary.stability_transport}\leanok
+  One Stability hypothesis across both stacks — every proved reduction
+  on either side serves both.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:weld-weilform}\end{proof}
+
+\begin{theorem}[The second route's close]\label{thm:route2-close}\lean{ClassicalRH.Confluence.CloseTarget.rh_of_norm_identity_exists}\leanok
+  RH from a pointwise square representation of the Weil form — 428's
+  assembled close, non-vacuous after the weld, on its Weil citation.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:weld-weilform}\end{proof}
+
+\begin{theorem}[Deligne at 167, by certificate]\label{thm:crystal-deligne}\lean{ClassicalRH.Confluence.RamanujanCertificate.deligne_psd_167'}\leanok
+  The level-167 Ramanujan bound as an LDL$^{\mathsf T}$ kernel
+  certificate — the crystal's spectral face, one witness of the
+  generic tower.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The Ward rows]\label{thm:crystal-ward}\lean{ClassicalRH.Confluence.PhotonLine.ward_row_sums}\leanok
+  Every row of the Brandt literal sums to $3 = \sigma_1(2)$ — the
+  photon eigenvalue as kernel arithmetic; the crystal end of the
+  sigma spine.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:sigma-spine}\end{proof}
+
+
+\chapter{The wave: the payment's floor and the formula's spine}
+
+\begin{theorem}[The criticality dictionary]\label{thm:crit-dict}\lean{RiemannHypothesis.ConfluenceBridges.criticality_dictionary}\leanok
+  Four $\sigma = \tfrac12$ characterizations — AM--GM per place, leg
+  coincidence, mass-gap closure, BBM reality — formally chained as one
+  conjunction: the confluence's criticality as one kernel object.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:per-place, thm:mirror-split}\end{proof}
+
+\begin{theorem}[The Casimir is the pole symbol]\label{thm:casimir-symbol}\lean{RiemannHypothesis.ConfluenceBridges.casimir_eq_pole_symbol}\leanok
+  $(\tfrac12+it)(1-(\tfrac12+it)) = \tfrac14+t^2$ — the recurring
+  quarter tied to $\zeta$'s functional-equation variable.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[NormIdentity is Stability]\label{thm:normid-stab}\lean{RiemannHypothesis.ConfluenceBridges.normIdentity_iff_stability}\leanok
+  The (P) clause and the socket are one: $W = r^2$ pointwise iff
+  $W \ge 0$ — two named routes formally collapsed.
+\end{theorem}
+\begin{proof}\leanok\uses{def:stability-hyp}\end{proof}
+
+\begin{theorem}[The multiplier's negative region is bounded]\label{thm:mult-floor}\lean{RiemannHypothesis.Collapse.collapsedMultiplier_pos_far}\leanok
+  $m_x(\tau) > 0$ beyond an explicit threshold at every level — the
+  comb bound against the arch kernel's proved growth.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:comb-floor}\end{proof}
+
+\begin{lemma}[Horizontal segments die]\label{lem:horizontal}\lean{RiemannHypothesis.GuinandWeil.mellinWindow_horizontal_bound}\leanok
+  The rectangle's horizontal edges decay like $T^{-2}$.
+\end{lemma}
+\begin{proof}\leanok\uses{lem:decay-uniform}\end{proof}
+
+\begin{theorem}[The line shift]\label{thm:lineshift}\lean{RiemannHypothesis.GuinandWeil.lineShift_of_differentiable}\leanok
+  Vertical line integrals agree across the strip for analytic
+  window-decay integrands — the contour mechanics' spine.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:horizontal}\end{proof}
+
+\begin{theorem}[The Mellin atom]\label{thm:mellin-atom}\lean{RiemannHypothesis.GuinandWeil.mellinWindow_inversion}\leanok
+  $(1/2\pi)\int_\tau M_g(\sigma+i\tau)e^{-i\tau u}\,d\tau =
+  g(u)e^{(\sigma-1/2)u}$ — the formula's per-term inversion.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:decay}\end{proof}
+
+\begin{theorem}[The zero-entry is exact]\label{thm:zero-entry}\lean{RiemannHypothesis.PaymentTeeth.autocorr_mirrorMode_log_self}\leanok
+  The mirror's autocorrelation vanishes identically at lag $\log x$ —
+  each new comb tooth enters with zero weight. Proved twice blind.
+\end{theorem}
+\begin{proof}\leanok\uses{def:mirror-mode}\end{proof}
+
+\begin{theorem}[The envelope discharges the socket]\label{thm:envelope-glue}\lean{RiemannHypothesis.PaymentEnvelope.payment_of_envelope}\leanok
+  An eventually-positive envelope floor fills
+  \texttt{payment\_mirror\_full}. The glue is kernel arithmetic.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:payment-full}\end{proof}
+
+\begin{lemma}[The domination model, FG-shaped]\label{lem:fg-domination}\lean{RiemannHypothesis.PaymentFG.model_smooth_growth_domination}\leanok
+  Between teeth, comb growth $\le$ pole growth — the corpus's
+  monotone-ratio engine transcribed onto the closed forms; reduced to
+  \texttt{sign\_ineq}.
+\end{lemma}
+\begin{proof}\leanok\uses{thm:mirror-density, thm:ground-fg}\end{proof}
+
+\begin{lemma}[The payment's arithmetic core]\label{lem:pole-dominates}\lean{RiemannHypothesis.SignReduction.sign_ineq_of_pole_dominates}\leanok
+  \texttt{sign\_ineq} fully reduced to ONE scalar inequality on three
+  Chebyshev sums; the irreducible input is $\psi(x)\sim x$ — the
+  Prime Number Theorem, at the $\sqrt x$-margin scale. True margin
+  measured $+0.7\sqrt x$.
+\end{lemma}
+\begin{proof}\leanok\uses{lem:fg-domination, thm:comb-floor}\end{proof}
+
+\begin{theorem}[PNT — vendored and RETIRED same day]\label{ax:pnt}\lean{RiemannHypothesis.PNTCite.psi_div_self_tendsto_one}\leanok
+  $\psi(x)/x \to 1$ — classical (1896); PrimeNumberTheoremAnd vendored
+  at the byte-identical v4.28 pin; the cite became a theorem in two
+  hours. Trio only.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The ground state is simple]\label{thm:ground-simple}\lean{RiemannHypothesis.RouteBridges.ground_state_simple}\leanok
+  $\ker A = \mathrm{span}(\cosh(w/2))$ — the ladder route's keystone,
+  by the quotient trick.
+\end{theorem}
+\begin{proof}\leanok\uses{def:mirror-mode}\end{proof}
+
+\begin{theorem}[The pentagonal phase witness]\label{thm:pentagonal}\lean{RiemannHypothesis.PentagonalPhase.annihilator}\leanok
+  The 12-dim pentagonal operator: annihilator $x(x-2)(x^2+x-1)$,
+  traces, and seven kernel vectors pin the spectrum
+  $\{2, 1/\varphi^{\times2}, -\varphi^{\times2}, 0^{\times7}\}$ —
+  the $\alpha$-cluster's 7 emerges spectrally, plain decide.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:golden-wedge}\end{proof}
+
+\begin{theorem}[The window is the anomaly-free instance]\label{thm:splitsq-bridge}\lean{RiemannHypothesis.SplitSquareBridge.window_split_square_involution}\leanok
+  The FE involution carries the window square to itself — the
+  split-square law's fixed-point instance; the packing root shifts
+  (12/36 anomaly), the window root is invariant: the critical line is
+  the anomaly-free locus.
+\end{theorem}
+\begin{proof}\leanok\uses{lem:zerotransform-sq, thm:mirror-split}\end{proof}
+
+\chapter{The final wave: the formula's four sides and the Monster}
+
+\begin{theorem}[The Monster bridge]\label{thm:monster}\lean{RiemannHypothesis.MonsterBridge.leech_kissing_feeds_moonshine}\leanok
+  The rigidity-FORCED theta coefficient (196560) meets Ogg's moonshine
+  arithmetic ($47\cdot59\cdot71+1 = 196884$, difference $12\cdot27$) in
+  one composed theorem — two proved routes, one integer.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-crown24, thm:pentagonal}\end{proof}
+
+\begin{theorem}[The right line is the comb]\label{thm:rightline}\lean{RiemannHypothesis.GuinandWeil.rightLine_eq_comb}\leanok
+  The vertical integral against $-\zeta'/\zeta$'s Dirichlet series
+  termwise-evaluates to the prime comb — classical weights
+  $\Lambda(n)n^{-1/2}g(\log n)$ recovered from the atom.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:mellin-atom}\end{proof}
+
+\begin{theorem}[The left line reflects]\label{thm:leftline}\lean{RiemannHypothesis.leftLine_eq_neg_rightLine_mellin}\leanok
+  Via $\xi(1-s)=\xi(s)$ (proved at $\xi$-level, new to the tree) the
+  left-line integral is minus the reflected right line.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The zero-side swap]\label{thm:zeroswap}\lean{RiemannHypothesis.Xi.mellinWindow_zero_tsum_swap}\leanok
+  The integral-sum swap over $\xi$'s zeros, proved modulo ONE named
+  estimate (the log-envelope near-pole bound — Guinand--Weil absolute
+  convergence's analytic core, route documented).
+\end{theorem}
+\begin{proof}\uses{lem:decay}\end{proof}
+
+\begin{theorem}[The quarter-turn knife]\label{thm:knife-gauss}\lean{RiemannHypothesis.gauss_tuned_purely_imaginary}\leanok
+  At tuned width $a_0=|\sigma\gamma|/\pi$ the pure Gaussian's transform
+  at an off-line zero is purely imaginary — Euler's quarter-turn makes
+  the payment strictly negative. The cos-modulation is the on-line
+  concentrator, not the knife.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:knife-mechanism}\end{proof}
+
+\begin{theorem}[The Gamma side, through the integral]\label{thm:gammaside}\lean{RiemannHypothesis.ArchWeldForm.archIntegral_eq_normSq_logDeriv}\leanok
+  The arch block IS $\int\|M_g(\tfrac12+i\tau)\|^2\cdot 2\,\mathrm{Re}\,
+  \mathrm{logDeriv}\,\Gamma_\mathbb{R}$ — the formula's $\Gamma$-term done.
+\end{theorem}
+\begin{proof}\leanok\end{proof}
+
+\begin{theorem}[The bump development]\label{thm:bumpdev}\lean{RiemannHypothesis.BumpDev.mirror_secondDeriv_L1_uniform}\leanok
+  The uniform-in-$L$ second-derivative $L^1$ bound for the mirror
+  family — the input both remaining analytic leaves consume.
+\end{theorem}
+\begin{proof}\leanok\uses{def:mirror-mode}\end{proof}
+
+\begin{theorem}[The ladder's base]\label{thm:ladder-split}\lean{RiemannHypothesis.RouteBridges.mirror_split_decomposition}\leanok
+  Every window Gram--Schmidts onto the mirror line; with the simple
+  ground state the ladder route's base is complete.
+\end{theorem}
+\begin{proof}\leanok\uses{thm:ground-simple}\end{proof}

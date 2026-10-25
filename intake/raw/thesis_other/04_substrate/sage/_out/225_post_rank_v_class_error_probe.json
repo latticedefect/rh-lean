@@ -1,0 +1,200 @@
+{
+  "all_pass": true,
+  "check_count": 40,
+  "checks": [
+    {
+      "name": "newforms_fill_cusp_1009",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_2_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_2_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_2_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_2_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_3_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_3_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_3_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_3_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_5_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_5_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_5_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_5_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_7_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_7_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_7_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1009_7_7",
+      "passed": true
+    },
+    {
+      "name": "profile_mass_and_photon_1009_smooth_even_bump",
+      "passed": true
+    },
+    {
+      "name": "profile_mass_and_photon_1009_u_squared_times_bump",
+      "passed": true
+    },
+    {
+      "name": "two_window_covariance_positive_1009",
+      "passed": true
+    },
+    {
+      "name": "newforms_fill_cusp_1601",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_2_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_2_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_2_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_2_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_3_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_3_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_3_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_3_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_5_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_5_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_5_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_5_7",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_7_2",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_7_3",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_7_5",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_control_1601_7_7",
+      "passed": true
+    },
+    {
+      "name": "profile_mass_and_photon_1601_smooth_even_bump",
+      "passed": true
+    },
+    {
+      "name": "profile_mass_and_photon_1601_u_squared_times_bump",
+      "passed": true
+    },
+    {
+      "name": "two_window_covariance_positive_1601",
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "P": 1009,
+      "brandt_height": 84,
+      "cusp_degree_sum": 83,
+      "cusp_error_max_eigenvalue": 2.239041604933693,
+      "cusp_error_min_eigenvalue": -0.999104770508484,
+      "cusp_error_operator_norm": 2.239041604933693,
+      "newform_orbits": 2,
+      "prime_power_teeth": 78,
+      "profile_relative_errors": {
+        "smooth_even_bump": -0.053232615789883475,
+        "u_squared_times_bump": 0.06755764750083942
+      },
+      "two_smooth_window_span_relative_error_norm": 0.24539061387424593
+    },
+    {
+      "P": 1601,
+      "brandt_height": 134,
+      "cusp_degree_sum": 133,
+      "cusp_error_max_eigenvalue": 2.3363204144540464,
+      "cusp_error_min_eigenvalue": -0.9944729676454831,
+      "cusp_error_operator_norm": 2.3363204144540464,
+      "newform_orbits": 2,
+      "prime_power_teeth": 117,
+      "profile_relative_errors": {
+        "smooth_even_bump": -0.02190511248536105,
+        "u_squared_times_bump": 0.09358015347867293
+      },
+      "two_smooth_window_span_relative_error_norm": 0.1121225152029698
+    }
+  ],
+  "scope": "Two finite ordinary-prime levels beyond the eleven strict-golden census. Exact rational PARI trace Grams validated at low Brandt controls; floating all-profile spectral norms. No cofinal limit theorem.",
+  "source_sha256": "f7d2f15c946f6d46532fb9758f549bbad42b01327a559877614e15be227c092a"
+}

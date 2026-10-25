@@ -1,0 +1,24 @@
+=== 1. Golay code and the minimal vectors ===
+  Golay [n,k,d] : 24 12 8   codewords : 4096
+  octads : 759
+  family A (+-4^2)      : 1104
+  family B (+-2^8)      : 97152
+  family C (-+3,+-1^23) : 98304
+  TOTAL                 : 196560   (196560 expected)
+  all distinct          : True
+  norms present         : {32}  (32 expected)
+  membership spot-check (every 997th) : True
+
+=== 2. a Z-basis of Leech ===
+  rank of the span : 24
+  Gram determinant : 316912650057057350374175801344   (32^24 * 1 expected for norm-32 scaling)
+  det^(1/24)       : 16.951409509748718  (32 expected)
+
+=== 3. automorphisms ===
+  sign change on an octad  : orthogonal True  preserves Leech : True
+  |Aut(Golay)| = |M_24|    : 244823040  (244823040 expected)
+  random M_24 permutation  : preserves Leech : True
+  eta = (2I - J)/2 : eta^2 = I : False   orthogonal : False
+  found a tetrad pair forming an octad : True [[0, 1, 2, 3], [13, 18, 20, 21]]
+
+json written

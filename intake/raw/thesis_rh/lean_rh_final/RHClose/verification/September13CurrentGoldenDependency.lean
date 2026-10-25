@@ -1,0 +1,48 @@
+import RHClose.DependencyMap
+import RHClose.ThreeColorHalfClose
+import RHClose.InvoluteQToP
+import RHClose.SignedMetricCovariantGolden
+import RHClose.FaceBrandtMetric167
+import RHClose.GoldenMetricTraceTransport
+import RHClose.PhotonWardCentering
+import RHClose.JacquetLanglandsAdelicLift
+import RHClose.CanonicalHeckePacketTrace
+import RHClose.CanonicalWickTrace
+import RHClose.WickCovariance
+
+/-!
+# Current golden RH dependency audit — 2026-09-13
+
+This file deliberately starts at the corrected three-color RH consumer and
+the concrete suppliers on its live path.  It does not import the `RHClose.lean`
+umbrella and therefore does not mix legacy proof doors into the audit.
+-/
+
+#rhclose_deps 7
+  RHClose.ThreeColorHalfClose.riemannHypothesis_of_threeColorHorizonLimits
+  RHClose.InvoluteQToP.waveTrace_eq_photon_add_golden_add_complement
+  RHClose.SignedMetricCovariantGolden.SignedGoldenShellFamily.frame_intertwines
+  RHClose.FaceBrandtMetric167.metricFaceToBrandt167_intertwines
+  RHClose.GoldenMetricTraceTransport.GoldenPrimeMetricTraceFamily.sum_orbit_primeWave_square_trace_eq
+  RHClose.PhotonWardCentering.coherentHorizonWardMoment_centered
+  RHClose.CanonicalHeckePacketTrace.coherentHorizonTraceSquare_eq_sum_canonicalPacketContribution
+  RHClose.AnthropicFLTTraceAdapter.coherentTraceSquare_eq_compactCovariance
+  RHClose.CanonicalWickTrace.canonicalEvenWickTrace_curvature
+  RHClose.WickCovariance.compactHorizonPairEvenWick_curvature
+
+#rhclose_type_users
+  RHClose.ThreeColorHalfClose.ThreeColorHorizonLimits
+  RHClose.InvoluteQToP.GoldenPrimeWaveFamily
+  RHClose.GoldenMetricTraceTransport.GoldenPrimeMetricTraceFamily
+  RHClose.AnthropicFLTTraceAdapter.BrandtCovarianceWeld
+
+#print axioms RHClose.ThreeColorHalfClose.riemannHypothesis_of_threeColorHorizonLimits
+#print axioms RHClose.InvoluteQToP.waveTrace_eq_photon_add_golden_add_complement
+#print axioms RHClose.SignedMetricCovariantGolden.SignedGoldenShellFamily.frame_intertwines
+#print axioms RHClose.FaceBrandtMetric167.metricFaceToBrandt167_intertwines
+#print axioms RHClose.GoldenMetricTraceTransport.GoldenPrimeMetricTraceFamily.sum_orbit_primeWave_square_trace_eq
+#print axioms RHClose.PhotonWardCentering.coherentHorizonWardMoment_centered
+#print axioms RHClose.CanonicalHeckePacketTrace.coherentHorizonTraceSquare_eq_sum_canonicalPacketContribution
+#print axioms RHClose.AnthropicFLTTraceAdapter.coherentTraceSquare_eq_compactCovariance
+#print axioms RHClose.CanonicalWickTrace.canonicalEvenWickTrace_curvature
+#print axioms RHClose.WickCovariance.compactHorizonPairEvenWick_curvature

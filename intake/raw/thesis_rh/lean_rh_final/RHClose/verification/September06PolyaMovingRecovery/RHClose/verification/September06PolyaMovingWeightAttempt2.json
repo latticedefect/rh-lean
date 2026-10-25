@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMovingWeight.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaMovingWeight.ilean",
+    "RHClose/PolyaMovingWeight.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 5.375404249993153,
+  "source_sha256": "2d77a203764ea8769bde711b26ab063a4c70744c785ab7608d9b732d6ba702b5",
+  "output_sha256": "168dc25b60ad38c1069a9395ff56bde872bd065984931caa964972a06803bc6e",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 4096
+}

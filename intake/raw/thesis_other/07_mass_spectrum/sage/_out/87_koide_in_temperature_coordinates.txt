@@ -1,0 +1,52 @@
+(1) HALF-PLACE IDENTITY
+    (q^{s/2} + q^{(1-s)/2})^2 - (q^s + q^{1-s} + 2 sqrt q) = 0
+    so sqrt(x_q(s) + 2 sqrt q) = x_{sqrt q}(s): the square root of the Deligne-shifted ladder
+    is the same ladder at the half place sqrt q.  At q = 2: sqrt(x + 2 sqrt2) = 2^{s/2} + 2^{(1-s)/2}.
+
+(2) KOIDE FROM THE FRAMEWORK LADDER
+    x_e, x_mu, x_tau = 1.0000000000000000000, 206.76828270846717969, 3477.2282753236821525
+    s(e   ) = 0.5000000000000000000000 + 1.744837513313081981185*I
+    s(mu  ) = 7.691803595388175207779
+    s(tau ) = 11.76372182717352562740
+    K (framework)  = 0.666660511465521990308316479730
+    K (PDG)        = 0.666660511465521990306145728539
+    2/3            = 0.666666666666666666666666666667
+    K_fw - 2/3     = -6.15520114468e-6
+    K_pdg - 2/3    = -6.15520114468e-6
+
+(3) DELIGNE-SHIFTED KOIDE ON x + 2 sqrt 2  (masses y^2 with y = 2^{s/2} + 2^{(1-s)/2})
+    e    x + 2sqrt2 = 3.8284271247461900976 ; y = 2^{s/2}+2^{(1-s)/2} = 1.9566366869570319128 ; |y^2 - (x + 2sqrt2)| = 1.549e-120
+    mu   x + 2sqrt2 = 209.59670983321336979 ; y = 2^{s/2}+2^{(1-s)/2} = 14.477455226427515006 ; |y^2 - (x + 2sqrt2)| = 9.914e-119
+    tau  x + 2sqrt2 = 3480.0567024484283426 ; y = 2^{s/2}+2^{(1-s)/2} = 58.992005411313390462 ; |y^2 - (x + 2sqrt2)| = 1.586e-117
+    K' = sum(x + 2sqrt2) / (sum y)^2 = 0.649221200884381327751583529040
+    K' - 2/3 = -0.0174454657823
+
+(4) INTEGER-RELATION SEARCHES ON THE THREE TEMPERATURES
+    s_mu = 7.69180359538817520777907172155
+    s_tau = 11.7637218271735256274018845218
+    tau_e (s_e = 1/2 + i tau_e) = 1.74483751331308198118507162410
+    s_tau - s_mu = 4.071918231785350419622813 ; s_tau/s_mu = 1.529384062045834992663153
+    algdep(s_mu, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(s_tau, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(tau_e, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(s_tau - s_mu, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(s_tau/s_mu, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(K_fw, deg <= 4, height <= 1e6): no relation at 1e-25
+    algdep(K' , deg <= 4, height <= 1e6): no relation at 1e-25
+    lindep(s_mu, s_tau, 1) = [-485884264694794931006155791609454581, 270913364560099286238575532095361771, 550376874173304815136711177669568120]~
+    lindep(s_mu, s_tau, tau_e, 1) = [-434039896166624601972799967, 160205863106035628858040452, 1227953650637995180571292989, -688647169028212342116409307]~
+
+(5) THE BRANNEN FORM sqrt(m_l) proportional to 1 + sqrt2 cos(delta + 2 pi k/3)
+    sqrt(x_l)/mean - 1, over sqrt2 (should be cos(delta + 2 pi k/3)): ['-0.678574264547500430', '-0.296825182037007845', '0.975399446584508275']
+    arccos values: ['2.31661620428622998', '1.87216260100416721', '0.222270488001290576']
+    rho = sqrt(6K - 2) (Brannen modulation) = 1.414200505159410534514159 ; sqrt2 = 1.414213562373095048801689
+    rho - sqrt2 = -1.305721e-05
+
+(6) THE KOIDE-EXACT TAU DEPTH AND ITS TEMPERATURE, AGAINST THE BANACH ROOT
+    n_tau (Banach root, 7.3.1c)      = 16.94470160162334451123282
+    n_tau (K = 2/3 exactly)          = 16.94482910814675854723045
+    difference in depth              = 0.000127506523414
+    K at the Koide depth             = 0.666666666666666666666666666667
+    m_tau (Koide-exact) = 1776.96902729 MeV ; m_tau (Banach) = 1776.86000000 MeV ; PDG 1776.86 +- 0.12
+    s_tau (Koide-exact) = 11.76381034757562362571 ; s_tau (Banach) = 11.76372182717352562740 ; difference = 0.0000885204020980
+    (Koide 1982 value quoted in 7.3.4: 1776.9688 MeV)

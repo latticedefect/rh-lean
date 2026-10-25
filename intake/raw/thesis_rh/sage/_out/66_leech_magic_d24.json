@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "\u0398_Leech = E4\u00b3 \u2212 720\u0394 : q\u2070 = 1": true,
+    "\u0398_Leech : q\u00b9 = 0 (min norm 4, no roots)": true,
+    "\u0398_Leech : q\u00b2 = 196560 (Leech kissing number)": true,
+    "\u0398_Leech : q\u00b3 = 16773120": true,
+    "240 (d=8 kissing) = \u03c3\u2081\u00b2\u00b715 = 2\u2074\u00b73\u00b75": true,
+    "196560 (d=24 kissing) = \u03c3\u2081\u00b2\u00b7n_c\u00b3\u00b7S\u00b7b\u00b713": true,
+    "196560 = 2\u2074\u00b73\u00b3\u00b75\u00b77\u00b713": true,
+    "196560/240 = 819 = n_c\u00b2\u00b7b\u00b713 = 3\u00b2\u00b77\u00b713": true,
+    "240 = 15\u00d716 (E8 kissing = supersingular count \u00d7 SO(10) 16-spinor)": true,
+    "weight(\u0398_Leech) = 12 = Z_A = d/2 (d=24)": true,
+    "dim Leech = 24 = 2\u00b7Z_A = \u03b7 exponent = tower entropy \u03a3N\u208b": true,
+    "cascade 1+2+4+8 = 15 shells \u2192 Leech terminus": true,
+    "i^d = i^24 = +1 (d=24 Gaussian self-dual \u2192 +1 photon sector)": true,
+    "\u0398_Leech self-dual: \u0398(\u22121/\u03c4) = \u03c4\u00b9\u00b2\u00b7\u0398(\u03c4)  (+1 photon / Eisenstein sector)": true,
+    "magic-block analog weight = 12 \u2212 24 = \u221212 = \u2212d/2 (d=24)": true
+  },
+  "data": {
+    "Theta_Leech_coeffs": [
+      1,
+      0,
+      196560,
+      16773120,
+      398034000,
+      4629381120
+    ],
+    "kissing_8_factor": "2^4\u00b73\u00b75 = \u03c3\u2081\u00b2\u00b715",
+    "kissing_24_factor": "2^4\u00b73^3\u00b75\u00b77\u00b713 = \u03c3\u2081\u00b2\u00b7n_c\u00b3\u00b7S\u00b7b\u00b713",
+    "ratio_819_factor": "3^2\u00b77\u00b713 = n_c\u00b2\u00b7b\u00b713",
+    "Theta_Leech_Sdual_resid": 8.881784197001252e-16,
+    "Leech_over_Delta2_coeffs": [
+      1,
+      48,
+      197784,
+      26229952,
+      1444043076,
+      48583854432
+    ]
+  },
+  "all_pass": true
+}

@@ -1,0 +1,65 @@
+(1) 5.5.1's HAMILTONIAN IS THE WILSON KERNEL'S LAPLACIAN
+  p = 167  H = 15 : I - uB == (1-3u)I + u(3I-B) : True ; row sums of B: [3] ; of H_0: [0]
+            Perron eigenvalue 3 : charpoly(3) = 0 ; critical hopping 1/lam_max = 1/3
+  p = 197  H = 17 : I - uB == (1-3u)I + u(3I-B) : True ; row sums of B: [3] ; of H_0: [0]
+            Perron eigenvalue 3 : charpoly(3) = 0 ; critical hopping 1/lam_max = 1/3
+  p = 263  H = 23 : I - uB == (1-3u)I + u(3I-B) : True ; row sums of B: [3] ; of H_0: [0]
+            Perron eigenvalue 3 : charpoly(3) = 0 ; critical hopping 1/lam_max = 1/3
+  p = 349  H = 29 : I - uB == (1-3u)I + u(3I-B) : True ; row sums of B: [3] ; of H_0: [0]
+            Perron eigenvalue 3 : charpoly(3) = 0 ; critical hopping 1/lam_max = 1/3
+
+(2) 5.5.5's EISENSTEIN FACTOR IS THE WARD FACTOR OF THE LEPTON KERNEL
+  1 - 3u with u = t/(1+2t^2) : (t^2 - 3/2*t + 1/2)/(t^2 + 1/2)
+  (1-t)(1-2t)/(1+2t^2)       : (t^2 - 3/2*t + 1/2)/(t^2 + 1/2)
+  identical in Q(t) : True
+  zeros at t = 1 (s = 0) and t = 1/2 (s = 1): the photon's two Ihara poles
+
+(3) 5.5.5 eq (ihara-keystone): THE BASS PREFACTOR AND THE RAMANUJAN CIRCLE AT 167
+  sum of the entries of B (out-degree sum, directed labelled edges) = 45
+  |E| (undirected, = half the directed count) = 45/2 ; |V| = 15 ; r - 1 = |E| - |V| = 15/2
+  the exponent r - 1 = 15/2 is NOT an integer, so (1-u^2)^{r-1} is not a polynomial and
+  Z_I(u)^{-1} = (1-u^2)^{r-1} det(I - uB + 2u^2 I) is not the displayed product; the displayed
+  equation is exactly the DETERMINANT factorisation:
+    det(I - uB + 2u^2 I) = (1-u)(1-2u) x [degree 28] ; remainder 0
+    the 28 non-Eisenstein roots: min |u| = 0.707106781185137, max |u| = 0.707106781188645, 1/sqrt2 = 0.707106781186547
+    max deviation from |u| = 1/sqrt2 : 2.097e-12   (Corollary 1.6.K.1 / 5.5.9: Re s = 1/2)
+    exact reason: each cuspidal factor 1 - a u + 2u^2 has root product 1/2 and a^2 < 8 (Deligne),
+    so its two roots are complex conjugates of modulus 1/sqrt2; max |a_f(2)| = 2.639326679491493 < 2 sqrt2 = 2.828427124746190
+    Mobius exponents of 1/det(I - uB + 2u^2 I), d = 1..12 : [4, -7, 2, 2, 4, 12, 20, 20, 68, 86, 139, 378]
+    nonnegative integers : False  (pi_2 = -7 = e - 7)
+    for the LINEAR determinant 1/det(I - uB) the same inversion gives [4, 23, 10, 57, 56, 294, 348, 1633, 2380, 10138, 17319, 66881]
+    nonnegative integers : True   (receipt 11_qm/170, receipt 28 here)
+
+(4) THE SPECTRUM AT 167 IN THE TREE COORDINATE lam = 2^s + 2^{1-s}
+   lam (exact)                        s
+   -2.54891552129171142               1/2 + 3.88557493371643395 i   (critical line)
+   -2.43034756524979717               1/2 + 3.75766222026967397 i   (critical line)
+   -1.61803398874989485               1/2 + 3.14480575942726879 i   (critical line)
+   -1.32631631447918872               1/2 + 2.97031872180134494 i   (critical line)
+   -1.18928746449113865               1/2 + 2.89226725449446705 i   (critical line)
+   -0.977398417841586001              1/2 + 2.77521795256905398 i   (critical line)
+   -0.0682495833554140058             1/2 + 2.30099549611942349 i   (critical line)
+   0.466291076803051428               1/2 + 2.02724835985769800 i   (critical line)
+   0.618033988749894848               1/2 + 1.94837559874248592 i   (critical line)
+   1.55935267682726334                1/2 + 1.42373430482308323 i   (critical line)
+   1.60423760697881969                1/2 + 1.39611635683130461 i   (critical line)
+   1.85970749282727414                1/2 + 1.23104103573682931 i   (critical line)
+   2.41159933378100053                1/2 + 0.793193516029641054 i   (critical line)
+   2.63932667949142684                1/2 + 0.530533939054863965 i   (critical line)
+   3.00000000000000000                1.00000000000000000   (real)
+   Deligne edge 2 sqrt2 = 2.82842712474619010 at s = 1/2 ; photon 3 at s = 1
+
+(5) 5.6.1's ALPHA EQUATION IS CHAPTER 10's Gamma_eff SADDLE
+  122 + H(167) = 137 = 137 : True
+  Chapter 6 vacuum digits used here: [1, -2, 16, -8, -97, 113, 35, -26]
+  delta = 0.004133099319359345727533016
+  saddle z = (122 + H) + Tr[B(zI-B)^{-1}] , shift 122        : 137.03186702672552044813747760255
+  saddle with shift 122 + delta                              : 137.03599908399999785001934596268
+  CODATA alpha^{-1} = 137.035999177 (2022) ; 137.035999084 (2018)
+  Tr[B(z*I-B)^{-1}] at the 122 saddle = 0.031867026725520448137
+
+(6) TWO DIFFERENT SPLITS AT 167
+  5.5.7 Atkin-Lehner U_167 : (N+, N-) = (13, 2), Tr U = 11
+  Ch11 11.2.5 Krein sign of the eigenvalues of B: (#lam>0, #lam<0) = (8, 7)
+  the two are different partitions of the 15 cells: (13,2) versus (8,7)
+  the Krein index #lam>0 - #lam<0 = 1 at 167

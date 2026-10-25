@@ -1,0 +1,321 @@
+{
+  "sage_version": "10.7",
+  "precision_bits": 180,
+  "input_me_MeV": "0.51099895069",
+  "checks": {
+    "trace powers 1..6": {
+      "pass": true,
+      "data": "[4, 50, 34, 278, 284, 1844]"
+    },
+    "golden factor and matter degree": {
+      "pass": true,
+      "data": "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9"
+    },
+    "matter derivative": {
+      "pass": true,
+      "data": "54"
+    },
+    "sixth Hecke trace": {
+      "pass": true,
+      "data": "144"
+    },
+    "five backbones": {
+      "pass": true,
+      "data": "{'pion': 273, 'proton': 1836, 'neutron': 1839, 'Z': 97, 'Higgs': 133}"
+    },
+    "functional determinant": {
+      "pass": true,
+      "data": "-768"
+    },
+    "constraints alpha": {
+      "pass": true,
+      "data": "[1, -2, 16, -8, -97, 113, 35, -26]"
+    },
+    "constraints proton": {
+      "pass": true,
+      "data": "[37, -86, -37, 37, 119, 55, -120, 35]"
+    },
+    "constraints neutron": {
+      "pass": true,
+      "data": "[-76, 19, -55, 64, -15, 68, 115, 56]"
+    },
+    "constraints Z": {
+      "pass": true,
+      "data": "[45, -44, -27, 55, 111, 101, -51, -47]"
+    },
+    "constraints Higgs": {
+      "pass": true,
+      "data": "[6, -1, -5, -2, -1, 4, -3, 3]"
+    },
+    "constraints pion": {
+      "pass": true,
+      "data": "[32, -51, -116, 20, 13, -69, 82, 85]"
+    },
+    "mass within 0.001 ppm pion": {
+      "pass": true,
+      "data": "{'MeV': '139.57039000000000000001811408246640951199932008268557', 'signed_ppm': '1.2978456581234395059955111313772382306587174429579988e-16'}"
+    },
+    "mass within 0.001 ppm proton": {
+      "pass": true,
+      "data": "{'MeV': '938.27208816000000000001271481832213707766760378562719', 'signed_ppm': '1.3551312548443695854515065027136808233308218928883322e-17'}"
+    },
+    "mass within 0.001 ppm neutron": {
+      "pass": true,
+      "data": "{'MeV': '939.56542051999999999998454931274708261069792142966011', 'signed_ppm': '-1.6444503932856795918471580682782138146932577067614109e-17'}"
+    },
+    "mass within 0.001 ppm Z": {
+      "pass": true,
+      "data": "{'MeV': '91187.600015549877467936972438107401418955954593014458', 'signed_ppm': '0.00017052622799522053917536377115919219930137933291388463'}"
+    },
+    "mass within 0.001 ppm Higgs": {
+      "pass": true,
+      "data": "{'MeV': '125250.00000057203248577523125251398427531406454284249', 'signed_ppm': '4.5671256349319860480158425174775612202992960551043252e-6'}"
+    },
+    "alpha-proton shared digit": {
+      "pass": true,
+      "data": "35"
+    },
+    "alpha-pion parity link": {
+      "pass": true,
+      "data": "-26"
+    },
+    "Z-Higgs sum": {
+      "pass": true,
+      "data": "144"
+    },
+    "Hecke commutation": {
+      "pass": true,
+      "data": "None"
+    },
+    "cross-Hecke trace": {
+      "pass": true,
+      "data": "4"
+    },
+    "uniform transition mode (2, 3)": {
+      "pass": true,
+      "data": "1"
+    },
+    "unique zero transition mode (2, 3)": {
+      "pass": true,
+      "data": "14"
+    },
+    "uniform transition mode (3, 5)": {
+      "pass": true,
+      "data": "1"
+    },
+    "unique zero transition mode (3, 5)": {
+      "pass": true,
+      "data": "14"
+    },
+    "uniform transition mode (5, 7)": {
+      "pass": true,
+      "data": "1"
+    },
+    "unique zero transition mode (5, 7)": {
+      "pass": true,
+      "data": "14"
+    },
+    "uniform transition mode (7, 11)": {
+      "pass": true,
+      "data": "1"
+    },
+    "unique zero transition mode (7, 11)": {
+      "pass": true,
+      "data": "14"
+    },
+    "golden self-adjoint height form": {
+      "pass": true,
+      "data": "[    a     b]\n[    b a + b]"
+    },
+    "golden height characteristic recurrence": {
+      "pass": true,
+      "data": "x^2 - x - 1"
+    },
+    "two-place height rung -20": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -19": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -18": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -17": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -16": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -15": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -14": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -13": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -12": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -11": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -10": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -9": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -8": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -7": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -6": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -5": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -4": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -3": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -2": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung -1": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 0": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 1": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 2": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 3": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 4": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 5": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 6": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 7": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 8": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 9": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 10": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 11": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 12": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 13": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 14": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 15": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 16": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 17": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 18": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 19": {
+      "pass": true,
+      "data": "None"
+    },
+    "two-place height rung 20": {
+      "pass": true,
+      "data": "None"
+    }
+  },
+  "heavy_quark_input_mu_MeV": "105.65837550000000000000000000000000000000000000000000",
+  "heavy_quark_masses_MeV": {
+    "charm": "1275.2463160000000000000009533727613899743157536885624",
+    "bottom": "4179.9940292110726643598620304449040306802214368186118",
+    "top": "172569.91408351871657754009871819780938605069549621910"
+  },
+  "complex_time_up": {
+    "t": "0.52359877559829887307710723054658381403286156656251764*I",
+    "mass_MeV": "2.0972906385792308415012965922179691683764223979081656"
+  },
+  "complex_time_down": {
+    "t": "0.16666666666666666666666666666666666666666666666666667 + 0.24166097335306101834328026025226945263055149225962352*I",
+    "mass_MeV": "4.6605424589246042787715294299821805723826635514860667"
+  },
+  "complex_time_strange": {
+    "t": "0.96242365011920689499551782684873684627036866877132104",
+    "mass_MeV": "91.868044708474014689400766333067123163334584981411771"
+  },
+  "counts": {
+    "passed": 73,
+    "failed": 0
+  }
+}

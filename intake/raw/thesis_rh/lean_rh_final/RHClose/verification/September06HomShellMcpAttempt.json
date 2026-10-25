@@ -1,0 +1,37 @@
+{
+  "schema": "September06HomShellMcpAttempt/v1",
+  "status": "failed-inconclusive",
+  "tool": "provided mcp__lean_lsp__lean_diagnostic_messages",
+  "file": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellFinite167.lean",
+  "calls": [
+    {
+      "timeout_s": 120,
+      "result": {
+        "partial": true,
+        "timed_out": true,
+        "success": false,
+        "still_elaborating_lines": [[1, 60]],
+        "last_info": "[1606/1643] Built RHClose.September06HomShellFinite167Row7Col5 (11s)",
+        "failed_dependencies": []
+      }
+    },
+    {
+      "timeout_s": 120,
+      "result": {
+        "partial": true,
+        "timed_out": true,
+        "success": false,
+        "still_elaborating_lines": [[1, 60]],
+        "last_info": "[1631/1643] Built RHClose.September06HomShellFinite167Row14 (1.9s)",
+        "failed_dependencies": []
+      }
+    },
+    {
+      "timeout_s": 120,
+      "result": "Error executing tool lean_diagnostic_messages: Language server closed the connection",
+      "isError": true
+    }
+  ],
+  "classification": "The ordinary provided MCP tool bypassed the recovery safe wrapper and spawned an unbounded Lake build tree. Root terminated that tree. These results do not verify or falsify the Lean sources.",
+  "retry_rule": "Do not use the ordinary MCP tool. Only RHClose/verification/September06SafeLeanMcp.py may be used after the compiler lane is explicitly released."
+}

@@ -1,0 +1,83 @@
+========================================================================
+ PERFECT-SQUARE H^2 / DIMENSION-ZERO SCALAR TEST ON B_2(167)
+========================================================================
+
+§1  H = 3I - B  AND  H^2 = (3I - B)^2
+------------------------------------------------------------
+  Tr(H)   = 41   (= 45 - sigma_1 = 45 - 4)   factor: 41
+  Tr(H^2) = 161   factor: 7 * 23
+  Tr(H^3) = 713   factor: 23 * 31
+  H * 1 = 0 ? True   (photon is the zero mode = Goldstone)
+  dim ker(H)  = 1
+  dim ker(H^2)= 1   (perfect-square zero mode = dim-0 scalar vacuum)
+
+
+§2  SECTOR ENERGY SUMS  (omega^2 = 3 - lambda)
+------------------------------------------------------------
+  2-derivative  Sum(3 - lambda):
+    photon  = 0
+    orbit-a = 7   (= b = 7 ?)
+    orbit-b = 34   (= sigma_3 = 34 ?)
+    total   = 41 = Tr(H)
+
+  4-derivative  Sum((3 - lambda)^2)  [perfect-square energies]:
+    photon  = 0
+    orbit-a = 27   (= n_c^3 = 27 = |det B| ?)
+    orbit-b = 134   factor: 2 * 67
+    total   = 161 = Tr(H^2)
+
+  |det B_2(167)| = 27 ;  det(H) = 0
+
+
+§3  ROTATION + WICK ROTATION RESTORE SCALE-INVARIANCE (Tom's unlock)
+------------------------------------------------------------
+
+  §3a  bare (H_q^2)^+ diagonal spread per force (NOT flat by itself):
+  q     force     min         max         spread      
+  --------------------------------------------------
+  2     EM        0.3052      3.0285      3.1266      
+  3     YM        0.0893      0.6692      2.1062      
+  5     weak      0.0434      0.1302      1.1755      
+  7     gravity   0.0187      0.0530      1.1773      
+  => every force's bare propagator is inhomogeneous (CM defects j=0,1728).
+
+  §3b  conformal golden fold R + Wick two-shell split (force-independent):
+    R R^T = (5 + sqrt5) I_4 ? True   (conformal => scale-preserving)
+    |Phi(E8)| = 240 roots
+    Shell 1 (norm sigma_1 = 4, Euclidean):   120 roots
+    Shell 2 (norm sigma_1 phi^2 ~ 10.47, Lorentzian): 120 roots
+    off-shell: 0   => exactly TWO homogeneous spheres (each a single norm)
+    shell ratio = norm2/norm1 = phi^2 = phi + 1 (the Wick/golden recursion)
+    per-node split: every one of the 15 curves sends 8 roots to each shell
+    (8 + 8 = rank(E8) + rank(E8) = 16, verified in 4.5.2b / script 33) -- FLAT.
+  => the conformal R maps the inhomogeneous graph onto two homogeneous
+     spheres; the same E8 geometry flattens ALL four forces. The bare
+     arithmetic is not scale-invariant; rotation + Wick rotation make it so.
+
+
+§4  ORIENTED BrandtModule(167, 2) — dim-0 scalar count home (Ch5 5.5.6)
+------------------------------------------------------------
+  dim BrandtModule(167,2) = 42   (= n_c * dim G_2 = 3*14 = 42 ?)
+  multiplicity lambda=+1 : 6   (= Z_B = 6 ?)
+  multiplicity lambda=-1 : 7   (= b = 7 ?)
+  orientation total = 13   (= N_+ = 13 ?)
+  n_s0 (BTV dim-0) = 42 - 6 = 36   (= n_c * Z_A = 36 ?)
+  NOTE: the 36 dim-0 count lives in the 42-dim ORIENTED module, not in
+        H^2 on the 15-dim B. The perfect-square OPERATOR (H^2) and the
+        dim-0 COUNT (oriented module) are two distinct structures.
+
+
+§5  WARD IDENTITY  B*1 = 3*1  +  GERSHGORIN  =>  H >= 0
+------------------------------------------------------------
+  Ward identity  B*1 = 3*1 (row-sum conservation / 3-regularity)? True
+  => the constant vector (Eisenstein photon) is the conserved current.
+  diagonal (self-loops): [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]   (trace = sigma_1 = 4)
+  Gershgorin upper bound on Re(lambda) = max(B_ii + radius_i) = 3
+  actual max eigenvalue = 3.0000   (photon = 3, the Ward eigenvector)
+  => Ward + Gershgorin force lambda <= 3, so H = 3I - B >= 0;
+     the photon is the protected massless zero mode (positivity of the
+     perfect-square / Krein structure: deligne_ramanujan_psd, Gershgorin+Ward).
+
+========================================================================
+ DONE
+========================================================================

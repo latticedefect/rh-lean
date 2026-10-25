@@ -1,0 +1,59 @@
+========================================================================
+Weil quadratic form Q from first principles  (basis: Gaussians)
+  N = 6,  alphas = [1/(k+1)] for k=0..5
+  precision: mp.dps = 30
+  drops the Eisenstein boundary terms — Q is a LOWER BOUND on
+  the true Weil form. If Q >= 0, true Weil form is also >= 0.
+========================================================================
+
+--- P_level167 (Ogg) (6 primes) ---
+  smallest eigenvalue mu =         -21.8859636533
+  largest  eigenvalue    =          622.189260506
+  eigenvalues:
+     1: -21.8859636533
+     2: -0.292929414545
+     3: -0.0128380305432
+     4: -0.000217198847301
+     5: -1.75374197048e-6
+     6: 622.189260506
+  PSD (mu >= 0)? False
+
+--- P_<= 30 (10 primes) ---
+  smallest eigenvalue mu =         -22.3402136126
+  largest  eigenvalue    =            601.5780883
+  eigenvalues:
+     1: -22.3402136126
+     2: -0.355831670823
+     3: -0.000740720386154
+     4: -2.41278679066e-6
+     5: 0.000509425681078
+     6: 601.5780883
+  PSD (mu >= 0)? False
+
+--- P_<= 100 (25 primes) ---
+  smallest eigenvalue mu =         -21.3745943291
+  largest  eigenvalue    =          570.839178156
+  eigenvalues:
+     1: -21.3745943291
+     2: -0.625546106991
+     3: -0.00163859383263
+     4: -1.35696944629e-6
+     5: 0.00780211173371
+     6: 570.839178156
+  PSD (mu >= 0)? False
+
+========================================================================
+Summary: smallest eigenvalue of Q (lower bound on Weil form)
+========================================================================
+           P_level167 (Ogg)  mu =         -21.88596365  [NEGATIVE]
+                    P_<= 30  mu =         -22.34021361  [NEGATIVE]
+                   P_<= 100  mu =         -21.37459433  [NEGATIVE]
+
+Interpretation:
+  - mu >= 0 at every cutoff: even WITHOUT the Eisenstein boundary terms,
+    the prime-sum + archimedean piece is PSD on the Gaussian basis. The
+    framework's prime set (Ogg/Monster) is enough to keep Q positive.
+    Adding the boundary terms keeps it positive a fortiori.
+  - mu < 0 at some cutoff: the prime-sum + archimedean alone is not
+    sufficient on this basis. The Eisenstein boundary terms become
+    load-bearing. Adding them is task #024b.

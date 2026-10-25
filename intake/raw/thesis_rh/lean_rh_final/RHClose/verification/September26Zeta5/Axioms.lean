@@ -1,0 +1,35 @@
+import RHClose.Zeta5Application
+
+#print axioms RHClose.Zeta5Input.realZetaFive
+#print axioms RHClose.Zeta5Input.riemannZeta_five_eq
+#print axioms RHClose.Zeta5Input.irrational_realZetaFive
+#print axioms RHClose.Zeta5Photon.eulerFive
+#print axioms RHClose.Zeta5Photon.eulerFive_pos
+#print axioms RHClose.Zeta5Photon.photonFive
+#print axioms RHClose.Zeta5Photon.photonFive_eq
+#print axioms RHClose.Zeta5Photon.normalizedPhotonFive
+#print axioms RHClose.Zeta5Photon.normalizedPhotonFive_eq
+#print axioms RHClose.Zeta5Photon.normalizedPhotonFive_irrational_iff
+#print axioms RHClose.Zeta5Photon.normalizedPhotonFive_irrational
+#print axioms RHClose.Zeta5Photon.heckeL_five_photon
+#print axioms RHClose.Zeta5Archimedean.shiftedMoment
+#print axioms RHClose.Zeta5Archimedean.summable_shiftedMoment
+#print axioms RHClose.Zeta5Archimedean.remainderTerm
+#print axioms RHClose.Zeta5Archimedean.termK_quartic_expansion
+#print axioms RHClose.Zeta5Archimedean.remainderTerm_nonneg
+#print axioms RHClose.Zeta5Archimedean.remainderTerm_le
+#print axioms RHClose.Zeta5Archimedean.summable_remainderTerm
+#print axioms RHClose.Zeta5Archimedean.archKernel_quartic_expansion
+#print axioms RHClose.Zeta5Archimedean.archKernel_quartic_lower
+#print axioms RHClose.Zeta5Archimedean.archKernel_quartic_upper
+#print axioms RHClose.Zeta5Archimedean.paired_fifthMoment_eq
+#print axioms RHClose.Zeta5Archimedean.paired_fifthMoment_irrational
+#print axioms RHClose.Zeta5QuarterEvaluation.hasSum_modFour_five
+#print axioms RHClose.Zeta5QuarterEvaluation.quarter_fifth_difference
+#print axioms RHClose.Zeta5QuarterEvaluation.quarter_fifth_eq
+#print axioms RHClose.Zeta5QuarterEvaluation.archQuarticCoefficient_eq
+#print axioms RHClose.Zeta5QuarterEvaluation.archKernel_zetaFive_lower
+#print axioms RHClose.Zeta5QuarterEvaluation.shifted_archQuarticCoefficient_irrational
+#print axioms RHClose.Zeta5Application.photon_archimedean_weight_five_weld
+#print axioms RHClose.Zeta5Application.photon_and_archimedean_irrational
+#print axioms RHClose.Zeta5Application.photon167_and_archimedean_irrational

@@ -1,0 +1,50 @@
+========================================================================
+ E₈ ROOT PARTITION — DIRECT CONSTRUCTION
+========================================================================
+
+§1 E₈ ROOTS (explicit construction):
+  Total roots: 240
+  All norms: {2}
+
+§2 ADJACENCY GRAPH:
+  Edges: 6720
+  Degree set: {56}
+  56-regular ✓
+
+§3 CLIQUE NUMBER (largest set of mutually ip=1 roots):
+  Root 0 has 56 neighbors
+  Edges among root 0's neighbors: 756
+  Density: 0.4909
+  3-cliques through root 0: 756
+  = plaquettes through root 0 (should be ~252 = 7!/20)
+    4-clique: roots 0, 4, 8, 12
+    4-clique: roots 0, 4, 8, 13
+    4-clique: roots 0, 4, 8, 16
+  4-cliques through root 0: 4032
+  CLIQUE NUMBER ω ≥ 4
+  → chromatic number χ ≥ 4
+
+§4 PARTITION BY MOD-2 REDUCTION (cosets of 2Λ):
+  Coordinate sums — D₈ roots:
+    sum = -2: 28 roots
+    sum = 0: 56 roots
+    sum = 2: 28 roots
+  Coordinate sums — spinor roots:
+    sum = -4: 1 roots
+    sum = -2: 28 roots
+    sum = 0: 70 roots
+    sum = 2: 28 roots
+    sum = 4: 1 roots
+
+§5 GREEDY BALANCED 15-PARTITION:
+  Unassigned roots: 0
+  Class sizes: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+  ALL classes are independent sets ✓
+  ALL classes have exactly 16 members ✓
+  → The partition 240 = 15 × 16 into independent sets EXISTS!
+
+========================================================================
+ RESULT
+========================================================================
+  240 = 15 × 16 partition into independent sets: VERIFIED
+  Zero self-type neighbors: EXACT (not just average)

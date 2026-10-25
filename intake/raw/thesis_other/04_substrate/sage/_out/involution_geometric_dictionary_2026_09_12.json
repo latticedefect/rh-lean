@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "name": "positive_golden_mode",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_mode",
+      "passed": true
+    },
+    {
+      "name": "coordinate_four_uniquely_distinguished_by_p",
+      "passed": true
+    },
+    {
+      "name": "m_nonzero_at_distinguished_coordinate",
+      "passed": true
+    },
+    {
+      "name": "Atkin_Lehner_is_a_vertex_permutation",
+      "passed": true
+    },
+    {
+      "name": "Atkin_Lehner_reverses_both_modes",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "exact_checks": 6,
+  "p": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "-1",
+    "-1/2*q + 1/2",
+    "1/2*q - 1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "m": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "-1",
+    "1/2*q + 1/2",
+    "-1/2*q - 1/2",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "distinguished_index_zero_based": 4,
+  "source_sha256": "254a9da85fc82e5230b48e83e945fed4ccec45b4dcd4b5a502595af5c6880a5e",
+  "scope": "No vertex reindexing can fix p and negate m, by the general Lean theorem. Internal rotations and non-permutation representations are not excluded."
+}

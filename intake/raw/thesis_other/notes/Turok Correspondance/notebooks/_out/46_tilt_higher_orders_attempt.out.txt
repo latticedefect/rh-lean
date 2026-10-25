@@ -1,0 +1,33 @@
+backbone: sigma_1 * b = 28 ; 1 - n_s = 1/28 = 0.03571428571428571 ; n_s = 27/28 = 0.9642857142857143
+Planck 2018 n_s = 0.9649 +- 0.0042 ; shift needed from the backbone: +0.00061
+
+--- the same resolvent functional, evaluated at the tilt's own backbone ---
+Tr[B(28 I - B)^-1] = 892548979772612589211/4277644398351367159675 = 0.20865431921283756
+as a pole sum: 0.20865431921283778
+sector split: photon 0.120000 ; golden -0.032059 ; wild 0.120714
+
+--- the self-consistent iteration beta -> 28 + res(beta), delta = 0 ---
+  iterate  0 : 28.2086543192
+  iterate  1 : 28.2066095189
+  iterate  2 : 28.2066293735
+  iterate  3 : 28.2066291807
+  iterate 39 : 28.2066291825
+fixed point (1-n_s)^-1 = 28.2066291825  ->  1 - n_s = 0.03545265879  ->  n_s = 0.9645473412
+
+=== the result, against the registered criteria ===
+                                        n_s (n_s - Planck)/sigma
+backbone only 27/28              0.96428571       -0.146
+backbone + resolvent             0.96454734      -0.0840
+Planck 2018 central              0.96490000         0.00
+
+sign of the correction: +0.000262 (needed +0.000614) -> right sign: True
+fraction of the gap closed: 42.6%
+size test: correction 0.000262 is smaller than the Planck 1-sigma 0.0042
+
+what would remain for a digit term, if the transcription is right:
+  needed (1-n_s)^-1 at Planck central = 28.49002849 ; after backbone+resolvent = 28.20662918
+  residual delta_ns = 0.283399  (NOT derived -- no digit array for n_s exists)
+  for comparison the coupling's digit term is 0.00413310
+
+their value for comparison: n_s - 1 = -7 alpha_3/pi at alpha_3(M_P) = 0.0189 gives n_s = 0.95788760
+END 46

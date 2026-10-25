@@ -1,0 +1,52 @@
+========================================================================
+RECEIPT 164 — DIRAC RESONANCE IN THE COMMA DISCREPANCY
+========================================================================
+
+=== A. |S|=2 COMMA JUMPS (S={2,3}) ===
+  182049 commas, N_max=200000
+  max|D| = 4
+  4 max|D|-increasing jumps
+
+  Jump table:
+    h=     1.792 D=  +1 a=     -1 b=      1 near_p=2 mod12=2 
+    h=    12.830 D=  -2 a=     -9 b=      6 near_p=13 mod12=1 
+    h=    50.221 D=  -3 a=    -36 b=     23 near_p=53 mod12=5 
+    h= 11506.554 D=  -4 a=  -8300 b=   5237 near_p=11503 mod12=7 DIRAC
+
+=== B. CF CONVERGENTS OF log2/log3 vs MOD-12 ===
+  Convergent denominators: [1, 1, 2, 3, 8, 19, 65, 84, 485, 1054, 24727, 50508, 125743, 176251, 301994, 16785921, 17087915, 85137581, 272500658, 357638239]
+  Partial quotients: [0, 1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55, 1, 4, 3, 1]
+    q=         2 nearest_prime=2 mod12=2 
+    q=         3 nearest_prime=3 mod12=3 
+    q=         8 nearest_prime=7 mod12=7 DIRAC
+    q=        19 nearest_prime=19 mod12=7 DIRAC
+    q=        65 nearest_prime=67 mod12=7 DIRAC
+    q=        84 nearest_prime=83 mod12=11 DIRAC
+    q=       485 nearest_prime=487 mod12=7 DIRAC
+    q=      1054 nearest_prime=1051 mod12=7 DIRAC
+    q=     24727 nearest_prime=None mod12=None 
+    q=     50508 nearest_prime=None mod12=None 
+    q=    125743 nearest_prime=125743 mod12=7 DIRAC
+    q=    176251 nearest_prime=None mod12=None 
+    q=    301994 nearest_prime=301993 mod12=1 
+    q=  16785921 nearest_prime=None mod12=None 
+    q=  17087915 nearest_prime=None mod12=None 
+    q=  85137581 nearest_prime=85137583 mod12=7 DIRAC
+    q= 272500658 nearest_prime=None mod12=None 
+    q= 357638239 nearest_prime=None mod12=None 
+
+  Dirac-active: 8, non-Dirac: 3
+
+=== C. |S|=3 PER-PRIME CANCELLATION BY MOD-12 ===
+  495 commas at H<=40
+
+  Per-dominant-prime breakdown:
+    p=2 mod12= 2       : count= 162 signed_sum=   -2 pos=80 neg=82
+    p=3 mod12= 3       : count= 170 signed_sum=   +2 pos=86 neg=84
+    p=5 mod12= 5       : count= 163 signed_sum=   -1 pos=81 neg=82
+
+=== D. GLOBAL D(H) AT |S|=3 ===
+  max|D| = 10, final D = -1
+
+Saved to _out/164_dirac_comma_connection.json
+DONE

@@ -1,0 +1,29 @@
+============================================================================
+ CLOSURE: the Elser-Sloane fold is a Born-unitary (spectrum-preserving) map
+============================================================================
+
+§1  SELF-ADJOINT CORE (Hilbert-Polya operator)
+------------------------------------------------------------
+  clip shed [0, 11, 12] -> core symmetric: True  (max|B-B^T| = 0.0e+00)
+  real spectrum (12 modes): [-2.4772, 2.9005]  all real: True
+
+§2  FOLD R IS A PARTIAL ISOMETRY (spectrum-preserving)
+------------------------------------------------------------
+  R R^T = (5+sqrt5) I_4 (conformal): True
+  R~ = R/sqrt(5+sqrt5):  R~ R~^T = I_4 (isometry on range): True
+  R~^T R~ eigenvalues (rank-4 projection expected {0,1}): ['0', '1']
+  rank(R~^T R~) = 4  (= 4 = dim R^4 target)
+
+§3  R~ PRESERVES INNER PRODUCTS (angles/spectrum) ON THE ROW SPACE
+------------------------------------------------------------
+  max | <P r_a, r_b> - <R~ r_a, R~ r_b> | over 40x40 root pairs = 0.00e+00
+  (partial isometry: <R~ x, R~ y> = <x, y> for x,y in the row space -> angles preserved)
+
+§4  THE CLOSURE
+------------------------------------------------------------
+  self-adjoint core (sec 1b, real) --[R~ spectrum-preserving = Born unitary]--> zeta zeros
+  VERIFIED here: R~ is an exact partial isometry (spectrum-preserving); core self-adjoint (real).
+  VERIFIED elsewhere: Born Sp=1 (26, Ward), circle=Deligne (02), prolate->gamma_n 1e-14 (23),
+                      folded resonance p=2.5e-28 (18).
+  LAST LINK (to formalize): identify R~'s range (the folded core) with the CCM prolate's
+  zeta-spectrum (23) as operators -- then real spectrum + isometry => zeta zeros real => Re(s)=1/2.

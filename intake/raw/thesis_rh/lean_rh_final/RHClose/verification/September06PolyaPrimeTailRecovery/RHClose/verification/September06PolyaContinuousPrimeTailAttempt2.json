@@ -1,0 +1,21 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaContinuousPrimeTail.olean",
+    "-i",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/PolyaContinuousPrimeTail.ilean",
+    "RHClose/PolyaContinuousPrimeTail.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 8.630518999998458,
+  "source_sha256": "f31d0bd303197dc59451f1a896c9b781d9e7debffffcef17b1d9f4563fabef47",
+  "output_sha256": "084bbdd337fd5d44463b716c5de861db8a9d21cb33c054d49ce5c69901b9e93b",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144
+}

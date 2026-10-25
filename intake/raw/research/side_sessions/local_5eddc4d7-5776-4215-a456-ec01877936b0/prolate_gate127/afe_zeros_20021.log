@@ -1,0 +1,13 @@
+[p=20021    9.9s] H = 1669, CM [25, 32, 1209], window N = 185, NMAX = 1473 (coefficients exact in Z[omega])
+[p=20021    9.9s] D(n) = 0 on the window (max |D(n)| for n < N): ['0.00e+00', '0.00e+00', '0.00e+00']
+[p=20021   17.3s] dual choice fix=0 eps=+1: A-independence rel. error 2.66e-01
+[p=20021   25.3s] dual choice fix=0 eps=-1: A-independence rel. error 4.45e-01
+[p=20021   33.2s] dual choice fix=1 eps=+1: A-independence rel. error 2.54e-01
+[p=20021   41.2s] dual choice fix=1 eps=-1: A-independence rel. error 4.67e-01
+[p=20021   48.9s] dual choice fix=2 eps=+1: A-independence rel. error 5.30e-01
+[p=20021   56.5s] dual choice fix=2 eps=-1: A-independence rel. error 8.38e-22
+[p=20021   56.5s] chosen: fix=2 eps=-1 (A-error 8.38e-22)
+[p=20021  493.0s] zeros of F in [0.55, 1.50] x [0.5, 20.0]: 1.000   (largest phase step 1.14 rad)
+[p=20021  731.5s] zeros of F in [0.55, 1.50] x [20.0, 30.0]: 2.000   (largest phase step 3.04 rad)
+[p=20021  731.5s] done
+exit 0

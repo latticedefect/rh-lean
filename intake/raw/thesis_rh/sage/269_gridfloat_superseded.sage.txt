@@ -1,0 +1,135 @@
+"""
+269_goldstone_stability_three_ways.sage (2026-09-02, grid rebuild after the quad version timed out)
+u-side Weil form on a uniform grid (step D, FFT autocorrelation):
+  W(h) = 2 M0^2 + k(0)|h|^2 + int_0^inf rho(u)(|h|^2 - A_h(u)) du - 2 sum_{n<=X} Lambda(n) n^{-1/2} A_h(log n).
+Gate: W(2Phi) = 0. A: V_x(t) = W_x(e^{t u^2} 2Phi 1_I), x=5,7, t in [-0.4,0.6]. B: W(u^2 2Phi) vs 2 sum Xi''(gamma_k)^2.
+C: W(g_x - c 2Phi) vs lambda_min with in/out decomposition (float64 floor stated). Receipt: _out/269_*.json
+"""
+import json, os, time, importlib.util, importlib.machinery
+import numpy as np
+import mpmath as mp
+from scipy.special import digamma
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "_out", "269_goldstone_stability_three_ways.json")
+_l = importlib.machinery.SourceFileLoader("m263", os.path.join(HERE, "263_emap_radical_test.sage"))
+m263 = importlib.util.module_from_spec(importlib.util.spec_from_loader("m263", _l)); _l.exec_module(m263)
+t0 = time.time()
+K0 = float(digamma(0.25) - np.log(np.pi))
+R = 4.0; D = 2.0e-4
+w = np.arange(-R, R + D / 2, D)
+N = len(w)
+
+
+def Phi_np(u, Nn=60):
+    u = np.abs(np.asarray(u, dtype=float)); e2u = np.exp(2 * u)
+    tot = np.zeros_like(u)
+    for n in range(1, Nn + 1):
+        tot += (2 * np.pi ** 2 * n ** 4 * np.exp(4.5 * u) - 3 * np.pi * n ** 2 * np.exp(2.5 * u)) * np.exp(-np.pi * n * n * e2u)
+    return tot
+
+
+gPhi = 2.0 * Phi_np(w)
+mp.mp.dps = 20
+rho_tail_2R = float(mp.quad(lambda u: 2 * mp.exp(-u / 2) / (1 - mp.exp(-2 * u)), [2 * R, 2 * R + 20, mp.inf]))
+lags = np.arange(1, N) * D
+rho_l = 2 * np.exp(-lags / 2) / (1 - np.exp(-2 * lags))
+
+
+def prime_powers(nmax):
+    out = []
+    for n in range(2, nmax + 1):
+        m, q = n, 2; pp = None
+        while q * q <= m:
+            if m % q == 0:
+                k = m
+                while k % q == 0: k //= q
+                pp = q if k == 1 else None; break
+            q += 1
+        if pp is None and all(n % q for q in range(2, int(n ** 0.5) + 1)): pp = n
+        if pp: out.append((n, pp))
+    return out
+
+
+PP = prime_powers(60)
+
+
+def W_grid(h, X):
+    """h sampled on w; comb over prime powers n <= X."""
+    norm2 = D * np.sum(h * h)
+    M0 = D * np.sum(h * np.exp(-w / 2))
+    L = 1 << int(np.ceil(np.log2(2 * N)))
+    F = np.fft.rfft(h, L)
+    ac = np.fft.irfft(F * np.conj(F), L)[:N] * D          # A(k D), k = 0..N-1
+    levy = D * np.sum(rho_l * (norm2 - ac[1:])) + D * (2.0 / (D / 2)) * (norm2 - ac[1]) / 4 + norm2 * rho_tail_2R
+    comb = 0.0
+    for n, p in PP:
+        if n > X: continue
+        ln = np.log(n)
+        if ln < 2 * R:
+            k = ln / D; i = int(k); f = k - i
+            A = ac[i] * (1 - f) + ac[i + 1] * f
+            comb += 2 * np.log(p) / np.sqrt(n) * A
+    W = 2 * M0 ** 2 + K0 * norm2 + levy - comb
+    return dict(W=W, pole=2 * M0 ** 2, k0norm=K0 * norm2, levy=levy, comb=comb, norm2=norm2, M0=M0)
+
+
+out = {}
+g0 = W_grid(gPhi, 60)
+out["gate_W_2Phi"] = {k: float(v) for k, v in g0.items()}
+print(f"gate u-side W(2Phi) = {g0['W']:.3e}  [pole {g0['pole']:.9f} k0|h|^2 {g0['k0norm']:.9f} levy {g0['levy']:.9f} comb {g0['comb']:.9f}]  {time.time()-t0:.0f}s", flush=True)
+
+# B: stiffness identity
+h2 = w * w * gPhi
+wB = W_grid(h2, 60)
+zeros = [mp.zetazero(k).imag for k in range(1, 41)]
+def Xi(tau):
+    s = mp.mpf(1) / 2 + 1j * mp.mpf(tau)
+    return mp.re(mp.mpf(1) / 2 * s * (s - 1) * mp.pi ** (-s / 2) * mp.gamma(s / 2) * mp.zeta(s))
+xi2 = [mp.diff(Xi, g, 2) for g in zeros]
+zside = float(2 * sum(v ** 2 for v in xi2))
+partial = {k: float(2 * sum(v ** 2 for v in xi2[:k])) for k in (5, 10, 20, 40)}
+out["B"] = dict(prime_side=float(wB["W"]), zero_side=zside, rel=float((wB["W"] - zside) / zside), partial=partial, pieces={k: float(v) for k, v in wB.items()})
+print(f"B: W(u^2 2Phi) prime side {wB['W']:.10e} | zero side 2 sum Xi''^2 {zside:.10e} | rel {(wB['W']-zside)/zside:.2e} | partials {partial}  {time.time()-t0:.0f}s", flush=True)
+
+# A: compression well on the certified band
+stiff = 2 * wB["W"]
+ts = [-0.40, -0.25, -0.12, -0.06, -0.03, 0.0, 0.03, 0.06, 0.12, 0.25, 0.40, 0.60]
+levels = {}
+for x in (5.0, 7.0):
+    a = np.log(x) / 2
+    mask = np.abs(w) < a
+    rows = []
+    for t in ts:
+        h = np.where(mask, np.exp(t * w * w) * gPhi, 0.0)
+        r = W_grid(h, x)
+        rows.append(dict(t=t, V=r["W"], norm2=r["norm2"], V_over_norm2=r["W"] / r["norm2"], pred=stiff * t * t))
+    small = [r for r in rows if abs(r["t"]) <= 0.125]
+    Tm = np.array([[1, r["t"], r["t"] ** 2] for r in small]); Vv = np.array([r["V"] for r in small])
+    c = np.linalg.lstsq(Tm, Vv, rcond=None)[0]
+    levels[str(x)] = dict(a=float(a), rows=rows, fit=dict(c0=float(c[0]), c1=float(c[1]), c2=float(c[2]), t_star=float(-c[1] / (2 * c[2]))), stiffness_pred=float(stiff))
+    print(f"A x={x:.0f}: " + " ".join(f"{r['t']:+.2f}:{r['V']:.3e}" for r in rows))
+    print(f"   fit |t|<=0.12: c0={c[0]:.3e} c1={c[1]:.3e} c2={c[2]:.6f} vs 2W(u^2 2Phi)={stiff:.6f}  t*={-c[1]/(2*c[2]):+.2e}   {time.time()-t0:.0f}s", flush=True)
+out["A"] = levels
+
+# C: radical identity on the minimizer (float64 decomposition)
+C = {}
+for x in (5.0, 7.0):
+    a_f, vecs = m263.minimizers_mp(x, N=28, dps=40, nvec=1)
+    a = float(a_f); lam, cfl = vecs[0]; cf = np.array([float(v) for v in cfl])
+    mask = np.abs(w) < a
+    g = np.zeros(N)
+    for j, cj in enumerate(cf):
+        g += cj * np.cos(j * np.pi * w / a)
+    g = np.where(mask, g, 0.0)
+    if g[N // 2] < 0: g = -g
+    scale = D * np.sum(g * gPhi) / (D * np.sum(gPhi * gPhi))
+    d = g - scale * gPhi
+    din = np.where(mask, d, 0.0); tail = np.where(mask, 0.0, -scale * gPhi)
+    Wg = W_grid(g, x); Wd = W_grid(d, 60); Win = W_grid(din, x); Wt = W_grid(tail, 60)
+    cross = (Wd["W"] - Win["W"] - Wt["W"]) / 2
+    C[str(x)] = dict(lam_min=float(lam), scale=float(scale), W_g=Wg["W"], W_g_minus_cPhi=Wd["W"], W_in=Win["W"], W_tail=Wt["W"], B_in_tail=cross,
+                     norm2_tail=Wt["norm2"], norm2_in=Win["norm2"], pieces_g={k: float(v) for k, v in Wg.items()})
+    print(f"C x={x:.0f}: lam={float(lam):.3e} W(g)={Wg['W']:.3e} W(g-c2Phi)={Wd['W']:.3e} (c={scale:.5f}) | W_in={Win['W']:.3e} W_tail={Wt['W']:.3e} B(in,tail)={cross:.3e} | |tail|^2={Wt['norm2']:.2e} |in|^2={Win['norm2']:.2e}  {time.time()-t0:.0f}s", flush=True)
+out["C"] = C
+json.dump(out, open(OUT, "w"), indent=1, default=float)
+print("saved", OUT)

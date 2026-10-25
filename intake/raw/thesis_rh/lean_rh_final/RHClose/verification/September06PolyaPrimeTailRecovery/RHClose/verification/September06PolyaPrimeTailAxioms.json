@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06PolyaPrimeTailAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 25.724237208021805,
+  "source_sha256": "43b5f2a345047cc54aae4deefcde429e572f426cf8518a4e8fd0f786303b5508",
+  "output_sha256": "9e1f5818769abd642ace69687f8a1b99e26752aeee9c43b7741d27b91108766d",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {}
+}

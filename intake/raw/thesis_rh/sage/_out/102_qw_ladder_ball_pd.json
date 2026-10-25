@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "L1 PD certified (interval Cholesky, q=0) at ALL six windows": true,
+    "L2 certified lower bound > 0 at all six windows": true,
+    "L3 certified lower bound within [0.3, 3]x of the measured reference (95/96)": true,
+    "L4 brackets tight: upper/lower < 10 at all six windows": true
+  },
+  "data": {
+    "windows": [
+      {
+        "x": 3,
+        "pd_certified": true,
+        "max_entry_radius": 3.0268259843705217e-61,
+        "center_qmin": 8.170488640737236e-08,
+        "lower_certified": 8.170488639504555e-08,
+        "upper_certified": 8.170488639504556e-08,
+        "measured_ref": 8.17e-08,
+        "lower_over_measured": 1.0000598089968855
+      },
+      {
+        "x": 4,
+        "pd_certified": true,
+        "max_entry_radius": 3.712446075016469e-75,
+        "center_qmin": 3.639372136011848e-11,
+        "lower_certified": 3.63936625425368e-11,
+        "upper_certified": 3.639366254253681e-11,
+        "measured_ref": 3.64e-11,
+        "lower_over_measured": 0.9998258940257363
+      },
+      {
+        "x": 6,
+        "pd_certified": true,
+        "max_entry_radius": 5.888515906019249e-75,
+        "center_qmin": 2.7092209613978042e-14,
+        "lower_certified": 2.7084881365496705e-14,
+        "upper_certified": 2.708488136549671e-14,
+        "measured_ref": 2.71e-14,
+        "lower_over_measured": 0.9994421168079966
+      },
+      {
+        "x": 8,
+        "pd_certified": true,
+        "max_entry_radius": 5.547526487466791e-75,
+        "center_qmin": 6.29044742271448e-16,
+        "lower_certified": 6.190590657222955e-16,
+        "upper_certified": 6.190590657222956e-16,
+        "measured_ref": 6.19e-16,
+        "lower_over_measured": 1.0000954211991848
+      },
+      {
+        "x": 10,
+        "pd_certified": true,
+        "max_entry_radius": 7.290166270060599e-75,
+        "center_qmin": 1.5316875325597293e-16,
+        "lower_certified": 8.013295691832804e-17,
+        "upper_certified": 8.013295691832805e-17,
+        "measured_ref": 8e-17,
+        "lower_over_measured": 1.0016619614791005
+      },
+      {
+        "x": 13,
+        "pd_certified": true,
+        "max_entry_radius": 8.364894757429307e-75,
+        "center_qmin": -9.009467126325012e-17,
+        "lower_certified": 1.3266360765216391e-18,
+        "upper_certified": 1.3266360765216393e-18,
+        "measured_ref": 1.3e-18,
+        "lower_over_measured": 1.0204892896320301
+      }
+    ],
+    "runtime_seconds": 0.15307307243347168
+  },
+  "params": {
+    "prec_bits": 256.0,
+    "M_tower": 64.0,
+    "modes": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      9.0,
+      11.0
+    ]
+  },
+  "all_pass": true
+}

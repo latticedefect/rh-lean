@@ -1,0 +1,19 @@
+chi5 zeros: 300, first 6.6485, reach 396.4
+
+POLE-FREE margins (chi5), identity-checked per window:
+
+lam2=   2.5  id=2e-12 | bottom(A_chi)=+1.8372e-01  next=+1.269e+00
+            soft-mode budget: conductor=1.6094  split=+0.0000  inert(+)=+0.0733  arch=+1.4990
+lam2=   4.5  id=2e-12 | bottom(A_chi)=+5.3145e-03  next=+2.358e-01
+            soft-mode budget: conductor=1.6094  split=+0.0000  inert(+)=+0.3666  arch=+1.9707
+lam2=   9.5  id=1e-11 | bottom(A_chi)=+6.3162e-07  next=+2.704e-04
+            soft-mode budget: conductor=1.6094  split=+0.0139  inert(+)=+0.5558  arch=+2.1514
+lam2=  16.0  id=1e-11 | bottom(A_chi)=+1.6951e-12  next=+4.583e-09
+            soft-mode budget: conductor=1.6094  split=+0.0211  inert(+)=+0.6111  arch=+2.1994
+lam2=  36.0  id=8e-12 | bottom(A_chi)=-1.1747e-15  next=+2.514e-15
+            soft-mode budget: conductor=1.6094  split=-0.1341  inert(+)=-0.3244  arch=+1.4192
+lam2= 100.0  id=2e-11 | bottom(A_chi)=-5.0963e-15  next=-1.276e-15
+            soft-mode budget: conductor=1.6094  split=+0.1477  inert(+)=-0.8400  arch=+0.6217
+
+LAW: bottom(A_chi) vs lambda (pole-free sector, identity grade):
+  margins hit noise floor: 1.84e-01, 5.31e-03, 6.32e-07, 1.70e-12, -1.17e-15, -5.10e-15

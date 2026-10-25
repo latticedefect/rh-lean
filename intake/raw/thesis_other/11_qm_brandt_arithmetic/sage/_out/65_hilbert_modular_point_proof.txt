@@ -1,0 +1,74 @@
+=== H1-H2. the newform and its field ===
+  defining polynomial : x^2 + x - 1
+  degree              : 2
+  discriminant        : 5
+  signature (r1, r2)  : (2, 0)
+  TOTALLY REAL ?      : True   (r2 = 0 means no complex places)
+  is K = Q(sqrt5) ?   : True
+
+=== H3. the abelian variety ===
+  dim A_f        : 2
+  deg K_f        : 2
+  dim == deg ?   : True
+  A_f simple / Q : True
+  level          : 167
+  homology rank  : 4  (= 2 dim A = 4)
+
+=== H4. the field Q(sqrt5) ===
+  class number         : 1
+  narrow class number  : 1
+  fundamental unit     : -1/2*r5 + 1/2  (= phi up to sign/powers)
+  is the unit totally positive-norm? Norm = -1
+
+=== H5. the level 167 in O_K ===
+  167 O_K factors as : Fractional ideal (167)
+  number of primes above 167 : 1
+  Legendre (5/167) : -1  (-1 = 5 is a non-residue = 167 INERT)
+  167 is INERT in Q(sqrt5) : True
+
+=== the endomorphism algebra ===
+  End(A_f) : Endomorphism ring of Simple abelian subvariety 167a(1,167) of dimension 2 of J0(167)
+  ambient matrix space : Full MatrixSpace of 4 by 4 dense matrices over Integer Ring
+  number of generators : 2
+  End rank (as Z-module): 2
+  Shimura: End^0_Q(A_f) contains K_f = Q(sqrt5), and dim A_f = [K_f:Q] = 2,
+  so A_f is an abelian surface with REAL MULTIPLICATION by Q(sqrt5).
+
+=== DIRECT: the period lattice via modular symbols ===
+  dim cuspidal modular symbols (sign 0) : 28  (= 2 * genus = 28)
+  decomposition pieces and dimensions   : [4, 24]
+  the golden piece has modular-symbol dimension : 4  (= 2 dim A = 4)
+  integral period mapping obtained; matrix dimensions : (29, 4)
+  period matrix (rows = cycles, cols = the 2 embeddings):
+[ 0  0  0  0]
+[ 0  0  0  0]
+[ 1  0  0  0]
+[ 0  0  0  0]
+[ 0  1  0  0]
+[ 0  0  1  0]
+[ 0  0  1  0]
+[ 0  0  1  0]
+[ 0  0  1  0]
+[ 0  0  0  0]
+[ 0  0  0  1]
+[ 0  0  0  0]
+[ 0  0  0  0]
+[-1  1  0  1]
+[-1  1  0  1]
+[-1  1  1  0]
+[ 0  0  0  0]
+[-1  1  1  0]
+[ 0  0  0  0]
+[-1  1  1  0]
+[-1  0  1  0]
+[-1  0  0  0]
+[ 0  0  0  0]
+[ 0  0  0  0]
+[ 0  0  0  0]
+[-1  1  0  0]
+[ 0  0  0  0]
+[ 0  0  0  0]
+[ 0  0  0  0]
+  T_2 on this piece, charpoly : x^4 + 2*x^3 - x^2 - 2*x + 1
+
+json written

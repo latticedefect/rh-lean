@@ -1,0 +1,12 @@
+x = 1/u = (2*t^2 + 1)/t
+HY charged-pair occupation (2 r cos th - 2 r^2)/(1 - 2 r cos th + r^2) with r = sqrt2 t, 2 sqrt2 cos th = a: (-4*t^2 + t*a)/(2*t^2 - t*a + 1) ; equals the note's N_a: True
+Z_p - H summand a/(x - a) = a u/(1 - a u) = t*a/(2*t^2 - t*a + 1)
+
+x(s) = 2^s + 2^{1-s}: x(s) - x(1-s) at s = 0.3 + 0.7i: 0.00000000000000000000000000000000000000000000000000000000000
+x(1/2) = 2 sqrt2 = 2.828427124746190 (Deligne edge); x(1) = 3 = Perron/Eisenstein eigenvalue
+  photon (x = 3)             x = 3.0000000000  s = 1.000000000000 (real axis)  beta = s - 1/2 = 0.500000000000  2^{1-s} = 1.000e+00
+  electron anchor (x = 1)    x = 1.0000000000  s = 1/2 + i tau, tau = 1.744837513313 (critical line; cos(tau log 2) = x/(2 sqrt2), cos^2 = 0.125000)
+  muon                       x = 206.7682827085  s = 7.691803595388 (real axis)  beta = s - 1/2 = 7.191803595388  2^{1-s} = 9.673e-03
+  tau                        x = 3477.2282753237  s = 11.763721827174 (real axis)  beta = s - 1/2 = 11.263721827174  2^{1-s} = 5.752e-04
+  n log(phi)/log(2) for muon, tau: 7.691871089699  11.763722065811  (= s + log2(1 + 2^{1-2s}))
+  s_tau - s_mu = 4.071918231785 ; s_mu - 1 = 6.691803595388

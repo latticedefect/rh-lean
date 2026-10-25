@@ -1,0 +1,37 @@
+=== E_8 ===
+  number of roots : 240
+  all of norm^2 2 : True
+  closed under negation : True
+  Cartan determinant : 1  (E_8 has det 1)
+  Coxeter element orthogonal : True
+  C^30 = I : True
+  order of C : 30
+  charpoly = Phi_30 : True
+
+=== the rank-4 parallel projector ===
+  idempotent |P^2 - P| : 3.15e-89
+  Hermitian  |P - P^H| : 0.00
+  trace (should be 4)  : 4.00000000000000
+
+=== per-root parallel and perpendicular squared norms ===
+  (a) TRACE  ||par||^2 + ||perp||^2 : min 2.00000000000000000  max 2.00000000000000000  spread 1.65e-88
+  (b) NORM   ||par||^2 * ||perp||^2 : min 0.800000000000000000  max 0.800000000000000000  spread 9.13e-89
+      4/5 = 0.800000000000000000
+      trace constant to 1e-60 : True
+      norm  constant to 1e-60 : True
+
+=== (c) the fixed quadratic ===
+  every ||x_par||^2 is a root of  y^2 - (2.00000000000) y + (0.800000000000) = 0
+  its two roots : 0.552786404500042061  and  1.44721359549995794
+  1 - 1/sqrt5   : 0.552786404500042061
+  1 + 1/sqrt5   : 1.44721359549995794
+  shell multiplicities : {'inner': 120, 'outer': 120}
+  Galois: sigma(1 - 1/sqrt5) = 1 + 1/sqrt5, so the two shells are conjugate.
+
+=== (d) is the parallel projection injective on the lattice? ===
+  min ||x_par|| over the 240 roots : 0.743496068920368980
+  no root projects to zero : True
+  => the physical slice loses no root; the perpendicular datum is not
+     independent information but the Galois conjugate of the parallel one.
+
+json written

@@ -1,0 +1,196 @@
+========================================================================
+§1. FULL Gamma_eff HESSIAN AT THE SADDLE
+========================================================================
+
+  Full Hessian at beta* = 137.036:
+    F''  = 2.52177285e-04
+    F'''' = 2.90796978e-09  (> _sage_const_0 : vacuum stable)
+
+  Eigenvalues (= mass poles of the full propagator):
+    λ_ 0 =  +3.0000  [Eisenstein] Krein +
+    λ_ 1 =  +2.6393  [orbit-b   ] Krein +
+    λ_ 2 =  +2.4116  [orbit-b   ] Krein +
+    λ_ 3 =  +1.8597  [orbit-b   ] Krein +
+    λ_ 4 =  +1.6042  [orbit-a   ] Krein +
+    λ_ 5 =  +1.5594  [orbit-b   ] Krein +
+    λ_ 6 =  +0.6180  [orbit-a   ] Krein +
+    λ_ 7 =  +0.4663  [orbit-b   ] Krein +
+    λ_ 8 =  -0.0682  [orbit-b   ] Krein -
+    λ_ 9 =  -0.9774  [orbit-b   ] Krein -
+    λ_10 =  -1.1893  [orbit-b   ] Krein -
+    λ_11 =  -1.3263  [orbit-b   ] Krein -
+    λ_12 =  -1.6180  [orbit-a   ] Krein -
+    λ_13 =  -2.4303  [orbit-b   ] Krein -
+    λ_14 =  -2.5489  [orbit-b   ] Krein -
+
+========================================================================
+§2. MILLER PLANE DECOMPOSITION — restrict B₂(167) to one plane
+========================================================================
+
+  B₂(167) is 15×15. The Ricci-flow 12-core splits into 3 planes of σ₁=4.
+  Shed vertices: {0, 11, 12} (the n_c=3 color markers)
+
+  Plane R (vertices [1, 4, 7, 10]):
+    Submatrix:
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+    Eigenvalues: [0.0, 0.0, 0.0, 0.0]
+    Trace = 0.0000, Det = 0.0
+    Krein: (0+, 0-)
+
+  Plane G (vertices [2, 3, 5, 13]):
+    Submatrix:
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+    Eigenvalues: [0.0, 0.0, 0.0, 0.0]
+    Trace = 0.0000, Det = 0.0
+    Krein: (0+, 0-)
+
+  Plane B (vertices [6, 8, 9, 14]):
+    Submatrix:
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 0]
+[0 0 0 1]
+    Eigenvalues: [1.0, 0.0, 0.0, 0.0]
+    Trace = 1.0000, Det = 0.0
+    Krein: (1+, 0-)
+
+========================================================================
+§3. SINGLE-PLANE HESSIAN — quark propagator poles
+========================================================================
+
+  Plane R:
+    eigenvalues: [0.0, 0.0, 0.0, 0.0]
+    F''(137)  = 0.00000000e+00  (full-lattice saddle)
+    F''(32)   = 0.00000000e+00  (plane saddle)
+    F''''(137) = 0.00000000e+00  (phi4: UNSTABLE)
+    resolvent(137) = 0.000000  → 137 + res = 137.0000
+    resolvent(32)  = 0.000000  → 32 + res = 32.0000
+    Krein+ res(32) = 0.000000  (forward-time quark)
+    Krein- res(32) = 0.000000  (backward-time antiquark)
+
+  Plane G:
+    eigenvalues: [0.0, 0.0, 0.0, 0.0]
+    F''(137)  = 0.00000000e+00  (full-lattice saddle)
+    F''(32)   = 0.00000000e+00  (plane saddle)
+    F''''(137) = 0.00000000e+00  (phi4: UNSTABLE)
+    resolvent(137) = 0.000000  → 137 + res = 137.0000
+    resolvent(32)  = 0.000000  → 32 + res = 32.0000
+    Krein+ res(32) = 0.000000  (forward-time quark)
+    Krein- res(32) = 0.000000  (backward-time antiquark)
+
+  Plane B:
+    eigenvalues: [1.0, 0.0, 0.0, 0.0]
+    F''(137)  = 5.40371323e-05  (full-lattice saddle)
+    F''(32)   = 1.04058273e-03  (plane saddle)
+    F''''(137) = 5.15159810e-10  (phi4: stable)
+    resolvent(137) = 0.007353  → 137 + res = 137.0074
+    resolvent(32)  = 0.032258  → 32 + res = 32.0323
+    Krein+ res(32) = 0.032258  (forward-time quark)
+    Krein- res(32) = 0.000000  (backward-time antiquark)
+
+========================================================================
+§4. PLANE CHARPOLYS — do they factor through orbit-a?
+========================================================================
+
+  Plane R:
+    charpoly = T^4
+    factors: T^4
+    orbit-a (T²+T-1) divides? False
+    det = 0
+    P(0) = 0
+    P(1) = 1
+    P(-1) = 1
+    P(3 (Eisenstein)) = 81
+
+  Plane G:
+    charpoly = T^4
+    factors: T^4
+    orbit-a (T²+T-1) divides? False
+    det = 0
+    P(0) = 0
+    P(1) = 1
+    P(-1) = 1
+    P(3 (Eisenstein)) = 81
+
+  Plane B:
+    charpoly = T^4 - T^3
+    factors: (T - 1) * T^3
+    orbit-a (T²+T-1) divides? False
+    det = 0
+    P(0) = 0
+    P(1) = 0
+    P(-1) = 2
+    P(3 (Eisenstein)) = 54
+
+========================================================================
+§5. INTER-PLANE COUPLING MATRIX
+========================================================================
+
+  Inter-plane edge counts (12-core of B₂(167)):
+        R     G     B
+  R       0     6     5
+  G       6     0     5
+  B       5     5     0
+
+  M₃ (coarsened to planes):
+[0 6 5]
+[6 0 5]
+[5 5 0]
+  eigenvalues: [-6.0, -4.6811, 10.6811]
+  det = 300
+  trace = 0
+
+========================================================================
+§6. QUARK MASSES FROM THE PLANE PROPAGATOR
+========================================================================
+
+  Tree-level single-plane mass: 32 × m_e = 16.35 MeV
+  This is between d (4.67) and s (93.4)
+  Inter-plane coupling corrects this
+
+  Plane B:
+    Krein+ eigenvalues: [1.0]
+    product = 1.0000 → mass = 0.511 MeV
+    sum = 1.0000 → mass = 0.511 MeV
+
+========================================================================
+§7. PLANE CHARPOLYS AT FRAMEWORK POINTS → mass candidates
+========================================================================
+
+  Plane R: charpoly = T^4
+    P(2) = 16 → 8.18 MeV ≈ d (4.67000000000000 MeV, 75.1%)
+
+  Plane G: charpoly = T^4
+    P(2) = 16 → 8.18 MeV ≈ d (4.67000000000000 MeV, 75.1%)
+
+  Plane B: charpoly = T^4 - T^3
+    P(2) = 8 → 4.09 MeV ≈ u (2.16000000000000 MeV, 89.3%)
+    P(2) = 8 → 4.09 MeV ≈ d (4.67000000000000 MeV, 12.5%)
+
+========================================================================
+§8. WARD IDENTITY ON EACH PLANE: does [W,T₂] restrict?
+========================================================================
+
+  Plane R:
+    [T₂, W] restricted to plane = 0? True
+    W eigenvalues on plane: [1.0, 1.0, 0.0, 0.0]
+    W signature: (2+, 0-)
+
+  Plane G:
+    [T₂, W] restricted to plane = 0? True
+    W eigenvalues on plane: [1.0, 1.0, 1.0, 1.0]
+    W signature: (4+, 0-)
+
+  Plane B:
+    [T₂, W] restricted to plane = 0? True
+    W eigenvalues on plane: [1.0, 1.0, 0.0, 0.0]
+    W signature: (2+, 0-)
+
+
+DONE

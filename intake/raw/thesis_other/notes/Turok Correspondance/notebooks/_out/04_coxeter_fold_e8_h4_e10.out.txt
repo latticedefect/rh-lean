@@ -1,0 +1,63 @@
+E8 simple roots (ambient, Bourbaki numbering):
+  alpha_1 = [1/2, -1/2, -1/2, -1/2, -1/2, -1/2, -1/2, 1/2]   norm 2
+  alpha_2 = [1, 1, 0, 0, 0, 0, 0, 0]   norm 2
+  alpha_3 = [-1, 1, 0, 0, 0, 0, 0, 0]   norm 2
+  alpha_4 = [0, -1, 1, 0, 0, 0, 0, 0]   norm 2
+  alpha_5 = [0, 0, -1, 1, 0, 0, 0, 0]   norm 2
+  alpha_6 = [0, 0, 0, -1, 1, 0, 0, 0]   norm 2
+  alpha_7 = [0, 0, 0, 0, -1, 1, 0, 0]   norm 2
+  alpha_8 = [0, 0, 0, 0, 0, -1, 1, 0]   norm 2
+Dynkin adjacency (i,j) with A_ij = -1: [(1, 3), (2, 4), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8)]
+number of roots: 240
+
+commuting perfect matchings of the 8 simple reflections: 35
+of which fold to H4: 1
+  pairs [(1, 8), (2, 5), (3, 7), (4, 6)]  orders(rho_i rho_j) = [[1, 2, 3, 2], [2, 1, 2, 5], [3, 2, 1, 3], [2, 5, 3, 1]]
+
+E8 Coxeter element  charpoly: x^8 + x^7 - x^5 - x^4 - x^3 + x + 1
+  == cyclotomic Phi_30: True
+  order: 30
+  factored over Q(sqrt5): (x^4 + (-1/2*r5 + 1/2)*x^3 + (-1/2*r5 + 1/2)*x^2 + (-1/2*r5 + 1/2)*x + 1) * (x^4 + (1/2*r5 + 1/2)*x^3 + (1/2*r5 + 1/2)*x^2 + (1/2*r5 + 1/2)*x + 1)
+  quartic x^4 + (-1/2*r5 + 1/2)*x^3 + (-1/2*r5 + 1/2)*x^2 + (-1/2*r5 + 1/2)*x + 1   exponents [1, 11, 19, 29]   -x^3 coeff = 1/2*r5 - 1/2
+  quartic x^4 + (1/2*r5 + 1/2)*x^3 + (1/2*r5 + 1/2)*x^2 + (1/2*r5 + 1/2)*x + 1   exponents [7, 13, 17, 23]   -x^3 coeff = -1/2*r5 - 1/2
+
+thesis R (receipt 31/56): R R^T = r5 + 5 * I ; R R^T scalar: True
+
+thesis R as orthogonal projection onto its row space: shells {1/5*r5 + 1: 120, -1/5*r5 + 1: 120}
+
+fold [(2, 5), (4, 6), (3, 7), (1, 8)]  (path order, 5-edge first); charpoly(rho1 rho2 rho3 rho4) == Phi_30: True  order 30
+   block ker q(Cf), q = x^4 + (-1/2*r5 + 1/2)*x^3 + (-1/2*r5 + 1/2)*x^2 + (-1/2*r5 + 1/2)*x + 1 : dim 4  rho-stable True  root shells {-1/5*r5 + 1: 120, 1/5*r5 + 1: 120}  equals rowspace(R): False  equals Galois(rowspace R): False
+   block ker q(Cf), q = x^4 + (1/2*r5 + 1/2)*x^3 + (1/2*r5 + 1/2)*x^2 + (1/2*r5 + 1/2)*x + 1 : dim 4  rho-stable True  root shells {1/5*r5 + 1: 120, -1/5*r5 + 1: 120}  equals rowspace(R): False  equals Galois(rowspace R): False
+
+E8 = T(2,3,5): Cartan det = 1 ; Coxeter charpoly = y^8 + y^7 - y^5 - y^4 - y^3 + y + 1
+   factored: y^8 + y^7 - y^5 - y^4 - y^3 + y + 1
+
+E9 = affine E8 = T(2,3,6): Cartan det = 0 ; Coxeter charpoly = y^9 + y^8 - y^6 - y^5 - y^4 - y^3 + y + 1
+   factored: (y + 1) * (y - 1)^2 * (y^2 + y + 1) * (y^4 + y^3 + y^2 + y + 1)
+   largest real root: 1.0000000000000000
+
+E10 = II_{9,1} = T(2,3,7): Cartan det = -1 ; Coxeter charpoly = y^10 + y^9 - y^7 - y^6 - y^5 - y^4 - y^3 + y + 1
+   factored: y^10 + y^9 - y^7 - y^6 - y^5 - y^4 - y^3 + y + 1
+   largest real root: 1.1762808182599175
+
+E10 Coxeter charpoly == Lehmer's polynomial: True
+Lehmer's number lambda_0 = 1.1762808182599175065441
+Q(mu) with chi = y^5 Q(y + 1/y): mu^5 + mu^4 - 5*mu^3 - 5*mu^2 + 4*mu + 3
+  == their App. B  mu^5 + mu^4 - 5mu^3 - 5mu^2 + 4mu + 3: True
+  mu_0 = 2.0264179491869598590352   lambda_0 + 1/lambda_0 = 2.0264179491869598590352
+
+thesis reading Ch4 §4.5.6 (number only): phi^(1/3) = 1.1739849967053285   ratio lambda_0 / phi^(1/3) = 1.0019555799784767
+cyclotomic Phi_30 folded, Q_30(mu): mu^4 + mu^3 - 4*mu^2 - 4*mu + 1  factored over Q(sqrt5): (mu^2 + (-1/2*r5 + 1/2)*mu - 1/2*r5 - 3/2) * (mu^2 + (1/2*r5 + 1/2)*mu + 1/2*r5 - 3/2)
+PSLQ relation a*lambda_0 + b*phi + c = 0 with |coeffs| <= 1e6: None
+PSLQ relation among lambda_0, phi^(1/3), 1: None
+lambda_0 - phi^(1/3) = 0.00229582155458899657738587772057935737180151639158946788789978
+
+stabiliser (single root reflections, of 240) of rowspace(R): 0
+stabiliser (single root reflections, of 240) of ker q_0(Cf): 0  equal count to rowspace(R): True
+stabiliser (single root reflections, of 240) of ker q_1(Cf): 0  equal count to rowspace(R): True
+
+bounded word search (products of <= 3 of the 240 E8 root reflections) for w with w . ker q_+(Cf) = rowspace(R):
+  ker q_0: no w found within depth <= 3, 88.0s (not resolved)
+  ker q_1: w = product of root reflections at indices [4, 25, 53], length 3, found in 22.0s
+    roots used: [[1, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, -1, 1, 0]]
+    w orthogonal (w w^T = I): True  det(w) = -1  w . ker q_1 == rowspace(R): True

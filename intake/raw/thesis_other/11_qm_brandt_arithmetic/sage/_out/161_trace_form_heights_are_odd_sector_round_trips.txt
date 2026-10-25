@@ -1,0 +1,67 @@
+(a) tr(B^k | odd) AT 167, k = 1..20   (projector P_- = (I - T_167)/2, dim = 2)
+  k =  1  tr(B^k|odd) = -1        L_k = 1         equal: False  |tr| = L_k: True
+  k =  2  tr(B^k|odd) = 3         L_k = 3         equal: True   |tr| = L_k: True
+  k =  3  tr(B^k|odd) = -4        L_k = 4         equal: False  |tr| = L_k: True
+  k =  4  tr(B^k|odd) = 7         L_k = 7         equal: True   |tr| = L_k: True
+  k =  5  tr(B^k|odd) = -11       L_k = 11        equal: False  |tr| = L_k: True
+  k =  6  tr(B^k|odd) = 18        L_k = 18        equal: True   |tr| = L_k: True
+  k =  7  tr(B^k|odd) = -29       L_k = 29        equal: False  |tr| = L_k: True
+  k =  8  tr(B^k|odd) = 47        L_k = 47        equal: True   |tr| = L_k: True
+  k =  9  tr(B^k|odd) = -76       L_k = 76        equal: False  |tr| = L_k: True
+  k = 10  tr(B^k|odd) = 123       L_k = 123       equal: True   |tr| = L_k: True
+  k = 11  tr(B^k|odd) = -199      L_k = 199       equal: False  |tr| = L_k: True
+  k = 12  tr(B^k|odd) = 322       L_k = 322       equal: True   |tr| = L_k: True
+  k = 13  tr(B^k|odd) = -521      L_k = 521       equal: False  |tr| = L_k: True
+  k = 14  tr(B^k|odd) = 843       L_k = 843       equal: True   |tr| = L_k: True
+  k = 15  tr(B^k|odd) = -1364     L_k = 1364      equal: False  |tr| = L_k: True
+  k = 16  tr(B^k|odd) = 2207      L_k = 2207      equal: True   |tr| = L_k: True
+  k = 17  tr(B^k|odd) = -3571     L_k = 3571      equal: False  |tr| = L_k: True
+  k = 18  tr(B^k|odd) = 5778      L_k = 5778      equal: True   |tr| = L_k: True
+  k = 19  tr(B^k|odd) = -9349     L_k = 9349      equal: False  |tr| = L_k: True
+  k = 20  tr(B^k|odd) = 15127     L_k = 15127     equal: True   |tr| = L_k: True
+  even k: tr = L_k on all 10 ; odd k: tr = -L_k on all 10
+
+(b) GENERATING FUNCTION OF THE TRACE-FORM HEIGHTS
+  sum_{n>=0} L_{2n} u^{2n} = 2 + 3*v^2 + 7*v^4 + 18*v^6 + 47*v^8 + 123*v^10 + 322*v^12 + 843*v^14 + 2207*v^16 + 5778*v^18 + 15127*v^20 + 39603*v^22 + O(v^24)
+  (2 - 3u^2)/(1 - 3u^2 + u^4) = 2 + 3*v^2 + 7*v^4 + 18*v^6 + 47*v^8 + 123*v^10 + 322*v^12 + 843*v^14 + 2207*v^16 + 5778*v^18 + 15127*v^20 + 39603*v^22 + O(v^24)
+  series agree to O(u^24): True
+
+(c) THE DENOMINATOR IS THE GOLDEN FACTOR OF det(I - u^2 B^2)  (the round trip of section 11.2.2)
+  P_a(u) = -u^2 + u + 1 ; P_a(u) P_a(-u) = u^4 - 3*u^2 + 1
+  P_a(u) P_a(-u) == 1 - 3u^2 + u^4 : True
+  prod_{lambda in {1/phi, -phi}} (1 - u^2 lambda^2) = u^4 - 3*u^2 + 1
+  == 1 - 3u^2 + u^4 : True
+  charpoly(B^2) factors: (x - 9) * (x^2 - 3*x + 1) * (x^12 - 38*x^11 + 627*x^10 - 5901*x^9 + 35015*x^8 - 136769*x^7 + 356519*x^6 - 615041*x^5 + 679655*x^4 - 448585*x^3 + 152479*x^2 - 18090*x + 81)
+  (1 - 3u^2 + u^4) is the reverse of (T^2 - 3T + 1), the minimal polynomial of phi^2: True
+
+(d) THE BASS-HASHIMOTO (IHARA) GOLDEN FACTOR, WITH THE VERSCHIEBUNG 2u^2
+  prod (1 - lambda u + 2u^2) = 4*u^4 + 2*u^3 + 3*u^2 + u + 1
+  == 1 - 3u^2 + u^4 : False
+  == P_a(u) P_a(-u) : False
+  the two golden quartics: Ihara 4*u^4 + 2*u^3 + 3*u^2 + u + 1  vs  round-trip u^4 - 3*u^2 + 1
+  difference = 3*u^4 + 2*u^3 + 6*u^2 + u
+
+(e) ODD-SECTOR IHARA DETERMINANT AND ITS LOG-DERIVATIVE SERIES
+  -u d/du log[prod(1 - lambda u + 2u^2)]|_odd = -w - 5*w^2 + 2*w^3 - w^4 + 9*w^5 + 10*w^6 - 43*w^7 - w^8 + 74*w^9 - 25*w^10 - 23*w^11 - 46*w^12 - 131*w^13 + 415*w^14 + 162*w^15 - 961*w^16 + 169*w^17 + 730*w^18 + 37*w^19 + 1279*w^20 - 3526*w^21 + O(w^22)
+  -u d/du log[P_a(u)P_a(-u)]                  = 6*w^2 + 14*w^4 + 36*w^6 + 94*w^8 + 246*w^10 + 644*w^12 + 1686*w^14 + 4414*w^16 + 11556*w^18 + 30254*w^20 + O(w^22)
+  the second is sum_k [tr(B^k|odd) + (-1)^k tr(B^k|odd)] u^k = 2 sum_n L_{2n} u^{2n} for n >= 1: [0, 0, 6, 0, 14, 0, 36, 0, 94, 0, 246, 0]
+
+(f) det(I - uB) AT u = 1 (ELECTRON ANCHOR) BY SECTOR, FOUR LEVELS
+  p = 167  H = 15  det(I - B) = 94        golden factor present: True   product of per-factor values = 94
+        factor deg  1 mult 1 : value at u = 1 = -2         x - 3
+        factor deg  2 mult 1 : value at u = 1 = 1          x^2 + x - 1
+        factor deg 12 mult 1 : value at u = 1 = -47        x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x
+  p = 197  H = 17  det(I - B) = -24       golden factor present: False  product of per-factor values = -24
+        factor deg  1 mult 1 : value at u = 1 = -2         x - 3
+        factor deg  1 mult 1 : value at u = 1 = 3          x + 2
+        factor deg  5 mult 1 : value at u = 1 = -1         x^5 - 5*x^3 + x^2 + 3*x - 1
+        factor deg 10 mult 1 : value at u = 1 = -4         x^10 - 15*x^8 + x^7 + 78*x^6 - 7*x^5 - 165*x^4 + 15*x^3 + 12
+  p = 263  H = 23  det(I - B) = 410       golden factor present: False  product of per-factor values = 410
+        factor deg  1 mult 1 : value at u = 1 = -2         x - 3
+        factor deg  5 mult 1 : value at u = 1 = -5         x^5 + 2*x^4 - 3*x^3 - 6*x^2 + 1
+        factor deg 17 mult 1 : value at u = 1 = 41         x^17 - x^16 - 26*x^15 + 24*x^14 + 274*x^13 - 225*x^12 - 1505
+  p = 349  H = 29  det(I - B) = 112       golden factor present: False  product of per-factor values = 112
+        factor deg  1 mult 1 : value at u = 1 = -2         x - 3
+        factor deg 11 mult 1 : value at u = 1 = 1          x^11 + 5*x^10 - x^9 - 35*x^8 - 24*x^7 + 80*x^6 + 66*x^5 - 77
+        factor deg 17 mult 1 : value at u = 1 = -56        x^17 - 5*x^16 - 14*x^15 + 102*x^14 + 26*x^13 - 792*x^12 + 47
+  Lucas numbers L_1..L_12 = [1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199, 322]

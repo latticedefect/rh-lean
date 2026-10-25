@@ -1,0 +1,20 @@
+========================================================================
+ OPERATOR TEST:  H = 3I - B_2(167) = Q*Q  (flip coboundary / graph Laplacian)
+========================================================================
+
+§1  H = 3I - B_2  SPECTRUM (self-adjoint)
+------------------------------------------------------------
+  min eigenvalue = -8.344521e-18   max = 5.5489
+  positive semidefinite (all eigenvalues >= -1e-9): True
+  # zero modes (|lambda|<1e-9): 1  (= photon = ker, the Eisenstein)
+
+§2  H = Q*Q  (sum of squares)
+------------------------------------------------------------
+  H = M^T M  (M real): max|H - M^T M| = 3.55e-15  -> H is a real sum of squares
+  => x^T H x = |M x|^2 >= 0 for all x, with equality iff x in ker (the photon).
+
+§3  GRAPH INCIDENCE  d  (flip coboundary):  L = d d^T
+------------------------------------------------------------
+  19 undirected edges; incidence d is 15x19
+  L = d d^T: min eigenvalue = -4.804e-16 (>=0 by construction), zero modes = 1
+  L is a graph Laplacian: PSD, ker = constants (the photon/Eisenstein mode).

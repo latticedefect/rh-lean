@@ -1,0 +1,137 @@
+========================================================================
+RECEIPT 168 — RAMANUJAN MIXING ROUTE TO RH
+========================================================================
+
+=== A. SPECTRAL GAP ===
+
+  n = 15 vertices, q = 2, (q+1)-regular = 3-regular
+  Spectral gap (Deligne floor): delta = (sqrt(q)-1)^2 = 0.171573
+  Spectral gap (actual): delta = 3 - 2.639327 = 0.360673
+  Mixing time ~ log(n)/delta = 2.7 / 0.361 = 7.5 steps
+  Mixing time (Deligne): ~ 15.8 steps
+
+=== B. WALK MIXING: T_2^k convergence to uniform ===
+
+  step  max|P^k e_0 - uniform|  decay_ratio  expected_ratio
+  ------------------------------------------------------------
+     1            0.2666666667      0.000000        0.879776
+     2            0.2666666667      1.000000        0.879776
+     3            0.1185185185      0.444444        0.879776
+     4            0.1185185185      1.000000        0.879776
+     5            0.0625514403      0.527778        0.879776
+     6            0.0598079561      0.956140        0.879776
+     7            0.0547782350      0.915902        0.879776
+     8            0.0526444140      0.961046        0.879776
+     9            0.0479703297      0.911214        0.879776
+    10            0.0468864841      0.977406        0.879776
+    11            0.0428898034      0.914758        0.879776
+    12            0.0425774451      0.992717        0.879776
+    13            0.0394883596      0.927448        0.879776
+    14            0.0394183195      0.998226        0.879776
+    15            0.0372933492      0.946092        0.879776
+    16            0.0371110125      0.995111        0.879776
+    17            0.0356467972      0.960545        0.879776
+    18            0.0354222995      0.993702        0.879776
+    19            0.0344084726      0.971379        0.879776
+    20            0.0341812294      0.993396        0.879776
+    21            0.0334748018      0.979333        0.879776
+    22            0.0332648704      0.993729        0.879776
+    23            0.0327691652      0.985098        0.879776
+    24            0.0325851191      0.994384        0.879776
+    25            0.0322347144      0.989246        0.879776
+    26            0.0320786704      0.995159        0.879776
+    27            0.0318291281      0.992221        0.879776
+    28            0.0316998182      0.995937        0.879776
+    29            0.0315207932      0.994352        0.879776
+    30            0.0314153777      0.996656        0.879776
+
+=== C. COMMA AUTOCORRELATION AT |S|=2 ===
+
+  91025 commas at |S|=2
+
+  lag  autocorrelation   decay_ratio
+  ---------------------------------------------
+     1      0.1890710142      0.000000
+     2     -0.6218538172      3.288996
+     3     -0.5672255059      0.912152
+     4      0.2436910164      0.429619
+     5      0.6602065480      2.709195
+     6      0.1344664301      0.203673
+     7     -0.6764596014      5.030695
+     8     -0.5126185218      0.757796
+     9      0.2982992001      0.581913
+    10      0.7373399989      2.471814
+    11      0.0798338717      0.108273
+    12     -0.5451419028      6.828454
+    13     -0.3812684042      0.699393
+    14      0.3529573348      0.925745
+    15      0.6602131634      1.870518
+    16      0.0251953104      0.038162
+    17     -0.7857331224     31.185689
+    18     -0.4033426000      0.513333
+    19      0.4075775224      1.010500
+    20      0.5830778529      1.430594
+    25      0.6143736264      1.329290
+    30      0.4288257597      1.113689
+    35      0.5051104517      0.883941
+    40      0.4279496620      0.908649
+    45      0.3958452407      0.753171
+    50      0.3636933223      0.653100
+
+=== D. COMMA AUTOCORRELATION AT |S|=3 ===
+
+  495 commas at |S|=3
+
+  lag  autocorrelation   decay_ratio
+  ---------------------------------------------
+     1     -0.1295546559      0.000000
+     2     -0.0750507099      0.579298
+     3     -0.0365853659      0.487475
+     4     -0.0305498982      0.835031
+     5     -0.0979591837      3.206531
+     6     -0.0102249489      0.104380
+     7     -0.0573770492      5.611475
+     8     -0.0349075975      0.608390
+     9     -0.0370370370      1.061002
+    10      0.0309278351      0.835052
+    11      0.0041322314      0.133609
+    12      0.0641821946     15.532091
+    13      0.0041493776      0.064650
+    14     -0.0145530146      3.507277
+    15      0.0458333333      3.149405
+    16     -0.0605427975      1.320934
+    17      0.0334728033      0.552878
+    18     -0.0272536688      0.814203
+    19      0.0336134454      1.233355
+    20     -0.0400000000      1.190000
+    25     -0.0553191489      1.737021
+    30     -0.0666666667      0.000000
+    35      0.0478260870      0.489952
+    40      0.0197802198      2.254945
+    45     -0.0311111111      4.677037
+
+=== E. COMPARISON ===
+
+  Brandt walk decay ratio (lambda_2/lambda_1): 0.879776
+  = max_cusp / photon = 2.639327 / 3.000000
+  Deligne floor ratio: 0.942809
+
+  If comma autocorrelation decays at the SAME rate as the
+  Brandt walk, then the comma discrepancy IS a Brandt walk
+  and the Ramanujan mixing gives S-uniform cancellation.
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/168_ramanujan_mixing_test.sage.py", line 181, in <module>
+    json.dump(results, fp, indent=_sage_const_2 )
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Integer is not JSON serializable

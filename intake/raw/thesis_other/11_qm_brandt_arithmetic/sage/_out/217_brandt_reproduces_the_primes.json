@@ -1,0 +1,201 @@
+{
+  "A1_all_row_sums_uniform": true,
+  "A2_row_sum_equals_sigma1_for_all_n": true,
+  "A3_n_tested": 100,
+  "B1_detected_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "B2_true_primes": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ],
+  "B3_criterion_exact": true,
+  "B4_false_positives": [],
+  "B5_false_negatives": [],
+  "C1_prime_counting": [
+    {
+      "x": 10,
+      "pi(x) from Brandt row sums": 4,
+      "true pi(x)": 4,
+      "agree": true
+    },
+    {
+      "x": 20,
+      "pi(x) from Brandt row sums": 8,
+      "true pi(x)": 8,
+      "agree": true
+    },
+    {
+      "x": 30,
+      "pi(x) from Brandt row sums": 10,
+      "true pi(x)": 10,
+      "agree": true
+    },
+    {
+      "x": 50,
+      "pi(x) from Brandt row sums": 15,
+      "true pi(x)": 15,
+      "agree": true
+    },
+    {
+      "x": 70,
+      "pi(x) from Brandt row sums": 19,
+      "true pi(x)": 19,
+      "agree": true
+    },
+    {
+      "x": 100,
+      "pi(x) from Brandt row sums": 25,
+      "true pi(x)": 25,
+      "agree": true
+    }
+  ],
+  "C2_pi_reconstruction_exact_to_100": true,
+  "D1_eisenstein_carries_the_prime": [
+    {
+      "q": 2,
+      "row_sum (Eisenstein eigenvalue)": 3,
+      "q+1": 3,
+      "tr B_q": 4,
+      "cuspidal trace": 1,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 3,
+      "row_sum (Eisenstein eigenvalue)": 4,
+      "q+1": 4,
+      "tr B_q": 6,
+      "cuspidal trace": 2,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 5,
+      "row_sum (Eisenstein eigenvalue)": 6,
+      "q+1": 6,
+      "tr B_q": 8,
+      "cuspidal trace": 2,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 7,
+      "row_sum (Eisenstein eigenvalue)": 8,
+      "q+1": 8,
+      "tr B_q": 14,
+      "cuspidal trace": 6,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 11,
+      "row_sum (Eisenstein eigenvalue)": 12,
+      "q+1": 12,
+      "tr B_q": 12,
+      "cuspidal trace": 0,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 13,
+      "row_sum (Eisenstein eigenvalue)": 14,
+      "q+1": 14,
+      "tr B_q": 18,
+      "cuspidal trace": 4,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 17,
+      "row_sum (Eisenstein eigenvalue)": 18,
+      "q+1": 18,
+      "tr B_q": 16,
+      "cuspidal trace": -2,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 19,
+      "row_sum (Eisenstein eigenvalue)": 20,
+      "q+1": 20,
+      "tr B_q": 20,
+      "cuspidal trace": 0,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 23,
+      "row_sum (Eisenstein eigenvalue)": 24,
+      "q+1": 24,
+      "tr B_q": 26,
+      "cuspidal trace": 2,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 29,
+      "row_sum (Eisenstein eigenvalue)": 30,
+      "q+1": 30,
+      "tr B_q": 32,
+      "cuspidal trace": 2,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 31,
+      "row_sum (Eisenstein eigenvalue)": 32,
+      "q+1": 32,
+      "tr B_q": 40,
+      "cuspidal trace": 8,
+      "tr = (q+1) + cuspidal": true
+    },
+    {
+      "q": 37,
+      "row_sum (Eisenstein eigenvalue)": 38,
+      "q+1": 38,
+      "tr B_q": 60,
+      "cuspidal trace": 22,
+      "tr = (q+1) + cuspidal": true
+    }
+  ],
+  "D2_split_exact_at_every_prime": true,
+  "E_elapsed_s": "59.774"
+}

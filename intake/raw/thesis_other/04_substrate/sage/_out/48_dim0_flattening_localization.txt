@@ -1,0 +1,49 @@
+========================================================================
+ DIM-0 PROPAGATOR FLATTENING: LOCALIZE THE INHOMOGENEITY
+========================================================================
+
+1  PER-VERTEX  (H^2)^+ DIAGONAL  AND THE CM DEFECTS (weight != 1)
+------------------------------------------------------------
+  monodromy weights : [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1]
+  CM defect vertices (weight!=1): [0, 11]   weights [2, 3]
+    (weight 3 = j=0 / hexagonal Z[w]; weight 2 = j=1728 / Gaussian Z[i])
+  generic vertices (weight 1)   : 13 of 15
+
+  vertex  weight   (H^2)^+_ii
+     0      2       1.02239  <-- CM DEFECT
+     1      1       0.95534
+     2      1       1.23263
+     3      1       0.36657
+     4      1       0.46177
+     5      1       0.34894
+     6      1       0.46177
+     7      1       0.79810
+     8      1       0.79810
+     9      1       1.04132
+    10      1       0.30524
+    11      3       0.67135  <-- CM DEFECT
+    12      1       3.02850
+    13      1       0.84178
+    14      1       0.73118
+
+2  LOCALIZATION TEST
+------------------------------------------------------------
+  all 15 vertices : mean 0.8710  relative spread 3.1266
+  13 generic only : mean 0.8747  relative spread 3.1133
+  CM defect values: ['1.0224', '0.6713']
+  generic min/max : 0.3052 / 3.0285
+  generic-vertex diagonal flat (<10% spread)? False
+
+3  POSITION FLATNESS (A)  vs  SPECTRAL RAMANUJAN UNIFORMITY (B)
+------------------------------------------------------------
+  (B) spectral: 14 cuspidal eigenvalues exist; the non-backtracking lift
+      places all 14 at |mu| = sqrt(q) = 1.4142 (Ramanujan, verified Ch5/Ch11).
+      => eigenVALUE uniformity (a property of the spectrum).
+  (A) position: (H^2)^+ diagonal uniformity is eigenVECTOR uniformity
+      across vertices -- a DIFFERENT property; this is the cosmological
+      homogeneity / scale-invariance Turok's dim-0 scalar needs.
+  => (A) and (B) are distinct; Ramanujan (B) does NOT imply position flat (A).
+
+========================================================================
+ DONE
+========================================================================

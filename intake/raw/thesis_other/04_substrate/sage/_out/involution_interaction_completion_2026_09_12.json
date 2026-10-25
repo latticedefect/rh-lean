@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "name": "source_parity_involution",
+      "passed": true
+    },
+    {
+      "name": "source_exchange_involution",
+      "passed": true
+    },
+    {
+      "name": "exchange_reverses_parity",
+      "passed": true
+    },
+    {
+      "name": "parity_preserves_fixed_golden_operator",
+      "passed": true
+    },
+    {
+      "name": "exchange_reflects_fixed_golden_operator",
+      "passed": true
+    },
+    {
+      "name": "exchange_reflects_positive_Hamiltonian",
+      "passed": true
+    },
+    {
+      "name": "exchange_is_not_fixed_Hamiltonian_symmetry",
+      "passed": true
+    },
+    {
+      "name": "mirror_reverses_internal_angular_momentum",
+      "passed": true
+    },
+    {
+      "name": "mirror_preserves_isotropic_phase_energy",
+      "passed": true
+    },
+    {
+      "name": "internal_mirror_is_canonical",
+      "passed": true
+    },
+    {
+      "name": "ordinary_time_reversal_is_anti_canonical",
+      "passed": true
+    },
+    {
+      "name": "moving_mirror_circulation_correction",
+      "passed": true
+    },
+    {
+      "name": "paired_orientation_involution",
+      "passed": true
+    },
+    {
+      "name": "paired_orientation_Hamiltonian_symmetry",
+      "passed": true
+    },
+    {
+      "name": "paired_Hamiltonian_retains_positive_spectrum",
+      "passed": true
+    },
+    {
+      "name": "Atkin_Lehner_same_parity_on_both_golden_modes",
+      "passed": true
+    },
+    {
+      "name": "original_action_allows_odd_negative_mode_coupling",
+      "passed": true
+    },
+    {
+      "name": "Atkin_Lehner_reversal_does_not_forbid_coupling",
+      "passed": true
+    },
+    {
+      "name": "parity_completed_action_is_even",
+      "passed": true
+    },
+    {
+      "name": "parity_completion_removes_negative_direction_force",
+      "passed": true
+    },
+    {
+      "name": "parity_completion_really_changes_interacting_action",
+      "passed": true
+    },
+    {
+      "name": "free_golden_action_preserved",
+      "passed": true
+    },
+    {
+      "name": "parity_completion_is_idempotent",
+      "passed": true
+    },
+    {
+      "name": "even_mixed_pair_interaction_remains",
+      "passed": true
+    }
+  ],
+  "exact_checks": 24,
+  "all_pass": true,
+  "removed_odd_part": "(25/2*q - 53/2)*eps^3*xi*lam^2 + (-25/2*q - 53/2)*eps*xi^3*lam^2",
+  "remaining_mixed_pair_coefficient": "64",
+  "source_sha256": "87f8001ca3342c278b925f12156a30bbf10630aeb4e2e947ecab22e23445dc50",
+  "scope": "Existing Z and X algebra, a paired linear Hamiltonian, and an explicitly modified parity-even interaction. No derivation of that modification from the bulk or continuum constraints."
+}

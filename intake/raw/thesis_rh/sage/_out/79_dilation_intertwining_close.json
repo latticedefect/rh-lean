@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "A1 photon Euler product -> zeta(s)zeta(s-1): rel err decreasing in Q, all s": true,
+    "A2 rel err < 1e-2 at Q = 10000, all s (edge s = 2.5 converges at the prime-tail rate)": true,
+    "B  E(f(q.))(u) = q^{-1/2} E(f)(qu) exact for q in {2,3,5,7} (< 1e-18)": true,
+    "C  k(u) = k(1/u) (theta functional equation, < 1e-13)": true
+  },
+  "data": {
+    "sigma_localization": [
+      {
+        "s": "2.5",
+        "rel_err_Q_10_100_1000_10000": [
+          0.1548118917822082,
+          0.03151744179331962,
+          0.007294477892201272,
+          0.0018204536144379828
+        ]
+      },
+      {
+        "s": "3.0",
+        "rel_err_Q_10_100_1000_10000": [
+          0.03207868931366655,
+          0.0018271386423747901,
+          0.0001270490536995587,
+          9.816164701222508e-06
+        ]
+      },
+      {
+        "s": "(2.5 + 5.0j)",
+        "rel_err_Q_10_100_1000_10000": [
+          0.03575821054627604,
+          0.0038186145364917912,
+          0.0008911052197979899,
+          0.00021387628611406598
+        ]
+      }
+    ],
+    "intertwining_max_rel_err": 2.109891112248529e-26,
+    "reflection_max_rel_err": 5.015759106210554e-15
+  },
+  "all_pass": true
+}

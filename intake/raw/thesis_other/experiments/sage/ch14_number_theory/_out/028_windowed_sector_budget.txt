@@ -1,0 +1,62 @@
+============================================================================
+ 028  WINDOWED WEIL FORM — SECTOR BUDGET AT THE FRAMEWORK WINDOW
+============================================================================
+
+§A  fetching 100 zeta zeros (mpmath)...
+    γ_1 = 14.134725, γ_100 = 236.5242
+    fetching chi_5 zeros (lcalc)...
+    chi5: 120 zeros, first = 6.648453, last = 187.9450
+
+§B  deriving the archimedean spectral kernel K(r) empirically
+    r      K_emp(r)    Reψ(1/4+ir/2)−logπ    diff
+      0.0    +6.0396     -5.3722          +11.4118
+      2.0    +1.1366     -1.1616           +2.2981
+      5.0    +0.2227     -0.2301           +0.4528
+     10.0    -0.5067     +0.4643           -0.9710
+     14.0    -0.8773     +0.8010           -1.6782
+     20.0    -1.2979     +1.1578           -2.4556
+     25.0    -1.5836     +1.3809           -2.9645
+     30.0    -1.8248     +1.5633           -3.3881
+
+§C  windowed identity battery (geom vs zero side):
+    zeta  mode even0 : geom=  +0.002181  zeros=  +0.000515  |diff|=1.67e-03
+    zeta  mode even2 : geom=  +0.007655  zeros=  +0.000801  |diff|=6.85e-03
+    zeta  mode odd3  : geom=  +0.015852  zeros=  +0.001499  |diff|=1.44e-02
+    chi5  mode even0 : geom=  +0.010276  zeros=  +0.008612  |diff|=1.66e-03
+    chi5  mode even2 : geom=  +0.559036  zeros=  +0.552192  |diff|=6.84e-03
+    chi5  mode odd3  : geom=  +1.360644  zeros=  +1.346276  |diff|=1.44e-02
+    worst: zeta 1.44e-02, chi5 1.44e-02
+
+§D  building exact Brandt sector data (receipt 001 construction)...
+
+    ===== window λ² = 4  (support [1/√4, √4], x ∈ [−0.693, 0.693]) =====
+    zeta         min:   +0.00055   +0.00155   +0.00270
+                 bottom-vec even/odd mass: 0.969/0.248; gap(1−0) = 9.97e-04
+    chi5         min:   +0.00289   +0.02137   +0.02848
+                 bottom-vec even/odd mass: 0.984/0.176; gap(1−0) = 1.85e-02
+    Dedekind     min:   +0.00385   +0.02987   +0.04007
+                 bottom-vec even/odd mass: 0.985/0.170; gap(1−0) = 2.60e-02
+    orbit-a      min:   +0.01258   +0.10077   +0.40297
+                 bottom-vec even/odd mass: 0.991/0.136; gap(1−0) = 8.82e-02
+    orbit-b      min:   +0.01199   +0.10313   +0.39129
+                 bottom-vec even/odd mass: 0.991/0.135; gap(1−0) = 9.11e-02
+
+    ===== window λ² = 13  (support [1/√13, √13], x ∈ [−1.282, 1.282]) =====
+    zeta         min:   +0.00026   +0.00082   +0.00186
+                 bottom-vec even/odd mass: 0.906/0.423; gap(1−0) = 5.61e-04
+    chi5         min:   +0.00078   +0.00210   +0.00349
+                 bottom-vec even/odd mass: 0.838/0.546; gap(1−0) = 1.32e-03
+    Dedekind     min:   +0.00163   +0.00411   +0.00674
+                 bottom-vec even/odd mass: 0.880/0.476; gap(1−0) = 2.48e-03
+    orbit-a      min:   +0.01827   +0.12035   +0.58683
+                 bottom-vec even/odd mass: 0.967/0.254; gap(1−0) = 1.02e-01
+    orbit-b      min:   +0.01593   +0.15071   +0.46874
+                 bottom-vec even/odd mass: 0.969/0.247; gap(1−0) = 1.35e-01
+
+    exact cuspidal contrast (orbit-a − orbit-b), archimedean-free:
+    eig(QA−QB):  -0.47146  -0.20530  -0.08411  -0.05909  ...   +0.22703  +1.06557
+
+§E  SCOREBOARD — read against the predictions:
+    P1 soft mode = photon/zeta line?   P2 cuspidal robustly positive?
+    P3 negativity carries even/odd doublet structure?
+============================================================================

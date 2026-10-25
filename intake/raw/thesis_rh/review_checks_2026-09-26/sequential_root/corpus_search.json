@@ -1,0 +1,46 @@
+{
+  "terms": "Hankel|Andreief|Irrational|irrational|PosDef.det_pos|log.*energy",
+  "scope": "navigation search, not a theorem-absence claim",
+  "trees": {
+    "SpherePacking": [],
+    ".lake/packages/mathlib/Mathlib": [
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Dynamics/Ergodic/AddCircleAdd.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Dynamics/Circle/RotationNumber/TranslationNumber.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Real/Irrational.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Real/GoldenRatio.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Rayleigh.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Pell.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/DiophantineApproximation/Basic.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/WellApproximable.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Transcendental/Liouville/Residual.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Transcendental/Liouville/Measure.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Transcendental/Liouville/LiouvilleWith.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Transcendental/Liouville/Basic.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/NumberTheory/Niven.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Topology/Instances/AddCircle/DenseSubgroup.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Topology/Instances/Irrational.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Topology/Instances/RatLemmas.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Analysis/Real/Pi/Irrational.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Tactic/NormNum/Irrational.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Tactic.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Chebyshev/RootsExtrema.lean"
+    ],
+    "ClassicalRH": [
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/GeometricRH.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/WickFunctionalEquation.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/RicciFlow.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/ProofChain.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/StabilityPillars.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/GoldenIrrationality.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/DenseInvariance.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/Confluence/ResolutionResidues.lean"
+    ],
+    "RiemannHypothesis": [
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ConfluenceBridges.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/GoldenAlgebra.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Retirement.lean",
+      "thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/DenseInvariance.lean"
+    ],
+    "PrimeNumberTheoremAnd": []
+  }
+}

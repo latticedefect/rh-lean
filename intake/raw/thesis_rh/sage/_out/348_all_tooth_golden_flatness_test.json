@@ -1,0 +1,51 @@
+{
+  "aggregate_affine_coefficients": {
+    "golden_generator_interval": "[12.56085810171041559725894342151149733667981589468761259318537722932510985824 +/- 8.60e-75]",
+    "identity_interval": "[-7.0745787807793723648995120632218297889776511042581552855168337281686680329 +/- 1.85e-74]"
+  },
+  "all_pass": true,
+  "boundary": "This is a certified finite P=167 obstruction.  It neither rules out a profile-weighted or tooth-resolved growing carrier nor proves a cofinal statement.",
+  "check_count": 8,
+  "checks": [
+    {
+      "name": "input_receipt_passed",
+      "passed": true
+    },
+    {
+      "name": "input_has_all_52_prime_power_teeth",
+      "passed": true
+    },
+    {
+      "name": "every_tooth_has_affine_golden_coefficients",
+      "passed": true
+    },
+    {
+      "name": "weighted_golden_generator_coefficient_is_positive",
+      "passed": true
+    },
+    {
+      "name": "weighted_golden_generator_coefficient_exceeds_twelve",
+      "passed": true
+    },
+    {
+      "name": "aggregate_off_diagonal_excludes_zero",
+      "passed": true
+    },
+    {
+      "name": "complete_golden_shell_is_not_scalar",
+      "passed": true
+    },
+    {
+      "name": "golden_eigenvalue_split_exceeds_twenty_eight",
+      "passed": true
+    }
+  ],
+  "conclusion": "The complete 52-tooth golden restriction is not scalar.  Summing all prime powers does not enforce flatness on the selected golden plane.",
+  "golden_eigenvalue_split_interval": "[28.0869325711534567016846104449742027480463920346925019701127672975072156752 +/- 4.25e-74]",
+  "input_sha256": "7ef2f6911f1c2f2796a020777593fe69f2d695ebe94d37f9b59b46bc7da04102",
+  "level_P": 167,
+  "receipt": "348_all_tooth_golden_flatness_test",
+  "source_sha256": "060cb079ff5ded9cbbd730c744cc6a082436c4e4910429ad426749096783ebaf",
+  "support_size": 52,
+  "weight": "Lambda(n)/sqrt(n)"
+}

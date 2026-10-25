@@ -1,0 +1,13 @@
+KEPLER SWEEP (receipt 042): soft 2x2 eigenvalue of the golden audit
+
+  lam2=  2.5  id=5e-11  S_soft=+2.05475e-01
+  lam2=  4.5  id=1e-11  S_soft=+6.81144e-03
+  lam2=  7.5  id=1e-11  S_soft=+6.51811e-05
+  lam2= 12.0  id=3e-11  S_soft=+1.92967e-07
+  lam2= 18.0  id=2e-11  S_soft=+2.35923e-10
+
+EXPONENT SCAN ln(S) = a - c*lam^p  (resolvable points: 5):
+  best p = 1.40   c = 3.6469   a = 5.3663   SSE = 0.0194
+  p=1.0: c=7.7776 a=11.2395 SSE=0.7524
+  p=1.5: c=3.0562 a=4.3890 SSE=0.0902
+  p=2.0: c=1.3192 a=0.9732 SSE=1.7968

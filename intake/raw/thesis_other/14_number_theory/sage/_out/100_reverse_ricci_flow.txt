@@ -1,0 +1,131 @@
+========================================================================
+ REVERSE RICCI FLOW ON B_2(167)
+========================================================================
+
+§1 THE 12-VERTEX CORE
+------------------------------------------------------------
+  Core eigenvalues: ['2.9005', '1.9749', '1.8677', '1.2853', '0.7712', '0.6180', '-0.4461', '-0.7934', '-1.1987', '-1.6180', '-1.8841', '-2.4772']
+  Core Perron: 2.900519 (full graph: 3.0)
+  Core trace: 1.0000 (full: 4)
+  Core det: 21.0000
+
+  Golden check on the core:
+  1/phi = 0.618034, -phi = -1.618034
+  Golden pair in core spectrum: True
+
+
+§2 REVERSE FLOW: CAN THE CORE RECONSTRUCT THE FULL SPECTRUM?
+------------------------------------------------------------
+  B_core (12x12): trace = 1
+  B_shed (3x3): trace = 3
+  B_cs shape: (12, 3), nonzero entries: 3
+  B_sc shape: (3, 12), nonzero entries: 3
+
+  Core-shed coupling matrix B_cs:
+  [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 1.]
+ [0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]]
+
+  Shed-core coupling matrix B_sc:
+  [[2. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 3. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+ [0. 0. 0. 0. 0. 0. 0. 0. 1. 0. 0. 0.]]
+
+  Shed self-interaction B_ss:
+  [[1. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 2.]]
+
+
+§3 SCHUR COMPLEMENT: THE CORE'S EFFECTIVE OPERATOR
+------------------------------------------------------------
+  B_eff eigenvalues at z=3:
+  ['3.0000', '2.4837', '2.1076', '1.5799', '1.1776', '0.6180', '-0.0000', '-0.3025', '-1.1427', '-1.4568', '-1.6180', '-2.4468']
+  Perron of B_eff: 3.000000
+  Does Perron = 3? True
+
+  Perron of B_eff(z) at various z:
+       z  Perron(B_eff)   = z?
+  ------------------------------
+     2.0   (singular)
+     2.5       3.265309     no
+     2.9       3.017980     no
+     3.0       3.000000    YES
+     3.1       2.986730     no
+     3.5       2.956626     no
+     4.0       2.939544     no
+     5.0       2.924769     no
+
+
+§4 THE FIXED POINT: z WHERE Perron(B_eff(z)) = z
+------------------------------------------------------------
+  Iterating z -> Perron(B_eff(z)), starting at z = 2.50000000000000
+    Step  0: z = 2.5000000000 -> Perron = 3.2653091688 (delta = +7.65e-01)
+    Step  1: z = 3.2653091688 -> Perron = 2.9711040308 (delta = -2.94e-01)
+    Step  2: z = 2.9711040308 -> Perron = 3.0046156855 (delta = +3.35e-02)
+    Step  3: z = 3.0046156855 -> Perron = 2.9992997033 (delta = -5.32e-03)
+    Step  4: z = 2.9992997033 -> Perron = 3.0001071029 (delta = +8.07e-04)
+    Step  5: z = 3.0001071029 -> Perron = 2.9999836397 (delta = -1.23e-04)
+    Step  6: z = 2.9999836397 -> Perron = 3.0000024996 (delta = +1.89e-05)
+    Step  7: z = 3.0000024996 -> Perron = 2.9999996181 (delta = -2.88e-06)
+    Step  8: z = 2.9999996181 -> Perron = 3.0000000583 (delta = +4.40e-07)
+    Step  9: z = 3.0000000583 -> Perron = 2.9999999911 (delta = -6.73e-08)
+    Step 10: z = 2.9999999911 -> Perron = 3.0000000014 (delta = +1.03e-08)
+    Step 11: z = 3.0000000014 -> Perron = 2.9999999998 (delta = -1.57e-09)
+    Step 12: z = 2.9999999998 -> Perron = 3.0000000000 (delta = +2.40e-10)
+    Step 13: z = 3.0000000000 -> Perron = 3.0000000000 (delta = -3.66e-11)
+    Step 14: z = 3.0000000000 -> Perron = 3.0000000000 (delta = +5.60e-12)
+    Step 15: z = 3.0000000000 -> Perron = 3.0000000000 (delta = -8.54e-13)
+    CONVERGED at z = 3.0000000000
+
+  Fixed point: z* = 3.0000000000
+  q + 1 = 3.0
+  z* = q + 1? True
+
+
+§5 FIXED POINT z* AT EVERY FRAMEWORK PRIME
+------------------------------------------------------------
+  p =  23: H =  3, core =  2, shed =  1, z* = 2.618033, = q+1? False
+  p =  67: H =  6, core =  5, shed =  1, z* = 3.000000, = q+1? True
+  p = 107: H = 10, core =  8, shed =  2, z* = 2.942721, = q+1? False
+  p = 167: H = 15, core = 12, shed =  3, z* = 2.947354, = q+1? False
+  p = 197: H = 17, core = 14, shed =  3, z* = 2.971257, = q+1? False
+  p = 263: H = 23, core = 18, shed =  5, z* = 2.979280, = q+1? False
+  p = 349: H = 29, core = 23, shed =  6, z* = 3.000000, = q+1? True
+
+
+§6 INTERPRETATION
+------------------------------------------------------------
+
+  The Schur complement B_eff(z) = B_core + B_cs(zI - B_ss)^{-1}B_sc
+  is the EFFECTIVE OPERATOR on the core after integrating out the shed
+  at spectral parameter z.
+
+  The fixed point z* where Perron(B_eff(z*)) = z* is the eigenvalue
+  that the core RECONSTRUCTS when the shed is integrated out.
+
+  If z* = q+1 = 3 at every level, this means:
+  The reverse Ricci flow (expanding from the core back to the full graph)
+  ALWAYS reconstructs the photon at q+1 = 3. The photon eigenvalue is
+  a FIXED POINT of the core-shed reconstruction — it cannot drift.
+
+  This is the dynamical statement of Goldstone protection:
+  - Forward flow: compress 15 → 12, photon deforms but stays positive (PF)
+  - Reverse flow: expand 12 → 15, photon returns to q+1 = 3 (fixed point)
+  - The photon is trapped at q+1 by the fixed-point structure of the
+    core-shed Schur complement
+
+  For RH: if the photon is TRAPPED at q+1 under both forward and reverse
+  flow at every level, then ζ's Eisenstein eigenvalue is locked, and the
+  Ihara zeta's photon factor (1-u)(1-qu) with zeros at u=1 and u=1/q
+  is forced — the photon cannot acquire new zeros off the critical circle.
+

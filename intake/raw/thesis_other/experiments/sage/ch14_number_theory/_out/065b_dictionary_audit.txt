@@ -1,0 +1,38 @@
+==========================================================================
+065b: THE 065 AUDIT — correlation-gauge flow, delta sweep, controls
+==========================================================================
+
+lam^2 =  6.5  (ell = 0.9359, NZ = 93, rail 3.4e-12)
+  floor on Ghat: quadrature 2.52e-12 | zero-tail 8.31e-11  (Fro)
+  delta  |  ||hhat||_F  | floor/(2d) |  c_raw(1e-4) | TF(raw,1e-4)
+  0.01   |    26.8777   |    0.0000  |    -2.8308   |  0.9907
+  0.02   |    26.8577   |    0.0000  |    -2.7177   |  0.9907
+  0.04   |    26.2396   |    0.0000  |    -2.4212   |  0.9896
+  shape-churn ratio ||hhat|| / (|c_raw|*||Ghat||) = 1.0982   (<<1 = frozen)
+  SYNTHETIC (c = 3.0): c_read = +3.0072, TF(raw) = 0.0000, ||hhat_syn|| = 1.18e-09
+    -> instrument SEES conformality through the floor
+  misfit in gauge: ||Mhat||_F = 8.496e-03; overlap angle cos(hhat, Mhat) = +0.2712
+  PART D (displace+flow): eps | ||Dh||_F | Dh/eps^2 | floor/(2d) | pole(Dh) | cos(Dh, h_true)
+    0.050 | 3.5047e-03 |    1.4019 | 2.079e-09 |  0.0044 | +0.4140   (||Dh||/||M|| = 6.883)
+    0.025 | 8.7604e-04 |    1.4017 | 2.079e-09 |  0.0044 | +0.4140   (||Dh||/||M|| = 6.882)
+
+lam^2 = 16.0  (ell = 1.3863, NZ = 59, rail 7.3e-12)
+  floor on Ghat: quadrature 3.81e-12 | zero-tail 3.47e-10  (Fro)
+  delta  |  ||hhat||_F  | floor/(2d) |  c_raw(1e-4) | TF(raw,1e-4)
+  0.01   |    54.2509   |    0.0000  |    -5.6042   |  0.9416
+  0.02   |    53.0718   |    0.0000  |    -5.4273   |  0.9421
+  0.04   |    48.8981   |    0.0000  |    -4.7109   |  0.9444
+  shape-churn ratio ||hhat|| / (|c_raw|*||Ghat||) = 0.8212   (<<1 = frozen)
+  SYNTHETIC (c = 3.0): c_read = +3.0072, TF(raw) = 0.0000, ||hhat_syn|| = 4.87e-09
+    -> instrument SEES conformality through the floor
+  misfit in gauge: ||Mhat||_F = 3.221e-02; overlap angle cos(hhat, Mhat) = +0.1970
+  PART D (displace+flow): eps | ||Dh||_F | Dh/eps^2 | floor/(2d) | pole(Dh) | cos(Dh, h_true)
+    0.050 | 1.6738e-02 |    6.6951 | 8.666e-09 |  0.0003 | +0.3588   (||Dh||/||M|| = 6.660)
+    0.025 | 4.1831e-03 |    6.6929 | 8.666e-09 |  0.0003 | +0.3588   (||Dh||/||M|| = 6.660)
+
+READING (registered branches): branch (a) — ||hhat|| at the floor and
+churn ratio << 1 => correlations FROZEN, umbilicity survives in the
+diagonal gauge, 065's kill REVERSES; branch (b) — hhat delta-stable,
+well above floor, churn ratio O(1) => the kill STANDS, audited. The
+synthetic control gates everything: if it fails, NO verdict.
+[JSON -> _out/065b_dictionary_audit.json]

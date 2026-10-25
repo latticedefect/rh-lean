@@ -1,0 +1,17 @@
+Six corner values have rank six, leaving the complete integer family c+a*v1+b*v2.
+v1=[-1, -1, -1, 0, 1, 1, 1, 0]; v2=[0, -1, -1, -1, 0, 1, 1, 1]
+Derivative changes: (12(a+b), 4(a-b)); Smith diagonal [1, 1, 1, 1, 2, 2, 8, 24]
+Balanced integer vectors with the same six values: 7645
+Same norm 24404: [{'a': -16, 'b': -12, 'norm_squared': 24404}, {'a': -12, 'b': 0, 'norm_squared': 24404}, {'a': 0, 'b': 0, 'norm_squared': 24404}, {'a': 28, 'b': -56, 'norm_squared': 24404}, {'a': 40, 'b': -52, 'norm_squared': 24404}, {'a': 40, 'b': -40, 'norm_squared': 24404}]
+Minimum norm: {'a': 12, 'b': -27, 'norm_squared': 21650}
+Exact historical-alpha interval survivors: [{'a': 0, 'b': 0, 'norm_squared': 24404}]
+Witness {'a': 0, 'b': 0, 'digits': [1, -2, 16, -8, -97, 113, 35, -26], 'rhs': [32, 122, 243, -625, -145, -147, 28, -125], 'norm_squared': 24404, 'delta': '22747610304954587/5503765708800000000', 'alpha_inverse': '137.035999083999997850019345963'}
+Witness {'a': 1, 'b': 0, 'digits': [0, -3, 15, -8, -96, 114, 36, -26], 'rhs': [32, 122, 255, -621, -145, -147, 28, -125], 'norm_squared': 24482, 'delta': '-280696427304493/5503765708800000000', 'alpha_inverse': '137.031816038789241054550320238'}
+Witness {'a': 0, 'b': 1, 'digits': [1, -3, 15, -9, -97, 114, 36, -25], 'rhs': [32, 122, 255, -629, -145, -147, 28, -125], 'norm_squared': 24642, 'delta': '9060663610761403/2201506283520000000', 'alpha_inverse': '137.035981654644808987857939894'}
+Witness {'a': 12, 'b': -27, 'digits': [-11, 13, 31, 19, -85, 98, 20, -53], 'rhs': [32, 122, 63, -469, -145, -147, 28, -125], 'norm_squared': 21650, 'delta': '-502002771949550453/11007531417600000000', 'alpha_inverse': '136.986273138551839416514130091'}
+Walk magnitudes verified, with open versus closed counts distinguished: {'brandt_five_open_per_vertex': 243, 'brandt_five_closed_trace': 284, 'icosahedron_four_open_per_vertex': 625, 'icosahedron_four_closed_trace': 780, 'icosahedron_three_open_per_vertex': 125}
+Ordinary positive character fails |g(-1)|<=g(1); direct Z/12 supertrace needs at least 165+133 states.
+Five independent binary factors with additive integer charges have g'(1) divisible by 16; 243 is not.
+One-unit digit effects in recorded error bars: {'1': 198362.6758509445, '2': 826.5111493789354, '3': 3.4437964557455643, '4': 0.01434915189893985, '5': 5.978813291224938e-05, '6': 2.4911722046770573e-07, '7': 1.0379884186154407e-09, '8': 4.324951744231002e-12}
+Two recipes agree at the actual moments; their symbolic difference is [-second_moment + 4*third_moment - 86, second_moment - 50, -5*second_moment + 24*third_moment - 566, -5*second_moment - 24*third_moment + 1066, -4*third_moment + 136, -second_moment + 50, 0, -second_moment + 50]
+No failure of the full eight-row solve is claimed. The two derivative values are the additional selection tested here.

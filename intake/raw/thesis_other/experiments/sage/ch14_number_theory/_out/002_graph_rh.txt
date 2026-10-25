@@ -1,0 +1,78 @@
+========================================================================
+RECEIPT 002: Graph-RH at p = 167
+========================================================================
+
+1. SPECTRAL DATA
+   15 eigenvalues total, 14 cuspidal, 1 Eisenstein
+
+2. IHARA ZEROS (cuspidal sector)
+   For each cuspidal lambda, solve q*u^2 - lambda*u + 1 = 0
+   Graph-RH: all |u| = 1/sqrt(q) = 0.7071067812
+   Equivalently: Re(s) = 1/2 under u = q^(-s)
+
+   cusp_ 1: lambda = -2.5489155213, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 2: lambda = -2.4303475652, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 3: lambda = -1.6180339887, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 4: lambda = -1.3263163145, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 5: lambda = -1.1892874645, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 6: lambda = -0.9773984178, |u| = 0.707106781186547, Re(s) = 0.500000000000000, residual = 0.00e+00  [ON CIRCLE]
+   cusp_ 7: lambda = -0.0682495834, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_ 8: lambda = +0.4662910768, |u| = 0.707106781186547, Re(s) = 0.500000000000000, residual = 0.00e+00  [ON CIRCLE]
+   cusp_ 9: lambda = +0.6180339887, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_10: lambda = +1.5593526768, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_11: lambda = +1.6042376070, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_12: lambda = +1.8597074928, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_13: lambda = +2.4115993338, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+   cusp_14: lambda = +2.6393266795, |u| = 0.707106781186548, Re(s) = 0.500000000000000, residual = 1.11e-16  [ON CIRCLE]
+
+   All 14 cuspidal zeros on |u| = 1/sqrt(q): True
+
+3. EISENSTEIN EIGENVALUE
+   lambda = 3.0, disc = 1.0
+   u_1 = 1.0000000000 (= 1)
+   u_2 = 0.5000000000 (= 1/q = 1/2)
+   |u_1| = 1.0000000000 != 1/sqrt(q) = 0.7071067812
+   The Eisenstein mode is OFF the Ramanujan circle (real, not oscillating)
+
+4. SPECTRAL GAP (mass gap)
+   Actual gap: lambda_Eis - max|lambda_cusp| = 3.0 - 2.6393266795 = 0.3606733205
+   Deligne lower bound: (sqrt(q) - 1)^2 = 0.1715728753
+   Actual gap > Deligne bound: True
+
+5. VIETA PRODUCT CHECK
+   For each cuspidal lambda: u_+ * u_- = 1/q = 1/2
+   cusp_ 1: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 2: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 3: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 4: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 5: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 6: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 7: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 8: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_ 9: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_10: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_11: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_12: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_13: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+   cusp_14: u_+ * u_- = 0.500000000000000 (should be 1/2 = 0.500000000000000)
+
+6. IHARA PHASES theta_j = arccos(lambda_j / (2*sqrt(q)))
+   cusp_ 1: theta =  154.313 deg  (lambda = -2.5489155213)
+   cusp_ 2: theta =  149.233 deg  (lambda = -2.4303475652)
+   cusp_ 3: theta =  124.894 deg  (lambda = -1.6180339887)
+   cusp_ 4: theta =  117.964 deg  (lambda = -1.3263163145)
+   cusp_ 5: theta =  114.865 deg  (lambda = -1.1892874645)
+   cusp_ 6: theta =  110.216 deg  (lambda = -0.9773984178)
+   cusp_ 7: theta =   91.383 deg  (lambda = -0.0682495834)
+   cusp_ 8: theta =   80.511 deg  (lambda = +0.4662910768)
+   cusp_ 9: theta =   77.379 deg  (lambda = +0.6180339887)
+   cusp_10: theta =   56.543 deg  (lambda = +1.5593526768)
+   cusp_11: theta =   55.446 deg  (lambda = +1.6042376070)
+   cusp_12: theta =   48.890 deg  (lambda = +1.8597074928)
+   cusp_13: theta =   31.501 deg  (lambda = +2.4115993338)
+   cusp_14: theta =   21.070 deg  (lambda = +2.6393266795)
+
+========================================================================
+GRAPH-RH AT LEVEL 167: PROVED (Deligne 1974 + Ihara)
+All 14 cuspidal zeros on |u| = 1/sqrt(2), Re(s) = 1/2 exactly.
+========================================================================

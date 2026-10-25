@@ -1,0 +1,91 @@
+========================================================================
+ COMPREHENSIVE SIEVE-BOUNDARY TEST — ALL PRIMES TO 2000
+========================================================================
+  299 primes queued
+  295 primes with H >= 3
+/Users/tbids/Projects/New Physics/thesis_final/14_number_theory/sage/123_sieve_boundary_test.sage.py:189: RuntimeWarning: divide by zero encountered in log
+  print(f"  {i+_sage_const_1 :>8d} {p:>8d} {running:>16.4e} {np.log(running):>10.2f}")
+
+§1 BOUNDARY-ONLY: min|det| at circle < inside AND outside
+------------------------------------------------------------
+  Boundary-only: 295/295
+
+§2 INSIDE NONVANISHING: min|det| > 0 at r_fold = r_c/phi
+------------------------------------------------------------
+  All positive: 295/295
+  Minimum: 0.000000
+    H[2,10): n=20 mean=0.3369 min=0.1360
+    H[10,20): n=21 mean=0.3630 min=0.1689
+    H[20,40): n=41 mean=0.1443 min=0.0330
+    H[40,80): n=70 mean=0.0150 min=0.0011
+    H[80,170): n=143 mean=0.0002 min=0.0000
+
+§3 OUTSIDE BOUNDED: min|det| at phi*r_c grows with H
+------------------------------------------------------------
+  All positive: 295/295
+  Minimum: 3.1595
+    H[2,10): n=20 mean=361.84 min=3.1595
+    H[10,20): n=21 mean=3030424.36 min=4684.3143
+    H[20,40): n=41 mean=118772834537184.17 min=29720378.7781
+    H[40,80): n=70 mean=84739213860139806079833866240.00 min=3031923548032795.5000
+    H[80,170): n=143 mean=130887621069987838296718148518599894764729352430006956495732736.00 min=1902931530850553260108234620928.0000
+
+§4 FOLD-ITERATED: r_c/phi^n ALL NONVANISHING (p=167)
+------------------------------------------------------------
+     n   r/phi**n     min|det|
+     0   0.707107     0.000435
+     1   0.437016     0.224731
+     2   0.270091     0.261427
+     3   0.166925     0.496430
+     4   0.103165     0.658331
+     5   0.063760     0.774113
+     6   0.039406     0.854002
+     7   0.024354     0.907140
+
+§5 ANGULAR SEPARATION: min|det| angle at q=1.05
+------------------------------------------------------------
+  Primes: 295
+  Mean angle/pi: 0.345330
+  Std/pi: 0.006485
+  Near pi/3: 294/295 = 99.7%
+
+§6 MASS GAP = DEFICIT FROM GOLDEN FOLD
+------------------------------------------------------------
+     q phi**_sage_const_2 -q (sqrt(q)-_sage_const_1 )**_sage_const_2 
+     2     0.6180       0.171573
+     3    -0.3820       0.535898
+     5    -2.3820       1.527864
+     7    -4.3820       2.708497
+    11    -8.3820       5.366750
+    13   -10.3820       6.788897
+
+§7 PRODUCT TEST: does the inside bound GROW across the tower?
+------------------------------------------------------------
+    primes   last p  running product        log
+        10       61       6.6209e-06     -11.93
+        25      137       2.2526e-13     -29.12
+        50      271       2.9408e-27     -61.09
+       100      593       2.9229e-87    -199.25
+       150      929      2.7110e-199    -457.22
+       200     1283       0.0000e+00       -inf
+       295     1999       0.0000e+00       -inf
+
+  Running product > 0 throughout: False
+
+§8 KREIN SIGNATURE: n+ vs n- across all primes
+------------------------------------------------------------
+  Net Krein index > 0: 151/295
+  Net Krein index = 0: 66/295
+  Net Krein index < 0: 78/295
+
+========================================================================
+ SUMMARY
+========================================================================
+  Primes tested: 295 (p = 11 to 1999)
+  H range: 3 to 167
+  §1 Boundary-only: 295/295
+  §2 Inside positive: 295/295
+  §3 Outside positive: 295/295
+  §5 Angular near pi/3: 294/295
+  §7 Running product > 0: False
+  §8 Krein net > 0: 151, = 0: 66, < 0: 78

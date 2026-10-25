@@ -1,0 +1,383 @@
+warning: PrimeNumberTheoremAnd: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd' has local changes
+warning: belyi: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi' has local changes
+warning: formal-schemes: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes' has local changes
+warning: elliptic-curves: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves' has local changes
+warning: tempered-fundamental-groups: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups' has local changes
+warning: oka: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka' has local changes
+warning: orbicurve-cores: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores' has local changes
+warning: pi1: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1' has local changes
+warning: heights: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights' has local changes
+warning: genl: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl' has local changes
+warning: tate-curves-theta: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta' has local changes
+warning: iut: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut' has local changes
+warning: gromov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov' has local changes
+warning: SphereEversion: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion' has local changes
+warning: schoenflies-lean: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean' has local changes
+warning: ClassFieldTheory: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory' has local changes
+warning: AINTLIB: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB' has local changes
+warning: AbsorptionCutoff: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff' has local changes
+warning: StrongPNT: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT' has local changes
+warning: carleson: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson' has local changes
+warning: rellich-kondrachov: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov' has local changes
+warning: Zeta3Irrational: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational' has local changes
+warning: fixed-point-theorems: repository '/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems' has local changes
+ℹ [6697/7001] Replayed OAI.Bridge.ForceHalf
+info: OAI/Bridge/ForceHalf.lean:176:0: 'OAI.Bridge.ForceHalf.uniformCommonProbe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:177:0: 'OAI.Bridge.ForceHalf.beta_le_of_probe_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:178:0: 'OAI.Bridge.ForceHalf.rh_of_probe_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:179:0: 'OAI.Bridge.ForceHalf.openai_through_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ForceHalf.lean:180:0: 'OAI.Bridge.ForceHalf.marked_plus_D_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7063/7244] Replayed OAI.Bridge.DeBruijnLadder
+info: OAI/Bridge/DeBruijnLadder.lean:64:0: 'OAI.Bridge.DeBruijnLadder.zeta_one_sub_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DeBruijnLadder.lean:65:0: 'OAI.Bridge.DeBruijnLadder.zeros_near_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7066/7244] Replayed OAI.Bridge.HilbertPolya
+info: OAI/Bridge/HilbertPolya.lean:185:0: 'OAI.Bridge.HilbertPolya.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:186:0: 'OAI.Bridge.HilbertPolya.signal_isBigO_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:187:0: 'OAI.Bridge.HilbertPolya.zeta_ne_zero_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HilbertPolya.lean:188:0: 'OAI.Bridge.HilbertPolya.riemannHypothesis_of_lemmaA' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7067/7244] Replayed OAI.Bridge.CMTower
+info: OAI/Bridge/CMTower.lean:415:0: 'OAI.Bridge.CMTower.LSeries_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:416:0: 'OAI.Bridge.CMTower.complexTime_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:417:0: 'OAI.Bridge.CMTower.inverse_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:418:0: 'OAI.Bridge.CMTower.towerSignal_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:419:0: 'OAI.Bridge.CMTower.riemannHypothesis_of_zeta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMTower.lean:420:0: 'OAI.Bridge.CMTower.riemannHypothesis_of_window_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7068/7244] Replayed OAI.Bridge.Hurwitz
+info: OAI/Bridge/Hurwitz.lean:235:0: 'OAI.Bridge.Hurwitz.hurwitz_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:236:0: 'OAI.Bridge.Hurwitz.hurwitz_ne_zero_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:237:0: 'OAI.Bridge.Hurwitz.LFunction_ne_zero_of_locally_zeroFree_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:238:0: 'OAI.Bridge.Hurwitz.LFunction_ne_zero_of_zeroFree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Hurwitz.lean:239:0: 'OAI.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7074/7244] Replayed OAI.Bridge.DualCancel
+info: OAI/Bridge/DualCancel.lean:187:0: 'OAI.Bridge.DualCancel.dualCoeff_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:188:0: 'OAI.Bridge.DualCancel.sum_mul_char_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:189:0: 'OAI.Bridge.DualCancel.sum_eq_zero_of_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:190:0: 'OAI.Bridge.DualCancel.main_weight_real_char_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:191:0: 'OAI.Bridge.DualCancel.dualCoeff_char_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/DualCancel.lean:192:0: 'OAI.Bridge.DualCancel.mainCoeff_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7075/7244] Replayed OAI.Bridge.PhotonSector
+warning: OAI/Bridge/PhotonSector.lean:133:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonSector.lean:147:0: 'OAI.Bridge.PhotonSector.cm_dual_cancel_orthogonal_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:148:0: 'OAI.Bridge.PhotonSector.cm_char_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:149:0: 'OAI.Bridge.PhotonSector.photon_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:150:0: 'OAI.Bridge.PhotonSector.riemannHypothesis_of_photonTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSector.lean:151:0: 'OAI.Bridge.PhotonSector.riemannHypothesis_of_photon' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+⚠ [7076/7244] Replayed OAI.Bridge.PhotonRenorm
+warning: OAI/Bridge/PhotonRenorm.lean:226:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonRenorm.lean:235:0: 'OAI.Bridge.PhotonRenorm.heckePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonRenorm.lean:236:0: 'OAI.Bridge.PhotonRenorm.E_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonRenorm.lean:237:0: 'OAI.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7114/7244] Replayed OAI.Bridge.CMWindow
+info: OAI/Bridge/CMWindow.lean:177:0: 'OAI.Bridge.CMWindow.Level.norm_coeff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMWindow.lean:178:0: 'OAI.Bridge.CMWindow.Level.norm_LSeries_sub_six_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMWindow.lean:179:0: 'OAI.Bridge.CMWindow.Level.LSeries_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7115/7244] Replayed OAI.Bridge.CMLevels
+info: OAI/Bridge/CMLevels.lean:76:0: 'OAI.Bridge.CMLevels.towerSignal_eq_levelSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMLevels.lean:77:0: 'OAI.Bridge.CMLevels.riemannHypothesis_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7116/7244] Replayed OAI.Bridge.CMShift
+info: OAI/Bridge/CMShift.lean:332:0: 'OAI.Bridge.CMShift.amplitude_eulerShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:333:0: 'OAI.Bridge.CMShift.shiftedSignal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:334:0: 'OAI.Bridge.CMShift.shiftedSignal_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:335:0: 'OAI.Bridge.CMShift.levelSignalShift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:336:0: 'OAI.Bridge.CMShift.riemannHypothesis_of_shifted_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMShift.lean:338:0: 'OAI.Bridge.CMShift.levelSignalShift_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7117/7244] Replayed OAI.Bridge.PhotonSignal
+warning: OAI/Bridge/PhotonSignal.lean:230:8: declaration uses `sorry`
+info: OAI/Bridge/PhotonSignal.lean:244:0: 'OAI.Bridge.PhotonSignal.LFunction_ne_zero_of_signal_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:245:0: 'OAI.Bridge.PhotonSignal.riemannHypothesis_of_eta0_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:246:0: 'OAI.Bridge.PhotonSignal.PhotonSignalTower.photonSignalShift_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/PhotonSignal.lean:247:0: 'OAI.Bridge.PhotonSignal.PhotonSignalTower.riemannHypothesis_of_photon_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [7118/7244] Replayed OAI.Bridge.HalfConnect
+info: OAI/Bridge/HalfConnect.lean:193:0: 'OAI.Bridge.HalfConnect.SignalTower.signalShift_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:194:0: 'OAI.Bridge.HalfConnect.uniformCommonProbe_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:195:0: 'OAI.Bridge.HalfConnect.hecke_family_ne_zero_of_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/HalfConnect.lean:196:0: 'OAI.Bridge.HalfConnect.riemannHypothesis_of_towers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7119/7244] Replayed OAI.Bridge.GramPhotonSplit
+info: OAI/Bridge/GramPhotonSplit.lean:170:0: 'OAI.Bridge.GramPhotonSplit.inner_eq_photon_add_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/GramPhotonSplit.lean:171:0: 'OAI.Bridge.GramPhotonSplit.norm_sq_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/GramPhotonSplit.lean:172:0: 'OAI.Bridge.GramPhotonSplit.low_exponent_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7120/7244] Replayed OAI.Bridge.RHTie
+info: OAI/Bridge/RHTie.lean:74:0: 'OAI.Bridge.RHTie.riemannHypothesis_of_photonWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/RHTie.lean:75:0: 'OAI.Bridge.RHTie.eta0_ne_zero_of_photonWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/RHTie.lean:76:0: 'OAI.Bridge.RHTie.riemannHypothesis_of_zeroFree_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7121/7244] Replayed OAI.Bridge.PhotonWallBox
+info: OAI/Bridge/PhotonWallBox.lean:400:0: 'OAI.Bridge.PhotonWallBox.level_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonWallBox.lean:401:0: 'OAI.Bridge.PhotonWallBox.photonWall_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonWallBox.lean:402:0: 'OAI.Bridge.PhotonWallBox.riemannHypothesis_of_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7122/7244] Replayed OAI.Bridge.Front
+info: OAI/Bridge/Front.lean:66:0: 'OAI.Bridge.Front.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/Front.lean:67:0: 'OAI.Bridge.Front.zero_free_below_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7123/7244] Replayed OAI.Bridge.CMStripLevel
+info: OAI/Bridge/CMStripLevel.lean:459:0: 'OAI.Bridge.CMStrip.StripLevel.F_differentiableOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStripLevel.lean:460:0: 'OAI.Bridge.CMStrip.StripLevel.F_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7124/7244] Replayed OAI.Bridge.CMStrip
+info: OAI/Bridge/CMStrip.lean:870:0: 'OAI.Bridge.CMStrip.strip_tendsto_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStrip.lean:871:0: 'OAI.Bridge.CMStrip.strip_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/CMStrip.lean:872:0: 'OAI.Bridge.CMStrip.LFunction_ne_zero_of_strip_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7125/7244] Replayed OAI.Bridge.FrontStrip
+info: OAI/Bridge/FrontStrip.lean:64:0: 'OAI.Bridge.FrontStrip.strip_zero_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/FrontStrip.lean:65:0: 'OAI.Bridge.FrontStrip.strip_zero_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7126/7244] Replayed OAI.Bridge.StrongFront
+info: OAI/Bridge/StrongFront.lean:326:0: 'OAI.Bridge.StrongFront.norm_F_sub_L_le_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFront.lean:327:0: 'OAI.Bridge.StrongFront.strip_zero_pinned_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFront.lean:328:0: 'OAI.Bridge.StrongFront.lattice_theta_exp_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7127/7244] Replayed OAI.Bridge.StrongFrontExp
+info: OAI/Bridge/StrongFrontExp.lean:129:0: 'OAI.Bridge.StrongFrontExp.norm_smallPiece_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFrontExp.lean:130:0: 'OAI.Bridge.StrongFrontExp.strip_zero_pinned_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/StrongFrontExp.lean:131:0: 'OAI.Bridge.StrongFrontExp.strip_zero_pinned_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7128/7244] Replayed OAI.Bridge.PhotonLevel
+info: OAI/Bridge/PhotonLevel.lean:518:0: 'OAI.Bridge.PhotonLevels.PhotonLevel.R_sub_L_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7129/7244] Replayed OAI.Bridge.PhotonLevelBound
+info: OAI/Bridge/PhotonLevelBound.lean:221:0: 'OAI.Bridge.PhotonLevelBound.norm_R_sub_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:222:0: 'OAI.Bridge.PhotonLevelBound.photon_zero_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:223:0: 'OAI.Bridge.PhotonLevelBound.norm_farTail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelBound.lean:224:0: 'OAI.Bridge.PhotonLevelBound.norm_Δ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7131/7244] Replayed OAI.Bridge.PhotonFrontAny
+info: OAI/Bridge/PhotonFrontAny.lean:169:0: 'OAI.Bridge.PhotonFrontAny.norm_farTail_le_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonFrontAny.lean:170:0: 'OAI.Bridge.PhotonFrontAny.photon_zero_pinned_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonFrontAny.lean:171:0: 'OAI.Bridge.PhotonFrontAny.photon_zero_pinned_eta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7132/7244] Replayed OAI.Bridge.PhotonLevelSignal
+info: OAI/Bridge/PhotonLevelSignal.lean:667:0: 'OAI.Bridge.PhotonLevelSignal.norm_R_sub_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:668:0: 'OAI.Bridge.PhotonLevelSignal.signalTowerOfPhotonLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:669:0: 'OAI.Bridge.PhotonLevelSignal.riemannHypothesis_of_photonLevels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:670:0: 'OAI.Bridge.PhotonLevelSignal.F_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PhotonLevelSignal.lean:671:0: 'OAI.Bridge.PhotonLevelSignal.LFunction_eta0_eq_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7142/7244] Replayed OAI.Bridge.TailEventually
+warning: OAI/Bridge/TailEventually.lean:213:4: The namespace `TailEventually` is duplicated in the declaration `OAI.Bridge.TailEventually.TailEventually`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+info: OAI/Bridge/TailEventually.lean:294:0: 'OAI.Bridge.TailEventually.window_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailEventually.lean:295:0: 'OAI.Bridge.TailEventually.riemannHypothesis_of_tailEventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/TailEventually.lean:296:0: 'OAI.Bridge.TailEventually.riemannHypothesis_of_tailGolden' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7144/7244] Replayed OAI.Bridge.ConnectPhoton
+info: OAI/Bridge/ConnectPhoton.lean:114:0: 'OAI.Bridge.ConnectPhoton.photonLevels_eventually_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/ConnectPhoton.lean:115:0: 'OAI.Bridge.ConnectPhoton.photonLevels_zeroFree_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7145/7244] Replayed OAI.Bridge.PoleCheck
+info: OAI/Bridge/PoleCheck.lean:98:0: 'OAI.Bridge.PoleCheck.regularizedL_eta0_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PoleCheck.lean:99:0: 'OAI.Bridge.PoleCheck.rreg_one_ne_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/PoleCheck.lean:100:0: 'OAI.Bridge.PoleCheck.renormalizedTower_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7146/7244] Replayed OAI.Bridge.TailOpenAI
+info: OAI/Bridge/TailOpenAI.lean:219:0: 'OAI.Bridge.TailOpenAI.beta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailOpenAI.lean:220:0: 'OAI.Bridge.TailOpenAI.tail_above_openai' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/TailOpenAI.lean:221:0: 'OAI.Bridge.TailOpenAI.riemannHypothesis_of_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7147/7244] Built OAI.Bridge.HalfChain.Supremum (2.0s)
+✔ [7148/7244] Built OAI.Bridge.HalfChain.Continuation (2.4s)
+✔ [7149/7244] Built OAI.Bridge.HalfChain.ParametersCentralBudget (3.5s)
+✖ [7150/7244] Building OAI.Bridge.HalfChain.Detector.EulerRegion (6.1s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/Bridge/HalfChain/Detector/EulerRegion.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Detector/EulerRegion.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Detector/EulerRegion.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Detector/EulerRegion.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Detector/EulerRegion.setup.json --json
+error: OAI/Bridge/HalfChain/Detector/EulerRegion.lean:26:84: linarith failed to find a contradiction
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 1 / 2 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+a✝ : -(2239 / 1000) < 4 - 6 * x.re - 6 * z.re
+⊢ False
+failed
+error: OAI/Bridge/HalfChain/Detector/EulerRegion.lean:32:88: linarith failed to find a contradiction
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 1 / 2 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+hR : ‖R‖ ≤ Q ^ (-(2239 / 1000))
+hW : ‖W‖ ≤ Q ^ (-(19 / 20))
+hD : ‖D‖ ≤ Q ^ (-(1 / 2))
+a✝ : -(8249 / 10000) < 1 - x.re - w.re
+⊢ False
+failed
+error: OAI/Bridge/HalfChain/Detector/EulerRegion.lean:51:81: unsolved goals
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 1 / 2 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+hR : ‖R‖ ≤ Q ^ (-(2239 / 1000))
+hW : ‖W‖ ≤ Q ^ (-(19 / 20))
+hD : ‖D‖ ≤ Q ^ (-(1 / 2))
+hK : ‖K‖ ≤ Q ^ (-(8249 / 10000))
+hVh : ‖V‖ ≤ 1 / 2
+hRh : ‖R‖ ≤ 1 / 2
+hDh : ‖D‖ ≤ 1 / 2
+hWh : ‖W‖ ≤ 1
+hqi : ‖(↑Q)⁻¹‖ ≤ 1
+T : ℝ := Q ^ (-(18149 / 10000))
+hT : 0 ≤ T
+hRT : ‖R‖ ≤ T
+hprod : ∀ (a b a' b' : ℝ), 0 ≤ a → 0 ≤ b → a ≤ Q ^ a' → b ≤ Q ^ b' → a' + b' ≤ -(18149 / 10000) → a * b ≤ T
+hKV : ‖K‖ * ‖V‖ ≤ T
+⊢ False
+error: OAI/Bridge/HalfChain/Detector/EulerRegion.lean:52:81: unsolved goals
+Q : ℝ
+A eta v x w z : ℂ
+hQ : 4 ≤ Q
+hA : ‖A‖ ≤ 1
+heta : ‖eta‖ ≤ 1
+hv : ‖v‖ ≤ 1
+hx : 1 / 2 ≤ x.re
+hw : 19 / 20 ≤ w.re
+hz : 33 / 200 ≤ z.re
+hQ0 : 0 < Q
+hQ1 : 1 ≤ Q
+V : ℂ := coordV Q z
+R : ℂ := coordR Q A x z
+W : ℂ := coordW Q v w
+D : ℂ := coordD Q eta v x
+K : ℂ := coordK Q eta x w
+hV : ‖V‖ ≤ Q ^ (-(99 / 100))
+hR : ‖R‖ ≤ Q ^ (-(2239 / 1000))
+hW : ‖W‖ ≤ Q ^ (-(19 / 20))
+hD : ‖D‖ ≤ Q ^ (-(1 / 2))
+hK : ‖K‖ ≤ Q ^ (-(8249 / 10000))
+hVh : ‖V‖ ≤ 1 / 2
+hRh : ‖R‖ ≤ 1 / 2
+hDh : ‖D‖ ≤ 1 / 2
+hWh : ‖W‖ ≤ 1
+hqi : ‖(↑Q)⁻¹‖ ≤ 1
+T : ℝ := Q ^ (-(18149 / 10000))
+hT : 0 ≤ T
+hRT : ‖R‖ ≤ T
+hprod : ∀ (a b a' b' : ℝ), 0 ≤ a → 0 ≤ b → a ≤ Q ^ a' → b ≤ Q ^ b' → a' + b' ≤ -(18149 / 10000) → a * b ≤ T
+hKV : ‖K‖ * ‖V‖ ≤ T
+hDV : ‖D‖ * ‖V‖ ≤ T
+⊢ False
+✔ [7186/7244] Built OAI.Bridge.HalfChain.ParametersHighData (2.5s)
+✔ [7187/7244] Built OAI.Bridge.HalfChain.Hecke.Dirichlet (3.8s)
+✔ [7188/7244] Built OAI.Bridge.HalfChain.Hecke.Signal (4.2s)
+✔ [7189/7244] Built OAI.Bridge.HalfChain.Hecke.DetectorRowCountCrossing (4.9s)
+✔ [7190/7244] Built OAI.Bridge.HalfChain.ParametersHighDataFine (3.1s)
+✔ [7191/7244] Built OAI.Bridge.HalfChain.Hecke.SignalIdentity (3.7s)
+✔ [7192/7244] Built OAI.Bridge.HalfChain.Hecke.SignalShift (3.8s)
+✔ [7193/7244] Built OAI.Bridge.HalfChain.Hecke.SignalBounds (2.9s)
+✖ [7203/7244] Building OAI.Bridge.HalfChain.Hecke.CommonProbe (3.1s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/Bridge/HalfChain/Hecke/CommonProbe.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Hecke/CommonProbe.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Hecke/CommonProbe.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Hecke/CommonProbe.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Hecke/CommonProbe.setup.json --json
+error: OAI/Bridge/HalfChain/Hecke/CommonProbe.lean:49:2: unsolved goals
+h : UniformCommonProbe_half
+hn : ¬beta ≤ 1 / 2
+ω σ : ℝ
+hω0 : 0 < ω
+hω : ω < beta - 1 / 2
+hσ : 0 < σ
+hcontract : PrimitiveContract_half ω σ
+hmargin : 0 < Supremum.continuationMargin_half beta ω σ
+hboundary : 1 / 2 < beta - Supremum.continuationMargin_half beta ω σ
+η : Character
+ρ : ℂ
+hp : FiniteFourier.IsPrimitiveOnIdeals η.residue
+hhalf : 1 / 2 ≤ ρ.re
+left✝ : ρ.re ≤ 1
+hpole : ρ ≠ 1 ∨ η.residue ≠ 1
+hz : LFunction η ρ = 0
+hnear : beta - Supremum.continuationMargin_half beta ω σ < ρ.re
+χ : Character
+H : ℂ → ℂ
+J : ℝ → ℂ
+hmask : ∀ (I : Ideal O), (idealCoeff χ) I = if IsCoprime I χ.modulus then (idealCoeff η) I else 0
+hH : AnalyticOnNhd ℂ H {s | 1 / 2 < s.re}
+hb : ∀ (s : ℂ), 1 / 2 < s.re → ‖H s - 1‖ ≤ 1 / 2
+hJ : J =O[atTop] fun x => x ^ (8999 / 48000 + ω)
+herr : (fun x => J x - HeckeSignal.signal χ H (-11 / 16) x) =O[atTop] fun x => x ^ (beta - 11 / 16 - σ)
+hχpole : ρ ≠ 1 ∨ χ.residue ≠ 1
+hzχ : LFunction χ ρ = 0
+⊢ (fun x => x ^ (-3 / 16 + ω)) = fun x => x ^ (8999 / 48000 + ω)
+✖ [7205/7244] Building OAI.Bridge.HalfChain.Hecke.DetectorRowCountOptimization (6.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/MD4Lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/BibtexQuery/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/UnicodeBasic/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leansqlite/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/fixed-point-theorems/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/Zeta3Irrational/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/rellich-kondrachov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/carleson/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/StrongPNT/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AbsorptionCutoff/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/AINTLIB/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/ClassFieldTheory/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/schoenflies-lean/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/SphereEversion/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/TauCeti/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/gromov/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/iut/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tate-curves-theta/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/genl/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/heights/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/pi1/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/orbicurve-cores/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/oka/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/tempered-fundamental-groups/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/elliptic-curves/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/formal-schemes/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/belyi/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeNumberTheoremAnd/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/leancert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/PrimeCert/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/doc-gen4/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /Users/tomblackburn/Developer/new-physics/openai-math/lean/OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.lean -o /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.olean -i /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/lib/lean/OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.ilean -c /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.c --setup /Users/tomblackburn/Developer/new-physics/openai-math/lean/.lake/build/ir/OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.setup.json --json
+error: OAI/Bridge/HalfChain/Hecke/DetectorRowCountOptimization.lean:64:39: linarith failed to find a contradiction
+B C U δ x Δ t r m ε ν γ : ℝ
+hC : 0 ≤ C
+hU : 1 ≤ U
+hδ : 0 ≤ δ
+hδ' : δ ≤ 5 / 6
+hx : 0 ≤ x
+hx' : x ≤ 1 / 2
+hΔ : 0 ≤ Δ
+hΔ' : Δ ≤ 17999 / 48000
+ht : 1 ≤ t
+ht' : t ≤ 3 / 2
+hν : 0 ≤ ν
+hγ : 0 ≤ γ
+hleft : t - r - γ ≤ m
+hright : r ≤ t + γ
+hI0 : B ≤ C * U ^ (1 - δ * r + ε)
+hP0 : B ≤ C * U ^ (1 - 2 * δ * m + ε)
+hI : 23 / 37 ≤ r → r < 1 → ν < (1 - r) / 2 → B ≤ C * U ^ (inverseExponent δ x r + ε)
+hP :
+  r ≤ crossing x t →
+    m < 1 / 2 →
+      ν < (1 - 2 * m) / (9 / 2 + 12 * Δ) →
+        B ≤ C * U ^ (1 - 2 * δ * m - 2 * (δ * x) * (1 - 2 * m) / (9 / 2 + 12 * Δ) + ε)
+target : ℝ := max (shortExponent δ x t) (longExponent δ t) + Δ / 4 + ε + 6 * ν + 5 * γ
+hshort : shortExponent δ x t ≤ max (shortExponent δ x t) (longExponent δ t)
+hlong : longExponent δ t ≤ max (shortExponent δ x t) (longExponent δ t)
+hbase : 1 - δ ≤ shortExponent δ x t
+hcross : 23 / 37 ≤ crossing x t ∧ crossing x t ≤ 1 ∧ 1 / 3 ≤ t - crossing x t ∧ t - crossing x t ≤ 1 / 2
+hchoose :
+  (r ≤ crossing x t → plainExponent δ x t r ≤ shortExponent δ x t) ∧
+    (crossing x t ≤ r → inverseExponent δ x r ≤ shortExponent δ x t)
+promote : ∀ (p : ℝ), B ≤ C * U ^ p → p ≤ target → B ≤ C * U ^ target
+hr1 : ¬1 ≤ r
+hr1' : r < 1
+hmax : max 1 ((1 + 5 * r) / 6) = 1
+hrc : ¬crossing x t ≤ r
+hrc' : r ≤ crossing x t
+hm : ¬1 / 2 ≤ m
+hm' : m < 1 / 2
+hcap : (1 - 2 * m) / (9 / 2 + 12 * Δ) ≤ ν
+hk0 : 0 < 3 / 4 + 2 * Δ
+a✝ : 1 + 1 / 24000 < 3 / 4 + 2 * Δ
+⊢ False
+failed
+Some required targets logged failures:
+- OAI.Bridge.HalfChain.Detector.EulerRegion
+- OAI.Bridge.HalfChain.Hecke.CommonProbe
+- OAI.Bridge.HalfChain.Hecke.DetectorRowCountOptimization
+error: build failed

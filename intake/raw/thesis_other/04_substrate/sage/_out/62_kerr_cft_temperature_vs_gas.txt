@@ -1,0 +1,66 @@
+==============================================================================
+(1) KERR/CFT CLOSED FORMS, EQUAL SPINS
+  d   parity  n_s   (r0/a)^2        2 pi T_i        c_i/J_i      S_BH/J_i
+  4   even    1     1               1.00000000000   12           6.28318530718
+  5   odd     2     1               2.00000000000   6            6.28318530718
+  6   even    2     1/3             3.46410161514   2            3.62759872847
+  7   odd     3     1/2             4.24264068712   2            4.44288293816
+  8   even    3     1/5             6.70820393250   4/5          2.80992589242
+  9   odd     4     1/3             6.92820323028   1            3.62759872847
+  10  even    4     1/7             10.5830052443   3/7          2.37482082345
+  11  odd     5     1/4             10.0000000000   3/5          3.14159265359
+  12  even    5     1/9             15.0000000000   4/15         2.09439510239
+  13  odd     6     1/5             13.4164078650   2/5          2.80992589242
+  14  even    6     1/11            19.8997487421   2/11         1.89445165020
+  15  odd     7     1/6             17.1464281995   2/7          2.56509966032
+  16  even    7     1/13            25.2388589282   12/91        1.74264206141
+  cell (d=8, n_s=3): (r0/a)^2 = 1/5,  T_i = 1.06764381512577,  2 pi T_i = 6.70820393249937,  c_i/J_i = 4/5,  S_BH/J_i = 2.80992589241629
+==============================================================================
+(2) THE GAS COORDINATE x_q(s) = q^s + q^(1-s) AT EACH FORCE FREQUENCY
+  q   graph degree q+1   x_q(1)   x_q(1/2) = 2 sqrt q   u = 1/x_q(1)   Ollivier quantum 1/(q+1)
+  2   3                 3        2.82842712475         1/3            1/3
+  3   4                 4        3.46410161514         1/4            1/4
+  5   6                 6        4.47213595500         1/6            1/6
+  7   8                 8        5.29150262213         1/8            1/8
+  11  12                12       6.63324958071         1/12           1/12
+  13  14                14       7.21110255093         1/14           1/14
+  x_q(s) - x_q(1-s) identically zero: True
+  d/ds x_q(s) at s = 1/2 is zero: True
+  x_q(1) = q + 1 = Perron eigenvalue of B_q(167) = graph degree, u(s=1) = 1/(q+1) = Ollivier quantum
+==============================================================================
+(3) THE EISENSTEIN / WARD FACTOR AT THE PLACE 2
+  (1-t)(1-2t) expanded: 2*t^2 - 3*t + 1
+  1 - 3u with u = t/(1+2t^2):  (2*t^2 - 3*t + 1)/(2*t^2 + 1)
+  (1 - 3u)*(1+2t^2) == (1-t)(1-2t): True
+  1 - 3u with u = 1/(2^s + 2^(1-s)) at s = 0: 0.00000000000000000000000000000000000000000000000000000000000 ; at s = 1: 0.00000000000000000000000000000000000000000000000000000000000
+  p=2 local Euler factor of zeta(s) zeta(s-1) is [(1 - 2^-s)(1 - 2^(1-s))]^-1 = [(1-t)(1-2t)]^-1
+  Eisenstein Satake pair at p = 2: (alpha, beta) = (p, 1) = (2, 1)
+    alpha = 2 : factor 1 - alpha 2^-s vanishes at s = 1.00000000000 ; chemical potential mu = log(alpha)/s = 0.693147180560 = log 2 = eps_2 (BE threshold)
+    beta = 1 : factor 1 - 2^-s vanishes at s = 0 ; mu = log(1)/s = 0 (Julia's neutral mode; BE divergence as s -> 0)
+  the two zeros s = 0, 1 are exchanged by s -> 1-s ; the fixed point s = 1/2 has x = 2 sqrt 2 = 2.82842712474619 (Deligne edge)
+==============================================================================
+(4) THE LEPTON TEMPERATURES AND THE INTEGER-RELATION TESTS
+  photon   x = 3.000000000000000      s = 1.000000000000000      beta = s - 1/2 = 0.5000000000000000     T_gas = 1/beta = 2.0000000000000
+  muon     x = 206.7682827084672      s = 7.691803595388175      beta = s - 1/2 = 7.191803595388175      T_gas = 1/beta = 0.13904717874126
+  tau      x = 3477.228275323682      s = 11.76372182717353      beta = s - 1/2 = 11.26372182717353      T_gas = 1/beta = 0.088780601593651
+  electron x = 1 : s = 1/2 + i tau, tau = 1.744837513313082 ; cos^2(tau log 2) = 0.125000000000
+  H1  2 pi T_i = 3 sqrt 5 = 6.708203932499369  vs  s_mu - 1 = 6.691803595388175
+      difference = 0.0164003371112   ratio = 1.002450809692397
+      equal: False
+  H2  1/T_i = 0.9366419641387635  vs  2 log phi = 0.9624236501192069   difference = -0.0257816859804   equal: False
+  H3  algdep on the gas temperatures:
+    s_mu                               NO RELATION (best d=5  |P| = 2.67e-50  max|c| = 16527548876)
+    s_tau                              NO RELATION (best d=6  |P| = 1.73e-47  max|c| = 837198985)
+    s_tau - s_mu                       NO RELATION (best d=6  |P| = 1.72e-50  max|c| = 367269048)
+    s_mu - 2 pi T_i                    NO RELATION (best d=6  |P| = 6.01e-51  max|c| = 162910955)
+    s_tau / s_mu                       NO RELATION (best d=6  |P| = 8.39e-51  max|c| = 155899769)
+  H4  Cardy entropy at one quantum, 2 pi / sqrt 5 = 2.809925892416291
+    S_BH(J=1) = 2 pi/sqrt5             NO RELATION (best d=6  |P| = 1.29e-50  max|c| = 174167247)
+    S_BH(J=1) / log(2+sqrt3)           NO RELATION (best d=6  |P| = 6.81e-51  max|c| = 228212524)
+    S_BH(J=1) / log phi                NO RELATION (best d=6  |P| = 2.13e-49  max|c| = 497857266)
+    S_BH(J=1) / log 2                  NO RELATION (best d=6  |P| = 3.89e-50  max|c| = 524843117)
+    kappa* / log phi                   NO RELATION (best d=6  |P| = 3.34e-52  max|c| = 107092409)
+    kappa* / log(2+sqrt3)              NO RELATION (best d=6  |P| = 1.37e-51  max|c| = 127073071)
+    kappa* * 2 pi T_i                  NO RELATION (best d=6  |P| = 1.52e-51  max|c| = 213214780)
+==============================================================================
+written: _out/62_kerr_cft_temperature_vs_gas.json

@@ -1,0 +1,230 @@
+{
+  "magic_wick_gap": "1/2*r - 1/2",
+  "galois_gap": "-1/2*r - 1/2",
+  "trace": "-1",
+  "norm": "-1",
+  "minimal_polynomial": "x^2 + x - 1",
+  "two_dimensional_levels": [
+    {
+      "level": 23,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "-2"
+        ],
+        "5": [
+          "0",
+          "2"
+        ],
+        "7": [
+          "2",
+          "2"
+        ],
+        "11": [
+          "-4",
+          "-2"
+        ]
+      }
+    },
+    {
+      "level": 67,
+      "teeth_affine_in_T2": {
+        "3": [
+          "1",
+          "1"
+        ],
+        "5": [
+          "1",
+          "-2"
+        ],
+        "7": [
+          "0",
+          "-1"
+        ],
+        "11": [
+          "1",
+          "0"
+        ]
+      }
+    },
+    {
+      "level": 107,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-2",
+          "-1"
+        ],
+        "5": [
+          "-2",
+          "-1"
+        ],
+        "7": [
+          "-1",
+          "2"
+        ],
+        "11": [
+          "3",
+          "2"
+        ]
+      }
+    },
+    {
+      "level": 167,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "-1"
+        ],
+        "5": [
+          "-1",
+          "0"
+        ],
+        "7": [
+          "-2",
+          "1"
+        ],
+        "11": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    {
+      "level": 191,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "0"
+        ],
+        "5": [
+          "-1",
+          "-1"
+        ],
+        "7": [
+          "-1",
+          "-1"
+        ],
+        "11": [
+          "0",
+          "1"
+        ]
+      }
+    },
+    {
+      "level": 199,
+      "teeth_affine_in_T2": {
+        "3": [
+          "2",
+          "0"
+        ],
+        "5": [
+          "3",
+          "0"
+        ],
+        "7": [
+          "0",
+          "0"
+        ],
+        "11": [
+          "-2",
+          "2"
+        ]
+      }
+    },
+    {
+      "level": 383,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "1"
+        ],
+        "5": [
+          "1",
+          "1"
+        ],
+        "7": [
+          "-3",
+          "-2"
+        ],
+        "11": [
+          "2",
+          "-1"
+        ]
+      }
+    },
+    {
+      "level": 461,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "1"
+        ],
+        "5": [
+          "1",
+          "2"
+        ],
+        "7": [
+          "-2",
+          "-2"
+        ],
+        "11": [
+          "-1",
+          "-2"
+        ]
+      }
+    },
+    {
+      "level": 499,
+      "teeth_affine_in_T2": {
+        "3": [
+          "1",
+          "2"
+        ],
+        "5": [
+          "-3",
+          "-1"
+        ],
+        "7": [
+          "-1",
+          "0"
+        ],
+        "11": [
+          "-3",
+          "-4"
+        ]
+      }
+    },
+    {
+      "level": 677,
+      "teeth_affine_in_T2": {
+        "3": [
+          "-1",
+          "1"
+        ],
+        "5": [
+          "1",
+          "2"
+        ],
+        "7": [
+          "-1",
+          "2"
+        ],
+        "11": [
+          "-2",
+          "-4"
+        ]
+      }
+    }
+  ],
+  "all_q_statement": "For every commuting rational Hecke Tq on a two-dimensional golden block, Tq=a_q I+b_q T2; Galois sends its eigenvalue pair to the conjugate pair.",
+  "level_251": {
+    "golden_dimension": 4,
+    "T3_polynomial": "x^4 + 2*x^3 - 2*x^2 - 3*x + 1",
+    "operator_relation": "T3^2+T3=I-T2",
+    "full_hecke_field_automorphisms": 2,
+    "full_hecke_field_is_galois": false,
+    "all_full_field_automorphisms_fix_T2": true,
+    "consequence": "The nontrivial golden-field swap does not extend to an automorphism of this quartic Hecke field."
+  },
+  "boundary": "No cross-level transport, physical Wick realization, same-window Polya limit, or RH proof."
+}

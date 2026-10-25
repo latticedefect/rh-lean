@@ -1,0 +1,15 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M4096",
+    "RHClose/verification/September06HomShellGateAddition.lean"
+  ],
+  "LEAN_NUM_THREADS": "2",
+  "exit_code": 0,
+  "elapsed_seconds": 5.892,
+  "source_sha256": "f7f2ceed14d0a02fc72a2a4483f6b5f0b8666c13ab5ec75a40dd48822aad8805",
+  "output_sha256": "8c3fffcaae4f7b62c6782c096db8ee5afabb698ea7405b78905fa5406c3a5c7a"
+}

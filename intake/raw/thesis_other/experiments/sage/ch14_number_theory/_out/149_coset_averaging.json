@@ -1,0 +1,44 @@
+{
+  "S2": {
+    "k": 2,
+    "H": 60,
+    "N": 78,
+    "n_cosets": 4,
+    "global_maxD": 6,
+    "global_CS": 1.4654360200558338,
+    "max_coset_maxD": 20,
+    "max_coset_CS": 4.884786733519446,
+    "pop_mean": 19.5,
+    "pop_max_dev": 1.5,
+    "reduction_predicted": "0.500000000000000",
+    "reduction_actual": 3.3333333333333335
+  },
+  "S3": {
+    "k": 3,
+    "H": 40,
+    "N": 990,
+    "n_cosets": 8,
+    "global_maxD": 20,
+    "global_CS": 1.469741877195231,
+    "max_coset_maxD": 130,
+    "max_coset_CS": 9.553322201769001,
+    "pop_mean": 123.75,
+    "pop_max_dev": 6.25,
+    "reduction_predicted": "0.353553390593274",
+    "reduction_actual": 6.499999999999999
+  },
+  "S4": {
+    "k": 4,
+    "H": 30,
+    "N": 4704,
+    "n_cosets": 16,
+    "global_maxD": 32,
+    "global_CS": 0.8133069248759975,
+    "max_coset_maxD": 312,
+    "max_coset_CS": 7.9297425175409755,
+    "pop_mean": 294.0,
+    "pop_max_dev": 18.0,
+    "reduction_predicted": "0.250000000000000",
+    "reduction_actual": 9.75
+  }
+}

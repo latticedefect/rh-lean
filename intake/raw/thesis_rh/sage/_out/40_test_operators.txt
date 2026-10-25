@@ -1,0 +1,15 @@
+========================================================================
+ CANDIDATE OPERATORS -- TEST (level 167)
+========================================================================
+
+#5  HASHIMOTO NON-BACKTRACKING COUNTS  N_k = sum_j(alpha_j^k+beta_j^k);  log Z = sum N_k u^k/k
+------------------------------------------------------------------
+  N_k (non-backtracking), k=1..8: [4.0, -10.0, 10.0, -2.0, 24.0, 68.0, 144.0, 158.0]
+  at u=0.250000000000000:  log(1/det) = 0.74706260   sum_k N_k u^k/k = 0.74704432   diff = 1.83e-05
+  (compare 38 §1's wrong Tr(B^k): N_1=4 here vs Tr(B)=4 -- non-backtracking removes the self-loops)
+
+#3  H = 3I - B_2 = Q*Q >= 0  (graph Laplacian; photon = ker)
+------------------------------------------------------------------
+  spec(H): min = -8.34e-18, max = 5.5489;  PSD = True;  photon zero modes = 1
+
+  (#2 prolate W_lambda -> gamma_n is script 23; running separately.)

@@ -1,0 +1,11 @@
+(1) G(beta,beta) = sum beta_i^2 - (sum beta_i)^2 = -e^(2*T)
+(2) pullback metric in (T, x, y):
+    g_TT = -e^(2*T)   g_xx = e^(2*T)/y^2   g_yy = e^(2*T)/y^2
+    g_Tx = 0   g_Ty = 0   g_xy = 0
+    equals e^{2T}( -dT^2 + (dx^2+dy^2)/y^2 ) : True
+(3) x -> 1-x isometry: True   inversion in |tau|=1 isometry: True
+    x -> 1-x sends (b1,b2,b3) -> (b2,b1,b3): [True, True, True]
+    inversion sends (b1,b2,b3) -> (b1,b3,b2): [True, True, True]
+(4) slice Laplacian = y^2 (f_xx + f_yy) (hyperbolic Laplacian; Maass eigenvalue 1/4 + t^2).
+    tree side: Delta = (q+1) - A on the (q+1)-regular tree; level-167 quotient H = 3I - B_2(167);
+    dictionary (receipt 97): lambda = 2 sqrt q cos(t log q)  <->  1/4 + t^2 ; photon at s in {0,1} <-> the constant function.

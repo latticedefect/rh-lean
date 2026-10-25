@@ -1,0 +1,50 @@
+{
+  "S2": {
+    "k": 2,
+    "H": 60,
+    "N": 78,
+    "n_cosets": 4,
+    "n_pairs": 2,
+    "global_D": -2,
+    "global_maxD": 6,
+    "max_imbalance": 2,
+    "mean_imbalance": 1.0,
+    "maxD_over_npairs": 3.0
+  },
+  "S3": {
+    "k": 3,
+    "H": 40,
+    "N": 990,
+    "n_cosets": 8,
+    "n_pairs": 4,
+    "global_D": -2,
+    "global_maxD": 20,
+    "max_imbalance": 12,
+    "mean_imbalance": 6.5,
+    "maxD_over_npairs": 5.0
+  },
+  "S4": {
+    "k": 4,
+    "H": 30,
+    "N": 4704,
+    "n_cosets": 16,
+    "n_pairs": 8,
+    "global_D": -16,
+    "global_maxD": 32,
+    "max_imbalance": 34,
+    "mean_imbalance": 12.0,
+    "maxD_over_npairs": 4.0
+  },
+  "S5": {
+    "k": 5,
+    "H": 24,
+    "N": 11016,
+    "n_cosets": 32,
+    "n_pairs": 16,
+    "global_D": 0,
+    "global_maxD": 94,
+    "max_imbalance": 74,
+    "mean_imbalance": 32.75,
+    "maxD_over_npairs": 5.875
+  }
+}

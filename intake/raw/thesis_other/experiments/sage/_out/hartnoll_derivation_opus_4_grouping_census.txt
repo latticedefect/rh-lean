@@ -1,0 +1,176 @@
+(G1) THE FOUR RINGS ON THE CELLS
+  METHOD 1 (receipt 108's): the Brandt self-loop signature. For a class-number-one imaginary
+  quadratic order of discriminant D the number of ideals of norm q is 1 (ramified), 2 (split),
+  0 (inert), so the signature would be the Kronecker symbol.
+    level 167 Brandt cell  0 loops(q<=13) = [1, 0, 2, 0, 0, 2]  matches D = [-4, -16]
+    level 167 Brandt cell  2 loops(q<=13) = [0, 1, 0, 2, 0, 2]  matches D = [-3, -27]
+    level 167 Brandt cell  3 loops(q<=13) = [0, 2, 2, 0, 1, 0]  matches D = [-11]
+    level 167 Brandt cell 11 loops(q<=13) = [0, 1, 0, 2, 0, 2]  matches D = [-3, -27]
+    level 167 Brandt cell 12 loops(q<=13) = [2, 0, 0, 1, 2, 0]  matches D = [-7]
+    level 167 Brandt cell 14 loops(q<=13) = [1, 2, 0, 0, 2, 0]  matches D = [-8]
+    level 263 Brandt cell  0 loops(q<=13) = [1, 0, 2, 0, 0, 2]  matches D = [-4, -16]
+    level 263 Brandt cell  7 loops(q<=13) = [0, 2, 2, 0, 1, 0]  matches D = [-11]
+    level 263 Brandt cell  9 loops(q<=13) = [0, 0, 0, 0, 2, 2]  matches D = [-43]
+    level 263 Brandt cell 10 loops(q<=13) = [1, 2, 0, 0, 2, 0]  matches D = [-8]
+    level 263 Brandt cell 14 loops(q<=13) = [0, 1, 0, 2, 0, 2]  matches D = [-3, -27]
+    level 263 Brandt cell 19 loops(q<=13) = [0, 1, 0, 2, 0, 2]  matches D = [-3, -27]
+    level 349 Brandt cell  0 loops(q<=13) = [1, 2, 0, 0, 2, 0]  matches D = [-8]
+    level 349 Brandt cell  1 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell  2 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell  3 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell  6 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell  9 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 12 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 13 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 14 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 17 loops(q<=13) = [0, 2, 2, 0, 1, 0]  matches D = [-11]
+    level 349 Brandt cell 19 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 20 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 21 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 22 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 23 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 24 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 25 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 26 loops(q<=13) = [0, 0, 0, 0, 0, 0]  matches D = [-163]
+    level 349 Brandt cell 28 loops(q<=13) = [2, 0, 0, 1, 2, 0]  matches D = [-7]
+  METHOD 1 SECOND CHECK -- the same test over q <= 61 (it already fails at q <= 97 on a longer run):
+    level 167 : cells surviving the signature test at q <= 61 : []
+    level 263 : cells surviving the signature test at q <= 61 : [0, 19]
+    level 349 : cells surviving the signature test at q <= 61 : []
+  => the loop signature is exact at q <= 13 (receipt 108's table) and breaks by q <= 97 at every
+     level: B_q[v,v] counts norm-q elements of the maximal QUATERNION order End(E_v), which strictly
+     contains the CM order.  The identification of a cell with a ring must not rest on it.
+
+  METHOD 2 (correct): the CM cells are the roots of the Hilbert class polynomial among the
+  supersingular j-invariants (Deuring).  Basis: SupersingularModule(p), same Hecke matrix spectrum
+  as the Brandt module (charpoly equality checked).
+    level 167 : dim = 15 ; SS and Brandt charpolys agree : True
+      D =    -3 (h = 1) -> SS cell [6] ; kronecker(D, p) = -1
+      D =    -4 (h = 1) -> SS cell [0] ; kronecker(D, p) = -1
+      D =    -7 (h = 1) -> SS cell [11] ; kronecker(D, p) = -1
+      D =    -8 (h = 1) -> SS cell [14] ; kronecker(D, p) = -1
+      D =   -11 (h = 1) -> SS cell [2] ; kronecker(D, p) = -1
+      D =   -12 (h = 1) -> SS cell [3] ; kronecker(D, p) = -1
+      D =   -16 (h = 1) -> SS cell [1] ; kronecker(D, p) = -1
+      D =   -19 (h = 1) -> SS cell [8] ; kronecker(D, p) = -1
+      D =   -27 (h = 1) -> SS cell [13] ; kronecker(D, p) = -1
+      D =   -28 (h = 1) -> SS cell [7] ; kronecker(D, p) = -1
+      the four rings' Kronecker symbols (D/p): {-4: -1, -3: -1, -7: -1, -8: -1}   (+1 = split at p = no supersingular cell)
+      at u = 0.007297352569283802 : total occupation Tr = 0.03186598468063850387
+      the four rings D = -4 (Z[i], EM), -3 (Z[omega], strong), -7 (gravity), -8 :
+        D =  -4  SS cell  0  occ = 0.00745909275204625476  share = 0.234076957821998055
+        D =  -3  SS cell  6  occ = 0.00015979661277115765  share = 0.005014645377277442
+        D =  -7  SS cell 11  occ = 0.01486571459091160473  share = 0.466507303631005732
+        D =  -8  SS cell 14  occ = 0.00745909279407474656  share = 0.234076959140912005
+      four-ring occupation sum = 0.02994369674980376303 ; share = 0.939675865971193236
+      all 10 class-number-one CM cells: share = 0.974865398812193695 ; the other 5 cells: share = 0.025134601187806339
+    level 263 : dim = 23 ; SS and Brandt charpolys agree : True
+      D =    -3 (h = 1) -> SS cell [17] ; kronecker(D, p) = -1
+      D =    -4 (h = 1) -> SS cell [0] ; kronecker(D, p) = -1
+      D =    -8 (h = 1) -> SS cell [21] ; kronecker(D, p) = -1
+      D =   -11 (h = 1) -> SS cell [4] ; kronecker(D, p) = -1
+      D =   -12 (h = 1) -> SS cell [10] ; kronecker(D, p) = -1
+      D =   -16 (h = 1) -> SS cell [1] ; kronecker(D, p) = -1
+      D =   -27 (h = 1) -> SS cell [3] ; kronecker(D, p) = -1
+      D =   -43 (h = 1) -> SS cell [12] ; kronecker(D, p) = -1
+      the four rings' Kronecker symbols (D/p): {-4: -1, -3: -1, -7: 1, -8: -1}   (+1 = split at p = no supersingular cell)
+      at u = 0.004836331698947993 : total occupation Tr = 0.01135990062831822821
+      the four rings D = -4 (Z[i], EM), -3 (Z[omega], strong), -7 (gravity), -8 :
+        D =  -4  SS cell  0  occ = 0.00490707590768083100  share = 0.431964685980470275
+        D =  -3  SS cell 17  occ = 0.00007017852047509392  share = 0.006177740701371212
+        D =  -8  SS cell 21  occ = 0.00490707590773265673  share = 0.431964685985032515
+      four-ring occupation sum = 0.00988433033588858104 ; share = 0.870107112666874016
+      all 8 class-number-one CM cells: share = 0.907203968331542931 ; the other 15 cells: share = 0.092796031668457055
+    level 349 : dim = 29 ; SS and Brandt charpolys agree : True
+      D =    -7 (h = 1) -> SS cell [28] ; kronecker(D, p) = -1
+      D =    -8 (h = 1) -> SS cell [0] ; kronecker(D, p) = -1
+      D =   -11 (h = 1) -> SS cell [7] ; kronecker(D, p) = -1
+      D =   -28 (h = 1) -> SS cell [27] ; kronecker(D, p) = -1
+      D =   -43 (h = 1) -> SS cell [24] ; kronecker(D, p) = -1
+      D =  -163 (h = 1) -> SS cell [14] ; kronecker(D, p) = -1
+      the four rings' Kronecker symbols (D/p): {-4: 1, -3: 1, -7: -1, -8: -1}   (+1 = split at p = no supersingular cell)
+      at u = 0.000287585375713337 : total occupation Tr = 0.00087011740588586930
+      the four rings D = -4 (Z[i], EM), -3 (Z[omega], strong), -7 (gravity), -8 :
+        D =  -7  SS cell 28  occ = 0.00057558456379867796  share = 0.661502183389462872
+        D =  -8  SS cell  0  occ = 0.00028783361078521264  share = 0.330798589751423622
+      four-ring occupation sum = 0.00086341817458389055 ; share = 0.992300773140886494
+      all 6 class-number-one CM cells: share = 0.993441437830943852 ; the other 23 cells: share = 0.006558562169056192
+
+(G2) SPECTRAL SECTORS AT 167 (control against Chapter 6 section 6.3)
+     charpoly factors: [('x - 3', 1), ('x^2 + x - 1', 1), ('x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9', 1)]
+     alpha      x = 137.035999083999997 : total = 0.03186598468063850387
+        Eisenstein(3)    = +0.02238204676730098583  share = +0.702380516140149957
+        golden orbit-a   = -0.00713913325634826530  share = -0.224036172988118593
+        wild deg-12      = +0.01662307116968578247  share = +0.521655656847968663
+        photon 3/(x-3) = 0.02238204676730098583
+     muon root  x = 206.768282708467183 : total = 0.02051883103736226732
+        Eisenstein(3)    = +0.01472260530502739022  share = +0.717516766828448227
+        golden orbit-a   = -0.00476661007445071307  share = -0.232304172970248773
+        wild deg-12      = +0.01056283580678559104  share = +0.514787406141800519
+        photon 3/(x-3) = 0.01472260530502739022
+     tau root   x = 3477.228275323682283 : total = 0.00115447758085654027
+        Eisenstein(3)    = +0.00086350111802037540  share = +0.747958325340297159
+        golden orbit-a   = -0.00028733735475989955  share = -0.248889505976127912
+        wild deg-12      = +0.00057831381759606442  share = +0.500931180635830753
+        photon 3/(x-3) = 0.00086350111802037540
+
+(G3) ATKIN-LEHNER / FRICKE SPLIT OF THE MODES
+  level 167 : W^2 = I : True ; [W, B] = 0 : True ; eigenvalues +1 : 13, -1 : 2
+    occupation on the +1 space = +0.03900511793698677177 (share +1.224036172988118620) ; on the -1 space = -0.00713913325634826530 (share -0.224036172988118593)
+  level 263 : W^2 = I : True ; [W, B] = 0 : True ; eigenvalues +1 : 18, -1 : 5
+    occupation on the +1 space = +0.02079954945656456097 (share +1.830962271334922731) ; on the -1 space = -0.00943964882824633103 (share -0.830962271334922731)
+  level 349 : W^2 = I : True ; [W, B] = 0 : True ; eigenvalues +1 : 18, -1 : 11
+    occupation on the +1 space = +0.00230581207167660559 (share +2.650001087300455804) ; on the -1 space = -0.00143569466579073629 (share -1.650001087300456026)
+
+(G4) GALOIS-ORBIT (NEWFORM-DEGREE) SPLIT
+  level 167 : total occupation = 0.03186598468063850387
+    degree  1 (mult 1) : occupation = +0.02238204676730098583  share = +0.702380516140149957
+    degree  2 (mult 1) : occupation = -0.00713913325634826530  share = -0.224036172988118593
+    degree 12 (mult 1) : occupation = +0.01662307116968578247  share = +0.521655656847968663
+  level 263 : total occupation = 0.01135990062831822821
+    degree  1 (mult 1) : occupation = +0.01472260530502739022  share = +1.296015325021993014
+    degree  5 (mult 1) : occupation = -0.00943964882824633103  share = -0.830962271334922731
+    degree 17 (mult 1) : occupation = +0.00607694415153716902  share = +0.534946946312929827
+  level 349 : total occupation = 0.00087011740588586930
+    degree  1 (mult 1) : occupation = +0.00086350111802037540  share = +0.992396097560239165
+    degree 11 (mult 1) : occupation = -0.00143569466579073629  share = -1.650001087300456026
+    degree 17 (mult 1) : occupation = +0.00144231095365623019  share = +1.657604989740216750
+
+(G5) KREIN SIGN SPLIT (sign N_a = sign lambda_a; control against 11_qm/162)
+  level 167 : N_a > 0 for  8 modes, < 0 for  7 ; sign N_a == sign lam_a : True ; sum N_a = 0.02866377470165551444
+  level 263 : N_a > 0 for 11 modes, < 0 for 12 ; sign N_a == sign lam_a : True ; sum N_a = 0.00920684747048104886
+  level 349 : N_a > 0 for 15 modes, < 0 for 14 ; sign N_a == sign lam_a : True ; sum N_a = 0.00086052329603984300
+
+(G6) EXACT PAIRWISE DEGENERACY OF THE CM CELLS' OCCUPATIONS (rational functions of u)
+     the diagonal of u B (I - uB)^{-1} is the generating function of closed walks at that cell;
+     the u-valuation of the difference of two cells is the first walk length that separates them.
+    level 167 : CM cells {-3: 6, -4: 0, -7: 11, -8: 14, -11: 2, -12: 3, -16: 1, -19: 8, -27: 13, -28: 7}
+      D =   -3 (cell  6) and D =  -11 (cell  2) : agree to O(u^4), first differ at walk length 4
+      D =   -3 (cell  6) and D =  -19 (cell  8) : agree to O(u^4), first differ at walk length 4
+      D =   -3 (cell  6) and D =  -27 (cell 13) : agree to O(u^3), first differ at walk length 3
+      D =   -3 (cell  6) and D =  -28 (cell  7) : agree to O(u^3), first differ at walk length 3
+      D =   -4 (cell  0) and D =   -8 (cell 14) : agree to O(u^5), first differ at walk length 5
+      D =  -11 (cell  2) and D =  -19 (cell  8) : agree to O(u^4), first differ at walk length 4
+      D =  -11 (cell  2) and D =  -27 (cell 13) : agree to O(u^3), first differ at walk length 3
+      D =  -11 (cell  2) and D =  -28 (cell  7) : agree to O(u^3), first differ at walk length 3
+      D =  -19 (cell  8) and D =  -27 (cell 13) : agree to O(u^3), first differ at walk length 3
+      D =  -19 (cell  8) and D =  -28 (cell  7) : agree to O(u^3), first differ at walk length 3
+      D =  -27 (cell 13) and D =  -28 (cell  7) : agree to O(u^3), first differ at walk length 3
+    level 263 : CM cells {-3: 17, -4: 0, -8: 21, -11: 4, -12: 10, -16: 1, -27: 3, -43: 12}
+      D =   -3 (cell 17) and D =  -11 (cell  4) : agree to O(u^5), first differ at walk length 5
+      D =   -3 (cell 17) and D =  -27 (cell  3) : agree to O(u^4), first differ at walk length 4
+      D =   -3 (cell 17) and D =  -43 (cell 12) : agree to O(u^3), first differ at walk length 3
+      D =   -4 (cell  0) and D =   -8 (cell 21) : agree to O(u^6), first differ at walk length 6
+      D =  -11 (cell  4) and D =  -27 (cell  3) : agree to O(u^4), first differ at walk length 4
+      D =  -11 (cell  4) and D =  -43 (cell 12) : agree to O(u^3), first differ at walk length 3
+      D =  -27 (cell  3) and D =  -43 (cell 12) : agree to O(u^3), first differ at walk length 3
+    level 349 : CM cells {-7: 28, -8: 0, -11: 7, -28: 27, -43: 24, -163: 14}
+      D =  -11 (cell  7) and D =  -28 (cell 27) : agree to O(u^3), first differ at walk length 3
+      D =  -11 (cell  7) and D =  -43 (cell 24) : agree to O(u^5), first differ at walk length 5
+      D =  -11 (cell  7) and D = -163 (cell 14) : agree to O(u^4), first differ at walk length 4
+      D =  -28 (cell 27) and D =  -43 (cell 24) : agree to O(u^3), first differ at walk length 3
+      D =  -28 (cell 27) and D = -163 (cell 14) : agree to O(u^3), first differ at walk length 3
+      D =  -43 (cell 24) and D = -163 (cell 14) : agree to O(u^4), first differ at walk length 4
+
+(F) FRAMEWORK-FRACTION SEARCH ON EVERY GROUP SHARE (denominators <= 240, tolerance 1e-12)
+    no hits at any grouping (tolerance 1e-12, denominators <= 240).

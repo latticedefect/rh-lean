@@ -1,0 +1,40 @@
+=== (a) icosian units and the orders of the elliptic elements ===
+  icosian units: 120 ; closed under multiplication: True
+  orders in I^x / {+-1} = A_5 : {1: 2, 2: 30, 3: 40, 5: 48}   (expect {1:2, 2:30, 3:40, 5:48} counting +-u; i.e. 1, 15, 20, 24 classes)
+  -> diag(eps, eps-bar) in PSL_2(I) has order 1, 2, 3 or 5: the H^5 billiard has corners of order 5,
+     which the H^2 billiard (orders 2, 3 only) does not. S = 5 is the ramified prime of Q(sqrt5).
+
+=== (b) the A_4 root lattice inside the icosians: Q_A4 = { z : z* = z-bar } ===
+  icosian units with z* = z-bar : 20   (A_4 has 20 roots)
+  FKN (5.62) simple units satisfy z* = z-bar: [True, True, True, True]
+  Gram matrix of (5.62) under the quaternion inner product:
+       2   -1    0    0
+      -1    2   -1    0
+       0   -1    2   -1
+       0    0   -1    2
+  equals the A_4 Cartan matrix up to relabelling: True
+  highest root theta = a1+a2+a3+a4 = 1/2 + (-1/4*r5 - 1/4)*j + (1/4*r5 - 1/4)*k  (FKN 5.63: (1 - tau j - sigma k)/2) ; N(theta) = 1
+
+=== (c) the framework primes in the torsion fields of the H^5 billiard ===
+      p           Q(sqrt5)           Q(zeta3)               Q(i)           Q(zeta5)
+     23              inert              inert              inert              inert
+     67              inert              split              inert              inert
+    107              inert              inert              inert              inert
+    167              inert              inert              inert              inert
+    173              inert              inert              split              inert
+    181              split              split              split              split
+    197              inert              inert              split              inert
+    263              inert              inert              inert              inert
+    349              split              split              split 2 primes, f=[2, 2]
+  Q(zeta5) has degree 4: 'inert' means one prime of residue degree 4 (p = 2, 3 mod 5);
+  '2 primes, f=[2,2]' means p = 4 mod 5 (in Q(sqrt5) split, in Q(zeta5) not fully).
+  At 167: inert in Q(sqrt5), Q(zeta3), Q(i), and Q(zeta5). Every torsion field of the rung is nonsplit.
+  HYPOTHESIS (Deuring-type, unproved here): the elliptic elements of order n of PSL_2(I) have no
+  fixed points on the level-p cover iff p is nonsplit in the field of the n-torsion; at 167 all vanish.
+
+=== (d) the six walls ===
+  FKN fig. 13: A_4^{++} Dynkin diagram = affine pentagon 0-1-2-3-4-0 with node -1 attached to 0.
+  Six simple reflections = six walls of the billiard in H^5; the pentagon is the affine A_4 (5-fold),
+  the extra node the over-extension. The isotropic point of the 7d BKL billiard (all six scale factors
+  equal) is the corner where the five affine walls meet; its stabiliser contains W(A_4) = S_5.
+  The WDW quantisation on H^5 / PSL_2^{(0)}(I) -- odd Maass forms, L-functions, primon gas -- is undone.

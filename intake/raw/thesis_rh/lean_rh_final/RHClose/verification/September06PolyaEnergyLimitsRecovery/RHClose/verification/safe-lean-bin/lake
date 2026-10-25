@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Task-local Lake guard: cached-import LSP only, with no dependency builds."""
+import os
+from pathlib import Path
+import sys
+
+toolchain = Path('/Users/tbids/.elan/toolchains/leanprover--lean4---v4.28.0/bin')
+args = sys.argv[1:]
+memory_mb = os.environ.get('RH_SAFE_LEAN_MEMORY_MB', '4096')
+if memory_mb not in {'4096', '6144'}:
+    print('Task-local Lake guard refuses an unapproved memory cap.', file=sys.stderr)
+    sys.exit(64)
+if args and args[0] == 'setup-file':
+    # Lean documents this exit code as no Lake setup: use inherited LEAN_PATH.
+    # The launcher below supplies the project's cached paths and Lean options.
+    sys.exit(2)
+if args and args[0] == 'serve':
+    # Lean's watchdog forwards worker stderr here; leanclient otherwise retains
+    # it privately and may report only a generic worker-crashed message.
+    log_name = os.environ.get('RH_SAFE_LEAN_STDERR')
+    if log_name:
+        log_path = Path(log_name).resolve()
+        log_path.relative_to(Path(__file__).resolve().parents[1])
+        fd = os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        os.dup2(fd, 2)
+        os.close(fd)
+    extra = args[1:]
+    if extra[:1] == ['--']:
+        extra = extra[1:]
+    cmd = [str(toolchain / 'lake'), 'env', '/usr/bin/env',
+           'LAKE=' + str(Path(__file__).resolve()), 'LEAN_NUM_THREADS=2',
+           str(toolchain / 'lean'), '--server', '-j2', '-M' + memory_mb,
+           '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', *extra]
+    os.execv(cmd[0], cmd)
+print('Task-local Lake guard refuses this command; dependency builds are disabled.', file=sys.stderr)
+sys.exit(64)

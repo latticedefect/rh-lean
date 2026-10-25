@@ -1,0 +1,52 @@
+YM: COMPARING T_2 (EM) AND T_3 (STRONG) AT p=167
+
+T_2 (q=2, EM):
+  Row sums: [3]
+  Trace: 4
+  Det: -27
+  Eigenvalues: [-2.5489, -2.4303, -1.618, -1.3263, -1.1893, -0.9774, -0.0682, 0.4663, 0.618, 1.5594, 1.6042, 1.8597, 2.4116, 2.6393, 3.0]
+  Ramanujan bound 2√2 = 2.8284
+  Gap Δ(2) = 3 - 2√2 = 0.171573
+
+T_3 (q=3, STRONG):
+  Row sums: [4]
+  Trace: 6
+  Det: 364
+  Eigenvalues: [-3.106, -3.0949, -1.618, -1.5418, -1.1679, -0.6984, 0.1472, 0.618, 1.0364, 1.3677, 1.7796, 2.355, 2.5584, 3.3646, 4.0]
+  Ramanujan bound 2√3 = 3.4641
+  Gap Δ(3) = 4 - 2√3 = 0.535898
+  Max cuspidal: 3.364587
+
+T_2 (EM):
+  Laplacian spectral gap λ₁ = 0.12022444
+  Deligne gap Δ(q)/(q+1) = 0.05719096
+
+T_3 (strong):
+  Laplacian spectral gap λ₁ = 0.15885323
+  Deligne gap Δ(q)/(q+1) = 0.1339746
+
+Strong backbone: σ₂(T₃) = Tr(B₃²) = 72
+  α_s⁻² = σ₂(T₃) = 72
+  α_s⁻¹ = √72 = 8.485281
+  α_s = 1/√72 = 0.117851
+
+RESOLVENT ON T₃:
+  beta=6: Tr[R]=4.366473, beta+Tr=10.366473
+  beta=8: Tr[R]=2.2607, beta+Tr=10.2607
+  beta=8.48500000000000: Tr[R]=2.011557, beta+Tr=10.496557
+  beta=9: Tr[R]=1.796835, beta+Tr=10.796835
+  beta=10: Tr[R]=1.480906, beta+Tr=11.480906
+  beta=12: Tr[R]=1.08178, beta+Tr=13.08178
+  beta=20: Tr[R]=0.493674, beta+Tr=20.493674
+
+T₃ Banach fixed point (backbone √72 = 8.4853): β* = 9.97329503
+
+T₂ Banach fixed point: β* = 137.03186703 (= α⁻¹)
+T₃ Banach fixed point: β* = 9.97329503 (= α_s⁻¹)
+Ratio: 13.7399
+
+THE FOUR CONDENSATES:
+  q=2: Perron=3.0, max_cusp=2.6393, gap=0.3607, σ₂=50, backbone=√50=7.0711
+  q=3: Perron=4.0, max_cusp=3.3646, gap=0.6354, σ₂=72, backbone=√72=8.4853
+  q=5: Perron=6.0, max_cusp=4.2069, gap=1.7931, σ₂=136, backbone=√136=11.6619
+  q=7: Perron=8.0, max_cusp=4.8062, gap=3.1938, σ₂=192, backbone=√192=13.8564

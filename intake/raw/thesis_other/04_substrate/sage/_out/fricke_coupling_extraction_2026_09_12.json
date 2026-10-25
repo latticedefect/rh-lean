@@ -1,0 +1,132 @@
+{
+  "all_pass": true,
+  "checks_passed": 27,
+  "checks": [
+    "input source matches 37-check receipt",
+    "same lift and Hermitian generator",
+    "spin-rotation and fixed-lift commutant has complex dimension two",
+    "identity and original exchange generator span the commutant",
+    "B2 is self-adjoint in its actual metric",
+    "T11 is self-adjoint in its actual metric",
+    "both weighted anti-self-adjoint extractions vanish",
+    "unweighted two-vertex asymmetry reproduces the formal lift",
+    "same extraction vanishes with weighted adjoint",
+    "assembled chapter expression equals actual T11 block",
+    "published finite bilinear is not by itself a Hermitian rest Hamiltonian",
+    "Hermitian completion contains zero target pseudoscalar coefficient",
+    "Fricke averaging does not manufacture the absent coefficient",
+    "coefficient extraction is the two imaginary chiral links",
+    "every real symmetric four-component Hamiltonian has zero target coefficient",
+    "projection extracts the specified rest coefficient",
+    "fixed exchange averages rest mass to its pseudoscalar part",
+    "fixed exchange invariance forces scalar and axial terms to vanish",
+    "three rest coefficient matrices are independent",
+    "mass eigenvalues depend only on squared magnitude",
+    "chiral phase rotation formula",
+    "chiral phase rotation norm",
+    "phase-bearing hopping supplies pseudoscalar component",
+    "link coefficient is minus hopping times sine",
+    "quarter-turn link realizes exact original generator",
+    "phase-bearing hopping norm fixes mass magnitude",
+    "internal energy offset leaves splitting and lift intact"
+  ],
+  "source_sha256": "0a1a54f48399fc045beb59bd88ab1ebece2c4299a4bbc49602b62e67ff93f6db",
+  "input_receipt_sha256": "3a2c92f884e1b76c8440e12f26df95800a8cbd1753a02722c8c4e9723a0327ed",
+  "brandt_weights": [
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1
+  ],
+  "B2_chiral_block": [
+    [
+      "1",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "0",
+      "3",
+      "0"
+    ]
+  ],
+  "T11_chiral_block": [
+    [
+      "0",
+      "0",
+      "2",
+      "2"
+    ],
+    [
+      "0",
+      "1",
+      "2",
+      "0"
+    ],
+    [
+      "1",
+      "2",
+      "0",
+      "0"
+    ],
+    [
+      "3",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "hermitian_completed_T11_rest_matrix": [
+    [
+      "1",
+      "5/2",
+      "0",
+      "0"
+    ],
+    [
+      "5/2",
+      "0",
+      "0",
+      "1/2"
+    ],
+    [
+      "0",
+      "0",
+      "2",
+      "2"
+    ],
+    [
+      "0",
+      "1/2",
+      "2",
+      "0"
+    ]
+  ],
+  "target_coefficient_from_completed_T11": "0",
+  "scope": "Exact weighted extraction and conditional fixed-lift phase selection. No physical coupling, occupied cell state, or Kerr frequency is inferred."
+}

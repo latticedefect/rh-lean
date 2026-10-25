@@ -1,0 +1,30 @@
+063: THE STIFFNESS FLOW — kappa(gamma_1) vs window
+
+  lam^2 | #primes in reach | kappa(gamma_1) | misfit(beta=0.6)
+    2.5 |        1         |    0.0054    |   5.38e-05
+    4.5 |        3         |    0.0284    |   2.84e-04
+    6.5 |        4         |    0.0756    |   7.56e-04
+   12.0 |        8         |    0.2178    |   2.18e-03
+   25.0 |       13         |    0.6449    |   6.45e-03
+
+READING: the spring constant vs the window — if kappa grows as
+arithmetic enters, the rejection of off-line configurations
+STIFFENS along the flow (the Lyapunov monotonicity, measured).
+Traceback (most recent call last):
+  File "/Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/063_stiffness_flow.sage.py", line 111, in <module>
+    json.dump({str(k): list(v) for k,v in res.items()},
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniconda/base/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Integer is not JSON serializable

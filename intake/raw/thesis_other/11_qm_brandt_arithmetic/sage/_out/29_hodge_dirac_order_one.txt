@@ -1,0 +1,18 @@
+========================================================================
+ HODGE-DIRAC D=d+d* for B_2(167): the first-order Dirac + order-one test
+========================================================================
+
+  vertices V = 15   edges E = 19   dim H = V+E = 34
+  D self-adjoint (D = D^T)? True
+  D^2|_V == graph Laplacian (deg - A)? True
+  even grading gamma^2=I? True ; gamma D = -D gamma? True
+
+  ORDER-ONE  [[D, a], b] = 0  over 40 random (a,b):
+    rep [a on V only (0-form)]: order-one held 0/40
+    rep [a on E = tail       ]: order-one held 0/40
+    rep [a on E = avg        ]: order-one held 0/40
+
+========================================================================
+ READ: which representation makes D=d+d* a genuine first-order Dirac
+ (order-one 40/40)? That is the spectral triple the EH a_2=20 sits on.
+========================================================================

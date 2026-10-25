@@ -1,0 +1,114 @@
+{
+ "constants": {
+  "x1": "299/100",
+  "T": 45,
+  "J": 45,
+  "lam": "2437/100000000000",
+  "lam_float": 2.437e-08,
+  "dps": 320,
+  "a": "0.547636693701297529412128682003",
+  "S": "0.490129071734273595856950861818",
+  "k_T": "1.96876484545063961293194393878",
+  "k_0": "-5.37218341922566558223295749745",
+  "mu": "0.98850670198209242121804221514"
+ },
+ "gate_basis_change_max_rel_dev": 5.32e-321,
+ "gate_P0": {
+  "series": 1.1090114130076363,
+  "closed": 1.1090114130076363,
+  "rel": 2.826073089109702e-17
+ },
+ "Rt_legendre": {
+  "n_pieces": 45,
+  "n_gl": 90,
+  "lam_min": 2.486862415635572e-08,
+  "lam_2": 0.001112733762491644,
+  "lam_max": 2.205458919322286,
+  "cond": 88684396.26800315,
+  "receipt_259_lam_min_block_float": 2.486862327934836e-08,
+  "rel_dev_vs_259": 3.526561759817156e-08,
+  "Ghat_cond": 177.0
+ },
+ "blockMat_entries": {
+  "max_abs": "0.104283422898",
+  "min_abs_diag": "5.99641170613e-49",
+  "M_00": "0.104283422898",
+  "M_44_44": "5.99641170613e-49"
+ },
+ "gram_entries": {
+  "G_00": "1.0952733874",
+  "G_44_44": "5.83762605507e-49"
+ },
+ "gram_monomial": {
+  "lam_min": "8.89812344927e-104",
+  "lam_max": "1.10668700437",
+  "cond": "1.24373078287e+103",
+  "log10_lam_min": -103.05070157330533,
+  "log10_cond": 103.09472638343675
+ },
+ "blockMat_minus_lam_gram_monomial": {
+  "lam_min": "8.79585444782e-104",
+  "lam_2": "2.35153615778e-100",
+  "lam_max": "0.114240564363",
+  "log10_lam_min": -103.0557219658769,
+  "psd": true,
+  "cond": "1.29880007725e+102"
+ },
+ "perturbation_budget": {
+  "eps_required_gershgorin": "1.95463432174e-105",
+  "log10_eps_required": -104.70893447965224,
+  "decimal_digits_needed_on_M00": 103.72714975724327,
+  "bits_needed_on_M00": 344.5741329811753
+ },
+ "hilbert_type_core": {
+  "lam_min": "7.55847557727e-67",
+  "lam_max": "1.36450618549",
+  "cond": "1.80526638148e+66",
+  "log10_cond": 66.25654129459123
+ },
+ "scaling_split": {
+  "a_pow_4Jm4": "9.43380733643e-47",
+  "log10": -46.02531299745435,
+  "note": "gram = 2a * D H D, D = diag(a^{2j}); log10 cond(gram) ~ log10 cond(H) + log10(1/a^{4(J-1)})"
+ },
+ "elapsed_s": 10.638535976409912,
+ "ldl_step2_cost": {
+  "pivot_max": "0.1042834",
+  "pivot_min": "1.6703327e-99",
+  "log10_pivot_min": -98.77719702844934,
+  "log10_det_blockMat_minus_lam_gram": -2229.124467902529,
+  "log10_det_gram": -2217.4588726777224,
+  "entry_digits_needed": 103.72714975724327,
+  "est_rational_denominator_digits": 108.72714975724327,
+  "est_bareiss_numerator_digits": 4892.721739075947,
+  "note": "Bareiss/LDL over QQ keeps k-th minors = det of a k x k block of the rational data; with d-digit rational entries the k-th minor numerator has up to k*d digits"
+ },
+ "legendre_basis_contrast": {
+  "lam_min": 1.8918493462298687e-10,
+  "lam_max": 0.26236037581130156,
+  "cond": 1386793173.2203772,
+  "eps_required_gershgorin": 4.2041096582885975e-12,
+  "max_abs_entry": 0.10428342289791304,
+  "digits_needed_on_max_entry": 10.394541242126229,
+  "orders_of_magnitude_easier_than_monomial": 93.33260851511704
+ },
+ "structural_identity": {
+  "lam_min_Y_over_lam_min_gram": "0.988506677612092",
+  "mu_minus_lam": "0.988506677612092",
+  "note": "the near-null direction of the monomial Gram lies in the high-degree block where blockMat reduces to mu*gram, so lam_min(blockMat-lam*gram) = (mu-lam)*lam_min(gram) to full displayed precision"
+ },
+ "sylvester_gate": {
+  "gram": {
+   "pd_at_0p9_guess": true,
+   "pd_at_1p1_guess": false,
+   "lo": "8.89812344927e-104",
+   "hi": "8.89812344927e-104"
+  },
+  "blockMat_minus_lam_gram": {
+   "pd_at_0p9_guess": true,
+   "pd_at_1p1_guess": false,
+   "lo": "8.79585444782e-104",
+   "hi": "8.79585444782e-104"
+  }
+ }
+}

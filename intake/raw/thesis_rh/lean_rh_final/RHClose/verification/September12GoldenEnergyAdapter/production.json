@@ -1,0 +1,15 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose.lean"
+  ],
+  "exit_code": 0,
+  "threads": 2,
+  "memory_mib": 6144,
+  "source_sha256": "e23b603e98393f8aaad8a9c295d6ef90a404bb948852b3b400eb27317bee0143",
+  "log": "RHClose/verification/September12GoldenEnergyAdapter/production.log"
+}

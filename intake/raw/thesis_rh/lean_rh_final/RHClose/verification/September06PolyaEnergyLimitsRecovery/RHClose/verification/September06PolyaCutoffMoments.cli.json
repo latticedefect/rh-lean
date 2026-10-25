@@ -1,0 +1,66 @@
+{
+  "date": "2026-09-06",
+  "module": "RHClose/PolyaCutoffMoments.lean",
+  "mode": "direct selected-file cached CLI",
+  "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/PolyaCutoffMoments.olean -i .lake/build/lib/lean/RHClose/PolyaCutoffMoments.ilean RHClose/PolyaCutoffMoments.lean",
+  "constraints": {
+    "single_cli_process": true,
+    "lean_num_threads": 2,
+    "memory_mib": 6144,
+    "lake_build": false,
+    "mcp": false,
+    "dependency_regeneration": false
+  },
+  "accepted": {
+    "exit_code": 0,
+    "wall_time_seconds": 8.472816084,
+    "warnings": 0,
+    "source_sha256": "202e935016cbc4698b09f2ad4aa1da15f0f236b1ac397b6ef5a966846315ca02",
+    "output": "RHClose/verification/September06PolyaCutoffMoments.cli.out",
+    "output_sha256": "02578cca2784744ed3e3f0acfb8ab88e52b1d8bf35382e03b5beb3b19fc1498a",
+    "olean": ".lake/build/lib/lean/RHClose/PolyaCutoffMoments.olean",
+    "olean_sha256": "18b8fad4d200fc3b92619ffc1533ca096c2242090dff940aaf204315f2ad53f1",
+    "ilean": ".lake/build/lib/lean/RHClose/PolyaCutoffMoments.ilean",
+    "ilean_sha256": "81f8830c67cf49b8b59f102ee33b62914f6237fa755dc0a90094378c9db62d1c"
+  },
+  "public_declarations": [
+    "RHClose.PolyaCutoffMoments.poleMoment_Phi",
+    "RHClose.PolyaCutoffMoments.poleMoment_cutoffPhi_tendsto",
+    "RHClose.PolyaCutoffMoments.eventually_cutoff_mul_eq_of_hasCompactSupport",
+    "RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_eq_of_hasCompactSupport",
+    "RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_sq_eq_of_hasCompactSupport"
+  ],
+  "axiom_audit": {
+    "query_count": 5,
+    "report_count": 5,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unexpected": [],
+    "sorryAx": false
+  },
+  "failed_attempts": [
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 22.43648325,
+      "output": "RHClose/verification/September06PolyaCutoffMoments.failed-1.cli.out",
+      "output_sha256": "b8fab46d96225a2cc3537d5ed9b256c93b80b1272bd00f1cfce44864a2cc6b34",
+      "reason": "routine proof elaboration errors in the real/complex cast, neighborhood notation, and cutoff-integrand measurability"
+    },
+    {
+      "exit_code": 1,
+      "wall_time_seconds": 7.019792167,
+      "output": "RHClose/verification/September06PolyaCutoffMoments.failed-2.cli.out",
+      "output_sha256": "c7e4fc508a5fe4f39ff51993bc2fa4c161b86f981f425594fb523e03f780bbe3",
+      "reason": "routine missing explicit top derivative order on taper_contDiff"
+    }
+  ],
+  "notes": [
+    "The accepted check used cached imports and emitted the selected module artifacts explicitly.",
+    "No full project or Gate build was run.",
+    "No MCP process overlapped the CLI check.",
+    "The compiler lane was handed back to root immediately after the accepted check."
+  ]
+}

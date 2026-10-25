@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "-o",
+    ".lake/build/lib/lean/RHClose/WeightedWeilIdentity.olean",
+    "-i",
+    ".lake/build/lib/lean/RHClose/WeightedWeilIdentity.ilean",
+    "RHClose/WeightedWeilIdentity.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 5.732211750000715,
+  "source_sha256": "37c7c9ce2237fcdcb8bec5119d11966cbf0e8ed3f6ffad4c5ba79aceda4f15ab",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

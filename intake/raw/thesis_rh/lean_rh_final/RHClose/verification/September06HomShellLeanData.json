@@ -1,0 +1,589 @@
+{
+  "active_brandt_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/BrandtData.lean",
+  "active_brandt_sha256": "006abf78e5f12c4d6a5e4ece8171220589920916b5aae81d99acefd0f6d96d55",
+  "checks": {
+    "all_HR_equal_167I": true,
+    "all_bounds_nonnegative": true,
+    "all_bounds_strictly_exclude_next_integer": true,
+    "all_hessians_symmetric": true,
+    "all_hom_basis_determinants_nonzero": true,
+    "all_lattice_norms_positive": true,
+    "all_norm_factorizations": true,
+    "all_scaled_inverse_diagonals_positive": true
+  },
+  "forms": 225,
+  "generated_certificate_cells": [],
+  "generated_certificate_facts": [
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row0.lean",
+      "sha256": "b498c39007ace0ef0b052f509c60b53c2d04efdd76e2c6226ee7f62f43896451"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row1.lean",
+      "sha256": "18f9b568f282e0cb1e11d7ac3c7b161b49fb35003953696ab4d51e5df7588979"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row2.lean",
+      "sha256": "39dec9d9f6afbe752bd4d0eed3036943ec06220bac13e4ef203ce781d290ccdf"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row3.lean",
+      "sha256": "d96d51b16971d8bd2ecb232e81cf98808af4db654db34cd7588b9d55bacf2fd6"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row4.lean",
+      "sha256": "a06199f2d50663bca0c08da8148c001fd34ce32f6620536e665717a16160e16c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row5.lean",
+      "sha256": "98cc4f4395823219a2c3734665765dbbff47a5889eddbbb5bc45da417735cf22"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row6.lean",
+      "sha256": "bf5d84b6f73ad2caef3d904a798db2eb9ea6814e0d57e23111f948ccb7260823"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row7.lean",
+      "sha256": "bed9952bfc69ac4fdb668bc61c62c3ce569f17da99737dfadc110137eee18c5e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row8.lean",
+      "sha256": "66a6156e8c3200331b357e1010f4248a31e2d694c13f3a1b73b4b07f8b072e4e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row9.lean",
+      "sha256": "fde353de253bae8bf230d6a72c6f701e2a633ab46b021d1f83b5c612e7762757"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row10.lean",
+      "sha256": "0738133a850683d03d4cd9dd5cb2a1ca629a4918a4199ce88dd8eb218c04fccc"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row11.lean",
+      "sha256": "d53387d02f1080962bb6437d65286f36cc717a56f07f554c476e6bbfa42a7ed5"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row12.lean",
+      "sha256": "3a3f66ddab23b0f49d250c7644748be215bb5c040c4e1df50f60e5f18d676c94"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row13.lean",
+      "sha256": "8a2d009edb8d6cc2d2b2fa839345902e2054b678ee22764b3d5b4ef266e2475b"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert0Row14.lean",
+      "sha256": "8c406e719023c997930858b337cce3945156f106072b0a5e3d830ca16178c819"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row0.lean",
+      "sha256": "462437a7ca84cf76282b74f380a58f15b9c0dc331fac04faf5ca04270e7887b7"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row1.lean",
+      "sha256": "9ff2146c303d2e8febc4d97062ac4c6a76ece9d9dade3fd7d77ff07f33a04889"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row2.lean",
+      "sha256": "eb7c115d53e76287fbec724eb43fcacaaef60195aa5b88ab5ffe9cd90a670792"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row3.lean",
+      "sha256": "cc99e373c012ecc075c5a2caaec7f7e5b7253e03be6031a570e004026e97a457"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row4.lean",
+      "sha256": "b697228e073109e83e52560dea54d7253ce1e2023dbfa67836afcef3acc0f5cc"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row5.lean",
+      "sha256": "0bcfceafb09123939c138190be89e6b0e9fcda5b813d23ab49b94289f8adc207"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row6.lean",
+      "sha256": "76b5b1b44d44ca6d1fe435dcfaea352809ba5d5c6f5f4e198dbc63c1cda1af4f"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row7.lean",
+      "sha256": "e7f4134e789aac07f076b1e2ee98de587792f5ad634eb0ae8847347b88b81815"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row8.lean",
+      "sha256": "eb5d085bb4a42f790a390a7818dfc9ddd33c80c8ceaf34e3106f66c5c6cef7a7"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row9.lean",
+      "sha256": "2cedbfe5b404246988e4c5c2cd5046341e9cee24713216ccefb31baa02b63142"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row10.lean",
+      "sha256": "b4f1568baf3e3a25d97eba1139c3f9f9147e89aadd5a4a7044312d62570921bb"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row11.lean",
+      "sha256": "293ca58f7c63157131c6982cf77a005057fc4f07f678e3ac7e96a9845156d024"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row12.lean",
+      "sha256": "1c0add231d9ca9dd630cf946fa6556d61c79b7df2391459602838a5c10f4101d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row13.lean",
+      "sha256": "f314947e0ca704401bd786f0748b700f057439ef42ac9ce439f7278deafa574a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert1Row14.lean",
+      "sha256": "2801650179ead7e23fc94dc42f20d47bbba4619cd9254e248804e2249a7fc411"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row0.lean",
+      "sha256": "6eb5291fa87833f78bfcdcd33791505e3cb17c79ce354002781d9f3f62d87485"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row1.lean",
+      "sha256": "31ab0770e17ac4bf990c50fd4102d02fbac4a4b426dcb127aaff7e44f7f81483"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row2.lean",
+      "sha256": "64562b9ec1cb8faec1f5a3b25311e140815c6c742086f2caf151cc9e8515571e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row3.lean",
+      "sha256": "3665e1bab772e2ceade8ffbe43dc91442157593fd2c526933efd8ba95392d428"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row4.lean",
+      "sha256": "47e8855d8e7a61b5d8a08a1d1aec39aa6212aede759fa4f0bc6af72d7011621a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row5.lean",
+      "sha256": "6cdbcc380fbb12f064e61ec379b4d2a865a8792649301b75d7f97cac52e7057d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row6.lean",
+      "sha256": "5c44c95597654c0b6d979899589273877c614bdac6b079c646104c253e3243ec"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row7.lean",
+      "sha256": "34834b16665dc8c86c3fcddf273204d14ea366253c2e29712859ef1b8e268025"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row8.lean",
+      "sha256": "cce7e004646e45a6dfa46d29651ad42c66ad8a5d6d69fe60d6ea5f85d9b54280"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row9.lean",
+      "sha256": "bb456f4bb9a0631456767d97518b3150b73cbe0a26768ab1334cd0b324bf4c9d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row10.lean",
+      "sha256": "d77e915608c2fd852ca0ef8781d4902d4bc2ea6f7a800ffb133f55b53966f840"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row11.lean",
+      "sha256": "58021f46d680a72f76edd6510ccdae9bb432f152bfa74073f1be3ddfbff74c95"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row12.lean",
+      "sha256": "dfdf89504f14b3356bfa9bfa18eadb0d88c6d8ea2f6a5015ba1218853bd183be"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row13.lean",
+      "sha256": "9f8098ea2e4826a759a9d8d21eb75f58ecd91206b95feef7caa7d900e69edfb7"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert2Row14.lean",
+      "sha256": "99aa391f636c81cd19500606fb321d182a9eab833da95e3fcff9e04be37d664d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row0.lean",
+      "sha256": "aa4566be7f735a55f9e0cbac216e5f3873a3d19c640ac4342b66f955d59255fa"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row1.lean",
+      "sha256": "36adeaebf4e0eb09f964273b8aced12b9933cf902d34de788906ab3038ba7052"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row2.lean",
+      "sha256": "da4e5af916b1d2e265342c941ddcd504b7a93c78017d8c85714f005e80a3b596"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row3.lean",
+      "sha256": "2fd07936bfefa203a3be328632e9e72741ab31fd31693817801c0ae45820c666"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row4.lean",
+      "sha256": "21bf397fc7b51918c7b9a0a20e23806c8005ba32441600439fec23ead816455c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row5.lean",
+      "sha256": "c2305d3d19d94b6b4985d5f541ed4794b351050592705ab8ef517488d1eba1f7"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row6.lean",
+      "sha256": "615b8e922a1d47c618bc52f6496b500ed5e76ba7e51aa0911f5ed0e10de10e77"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row7.lean",
+      "sha256": "1f28ef708f3bec19251917e866aec1d3ea5ed9f4cc893bba6698dd886dad8ece"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row8.lean",
+      "sha256": "fdda8050ab53e7d1d8f39a5e9ed1eb90cf32dbd274eb9f1a6c4387fa239e134c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row9.lean",
+      "sha256": "430bb3048584b6c1819acf9e5ea3016cf07785ee40177551095f16e63a05cbbd"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row10.lean",
+      "sha256": "81382add5c26afd1fefc0489b3555dd72d41f73527a2de3a5a8e2e69bf4dc5ee"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row11.lean",
+      "sha256": "c608aa35d0ac1c509c19c180f70c4d70873f7888da844819142d44665840479d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row12.lean",
+      "sha256": "92f171fd29a5d8c71ee3f902138b76071c08fbdebcad75ca5d98afee26f2a15d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row13.lean",
+      "sha256": "eeda9b166879f1bcf5dbc458ca760f5d524f4b72db96a8085bee3209d9928389"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert3Row14.lean",
+      "sha256": "5216f31387a407d73e40410a870b8ff97a6c89346222f5539e48353c44bd871c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row0.lean",
+      "sha256": "bb192e9214af71a98f6d35b73c3ef55184e3982e1dde3bfe81c75c2f008b48f1"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row1.lean",
+      "sha256": "c30e55bcc43213b111b930503c16f77bf670400aeb7e90f91587a81795cb3594"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row2.lean",
+      "sha256": "129a4d236a211b0dda2c9210cb87eea6ad8f9887495f2f927a19c3534178688d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row3.lean",
+      "sha256": "7089a9ecaeecd44c0ec3218c3453121adbd72bc59aee583fd95926629cba547a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row4.lean",
+      "sha256": "83994fede5a3f648efc8dc5dba6fc5014e4d629b0ec9148260d634e4aa144c96"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row5.lean",
+      "sha256": "b34379d84e63b66ba70b4433e2dd36fbe588fe4e338bcfe9d536fa198706a883"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row6.lean",
+      "sha256": "6abb383156aedc89fa6938e27a16f58f1dcb6a4897190a45b1b37bc731bf0b1e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row7.lean",
+      "sha256": "1aa0d3906e5fec825f93a9e1b19b2d7394219883eda186f74866e7e7e8de2d0e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row8.lean",
+      "sha256": "e3355e73a8d37da3ca8fe548de5614fd884c44d4d7b0334058cf0fa67bba1ed1"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row9.lean",
+      "sha256": "f8c9e068674f785d6adec3949106e479684b19faab625b0c0278f9645f126253"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row10.lean",
+      "sha256": "86552ae757b6190a3743e65e66d46668fabdb458b5722a3d89a86eaff10f75ad"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row11.lean",
+      "sha256": "d62d0c8851d89418126b744532875879850f830ec98cdc99179111f36b0b6bfd"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row12.lean",
+      "sha256": "92f412148d35f1dd76273c26c304181ecda79a7791647f3a1fea6405c8b4e218"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row13.lean",
+      "sha256": "03aef65f73bd863a1d7c447f52d16144a66da328c5f5807561b3cd86d3407700"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert4Row14.lean",
+      "sha256": "93533d24d4184d4504078f0523886cc7e1c316e326c54c3cc517185c9a571873"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row0.lean",
+      "sha256": "69d637314fbe553aed9fff632b845cc0f04b1c47287621f63affa11f40029fe8"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row1.lean",
+      "sha256": "593267dc2566f2de750273d005209f986e6884f347605944896d6bfeb3ac11bc"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row2.lean",
+      "sha256": "56472131a70a9e0740c8b10b53710b5bb20a25e7670b1407febf717a09afb3e1"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row3.lean",
+      "sha256": "328c578fd740da4eb1d0bdf7d734eeb18993199058e0acaee016cfe4cccd2f58"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row4.lean",
+      "sha256": "080dc29c7774a9745b6d8f242510e8eb12180353a4d67a90acdaee4a4aa99a1c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row5.lean",
+      "sha256": "7d998923f8b6f30f418ae91938f98436b341289f471ef63ff8bc7561eae2b220"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row6.lean",
+      "sha256": "0c14804d3fc42a8d8c0f108aa72aae833422cc3b08bb817540281b9863e9834d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row7.lean",
+      "sha256": "527383c70e89199bb6c0c6d531e988263c8dd8c043f5fda2c6aef3ab64630e69"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row8.lean",
+      "sha256": "b6c6304abb24c4539a68f19c7588b9f8d591e426888f86690019f8734dede665"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row9.lean",
+      "sha256": "a871518af2aee78515a7270f8fdb4fe2a0c758d946750ce2b2a8e011a5e60b38"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row10.lean",
+      "sha256": "e6a402997caeb0087c9c0df6db05698b6e1ee0a06e8740996106763158ff3565"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row11.lean",
+      "sha256": "5abeb7f8d9e919ddc6b4d0938b55ae3a66e990decf1d56ad7576a0626b499e5e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row12.lean",
+      "sha256": "79960ef7fc0ad7d09b73e0214af796e663273e9ab02bd0a834ca089381409902"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row13.lean",
+      "sha256": "80e65fb28d04d4d7d949df424bbf2fc4013d5a17eda883f82038929b6f38b4a6"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert5Row14.lean",
+      "sha256": "c0a9d9d3d66f27239c49251e562af6be0fe72f558975edb7600c67c66426aadd"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row0.lean",
+      "sha256": "d7dcc2688cd3f46d3dd266ac2031fe102021c8c6c51cadef4febfb1fe4bbb26c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row1.lean",
+      "sha256": "fd5c6ef666ab1acba62257ea39c422b0f6d34d91b5432b5e31ddad706e38a5a9"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row2.lean",
+      "sha256": "f358792031d6de9e1a120a97c6e78bec799126f68ae4eb3c1eddbe3e7286f617"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row3.lean",
+      "sha256": "b60f30f24ad2d824bb50ed683367cfa54ef4dcc87f8177b7eaf044d37984548a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row4.lean",
+      "sha256": "60017f137fad88813cac3f6c56d5b7470eef30a6bc532d26b983b4bcec44e13d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row5.lean",
+      "sha256": "8e2bca49920ca3ff96f1c5f3ab768d7139b3cde49dcae234332ca2f3425a67ee"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row6.lean",
+      "sha256": "b830fec48e281a7f5f46e470f8c831e4ba1806de96e8f0429b99b4dd436d713a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row7.lean",
+      "sha256": "d4b46e03a33ffde308cfe46381a05d48d814ad62a432e264f8506ec397747151"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row8.lean",
+      "sha256": "130f4a8d38195b54aa2680fefe4697a03810a403c9b52dabb979ce7f3ba968ad"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row9.lean",
+      "sha256": "a7bc6810a13d7e816979bb9c327294893aace4ea7e01e1ea52f01c2e5e67d5c2"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row10.lean",
+      "sha256": "605273fdc74596a132e327b8e17b5a333f84cf868be953920a6d64945a720f6b"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row11.lean",
+      "sha256": "594c5c53289ae393daf249bfa5ef116981ede256184bdb6f38ae6e5e08562b71"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row12.lean",
+      "sha256": "cca6238e29df94dbde7473dde808ccf1b5ce2b3f54e0730b2a7e5d70ee62f91d"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row13.lean",
+      "sha256": "fb6fbdeff5161b2bd0f3d7d8dc6fa8fcd7eb1e7ee19381ab4969e80cc2b338bc"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert6Row14.lean",
+      "sha256": "5962fab6fdaba9ac41b394c945271302e162d8f095cfb7bae817c540cd93806c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row0.lean",
+      "sha256": "3f406e5572197fe7d89600d71b36167423b5fbb3f6d7da74efc823090893ed51"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row1.lean",
+      "sha256": "41afa72dd18a1b65e7b42fbc291b9e83c45b1a48571af9a85b9f1ac60e0757d6"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row2.lean",
+      "sha256": "10a6d5d681a2091976d85454ac8a4fa72041414faaff0d10b96f39e270256929"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row3.lean",
+      "sha256": "44cf893d5f502e8dba5507a3be28eed3ae4d2fb2468e67dd15aff23d8d2cafcc"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row4.lean",
+      "sha256": "7e96856d6e3194eb1163c5b356e604c47a7dd4dcebff17657dcf3ee4e2278669"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row5.lean",
+      "sha256": "ec92c08f90024bfdf0db1ca4597df9dabd0e291f044f7baeb9525c74e4b0a039"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row6.lean",
+      "sha256": "3f5251081c64e82049d92e48e285078742f42546b75a7f6c015f7ac6e65c4b5a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row7.lean",
+      "sha256": "d362c94004227d10810d368ca409de14e5297219a48c7cf2eeae5c061a28f481"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row8.lean",
+      "sha256": "5f1904ee53a3e0df1a4a2ffe7d5110b35fdee0015fdc88f7840c857542f78717"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row9.lean",
+      "sha256": "745e639993e4402f6ad91a8b4729927835bf91ee15059d9e5c4cdc72e6609088"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row10.lean",
+      "sha256": "36b6cf6d42216b6f1128d8c7d2ebce8ef49b6c68eedabb3f4254b84875d1190a"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row11.lean",
+      "sha256": "6ccf612a92340516a7292be25e76faa2a810740bebd3e2494706a843bb44d26e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row12.lean",
+      "sha256": "312bec1b8f2e20f74efb49fd298060ae3cc44cef70aa328bfaa994b8a69505d1"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row13.lean",
+      "sha256": "828ce48cf14e938644e2908de8f27454a2161d69c8eecd6010744a1831ac233c"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Cert7Row14.lean",
+      "sha256": "d729fc22bdb013b9ad41106ac6793395b9bcf6ff6f29b2969ad63971512de8b2"
+    }
+  ],
+  "generated_certificate_rows": [
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row0.lean",
+      "sha256": "6e902b75f3c361f2ef17b1ddfd58ff1320460bf0c60520055144152903c8504b"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row1.lean",
+      "sha256": "b31ec728709b3dff45b6408225b6cddcbfecade5ef3ebd659e67da3894b6a813"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row2.lean",
+      "sha256": "c0ae10f2e22abb944bf60022f2f8f06ab76fe4ff338323d4db3f03268217067e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row3.lean",
+      "sha256": "d82b05adbc91198d885ed28102b9eff68806599791b08b203c9aa4cce175d746"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row4.lean",
+      "sha256": "bf88f609ba32e1df7be2d233ef2781a6ab9e477a054e9fe1b4ff90ddc4854c64"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row5.lean",
+      "sha256": "593d56e66f1dd299af46fac50c13b9e6131e6c65f201da7df7a7c79d98726a68"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row6.lean",
+      "sha256": "2ac3ed2a708d0524dc71d53bb2d89f2e34fb3bfaefc8c32eafd1102d6409ae7e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row7.lean",
+      "sha256": "df5069026a93aa3ef134113ea3d4380645de18b78377a2ff0157bcb65fbb2919"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row8.lean",
+      "sha256": "242b4922f9b283a99eae5779fbfbde69a053568e5ad399f05cd2bc89f74e502f"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row9.lean",
+      "sha256": "a8adab54cf0cbeb7d481daae47589807b73af633c3a9c171805dcd30a3d30409"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row10.lean",
+      "sha256": "d17a94935ba8d3856383bd38fe9d528f4d80bdee10acd9a42766ce6cf487f1a0"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row11.lean",
+      "sha256": "916cc6b6393aaaee32dba11eab158c820b6155aee13f3fc527635cb202ea6ce6"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row12.lean",
+      "sha256": "08cc35daf228f0914c00214484b79f8da5db0ce5ec44681b1c41efbd32698249"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row13.lean",
+      "sha256": "ee131975d4a28c5a8692bd2c37f9742a6b2b7d02986c51de5e947c71cfdb8e0e"
+    },
+    {
+      "path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Row14.lean",
+      "sha256": "7cc7cc20c051d35f346050f63b568b72e8813765c94587fd8728130afb85dd38"
+    }
+  ],
+  "generated_lean_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellData167.lean",
+  "generated_lean_sha256": "ab903bd7e9b31cc4a32df3cda124ea082f37f2b21c360733d12c51bec5a04676",
+  "generated_types_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/September06HomShellData167Types.lean",
+  "generated_types_sha256": "498e21aff881bd9e8181fb7b56f8fb821fb39c3e647475e4c0aac2c49b6b3187",
+  "generator_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellLeanData.py",
+  "generator_sha256": "f39808586f7205eddda9299f9ebbcc8b654d7a7a1b2e7194fc8f76f97f6f0050",
+  "lean_compilation": "not run",
+  "public_names": [
+    "normWeight",
+    "normDiagonal",
+    "hessian",
+    "scaledInverse",
+    "homBasis",
+    "latticeNorm",
+    "coordinateBound",
+    "hessian_symmetric",
+    "hessian_mul_scaledInverse",
+    "latticeNorm_pos",
+    "hessian_basis_factorization",
+    "scaledInverse_diagonal_pos",
+    "homBasis_det_ne_zero",
+    "coordinateBound_nonneg",
+    "coordinateBound_tight"
+  ],
+  "root_crosscheck_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellRootCheck.json",
+  "root_crosscheck_sha256": "957dac3b208730cf7bb6f7450ae81e125d6fe1653ee37cb1741ed78347f80246",
+  "schema": "September06HomShellLeanData/v1",
+  "source_export_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellExport.json",
+  "source_export_sha256": "392f517792b7036c60fdde6a5f2b6b1252589c96720de47139a954fd242eee38"
+}

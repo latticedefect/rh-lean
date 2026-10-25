@@ -1,0 +1,42 @@
+{
+  "scope": [
+    "thesis_final/16_riemann_hypothesis/",
+    "thesis_final/14_number_theory/",
+    "thesis_final/experiments/sage/ch14_number_theory/"
+  ],
+  "date": "2026-09-06",
+  "method": "Filtered saved no-ignore file scan; Lean byte hashes and comment/string-masked declaration regex. No compilation.",
+  "excluded": [
+    ".git",
+    ".lake (including package checkouts)",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".cache",
+    "verification",
+    "compiled Lean/Python objects"
+  ],
+  "file_paths_indexed": 10088,
+  "lean_file_copies": 3295,
+  "unique_lean_byte_contents": 1681,
+  "exact_duplicate_groups": 910,
+  "mechanical_declaration_rows_including_duplicates": 19686,
+  "lean_copies_by_tree": {
+    "thesis_final/14_number_theory/rh_proof": 879,
+    "thesis_final/16_riemann_hypothesis/lean": 7,
+    "thesis_final/16_riemann_hypothesis/lean_2": 17,
+    "thesis_final/16_riemann_hypothesis/lean_clean": 728,
+    "thesis_final/16_riemann_hypothesis/lean_rh_final": 1575,
+    "thesis_final/16_riemann_hypothesis/lean_rh_v428": 89
+  },
+  "limits": [
+    "A path or declaration indexed is not a theorem body inspected.",
+    "Regex names are unqualified as written and are navigation aids, not Lean parser output.",
+    "Byte equality establishes identical source, not compatible toolchains or proof dependencies.",
+    "Semantic duplicates and dependencies in excluded .lake checkouts need separate inspection.",
+    "Saved experiment outputs are indexed, not rerun or all reviewed."
+  ]
+}

@@ -1,0 +1,30 @@
+{"part": "a", "p": [-1, -1, 0], "deg": 4, "nbr_sum": [-2, -2, 0], "equals_2p": true}
+{"part": "a", "p": [-1, 0, -1], "deg": 4, "nbr_sum": [-2, 0, -2], "equals_2p": true}
+{"part": "a", "p": [-1, 0, 1], "deg": 4, "nbr_sum": [-2, 0, 2], "equals_2p": true}
+{"part": "a", "p": [-1, 1, 0], "deg": 4, "nbr_sum": [-2, 2, 0], "equals_2p": true}
+{"part": "a", "p": [0, -1, -1], "deg": 4, "nbr_sum": [0, -2, -2], "equals_2p": true}
+{"part": "a", "p": [0, -1, 1], "deg": 4, "nbr_sum": [0, -2, 2], "equals_2p": true}
+{"part": "a", "p": [0, 1, -1], "deg": 4, "nbr_sum": [0, 2, -2], "equals_2p": true}
+{"part": "a", "p": [0, 1, 1], "deg": 4, "nbr_sum": [0, 2, 2], "equals_2p": true}
+{"part": "a", "p": [1, -1, 0], "deg": 4, "nbr_sum": [2, -2, 0], "equals_2p": true}
+{"part": "a", "p": [1, 0, -1], "deg": 4, "nbr_sum": [2, 0, -2], "equals_2p": true}
+{"part": "a", "p": [1, 0, 1], "deg": 4, "nbr_sum": [2, 0, 2], "equals_2p": true}
+{"part": "a", "p": [1, 1, 0], "deg": 4, "nbr_sum": [2, 2, 0], "equals_2p": true}
+{"part": "a_summary", "identity_holds_all": true, "c": 2}
+{"part": "b", "lambda": "4", "multiplicity": 1}
+{"part": "b", "lambda": "2", "multiplicity": 3}
+{"part": "b", "lambda": "0", "multiplicity": 3}
+{"part": "b", "lambda": "-2", "multiplicity": 5}
+{"part": "b_summary", "degree_mode": 4, "dipole_eigenvalue": 2, "linear_all_eigen": true, "linear_space_dim": 3, "A1_eq_4": true, "Adip_eq_2dip": true}
+{"part": "c", "level": 2, "count": 3, "vertices": [[0, 1, 1], [1, 0, 1], [1, 1, 0]]}
+{"part": "c", "level": 0, "count": 6, "vertices": [[-1, 0, 1], [-1, 1, 0], [0, -1, 1], [0, 1, -1], [1, -1, 0], [1, 0, -1]]}
+{"part": "c", "level": -2, "count": 3, "vertices": [[-1, -1, 0], [-1, 0, -1], [0, -1, -1]]}
+{"part": "c_summary", "zero_set_is_A2_hexagon": true, "n_zero": 6, "n_north": 3, "n_south": 3, "antisymmetric": true}
+{"part": "d", "ratio": "1/2"}
+{"part": "e", "s": "1", "min_d2": "2", "degrees": [4], "dipole_is_eigenvector": true, "lambda": "2"}
+{"part": "e", "s": "3/4", "min_d2": "17/12", "degrees": [2], "dipole_is_eigenvector": true, "lambda": "0"}
+{"part": "e", "s": "1/2", "min_d2": "1", "degrees": [2], "dipole_is_eigenvector": true, "lambda": "0"}
+{"part": "e", "s": "1/4", "min_d2": "3/4", "degrees": [2], "dipole_is_eigenvector": true, "lambda": "0"}
+{"part": "e", "s": "0", "min_d2": "2/3", "degrees": [2, 4], "dipole_is_eigenvector": true, "lambda": "-2"}
+{"part": "f", "shape": "icosahedron t=phi", "nV": 12, "min_d2": "4", "failures": 12}
+{"part": "f", "shape": "cuboctahedron t=1", "nV": 12, "min_d2": "2", "failures": 0}

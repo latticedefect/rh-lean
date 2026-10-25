@@ -1,0 +1,19 @@
+B_2(167) bridgeless block: cycle double cover (cdc_proof.pdf construction)
+block: V=14  E(non-loop, mult)=21  loops={0: 1, 14: 1}
+reduction: loop at 0: 1-cycle taken twice; loop at 14: 1-cycle taken twice; suppress 0: parallel pair -> cycle [0, 1] taken twice; suppress 1: edges 2+3 -> edge 21=(2,3); suppress 9: edges 4+18 -> edge 22=(2,10); suppress 14: edges 19+20 -> edge 23=(10,13); split 2: edges [5, 6] -> new vertex s24, virtual edge 24; split 2: edges [7, 21] -> new vertex s25, virtual edge 25
+cubic reduction: V=12 E=18, flow tries=1
+double cover on non-loop edges: True
+loop edges covered twice each: True
+faces (non-loop): 9, lengths [2, 2, 2, 2, 3, 4, 6, 10, 11]
+loop faces (1-cycles): 4
+families {s or 'reduction': lengths}:
+  (0, 0, 0) : [2]
+  (0, 0, 1) : [3, 4]
+  (0, 1, 0) : [2]
+  (1, 0, 0) : [11]
+  (1, 0, 1) : [10]
+  (1, 1, 1) : [6]
+  reduction : [2, 2]
+Euler characteristic V - E + F:
+  non-loop convention : 14 - 21 + 9 = 2
+  with loops          : 14 - 23 + 13 = 4

@@ -1,0 +1,161 @@
+{
+  "date": "2026-09-08",
+  "scope": "Existing canonical gravity, sheet and boundary calculations; final runs successful",
+  "named_checks": 514,
+  "runs": [
+    {
+      "source": "thesis_final/04_substrate/sage/184_tetrahedron_rides_jitterbug_compression.sage",
+      "exit_code": 0,
+      "seconds": 2.75,
+      "source_sha256": "84226e9425ecfae339500c520a169fad13395f074c7c713a3e2fbd16e7084fa6",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/184_tetrahedron_rides_jitterbug_compression.log",
+      "checks": {
+        "count": 54,
+        "passed": 54
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/185_tetrahedral_quark_kerr_newman_breaking_limit.sage",
+      "exit_code": 0,
+      "seconds": 1.98,
+      "source_sha256": "cc15752c09655f4c3701f8687158b74d2102a04ede26c94c3facc014961268ba",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/185_tetrahedral_quark_kerr_newman_breaking_limit.log",
+      "checks": {
+        "count": 33,
+        "passed": 33
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/186_tetrahedral_sheet_black_mirror_parity.sage",
+      "exit_code": 0,
+      "seconds": 1.87,
+      "source_sha256": "471e7b5744dadc045643aa2aa51a3d284951b2abdb9fe4d916a3c4987774eaff",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/186_tetrahedral_sheet_black_mirror_parity.log",
+      "checks": {
+        "count": 18,
+        "passed": 18
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/187_turok_face_brandt_intertwiner.sage",
+      "exit_code": 0,
+      "seconds": 2.09,
+      "source_sha256": "1930cfaab70bffaa8436cc0b2a133229f23f97951c74b9781131b63f0f4e9e25",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/187_turok_face_brandt_intertwiner.log",
+      "checks": {
+        "count": 44,
+        "passed": 44
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/188_pentagonal_hexagonal_cubic_sheet_selection.sage",
+      "exit_code": 0,
+      "seconds": 2.25,
+      "source_sha256": "f039e616789d011dd51c6bbb51134444ebcab6304240dc4a3d637ec2350f1ca0",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/188_pentagonal_hexagonal_cubic_sheet_selection.log",
+      "checks": {
+        "count": 40,
+        "passed": 40
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/spacetime_endpoint_rank_and_shear_audit.sage",
+      "exit_code": 0,
+      "seconds": 1.97,
+      "source_sha256": "3eeb3db3ae6a8d7534d2698be4e7d7fff5e11f3175e9061e0d64e75363e95db7",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/spacetime_endpoint_rank_and_shear_audit.log",
+      "checks": {
+        "count": 43,
+        "passed": 43
+      }
+    },
+    {
+      "source": "thesis_final/04_substrate/sage/continuous_sheet_soft_mode_audit.sage",
+      "exit_code": 0,
+      "seconds": 3.77,
+      "source_sha256": "d5422a90d293b1ed3f1d15fc314333d177fc244d038ddcd09ba31e266e6a6d6b",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/continuous_sheet_soft_mode_audit.log",
+      "checks": {
+        "count": 36,
+        "passed": 36
+      }
+    },
+    {
+      "source": "thesis_final/11_qm_brandt_arithmetic/sage/181_gravity_q7_projection_audit.sage",
+      "exit_code": 0,
+      "seconds": 2.41,
+      "source_sha256": "4dc563b7426cea00edde40a5a29515f2f0bad01f22405508ea23a3318da5b881",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/181_gravity_q7_projection_audit.log",
+      "checks": {
+        "count": 63,
+        "passed": 63
+      }
+    },
+    {
+      "source": "thesis_final/11_qm_brandt_arithmetic/sage/182_e8_bridge_and_field_equation_obstruction.sage",
+      "exit_code": 0,
+      "seconds": 2.88,
+      "source_sha256": "62d437d8cc848eda8f2f84d8fdeb0006c5a7c45687d6417a736aab26429737e2",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/182_e8_bridge_and_field_equation_obstruction.log",
+      "checks": {
+        "count": 35,
+        "passed": 35
+      }
+    },
+    {
+      "source": "thesis_final/12_cosmology_gravity/sage/25_gravity_depth_and_the_two_place_height.sage",
+      "exit_code": 0,
+      "seconds": 2.35,
+      "source_sha256": "063124e063703f568cb0863c2ad878534eef82a6e5e925d237e06e546921886d",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/25_gravity_depth_and_the_two_place_height.log",
+      "checks": null
+    },
+    {
+      "source": "thesis_final/notes/Turok Correspondance/notebooks/170_boundary_correlator_comparison.sage",
+      "exit_code": 0,
+      "seconds": 2.15,
+      "source_sha256": "f78394473475bfa401172551d9d15e2a2b8a4a794624b2a0496141552474ae14",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/170_boundary_correlator_comparison.python-mode.log",
+      "checks": {
+        "count": 127,
+        "passed": 127
+      },
+      "initial_attempt": {
+        "exit_code": 1,
+        "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/170_boundary_correlator_comparison.log",
+        "cause": "Incorrect Sage preparsing of a Python-mode script; rerun using documented sage -python invocation."
+      },
+      "invocation": "sage -python SOURCE"
+    },
+    {
+      "source": "thesis_final/notes/Turok Correspondance/notebooks/finite_floor_free_boundary_scalar_shear_diagnostic.sage",
+      "exit_code": 0,
+      "seconds": 0.46,
+      "source_sha256": "0d4a6bfec37cd14eead41746b2edd7515b494699dbfc022f9013c70230cb605c",
+      "source_unchanged": true,
+      "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/finite_floor_free_boundary_scalar_shear_diagnostic.python-mode.log",
+      "checks": {
+        "count": 21,
+        "passed": 21
+      },
+      "initial_attempt": {
+        "exit_code": 1,
+        "log": "/private/tmp/turok-gravity-sheet-checks-e3jvetei/finite_floor_free_boundary_scalar_shear_diagnostic.log",
+        "cause": "Incorrect Sage preparsing of a Python-mode script; rerun using documented sage -python invocation."
+      },
+      "invocation": "sage -python SOURCE"
+    }
+  ]
+}
+

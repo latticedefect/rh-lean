@@ -1,0 +1,109 @@
+{
+ "fixed_points": [
+  {
+   "element": "S",
+   "order": 2,
+   "fixed_point": "1.0000000000000000000*I",
+   "fixed": true,
+   "j": "1728.000000"
+  },
+  {
+   "element": "TS",
+   "order": 3,
+   "fixed_point": "0.50000000000000000000 + 0.86602540378443864676*I",
+   "fixed": true,
+   "j": "0 (|j| = 2.44e-124)"
+  },
+  {
+   "element": "ST",
+   "order": 3,
+   "fixed_point": "-0.50000000000000000000 + 0.86602540378443864676*I",
+   "fixed": true,
+   "j": "0 (|j| = 2.44e-124)"
+  }
+ ],
+ "levels": [
+  {
+   "p": 23,
+   "p_mod_12": 11,
+   "nu2": 0,
+   "nu3": 0,
+   "elliptic_vanishes": true,
+   "legendre_m1": -1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 67,
+   "p_mod_12": 7,
+   "nu2": 0,
+   "nu3": 2,
+   "elliptic_vanishes": false,
+   "legendre_m1": -1,
+   "legendre_m3": 1
+  },
+  {
+   "p": 107,
+   "p_mod_12": 11,
+   "nu2": 0,
+   "nu3": 0,
+   "elliptic_vanishes": true,
+   "legendre_m1": -1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 167,
+   "p_mod_12": 11,
+   "nu2": 0,
+   "nu3": 0,
+   "elliptic_vanishes": true,
+   "legendre_m1": -1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 173,
+   "p_mod_12": 5,
+   "nu2": 2,
+   "nu3": 0,
+   "elliptic_vanishes": false,
+   "legendre_m1": 1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 181,
+   "p_mod_12": 1,
+   "nu2": 2,
+   "nu3": 2,
+   "elliptic_vanishes": false,
+   "legendre_m1": 1,
+   "legendre_m3": 1
+  },
+  {
+   "p": 197,
+   "p_mod_12": 5,
+   "nu2": 2,
+   "nu3": 0,
+   "elliptic_vanishes": false,
+   "legendre_m1": 1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 263,
+   "p_mod_12": 11,
+   "nu2": 0,
+   "nu3": 0,
+   "elliptic_vanishes": true,
+   "legendre_m1": -1,
+   "legendre_m3": -1
+  },
+  {
+   "p": 349,
+   "p_mod_12": 1,
+   "nu2": 2,
+   "nu3": 2,
+   "elliptic_vanishes": false,
+   "legendre_m1": 1,
+   "legendre_m3": 1
+  }
+ ],
+ "limit": "elliptic points are conical singularities of the domain, not fixed points of the flow"
+}

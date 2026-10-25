@@ -1,0 +1,126 @@
+{
+  "receipt": "172_boundary_floor_banner_audit",
+  "checks_passed": 56,
+  "exact_checks": 44,
+  "numerical_checks": 12,
+  "checks": {
+    "dust_full_friedmann_solution": true,
+    "dust_acceleration_equation": true,
+    "dust_boundary_density": true,
+    "dust_boundary_momentum_vanishes": true,
+    "dust_bounce_acceleration": true,
+    "dust_even_volume": true,
+    "dust_ricci_at_bounce": true,
+    "flat_root_balance": true,
+    "flat_balance_derivative": true,
+    "flat_general_bounce_acceleration": true,
+    "radiation_only_root": true,
+    "flat_positive_density_no_floor": true,
+    "mixed_example_root": true,
+    "mixed_example_acceleration": true,
+    "positive_curvature_example_root": true,
+    "positive_curvature_example_acceleration": true,
+    "anisotropic_mean_expansion_zero": true,
+    "anisotropic_boundary_obstruction": true,
+    "golden_conjugation": true,
+    "golden_cosine_72": true,
+    "golden_cosine_144": true,
+    "banner_symmetric_eigenvector": true,
+    "banner_antisymmetric_eigenvector": true,
+    "other_banner_eigenvalue_not_real_72": true,
+    "other_banner_eigenvalue_not_real_144": true,
+    "btz_dimension_two_van_vleck": true,
+    "btz_dimension_two_action_curvature": true,
+    "btz_dimension_two_gaussian_width": true,
+    "btz_dimension_two_real_component_variance": true,
+    "btz_positive_width_10_1.9999": true,
+    "btz_positive_width_10_2": true,
+    "btz_gamma_reconstruction_10": true,
+    "btz_positive_width_10_2.0001": true,
+    "btz_positive_width_30_1.9999": true,
+    "btz_positive_width_30_2": true,
+    "btz_gamma_reconstruction_30": true,
+    "btz_positive_width_30_2.0001": true,
+    "btz_positive_width_100_1.9999": true,
+    "btz_positive_width_100_2": true,
+    "btz_gamma_reconstruction_100": true,
+    "btz_positive_width_100_2.0001": true,
+    "digit_determinant": true,
+    "digit_rhs": true,
+    "digit_row_1": true,
+    "digit_row_2": true,
+    "digit_row_3": true,
+    "digit_row_4": true,
+    "digit_row_5": true,
+    "digit_row_6": true,
+    "digit_row_7": true,
+    "digit_row_8": true,
+    "time_characters_annihilate_order_three": true,
+    "space_characters_annihilate_order_four": true,
+    "digit_crt_row_totals": true,
+    "digit_crt_column_totals": true,
+    "digit_wick_square_parity": true
+  },
+  "btz_gamma_reconstruction": [
+    {
+      "depth": 10,
+      "dimension": "1.9999",
+      "real_chi": "0.00010495683981915162783437398111",
+      "real_component_variance": "2381.93147231536724408153926607"
+    },
+    {
+      "depth": 10,
+      "dimension": "2",
+      "real_chi": "0.0001051574676754124839782550148",
+      "real_component_variance": "2377.38703229018552855779446616"
+    },
+    {
+      "depth": 10,
+      "dimension": "2.0001",
+      "real_chi": "0.000105358687619832407843987866381",
+      "real_component_variance": "2372.84656488964028414779754955"
+    },
+    {
+      "depth": 30,
+      "dimension": "1.9999",
+      "real_chi": "0.0000112305851793976064397862454163",
+      "real_component_variance": "22260.6387829747679674433983005"
+    },
+    {
+      "depth": 30,
+      "dimension": "2",
+      "real_chi": "0.0000112973630920525029806623135386",
+      "real_component_variance": "22129.0577246181120182951410472"
+    },
+    {
+      "depth": 30,
+      "dimension": "2.0001",
+      "real_chi": "0.0000113647401418791498653720625992",
+      "real_component_variance": "21997.863292865640318524563672"
+    },
+    {
+      "depth": 100,
+      "dimension": "1.9999",
+      "real_chi": "0.000000985235234053589374676697560885",
+      "real_component_variance": "253746.507797346885506070338767"
+    },
+    {
+      "depth": 100,
+      "dimension": "2",
+      "real_chi": "0.00000100498510743319956086502241003",
+      "real_component_variance": "248759.905147765854732375854081"
+    },
+    {
+      "depth": 100,
+      "dimension": "2.0001",
+      "real_chi": "0.00000102533500261911458939988966019",
+      "real_component_variance": "243822.749990393655022561574157"
+    }
+  ],
+  "scope": {
+    "floor": "Conditional effective Einstein-fluid model; no Brandt-derived stress tensor.",
+    "boundary": "Gravitational coframe condition; matter boundary data and boundary selection separate.",
+    "btz": "Near-singularity coefficients retaining finite digamma terms, not a full finite-radius hypergeometric evolution.",
+    "digits": "Existing row decomposition verified; right-hand-side selection not derived."
+  }
+}

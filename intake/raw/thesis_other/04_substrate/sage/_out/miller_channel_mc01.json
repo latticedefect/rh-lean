@@ -1,0 +1,113 @@
+{
+  "experiment": "MC-01",
+  "checks": [
+    {
+      "name": "transverse_projector_symmetric_idempotent_rank_two",
+      "passed": true
+    },
+    {
+      "name": "face_centroid_is_two_thirds_axis",
+      "passed": true
+    },
+    {
+      "name": "projection_equals_centered_sheet_coordinates",
+      "passed": true
+    },
+    {
+      "name": "displayed_projected_matrix",
+      "passed": true
+    },
+    {
+      "name": "projected_vertex_gram",
+      "passed": true
+    },
+    {
+      "name": "face_differences_are_exact_A2_roots",
+      "passed": true
+    },
+    {
+      "name": "vertices_not_roots_negative_control",
+      "passed": true
+    },
+    {
+      "name": "cross_product_duality_with_order_and_sign",
+      "passed": true
+    },
+    {
+      "name": "cross_operator_squared_on_transverse_plane",
+      "passed": true
+    },
+    {
+      "name": "projected_vertex_tight_frame",
+      "passed": true
+    },
+    {
+      "name": "normal_root_tight_frame",
+      "passed": true
+    },
+    {
+      "name": "zone_planes_contain_axis",
+      "passed": true
+    },
+    {
+      "name": "zone_normal_gram",
+      "passed": true
+    },
+    {
+      "name": "offset_plane_does_not_contain_origin_negative_control",
+      "passed": true
+    },
+    {
+      "name": "balanced_channel_maps_to_twice_axis",
+      "passed": true
+    },
+    {
+      "name": "channel_gram_is_identity_plus_all_ones",
+      "passed": true
+    },
+    {
+      "name": "channel_projection_commutes",
+      "passed": true
+    },
+    {
+      "name": "restricted_channel_metric_is_transverse_identity",
+      "passed": true
+    },
+    {
+      "name": "symbolic_balanced_transverse_decomposition",
+      "passed": true
+    },
+    {
+      "name": "symbolic_transverse_isometry",
+      "passed": true
+    },
+    {
+      "name": "selected_pair_coefficient_gram",
+      "passed": true
+    },
+    {
+      "name": "selected_pair_orientation",
+      "passed": true
+    }
+  ],
+  "check_count": 22,
+  "all_pass": true,
+  "projected_vertices": [
+    [
+      "1/3",
+      "1/3",
+      "-2/3"
+    ],
+    [
+      "1/3",
+      "-2/3",
+      "1/3"
+    ],
+    [
+      "-2/3",
+      "1/3",
+      "1/3"
+    ]
+  ],
+  "source_sha256": "f79db64c04e8fb31cb79e3343717701cf68db8da0f1a395396a2b40437c5f9e7"
+}

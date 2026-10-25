@@ -1,0 +1,33 @@
+{
+  "source": "RHClose/verification/September26Zeta5Weil/ExistingPieces.lean",
+  "source_sha256": "bab66ef6aa23e18a8f8f65484e5b989ebde1d5a98e759ba2437eb4be1b5ad6fd",
+  "scope": "Three verification-only compositions; two existing source theorem audits; no new global estimate",
+  "axioms": {
+    "RHClose.Verification.Zeta5ExistingPieces.all_pieces_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Verification.Zeta5ExistingPieces.existing_band_closes_zeta5_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.Verification.Zeta5ExistingPieces.existing_band_pays_weyl_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaCutoffMoments.poleMoment_Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "receipt": "RHClose.verification.September26Zeta5Weil.ExistingPieces.json"
+}

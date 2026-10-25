@@ -1,0 +1,71 @@
+========================================================================
+RECEIPT 168c — PROPER EIGENFORM DECOMPOSITION
+========================================================================
+
+=== A. HECKE EIGENFORMS (from Sage Newforms) ===
+
+  Decomposition into Hecke-stable subspaces:
+   0: dim=1, T2 eigenvalues=[3.0]
+   1: dim=2, T2 eigenvalues=[0.618034, -1.618034]
+   2: dim=12, T2 eigenvalues=[2.639327, 2.411599, 1.859707, 1.604238, 1.559353, 0.466291, -0.06825, -0.977398, -1.189287, -1.326316, -2.430348, -2.548916]
+
+=== B. T2 EIGENVECTORS (right eigenvectors of T2) ===
+
+  Eigenvalues:
+     0: 3.0000000000
+     1: 2.6393266795
+     2: 2.4115993338
+     3: 1.8597074928
+     4: 1.6042376070
+     5: 1.5593526768
+     6: 0.6180339887
+     7: 0.4662910768
+     8: -0.0682495834
+     9: -0.9773984178
+    10: -1.1892874645
+    11: -1.3263163145
+    12: -1.6180339887
+    13: -2.4303475652
+    14: -2.5489155213
+
+=== C. BRANDT MASS WEIGHTS w_i ===
+
+  Row sums (should all be 3): [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  Col sums: [2, 4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 1, 3, 3, 3]
+
+  Diagonal entries: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1]
+  Asymmetric entries (T2[i,j] != T2[j,i]):
+    T2[0,1]=2, T2[1,0]=1
+    T2[2,11]=1, T2[11,2]=3
+
+=== D. SIMPLE DECOMPOSITION TEST (small height) ===
+
+  9 commas at H<=15
+
+  comma    m2    m3    D(H)    [T_N]_00    D_matrix
+  --------------------------------------------------
+      0     1     1       1           0           0
+      1     2     1       0           0           0
+      2     3     2      -1           3          -3
+      3     5     3       0          96          93
+      4     6     4       1         555         648
+      5     7     4       0        1113        -465
+      6     8     5      -1        6840       -7305
+      7     9     6      -2       40411      -47716
+      8    10     6      -1       80621       32905
+
+  Final D(H) = -1
+  Final D via matrix elements = 32905
+  NOTE: D(H) counts commas with sign lambda(N).
+  D_matrix counts commas weighted by [T_N]_{00} * lambda(N).
+  These are DIFFERENT objects unless [T_N]_{00} = 1 always.
+  [T_N]_{00} = the number of closed walks of type N starting at vertex 0.
+
+  [T_N]_{00} values:
+  Distinct values: [0, 3, 96, 555, 1113, 6840, 40411, 80621]
+  If all = 1, then D(H) = D_matrix and the decomposition is trivial.
+  If not all = 1, then D(H) != D_matrix and the matrix-element
+  decomposition measures a DIFFERENT quantity.
+
+Saved to _out/168c_proper_decomposition.json
+DONE

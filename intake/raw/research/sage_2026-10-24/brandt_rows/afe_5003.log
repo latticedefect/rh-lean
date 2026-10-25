@@ -1,0 +1,52 @@
+[p=5003     2.2s] row 0 fix=0 eps=+1: A-independence rel. error 1.66e+00
+[p=5003     2.2s] row 0 fix=0 eps=-1: A-independence rel. error 2.88e-14
+[p=5003     2.2s] row 0 fix=1 eps=+1: A-independence rel. error 1.66e+00
+[p=5003     2.2s] row 0 fix=1 eps=-1: A-independence rel. error 2.88e-14
+[p=5003     2.2s] row 0 fix=2 eps=+1: A-independence rel. error 1.66e+00
+[p=5003     2.2s] row 0 fix=2 eps=-1: A-independence rel. error 2.88e-14
+[p=5003     2.2s] row 1 fix=0 eps=+1: A-independence rel. error 3.76e+00
+[p=5003     2.2s] row 1 fix=0 eps=-1: A-independence rel. error 2.98e-16
+[p=5003     2.2s] row 1 fix=1 eps=+1: A-independence rel. error 3.05e+00
+[p=5003     2.2s] row 1 fix=1 eps=-1: A-independence rel. error 4.04e+00
+[p=5003     2.2s] row 1 fix=2 eps=+1: A-independence rel. error 4.60e+00
+[p=5003     2.2s] row 1 fix=2 eps=-1: A-independence rel. error 3.50e+00
+[p=5003     2.2s] row 2 fix=0 eps=+1: A-independence rel. error 3.76e+00
+[p=5003     2.2s] row 2 fix=0 eps=-1: A-independence rel. error 2.98e-16
+[p=5003     2.2s] row 2 fix=1 eps=+1: A-independence rel. error 4.60e+00
+[p=5003     2.2s] row 2 fix=1 eps=-1: A-independence rel. error 3.50e+00
+[p=5003     2.2s] row 2 fix=2 eps=+1: A-independence rel. error 3.05e+00
+[p=5003     2.2s] row 2 fix=2 eps=-1: A-independence rel. error 4.04e+00
+[p=5003     2.2s] chosen: {0: (0, -1, '2.9e-14'), 1: (0, -1, '3.0e-16'), 2: (0, -1, '3.0e-16')} (row 1 fixes the Frobenius cell f = 0)
+[p=5003     2.2s] D_r(n) = 0 for n < N (max |D_r(n)|, n < N): {0: 50.070371851259495, 1: 0.0, 2: 0.0}
+[p=5003    12.3s] A = 1: per row, |Ssum|, |Dsum|, lengths (last n before |term| < 1e-16)
+[p=5003    12.3s]   row 0 Re s = 0.55: max|Ssum| = 67.21, max|Dsum| = 266.4, median |Dsum|/|Ssum| = 1, lenS 439..1126, lenD 439..1127
+[p=5003    12.3s]   row 0 Re s = 1.00: max|Ssum| = 121.2, max|Dsum| = 121.2, median |Dsum|/|Ssum| = 1, lenS 439..1127, lenD 439..1127
+[p=5003    12.3s]   row 1 Re s = 0.55: max|Ssum| = 21.09, max|Dsum| = 0.1442, median |Dsum|/|Ssum| = 1, lenS 439..1126, lenD 438..1127
+[p=5003    12.3s]   row 1 Re s = 1.00: max|Ssum| = 54.89, max|Dsum| = 0.1331, median |Dsum|/|Ssum| = 1, lenS 439..1127, lenD 438..1127
+[p=5003    12.3s]   row 2 Re s = 0.55: max|Ssum| = 21.09, max|Dsum| = 0.1442, median |Dsum|/|Ssum| = 1, lenS 439..1126, lenD 438..1127
+[p=5003    12.3s]   row 2 Re s = 1.00: max|Ssum| = 54.89, max|Dsum| = 0.1331, median |Dsum|/|Ssum| = 1, lenS 439..1127, lenD 438..1127
+[p=5003    51.5s]   row 0 s = 0.55+0.0i: A-indep over x 1.7e-16 | |Ssum| exp +1.006 | |Dsum| exp -0.069, |Dsum| 327 (x=6) -> 284 (x=N) | max |Dsum|/DelTriv(n>=N) 5.52, /DelTriv(all n) 0.177 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 0 s = 0.55+3.0i: A-indep over x 1.4e-16 | |Ssum| exp +0.660 | |Dsum| exp -0.588, |Dsum| 11.7 (x=6) -> 7.49 (x=N) | max |Dsum|/DelTriv(n>=N) 0.176, /DelTriv(all n) 0.0367 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 0 s = 0.55+6.5i: A-indep over x 7.6e-15 | |Ssum| exp +0.698 | |Dsum| exp +0.700, |Dsum| 1.45 (x=6) -> 5.67 (x=N) | max |Dsum|/DelTriv(n>=N) 0.224, /DelTriv(all n) 0.0438 | lenD(x=6..N) 4831..673
+[p=5003    51.5s]   row 0 s = 0.55+10.0i: A-indep over x 3.3e-13 | |Ssum| exp +0.695 | |Dsum| exp +0.695, |Dsum| 0.909 (x=6) -> 3.68 (x=N) | max |Dsum|/DelTriv(n>=N) 0.223, /DelTriv(all n) 0.0443 | lenD(x=6..N) 5350..698
+[p=5003    51.5s]   row 0 s = 1.00+0.0i: A-indep over x 0.0e+00 | |Ssum| exp +0.695 | |Dsum| exp -0.215, |Dsum| 218 (x=6) -> 140 (x=N) | max |Dsum|/DelTriv(n>=N) 2.51, /DelTriv(all n) 0.122 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 0 s = 1.00+3.0i: A-indep over x 6.8e-16 | |Ssum| exp +0.211 | |Dsum| exp +0.100, |Dsum| 7.88 (x=6) -> 13 (x=N) | max |Dsum|/DelTriv(n>=N) 0.276, /DelTriv(all n) 0.0358 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 0 s = 1.00+6.5i: A-indep over x 7.0e-14 | |Ssum| exp +0.245 | |Dsum| exp +0.246, |Dsum| 4.25 (x=6) -> 6.88 (x=N) | max |Dsum|/DelTriv(n>=N) 0.232, /DelTriv(all n) 0.0441 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 0 s = 1.00+10.0i: A-indep over x 5.7e-12 | |Ssum| exp +0.244 | |Dsum| exp +0.244, |Dsum| 2.77 (x=6) -> 4.47 (x=N) | max |Dsum|/DelTriv(n>=N) 0.226, /DelTriv(all n) 0.0445 | lenD(x=6..N) 5329..695
+[p=5003    51.5s]   row 1 s = 0.55+0.0i: A-indep over x 0.0e+00 | |Ssum| exp +0.575 | |Dsum| exp -1.429, |Dsum| 15.1 (x=6) -> 0.742 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0143, /DelTriv(all n) 0.00392 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 1 s = 0.55+3.0i: A-indep over x 1.6e-15 | |Ssum| exp -0.787 | |Dsum| exp -0.755, |Dsum| 3.04 (x=6) -> 0.608 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0142, /DelTriv(all n) 0.00666 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 1 s = 0.55+6.5i: A-indep over x 1.1e-13 | |Ssum| exp -0.587 | |Dsum| exp -0.585, |Dsum| 1.29 (x=6) -> 0.358 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 4831..673
+[p=5003    51.5s]   row 1 s = 0.55+10.0i: A-indep over x 1.1e-11 | |Ssum| exp -0.584 | |Dsum| exp -0.584, |Dsum| 0.825 (x=6) -> 0.232 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00763 | lenD(x=6..N) 5350..698
+[p=5003    51.5s]   row 1 s = 1.00+0.0i: A-indep over x 1.3e-16 | |Ssum| exp +0.386 | |Dsum| exp -1.748, |Dsum| 31.3 (x=6) -> 0.806 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0143, /DelTriv(all n) 0.00543 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 1 s = 1.00+3.0i: A-indep over x 4.7e-16 | |Ssum| exp -1.276 | |Dsum| exp -1.252, |Dsum| 9.5 (x=6) -> 0.675 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0142, /DelTriv(all n) 0.00781 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 1 s = 1.00+6.5i: A-indep over x 1.7e-14 | |Ssum| exp -1.055 | |Dsum| exp -1.052, |Dsum| 3.91 (x=6) -> 0.42 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 1 s = 1.00+10.0i: A-indep over x 6.7e-12 | |Ssum| exp -1.040 | |Dsum| exp -1.040, |Dsum| 2.51 (x=6) -> 0.278 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 5329..695
+[p=5003    51.5s]   row 2 s = 0.55+0.0i: A-indep over x 0.0e+00 | |Ssum| exp +0.575 | |Dsum| exp -1.429, |Dsum| 15.1 (x=6) -> 0.742 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0143, /DelTriv(all n) 0.00392 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 2 s = 0.55+3.0i: A-indep over x 1.6e-15 | |Ssum| exp -0.787 | |Dsum| exp -0.755, |Dsum| 3.04 (x=6) -> 0.608 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0142, /DelTriv(all n) 0.00666 | lenD(x=6..N) 4861..673
+[p=5003    51.5s]   row 2 s = 0.55+6.5i: A-indep over x 1.1e-13 | |Ssum| exp -0.587 | |Dsum| exp -0.585, |Dsum| 1.29 (x=6) -> 0.358 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 4831..673
+[p=5003    51.5s]   row 2 s = 0.55+10.0i: A-indep over x 1.1e-11 | |Ssum| exp -0.584 | |Dsum| exp -0.584, |Dsum| 0.825 (x=6) -> 0.232 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00763 | lenD(x=6..N) 5350..698
+[p=5003    51.5s]   row 2 s = 1.00+0.0i: A-indep over x 1.3e-16 | |Ssum| exp +0.386 | |Dsum| exp -1.748, |Dsum| 31.3 (x=6) -> 0.806 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0143, /DelTriv(all n) 0.00543 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 2 s = 1.00+3.0i: A-indep over x 4.7e-16 | |Ssum| exp -1.276 | |Dsum| exp -1.252, |Dsum| 9.5 (x=6) -> 0.675 (x=N) | max |Dsum|/DelTriv(n>=N) 0.0142, /DelTriv(all n) 0.00781 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 2 s = 1.00+6.5i: A-indep over x 1.7e-14 | |Ssum| exp -1.055 | |Dsum| exp -1.052, |Dsum| 3.91 (x=6) -> 0.42 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 4987..673
+[p=5003    51.5s]   row 2 s = 1.00+10.0i: A-indep over x 6.7e-12 | |Ssum| exp -1.040 | |Dsum| exp -1.040, |Dsum| 2.51 (x=6) -> 0.278 (x=N) | max |Dsum|/DelTriv(n>=N) 0.014, /DelTriv(all n) 0.00764 | lenD(x=6..N) 5329..695
+[p=5003    51.5s] done

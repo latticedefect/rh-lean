@@ -1,0 +1,107 @@
+================================================================================
+THE QUARK FRACTION LADDER
+================================================================================
+
+    q         fraction        form     depth    pred MeV         PDG    dev%
+  ----------------------------------------------------------------------
+    u         H(167)/S        15/5    3.0000        2.16        2.16   0.21%
+    u       |det|/n_c²        27/9    3.0000        2.16        2.16   0.21%
+    d         H(263)/S        23/5    4.6000        4.67        4.67   0.10%
+    d       dimE7/H349      133/29    4.5862        4.64        4.67   0.56%
+    s         Qb'(1)/S        54/5   10.8000       92.36       93.40   1.11%
+    b          E7f/n_c        56/3   18.6667     4069.33     4180.00   2.65%
+    t          dimE7/S       133/5   26.6000   185136.15   172570.00   7.28%
+
+
+  BEST SINGLE FRACTION PER QUARK (lowest mass deviation):
+  ----------------------------------------------------------------------
+  u: phi^(H(167)/S = 15/5 = 3) = phi^3.0000 -> 2.2 MeV (PDG 2.16000000000000, 0.21%)
+       reading: class number / coplanar
+  d: phi^(H(263)/S = 23/5) = phi^4.6000 -> 4.7 MeV (PDG 4.67000000000000, 0.10%)
+       reading: muon class / coplanar
+  s: phi^(Q_b'(1)/S = 54/5) = phi^10.8000 -> 92.4 MeV (PDG 93.4000000000000, 1.11%)
+       reading: proton phase-lock / coplanar
+  c: phi^(N_B6/n_c² = 144/9 = 16) = phi^16.0000 -> 1127.8 MeV (PDG 1275, 11.55%)
+       reading: cavity / color-squared
+  b: phi^(dim(E7 fund)/n_c = 56/3) = phi^18.6667 -> 4069.3 MeV (PDG 4180, 2.65%)
+       reading: E7 fundamental / color
+  t: phi^(dim(E7)/S = 133/5) = phi^26.6000 -> 185136.2 MeV (PDG 172570, 7.28%)
+       reading: Higgs backbone / coplanar
+
+
+================================================================================
+MESON CONSTRAINTS ON QUARK MASSES
+================================================================================
+
+  From the fraction ladder:
+    m_u = m_e · φ^(15/5) = 2.165 MeV
+    m_d = m_e · φ^(23/5) = 4.675 MeV
+    m_u + m_d = 6.839 MeV
+    PDG: m_u + m_d = 6.83 MeV
+
+  GMOR: B_0 = m_π² / (m_u + m_d) = 19480 / 6.84 = 2848 MeV
+    B_0 / Λ_QCD = 13.13
+    B_0 / (f_π · Z_A) = 1.823
+
+  Kaon constraint:
+    m_s = m_e · φ^(54/5) = 92.36 MeV
+    m_K² / (m_u + m_s) = 243717 / 94.5 = 2578 MeV
+    B_0(kaon) / B_0(pion) = 0.9053
+    (should be ≈ 1 if GMOR universality holds)
+
+  Mass ratios from the fraction ladder:
+    m_s/m_d = φ^(54/5 - 23/5) = φ^(31/5) = φ^6.2 = 19.76
+    PDG: m_s/m_d = 20.00
+    Dev: 1.21%
+
+    m_d/m_u = φ^(23/5 - 15/5) = φ^(8/5) = φ^1.6 = 2.1596
+    PDG: m_d/m_u = 2.1620
+    Dev: 0.11%
+
+
+================================================================================
+THE DENOMINATOR PATTERN
+================================================================================
+
+  ALL light quarks have denominator S = 5 (the coplanar count):
+    u: 15/5,  d: 23/5,  s: 54/5
+
+  The NUMERATORS are class numbers and walk counts:
+    u: H(167) = 15    (vacuum class number)
+    d: H(263) = 23    (muon class number)
+    s: Q_b'(1) = 54   (proton phase-lock = 2·dim J₃(O))
+
+  Heavy quarks have denominator n_c = 3 or S = 5:
+    b: 56/3            (E₇ fundamental / color)
+    t: 133/5           (Higgs backbone / coplanar)
+    c: 144/9 = 16      (cavity / color-squared)
+
+  MEANING:
+    Light quarks are coplanar-confined (denominator S = 5)
+    — they probe the coplanar interface of their Miller plane
+    Heavy quarks are color-confined (denominator n_c = 3)
+    — they probe the full color structure
+
+  The NUMERATORS climb the exceptional tower:
+    15 (H₁₆₇) → 23 (H₂₆₃) → 54 (Q_b') → 56 (E₇f) → 133 (E₇) → 144 (cavity)
+    vacuum → muon → proton → E₇ → Higgs → α backbone
+
+  This IS the Freudenthal tower read as a φ-depth ladder.
+  The quarks are ON the tower, not separate from it.
+
+================================================================================
+HIGGS AND ELECTRON CONNECTIONS
+================================================================================
+
+  Down quark alternate: φ^(133/29) = φ^(dim E₇ / H(349))
+    = 4.644 MeV  (PDG 4.67, dev 0.56%)
+    The down quark IS the Higgs backbone seen through the tau class number
+
+  Top quark from Higgs: m_H × φ^(2/3) = 172625 MeV
+    PDG: 172570, dev 0.03%
+    2/3 = cos²([111]·[110]) = the QCD projection angle
+
+  Strange quark frustration |a_s| = 37 = Z_B² + 1 = 144 - 107 = N_B6 - n_e
+    The strange quark IS what the cavity has left after the electron is removed
+
+DONE — quark fraction ladder established

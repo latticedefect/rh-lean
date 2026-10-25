@@ -1,0 +1,39 @@
+=== Deuring vs elliptic points: the same Legendre symbol ===
+
+     p     (-1/p)     (-3/p)     nu_2     nu_3   1728 ss?    j=0 ss?  agree
+    23         -1         -1        0        0       True       True    yes
+    67         -1          1        0        2       True      False    yes
+   101          1         -1        2        0      False       True    yes
+   107         -1         -1        0        0       True       True    yes
+   163         -1          1        0        2       True      False    yes
+   167         -1         -1        0        0       True       True    yes
+   173          1         -1        2        0      False       True    yes
+   181          1          1        2        2      False      False    yes
+   197          1         -1        2        0      False       True    yes
+   227         -1         -1        0        0       True       True    yes
+   263         -1         -1        0        0       True       True    yes
+   349          1          1        2        2      False      False    yes
+
+  equivalence holds at every level tested : True   (12 levels)
+
+  nu_2 = 0  <=>  (-1/p) = -1  <=>  j = 1728 supersingular mod p
+  nu_3 = 0  <=>  (-3/p) = -1  <=>  j = 0    supersingular mod p
+
+  Both sides are one statement: the CM field (Q(i), Q(sqrt-3)) is NONSPLIT at p.
+  Nonsplit => the CM curve's extra automorphisms do not lift to char 0 locally
+            => the curve is supersingular  (Deuring)
+  Nonsplit => Gamma_0(p) acquires no elliptic point of that order
+            => the Selberg elliptic term is absent.
+
+  So Condition 1 of thesis section 5.5 (both special curves supersingular)
+  and 'the billiard's two orbifold corners contribute nothing at level p'
+  are THE SAME CONDITION, not two.
+
+=== the genus-14 primes ===
+  p = 167   p mod 12 = 11   nu_2 = 0  nu_3 = 0   elliptic term VANISHES
+  p = 173   p mod 12 =  5   nu_2 = 2  nu_3 = 0   elliptic term present
+  p = 181   p mod 12 =  1   nu_2 = 2  nu_3 = 2   elliptic term present
+
+  This separation is Condition 1 restated, NOT a new condition: the mod-12
+  column already appears in the Condition 6 table of section 5.5.
+  What is new is the second reading of Condition 1, on the spectral side.

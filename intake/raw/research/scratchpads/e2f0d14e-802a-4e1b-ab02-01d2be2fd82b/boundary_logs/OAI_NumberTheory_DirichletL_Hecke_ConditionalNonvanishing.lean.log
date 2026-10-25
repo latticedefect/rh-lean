@@ -1,0 +1,8 @@
+OAI/NumberTheory/DirichletL/Hecke/ConditionalNonvanishing.lean:14:73: error: Application type mismatch: The argument
+  hs
+has type
+  437 / 500 < s.re
+but is expected to have type
+  7 / 8 < s.re
+in the application
+  ProbeFinalAssembly.hecke_of_chosen_moments (ProbeFinalAssemblyCertifiedBands.chosen_moments_of_certified h) χ s hs

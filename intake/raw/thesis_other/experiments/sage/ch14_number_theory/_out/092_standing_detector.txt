@@ -1,0 +1,38 @@
+==========================================================================
+092: THE STANDING DETECTOR SWEEP (geometric, DH-calibrated)
+==========================================================================
+   DH cache: 122 online zeros; quartet sigma = 0.808517 at t = [85.6993480000000, 114.163343000000]
+
+[Part 0] c_zeta refit at the 056b calibration probe (bump, nu=15, ell=0.52):
+   c_zeta = 3.108241   [056b saved: 3.108241 — rail OK]
+
+[Part 1 v2] THE MISCLOSURE DETECTOR (ell = 4.0 bumps): fit c_dh at nu=15; misclosure vs the direct quartet term:
+   c_dh = 1.498858 (fitted once, disclosed; quartet included at the calibration probe)
+   nu      | misclosure/g2   quartet/g2    [detection = they TRACK; rail elsewhere]
+    15.000 | +1.17553e-15   +7.96727e-16   ratio --
+    40.000 | +5.47291e-05   +9.43376e-13   ratio --
+    60.000 | +5.13172e-04   +2.76146e-09   ratio 185833.7172
+    75.000 | +1.19413e-03   +1.14349e-05   ratio 104.4286
+    85.699 | +1.13507e+01   +1.13517e+01   ratio 0.9999
+    95.000 | +1.35052e-03   +2.35212e-05   ratio 57.4174
+   105.000 | +1.32552e-03   +2.73210e-05   ratio 48.5165
+   114.163 | +9.85011e+00   +1.13517e+01   ratio 0.8677
+   130.000 | +3.76133e-03   +3.49210e-07   ratio 10770.9570
+   DH VALIDATION: quartet tracked at 2/2 documented ordinates
+
+[Part 2 v2] the zeta sweep (misclosure = the off-line signal; min-phase geometric Q = the positivity; 036 full ladder):
+   c_zeta(ell=4) = 3.108292 (fitted once; disclosed)
+   nu      | misclosure/g2  [|.| <= rail = NO off-line signal] | Qmin_geom (>=0)
+     15.0 | +1.9592e-16                                  | +1.1023e+00  SILENT
+     40.0 | +2.7628e-04                                  | +9.7096e-01  SILENT
+     80.0 | +1.0262e-03                                  | +2.0204e+00  SILENT
+    120.0 | +3.3811e-03                                  | +6.6792e-01  SILENT
+    170.0 | +9.6457e-04                                  | +5.6385e+00  SILENT
+    230.0 | +8.9553e-03                                  | +2.4445e+00  SILENT
+    300.0 | +6.5994e-03                                  | +4.7440e+00  SILENT
+    380.0 | +1.8408e-02                                  | +4.9986e+00  SILENT
+    460.0 | +1.9095e-03                                  | +7.7249e+00  SILENT
+    550.0 | +3.0180e-02                                  | +3.8275e+00  <<< CHECK
+    640.0 | +5.6039e-02                                  | +2.6280e+00  <<< CHECK
+
+[JSON -> _out/092_standing_detector.json]

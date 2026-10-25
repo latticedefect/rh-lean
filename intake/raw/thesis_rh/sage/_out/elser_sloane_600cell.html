@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>E₈ → 600-cell: Elser-Sloane Golden Projection</title>
+<style>body{margin:0;overflow:hidden;background:#0a0a1a;font-family:monospace}
+#info{position:absolute;top:10px;left:10px;color:#ccc;font-size:13px;z-index:1}
+#info h2{color:#4fc3f7;margin:0 0 8px}
+#info p{margin:3px 0}
+.shell1{color:#42a5f5}.shell2{color:#ef5350}.cubo{color:#ffd54f}
+</style>
+</head><body>
+<div id="info">
+<h2>E₈ → 600-cell: Elser-Sloane Projection</h2>
+<p><span class="shell1">● Shell 1</span> — 120 vectors (inner, 600-cell)</p>
+<p><span class="shell2">● Shell 2</span> — 120 vectors (outer, ratio φ²)</p>
+<p><span class="cubo">● Cuboctahedron</span> — 12 vertices (Ricci flow IR)</p>
+<p style="margin-top:10px;color:#888">Drag to rotate · Scroll to zoom</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const inner = [[1.0, 0.618, 1.618], [1.0, 1.618, 0.0], [0.618, 1.618, 1.0], [1.618, 0.0, 1.0], [1.618, 1.0, 0.618], [0.0, 1.0, 1.618], [0.618, 1.618, -1.0], [-1.0, 0.618, 1.618], [-1.0, 1.618, 0.0], [1.618, -1.0, 0.618], [1.618, 0.0, -1.0], [0.0, -1.0, 1.618], [0.618, -1.618, 1.0], [-1.0, -0.618, 1.618], [-2.0, 0.0, 0.0], [0.618, -1.618, -1.0], [-1.0, -1.618, 0.0], [-1.618, 1.0, 0.618], [0.0, 0.0, -2.0], [-1.618, -1.0, 0.618], [-1.618, 0.0, -1.0], [-1.0, 0.618, -1.618], [0.0, -2.0, 0.0], [0.0, -1.0, -1.618], [1.0, -1.618, 0.0], [-1.618, 0.0, 1.0], [0.0, 1.0, -1.618], [0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [1.618, 0.618, 0.0], [0.0, 0.618, 1.0], [0.0, 1.618, -0.618], [1.0, -1.0, 1.0], [1.0, 0.0, -0.618], [0.0, 1.618, 0.618], [1.0, 0.0, 0.618], [1.0, 1.0, -1.0], [-0.618, 0.0, 1.618], [-0.618, 1.0, 0.0], [0.0, 0.618, -1.0], [-1.618, 0.618, 0.0], [1.0, -1.0, -1.0], [-0.618, -1.0, 0.0], [-0.618, 0.0, -1.618], [0.618, 0.0, 1.618], [0.618, 1.0, 0.0], [-1.0, 1.0, 1.0], [1.618, -0.618, 0.0], [0.0, -0.618, 1.0], [0.618, -1.0, 0.0], [0.618, 0.0, -1.618], [-1.0, -1.0, 1.0], [-1.0, 0.0, -0.618], [0.0, -1.618, -0.618], [-1.0, 0.0, 0.618], [-1.0, 1.0, -1.0], [0.0, -1.618, 0.618], [0.0, -0.618, -1.0], [-1.618, -0.618, 0.0], [-1.0, -1.0, -1.0], [-1.0, -0.618, -1.618], [-1.0, -1.618, 0.0], [-0.618, -1.618, -1.0], [-1.618, 0.0, -1.0], [-1.618, -1.0, -0.618], [0.0, -1.0, -1.618], [-0.618, -1.618, 1.0], [1.0, -0.618, -1.618], [1.0, -1.618, 0.0], [-1.618, 1.0, -0.618], [-1.618, 0.0, 1.0], [0.0, 1.0, -1.618], [-0.618, 1.618, -1.0], [1.0, 0.618, -1.618], [2.0, 0.0, 0.0], [-0.618, 1.618, 1.0], [1.0, 1.618, 0.0], [1.618, -1.0, -0.618], [0.0, 0.0, 2.0], [1.618, 1.0, -0.618], [1.618, 0.0, 1.0], [1.0, -0.618, 1.618], [0.0, 2.0, 0.0], [0.0, 1.0, 1.618], [-1.0, 1.618, 0.0], [1.618, 0.0, -1.0], [0.0, -1.0, 1.618], [0.0, 0.0, 0.0], [-1.0, -1.0, -1.0], [-1.618, -0.618, 0.0], [0.0, -0.618, -1.0], [0.0, -1.618, 0.618], [-1.0, 1.0, -1.0], [-1.0, 0.0, 0.618], [0.0, -1.618, -0.618], [-1.0, 0.0, -0.618], [-1.0, -1.0, 1.0], [0.618, 0.0, -1.618], [0.618, -1.0, 0.0], [0.0, -0.618, 1.0], [1.618, -0.618, 0.0], [-1.0, 1.0, 1.0], [0.618, 1.0, 0.0], [0.618, 0.0, 1.618], [-0.618, 0.0, -1.618], [-0.618, -1.0, 0.0], [1.0, -1.0, -1.0], [-1.618, 0.618, 0.0], [0.0, 0.618, -1.0], [-0.618, 1.0, 0.0], [-0.618, 0.0, 1.618], [1.0, 1.0, -1.0], [1.0, 0.0, 0.618], [0.0, 1.618, 0.618], [1.0, 0.0, -0.618], [1.0, -1.0, 1.0], [0.0, 1.618, -0.618], [0.0, 0.618, 1.0], [1.618, 0.618, 0.0], [1.0, 1.0, 1.0]];
+const outer = [[2.618, 1.618, 1.0], [1.0, 2.618, 1.618], [0.0, 3.236, 0.0], [2.618, 1.618, -1.0], [1.0, 1.618, 0.0], [1.618, 1.0, 2.618], [3.236, 0.0, 0.0], [1.618, -1.0, 2.618], [1.618, 0.0, 1.0], [-1.0, 2.618, 1.618], [0.0, 0.0, 3.236], [0.0, 1.0, 1.618], [-1.0, 1.618, 0.0], [1.618, 0.0, -1.0], [0.0, -1.0, 1.618], [0.0, 0.0, 0.0], [-1.0, -2.618, 1.618], [-1.0, -1.618, 0.0], [-2.618, 1.618, -1.0], [-1.618, 0.0, -1.0], [1.618, -1.0, -2.618], [0.0, -1.0, -1.618], [2.618, -1.618, -1.0], [1.0, -2.618, 1.618], [1.0, -1.618, 0.0], [-1.618, -1.0, 2.618], [-1.618, 0.0, 1.0], [0.0, 1.0, -1.618], [1.618, 1.618, 1.618], [1.618, 2.618, 0.0], [0.0, 1.618, 2.618], [0.0, 2.618, 1.0], [2.618, 0.0, 1.618], [2.618, 1.0, 0.0], [1.0, 0.0, 2.618], [1.618, 1.618, -1.618], [2.618, -1.0, 0.0], [2.618, 0.0, -1.618], [0.0, 2.618, -1.0], [-1.618, 1.618, 1.618], [-1.618, 2.618, 0.0], [0.0, 1.618, -2.618], [-1.618, 1.618, -1.618], [1.0, 0.0, -2.618], [-1.0, 0.0, 2.618], [1.618, -1.618, 1.618], [0.0, -1.618, 2.618], [1.618, -2.618, 0.0], [1.618, -1.618, -1.618], [0.0, -2.618, 1.0], [-2.618, 0.0, 1.618], [-2.618, 1.0, 0.0], [-1.618, -1.618, 1.618], [-1.0, 0.0, -2.618], [-2.618, -1.0, 0.0], [-2.618, 0.0, -1.618], [0.0, -2.618, -1.0], [0.0, -1.618, -2.618], [-1.618, -2.618, 0.0], [-1.618, -1.618, -1.618], [-2.618, -1.618, -1.0], [-1.0, -2.618, -1.618], [0.0, -3.236, 0.0], [-2.618, -1.618, 1.0], [-1.0, -1.618, 0.0], [-1.618, -1.0, -2.618], [-3.236, 0.0, 0.0], [-1.618, 1.0, -2.618], [-1.618, 0.0, -1.0], [1.0, -2.618, -1.618], [0.0, 0.0, -3.236], [0.0, -1.0, -1.618], [1.0, -1.618, 0.0], [-1.618, 0.0, 1.0], [0.0, 1.0, -1.618], [0.0, 0.0, 0.0], [1.0, 2.618, -1.618], [1.0, 1.618, 0.0], [2.618, -1.618, 1.0], [1.618, 0.0, 1.0], [-1.618, 1.0, 2.618], [0.0, 1.0, 1.618], [-2.618, 1.618, 1.0], [-1.0, 2.618, -1.618], [-1.0, 1.618, 0.0], [1.618, 1.0, -2.618], [1.618, 0.0, -1.0], [0.0, -1.0, 1.618], [-1.618, -1.618, -1.618], [-1.618, -2.618, 0.0], [0.0, -1.618, -2.618], [0.0, -2.618, -1.0], [-2.618, 0.0, -1.618], [-2.618, -1.0, 0.0], [-1.0, 0.0, -2.618], [-1.618, -1.618, 1.618], [-2.618, 1.0, 0.0], [-2.618, 0.0, 1.618], [0.0, -2.618, 1.0], [1.618, -1.618, -1.618], [1.618, -2.618, 0.0], [0.0, -1.618, 2.618], [1.618, -1.618, 1.618], [-1.0, 0.0, 2.618], [1.0, 0.0, -2.618], [-1.618, 1.618, -1.618], [0.0, 1.618, -2.618], [-1.618, 2.618, 0.0], [-1.618, 1.618, 1.618], [0.0, 2.618, -1.0], [2.618, 0.0, -1.618], [2.618, -1.0, 0.0], [1.618, 1.618, -1.618], [1.0, 0.0, 2.618], [2.618, 1.0, 0.0], [2.618, 0.0, 1.618], [0.0, 2.618, 1.0], [0.0, 1.618, 2.618], [1.618, 2.618, 0.0], [1.618, 1.618, 1.618]];
+const cubo = [[1.0, 1.0, 0.0], [1.0, -1.0, 0.0], [-1.0, 1.0, 0.0], [-1.0, -1.0, 0.0], [1.0, 0.0, 1.0], [1.0, 0.0, -1.0], [-1.0, 0.0, 1.0], [-1.0, 0.0, -1.0], [0.0, 1.0, 1.0], [0.0, 1.0, -1.0], [0.0, -1.0, 1.0], [0.0, -1.0, -1.0]];
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(5, 4, 6);
+
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+document.body.appendChild(renderer.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.5;
+
+// Shell 1 (inner, blue)
+const g1 = new THREE.BufferGeometry();
+const pos1 = new Float32Array(inner.length * 3);
+inner.forEach((p, i) => { pos1[i*3]=p[0]; pos1[i*3+1]=p[1]; pos1[i*3+2]=p[2]; });
+g1.setAttribute("position", new THREE.BufferAttribute(pos1, 3));
+scene.add(new THREE.Points(g1, new THREE.PointsMaterial({color:0x42a5f5, size:0.12, transparent:true, opacity:0.9})));
+
+// Shell 2 (outer, red)
+const g2 = new THREE.BufferGeometry();
+const pos2 = new Float32Array(outer.length * 3);
+outer.forEach((p, i) => { pos2[i*3]=p[0]; pos2[i*3+1]=p[1]; pos2[i*3+2]=p[2]; });
+g2.setAttribute("position", new THREE.BufferAttribute(pos2, 3));
+scene.add(new THREE.Points(g2, new THREE.PointsMaterial({color:0xef5350, size:0.1, transparent:true, opacity:0.5})));
+
+// Cuboctahedron (gold, larger)
+const g3 = new THREE.BufferGeometry();
+const pos3 = new Float32Array(cubo.length * 3);
+cubo.forEach((p, i) => { pos3[i*3]=p[0]; pos3[i*3+1]=p[1]; pos3[i*3+2]=p[2]; });
+g3.setAttribute("position", new THREE.BufferAttribute(pos3, 3));
+scene.add(new THREE.Points(g3, new THREE.PointsMaterial({color:0xffd54f, size:0.25})));
+
+// Cuboctahedron edges
+const edgeMat = new THREE.LineBasicMaterial({color:0xffd54f, transparent:true, opacity:0.4});
+for (let i = 0; i < cubo.length; i++) {
+  for (let j = i+1; j < cubo.length; j++) {
+    const dx=cubo[i][0]-cubo[j][0], dy=cubo[i][1]-cubo[j][1], dz=cubo[i][2]-cubo[j][2];
+    if (Math.abs(dx*dx+dy*dy+dz*dz - 2) < 0.01) {
+      const eg = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(...cubo[i]), new THREE.Vector3(...cubo[j])]);
+      scene.add(new THREE.Line(eg, edgeMat));
+    }
+  }
+}
+
+// Inner shell radius circle (guide)
+const circGeom = new THREE.RingGeometry(1.95, 2.05, 64);
+const circMat = new THREE.MeshBasicMaterial({color:0x42a5f5, transparent:true, opacity:0.1, side:THREE.DoubleSide});
+scene.add(new THREE.Mesh(circGeom, circMat));
+
+// Ambient + directional light
+scene.add(new THREE.AmbientLight(0x404040));
+const light = new THREE.DirectionalLight(0xffffff, 0.5);
+light.position.set(5, 5, 5);
+scene.add(light);
+
+window.addEventListener("resize", () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script></body></html>

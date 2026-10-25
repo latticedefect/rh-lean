@@ -1,0 +1,77 @@
+========================================================================
+ SHELL STRUCTURE PER SUPERSINGULAR CURVE NODE
+========================================================================
+
+§1 BUILDING E₈ ROOTS AND SHELL ASSIGNMENTS
+------------------------------------------------------------
+  Generated 240 E₈ roots
+  Shell 1 (σ₁=4, rational): 120 roots
+  Shell 2 (σ₁φ², golden):   120 roots
+
+
+§2 THE 15×16 PARTITION (greedy independent sets)
+------------------------------------------------------------
+  15 color classes (should be 15)
+  Class sizes: [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+
+
+§3 SHELL SPLIT PER SUPERSINGULAR CURVE TYPE
+------------------------------------------------------------
+
+    node   Shell 1   Shell 2     total   ratio
+  ---------------------------------------------
+       0         8         8        16    1.00
+       1         8         8        16    1.00
+       2         8         8        16    1.00
+       3         8         8        16    1.00
+       4         8         8        16    1.00
+       5         8         8        16    1.00
+       6         8         8        16    1.00
+       7         8         8        16    1.00
+       8         8         8        16    1.00
+       9         8         8        16    1.00
+      10         8         8        16    1.00
+      11         8         8        16    1.00
+      12         8         8        16    1.00
+      13         8         8        16    1.00
+      14         8         8        16    1.00
+   TOTAL       120       120       240
+
+
+§4 ROTATIONAL SYMMETRY IN THE SHELLS
+------------------------------------------------------------
+  Shell 1 (120 roots):
+    Intra-shell neighbor pairs: 1920
+    Cross-shell neighbor pairs: 1440
+    Intra/total = 0.5714
+  Shell 2 (120 roots):
+    Intra-shell neighbor pairs: 1920
+    Cross-shell neighbor pairs: 1440
+    Intra/total = 0.5714
+
+
+§5 COORDINATION SHELLS BY INNER PRODUCT
+------------------------------------------------------------
+  From root 0 (shell 2):
+        ip     Shell 1     Shell 2       total
+  ------------------------------------------
+       1.0          24          32          56  neighbors (56 total)
+       0.0          72          54         126  orthogonal
+      -1.0          24          32          56  obtuse
+      -2.0           0           1           1  antipodal
+
+
+§6 CASCADE DIMENSION STRUCTURE IN THE SHELLS
+------------------------------------------------------------
+  Roots with zero phason coordinates (7,8) — 'd=8 only':
+    count = 60, Shell 1: 30, Shell 2: 30
+  Roots with nonzero phason coordinates — 'higher dimensional':
+    count = 180, Shell 1: 90, Shell 2: 90
+
+  Phason roots Shell 2 fraction: 0.5000
+  d=8-only roots Shell 2 fraction: 0.5000
+  Does the phason space favor Shell 2 (golden)? NO
+
+========================================================================
+ DONE
+========================================================================

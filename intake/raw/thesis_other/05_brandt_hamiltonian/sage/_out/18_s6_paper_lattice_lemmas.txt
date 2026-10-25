@@ -1,0 +1,68 @@
+18_s6_paper_lattice_lemmas — 2026-08-23
+
+T1_order                                      3
+T2_order                                      4
+det_T1                                        1
+det_T2                                        1
+T1_images                                     {'gamma': [1, 0, 0, 0], 'u': [0, -1, -1, 0], 'w': [-6, 1, 0, 0], 'delta': [2, 1, 1, 1]}
+T2_images                                     {'gamma': [1, 0, 0, 0], 'u': [6, 0, 1, 0], 'w': [0, -1, 0, 0], 'delta': [-3, 1, 0, 1]}
+T0                                            [[1, 0, 0, 1], [0, 1, -1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+N_squared_zero                                True
+N_images                                      {'gamma': [0, 0, 0, 0], 'u': [0, 0, 0, 0], 'w': [0, -1, 0, 0], 'delta': [1, 0, 0, 0]}
+ker_N_basis                                   [[1, 0, 0, 0], [0, 1, 0, 0]]
+im_N_basis                                    [[1, 0, 0, 0], [0, 1, 0, 0]]
+ker_N_eq_im_N_eq_span_gamma_u                 True
+T1T2T0_is_identity                            True
+A1                                            [[1, 0, 0, 0], [6, 0, 1, 0], [-6, -1, -1, 0], [-2, 1, 0, 1]]
+A2                                            [[1, 0, 0, 0], [0, 0, -1, 0], [-6, 1, 0, 0], [3, 0, 1, 1]]
+M0                                            [[1, 0, 0, 0], [0, 1, 0, 0], [0, 1, 1, 0], [-1, 0, 0, 1]]
+M0_eq_I_minus_Nt                              True
+A1A2M0_is_identity                            True
+gamma_o_A1_eq_gamma                           True
+gamma_o_A2_eq_gamma                           True
+Lambda_tor_ker_basis                          [[0, 0, 1, 0], [0, 0, 0, 1]]
+Lambda_tor_im_basis                           [[0, 0, 1, 0], [0, 0, 0, 1]]
+Lambda_tor_ker_eq_im                          True
+B0_matrix_in_(w^,d^)_coords                   [[0, 1], [-1, 0]]
+det_B0                                        1
+Lambda_A1_basis                               [[1, 2, -4, 0], [0, 0, 0, 1]]
+Lambda_A2_basis                               [[1, 3, -3, 0], [0, 0, 0, 1]]
+eps_in_Lambda_A1                              True
+dhat_in_Lambda_A1                             True
+epsp_in_Lambda_A2                             True
+dhat_in_Lambda_A2                             True
+rank_Lambda_A1                                2
+rank_Lambda_A2                                2
+gamma(eps)                                    1
+gamma(epsp)                                   1
+Lambda_G_basis                                [[0, 0, 0, 1]]
+invariant_alternating_forms_rank              1
+Q0                                            [[0, 0, 0, 1], [0, 0, 6, 0], [0, -6, 0, 0], [-1, 0, 0, 0]]
+Q0(gamma,delta)                               1
+Q0(u,w)                                       6
+Q0_other_pairs                                {'(g,u)': 0, '(g,w)': 0, '(u,d)': 0, '(w,d)': 0}
+Q0_invariant_T1                               True
+Q0_invariant_T2                               True
+b_symmetric                                   True
+b_Gram_on_(w,delta)                           [[6, 0], [0, -1]]
+b_vanishes_on_kerN                            True
+b_det                                         -6
+smith_form_[T1-I|T2-I]                        [1, 1, 1, 0]
+smith_form_[A1-I|A2-I]                        [1, 1, 1, 0]
+rank_(Lambda^q V)^{T0}_q=1,2,3                {'1': 2, '2': 4, '3': 2}
+wedge_Gram_(Lambda^2V)^{T_j}                  {'T1': {'rank': 2, 'Gram': [[0, 3], [3, 12]], 'det': -9}, 'T2': {'rank': 2, 'Gram': [[0, 2], [2, 12]], 'det': -4}}
+V^T1_basis                                    [[1, 0, 0, 0], [0, 2, 1, 3]]
+V^T2_basis                                    [[1, 0, 0, 0], [0, 1, 1, 2]]
+V^T2^2_basis                                  [[1, 0, 0, 0], [0, 1, 1, 2]]
+psi1_in_V^T1                                  True
+psi2_in_V^T2                                  True
+H1(S1)_relation_(gamma(v),psi1(v),-m1)        [1, 0, -3]
+H1(S2)_relation                               [-1, 0, -4]
+H1(S1)_torsion_free                           True
+H1(S2)_torsion_free                           True
+free_action_j1_v1                             True
+free_action_j2_v2                             True
+free_action_j2_plus_epsp                      True
+nonfree_examples                              {'j1_v=3*eps': True, 'j2_v=2*epsp': True}
+p_(0,1,-1)                                    -1
+p_(0,1,1)                                     -7

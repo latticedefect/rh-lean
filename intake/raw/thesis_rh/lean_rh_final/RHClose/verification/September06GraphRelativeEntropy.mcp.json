@@ -1,0 +1,85 @@
+{
+  "tool": "lean_verify",
+  "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphRelativeEntropy.lean",
+  "scan_source": true,
+  "results": {
+    "RHClose.GraphRelativeEntropy.densityVelocity": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.GraphRelativeEntropy.hasDerivAt_weightedLogBarrier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.GraphRelativeEntropy.deriv_weightedLogBarrier_nonpos": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    },
+    "RHClose.GraphRelativeEntropy.weightedLogBarrier_nonneg": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"axioms\": [\n    \"propext\",\n    \"Classical.choice\",\n    \"Quot.sound\"\n  ],\n  \"warnings\": []\n}"
+        }
+      ],
+      "structuredContent": {
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "warnings": []
+      },
+      "isError": false
+    }
+  }
+}

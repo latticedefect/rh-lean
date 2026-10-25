@@ -1,0 +1,30 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellArithmetic167.lean",
+      "timeout_s": 60
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellArithmetic167.lean",
+      "theorem_name": "RHClose.HomShellArithmetic167.mem_quaternionShell_iff"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellArithmetic167.lean",
+      "theorem_name": "RHClose.HomShellArithmetic167.quaternionShell_card_eq_brandt"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellArithmetic167.lean",
+      "theorem_name": "RHClose.HomShellArithmetic167.normalizedBrandtDirichlet_eq_quaternionShellEnergy"
+    }
+  }
+]

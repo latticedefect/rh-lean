@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "A1 V_mult closed under dilation by q=2 (leak < 0.05, finite span)": false,
+    "A2 V_add closed under integer translation (leak < 0.05)": true,
+    "B  psi(0) = -zeta(1/2 + i gamma_1) ~ 0 (< 1e-9)": true
+  },
+  "data": {
+    "dims": [
+      28,
+      28
+    ],
+    "gate_mult_prime_dilation_leak": 0.099126754770128,
+    "gate_add_translation_leak": 4.298778859546104e-06,
+    "psi0_abs": 6.269597721007646e-16,
+    "membership": {
+      "mult": {
+        "re": 0.6779386320290502,
+        "im": 0.6332264785493765
+      },
+      "add": {
+        "re": 0.8778907333746702,
+        "im": 0.977236094774362
+      }
+    },
+    "add_dilation_leak": {
+      "1.30000000000000": 4.128095173583368e-06,
+      "2.00000000000000": 0.0003904313667284498
+    }
+  },
+  "all_pass": false
+}

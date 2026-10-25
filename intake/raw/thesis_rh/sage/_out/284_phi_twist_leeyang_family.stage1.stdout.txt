@@ -1,0 +1,41 @@
+computing Xi(t) grid (200 pts, mpmath 30 digits, t in [0, 50.0217]) ...
+Xi(0) = (0.4971207781883141+0j) (target 0.497120778...)
+Xi(gamma1) = (-1.1624670316582245e-18+1.5088855194667435e-40j) (target ~0)
+max |Im Xi(t)| on grid = 5.847e-32 (should be 0 -- Xi is real on the critical line)
+======================================================================
+STAGE 1: p=167, all members A,B,C,C',D,E,F,G1-G3
+PREDICTIONS registered BEFORE running (from 2026-09-03hh + this dispatch's G1-G3):
+  P-284a: A at 167 reproduces 283's row (S1<1e-12, r1 in [0.55,1.13]).
+  P-284b: some member of C/C'/F moves r1 outside [0.55,1.13] toward 1.73 with S1<1e-9.
+  P-284c: E's mixtures put zeros OFF the circle for generic weights.
+  P-284d: S4 for the best member is >= 0.1 at n=15.
+  G1 (golden-sign-flip): negate J_46,J_64,J_78,J_87. PREDICT: Lee-Yang breaks (S1 grows,
+      possibly >1e-3) because Ruelle/Asano's ferromagnetic (J>=0) hypothesis is violated
+      on 2 of 105 edges, even though isingZ_diag_self_inversive only needs symmetry.
+  G2 (golden-bond deletion): zero J_46,J_64,J_78,J_87. PREDICT: J stays nonneg, S1 stays
+      ~0 (Lee-Yang survives), and r1 stays close to member A's own r1 (small perturbation,
+      2 of 105 edges removed, connectivity elsewhere intact).
+  G3 (golden-bond cold rescale, opposite of F): J_46,J_64,J_78,J_87 *= phi^2 (F used /phi^2).
+      PREDICT: opposite trend from F -- if F moves r1 toward 1.7267, G3 moves it further
+      away (toward 0), and vice versa; a complementary control pair with F.
+======================================================================
+golden block at 167: dim=2 verified=True vectors=[[0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 0, 0]]
+Fricke transpositions found: [(4, 6), (7, 8)] ; golden-cycle pairs (in ker): [(4, 6), (7, 8)]
+Fricke W^2 = I: True
+  [A] control at p=167 (exact, D=6, 60-digit)
+  A done (12 cells, 0.9s)
+  [B] prime tower at p=167
+  B done (72 cells, 3.4s)
+  [C] golden twist at p=167 (dim=2)
+  C done (84 cells, 6.5s)
+  [C'] Fricke-pair rescale at p=167
+  C' done (48 cells, 8.2s)
+  [D] Fricke twist at p=167
+  D done (24 cells, 9.1s) W^2=I:True W symm:True
+  [E] temperature mixtures at p=167 (built from A's exact coefficients)
+  E done (10 cells, 9.5s)
+  [F] golden Wick on temperature at p=167
+  F done (12 cells, 10.0s)
+  [G1-G3] own-design members at p=167
+  G1-G3 done (36 cells, 11.3s)
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/284_phi_twist_leeyang_family.stage1.jsonl (298 rows, 11.3s)

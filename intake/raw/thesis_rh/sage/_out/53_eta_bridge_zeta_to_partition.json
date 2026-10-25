@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "pentagonal_NT_exponents": true,
+    "pentagonal_NT_coeffs_pm1": true,
+    "euler_partition_p(n)": true,
+    "eta^24 == Delta": true,
+    "tau(1..5)_correct": true,
+    "tau_multiplicative_6=2*3": true,
+    "tau_multiplicative_15=3*5": true,
+    "hecke_tau(4)=tau(2)^2-2^11": true,
+    "hecke_tau(9)=tau(3)^2-3^11": true,
+    "euler_local_p2_matches_tau(p^k)": true,
+    "euler_local_p3_matches_tau(p^k)": true,
+    "ramanujan_691: tau(n)=sigma_11(n) mod 691": true,
+    "E12_coeff_is_65520/691*sigma11": true,
+    "Theta_Leech_rootless_q1=0": true,
+    "Theta_Leech_kissing_196560": true
+  },
+  "tau_1_7": [
+    1,
+    -24,
+    252,
+    -1472,
+    4830,
+    -6048,
+    -16744
+  ],
+  "p_n_0_9": [
+    1,
+    1,
+    2,
+    3,
+    5,
+    7,
+    11,
+    15,
+    22,
+    30
+  ],
+  "leech_kissing": 196560,
+  "all_pass": true
+}

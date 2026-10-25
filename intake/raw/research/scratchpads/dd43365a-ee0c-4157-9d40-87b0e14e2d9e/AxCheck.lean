@@ -1,0 +1,2 @@
+import OAI.NumberTheory.CubicMoment.Estimates.PrimitiveHeckeProof
+#print axioms OAI.CubicFirstMoment.primitiveAngularHeckeInput_proved

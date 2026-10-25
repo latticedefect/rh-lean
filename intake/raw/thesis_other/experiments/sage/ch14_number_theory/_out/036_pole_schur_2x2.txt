@@ -1,0 +1,22 @@
+THE 2x2 (receipt 036): pole-plane Schur complement per window
+
+lam2=   1.5  id=3e-12 | 2x2 eigs: +1.2908e-01 +7.8725e-01  tr=+9.1633e-01 det=+1.0162e-01
+             H_cc bottom=+1.168e+00 | bare B-pole 2x2 eigs: -2.060e-03 +7.461e-01 | bottom(A)=+1.21e-01
+lam2=   2.5  id=1e-12 | 2x2 eigs: +9.5475e-05 +1.2466e-02  tr=+1.2562e-02 det=+1.1902e-06
+             H_cc bottom=+1.379e-01 | bare B-pole 2x2 eigs: -2.394e-02 +1.706e+00 | bottom(A)=+6.73e-05
+lam2=   4.5  id=1e-12 | 2x2 eigs: -1.2970e-12 +2.0738e-09  tr=+2.0725e-09 det=-2.6897e-21
+             H_cc bottom=+7.087e-08 | bare B-pole 2x2 eigs: -1.074e-01 +2.871e+00 | bottom(A)=+3.96e-13
+lam2=   6.5  id=1e-12 | 2x2 eigs: -1.3233e-10 +4.4167e-10  tr=+3.0934e-10 det=-5.8445e-20
+             H_cc bottom=+1.732e-14 | bare B-pole 2x2 eigs: -2.096e-01 +3.652e+00 | bottom(A)=-8.44e-15
+lam2=   9.5  id=1e-11 | 2x2 eigs: +4.7401e-11 +1.4204e-10  tr=+1.8944e-10 det=+6.7329e-21
+             H_cc bottom=+1.515e-15 | bare B-pole 2x2 eigs: -3.705e-01 +4.516e+00 | bottom(A)=-2.17e-13
+lam2=  16.0  id=1e-11 | 2x2 eigs: -2.2478e-10 +9.3068e-11  tr=-1.3171e-10 det=-2.0919e-20
+             H_cc bottom=+3.542e-16 | bare B-pole 2x2 eigs: -7.104e-01 +5.827e+00 | bottom(A)=-5.07e-13
+lam2=  36.0  id=9e-12 | 2x2 eigs: -6.2668e-11 +1.8175e-11  tr=-4.4493e-11 det=-1.1390e-21
+             H_cc bottom=-2.110e-15 | bare B-pole 2x2 eigs: -1.615e+00 +8.260e+00 | bottom(A)=-7.53e-13
+lam2= 100.0  id=2e-11 | 2x2 eigs: +2.2316e-11 +2.1577e-10  tr=+2.3808e-10 det=+4.8150e-21
+             H_cc bottom=-1.101e-14 | bare B-pole 2x2 eigs: -3.725e+00 +1.235e+01 | bottom(A)=-1.63e-12
+
+READING: S >= 0 at every window (with H_cc >= 0) IS windowed RH in final
+reduced form. The eigenvalue trajectories of S(lambda) are the law of the
+gap; the bare B-pole eigenvalues show how much the complement refunds.

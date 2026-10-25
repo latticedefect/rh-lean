@@ -1,0 +1,30 @@
+(a) Kronecker-Hurwitz at level 1 (exact):
+    SUM_t H(4n-t^2) = 2 sigma(n) - SUM min(d,n/d)  EXACT for n=1..60
+
+(b) level 167: hunting the local factor in Tr B_n(167):
+    [probe n=1] TrB=15  cand(half(1-chi))=1  diff=14
+    exact-match candidates over n=1..30: NONE — printing structure
+
+    discovery table (n, TrB_n, sigma(n), SUM_t H(4n-t^2), diff patterns):
+    n= 1  TrB=    15  sigma=   1  full=       1  ss-half=     7/6  TrB-ss=    83/6
+    n= 2  TrB=     4  sigma=   3  full=       4  ss-half=       4  TrB-ss=       0
+    n= 3  TrB=     6  sigma=   4  full=       6  ss-half=       6  TrB-ss=       0
+    n= 4  TrB=    20  sigma=   7  full=      10  ss-half=    37/6  TrB-ss=    83/6
+    n= 5  TrB=     8  sigma=   6  full=      10  ss-half=       8  TrB-ss=       0
+    n= 6  TrB=     4  sigma=  12  full=      18  ss-half=       4  TrB-ss=       0
+    n= 7  TrB=    14  sigma=   8  full=      14  ss-half=      14  TrB-ss=       0
+    n= 8  TrB=    18  sigma=  15  full=      24  ss-half=      18  TrB-ss=       0
+    n= 9  TrB=    27  sigma=  13  full=      21  ss-half=    79/6  TrB-ss=    83/6
+    n=10  TrB=    16  sigma=  18  full=      30  ss-half=      16  TrB-ss=       0
+    n=11  TrB=    12  sigma=  12  full=      22  ss-half=      12  TrB-ss=       0
+    n=12  TrB=    30  sigma=  28  full=      44  ss-half=      30  TrB-ss=       0
+    n=13  TrB=    18  sigma=  14  full=      26  ss-half=      18  TrB-ss=       0
+    n=14  TrB=    22  sigma=  24  full=      42  ss-half=      22  TrB-ss=       0
+    n=15  TrB=    22  sigma=  24  full=      40  ss-half=      22  TrB-ss=       0
+
+(c) LOCK-IN for n = 1..40 (exact asserts):
+    Tr B_n(167) = supersingular-filtered attractor sum + mass edge: EXACT n=1..40
+    mass edge = 2(p-1)/24 = 83/6;  83 = phi(167)/2 = the T7 matter-bridge trace.
+    BPS READING: the n-flip channel's trace = Moore attractor counts h(D)
+    over D = t^2-4n, restricted to NON-SPLIT (ergosphere) discriminants,
+    plus the Eichler mass — the audit's diagonal IS BPS state counting.

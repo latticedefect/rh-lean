@@ -1,0 +1,18 @@
+OAI/NumberTheory/DirichletL/Detector/PrincipalPhysicalRemainder.lean:37:95: error: Application type mismatch: The argument
+  LT.lt.le ha
+has type
+  437 / 500 ≤ HeckeZeroSupremum.beta + e
+but is expected to have type
+  7 / 8 ≤ HeckeZeroSupremum.beta + e
+in the application
+  And.intro (LT.lt.le ha)
+OAI/NumberTheory/DirichletL/Detector/PrincipalPhysicalRemainder.lean:47:66: error: Application type mismatch: The argument
+  ha
+has type
+  437 / 500 < HeckeZeroSupremum.beta + e
+but is expected to have type
+  7 / 8 < HeckeZeroSupremum.beta + e
+in the application
+  principal_physical_pool_ordered η S hS T hT hdis (fun j p => ↑(W j (↑(Ideal.absNorm ↑p) / Z ^ ell j))) W0 W1 a0 b0 a1
+    b1 ha0 ha1 hW0 hW1 (Z ^ (17 / 48)) (Z ^ (23 / 48)) Z (HeckeZeroSupremum.beta + e) e
+    (Real.rpow_pos_of_pos hZ0 (17 / 48)) (Real.rpow_pos_of_pos hZ0 (23 / 48)) hZ0 ha

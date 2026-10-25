@@ -1,0 +1,49 @@
+================================================================================
+MYERS-PERRY BPT ORBIT RADII AT EACH CASCADE DIMENSION
+================================================================================
+
+    d    S    D      p      r+/a    S+1  (S+Integer(1))²  (2S+Integer(1))²     log_φ
+  -----------------------------------------------------------------
+    8    3    5     23    0.4472      4       16         49     8.088
+   16    7   13     67    0.2774      8       64        225    11.255
+   24   11   21    107    0.2182     12      144        529    13.032
+   32   15   29    167    0.1857     16      256        961    14.272
+
+  Higher-d ISCO radii as golden depths:
+  d=8: ISCO = (2·3+1)² = 7² = 49
+    log_φ(49) = 8.0875
+    photon sphere = (S+1)² = 16, log_φ = 5.7617
+  d=16: ISCO = (2·7+1)² = 15² = 225
+    log_φ(225) = 11.2551
+    *** matches s depth 10.8000000000000 (4.2%)
+    photon sphere = (S+1)² = 64, log_φ = 8.6425
+  d=24: ISCO = (2·11+1)² = 23² = 529
+    log_φ(529) = 13.0317
+    photon sphere = (S+1)² = 144, log_φ = 10.3277
+    *** matches s depth 10.8000000000000 (4.4%)
+  d=32: ISCO = (2·15+1)² = 31² = 961
+    log_φ(961) = 14.2722
+    photon sphere = (S+1)² = 256, log_φ = 11.5234
+    *** matches s depth 10.8000000000000 (6.7%)
+
+  SUMMARY:
+  d=8  (S=3):  ISCO = 7² = 49 = b²,    photon = 4² = 16 = σ₁²
+  d=16 (S=7):  ISCO = 15² = 225 = H²,   photon = 8² = 64 = rank²
+  d=24 (S=11): ISCO = 23² = 529 = H(263)², photon = 12² = 144 = Z_A² = N_B6!
+  d=32 (S=15): ISCO = 31² = 961,         photon = 16² = 256 = σ₁^σ₁
+
+  *** d=24 photon sphere = 144 = N_B6 = Z_A² = THE CAVITY!
+  *** d=16 photon sphere = 64 = rank² (the M₁(B₂) eigenvalue squared)
+  *** d=8 ISCO = 49 = b² (the frustration squared)
+  *** d=16 ISCO = 225 = H(167)² = 15²
+  *** d=24 ISCO = 529 = H(263)² = 23² (the muon class number squared!)
+
+  Golden depths log_φ of the orbit radii:
+  d=8 photon=16            : log_φ =    5.762
+  d=8 ISCO=49              : log_φ =    8.088
+  d=16 photon=64           : log_φ =    8.643
+  d=16 ISCO=225            : log_φ =   11.255 ≈ s (4.2%)
+  d=24 photon=144          : log_φ =   10.328 ≈ s (4.4%)
+  d=24 ISCO=529            : log_φ =   13.032
+  d=32 photon=256          : log_φ =   11.523 ≈ s (6.7%)
+  d=32 ISCO=961            : log_φ =   14.272

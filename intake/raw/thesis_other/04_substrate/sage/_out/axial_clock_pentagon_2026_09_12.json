@@ -1,0 +1,174 @@
+{
+  "checks": [
+    {
+      "name": "axis_rotation_generator",
+      "passed": true
+    },
+    {
+      "name": "mirror_fixes_axis_and_is_involutive",
+      "passed": true
+    },
+    {
+      "name": "transverse_reflection_algebra",
+      "passed": true
+    },
+    {
+      "name": "moving_involution_square",
+      "passed": true
+    },
+    {
+      "name": "moving_involution_generator",
+      "passed": true
+    },
+    {
+      "name": "moving_involution_kinetic_norm",
+      "passed": true
+    },
+    {
+      "name": "two_reflections_give_axial_rotation",
+      "passed": true
+    },
+    {
+      "name": "trivalent_Euler_defect_identity",
+      "passed": true
+    },
+    {
+      "name": "pentagon_is_not_bipartite_hexagon_is",
+      "passed": true
+    },
+    {
+      "name": "pentagon_has_golden_spectrum",
+      "passed": true
+    },
+    {
+      "name": "pentagon_energy_bound_positive",
+      "passed": true
+    },
+    {
+      "name": "pentagon_spectral_lower_bound",
+      "passed": true
+    },
+    {
+      "name": "twisted_state_saturates_bound",
+      "passed": true
+    },
+    {
+      "name": "twisted_ground_state_phase_Hessian_spectrum",
+      "passed": true
+    },
+    {
+      "name": "phase_wave_frequency_ratio_is_golden",
+      "passed": true
+    },
+    {
+      "name": "phase_Hessian_has_only_uniform_zero_mode",
+      "passed": true
+    },
+    {
+      "name": "pentagon_hexagon_difference_is_order_thirty",
+      "passed": true
+    },
+    {
+      "name": "primitive_thirtieth_phase_has_degree_eight",
+      "passed": true
+    },
+    {
+      "name": "actual_E8_Coxeter_order_thirty",
+      "passed": true
+    },
+    {
+      "name": "actual_E8_Coxeter_characteristic_polynomial",
+      "passed": true
+    },
+    {
+      "name": "E8_Coxeter_has_no_uniform_fixed_direction",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "exact_checks": 21,
+  "source_sha256": "bbe8b61d76e6032599203d0c61a81d249c1c4325b31f8d3f9f9da103e623b1b6",
+  "Coxeter_matrix": [
+    [
+      "-3/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "-1/4",
+      "-1/4"
+    ],
+    [
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-3/4",
+      "1/4"
+    ],
+    [
+      "-1/4",
+      "3/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "-1/4",
+      "-1/4",
+      "3/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "3/4",
+      "-1/4",
+      "-1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "3/4",
+      "-1/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "-1/4",
+      "3/4",
+      "1/4",
+      "1/4"
+    ],
+    [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4",
+      "-1/4",
+      "3/4"
+    ]
+  ],
+  "scope": "Kinematic axial clock; conditional antialigning loop energy; E8 Coxeter phase comparison. No Kerr metric evolution, wave coupling, Lorentzian time, or golden spiral derived."
+}

@@ -1,0 +1,56 @@
+==========================================================================
+065: THE GEOMETRIZATION DICTIONARY — umbilicity of the window flow
+==========================================================================
+
+PART 0+A+B per window (delta = 0.020 in r = log lambda; eps_q = 0.05):
+
+  lam^2 =  4.5  (ell = 0.7520, NZ = 120, rail 1.9e-12)
+    cut    | k  |  H-rate(raw) TF(h,raw) |  H-rate(nrm) TF(h,nrm) | TF(M,raw) TF(M,nrm)
+    1e-03 | 18 |     -1.0712    0.9930  |     -2.6240    0.9845  |   0.9506    0.9639
+    1e-04 | 20 |     -2.7567    0.9938  |     -6.5497    0.9936  |   0.9511    0.9735
+    1e-06 | 22 |    -36.0246    0.9834  |   -2174.8823    0.9777  |   0.9736    0.9774
+    pole-plane fraction: flow h = 0.0041 | misfit M = 0.0093  (064B: M off-pole)
+
+  lam^2 =  6.5  (ell = 0.9359, NZ = 93, rail 3.4e-12)
+    cut    | k  |  H-rate(raw) TF(h,raw) |  H-rate(nrm) TF(h,nrm) | TF(M,raw) TF(M,nrm)
+    1e-03 | 16 |     -2.7177    0.9907  |     -3.1719    0.9923  |   0.9409    0.9670
+    1e-04 | 16 |     -2.7177    0.9907  |     -3.6718    0.9908  |   0.9409    0.9668
+    1e-06 | 18 |    -29.4857    0.9875  |   -158.0702    0.9725  |   0.9511    0.9707
+    pole-plane fraction: flow h = 0.0004 | misfit M = 0.0042  (064B: M off-pole)
+
+  lam^2 =  9.5  (ell = 1.1256, NZ = 75, rail 9.3e-12)
+    cut    | k  |  H-rate(raw) TF(h,raw) |  H-rate(nrm) TF(h,nrm) | TF(M,raw) TF(M,nrm)
+    1e-03 | 12 |     -5.0511    0.9679  |     -5.3082    0.9839  |   0.9998    0.9532
+    1e-04 | 12 |     -5.0511    0.9679  |     -5.3082    0.9839  |   0.9998    0.9532
+    1e-06 | 14 |    -52.3947    0.9888  |   -393.2345    0.9683  |   0.9269    0.9444
+    pole-plane fraction: flow h = 0.0002 | misfit M = 0.0017  (064B: M off-pole)
+
+  lam^2 = 16.0  (ell = 1.3863, NZ = 59, rail 7.3e-12)
+    cut    | k  |  H-rate(raw) TF(h,raw) |  H-rate(nrm) TF(h,nrm) | TF(M,raw) TF(M,nrm)
+    1e-03 |  8 |     -5.4273    0.9421  |     -6.4308    0.9275  |   0.9419    0.9399
+    1e-04 |  8 |     -5.4273    0.9421  |    -11.3632    0.9890  |   0.9419    0.9429
+    1e-06 | 12 |   -326.9121    0.9540  |   -375.9246    0.9824  |   0.9207    0.9433
+    pole-plane fraction: flow h = 0.0001 | misfit M = 0.0004  (064B: M off-pole)
+
+  lam^2 = 25.0  (ell = 1.6094, NZ = 50, rail 7.3e-12)
+    cut    | k  |  H-rate(raw) TF(h,raw) |  H-rate(nrm) TF(h,nrm) | TF(M,raw) TF(M,nrm)
+    1e-03 |  6 |     -2.8015    0.8827  |     -5.3677    0.9902  |   0.8330    0.9265
+    1e-04 |  8 |    -10.1536    0.9933  |    -15.2168    0.9788  |   0.8770    0.8924
+    1e-06 | 10 |   -901.9466    0.9090  |   -387.3209    0.8995  |   0.9000    0.9421
+    pole-plane fraction: flow h = 0.0000 | misfit M = 0.0001  (064B: M off-pole)
+
+==========================================================================
+PART C: the breathing rate H(r) across the flow (read the data)
+==========================================================================
+  lam^2 |   d ln(tr G)/dr  |  H-rate(nrm, cut 1e-4)
+    4.5 |      +0.5429     |      -6.5497
+    6.5 |      -0.2429     |      -3.6718
+    9.5 |      +1.0086     |      -5.3082
+   16.0 |      +1.1882     |     -11.3632
+   25.0 |      -1.0065     |     -15.2168
+
+READING RULES (registered in the header):
+ P1 passes iff TF(h) is small/cut-stable in at least the normalized Gram;
+ P2 passes iff TF(M) ~ O(1); P3 = the contrast TF(M) >> TF(h);
+ P4 = the H(r) trend, recorded vs 063's kappa flow. Kill branches as named.
+[JSON -> _out/065_geometrization_dictionary.json]

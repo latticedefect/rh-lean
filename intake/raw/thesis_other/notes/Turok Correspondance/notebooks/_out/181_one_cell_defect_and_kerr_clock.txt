@@ -1,0 +1,33 @@
+One-cell closure residues (color, phase): [2, 142]
+site 0, CM [-4]: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 1, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 2, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 3, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 4, CM []: {'golden_weight': '1/2', 'golden_matter_rank': 1, 'squared_weighted_coupling_norm': '71/332', 'golden_factor_after_ward_test': False}
+site 5, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 6, CM []: {'golden_weight': '1/2', 'golden_matter_rank': 1, 'squared_weighted_coupling_norm': '71/332', 'golden_factor_after_ward_test': False}
+site 7, CM []: {'golden_weight': '1/2', 'golden_matter_rank': 1, 'squared_weighted_coupling_norm': '71/332', 'golden_factor_after_ward_test': False}
+site 8, CM []: {'golden_weight': '1/2', 'golden_matter_rank': 1, 'squared_weighted_coupling_norm': '71/332', 'golden_factor_after_ward_test': False}
+site 9, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 10, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 11, CM [-3]: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 12, CM [-7]: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 13, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+site 14, CM []: {'golden_weight': '0', 'golden_matter_rank': 0, 'squared_weighted_coupling_norm': '0', 'golden_factor_after_ward_test': True}
+Row-sum-preserving edge change: {'edge': [0, 1], 'golden_rank': 0, 'golden_matter_rank': 0, 'golden_closed': True}
+Row-sum-preserving edge change: {'edge': [2, 11], 'golden_rank': 0, 'golden_matter_rank': 0, 'golden_closed': True}
+Row-sum-preserving edge change: {'edge': [7, 8], 'golden_rank': 1, 'golden_matter_rank': 0, 'golden_closed': True}
+Row-sum-preserving edge change: {'edge': [9, 12], 'golden_rank': 0, 'golden_matter_rank': 0, 'golden_closed': True}
+Existing triangle-edge golden pencil: {'basis': 'e4-e6, e7-e8', 'block': [['0', '-1'], ['-1', '-1+2*edge_strength']], 'characteristic': 'T^2+(1-2*edge_strength)T-1', 'scope': 'Row-sum-preserving weakening of the existing 7-8 edge, with compensating diagonal; not the full normalized Ricci flow'}
+site 4 golden local response: (1/2*spectral + 1/2)/(spectral^2 + spectral - 1)
+site 4 matter local response: (71/166*spectral^11 - 89/83*spectral^10 - 414/83*spectral^9 + 1050/83*spectral^8 + 1536/83*spectral^7 - 3969/83*spectral^6 - 2194/83*spectral^5 + 5842/83*spectral^4 + 906/83*spectral^3 - 2901/83*spectral^2 + 329/83*spectral + 285/166)/(spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+site 6 golden local response: (1/2*spectral + 1/2)/(spectral^2 + spectral - 1)
+site 6 matter local response: (71/166*spectral^11 - 89/83*spectral^10 - 414/83*spectral^9 + 1050/83*spectral^8 + 1536/83*spectral^7 - 3969/83*spectral^6 - 2194/83*spectral^5 + 5842/83*spectral^4 + 906/83*spectral^3 - 2901/83*spectral^2 + 329/83*spectral + 285/166)/(spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+site 7 golden local response: 1/2*spectral/(spectral^2 + spectral - 1)
+site 7 matter local response: (71/166*spectral^11 - 95/166*spectral^10 - 1077/166*spectral^9 + 1353/166*spectral^8 + 5645/166*spectral^7 - 6195/166*spectral^6 - 12273/166*spectral^5 + 9775/166*spectral^4 + 11357/166*spectral^3 - 4225/166*spectral^2 - 3077/166*spectral + 18/83)/(spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+site 8 golden local response: 1/2*spectral/(spectral^2 + spectral - 1)
+site 8 matter local response: (71/166*spectral^11 - 95/166*spectral^10 - 1077/166*spectral^9 + 1353/166*spectral^8 + 5645/166*spectral^7 - 6195/166*spectral^6 - 12273/166*spectral^5 + 9775/166*spectral^4 + 11357/166*spectral^3 - 4225/166*spectral^2 - 3077/166*spectral + 18/83)/(spectral^12 - 2*spectral^11 - 17*spectral^10 + 33*spectral^9 + 103*spectral^8 - 189*spectral^7 - 277*spectral^6 + 447*spectral^5 + 363*spectral^4 - 433*spectral^3 - 205*spectral^2 + 120*spectral + 9)
+Kerr d=8: {'dimension': 8, 'spin_planes': 3, 'radius_squared_over_spin_squared': '1/5', 'omega_times_spin': '5/6', 'omega_times_radius_squared': '5/36', 'omega_times_radius': '0.37267799624996494940152894478854603924010305993525428737848', 'fixed_dimension_log_mass_parameter_slope': 5, 'fixed_dimension_log_omega_slope': -1}
+Kerr d=16: {'dimension': 16, 'spin_planes': 7, 'radius_squared_over_spin_squared': '1/13', 'omega_times_spin': '13/14', 'omega_times_radius_squared': '13/196', 'omega_times_radius': '0.25753937681885637807994437624789256758937832670323187233646', 'fixed_dimension_log_mass_parameter_slope': 13, 'fixed_dimension_log_omega_slope': -1}
+Kerr d=24: {'dimension': 24, 'spin_planes': 11, 'radius_squared_over_spin_squared': '1/21', 'omega_times_spin': '21/22', 'omega_times_radius_squared': '21/484', 'omega_times_radius': '0.20829889522526545484491123607854584040838438985308963193669', 'fixed_dimension_log_mass_parameter_slope': 21, 'fixed_dimension_log_omega_slope': -1}
+Checks passed: 181

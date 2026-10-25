@@ -1,0 +1,322 @@
+{
+  "B_Q_positive_norm_squared": 12,
+  "B_on_W_odd_basis": [
+    [
+      0,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "B_on_local_W_even_basis": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "Q_diagonal": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -1,
+    1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "active_cells_zero_based": [
+    4,
+    6,
+    7,
+    8
+  ],
+  "active_edges_zero_based": [
+    [
+      4,
+      8
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "active_massive_charpoly": "x^4 + (-2*omega^2 - 3)*x^2 + omega^4 + 3*omega^2 + 1",
+  "active_path_charpoly": "x^4 - 3*x^2 + 1",
+  "commutator_positive_norm_squared": 36,
+  "commutator_rank": 4,
+  "dimension": 15,
+  "double_rate_edges_zero_based": [
+    [
+      4,
+      8
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "even_exit_coupling_rank": 2,
+  "exact_checks": {
+    "J_pair_squared_is_I": true,
+    "Q_anticommutes_with_internal_B": true,
+    "Q_is_G_self_adjoint": true,
+    "Q_maps_photon_directly_to_golden_odd_sector": true,
+    "W_Q_W_is_minus_Q": true,
+    "W_commutes_with_B": true,
+    "W_odd_sector_is_golden": true,
+    "W_squared_is_I": true,
+    "active_flip_rate_is_exact_chiral_mass": true,
+    "active_graph_is_connected_bipartite_path": true,
+    "full_connection_has_exact_nonzero_resonance": true,
+    "internal_coloring_unique_up_to_sign": true,
+    "one_phase_covariance_is_W_even": true,
+    "opposite_rate_resonances_are_W_conjugate": true,
+    "static_phase_dressing_is_isospectral": true,
+    "two_phase_covariance_is_W_even": true
+  },
+  "fixed_cells_zero_based": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "full_H_omega_determinant": "1044*omega^4 - 5940*omega^2",
+  "hecke_prime": "2",
+  "level": "167",
+  "nonzero_commutator_entries": [
+    [
+      3,
+      4,
+      1
+    ],
+    [
+      3,
+      6,
+      -1
+    ],
+    [
+      4,
+      3,
+      -1
+    ],
+    [
+      4,
+      5,
+      -1
+    ],
+    [
+      4,
+      8,
+      -2
+    ],
+    [
+      5,
+      4,
+      1
+    ],
+    [
+      5,
+      6,
+      -1
+    ],
+    [
+      6,
+      3,
+      1
+    ],
+    [
+      6,
+      5,
+      1
+    ],
+    [
+      6,
+      7,
+      2
+    ],
+    [
+      7,
+      6,
+      -2
+    ],
+    [
+      7,
+      8,
+      -2
+    ],
+    [
+      7,
+      13,
+      -1
+    ],
+    [
+      8,
+      4,
+      2
+    ],
+    [
+      8,
+      7,
+      2
+    ],
+    [
+      8,
+      13,
+      1
+    ],
+    [
+      13,
+      7,
+      1
+    ],
+    [
+      13,
+      8,
+      -1
+    ]
+  ],
+  "nonzero_resonance_W_even_norm_fraction": "74389/112669",
+  "nonzero_resonance_W_odd_norm_fraction": "38280/112669",
+  "nonzero_resonance_crossing_slope": "-33640/112669*rho",
+  "nonzero_resonance_kernel_dimension": 1,
+  "nonzero_resonance_omega_squared": "165/29",
+  "nonzero_resonance_vector": [
+    "1",
+    "1",
+    "33/43",
+    "53/43",
+    "29/43*rho + 58/43",
+    "1",
+    "-29/43*rho + 58/43",
+    "-29/43*rho - 87/43",
+    "29/43*rho - 87/43",
+    "23/43",
+    "13/43",
+    "33/43",
+    "23/43",
+    "-67/43",
+    "-27/43"
+  ],
+  "odd_exit_coupling_rank": 0,
+  "one_phase_covariance": {
+    "nonzero_eigenvalues": [
+      "1/2",
+      "1/2"
+    ],
+    "rank": 2,
+    "trace": "1"
+  },
+  "outside_coupling_entries": [
+    [
+      3,
+      4,
+      1
+    ],
+    [
+      3,
+      6,
+      1
+    ],
+    [
+      5,
+      4,
+      1
+    ],
+    [
+      5,
+      6,
+      1
+    ],
+    [
+      13,
+      7,
+      1
+    ],
+    [
+      13,
+      8,
+      1
+    ]
+  ],
+  "outside_coupling_rank": 2,
+  "photon_flip_golden_coordinates": [
+    "1",
+    "1"
+  ],
+  "photon_quadratic_shift_coefficient": "-60/913",
+  "single_rate_edges_zero_based": [
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ]
+  ],
+  "swapped_pairs_zero_based": [
+    [
+      4,
+      6
+    ],
+    [
+      7,
+      8
+    ]
+  ],
+  "two_phase_covariance": {
+    "nonzero_eigenvalues": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "rank": 4,
+    "trace": "1"
+  },
+  "unequal_rate_chiral_defect_norm_squared": "4*omega_1^2 - 8*omega_1*omega_2 + 4*omega_2^2"
+}

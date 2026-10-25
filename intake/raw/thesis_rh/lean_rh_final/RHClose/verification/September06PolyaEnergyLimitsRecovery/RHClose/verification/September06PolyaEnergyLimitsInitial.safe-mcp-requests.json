@@ -1,0 +1,72 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaCutoffMoments.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaCutoffMoments.lean",
+      "theorem_name": "RHClose.PolyaCutoffMoments.poleMoment_Phi"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaCutoffMoments.lean",
+      "theorem_name": "RHClose.PolyaCutoffMoments.poleMoment_cutoffPhi_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedJumpLimit.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedJumpLimit.lean",
+      "theorem_name": "RHClose.PolyaWeightedJumpLimit.weightedJump_integrable"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedJumpLimit.lean",
+      "theorem_name": "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_monotone"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedJumpLimit.lean",
+      "theorem_name": "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_tendsto"
+    }
+  },
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedEnergyLimit.lean",
+      "timeout_s": 120
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_tendsto"
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/PolyaWeightedEnergyLimit.lean",
+      "theorem_name": "RHClose.PolyaWeightedEnergyLimit.weilForm_polya_mul_lower_bound"
+    }
+  }
+]

@@ -1,0 +1,61 @@
+[p=50021] mu_eta(n) = (1/L(eta))_n for n <= N: max dev 0.0e+00; first n with dev > 1e-9: 464
+[p=50021] row 0: max |mu(n)| on dyadic blocks: [1,2):1 [2,4):0 [4,8):3 [8,16):3 [16,32):6 [32,64):9 [64,128):12 [128,256):18 [256,512):24 [512,1024):45 [1024,2048):48 [2048,4096):86 [4096,8192):95.3 [8192,16384):184 [16384,32768):204 [32768,65536):356 [65536,131072):398 [131072,214419):601
+[p=50021] row 0c: max |mu(n)| on dyadic blocks: [1,2):1 [2,4):0.00288 [4,8):3 [8,16):2.99 [16,32):6 [32,64):9 [64,128):12 [128,256):18 [256,512):24.1 [512,1024):44.8 [1024,2048):47.6 [2048,4096):87.2 [4096,8192):96.7 [8192,16384):180 [16384,32768):198 [32768,65536):373 [65536,131072):389 [131072,214419):629
+[p=50021] row 1: max |mu(n)| on dyadic blocks: [1,2):1 [2,4):0 [4,8):1 [8,16):1 [16,32):2 [32,64):2 [64,128):2 [128,256):2 [256,512):2 [512,1024):3.33 [1024,2048):3.67 [2048,4096):5.33 [4096,8192):7.67 [8192,16384):8.67 [16384,32768):14.3 [32768,65536):21.7 [65536,131072):28 [131072,214419):42.3
+[p=50021] 1/L(eta): max |mu_L(n)| on dyadic blocks: [1,2):1 [2,4):0 [4,8):1 [8,16):1 [16,32):2 [32,64):2 [64,128):2 [128,256):2 [256,512):2 [512,1024):2 [1024,2048):4 [2048,4096):4 [4096,8192):4 [8192,16384):4 [16384,32768):4 [32768,65536):4 [65536,131072):4 [131072,214419):8
+[p=50021] --- step 3b: smoothed inverse sums s_r(x;T), x in [2, 463] (30 points)
+[p=50021] row 0  T= 0.0: exponent +1.237 | R_0 23.9595 R_0.1 44.2624 R_0.2 81.7698 | |s(N)| 515.5 | |s|/sum|mu K| max 0.493 | at x=N 0.493 | trunc NMAX/2 rel 1.1e-02 | share from n>N (rel) 1.46
+[p=50021] row 0c T= 0.0: exponent +0.899 | R_0 1.7103 R_0.1 3.1596 R_0.2 5.8370 | |s(N)| 36.8 | |s|/sum|mu K| max 0.219 | at x=N 0.0416 | trunc NMAX/2 rel 1.8e-03 | share from n>N (rel) 1.47
+[p=50021] row 1  T= 0.0: exponent +0.158 | R_0 0.3955 R_0.1 0.4549 R_0.2 0.5454 | |s(N)| 1.467 | |s|/sum|mu K| max 0.927 | at x=N 0.00785 | trunc NMAX/2 rel 3.6e-04 | share from n>N (rel) 1.27
+[p=50021] row 2  T= 0.0: exponent +0.158 | R_0 0.3955 R_0.1 0.4549 R_0.2 0.5454 | |s(N)| 1.467 | |s|/sum|mu K| max 0.927 | at x=N 0.00785 | trunc NMAX/2 rel 3.6e-04 | share from n>N (rel) 1.27
+[p=50021] row L  T= 0.0: exponent +0.158 | R_0 0.3955 R_0.1 0.4549 R_0.2 0.5454 | |s(N)| 1.467 | |s|/sum|mu K| max 0.927 | at x=N 0.0201 | trunc NMAX/2 rel 1.2e-04 | share from n>N (rel) 1.27
+[p=50021] row 0  T= 3.0: exponent +0.809 | R_0 2.2358 R_0.1 4.1304 R_0.2 7.6304 | |s(N)| 48.11 | |s|/sum|mu K| max 0.365 | at x=N 0.046 | trunc NMAX/2 rel 9.9e-02 | share from n>N (rel) 0.86
+[p=50021] row 0c T= 3.0: exponent +0.810 | R_0 2.2824 R_0.1 4.2165 R_0.2 7.7896 | |s(N)| 49.11 | |s|/sum|mu K| max 0.363 | at x=N 0.0555 | trunc NMAX/2 rel 1.2e-03 | share from n>N (rel) 0.78
+[p=50021] row 1  T= 3.0: exponent +0.502 | R_0 0.3927 R_0.1 0.6341 R_0.2 1.1715 | |s(N)| 7.386 | |s|/sum|mu K| max 0.888 | at x=N 0.0395 | trunc NMAX/2 rel 7.5e-05 | share from n>N (rel) 0.39
+[p=50021] row 2  T= 3.0: exponent +0.502 | R_0 0.3927 R_0.1 0.6341 R_0.2 1.1715 | |s(N)| 7.386 | |s|/sum|mu K| max 0.888 | at x=N 0.0395 | trunc NMAX/2 rel 7.5e-05 | share from n>N (rel) 0.39
+[p=50021] row L  T= 3.0: exponent +0.502 | R_0 0.3927 R_0.1 0.6341 R_0.2 1.1715 | |s(N)| 7.386 | |s|/sum|mu K| max 0.888 | at x=N 0.101 | trunc NMAX/2 rel 2.1e-05 | share from n>N (rel) 0.39
+[p=50021] row 0  T= 6.5: exponent +0.661 | R_0 1.8395 R_0.1 3.3983 R_0.2 6.2779 | |s(N)| 39.58 | |s|/sum|mu K| max 0.593 | at x=N 0.0378 | trunc NMAX/2 rel 5.8e-02 | share from n>N (rel) 0.62
+[p=50021] row 0c T= 6.5: exponent +0.662 | R_0 1.8581 R_0.1 3.4326 R_0.2 6.3413 | |s(N)| 39.98 | |s|/sum|mu K| max 0.591 | at x=N 0.0452 | trunc NMAX/2 rel 7.6e-04 | share from n>N (rel) 0.72
+[p=50021] row 1  T= 6.5: exponent +0.367 | R_0 0.3760 R_0.1 0.5924 R_0.2 1.0944 | |s(N)| 6.9 | |s|/sum|mu K| max 0.894 | at x=N 0.0369 | trunc NMAX/2 rel 6.6e-05 | share from n>N (rel) 0.45
+[p=50021] row 2  T= 6.5: exponent +0.367 | R_0 0.3760 R_0.1 0.5924 R_0.2 1.0944 | |s(N)| 6.9 | |s|/sum|mu K| max 0.894 | at x=N 0.0369 | trunc NMAX/2 rel 6.6e-05 | share from n>N (rel) 0.45
+[p=50021] row L  T= 6.5: exponent +0.367 | R_0 0.3760 R_0.1 0.5924 R_0.2 1.0944 | |s(N)| 6.9 | |s|/sum|mu K| max 0.894 | at x=N 0.0947 | trunc NMAX/2 rel 1.1e-05 | share from n>N (rel) 0.45
+[p=50021] row 0  T=10.0: exponent +0.486 | R_0 1.1000 R_0.1 2.0322 R_0.2 3.7542 | |s(N)| 23.67 | |s|/sum|mu K| max 0.333 | at x=N 0.0226 | trunc NMAX/2 rel 4.4e-02 | share from n>N (rel) 2.68
+[p=50021] row 0c T=10.0: exponent +0.483 | R_0 1.0823 R_0.1 1.9994 R_0.2 3.6936 | |s(N)| 23.29 | |s|/sum|mu K| max 0.332 | at x=N 0.0263 | trunc NMAX/2 rel 8.8e-04 | share from n>N (rel) 1.88
+[p=50021] row 1  T=10.0: exponent +0.273 | R_0 0.3757 R_0.1 0.4282 R_0.2 0.7910 | |s(N)| 4.987 | |s|/sum|mu K| max 0.895 | at x=N 0.0267 | trunc NMAX/2 rel 8.0e-05 | share from n>N (rel) 0.37
+[p=50021] row 2  T=10.0: exponent +0.273 | R_0 0.3757 R_0.1 0.4282 R_0.2 0.7910 | |s(N)| 4.987 | |s|/sum|mu K| max 0.895 | at x=N 0.0267 | trunc NMAX/2 rel 8.0e-05 | share from n>N (rel) 0.37
+[p=50021] row L  T=10.0: exponent +0.273 | R_0 0.3757 R_0.1 0.4282 R_0.2 0.7910 | |s(N)| 4.987 | |s|/sum|mu K| max 0.895 | at x=N 0.0685 | trunc NMAX/2 rel 1.1e-05 | share from n>N (rel) 0.37
+[p=50021] --- sum over rows r = 0, 1, 2 of |s_r|^2 against (p+N) * sum_r sum_n |mu_r(n) K(x/n)|^2 [sieve-normalized, a_n = mu K] and against (p+N) * sum_r sum_{n<=N} |mu_r(n)|^2 [literal]
+[p=50021] T= 0.0: level row eta vs 1/L(eta) (OpenAI-type signal, c = 0): max_x |s_eta - s_L|/|s_L| = 2.83e-05
+[p=50021] T= 3.0: level row eta vs 1/L(eta) (OpenAI-type signal, c = 0): max_x |s_eta - s_L|/|s_L| = 5.63e-06
+[p=50021] T= 6.5: level row eta vs 1/L(eta) (OpenAI-type signal, c = 0): max_x |s_eta - s_L|/|s_L| = 6.00e-06
+[p=50021] T=10.0: level row eta vs 1/L(eta) (OpenAI-type signal, c = 0): max_x |s_eta - s_L|/|s_L| = 9.89e-06
+[p=50021] family rows {0,1,2}:
+[p=50021] T= 0.0: sum_r |s_r|^2 exponent in x +2.134 (i.e. |s| ~ x^1.067) | ratio (sieve-norm) max 3.726e-03 median 1.583e-05 | ratio (literal) max 1.049e-03, at x=N 1.049e-03
+[p=50021] T= 3.0: sum_r |s_r|^2 exponent in x +1.417 (i.e. |s| ~ x^0.709) | ratio (sieve-norm) max 3.398e-05 median 1.226e-05 | ratio (literal) max 9.565e-06, at x=N 9.565e-06
+[p=50021] T= 6.5: sum_r |s_r|^2 exponent in x +1.245 (i.e. |s| ~ x^0.622) | ratio (sieve-norm) max 3.456e-05 median 2.856e-05 | ratio (literal) max 6.559e-06, at x=N 6.559e-06
+[p=50021] T=10.0: sum_r |s_r|^2 exponent in x +0.817 (i.e. |s| ~ x^0.408) | ratio (sieve-norm) max 1.837e-05 median 5.511e-06 | ratio (literal) max 2.407e-06, at x=N 2.407e-06
+[p=50021] family rows {0c,1,2} (photon removed from the trivial row):
+[p=50021] T= 0.0: sum_r |s_r|^2 exponent in x +1.414 (i.e. |s| ~ x^0.707) | ratio (sieve-norm) max 2.045e-05 median 1.472e-05 | ratio (literal) max 5.355e-06, at x=N 5.355e-06
+[p=50021] T= 3.0: sum_r |s_r|^2 exponent in x +1.420 (i.e. |s| ~ x^0.710) | ratio (sieve-norm) max 3.586e-05 median 1.227e-05 | ratio (literal) max 9.936e-06, at x=N 9.936e-06
+[p=50021] T= 6.5: sum_r |s_r|^2 exponent in x +1.246 (i.e. |s| ~ x^0.623) | ratio (sieve-norm) max 3.464e-05 median 2.866e-05 | ratio (literal) max 6.675e-06, at x=N 6.675e-06
+[p=50021] T=10.0: sum_r |s_r|^2 exponent in x +0.813 (i.e. |s| ~ x^0.407) | ratio (sieve-norm) max 1.840e-05 median 5.503e-06 | ratio (literal) max 2.333e-06, at x=N 2.333e-06
+[p=50021] --- step 4: sieve ratios; c_r(n) = <P_r^c, T(n) P_r^c>, cusp masses {'0': 5.9956817273, '0c': 5.9956817273, '1': 6.0, '2': 6.0}
+[p=50021] K=115: raw (no n^-1/2) sups: spectral 565.8086, [4a] 156.3755; Deligne-trivial sup for the n^-1/2 form, sum_{n<K} d(n)^2 = 3662
+[p=50021] K=115: Hecke Gram matrices PSD (min eigenvalue 2.70e-01, relative to max 1.51e-03); sup_a sum_r ||sum a_n n^-1/2 T(n)P_r^c||^2/(|a|^2 sum cm) = 9.9586; sup_a sum_r |sum a_n n^-1/2 c_r(n)|^2/(|a|^2 sum cm^2) = 4.6086
+[p=50021]   K=115 mu0  (12 vectors) min/median/max: R4a 1.71e-05/5.57e-05/2.61e-04 | R4b 3.95e-04/8.94e-04/1.79e-03 | R4b without (p+K) 19.826/44.812/89.765 | actual/Deligne (4a, linear) 0.006/0.012/0.023 | (4b, squared) 2.70e-03/3.38e-03/6.24e-03
+[p=50021]   K=115 mu1  (12 vectors) min/median/max: R4a 1.53e-05/3.72e-05/2.46e-04 | R4b 1.89e-04/4.27e-04/8.63e-04 | R4b without (p+K) 9.456/21.385/43.242 | actual/Deligne (4a, linear) 0.012/0.044/0.091 | (4b, squared) 1.54e-02/1.99e-02/2.68e-02
+[p=50021]   K=115 rand (64 vectors) min/median/max: R4a 9.46e-07/2.24e-05/2.05e-04 | R4b 1.55e-03/1.99e-03/2.58e-03 | R4b without (p+K) 77.789/99.704/129.305 | actual/Deligne (4a, linear) 0.001/0.002/0.006 | (4b, squared) 7.15e-04/7.95e-04/9.61e-04
+[p=50021]   K=115 rnsq (64 vectors) min/median/max: R4a 1.80e-06/1.95e-05/1.39e-04 | R4b 3.58e-04/7.96e-04/1.27e-03 | R4b without (p+K) 17.936/39.906/63.736 | actual/Deligne (4a, linear) 0.001/0.004/0.008 | (4b, squared) 6.82e-04/7.98e-04/9.93e-04
+[p=50021] K=231: raw (no n^-1/2) sups: spectral 1439.0019, [4a] 316.2543; Deligne-trivial sup for the n^-1/2 form, sum_{n<K} d(n)^2 = 9963
+[p=50021] K=231: Hecke Gram matrices PSD (min eigenvalue 5.19e-03, relative to max 2.06e-05); sup_a sum_r ||sum a_n n^-1/2 T(n)P_r^c||^2/(|a|^2 sum cm) = 14.0277; sup_a sum_r |sum a_n n^-1/2 c_r(n)|^2/(|a|^2 sum cm^2) = 5.5953
+[p=50021]   K=231 mu0  (12 vectors) min/median/max: R4a 3.53e-05/8.49e-05/2.89e-04 | R4b 8.53e-04/1.72e-03/3.73e-03 | R4b without (p+K) 42.883/86.477/187.229 | actual/Deligne (4a, linear) 0.004/0.008/0.012 | (4b, squared) 1.44e-03/1.72e-03/3.23e-03
+[p=50021]   K=231 mu1  (12 vectors) min/median/max: R4a 1.53e-05/4.53e-05/3.85e-04 | R4b 4.36e-04/7.77e-04/1.56e-03 | R4b without (p+K) 21.912/39.053/78.219 | actual/Deligne (4a, linear) 0.009/0.020/0.068 | (4b, squared) 6.53e-03/8.63e-03/1.43e-02
+[p=50021]   K=231 rand (64 vectors) min/median/max: R4a 9.37e-07/2.37e-05/1.97e-04 | R4b 3.54e-03/4.09e-03/5.00e-03 | R4b without (p+K) 177.858/205.710/251.091 | actual/Deligne (4a, linear) 0.000/0.001/0.003 | (4b, squared) 2.76e-04/3.13e-04/3.59e-04
+[p=50021]   K=231 rnsq (64 vectors) min/median/max: R4a 9.35e-07/2.31e-05/1.04e-04 | R4b 7.60e-04/1.33e-03/1.98e-03 | R4b without (p+K) 38.178/66.761/99.475 | actual/Deligne (4a, linear) 0.000/0.002/0.004 | (4b, squared) 2.73e-04/3.02e-04/3.51e-04
+[p=50021] K=463: raw (no n^-1/2) sups: spectral 3924.3680, [4a] 734.2125; Deligne-trivial sup for the n^-1/2 form, sum_{n<K} d(n)^2 = 26457
+[p=50021] K=463: Hecke Gram matrices PSD (min eigenvalue -1.98e-12, relative to max -5.50e-15); sup_a sum_r ||sum a_n n^-1/2 T(n)P_r^c||^2/(|a|^2 sum cm) = 20.0467; sup_a sum_r |sum a_n n^-1/2 c_r(n)|^2/(|a|^2 sum cm^2) = 6.9131
+[p=50021]   K=463 mu0  (12 vectors) min/median/max: R4a 1.95e-05/6.14e-05/1.74e-04 | R4b 1.61e-03/3.37e-03/7.49e-03 | R4b without (p+K) 81.042/170.194/377.955 | actual/Deligne (4a, linear) 0.001/0.003/0.006 | (4b, squared) 5.81e-04/6.76e-04/1.33e-03
+[p=50021]   K=463 mu1  (12 vectors) min/median/max: R4a 1.28e-05/4.95e-05/5.44e-04 | R4b 7.62e-04/1.39e-03/2.99e-03 | R4b without (p+K) 38.458/70.302/151.131 | actual/Deligne (4a, linear) 0.005/0.010/0.045 | (4b, squared) 3.28e-03/4.21e-03/7.24e-03
+[p=50021]   K=463 rand (64 vectors) min/median/max: R4a 4.00e-06/2.35e-05/9.94e-05 | R4b 7.30e-03/8.21e-03/9.24e-03 | R4b without (p+K) 368.597/414.442/466.381 | actual/Deligne (4a, linear) 0.000/0.000/0.001 | (4b, squared) 1.15e-04/1.25e-04/1.42e-04
+[p=50021]   K=463 rnsq (64 vectors) min/median/max: R4a 1.48e-06/1.45e-05/8.46e-05 | R4b 1.25e-03/2.38e-03/3.50e-03 | R4b without (p+K) 63.261/120.175/176.563 | actual/Deligne (4a, linear) 0.000/0.001/0.002 | (4b, squared) 1.09e-04/1.21e-04/1.37e-04
+[p=50021] wrote inverse_50021.json

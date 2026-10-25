@@ -1,0 +1,103 @@
+{
+  "receipt": "197_miller_plane_zone_axis_a2",
+  "definition": {
+    "plane_family": "(hkl): h*x+k*y+l*z=C with reciprocal normal h*a*+k*b*+l*c*",
+    "symmetry_family": "{hkl}",
+    "direction": "[uvw]",
+    "source": "IUCr Online Dictionary of Crystallography, Miller indices"
+  },
+  "zone_axis": {
+    "direction": "[111]",
+    "planes_containing_axis": [
+      "(1 -1 0)",
+      "(0 1 -1)",
+      "(-1 0 1)"
+    ],
+    "zone_law": "h+k+l=0",
+    "transverse_plane": "(111)",
+    "oriented_normals": "six norm-two A2 roots of spatial rank 2"
+  },
+  "face_diagonal_projection": {
+    "directions": [
+      "[110]",
+      "[101]",
+      "[011]"
+    ],
+    "direct_angles": "pairwise 60 degrees",
+    "sum": "2[111]",
+    "projected_angles": "pairwise 120 degrees in (111)"
+  },
+  "status_boundary": {
+    "theorem_computation": "exact cubic-lattice zone, rank, norm, and angle identities",
+    "identification": "assigning the three planes or projected directions to color or Kerr spin",
+    "open": "a dynamical map from the lattice planes to physical gauge degrees of freedom"
+  },
+  "checks": [
+    {
+      "name": "zone_normals_are_primitive_110_type",
+      "passed": true
+    },
+    {
+      "name": "all_three_planes_contain_111_zone_axis",
+      "passed": true
+    },
+    {
+      "name": "zone_normals_lie_in_transverse_111_plane",
+      "passed": true
+    },
+    {
+      "name": "zone_normals_sum_to_zero",
+      "passed": true
+    },
+    {
+      "name": "zone_normals_have_A2_norm_two",
+      "passed": true
+    },
+    {
+      "name": "zone_normals_are_pairwise_120_degrees",
+      "passed": true
+    },
+    {
+      "name": "oriented_zone_normals_form_six_A2_roots",
+      "passed": true
+    },
+    {
+      "name": "A2_root_span_has_spatial_rank_two",
+      "passed": true
+    },
+    {
+      "name": "face_diagonals_have_norm_two",
+      "passed": true
+    },
+    {
+      "name": "face_diagonals_are_pairwise_60_degrees",
+      "passed": true
+    },
+    {
+      "name": "face_diagonals_sum_to_twice_111",
+      "passed": true
+    },
+    {
+      "name": "face_diagonals_are_not_in_transverse_111_plane",
+      "passed": true
+    },
+    {
+      "name": "projection_is_transverse_to_111",
+      "passed": true
+    },
+    {
+      "name": "projected_face_diagonals_sum_to_zero",
+      "passed": true
+    },
+    {
+      "name": "projected_face_diagonals_have_equal_norm",
+      "passed": true
+    },
+    {
+      "name": "projected_face_diagonals_are_pairwise_120_degrees",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "deb8eb8530cfe290f31d14d3fc9ce2325149eeda4bade1cb101194909b470902"
+}

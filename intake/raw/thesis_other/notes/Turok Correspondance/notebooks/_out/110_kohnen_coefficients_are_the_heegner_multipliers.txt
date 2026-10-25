@@ -1,0 +1,37 @@
+/Users/tbids/Projects/New Physics/thesis_final/11_qm_brandt_arithmetic/sage/110_kohnen_coefficients_are_the_heegner_multipliers.sage.py:56: DeprecationWarning: is_fundamental_discriminant(D) is deprecated; please use D.is_fundamental_discriminant()
+See https://github.com/sagemath/sage/issues/35147 for details.
+  Dall = [D for D in range(-_sage_const_5 , -_sage_const_1001 , -_sage_const_1 ) if is_fundamental_discriminant(D) and kronecker(D, _sage_const_167 ) == _sage_const_1 ]
+(a) Hecke eigen-relations on the Kohnen form (n up to 1000):
+   T(9), a_3 = -y : 110 checks, 0 failures
+   T(25), a_5 = -1 : 39 checks, 0 failures
+   T(49), a_7 = y - 3 : 19 checks, 0 failures
+   T(121), a_11 = 0 : 7 checks, 0 failures
+   T(169), a_13 = -y - 2 : 4 checks, 0 failures
+   plus-space support (n = 0,3 mod 4 only): True
+   first nonzero c(n): [(15, '-y'), (20, '1'), (23, '1')]
+
+(b) c(20) = 1 ; ratios c(|D|)/c(20):
+    [(15, '-phi'), (20, '+1'), (23, '+1'), (35, '-1'), (39, '-1'), (40, '+phi')]
+    [(43, '-1/phi'), (51, '-1/phi'), (52, '+phi^2'), (55, '0'), (59, '0'), (67, '-phi^2')]
+    [(68, '-phi'), (71, '+phi'), (79, '-phi^2'), (83, '+1/phi'), (91, '-1/phi'), (95, '0')]
+    [(103, '+phi'), (104, '-1'), (111, '-phi'), (119, '+phi'), (120, '+sqrt5'), (123, '+1/phi^2')]
+    [(131, '+1/phi'), (136, '+phi^2'), (139, '+phi'), (143, '0'), (148, '-sqrt5'), (151, '-1')]
+    [(155, '0'), (159, '0'), (163, '+2'), (164, '+1'), (184, '+phi^2'), (187, '-2')]
+
+(c) Kohnen-Zagier: sigma(c(|D|))^2 / (sqrt|D| L(f^sigma x chi_D, 1)) across the Heegner D
+   place y = -0.618034 (109 embedding 1, a_2 = -1.6180): 30 D's, constant = 0.090575449085, max rel dev 4.79e-18
+   place y = 1.618034 (109 embedding 2, a_2 = 0.6180): 27 D's, constant = 0.238905307703, max rel dev 3.63e-18
+
+(d) all fundamental Heegner D with |D| <= 1000 ((D/167) = 1, D < -4): c(|D|) classified
+   Heegner D count: 158 ; torsion (c = 0): 15 ; classes: {'unit': 99, 'sqrt5 x unit': 13, '2 x unit': 23}
+   rung distribution of the unit cases (k with c = +-phi^k): {-3: 1, -2: 7, -1: 16, 0: 27, 1: 24, 2: 20, 3: 4}
+   others (not unit, sqrt5*unit, 2*unit): [(-312, 'y + 3', 11), (-571, '-3', 9), (-683, '3*y - 2', -11), (-772, 'y + 3', 11), (-788, '-3*y + 2', -11), (-840, '3*y', -9), (-904, '-3*y + 2', -11), (-996, '3*y - 1', -11)]
+   norms of all nonzero c(|D|): [(-11, 4), (-9, 1), (-5, 8), (-4, 11), (-1, 45), (1, 54), (4, 12), (5, 5), (9, 1), (11, 2)]
+
+(e) census on every fundamental Heegner D with |D| <= 5000 (coefficients from 110g)
+   Heegner D: 767 ; torsion: 45 (5.9%)
+   unit cases: 305 ; rungs: {-3: 8, -2: 25, -1: 51, 0: 65, 1: 61, 2: 60, 3: 28, 4: 6, 5: 1}
+   norm distribution: [(-1, 149), (1, 156), (-4, 93), (4, 75), (-5, 47), (5, 43), (-9, 20), (9, 13), (-11, 29), (11, 34), (-16, 13), (16, 12), (-19, 6), (19, 4), (-20, 7), (20, 7), (-25, 4), (25, 2), (-29, 2), (29, 2), (-44, 2), (44, 1), (64, 1)]
+   prime support of the norms: [2, 3, 5, 11, 19, 29]
+   largest |norm|: 64 ; c(4323) = -8
+   consistency with (d) at |D| <= 1000: True

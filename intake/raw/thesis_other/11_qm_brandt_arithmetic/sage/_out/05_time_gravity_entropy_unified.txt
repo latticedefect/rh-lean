@@ -1,0 +1,56 @@
+§1 Ward identity (row sums)
+  p=167: H=15, row_sums={3}
+  p=197: H=17, row_sums={3}
+  p=263: H=23, row_sums={3}
+  p=349: H=29, row_sums={3}
+
+§2 Krein signature
+  positive: 8
+  negative: 7
+  zero: 0
+  index: 1
+  product: 56
+
+§3 Eigenvalues
+  λ_ 0 =  +3.000000
+  λ_ 1 =  +2.639327
+  λ_ 2 =  +2.411599
+  λ_ 3 =  +1.859707
+  λ_ 4 =  +1.604238
+  λ_ 5 =  +1.559353
+  λ_ 6 =  +0.618034
+  λ_ 7 =  +0.466291
+  λ_ 8 =  -0.068250
+  λ_ 9 =  -0.977398
+  λ_10 =  -1.189287
+  λ_11 =  -1.326316
+  λ_12 =  -1.618034
+  λ_13 =  -2.430348
+  λ_14 =  -2.548916
+
+§4 Atkin-Lehner N+/N- at each level
+  p=167: N+=13, N-= 2, N+-N-=+11
+  p=197: N+=11, N-= 6, N+-N-= +5
+  p=263: N+=18, N-= 5, N+-N-=+13
+  p=349: N+=18, N-=11, N+-N-= +7
+
+  sum(N-) = 24
+  sum(N+) = 60
+
+§5 Perfect-square orbit radii
+     d     S  (S+_sage_const_1 )**_sage_const_2   (2S+_sage_const_1 )**_sage_const_2   _sage_const_1 /(S+_sage_const_1 )
+     8     3        16         49    0.250000
+    16     7        64        225    0.125000
+    24    11       144        529    0.083333
+    32    15       256        961    0.062500
+
+§6 Atkin-Lehner properties at p=167
+  W^2 = I: True
+  [W, T_2] = 0: True
+
+§7 Eigenvalue sign × W eigenvalue cross-table
+           W=+1  W=-1
+  Krein+:     7     1
+  Krein-:     6     1
+
+Done.

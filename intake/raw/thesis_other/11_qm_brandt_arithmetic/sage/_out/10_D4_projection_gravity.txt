@@ -1,0 +1,45 @@
+|Φ(D₄)| = 24
+
+D₄ pair inner products:
+  ⟨α,β⟩=-2: 12
+  ⟨α,β⟩=-1: 96
+  ⟨α,β⟩=+0: 72
+  ⟨α,β⟩=+1: 96
+
+D₄ adjacency: 24×24, regularity={8}
+
+D₄ adjacency eigenvalues:
+  λ=  +8.0  mult=1
+  λ=  +4.0  mult=4
+  λ=  +0.0  mult=9
+  λ=  -2.0  mult=8
+  λ=  -4.0  mult=2
+Trace: 0
+
+D₄ Laplacian eigenvalues:
+  μ=  +0.0  mult=1
+  μ=  +4.0  mult=4
+  μ=  +8.0  mult=9
+  μ= +10.0  mult=8
+  μ= +12.0  mult=2
+Spectral gap: 4.0
+
+Triality partition (by coordinate pair):
+  (0, 1): 4 roots
+  (0, 2): 4 roots
+  (0, 3): 4 roots
+  (1, 2): 4 roots
+  (1, 3): 4 roots
+  (2, 3): 4 roots
+Pairs: 6 = C(4,2) = 6
+
+D₄ → ℝ³ projection:
+  distinct 3D points: 18
+  FCC face-diagonal type: 12
+
+B₇(167) vs D₄ adjacency:
+  B₇: 15×15, reg={8}, trace=14
+  D₄: 24×24, reg={8}, trace=0
+  24 - 15 = 9
+
+Done.

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06PolyaEnergyLimitsAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 58.931350541999564,
+  "source_sha256": "34d6477e69ae2e59db52b34ffd382b97124654f42bb2fe916c493465e8a4d286",
+  "output_sha256": "3dd6661e4172ebeb9be7b7103714b6828f78e22700c7772448de8bee02e3aeea",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {}
+}

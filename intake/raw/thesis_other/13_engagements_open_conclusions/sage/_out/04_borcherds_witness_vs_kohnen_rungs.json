@@ -1,0 +1,227 @@
+{
+  "s133_set": [
+    {
+      "m": 2,
+      "D_A": -2,
+      "A_is_discriminant": false,
+      "kron_A": -1,
+      "status_A": "inert (cell)",
+      "D_B": -8,
+      "kron_B": -1,
+      "status_B": "inert (cell)",
+      "set": "167-only"
+    },
+    {
+      "m": 3,
+      "D_A": -3,
+      "A_is_discriminant": true,
+      "kron_A": -1,
+      "status_A": "inert (cell)",
+      "D_B": -12,
+      "kron_B": -1,
+      "status_B": "inert (cell)",
+      "set": "167-only"
+    },
+    {
+      "m": 7,
+      "D_A": -7,
+      "A_is_discriminant": true,
+      "kron_A": -1,
+      "status_A": "inert (cell)",
+      "D_B": -28,
+      "kron_B": -1,
+      "status_B": "inert (cell)",
+      "set": "167-only"
+    },
+    {
+      "m": 11,
+      "D_A": -11,
+      "A_is_discriminant": true,
+      "kron_A": -1,
+      "status_A": "inert (cell)",
+      "D_B": -44,
+      "kron_B": -1,
+      "status_B": "inert (cell)",
+      "set": "167-only"
+    },
+    {
+      "m": 12,
+      "D_A": -12,
+      "A_is_discriminant": true,
+      "kron_A": -1,
+      "status_A": "inert (cell)",
+      "D_B": -48,
+      "kron_B": -1,
+      "status_B": "inert (cell)",
+      "set": "167-only"
+    },
+    {
+      "m": 15,
+      "D_A": -15,
+      "A_is_discriminant": true,
+      "kron_A": 1,
+      "status_A": "split (Heegner)",
+      "D_B": -60,
+      "kron_B": 1,
+      "status_B": "split (Heegner)",
+      "set": "163-only"
+    }
+  ],
+  "h_minus_167": 11,
+  "cm_discriminants": [
+    {
+      "D": -3,
+      "abs": 3,
+      "framework": "n_c",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -4,
+      "abs": 4,
+      "framework": "sigma_1",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -7,
+      "abs": 7,
+      "framework": "b",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -8,
+      "abs": 8,
+      "framework": "rank E_8",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -11,
+      "abs": 11,
+      "framework": "beta_0",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -12,
+      "abs": 12,
+      "framework": "Z_A",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -16,
+      "abs": 16,
+      "framework": "sigma_1^2",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -19,
+      "abs": 19,
+      "framework": "Heegner nr",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -24,
+      "abs": 24,
+      "framework": "2 Z_A",
+      "kron": -1,
+      "status": "inert (cell)"
+    },
+    {
+      "D": -27,
+      "abs": 27,
+      "framework": "n_c^3",
+      "kron": -1,
+      "status": "inert (cell)"
+    }
+  ],
+  "cm_census": {
+    "split (Heegner)": 0,
+    "inert (cell)": 10,
+    "ramified": 0
+  },
+  "rung_table": [
+    {
+      "rung": 2,
+      "D": [
+        -52,
+        -67,
+        -79,
+        -136,
+        -184
+      ],
+      "all_split": true
+    },
+    {
+      "rung": 1,
+      "D": [
+        -15,
+        -40,
+        -68,
+        -71,
+        -103,
+        -111,
+        -119,
+        -139
+      ],
+      "all_split": true
+    },
+    {
+      "rung": 0,
+      "D": [
+        -20,
+        -23,
+        -35,
+        -39,
+        -104,
+        -151,
+        -164
+      ],
+      "all_split": true
+    },
+    {
+      "rung": -1,
+      "D": [
+        -43,
+        -51,
+        -83,
+        -91,
+        -131
+      ],
+      "all_split": true
+    },
+    {
+      "rung": -2,
+      "D": [
+        -123
+      ],
+      "all_split": true
+    },
+    {
+      "rung": "sqrt5",
+      "D": [
+        -120,
+        -148
+      ],
+      "all_split": true
+    },
+    {
+      "rung": "2",
+      "D": [
+        -163,
+        -187
+      ],
+      "all_split": true
+    }
+  ],
+  "all_rungs_split": true,
+  "rung_hits_A": [
+    -15
+  ],
+  "rung_hits_B": []
+}

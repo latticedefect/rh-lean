@@ -1,0 +1,24 @@
+=== golden eigenvectors, exact in Q(sqrt5) ===
+  lambda = 1/phi   v = [0, 0, 0, 0, 1, 0, -1, -1/2*r5 + 1/2, 1/2*r5 - 1/2, 0, 0, 0, 0, 0, 0]
+     components on shed cells: v[0] = 0 , v[11] = 0 , v[12] = 0 ; on the D=-8 cell v[14] = 0
+     support: [4, 6, 7, 8]  (4 of 15)
+  lambda = -phi    v = [0, 0, 0, 0, 1, 0, -1, 1/2*r5 + 1/2, -1/2*r5 - 1/2, 0, 0, 0, 0, 0, 0]
+     components on shed cells: v[0] = 0 , v[11] = 0 , v[12] = 0 ; on the D=-8 cell v[14] = 0
+     support: [4, 6, 7, 8]  (4 of 15)
+  Galois conjugate of v(1/phi) equals v(-phi) up to scale: True
+
+=== the sheet swap U on the CM cells ===
+  U is a signed permutation: True ; U[0,0] = 1, U[11,11] = 1, U[12,12] = 1, U[14,14] = 1
+  (the CM cells with rational j are fixed by the Frobenius/sheet swap)
+
+=== the photon on the CM cells ===
+  B * 1 = 3 * 1 : True  (right eigenvector is the all-ones vector; photon amplitude 1 at every cell)
+  (1/w) * B = 3 * (1/w) : True  (B D = D B^T gives left eigenvector 1/w: the stationary measure of P = B/3
+   puts mass 1/2 and 1/3 on the time and space cells, i.e. 2/|Aut|; the right eigenvector is 1 everywhere)
+
+=== verdict ===
+  The golden pair vanishes exactly on the time cell, the space cell and the D = -7 cell.
+  eta -> i eta lives on vertex 0 (its |Aut| = 4, weight 2); sqrt5 -> -sqrt5 lives on the golden
+  pair, which has no amplitude there. Two faces, disjoint supports: not one involution.
+  The photon: right amplitude 1 on every cell; stationary measure 2/|Aut| = 1/2, 1/3 on the corners.
+  The golden pair is supported on exactly four cells {4, 6, 7, 8} with values (1, -1, phi, -phi).

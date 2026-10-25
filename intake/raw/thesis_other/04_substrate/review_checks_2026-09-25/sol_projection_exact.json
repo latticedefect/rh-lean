@@ -1,0 +1,231 @@
+{
+  "R_rank": 4,
+  "R_row_Gram_scale": "s + 5",
+  "R_projector_rank": 4,
+  "R_two_shell_counts": {
+    "4": 120,
+    "4phi2": 120
+  },
+  "R_root_images_distinct": 240,
+  "three_row_spatial_squared_radii_by_shell": {
+    "0": {
+      "4": 30,
+      "1/2*s + 5/2": 24,
+      "0": 2,
+      "3": 40,
+      "-1/2*s + 5/2": 24
+    },
+    "1": {
+      "2*s + 6": 30,
+      "1/2*s + 5/2": 24,
+      "0": 2,
+      "3/2*s + 9/2": 40,
+      "2*s + 5": 24
+    }
+  },
+  "galois_of_shell_4": "4",
+  "galois_of_shell_4phi2": "-2*s + 6",
+  "same_sign_inner_counterexample": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "opposite_sign_outer_counterexample": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-1",
+    "0",
+    "0"
+  ],
+  "pair_distance_counts": {
+    "ip0_cross": {
+      "2*s + 10": 3600,
+      "8": 2400,
+      "4*s + 12": 2400,
+      "-2*s + 6": 120,
+      "6*s + 14": 120
+    },
+    "ip-2_same": {
+      "8*s + 24": 60,
+      "16": 60
+    },
+    "ip1_same": {
+      "4": 1920,
+      "2*s + 6": 1920
+    },
+    "ip1_cross": {
+      "2*s + 6": 1440,
+      "4": 1440
+    },
+    "ip-1_cross": {
+      "2*s + 14": 1440,
+      "4*s + 16": 1440
+    },
+    "ip-1_same": {
+      "8*s + 20": 720,
+      "6*s + 18": 1200,
+      "12": 1200,
+      "-2*s + 10": 720
+    },
+    "ip0_same": {
+      "2*s + 10": 1440,
+      "6*s + 14": 720,
+      "4*s + 12": 1800,
+      "-2*s + 6": 720,
+      "8": 1800
+    }
+  },
+  "pair_distance_examples": {
+    "ip0_cross_2*s + 10": [
+      0,
+      1
+    ],
+    "ip-2_same_8*s + 24": [
+      0,
+      3
+    ],
+    "ip1_same_4": [
+      0,
+      4
+    ],
+    "ip1_cross_2*s + 6": [
+      0,
+      5
+    ],
+    "ip-1_cross_2*s + 14": [
+      0,
+      6
+    ],
+    "ip-1_same_8*s + 20": [
+      0,
+      7
+    ],
+    "ip1_same_2*s + 6": [
+      0,
+      8
+    ],
+    "ip1_cross_4": [
+      0,
+      9
+    ],
+    "ip-1_cross_4*s + 16": [
+      0,
+      10
+    ],
+    "ip-1_same_6*s + 18": [
+      0,
+      11
+    ],
+    "ip0_same_2*s + 10": [
+      0,
+      52
+    ],
+    "ip0_cross_8": [
+      0,
+      53
+    ],
+    "ip0_cross_4*s + 12": [
+      0,
+      54
+    ],
+    "ip0_same_6*s + 14": [
+      0,
+      55
+    ],
+    "ip0_cross_-2*s + 6": [
+      0,
+      56
+    ],
+    "ip0_same_4*s + 12": [
+      0,
+      57
+    ],
+    "ip0_cross_6*s + 14": [
+      0,
+      59
+    ],
+    "ip-2_same_16": [
+      1,
+      2
+    ],
+    "ip-1_same_12": [
+      1,
+      6
+    ],
+    "ip-1_same_-2*s + 10": [
+      1,
+      10
+    ],
+    "ip0_same_-2*s + 6": [
+      1,
+      54
+    ],
+    "ip0_same_8": [
+      1,
+      56
+    ]
+  },
+  "distance_field_norms_by_inner_product": {
+    "0": [
+      "16",
+      "64",
+      "80"
+    ],
+    "-2": [
+      "256"
+    ],
+    "1": [
+      "16"
+    ],
+    "-1": [
+      "144",
+      "176",
+      "80"
+    ]
+  },
+  "five_shell_map_distinct_projector": true,
+  "five_shell_counts": {
+    "2": 24,
+    "3/2*s + 7/2": 24,
+    "-1/2*s + 3/2": 24,
+    "1/2*s + 5/2": 144,
+    "s + 3": 24
+  },
+  "Pi_same_row_projector_as_Rbar": false,
+  "Pi_vs_Rbar_projector_difference_rank": 8,
+  "Pi_shell_counts": {
+    "4": 120,
+    "-2*s + 6": 120
+  },
+  "direct_sum_minimal_root_shell_counts": {
+    "1": {
+      "inner": 120,
+      "outer": 120
+    },
+    "2": {
+      "inner": 240,
+      "outer": 240
+    },
+    "3": {
+      "inner": 360,
+      "outer": 360
+    }
+  },
+  "tensor_product_distinct_radial_shell_counts": {
+    "1": 2,
+    "2": 3,
+    "3": 4
+  },
+  "E8_plus_E8_kissing": 480,
+  "E8_cubed_kissing": 720,
+  "Barnes_Wall_16_kissing": 4320,
+  "Leech_24_kissing": 196560
+}

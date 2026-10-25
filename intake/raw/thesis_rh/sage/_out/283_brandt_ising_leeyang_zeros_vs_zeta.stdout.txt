@@ -1,0 +1,686 @@
+levels (p, n): [(23, 3), (29, 3), (31, 3), (37, 3), (41, 4), (43, 4), (47, 5), (53, 5), (59, 6), (61, 5), (67, 6), (71, 7), (73, 6), (79, 7), (83, 8), (89, 8), (97, 8), (101, 9), (103, 9), (107, 10), (109, 9), (113, 10), (127, 11), (131, 12), (137, 12), (139, 12), (149, 13), (151, 13), (157, 13), (163, 14), (167, 15), (173, 15), (179, 16), (181, 15), (191, 17), (193, 16), (197, 17), (199, 17), (211, 18), (223, 19), (227, 20), (229, 19), (233, 20), (239, 21), (241, 20), (251, 22), (257, 22), (263, 23), (269, 23), (271, 23), (277, 23), (281, 24), (283, 24)]
+zeta ordinates: [14.1347, 21.022, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271]  target spacing ratio (g2-g1)/(g3-g2) = 1.7267
+p=  23 n= 3 beta=0.05 k_open= 1 off=0.0e+00 s=0.1885 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=0.10 k_open= 1 off=0.0e+00 s=0.1751 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=0.20 k_open= 1 off=1.1e-16 s=0.15718 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=0.30 k_open= 1 off=1.1e-16 s=0.14446 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=0.50 k_open= 1 off=0.0e+00 s=0.12651 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=0.70 k_open= 1 off=0.0e+00 s=0.11414 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=1.00 k_open= 1 off=0.0e+00 s=0.10149 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=1.30 k_open= 1 off=1.1e-16 s=0.09316 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=1.70 k_open= 1 off=1.1e-16 s=0.08603 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=2.20 k_open= 1 off=0.0e+00 s=0.08085 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=3.00 k_open= 1 off=0.0e+00 s=0.07687 maxrel3=None ratio=None   0s
+p=  23 n= 3 beta=4.00 k_open= 1 off=1.1e-16 s=0.07503 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.05 k_open= 1 off=0.0e+00 s=0.18623 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.10 k_open= 1 off=0.0e+00 s=0.17201 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.20 k_open= 1 off=1.1e-16 s=0.15312 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.30 k_open= 1 off=0.0e+00 s=0.13986 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.50 k_open= 1 off=0.0e+00 s=0.12144 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=0.70 k_open= 1 off=0.0e+00 s=0.10905 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=1.00 k_open= 1 off=2.2e-16 s=0.09676 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=1.30 k_open= 1 off=0.0e+00 s=0.089 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=1.70 k_open= 1 off=0.0e+00 s=0.08271 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=2.20 k_open= 1 off=0.0e+00 s=0.07847 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=3.00 k_open= 1 off=0.0e+00 s=0.07559 maxrel3=None ratio=None   0s
+p=  29 n= 3 beta=4.00 k_open= 1 off=0.0e+00 s=0.07448 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.05 k_open= 1 off=0.0e+00 s=0.19363 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.10 k_open= 1 off=0.0e+00 s=0.18213 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.20 k_open= 1 off=0.0e+00 s=0.16651 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.30 k_open= 1 off=0.0e+00 s=0.15517 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.50 k_open= 1 off=1.1e-16 s=0.13862 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=0.70 k_open= 1 off=2.2e-16 s=0.12664 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=1.00 k_open= 1 off=1.1e-16 s=0.11361 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=1.30 k_open= 1 off=1.1e-16 s=0.10431 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=1.70 k_open= 1 off=0.0e+00 s=0.09556 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=2.20 k_open= 1 off=0.0e+00 s=0.08835 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=3.00 k_open= 1 off=0.0e+00 s=0.0817 maxrel3=None ratio=None   0s
+p=  31 n= 3 beta=4.00 k_open= 1 off=0.0e+00 s=0.07767 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.05 k_open= 1 off=0.0e+00 s=0.18616 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.10 k_open= 1 off=0.0e+00 s=0.17181 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.20 k_open= 1 off=0.0e+00 s=0.15261 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.30 k_open= 1 off=0.0e+00 s=0.13901 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.50 k_open= 1 off=0.0e+00 s=0.11997 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=0.70 k_open= 1 off=0.0e+00 s=0.10711 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=1.00 k_open= 1 off=0.0e+00 s=0.0945 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=1.30 k_open= 1 off=2.2e-16 s=0.08678 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=1.70 k_open= 1 off=0.0e+00 s=0.08087 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=2.20 k_open= 1 off=0.0e+00 s=0.07722 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=3.00 k_open= 1 off=1.1e-16 s=0.07503 maxrel3=None ratio=None   0s
+p=  37 n= 3 beta=4.00 k_open= 1 off=0.0e+00 s=0.07431 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.05 k_open= 2 off=1.1e-16 s=0.15461 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.10 k_open= 2 off=0.0e+00 s=0.14769 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.20 k_open= 2 off=0.0e+00 s=0.13849 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.30 k_open= 2 off=0.0e+00 s=0.13201 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.50 k_open= 2 off=0.0e+00 s=0.12297 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=0.70 k_open= 2 off=2.2e-16 s=0.11681 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=1.00 k_open= 2 off=1.1e-16 s=0.11055 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=1.30 k_open= 2 off=1.1e-16 s=0.1064 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=1.70 k_open= 2 off=1.1e-16 s=0.10276 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=2.20 k_open= 2 off=1.1e-16 s=0.09992 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=3.00 k_open= 2 off=0.0e+00 s=0.09742 maxrel3=None ratio=None   0s
+p=  41 n= 4 beta=4.00 k_open= 2 off=1.1e-16 s=0.09591 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.05 k_open= 2 off=2.2e-16 s=0.15316 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.10 k_open= 2 off=0.0e+00 s=0.14566 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.20 k_open= 2 off=2.2e-16 s=0.13566 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.30 k_open= 2 off=0.0e+00 s=0.12862 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.50 k_open= 2 off=2.2e-16 s=0.11885 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=0.70 k_open= 2 off=0.0e+00 s=0.11231 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=1.00 k_open= 2 off=0.0e+00 s=0.10593 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=1.30 k_open= 2 off=1.1e-16 s=0.102 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=1.70 k_open= 2 off=1.1e-16 s=0.09892 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=2.20 k_open= 2 off=0.0e+00 s=0.09688 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=3.00 k_open= 2 off=0.0e+00 s=0.09546 maxrel3=None ratio=None   0s
+p=  43 n= 4 beta=4.00 k_open= 2 off=1.1e-16 s=0.09483 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.05 k_open= 2 off=1.1e-16 s=0.15264 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.10 k_open= 2 off=0.0e+00 s=0.14483 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.20 k_open= 2 off=1.1e-16 s=0.13425 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.30 k_open= 2 off=0.0e+00 s=0.12661 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.50 k_open= 2 off=0.0e+00 s=0.11553 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=0.70 k_open= 2 off=1.1e-16 s=0.10759 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=1.00 k_open= 2 off=0.0e+00 s=0.09907 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=1.30 k_open= 2 off=1.1e-16 s=0.0931 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=1.70 k_open= 2 off=0.0e+00 s=0.08762 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=2.20 k_open= 2 off=2.2e-16 s=0.08327 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=3.00 k_open= 2 off=1.1e-16 s=0.07947 maxrel3=None ratio=None   0s
+p=  47 n= 5 beta=4.00 k_open= 2 off=1.1e-16 s=0.07732 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.05 k_open= 2 off=1.1e-16 s=0.14884 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.10 k_open= 2 off=1.1e-16 s=0.1396 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.20 k_open= 2 off=0.0e+00 s=0.12724 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.30 k_open= 2 off=1.1e-16 s=0.11849 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.50 k_open= 2 off=2.2e-16 s=0.10623 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=0.70 k_open= 2 off=1.1e-16 s=0.09792 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=1.00 k_open= 2 off=0.0e+00 s=0.08968 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=1.30 k_open= 2 off=0.0e+00 s=0.08455 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=1.70 k_open= 2 off=1.1e-16 s=0.08053 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=2.20 k_open= 2 off=1.1e-16 s=0.07796 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=3.00 k_open= 2 off=1.1e-16 s=0.07634 maxrel3=None ratio=None   0s
+p=  53 n= 5 beta=4.00 k_open= 2 off=0.0e+00 s=0.07578 maxrel3=None ratio=None   0s
+p=  59 n= 6 beta=0.05 k_open= 3 off=0.0e+00 s=0.13594 maxrel3=0.333 ratio=0.524   0s
+p=  59 n= 6 beta=0.10 k_open= 3 off=1.1e-16 s=0.13053 maxrel3=0.263 ratio=0.539   0s
+p=  59 n= 6 beta=0.20 k_open= 3 off=0.0e+00 s=0.12315 maxrel3=0.161 ratio=0.563   0s
+p=  59 n= 6 beta=0.30 k_open= 3 off=1.1e-16 s=0.11782 maxrel3=0.087 ratio=0.585   0s
+p=  59 n= 6 beta=0.50 k_open= 3 off=0.0e+00 s=0.11014 maxrel3=0.106 ratio=0.623   0s
+p=  59 n= 6 beta=0.70 k_open= 3 off=0.0e+00 s=0.10473 maxrel3=0.136 ratio=0.658   0s
+p=  59 n= 6 beta=1.00 k_open= 3 off=2.2e-16 s=0.09904 maxrel3=0.243 ratio=0.704   0s
+p=  59 n= 6 beta=1.30 k_open= 3 off=0.0e+00 s=0.09514 maxrel3=0.32 ratio=0.744   0s
+p=  59 n= 6 beta=1.70 k_open= 3 off=1.1e-16 s=0.09163 maxrel3=0.392 ratio=0.791   0s
+p=  59 n= 6 beta=2.20 k_open= 3 off=2.2e-16 s=0.08884 maxrel3=0.449 ratio=0.839   0s
+p=  59 n= 6 beta=3.00 k_open= 3 off=0.0e+00 s=0.08635 maxrel3=0.5 ratio=0.897   0s
+p=  59 n= 6 beta=4.00 k_open= 3 off=1.1e-16 s=0.08488 maxrel3=0.53 ratio=0.942   0s
+p=  61 n= 5 beta=0.05 k_open= 2 off=1.1e-16 s=0.15115 maxrel3=None ratio=None   0s
+p=  61 n= 5 beta=0.10 k_open= 2 off=1.1e-16 s=0.14277 maxrel3=None ratio=None   0s
+p=  61 n= 5 beta=0.20 k_open= 2 off=1.1e-16 s=0.13145 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=0.30 k_open= 2 off=0.0e+00 s=0.12332 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=0.50 k_open= 2 off=1.1e-16 s=0.11168 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=0.70 k_open= 2 off=2.2e-16 s=0.10352 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=1.00 k_open= 2 off=0.0e+00 s=0.09507 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=1.30 k_open= 2 off=0.0e+00 s=0.08948 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=1.70 k_open= 2 off=2.2e-16 s=0.0847 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=2.20 k_open= 2 off=0.0e+00 s=0.08122 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=3.00 k_open= 2 off=1.1e-16 s=0.07843 maxrel3=None ratio=None   1s
+p=  61 n= 5 beta=4.00 k_open= 2 off=1.1e-16 s=0.07692 maxrel3=None ratio=None   1s
+p=  67 n= 6 beta=0.05 k_open= 3 off=2.2e-16 s=0.13292 maxrel3=0.345 ratio=0.886   1s
+p=  67 n= 6 beta=0.10 k_open= 3 off=1.1e-16 s=0.12649 maxrel3=0.276 ratio=0.896   1s
+p=  67 n= 6 beta=0.20 k_open= 3 off=2.2e-16 s=0.11795 maxrel3=0.171 ratio=0.914   1s
+p=  67 n= 6 beta=0.30 k_open= 3 off=1.1e-16 s=0.11194 maxrel3=0.084 ratio=0.93   1s
+p=  67 n= 6 beta=0.50 k_open= 3 off=0.0e+00 s=0.1036 maxrel3=0.06 ratio=0.96   1s
+p=  67 n= 6 beta=0.70 k_open= 3 off=0.0e+00 s=0.09802 maxrel3=0.17 ratio=0.983   1s
+p=  67 n= 6 beta=1.00 k_open= 3 off=0.0e+00 s=0.09258 maxrel3=0.297 ratio=1.007   1s
+p=  67 n= 6 beta=1.30 k_open= 3 off=2.2e-16 s=0.08926 maxrel3=0.386 ratio=1.02   1s
+p=  67 n= 6 beta=1.70 k_open= 3 off=0.0e+00 s=0.08672 maxrel3=0.46 ratio=1.026   1s
+p=  67 n= 6 beta=2.20 k_open= 3 off=2.2e-16 s=0.08514 maxrel3=0.51 ratio=1.023   1s
+p=  67 n= 6 beta=3.00 k_open= 3 off=0.0e+00 s=0.08414 maxrel3=0.541 ratio=1.013   1s
+p=  67 n= 6 beta=4.00 k_open= 3 off=0.0e+00 s=0.08376 maxrel3=0.552 ratio=1.005   1s
+p=  71 n= 7 beta=0.05 k_open= 3 off=2.2e-16 s=0.13053 maxrel3=0.371 ratio=0.876   1s
+p=  71 n= 7 beta=0.10 k_open= 3 off=1.1e-16 s=0.12316 maxrel3=0.313 ratio=0.882   1s
+p=  71 n= 7 beta=0.20 k_open= 3 off=0.0e+00 s=0.11336 maxrel3=0.222 ratio=0.894   1s
+p=  71 n= 7 beta=0.30 k_open= 3 off=0.0e+00 s=0.10646 maxrel3=0.146 ratio=0.905   1s
+p=  71 n= 7 beta=0.50 k_open= 3 off=0.0e+00 s=0.09685 maxrel3=0.054 ratio=0.925   1s
+p=  71 n= 7 beta=0.70 k_open= 3 off=2.2e-16 s=0.09036 maxrel3=0.09 ratio=0.943   1s
+p=  71 n= 7 beta=1.00 k_open= 3 off=1.1e-16 s=0.08391 maxrel3=0.22 ratio=0.964   1s
+p=  71 n= 7 beta=1.30 k_open= 3 off=1.1e-16 s=0.07982 maxrel3=0.318 ratio=0.979   1s
+p=  71 n= 7 beta=1.70 k_open= 3 off=2.2e-16 s=0.07649 maxrel3=0.409 ratio=0.992   1s
+p=  71 n= 7 beta=2.20 k_open= 3 off=1.1e-16 s=0.07421 maxrel3=0.478 ratio=1.0   1s
+p=  71 n= 7 beta=3.00 k_open= 3 off=0.0e+00 s=0.0726 maxrel3=0.529 ratio=1.003   1s
+p=  71 n= 7 beta=4.00 k_open= 3 off=0.0e+00 s=0.07193 maxrel3=0.549 ratio=1.002   1s
+p=  73 n= 6 beta=0.05 k_open= 3 off=1.1e-16 s=0.13371 maxrel3=0.342 ratio=0.933   1s
+p=  73 n= 6 beta=0.10 k_open= 3 off=1.1e-16 s=0.12758 maxrel3=0.273 ratio=0.943   1s
+p=  73 n= 6 beta=0.20 k_open= 3 off=1.1e-16 s=0.11941 maxrel3=0.167 ratio=0.963   1s
+p=  73 n= 6 beta=0.30 k_open= 3 off=1.1e-16 s=0.11363 maxrel3=0.081 ratio=0.981   1s
+p=  73 n= 6 beta=0.50 k_open= 3 off=0.0e+00 s=0.10554 maxrel3=0.058 ratio=1.013   1s
+p=  73 n= 6 beta=0.70 k_open= 3 off=2.2e-16 s=0.10005 maxrel3=0.169 ratio=1.037   1s
+p=  73 n= 6 beta=1.00 k_open= 3 off=1.1e-16 s=0.09459 maxrel3=0.294 ratio=1.062   1s
+p=  73 n= 6 beta=1.30 k_open= 3 off=1.1e-16 s=0.09116 maxrel3=0.381 ratio=1.073   1s
+p=  73 n= 6 beta=1.70 k_open= 3 off=0.0e+00 s=0.08839 maxrel3=0.454 ratio=1.074   1s
+p=  73 n= 6 beta=2.20 k_open= 3 off=1.1e-16 s=0.08651 maxrel3=0.503 ratio=1.063   1s
+p=  73 n= 6 beta=3.00 k_open= 3 off=0.0e+00 s=0.08508 maxrel3=0.535 ratio=1.041   1s
+p=  73 n= 6 beta=4.00 k_open= 3 off=0.0e+00 s=0.08431 maxrel3=0.549 ratio=1.022   1s
+p=  79 n= 7 beta=0.05 k_open= 3 off=0.0e+00 s=0.13102 maxrel3=0.361 ratio=0.737   1s
+p=  79 n= 7 beta=0.10 k_open= 3 off=1.1e-16 s=0.1238 maxrel3=0.298 ratio=0.749   1s
+p=  79 n= 7 beta=0.20 k_open= 3 off=1.1e-16 s=0.1141 maxrel3=0.2 ratio=0.771   1s
+p=  79 n= 7 beta=0.30 k_open= 3 off=2.2e-16 s=0.1072 maxrel3=0.118 ratio=0.792   1s
+p=  79 n= 7 beta=0.50 k_open= 3 off=0.0e+00 s=0.09743 maxrel3=0.07 ratio=0.833   1s
+p=  79 n= 7 beta=0.70 k_open= 3 off=1.1e-16 s=0.09071 maxrel3=0.134 ratio=0.869   1s
+p=  79 n= 7 beta=1.00 k_open= 3 off=0.0e+00 s=0.08395 maxrel3=0.269 ratio=0.915   1s
+p=  79 n= 7 beta=1.30 k_open= 3 off=0.0e+00 s=0.07965 maxrel3=0.366 ratio=0.948   1s
+p=  79 n= 7 beta=1.70 k_open= 3 off=2.2e-16 s=0.07621 maxrel3=0.45 ratio=0.977   1s
+p=  79 n= 7 beta=2.20 k_open= 3 off=2.2e-16 s=0.07396 maxrel3=0.506 ratio=0.994   1s
+p=  79 n= 7 beta=3.00 k_open= 3 off=1.1e-16 s=0.07247 maxrel3=0.541 ratio=1.002   1s
+p=  79 n= 7 beta=4.00 k_open= 3 off=1.1e-16 s=0.07189 maxrel3=0.553 ratio=1.002   1s
+p=  83 n= 8 beta=0.05 k_open= 4 off=0.0e+00 s=0.1181 maxrel3=0.507 ratio=0.677   1s
+p=  83 n= 8 beta=0.10 k_open= 4 off=2.2e-16 s=0.11335 maxrel3=0.415 ratio=0.69   1s
+p=  83 n= 8 beta=0.20 k_open= 4 off=2.2e-16 s=0.1069 maxrel3=0.278 ratio=0.714   1s
+p=  83 n= 8 beta=0.30 k_open= 4 off=1.1e-16 s=0.10224 maxrel3=0.17 ratio=0.737   1s
+p=  83 n= 8 beta=0.50 k_open= 4 off=2.2e-16 s=0.09553 maxrel3=0.097 ratio=0.78   1s
+p=  83 n= 8 beta=0.70 k_open= 4 off=1.1e-16 s=0.09082 maxrel3=0.134 ratio=0.817   1s
+p=  83 n= 8 beta=1.00 k_open= 4 off=1.1e-16 s=0.08593 maxrel3=0.275 ratio=0.863   1s
+p=  83 n= 8 beta=1.30 k_open= 4 off=0.0e+00 s=0.08268 maxrel3=0.376 ratio=0.897   1s
+p=  83 n= 8 beta=1.70 k_open= 4 off=1.1e-16 s=0.07989 maxrel3=0.464 ratio=0.928   1s
+p=  83 n= 8 beta=2.20 k_open= 4 off=0.0e+00 s=0.07782 maxrel3=0.528 ratio=0.953   1s
+p=  83 n= 8 beta=3.00 k_open= 4 off=2.2e-16 s=0.07611 maxrel3=0.579 ratio=0.973   1s
+p=  83 n= 8 beta=4.00 k_open= 4 off=2.2e-16 s=0.07517 maxrel3=0.605 ratio=0.986   1s
+p=  89 n= 8 beta=0.05 k_open= 4 off=1.1e-16 s=0.11684 maxrel3=0.522 ratio=0.809   1s
+p=  89 n= 8 beta=0.10 k_open= 4 off=1.1e-16 s=0.11171 maxrel3=0.433 ratio=0.816   1s
+p=  89 n= 8 beta=0.20 k_open= 4 off=1.1e-16 s=0.10485 maxrel3=0.299 ratio=0.83   1s
+p=  89 n= 8 beta=0.30 k_open= 4 off=1.1e-16 s=0.1 maxrel3=0.192 ratio=0.843   1s
+p=  89 n= 8 beta=0.50 k_open= 4 off=1.1e-16 s=0.09321 maxrel3=0.082 ratio=0.868   1s
+p=  89 n= 8 beta=0.70 k_open= 4 off=1.1e-16 s=0.08861 maxrel3=0.122 ratio=0.889   1s
+p=  89 n= 8 beta=1.00 k_open= 4 off=0.0e+00 s=0.08403 maxrel3=0.264 ratio=0.914   1s
+p=  89 n= 8 beta=1.30 k_open= 4 off=1.1e-16 s=0.08113 maxrel3=0.369 ratio=0.933   1s
+p=  89 n= 8 beta=1.70 k_open= 4 off=1.1e-16 s=0.07875 maxrel3=0.461 ratio=0.949   1s
+p=  89 n= 8 beta=2.20 k_open= 4 off=2.2e-16 s=0.07708 maxrel3=0.527 ratio=0.962   1s
+p=  89 n= 8 beta=3.00 k_open= 4 off=1.1e-16 s=0.07577 maxrel3=0.579 ratio=0.975   1s
+p=  89 n= 8 beta=4.00 k_open= 4 off=1.1e-16 s=0.07504 maxrel3=0.605 ratio=0.985   1s
+p=  97 n= 8 beta=0.05 k_open= 4 off=1.1e-16 s=0.11641 maxrel3=0.525 ratio=0.773   1s
+p=  97 n= 8 beta=0.10 k_open= 4 off=1.1e-16 s=0.11111 maxrel3=0.437 ratio=0.782   1s
+p=  97 n= 8 beta=0.20 k_open= 4 off=1.1e-16 s=0.10406 maxrel3=0.302 ratio=0.799   1s
+p=  97 n= 8 beta=0.30 k_open= 4 off=1.1e-16 s=0.09909 maxrel3=0.192 ratio=0.816   1s
+p=  97 n= 8 beta=0.50 k_open= 4 off=1.1e-16 s=0.09216 maxrel3=0.071 ratio=0.85   1s
+p=  97 n= 8 beta=0.70 k_open= 4 off=0.0e+00 s=0.08749 maxrel3=0.133 ratio=0.883   1s
+p=  97 n= 8 beta=1.00 k_open= 4 off=0.0e+00 s=0.0829 maxrel3=0.297 ratio=0.925   1s
+p=  97 n= 8 beta=1.30 k_open= 4 off=0.0e+00 s=0.08005 maxrel3=0.411 ratio=0.959   1s
+p=  97 n= 8 beta=1.70 k_open= 4 off=1.1e-16 s=0.07781 maxrel3=0.506 ratio=0.988   1s
+p=  97 n= 8 beta=2.20 k_open= 4 off=1.1e-16 s=0.07636 maxrel3=0.568 ratio=1.006   1s
+p=  97 n= 8 beta=3.00 k_open= 4 off=1.1e-16 s=0.07534 maxrel3=0.606 ratio=1.012   1s
+p=  97 n= 8 beta=4.00 k_open= 4 off=2.2e-16 s=0.07483 maxrel3=0.619 ratio=1.009   1s
+p= 101 n= 9 beta=0.05 k_open= 4 off=2.2e-16 s=0.11479 maxrel3=0.547 ratio=1.015   1s
+p= 101 n= 9 beta=0.10 k_open= 4 off=2.2e-16 s=0.10886 maxrel3=0.467 ratio=1.024   1s
+p= 101 n= 9 beta=0.20 k_open= 4 off=1.1e-16 s=0.10097 maxrel3=0.344 ratio=1.039   1s
+p= 101 n= 9 beta=0.30 k_open= 4 off=2.2e-16 s=0.09541 maxrel3=0.241 ratio=1.054   1s
+p= 101 n= 9 beta=0.50 k_open= 4 off=2.2e-16 s=0.08764 maxrel3=0.071 ratio=1.076   1s
+p= 101 n= 9 beta=0.70 k_open= 4 off=1.1e-16 s=0.08237 maxrel3=0.08 ratio=1.091   1s
+p= 101 n= 9 beta=1.00 k_open= 4 off=2.2e-16 s=0.07711 maxrel3=0.23 ratio=1.1   1s
+p= 101 n= 9 beta=1.30 k_open= 4 off=1.1e-16 s=0.07374 maxrel3=0.348 ratio=1.097   1s
+p= 101 n= 9 beta=1.70 k_open= 4 off=1.1e-16 s=0.07096 maxrel3=0.452 ratio=1.082   1s
+p= 101 n= 9 beta=2.20 k_open= 4 off=1.1e-16 s=0.06902 maxrel3=0.527 ratio=1.059   1s
+p= 101 n= 9 beta=3.00 k_open= 4 off=1.1e-16 s=0.06752 maxrel3=0.581 ratio=1.031   1s
+p= 101 n= 9 beta=4.00 k_open= 4 off=1.1e-16 s=0.06675 maxrel3=0.607 ratio=1.013   1s
+p= 103 n= 9 beta=0.05 k_open= 4 off=1.1e-16 s=0.11561 maxrel3=0.547 ratio=0.868   1s
+p= 103 n= 9 beta=0.10 k_open= 4 off=1.1e-16 s=0.10997 maxrel3=0.468 ratio=0.868   2s
+p= 103 n= 9 beta=0.20 k_open= 4 off=2.2e-16 s=0.10238 maxrel3=0.348 ratio=0.867   2s
+p= 103 n= 9 beta=0.30 k_open= 4 off=1.1e-16 s=0.09696 maxrel3=0.249 ratio=0.865   2s
+p= 103 n= 9 beta=0.50 k_open= 4 off=2.2e-16 s=0.08926 maxrel3=0.086 ratio=0.861   2s
+p= 103 n= 9 beta=0.70 k_open= 4 off=1.1e-16 s=0.08392 maxrel3=0.112 ratio=0.857   2s
+p= 103 n= 9 beta=1.00 k_open= 4 off=0.0e+00 s=0.07842 maxrel3=0.199 ratio=0.851   2s
+p= 103 n= 9 beta=1.30 k_open= 4 off=1.1e-16 s=0.07481 maxrel3=0.311 ratio=0.849   2s
+p= 103 n= 9 beta=1.70 k_open= 4 off=1.1e-16 s=0.07175 maxrel3=0.412 ratio=0.852   2s
+p= 103 n= 9 beta=2.20 k_open= 4 off=0.0e+00 s=0.06954 maxrel3=0.489 ratio=0.867   2s
+p= 103 n= 9 beta=3.00 k_open= 4 off=2.2e-16 s=0.06779 maxrel3=0.554 ratio=0.903   2s
+p= 103 n= 9 beta=4.00 k_open= 4 off=2.2e-16 s=0.06686 maxrel3=0.591 ratio=0.943   2s
+p= 107 n=10 beta=0.05 k_open= 5 off=1.1e-16 s=0.10611 maxrel3=0.652 ratio=1.011   2s
+p= 107 n=10 beta=0.10 k_open= 5 off=1.1e-16 s=0.10125 maxrel3=0.546 ratio=1.018   2s
+p= 107 n=10 beta=0.20 k_open= 5 off=0.0e+00 s=0.09476 maxrel3=0.383 ratio=1.031   2s
+p= 107 n=10 beta=0.30 k_open= 5 off=1.1e-16 s=0.09019 maxrel3=0.251 ratio=1.044   2s
+p= 107 n=10 beta=0.50 k_open= 5 off=1.1e-16 s=0.08381 maxrel3=0.068 ratio=1.065   2s
+p= 107 n=10 beta=0.70 k_open= 5 off=2.2e-16 s=0.07951 maxrel3=0.136 ratio=1.08   2s
+p= 107 n=10 beta=1.00 k_open= 5 off=2.2e-16 s=0.07527 maxrel3=0.33 ratio=1.092   2s
+p= 107 n=10 beta=1.30 k_open= 5 off=1.1e-16 s=0.07265 maxrel3=0.463 ratio=1.091   2s
+p= 107 n=10 beta=1.70 k_open= 5 off=0.0e+00 s=0.07062 maxrel3=0.568 ratio=1.077   2s
+p= 107 n=10 beta=2.20 k_open= 5 off=0.0e+00 s=0.06937 maxrel3=0.63 ratio=1.051   2s
+p= 107 n=10 beta=3.00 k_open= 5 off=1.1e-16 s=0.0686 maxrel3=0.663 ratio=1.021   2s
+p= 107 n=10 beta=4.00 k_open= 5 off=1.1e-16 s=0.06833 maxrel3=0.672 ratio=1.006   2s
+p= 109 n= 9 beta=0.05 k_open= 4 off=2.2e-16 s=0.11414 maxrel3=0.542 ratio=0.873   2s
+p= 109 n= 9 beta=0.10 k_open= 4 off=0.0e+00 s=0.10794 maxrel3=0.459 ratio=0.879   2s
+p= 109 n= 9 beta=0.20 k_open= 4 off=1.1e-16 s=0.09964 maxrel3=0.327 ratio=0.892   2s
+p= 109 n= 9 beta=0.30 k_open= 4 off=2.2e-16 s=0.09377 maxrel3=0.216 ratio=0.905   2s
+p= 109 n= 9 beta=0.50 k_open= 4 off=0.0e+00 s=0.08555 maxrel3=0.063 ratio=0.93   2s
+p= 109 n= 9 beta=0.70 k_open= 4 off=1.1e-16 s=0.07997 maxrel3=0.13 ratio=0.954   2s
+p= 109 n= 9 beta=1.00 k_open= 4 off=0.0e+00 s=0.07447 maxrel3=0.315 ratio=0.984   2s
+p= 109 n= 9 beta=1.30 k_open= 4 off=0.0e+00 s=0.0711 maxrel3=0.444 ratio=1.004   2s
+p= 109 n= 9 beta=1.70 k_open= 4 off=0.0e+00 s=0.06858 maxrel3=0.545 ratio=1.014   2s
+p= 109 n= 9 beta=2.20 k_open= 4 off=1.1e-16 s=0.06712 maxrel3=0.599 ratio=1.011   2s
+p= 109 n= 9 beta=3.00 k_open= 4 off=1.1e-16 s=0.06635 maxrel3=0.621 ratio=1.004   2s
+p= 109 n= 9 beta=4.00 k_open= 4 off=0.0e+00 s=0.06615 maxrel3=0.626 ratio=1.001   2s
+p= 113 n=10 beta=0.05 k_open= 5 off=2.2e-16 s=0.10587 maxrel3=0.653 ratio=0.839   2s
+p= 113 n=10 beta=0.10 k_open= 5 off=1.1e-16 s=0.10091 maxrel3=0.546 ratio=0.849   2s
+p= 113 n=10 beta=0.20 k_open= 5 off=1.1e-16 s=0.09429 maxrel3=0.383 ratio=0.869   2s
+p= 113 n=10 beta=0.30 k_open= 5 off=2.2e-16 s=0.08962 maxrel3=0.249 ratio=0.888   2s
+p= 113 n=10 beta=0.50 k_open= 5 off=1.1e-16 s=0.08311 maxrel3=0.084 ratio=0.925   2s
+p= 113 n=10 beta=0.70 k_open= 5 off=2.2e-16 s=0.07874 maxrel3=0.149 ratio=0.958   2s
+p= 113 n=10 beta=1.00 k_open= 5 off=1.1e-16 s=0.07449 maxrel3=0.348 ratio=0.996   2s
+p= 113 n=10 beta=1.30 k_open= 5 off=1.1e-16 s=0.07192 maxrel3=0.483 ratio=1.019   2s
+p= 113 n=10 beta=1.70 k_open= 5 off=2.2e-16 s=0.07002 maxrel3=0.587 ratio=1.028   2s
+p= 113 n=10 beta=2.20 k_open= 5 off=1.1e-16 s=0.06895 maxrel3=0.642 ratio=1.022   2s
+p= 113 n=10 beta=3.00 k_open= 5 off=1.1e-16 s=0.06839 maxrel3=0.667 ratio=1.009   2s
+p= 113 n=10 beta=4.00 k_open= 5 off=1.1e-16 s=0.06824 maxrel3=0.673 ratio=1.003   2s
+p= 127 n=11 beta=0.05 k_open= 5 off=1.1e-16 s=0.10471 maxrel3=0.683 ratio=1.254   2s
+p= 127 n=11 beta=0.10 k_open= 5 off=1.1e-16 s=0.09928 maxrel3=0.589 ratio=1.246   2s
+p= 127 n=11 beta=0.20 k_open= 5 off=1.1e-16 s=0.09203 maxrel3=0.442 ratio=1.233   2s
+p= 127 n=11 beta=0.30 k_open= 5 off=2.2e-16 s=0.08691 maxrel3=0.318 ratio=1.22   2s
+p= 127 n=11 beta=0.50 k_open= 5 off=1.1e-16 s=0.07975 maxrel3=0.11 ratio=1.197   2s
+p= 127 n=11 beta=0.70 k_open= 5 off=2.2e-16 s=0.0749 maxrel3=0.101 ratio=1.178   2s
+p= 127 n=11 beta=1.00 k_open= 5 off=2.2e-16 s=0.0701 maxrel3=0.268 ratio=1.153   2s
+p= 127 n=11 beta=1.30 k_open= 5 off=2.2e-16 s=0.06712 maxrel3=0.416 ratio=1.129   2s
+p= 127 n=11 beta=1.70 k_open= 5 off=0.0e+00 s=0.06479 maxrel3=0.54 ratio=1.098   2s
+p= 127 n=11 beta=2.20 k_open= 5 off=0.0e+00 s=0.06333 maxrel3=0.618 ratio=1.062   2s
+p= 127 n=11 beta=3.00 k_open= 5 off=1.1e-16 s=0.06245 maxrel3=0.659 ratio=1.025   2s
+p= 127 n=11 beta=4.00 k_open= 5 off=1.1e-16 s=0.06214 maxrel3=0.671 ratio=1.007   2s
+p= 131 n=12 beta=0.05 k_open= 6 off=2.2e-16 s=0.10388 maxrel3=0.693 ratio=0.833   2s
+p= 131 n=12 beta=0.10 k_open= 6 off=1.1e-16 s=0.09812 maxrel3=0.603 ratio=0.84   2s
+p= 131 n=12 beta=0.20 k_open= 6 off=2.2e-16 s=0.09043 maxrel3=0.462 ratio=0.854   3s
+p= 131 n=12 beta=0.30 k_open= 6 off=2.2e-16 s=0.085 maxrel3=0.344 ratio=0.868   3s
+p= 131 n=12 beta=0.50 k_open= 6 off=1.1e-16 s=0.07738 maxrel3=0.142 ratio=0.896   3s
+p= 131 n=12 beta=0.70 k_open= 6 off=2.2e-16 s=0.0722 maxrel3=0.101 ratio=0.921   3s
+p= 131 n=12 beta=1.00 k_open= 6 off=2.2e-16 s=0.06703 maxrel3=0.225 ratio=0.953   3s
+p= 131 n=12 beta=1.30 k_open= 6 off=1.1e-16 s=0.06374 maxrel3=0.372 ratio=0.977   3s
+p= 131 n=12 beta=1.70 k_open= 6 off=2.2e-16 s=0.06108 maxrel3=0.501 ratio=0.997   3s
+p= 131 n=12 beta=2.20 k_open= 6 off=1.1e-16 s=0.05926 maxrel3=0.59 ratio=1.008   3s
+p= 131 n=12 beta=3.00 k_open= 6 off=1.1e-16 s=0.05794 maxrel3=0.647 ratio=1.008   3s
+p= 131 n=12 beta=4.00 k_open= 6 off=2.2e-16 s=0.05731 maxrel3=0.667 ratio=1.005   3s
+p= 137 n=12 beta=0.05 k_open= 6 off=1.1e-16 s=0.10303 maxrel3=0.695 ratio=0.892   3s
+p= 137 n=12 beta=0.10 k_open= 6 off=1.1e-16 s=0.09693 maxrel3=0.604 ratio=0.898   3s
+p= 137 n=12 beta=0.20 k_open= 6 off=1.1e-16 s=0.08881 maxrel3=0.459 ratio=0.909   3s
+p= 137 n=12 beta=0.30 k_open= 6 off=2.2e-16 s=0.08308 maxrel3=0.335 ratio=0.922   3s
+p= 137 n=12 beta=0.50 k_open= 6 off=2.2e-16 s=0.07509 maxrel3=0.119 ratio=0.947   3s
+p= 137 n=12 beta=0.70 k_open= 6 off=1.1e-16 s=0.06973 maxrel3=0.119 ratio=0.972   3s
+p= 137 n=12 beta=1.00 k_open= 6 off=1.1e-16 s=0.06451 maxrel3=0.286 ratio=1.005   3s
+p= 137 n=12 beta=1.30 k_open= 6 off=1.1e-16 s=0.06136 maxrel3=0.444 ratio=1.026   3s
+p= 137 n=12 beta=1.70 k_open= 6 off=0.0e+00 s=0.05903 maxrel3=0.57 ratio=1.035   3s
+p= 137 n=12 beta=2.20 k_open= 6 off=1.1e-16 s=0.05772 maxrel3=0.638 ratio=1.026   3s
+p= 137 n=12 beta=3.00 k_open= 6 off=0.0e+00 s=0.05705 maxrel3=0.667 ratio=1.01   3s
+p= 137 n=12 beta=4.00 k_open= 6 off=1.1e-16 s=0.05688 maxrel3=0.673 ratio=1.002   3s
+p= 139 n=12 beta=0.05 k_open= 6 off=1.1e-16 s=0.10389 maxrel3=0.688 ratio=0.808   3s
+p= 139 n=12 beta=0.10 k_open= 6 off=2.2e-16 s=0.09812 maxrel3=0.595 ratio=0.818   3s
+p= 139 n=12 beta=0.20 k_open= 6 off=1.1e-16 s=0.09041 maxrel3=0.448 ratio=0.837   3s
+p= 139 n=12 beta=0.30 k_open= 6 off=1.1e-16 s=0.08494 maxrel3=0.324 ratio=0.857   3s
+p= 139 n=12 beta=0.50 k_open= 6 off=2.2e-16 s=0.07725 maxrel3=0.113 ratio=0.896   3s
+p= 139 n=12 beta=0.70 k_open= 6 off=2.2e-16 s=0.072 maxrel3=0.111 ratio=0.932   3s
+p= 139 n=12 beta=1.00 k_open= 6 off=2.2e-16 s=0.06674 maxrel3=0.276 ratio=0.979   3s
+p= 139 n=12 beta=1.30 k_open= 6 off=0.0e+00 s=0.06342 maxrel3=0.428 ratio=1.012   3s
+p= 139 n=12 beta=1.70 k_open= 6 off=1.1e-16 s=0.06078 maxrel3=0.552 ratio=1.033   3s
+p= 139 n=12 beta=2.20 k_open= 6 off=2.2e-16 s=0.05904 maxrel3=0.625 ratio=1.033   3s
+p= 139 n=12 beta=3.00 k_open= 6 off=2.2e-16 s=0.05784 maxrel3=0.661 ratio=1.019   3s
+p= 139 n=12 beta=4.00 k_open= 6 off=2.2e-16 s=0.05728 maxrel3=0.67 ratio=1.008   3s
+p= 149 n=13 beta=0.05 k_open= 6 off=1.1e-16 s=0.10197 maxrel3=0.719 ratio=0.765   3s
+p= 149 n=13 beta=0.10 k_open= 6 off=1.1e-16 s=0.09547 maxrel3=0.639 ratio=0.774   3s
+p= 149 n=13 beta=0.20 k_open= 6 off=2.2e-16 s=0.08682 maxrel3=0.508 ratio=0.794   3s
+p= 149 n=13 beta=0.30 k_open= 6 off=0.0e+00 s=0.08073 maxrel3=0.393 ratio=0.814   4s
+p= 149 n=13 beta=0.50 k_open= 6 off=1.1e-16 s=0.07226 maxrel3=0.188 ratio=0.856   4s
+p= 149 n=13 beta=0.70 k_open= 6 off=1.1e-16 s=0.06658 maxrel3=0.09 ratio=0.896   4s
+p= 149 n=13 beta=1.00 k_open= 6 off=1.1e-16 s=0.06103 maxrel3=0.217 ratio=0.95   4s
+p= 149 n=13 beta=1.30 k_open= 6 off=0.0e+00 s=0.05765 maxrel3=0.387 ratio=0.99   4s
+p= 149 n=13 beta=1.70 k_open= 6 off=1.1e-16 s=0.0551 maxrel3=0.533 ratio=1.019   4s
+p= 149 n=13 beta=2.20 k_open= 6 off=0.0e+00 s=0.05359 maxrel3=0.621 ratio=1.024   4s
+p= 149 n=13 beta=3.00 k_open= 6 off=1.1e-16 s=0.05277 maxrel3=0.663 ratio=1.012   4s
+p= 149 n=13 beta=4.00 k_open= 6 off=2.2e-16 s=0.05253 maxrel3=0.672 ratio=1.003   4s
+p= 151 n=13 beta=0.05 k_open= 6 off=1.1e-16 s=0.10245 maxrel3=0.709 ratio=0.802   4s
+p= 151 n=13 beta=0.10 k_open= 6 off=1.1e-16 s=0.09611 maxrel3=0.624 ratio=0.811   4s
+p= 151 n=13 beta=0.20 k_open= 6 off=2.2e-16 s=0.08764 maxrel3=0.488 ratio=0.83   4s
+p= 151 n=13 beta=0.30 k_open= 6 off=1.1e-16 s=0.08164 maxrel3=0.369 ratio=0.849   4s
+p= 151 n=13 beta=0.50 k_open= 6 off=1.1e-16 s=0.07321 maxrel3=0.159 ratio=0.886   4s
+p= 151 n=13 beta=0.70 k_open= 6 off=1.1e-16 s=0.06747 maxrel3=0.102 ratio=0.923   4s
+p= 151 n=13 beta=1.00 k_open= 6 off=2.2e-16 s=0.06178 maxrel3=0.249 ratio=0.971   4s
+p= 151 n=13 beta=1.30 k_open= 6 off=0.0e+00 s=0.05824 maxrel3=0.416 ratio=1.005   4s
+p= 151 n=13 beta=1.70 k_open= 6 off=1.1e-16 s=0.05552 maxrel3=0.554 ratio=1.027   4s
+p= 151 n=13 beta=2.20 k_open= 6 off=1.1e-16 s=0.05387 maxrel3=0.632 ratio=1.026   4s
+p= 151 n=13 beta=3.00 k_open= 6 off=0.0e+00 s=0.05291 maxrel3=0.666 ratio=1.011   4s
+p= 151 n=13 beta=4.00 k_open= 6 off=1.1e-16 s=0.05259 maxrel3=0.673 ratio=1.003   4s
+p= 157 n=13 beta=0.05 k_open= 6 off=2.2e-16 s=0.10264 maxrel3=0.714 ratio=0.826   4s
+p= 157 n=13 beta=0.10 k_open= 6 off=1.1e-16 s=0.09638 maxrel3=0.632 ratio=0.828   4s
+p= 157 n=13 beta=0.20 k_open= 6 off=1.1e-16 s=0.08803 maxrel3=0.5 ratio=0.832   4s
+p= 157 n=13 beta=0.30 k_open= 6 off=0.0e+00 s=0.08211 maxrel3=0.386 ratio=0.836   4s
+p= 157 n=13 beta=0.50 k_open= 6 off=0.0e+00 s=0.07381 maxrel3=0.185 ratio=0.847   4s
+p= 157 n=13 beta=0.70 k_open= 6 off=2.2e-16 s=0.06818 maxrel3=0.099 ratio=0.861   4s
+p= 157 n=13 beta=1.00 k_open= 6 off=2.2e-16 s=0.06256 maxrel3=0.205 ratio=0.884   4s
+p= 157 n=13 beta=1.30 k_open= 6 off=1.1e-16 s=0.05905 maxrel3=0.366 ratio=0.909   4s
+p= 157 n=13 beta=1.70 k_open= 6 off=1.1e-16 s=0.05627 maxrel3=0.507 ratio=0.939   4s
+p= 157 n=13 beta=2.20 k_open= 6 off=0.0e+00 s=0.0545 maxrel3=0.598 ratio=0.967   4s
+p= 157 n=13 beta=3.00 k_open= 6 off=1.1e-16 s=0.05334 maxrel3=0.652 ratio=0.99   4s
+p= 157 n=13 beta=4.00 k_open= 6 off=2.2e-16 s=0.05284 maxrel3=0.668 ratio=0.999   4s
+p= 163 n=14 beta=0.05 k_open= 7 off=2.2e-16 s=0.10123 maxrel3=0.724 ratio=0.943   5s
+p= 163 n=14 beta=0.10 k_open= 7 off=2.2e-16 s=0.09442 maxrel3=0.645 ratio=0.95   5s
+p= 163 n=14 beta=0.20 k_open= 7 off=1.1e-16 s=0.08534 maxrel3=0.515 ratio=0.964   5s
+p= 163 n=14 beta=0.30 k_open= 7 off=1.1e-16 s=0.07892 maxrel3=0.399 ratio=0.977   5s
+p= 163 n=14 beta=0.50 k_open= 7 off=2.2e-16 s=0.06996 maxrel3=0.189 ratio=1.004   5s
+p= 163 n=14 beta=0.70 k_open= 7 off=2.2e-16 s=0.06391 maxrel3=0.076 ratio=1.028   5s
+p= 163 n=14 beta=1.00 k_open= 7 off=2.2e-16 s=0.05796 maxrel3=0.236 ratio=1.057   5s
+p= 163 n=14 beta=1.30 k_open= 7 off=1.1e-16 s=0.05432 maxrel3=0.412 ratio=1.071   5s
+p= 163 n=14 beta=1.70 k_open= 7 off=2.2e-16 s=0.05158 maxrel3=0.557 ratio=1.068   5s
+p= 163 n=14 beta=2.20 k_open= 7 off=0.0e+00 s=0.04998 maxrel3=0.635 ratio=1.045   5s
+p= 163 n=14 beta=3.00 k_open= 7 off=1.1e-16 s=0.0491 maxrel3=0.667 ratio=1.015   5s
+p= 163 n=14 beta=4.00 k_open= 7 off=2.2e-16 s=0.04883 maxrel3=0.673 ratio=1.004   5s
+p= 167 n=15 beta=0.05 k_open= 7 off=1.1e-16 s=0.10144 maxrel3=0.727 ratio=0.838   5s
+p= 167 n=15 beta=0.10 k_open= 7 off=1.1e-16 s=0.09469 maxrel3=0.651 ratio=0.851   5s
+p= 167 n=15 beta=0.20 k_open= 7 off=1.1e-16 s=0.08564 maxrel3=0.526 ratio=0.877   5s
+p= 167 n=15 beta=0.30 k_open= 7 off=0.0e+00 s=0.07921 maxrel3=0.417 ratio=0.901   5s
+p= 167 n=15 beta=0.50 k_open= 7 off=1.1e-16 s=0.07011 maxrel3=0.221 ratio=0.944   5s
+p= 167 n=15 beta=0.70 k_open= 7 off=1.1e-16 s=0.06386 maxrel3=0.075 ratio=0.978   5s
+p= 167 n=15 beta=1.00 k_open= 7 off=1.1e-16 s=0.05755 maxrel3=0.174 ratio=1.015   5s
+p= 167 n=15 beta=1.30 k_open= 7 off=1.1e-16 s=0.05351 maxrel3=0.344 ratio=1.035   5s
+p= 167 n=15 beta=1.70 k_open= 7 off=1.1e-16 s=0.05023 maxrel3=0.496 ratio=1.043   5s
+p= 167 n=15 beta=2.20 k_open= 7 off=1.1e-16 s=0.04805 maxrel3=0.596 ratio=1.035   5s
+p= 167 n=15 beta=3.00 k_open= 7 off=2.2e-16 s=0.04655 maxrel3=0.652 ratio=1.017   5s
+p= 167 n=15 beta=4.00 k_open= 7 off=2.2e-16 s=0.0459 maxrel3=0.669 ratio=1.006   5s
+p= 173 n=15 beta=0.05 k_open= 7 off=1.1e-16 s=0.10098 maxrel3=0.729 ratio=0.856   6s
+p= 173 n=15 beta=0.10 k_open= 7 off=2.2e-16 s=0.09406 maxrel3=0.653 ratio=0.862   6s
+p= 173 n=15 beta=0.20 k_open= 7 off=2.2e-16 s=0.08482 maxrel3=0.527 ratio=0.876   6s
+p= 173 n=15 beta=0.30 k_open= 7 off=2.2e-16 s=0.07827 maxrel3=0.414 ratio=0.889   6s
+p= 173 n=15 beta=0.50 k_open= 7 off=1.1e-16 s=0.06908 maxrel3=0.21 ratio=0.918   6s
+p= 173 n=15 beta=0.70 k_open= 7 off=1.1e-16 s=0.06281 maxrel3=0.075 ratio=0.946   6s
+p= 173 n=15 beta=1.00 k_open= 7 off=1.1e-16 s=0.05655 maxrel3=0.208 ratio=0.984   6s
+p= 173 n=15 beta=1.30 k_open= 7 off=0.0e+00 s=0.05262 maxrel3=0.386 ratio=1.013   6s
+p= 173 n=15 beta=1.70 k_open= 7 off=1.1e-16 s=0.04952 maxrel3=0.538 ratio=1.031   6s
+p= 173 n=15 beta=2.20 k_open= 7 off=1.1e-16 s=0.04756 maxrel3=0.626 ratio=1.028   6s
+p= 173 n=15 beta=3.00 k_open= 7 off=2.2e-16 s=0.04632 maxrel3=0.664 ratio=1.013   6s
+p= 173 n=15 beta=4.00 k_open= 7 off=2.2e-16 s=0.04582 maxrel3=0.672 ratio=1.004   6s
+p= 179 n=16 beta=0.05 k_open= 8 off=2.2e-16 s=0.09983 maxrel3=0.747 ratio=1.036   6s
+p= 179 n=16 beta=0.10 k_open= 8 off=1.1e-16 s=0.09247 maxrel3=0.678 ratio=1.042   6s
+p= 179 n=16 beta=0.20 k_open= 8 off=0.0e+00 s=0.08264 maxrel3=0.562 ratio=1.052   6s
+p= 179 n=16 beta=0.30 k_open= 8 off=1.1e-16 s=0.07569 maxrel3=0.456 ratio=1.062   6s
+p= 179 n=16 beta=0.50 k_open= 8 off=1.1e-16 s=0.06599 maxrel3=0.258 ratio=1.079   6s
+p= 179 n=16 beta=0.70 k_open= 8 off=1.1e-16 s=0.05943 maxrel3=0.074 ratio=1.093   6s
+p= 179 n=16 beta=1.00 k_open= 8 off=2.2e-16 s=0.05298 maxrel3=0.167 ratio=1.105   6s
+p= 179 n=16 beta=1.30 k_open= 8 off=2.2e-16 s=0.04901 maxrel3=0.355 ratio=1.107   6s
+p= 179 n=16 beta=1.70 k_open= 8 off=2.2e-16 s=0.04598 maxrel3=0.519 ratio=1.092   6s
+p= 179 n=16 beta=2.20 k_open= 8 off=1.1e-16 s=0.04416 maxrel3=0.616 ratio=1.061   7s
+p= 179 n=16 beta=3.00 k_open= 8 off=2.2e-16 s=0.04311 maxrel3=0.661 ratio=1.023   7s
+p= 179 n=16 beta=4.00 k_open= 8 off=1.1e-16 s=0.04276 maxrel3=0.672 ratio=1.006   7s
+p= 181 n=15 beta=0.05 k_open= 7 off=2.2e-16 s=0.10097 maxrel3=0.733 ratio=0.852   7s
+p= 181 n=15 beta=0.10 k_open= 7 off=2.2e-16 s=0.09405 maxrel3=0.658 ratio=0.859   7s
+p= 181 n=15 beta=0.20 k_open= 7 off=2.2e-16 s=0.08477 maxrel3=0.534 ratio=0.875   7s
+p= 181 n=15 beta=0.30 k_open= 7 off=2.2e-16 s=0.07819 maxrel3=0.424 ratio=0.89   7s
+p= 181 n=15 beta=0.50 k_open= 7 off=2.2e-16 s=0.06892 maxrel3=0.221 ratio=0.921   7s
+p= 181 n=15 beta=0.70 k_open= 7 off=2.2e-16 s=0.0626 maxrel3=0.079 ratio=0.951   7s
+p= 181 n=15 beta=1.00 k_open= 7 off=2.2e-16 s=0.0563 maxrel3=0.198 ratio=0.991   7s
+p= 181 n=15 beta=1.30 k_open= 7 off=2.2e-16 s=0.05236 maxrel3=0.378 ratio=1.02   7s
+p= 181 n=15 beta=1.70 k_open= 7 off=2.2e-16 s=0.04931 maxrel3=0.533 ratio=1.037   7s
+p= 181 n=15 beta=2.20 k_open= 7 off=0.0e+00 s=0.04742 maxrel3=0.623 ratio=1.033   7s
+p= 181 n=15 beta=3.00 k_open= 7 off=1.1e-16 s=0.04626 maxrel3=0.663 ratio=1.016   7s
+p= 181 n=15 beta=4.00 k_open= 7 off=1.1e-16 s=0.0458 maxrel3=0.672 ratio=1.005   7s
+p= 191 n=17 beta=0.05 k_open= 8 off=2.2e-16 s=0.09947 maxrel3=0.756 ratio=0.969   7s
+p= 191 n=17 beta=0.10 k_open= 8 off=2.2e-16 s=0.09195 maxrel3=0.692 ratio=0.977   7s
+p= 191 n=17 beta=0.20 k_open= 8 off=1.1e-16 s=0.0819 maxrel3=0.584 ratio=0.994   7s
+p= 191 n=17 beta=0.30 k_open= 8 off=1.1e-16 s=0.07478 maxrel3=0.484 ratio=1.008   7s
+p= 191 n=17 beta=0.50 k_open= 8 off=2.2e-16 s=0.06479 maxrel3=0.295 ratio=1.033   8s
+p= 191 n=17 beta=0.70 k_open= 8 off=1.1e-16 s=0.05801 maxrel3=0.118 ratio=1.051   8s
+p= 191 n=17 beta=1.00 k_open= 8 off=1.1e-16 s=0.05127 maxrel3=0.126 ratio=1.067   8s
+p= 191 n=17 beta=1.30 k_open= 8 off=1.1e-16 s=0.04708 maxrel3=0.311 ratio=1.072   8s
+p= 191 n=17 beta=1.70 k_open= 8 off=1.1e-16 s=0.04383 maxrel3=0.483 ratio=1.065   8s
+p= 191 n=17 beta=2.20 k_open= 8 off=2.2e-16 s=0.04184 maxrel3=0.595 ratio=1.046   8s
+p= 191 n=17 beta=3.00 k_open= 8 off=1.1e-16 s=0.04066 maxrel3=0.654 ratio=1.02   8s
+p= 191 n=17 beta=4.00 k_open= 8 off=1.1e-16 s=0.04027 maxrel3=0.67 ratio=1.006   8s
+p= 193 n=16 beta=0.05 k_open= 8 off=2.2e-16 s=0.0996 maxrel3=0.746 ratio=1.019   8s
+p= 193 n=16 beta=0.10 k_open= 8 off=1.1e-16 s=0.09214 maxrel3=0.676 ratio=1.021   8s
+p= 193 n=16 beta=0.20 k_open= 8 off=1.1e-16 s=0.08216 maxrel3=0.557 ratio=1.027   8s
+p= 193 n=16 beta=0.30 k_open= 8 off=2.2e-16 s=0.0751 maxrel3=0.447 ratio=1.032   8s
+p= 193 n=16 beta=0.50 k_open= 8 off=1.1e-16 s=0.06522 maxrel3=0.24 ratio=1.044   8s
+p= 193 n=16 beta=0.70 k_open= 8 off=1.1e-16 s=0.05853 maxrel3=0.059 ratio=1.055   8s
+p= 193 n=16 beta=1.00 k_open= 8 off=1.1e-16 s=0.05198 maxrel3=0.213 ratio=1.068   8s
+p= 193 n=16 beta=1.30 k_open= 8 off=1.1e-16 s=0.04801 maxrel3=0.409 ratio=1.073   8s
+p= 193 n=16 beta=1.70 k_open= 8 off=1.1e-16 s=0.04512 maxrel3=0.568 ratio=1.061   8s
+p= 193 n=16 beta=2.20 k_open= 8 off=1.1e-16 s=0.04355 maxrel3=0.645 ratio=1.033   8s
+p= 193 n=16 beta=3.00 k_open= 8 off=2.2e-16 s=0.04282 maxrel3=0.67 ratio=1.008   8s
+p= 193 n=16 beta=4.00 k_open= 8 off=1.1e-16 s=0.04266 maxrel3=0.674 ratio=1.001   8s
+p= 197 n=17 beta=0.05 k_open= 8 off=2.2e-16 s=0.09923 maxrel3=0.752 ratio=1.001   9s
+p= 197 n=17 beta=0.10 k_open= 8 off=2.2e-16 s=0.09162 maxrel3=0.686 ratio=1.003   9s
+p= 197 n=17 beta=0.20 k_open= 8 off=2.2e-16 s=0.08143 maxrel3=0.572 ratio=1.008   9s
+p= 197 n=17 beta=0.30 k_open= 8 off=1.1e-16 s=0.07421 maxrel3=0.467 ratio=1.013   9s
+p= 197 n=17 beta=0.50 k_open= 8 off=1.1e-16 s=0.06408 maxrel3=0.266 ratio=1.027   9s
+p= 197 n=17 beta=0.70 k_open= 8 off=2.2e-16 s=0.05721 maxrel3=0.076 ratio=1.042   9s
+p= 197 n=17 beta=1.00 k_open= 8 off=1.1e-16 s=0.05041 maxrel3=0.18 ratio=1.062   9s
+p= 197 n=17 beta=1.30 k_open= 8 off=1.1e-16 s=0.04624 maxrel3=0.383 ratio=1.074   9s
+p= 197 n=17 beta=1.70 k_open= 8 off=1.1e-16 s=0.04311 maxrel3=0.553 ratio=1.068   9s
+p= 197 n=17 beta=2.20 k_open= 8 off=1.1e-16 s=0.04133 maxrel3=0.64 ratio=1.04   9s
+p= 197 n=17 beta=3.00 k_open= 8 off=1.1e-16 s=0.04043 maxrel3=0.669 ratio=1.01   9s
+p= 197 n=17 beta=4.00 k_open= 8 off=2.2e-16 s=0.04018 maxrel3=0.673 ratio=1.002   9s
+p= 199 n=17 beta=0.05 k_open= 8 off=1.1e-16 s=0.09984 maxrel3=0.75 ratio=0.986   9s
+p= 199 n=17 beta=0.10 k_open= 8 off=1.1e-16 s=0.09246 maxrel3=0.683 ratio=0.989   9s
+p= 199 n=17 beta=0.20 k_open= 8 off=2.2e-16 s=0.08257 maxrel3=0.57 ratio=0.996   9s
+p= 199 n=17 beta=0.30 k_open= 8 off=1.1e-16 s=0.07554 maxrel3=0.468 ratio=1.002   9s
+p= 199 n=17 beta=0.50 k_open= 8 off=1.1e-16 s=0.06563 maxrel3=0.275 ratio=1.014   9s
+p= 199 n=17 beta=0.70 k_open= 8 off=2.2e-16 s=0.05884 maxrel3=0.095 ratio=1.025   10s
+p= 199 n=17 beta=1.00 k_open= 8 off=2.2e-16 s=0.05206 maxrel3=0.143 ratio=1.04   10s
+p= 199 n=17 beta=1.30 k_open= 8 off=2.2e-16 s=0.0478 maxrel3=0.332 ratio=1.049   10s
+p= 199 n=17 beta=1.70 k_open= 8 off=1.1e-16 s=0.04445 maxrel3=0.502 ratio=1.052   10s
+p= 199 n=17 beta=2.20 k_open= 8 off=2.2e-16 s=0.04234 maxrel3=0.609 ratio=1.041   10s
+p= 199 n=17 beta=3.00 k_open= 8 off=1.1e-16 s=0.04101 maxrel3=0.66 ratio=1.018   10s
+p= 199 n=17 beta=4.00 k_open= 8 off=2.2e-16 s=0.04047 maxrel3=0.671 ratio=1.005   10s
+p= 211 n=18 beta=0.05 k_open= 9 off=2.2e-16 s=0.09882 maxrel3=0.756 ratio=0.965   10s
+p= 211 n=18 beta=0.10 k_open= 9 off=1.1e-16 s=0.09103 maxrel3=0.69 ratio=0.971   10s
+p= 211 n=18 beta=0.20 k_open= 9 off=2.2e-16 s=0.08059 maxrel3=0.578 ratio=0.982   10s
+p= 211 n=18 beta=0.30 k_open= 9 off=2.2e-16 s=0.07317 maxrel3=0.473 ratio=0.993   10s
+p= 211 n=18 beta=0.50 k_open= 9 off=1.1e-16 s=0.06271 maxrel3=0.27 ratio=1.015   10s
+p= 211 n=18 beta=0.70 k_open= 9 off=1.1e-16 s=0.05558 maxrel3=0.074 ratio=1.035   10s
+p= 211 n=18 beta=1.00 k_open= 9 off=1.1e-16 s=0.04851 maxrel3=0.191 ratio=1.06   10s
+p= 211 n=18 beta=1.30 k_open= 9 off=2.2e-16 s=0.04417 maxrel3=0.399 ratio=1.072   10s
+p= 211 n=18 beta=1.70 k_open= 9 off=2.2e-16 s=0.04094 maxrel3=0.568 ratio=1.064   10s
+p= 211 n=18 beta=2.20 k_open= 9 off=1.1e-16 s=0.03915 maxrel3=0.647 ratio=1.034   10s
+p= 211 n=18 beta=3.00 k_open= 9 off=1.1e-16 s=0.03824 maxrel3=0.67 ratio=1.008   11s
+p= 211 n=18 beta=4.00 k_open= 9 off=2.2e-16 s=0.03798 maxrel3=0.674 ratio=1.002   11s
+p= 223 n=19 beta=0.05 k_open= 9 off=2.2e-16 s=0.0988 maxrel3=0.769 ratio=0.723   11s
+p= 223 n=19 beta=0.10 k_open= 9 off=1.1e-16 s=0.091 maxrel3=0.711 ratio=0.73   11s
+p= 223 n=19 beta=0.20 k_open= 9 off=1.1e-16 s=0.08054 maxrel3=0.612 ratio=0.745   11s
+p= 223 n=19 beta=0.30 k_open= 9 off=2.2e-16 s=0.07312 maxrel3=0.519 ratio=0.76   11s
+p= 223 n=19 beta=0.50 k_open= 9 off=1.1e-16 s=0.06264 maxrel3=0.339 ratio=0.792   11s
+p= 223 n=19 beta=0.70 k_open= 9 off=2.2e-16 s=0.05548 maxrel3=0.166 ratio=0.825   11s
+p= 223 n=19 beta=1.00 k_open= 9 off=0.0e+00 s=0.04832 maxrel3=0.124 ratio=0.876   11s
+p= 223 n=19 beta=1.30 k_open= 9 off=1.1e-16 s=0.04383 maxrel3=0.269 ratio=0.924   11s
+p= 223 n=19 beta=1.70 k_open= 9 off=1.1e-16 s=0.04032 maxrel3=0.455 ratio=0.975   11s
+p= 223 n=19 beta=2.20 k_open= 9 off=1.1e-16 s=0.03813 maxrel3=0.582 ratio=1.009   11s
+p= 223 n=19 beta=3.00 k_open= 9 off=1.1e-16 s=0.03675 maxrel3=0.652 ratio=1.015   11s
+p= 223 n=19 beta=4.00 k_open= 9 off=2.2e-16 s=0.03622 maxrel3=0.67 ratio=1.007   11s
+p= 227 n=20 beta=0.05 k_open=10 off=2.2e-16 s=0.09822 maxrel3=0.77 ratio=0.749   12s
+p= 227 n=20 beta=0.10 k_open=10 off=2.2e-16 s=0.0902 maxrel3=0.712 ratio=0.759   12s
+p= 227 n=20 beta=0.20 k_open=10 off=1.1e-16 s=0.07945 maxrel3=0.61 ratio=0.78   12s
+p= 227 n=20 beta=0.30 k_open=10 off=2.2e-16 s=0.07182 maxrel3=0.515 ratio=0.801   12s
+p= 227 n=20 beta=0.50 k_open=10 off=1.1e-16 s=0.06109 maxrel3=0.327 ratio=0.844   12s
+p= 227 n=20 beta=0.70 k_open=10 off=1.1e-16 s=0.05376 maxrel3=0.144 ratio=0.887   12s
+p= 227 n=20 beta=1.00 k_open=10 off=2.2e-16 s=0.04645 maxrel3=0.128 ratio=0.946   12s
+p= 227 n=20 beta=1.30 k_open=10 off=1.1e-16 s=0.04189 maxrel3=0.322 ratio=0.993   12s
+p= 227 n=20 beta=1.70 k_open=10 off=2.2e-16 s=0.03836 maxrel3=0.512 ratio=1.027   13s
+p= 227 n=20 beta=2.20 k_open=10 off=2.2e-16 s=0.0362 maxrel3=0.621 ratio=1.03   13s
+p= 227 n=20 beta=3.00 k_open=10 off=1.1e-16 s=0.0349 maxrel3=0.665 ratio=1.013   13s
+p= 227 n=20 beta=4.00 k_open=10 off=2.2e-16 s=0.0344 maxrel3=0.672 ratio=1.003   13s
+p= 229 n=19 beta=0.05 k_open= 9 off=1.1e-16 s=0.09861 maxrel3=0.769 ratio=0.666   13s
+p= 229 n=19 beta=0.10 k_open= 9 off=1.1e-16 s=0.09073 maxrel3=0.711 ratio=0.671   13s
+p= 229 n=19 beta=0.20 k_open= 9 off=1.1e-16 s=0.08016 maxrel3=0.61 ratio=0.684   13s
+p= 229 n=19 beta=0.30 k_open= 9 off=2.2e-16 s=0.07263 maxrel3=0.516 ratio=0.698   13s
+p= 229 n=19 beta=0.50 k_open= 9 off=2.2e-16 s=0.06201 maxrel3=0.331 ratio=0.73   13s
+p= 229 n=19 beta=0.70 k_open= 9 off=2.2e-16 s=0.05475 maxrel3=0.151 ratio=0.767   13s
+p= 229 n=19 beta=1.00 k_open= 9 off=0.0e+00 s=0.04753 maxrel3=0.149 ratio=0.829   13s
+p= 229 n=19 beta=1.30 k_open= 9 off=1.1e-16 s=0.04305 maxrel3=0.312 ratio=0.892   13s
+p= 229 n=19 beta=1.70 k_open= 9 off=2.2e-16 s=0.03965 maxrel3=0.505 ratio=0.958   13s
+p= 229 n=19 beta=2.20 k_open= 9 off=1.1e-16 s=0.03765 maxrel3=0.619 ratio=0.996   14s
+p= 229 n=19 beta=3.00 k_open= 9 off=2.2e-16 s=0.03653 maxrel3=0.666 ratio=1.004   14s
+p= 229 n=19 beta=4.00 k_open= 9 off=1.1e-16 s=0.03614 maxrel3=0.673 ratio=1.002   14s
+p= 233 n=20 beta=0.05 k_open=10 off=2.2e-16 s=0.09778 maxrel3=0.771 ratio=0.898   14s
+p= 233 n=20 beta=0.10 k_open=10 off=2.2e-16 s=0.08958 maxrel3=0.713 ratio=0.905   14s
+p= 233 n=20 beta=0.20 k_open=10 off=2.2e-16 s=0.07858 maxrel3=0.611 ratio=0.918   14s
+p= 233 n=20 beta=0.30 k_open=10 off=2.2e-16 s=0.07076 maxrel3=0.513 ratio=0.932   14s
+p= 233 n=20 beta=0.50 k_open=10 off=2.2e-16 s=0.05974 maxrel3=0.319 ratio=0.959   14s
+p= 233 n=20 beta=0.70 k_open=10 off=2.2e-16 s=0.05224 maxrel3=0.124 ratio=0.986   14s
+p= 233 n=20 beta=1.00 k_open=10 off=1.1e-16 s=0.04481 maxrel3=0.15 ratio=1.023   15s
+p= 233 n=20 beta=1.30 k_open=10 off=2.2e-16 s=0.04028 maxrel3=0.374 ratio=1.047   15s
+p= 233 n=20 beta=1.70 k_open=10 off=2.2e-16 s=0.03697 maxrel3=0.561 ratio=1.052   15s
+p= 233 n=20 beta=2.20 k_open=10 off=2.2e-16 s=0.03518 maxrel3=0.648 ratio=1.029   15s
+p= 233 n=20 beta=3.00 k_open=10 off=2.2e-16 s=0.03435 maxrel3=0.671 ratio=1.006   15s
+p= 233 n=20 beta=4.00 k_open=10 off=2.2e-16 s=0.03415 maxrel3=0.674 ratio=1.001   15s
+p= 239 n=21 beta=0.05 k_open=10 off=2.2e-16 s=0.09773 maxrel3=0.78 ratio=1.096   15s
+p= 239 n=21 beta=0.10 k_open=10 off=2.2e-16 s=0.0895 maxrel3=0.726 ratio=1.1   16s
+p= 239 n=21 beta=0.20 k_open=10 off=1.1e-16 s=0.07847 maxrel3=0.633 ratio=1.108   16s
+p= 239 n=21 beta=0.30 k_open=10 off=2.2e-16 s=0.07063 maxrel3=0.543 ratio=1.114   16s
+p= 239 n=21 beta=0.50 k_open=10 off=1.1e-16 s=0.05958 maxrel3=0.365 ratio=1.122   16s
+p= 239 n=21 beta=0.70 k_open=10 off=1.1e-16 s=0.05204 maxrel3=0.186 ratio=1.127   16s
+p= 239 n=21 beta=1.00 k_open=10 off=1.1e-16 s=0.04453 maxrel3=0.09 ratio=1.128   16s
+p= 239 n=21 beta=1.30 k_open=10 off=1.1e-16 s=0.03986 maxrel3=0.289 ratio=1.121   16s
+p= 239 n=21 beta=1.70 k_open=10 off=2.2e-16 s=0.03628 maxrel3=0.491 ratio=1.099   16s
+p= 239 n=21 beta=2.20 k_open=10 off=2.2e-16 s=0.03414 maxrel3=0.612 ratio=1.061   16s
+p= 239 n=21 beta=3.00 k_open=10 off=2.2e-16 s=0.03296 maxrel3=0.663 ratio=1.02   16s
+p= 239 n=21 beta=4.00 k_open=10 off=1.1e-16 s=0.0326 maxrel3=0.672 ratio=1.004   16s
+p= 241 n=20 beta=0.05 k_open=10 off=2.2e-16 s=0.098 maxrel3=0.774 ratio=0.925   17s
+p= 241 n=20 beta=0.10 k_open=10 off=1.1e-16 s=0.08987 maxrel3=0.718 ratio=0.928   17s
+p= 241 n=20 beta=0.20 k_open=10 off=2.2e-16 s=0.07897 maxrel3=0.619 ratio=0.933   17s
+p= 241 n=20 beta=0.30 k_open=10 off=1.1e-16 s=0.07122 maxrel3=0.526 ratio=0.939   17s
+p= 241 n=20 beta=0.50 k_open=10 off=1.1e-16 s=0.06028 maxrel3=0.339 ratio=0.953   17s
+p= 241 n=20 beta=0.70 k_open=10 off=1.1e-16 s=0.05283 maxrel3=0.153 ratio=0.969   17s
+p= 241 n=20 beta=1.00 k_open=10 off=1.1e-16 s=0.04545 maxrel3=0.131 ratio=0.995   17s
+p= 241 n=20 beta=1.30 k_open=10 off=1.1e-16 s=0.04093 maxrel3=0.33 ratio=1.018   17s
+p= 241 n=20 beta=1.70 k_open=10 off=2.2e-16 s=0.03756 maxrel3=0.525 ratio=1.033   17s
+p= 241 n=20 beta=2.20 k_open=10 off=1.1e-16 s=0.03566 maxrel3=0.631 ratio=1.026   17s
+p= 241 n=20 beta=3.00 k_open=10 off=2.2e-16 s=0.03465 maxrel3=0.668 ratio=1.008   17s
+p= 241 n=20 beta=4.00 k_open=10 off=1.1e-16 s=0.03432 maxrel3=0.673 ratio=1.002   17s
+p= 251 n=22 beta=0.05 k_open=11 off=2.2e-16 s=0.0975 maxrel3=0.788 ratio=0.547   19s
+p= 251 n=22 beta=0.10 k_open=11 off=2.2e-16 s=0.08918 maxrel3=0.74 ratio=0.551   19s
+p= 251 n=22 beta=0.20 k_open=11 off=2.2e-16 s=0.07803 maxrel3=0.654 ratio=0.559   19s
+p= 251 n=22 beta=0.30 k_open=11 off=2.2e-16 s=0.0701 maxrel3=0.571 ratio=0.57   19s
+p= 251 n=22 beta=0.50 k_open=11 off=2.2e-16 s=0.05893 maxrel3=0.406 ratio=0.596   19s
+p= 251 n=22 beta=0.70 k_open=11 off=2.2e-16 s=0.05131 maxrel3=0.238 ratio=0.629   19s
+p= 251 n=22 beta=1.00 k_open=11 off=2.2e-16 s=0.04372 maxrel3=0.124 ratio=0.688   20s
+p= 251 n=22 beta=1.30 k_open=11 off=0.0e+00 s=0.03901 maxrel3=0.216 ratio=0.755   20s
+p= 251 n=22 beta=1.70 k_open=11 off=2.2e-16 s=0.03536 maxrel3=0.424 ratio=0.841   20s
+p= 251 n=22 beta=2.20 k_open=11 off=2.2e-16 s=0.03312 maxrel3=0.57 ratio=0.921   20s
+p= 251 n=22 beta=3.00 k_open=11 off=1.1e-16 s=0.03178 maxrel3=0.649 ratio=0.978   20s
+p= 251 n=22 beta=4.00 k_open=11 off=1.1e-16 s=0.03128 maxrel3=0.669 ratio=0.996   20s
+p= 257 n=22 beta=0.05 k_open=11 off=2.2e-16 s=0.09737 maxrel3=0.781 ratio=0.836   21s
+p= 257 n=22 beta=0.10 k_open=11 off=2.2e-16 s=0.08899 maxrel3=0.728 ratio=0.843   22s
+p= 257 n=22 beta=0.20 k_open=11 off=1.1e-16 s=0.07775 maxrel3=0.634 ratio=0.857   22s
+p= 257 n=22 beta=0.30 k_open=11 off=1.1e-16 s=0.06975 maxrel3=0.543 ratio=0.871   22s
+p= 257 n=22 beta=0.50 k_open=11 off=2.2e-16 s=0.05844 maxrel3=0.36 ratio=0.901   22s
+p= 257 n=22 beta=0.70 k_open=11 off=2.2e-16 s=0.05071 maxrel3=0.174 ratio=0.932   22s
+p= 257 n=22 beta=1.00 k_open=11 off=2.2e-16 s=0.04302 maxrel3=0.122 ratio=0.976   22s
+p= 257 n=22 beta=1.30 k_open=11 off=2.2e-16 s=0.03827 maxrel3=0.322 ratio=1.012   22s
+p= 257 n=22 beta=1.70 k_open=11 off=1.1e-16 s=0.0347 maxrel3=0.525 ratio=1.035   22s
+p= 257 n=22 beta=2.20 k_open=11 off=1.1e-16 s=0.03267 maxrel3=0.633 ratio=1.028   22s
+p= 257 n=22 beta=3.00 k_open=11 off=2.2e-16 s=0.03158 maxrel3=0.668 ratio=1.009   22s
+p= 257 n=22 beta=4.00 k_open=11 off=2.2e-16 s=0.03121 maxrel3=0.673 ratio=1.002   22s
+p= 263 n=23 beta=0.05 k_open=11 off=2.2e-16 s=0.09704 maxrel3=0.789 ratio=1.132   26s
+p= 263 n=23 beta=0.10 k_open=11 off=2.2e-16 s=0.08854 maxrel3=0.74 ratio=1.133   26s
+p= 263 n=23 beta=0.20 k_open=11 off=2.2e-16 s=0.07712 maxrel3=0.653 ratio=1.134   26s
+p= 263 n=23 beta=0.30 k_open=11 off=1.1e-16 s=0.069 maxrel3=0.568 ratio=1.134   26s
+p= 263 n=23 beta=0.50 k_open=11 off=1.1e-16 s=0.05752 maxrel3=0.394 ratio=1.132   26s
+p= 263 n=23 beta=0.70 k_open=11 off=2.2e-16 s=0.04968 maxrel3=0.213 ratio=1.129   27s
+p= 263 n=23 beta=1.00 k_open=11 off=1.1e-16 s=0.04186 maxrel3=0.089 ratio=1.123   27s
+p= 263 n=23 beta=1.30 k_open=11 off=2.2e-16 s=0.037 maxrel3=0.288 ratio=1.114   27s
+p= 263 n=23 beta=1.70 k_open=11 off=2.2e-16 s=0.03332 maxrel3=0.507 ratio=1.092   27s
+p= 263 n=23 beta=2.20 k_open=11 off=1.1e-16 s=0.03119 maxrel3=0.628 ratio=1.051   27s
+p= 263 n=23 beta=3.00 k_open=11 off=2.2e-16 s=0.03008 maxrel3=0.668 ratio=1.012   27s
+p= 263 n=23 beta=4.00 k_open=11 off=1.1e-16 s=0.02976 maxrel3=0.673 ratio=1.002   27s
+p= 269 n=23 beta=0.05 k_open=11 off=2.2e-16 s=0.09727 maxrel3=0.788 ratio=1.009   30s
+p= 269 n=23 beta=0.10 k_open=11 off=1.1e-16 s=0.08885 maxrel3=0.739 ratio=1.007   30s
+p= 269 n=23 beta=0.20 k_open=11 off=2.2e-16 s=0.07755 maxrel3=0.652 ratio=1.004   30s
+p= 269 n=23 beta=0.30 k_open=11 off=1.1e-16 s=0.06949 maxrel3=0.567 ratio=1.002   30s
+p= 269 n=23 beta=0.50 k_open=11 off=2.2e-16 s=0.0581 maxrel3=0.396 ratio=1.001   30s
+p= 269 n=23 beta=0.70 k_open=11 off=1.1e-16 s=0.05028 maxrel3=0.221 ratio=1.003   30s
+p= 269 n=23 beta=1.00 k_open=11 off=1.1e-16 s=0.04247 maxrel3=0.093 ratio=1.012   30s
+p= 269 n=23 beta=1.30 k_open=11 off=1.1e-16 s=0.03758 maxrel3=0.266 ratio=1.023   31s
+p= 269 n=23 beta=1.70 k_open=11 off=1.1e-16 s=0.03381 maxrel3=0.483 ratio=1.032   31s
+p= 269 n=23 beta=2.20 k_open=11 off=2.2e-16 s=0.03156 maxrel3=0.614 ratio=1.026   31s
+p= 269 n=23 beta=3.00 k_open=11 off=1.1e-16 s=0.0303 maxrel3=0.665 ratio=1.009   31s
+p= 269 n=23 beta=4.00 k_open=11 off=1.1e-16 s=0.02988 maxrel3=0.673 ratio=1.002   31s
+p= 271 n=23 beta=0.05 k_open=11 off=1.1e-16 s=0.09734 maxrel3=0.788 ratio=0.682   34s
+p= 271 n=23 beta=0.10 k_open=11 off=2.2e-16 s=0.08894 maxrel3=0.738 ratio=0.689   34s
+p= 271 n=23 beta=0.20 k_open=11 off=1.1e-16 s=0.07765 maxrel3=0.651 ratio=0.703   34s
+p= 271 n=23 beta=0.30 k_open=11 off=2.2e-16 s=0.06958 maxrel3=0.566 ratio=0.719   34s
+p= 271 n=23 beta=0.50 k_open=11 off=2.2e-16 s=0.05815 maxrel3=0.395 ratio=0.755   34s
+p= 271 n=23 beta=0.70 k_open=11 off=2.2e-16 s=0.0503 maxrel3=0.218 ratio=0.795   34s
+p= 271 n=23 beta=1.00 k_open=11 off=2.2e-16 s=0.04243 maxrel3=0.116 ratio=0.861   34s
+p= 271 n=23 beta=1.30 k_open=11 off=1.1e-16 s=0.03752 maxrel3=0.27 ratio=0.925   35s
+p= 271 n=23 beta=1.70 k_open=11 off=1.1e-16 s=0.03376 maxrel3=0.488 ratio=0.988   35s
+p= 271 n=23 beta=2.20 k_open=11 off=1.1e-16 s=0.03155 maxrel3=0.618 ratio=1.016   35s
+p= 271 n=23 beta=3.00 k_open=11 off=2.2e-16 s=0.03032 maxrel3=0.666 ratio=1.009   35s
+p= 271 n=23 beta=4.00 k_open=11 off=2.2e-16 s=0.0299 maxrel3=0.673 ratio=1.002   35s
+p= 277 n=23 beta=0.05 k_open=11 off=2.2e-16 s=0.097 maxrel3=0.789 ratio=1.008   38s
+p= 277 n=23 beta=0.10 k_open=11 off=1.1e-16 s=0.08846 maxrel3=0.74 ratio=1.011   38s
+p= 277 n=23 beta=0.20 k_open=11 off=2.2e-16 s=0.07698 maxrel3=0.652 ratio=1.016   38s
+p= 277 n=23 beta=0.30 k_open=11 off=2.2e-16 s=0.0688 maxrel3=0.566 ratio=1.021   38s
+p= 277 n=23 beta=0.50 k_open=11 off=2.2e-16 s=0.0572 maxrel3=0.389 ratio=1.034   38s
+p= 277 n=23 beta=0.70 k_open=11 off=1.1e-16 s=0.04925 maxrel3=0.203 ratio=1.046   38s
+p= 277 n=23 beta=1.00 k_open=11 off=1.1e-16 s=0.04131 maxrel3=0.098 ratio=1.065   38s
+p= 277 n=23 beta=1.30 k_open=11 off=1.1e-16 s=0.03642 maxrel3=0.315 ratio=1.076   38s
+p= 277 n=23 beta=1.70 k_open=11 off=2.2e-16 s=0.03279 maxrel3=0.533 ratio=1.071   38s
+p= 277 n=23 beta=2.20 k_open=11 off=2.2e-16 s=0.03082 maxrel3=0.642 ratio=1.037   39s
+p= 277 n=23 beta=3.00 k_open=11 off=1.1e-16 s=0.02991 maxrel3=0.671 ratio=1.007   39s
+p= 277 n=23 beta=4.00 k_open=11 off=2.2e-16 s=0.0297 maxrel3=0.674 ratio=1.001   39s
+p= 281 n=24 beta=0.05 k_open=12 off=1.1e-16 s=0.09659 maxrel3=0.793 ratio=1.002   49s
+p= 281 n=24 beta=0.10 k_open=12 off=2.2e-16 s=0.0879 maxrel3=0.746 ratio=1.006   49s
+p= 281 n=24 beta=0.20 k_open=12 off=1.1e-16 s=0.07623 maxrel3=0.661 ratio=1.015   49s
+p= 281 n=24 beta=0.30 k_open=12 off=1.1e-16 s=0.06792 maxrel3=0.578 ratio=1.023   49s
+p= 281 n=24 beta=0.50 k_open=12 off=2.2e-16 s=0.05617 maxrel3=0.404 ratio=1.039   49s
+p= 281 n=24 beta=0.70 k_open=12 off=1.1e-16 s=0.04813 maxrel3=0.22 ratio=1.055   50s
+p= 281 n=24 beta=1.00 k_open=12 off=1.1e-16 s=0.04015 maxrel3=0.091 ratio=1.075   50s
+p= 281 n=24 beta=1.30 k_open=12 off=1.1e-16 s=0.03524 maxrel3=0.3 ratio=1.086   50s
+p= 281 n=24 beta=1.70 k_open=12 off=2.2e-16 s=0.03161 maxrel3=0.522 ratio=1.078   50s
+p= 281 n=24 beta=2.20 k_open=12 off=2.2e-16 s=0.02963 maxrel3=0.636 ratio=1.043   50s
+p= 281 n=24 beta=3.00 k_open=12 off=2.2e-16 s=0.0287 maxrel3=0.67 ratio=1.009   50s
+p= 281 n=24 beta=4.00 k_open=12 off=1.1e-16 s=0.02847 maxrel3=0.674 ratio=1.001   50s
+p= 283 n=24 beta=0.05 k_open=12 off=1.1e-16 s=0.09696 maxrel3=0.791 ratio=0.958   59s
+p= 283 n=24 beta=0.10 k_open=12 off=2.2e-16 s=0.08841 maxrel3=0.742 ratio=0.961   59s
+p= 283 n=24 beta=0.20 k_open=12 off=1.1e-16 s=0.07692 maxrel3=0.656 ratio=0.968   59s
+p= 283 n=24 beta=0.30 k_open=12 off=1.1e-16 s=0.06872 maxrel3=0.572 ratio=0.976   59s
+p= 283 n=24 beta=0.50 k_open=12 off=2.2e-16 s=0.05712 maxrel3=0.398 ratio=0.992   60s
+p= 283 n=24 beta=0.70 k_open=12 off=1.1e-16 s=0.04916 maxrel3=0.217 ratio=1.01   60s
+p= 283 n=24 beta=1.00 k_open=12 off=2.2e-16 s=0.0412 maxrel3=0.091 ratio=1.037   60s
+p= 283 n=24 beta=1.30 k_open=12 off=2.2e-16 s=0.03624 maxrel3=0.289 ratio=1.057   60s
+p= 283 n=24 beta=1.70 k_open=12 off=1.1e-16 s=0.03246 maxrel3=0.51 ratio=1.065   60s
+p= 283 n=24 beta=2.20 k_open=12 off=1.1e-16 s=0.03026 maxrel3=0.63 ratio=1.042   60s
+p= 283 n=24 beta=3.00 k_open=12 off=2.2e-16 s=0.02906 maxrel3=0.668 ratio=1.011   60s
+p= 283 n=24 beta=4.00 k_open=12 off=2.2e-16 s=0.02865 maxrel3=0.673 ratio=1.002   60s
+
+=== best beta per level (min over beta of max rel err of first 3 scaled zeros) ===
+p=  59 n= 6 best_beta=0.30 maxrel3=0.087 ratio=0.5849375568737966
+p=  67 n= 6 best_beta=0.50 maxrel3=0.060 ratio=0.9595856205062826
+p=  71 n= 7 best_beta=0.50 maxrel3=0.054 ratio=0.9250742426567381
+p=  73 n= 6 best_beta=0.50 maxrel3=0.058 ratio=1.0127529701713687
+p=  79 n= 7 best_beta=0.50 maxrel3=0.070 ratio=0.8330157924982214
+p=  83 n= 8 best_beta=0.50 maxrel3=0.097 ratio=0.7801140447626402
+p=  89 n= 8 best_beta=0.50 maxrel3=0.082 ratio=0.8679265934957903
+p=  97 n= 8 best_beta=0.50 maxrel3=0.071 ratio=0.8503409315742424
+p= 101 n= 9 best_beta=0.50 maxrel3=0.071 ratio=1.0760736578479437
+p= 103 n= 9 best_beta=0.50 maxrel3=0.086 ratio=0.8610964927213388
+p= 107 n=10 best_beta=0.50 maxrel3=0.068 ratio=1.0648852221453786
+p= 109 n= 9 best_beta=0.50 maxrel3=0.063 ratio=0.9304454785999742
+p= 113 n=10 best_beta=0.50 maxrel3=0.084 ratio=0.9250638663824705
+p= 127 n=11 best_beta=0.70 maxrel3=0.101 ratio=1.178209415225022
+p= 131 n=12 best_beta=0.70 maxrel3=0.101 ratio=0.9207185883364049
+p= 137 n=12 best_beta=0.50 maxrel3=0.119 ratio=0.9471163718732978
+p= 139 n=12 best_beta=0.70 maxrel3=0.111 ratio=0.9322633442431306
+p= 149 n=13 best_beta=0.70 maxrel3=0.090 ratio=0.895942240703013
+p= 151 n=13 best_beta=0.70 maxrel3=0.102 ratio=0.922865325992488
+p= 157 n=13 best_beta=0.70 maxrel3=0.099 ratio=0.8605480565563465
+p= 163 n=14 best_beta=0.70 maxrel3=0.076 ratio=1.0282877270886495
+p= 167 n=15 best_beta=0.70 maxrel3=0.075 ratio=0.9783213781350937
+p= 173 n=15 best_beta=0.70 maxrel3=0.075 ratio=0.9459152064938876
+p= 179 n=16 best_beta=0.70 maxrel3=0.074 ratio=1.092767093893763
+p= 181 n=15 best_beta=0.70 maxrel3=0.079 ratio=0.9508545955328402
+p= 191 n=17 best_beta=0.70 maxrel3=0.118 ratio=1.0508248728337302
+p= 193 n=16 best_beta=0.70 maxrel3=0.059 ratio=1.0549286136556664
+p= 197 n=17 best_beta=0.70 maxrel3=0.076 ratio=1.0420878177176613
+p= 199 n=17 best_beta=0.70 maxrel3=0.095 ratio=1.0250485944795484
+p= 211 n=18 best_beta=0.70 maxrel3=0.074 ratio=1.0354108047980028
+p= 223 n=19 best_beta=1.00 maxrel3=0.124 ratio=0.8755387690539849
+p= 227 n=20 best_beta=1.00 maxrel3=0.128 ratio=0.9457262194274951
+p= 229 n=19 best_beta=1.00 maxrel3=0.149 ratio=0.829252097089188
+p= 233 n=20 best_beta=0.70 maxrel3=0.124 ratio=0.9863377797502976
+p= 239 n=21 best_beta=1.00 maxrel3=0.090 ratio=1.1277117699892558
+p= 241 n=20 best_beta=1.00 maxrel3=0.131 ratio=0.994937673904472
+p= 251 n=22 best_beta=1.00 maxrel3=0.124 ratio=0.6884283526068343
+p= 257 n=22 best_beta=1.00 maxrel3=0.122 ratio=0.9758412054291187
+p= 263 n=23 best_beta=1.00 maxrel3=0.089 ratio=1.1227156308516297
+p= 269 n=23 best_beta=1.00 maxrel3=0.093 ratio=1.0117691843823713
+p= 271 n=23 best_beta=1.00 maxrel3=0.116 ratio=0.8606866779957666
+p= 277 n=23 best_beta=1.00 maxrel3=0.098 ratio=1.0647677823526982
+p= 281 n=24 best_beta=1.00 maxrel3=0.091 ratio=1.074785756104116
+p= 283 n=24 best_beta=1.00 maxrel3=0.091 ratio=1.0365572637253073
+saved /Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/sage/_out/283_brandt_ising_leeyang_zeros_vs_zeta.json  (60s)
+exit 0

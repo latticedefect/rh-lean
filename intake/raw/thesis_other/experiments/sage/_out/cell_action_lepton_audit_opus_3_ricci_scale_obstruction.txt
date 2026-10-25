@@ -1,0 +1,45 @@
+(a) OLLIVIER-RICCI CURVATURE AT LEVEL 167, EXACT AND CERTIFIED
+  15 vertices, 19 off-diagonal edges, 3 self-loops, diameter 5
+  exactly certified on 19 of 19 edges
+  edge-by-edge against _out/chemical_ricci_relationship.json:
+        edge         mine        saved  equal
+      (0, 1)          1/3          1/3   True
+      (1, 2)         -2/3         -2/3   True
+      (1, 3)         -2/3         -2/3   True
+      (2, 9)         -2/3         -2/3   True
+     (2, 11)            0            0   True
+      (3, 4)            0            0   True
+      (3, 6)            0            0   True
+      (4, 5)            0            0   True
+      (4, 8)         -1/3         -1/3   True
+      (5, 6)            0            0   True
+     (5, 10)         -2/3         -2/3   True
+      (6, 7)         -1/3         -1/3   True
+      (7, 8)          1/3          1/3   True
+     (7, 13)          1/3          1/3   True
+     (8, 13)          1/3          1/3   True
+     (9, 10)         -2/3         -2/3   True
+     (9, 12)            0            0   True
+    (10, 14)         -1/3         -1/3   True
+    (13, 14)         -1/3         -1/3   True
+  all 19 edge curvatures agree exactly: True
+  kappa multiset: [-2/3, -2/3, -2/3, -2/3, -2/3, -1/3, -1/3, -1/3, -1/3, 0, 0, 0, 0, 0, 0, 1/3, 1/3, 1/3, 1/3]
+
+(b) THE VERTEX-SCALE OBSTRUCTION
+  support size 22 (includes 3 self-loops); rank E = 15 ; rank [E | vel] = 16
+  => the Ricci edge velocity is NOT a vertex-scale velocity: True
+  all-ones vector in col(E) (so the conclusion is independent of the normalising constant): True
+  exact least-squares decomposition vel = E*scale + shape:
+    E^T shape = 0 : True ; shape != 0 : True
+    ||vel||^2 = 86/33 ; ||E*scale||^2 = 375293/229680 ; ||shape||^2 = 20297/20880 ; residual fraction = 0.37300688318631382
+    dim col(E) = 15 ; shape space dimension = 7
+    witnesses in ker(E^T) with y.vel != 0 : 6 of 7 basis vectors; one value y.vel = 4
+  same test on kappa itself (no normalisation): rank [E | kappa] = 16 > rank E = 15 : True
+
+(c) ROW SUMS UNDER THE TWO UPDATES
+  unmodified edge-weight update W_ij -> B_ij (1 - dt kappa_ij), dt = 1/10:
+    row sums = [44/15, 31/10, 47/15, 46/15, 91/30, 46/15, 91/30, 89/30, 89/30, 47/15, 19/6, 3, 3, 89/30, 46/15]
+    all equal : False ; spread = 7/30
+  row-stochastic construction P = diag(1/deg) W: row sums all 1 : True
+    3P has row sums 3 (Ward restored): True
+  so the Ward identity is preserved only by the normalised/row-stochastic construction.

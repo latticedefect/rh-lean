@@ -1,0 +1,15 @@
+import RHClose.CompleteWaveTraceStitch
+import RHClose.BrandtCuspWaveCovariance
+import RHClose.BrandtVWindowGram
+import RHClose.TwistedCuspSynthesis
+
+-- Audit existing Gram results; no new Gram construction.
+#print axioms RHClose.CompleteWaveTraceStitch.trace_completeHeckeOperator_sq
+#print axioms RHClose.CompleteWaveTraceStitch.sum_complete_heightGram_eq_traceProductGram
+#print axioms RHClose.CompleteWaveTraceStitch.sum_completeWave_photonLoad_eq_trace_operator_sq
+#print axioms RHClose.CompleteWaveTraceStitch.trace_completeHeckeOperator_sq_nonneg
+#print axioms RHClose.BrandtCuspWaveCovariance.cuspPacketWave_trace_eq_pairSum
+#print axioms RHClose.BrandtCuspWaveCovariance.cuspPacketWave_covariance_eq_pairSum
+#print axioms RHClose.BrandtVWindowGram.vWindowMassForm_eq_diagonal
+#print axioms RHClose.TwistedCuspSynthesis.twistedCuspEnergy_eq_trace
+#print axioms RHClose.TwistedCuspSynthesis.twistedCuspTraceGram_nonneg

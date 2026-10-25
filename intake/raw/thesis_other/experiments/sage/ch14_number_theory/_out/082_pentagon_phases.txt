@@ -1,0 +1,31 @@
+==========================================================================
+082: THE PENTAGON PHASES — exact, on the actual B2(167)
+==========================================================================
+
+charpoly factors: ['x - 3', 'x^2 + x - 1', 'x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9']
+orbit-a factor T^2 + T - 1 present in charpoly(B2(167)). [receipt 001]
+
+2cos(2pi/5) = 1/phi, 2cos(4pi/5) = -phi (exact, QQbar/AA);
+minpoly(2cos(2pi/5)) = T^2 + T - 1 = the orbit-a factor. THEOREM:
+the matter block's eigenvalues ARE the primitive 5th roots' traces
+— the pentagon's Euler phases, exact in the vacuum operator.
+unit pair: (1/phi)(-phi) = -1; poly disc = 5 = S = disc Q(sqrt5);
+Hashimoto t^2-4q = -7 (b = 7) — DIFFERENT discriminant, both exact.
+2cos(pi/5) = phi with minpoly T^2 - T - 1 (the 10th roots' traces)
+— ch4's pi/5 phase step; orbit-a carries the 5th-root pair.
+
+Satake angle of orbit-a at q = 2: theta = 1.350511 rad = 77.379 deg
+(generic — the gold is in the BARE eigenvalue, not the clock angle;
+ 045: the aggregate clocks Sato–Tate-equidistribute, sup-dev 0.045.)
+
+SPECIAL pi-RATIONAL CLOSURES (recorded, receipt-anchored): 2pi/3 color
+(the 6pi braid), 2pi/12 jitterbug (Z_A), pi/2 metaplectic quarter
+(071b's lam = u^2 double cover), pi/5 pentagon (ch4's 429-step; this
+receipt's exact algebra). THE STATIONS on |u| = 1/sqrt(q) <=> Re = 1/2:
+pi = reflection/closure (054/165; 072's 1/pi), e = dilation (the exp
+map; gamma via Thm 19.1's EM family), phi = THE UNIT PHASE (2cos(2pi/5),
+the quasicrystal's order parameter, minimal regulator 044/069a).
+RH = the prime quasicrystal has perfect long-range order (§15.7) —
+the order phi governs, now with phi's pentagon identity exact in the
+operator itself.
+[JSON -> _out/082_pentagon_phases.json]

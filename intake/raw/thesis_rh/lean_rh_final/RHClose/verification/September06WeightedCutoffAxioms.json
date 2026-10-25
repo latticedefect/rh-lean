@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06WeightedCutoffAxioms.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 32.92545295896707,
+  "source_sha256": "d388be0dc1be38d57b5977ff2f1f0c3e0d987d29cfa21132259244bbf9ebae1f",
+  "output_sha256": "56a9c9284eb0763eac4a2daebfd4a202aebb7a6a79984b96b6e6b6eadf241440",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {}
+}

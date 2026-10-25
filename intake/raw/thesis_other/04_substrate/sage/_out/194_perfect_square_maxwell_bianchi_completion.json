@@ -1,0 +1,117 @@
+{
+  "receipt": "194_perfect_square_maxwell_bianchi_completion",
+  "perfect_square": {
+    "X": "Box sigma+lambda(nabla sigma)^2",
+    "L": "-X^2/2",
+    "expanded": "-(Box sigma)^2/2-lambda(Box sigma)(nabla sigma)^2-lambda^2((nabla sigma)^2)^2/2",
+    "coefficient_condition": "B^2=4AC",
+    "field_redefinition": "Omega=exp(lambda sigma) gives X=Box Omega/(lambda Omega)"
+  },
+  "auxiliary_form": {
+    "before_parts": "L_aux=f X+f^2/2",
+    "after_parts": "L_aux=-nabla f.nabla sigma+lambda f(nabla sigma)^2+f^2/2",
+    "auxiliary_equation": "f=-X",
+    "sigma_equation": "Box f-2lambda nabla_mu(f nabla^mu sigma)-W_,sigma-Z_,sigma F^2/4=0"
+  },
+  "stress_identity": "nabla^mu T_PS_mn=E_sigma nabla_n sigma+E_f nabla_n f",
+  "Maxwell_completion": {
+    "action_term": "-Z(sigma,Phi)F^2/4",
+    "exchange": "Maxwell contributes -F^2 nabla_n Z/4; varied scalars contribute +F^2 nabla_n Z/4",
+    "total": "nabla^mu T_total_mn=F_nr E_A^r+E_sigma nabla_n sigma+E_f nabla_n f+sum_b E_b nabla_n Phi^b+R_chi,n"
+  },
+  "finite_candidate": {
+    "action": "S_B=||H sigma-lambda Gamma_H(sigma,sigma)||_G^2/2",
+    "exact_property": "quadratic, cubic, quartic coefficients obey B^2=4AC",
+    "obstruction": "literal exp(lambda sigma) with pointwise graph multiplication has nonzero higher powers beginning at lambda^2"
+  },
+  "status_boundary": {
+    "theorem": "bare perfect-square coefficient relation, auxiliary equivalence, off-shell stress identity, and on-shell Maxwell/Bianchi closure for the displayed action",
+    "computation": "four 3+1 stress-divergence components from independent jets, Ward-locus algebra, and finite-edge higher-term negative control",
+    "identification": "sigma as the gravitational/conformal packing scalar and the finite auxiliary square as its regulator",
+    "open": "quantum Ward protection, derivation from E8/Brandt/Ricci flow, continuum limit, Kerr-Newman solutions, and identification sigma=u"
+  },
+  "checks": [
+    {
+      "name": "perfect_square_kinetic_coefficient",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_cubic_coefficient",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_quartic_coefficient",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_rank_one_discriminant",
+      "passed": true
+    },
+    {
+      "name": "three_interactions_are_not_independent",
+      "passed": true
+    },
+    {
+      "name": "Ward_relations_imply_perfect_square_coupling_locus",
+      "passed": true
+    },
+    {
+      "name": "auxiliary_equation_is_independently_varied",
+      "passed": true
+    },
+    {
+      "name": "auxiliary_elimination_recovers_negative_square",
+      "passed": true
+    },
+    {
+      "name": "continuum_exponential_chain_rule",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_stress_identity_component_0",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_stress_identity_component_1",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_stress_identity_component_2",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_stress_identity_component_3",
+      "passed": true
+    },
+    {
+      "name": "auxiliary_residual_is_visible_off_shell",
+      "passed": true
+    },
+    {
+      "name": "sigma_residual_is_visible_off_shell",
+      "passed": true
+    },
+    {
+      "name": "off_shell_total_keeps_every_independent_residual",
+      "passed": true
+    },
+    {
+      "name": "Maxwell_exchange_cancels_without_selecting_Z",
+      "passed": true
+    },
+    {
+      "name": "perfect_square_total_stress_conserved_on_shell",
+      "passed": true
+    },
+    {
+      "name": "finite_auxiliary_square_has_locked_coefficients",
+      "passed": true
+    },
+    {
+      "name": "literal_finite_exponential_has_nonzero_higher_term",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "b6a0799835bb60acc91cdd1ea532ab16e55696b4dbbcefb2834047277a0b4187"
+}

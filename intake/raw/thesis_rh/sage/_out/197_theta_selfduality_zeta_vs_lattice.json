@@ -1,0 +1,124 @@
+{
+  "part1_jacobi_selfduality": {
+    "0.3": {
+      "theta(i/t)": 1.0000566381182903,
+      "sqrt(t)*theta(it)": 1.0000566381182903,
+      "dev": 0.0
+    },
+    "0.7": {
+      "theta(i/t)": 1.022486483057147,
+      "sqrt(t)*theta(it)": 1.022486483057147,
+      "dev": 2.2958874039497803e-41
+    },
+    "1.0": {
+      "theta(i/t)": 1.086434811213308,
+      "sqrt(t)*theta(it)": 1.086434811213308,
+      "dev": 0.0
+    },
+    "1.5": {
+      "theta(i/t)": 1.2467493665563685,
+      "sqrt(t)*theta(it)": 1.2467493665563685,
+      "dev": 2.2958874039497803e-41
+    },
+    "3.0": {
+      "theta(i/t)": 1.7323303588980334,
+      "sqrt(t)*theta(it)": 1.7323303588980334,
+      "dev": 0.0
+    },
+    "7.0": {
+      "theta(i/t)": 2.6457513125537613,
+      "sqrt(t)*theta(it)": 2.6457513125537613,
+      "dev": 9.183549615799121e-41
+    }
+  },
+  "part2_functional_equation_from_theta": {
+    "(0.5 + 14.134725j)": {
+      "xi(s)": [
+        -1.959396532049963e-12,
+        0.0
+      ],
+      "xi(1-s)": [
+        -1.959396532049963e-12,
+        0.0
+      ],
+      "dev_symmetry": 0.0,
+      "ref_pi^-s/2*Gamma(s/2)*zeta(s)": [
+        -1.959396532049963e-12,
+        2.237130501623511e-52
+      ],
+      "dev_vs_reference": 6.91836258264704e-45
+    },
+    "(0.3 + 5.0j)": {
+      "xi(s)": [
+        -0.021638054374374393,
+        0.00277249127905551
+      ],
+      "xi(1-s)": [
+        -0.021638054374374393,
+        0.00277249127905551
+      ],
+      "dev_symmetry": 0.0,
+      "ref_pi^-s/2*Gamma(s/2)*zeta(s)": [
+        -0.021638054374374393,
+        0.00277249127905551
+      ],
+      "dev_vs_reference": 3.615241408538117e-43
+    },
+    "(2.0 + 0.0j)": {
+      "xi(s)": [
+        0.5235987755982988,
+        0.0
+      ],
+      "xi(1-s)": [
+        0.5235987755982988,
+        0.0
+      ],
+      "dev_symmetry": 0.0,
+      "ref_pi^-s/2*Gamma(s/2)*zeta(s)": [
+        0.5235987755982988,
+        0.0
+      ],
+      "dev_vs_reference": 5.810602655055675e-42
+    },
+    "(0.5 + 0.0j)": {
+      "xi(s)": [
+        -3.976966225506513,
+        0.0
+      ],
+      "xi(1-s)": [
+        -3.976966225506513,
+        0.0
+      ],
+      "dev_symmetry": 0.0,
+      "ref_pi^-s/2*Gamma(s/2)*zeta(s)": [
+        -3.976966225506513,
+        0.0
+      ],
+      "dev_vs_reference": 4.048542641576399e-41
+    }
+  },
+  "part3_dimension_comparison": {
+    "d=1 (Z, this script)": {
+      "dimension": "1",
+      "exponent_d/2": "0.500000000000000",
+      "vol_factor": "sqrt(-i) absorbed into sqrt(t) above",
+      "self_dual": true,
+      "source": "part1, this script"
+    },
+    "d=8 (E8, script 61)": {
+      "dimension": "8",
+      "exponent_d/2": "4",
+      "vol_factor": "1",
+      "self_dual": true,
+      "source": "proof.md:2371 Theta_E8 marginal exact"
+    },
+    "d=24 (Leech, script 145)": {
+      "dimension": "24",
+      "exponent_d/2": "12",
+      "vol_factor": "1",
+      "self_dual": true,
+      "source": "proof.md:2371 Theta_Leech S-self-dual, residual 9e-16"
+    }
+  },
+  "runtime_seconds": 8.262150287628174
+}

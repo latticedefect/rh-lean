@@ -1,0 +1,13 @@
+p | g(X_0(p)) | g(X_0^+(p)) = dim(w_p = +1) | dim(w_p = -1)
+ 167 | 14 |  2 | 12
+ 197 | 16 |  6 | 10
+ 263 | 22 |  5 | 17
+ 349 | 28 | 11 | 17
+expected g^+ = 2, 6, 5, 11 (= N_- of U_p from notebook 05); sum = 24
+
+primes p < 200 with g(X_0^+(p)) = 0: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
+Monster primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]  equal: True
+g^+ for the first primes above 71: [(73, 2), (79, 1), (83, 1), (89, 1), (97, 3), (101, 1), (103, 2), (107, 2), (109, 3), (113, 3)]
+
+primes p < 280 with x^2 + x - 1 | charpoly(T_2 on the w_p = +1 cuspidal sector): [107, 167, 191, 251]  ; all = 11 mod 12: True
+expected (chapter): [107, 167, 191, 251]

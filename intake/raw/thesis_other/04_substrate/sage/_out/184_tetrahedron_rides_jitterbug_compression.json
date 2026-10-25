@@ -1,0 +1,293 @@
+{
+  "receipt": "184_tetrahedron_rides_jitterbug_compression",
+  "tiers": {
+    "exact": "embedded tetrahedron geometry; golden trapping; quadratic exit; initial sign and golden rate ratio once the coupling is stated",
+    "constitutive": "F_int=p_psi*V_tet and positive scalar mobility M",
+    "not_derived": "the microscopic Brandt-to-jitterbug coupling g, post-octahedral collapse, Lorentzian lapse, and continuum Einstein limit"
+  },
+  "jitterbug": {
+    "full_family_vertex_count": "12",
+    "triangular_face_count_at_t1": 8,
+    "all_eight_faces_share_the_geometry": true,
+    "embedded_points": [
+      "(0, 0, 0)",
+      "(1, t, 0)",
+      "(t, 0, 1)",
+      "(0, 1, t)"
+    ],
+    "radial_edge_square": "t^2 + 1",
+    "face_edge_square": "2*t^2 - 2*t + 2",
+    "face_minus_radial_edge_square": "t^2 - 2*t + 1",
+    "all_edge_square_tangents_at_t1": [
+      "2",
+      "2",
+      "2",
+      "2",
+      "2",
+      "2"
+    ],
+    "volume": "1/6*t^3 + 1/6",
+    "volume_at_t1": "1/3",
+    "volume_at_t0": "1/6",
+    "volume_derivative_at_t1": "1/2",
+    "interpretation": "The matter tetrahedron is an embedded four-point subcomplex riding the twelve-point spacetime jitterbug, not a full-family stage."
+  },
+  "golden_modes": {
+    "positive": {
+      "eigenvalue": "1/2*sqrt5 - 1/2",
+      "linear_exit": "0",
+      "quadratic_exit": "(0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, -sqrt5 + 3, 0)",
+      "compression_coefficient": "-sqrt5 + 3",
+      "pressure_gradient_at_t1_per_unit_coupling": "-1/2*sqrt5 + 3/2"
+    },
+    "negative": {
+      "eigenvalue": "-1/2*sqrt5 - 1/2",
+      "linear_exit": "0",
+      "quadratic_exit": "(0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, sqrt5 + 3, 0)",
+      "compression_coefficient": "sqrt5 + 3",
+      "pressure_gradient_at_t1_per_unit_coupling": "1/2*sqrt5 + 3/2"
+    },
+    "negative_to_positive_initial_rate_ratio": "3/2*sqrt5 + 7/2"
+  },
+  "conditional_compression_law": {
+    "pressure": "p_psi=2*g*lambda^2",
+    "interaction_free_energy": "F_int(t)=p_psi*(1+t^3)/6",
+    "gradient_flow": "tdot=-M*dF_int/dt",
+    "at_t1": "tdot=-M*g*lambda^2 < 0 for M,g>0",
+    "negative_golden_mode": "tdot=-M*g*phi^2"
+  },
+  "exact_seam_test": {
+    "edge": [
+      "7",
+      "8"
+    ],
+    "negative_mode_dirichlet_energy": "1/2*sqrt5 + 7/2",
+    "negative_mode_seam_load": "1/5*sqrt5 + 1",
+    "negative_mode_seam_log_tangent": "-7/40*sqrt5 - 33/40",
+    "initial_mean_Ollivier_curvature": "-3/20",
+    "seam_Ollivier_curvature": "1/3",
+    "Ricci_seam_log_tangent": "-29/60",
+    "conclusion": "The compression-dominant golden mode and normalized Ollivier-Ricci flow independently select the same (7,8) seam for contraction."
+  },
+  "terminal_boundary": "For 0<=t<=1, V_tet=(1+t^3)/6>=1/6.  The displayed jitterbug coordinate proves onset of compression but not singular collapse.",
+  "checks": [
+    {
+      "name": "three_outer_vertices_belong_to_full_jitterbug",
+      "passed": true
+    },
+    {
+      "name": "full_jitterbug_has_twelve_labelled_vertices",
+      "passed": true
+    },
+    {
+      "name": "three_radial_edges_have_R2_1_plus_t2",
+      "passed": true
+    },
+    {
+      "name": "three_face_edges_have_F2_2_t2_minus_t_plus_1",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_edge_anisotropy_is_second_order",
+      "passed": true
+    },
+    {
+      "name": "matter_tetrahedron_is_regular_at_cuboctahedral_saddle",
+      "passed": true
+    },
+    {
+      "name": "all_six_edges_have_same_first_tangent_at_saddle",
+      "passed": true
+    },
+    {
+      "name": "regularity_breaks_only_at_second_order",
+      "passed": true
+    },
+    {
+      "name": "outer_vertices_are_norm_two_at_t1",
+      "passed": true
+    },
+    {
+      "name": "outer_vertices_have_pairwise_inner_product_plus_one_at_t1",
+      "passed": true
+    },
+    {
+      "name": "signed_six_volume_is_minus_1_plus_t3",
+      "passed": true
+    },
+    {
+      "name": "volume_at_saddle_is_regular_tetrahedron_value",
+      "passed": true
+    },
+    {
+      "name": "volume_at_octahedral_endpoint_is_nonzero",
+      "passed": true
+    },
+    {
+      "name": "volume_tangent_at_saddle_is_one_half",
+      "passed": true
+    },
+    {
+      "name": "cuboctahedron_has_eight_nearest_neighbor_triangular_faces",
+      "passed": true
+    },
+    {
+      "name": "all_eight_embedded_tetrahedra_have_same_second_order_anisotropy",
+      "passed": true
+    },
+    {
+      "name": "all_eight_embedded_tetrahedra_have_same_first_edge_tangent",
+      "passed": true
+    },
+    {
+      "name": "all_eight_embedded_tetrahedra_have_volume_1_plus_t3_over_6",
+      "passed": true
+    },
+    {
+      "name": "eigenmode_1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "linear_exit_zero_1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "quadratic_exit_identity_1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "eigenmode_-1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "linear_exit_zero_-1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "quadratic_exit_identity_-1/2*sqrt5 - 1/2",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_mode_is_compression_dominant",
+      "passed": true
+    },
+    {
+      "name": "negative_to_positive_initial_compression_rate_ratio_is_phi4",
+      "passed": true
+    },
+    {
+      "name": "positive_pressure_points_toward_jitterbug_contraction",
+      "passed": true
+    },
+    {
+      "name": "negative_mode_Dirichlet_energy_is_3_minus_lambda",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_0_1",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_1_2",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_1_3",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_2_9",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_2_11",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_3_4",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_3_6",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_4_5",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_4_8",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_5_6",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_5_10",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_6_7",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_7_8",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_7_13",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_8_13",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_9_10",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_9_12",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_10_14",
+      "passed": true
+    },
+    {
+      "name": "detailed_balance_on_edge_13_14",
+      "passed": true
+    },
+    {
+      "name": "edge_loads_sum_to_Dirichlet_energy",
+      "passed": true
+    },
+    {
+      "name": "7_8_seam_is_strictly_most_loaded_edge",
+      "passed": true
+    },
+    {
+      "name": "negative_mode_seam_load_is_1_plus_sqrt5_over_5",
+      "passed": true
+    },
+    {
+      "name": "negative_mode_predicts_7_8_seam_shrink",
+      "passed": true
+    },
+    {
+      "name": "exact_initial_mean_curvature_is_minus_3_over_20",
+      "passed": true
+    },
+    {
+      "name": "7_8_seam_curvature_is_plus_one_third",
+      "passed": true
+    },
+    {
+      "name": "Ricci_flow_also_shrinks_7_8_seam",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "84226e9425ecfae339500c520a169fad13395f074c7c713a3e2fbd16e7084fa6"
+}

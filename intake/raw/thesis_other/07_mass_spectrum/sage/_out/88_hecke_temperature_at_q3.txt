@@ -1,0 +1,68 @@
+(1) GENERAL-q CHANGE OF VARIABLE (symbolic in QQ(q, t, a))
+    u = t/(1 + q t^2) ;  x = 1/u = (qq*tt^2 + 1)/tt
+    1 - u a - (1 - a t + q t^2)/(1 + q t^2) = 0
+    HY charged-pair occupation N_a = (a t - 2 q t^2)/(1 - a t + q t^2)
+    resolvent summand a u/(1 - a u)  = tt*aa/(qq*tt^2 - tt*aa + 1)
+    N_a - resolvent summand = (2) * qq * tt^2 * (-qq*tt^2 + tt*aa - 1)^-1   (they differ by the Jacobian, as in 7.3.1c)
+    at q = 2: N_a = (-4*tt^2 + tt*aa)/(2*tt^2 - tt*aa + 1)
+
+(2) x = q^s + q^{1-s}
+    q = 2: x(1/2) = 2.82842712474619010 = 2 sqrt q ; x(1) = 3.00000000000000000 = q + 1 ; x(s) - x(1-s) at s = 0.3+0.7i: 0.00e+00
+    q = 3: x(1/2) = 3.46410161513775459 = 2 sqrt q ; x(1) = 4.00000000000000000 = q + 1 ; x(s) - x(1-s) at s = 0.3+0.7i: 0.00e+00
+    q = 5: x(1/2) = 4.47213595499957939 = 2 sqrt q ; x(1) = 6.00000000000000000 = q + 1 ; x(s) - x(1-s) at s = 0.3+0.7i: 0.00e+00
+    q = 7: x(1/2) = 5.29150262212918118 = 2 sqrt q ; x(1) = 8.00000000000000000 = q + 1 ; x(s) - x(1-s) at s = 0.3+0.7i: 0.00e+00
+
+(3) B_3(167) AND THE T_q LADDER
+    q =  2: H = 15, Perron = 3.00000000000 (q+1 = 3), Deligne edge 2 sqrt q = 2.82842712475, in band 14/15, Tr(B^2) = 50
+    q =  3: H = 15, Perron = 4.00000000000 (q+1 = 4), Deligne edge 2 sqrt q = 3.46410161514, in band 14/15, Tr(B^2) = 72
+    q =  5: H = 15, Perron = 6.00000000000 (q+1 = 6), Deligne edge 2 sqrt q = 4.47213595500, in band 14/15, Tr(B^2) = 136
+    q =  7: H = 15, Perron = 8.00000000000 (q+1 = 8), Deligne edge 2 sqrt q = 5.29150262213, in band 14/15, Tr(B^2) = 192
+    q = 11: H = 15, Perron = 12.0000000000 (q+1 = 12), Deligne edge 2 sqrt q = 6.63324958071, in band 14/15, Tr(B^2) = 298
+    q = 13: H = 15, Perron = 14.0000000000 (q+1 = 14), Deligne edge 2 sqrt q = 7.21110255093, in band 14/15, Tr(B^2) = 386
+    (Tr(B_3^2) = 72 is the alpha_s denominator of 7.6.3)
+
+(4) THE LIGHT-QUARK PHI-DEPTHS OF 7.7.1b AT THE PLACES q = 2 AND q = 3
+    up       n = 3                      x = 4.236067977499790   s_2 = 1.885481033742089   s_3 = 1.096925226859929
+    down     n = 23/5                   x = 9.148357868651296   s_2 = 3.157730829700864   s_3 = 1.980345468614523
+    strange  n = 54/5                   x = 180.7450926326942   s_2 = 7.497724336567966   s_3 = 4.730509498962950
+    muon     n = 11.0795256504665356660000000000000000000000000000000000000000000000000000000000000000000000 x = 206.7682827084672   s_2 = 7.691803595388175   s_3 = 4.852966452632205
+    tau      n = 16.9447016016233445110000000000000000000000000000000000000000000000000000000000000000000000 x = 3477.228275323682   s_2 = 11.76372182717353   s_3 = 7.422082038220069
+    photon x = 3: s_2 = 1.000000000000000 (= 1, Perron at q=2) ; s_3 = 0.5000000000000000 + 0.4766001445633545*I
+    gluon Eisenstein x = 4 = q+1 at q = 3: s_3 = 1.000000000000000 ; s_2 = 1.771553303163612
+
+(5) alpha AT T_2 AND alpha_s AT T_3 IN THE SAME COORDINATE
+    alpha^{-1} = 137.035999084000 : as x at q = 2, s_2 = 7.0982574503808336113
+    alpha_s = 1/sqrt(72) = 0.117851130197758 ; alpha_s^{-1} = 8.48528137423857 : as x at q = 3, s_3 = 1.9058507886296634727
+    log_2(alpha^{-1}) = 7.0984111258631796517 ; log_3(alpha_s^{-1}) = 1.9463946303571861556
+    Schwinger fugacity alpha/(2 pi): x = 2 pi/alpha = 861.022575999264, s_2 = 9.7499033632962205674
+
+(6) THE Z(alpha) TABLE OF 7.7.1k0h IS THE SAME GAS AT THE FUGACITY u = alpha
+    x = 1/alpha = 137.035999084000 -> s_2 = 7.0982574503808336113
+    p =  23  H =  3   Z_p(alpha) = 3.01524291351   Z - H (resolvent) = 0.0152429135110   137 + (Z-H) = 137.015242914
+    p =  67  H =  6   Z_p(alpha) = 6.00852761673   Z - H (resolvent) = 0.00852761672627   137 + (Z-H) = 137.008527617
+    p = 107  H = 10   Z_p(alpha) = 10.0090602269   Z - H (resolvent) = 0.00906022691043   137 + (Z-H) = 137.009060227
+    p = 167  H = 15   Z_p(alpha) = 15.0318659847   Z - H (resolvent) = 0.0318659846806   137 + (Z-H) = 137.031865985
+    p = 197  H = 17   Z_p(alpha) = 17.0101255036   Z - H (resolvent) = 0.0101255036076   137 + (Z-H) = 137.010125504
+    p = 263  H = 23   Z_p(alpha) = 23.0184399888   Z - H (resolvent) = 0.0184399888308   137 + (Z-H) = 137.018439989
+    p = 349  H = 29   Z_p(alpha) = 29.0266409462   Z - H (resolvent) = 0.0266409462247   137 + (Z-H) = 137.026640946
+    p = 401  H = 34   Z_p(alpha) = 34.0057574126   Z - H (resolvent) = 0.00575741259031   137 + (Z-H) = 137.005757413
+    p = 499  H = 42   Z_p(alpha) = 42.0140671649   Z - H (resolvent) = 0.0140671649338   137 + (Z-H) = 137.014067165
+    (chapter 7.7.1k0h lists the resolvent column 0.015, 0.009, 0.009, 0.032, 0.010, 0.018, 0.027)
+
+(7) CONTROL: THE QUARK/LEPTON TEMPERATURES AGAINST SMALL RATIONALS (denominator <= 60)
+    up                q = 2  s = 1.8854810337421  nearest p/q = 66/35      err = 2.333e-04
+    up                q = 3  s = 1.0969252268599  nearest p/q = 34/31      err = 1.510e-04
+    down              q = 2  s = 3.1577308297009  nearest p/q = 60/19      err = 1.639e-04
+    down              q = 3  s = 1.9803454686145  nearest p/q = 101/51     err = 4.669e-05
+    strange           q = 2  s = 7.4977243365680  nearest p/q = 15/2       err = 2.276e-03
+    strange           q = 3  s = 4.7305094989630  nearest p/q = 123/26     err = 2.597e-04
+    bottom-frac 56/3  q = 2  s = 12.959182342273  nearest p/q = 635/49     err = 1.331e-06
+    bottom-frac 56/3  q = 3  s = 8.1763337073445  nearest p/q = 139/17     err = 1.369e-04
+    top-frac 133/5    q = 2  s = 18.466834902552  nearest p/q = 277/15     err = 1.682e-04
+    top-frac 133/5    q = 3  s = 11.651275594305  nearest p/q = 501/43     err = 1.128e-04
+    muon              q = 2  s = 7.6918035953882  nearest p/q = 100/13     err = 5.041e-04
+    muon              q = 3  s = 4.8529664526322  nearest p/q = 165/34     err = 2.528e-05
+    tau               q = 2  s = 11.763721827174  nearest p/q = 647/55     err = 8.546e-05
+    tau               q = 3  s = 7.4220820382201  nearest p/q = 334/45     err = 1.402e-04
+    (no hit below 1e-6 except 56/3 at q = 2, whose nearest is 635/49 at 1.33e-6 -- a denominator-49 fit,
+     not a framework rational; nothing in the list is a framework number)

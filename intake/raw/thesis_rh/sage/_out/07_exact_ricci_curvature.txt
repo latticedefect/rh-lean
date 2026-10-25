@@ -1,0 +1,61 @@
+========================================================================
+ EXACT OLLIVIER-RICCI CURVATURE ON B_2(167)
+========================================================================
+
+  B_2(167) over QQ: 15x15, entries in ZZ
+  Row sums: [3]
+  Diameter: 5
+
+§1  EXACT OLLIVIER-RICCI CURVATURE
+------------------------------------------------------------
+  Edges: 19
+
+      edge      kappa    exact
+  ------------------------------
+  ( 0, 1)   0.333333       1/3
+  ( 1, 2)  -0.666667      -2/3
+  ( 1, 3)  -0.666667      -2/3
+  ( 2, 9)  -0.666667      -2/3
+  ( 2,11)   0.000000         0
+  ( 3, 4)   0.000000         0
+  ( 3, 6)   0.000000         0
+  ( 4, 5)   0.000000         0
+  ( 4, 8)  -0.333333      -1/3
+  ( 5, 6)   0.000000         0
+  ( 5,10)  -0.666667      -2/3
+  ( 6, 7)  -0.333333      -1/3
+  ( 7, 8)   0.333333       1/3
+  ( 7,13)   0.333333       1/3
+  ( 8,13)   0.333333       1/3
+  ( 9,10)  -0.666667      -2/3
+  ( 9,12)   0.000000         0
+  (10,14)  -0.333333      -1/3
+  (13,14)  -0.333333      -1/3
+
+§2  CURVATURE DISTRIBUTION
+------------------------------------------------------------
+  Curvature values: ['-2/3', '-1/3', '0', '1/3']
+
+  kappa =  -2/3: 5 edges  [(1, 2), (1, 3), (2, 9), (5, 10), (9, 10)]
+  kappa =  -1/3: 4 edges  [(4, 8), (6, 7), (10, 14), (13, 14)]
+  kappa =     0: 6 edges  [(2, 11), (3, 4), (3, 6), (4, 5), (5, 6), (9, 12)]
+  kappa =   1/3: 4 edges  [(0, 1), (7, 8), (7, 13), (8, 13)]
+
+  Multiplicities: [5, 4, 6, 4]
+  Expected: [5, 4, 6, 4]
+  Match: True
+
+§3  SURGERY PARTITION FROM CURVATURES
+------------------------------------------------------------
+  Most negative edges (kappa = -2/3): [(1, 2), (1, 3), (2, 9), (5, 10), (9, 10)]
+  After removing kappa = -2/3 edges: 4 components
+    Component 0: 9 vertices = [3, 4, 5, 6, 7, 8, 10, 13, 14]
+    Component 1: 2 vertices = [0, 1]
+    Component 2: 2 vertices = [2, 11]
+    Component 3: 2 vertices = [9, 12]
+
+  The 12+3 partition is proved by the Deuring CM classification
+  (script 08), not by static edge removal. The curvatures above
+  are the exact Ollivier-Ricci data that the Ricci FLOW acts on.
+
+  ALL CURVATURES ARE EXACT RATIONALS OVER QQ (PPL solver).

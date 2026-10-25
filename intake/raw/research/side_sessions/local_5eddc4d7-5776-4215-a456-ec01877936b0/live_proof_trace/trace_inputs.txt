@@ -1,0 +1,138 @@
+/Users/tomblackburn/Library/Application Support/Claude/side-session-notes/local_5eddc4d7-5776-4215-a456-ec01877936b0/live_proof_trace/TraceInputs.lean:92:71: error: unexpected token '#eval'; expected 'lemma'
+##### OAI.Bridge.CMStrip.LogWindow
+  <- OAI.Bridge.CMStrip.logWindow_of_div_log
+       hyp: Filter.Tendsto (fun k => (levels k).q) Filter.atTop Filter.atTop
+       hyp: Filter.Tendsto (fun k => ↑(levels k).N / (√(levels k).q * Real.log (levels k).q)) Filter.atTop Filter.atTop
+##### OAI.Bridge.CMWindow.WindowBound
+  <- OAI.Bridge.CMShift.windowBoundShift_zero
+       hyp: [OPEN OAI.Bridge.CMShift.WindowBoundShift] OAI.Bridge.CMShift.WindowBoundShift L σ₀ c 0 ω B X
+##### OAI.Bridge.ForceHalf.PrimitiveContractAt
+  <- OAI.Bridge.ContractSpine.primitiveContractAt_of_photon
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character), AnalyticOnNhd ℂ (H η) {s | θ < s.re}
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (s : ℂ), θ < s.re → ‖H η s - 1‖ ≤ 1 / 2
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character), F.probe η =O[Filter.atTop] fun x => x ^ (θ + c + ω)
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+  (fun Z =>
+      OAI.Bridge.ContractSpine.sourcePhotonPrincipal F η Z / OAI.Bridge.ContractHigh.sourceNorm F Z 
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+  (fun Z => OAI.Bridge.ContractSpine.sourceFree F η Z / OAI.Bridge.ContractHigh.sourceNorm F Z) =O[Filter.atTop]
+  <- OAI.Bridge.HalfFill.contract_of_probePair
+       hyp: [OPEN OAI.Bridge.HalfFill.ProbePairAt] OAI.Bridge.HalfFill.ProbePairAt θ c ω σ
+##### OAI.Bridge.ForceHalf.UniformCommonProbeAt
+  <- OAI.Bridge.ContractSpine.uniformCommonProbeAt_of_photonSplit
+       hyp: [OPEN OAI.Bridge.ContractSpine.PhotonSplitAt] OAI.Bridge.ContractSpine.PhotonSplitAt θ c
+  <- OAI.Bridge.HalfConnect.uniformCommonProbe_half
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character) (hp : OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue)
+  (ω : ℝ), 0 < ω → ∃ B X, 0 < X ∧ (tower η hp
+  <- OAI.Bridge.ProbeOnly.contract_of_probe_bounds
+       hyp: 2 / 3 < θ
+       hyp: θ ≤ 1
+       hyp: OAI.SevenEighths.ProbePhysical.SourceExclusions S
+       hyp: OAI.Bridge.EulerClauseTheta.TailTheta θ S
+       hyp: [OPEN OAI.Bridge.ProbeOnly.ProbeBoundsAt] OAI.Bridge.ProbeOnly.ProbeBoundsAt θ c S hS
+  <- OAI.Bridge.QuadraticSwing.quadratic_contract
+##### OAI.Bridge.HalfConnect.SignalTower.WindowBound
+  <- OAI.Bridge.HalfConnect.windowBound_ofPhoton
+       hyp: ∀ (k : ℕ), P.WindowBoundShift k c t ω B X
+  <- OAI.Bridge.TowerProbe.TowerZeros.windowBound
+       hyp: 0 ≤ ω
+##### OAI.Bridge.HalfFill.ProbePairAt
+  <- OAI.Bridge.HalfFill.probePair_of_signal_small
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue →
+    OAI.SevenEighths.HeckeSignal.signal η (fun 
+  <- OAI.Bridge.HilbertPolya.probePair_of_lemmaA
+       hyp: CompleteSpace E
+       hyp: ∀ (η : OAI.SevenEighths.HeckeFamily.Character),
+  OAI.SevenEighths.FiniteFourier.IsPrimitiveOnIdeals η.residue → OAI.Bridge.HilbertPolya.LemmaA T η c
+       hyp: 0 ≤ ω
+##### OAI.Bridge.LeeYangPrimes.LeeYang
+  <- OAI.Bridge.LeeYangPrimes.prod_sites
+       hyp: ∀ i ∈ F, c i ^ 2 ≤ 4
+##### OAI.Bridge.MotiveEuler.PrimitiveContractMotive
+  <- OAI.Bridge.MotiveEuler.contractAt_imp_motive
+       hyp: θ ≤ 41999 / 48000
+       hyp: [OPEN OAI.Bridge.ForceHalf.PrimitiveContractAt] OAI.Bridge.ForceHalf.PrimitiveContractAt θ c ω σ
+##### OAI.Bridge.MotiveEuler.UniformCommonProbeMotive
+  <- OAI.Bridge.MotiveEuler.uniformAt_imp_motive
+       hyp: θ ≤ 41999 / 48000
+       hyp: [OPEN OAI.Bridge.ForceHalf.UniformCommonProbeAt] OAI.Bridge.ForceHalf.UniformCommonProbeAt θ c
+##### OAI.Bridge.PhotonPrincipalSplit.PrincipalRowSampleSensitive
+  <- OAI.Bridge.PhotonPrincipalSplit.sampleSensitive_of_gapSensitive
+       hyp: ∀ P ∈ S, P.IsMaximal
+       hyp: [OPEN OAI.Bridge.PhotonPrincipalSplit.PrincipalRowGapSensitive] OAI.Bridge.PhotonPrincipalSplit.PrincipalRowGapSensitive η S hS p W1 a0 b0 X Y Z
+##### OAI.Bridge.PhotonSector.PhotonTower.LocallyZeroFree
+  <- OAI.Bridge.PhotonRenorm.RenormalizedTower.toPhotonTower_locallyZeroFree
+       hyp: [OPEN OAI.Bridge.PhotonRenorm.RenormalizedTower.LocallyZeroFree] T.LocallyZeroFree
+  <- OAI.Bridge.SymmetricLevels.SymmetricLevelTower.toPhotonTower_locallyZeroFree
+##### OAI.Bridge.PhotonSignal.PhotonSignalTower.WindowBoundShift
+  <- OAI.Bridge.PhotonWallBox.level_window
+       hyp: 0 < ω
+       hyp: ω ≤ 1
+       hyp: 0 ≤ Y
+       hyp: 5 * Real.log ↑(P.N k) ≤ Y ^ 2
+       hyp: 0 ≤ M
+       hyp: DifferentiableOn ℂ Gt (OAI.Bridge.PhotonWallBox.box (1 / 2 + ω) T Y)
+       hyp: ∀ (y : ℝ), Gt (↑3 + ↑y * Complex.I) = P.G k (↑3 + ↑y * Complex.I)
+       hyp: ∀ w ∈ OAI.Bridge.PhotonWallBox.box (1 / 2 + ω) T Y, ‖Gt w‖ ≤ M * Real.exp ((w.im - T) ^ 2 / 2)
+##### OAI.Bridge.RHTie.PhotonWall
+  <- OAI.Bridge.PhotonWallBox.photonWall_of_boxes
+       hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ω ≤ 1 →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ (k : ℕ),
+            ∃ Gt,
+              DifferentiableOn ℂ Gt (OAI.Bridge.PhotonWallBox
+##### OAI.Bridge.StrongFront.ExpDecayAtTop
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.add
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop f a
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop g b
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.comp_mul
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop f a
+       hyp: 0 < u
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.const_mul
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop f a
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.mul
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop f a
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop g b
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.sum
+       hyp: ∀ i ∈ s, OAI.Bridge.StrongFront.ExpDecayAtTop (F i) (a i)
+  <- OAI.Bridge.StrongFront.ExpDecayAtTop.zero
+  <- OAI.Bridge.StrongFront.expDecayAtTop_finitePair
+       hyp: ∀ (i : ι), (P i).k = 1
+       hyp: ∀ (i : ι), OAI.Bridge.StrongFront.ExpDecayAtTop (P i).g (P i).g₀
+  <- OAI.Bridge.StrongFront.expDecayAtTop_hurwitzEven
+  <- OAI.Bridge.StrongFront.expDecayAtTop_pair
+       hyp: NeZero N
+  <- OAI.Bridge.StrongFront.expDecayAtTop_parityPair
+       hyp: 0 < L
+  <- OAI.Bridge.StrongFront.expDecayAtTop_product
+       hyp: ContinuousOn P.f (Set.Ioi 0)
+       hyp: ContinuousOn P.g (Set.Ioi 0)
+       hyp: ContinuousOn Q.f (Set.Ioi 0)
+       hyp: ContinuousOn Q.g (Set.Ioi 0)
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop P.g P.g₀
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop Q.g Q.g₀
+  <- OAI.Bridge.StrongFront.expDecayAtTop_rescale
+       hyp: ContinuousOn P.f (Set.Ioi 0)
+       hyp: ContinuousOn P.g (Set.Ioi 0)
+       hyp: 0 < u
+       hyp: [OPEN OAI.Bridge.StrongFront.ExpDecayAtTop] OAI.Bridge.StrongFront.ExpDecayAtTop P.g P.g₀
+##### OAI.Bridge.TailEventually.TailEventually
+  <- OAI.Bridge.TailEventually.tailEventually_of_golden
+       hyp: [OPEN OAI.Bridge.TailEventually.TailGolden] OAI.Bridge.TailEventually.TailGolden levels
+  <- OAI.Bridge.TailOpenAI.tailEventually_of_strip
+       hyp: [OPEN OAI.Bridge.TailOpenAI.LevelContinuation] OAI.Bridge.TailOpenAI.LevelContinuation levels
+       hyp: ∀ (ω : ℝ),
+  0 < ω →
+    ω ≤ 17999 / 48000 →
+      ∃ M,
+        0 ≤ M ∧
+          ∀ (Y : ℝ),
+            0 ≤ Y →
+              ∀ᶠ (k : ℕ) in Filter.atTop,
+     
+##### OAI.Bridge.TailOpenAI.LevelContinuation
+  <- OAI.Bridge.PhotonContinuation.levelContinuation_photonLevels

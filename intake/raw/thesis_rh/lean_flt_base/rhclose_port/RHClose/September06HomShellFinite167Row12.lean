@@ -1,0 +1,44 @@
+import RHClose.September06HomShellFinite167Row12Col0
+import RHClose.September06HomShellFinite167Row12Col1
+import RHClose.September06HomShellFinite167Row12Col2
+import RHClose.September06HomShellFinite167Row12Col3
+import RHClose.September06HomShellFinite167Row12Col4
+import RHClose.September06HomShellFinite167Row12Col5
+import RHClose.September06HomShellFinite167Row12Col6
+import RHClose.September06HomShellFinite167Row12Col7
+import RHClose.September06HomShellFinite167Row12Col8
+import RHClose.September06HomShellFinite167Row12Col9
+import RHClose.September06HomShellFinite167Row12Col10
+import RHClose.September06HomShellFinite167Row12Col11
+import RHClose.September06HomShellFinite167Row12Col12
+import RHClose.September06HomShellFinite167Row12Col13
+import RHClose.September06HomShellFinite167Row12Col14
+import Mathlib.Tactic.FinCases
+
+namespace RHClose.HomShellFinite167
+
+open RHClose.HomShellData167
+
+theorem certificate_homShell_card_eq_brandt_row_12 :
+    ∀ j, ((homShell (12 : ClassIndex) j).card : ℤ) =
+      2 * ClassicalRH.BrandtData.eichlerWeights j *
+        ClassicalRH.BrandtData.B167 (12 : ClassIndex) j := by
+  intro j
+  fin_cases j
+  exact certificate_homShell_card_eq_brandt_row_12_col_0
+  exact certificate_homShell_card_eq_brandt_row_12_col_1
+  exact certificate_homShell_card_eq_brandt_row_12_col_2
+  exact certificate_homShell_card_eq_brandt_row_12_col_3
+  exact certificate_homShell_card_eq_brandt_row_12_col_4
+  exact certificate_homShell_card_eq_brandt_row_12_col_5
+  exact certificate_homShell_card_eq_brandt_row_12_col_6
+  exact certificate_homShell_card_eq_brandt_row_12_col_7
+  exact certificate_homShell_card_eq_brandt_row_12_col_8
+  exact certificate_homShell_card_eq_brandt_row_12_col_9
+  exact certificate_homShell_card_eq_brandt_row_12_col_10
+  exact certificate_homShell_card_eq_brandt_row_12_col_11
+  exact certificate_homShell_card_eq_brandt_row_12_col_12
+  exact certificate_homShell_card_eq_brandt_row_12_col_13
+  exact certificate_homShell_card_eq_brandt_row_12_col_14
+
+end RHClose.HomShellFinite167

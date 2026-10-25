@@ -1,0 +1,22 @@
+Parity-block test for QW_lambda at lambda^2 = 13, dps = 40
+  Splits QW into its gamma-eigenspaces: E_+ (dim N+1) and E_- (dim N).
+  Reports min eigenvalue of each block separately, gap, and parity
+  of the full eigsolve's minimal eigenvector.
+
+    N   dim         min(QW_+)         min(QW_-)   gap = -__-_+    ||xi_+||    ||xi_-||
+  ---  ----  ----------------  ----------------  -------------  ----------  ----------
+    8    17     -1.3073765612     -1.3073765612   3.907171e-20         1.0  3.94745e-22
+   12    25     -1.3073765612     -1.3073765612   1.456715e-26         1.0  3.11599e-15
+   16    33     -1.3073765612     -1.3073765612   8.608341e-32         1.0  4.11277e-10
+   20    41     -1.3073765612     -1.3073765612   2.105627e-36         1.0  1.50433e-5
+   24    49     -1.3073765612     -1.3073765612   4.591775e-40    0.999101   0.0423871
+   28    57     -1.3073765612     -1.3073765612  -4.591775e-41    0.527799     0.84937
+
+Reading the table:
+  - If min(QW_+) is stable at the value 009 reports, the even-block minimum
+    is the converged framework mu_lambda.
+  - If gap shrinks with N, the odd-block minimum is closing on the even-block
+    minimum and the full eigsolve will mix them at large N.
+  - If ||xi_-|| grows with N in tandem with the gap shrinking, the diagnosis
+    is verified: the eigsolve at large N returns a mixture of near-degenerate
+    even and odd modes, not the pure even minimum.

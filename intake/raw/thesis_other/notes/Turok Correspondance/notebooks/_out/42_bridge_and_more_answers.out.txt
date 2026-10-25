@@ -1,0 +1,38 @@
+=== (A) the golden pair as eigenvalues of the Blacker-Hartnoll phase matrix ===
+2 cos(Theta) =  1/phi = +0.618033989  =>  cos Theta = +0.309016994, Theta = 72.0000 deg
+2 cos(Theta) =   -phi = -1.618033989  =>  cos Theta = -0.809016994, Theta = 144.0000 deg
+the two angles are 72 = 360/S and 144 = 2*72 degrees exactly: True True
+check 2cos72 = 0.6180339887498949  and 1/phi = 0.6180339887498949  ; 2cos144 = -1.618033988749895  and -phi = -1.618033988749895
+other eigenvalue 2i sin Theta at 72 deg: |.| = 1.902113032590307 ; at 144 deg: 1.1755705045849463
+144 is also Z_A^2 = N_B6 as a degree label; 72 = 360/S with S = 5 the ramified prime of Q(sqrt5)
+
+--- their integer-Delta degeneracy against the framework's modular weights ---
+Delta = 0 : e^{i pi Delta/2} = 1        ; sin(pi Delta) = 0 (spreading denominator)
+Delta = 2 : e^{i pi Delta/2} = -1       ; sin(pi Delta) = 0 (spreading denominator)
+Delta = 3 : e^{i pi Delta/2} = -I       ; sin(pi Delta) = 0 (spreading denominator)
+Delta = 4 : e^{i pi Delta/2} = 1        ; sin(pi Delta) = 0 (spreading denominator)
+Delta = 0 is Turok's dimension-zero scalar; Delta = 2 the weight-2 (D=4) sector; Delta = 4 the weight-4 (D=5) target
+
+=== (B) how a flat background arises here: the FCC tight frame ===
+FCC nearest-neighbour directions: 12 = Z_A
+sum n^ (x) n^ =
+ [[4. 0. 0.]
+ [0. 4. 0.]
+ [0. 0. 4.]]
+= sigma_1 * I_3 with sigma_1 = 4.0 ; off-diagonal max 0.0e+00
+frame weight d/Z_A = 3/12 = 1/4 ; the cancellation d*sigma_1/Z_A = 1 (exactly 1: the metric is Minkowski)
+if sigma_1 were not 4, or Z_A not 12, or d not 3, the metric would not be Minkowski
+
+=== (C) the self-energy is a finite sum over 15 poles ===
+Tr[B(bI - B)^-1] at b = 137 = 695070702504920829414122634649/21806094942455555824787552246942 = 0.03187506540438138
+as a pole sum: sum_i lambda_i/(b - lambda_i) = 0.03187506540438142
+poles are the 15 eigenvalues, all real, all in [-2.5489, 3.0000]; no integral, no regulator, no divergence
+sector split at b = 137: photon 0.02238806 ; golden -0.00714097 ; wild 0.01662797
+cuspidal decay per non-backtracking step relative to the photon: (sqrt q/(q+1))^k with sqrt2/3 = 0.47140452079103173
+Tsirelson 2 sqrt 2 = 2.82843 = the Ramanujan ceiling; actual max cuspidal = 2.63933 (strict)
+
+=== (D) the sign of the vacuum fraction is not free here ===
+Omega_Lambda = N_+/(H + sigma_1) = 13/(15+4) = 13/19 = 0.6842105263157895 (Planck 0.6889 +- 0.0056)
+numerator and denominator are counts of modes, both non-negative; a negative Lambda has no representation as a mode fraction
+matter share 6/19 = 0.3157894736842105 ; dark:baryon 16/3 = 5.333333333333333 (Planck 5.36 +- 0.05)
+END 42

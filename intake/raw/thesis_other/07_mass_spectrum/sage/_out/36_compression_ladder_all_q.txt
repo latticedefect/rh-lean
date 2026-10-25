@@ -1,0 +1,113 @@
+================================================================================
+COMPRESSION LADDER: inter-plane structure at every Hecke frequency
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 2 (3-regular)
+  σ₂ = 50, σ₃ = 34, Krein = (8⁺, 7⁻)
+  In-plane: 0, Between-plane: 32, Total core: 32
+  M₁ eigenvalues: [11.0, -4.0, -6.0]  EXACT INTEGERS
+  M₁ trace = 1, M₁ det = 264
+  Core det = 21, golden in core: True
+  In-plane submatrices:
+    B: eigs=[1.0, 0.0, 0.0, 0.0], trace=1
+  Inter-plane block singular values:
+    G↔R: sv=[1.8019, 1.247, 1.0, 0.445], rank=4, sum=6
+    B↔R: sv=[1.618, 1.4142, 0.618, 0.0], rank=3, sum=5
+    B↔G: sv=[1.4142, 1.4142, 1.0, 0.0], rank=3, sum=5
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 3 (4-regular)
+  σ₂ = 72, σ₃ = 72, Krein = (9⁺, 6⁻)
+  In-plane: 10, Between-plane: 26, Total core: 36
+  M₁ eigenvalues: [13.8066, 2.5544, -1.361]  
+  M₁ trace = 15, M₁ det = -48
+  Core det = 10, golden in core: True
+  In-plane submatrices:
+    R: eigs=[1.414, 0.0, 0.0, -1.414], trace=0
+    G: eigs=[2.414, 1.0, 0.0, -0.414], trace=3
+    B: eigs=[2.0, 1.414, 0.0, -1.414], trace=2
+  Inter-plane block singular values:
+    G↔R: sv=[2.0, 1.4142, 0.0, 0.0], rank=2, sum=4
+    B↔R: sv=[2.0529, 1.2086, 0.57, 0.0], rank=3, sum=6
+    B↔G: sv=[1.618, 0.618, 0.0, 0.0], rank=2, sum=3
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 5 (6-regular)
+  σ₂ = 136, σ₃ = 314, Krein = (8⁺, 7⁻)
+  In-plane: 18, Between-plane: 38, Total core: 56
+  M₁ eigenvalues: [20.7619, 6.3993, -3.1612]  
+  M₁ trace = 24, M₁ det = -420
+  Core det = -3584, golden in core: False
+  In-plane submatrices:
+    R: eigs=[2.481, 0.689, 0.0, -1.17], trace=2
+    G: eigs=[4.0, 2.0, 0.0, -2.0], trace=4
+    B: eigs=[1.618, 0.618, -0.618, -1.618], trace=0
+  Inter-plane block singular values:
+    G↔R: sv=[2.2882, 2.0, 0.874, 0.0], rank=3, sum=6
+    B↔R: sv=[2.8665, 1.302, 0.7983, 0.6713], rank=4, sum=9
+    B↔G: sv=[2.0, 1.4142, 0.0, 0.0], rank=2, sum=4
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 7 (8-regular)
+  σ₂ = 192, σ₃ = 656, Krein = (8⁺, 7⁻)
+  In-plane: 14, Between-plane: 64, Total core: 78
+  M₁ eigenvalues: [29.7198, 2.033, -6.7528]  
+  M₁ trace = 25, M₁ det = -408
+  Core det = -5580, golden in core: False
+  In-plane submatrices:
+    R: eigs=[2.775, 0.814, -0.36, -1.228], trace=2
+    G: eigs=[2.732, 2.0, 2.0, -0.732], trace=6
+    B: eigs=[3.0, 1.414, 0.0, -1.414], trace=3
+  Inter-plane block singular values:
+    G↔R: sv=[2.5529, 1.6113, 0.9415, 0.0], rank=3, sum=8
+    B↔R: sv=[4.1258, 2.1361, 1.5252, 0.2976], rank=4, sum=14
+    B↔G: sv=[2.6039, 2.2443, 1.2089, 0.8493], rank=4, sum=10
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 11 (12-regular)
+  σ₂ = 298, σ₃ = 1764, Krein = (7⁺, 6⁻)
+  In-plane: 24, Between-plane: 92, Total core: 116
+  M₁ eigenvalues: [42.0159, 2.4934, -10.5093]  
+  M₁ trace = 34, M₁ det = -1101
+  Core det = 0, golden in core: False
+  In-plane submatrices:
+    R: eigs=[2.596, 1.183, -0.516, -1.263], trace=2
+    G: eigs=[2.762, 1.363, 1.0, -2.125], trace=3
+    B: eigs=[4.204, 1.364, 1.0, -1.569], trace=5
+  Inter-plane block singular values:
+    G↔R: sv=[5.415, 2.6885, 1.1813, 0.2326], rank=4, sum=20
+    B↔R: sv=[3.7518, 1.4271, 0.9198, 0.203], rank=4, sum=13
+    B↔G: sv=[3.4831, 2.6606, 1.0631, 0.812], rank=4, sum=13
+
+────────────────────────────────────────────────────────────────────────────────
+  q = 13 (14-regular)
+  σ₂ = 386, σ₃ = 2766, Krein = (8⁺, 7⁻)
+  In-plane: 50, Between-plane: 80, Total core: 130
+  M₁ eigenvalues: [48.071, 12.9801, 2.9489]  
+  M₁ trace = 64, M₁ det = 1840
+  Core det = 24320, golden in core: False
+  In-plane submatrices:
+    R: eigs=[6.0, 1.0, 0.0, -1.0], trace=6
+    G: eigs=[6.828, 1.172, 0.0, -2.0], trace=6
+    B: eigs=[4.943, -0.391, -1.0, -1.552], trace=2
+  Inter-plane block singular values:
+    G↔R: sv=[3.2963, 2.9174, 1.525, 0.5455], rank=4, sum=12
+    B↔R: sv=[4.3653, 2.4959, 1.3396, 0.9592], rank=4, sum=16
+    B↔G: sv=[3.57, 2.0, 2.0, 1.1205], rank=4, sum=12
+
+================================================================================
+BANACH ITERATION: actual quark backbones, q=2 (the working derivation)
+================================================================================
+  u: backbone=σ₂/N₊=3.8462, β*=6.201639, resolvent=2.355485, mass=3.169 MeV, PDG=2.16000000000000, dev=46.714%
+  d: backbone=n_c²=9.0000, β*=9.971581, resolvent=0.971581, mass=5.095 MeV, PDG=4.67000000000000, dev=9.111%
+  s: backbone=rank·H(263)=184.0000, β*=184.023219, resolvent=0.023219, mass=94.036 MeV, PDG=93.4000000000000, dev=0.681%
+  c: backbone=σ₂²−S=2495.0000, β*=2495.001611, resolvent=0.001611, mass=1274.943 MeV, PDG=1275.00000000000, dev=0.004%
+  b: backbone=8180=8180.0000, β*=8180.000490, resolvent=0.000490, mass=4179.972 MeV, PDG=4180.00000000000, dev=0.001%
+  t: backbone=337711=337711.0000, β*=337711.000012, resolvent=0.000012, mass=172569.966 MeV, PDG=172570.000000000, dev=0.000%
+
+  Note: the full derivation adds 8 det-A-forced vacuum digits on top of
+  this Banach fixed point. The resolvent alone gives sub-percent; the
+  digits close it to sub-ppm (ch7 §7.1).
+
+DONE

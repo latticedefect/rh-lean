@@ -1,0 +1,33 @@
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedHolomorphic.lean:19:66: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 < x.re
+but is expected to have type
+  7 / 8 < x.re
+in the application
+  continuedMarkedLocal_analyticAt_x η u P hs hQ x w z hx
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedHolomorphic.lean:25:31: error: Application type mismatch: The argument
+  LT.lt.le hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  open_region_denominators (↑(Ideal.absNorm ↑P)) 0 ((idealCoeff η) ↑P) ((idealRowHom ↑u) ↑P) x z hQ ?m.232
+    (idealCoeff_norm_le_one η ↑P) (idealRowHom_norm ↑u ↑P) (LT.lt.le hx)
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedHolomorphic.lean:36:67: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedMarkedLocal_differentiable_w η u P hs hQ x z hx
+OAI/NumberTheory/DirichletL/PrimeRows/SelectedHolomorphic.lean:49:66: error: Application type mismatch: The argument
+  hx
+has type
+  437 / 500 ≤ x.re
+but is expected to have type
+  7 / 8 ≤ x.re
+in the application
+  continuedMarkedLocal_analyticAt_z η u P hs hQ x w z hx

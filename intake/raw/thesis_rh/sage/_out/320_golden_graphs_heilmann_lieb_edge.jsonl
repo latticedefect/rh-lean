@@ -1,0 +1,23 @@
+{"tag": "A_pentagon", "charpoly": "x^5 - 5*x^3 + 5*x - 2", "eigenvalues": [2.0, 0.6180339887498949, 0.6180339887498949, -1.618033988749895, -1.618033988749895], "gap_exact_in_ZZphi": true, "gap": 0.3819660112501051, "hl_edge": 2.0, "perron_on_edge": true}
+{"tag": "B_matching", "mu": "x^5 - 5*x^3 + 5*x", "godsil_diff": -2.0, "roots": [1.902113032590307, 1.1755705045849463, 0.0, -1.1755705045849463, -1.902113032590307], "ratio_exactly_phi": true, "max_abs_root": 1.902113032590307, "hl_edge": 2.0, "inside": true, "shortfall": 0.09788696740969294}
+{"tag": "C_cycle", "n": 3.0, "diff": -2.0, "is_constant_minus_two": true, "top_root": 2.0}
+{"tag": "C_cycle", "n": 4.0, "diff": -2.0, "is_constant_minus_two": true, "top_root": 2.0}
+{"tag": "C_cycle", "n": 5.0, "diff": -2.0, "is_constant_minus_two": true, "top_root": 2.0}
+{"tag": "C_cycle", "n": 6.0, "diff": -2.0, "is_constant_minus_two": true, "top_root": 2.0}
+{"tag": "C_cycle", "n": 7.0, "diff": -2.0, "is_constant_minus_two": true, "top_root": 2.0}
+{"tag": "C_shift", "t": 0.0, "max_root": 1.9021130325903082, "inside": true}
+{"tag": "C_shift", "t": -0.5, "max_root": 1.9309043580190124, "inside": true}
+{"tag": "C_shift", "t": -1.0, "max_root": 1.956295201467611, "inside": true}
+{"tag": "C_shift", "t": -1.5, "max_root": 1.9791425621653307, "inside": true}
+{"tag": "C_shift", "t": -1.9, "max_root": 1.9959675707194386, "inside": true}
+{"tag": "C_shift", "t": -2.0, "max_root": 2.0000000000000027, "inside": true}
+{"tag": "D_family", "name": "P_4 (golden path)", "n": 4, "degree": 2, "edge": 2.0, "top_eig": 1.618033988749895, "second_abs_eig": 1.618033988749895, "max_matching_root": 1.618033988749895, "matching_inside": true, "gap_second_to_edge": 0.3819660112501051, "perron_excess": -0.3819660112501051}
+{"tag": "D_family", "name": "C_5 (pentagon)", "n": 5, "degree": 2, "edge": 2.0, "top_eig": 2.0, "second_abs_eig": 1.618033988749895, "max_matching_root": 1.902113032590307, "matching_inside": true, "gap_second_to_edge": 0.3819660112501051, "perron_excess": 0.0}
+{"tag": "D_family", "name": "Petersen", "n": 10, "degree": 3, "edge": 2.8284271247461903, "top_eig": 3.0, "second_abs_eig": 2.0, "max_matching_root": 2.6314451728329127, "matching_inside": true, "gap_second_to_edge": 0.8284271247461903, "perron_excess": 0.1715728752538097}
+{"tag": "D_family", "name": "dodecahedron", "n": 20, "degree": 3, "edge": 2.8284271247461903, "top_eig": 3.0, "second_abs_eig": 2.23606797749979, "max_matching_root": 2.705534776797858, "matching_inside": true, "gap_second_to_edge": 0.5923591472464005, "perron_excess": 0.1715728752538097}
+{"tag": "D_family", "name": "icosahedron", "n": 12, "degree": 5, "edge": 4.0, "top_eig": 5.0, "second_abs_eig": 2.23606797749979, "max_matching_root": 3.559541727817392, "matching_inside": true, "gap_second_to_edge": 1.7639320225002102, "perron_excess": 1.0}
+{"tag": "E_deform", "name": "P_4 (golden path)", "n": 4, "cycle_rank": 0, "n_cycles": 0, "n_disjoint": 1, "godsil_exact": true, "n_complex": 0.0, "real_rooted_throughout": true}
+{"tag": "E_deform", "name": "C_5 (pentagon)", "n": 5, "cycle_rank": 1, "n_cycles": 1, "n_disjoint": 2, "godsil_exact": true, "n_complex": 1.0, "real_rooted_throughout": false}
+{"tag": "E_deform", "name": "Petersen", "n": 10, "cycle_rank": 6, "n_cycles": 57, "n_disjoint": 64, "godsil_exact": true, "n_complex": 170.0, "real_rooted_throughout": false}
+{"tag": "E_deform", "name": "dodecahedron", "n": 20, "cycle_rank": 11, "n_cycles": 1168, "n_disjoint": 2048, "godsil_exact": true, "n_complex": 192.0, "real_rooted_throughout": false}
+{"tag": "E_deform", "name": "icosahedron", "n": 12, "cycle_rank": 19, "n_cycles": 12878, "n_disjoint": 22110, "godsil_exact": true, "n_complex": 198.0, "real_rooted_throughout": false}

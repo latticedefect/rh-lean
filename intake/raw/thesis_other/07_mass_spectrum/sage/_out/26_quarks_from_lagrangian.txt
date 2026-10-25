@@ -1,0 +1,143 @@
+========================================================================
+§1. ORBIT-B POLES OF THE EFFECTIVE ACTION AT p=167
+========================================================================
+
+  charpoly(B₂(167)) factors:
+    T - 3  (mult 1)
+    T^2 + T - 1  (mult 1)
+    T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9  (mult 1)
+
+  Q_b(T) = T^12 - 2*T^11 - 17*T^10 + 33*T^9 + 103*T^8 - 189*T^7 - 277*T^6 + 447*T^5 + 363*T^4 - 433*T^3 - 205*T^2 + 120*T + 9
+  deg(Q_b) = 12
+
+  Orbit-b eigenvalues (matter poles):
+    λ_1 = +2.639327  (Krein +)
+    λ_2 = +2.411599  (Krein +)
+    λ_3 = +1.859707  (Krein +)
+    λ_4 = +1.604238  (Krein +)
+    λ_5 = +1.559353  (Krein +)
+    λ_6 = +0.466291  (Krein +)
+    λ_7 = -0.068250  (Krein -)
+    λ_8 = -0.977398  (Krein -)
+    λ_9 = -1.189287  (Krein -)
+    λ_10 = -1.326316  (Krein -)
+    λ_11 = -2.430348  (Krein -)
+    λ_12 = -2.548916  (Krein -)
+
+  Resolvent residues at β* = 137.036000000000:
+    1/(β* - λ_1) = 0.00744066
+    1/(β* - λ_2) = 0.00742807
+    1/(β* - λ_3) = 0.00739775
+    1/(β* - λ_4) = 0.00738379
+    1/(β* - λ_5) = 0.00738135
+    1/(β* - λ_6) = 0.00732227
+    1/(β* - λ_7) = 0.00729372
+    1/(β* - λ_8) = 0.00724567
+    1/(β* - λ_9) = 0.00723457
+    1/(β* - λ_10) = 0.00722740
+    1/(β* - λ_11) = 0.00717019
+    1/(β* - λ_12) = 0.00716410
+
+========================================================================
+§2. MATTER PROPAGATOR: orbit-b resolvent = quark Green's function
+========================================================================
+
+  Q_b(β*=137.036) = 4.317552e+25
+  Q_b'(1) = 54  (= σ₁ + σ₂ = 4 + 50 = 54 = 2·dim J₃(O))
+  Q_b(0)  = 9  (= n_c² = 9 = h^∨(F₄))
+  |det orbit-b sector| = 9 = 9
+
+  Proton backbone: σ₃ · Q_b'(1) = 34 × 54 = 1836
+  Pion backbone:   σ₄ - S = 278 - 5 = 273
+  These COME FROM Q_b — the orbit-b polynomial IS the quark sector
+
+========================================================================
+§3. ORBIT-B POLYNOMIAL AT EACH CASCADE RUNG
+========================================================================
+
+  p = 23 (seed), H = 3, σ₁ = 2, det = -3
+    golden eigenvalue present: True
+    orbit-b dim: 0
+    Q_b'(1) = 0
+    Q_b(0)  = 1
+
+  p = 67 (spacetime), H = 6, σ₁ = 1, det = -6
+    golden eigenvalue present: True
+    orbit-b dim: 3
+    Q_b'(1) = 0
+    Q_b(0)  = -2
+
+  p = 107 (e-depth), H = 10, σ₁ = 1, det = -24
+    golden eigenvalue present: True
+    orbit-b dim: 7
+    Q_b'(1) = 26
+    Q_b(0)  = -8
+
+  p = 167 (vacuum), H = 15, σ₁ = 4, det = -27
+    golden eigenvalue present: True
+    orbit-b dim: 12
+    Q_b'(1) = 54
+    Q_b(0)  = 9
+
+========================================================================
+§4. GOLDEN OVERFLOW PRIMES: candidate quark curves
+========================================================================
+
+  The cascade terminates at 167 (T₅=15).
+  Golden-φ primes PAST 167 (where T²+T-1 | charpoly):
+
+  p = 191, H = 17, det = -123
+    Q_b'(1) = -615
+    resolvent at β=137: 0.017697
+    α⁻¹ candidate = 137 + resolvent = 137.017697
+
+  p = 199, H = 17, det = 81
+    Q_b'(1) = -217
+    resolvent at β=137: 0.032091
+    α⁻¹ candidate = 137 + resolvent = 137.032091
+
+  p = 251, H = 22, det = -768
+    Q_b'(1) = -576
+    resolvent at β=137: 0.025908
+    α⁻¹ candidate = 137 + resolvent = 137.025908
+
+  p = 383, H = 33, det = 441
+    Q_b'(1) = -1807
+    resolvent at β=137: 0.034755
+    α⁻¹ candidate = 137 + resolvent = 137.034755
+
+========================================================================
+§5. BANACH POLYNOMIALS AT OVERFLOW PRIMES → quark masses?
+========================================================================
+
+  For leptons, the mass comes from a degree-(H(p)+1) Banach polynomial
+  at the lepton's own prime. Does the same work for quarks at overflow primes?
+
+  Overflow prime mass-ratio candidates (via Q_b'(1) × σ₃(p) / anchor):
+
+  p = 191: H=17, σ₃=20, Q_b'(1)=-615, det=-123
+    σ₃·Q_b'(1) = 20·-615 = -12300
+
+  p = 199: H=17, σ₃=40, Q_b'(1)=-217, det=81
+    σ₃·Q_b'(1) = 40·-217 = -8680
+
+  p = 251: H=22, σ₃=33, Q_b'(1)=-576, det=-768
+    σ₃·Q_b'(1) = 33·-576 = -19008
+
+  p = 383: H=33, σ₃=40, Q_b'(1)=-1807, det=441
+    σ₃·Q_b'(1) = 40·-1807 = -72280
+
+========================================================================
+§6. KREIN SIGNATURES AT OVERFLOW PRIMES
+========================================================================
+  p= 191  ( 8⁺, 9⁻)  n₊·n₋=  72  not square  index=-1
+  p= 199  ( 9⁺, 8⁻)  n₊·n₋=  72  not square  index=+1
+  p= 251  (11⁺,11⁻)  n₊·n₋= 121  = 11² PERFECT  index=+0
+  p= 383  (17⁺,16⁻)  n₊·n₋= 272  not square  index=+1
+
+  Compare: at 167, (8,7), product 56 = dim(E₇ fund)
+  The perfect-square status at overflow primes tells us whether they
+  are in the Ward/gravity regime (balanced) or the φ⁴/matter regime (broken)
+
+
+DONE — exploratory, not conclusive

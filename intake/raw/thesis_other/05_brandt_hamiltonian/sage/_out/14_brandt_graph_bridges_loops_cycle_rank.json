@@ -1,0 +1,152 @@
+{
+  "vertices": 15,
+  "row_sums": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "diagonal": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1
+  ],
+  "loop_vertices": {
+    "0": 1,
+    "12": 2,
+    "14": 1
+  },
+  "loop_weight_sum": 4,
+  "support_edges": 19,
+  "edges_with_multiplicity": 22,
+  "multi_edges": {
+    "0,1": 2,
+    "2,11": 3
+  },
+  "connected": true,
+  "simple_graph_bridges": [
+    [
+      0,
+      1
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      2,
+      11
+    ]
+  ],
+  "multigraph_bridges": [
+    [
+      9,
+      12
+    ]
+  ],
+  "bridge_neighborhoods": {
+    "9": {
+      "row": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "col": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "12": {
+      "row": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "col": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "block_minus_v12": {
+    "vertices": 14,
+    "edges_with_multiplicity": 21,
+    "multigraph_bridges": []
+  },
+  "cycle_rank_support": 5,
+  "cycle_rank_mult": 8,
+  "cycle_rank_mult_plus_loops": 12
+}

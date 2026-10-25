@@ -1,0 +1,386 @@
+PARI polmodular(5) at j == Sage Phi_5(j, Y): True
+primes p: [167, 1013, 5003, 20021, 50021]
+p       D      ell   S(ell)   6a(ell)  match
+1013    -243   2     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   5     4        0        DIFF
+5003    -243   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   5     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   2     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   2     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   7     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   7     -4       -6       DIFF
+1013    -243   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   11    2        0        DIFF
+50021   -108   11    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   2     INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   13    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   13    -4       -6       DIFF
+167     -243   2     0        0        ok
+1013    -243   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   17    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   17    8        0        DIFF
+167     -108   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   19    -6       -6       ok
+50021   -108   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   19    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   23    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   23    12       0        DIFF
+167     -108   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -243   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   29    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -243   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   31    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   29    -4       0        DIFF
+167     -243   31    -4       -6       DIFF
+167     -108   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   37    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   37    12       -6       DIFF
+50021   -108   41    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -243   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   41    0        0        ok
+5003    -108   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -243   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   43    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -243   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   47    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   43    -4       -6       DIFF
+167     -243   47    6        0        DIFF
+1013    -243   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   53    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   53    0        0        ok
+50021   -243   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   59    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -108   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -108   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   61    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -108   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   59    -12      0        DIFF
+5003    -243   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -108   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -108   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   61    -8       12       DIFF
+50021   -243   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   67    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   67    32       12       DIFF
+50021   -243   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   71    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -108   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -108   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   73    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   71    12       0        DIFF
+5003    -108   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   79    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   73    32       12       DIFF
+167     -108   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   83    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   79    -8       -6       DIFF
+167     -108   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   89    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   83    -4       0        DIFF
+167     -108   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   89    12       0        DIFF
+20021   -108   97    INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   101   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -108   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   97    14       -6       DIFF
+5003    -243   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -108   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   103   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   101   20       0        DIFF
+5003    -243   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   107   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   103   4        12       DIFF
+167     -108   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -243   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -108   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -243   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -243   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   109   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -108   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   107   -16      0        DIFF
+1013    -108   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   113   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   109   8        -6       DIFF
+167     -108   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -243   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -243   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -243   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   113   -12      0        DIFF
+20021   -243   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   127   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -108   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   131   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   127   -22      -6       DIFF
+5003    -108   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   137   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   131   -8       0        DIFF
+1013    -243   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   137   2        0        DIFF
+50021   -243   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   139   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   149   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+1013    -108   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   139   -20      -6       DIFF
+5003    -108   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -108   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   151   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -108   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+167     -243   149   -4       0        DIFF
+1013    -243   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+5003    -243   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+20021   -243   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -108   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  12       DIFF
+50021   -243   157   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+167     -243   151   -28      12       DIFF
+167     -108   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -108   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -243   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+5003    -108   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -243   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+20021   -108   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -243   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+50021   -108   163   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  -6       DIFF
+1013    -243   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   157   -24      -6       DIFF
+5003    -108   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -243   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   167   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -108   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -243   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+1013    -108   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -243   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+5003    -108   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+167     -243   163   12       -6       DIFF
+20021   -243   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+20021   -108   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -243   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+50021   -108   173   INVALID DATA error: user error: domain error in polmodular: x not in prime subfield  0  0        DIFF
+/usr/local/bin/sage: line 39: 20353 Terminated: 15          /usr/bin/env PYTHONUSERBASE="$USERBASE" SSL_CERT_FILE="$SSL_CERT_FILE" "$SYMLINK"/venv/bin/sage "$@"

@@ -1,0 +1,29 @@
+{
+  "scope": "Selected source checks with cached dependencies; no project build",
+  "checks": [
+    {
+      "source": "RHClose/SignedCuspPairing.lean",
+      "sha256": "88f53e7af1ed62a20637d0169f658a8d2b63dea050c59bc7b4fb578cb2ff5164",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/SignedCuspPairing.olean -i .lake/build/lib/lean/RHClose/SignedCuspPairing.ilean RHClose/SignedCuspPairing.lean",
+      "exit_code": 0,
+      "axiom_reports": 17,
+      "log": "SignedCuspPairing.log"
+    },
+    {
+      "source": "RHClose/ComplexPrimeEndpoint.lean",
+      "sha256": "fae425115491fe5e0aca3cad734c8647b31bdc267fef36650fd0b734e2eee424",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/ComplexPrimeEndpoint.olean -i .lake/build/lib/lean/RHClose/ComplexPrimeEndpoint.ilean RHClose/ComplexPrimeEndpoint.lean",
+      "exit_code": 0,
+      "axiom_reports": 9,
+      "log": "ComplexPrimeEndpoint.log"
+    },
+    {
+      "source": "RHClose/verification/September20KreinComplexTime.lean",
+      "sha256": "b798783fc2db009968269a78eeae97110f646ce3b6f93b335af27a81d11f1e10",
+      "command": "LEAN_NUM_THREADS=2 lake env lean -j2 -M6144 -o .lake/build/lib/lean/RHClose/verification/September20KreinComplexTime.olean -i .lake/build/lib/lean/RHClose/verification/September20KreinComplexTime.ilean RHClose/verification/September20KreinComplexTime.lean",
+      "exit_code": 0,
+      "axiom_reports": 11,
+      "log": "verification_September20KreinComplexTime.log"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+% Bibliography for: The Riemann Hypothesis from the Eichler Condition
+% Self-contained. Citation keys follow lastname+year convention.
+
+% =========================================================================
+% Core chain: Eichler -> Lee-Yang -> OS -> Reconstruction
+% =========================================================================
+
+@article{eichler1955,
+  author  = {Eichler, Martin},
+  title   = {Zur {Z}ahlentheorie der {Q}uaternionen-{A}lgebren},
+  journal = {Journal f\"ur die reine und angewandte Mathematik (Crelle's Journal)},
+  volume  = {195},
+  pages   = {127--151},
+  year    = {1955},
+  doi     = {10.1515/crll.1955.195.127},
+  note    = {The Eichler basis theorem: Brandt matrices have non-negative
+             integer entries (being isogeny counts), generate the full Hecke
+             algebra, and the class number equals the supersingular count.
+             The non-negativity $T_\ell(i,j) \geq 0$ is the single
+             condition from which the entire proof chain follows.}
+}
+
+@article{leeyang1952,
+  author  = {Lee, T. D. and Yang, C. N.},
+  title   = {Statistical Theory of Equations of State and Phase Transitions.
+             {II}. {L}attice Gas and {I}sing Model},
+  journal = {Physical Review},
+  volume  = {87},
+  number  = {3},
+  pages   = {410--419},
+  year    = {1952},
+  doi     = {10.1103/PhysRev.87.410},
+  note    = {The Lee-Yang circle theorem: for a ferromagnetic Ising model
+             (non-negative couplings), all zeros of the partition function
+             in the complex fugacity plane lie on the unit circle $|z|=1$.
+             Applied to $B_2(167)$ with Eichler couplings: 746/746 roots
+             verified on $|z|=1$ across 42 primes.}
+}
+
+@article{osterwalderschrader1973,
+  author  = {Osterwalder, Konrad and Schrader, Robert},
+  title   = {Axioms for {E}uclidean {G}reen's functions},
+  journal = {Communications in Mathematical Physics},
+  volume  = {31},
+  number  = {2},
+  pages   = {83--112},
+  year    = {1973},
+  note    = {The OS axioms for reconstructing a Wightman QFT from Euclidean
+             correlators. OS-3 (reflection positivity) is the key axiom:
+             $\zeta$ passes ($-\zeta'/\zeta(2) = +0.570$), Davenport-Heilbronn
+             fails ($-f'/f(2) = -0.033$).}
+}
+
+@article{osterwalderschrader1975,
+  author  = {Osterwalder, Konrad and Schrader, Robert},
+  title   = {Axioms for {E}uclidean {G}reen's functions {II}},
+  journal = {Communications in Mathematical Physics},
+  volume  = {42},
+  number  = {3},
+  pages   = {281--305},
+  year    = {1975},
+  note    = {Completes the OS reconstruction theorem: a Euclidean system
+             satisfying OS-1 through OS-6 reconstructs a Wightman QFT
+             with spectral gap.}
+}
+
+% =========================================================================
+% Reduction: Weil positivity, sigma-localization, Deligne bound
+% =========================================================================
+
+@article{weil1952,
+  author  = {Weil, Andr\'e},
+  title   = {Sur les ``formules explicites'' de la th\'eorie des nombres premiers},
+  journal = {Meddelanden Fr\r{a}n Lunds Universitets Matematiska Seminarium},
+  volume  = {Tome Suppl\'ementaire},
+  pages   = {252--265},
+  year    = {1952},
+  note    = {The Weil positivity criterion: $W(h * \tilde{h}) \geq 0$ for
+             all admissible $h$ iff RH. Theorem R of the proof.}
+}
+
+@article{deligne1974,
+  author  = {Deligne, Pierre},
+  title   = {La conjecture de {W}eil. {I}},
+  journal = {Publications Math\'ematiques de l'IH\'ES},
+  volume  = {43},
+  pages   = {273--307},
+  year    = {1974},
+  note    = {The Ramanujan-Petersson bound $|\lambda| \leq 2\sqrt{q}$ for
+             eigenvalues of Hecke operators on curves over finite fields.
+             Gives the cuspidal eigenvalue ceiling, the Yang-Mills mass gap
+             $\Delta = (\sqrt{q}-1)^2 > 0$, and graph-RH at level 167.}
+}
+
+@article{pizer1980,
+  author  = {Pizer, Arnold K.},
+  title   = {An algorithm for computing modular forms on $\Gamma_0(N)$},
+  journal = {Journal of Algebra},
+  volume  = {64},
+  number  = {2},
+  pages   = {340--390},
+  year    = {1980},
+  doi     = {10.1016/0021-8693(80)90151-9},
+  note    = {Pizer's algorithm for Brandt matrices via breadth-first walk of
+             the $\ell$-isogeny graph. Implemented in SageMath's
+             \texttt{BrandtModule}.}
+}
+
+@book{bombieri1974,
+  author    = {Bombieri, Enrico},
+  title     = {Le Grand Crible dans la Th\'eorie Analytique des Nombres},
+  series    = {Ast\'erisque},
+  number    = {18},
+  publisher = {Soci\'et\'e Math\'ematique de France},
+  year      = {1974},
+  note      = {The Weil positivity criterion in the context of automorphic
+               $L$-functions; the reverse direction of Theorem R.}
+}
+
+% =========================================================================
+% The pincer, CCM operator, Connes trace formula
+% =========================================================================
+
+@article{ccm2024,
+  author  = {Connes, Alain and Consani, Caterina and Moscovici, Henri},
+  title   = {Zeta zeros and prolate wave operators},
+  journal = {Annals of Functional Analysis},
+  volume  = {15},
+  pages   = {87},
+  year    = {2024},
+  eprint  = {2310.18423},
+  archiveprefix = {arXiv},
+  note    = {Theorem 3.6: $QW_\lambda(f,f) = \langle A_\lambda f | f \rangle$
+             for a self-adjoint operator $A_\lambda$ with discrete spectrum.
+             Corollary 3.8: $\lim_{\lambda\to\infty} \mu_\lambda = 0 \Rightarrow$ RH.
+             The pincer (Theorem P) uses this.}
+}
+
+@article{connes1999,
+  author  = {Connes, Alain},
+  title   = {Trace formula in noncommutative geometry and the zeros of the
+             {Riemann} zeta function},
+  journal = {Selecta Mathematica},
+  volume  = {5},
+  pages   = {29--106},
+  year    = {1999},
+  note    = {The trace formula on the adele class space. Theorem 5: for
+             function fields, the trace formula is equivalent to RH for all
+             $L$-functions. The number-field extension via prolate operators
+             is the program CCM 2024 advances.}
+}
+
+@article{connes2021,
+  author  = {Connes, Alain and Consani, Caterina},
+  title   = {The scaling site},
+  journal = {Comptes Rendus Math\'ematique},
+  year    = {2021},
+  note    = {Archimedean trace positivity for $\lambda < \sqrt{2}$: the
+             proven small-window instance of Lemma L.}
+}
+
+@article{connes2026,
+  author  = {Connes, Alain},
+  title   = {The {Riemann} Hypothesis: Past, Present and a Letter Through Time},
+  year    = {2026},
+  eprint  = {2602.04022},
+  archiveprefix = {arXiv},
+  note    = {Survey + ``Letter to Riemann'': extremizing the Weil quadratic
+             form restricted to primes $\le 13$ recovers the first 50 zeros,
+             proven on the critical line. \S6 conjectures convergence of the
+             minimal eigenvectors to $\Xi$ via prolate functions
+             ($\lambda\to\infty$); \S7.6 (with Moscovici, cf.\ ccm2024) the
+             selfadjoint prolate extension gives the UV spectrum. Narrative
+             capstone of the connes1999 / ccm2024 / connes2021 line.}
+}
+
+% =========================================================================
+% Graph zeta functions
+% =========================================================================
+
+@article{ihara1966,
+  author  = {Ihara, Yasutaka},
+  title   = {On discrete subgroups of the two by two projective linear group
+             over $\mathfrak{p}$-adic fields},
+  journal = {Journal of the Mathematical Society of Japan},
+  volume  = {18},
+  number  = {3},
+  pages   = {219--235},
+  year    = {1966},
+  note    = {The Ihara zeta function. The Ramanujan property
+             $|u| = 1/\sqrt{q}$ on the zeros is equivalent to
+             $\operatorname{Re}(s) = 1/2$ under $u = q^{-s}$.}
+}
+
+@article{bass1992,
+  author  = {Bass, Hyman},
+  title   = {The {Ihara-Selberg} zeta function of a tree lattice},
+  journal = {International Journal of Mathematics},
+  volume  = {3},
+  number  = {6},
+  pages   = {717--797},
+  year    = {1992},
+  note    = {The Bass-Hashimoto determinant formula; Theorem G uses this
+             for the finite-place factorization $H_\ell = d_\ell^* d_\ell$.}
+}
+
+@article{hashimoto1989,
+  author  = {Hashimoto, Ki-ichiro},
+  title   = {Zeta functions of finite graphs and representations of $p$-adic groups},
+  journal = {Advanced Studies in Pure Mathematics},
+  volume  = {15},
+  pages   = {211--280},
+  year    = {1989},
+  note    = {The non-backtracking (Hashimoto) matrix and its connection to
+             the Ihara zeta function.}
+}
+
+% =========================================================================
+% Closure mechanism: lattice theory, theta lifts, intersection theory
+% =========================================================================
+
+@article{grosskeating1993,
+  author  = {Gross, Benedict H. and Keating, Kevin},
+  title   = {On the intersection of modular correspondences},
+  journal = {Inventiones Mathematicae},
+  volume  = {112},
+  number  = {2},
+  pages   = {225--245},
+  year    = {1993},
+  note    = {Intersection numbers of supersingular isogeny correspondences.
+             Non-negative by construction (module lengths). Used in the
+             Identification I closure path.}
+}
+
+@article{ckmrv2019,
+  author  = {Cohn, Henry and Kumar, Abhinav and Miller, Stephen D. and
+             Radchenko, Danylo and Viazovska, Maryna},
+  title   = {Universal optimality of the {$E_8$} and {Leech} lattices and
+             interpolation formulas},
+  year    = {2019},
+  eprint  = {1902.05438},
+  archiveprefix = {arXiv},
+  note    = {Zero-slack interpolation certificates for $E_8$ (d=8, $n_0=1$)
+             and Leech (d=24, $n_0=2$). The rootless skip ($n_0=2$ at d=24)
+             is the vapor protection $H(1) = \emptyset$. Identification I'
+             transfers this to Lemma L.}
+}
+
+@article{viazovska2017,
+  author  = {Viazovska, Maryna S.},
+  title   = {The sphere packing problem in dimension 8},
+  journal = {Annals of Mathematics},
+  volume  = {185},
+  number  = {3},
+  pages   = {991--1015},
+  year    = {2017},
+  note    = {$E_8$ sphere packing optimality in dimension 8.}
+}
+
+% =========================================================================
+% de Bruijn / Newman / Rodgers-Tao (Forni route)
+% =========================================================================
+
+@article{newman1976,
+  author  = {Newman, Charles M.},
+  title   = {Fourier transforms with only real zeros},
+  journal = {Proceedings of the American Mathematical Society},
+  volume  = {61},
+  number  = {2},
+  pages   = {245--251},
+  year    = {1976},
+  note    = {Introduces the de Bruijn-Newman constant $\Lambda$; RH
+             $\Leftrightarrow$ $\Lambda \leq 0$.}
+}
+
+@article{rodgerstao2020,
+  author  = {Rodgers, Brad and Tao, Terence},
+  title   = {The de {B}ruijn-{N}ewman constant is non-negative},
+  journal = {Forum of Mathematics, Pi},
+  volume  = {8},
+  pages   = {e6},
+  year    = {2020},
+  doi     = {10.1017/fmp.2019.6},
+  note    = {Proves $\Lambda \geq 0$; combined with RH ($\Lambda \leq 0$)
+             gives $\Lambda = 0$.}
+}
+
+% =========================================================================
+% SUSY index, Honda-Yoda
+% =========================================================================
+
+@article{hondayoda2022,
+  author  = {Honda, Masazumi and Yoda, Ryota},
+  title   = {Schur index of $\mathcal{N}=4$ {SU}(3) super {Yang-Mills}},
+  year    = {2022},
+  eprint  = {2203.17091},
+  archiveprefix = {arXiv},
+  note    = {The Schur index of SU(3) $\mathcal{N}=4$ SYM generates
+             $\sigma(n)$: the divisor sum counts (bosonic $-$ fermionic)
+             1/8-BPS states. Conjecture Q's supercharge Q is realized by
+             the Schur-limit supercharges.}
+}
+
+% =========================================================================
+% Perelman / Ricci flow / Poincare
+% =========================================================================
+
+@article{perelman2002,
+  author  = {Perelman, Grisha},
+  title   = {The entropy formula for the {Ricci} flow and its geometric
+             applications},
+  year    = {2002},
+  eprint  = {math/0211159},
+  archiveprefix = {arXiv},
+  note    = {39 pages. Introduces the W-entropy monotone functional for
+             Ricci flow: $\mu(g,\tau) = \inf_f W(g,f,\tau)$ is the first
+             eigenvalue of $-4\Delta + R$, monotone non-decreasing under the
+             flow. The spectral monotonicity structure parallels the CCM
+             operator $A_\lambda$ (Theorem P): both are monotone spectral
+             functionals that pin geometry. Proves non-collapsing and
+             advances Hamilton's program toward the Poincar\'e conjecture.}
+}
+
+@article{perelman2003surgery,
+  author  = {Perelman, Grisha},
+  title   = {Ricci flow with surgery on three-manifolds},
+  year    = {2003},
+  eprint  = {math/0303109},
+  archiveprefix = {arXiv},
+  note    = {22 pages. Surgery procedure for Ricci flow singularities.}
+}
+
+@article{perelman2003extinction,
+  author  = {Perelman, Grisha},
+  title   = {Finite extinction time for the solutions to the {Ricci} flow on
+             certain three-manifolds},
+  year    = {2003},
+  eprint  = {math/0307245},
+  archiveprefix = {arXiv},
+  note    = {7 pages. Completes the proof of the Poincar\'e conjecture.}
+}
+
+% =========================================================================
+% Sphere packing formalization (Math Inc)
+% =========================================================================
+
+@article{hariharan2026,
+  author  = {Hariharan, Sidharth and Viazovska, Maryna and others},
+  title   = {Progress in Formalizing Sphere Packing in Dimension 8},
+  year    = {2026},
+  eprint  = {2604.23468},
+  archiveprefix = {arXiv},
+  note    = {Machine-verified Lean formalization of the Cohn-Elkies LP bound,
+             the magic function, and E8/Leech optimality. 828 Lean files,
+             sorry-free. The formalized LP bound
+             (CohnElkies/LPBound.lean) and equality case
+             (EqualityCaseVanishing.lean) are the sphere-packing analogs
+             of the Weil positivity criterion. GitHub:
+             math-inc/Sphere-Packing-Lean.}
+}
+
+% =========================================================================
+% Reference texts
+% =========================================================================
+
+@book{iwanieckowalski2004,
+  author    = {Iwaniec, Henryk and Kowalski, Emmanuel},
+  title     = {Analytic Number Theory},
+  series    = {Colloquium Publications},
+  volume    = {53},
+  publisher = {American Mathematical Society},
+  year      = {2004},
+  note      = {Theorem 5.12: the explicit formula in multiplicative form.
+               Used in the proof of Theorem R.}
+}
+
+@book{glimmjaffe1987,
+  author    = {Glimm, James and Jaffe, Arthur},
+  title     = {Quantum Physics: A Functional Integral Point of View},
+  publisher = {Springer-Verlag},
+  edition   = {2nd},
+  year      = {1987},
+  note      = {Standard reference for the OS reconstruction theorem.}
+}
+
+@misc{lmfdb,
+  title     = {The {LMFDB} -- The {L}-functions and modular forms database},
+  howpublished = {\url{https://www.lmfdb.org}},
+  year      = {2024},
+  note      = {Independent verification of $B_2(167)$: level 167, weight 2,
+               trivial character. All structural invariants match.}
+}

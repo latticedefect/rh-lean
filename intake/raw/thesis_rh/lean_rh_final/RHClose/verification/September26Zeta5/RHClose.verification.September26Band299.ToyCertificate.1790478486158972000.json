@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/Users/tbids/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean",
+    "-j2",
+    "-M4096",
+    "--root=/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final",
+    "-o",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/.lake/build/lib/lean/RHClose/verification/September26Band299/ToyCertificate.olean",
+    "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September26Band299/ToyCertificate.lean"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 1.6587247848510742,
+  "source": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September26Band299/ToyCertificate.lean",
+  "memory_mib": 4096
+}

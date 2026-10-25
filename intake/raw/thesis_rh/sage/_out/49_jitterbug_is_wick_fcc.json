@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "coord_cuboctahedron(FCC,flat)_is_4": true,
+    "coord_icosahedron(golden)_is_5": true,
+    "coord_small_icosahedron_is_5": true,
+    "t=1_FCC_is_Galois_fixed": true,
+    "sigma(phi)=-1/phi": true,
+    "galois_maps_icosa(phi)_to_small_icosa(1/phi)": true,
+    "orbita_T2+T-1_divides_charpoly_167": true,
+    "phi_is_the_jitterbug_AND_orbita_param": true,
+    "cuboct_faces_8+6=14": true,
+    "per_vertex_NN+nonNN=sigma1+b=11": true,
+    "krein_minus_is_b_is_7": true
+  },
+  "notes": [
+    "cuboctahedron(FCC,flat): t=1 -> NN=4 (min d^2=2)",
+    "icosahedron(golden): t=1/2*r5 + 1/2 -> NN=5 (min d^2=4)",
+    "small_icosahedron: t=1/2*r5 - 1/2 -> NN=5 (min d^2=-2*r5 + 6)"
+  ],
+  "all_pass": true
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "exact spatial symmetry of the E8 Voronoi unit-root graph",
+  "generators": [
+    {
+      "name": "order5",
+      "coordinate_permutation": [
+        0,
+        2,
+        3,
+        5,
+        1,
+        4
+      ],
+      "coordinate_signs": [
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "order": 5,
+      "induced_physical_matrix": "[          1/2  1/4*s5 - 1/4 -1/4*s5 - 1/4             0]\n[ 1/4*s5 - 1/4  1/4*s5 + 1/4           1/2             0]\n[ 1/4*s5 + 1/4          -1/2  1/4*s5 - 1/4             0]\n[            0             0             0             1]",
+      "root_set_preserved": true,
+      "voronoi_window_preserved": true
+    },
+    {
+      "name": "order3",
+      "coordinate_permutation": [
+        1,
+        2,
+        0,
+        4,
+        5,
+        3
+      ],
+      "coordinate_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 3,
+      "induced_physical_matrix": "[0 1 0 0]\n[0 0 1 0]\n[1 0 0 0]\n[0 0 0 1]",
+      "root_set_preserved": true,
+      "voronoi_window_preserved": true
+    }
+  ],
+  "generated_group_order": 60,
+  "element_order_census": {
+    "1": 1,
+    "2": 15,
+    "3": 20,
+    "5": 24
+  },
+  "selected_D4_star_orbit_size": 20,
+  "selected_D4_star_stabilizer_size": 3,
+  "selected_FCC_star_orbit_size": 60,
+  "selected_FCC_star_stabilizer_size": 1,
+  "rotated_candidate_time_axis_orbit_size_up_to_sign": 60,
+  "rotated_candidate_time_axis_stabilizer_size_up_to_sign": 1,
+  "generator_star_intersections": [
+    {
+      "name": "order5",
+      "D4_intersection": 6,
+      "FCC_intersection": 0
+    },
+    {
+      "name": "order3",
+      "D4_intersection": 0,
+      "FCC_intersection": 0
+    }
+  ],
+  "symmetric_tensor_constraint_rank": 8,
+  "symmetric_tensor_commutant_dimension": 2,
+  "commutant_basis": [
+    "diag(1,1,1,0)",
+    "diag(0,0,0,1)"
+  ],
+  "homogenized_tensor_existence_proved": false,
+  "all_checks_pass": true
+}

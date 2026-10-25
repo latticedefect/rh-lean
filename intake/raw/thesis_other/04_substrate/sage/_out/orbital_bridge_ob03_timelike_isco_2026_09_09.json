@@ -1,0 +1,73 @@
+{
+  "audit_date": "2026-09-09",
+  "candidate": {
+    "N": "-0.999999952160810412046159524271",
+    "U": "0 (abs < 1e-40)",
+    "U_r": "0 (abs < 1e-40)",
+    "U_rr": "-8.53399406562836293661061081302e-11",
+    "hessian_formula_residual": "0 (abs < 1e-40)",
+    "individual_p_psi_over_a": "-0.00301994455222535431784406437898",
+    "inverse_block_residual": "0 (abs < 1e-40)",
+    "omega_psi_times_a": "-3.77178175374412292817061086010e-6",
+    "specific_energy_E": "1.00000001025212019815723619471",
+    "total_L_over_a": "-0.00905983365667606295353219313693",
+    "transverse_hessian_eigenvalues": [
+      "6.83549201550511800878647579377e-8",
+      "2.05030605878368931231711530491e-7",
+      "6.15091817635106793695134591474e-7"
+    ]
+  },
+  "criteria": {
+    "circular": "U=0 and partial_r U=0 at fixed E,L",
+    "radial_marginality": "partial_r^2 U=0 at fixed E,L",
+    "radial_stability": "partial_r^2 U>0",
+    "timelike": "N=g(k,k)<0",
+    "transverse_stability": "nonnegative fixed-momentum Hessian in alpha and two direction-cosine redistribution coordinates"
+  },
+  "experiment": "OB-03",
+  "finite_scan": {
+    "max_U_rr": "-5.79588800448e-27",
+    "meaning": "U_rr<0 at every sampled retrograde timelike circular orbit; not a proof of global nonexistence",
+    "outcome": "PASS",
+    "r_max_over_a": "10000.0000000000000000000000000",
+    "r_min_over_a": "1.74709046523769684355897879868",
+    "sample_count": 401
+  },
+  "hypothesis": "r_ISCO/a=(2*n_s+1)^2=49 with n_s=3",
+  "metric_source": "Myers arXiv:1111.1903v1 equations (11)-(13)",
+  "outcomes": {
+    "4d_control": "PASS",
+    "bound_E_lt_1": "FAIL",
+    "circular": "PASS",
+    "global_nonexistence_of_D8_ISCO": "NOT TESTED",
+    "other_normalisations_or_sectors": "NOT TESTED",
+    "radial_marginal": "FAIL",
+    "radial_stable": "FAIL",
+    "real_timelike_claim_r_ISCO_over_a_eq_49": "FAIL",
+    "timelike": "PASS",
+    "transverse_local": "PASS"
+  },
+  "parameters": {
+    "candidate_r_over_a": "49.0000000000000000000000000000",
+    "mu_over_a5": "3.86392546511963659539505209957",
+    "r_h_over_a": "0.447213595499957939281834733746"
+  },
+  "precision_bits": 200,
+  "sector": {
+    "a": "1",
+    "alpha": "0",
+    "angular_convention": "psi_i=-phi_i(source)",
+    "conserved_momenta": "E=-p_t; p_psi_i=L/3",
+    "dimension": 8,
+    "direction_cosines_squared": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "equal_spins": true,
+    "motion": "dpsi_1=dpsi_2=dpsi_3; retrograde Omega_psi<0",
+    "radius_normalisation": "x=r/a"
+  },
+  "tolerance": "1e-40",
+  "verdict": "OUT-OF-SCOPE CONTROL for the thesis projection: r_ISCO/a=49 fails as an ordinary timelike ISCO of the unprojected D=8 metric in the registered sector. The projected 3+1 BPT scaffold is not tested."
+}

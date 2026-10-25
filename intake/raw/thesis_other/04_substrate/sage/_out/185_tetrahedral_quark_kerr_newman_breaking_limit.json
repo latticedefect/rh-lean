@@ -1,0 +1,194 @@
+{
+  "receipt": "185_tetrahedral_quark_kerr_newman_breaking_limit",
+  "standard_GR": {
+    "a": "J/M",
+    "Xi": "M^2-a^2-Q^2",
+    "Delta_KN": "r^2-2Mr+a^2+Q^2=(r-M)^2-Xi",
+    "horizon_regimes": {
+      "Xi_positive": "two real horizons",
+      "Xi_zero": "extremal double horizon at r=M",
+      "Xi_negative": "no real Kerr-Newman horizon; over-extremal continuation"
+    }
+  },
+  "lattice_geometry": {
+    "quark": "one embedded E8 A2 tetrahedral matter unit",
+    "jitterbug_coordinate": "t",
+    "breaking_coordinate": "eta, independent of t",
+    "volume": "1/6*t^3 + 1/6",
+    "volume_at_t0": "1/6",
+    "conclusion": "t compression alone does not break the tetrahedron"
+  },
+  "sheet_flattening": {
+    "coordinate": "s=1 tetrahedron; s=0 sheet",
+    "moving_centre": "(-2/3*s + 2/3, -2/3*s + 2/3, -2/3*s + 2/3)",
+    "six_volume": "-2*s",
+    "volume_for_0_le_s_le_1": "s/3",
+    "centre_to_face_vertex_edge_square": "4/3*s^2 + 2/3",
+    "rank_at_s1": "3",
+    "rank_at_s0": "2",
+    "meaning": "Packing break is a rank change into the triangular face plane, not the finite t=0 jitterbug compression."
+  },
+  "constitutive_matching": {
+    "status": "hypothesis to be derived",
+    "delta_KN": "Xi/M^2=1-(J/M^2)^2-(Q/M)^2",
+    "potential": "F=2*g*lambda^2*V_T(t)+(kappa/2)*delta_KN*eta^2+(beta/4)*eta^4",
+    "breaking_Hessian": "d2F/deta2 at eta=0 = kappa*delta_KN",
+    "phase_reading": {
+      "delta_positive": "stable tetrahedral quark",
+      "delta_zero": "marginal tetrahedron and extremal Kerr-Newman limit",
+      "delta_negative": "broken lattice phase; not a classical black hole horizon"
+    }
+  },
+  "golden_compression": {
+    "lambda_minus": "-1/2*sqrt5 - 1/2",
+    "initial_t_gradient_per_g": "1/2*sqrt5 + 3/2",
+    "initial_t_stiffness_per_g": "sqrt5 + 3",
+    "meaning": "At the KN breaking boundary the independent eta mode softens, while the golden-driven jitterbug compression coordinate remains stiff."
+  },
+  "first_order_packing_transition": {
+    "status": "explicit constitutive model, not derived",
+    "coordinate": "z=s with z=1 tetrahedron and z=0 sheet",
+    "potential": "F=A*z^2*(1-z)^2-kappa*delta_KN*(3*z^2-2*z^3)",
+    "endpoint_energy_difference": "F_tetra-F_sheet=-kappa*delta_KN",
+    "delta_positive": "tetrahedron is the lower-energy packing",
+    "delta_zero": "tetrahedron and sheet are degenerate; finite barrier",
+    "delta_negative": "sheet is the lower-energy packing"
+  },
+  "boundary": "The calculation makes the proposed coincidence precise but does not derive delta_KN as the microscopic tetrahedral Hessian.  Past the classical extremal surface, a black-hole interpretation requires charge/spin shedding, surgery, or new lattice dynamics.",
+  "checks": [
+    {
+      "name": "Kerr_Newman_radial_polynomial_is_shifted_square_minus_Xi",
+      "passed": true
+    },
+    {
+      "name": "quadratic_discriminant_is_four_Xi",
+      "passed": true
+    },
+    {
+      "name": "normalized_radial_polynomial",
+      "passed": true
+    },
+    {
+      "name": "subextreme_sample_has_positive_discriminant",
+      "passed": true
+    },
+    {
+      "name": "three_four_five_sample_is_exactly_extremal",
+      "passed": true
+    },
+    {
+      "name": "overextreme_sample_has_negative_discriminant",
+      "passed": true
+    },
+    {
+      "name": "extremal_radial_polynomial_has_double_root_at_rho_one",
+      "passed": true
+    },
+    {
+      "name": "jitterbug_shape_splitting_is_second_order",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_volume_remains_nonzero_at_octahedral_endpoint",
+      "passed": true
+    },
+    {
+      "name": "outer_triangle_lies_in_plane_x_plus_y_plus_z_equals_2",
+      "passed": true
+    },
+    {
+      "name": "flattened_centre_is_face_centroid",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_centre_is_origin",
+      "passed": true
+    },
+    {
+      "name": "flattening_six_volume_is_minus_2s",
+      "passed": true
+    },
+    {
+      "name": "flattening_volume_is_s_over_3",
+      "passed": true
+    },
+    {
+      "name": "three_moving_centre_edges_remain_equal",
+      "passed": true
+    },
+    {
+      "name": "regular_tetrahedron_recovered_at_s1",
+      "passed": true
+    },
+    {
+      "name": "all_four_points_are_coplanar_at_s0",
+      "passed": true
+    },
+    {
+      "name": "unbroken_tetrahedron_has_rank_three_at_s1",
+      "passed": true
+    },
+    {
+      "name": "breaking_potential_is_even",
+      "passed": true
+    },
+    {
+      "name": "unbroken_tetrahedron_is_stationary",
+      "passed": true
+    },
+    {
+      "name": "tetrahedral_Hessian_is_kappa_times_delta_KN",
+      "passed": true
+    },
+    {
+      "name": "subextreme_tetrahedron_has_positive_breaking_Hessian",
+      "passed": true
+    },
+    {
+      "name": "extremal_tetrahedron_has_zero_breaking_Hessian",
+      "passed": true
+    },
+    {
+      "name": "overextreme_tetrahedron_has_negative_breaking_Hessian",
+      "passed": true
+    },
+    {
+      "name": "broken_branch_energy_is_minus_kappa2_d2_over_4beta",
+      "passed": true
+    },
+    {
+      "name": "sheet_and_tetrahedron_are_stationary_endpoints",
+      "passed": true
+    },
+    {
+      "name": "tetrahedron_minus_sheet_energy_is_minus_coupling_delta",
+      "passed": true
+    },
+    {
+      "name": "tetrahedron_is_lower_in_subextreme_sample",
+      "passed": true
+    },
+    {
+      "name": "sheet_and_tetrahedron_are_degenerate_at_extremality",
+      "passed": true
+    },
+    {
+      "name": "sheet_is_lower_in_overextreme_sample",
+      "passed": true
+    },
+    {
+      "name": "extremal_transition_retains_finite_barrier",
+      "passed": true
+    },
+    {
+      "name": "negative_golden_mode_pushes_t_toward_contraction",
+      "passed": true
+    },
+    {
+      "name": "compression_coordinate_remains_stiff_at_KN_breaking_limit",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "cc15752c09655f4c3701f8687158b74d2102a04ede26c94c3facc014961268ba"
+}

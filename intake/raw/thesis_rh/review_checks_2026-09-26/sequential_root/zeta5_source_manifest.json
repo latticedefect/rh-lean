@@ -1,0 +1,147 @@
+{
+  "commit": "f19a1960609f7d38e7b63fd2acb05e6f60a7b741",
+  "review_date": "2026-09-26",
+  "local_rebuild": false,
+  "files": [
+    {
+      "path": "Solution.lean",
+      "sha256": "73f16eda6ecaa21081999bfd3080aaf3140947295e8658c447cbc948f1114522",
+      "lines": 8,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Solution.lean"
+    },
+    {
+      "path": "Challenge.lean",
+      "sha256": "f02b76814b10e09b173d047b8df697cb0eaa93012f9708c280af2ce6dd1652d8",
+      "lines": 36,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Challenge.lean"
+    },
+    {
+      "path": "Apery/Main.lean",
+      "sha256": "e2c92d4eb7b3872b21acb5f2fed6a662b4f3a06cde7839ae5be829e4eb7d3531",
+      "lines": 29,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/Main.lean"
+    },
+    {
+      "path": "Apery/MainEstimate.lean",
+      "sha256": "744660afa730c7161bd11be267baa9d95d01b4512cdfd1a700e8e90df45036f0",
+      "lines": 100,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/MainEstimate.lean"
+    },
+    {
+      "path": "Apery/Zeta5.lean",
+      "sha256": "65cdbfef3a6832a14c3f98417a825f6099c48c3aaa6e49d9f750abcbe7d36721",
+      "lines": 20,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/Zeta5.lean"
+    },
+    {
+      "path": "Apery/Criterion.lean",
+      "sha256": "21ecd2dd72b780c8734062d0a838bdeef2bbd4ee2325619e526248f6ca006473",
+      "lines": 121,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/Criterion.lean"
+    },
+    {
+      "path": "Apery/Construction.lean",
+      "sha256": "3d68e36fd05c72ebed98b1f50d031bae46d6d68b20bc87f7e24306a293a804b1",
+      "lines": 73,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/Construction.lean"
+    },
+    {
+      "path": "Apery/Positivity.lean",
+      "sha256": "3af77e4c7cc401fda76eeed093be147bceed88f5fa8ccc20b02a80e0bc3dc5d2",
+      "lines": 223,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/Apery/Positivity.lean"
+    },
+    {
+      "path": ".github/workflows/comparator.yml",
+      "sha256": "99efe2f6347d35a4f1ebb4d14bfe78958bde4bd5950ff0752c75e85fca14e9bb",
+      "lines": 66,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/.github/workflows/comparator.yml"
+    },
+    {
+      "path": "config.json",
+      "sha256": "03fff1242d370c9ae1350a2321fdb3525f628c50bf1a87f8bebfaf00a9c6766f",
+      "lines": 7,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/config.json"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "cdbc6c372a2b37ad94430a6cec69cedfa4d36f255bfd968773fd91bf7a1746bf",
+      "lines": 1,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/lean-toolchain"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "c59f6f90a827e816d2f421aed5b51b10f311690d00848dd9936ba9fbcaef62cf",
+      "lines": 37,
+      "url": "https://raw.githubusercontent.com/mo271/Zeta5/f19a1960609f7d38e7b63fd2acb05e6f60a7b741/lakefile.toml"
+    }
+  ],
+  "comparator": {
+    "run_url": "https://github.com/mo271/Zeta5/actions/runs/35914565128",
+    "head_sha": "f19a1960609f7d38e7b63fd2acb05e6f60a7b741",
+    "jobs": [
+      {
+        "name": "comparator",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build Landrun",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Lean and fetch the Mathlib cache",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build Comparator",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run Comparator",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  }
+}

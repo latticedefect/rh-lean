@@ -1,0 +1,18 @@
+==========================================================================
+ Path B: gap variation (Hellmann-Feynman) vs Ollivier curvature on B_2(167)
+==========================================================================
+  lambda_max = 3.0000 (Perron/photon), lambda_2 = 2.6393, gap = 0.3607
+  Hellmann-Feynman vs finite-difference (d lambda_2/d w_e): max err = 2.61e-06
+
+  Pearson over the 19 edges:
+    d lambda_2/d w_e   vs  kappa(e)  = +0.3032
+    d(gap)/d w_e       vs  kappa(e)  = -0.3443   (gap = lam_max - lam_2)
+    |d lambda_2/d w_e| vs |kappa(e)| = -0.1308
+
+  stationary (vacuum) edges |d(gap)/dw| < 0.02:
+    1 of 19 edges: [(1, 2)]
+
+  NOTE: this tests the R (Ricci-scalar = gap) variation. The EH prefactor a_2 = N_B2 = 20
+  is a separate coefficient (Connes a_2 = EH); Ch10's 'N_B2 = gauge kinetic' is the loose
+  generic-kinetic reading of the same walk count, not the gravitational a_2.
+==========================================================================

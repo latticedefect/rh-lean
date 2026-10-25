@@ -1,0 +1,18 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j2",
+    "-M6144",
+    "RHClose/verification/September06RHReuseComposition.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 28.992376249982044,
+  "source_sha256": "b113c8b260fc357e12a59936db1a9984146c846aafd3ae592ceaa807b0c4a34e",
+  "output_sha256": "1d4879e8f4510a2f2384c21ed6041fbb4b51c9e2b00d6515f0cef22d6b439afe",
+  "dependency_builds": false,
+  "lean_num_threads": 2,
+  "memory_limit_mb": 6144,
+  "cache_sha256": {}
+}

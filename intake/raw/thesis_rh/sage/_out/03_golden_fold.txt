@@ -1,0 +1,74 @@
+========================================================================
+ THE GOLDEN FOLD AND ANGULAR SEPARATION
+========================================================================
+
+§1  THE GOLDEN FOLD
+------------------------------------------------------------
+  phi = (1+sqrt(5))/2 = 1.6180339887
+  phi = 2 cos(pi/5)  = 1.6180339887
+  Match: True
+
+  Critical radius: r_c = 1/sqrt(q) = 0.707107
+  Folded radius:   r_c/phi         = 0.437016
+  Ratio:           r_fold/r_c      = 1/phi = 0.618034
+  Since phi > 1: the fold maps the critical circle INSIDE itself.
+
+§2  ANGULAR DEFICIT phi^2 - q   vs   SPECTRAL GAP (sqrt(q)-1)^2
+------------------------------------------------------------
+     q    force   phi^2 - q  (sqrt(q)-1)^2     regime
+  ------------------------------------------------------
+     2       EM    +0.6180       0.171573 below fold
+     3       YM    -0.3820       0.535898 above fold
+     5     weak    -2.3820       1.527864 above fold
+     7  gravity    -4.3820       2.708497 above fold
+
+  Fold crossing at q = phi^2 = 2.618034
+  Between EM (q=2) and YM (q=3).
+
+§3  MODULUS IDENTITY: |P_j(theta)| = |2 cos theta - lambda/sqrt(q)|
+------------------------------------------------------------
+  Tested 15 eigenvalues x 500 angles at p = 167.
+  Max |direct - identity| = 1.33e-15
+  Identity holds to machine precision: True
+
+§4  ANGULAR SEPARATION AT q = 1 (EXACT)
+------------------------------------------------------------
+  At q = 1: T_1 = I, all eigenvalues = 1.
+  Eisenstein: lambda_0 = q+1 = 2, alpha_0 = 2/1 = 2
+    |P_0(theta)| = |2 cos theta - 2| = 0 at theta = 0
+  Cuspidal:   lambda_j = 1,   alpha_j = 1/1 = 1
+    |P_j(theta)| = |2 cos theta - 1| = 0 at theta = arccos(1/2) = pi/3
+  Angular separation: pi/3 - 0 = pi/3 = 1.0471975512 rad = 60 deg
+  arccos(1/2) = 1.0471975512 rad
+  Exact match: True
+
+§5  ANGULAR SEPARATION AS q -> 1 (661 PRIMES)
+------------------------------------------------------------
+  Primes loaded: 661
+
+       q        gap  mean theta/pi  std theta/pi     near pi/3
+  --------------------------------------------------------------
+    1.01   0.000025       0.335959      0.001097   661/661 (100.0%)
+    1.05   0.000610       0.345847      0.005147   661/661 (100.0%)
+    1.10   0.002382       0.357955      0.010195   522/661 (79.0%)
+    1.50   0.050510       0.429085      0.041857    27/661 (4.1%)
+    2.00   0.171573       0.498017      0.071009     7/661 (1.1%)
+
+§6  HISTOGRAM OF min|det| ANGLE AT q = 1.01
+------------------------------------------------------------
+  [0.00, 0.08)*pi:    0 
+  [0.08, 0.17)*pi:    0 
+  [0.17, 0.25)*pi:    0 
+  [0.25, 0.33)*pi:   12 ############
+  [0.33, 0.42)*pi:  649 ########################################################################################################################
+  [0.42, 0.50)*pi:    0 
+  [0.50, 0.58)*pi:    0 
+  [0.58, 0.67)*pi:    0 
+  [0.67, 0.75)*pi:    0 
+  [0.75, 0.83)*pi:    0 
+  [0.83, 0.92)*pi:    0 
+  [0.92, 1.00)*pi:    0 
+
+  Near pi/3: 661/661 = 100.0%
+  Mean: 0.335959 * pi
+  Std:  0.001097 * pi

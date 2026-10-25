@@ -1,0 +1,73 @@
+==============================================================================
+(i) LATTICE THETA SERIES, HECKE EIGENVALUES AND SATAKE PARAMETERS
+  E4 = 319680*q^11 + 272160*q^10 + 181680*q^9 + 140400*q^8 + 82560*q^7 + 60480*q^6 + 30240*q^5 + 17520*q^4 + 6720*q^3 + 2160*q^2 + 240*q + 1
+  Theta_{E8} coefficients (# vectors of norm 2m), m = 0..11: [1, 240, 2160, 6720, 17520, 30240, 60480, 82560, 140400, 181680, 272160, 319680]
+  equals E4 coefficients: True
+  dim S_4(1) = 0, dim S_8(1) = 0, dim S_12(1) = 1
+  Hecke eigenvalue check on E4:  a_{np} + p^3 a_{n/p} = (1 + p^3) a_n
+    p = 2    sigma_3(p) = 1 + p^3 = 9         check: True
+    p = 3    sigma_3(p) = 1 + p^3 = 28        check: True
+    p = 5    sigma_3(p) = 1 + p^3 = 126       check: True
+    p = 7    sigma_3(p) = 1 + p^3 = 344       check: True
+  Satake parameters of a level-1 weight-k Eisenstein series: roots of x^2 - (1+p^{k-1}) x + p^{k-1}
+    k = 4   p = 2   {alpha, beta} = [1, 8]   both real and positive: True   mu = log(alpha)/s real: True
+    k = 4   p = 3   {alpha, beta} = [1, 27]   both real and positive: True   mu = log(alpha)/s real: True
+    k = 8   p = 2   {alpha, beta} = [1, 128]   both real and positive: True   mu = log(alpha)/s real: True
+    k = 8   p = 3   {alpha, beta} = [1, 2187]   both real and positive: True   mu = log(alpha)/s real: True
+    k = 12  p = 2   {alpha, beta} = [1, 2048]   both real and positive: True   mu = log(alpha)/s real: True
+    k = 12  p = 3   {alpha, beta} = [1, 177147]   both real and positive: True   mu = log(alpha)/s real: True
+  cusp forms: Deligne gives |alpha| = |beta| = p^{(k-1)/2}, so alpha = p^{(k-1)/2} e^{i theta_p}
+    Delta (k=12): tau(2) = -24, |tau(2)| <= 2*2^{11/2} = 90.50966799187809 ; theta_2 = 1.8391714154092522
+  E4^3 = E12 + lambda Delta with lambda = 432000/691 = 2^7 * 3^3 * 5^3
+    check to q^7: True
+  Theta_Leech = E4^3 - 720 Delta ; q^1 coefficient = 0 (rootless) ; Delta coefficient = -65520/691
+    Theta_Leech = E12 + (-65520/691) Delta ; and -(E12 q-coefficient) = -65520/691 : equal: True
+    Theta_Leech coefficients q^0..q^3: [1, 0, 196560, 16773120]
+  summary: E8 (weight 4) and E8+E8 / D16+ (weight 8) are PURELY Eisenstein - every Satake pair
+           is (p^{k-1}, 1), both chemical potentials real; E8^3 and Leech (weight 12) carry a
+           cusp form, whose Satake parameters are Deligne-bounded with nonzero theta_p
+==============================================================================
+(ii) THE BRANDT THETA SERIES OF THE CELLS AT 167
+  row sums of B_n equal sigma_1(n) for gcd(n,167) = 1:
+    holds for all n <= 24: True   exceptions: []
+  the Eisenstein (photon) Hecke eigenvalue at a prime q is q + 1:
+    q = 2    row sum of B_q = 3 = q + 1 : True
+    q = 3    row sum of B_q = 4 = q + 1 : True
+    q = 5    row sum of B_q = 6 = q + 1 : True
+    q = 7    row sum of B_q = 8 = q + 1 : True
+    q = 11   row sum of B_q = 12 = q + 1 : True
+    q = 13   row sum of B_q = 14 = q + 1 : True
+  entries B_n(i,j) equal to an E8 shell count [24, 120, 144, 240, 2160] for n <= 24: 0
+  row sums equal to 24: n with sigma_1(n) = 24 : [14, 15, 23]
+  diagonal series B_n(i,i), n = 1..12, per cell:
+    cell 0    [1, 1, 0, 1, 2, 0, 0, 1, 1, 2, 0, 0]
+    cell 1    [1, 0, 0, 2, 2, 0, 0, 2, 1, 0, 1, 3]
+    cell 2    [1, 0, 1, 3, 0, 0, 2, 0, 1, 0, 0, 3]
+    cell 3    [1, 0, 2, 1, 2, 0, 0, 0, 3, 0, 1, 2]
+    cell 4    [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 4]
+    cell 5    [1, 0, 0, 1, 2, 0, 2, 0, 2, 2, 2, 2]
+    cell 6    [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 4]
+    cell 7    [1, 0, 0, 1, 0, 0, 0, 2, 1, 2, 0, 2]
+    cell 8    [1, 0, 0, 1, 0, 0, 0, 2, 1, 2, 0, 2]
+    cell 9    [1, 0, 0, 1, 0, 1, 3, 2, 1, 2, 2, 1]
+    cell 10   [1, 0, 0, 1, 0, 1, 2, 1, 4, 4, 0, 2]
+    cell 11   [1, 0, 1, 1, 0, 0, 2, 0, 1, 0, 0, 1]
+    cell 12   [1, 2, 0, 3, 0, 0, 1, 4, 1, 0, 2, 0]
+    cell 13   [1, 0, 0, 1, 0, 0, 2, 3, 5, 2, 0, 2]
+    cell 14   [1, 1, 2, 1, 0, 2, 0, 1, 3, 0, 2, 2]
+==============================================================================
+(iii) THE ICOSIAN UNIT ON THE TWO SHELLS
+  R R^T = (5 + sqrt5) I_4 : True
+  Rbar Rbar^T = (5 - sqrt5) I_4 : True
+  P_par + P_perp = I_8 : True ; P_par^2 = P_par : True ; rank P_par = 4
+  M = phi P_par + phibar P_perp has rational entries: True
+  M^2 = M + I : True ; charpoly(M) = (x^2 - x - 1)^4
+  charpoly(-M) = (x^2 + x - 1)^4   (the golden operator convention of section 4.5, roots 1/phi and -phi)
+  shells at |R a|^2 = 4 and 4 phi^2 : 120 + 120 = 240
+  M maps S0 into the root system: True ; image lands in S1: True ; bijective onto S1: True
+  M maps S1 to vectors of Euclidean norm^2 [4] (roots have norm^2 2): in the root system: False
+  M maps S1 to |R b|^2 = [6*sq5 + 14] = 4 phi^4 : True
+  M maps the E8 lattice into itself (images integral in the simple-root basis): True
+  images of S1 have Euclidean norm^2 4 and lie in E8 (E8 has 2160 vectors of norm 4): True ; distinct images: 120
+==============================================================================
+written: _out/65_theta_satake_shells_icosian.json

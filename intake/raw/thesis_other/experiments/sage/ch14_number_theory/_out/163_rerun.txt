@@ -1,0 +1,48 @@
+Coefficient field: Number Field in a0 with defining polynomial x^2 + x - 1
+Defining polynomial: x^2 + x - 1
+phi-embedding(a_2) = 0.6180339887
+conj-embedding(a_2) = -1.6180339887
+
+=== A. PHI-CLOSURE PRIMES BELOW 2000 ===
+  a_   5 =    -1  (conj:       -1)  |a_p|/2√p = 0.2236
+  a_  11 =     0  (conj:        0)  |a_p|/2√p = 0.0000
+  a_  47 =     7  (conj:        7)  |a_p|/2√p = 0.5105
+  a_ 109 =     2  (conj:        2)  |a_p|/2√p = 0.0958
+  a_ 167 =    -1  (conj:       -1)  |a_p|/2√p = 0.0387
+  a_ 271 =    12  (conj:       12)  |a_p|/2√p = 0.3645
+  a_ 283 =    24  (conj:       24)  |a_p|/2√p = 0.7133
+  a_ 293 =   -10  (conj:      -10)  |a_p|/2√p = 0.2921
+  a_ 487 =   -15  (conj:      -15)  |a_p|/2√p = 0.3399
+  a_ 733 =    18  (conj:       18)  |a_p|/2√p = 0.3324
+  a_ 911 =    43  (conj:       43)  |a_p|/2√p = 0.7123
+  a_1021 =    25  (conj:       25)  |a_p|/2√p = 0.3912
+
+Total: 12 closure primes
+
+=== B. GOLDEN-PHI PRIMES (T_2 eigenvalue = phi) ===
+Golden-phi primes: [23, 67, 107, 167, 191, 199, 251, 383, 461, 499, 677, 1061, 1319, 1459, 1657, 1747, 1811, 1831]
+Count: 18
+
+=== C. DISJOINTNESS CHECK ===
+Closure primes: [5, 11, 47, 109, 167, 271, 283, 293, 487, 733, 911, 1021]
+Golden-phi primes: [23, 67, 107, 167, 191, 199, 251, 383, 461, 499, 677, 1061, 1319, 1459, 1657, 1747, 1811, 1831]
+Overlap: [167]
+Only closure: [5, 11, 47, 109, 271, 283, 293, 487, 733, 911, 1021]
+Only golden: [23, 67, 107, 191, 199, 251, 383, 461, 499, 677, 1061, 1319, 1459, 1657, 1747, 1811, 1831]
+
+=== D. FRAMEWORK INTEGER IDENTIFICATIONS ===
+  a_   5 =    -1  →  crystallographic / root number
+  a_  11 =     0  →  transparent (beta_0 prime)
+  a_  47 =     7  →  b (boundary prime, Fano blocker)
+  a_ 109 =     2  →  q (flip integer)
+  a_ 167 =    -1  →  crystallographic / root number
+  a_ 271 =    12  →  Z_A (j=0 minimal vectors)
+  a_ 283 =    24  →  dim Leech lattice
+  a_ 293 =   -10  →  -T_4 = -dim B_2(107)
+  a_ 487 =   -15  →  -T_5 = -dim B_2(167)
+  a_ 733 =    18  →  h(E_7) / 150c shell bound
+  a_ 911 =    43  →  ?
+  a_1021 =    25  →  ?
+
+Saved to /Users/tbids/Projects/New Physics/thesis_final/experiments/sage/ch14_number_theory/_out/163_phi_closure_census.json
+DONE

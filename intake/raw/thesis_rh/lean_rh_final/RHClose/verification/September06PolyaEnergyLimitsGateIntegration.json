@@ -1,0 +1,233 @@
+{
+  "result": "PASS",
+  "public_declarations": 43,
+  "axioms": {
+    "RHClose.PolyaCutoffMoments.poleMoment_Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaCutoffMoments.poleMoment_cutoffPhi_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaCutoffMoments.eventually_cutoff_mul_eq_of_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_eq_of_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaCutoffMoments.eventually_cutoffPhi_mul_sq_eq_of_hasCompactSupport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.cutoff_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.cutoffPhi_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.cutoffPhi_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedJumpLimit.weightedJump_cutoff_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.polya_mul_isWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.polya_mul_sq_isWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.eventually_cutoffWeightedEnergy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.cutoffWeightedEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedEnergyLimit.weilForm_polya_mul_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.cutoff_weightedLevyIntegrand_integrableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.fullWeightedLevyIntegrand_integrableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.weightedLevyTerm_cutoff_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.summable_fullWeightedLevyTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaLevyEnergyLimit.weightedLevyEnergy_cutoff_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.fullWeightedPrimeTerm_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.natCast_le_cutoffLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.summable_fullWeightedPrimeTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaPrimeEnergyLimit.weightedPrimeEnergy_cutoff_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polyaWeightedEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polyaVarianceCorrection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.cutoffWeightedEnergy_tendsto_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polyaWeightedEnergy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.weilForm_polya_mul_nonneg_iff_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polya_pos_everywhere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polya_quotient_isWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polya_mul_quotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.PolyaGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RHClose.PolyaWeightedIdentity.polyaGap_iff_rh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_Gate_build": false,
+  "isolated_audit": "RHClose/verification/September06PolyaEnergyLimitsAxioms.lean",
+  "gate_before_sha256": "d3dc80e648a1611175ebf4e8c3d48dfc1226f4d89fcb5e2619a3b567f338f4fe",
+  "gate_after_sha256": "04e754bee55be209ffb806bfc906ebe3d7e2b6d7719118ffd64175e436ee7420",
+  "added_imports": [
+    "import RHClose.PolyaCutoffMoments",
+    "import RHClose.PolyaWeightedJumpLimit",
+    "import RHClose.PolyaWeightedEnergyLimit",
+    "import RHClose.PolyaLevyEnergyLimit",
+    "import RHClose.PolyaPrimeEnergyLimit",
+    "import RHClose.PolyaWeightedIdentity"
+  ]
+}

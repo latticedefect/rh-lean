@@ -1,0 +1,20 @@
+{
+  "aligned_zero_cost_transport": "T=tI; real orthogonal zero-cost transport is +/-I, both orientation-preserving and defining the same Bell ray",
+  "checks_passed": 25,
+  "checks_total": 25,
+  "dependency": "189_s3_e8_bond_action_and_polar_map.json",
+  "dependency_checks": "43/43",
+  "intertwining_identity": "Delta_(O_L,O_R) vec(T)=vec(T O_L^T-O_R^T T)",
+  "pair_variable": "psi=vec(T), with T the intercell channel transporter",
+  "physical_identification": "the transported two-coordinate charge is the prism cell transverse color/chiral charge",
+  "receipt": 190,
+  "remaining_open": [
+    "derive the link transporter as microscopic prism-boundary data",
+    "derive its stiffness and coupling to the scalar/Maxwell/gravity action",
+    "derive the laboratory two-cell composition and detector dynamics"
+  ],
+  "representative_convention": "tr(T)>0 selects I from +/-I; this is an additional convention, not a consequence of orientation",
+  "rotated_frame_transport": "O_R=J O_L J^T is carried by T=+/-J, with the same pair ray",
+  "transport_hessian_rank": 3,
+  "zero_cost_pair_ray": "vec(I)/sqrt(2)"
+}

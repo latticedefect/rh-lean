@@ -1,0 +1,124 @@
+{
+  "receipt": "186_tetrahedral_sheet_black_mirror_parity",
+  "exact_local_sheet": {
+    "face_plane": "x+y+z=2",
+    "sheet_coordinate": "s",
+    "centre": "(-2/3*s + 2/3, -2/3*s + 2/3, -2/3*s + 2/3)",
+    "reflection": "orthogonal reflection in x+y+z=2 sends s to -s",
+    "oriented_six_volume": "-2*s",
+    "signed_height_unnormalized": "-2*s",
+    "centre_edge_square": "4/3*s^2 + 2/3",
+    "radius_like_difference_from_sheet": "4/3*s^2",
+    "rank": {
+      "s_positive": "3",
+      "s_zero": "2",
+      "s_negative": "3"
+    }
+  },
+  "parity_dictionary": {
+    "odd": [
+      "signed face-normal height -2s",
+      "oriented six-volume -2s"
+    ],
+    "even": [
+      "all pairwise squared edge lengths",
+      "Gram metric",
+      "radius-like edge square 2/3+4s^2/3"
+    ],
+    "black_mirror_comparison": {
+      "sigma": "s",
+      "odd_coframe_or_lapse": "signed face-normal height",
+      "even_r_minus_r_plus": "4s^2/3",
+      "mirror_surface": "s=0 triangular rank-two patch"
+    }
+  },
+  "global_discrete_angular_map": {
+    "triangular_faces": "8",
+    "antipodal_face_pairs": "4",
+    "map": "(s,F) -> (-s,-F)",
+    "involution": true,
+    "fixed_point_free_on_face_labels": true
+  },
+  "status_boundary": {
+    "exact": "reflection, parity, rank change, quadratic radius-like variable, and antipodal face pairing",
+    "comparison": "same local parity pattern as the Tzanavaris-Boyle-Turok black mirror coordinate",
+    "open": "derivation of Lorentzian/null metric, identification with physical CPT or Brandt U, global S2 gluing, junction/boundary action, and the extremal limit of the black-mirror construction",
+    "paper_scope": "The stationary charged rotating black-mirror construction assumes sub-extremality; applying it exactly at Kerr-Newman extremality is an open limiting problem, not a result of that paper."
+  },
+  "checks": [
+    {
+      "name": "face_vertices_are_fixed_by_sheet_reflection",
+      "passed": true
+    },
+    {
+      "name": "moving_centre_reflects_s_to_minus_s",
+      "passed": true
+    },
+    {
+      "name": "s_plus_one_and_minus_one_are_mirror_tetrahedra",
+      "passed": true
+    },
+    {
+      "name": "oriented_six_volume_is_odd_linear_minus_2s",
+      "passed": true
+    },
+    {
+      "name": "oriented_volume_changes_sign_across_sheet",
+      "passed": true
+    },
+    {
+      "name": "gram_metric_is_even_under_sheet_swap",
+      "passed": true
+    },
+    {
+      "name": "all_centre_edge_squares_are_even",
+      "passed": true
+    },
+    {
+      "name": "rank_drops_from_three_to_two_at_sheet",
+      "passed": true
+    },
+    {
+      "name": "signed_normal_height_is_odd_with_simple_zero",
+      "passed": true
+    },
+    {
+      "name": "radius_like_edge_data_has_quadratic_mirror_form",
+      "passed": true
+    },
+    {
+      "name": "radius_like_edge_data_is_even",
+      "passed": true
+    },
+    {
+      "name": "cuboctahedron_has_eight_triangular_sheet_patches",
+      "passed": true
+    },
+    {
+      "name": "every_triangular_face_has_an_antipodal_partner",
+      "passed": true
+    },
+    {
+      "name": "no_triangular_face_is_fixed_by_antipode",
+      "passed": true
+    },
+    {
+      "name": "eight_faces_form_four_antipodal_pairs",
+      "passed": true
+    },
+    {
+      "name": "vertex_antipode_is_fixed_point_free",
+      "passed": true
+    },
+    {
+      "name": "combined_sheet_antipode_is_an_involution",
+      "passed": true
+    },
+    {
+      "name": "combined_sheet_antipode_has_no_fixed_face_state_at_sheet",
+      "passed": true
+    }
+  ],
+  "all_pass": true,
+  "source_sha256": "471e7b5744dadc045643aa2aa51a3d284951b2abdb9fe4d916a3c4987774eaff"
+}

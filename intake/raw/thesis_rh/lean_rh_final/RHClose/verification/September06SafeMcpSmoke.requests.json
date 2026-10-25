@@ -1,0 +1,17 @@
+[
+  {
+    "name": "lean_diagnostic_messages",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06QuadraticShellBound.lean",
+      "timeout_s": 30
+    }
+  },
+  {
+    "name": "lean_verify",
+    "arguments": {
+      "file_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06QuadraticShellBound.lean",
+      "theorem_name": "RHClose.mem_quadraticShell_iff_of_scaled_inverse",
+      "scan_source": true
+    }
+  }
+]

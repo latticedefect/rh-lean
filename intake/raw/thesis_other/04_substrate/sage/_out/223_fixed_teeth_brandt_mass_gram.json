@@ -1,0 +1,1826 @@
+{
+  "all_pass": true,
+  "check_count": 146,
+  "checks": [
+    {
+      "name": "sweep_receipt_pass",
+      "passed": true
+    },
+    {
+      "name": "sweep_source_hash_matches",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_23_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_23_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_23_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_23_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_23_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_23_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_23_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_23_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_23_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_23_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_23_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_23_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_23",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_67_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_67_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_67_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_67_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_67_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_67_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_67_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_67_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_67_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_67_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_67_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_67_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_67",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_107_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_107_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_107_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_107_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_107_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_107_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_107_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_107_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_107_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_107_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_107_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_107_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_107",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_167_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_167_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_167_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_167_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_167_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_167_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_167_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_167_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_167_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_167_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_167_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_167_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_167",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_191_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_191_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_191_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_191_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_191_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_191_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_191_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_191_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_191_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_191_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_191_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_191_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_191",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_199_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_199_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_199_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_199_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_199_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_199_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_199_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_199_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_199_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_199_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_199_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_199_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_199",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_251_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_251_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_251_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_251_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_251_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_251_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_251_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_251_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_251_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_251_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_251_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_251_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_251",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_383_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_383_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_383_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_383_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_383_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_383_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_383_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_383_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_383_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_383_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_383_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_383_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_383",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_461_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_461_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_461_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_461_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_461_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_461_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_461_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_461_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_461_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_461_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_461_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_461_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_461",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_499_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_499_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_499_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_499_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_499_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_499_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_499_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_499_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_499_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_499_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_499_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_499_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_499",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_677_2",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_677_2",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_677_2",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_677_3",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_677_3",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_677_3",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_677_5",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_677_5",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_677_5",
+      "passed": true
+    },
+    {
+      "name": "Ward_row_sum_677_7",
+      "passed": true
+    },
+    {
+      "name": "Eichler_balance_677_7",
+      "passed": true
+    },
+    {
+      "name": "Brandt_entries_nonnegative_677_7",
+      "passed": true
+    },
+    {
+      "name": "trace_gram_symmetric_677",
+      "passed": true
+    },
+    {
+      "name": "all_eleven_levels",
+      "passed": true
+    }
+  ],
+  "input_sha256": {
+    "216_golden_PQ_shell_sweep.json": "7af5e388b061704b5584024a1d982a811e3ed0d6071a53aa8b90c15ddb2c40e5"
+  },
+  "levels": [
+    23,
+    67,
+    107,
+    167,
+    191,
+    199,
+    251,
+    383,
+    461,
+    499,
+    677
+  ],
+  "prime_teeth": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "rows": [
+    {
+      "H": 3,
+      "P": 23,
+      "class_error_after_mass_subtraction": [
+        [
+          "39/11",
+          "42/11",
+          "144/11",
+          "168/11"
+        ],
+        [
+          "42/11",
+          "112/11",
+          "84/11",
+          "12"
+        ],
+        [
+          "144/11",
+          "84/11",
+          "222/11",
+          "336/11"
+        ],
+        [
+          "168/11",
+          "12",
+          "336/11",
+          "368/11"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "368/11",
+      "max_abs_offdiagonal_error": "336/11",
+      "normalized_gram": [
+        [
+          "72/11",
+          "42/11",
+          "144/11",
+          "168/11"
+        ],
+        [
+          "42/11",
+          "156/11",
+          "84/11",
+          "12"
+        ],
+        [
+          "144/11",
+          "84/11",
+          "288/11",
+          "336/11"
+        ],
+        [
+          "168/11",
+          "12",
+          "336/11",
+          "456/11"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "12",
+          "7",
+          "24",
+          "28"
+        ],
+        [
+          "7",
+          "26",
+          "14",
+          "22"
+        ],
+        [
+          "24",
+          "14",
+          "48",
+          "56"
+        ],
+        [
+          "28",
+          "22",
+          "56",
+          "76"
+        ]
+      ]
+    },
+    {
+      "H": 6,
+      "P": 67,
+      "class_error_after_mass_subtraction": [
+        [
+          "13/11",
+          "24/11",
+          "48/11",
+          "52/11"
+        ],
+        [
+          "24/11",
+          "16/11",
+          "52/11",
+          "56/11"
+        ],
+        [
+          "48/11",
+          "52/11",
+          "86/11",
+          "108/11"
+        ],
+        [
+          "52/11",
+          "56/11",
+          "108/11",
+          "100/11"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "100/11",
+      "max_abs_offdiagonal_error": "108/11",
+      "normalized_gram": [
+        [
+          "46/11",
+          "24/11",
+          "48/11",
+          "52/11"
+        ],
+        [
+          "24/11",
+          "60/11",
+          "52/11",
+          "56/11"
+        ],
+        [
+          "48/11",
+          "52/11",
+          "152/11",
+          "108/11"
+        ],
+        [
+          "52/11",
+          "56/11",
+          "108/11",
+          "188/11"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "23",
+          "12",
+          "24",
+          "26"
+        ],
+        [
+          "12",
+          "30",
+          "26",
+          "28"
+        ],
+        [
+          "24",
+          "26",
+          "76",
+          "54"
+        ],
+        [
+          "26",
+          "28",
+          "54",
+          "94"
+        ]
+      ]
+    },
+    {
+      "H": 10,
+      "P": 107,
+      "class_error_after_mass_subtraction": [
+        [
+          "39/53",
+          "36/53",
+          "96/53",
+          "132/53"
+        ],
+        [
+          "36/53",
+          "88/53",
+          "132/53",
+          "132/53"
+        ],
+        [
+          "96/53",
+          "132/53",
+          "198/53",
+          "180/53"
+        ],
+        [
+          "132/53",
+          "132/53",
+          "180/53",
+          "440/53"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "440/53",
+      "max_abs_offdiagonal_error": "180/53",
+      "normalized_gram": [
+        [
+          "198/53",
+          "36/53",
+          "96/53",
+          "132/53"
+        ],
+        [
+          "36/53",
+          "300/53",
+          "132/53",
+          "132/53"
+        ],
+        [
+          "96/53",
+          "132/53",
+          "516/53",
+          "180/53"
+        ],
+        [
+          "132/53",
+          "132/53",
+          "180/53",
+          "864/53"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "33",
+          "6",
+          "16",
+          "22"
+        ],
+        [
+          "6",
+          "50",
+          "22",
+          "22"
+        ],
+        [
+          "16",
+          "22",
+          "86",
+          "30"
+        ],
+        [
+          "22",
+          "22",
+          "30",
+          "144"
+        ]
+      ]
+    },
+    {
+      "H": 15,
+      "P": 167,
+      "class_error_after_mass_subtraction": [
+        [
+          "51/83",
+          "24/83",
+          "96/83",
+          "132/83"
+        ],
+        [
+          "24/83",
+          "100/83",
+          "132/83",
+          "96/83"
+        ],
+        [
+          "96/83",
+          "132/83",
+          "318/83",
+          "156/83"
+        ],
+        [
+          "132/83",
+          "96/83",
+          "156/83",
+          "488/83"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "488/83",
+      "max_abs_offdiagonal_error": "156/83",
+      "normalized_gram": [
+        [
+          "300/83",
+          "24/83",
+          "96/83",
+          "132/83"
+        ],
+        [
+          "24/83",
+          "432/83",
+          "132/83",
+          "96/83"
+        ],
+        [
+          "96/83",
+          "132/83",
+          "816/83",
+          "156/83"
+        ],
+        [
+          "132/83",
+          "96/83",
+          "156/83",
+          "1152/83"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "50",
+          "4",
+          "16",
+          "22"
+        ],
+        [
+          "4",
+          "72",
+          "22",
+          "16"
+        ],
+        [
+          "16",
+          "22",
+          "136",
+          "26"
+        ],
+        [
+          "22",
+          "16",
+          "26",
+          "192"
+        ]
+      ]
+    },
+    {
+      "H": 17,
+      "P": 191,
+      "class_error_after_mass_subtraction": [
+        [
+          "63/95",
+          "108/95",
+          "144/95",
+          "72/95"
+        ],
+        [
+          "108/95",
+          "112/95",
+          "108/95",
+          "252/95"
+        ],
+        [
+          "144/95",
+          "108/95",
+          "246/95",
+          "204/95"
+        ],
+        [
+          "72/95",
+          "252/95",
+          "204/95",
+          "548/95"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "548/95",
+      "max_abs_offdiagonal_error": "252/95",
+      "normalized_gram": [
+        [
+          "348/95",
+          "108/95",
+          "144/95",
+          "72/95"
+        ],
+        [
+          "108/95",
+          "492/95",
+          "108/95",
+          "252/95"
+        ],
+        [
+          "144/95",
+          "108/95",
+          "816/95",
+          "204/95"
+        ],
+        [
+          "72/95",
+          "252/95",
+          "204/95",
+          "1308/95"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "58",
+          "18",
+          "24",
+          "12"
+        ],
+        [
+          "18",
+          "82",
+          "18",
+          "42"
+        ],
+        [
+          "24",
+          "18",
+          "136",
+          "34"
+        ],
+        [
+          "12",
+          "42",
+          "34",
+          "218"
+        ]
+      ]
+    },
+    {
+      "H": 17,
+      "P": 199,
+      "class_error_after_mass_subtraction": [
+        [
+          "3/11",
+          "8/11",
+          "28/33",
+          "68/33"
+        ],
+        [
+          "8/11",
+          "12/11",
+          "32/33",
+          "40/33"
+        ],
+        [
+          "28/33",
+          "32/33",
+          "50/33",
+          "40/11"
+        ],
+        [
+          "68/33",
+          "40/33",
+          "40/11",
+          "104/33"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "104/33",
+      "max_abs_offdiagonal_error": "40/11",
+      "normalized_gram": [
+        [
+          "36/11",
+          "8/11",
+          "28/33",
+          "68/33"
+        ],
+        [
+          "8/11",
+          "56/11",
+          "32/33",
+          "40/33"
+        ],
+        [
+          "28/33",
+          "32/33",
+          "248/33",
+          "40/11"
+        ],
+        [
+          "68/33",
+          "40/33",
+          "40/11",
+          "368/33"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "54",
+          "12",
+          "14",
+          "34"
+        ],
+        [
+          "12",
+          "84",
+          "16",
+          "20"
+        ],
+        [
+          "14",
+          "16",
+          "124",
+          "60"
+        ],
+        [
+          "34",
+          "20",
+          "60",
+          "184"
+        ]
+      ]
+    },
+    {
+      "H": 22,
+      "P": 251,
+      "class_error_after_mass_subtraction": [
+        [
+          "3/5",
+          "84/125",
+          "144/125",
+          "96/125"
+        ],
+        [
+          "84/125",
+          "4/5",
+          "72/125",
+          "12/5"
+        ],
+        [
+          "144/125",
+          "72/125",
+          "246/125",
+          "228/125"
+        ],
+        [
+          "96/125",
+          "12/5",
+          "228/125",
+          "404/125"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "404/125",
+      "max_abs_offdiagonal_error": "12/5",
+      "normalized_gram": [
+        [
+          "18/5",
+          "84/125",
+          "144/125",
+          "96/125"
+        ],
+        [
+          "84/125",
+          "24/5",
+          "72/125",
+          "12/5"
+        ],
+        [
+          "144/125",
+          "72/125",
+          "996/125",
+          "228/125"
+        ],
+        [
+          "96/125",
+          "12/5",
+          "228/125",
+          "1404/125"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "75",
+          "14",
+          "24",
+          "16"
+        ],
+        [
+          "14",
+          "100",
+          "12",
+          "50"
+        ],
+        [
+          "24",
+          "12",
+          "166",
+          "38"
+        ],
+        [
+          "16",
+          "50",
+          "38",
+          "234"
+        ]
+      ]
+    },
+    {
+      "H": 33,
+      "P": 383,
+      "class_error_after_mass_subtraction": [
+        [
+          "51/191",
+          "60/191",
+          "96/191",
+          "120/191"
+        ],
+        [
+          "60/191",
+          "88/191",
+          "96/191",
+          "144/191"
+        ],
+        [
+          "96/191",
+          "96/191",
+          "306/191",
+          "216/191"
+        ],
+        [
+          "120/191",
+          "144/191",
+          "216/191",
+          "416/191"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "416/191",
+      "max_abs_offdiagonal_error": "216/191",
+      "normalized_gram": [
+        [
+          "624/191",
+          "60/191",
+          "96/191",
+          "120/191"
+        ],
+        [
+          "60/191",
+          "852/191",
+          "96/191",
+          "144/191"
+        ],
+        [
+          "96/191",
+          "96/191",
+          "1452/191",
+          "216/191"
+        ],
+        [
+          "120/191",
+          "144/191",
+          "216/191",
+          "1944/191"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "104",
+          "10",
+          "16",
+          "20"
+        ],
+        [
+          "10",
+          "142",
+          "16",
+          "24"
+        ],
+        [
+          "16",
+          "16",
+          "242",
+          "36"
+        ],
+        [
+          "20",
+          "24",
+          "36",
+          "324"
+        ]
+      ]
+    },
+    {
+      "H": 39,
+      "P": 461,
+      "class_error_after_mass_subtraction": [
+        [
+          "6/23",
+          "18/115",
+          "36/115",
+          "102/115"
+        ],
+        [
+          "18/115",
+          "10/23",
+          "66/115",
+          "66/115"
+        ],
+        [
+          "36/115",
+          "66/115",
+          "54/115",
+          "126/115"
+        ],
+        [
+          "102/115",
+          "66/115",
+          "126/115",
+          "154/115"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "154/115",
+      "max_abs_offdiagonal_error": "126/115",
+      "normalized_gram": [
+        [
+          "75/23",
+          "18/115",
+          "36/115",
+          "102/115"
+        ],
+        [
+          "18/115",
+          "102/23",
+          "66/115",
+          "66/115"
+        ],
+        [
+          "36/115",
+          "66/115",
+          "744/115",
+          "126/115"
+        ],
+        [
+          "102/115",
+          "66/115",
+          "126/115",
+          "1074/115"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "125",
+          "6",
+          "12",
+          "34"
+        ],
+        [
+          "6",
+          "170",
+          "22",
+          "22"
+        ],
+        [
+          "12",
+          "22",
+          "248",
+          "42"
+        ],
+        [
+          "34",
+          "22",
+          "42",
+          "358"
+        ]
+      ]
+    },
+    {
+      "H": 42,
+      "P": 499,
+      "class_error_after_mass_subtraction": [
+        [
+          "5/83",
+          "12/83",
+          "48/83",
+          "48/83"
+        ],
+        [
+          "12/83",
+          "16/83",
+          "32/83",
+          "40/83"
+        ],
+        [
+          "48/83",
+          "32/83",
+          "90/83",
+          "104/83"
+        ],
+        [
+          "48/83",
+          "40/83",
+          "104/83",
+          "104/83"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "104/83",
+      "max_abs_offdiagonal_error": "104/83",
+      "normalized_gram": [
+        [
+          "254/83",
+          "12/83",
+          "48/83",
+          "48/83"
+        ],
+        [
+          "12/83",
+          "348/83",
+          "32/83",
+          "40/83"
+        ],
+        [
+          "48/83",
+          "32/83",
+          "588/83",
+          "104/83"
+        ],
+        [
+          "48/83",
+          "40/83",
+          "104/83",
+          "768/83"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "127",
+          "6",
+          "24",
+          "24"
+        ],
+        [
+          "6",
+          "174",
+          "16",
+          "20"
+        ],
+        [
+          "24",
+          "16",
+          "294",
+          "52"
+        ],
+        [
+          "24",
+          "20",
+          "52",
+          "384"
+        ]
+      ]
+    },
+    {
+      "H": 57,
+      "P": 677,
+      "class_error_after_mass_subtraction": [
+        [
+          "18/169",
+          "36/169",
+          "42/169",
+          "66/169"
+        ],
+        [
+          "36/169",
+          "50/169",
+          "30/169",
+          "126/169"
+        ],
+        [
+          "42/169",
+          "30/169",
+          "60/169",
+          "144/169"
+        ],
+        [
+          "66/169",
+          "126/169",
+          "144/169",
+          "160/169"
+        ]
+      ],
+      "mass_kernel": [
+        [
+          "3",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "6",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "8"
+        ]
+      ],
+      "max_abs_diagonal_error": "160/169",
+      "max_abs_offdiagonal_error": "144/169",
+      "normalized_gram": [
+        [
+          "525/169",
+          "36/169",
+          "42/169",
+          "66/169"
+        ],
+        [
+          "36/169",
+          "726/169",
+          "30/169",
+          "126/169"
+        ],
+        [
+          "42/169",
+          "30/169",
+          "1074/169",
+          "144/169"
+        ],
+        [
+          "66/169",
+          "126/169",
+          "144/169",
+          "1512/169"
+        ]
+      ],
+      "trace_product_gram": [
+        [
+          "175",
+          "12",
+          "14",
+          "22"
+        ],
+        [
+          "12",
+          "242",
+          "10",
+          "42"
+        ],
+        [
+          "14",
+          "10",
+          "358",
+          "48"
+        ],
+        [
+          "22",
+          "42",
+          "48",
+          "504"
+        ]
+      ]
+    }
+  ],
+  "scope": "Actual full Brandt T2,T3,T5,T7 matrices at eleven levels. Finite fixed-tooth Gram only; no cofinal limit assertion.",
+  "source_sha256": "7f1b3d72ea5421eec63b6684fbd79449a11065558418936f90154413e3da7e17"
+}

@@ -1,0 +1,32 @@
+034h: THE LAMBDA SCAN — band deficit vs the mixed-orbit telescope
+caps = cfg0 (034g-verified), NCPU = 11
+
+THE ROWS (band decode vs Lambda; registered prediction in header):
+   S=(2, 3, 5) Lam=32 | orbits  4433 | -alpha = 5.4247 (pred 7.50) | kappa +0.19059 | rms 4.478e-02 | sub 3.557e-01 | 1026s
+   S=(2, 3, 5) Lam=48 | orbits  4433 | -alpha = 4.8882 (pred 7.50) | kappa +0.11800 | rms 6.501e-02 | sub 6.788e-02 | 809s
+   S=(2, 3, 5) Lam=64 | orbits  4433 | -alpha = 6.5723 (pred 7.50) | kappa +0.10532 | rms 4.241e-02 | sub 6.649e-02 | 803s
+CONTROL ({2,3} at Lam=64 — must stay ~6.0):
+   S=(2, 3)    Lam=64 | orbits   425 | -alpha = 5.9978 (pred 6.00) | kappa +0.02031 | rms 3.372e-03 | sub 2.036e-02 | 8s
+
+ATOMS at S={2,3,5}, Lam=64 (prime + the small-mixed polluters):
+   atom(log 2   ) =  +5.19119   [Lambda(2)]
+   atom(log 3   ) =  +8.23166   [Lambda(3)]
+   atom(log 5   ) = +12.03971   [Lambda(5)]
+   atom(log 6   ) =  +0.01551   [MIXED -> 0]
+   atom(log(9/8)) =  -0.00265   [MIXED small -> 0]
+   atom(log(6/5)) =  +0.00028   [MIXED small -> 0]
+   atom(log(5/4)) =  +0.00268   [MIXED small -> 0]
+   atom(log3)/atom(log2) = 1.58570  (ln3/ln2 = 1.58496)
+   atom(log2)-implied N_S = 7.4893  (pred 7.50)
+
+VERDICT TABLE:
+   S235_Lam32   -alpha = 5.4247   rms 4.478e-02
+   S235_Lam48   -alpha = 4.8882   rms 6.501e-02
+   S235_Lam64   -alpha = 6.5723   rms 4.241e-02
+
+READING RULE (registered in header): -alpha walking toward 7.5 with
+Lambda + shrinking small-mixed atoms => the band deficit is the finite-
+Lambda mixed-orbit telescope (the o(1) of Connes Thm 4, measured at
+three places — the dilution's mechanism named). Lambda-stable at ~5.4 =>
+the N_S model is wrong at three places on this class (structural).
+done.

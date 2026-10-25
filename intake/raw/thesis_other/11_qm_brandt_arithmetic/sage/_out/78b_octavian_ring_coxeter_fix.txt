@@ -1,0 +1,16 @@
+=== Coxeter's fix: swap e_0 with e_j, test full closure ===
+  j=0 : 240 units, closed under multiplication : False
+  j=1 : 240 units, closed under multiplication : True
+  j=2 : 240 units, closed under multiplication : True
+  j=3 : 240 units, closed under multiplication : True
+  j=4 : 240 units, closed under multiplication : True
+  j=5 : 240 units, closed under multiplication : True
+  j=6 : 240 units, closed under multiplication : True
+  j=7 : 240 units, closed under multiplication : True
+  swaps giving a genuine octavian ring : [1, 2, 3, 4, 5, 6, 7]
+
+=== the octavian ring (swap j=1) ===
+  240 units, ALL 57600 products checked, failures : 0
+  all norm 1 : True
+  lattice rank : 8   det(Gram) : 1  -> unimodular: True
+  scaled by sqrt2 the units have norm 2 : E_8 root system

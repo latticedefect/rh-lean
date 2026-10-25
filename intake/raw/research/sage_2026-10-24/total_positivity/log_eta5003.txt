@@ -1,0 +1,100 @@
+[    3.2s] eta5003: grid 2001 pts in 3.2s; phi>=0: True, >0: True; int phi = 55.02047317573609088675691; ||phi_o||_1/||phi_e||_1 = 9.952e-01
+[    3.6s] eta5003: Fricke: direct S-sum at u<0 vs D side, u in [-0.6,-0.05]: max rel dev 2.66e-79
+[   17.6s] eta5003: coalescent D_2(x), x in [-8,8] step .05: min normalised 6.458e-9 at x = -8.00; negative at 0 points []
+[   17.6s] eta5003: coalescent D_3(x), x in [-8,8] step .05: min normalised 5.39e-25 at x = -8.00; negative at 0 points []
+[   17.7s] eta5003: coalescent D_4(x), x in [-8,8] step .05: min normalised -0.08108 at x = 1.55; negative at 17 points [[1.45, 1.8], [2.0, 2.4]]
+[   17.7s] eta5003: coalescent D_5(x), x in [-8,8] step .05: min normalised 3.655e-80 at x = -8.00; negative at 0 points []
+[   17.8s] eta5003: coalescent D_6(x), x in [-8,8] step .05: min normalised -5.377e-5 at x = 1.80; negative at 27 points [[0.6, 0.8], [1.5, 2.3], [3.0, 3.2]]
+[   17.9s] eta5003: R=3 PF_2: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 4.80267e-226 (rand; u=[-2.76, -2.71] v=[1.36, 2.5]); negatives 0 (confirmed in recheck 0 of 1)
+[   18.1s] eta5003: R=3 PF_3: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor 1.41109e-494 (rand; u=[-2.75, -2.59, -2.42] v=[1.3, 2.67, 2.72]); negatives 0 (confirmed in recheck 0 of 1)
+[   18.4s] eta5003: R=3 PF_4: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.00169566 (struct; u=[0.5, 1.25, 2.0, 2.75] v=[-1.5, -0.75, 0.0, 0.75]); negatives 194 (confirmed in recheck 8 of 8)
+[   19.3s] eta5003: R=3 PF_5: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -0.000859477 (rand; u=[-0.72, -0.25, 0.76, 1.83, 2.76] v=[-2.27, -1.51, -1.04, -0.44, 0.83]); negatives 43 (confirmed in recheck 8 of 8)
+[   20.4s] eta5003: R=3 PF_6: 2200 configs (1500 rand, 700 struct), 0 zero, min normalised minor -6.49615e-5 (struct; u=[-0.75, 0.0, 0.75, 1.5, 2.25, 3.0] v=[-2.5, -1.75, -1.0, -0.25, 0.5, 1.25]); negatives 198 (confirmed in recheck 6 of 8)
+[   20.5s] eta5003: U=0.5 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 0.000742422 (rand; u=[-0.43, -0.36] v=[-0.5, 0.5]); negatives 0 (confirmed in recheck 0 of 1)
+[   20.6s] eta5003: U=0.5 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.64911e-8 (struct; u=[0.4, 0.45, 0.5] v=[-0.5, -0.45, -0.4]); negatives 0 (confirmed in recheck 0 of 1)
+[   20.7s] eta5003: U=0.5 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.01846e-14 (struct; u=[0.35, 0.4, 0.45, 0.5] v=[-0.4, -0.35, -0.3, -0.25]); negatives 0 (confirmed in recheck 0 of 1)
+[   20.8s] eta5003: U=0.5 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.42983e-23 (struct; u=[0.3, 0.35, 0.4, 0.45, 0.5] v=[-0.45, -0.4, -0.35, -0.3, -0.25]); negatives 0 (confirmed in recheck 0 of 1)
+[   21.0s] eta5003: U=0.5 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.1835e-32 (struct; u=[0.2, 0.25, 0.3, 0.35, 0.4, 0.45] v=[-0.45, -0.4, -0.35, -0.3, -0.25, -0.2]); negatives 6 (confirmed in recheck 8 of 8)
+[   21.1s] eta5003: U=1 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 2.63228e-8 (rand; u=[-1.0, -0.93] v=[-0.52, 0.8]); negatives 0 (confirmed in recheck 0 of 1)
+[   21.2s] eta5003: U=1 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.34276e-14 (rand; u=[-0.95, -0.74, -0.67] v=[-0.66, 0.74, 0.95]); negatives 0 (confirmed in recheck 0 of 1)
+[   21.3s] eta5003: U=1 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -1.66471e-13 (struct; u=[0.68, 0.78, 0.88, 0.98] v=[-1.0, -0.9, -0.8, -0.7]); negatives 7 (confirmed in recheck 8 of 8)
+[   21.5s] eta5003: U=1 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 9.5028e-26 (rand; u=[-0.71, -0.64, -0.59, -0.47, -0.16] v=[-0.98, 0.49, 0.8, 0.93, 0.99]); negatives 0 (confirmed in recheck 0 of 1)
+[   21.9s] eta5003: U=1 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -4.34775e-16 (struct; u=[-0.2, 0.0, 0.2, 0.4, 0.6, 0.8] v=[-0.92, -0.72, -0.52, -0.32, -0.12, 0.08]); negatives 10 (confirmed in recheck 8 of 8)
+[   21.9s] eta5003: U=2 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 3.84408e-38 (rand; u=[-1.73, -1.68] v=[1.01, 1.89]); negatives 0 (confirmed in recheck 0 of 1)
+[   22.0s] eta5003: U=2 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 6.57885e-40 (rand; u=[-1.85, -1.54, -1.47] v=[0.24, 0.57, 1.75]); negatives 0 (confirmed in recheck 0 of 1)
+[   22.2s] eta5003: U=2 PF_4: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000191469 (rand; u=[0.19, 0.84, 1.56, 1.87] v=[-1.85, -0.77, -0.23, 0.1]); negatives 53 (confirmed in recheck 8 of 8)
+[   22.5s] eta5003: U=2 PF_5: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -7.07957e-6 (rand; u=[-2.0, -0.63, 0.56, 1.35, 2.0] v=[-1.72, -1.59, -1.41, -1.24, 0.21]); negatives 7 (confirmed in recheck 8 of 8)
+[   22.9s] eta5003: U=2 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -6.62215e-12 (rand; u=[-0.92, 0.41, 0.63, 0.75, 0.92, 1.37] v=[-1.92, -1.61, -1.17, -0.42, 0.29, 0.38]); negatives 44 (confirmed in recheck 8 of 8)
+[   22.9s] eta5003: U=4 PF_2: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 3.32591e-1015 (struct; u=[-4.0, -3.5] v=[3.26, 3.76]); negatives 0 (confirmed in recheck 0 of 1)
+[   23.0s] eta5003: U=4 PF_3: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor 1.95574e-1590 (rand; u=[-3.78, -3.62, -3.56] v=[2.05, 2.86, 3.11]); negatives 0 (confirmed in recheck 0 of 1)
+[   23.1s] eta5003: U=4 PF_4: 600 configs (400 rand, 200 struct), 2 zero, min normalised minor -6.20741e-5 (struct; u=[2.27, 2.77, 3.27, 3.77] v=[0.29, 0.79, 1.29, 1.79]); negatives 43 (confirmed in recheck 7 of 8)
+[   23.4s] eta5003: U=4 PF_5: 600 configs (400 rand, 200 struct), 1 zero, min normalised minor -2.90227e-5 (struct; u=[-1.36, -0.61, 0.14, 0.89, 1.64] v=[-3.67, -2.92, -2.17, -1.42, -0.67]); negatives 19 (confirmed in recheck 5 of 8)
+[   23.8s] eta5003: U=4 PF_6: 600 configs (400 rand, 200 struct), 0 zero, min normalised minor -0.000153012 (struct; u=[-0.37, 0.38, 1.13, 1.88, 2.63, 3.38] v=[-2.35, -1.6, -0.85, -0.1, 0.65, 1.4]); negatives 48 (confirmed in recheck 4 of 8)
+[   23.8s] eta5003: Toeplitz delta=0.05 shift=-2.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.1381e-18)
+[   24.1s] eta5003: Toeplitz delta=0.05 shift=-1.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 11 (recheck at 160 digits: 11, normalised det -4.3437e-96)
+[   24.7s] eta5003: Toeplitz delta=0.05 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 13 (recheck at 160 digits: 13, normalised det -8.4441e-117)
+[   25.4s] eta5003: Toeplitz delta=0.05 shift=1.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 24 (recheck at 160 digits: 24, normalised det -1.1898e-267)
+[   25.7s] eta5003: Toeplitz delta=0.05 shift=2.0: N<=80 (precision floor at N=None), first N with det T_N < 0: None 
+[   26.0s] eta5003: Toeplitz delta=0.05 shift=3.0: N<=80 (precision floor at N=None), first N with det T_N < 0: None 
+[   26.1s] eta5003: Toeplitz delta=0.10 shift=-2.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.0961e-14)
+[   26.5s] eta5003: Toeplitz delta=0.10 shift=-1.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 12 (recheck at 160 digits: 12, normalised det -5.5841e-74)
+[   27.0s] eta5003: Toeplitz delta=0.10 shift=0.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 15 (recheck at 160 digits: 15, normalised det -3.3741e-94)
+[   27.5s] eta5003: Toeplitz delta=0.10 shift=1.0: N<=80 (precision floor at N=None), first N with det T_N < 0: 19 (recheck at 160 digits: 19, normalised det -4.228e-119)
+[   27.8s] eta5003: Toeplitz delta=0.10 shift=2.0: N<=80 (precision floor at N=None), first N with det T_N < 0: None 
+[   28.0s] eta5003: Toeplitz delta=0.10 shift=3.0: N<=71 (precision floor at N=None), first N with det T_N < 0: None 
+[   28.1s] eta5003: Toeplitz delta=0.15 shift=-2.0: N<=54 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -5.187e-12)
+[   28.4s] eta5003: Toeplitz delta=0.15 shift=-1.0: N<=61 (precision floor at N=None), first N with det T_N < 0: 13 (recheck at 160 digits: 13, normalised det -2.8033e-61)
+[   28.8s] eta5003: Toeplitz delta=0.15 shift=0.0: N<=67 (precision floor at N=None), first N with det T_N < 0: 17 (recheck at 160 digits: 17, normalised det -2.2815e-81)
+[   29.0s] eta5003: Toeplitz delta=0.15 shift=1.0: N<=61 (precision floor at N=None), first N with det T_N < 0: None 
+[   29.1s] eta5003: Toeplitz delta=0.15 shift=2.0: N<=54 (precision floor at N=None), first N with det T_N < 0: None 
+[   29.2s] eta5003: Toeplitz delta=0.15 shift=3.0: N<=47 (precision floor at N=None), first N with det T_N < 0: None 
+[   29.3s] eta5003: Toeplitz delta=0.20 shift=-2.0: N<=41 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -2.6592e-10)
+[   29.7s] eta5003: Toeplitz delta=0.20 shift=-1.0: N<=46 (precision floor at N=None), first N with det T_N < 0: 16 (recheck at 160 digits: 16, normalised det -4.0197e-62)
+[   30.0s] eta5003: Toeplitz delta=0.20 shift=0.0: N<=51 (precision floor at N=None), first N with det T_N < 0: 16 (recheck at 160 digits: 16, normalised det -2.3792e-58)
+[   30.1s] eta5003: Toeplitz delta=0.20 shift=1.0: N<=46 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.2s] eta5003: Toeplitz delta=0.20 shift=2.0: N<=41 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.2s] eta5003: Toeplitz delta=0.20 shift=3.0: N<=36 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.2s] eta5003: Toeplitz delta=0.30 shift=-2.0: N<=27 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -7.0065e-8)
+[   30.4s] eta5003: Toeplitz delta=0.30 shift=-1.0: N<=31 (precision floor at N=None), first N with det T_N < 0: 14 (recheck at 160 digits: 14, normalised det -1.8765e-36)
+[   30.5s] eta5003: Toeplitz delta=0.30 shift=0.0: N<=34 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.5s] eta5003: Toeplitz delta=0.30 shift=1.0: N<=31 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.5s] eta5003: Toeplitz delta=0.30 shift=2.0: N<=27 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.5s] eta5003: Toeplitz delta=0.30 shift=3.0: N<=24 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.5s] eta5003: Toeplitz delta=0.40 shift=-2.0: N<=21 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -3.5374e-6)
+[   30.7s] eta5003: Toeplitz delta=0.40 shift=-1.0: N<=23 (precision floor at N=None), first N with det T_N < 0: 10 (recheck at 160 digits: 10, normalised det -6.243e-19)
+[   30.7s] eta5003: Toeplitz delta=0.40 shift=0.0: N<=26 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.7s] eta5003: Toeplitz delta=0.40 shift=1.0: N<=23 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.7s] eta5003: Toeplitz delta=0.40 shift=2.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.7s] eta5003: Toeplitz delta=0.40 shift=3.0: N<=18 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.7s] eta5003: Toeplitz delta=0.50 shift=-2.0: N<=17 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -6.2211e-5)
+[   30.7s] eta5003: Toeplitz delta=0.50 shift=-1.0: N<=19 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.7s] eta5003: Toeplitz delta=0.50 shift=0.0: N<=21 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.50 shift=1.0: N<=19 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.50 shift=2.0: N<=17 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.50 shift=3.0: N<=15 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=-2.0: N<=11 (precision floor at N=None), first N with det T_N < 0: 4 (recheck at 160 digits: 4, normalised det -0.0016957)
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=-1.0: N<=13 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=0.0: N<=14 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=1.0: N<=13 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=2.0: N<=11 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.8s] eta5003: Toeplitz delta=0.75 shift=3.0: N<=10 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=-2.0: N<=9 (precision floor at N=None), first N with det T_N < 0: 7 (recheck at 160 digits: 7, normalised det -0.00098334)
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=-1.0: N<=10 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=0.0: N<=11 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=1.0: N<=10 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=2.0: N<=9 (precision floor at N=None), first N with det T_N < 0: None 
+[   30.9s] eta5003: Toeplitz delta=1.00 shift=3.0: N<=8 (precision floor at N=None), first N with det T_N < 0: None 
+[   31.8s] eta5003: b_0..3 = ['55.0204731757', '323.226419988', '2681.52556007', '26872.2301411']; c_0..3 = ['125.204251237', '903.930972812', '8330.46609219', '89468.2577514']
+[   32.0s] eta5003: Jensen A (even part): 126 (d,n) pairs, non-hyperbolic: []
+[   32.0s] eta5003: ASWE A PF_2: 1546 minors (577 nonzero), negatives 0, min normalised 4.6659e-77 at ([45, 46], [1, 41])
+[   32.1s] eta5003: ASWE A PF_3: 1545 minors (425 nonzero), negatives 0, min normalised 6.5546e-91 at ([37, 41, 44], [0, 17, 35])
+[   32.2s] eta5003: ASWE A PF_4: 1544 minors (396 nonzero), negatives 0, min normalised 6.3595e-120 at ([37, 39, 41, 42], [2, 13, 17, 34])
+[   32.3s] eta5003: ASWE A PF_5: 1543 minors (328 nonzero), negatives 0, min normalised 7.9681e-143 at ([22, 36, 39, 40, 45], [2, 3, 7, 22, 34])
+[   32.6s] eta5003: ASWE A PF_6: 1542 minors (284 nonzero), negatives 0, min normalised 1.7146e-152 at ([13, 34, 40, 42, 43, 44], [0, 4, 5, 15, 32, 42])
+[   32.8s] eta5003: Jensen B/z (odd part): 126 (d,n) pairs, non-hyperbolic: []
+[   32.8s] eta5003: ASWE B PF_2: 1546 minors (582 nonzero), negatives 0, min normalised 3.1359e-66 at ([42, 43], [1, 34])
+[   32.9s] eta5003: ASWE B PF_3: 1545 minors (454 nonzero), negatives 0, min normalised 8.475e-96 at ([35, 38, 46], [1, 7, 30])
+[   33.0s] eta5003: ASWE B PF_4: 1544 minors (355 nonzero), negatives 0, min normalised 8.8834e-130 at ([39, 41, 43, 45], [3, 5, 26, 35])
+[   33.1s] eta5003: ASWE B PF_5: 1543 minors (324 nonzero), negatives 0, min normalised 9.393e-144 at ([29, 33, 41, 44, 46], [1, 4, 7, 29, 34])
+[   33.4s] eta5003: ASWE B PF_6: 1542 minors (297 nonzero), negatives 0, min normalised 1.4122e-135 at ([10, 29, 38, 39, 44, 45], [0, 6, 7, 15, 21, 34])
+[   33.4s] eta5003: done, 33.4s

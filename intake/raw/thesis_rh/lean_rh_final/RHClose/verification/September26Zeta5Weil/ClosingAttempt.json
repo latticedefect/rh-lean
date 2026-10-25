@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Users/tbids/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean",
+    "-j2",
+    "-M6144",
+    "/var/folders/z_/zfqx9tzx53qddq052t9bv_v80000gn/T/rhclose-zeta5-close-vdsdknun/ClosingAttempt.lean"
+  ],
+  "returncode": 1,
+  "elapsed_seconds": 3.5278263092041016,
+  "expected": "Proof remains unclosed; this is a tactic attempt, not an impossibility theorem.",
+  "source": "ClosingAttempt.lean.txt",
+  "memory_mib": 6144
+}

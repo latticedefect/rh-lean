@@ -1,0 +1,41 @@
+(1) SATAKE PARAMETERS AT p = 2 AND CHEMICAL POTENTIALS mu = log(alpha)/s AT s = 1
+  Eisenstein sector: a_2 = p + 1 = 3, (alpha, beta) = (2, 1): mu = (log 2, 0) = (0.693147180560, 0)  [real; alpha/sqrt p = sqrt2 > 1, non-tempered]
+  golden place sigma_1 (a_2 = -phi)   a_2 = -1.618033988750  theta_2 = 2.179813245556  theta_2/pi = 0.693856106095  mu = (1/2)log2 +/- i theta = 0.346573590280 +/- 2.179813245556 i
+  golden place sigma_2 (a_2 = 1/phi)  a_2 = 0.618033988750  theta_2 = 1.350511052940  theta_2/pi = 0.429881019551  mu = (1/2)log2 +/- i theta = 0.346573590280 +/- 1.350511052940 i
+  Deligne |a_p| <= 2 sqrt p  <=>  theta_p real  <=>  Re mu_p = (1/2) log p at both Satake parameters
+
+(2) REGULATOR OF Z[phi].P UNDER h(c) = Tr_{Q(sqrt5)/Q}(w c^2) = sigma_1(w) sigma_1(c)^2 + sigma_2(w) sigma_2(c)^2
+  (norm form Tr(w c cbar) at c = phi would give -2*x = -Tr(w) < 0: not a height)
+  Gram(1, phi) = [['2*x', 'x + 5*y'], ['x + 5*y', '3*x + 5*y']]
+  det Gram      = 5*x^2 - 25*y^2
+  5 * N(w)      = 5*x^2 - 25*y^2
+  det Gram == 5 N(w) == 5 sigma_1(w) sigma_2(w): True
+  h_1 = 0.176895449810  h_2 = 0.141127694506  h_1 + h_2 = 0.318023144316  (receipt 104, common Heegner rung)
+  Reg(Z[phi].y_K) = 5 h_1 h_2 = 0.124824235001
+  L'(f^s1, 1) L'(f^s2, 1) = 0.915295171706  (= L^(2)(A_f, 1)/2!, receipt 97)
+  L'L' / Reg = 7.332671990304  (= Omega_A |Sha| prod c_p / (|tors|^2 [index]^2) by BSD; period not computed)
+
+(3) [111] BLOCH ODDS RATIO
+  p_0/p_1 = (1 + 1/sqrt3)/(1 - 1/sqrt3) = -(sqrt(3) + 3)/(sqrt(3) - 3)
+  == 2 + sqrt3: True
+  cot(pi/12) = 3.73205080756887719318   2 + sqrt3 = 3.73205080756887719318   odds = 3.73205080756887719318
+  tan^2(theta_111/2) = (1 - c)/(1 + c) = -(sqrt(3) - 3)/(sqrt(3) + 3) == tan(pi/12) = 2 - sqrt3: True
+  fundamental unit of Q(sqrt3): a + 2   regulator log(2+sqrt3) = 1.316957896924817   log(odds) = 1.316957896924817
+  fundamental unit of Q(sqrt5): -1/2*a + 1/2   regulator log(phi)     = 0.481211825059603   ladder rung (mass) = log phi, (height) = 2 log phi = 0.962423650119207
+  dephased entropy S(p_0, p_1) = 0.515706736464 nats
+
+(4) GOLDEN-SECTOR TRACE HEIGHTS L_{2n} = Tr(phi^{2n}) AND GENERATING FUNCTION
+  tr(B^{2n}|odd) = L_{2n}, n = 1..7: [3, 7, 18, 47, 123, 322, 843]
+  sum_{n>=0} L_{2n} u^{2n} = 2 + 3*u^2 + 7*u^4 + 18*u^6 + 47*u^8 + 123*u^10 + 322*u^12 + 843*u^14 + O(u^16)
+  closed form (2 - 3u^2)/(1 - 3u^2 + u^4): series agrees to O(u^16): True
+  1 - 3u^2 + u^4 = (1 - phi^2 u^2)(1 - phi^-2 u^2): True
+(5) sqrt|D| * L(f_6^sigma x chi_D, 1) FROM RECEIPT 137a (Heegner D only)
+  D =  -15  sqrt|D| L(place 1) = 4.217103145606  sqrt|D| L(place 2) = 10.958458871921
+  D =  -20  sqrt|D| L(place 1) = 11.040519369260  sqrt|D| L(place 2) = 4.185758824756
+  D =  -23  sqrt|D| L(place 1) = 11.040519369260  sqrt|D| L(place 2) = 4.185758824756
+  D =  -35  sqrt|D| L(place 1) = 11.040519369260  sqrt|D| L(place 2) = 4.185758824756
+  D =  -39  sqrt|D| L(place 1) = 11.040519369260  sqrt|D| L(place 2) = 4.185758824756
+  D =  -40  sqrt|D| L(place 1) = 4.217103145606  sqrt|D| L(place 2) = 10.958458871921
+  D =  -43  sqrt|D| L(place 1) = 28.904454962174  sqrt|D| L(place 2) = 1.598817602347
+  ratios to D = -20:  D=-15: (0.3819660113, 2.6180339887)  D=-20: (1.0000000000, 1.0000000000)  D=-23: (1.0000000000, 1.0000000000)  D=-35: (1.0000000000, 1.0000000000)  D=-39: (1.0000000000, 1.0000000000)  D=-40: (0.3819660113, 2.6180339887)  D=-43: (2.6180339887, 0.3819660113)
+  1/phi^2 = 0.3819660113   phi^2 = 2.6180339887

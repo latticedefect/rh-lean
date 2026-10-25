@@ -1,0 +1,360 @@
+{
+  "experiment": "PG-01",
+  "check_count": 74,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "actual_ES_rows_conformal",
+      "passed": true
+    },
+    {
+      "name": "actual_ES_complement",
+      "passed": true
+    },
+    {
+      "name": "deformed_projection_Gram",
+      "passed": true
+    },
+    {
+      "name": "projection_Gram_determinant",
+      "passed": true
+    },
+    {
+      "name": "space_only_sheet_keeps_time_row",
+      "passed": true
+    },
+    {
+      "name": "space_only_sheet_has_rank_three",
+      "passed": true
+    },
+    {
+      "name": "shared_zero_lapse_sheet_has_rank_two",
+      "passed": true
+    },
+    {
+      "name": "nonsingular_output_distortion_preserves_parent_row_projector",
+      "passed": true
+    },
+    {
+      "name": "normal_compression_fixes_actual_transverse_clock_carrier",
+      "passed": true
+    },
+    {
+      "name": "actual_Brandt_golden_block",
+      "passed": true
+    },
+    {
+      "name": "golden_pullback_norm_is_scalar",
+      "passed": true
+    },
+    {
+      "name": "golden_polynomial",
+      "passed": true
+    },
+    {
+      "name": "basis_distortion_is_isospectral",
+      "passed": true
+    },
+    {
+      "name": "congruence_with_correct_norm_is_isospectral",
+      "passed": true
+    },
+    {
+      "name": "unnormalized_congruence_is_not_a_spectral_change",
+      "passed": true
+    },
+    {
+      "name": "common_lapse_only_scales_golden_spectrum",
+      "passed": true
+    },
+    {
+      "name": "common_lapse_preserves_nonzero_spectral_ratio",
+      "passed": true
+    },
+    {
+      "name": "actual_compression_pair_is_7_8",
+      "passed": true
+    },
+    {
+      "name": "compression_pair_has_positive_conductance",
+      "passed": true
+    },
+    {
+      "name": "edge_deformation_preserves_Ward_photon",
+      "passed": true
+    },
+    {
+      "name": "edge_deformation_preserves_selfadjointness",
+      "passed": true
+    },
+    {
+      "name": "edge_deformation_preserves_mirror_parity",
+      "passed": true
+    },
+    {
+      "name": "edge_removed_endpoint_has_nonnegative_conductances",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_clock_polynomial",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_half_weight_is_nongolden",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_zero_weight_reverses_golden_polynomial",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_full_weight_recovers_golden_polynomial",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_family_has_exact_reflection_identity",
+      "passed": true
+    },
+    {
+      "name": "compression_edge_reciprocal_pair_survives",
+      "passed": true
+    },
+    {
+      "name": "diagonal_clock_is_actual_golden_block_in_eigenbasis",
+      "passed": true
+    },
+    {
+      "name": "moving_clock_frame_is_orthogonal",
+      "passed": true
+    },
+    {
+      "name": "projected_clock_leakage",
+      "passed": true
+    },
+    {
+      "name": "non_golden_observation_has_nonzero_hidden_coupling",
+      "passed": true
+    },
+    {
+      "name": "exact_observed_resolvent_retains_parent_poles",
+      "passed": true
+    },
+    {
+      "name": "equal_mixture_apparent_rate_is_minus_half",
+      "passed": true
+    },
+    {
+      "name": "equal_mixture_memory_coupling_squared_is_five_fourths",
+      "passed": true
+    },
+    {
+      "name": "equal_mixture_is_not_autonomous",
+      "passed": true
+    },
+    {
+      "name": "coframe_Ricci_scalar",
+      "passed": true
+    },
+    {
+      "name": "coframe_determinant",
+      "passed": true
+    },
+    {
+      "name": "coframe_not_inverse_jump_tensor",
+      "passed": true
+    },
+    {
+      "name": "coordinate_projection_has_required_cross_term",
+      "passed": true
+    },
+    {
+      "name": "integrable_coordinate_distortion_is_flat",
+      "passed": true
+    },
+    {
+      "name": "shared_coframe_scalar",
+      "passed": true
+    },
+    {
+      "name": "exponential_shared_coframe_finite_curvature",
+      "passed": true
+    },
+    {
+      "name": "exponential_shared_coframe_Einstein_tensor",
+      "passed": true
+    },
+    {
+      "name": "exponential_shared_coframe_Kretschmann",
+      "passed": true
+    },
+    {
+      "name": "exponential_shared_coframe_not_pure_cosmological_vacuum",
+      "passed": true
+    },
+    {
+      "name": "finite_linear_shared_collapse_has_divergent_curvature",
+      "passed": true
+    },
+    {
+      "name": "canonical_scalar_plus_negative_Lambda_supports_control_metric",
+      "passed": true
+    },
+    {
+      "name": "control_scalar_wave_equation",
+      "passed": true
+    },
+    {
+      "name": "static_clock_proper_time_factor",
+      "passed": true
+    },
+    {
+      "name": "binary_pixel_swap_is_an_involution",
+      "passed": true
+    },
+    {
+      "name": "binary_pixel_parity_eigenvalues",
+      "passed": true
+    },
+    {
+      "name": "binary_triangle_bond_product_is_positive",
+      "passed": true
+    },
+    {
+      "name": "binary_triangle_antialignment_frustration",
+      "passed": true
+    },
+    {
+      "name": "binary_hexagon_ring_can_alternate",
+      "passed": true
+    },
+    {
+      "name": "binary_test_uses_SP04_triangular_mesh_counts",
+      "passed": true
+    },
+    {
+      "name": "binary_stripe_state_has_one_frustrated_bond_per_triangle",
+      "passed": true
+    },
+    {
+      "name": "binary_stripe_state_saturates_one_third_frustration_bound",
+      "passed": true
+    },
+    {
+      "name": "global_binary_flip_preserves_all_bond_products",
+      "passed": true
+    },
+    {
+      "name": "inplane_halfturn_is_involution",
+      "passed": true
+    },
+    {
+      "name": "inplane_halfturn_keeps_normal_and_flips_internal_vector",
+      "passed": true
+    },
+    {
+      "name": "internal_orbit_stays_in_sheet",
+      "passed": true
+    },
+    {
+      "name": "half_cycle_preserves_circulation_not_time_reversal",
+      "passed": true
+    },
+    {
+      "name": "triangle_cell_dual_has_72_cells_108_links",
+      "passed": true
+    },
+    {
+      "name": "triangle_cell_dual_has_three_neighbours_each",
+      "passed": true
+    },
+    {
+      "name": "triangle_cell_signs_can_antialign_on_every_link",
+      "passed": true
+    },
+    {
+      "name": "six_triangle_cells_surround_each_lattice_vertex",
+      "passed": true
+    },
+    {
+      "name": "three_projected_axes_are_rank_two_and_sum_zero",
+      "passed": true
+    },
+    {
+      "name": "projected_axes_have_120_degree_pairwise_angles",
+      "passed": true
+    },
+    {
+      "name": "inplane_reflection_preserves_triangle_and_swaps_two_axes",
+      "passed": true
+    },
+    {
+      "name": "inplane_reflection_is_orientation_reversing_involution",
+      "passed": true
+    },
+    {
+      "name": "inplane_reflection_reverses_circulation",
+      "passed": true
+    },
+    {
+      "name": "halfturn_does_not_preserve_the_same_triangle_support",
+      "passed": true
+    }
+  ],
+  "source_sha256": "3a35abc76a0c4bbe7d5ad6de783fd3c2ffb2842ef359f08da0863db435f4e653",
+  "input_sha256": {
+    "04_substrate/sage/196_elser_sloane_projected_moment_bridge.sage": "b65b3ce57c66573c02320600c0e69b9b0ef77bb02aefff95ab0756aadafba367",
+    "04_substrate/sage/198_golden_chiral_111_bulk_alignment.sage": "d6fa49cfb41ab6b8ea9363fccf6027bd9dc9c4c99d62f9721dea0e95d15eb9e7",
+    "04_substrate/sage/201_collective_triangular_sheet.sage": "2761abc191b88f34c7b573de0908602d0bcef6bc15092d8a5829a94387d60984",
+    "11_qm_brandt_arithmetic/sage/181_gravity_q7_projection_audit.sage": "4dc563b7426cea00edde40a5a29515f2f0bad01f22405508ea23a3318da5b881",
+    "11_qm_brandt_arithmetic/sage/182_e8_bridge_and_field_equation_obstruction.sage": "62d437d8cc848eda8f2f84d8fdeb0006c5a7c45687d6417a736aab26429737e2"
+  },
+  "finite_projection": {
+    "rank_at_s_zero_lapse_one": 3,
+    "rank_at_s_zero_lapse_zero": 2,
+    "clock_transverse_carrier": "unchanged by Q+s*P111",
+    "parent_row_space": "unchanged for nonzero s and lapse"
+  },
+  "clock": {
+    "common_lapse_polynomial": "lambda^2+N*lambda-N^2",
+    "compression_edge_polynomial": "2*s*lam + lam^2 - lam - 1",
+    "compression_edge_conductance": "1",
+    "compression_edge_assumption": "weight factor s is specified, not derived from the projected geometry",
+    "equal_mixture_compressed_value": "-1/2",
+    "equal_mixture_hidden_coupling_squared": "5/4",
+    "exact_observed_resolvent_denominator": "lambda^2+lambda-1"
+  },
+  "coframe": {
+    "metric": "diag(-N(x)^2,1,1,s(x)^2)",
+    "Ricci_scalar": "2*(-N(x)*Derivative(s(x), (x, 2)) - s(x)*Derivative(N(x), (x, 2)) - Derivative(N(x), x)*Derivative(s(x), x))/(N(x)*s(x))",
+    "shared_Ricci_scalar": "2*(-2*s(x)*Derivative(s(x), (x, 2)) - Derivative(s(x), x)**2)/s(x)**2",
+    "exponential_shared_Ricci_scalar": "-6*k**2",
+    "exponential_shared_Einstein_mixed": "Matrix([[k**2, 0, 0, 0], [0, k**2, 0, 0], [0, 0, 3*k**2, 0], [0, 0, 0, k**2]])",
+    "linear_shared_Ricci_scalar": "-2/x**2",
+    "exponential_Kretschmann": "12*k**4",
+    "supporting_control": "8*pi*G=1; canonical scalar sqrt(2)*k*y; Lambda=-2*k^2"
+  },
+  "binary_sheet": {
+    "variables": "site orientation signs, not derived black-hole degrees of freedom",
+    "user_clarification": "each triangular face is one parent black-hole cell; three axes projected in plane",
+    "face_cell_dual": "72 cells, 108 links, degree 3, bipartite honeycomb",
+    "face_cell_antialignment": "possible on every shared-edge link; vertex-frustration control does not apply",
+    "triangle_preserving_involution": "reflection fixes one projected axis, swaps two, reverses planar circulation",
+    "minimal_inplane_control": "q -> -q, qdot -> -qdot; preserves axial circulation",
+    "triangular_mesh_counts": [
+      36,
+      108,
+      72
+    ],
+    "antialigning_model": "sum over nearest bonds J*sigma_i*sigma_j with J>0",
+    "minimum_frustrated_bond_fraction": "1/3 on the periodic triangular mesh",
+    "global_flip": "all bond products invariant; no update timescale derived"
+  },
+  "scope": [
+    "exploratory controls, not a derived projection dynamics",
+    "no 8D Myers-Perry metric or horizon reduction established",
+    "shared lapse N=s and exponential profile are specified assumptions",
+    "coframe metric is not identified with inverse of the fixed-weight jump second moment",
+    "canonical control scalar is not identified with the thesis perfect-square field",
+    "no chapter or correspondence edits in this experiment"
+  ]
+}

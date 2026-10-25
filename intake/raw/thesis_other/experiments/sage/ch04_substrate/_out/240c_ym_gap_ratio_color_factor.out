@@ -1,0 +1,30 @@
+GAP RATIOS UNDER SURGERY: THE COLOR FACTOR
+
+  Computing q=2... done (core 12, gap 0.12022 -> 0.221, ratio 1.8382)
+  Computing q=3... done (core 14, gap 0.15885 -> 0.18995, ratio 1.1957)
+  Computing q=5... done (core 14, gap 0.29884 -> 0.29968, ratio 1.0028)
+  Computing q=7... done (core 15, gap 0.39922 -> 0.39922, ratio 1.0)
+
+SUMMARY:
+
+  q  force     core  Δ(q)     gap_full  gap_core  increase
+  ------------------------------------------------------------
+  2  EM         12  0.1716   0.12022     0.221   1.8382x
+  3  strong     14  0.5359   0.15885   0.18995   1.1957x
+  5  weak       14  1.5279   0.29884   0.29968   1.0028x
+  7  gravity    15  2.7085   0.39922   0.39922      1.0x
+
+INTER-FORCE GAP RATIOS:
+
+  Δ_strong/Δ_EM (Deligne) = 3.123445
+  gap_full(3)/gap_full(2) = 1.321306
+  gap_core(3)/gap_core(2) = 0.859477
+  increase(3)/increase(2) = 0.650476
+
+  √n_c = √3 = 1.732051
+
+GAP INCREASE RATIOS:
+  q=2: gap increases 1.8382x under surgery
+  q=3: gap increases 1.1957x under surgery
+  q=5: gap increases 1.0028x under surgery
+  q=7: gap increases 1.0x under surgery

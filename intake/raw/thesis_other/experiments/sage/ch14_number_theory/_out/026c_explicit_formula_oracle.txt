@@ -1,0 +1,50 @@
+============================================================================
+ 026c  EXPLICIT-FORMULA ORACLE + criterion-form Weil positivity
+============================================================================
+
+  fetching first 60 zeta zeros (mpmath.zetazero)...
+  γ_1..γ_3 = [14.13472514 21.02203964 25.01085758],  γ_60 = 163.0307
+  precomputing prime powers up to e^16 ≈ 8.9e6 ...
+  595877 prime powers cached
+
+  Mellin unit test (closed-form Gaussian): max|err| = 1.40e-10
+
+§1  Identity battery: F(x)=e^{−x²/2σ²}cos(ωx), σ=1.2
+            ω   engine (geom)  oracle (zeros)      |diff|
+       0.0000        0.000083        0.000000    8.29e-05
+       5.0000        0.010294       -0.000000    1.03e-02
+      10.0000        0.039717       -0.000016    3.97e-02
+      14.1347        3.677188        3.600768    7.64e-02
+      16.0000        0.161950        0.066503    9.54e-02
+      21.0220        3.754027        3.601004    1.53e-01
+      25.0000        3.802431        3.600214    2.02e-01
+    worst |engine − oracle| = 2.02e-01
+
+§1b Identity on the 024-series objects themselves:
+    h0^* star h0 (criterion)                   engine=   +0.001750  oracle=   +0.000000  |diff|=1.75e-03
+    h0 star h1   (unstarred = 024b object)     engine=   +0.001527  oracle=   -0.000000  |diff|=1.53e-03
+
+§2  Star audit on 024b's family h_k(u)=e^{−(log u)²/(k+1)}, k=0..4
+    NO star  (= the 024/024b/025 object)
+      eigenvalues:    +0.0000    +0.0000    +0.0001    +0.0004    +0.0095
+    WITH star (= CCM eq 3.10 criterion form)
+      eigenvalues:    -0.0000    +0.0000    +0.0002    +0.0012    +0.0152
+
+§3  Criterion form on the throat (dilated even-Hermite) family
+    dilation sweep (support edge ≈ c·sqrt((4K−3)/2π) crosses primes):
+      c=0.80 (edge≈  2.1):  min=   -0.001103   evals[:3]:    -0.0011    +0.0008    +0.0029
+      c=1.60 (edge≈  4.3):  min=   -0.002248   evals[:3]:    -0.0022    +0.0016    +0.0057
+      c=2.50 (edge≈  6.7):  min=   -0.003474   evals[:3]:    -0.0035    +0.0025    +0.0090
+      c=3.60 (edge≈  9.6):  min=   -0.005109   evals[:3]:    -0.0051    +0.0036    +0.0129
+      c=4.80 (edge≈ 12.8):  min=   -0.007391   evals[:3]:    -0.0074    +0.0048    +0.0171
+
+    K-scan at c=4.8 (framework window, all Ogg primes inside):
+      K=  6:  min =    -0.000485   neg count 1
+      K= 12:  min =    -0.007391   neg count 1
+      K= 18:  min =    -0.014141   neg count 1
+
+============================================================================
+ READ: §1 must match to grid error — that validates every convention.
+ §2 separates the 024-series object from the criterion form.
+ §3 is the §14.11.3 answer on verified ground.
+============================================================================

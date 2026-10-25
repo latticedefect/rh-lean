@@ -1,0 +1,25 @@
+curved primes: 50 ; present force-ring cells == shed force rings at 50 ; exceptions: []
+
+    p role         H corners  √-7    p mod12 type             golden
+   23 fencepost    3 both     split       11 (both, split)    True
+   67 fencepost    6 i only   split        7 (i only, split)  True
+  107 fencepost   10 both     split       11 (both, split)    True
+  167 vacuum      15 both     inert       11 (both, inert)    True
+  191 fencepost   17 both     split       11 (both, split)    True
+  197 electron    17 ω only   split        5 (ω only, split)  False
+  199 fencepost   17 i only   inert        7 (i only, inert)  True
+  251 fencepost   22 both     inert       11 (both, inert)    True
+  263 muon        23 both     split       11 (both, split)    False
+  349 tau         29 neither  inert        1 (neither, inert) False
+  383 fencepost   33 both     inert       11 (both, inert)    True
+
+type classes of the four levels: {'vacuum': ('both', 'inert'), 'electron': ('ω only', 'split'), 'muon': ('both', 'split'), 'tau': ('neither', 'inert')}
+vacuum-type fenceposts (both, inert): [167, 251, 383] ; muon-type (both, split): [23, 107, 191]
+  type (both, inert)    curved primes [167, 227, 251, 311, 383]
+  type (both, split)    curved primes [107, 179, 191, 239, 263, 347, 359]
+  type (i only, inert)  curved primes [139, 199, 223, 271, 283, 307, 367]
+  type (i only, split)  curved primes [127, 151, 163, 211, 331, 379]
+  type (neither, inert) curved primes [157, 181, 229, 241, 313, 349, 397]
+  type (neither, split) curved primes [109, 193, 277, 337, 373]
+  type (ω only, inert)  curved primes [173, 257, 269, 293, 353]
+  type (ω only, split)  curved primes [113, 137, 149, 197, 233, 281, 317, 389]

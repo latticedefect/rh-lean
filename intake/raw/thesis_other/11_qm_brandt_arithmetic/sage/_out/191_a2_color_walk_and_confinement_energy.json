@@ -1,0 +1,47 @@
+{
+  "a2_nodes": "six directed changes e_j-e_i in the (111) plane",
+  "a2_stationary_moment": "(1/6) sum_alpha alpha alpha^T=Q_111",
+  "balanced_zero_mode": "span(1,1,1)",
+  "checks_passed": 48,
+  "checks_total": 48,
+  "color_energy": "c^T(I-P)c=((r-g)^2+(g-b)^2+(b-r)^2)/2",
+  "color_energy_spectrum": [
+    "0",
+    "3/2",
+    "3/2"
+  ],
+  "color_walk": "P=(J-I)/2=P_111-(1/2)Q_111",
+  "color_walk_spectrum": [
+    "1",
+    "-1/2",
+    "-1/2"
+  ],
+  "conditional_rule": "from each color, the other two occur with weights 1/2 and 1/2",
+  "dependency": "190_prism_cell_color_transport.json",
+  "dependency_checks": "25/25",
+  "hexagon_energy_spectrum": [
+    0,
+    1,
+    1,
+    3,
+    3,
+    4
+  ],
+  "hexagon_reflection_pairs": [
+    "1<->5",
+    "2<->4",
+    "0 fixed",
+    "3 fixed"
+  ],
+  "hexagon_winding_energies": [
+    0,
+    1,
+    3,
+    4,
+    3,
+    1
+  ],
+  "open": "map the hexagon phase/winding patterns and Brandt energies to particle species and derive the local color energy from the microscopic action",
+  "persistent_defect_cost": "E_N=N kappa for a unit pure-color defect, conditional on additive local action",
+  "receipt": 191
+}

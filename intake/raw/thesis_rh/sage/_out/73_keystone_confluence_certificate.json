@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "A1 r_ij(n) = r_ji(n), all n < 14 (conjugation bijection)": true,
+    "A2 Eichler B_n D = D B_n^T (D = diag(w)), n in {2,3,5,7}": true,
+    "A3 S = D^-1/2 B D^1/2 symmetric (sym_err < 1e-12)": true,
+    "A4 charpoly factors degrees {1,2,12}": true,
+    "A5 (x^2+x-1) divides charpoly (orbit-a exact factor)": true,
+    "A6 golden pair {1/phi, -phi} among the eigenvalues": true,
+    "B1 photon = 3, all 14 cuspidal |lambda| <= 2 sqrt 2": true,
+    "B2 Krein signature (8,7) computed from S": true,
+    "B3 J = sgn(S): J^2 = I, tr J = 1, [S,J] = 0": true,
+    "B4 gluing |S| = S J is PSD (reflection positivity by construction)": true,
+    "B5 Born measure: sum_i B_2(i,j)/w_i = 3/w_j, all j (exact)": true,
+    "C1 phi_-4 = q^-1 + 504 + 73764 q (Viazovska blueprint)": true,
+    "C2 Sym^2 identity: phi_-4 phi_0 = phi_-2^2 (exact q-series)": true,
+    "C3 phi_0 S-transform coefficients (12, 36) = (Z_A, n_c Z_A)": true,
+    "C4 E2 anomaly coefficient = 12 = weight(Delta) = Z_A": true,
+    "C5 E4 = Theta_E8 (theta series of the E8 lattice, 11 terms)": true,
+    "C6 psi_I = q^-1 + 144 - 5120 q^{1/2} + 70524 q - ... ({5,5,2} pentagonal)": true,
+    "D1 B_n(167)_ij = r_ij(n)/(2 w_j), 225/225 at n in {2,3,5,7}": true,
+    "D2 Nrd Gram PD on all 225 (exact minors > 0)": true,
+    "D3 x conj(x) = Nrd(x) and Trd(x conj(x)) = 2 Nrd(x), generic exact": true,
+    "D4 Res_T(T^2-aT+q, m-nT) = m^2-amn+qn^2 (deg form = local factor)": true,
+    "D5 all 14 cuspidal: disc = lambda^2-8 < 0 AND roots on |u| = 1/sqrt 2": true,
+    "E1 W_167: involution, permutation, trace 11 = h(-167) = beta_0": true,
+    "E2 dual(L_ij) = L_{pi(i),j} rep-level, 225/225 (one-sided d-twist)": true,
+    "E3 Poisson on the Hom-lattices, rel err < 1e-12": true,
+    "E4 theta_2(-1/tau) = sqrt(-i tau) theta_4(tau) (the -1 sector swap)": true,
+    "F1 boundary-only: circle min < inside AND outside; both > 0": true,
+    "F2 the two splits of 15 from one eigendata: 1+14 (photon/matter) and 8+7 (Krein)": true,
+    "G1 scaffold at p in {43, 61}: genus p^2/16, W_p + class-number branch, one-sided dual": true
+  },
+  "data": {
+    "sym_err": 4.440892098500626e-16,
+    "eigenvalues": [
+      -2.5489155212917107,
+      -2.430347565249797,
+      -1.618033988749896,
+      -1.3263163144791892,
+      -1.1892874644911398,
+      -0.9773984178415862,
+      -0.06824958335541378,
+      0.4662910768030515,
+      0.6180339887498949,
+      1.559352676827263,
+      1.6042376069788202,
+      1.8597074928272748,
+      2.4115993337810018,
+      2.639326679491427,
+      2.9999999999999982
+    ],
+    "SJ_eigs": [
+      0.06824958335541312,
+      0.46629107680305065,
+      0.6180339887498949,
+      0.9773984178415867,
+      1.1892874644911395,
+      1.326316314479188,
+      1.559352676827262,
+      1.6042376069788191,
+      1.6180339887498971,
+      1.8597074928272725,
+      2.4115993337809996,
+      2.4303475652497997,
+      2.548915521291713,
+      2.6393266794914276,
+      3.0000000000000013
+    ],
+    "phi0_Stransform_residual": 1.8977824194235527e-15,
+    "psi_I_coeffs": [
+      1,
+      0,
+      144,
+      -5120,
+      70524,
+      -626688,
+      4265600
+    ],
+    "poisson_max_rel_err": 7.054458425450432e-16,
+    "ihara_mins": {
+      "inside": 0.28339159295400906,
+      "circle": 0.0006251807257815647,
+      "outside": 201391.38535758754
+    },
+    "scaffold": {
+      "43": {
+        "H": 4,
+        "trace_W": 2,
+        "h": 1,
+        "p_mod_8": 3,
+        "ok": true
+      },
+      "61": {
+        "H": 5,
+        "trace_W": 3,
+        "h": 6,
+        "p_mod_8": 5,
+        "ok": true
+      }
+    }
+  },
+  "all_pass": true
+}

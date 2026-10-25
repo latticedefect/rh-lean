@@ -1,0 +1,35 @@
+=== (a) the quasimodular anomaly: E_2's S-transform coefficient is 12 ===
+tau = 1.3000000000000000000000000000000000000000000000000000000000*I : E_2(-1/tau) - tau^2 E_2(tau), times 2 pi i / tau  =  12.0000000000
+the exact anomaly is 12 = Z_A ; deviation 2.21e-57
+second point tau = 0.21000000000000000000000000000000000000000000000000000000000 + 1.7000000000000000000000000000000000000000000000000000000000*I : anomaly = 12.00000000 + 2.566371501e-57*I (deviation 3.14e-57)
+weight of Delta = 12 = Z_A ; n_c * Z_A = 36 = their n'_0 ; both are the S-transform coefficients Ch16 records for phi_0
+BTV field content (n_1, n_1/2, n'_0, n_0) = (12, 48, 36, 0) ; the surgery counts are (12 core, 3*16 = 48 shed roots, n_c Z_A = 36)
+
+=== (b) the jitterbug: 8 rigid triangles, 6 flexing squares ===
+cuboctahedron vertices: 12 = Z_A ; edges 24 = 2 Z_A
+triangular faces: 8 = dim SU(3) ; square faces: 6 = Z_B
+square-face normals: [(-1.0, 0.0, -0.0), (0.0, -1.0, 0.0), (0.0, -0.0, -1.0), (-0.0, 0.0, 1.0), (-0.0, 1.0, -0.0), (1.0, -0.0, 0.0)]
+  -> the 3 coordinate axes with both signs: 3 x 2 = 6
+triangular-face normals are the 8 octant directions (+-1,+-1,+-1)/sqrt3: True ; count 8 = rank E8
+Euler check V - E + F = 12 - 24 + 14 = 2
+jitterbug coordination along the motion: 12 -> 6 -> 2 -> 0 (cuboctahedron -> octahedron -> 2D -> 1D -> point)
+
+=== (c) the Miller tripartition of the core, and the quark modes ===
+P0 = [1, 4, 7, 10]    size 4 ; internal edges 0 (independent set: True)
+P1 = [2, 3, 5, 13]    size 4 ; internal edges 0 (independent set: True)
+P2 = [6, 8, 9, 14]    size 4 ; internal edges 0 (independent set: True)
+  P0 <-> P1 : 6 edges
+  P0 <-> P2 : 5 edges
+  P1 <-> P2 : 5 edges
+total inter-plane edges 16 = sigma_1^2 = 16 : True
+the quark modes are orbit-b eigenvectors localised on these planes (Ch4 sec 4.6.8): 1D line defects on 2D planes in a 3D core
+
+=== (d) the higher orders ARE the Banach series ===
+alpha^-1 as a three-term series:
+  backbone (walk count minus frustration)      : 137.000000000000
+  + resolvent correction (the loop term)       : 0.0318750654043814
+  + vacuum digits (base-240 expansion)         : 0.00413309931935935
+  fixed point of the iteration                 : 137.035999084000  (CODATA 137.035999084(21))
+the tilt is a BACKBONE ONLY: n_s = 27/28 = 0.9642857142857143 ; no resolvent term and no digit term has been computed for it
+so 'there are no higher orders' was wrong: the higher orders are the same two structures, not yet run for n_s
+END 45

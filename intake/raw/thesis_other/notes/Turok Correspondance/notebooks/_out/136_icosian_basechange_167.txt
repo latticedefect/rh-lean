@@ -1,0 +1,40 @@
+B_Q finite ramification: [167]
+B_Q definite: True
+167 factorization in Q(sqrt(5)): 167
+2 factorization in Q(sqrt(5)): 2
+B_Q base change ramification (finite, real): ([], [Ring morphism:
+  From: Number Field in r5 with defining polynomial x^2 - 5 with r5 = 2.236067977499790?
+  To:   Algebraic Real Field
+  Defn: r5 |--> -2.236067977499790?, Ring morphism:
+  From: Number Field in r5 with defining polynomial x^2 - 5 with r5 = 2.236067977499790?
+  To:   Algebraic Real Field
+  Defn: r5 |--> 2.236067977499790?])
+Hamilton algebra ramification (finite, real): ([], [Ring morphism:
+  From: Number Field in r5 with defining polynomial x^2 - 5 with r5 = 2.236067977499790?
+  To:   Algebraic Real Field
+  Defn: r5 |--> -2.236067977499790?, Ring morphism:
+  From: Number Field in r5 with defining polynomial x^2 - 5 with r5 = 2.236067977499790?
+  To:   Algebraic Real Field
+  Defn: r5 |--> 2.236067977499790?])
+base change isomorphic to Hamilton/icosian algebra: True
+Norm((2)): 4
+rational T_2 valency: 3
+Q(sqrt(5)) T_(2) valency: 5
+golden polynomial for a_2: a^2 + a - 1
+inert base-change coefficient A_(2)=a_2^2-4 mod gold: -a - 3
+minimal polynomial of A_(2): y^2 + 5*y + 5
+minimal polynomial of normalized c_(2)=A_(2)/sqrt(N(2)): c^2 + 5/2*c + 5/4
+phase relation: if a_2/sqrt(2)=2*cos(theta), then A_(2)/2=2*cos(2*theta)
+scalar-extended Brandt trace-Gram determinant: -27889
+scalar-extended Brandt determinant ideal: (Fractional ideal (167))^2
+icosian trace-Gram determinant: -1/2*r5 - 3/2
+icosian determinant ideal: 1
+icosian determinant is a unit: True
+reduced discriminant ideals: scalar Brandt=(167), icosian=(1)
+discriminant index ideal forced under containment: Fractional ideal (167)
+absolute norm of that index ideal: 27889
+minimal polynomial candidate for alpha: X^4 + X^3 + 3*X^2 + 2*X + 4
+minimal polynomial candidate for beta=alpha^2: X^4 + 5*X^3 + 13*X^2 + 20*X + 16
+inverse formulas: a=-3-beta-4/beta; alpha=(beta+2)/a
+CHECKS PASSED: 81 / 81
+ALL EXACT ASSERTIONS PASSED

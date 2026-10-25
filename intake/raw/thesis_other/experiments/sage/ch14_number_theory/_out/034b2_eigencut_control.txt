@@ -1,0 +1,20 @@
+034b2: eigencut control at Lambda = 8  (window trace 2L||h||^2 per probe:
+       nu=4: 1.3947  nu=14: 1.0616  nu=25: 1.0637  nu=40: 1.0635
+       reference Z(nu):        nu=4: 0.0003  nu=14: 0.2105  nu=25: 0.3563  nu=40: 0.4921)
+
+  cut      | EBdim |  Delta(4)    Delta(14)   Delta(25)   Delta(40)
+------------------------------------------------------------------------
+  1e-01    |    79 | +0.014298  +0.185114  +0.350054  +0.472450
+  1e-02    |   272 | -0.000319  +0.000112  +0.000715  +0.002780
+  1e-03    |   387 | -0.000430  -0.000312  -0.000282  -0.000220
+  1e-04    |   393 | -0.000434  -0.000327  -0.000315  -0.000293
+  1e-05    |   425 | -0.000435  -0.000329  -0.000322  -0.000307
+  1e-06    |   518 | -0.000436  -0.000331  -0.000328  -0.000324
+  1e-08    |   686 | -0.000436  -0.000332  -0.000332  -0.000332
+  1e-10    |   754 | -0.000436  -0.000332  -0.000332  -0.000332
+
+READING: over-capture predicts Delta ~ 0 at loose cuts and a rise toward
+the FULL window trace as the cut guts the span — with NO intermediate
+regime matching the Z row (the arithmetic). If some cut DID reproduce Z
+across all four probes simultaneously, the span-projection object would
+deserve a second look at that calibration; record either way.

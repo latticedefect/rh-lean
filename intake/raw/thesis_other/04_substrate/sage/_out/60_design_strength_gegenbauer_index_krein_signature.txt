@@ -1,0 +1,90 @@
+==============================================================================
+(A) GEGENBAUER INDEX vs MYERS-PERRY SPIN COUNT vs LEFTOVER AXIS
+==============================================================================
+    n  lam=(n-2)/2  S_MP=(n-2)/2  equal  leftover  sum(2k+1)  (S+1)^2  equal
+    4            1             1   True         1          4        4   True
+    6            2             2   True         1          9        9   True
+    8            3             3   True         1         16       16   True
+   10            4             4   True         1         25       25   True
+   12            5             5   True         1         36       36   True
+   16            7             7   True         1         64       64   True
+   24           11            11   True         1        144      144   True
+   32           15            15   True         1        256      256   True
+   40           19            19   True         1        400      400   True
+   48           23            23   True         1        576      576   True
+normalization self-test (E8 degree-2 moment == 0): PASS
+
+==============================================================================
+(B) SPHERICAL DESIGN STRENGTH  (N_k = 0  <=>  k-design condition holds)
+==============================================================================
+
+-- E8  (n=8, |X|=240, n mod 24 = 8)
+   norm^2 = 8;  inner-product values = [-8, -4, 0, 4, 8]
+     k= 1   N_k =                            0   0
+     k= 2   N_k =                            0   0
+     k= 3   N_k =                            0   0
+     k= 4   N_k =                            0   0
+     k= 5   N_k =                            0   0
+     k= 6   N_k =                            0   0
+     k= 7   N_k =                            0   0
+     k= 8   N_k =                        3/143   NONZERO
+     k= 9   N_k =                            0   0
+     k=10   N_k =                            0   0
+   measured design strength t = 7   |   Venkov(n mod 24 = 8) = 7   |   match: True
+
+-- E8+E8  (n=16, |X|=480, n mod 24 = 16)
+   norm^2 = 8;  inner-product values = [-8, -4, 0, 4, 8]
+     k= 1   N_k =                            0   0
+     k= 2   N_k =                            0   0
+     k= 3   N_k =                            0   0
+     k= 4   N_k =                         1/85   NONZERO
+     k= 5   N_k =                            0   0
+     k= 6   N_k =                            0   0
+     k= 7   N_k =                            0   0
+     k= 8   N_k =                    529/96900   NONZERO
+   measured design strength t = 3   |   Venkov(n mod 24 = 16) = 3   |   match: True
+
+-- D16+  (n=16, |X|=480, n mod 24 = 16)
+   norm^2 = 2;  inner-product values = [-2, -1, 0, 1, 2]
+     k= 1   N_k =                            0   0
+     k= 2   N_k =                            0   0
+     k= 3   N_k =                            0   0
+     k= 4   N_k =                         1/85   NONZERO
+     k= 5   N_k =                            0   0
+     k= 6   N_k =                            0   0
+     k= 7   N_k =                            0   0
+     k= 8   N_k =                    529/96900   NONZERO
+   measured design strength t = 3   |   Venkov(n mod 24 = 16) = 3   |   match: True
+
+-- Leech  (n=24, |X|=196560, n mod 24 = 0)
+   construction self-check: |minimal vectors| = 196560 = 196560  OK
+   [Leech] base-point independence of <x0,y> distribution over 3 probes: True
+   norm^2 = 32;  inner-product values = [-32, -16, -8, 0, 8, 16, 32]
+     k= 1   N_k =                            0   0
+     k= 2   N_k =                            0   0
+     k= 3   N_k =                            0   0
+     k= 4   N_k =                            0   0
+     k= 5   N_k =                            0   0
+     k= 6   N_k =                            0   0
+     k= 7   N_k =                            0   0
+     k= 8   N_k =                            0   0
+     k= 9   N_k =                            0   0
+     k=10   N_k =                            0   0
+     k=11   N_k =                            0   0
+     k=12   N_k =                    19/747968   NONZERO
+     k=13   N_k =                            0   0
+     k=14   N_k =                            0   0
+   measured design strength t = 11   |   Venkov(n mod 24 = 0) = 11   |   match: True
+
+==============================================================================
+(C) KREIN SIGNATURE OF B_q(167)  (signs of the eigenvalues)
+==============================================================================
+   q  dim  pos  neg  zero  index    max|Im|
+   2   15    8    7     0      1   0.00e+00
+   3   15    9    6     0      3   0.00e+00
+   5   15    8    7     0      1   0.00e+00
+   7   15    8    7     0      1   0.00e+00
+  11   15    7    6     2      1   9.66e-17
+  13   15    8    7     0      1   0.00e+00
+
+saved -> _out/60_design_strength_gegenbauer_index_krein_signature.json

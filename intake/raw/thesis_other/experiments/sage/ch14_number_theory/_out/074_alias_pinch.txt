@@ -1,0 +1,40 @@
+==========================================================================
+074: ALIAS TOWERS (Part A) + THE PINCH TEST (Part B)
+==========================================================================
+
+[A] the alias identity  MA_q - MA = -(h/4)G + SUM_m ghat_e(2 pi m/h)
+   kink-sum identity: SUM_m (H - G/4)(h/2 pi m)^2 = (h^2/12)(H/2 - G/8)
+   [exact algebra: SUM 1/m^2 = pi^2/6 — the EM term IS the alias tails]
+   q=1.50  nu_1= 15.50  m_num=29  ||D||=6.3846e+00  ||resid||=3.392e-04 (rel 5.3e-05)  M-stab 2.5e-03  alias1 non-kink 3.373
+   q=1.20  nu_1= 34.46  m_num=13  ||D||=5.1409e+00  ||resid||=1.444e-04 (rel 2.8e-05)  M-stab 1.1e-03  alias1 non-kink 0.594
+   q=1.10  nu_1= 65.92  m_num= 6  ||D||=9.4056e-01  ||resid||=9.577e-05 (rel 1.0e-04)  M-stab 5.1e-04  alias1 non-kink 0.162
+   => P-A1 NOT met — read the table; P-A2: non-kink share 3.373 -> 0.594 -> 0.162 as the
+      tower climbs out of the class reach — the fake-zero towers
+      decouple as q -> 1, leaving the EM law (Thm 19.1).
+
+[B] THE PINCH TEST (comoving class: NUMAX fixed, K = floor(NUMAX ell/pi))
+   lam^2    K  dim   cond(G)   bottom(Q)     s1=vGv/vv  s2=vK2v/vv   q_max-1      lift@q=1.02
+       6.5   5   11   5.9e+02   +5.20e-13     1.0959      5.461       0.8259    +5.247e-03
+      25.0   9   19   1.1e+04   -1.44e-16     2.0745      3.654       4.4905    +1.015e-02
+     100.0  13   27   1.4e+05   -5.35e-16     1.6690     11.041       0.5738    +7.902e-03
+     400.0  17   35   1.4e+06   -5.44e-15     3.4387    105.124       0.1031    +1.359e-02
+    2500.0  22   45   2.0e+07   -1.37e-14     7.2306    437.872       0.0508    +2.149e-02
+   10000.0  26   53   1.5e+08   -2.55e-14     7.4756    233.938       0.1006    +2.936e-02
+
+   pinch trend: d log(q_max - 1)/d log lam = -0.758 on lam >= 10
+   VERDICT (registered rule): POLYNOMIAL PINCH (exponent -0.76) — lam-SCHEDULED certificates
+   with explicit schedule q(lam) = 1 + lam^{-0.76}; the transport
+   architecture survives, scheduled.
+   [032 note: bottom(Q) ~ 0 at these verified-height windows is the
+    known crushed family margin — context, not evidence. The s-ratios
+    and the pinch are transport geometry.]
+
+[JSON -> _out/074_alias_pinch.json]
+
+THE STANDING AFTER 074: the q-member's PSD lift has its spectral name —
+the discrete module's own zero towers, aliased through the class, with
+the EM law as their q -> 1 residue (Part A); and the transport's
+lam-uniformity is measured on the comoving class with the registered
+reading rule applied (Part B). 075 (the q-deformed deficiency
+compression, 034c machinery) inherits its architecture from the pinch
+verdict above.

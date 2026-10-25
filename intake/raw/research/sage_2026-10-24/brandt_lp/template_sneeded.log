@@ -1,0 +1,13 @@
+z0=0 target theta*_OpenAI  s_needed ~ 0.21550
+z0=0 target 5/6            s_needed ~ 0.10962
+z0=1/6 target theta*_OpenAI  s_needed ~ 0.53607
+z0=1/6 target 5/6            s_needed ~ 0.42936
+z0=1/3 target theta*_OpenAI  s_needed ~ 0.75764
+z0=1/3 target 5/6            s_needed ~ 0.70631
+z0=1/3 target 2/3            s_needed ~ 0.33190
+z0=1/2 target theta*_OpenAI  s_needed ~ 0.95764
+z0=1/2 target 5/6            s_needed ~ 0.90769
+z0=1/2 target 2/3            s_needed ~ 0.70205
+z0=1/2 target 1/2            s_needed ~ 0.23501
+runtime 248.8s
+sage template_sneeded.sage  249.32s user 1.07s system 98% cpu 4:13.39 total

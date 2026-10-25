@@ -1,0 +1,42 @@
+{
+  "active_brandt_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/BrandtData.lean",
+  "active_brandt_sha256": "006abf78e5f12c4d6a5e4ece8171220589920916b5aae81d99acefd0f6d96d55",
+  "checks": {
+    "all_HR_equal_167I": true,
+    "all_bounds_nonnegative": true,
+    "all_bounds_strictly_exclude_next_integer": true,
+    "all_hessians_symmetric": true,
+    "all_hom_basis_determinants_nonzero": true,
+    "all_lattice_norms_positive": true,
+    "all_norm_factorizations": true,
+    "all_scaled_inverse_diagonals_positive": true
+  },
+  "forms": 225,
+  "generated_lean_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HomShellData167.lean",
+  "generated_lean_sha256": "a62c932b29213d0dbc8213b1fe8008d1e76f190ff6ce0a1b85e72dad37b010a6",
+  "generator_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellLeanData.py",
+  "generator_sha256": "11a31a43ae0d9c5196d38684185b94be385c0b1a20819894916a4d58ec1561f0",
+  "lean_compilation": "not run",
+  "public_names": [
+    "normWeight",
+    "normDiagonal",
+    "hessian",
+    "scaledInverse",
+    "homBasis",
+    "latticeNorm",
+    "coordinateBound",
+    "hessian_symmetric",
+    "hessian_mul_scaledInverse",
+    "latticeNorm_pos",
+    "hessian_basis_factorization",
+    "scaledInverse_diagonal_pos",
+    "homBasis_det_ne_zero",
+    "coordinateBound_nonneg",
+    "coordinateBound_tight"
+  ],
+  "root_crosscheck_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellRootCheck.json",
+  "root_crosscheck_sha256": "957dac3b208730cf7bb6f7450ae81e125d6fe1653ee37cb1741ed78347f80246",
+  "schema": "September06HomShellLeanData/v1",
+  "source_export_path": "/Users/tbids/Projects/New Physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/verification/September06HomShellExport.json",
+  "source_export_sha256": "392f517792b7036c60fdde6a5f2b6b1252589c96720de47139a954fd242eee38"
+}

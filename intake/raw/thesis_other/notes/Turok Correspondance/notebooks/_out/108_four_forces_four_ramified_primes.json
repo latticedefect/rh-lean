@@ -1,0 +1,139 @@
+{
+ "ramified": {
+  "time cell (D=-4)": [
+   2
+  ],
+  "space cell (D=-3)": [
+   3
+  ],
+  "D=-7 cell": [
+   7
+  ],
+  "golden field (D=5)": [
+   5
+  ],
+  "D=-8 cell (kept)": [
+   2
+  ]
+ },
+ "loops_0": {
+  "D": -4,
+  "loops": [
+   1,
+   0,
+   2,
+   0,
+   0,
+   2
+  ],
+  "ramified": [
+   2
+  ],
+  "split": [
+   "5"
+  ],
+  "inert": [
+   "3",
+   "7"
+  ]
+ },
+ "loops_11": {
+  "D": -3,
+  "loops": [
+   0,
+   1,
+   0,
+   2,
+   0,
+   2
+  ],
+  "ramified": [
+   3
+  ],
+  "split": [
+   "7"
+  ],
+  "inert": [
+   "2",
+   "5"
+  ]
+ },
+ "loops_12": {
+  "D": -7,
+  "loops": [
+   2,
+   0,
+   0,
+   1,
+   2,
+   0
+  ],
+  "ramified": [
+   7
+  ],
+  "split": [
+   "2"
+  ],
+  "inert": [
+   "3",
+   "5"
+  ]
+ },
+ "loops_14": {
+  "D": -8,
+  "loops": [
+   1,
+   2,
+   0,
+   0,
+   2,
+   0
+  ],
+  "ramified": [
+   2
+  ],
+  "split": [
+   "3"
+  ],
+  "inert": [
+   "5",
+   "7"
+  ]
+ },
+ "a_2": {
+  "a": "a0",
+  "trace": -1,
+  "norm": -1,
+  "rational": false
+ },
+ "a_3": {
+  "a": "-a0 - 1",
+  "trace": -1,
+  "norm": -1,
+  "rational": false
+ },
+ "a_5": {
+  "a": "-1",
+  "trace": -2,
+  "norm": 1,
+  "rational": true
+ },
+ "a_7": {
+  "a": "a0 - 2",
+  "trace": -5,
+  "norm": 5,
+  "rational": false
+ },
+ "a_11": {
+  "a": "0",
+  "trace": 0,
+  "norm": 0,
+  "rational": true
+ },
+ "a_13": {
+  "a": "-a0 - 3",
+  "trace": -5,
+  "norm": 5,
+  "rational": false
+ }
+}

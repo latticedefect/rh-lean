@@ -1,0 +1,6 @@
+(a) n log(1 + x/n) at n = 2S = 6 : -1/864*x^4 + 1/108*x^3 - 1/12*x^2 + x    -> Gaussian scale 4S = 12
+(b) orders: {'|<S>| = |Stab(i)|': 4, '|<ST>| = |Stab(rho)|': 6, '|<(ST)^2>| = rot(rho)': 3, '|<-1>|': 2}  ; amalgam abelianisation |Z/4 x_{Z/2} Z/6| = 12  ; AHH: 2S = 6 , 4S = 12
+    S = 3 = |rot(rho)|: True  ; 2S = |Stab(rho)|: True  ; 4S = |SL2(Z)^ab|: True
+(c) AHH finite-spin two-term sum (1+x/6)^6 + (1-x/6)^6 = 1/23328*x^6 + 5/216*x^4 + 5/6*x^2 + 2   (even in x)
+    trace form Tr(phi^{2k}) = phi^{2k} + phi^{-2k} = L_{2k}: [3, 7, 18, 47, 123, 322]  (even under phi -> -1/phi)
+    parallel recorded: prograde/retrograde <-> matter/antimatter place; helicity flip x -> -x <-> Galois phi -> -1/phi. No equation between them is claimed.

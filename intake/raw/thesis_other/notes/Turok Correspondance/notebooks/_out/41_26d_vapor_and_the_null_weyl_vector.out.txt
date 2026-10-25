@@ -1,0 +1,33 @@
+=== (a) the Weyl vector of II_{25,1} ===
+space components 0..24 ; sum of squares = 4900 = 24*25*49/6 = 4900
+time component 70 ; 70^2 = 4900 ; rho^2 = sum k^2 - 70^2 = 0
+70 = q * S * b = 70 ; factorisation 2 * 5 * 7
+closed form: sum_{k=0}^{n} k^2 = n(n+1)(2n+1)/6 at n = 24 = 2 Z_A gives 4900 = (q S b)^2 = 4900
+named integers among the space components 0..24: [2, 3, 4, 5, 7, 8, 11, 12, 14, 15, 18, 24]
+
+--- reflections in norm-(-2) vectors are isometries: rho^2 = 0 is preserved by the whole Weyl group ---
+rho^2 = 0
+norm-(-2) vectors constructed and applied: 400 ; every reflection left rho^2 = 0: True
+(a reflection is an isometry of the form, so this is a theorem; the check exhibits it)
+
+=== (b) the smooth/rough split at each cascade rung ===
+rung d   wt k  lattice                        theta    dim M_k    dim S_k
+     8      4       E8                           E4          1          0
+    16      8 E8+E8 / D16+             E4^2 = E8-series          1          0
+    24     12    Leech      E12 - (65520/691) Delta          2          1
+    32     16     BW32       E16 - (16320/3617) f16          2          1
+     4      2  B2(167)           level-167 weight 2         15         14
+matter (cuspidal) count by rung: d=4: 14 ; d=8: 0 ; d=16: 0 ; d=24: 1 (Delta) ; d=32: 1 (E4*Delta)
+=> matter at the two ends, pure Eisenstein vacuum in the middle rungs d = 8, 16
+Delta = E4*Delta check at d=32: dim S_16 = 1 and its basis q-expansion starts q + 216*q^2 - 3348*q^3 + O(q^4)
+
+=== (c) equal-spin Myers-Perry axis counts floor((d-1)/2) ===
+     d     axes  framework
+    26       12        Z_A
+    24       11     beta_0
+    16        7          b
+     8        3        n_c
+     4        1          -
+steps down the cascade: [1, 4, 4, 2]
+rank II_{25,1} = 26 = 2 Z_A + q = 26 ; II_{25,1} = Leech + II_{1,1} (Conway: its fundamental roots ARE the Leech lattice)
+END 41

@@ -1,0 +1,1873 @@
+                                                                     The Big Bang, CPT, and Neutrino Dark Matter
+                                                                              Latham Boyle1 , Kieran Finn1,2 and Neil Turok1
+                                                                                  1
+                                                                                      Perimeter Institute for Theoretical Physics,
+                                                                                        Waterloo, Ontario, Canada, N2L 2Y5
+                                                                                         2
+                                                                                           School of Physics and Astronomy,
+                                                                                               University of Manchester
+                                                                                              Manchester, UK, M13 9PL
+                                                                                                 (Dated: March 2019)
+                                                          We investigate the idea that the universe before the Big Bang is the CP T reflection of the universe
+                                                       after the bang, both classically and quantum mechanically, so that the universe does not sponta-
+                                                       neously violate CP T . We show how CP T symmetry selects a preferred vacuum state for quantum
+                                                       fields on a CP T -invariant cosmological background spacetime. The universe before the bang and the
+
+
+
+
+arXiv:1803.08930v2 [hep-ph] 22 Jan 2022
+                                                       universe after the bang may be viewed as a universe/anti-universe pair, emerging directly into the
+                                                       hot, radiation-dominated era we observe in our past. This, in turn, leads to a remarkably economical
+                                                       explanation of the cosmological dark matter. With no additional fields beyond Einstein gravity and
+                                                       the standard model of particle physics (including right-handed neutrinos), a Z2 symmetry stabilizes
+                                                       one of the right-handed neutrinos. We calculate its abundance in detail and show that, in order
+                                                       to match the observed dark matter density, its mass must be 4.8 × 108 GeV. We obtain several
+                                                       further predictions, including: (i) that the three light neutrinos are majorana; (ii) that one of these
+                                                       is exactly massless; and (iii) that, in the absence of an epoch of cosmic inflation, there should be no
+                                                       primordial, long-wavelength gravitational waves. We also briefly discuss the natural origin of the
+                                                       matter-antimatter asymmetry within this picture and possibilities for explaining the cosmological
+                                                       perturbations.
+
+
+                                                           I.   INTRODUCTION                                 matical consequences of CP T symmetry for both bosonic
+                                                                                                             and fermionic fields living on an FRW background with
+                                                                                                             time-reversal symmetry. Our treatment significantly ex-
+                                             Cosmological observations indicate the universe to be           tends the standard treatment of CP T symmetry from
+                                          astonishingly simple on the largest accessible scales [1–5].       Minkowski spacetime [36] to FRW backgrounds. In par-
+                                          To an excellent approximation, we infer that, seconds af-          ticular, we identify a CP T -invariant vacuum on FRW
+                                          ter the Big Bang, the universe was accurately described            which generalizes the usual CP T -invariant Minkowski
+                                          by a spatially-flat, radiation-dominated FRW metric with           vacuum. Fascinatingly, for late time observers like us,
+                                          small gaussian, adiabatic, scalar, growing perturbations           this vacuum is not empty but has a finite density of par-
+                                          with an almost scale-invariant power spectrum. So far,             ticles. Thus, imposing CP T symmetry on the universe
+                                          there is no evidence for primordial vector or tensor per-          results in a new “production mechanism” for cosmolog-
+                                          turbations or cosmic defects. The simplicity of the large-         ical dark matter, allowing the minimal standard model
+                                          scale universe is commonly interpreted as evidence for a           (including right handed neutrinos) to explain the dark
+                                          prior epoch of accelerated expansion called inflation [6–          matter without the need for any additional fields.
+                                          12]. However, inflationary models introduce a great deal
+                                                                                                                In Minkowski spacetime, the natural vacuum is unique
+                                          of freedom which we would prefer to avoid. In this pa-
+                                                                                                             and unambiguous – it is the one that respects the
+                                          per, and a companion letter [13], we shall investigate a
+                                                                                                             Minkowski isometries (more precisely: spacetime transla-
+                                          different possibility: that some aspects, at least, of the
+                                                                                                             tions, Lorentz transformations, and CP T ). But in a more
+                                          simple structure and content of the early universe may
+                                                                                                             general curved spacetime, the choice of vacuum becomes
+                                          in fact be explained by CP T symmetry, believed to be
+                                                                                                             ambiguous. Different observers (e.g. inertial observers
+                                          a fundamental symmetry of the laws of nature. Among
+                                                                                                             in different parts of the spacetime) will, in general, de-
+                                          other things, we shall describe in detail a remarkable con-
+                                                                                                             fine different, inequivalent vacua so that the zero particle
+                                          sequence of this hypothesis, namely a highly economical
+                                                                                                             state according to one observer will contain particles ac-
+                                          new explanation for the cosmological dark matter.
+                                                                                                             cording to a different observer [25, 26].[77] In particular,
+                                             Our starting point is a simple observation. In the hot,         in an ordinary FRW spacetime, the isometries (spatial
+                                          radiation-dominated era the background metric is simply            translations, spatial rotations, and parity) are not enough
+                                          gµν ∝ τ 2 ηµν , where ηµν is the Minkowski metric and τ            to determine a preferred vacuum, and observers at differ-
+                                          is the conformal time. In addition to the usual cosmo-             ent epochs will disagree. But, as we explain below, once
+                                          logical (FRW) isometries, this metric has an additional            we follow our own cosmological background through the
+                                          isometry under τ → −τ , i.e., time reversal symmetry T.            Bang, endowing it with an extra isometry (time reversal),
+                                          We interpret this as a clue that the state of the universe         we are led to a preferred vacuum that respects the full
+                                          (i.e. the spacetime itself as well as the quantum state of         isometry group of the background (more precisely: spa-
+                                          the QFT on that spacetime) might actually respect CP T             tial translations, spatial rotations and CP T ). In other
+                                          symmetry. In this paper, we explore the general mathe-             words: it becomes possible to adopt the natural hypoth-
+                                                                                                                                2
+
+esis that the state of our universe does not spontaneously          features of our universe. Rather than adding fields, we
+violate CP T : this simple hypothesis is satisfied by the           impose symmetries: CP T , local scale invariance, and a
+background, and also selects a state for the quantum                discrete Z2 (to stabilize the dark matter neutrino).
+fields on that background.                                             In this paper, we analytically extend the metric across
+    Assuming spatial homogeneity for the moment, let                the bang. In a recent follow-up paper [33], we also analyt-
+nj (t, p, h) denote the momentum space distribution func-           ically extend it across the (de-Sitter-like) future bound-
+tion of particles of species j and helicity h; and let              ary of the spacetime; we show that, if we take the sym-
+ncj (t, p, h) denote the distribution function for the cor-         metries and complex analytic structure of this maximally
+responding anti-particles. Under CPT, we have:                      extended spacetime seriously, and demand that the fields
+            C              P                 T
+                                                                    living on the spacetime respect this structure, then we are
+              → ncj (t, p, h) −
+ nj (t, p, h) −               → ncj (t, −p,−h) −
+                                               → ncj (−t, p,−h).    forced to impose a reflecting boundary condition at the
+                                                              (1)   bang, but no such boundary condition at future infinity.
+So CPT invariance implies that the cosmological distri-             This, in turn, explains several observed properties of the
+bution functions satisfy                                            primordial perturbations, provides a simple new and fun-
+                                                                    damental explanation for the observed arrow of time, i.e.,
+                 nj (t, p, h) = ncj (−t, p, −h).             (2)    the fact that entropy increases as we get further from the
+In other words, the density of particles of species j               bang, and suggests a new proposal for the wavefunction
+with momentum p and helicity h at time t after the                  of the universe. Here we add that the two-sheeted pic-
+bang equals the density of the corresponding anti-particle          ture of spacetime obtained in [33] provides an important
+species with momentum p and helicity −h at time −t be-              theoretical underpinning for the CPT-symmetric vacuum
+fore the bang. Thus, if the universe after the bang has a           state advocated in the present paper: if the matter fields
+slight excess of matter, the universe before the bang has a         respect the symmetry of the extended spacetime under
+slight excess of anti-matter (see [27] for an early thought         swapping the two sheets, their vacuum should too.
+in this direction). Moreover, as explained in a companion              At this stage of our understanding of a CP T -
+paper [13], density perturbations grow as we get further            symmetric universe, we do not claim to fully explain the
+from the bang in either direction, and hence the physi-             homogeneity, isotropy and flatness of the universe, nor
+cal (thermodynamic) arrow of time points away from the              the power spectrum of the primordial density perturba-
+bang in both directions (to the future and past). Recall-           tions, although steps toward all of these questions are
+ing the Stueckelberg interpretation of an anti-particle as          taken in [13, 33, 34].
+a particle running backward in time [28–30], we are natu-              The outline of this paper is as follows. In Section 2, as a
+rally led to reinterpret our CP T -symmetric universe as a          warm-up, we construct the CPT invariant vacuum state
+universe/anti-universe pair, emerging from nothing [13]!            for a complex scalar field on a time-reversal-symmetric
+   Now, if we assume that the matter fields in the universe         FRW background. In Section 3, we then construct the
+are described by the standard model of particle physics             CPT invariant vacuum state for a spin 1/2 fermion field.
+(including a right-handed neutrino in each generation),             A surprising new wrinkle appears here (which, as far
+then there is only one possible dark matter candidate –             as we are aware, has not been previously noticed): the
+namely, one of the right-handed (sterile) neutrinos. Ordi-          fermion’s effective mass µ(τ ) (in Minkowski gauge) may
+narily, in the same limit that this particle becomes stable,        be either an even or odd function of τ . This leads to two
+it also becomes decoupled from all of the other particles           different flavors of time-reversal symmetry in the fermion
+in the standard model, and hence is not produced by                 sector: the one that is found in QFT textbooks, and the
+the thermal bath in the early universe. But in our pic-             one that is actually relevant to cosmology. In Sections 4
+ture, it is still produced gravitationally: the mere fact           and 5, we apply these ideas to the standard model of par-
+that the universe is in the CP T -invariant state implies           ticle physics and point out how they yield a new explana-
+that this neutrino has a non-zero abundance (according              tion for the observed dark matter. More specifically, we
+to late-time observers like us). We show that this parti-           show: (i) that one of the three right-handed neutrinos be-
+cle accounts for the observed dark matter if its mass is            comes a good dark matter candidate; (ii) that if its mass
+4.8 × 108 GeV. The other two heavy neutrinos are unsta-             is 4.8×108 GeV, its abundance matches the presently ob-
+ble and decay in the early universe. Their decays can nat-          served dark matter abundance; (iii) that this dark matter
+urally produce the observed matter/anti-matter asymme-              candidate is automatically ultra-cold, with perturbations
+try via the usual leptogenesis mechanism [31, 32]. This             that are automatically adiabatic (in agreement with ob-
+line of thought also makes other observable predictions.            servations); (iv) that this perspective also gives a new
+Here we mention three: (i) that the three light (active)            view of the cosmic matter/anti-matter asymmetry; and
+neutrinos are Majorana; (ii) that the lightest neutrino is          (v) that this line of reasoning also makes three other pre-
+massless; and (iii) that (in the absence of an inflation-           dictions (about the neutrino sector and about primordial
+ary epoch prior to the radiation era) no long-wavelength            gravitational waves) which will be tested by forthcoming
+primordial gravitational waves are generated.                       experiments. In Section 6, we summarize our results, and
+   We think this scenario provides an appealing and very            discuss interesting connections to other theoretical ideas
+economical new picture which explains a number of key               and experimental tests as well as topics for future work.
+                                                                                                                        3
+
+    II.   CP T INVARIANT VACUUM IN FRW:                          We would like to expand the field ϕ(x) in a basis of
+                  SCALAR FIELD                                 solutions of Eq. (6). Let us consider how the various
+                                                               symmetries of the FRW background effect this expansion:
+  In this section we warm up with a scalar field. Our
+                                                                  • Spatial translations. Because of the spatial trans-
+treatment will be slightly pedantic at points to prepare
+                                                                    lation invariance, we can take the solutions to be
+for the analogous but somewhat subtler spinor story in
+                                                                    spatial fourier modes: ϕ(x, τ ) = ϕ(p, τ )eipx . Pass-
+the next section.
+                                                                    ing to fourier space, the equation of motion (6) be-
+                                                                    comes
+                   A.     The in/out bases
+                                                                         ϕ′′ + (p2 + µ2 )ϕ = 0      (p ≡ |p|).        (8)
+  Consider a flat FRW background:
+                                                                  • Charge conjugation. Since (8) is a second order
+                     2     2         2
+                   ds = a (τ )[−dτ + dx ]      2
+                                                         (3)        equation, there are two linearly independent so-
+                                                                    lutions per wavenumber p. We can take these
+and a complex scalar field Φ with mass m > 0 on this                two solutions to be the (positive frequency) so-
+background. (The case of a real scalar field can be han-            lution ϕ(p, x) = u(p, τ )eipx and its charge con-
+dled by a straightforward specialization of the following           jugate (negative frequency) solution ϕc (p, x) =
+analysis.) Note: throughout this paper, we will use co-             u∗ (p, τ )e−ipx , and expand the field as follows
+ordinates x = (τ, x) where τ is the conformal time and x
+                                                                                      d3 p
+                                                                                Z
+is the comoving spatial coordinate. The Lagrangian is                   ϕ(x) =             [a(p)ϕ(p, x)
+             √                                                                     (2π)3
+        L = −g − g µν (∂µ Φ)† (∂ν Φ) − m2 Φ† Φ
+                                                 
+                                                     (4a)                                    +b†(p)ϕc (p, x)
+                                                                                                            
+                                                                                                                      (9a)
+           = (ϕ′ )† (ϕ′ ) − (∇ϕ)† (∇ϕ) − µ2 ϕ† ϕ        (4b)                    Z
+                                                                                      d3 p 
+                                                                              =              a(p)u(p, τ )e+ipx
+                                                                                    (2π)3
+where, for convenience, in the second line we have intro-
+                                                                                             +b†(p)u∗(p, τ )e−ipx .
+                                                                                                                 
+duced the Weyl invariant scalar field ϕ = ϕ(x, τ ) and its                                                            (9b)
+effective mass squared µ2 = µ2 (τ ):
+                                                                    Note that we have written b† instead of b∗ , in an-
+          ϕ ≡ aΦ         and     µ2 ≡ (am)2 − a′′ /a.    (5)        ticipation of quantization below.
+
+From here we obtain the equation of motion                        • Time translations. Because FRW does not have
+                                                                    time-translation symmetry, the ingoing (early time)
+                    ϕ′′ − ∇2 ϕ + µ2 ϕ = 0,               (6)        and outgoing (late time) observers will generally
+                                                                    disagree about which solutions have "positive fre-
+where a prime denotes d/dτ . Because of the FRW sym-                quency", and so they will perform the mode expan-
+metry of the background, if ϕ(x, τ ) is a solution of (6),          sion (9b) in two different ways:
+so is:
+                                                                                  d3 p 
+                                                                              Z
+   • its spatial translation                                          ϕ(x) =            a (p)u± (p, τ )e+ipx
+                                                                                 (2π)3 ±
+                                                                                                                 i
+                   ϕy (x, τ ) ≡ ϕ(x + y, τ ),           (7a)                             +b†± (p)u∗± (p, τ )e−ipx . (10)
+
+   • its spatial rotation                                           Here the "−" and "+" subscripts correspond to the
+                                                                    ingoing and outgoing observers, respectively. The
+                   ϕR (x, τ ) ≡ ϕ(Rx, τ ),              (7b)        ingoing and outgoing bases are fixed by taking the
+                                                                    positive frequency modes u± (p, τ ) to satisfy the
+   • its charge conjugate                                           boundary conditions
+
+                   ϕc (x, τ ) ≡ ϕ∗ (x, τ ),
+                                                                                               " Z              #
+                                                        (7c)                        1               τ
+                                                                    u± (p, τ ) → p          exp −i ω(p, τ̃ )dτ̃   (11)
+                                                                                  2ω(p, τ )        ±τ0 (p)
+   • its parity reverse
+                                                                    as τ → ±∞, where ω(p, τ ) > 0 is the positive root
+                   ϕp (x, τ ) ≡ ϕ(−x, τ ),              (7d)        of ω 2 ≡ p2 + µ2 , while τ0 (p) is arbitrary, and may
+                                                                    be fixed for convenience (we return to this point in
+   • and (if a2 and hence µ2 is an even function of τ )             Subsection II C).
+     its time reverse
+                                                                  • Spatial rotations. Since we have chosen a boundary
+                   ϕt (x, τ ) ≡ ϕ∗ (x, −τ ).            (7e)        condition (11) that respects the spatial rotational
+                                                                                                                                  4
+
+        invariance of the equation of motion (8), it follows               (where C is unitary and ξc is the associated charge
+        that the solution u± (p, τ ) is independent of the di-             conjugation phase) implies that the creation and
+        rection of p                                                       annihilation operators in (10) transform like
+
+                     u± (p, τ ) = u± (p, τ ).                 (12)                    Ca± (p)C −1 = ξc∗ b± (p),                (20a)
+                                                                                      Cb†± (p)C −1   =    ξc∗ a†± (p).         (20b)
+   • Parity. If ϕ(x) = u± (p, τ )eipx is an outgoing (in-
+     going) positive frequency solution with momentum                   • P : Eq. (13) along with the requirement that ϕ
+     p, then ϕp (x) is another outgoing (ingoing) positive                should transform under parity like
+     frequency solution with momentum −p: ϕp (x) ∝
+     u± (−p, τ )ei(−p)x . Thus u± (p, τ ) ∝ u± (−p, τ ) and,                            P ϕ(x)P −1 = ξp∗ ϕp (x),                (21)
+     in particular, (11) implies
+                                                                           (where P is unitary and ξp is the associated parity
+                    u± (p, τ ) = u± (−p, τ ).                 (13)         phase) implies that the creation and annihilation
+                                                                           operators in (10) transform like
+        In the scalar case, this parity constraint is redun-
+        dant: it is already implied by (12).                                        P a± (p)P −1 = ξp∗ a± (−p),                (22a)
+   • Time reversal. If a2 (τ ) is an even function of                                P b†± (p)P −1   =   ξp∗ b†± (−p).         (22b)
+     τ and ϕ(x) = u± (p, τ )eipx is an outgoing (ingo-
+     ing) positive frequency solution with momentum                     • T : Eq. (14) plus the requirement that ϕ should
+     p, then ϕt (x) is an ingoing (outgoing) positive                     transform under time-reversal like
+     frequency solution with momentum −p: ϕt (x) ∝
+     u∓ (−p, τ )ei(−p)x . Thus u∗± (p, −τ ) ∝ u∓ (−p, τ )                               T ϕ(x)T −1 = ξt∗ ϕ∗t (x),               (23)
+     and, in particular, (11) implies                                      (where T is anti-unitary and ξt is the associated
+                   u∗± (p, −τ ) = u∓ (−p, τ ).                (14)         time-reversal phase) implies that the creation and
+                                                                           annihilation operators in (10) transform like
+                                                                                     T a± (p)T −1 = ξt∗ a∓ (−p),               (24a)
+   B.     Canonical quantization in the in/out bases
+                                                                                     T b†± (p)T −1   =   ξt∗ b†∓ (−p).         (24b)
+ To quantize, we take the field ϕ (10) and its conjugate
+momentum
+                                                                        C.    Transformation between the in/out bases
+                          ∂L
+                       π=     = (ϕ′ )†                        (15)
+                          ∂ϕ′                                          The spatial translation invariance of (6) implies that
+                                                                     an ingoing solution with spatial dependence eipx must
+to satisfy the canonical commutation relations
+                                                                     evolve into an outgoing solution with spatial depen-
+ [ϕ(x, τ ), π(y, τ )] = iδ(x − y)     (all others vanish). (16)      dence eipx . Thus, the ingoing positive frequency so-
+                                                                     lution u− (p, τ )eipx must be a linear combination of
+If we note that the mode functions u± (p, τ ) satisfy the            the outgoing positive and negative frequency solutions
+normalization condition                                              u+ (p, τ )eipx and u∗+ (−p, τ )eipx .
+                                                                       Recalling, from Eq. (12), that u± (p, τ ) = u± (p, τ ), we
+   u± (p, τ )u∗± ′ (p, τ ) − u∗± (−p, τ )u± ′ (−p, τ ) = i,   (17)   can write this linear combination as follows:
+we can check that the canonical commutation relations                         u− (p, τ ) = α(p)u+ (p, τ ) + β(p)u∗+ (p, τ ).    (25)
+(16) are equivalent to the standard commutation rela-
+tions for creation and annihilation operators:                       The time-reversal condition (14) then implies that
+                                                                     |α(p)|2 − |β(p)|2 = 1 and that β(p) is imaginary. Then,
+     [a± (p), a†± (q)] = [b± (p), b†± (q)] = δ(p − q)         (18)   adjusting the choice of τ0 (p) in (11) adjusts u± (p, τ ) →
+                                                                     e±iχ(p) u± (p, τ ), and we use this freedom to phase-rotate
+(all others vanish). The interpretation is that a† (p) cre-          α(p) to make it real and non-negative. Putting this all
+ates a particle with momentum p while b† (p) creates the             together, we can write
+corresponding anti-particle with momentum p.
+  Now let us see how these operators transform under C,               α(p) = cosh[λ(p)]        and        β(p) = i sinh[λ(p)], (26)
+P and T (see Ref. [36]):
+                                                                     where λ(p) is real. Now if we substitute (25) into (10),
+   • C: The requirement that ϕ should transform under                we see that the Bogoliubov transformation
+     charge conjugation like                                                                                  
+                                                                                    a+ (+p)             a− (+p)
+                                                                                               = B(p)                    (27)
+                    Cϕ(x)C −1 = ξc∗ ϕc (x)                    (19)                  b†+ (−p)            b†− (−p)
+                                                                                                                                  5
+
+between the "in" operators (a− and b− ) and the "out"          provided the mode functions satisfy the Wronskian nor-
+operators (a+ and b+ ) is encoded in the Bogoliubov ma-        malization condition
+trix
+                                                                  u(p, τ )u∗′ (p, τ ) − u∗ (−p, τ )u′ (−p, τ ) = i.           (35)
+                    cosh λ(p)    −i sinh λ(p)
+        B(p) =                                  .   (28)
+                 +i sinh λ(p)       cosh λ(p)                     Now, we can re-express the solution u(p, τ )eipx as
+   The Bogoliubov transformation (27) makes sense phys-        a linear combination of either the ingoing solutions,
+ically. Since the (FRW) background breaks neither inter-       u− (p, τ )eipx and u∗− (−p, τ )eipx , or the outgoing solu-
+nal U (1) invariance, nor spatial translational invariance,    tions, u+ (p, τ )eipx and u∗+ (−p, τ )eipx . Since u(p, τ ) =
+the Bogoliubov transformation should "conserve" charge         u(p, τ ) and u± (p, τ ) = u± (p, τ ), we can write these linear
+and spatial momentum: i.e. the "out" operator a+ (p)           combinations as follows
+(which annihilates a particle of momentum p) can only
+be a linear combination of the "in" operator a− (p) (which           u(p, τ ) = α± (p)u± (p, τ ) + β± (p)u∗± (p, τ ).           (36)
+also annihilates a particle of momentum p) and the "in"
+                                                               If we substitute (36) into (9b) and compare to (10), we
+operator b†− (−p) (which creates an anti-particle of mo-       see that the Bogoliubov transformations
+mentum −p).
+   The function λ(p) measures the physical "offset" be-                     
+                                                                              a± (+p)
+                                                                                                  
+                                                                                                     a (+p)
+                                                                                                            
+tween the operators {a− , b− } that annihilate the "in"                                  = B ± (p)                (37)
+                                                                              b†± (−p)               b†(−p)
+vacuum |0− i and the operators {a+ , b+ } that annihilate
+the "out" vacuum |0+ i:                                        from the operators {a, b}, to the "in" or "out" operators,
+              a− (p)|0− i = b− (p)|0− i = 0,           (29a)   {a− , b− } or {a+ , b+ }, are described, respectively, by the
+                                                               Bogliubov matrices B− and B+ :
+              a+ (p)|0+ i = b+ (p)|0+ i = 0.           (29b)
+                                                                                                       ∗
+                                                                                                            
+Unless λ(p) vanishes for all p, the "in" and "out" vacua                                   α± (p)    β±  (p)
+                                                                              B± (p) ≡                         .        (38)
+are inequivalent: e.g. the "out" observer’s number oper-                                   β± (p)    α∗± (p)
+ator a†+ (p)a+ (p) will have non-zero expectation value in
+the "in" observer’s vacuum |0− i, and vice versa. In this      Note that B+ and B− must obey the following three con-
+case, even if the background is invariant under CP T , the     straints:
+corresponding "in" and "out" vacua are not:                       1. First, compatibility between the commutation re-
+                   CP T |0− i ∝ |0+ i,                 (30a)         lations (18) and (34) imply
+                   CP T |0+ i ∝ |0− i.                 (30b)                           Det[B± (p)] = 1.                        (39a)
+
+         D.    CP T invariant bases and vacua                     2. Second, compatibility between the time-reversal
+                                                                     constraints (14) and (33) imply
+   We have seen that the "in" and "out" vacua |0+ i and                                          ∗
+                                                                                       B− (p) = B+ (p).                        (39b)
+|0− i are not CP T invariant. In this subsection we con-
+struct all the vacua that are CP T invariant.
+   Ultimately, it was the requirement (11) that the basis         3. Third, the map B(p) in Eq. (28), from the "in" op-
+modes u have purely positive frequency (in either the                erators {a− , b− } to the "out" operators {a+ , b+ },
+far past or the far future) that forced us to introduce              can be re-expressed in terms of B+ and B− as fol-
+two inequivalent bases ("in" and "out") – and hence two              lows
+inequivalent vacua (|0− i and |0+ i) – that are swapped by                                       −1
+CP T . To construct bases and vacua that are preserved                             B(p) = B+ (p)B−  (p).                       (39c)
+by CP T , we must give up this requirement. We replace
+the two expansions (10) by the single expansion (9b),          The most general solution for B± satisfying these three
+while the conditions (12), (13) and (14) are replaced by       constraints is
+                 u(p, τ ) = u(p, τ ),                   (31)                       B± (p) = B̂± (p)B0 (p)                       (40)
+                 u(p, τ ) = u(−p, τ ),                  (32)
+                 u(p, τ ) = u∗ (−p, −τ ).               (33)   where
+                                                                                   "                                   #
+   Once again, the canonical equal-time commutation re-                                  cosh λ(p)
+                                                                                                2       ∓i sinh λ(p)
+                                                                                                                  2
+                                                                       B̂± (p) ≡                                           ,   (41a)
+lations (16) are equivalent to the usual commutation re-                               ±i sinh λ(p)
+                                                                                                2          cosh λ(p)
+                                                                                                                  2
+lations for creation and annihilation operators                                                                
+                                                                                       cosh η(p)      sinh η(p)
+                                                                       B0 (p) ≡                                   .            (41b)
+    [a(p), a† (q)] = [b(p), b† (q)] = (2π)3 δ(p − q)    (34)                           sinh η(p)      cosh η(p)
+                                                                                                                                6
+
+Here λ(p) and η(p) are real-valued functions. Once we                      E.    The preferred CP T invariant vacuum
+specify a cosmological background, λ(p) is a fixed func-
+tion (determined by the cosmological background, as de-                 In this subsection we show that, among the CP T -
+scribed in the previous Subsection), but η(p) is a free              invariant vacua |0η i on an time-reversal-symmetric FRW
+function (which may be chosen arbitrarily).                          background, one particular vacuum is preferred: the
+   It is straightforward to check that, if the matrices              η = 0 vacuum |00 i. This is again similar to the situa-
+B± (p) have this form, then the operators {a, b} trans-              tion in de Sitter space where, among the de Sitter invari-
+form under C, P and T as follows:                                    ant vacua (the α vacua), one is preferred (the "Bunch-
+  Ca(p)C −1 = ξc∗ b(+p),        Cb† (p)C −1 = ξc∗ a† (+p),           Davies" vacuum).
+  P a(p)P −1 = ξp∗ a(−p),       P b† (p)P −1 = ξp∗ b† (−p), (42)        Here are two simple arguments that both lead us to
+  T a(p)T −1 = ξt∗ a(−p),       T b† (p)T −1 = ξt∗ b† (−p),          the preferred vacuum |00 i:
+
+where ξc , ξp and ξt are the C, P and T phases introduced               • First, consider the quantity h0η |a†± (p)a± (p)|0η i –
+above in Subsection II B. In what follows we can choose                   i.e. the expectation value of the number opera-
+ξc ξp ξt = 1 (see Eq. 5.8.4 in Ref. [36]). Note that the                  tor for particles of momentum p, according to an
+operators C, P and T commute, and that C and P are                        asymptotic observer (long before or long after the
+unitary, while T is anti-unitary. This means that C and                   bang), assuming that the universe is in the CP T -
+P are linear, while T is anti-linear; and, in all three cases,            invariant vacuum state |0η i. Using Eqs. (37, 40),
+the adjoint of the operator is equal to its inverse. Thus,                we find
+from the relations (42) we may infer, for example, that
+T b(p)T −1 = ξt b(−p), etc.                                                h0η |a†± (p)a± (p)|0η i = (2π)3 δ(0)|β± (p)|2     (47)
+   Thus, if we define |0η i to be the state that is annihi-
+lated by all of the annihilation operators a(p) and b(p):                  where
+              a(p)|0η i = b(p)|0η i = 0       (∀ p)           (43)                            cosh[2η(p)]cosh[λ(p)] − 1
+                                                                                |β± (p)|2 =                             .    (48)
+                                                                                                          2
+the relations (42) imply [CP T ]a(p)[CP T ]−1 ∝ b(p) and
+[CP T ]b(p)[CP T ]−1 ∝ a(p), so that this vacuum is, in-                   Dividing out the uninteresting divergence δ(0)
+deed, CP T -invariant:                                                     coming from the infinite spatial volume, we see
+                        CP T |0η i ∝ |0η i.                   (44)         that on a given FRW background spacetime (i.e.
+                                                                           for fixed λ), the number density of particles (ac-
+We have written the vacuum |0η i with a subscript "η"                      cording to an asymptotic observer) is minimized
+to emphasize that each choice for the free function η(p)                   when η(p) = 0.
+defines a different, inequivalent, CP T -invariant vacuum.
+   This is similar to the situation in de Sitter space: when            • Second, consider the quantity h0η |H|0η i – i.e. the
+one looks for a vacuum that respects the full symmetry                    expectation value of the Hamiltonian H, according
+of de Sitter, one finds that the answer is not unique –                   to an asymptotic observer, assuming the universe
+instead, there are a family of such vacua (the so-called                  is in the CP T -invariant vacuum state |0η i. From
+α-vacua [37]). Similarly, in an FRW spacetime with time-                  (4a) we first obtain the Hamiltonian
+reversal symmetry, when we look for a vacuum that re-                        Z
+spects the full symmetry of the background (and, in par-
+                                                                                   h                                i
+                                                                        H = d3 x (ϕ′ )† (ϕ′ ) + (∇ϕ)† (∇ϕ) + µ2 ϕ† ϕ , (49)
+ticular, that respects CP T ) we find that the answer is
+not unique – instead, there are a family of such vacua
+(the η-vacua constructed above).                                           and then, using Eqs. (9b, 11, 36, 40), we find that
+   We end this subsection by giving the CP T -invariant                    asymptotically (as τ → ±∞) h0η |H|0η i is given by
+mode functions u(p, τ ) explicitly. In the special case                             Z             h                     i
+where η = 0, the corresponding CP T -invariant mode                            δ(0) d 3 p ω(p, τ ) |α± (p)|2 + |β± (p)|2 (50a)
+function u0 (p, τ ) is neatly expressed in terms of the "in"                        Z
+and "out" mode functions u− and u+ as follows:
+                                                                            = δ(0) d 3 p ω(p, τ )cosh[2η(p)]cosh[λ(p)] . (50b)
+                         1
+   u0 (p, τ ) =                  [u+ (p, τ ) + u− (p, τ )].   (45)
+                  2 cosh[λ(p)/2]                                           Once again, after dividing out δ(0), we see that on
+As we will see in Subsection II E, u0 (p, τ ) is the preferred             a given FRW background spacetime (i.e. for fixed
+CP T -invariant mode function. The more general (η 6= 0)                   λ), the energy density (according to an asymptotic
+CP T -invariant mode function u(p, τ ) is then expressed in                observer) is minimized when η(p) = 0.
+terms of the preferred (η = 0) mode function u0 (p, τ ) as
+follows:                                                             Thus, among the CP T -invariant vacua |0η i, the vacuum
+                                                                     |00 i is the one that is least excited (in the sense of mini-
+  u(p, τ ) = cosh[η(p)]u0 (p, τ ) + sinh[η(p)]u∗0 (p, τ ).    (46)   mum expected particle density and energy density).
+                                                                                                                        7
+
+   III.   CP T INVARIANT VACUUM IN FRW:                          • its parity reverse
+                  SPINOR FIELD
+                                                                              ψp (x, τ ) ≡ γ 0 ψ(−x, τ ),           (55d)
+   Now let us do the analogous analysis for spinors: the
+analysis closely parallels the preceding one, but there are      • and (if a and hence µ is an even or odd function of
+a few important differences which crop up.                         τ ) its time reverse
+                                                                                5 0
+                                                                                 γ γ ψc (x, −τ )   (µ even)
+                                                                  ψt (x, τ ) ≡                              .    (55e)
+                 A.    The in/out bases                                            γ 0 ψc (x, −τ ) (µ odd )
+
+   We consider a Dirac spinor field Ψ with mass m > 0 on         We emphasize that the spinor case has an important
+a flat FRW background spacetime. (The case of a Ma-           new wrinkle, compared to the scalar case. In the scalar
+jorana spinor field can be handled by a straightforward       case, it is the squared mass, µ2 (τ ), that appears in the
+specialization of the following analysis.) The Lagrangian     Lagrangian and the equation of motion – so, for T sym-
+is                                                            metry, the only relevant case is when µ2 is an even func-
+                   √                                          tion of τ . But in the spinor case, it is µ(τ ) itself that
+             L = −g[iΨ̄eµa γ a ∇µ Ψ − mΨ̄Ψ]         (51a)     appears in (54); and so there are two relevant cases to
+                = iψ̄∂/ ψ − µψ̄ψ.                   (51b)     consider: when µ is an even or odd function of τ .[78]
+                                                                 We would like to expand the field ψ(x) in a basis of
+On the first line of (51), we have the usual curved space     solutions of (54). Let us consider how the various sym-
+Dirac operator with Levi-Civita connection; in comov-         metries of the FRW background effect this expansion:
+ing/conformal coordinates, the tetrad is eµa = (1/a)δaµ ,
+and γ a are the 4 × 4 Dirac gamma matrices which, in a           • Spatial translations. Because of the spatial trans-
+standard basis (the Weyl basis), may be written in terms           lation invariance, we can take the solutions to be
+of the 2 × 2 Pauli matrices σ i as follows                         spatial fourier modes: ψ(x, τ ) = ψ(p, τ )eipx .
+                                     
+                             0    1                              • Boosts. In Minkowski space, we can boost into
+                  γ0 =                   ,          (52a)
+                             1    0                                the p = 0 rest frame of a massive particle; this
+                                  σi                               means the little group is SO(3), and the internal
+                                      
+                             0
+                   γi =                  ,          (52b)          spin states of a massive particle of momentum p
+                            −σ i 0
+                                                                 are labelled by the eigenvalues of J3 (the ẑ compo-
+                            −1     0                               nent of the spin) [36]. By contrast, in FRW there is
+                  γ5 =                   .          (52c)
+                             0    +1                               a preferred spatial slicing and boosts are not a sym-
+                                                                   metry, so the most we can do is rotate p into the
+For convenience, on the second line of (51), we have in-
+                                                                   fiducial momentum k = p ẑ (p ≡ |p|); this means
+troduced the Weyl invariant spinor field ψ = ψ(x, τ ) and
+                                                                   the little group is SO(2), and the states of a mas-
+its effective mass µ = µ(τ ):
+                                                                   sive particle of momentum p are labelled by the
+               ψ ≡ a3/2 Ψ and µ ≡ am,                 (53)         eigenvalue h of the helicity operator p̂ · J. In this
+                                                                   sense, a massive particle in FRW resembles a mass-
+and ∂/ = γ µ ∂µ is the usual flat-space Dirac operator,            less particle in Minkowski.
+where the partial derivatives ∂µ are with respect to the
+comoving/conformal coordinates {x, τ }.                          • Charge conjugation. Eq. (54) has four indepen-
+  From here we obtain the equation of motion                       dent solutions per wavevector p. If ψ(p, h, x) =
+                                                                   u(p, h, τ )eipx denotes a positive frequency solution
+                      (i∂
+                        / − µ)ψ = 0.                  (54)         of (54) with momentum p and helicity h, then we
+                                                                   can take the four solutions to be: the two posi-
+Because of the FRW symmetry of the background, if                  tive frequency solutions ψ(p, h, x) (with h = ±1/2),
+ψ(x, τ ) is a solution of (54), so is:                             and the two corresponding negative frequency so-
+                                                                   lutions ψc (p, h, x) = −iγ 2 ψ ∗ (p, h, x). We then ex-
+   • its spatial translation
+                                                                   pand the field as follows
+                ψy (x, τ ) ≡ ψ(x + y, τ ),           (55a)                  XZ d3 p
+                                                                    ψ(x) =              [a(p, h)ψ(p, h, x)
+   • its spatial rotation                                                         (2π)3
+                                                                              h
+                                                                                         +b† (p, h)ψc (p, h, x) ,
+                                                                                                               
+                ψR (x, τ ) ≡ ψ(Rx, τ ),              (55b)                                                           (56a)
+                                                                            XZ d3 p 
+                                                                          =              a(p, h)u(p, h, τ )e+ipx
+   • its charge conjugate                                                         (2π)3
+                                                                              h
+                ψc (x, τ ) ≡ −iγ 2 ψ ∗ (x, τ ),                                          +b†(p, h)v(p, h, τ )e−ipx , (56b)
+                                                                                                                  
+                                                     (55c)
+                                                                                                                              8
+
+  where we have introduced the notation                                 where
+                                                                                                          
+            v(p, h, τ ) ≡ −iγ 2 u∗ (p, h, τ ).           (57)                              1       σk 0
+                                                                                      Jk =                     .            (64)
+                                                                                           2        0 σk
+• Time translations. Again, the ingoing (early time)
+  and outgoing (late time) observers will perform the                   In this way, all the ingoing and outgoing basis
+  mode expansion (56b) in two different ways:                           modes, u± (p, h, τ ) and v± (p, h, τ ), are fixed. One
+                                                                        can check that these modes are eigenvectors of the
+        XZ d3 p                                                        helicity operator p̂ · J:
+ ψ(x) =             a± (p, h)u± (p, h, τ )e+ipx
+             (2π)3                                                          (p̂ · J)u± (p, h, τ ) = +h u± (p, h, τ ),      (65a)
+         h
+                                                 i
+                    +b†± (p, h)v± (p, h, τ )e−ipx . (58)                    (p̂ · J)v± (p, h, τ ) = −h v± (p, h, τ ).      (65b)
+
+  The − and + subscripts correspond to the in                      • Parity. If ψ(τ, x) = u± (p, h, τ )eipx is an outgoing
+  and out observers, respectively, and v± (p, h, τ ) ≡               (ingoing) positive frequency solution with momen-
+  −iγ 2 u∗± (p, h, τ ). The ingoing and outgoing bases               tum p and helicity h, then ψp (τ, x) is an outgoing
+  are fixed as follows:                                              (ingoing) positive frequency solution with momen-
+                                                                     tum −p and helicity −h: ∝ u± (−p, −h, τ )ei(−p)x .
+• Spatial Rotations. First consider the fiducial mo-                 So γ 0 u± (p, h, τ ) ∝ u± (−p, −h, τ ) and, in particu-
+  mentum k = p ẑ. The corresponding positive fre-                   lar, Eqs. (59, 60, 61, 63) imply
+  quency modes u± (p ẑ, h, τ ) are fixed by the bound-
+  ary conditions                                                        u± (−p, −h, τ ) = −i sgn(φ) γ 0 u± (p, h, τ ).      (66)
+                               " Z
+                                         τ
+                                               #                        Here we have used the fact that, if p is charac-
+ u± (p ẑ, h, τ ) → û(p, h, τ ) exp −i ω(p, τ̃ )dτ̃     (59)           terized by spherical coordinates {θ, φ} then −p
+                                       ±τ0 (p)                          is characterized by spherical coordinates {θ̃, φ̃} =
+                                                                        {π − θ, φ − sgn(φ)π}.
+  as τ → ±∞, where ω(p, τ ) > 0 is the positive root
+  of ω 2 ≡ p2 + µ2 , τ0 (p) is arbitrary and may be fixed          • Time reversal. If µ is an even or odd function
+  for convenience (we return to this in Subsection                    of τ , and ψ(τ, x) = u± (p, h, τ )eipx is an outgo-
+  III C), û(p, 1/2, τ ) is given by                                  ing (ingoing) positive frequency solution with mo-
+                                                                      mentum p and helicity h, then ψt (τ, x) is an ingo-
+                                    µ(τ )
+                                           
+                                                                      ing (outgoing) positive frequency solution with mo-
+                 1                     0                              mentum −p and helicity h: ∝ u∓ (−p, h, τ )ei(−p)x .
+                                 ω(p, τ )+p,     (60a)
+                                           
+    p
+         2
+       µ (τ )+(ω(p, τ )+p)     2                                      Thus, for µ(τ ) even or odd, respectively, ei-
+                                       0                              ther γ 5 γ 0 v± (p, h, −τ ) or γ 0 v± (p, h, −τ ) is ∝
+                                                                      u∓ (−p, h, τ ) and, in particular, Eqs. (59, 60, 61,
+  and û(p, −1/2, τ ) is given by                                     63) imply
+                               0
+                                   
+                                                                                    (2h)γ 5 γ 0 v± (p, h, −τ )
+                                                                                                                      
+                                                                                                                   µ even
+             1           ω(p, τ )+p                             u∓ (−p, h, τ ) =                                         .
+                                    .                  (60b)                           1         i sgn(φ)         µ odd
+                               0
+    p
+      2                 2
+                         
+     µ (τ )+(ω(p, τ )+p)                                                                                                  (67)
+                            µ(τ )
+  Next consider the arbitrary momentum p: the cor-
+                                                                   B.     Canonical quantization in the in/out bases
+  responding positive frequency solutions u± (p, h, τ )
+  are obtained from the fiducial solutions u± (p ẑ, h, τ )
+  by applying an appropriate rotation U [R(p̂)] [36]              From (51) we obtain the conjugate momentum
+
+          u± (p, h, τ ) = U [R(p̂)]u± (p ẑ, h, τ )     (61a)                                ∂L
+                                                                                        π=        = iψ † .                  (68)
+                                                                                             ∂ψ ′
+    ⇒     v ± (p, h, τ ) = U [R(p̂)]v ± (p ẑ, h, τ )   (61b)
+                                                                With the expansion (58) the canonical anti-commutation
+  In particular, if the unit vector p̂ ≡ p/|p| points in        relations
+  the direction characterized by spherical coordinates
+  {θ, φ}:                                                        {ψ(x, τ ), π(y, τ )} = iδ(x − y)I 4×4(all others vanish)
+                                                                                                                      (69)
+     p̂ = {sin(θ)cos(φ), sin(θ)sin(φ), cos(θ)}           (62)   are equivalent to the usual anti-commutation relations
+                                                                for fermionic creation and annihilation operators
+  with 0 ≤ θ ≤ π and −π ≤ φ < π, then the rotation
+  U [R(p̂)] is                                                          (2π)3 δ(p − q)δh,h∗ = {a± (p, h), a†± (q, h∗ )}
+        U [R(p̂)] = exp [−iφJ3 ] exp [−iθJ2 ]            (63)                                = {b± (p, h), b†± (q, h∗ )}    (70)
+                                                                                                                                    9
+
+(all others vanish), provided the mode functions satisfy                  C.   Transformation between the in/out bases
+the normalization condition
+                  X                                                      The spatial translational and rotational symmetry of
+          I 4×4 =    [u± (p, h, τ )u∗± (p, h, τ )                     the background imply that an ingoing positive frequency
+                     h                                                solution u− (p, h, τ ) must evolve into a linear combina-
+                                         ∗
+                         +v± (−p, h, τ )v± (−p, h, τ )].       (71)   tion of the outgoing positive and negative frequency solu-
+                                                                      tions u+ (p, h, τ ) and v+ (−p, h, τ ), with some coefficients
+The interpretation is that a† (p, h) creates a particle with          α(p, h) and β(p, h):
+momentum p and helicity h, while b† (p, h) creates the
+corresponding anti-particle with momentum p and helic-                 u− (p, h, τ ) = α(p, h)u+ (p, h, τ ) + β(p, h)v+ (−p, h, τ ).
+ity h.                                                                                                                          (78)
+                                                                      Eqs. (61, 63) imply that α(p, h) is independent of p̂:
+   Now let us see how these operators transform under C,
+                                                                      α(p, h) = α(p, h); while β(p, h) is almost independent
+P and T (see [36]):
+                                                                      of p̂: β(p, h) = sgn(φ)β̂(p, h). The parity condition (66)
+   • C: The requirement that ψ should transform under                 then implies that α(p, h) and β(p, h) are also indepen-
+     charge conjugation like                                          dent of h: α(p, h) = α(p) and β(p, h) = sgn(φ)β̂(p).
+                                                                      And the time-reversal condition (67) further implies that
+                    Cψ(x)C −1 = ξc∗ ψc (x),                    (72)   |α(p)|2 + |β̂(p)|2 = 1 and that β̂(p) is real or imagi-
+                                                                      nary, when µ is even or odd, respectively. Then, ad-
+      (where C is unitary and ξc is the associated charge             justing the choice of τ0 (p) in (59) adjusts u± (p, h, τ ) →
+      conjugation phase) implies that the creation and                e±iχ(p) u± (p, h, τ ) and v± (p, h, τ ) → e∓iχ(p) v± (p, h, τ ),
+      annihilation operators in (58) transform like                   and we use this freedom to phase-rotate α(p) to make it
+                                                                      real and non-negative. Putting this all together, we can
+                                                                      write
+             Ca± (p, h)C −1 = ξc∗ b± (p, h),                  (73a)
+              Cb†± (p, h)C −1      =   ξc∗ a†± (p, h).        (73b)     α(p, h) = cos[λ(p)] and β(p, h) = κ1/2 sin[λ(p)] (79)
+
+                                                                      where λ(p) = sgn(φ)λ̂(p) is a real function with −π/2 <
+   • P : The requirement that ψ should transform under                λ̂(p) < π/2, and the ± sign κ denotes the parity of µ:
+     parity like                                                      µ(−τ ) = κµ(τ ).
+                                                                         If we substitute (78) into (58), we see that the Bogoli-
+                    P ψ(x)P −1 = ξp∗ ψp (x),                   (74)   ubov transformation
+                                                                                                                    
+      (where P is unitary and ξp is the associated parity                          a+ (+p, h)              a− (+p, h)
+                                                                                                 = B(p)                     (80)
+      phase) implies that the creation and annihilation                            b†+ (−p, h)             b†− (−p, h)
+      operators in (58) transform like
+                                                                      between the "in" operators (a− and b− ) and the "out"
+      P a± (p, h)P   −1
+                            =   −iξp∗ sgn(φ) a± (−p, −h),     (75a)   operators (a+ and b+ ) is encoded in the Bogoliubov ma-
+                                                                      trix B
+      P b†± (p, h)P −1      =   −iξp∗ sgn(φ) b†± (−p, −h).    (75b)
+                                                                                                        −1
+                                                                                        cos[λ(p)]        1/2 sin[λ(p)]
+                                                                                                                      
+                                                                          B(p) ≡                       κ                 . (81)
+   • T : The requirement that ψ should transform under                              κ1/2 sin[λ(p)]          cos[λ(p)]
+     time reversal like
+                                                                         Again, note that the transformation (80) makes phys-
+                                                                      ical sense. The (FRW) background does not break inter-
+                    T ψ(x)T −1 = ξt∗ ψt∗ (x),                  (76)
+                                                                      nal U (1) invariance, spatial translational invariance, or
+                                                                      the little group SO(2) corresponding to rotations around
+      (where T is anti-unitary and ξt is the associated               p. Hence, the Bogoliubov transformation should "con-
+      time-reversal phase), implies that the creation and             serve" charge, spatial momentum, and spin (around the
+      annihilation operators in (58) transform like                   p axis): i.e. the "out" operator a+ (p, h) (which anni-
+                                                                  hilates a particle of momentum p and spin h in the p
+                     +2h                                  µ even      direction) can only be a linear combination of the "in"
+T a± (p, h)T −1 =        iξt∗ sgn(φ)a∓ (−p, h)                    ,
+                      1                                   µ odd       operator a− (p, h) (which also annihilates a particle of
+                                                              (77a)   momentum p and spin h in the p direction) and the "in"
+                                                                  operator b†− (−p, h) (which creates an anti-particle of mo-
+                     −2h                                  µ even      mentum −p and spin −h in the p direction).
+T b†±(p, h)T −1 =        iξt∗ sgn(φ)b†∓ (−p, h)                   .
+                      1                                   µ odd          As in the scalar case, the function |λ(p)| measures the
+                                                              (77b)   physical offset between the "in" vacuum |0− i (the state
+                                                                                                                                     10
+
+annihilated by all the a− and b− ) and the "out" vacuum               u− (p, h, τ )eipx and v− (−p, h, τ )eipx , or the "out" solu-
+|0+ i (the state annihilated by all the a+ and b+ ):                  tions, u+ (p, h, τ )eipx and v+ (−p, h, τ )eipx :
+
+            a− (p, h)|0− i = b− (p, h)|0− i = 0,           (82a)       u(p, h, τ ) = α± (p, h)u± (p, h, τ ) + β± (p, h)v± (−p, h, τ ).
+            a+ (p, h)|0+ i = b+ (p, h)|0+ i = 0.           (82b)                                                                (90)
+                                                                      Eqs. (61, 63, 84) imply that α± (p, h) is independent of
+And, as in the scalar case: if λ(p) is non-vanishing, the             p̂: α± (p, h) = α± (p, h); while β± (p, h) is almost in-
+"in" and "out" vacua are inequivalent; and, in this case,             dependent of p̂: β± (p, h) = sgn(φ)β̂± (p, h). The par-
+even if the background is invariant under CP T , the cor-             ity conditions (66, 86) then imply that α± (p, h) and
+responding in and out vacua are not:                                  β± (p, h) are also independent of h: α± (p, h) = α± (p)
+                                                                      and β± (p, h) = sgn(φ)β̂± (p).
+                      CP T |0− i ∝ |0+ i,                  (83a)         If we now substitute (90) into (56b) and compare to
+                      CP T |0+ i ∝ |0− i.                  (83b)      (58), we see that the Bogoliubov transformations
+                                                                                                                      
+                                                                                     a± (+p, h)                a (+p, h)
+                                                                                                   = B ± (p)                    (91)
+          D.     CPT invariant bases and vacua                                       b†± (−p, h)               b†(−p, h)
+
+  In this subsection, we construct all the vacua that are             from the operators {a, b} to the "in" or "out" operators,
+CP T invariant.                                                       {a− , b− } or {a+ , b+ }, are described, respectively, by the
+  As in the scalar case, it was the requirement (59) that             Bogoliubov matrices B− and B+ :
+the basis modes u have purely positive frequency (in ei-                             
+                                                                                       α± (p)      β±∗
+                                                                                                       (−p)
+                                                                                                            
+ther the far past or the far future) that forced us to intro-           B± (p) ≡                                                (92a)
+                                                                                       β± (p)      α∗± (−p)
+duce two inequivalent bases ("in" and "out"), and hence                                                                    
+                                                                                                                      ∗
+two inequivalent vacua (|0− i and |0+ i), that are swapped                                  α± (p)         −sgn(φ)β̂±   (p)
+                                                                                 =                                            . (92b)
+by CP T . To construct bases and vacua that are pre-                                   +sgn(φ)β̂± (p)          α∗± (p)
+served by CP T , we must give up this requirement. We
+replace the two expansions (58) by the single expansion               Note that B+ and B− must obey the following three con-
+(56b), while the conditions (61), (65), (66) and (67) are             straints:
+replaced by                                                              1. First, compatibility between the anti-commutation
+               u(p, h, τ ) = U [R(p̂)]u(p ẑ, h, τ ),                       relations (70) and (88) implies
+                                                             (84)
+               v(p, h, τ ) = U [R(p̂)]v(p ẑ, h, τ ),                                            Det[B± (p)] = 1.                 (93a)
+
+             (p̂ · J)u(p, h, τ ) = +h u(p, h, τ ),                       2. Second, compatibility between the time-reversal
+                                                             (85)           constraints (67) and (87) implies
+             (p̂ · J)v(p, h, τ ) = −h v(p, h, τ ),
+                                                                                                       ∗
+                                                                                             B− (p) = B+ (−κp)                    (93b)
+                                           0
+          u(−p, −h, τ ) = −i sgn(φ) γ u(p, h, τ ),           (86)
+                                                                            where, again, the ± sign κ denotes the parity of µ:
+                                                                            µ(−τ ) = κµ(τ ).
+                   (2h)γ 5 γ 0 v(p, h, −τ )
+                                                     
+                                                 µ even
+ u(−p, h, τ ) =                                           . (87)         3. Third, the map B(p) in Eq. (81), from the "in" op-
+                     1         i sgn(φ)           µ odd
+                                                                            erators {a− , b− } to the "out" operators {a+ , b+ },
+  Once again,       the canonical equal-time anti-                          can be re-expressed in terms of B+ and B− as fol-
+commutation relations (69) are equivalent to the                            lows
+usual anti-commutation relations for creation and                                                        −1
+                                                                                           B(p) = B+ (p)B−  (p).                  (93c)
+annihilation operators
+
+        (2π)3 δ(p − q)δh,h∗ = {a(p, h), a† (q, h∗ )}                  The most general solution for B± satisfying these three
+                                                                      constraints is
+                                = {b(p, h), b† (q, h∗ )}     (88)
+                                                                                            B± (p) = B̂± (p)B0 (p)                 (94)
+provided the mode functions satisfy the Wronskian nor-
+malization condition                                                  where
+                                                                                      "                                       #
+                                                                                                   cos λ(p)     −1
+                                                                                                                       sin λ(p)
+X
+   [u(p, h, τ )u∗ (p, h, τ )+v(−p, h, τ )v ∗ (−p, h, τ )] = I 4×4 .                                     2     ±(κ1/2 )       2
+                                                                          B̂± (p) ≡                                                (95a)
+ h                                                                                        ±(κ1/2 )sin λ(p)
+                                                                                                       2               cos λ(p)
+                                                                                                                             2
+                                                 (89)
+                                                                                                                −1
+                                                                                                   cos η(p)             sin η(p)
+                                                                                                                                
+  Now, we can re-express the solution u(p, h, τ )eipx                     B0 (p) ≡                            (−κ)1/2              (95b)
+as a linear combination of either the "in" solutions,                                          1/2
+                                                                                          (−κ)     sin η(p)           cos η(p)
+                                                                                                                               11
+
+where λ(p) = sgn(φ)λ̂(p) and η(p) = sgn(φ)η̂(p) are                        E.   The preferred CP T invariant vacuum
+real-valued functions. Once we specify the cosmologi-
+cal background, λ̂(p) is a fixed function (determined by                In this subsection we show that, among the CP T -
+the cosmological background, as explained in Subsection              invariant vacua |0η i on a time-reversal-symmetric FRW
+III C), but η̂(p) is a free function (which may be chosen            background, one particular vacuum is preferred: the
+arbitrarily).                                                        η = 0 vacuum |00 i. This is again similar to the situa-
+   It is straightforward to check that, if the matrices B±           tion in de Sitter space where, among the de Sitter invari-
+have this form, then the operators {a, b} transform under            ant vacua (the α vacua), one is preferred (the "Bunch-
+C, P and T as follows:                                               Davies" vacuum).
+                                                                        Here are two simple arguments that both lead us to
+Ca (p, h)C −1 = ξc∗ b (+p, h),
+                                                                     the preferred vacuum |00 i:
+Cb†(p, h)C −1 = ξc∗ a†(+p, h),
+P a (p, h)P −1 = −iξp∗ sgn(φ)a (−p, −h),                                • First, consider h0η |a†± (p, h)a± (p, h)|0η i – i.e. the
+P b†(p, h)P −1 = −iξ  ∗          †                                        expectation value of the number operator for parti-
+                  p sgn(φ)b      (−p, −h),
+                                                                          cles of momentum p and helicity h, according to an
+                                                       
+                  +2h                            µ even
+T a(p, h) T −1 =          iξt∗ sgn(φ)a (−p, h)             ,              asymptotic observer (long before or long after the
+                  1                           µ odd                   bang), assuming that the universe is in the CP T -
+                  −2h                            µ even
+T b†(p, h)T −1 =          iξt∗ sgn(φ)b†(−p, h)             ,              invariant vacuum state |0η i. Using Eqs. (91, 94),
+                     1                           µ odd
+                                                        (96)              we find
+where ξc , ξp and ξt are the C, P and T phases introduced                 h0η |a†± (p,h)a± (p,h)|0η i = (2π)3 δ(0)|β̂± (p)|2 (101)
+above in Subsection II B.
+   Just as in the scalar case (see the discussion following               where
+(42)), and also noting that λ(−p) = −λ(p) and η(−p) =                                       1 − cos[2η(p)]cos[λ(p)]
+                                                                                |β̂± (p)|2 =                        .    (102)
+−η(p) as explained just after (94) above, the relations                                                 2
+in (96) imply that [CP T ]a(p, h)[CP T ]−1 = −a(p, −h)                    Dividing out the uninteresting divergence δ(0)
+and [CP T ]b(p, h)[CP T ]−1 = −b(p, −h). Thus if we de-                   coming from the infinite spatial volume, and recall-
+fine |0η i to be the state that is annihilated by all of the              ing from Subsection (III C) that −π/2 < λ(p) <
+annihilation operators a(p, h) and b(p, h):                               π/2, we see that on a given FRW background space-
+                                                                          time (i.e. for fixed λ), the number density of parti-
+           a(p, h)|0η i = b(p, h)|0η i = 0 (∀ p, h)           (97)
+                                                                          cles (according to an asymptotic observer) is min-
+then we see that it is, indeed, CP T -invariant:                          imized when η(p) is an integral multiple of π or,
+                                                                          without loss of generality, when η(p) = 0.
+                        CP T |0η i ∝ |0η i.                   (98)
+                                                                        • Second, consider the quantity h0η |H|0η i – i.e. the
+Again, we have written the vacuum |0η i with a subscript                  expectation value of the Hamiltonian H, according
+"η" to emphasize that each choice for the free function                   to an asymptotic observer, assuming the universe
+η(p) defines a different, inequivalent, CP T -invariant vac-              is in the CP T -invariant vacuum state |0η i. From
+uum. And again, there is a close parallel between these                   (51) we first obtain the Hamiltonian
+CP T -invariant "η-vacua" (in FRW) and the "α-vacua"                                  Z      h                 i
+(in de Sitter).                                                                  H = d3 x − iψ̄γ j ∂j ψ + µψ̄ψ           (103)
+   We end by giving the CP T -invariant mode functions
+u(p, h, τ ) explicitly. In the special case where η = 0, the             where j is summed from 1 to 3. Then, using
+corresponding CP T -invariant mode function u0 (p, h, τ )                Eqs. (56b, 59, 90, 94), we find that asymptotically
+is neatly expressed in terms of the "in" and "out" mode                  (as τ → ±∞) h0η |H|0η i is given by
+functions u− and u+ as follows:                                                XZ
+                                                                        − δ(0)      d 3 p ω(p, τ )cos[2η(p)]cos[λ(p)] . (104)
+                         1                                                        h
+  u0 (p, h, τ ) =                [u+ (p, h, τ ) + u− (p, h, τ )].
+                   2 cos[λ(p)/2]                                          Once again, after dividing out δ(0), and recall-
+                                                              (99)
+                                                                          ing that −π/2 < λ(p) < π/2, we see that on a
+As we will see in Subsection III E, u0 (p, h, τ ) is the pre-
+                                                                          given FRW background spacetime (i.e. for fixed
+ferred CP T -invariant mode function. The more general
+                                                                          λ), the energy density (according to an asymptotic
+(η 6= 0) CP T -invariant mode function u(p, h, τ ) is then
+                                                                          observer) is minimized when η(p) is an integral
+expressed in terms of the preferred (η = 0) mode function
+                                                                          multiple of π or, without loss of generality, when
+u0 (p, h, τ ) as follows:
+                                                                          η(p) = 0.
+        u(p, h, τ ) = cos[η(p)]u0 (+p, h, τ )                        Thus, just as in the scalar case, we find that among the
+                    + sin[η(p)]v0 (−p, h, τ )(−κ)    1/2
+                                                           , (100)   CP T -invariant vacua |0η i, the vacuum |00 i is the one
+                                                                     that is least excited (in the sense of having minimum
+where v0 (p, h, τ ) ≡ −iγ 2 u∗0 (p, h, τ )                           expected particle density and minimum energy density).
+                                                                                                                                    12
+
+        IV. THE STANDARD MODEL AND                              with Lagrangian:
+           RIGHT-HANDED NEUTRINOS
+                                                                       R−2Λ                                     λh
+                                                                L=              +ξRh† h−(Dµ h)† (Dµ h)−m2 h† h− (h† h)2
+                                                                        16πG                                     4
+   Now that we have identified the CP T -invariant vac-                1           µν     1           µν  1    µν
+uum on a time-reversal-invariant FRW background, let                 − Tr[Gµν G ] − Tr[Wµν W ] − Bµν B
+                                                                       4                  4               4
+us hypothesize that our universe is actually in this state,
+                                                                     + i q̄L D          / uR + d¯R D
+                                                                             / qL + ūR D          / dR
+and work out some of the implications. We begin, in                                                     
+this section, by reviewing the standard model of particle               +l̄L D
+                                                                             / lL + ν̄R D
+                                                                                        / νR + ēR D
+                                                                                                   / eR
+physics, augmented by right-handed neutrinos, and their              − (q̄L Yu† uR h̃+ q̄L Yd† dR h+ l̄L Yν† νR h̃+ l̄L Ye† eR h+h.c.)
+role as the only dark matter candidates in the theory.
+                                                                       1 c †                    o
+Then, in the next section, we derive some pre- and post-             − (ν̄R   M νR + h.c.) .                                      (106)
+dictions for phenomenology and cosmology that follow                   2
+from our perspective.                                           Here R is the Ricci scalar; Λ is the cosmological con-
+                                                                stant; G is Newton’s constant; {ξ, m, λh } are real-valued
+                                                                constants; Dµ is the gauge-covariant derivative on h;
+                                                                Gµν , Wµν and Bµν are the SU (3), SU (2) and U (1) field
+                                                                strength tensors; D  / is the covariant Dirac operator (in-
+                     A.   The action                            cluding both the gauge and gravitational connection);
+                                                                h̃ = iσ 2 h∗ , where σ 2 is the second Pauli sigma matrix;
+   1.   The standard model of particle physics, on curved       Yu , Yd , Yν , Ye and M are constant 3 × 3 complex ma-
+                        spacetime                               trices, contracted with the family indices on the fermion
+                                                                               c
+                                                                fields; and νR   = −iγ 2 νR∗
+                                                                                             is the charge conjugate of the
+                                                                νR . So: (i) the first line has the gravitational terms and
+   We consider the standard model of particle physics
+                                                                the kinetic and potential terms for the Higgs; (ii) the sec-
+(on an arbitrary curved spacetime background), with the
+                                                                ond line has the gauge kinetic terms (there are also the
+usual gauge group SU (3)C × SU (2)L × U (1)Y and the
+                                                                parity violating gauge kinetic terms which we have sup-
+usual matter fields (including a right-handed neutrino in
+                                                                pressed); (iii) the third line has the kinetic terms for the
+each generation). In this first subsection, we summa-
+                                                                fermions; (iv) the fourth line has the Yukawa couplings;
+rize this model for definiteness and to establish notation.
+                                                                and (v) the fifth line has the majorana mass term for the
+For a more thorough and pedagogical introduction to the
+                                                                right-handed neutrinos.
+standard model in flat spacetime, see e.g. Ref. [38] (par-
+                                                                   Note that we have omitted terms that are incompat-
+ticularly Section 8.1); and for an explanation of how the
+                                                                ible with second-order equations of motion (in particu-
+coupling to gravity works (especially for spinor fields), see
+                                                                lar, the Weyl-curvature-squared term), and suppressed
+e.g. Section 3.8 in Ref. [25] or Section 12.5 in Ref. [39].
+                                                                the topological terms (the Gauss-Bonnet term, and the
+  The matter fields, and their SU (3) × SU (2) × U (1)          GG̃ dual terms). Also note that on the first line of the
+charges, are summarized in the following table:                 action, in addition to the standard Einstein-Hilbert term
+                                                                and the cosmological constant, we have included the term
+                 SU (3)C SU (2)L U (1)Y                         ξRh† h: there is no experimental or theoretical reason to
+                 i                                              exclude this term. In fact, on the theoretical side, if we
+               qL   3       2    +1/6
+                                                                want to treat the standard model as a QFT on a classical
+               uiR  3       1    +2/3                           curved background spacetime (which is the simplification
+               diR  3       1    −1/3                           we take in this paper), we must include this term in or-
+                                                       (105)
+                i
+               lL   1       2    −1/2                           der for the theory to be renormalizable [40]; and on the
+               νRi
+                    1       1       0                           experimental side, the constraints on ξ are very weak
+                i                                               (|ξ| < 2.6 × 1015 [41]).
+               eR   1       1     −1                               This action is CP T invariant on Minkowski space or
+               h    1       2    +1/2                           on a flat FRW background with time-reversal symmetry.
+
+Here qL is the left-handed quark doublet, uR and dR
+                                                                2.     Right-handed neutrinos, Z2 symmetry, and dark matter
+are the corresponding right-handed quarks; lL is the left-
+handed lepton doublet, νR and eR are the corresponding
+right-handed leptons; and h is the Higgs doublet. The              We emphasize that we have included a right-handed
+superscript "i" on the spinor fields runs from 1 to 3, and      neutrino in each generation. The three right-handed neu-
+is a reminder that the standard model fermions come in          trinos have not yet been observed, but there are several
+three families.                                                 reasons to expect that they exist:
+  We take the most general renormalizable
+                                        R action
+                                             √ for                   1. They provide the simplest renormalizable explana-
+these fields on a curved background, S = d4 x −gL,                      tion for the observed neutrino oscillations and for
+                                                                                                                          13
+
+      the smallness of the light neutrino masses (via the        state of the universe, and the "out" vacuum used by a
+      see-saw mechanism).                                        late-time observer).
+                                                                    The idea that the dark matter is a right-handed (ster-
+   2. They offer a natural explanation for the observed          ile) neutrino has a long history. In its earlier incarnation
+      matter/anti-matter asymmetry: thermal leptogen-            [42–46], the idea was that the dark matter neutrino had
+      esis [31, 32]; and this suggests a heavy neutrino          a non-trivial mixing with the active/light neutrinos, so
+      mass scale that agrees with the one suggested by           that that it was produced by the thermal bath in the
+      the see-saw mechanism (the GUT scale, roughly).            early universe, and was slightly unstable (and hence could
+   3. They complete the natural pattern of particles in          decay at a rate that was potentially observable by x-
+      the standard model (so that every left-handed par-         ray telescopes). It was necessarily a warm dark matter
+      ticle has a right-handed partner, and the lepton           candidate with a mass in the 1 − 100 keV range. The
+      representations {lL , νR , eR } are a colorless analogue   simplest incarnation of this idea (based on non-resonant
+      of the quark representations {qL , uR , dR }).             product, with a standard thermal history and negligible
+                                                                 initial lepton asymmetry) is now ruled out by observa-
+   4. When we include the right-handed neutrinos, the            tional constraints, but a more involved scenario assuming
+      16 Weyl fermions in each standard model gener-             resonant production and a significant initial lepton asym-
+      ation, with their assorted SU (3) × SU (2) × U (1)         metry (much larger than the observed baryon asymme-
+      charge assignments, naturally unify into a single          try) may still be viable [47–49]. In any case, we empha-
+      irrep: the Weyl spinor of SO(10).                          size that, although our dark matter candidate is also a
+                                                                 sterile neutrino, our scenario is otherwise completely dif-
+   5. Finally, as we shall see, in our CP T -invariant pic-      ferent from this earlier one: our dark matter candidate is
+      ture, one of the right-handed neutrinos also be-           much colder; is much heavier (4.8 × 108 GeV as opposed
+      comes a good dark matter candidate.                        to ∼ 10 keV); can be (and likely is) completely stable
+   Indeed, looking through the various particles in the          and completely decoupled from the rest of the standard
+above theory (106), we see that there is only one possible       model; and is produced by gravity rather than by the
+dark matter candidate – i.e. only one particle that, on          thermal radiation bath.
+the one hand, has not yet been detected and, on the other
+hand, can have a lifetime longer than the Hubble time.
+In particular, current experimental constraints allow for                  B.    Weyl-invariant reformulation
+the possibility that one of the three right-handed neu-
+trinos, νR , is exactly stable. (Note that at most one of           In this subsection, we will reformulate the action (106)
+the heavy right-handed neutrinos can be stable since, for        in the equivalent but more symmetric form (109): the re-
+every heavy right-handed neutrino that is stable, there is       formulated action contains an extra scalar field (the dila-
+a corresponding light left-handed neutrino that is mass-         ton field ϕ), as well as an extra gauge invariance (under
+less, and we know observationally that at most one of the        local scale transformations, or "Weyl transformations"),
+light neutrinos is massless.)                                    so that the total number of degrees of freedom is un-
+   We choose a flavor basis where the symmetric 3 × 3            changed. From the physical standpoint, this reformula-
+"majorana" mass matrix M is diagonal, with eigenvalues           tion implements the idea (originally emphasized by Weyl
+{M1 , M2 , M3 }; and where the "first" right-handed neu-         and then Dicke) that, just as physics should not depend
+trino νR,1 (with eigenvalue M1 ) is the stable one. In order     on the local coordinate frame used to describe it, it should
+for νR,1 to be stable, the first row of the matrix Yν must       not depend on the local choice of units used to describe
+vanish (since a non-zero value for the jth element in this       it. From the mathematical standpoint, this reformulation
+row would lead to an unwanted decay νR,1 → lL,j + h).            is just the gravitational version of the familiar Stueckel-
+If the first row of Yν vanishes, the action (106) automat-       berg trick [50–52]. Let us begin by explaining these two
+ically has an extra Z2 symmetry under νR,1 → −νR,1 .             perspectives in a bit more depth:
+Stated another way, we can set the first row of Yν to
+zero (and hence stabilize the first right-handed neutrino
+νR,1 ) by demanding that the action (106) has a global Z2                          1.   Physical perspective
+symmetry under νR,1 → −νR,1 .
+   The νR,1 → −νR,1 symmetry implies that the stable                A key principle underlying general relativity (GR) is
+neutrino νR,1 only interacts with gravity: its interactions      the idea that spacetime coordinates are mere labels: two
+with the other standard model fields vanish, and it may          different coordinate systems just correspond to two dif-
+be thought of as a free fermion living on the spacetime          ferent conventions about how to describe the same under-
+background. At first glance, this would not seem like a          lying physical configuration, and physics may be formu-
+viable dark matter candidate, since it is not produced by        lated in a "covariant" way that makes this fact manifest.
+the thermal bath in the early universe. But, as we will          Moreover, this coordinate freedom is local: choosing the
+show, in our scenario it is instead produced by gravity (as      coordinate frame near a spacetime point p does not fix
+a result of the inequivalence between the CP T -invariant        the coordinate frame near a different spacetime point p′ .
+                                                                                                                                 14
+
+   Soon after Einstein introduced GR, Weyl [53] (and            substitution Aµ → Aµ + ∂µ ϕ to obtain the new action
+later Dicke [54]) observed that the same line of think-                                                                  
+                                                                                 1           1
+                                                                      Z
+ing ought to extend to the choice of the units as well:
+                                                                S̃ = d4 x − Fµν F µν − m2 (Aµ + ∂µ ϕ)(Aµ + ∂ µ ϕ) .
+two different choices for the unit of length are just two                        4           2
+different conventions about how to describe the same                                                                   (108)
+physical configuration, and the laws of physics should          This new action S̃ is invariant under the simultaneous
+be formulated in a way that makes this fact manifest,           gauge transformation Aµ → Aµ + ∂µ χ and ϕ → ϕ − χ;
+even when the choice of unit length is regarded as a lo-        and it is equivalent to the original action S (which is
+cal one. But note that, as it is traditionally formulated,      recovered in "unitary gauge" ϕ = constant).
+Einstein’s theory does not include the freedom to choose           Now we turn to the gravitational version. Consider
+units locally: as soon as Alice, at one spacetime point         an arbitrary diff-invariant action S[Θa ] that is a function
+p, picks up a rod and declares "This is one meter!", the        of various fields Θa . We take ~ = c = 1 so that ev-
+notion of "one meter" is suddenly defined globally; and         ery field Θa has dimensions of length to some power wa ;
+Bob, at a different spacetime point p′ , with several rods      and we take the spacetime coordinates to be dimension-
+of different lengths in front of him, is no longer is free      less labels, so that gµν has dimensions of length squared.
+to choose which of them is one meter long. After all, in        Now imagine we shrink our chosen unit of length by
+the traditional formulation, the electron is taken to have      a spacetime-dependent factor Ω(x), so each field gets
+the same mass or, equivalently, the same Compton wave-          rescaled by an appropriate power of Ω, depending on its
+length, ≈ 2.426 × 10−12 m, at every point in spacetime.         length dimension: Θa → Ωwa Θa .[80] Now, we say an ac-
+   Both Weyl and Dicke argue that this lack of local free-      tion S is "Weyl invariant" if it is invariant under such a
+dom in the choice of units is a deficiency in the traditional   rescaling: S[Θa ] = S[Ωwa Θa ]. If S is not Weyl invariant,
+formulation of GR: it does not seem to have an empirical        we again introduce a Stueckelberg field ϕ via a substi-
+basis, and it is at odds with the idea of "infinitessimal       tution modeled on the desired local transformation law:
+geometry" that is so central to GR. As Weyl observes:           Θa → (ϕ/µ̂)wa Θa , where in this case the Stueckelberg
+in GR, we cannot compare vectors a distant spacetime            field ϕ is known as the dilaton, and µ̂ is an arbitrary mass
+points, so why should we be able to compare their length?       scale that may be chosen for convenience and is inserted
+As Dicke puts it: "Imagine, if you will, that you are told      so that ϕ has dimensions of mass = length−1 . In this
+by a space traveller that a hydrogen atom on Sirius has         way, we obtain a new action S̃[Θa , ϕ] = S[(ϕ/µ)wa Θa ]
+the same diameter as one on the earth. A few moments’           that: (i) is Weyl invariant (under the Weyl transforma-
+thought will convince you that the statement is either a        tion Θa → Ωwa Θa and ϕ → Ω−1 ϕ); and (ii) is equivalent
+definition or else meaningless. It is evident that two rods     to the original action S (which is recovered in "unitary
+side by side, stationary with respect to each other, can        gauge" ϕ = µ̂).
+be intercompared and equality established in the sense             If we apply this technique to our action R(106), we ob-
+of an approximate congruence between them. However,             tain the new Weyl-invariant action S̃ = d4 xL̃, with
+this cannot be done for perpendicular rods, for rods mov-       Lagrangian
+ing relatively, or for rods with either a space- or time-like
+separation."                                                            1h       1    i    h       1       i
+                                                                 L̃ =     (∂ϕ)2 + ϕ2 R + 6ξ |Dh|2 + |h|2 R
+                                                                        2        6                 6
+                                                                                                 2
+                                                                   − (6ξ+1) Dh−(h/ϕ)∂ϕ
+               2.   Mathematical perspective                       − (1/4)λh |h|4 − (1/2)λm |h|2 ϕ2 − (1/4)λϕ ϕ4
+                                                                     1                  1               1
+                                                                   − Tr[Gµν Gµν ] − Tr[Wµν W µν ] − Bµν B µν
+   Now we explain how to promote any action S to                     4                  4               4
+the corresponding equivalent Weyl-invariant action S̃ in           + i q̄L D          / uR + d¯R D
+                                                                           / qL + ūR D          / dR
+which the local freedom to change units is manifest. This                                             
+is achieved by the gravitational version of the Stueckel-          + l̄L D / lL + ν̄R D
+                                                                                      / νR + ēR D
+                                                                                                 / eR
+berg trick.[79]                                                    − (q̄L Yu† uR h̃+ q̄L Yd† dR h+ l̄L Yν† νR h̃+ l̄L Ye† eR h+h.c.)
+   First recall the original Stueckelberg trick. Consider            1      c
+the action for a massive vector field Aµ :                         − ϕ(ν̄R    Ym† νR + h.c.).                                  (109)
+                                                                     2
+                                                              Here, without loss of generality, we have chosen the ar-
+                     1          1
+           Z
+      S=       d4 x − Fµν F µν − m2 Aµ Aµ              (107)    bitrary mass scale µ̂ to be
+                     4          2
+                                                                        µ̂ = (4πG/3)−1/2 ≈ 5.966 × 1018 GeV,                 (110)
+where Fµν = ∂µ Aν − ∂ν Aµ . The ordinary gauge invari-
+ance under Aµ → Aµ +∂µ χ is spoiled here by the presence        so that the kinetic term for ϕ is canonically normalized
+of the mass term −m2 Aµ Aµ . To restore this gauge sym-         in the special case (ξ = −1/6) where the ϕ and h kinetic
+metry, we introduce a new "Stueckelberg" field ϕ via the        terms decouple from one another. Note that, in the new
+                                                                                                                      15
+
+Weyl-invariant action (109), all of the coupling constants    functions of the conformal time τ : a = a(τ ), h = h(τ ),
+are dimensionless. The new dimensionless couplings are        ϕ = ϕ(τ ); and the relevant Weyl transformations are
+related to the previous dimensionful ones as follows:         those that preserve FRW: Ω = Ω(τ ).
+                                                                Under a Weyl transformation gµν → Ω2 gµν , the rel-
+ λm = 2m2 /µ̂2 ,   λϕ = (2/3)Λ/µ̂2,    Ym = M/µ̂. (111)       evant quantities transform as follows: a → Ω+1 a, h →
+                                                              Ω−1 h, ϕ → Ω−1 ϕ and νR,1 → Ω−3/2 νR,1 . It is therefore
+In particular, since M = diag{M1 , M2 , M3 }, Ym =            helpful to switch to the Weyl invariant combinations:
+diag{ym,1 , ym,2 , ym,3 } where
+                                                                  H = ah,        Φ = aϕ,      NR,1 = a3/2 νR,1 .   (113)
+                      ym,i = Mi /µ̂.                 (112)
+                                                                 In this section, we proceed in two steps. First, in
+   We emphasize that the freedom to locally choose the
+                                                              Subsection V A 1, we follow the sterile (dark matter)
+unit of length also extends to the quantum theory (where
+                                                              neutrino’s evolution through the bang, and determine
+it is again implemented by the same Stuckelberg trick).
+                                                              the Bogoliubov transformation between the ingoing (pre-
+The corresponding quantization procedure and associ-
+                                                              bang) and outgoing (post-bang) creation and annihila-
+ated RG flow preserve Weyl-invariance (see Ref. [52] and
+                                                              tion operators. Then, in Subsection V B, we discuss the
+references therein). In particular, one can proceed from
+                                                              resulting predictions for the dark matter’ mass, adia-
+the action S[Θa ] to the corresponding Weyl-invariant
+                                                              baticity, and coldness.
+quantum effective action Γ̃[Θa , ϕ] via either of the fol-
+lowing two (equivalent) paths:
+
+   • Path 1: S[Θa ] → S̃[Θa , ϕ] → Γ̃[Θa , ϕ]. In                       1.   Neutrino evolution through the bang
+     other words, first apply the Stueckelberg trick to
+     S[Θa ] to obtain the equivalent Weyl-invariant ac-         Let us first consider the background evolution (near
+     tion S̃[Θa , ϕ], and then quantize S̃[Θa , ϕ] to ob-     the bang, above the electroweak phase transition). If we
+     tain the corresponding quantum effective action          use the spatially-flat FRW expression R = 6a′′ /a3 the
+     Γ̃[Θa , ϕ];                                              action (109) becomes
+
+   • Path 2: S[Θa ] → Γ[Θa ] → Γ̃[Θa , ϕ]. In other                         1 h 1 ′2
+                                                                    Z n                                               i
+                                                                                           2                        2
+     words, first quantize S[Θa ] to obtain the corre-        S = V3 dτ −        Φ +6ξ H ′ −(6ξ+1) H ′ −(H/Φ)Φ′
+                                                                            N 2
+     sponding quantum effective action Γ[Θa ], and then                       h              io
+     apply the Stueckelberg trick to Γ[Θa ] to obtain the                 −N V (H, Φ) + a4 ρ                     (114)
+     equivalent Weyl-invariant quantum effective action
+     Γ̃[Θa , ϕ].                                              where V3 is the comoving spatial volume, N is the lapse
+                                                              function, the potential V (H, Φ) is
+These two paths yield the same result for Γ̃[Θa , ϕ]: in
+other words, quantization commutes with the Stueckel-                         1          1            1
+                                                                 V (H, Φ) =     λh |H|4 + λm |H|2 Φ2 + λϕ Φ4 ,     (115)
+berg trick. Again, see Ref. [52] for a derivation of these                    4          2            4
+results, and a clear explanation of how they are perfectly
+compatible with well-known results about Weyl anoma-          and the remaining (gauge and fermion field) terms are
+lies and running couplings.                                   swept into the effective energy density a4 ρ term. Note
+                                                              that during the radiation era, ρ ∝ a−4 so that a4 ρ is
+                                                              just a constant ρ1 . We can vary the lapse function N to
+  V.   PREDICTIONS FOR COSMOLOGY AND                          obtain
+             PARTICLE PHYSICS
+                                                              1 ′2           2                         2
+                                                                Φ +6ξ H ′ −(6ξ +1) H ′ −(H/Φ)Φ′ = V (H, Φ)+ρ1 .
+        A.   Neutrino dark matter from CPT                    2
+                                                                                                                   (116)
+                                                              This is just the Friedmann equation written in less famil-
+   In the previous subsection, we introduced the action       iar variables.
+(109) for the standard model of particle physics on a            Now let us focus on the regime near the bang (above
+curved spacetime background (written in an equivalent         the electroweak phase transition). In this regime, the
+Weyl-invariant form).                                         background value of H is pinned at zero by thermal ef-
+   As explained above, if the action is invariant under the   fects, so we can set H = H ′ = 0 in Eq. (116), and regard
+Z2 symmetry νR,1 → −νR,1 , the first right-handed neu-        any thermal fluctuations in H as incorporated in the ra-
+trino νR,1 becomes stable. Let us study how this stable       diation density ρ. The λϕ Φ4 term is just the usual (tiny)
+neutrino νR,1 behaves on a cosmological (spatially-flat       cosmological constant term in the Friedmann equation,
+FRW) background. The flat FRW metric gµν = a2 ηµν is          written in an unfamiliar form: during the radiation era
+proportional to the Minkowski metric ηµν ; the scale fac-     it is utterly negligible compared to the radiation density,
+tor a and the background scalar fields h and ϕ are purely     and may be ignored. Thus, above the electroweak phase
+                                                                                                                       16
+
+transition, Eq. (116) simply reduces to (1/2)Φ′2 = ρ1 , so         • Small p limit. In the p → 0 limit, Eq. (119) becomes
+the solution is                                                      [iγ 0 ∂τ − µ(τ )]N1 = 0, which has the general exact
+                                                                     solution
+                    Φ(τ ) = (2ρ1 )1/2 τ.               (117)                             Z τ                 !
+                                                                                                            ξ+
+(This is the familiar statement that a(τ ) ∝ τ during the               N1 (τ ) = exp +i       µ(τ̃ )dτ̃
+                                                                                                           +ξ+
+radiation-dominated era.)                                                                                      !
+                                                                                         Z τ
+  Now let us consider the evolution of the stable dark-
+                                                                                                         
+                                                                                                            ξ−
+matter neutrino species on this background. From                                + exp −i       µ(τ̃ )dτ̃         , (124)
+                                                                                                           −ξ−
+Eq. (109), we find that NR,1 obeys the Majorana-like
+equation of motion                                                   where ξ+ and ξ− are arbitrary 2-component con-
+                                    c                                stant spinors. From this solution we see that, as
+                   i∂
+                    / NR,1 = ym,1 ΦNR,1                (118)
+                                                                     we pass through the bang and µ switches from
+where ∂/ = γ µ ∂µ is the ordinary flat-space Dirac operator,         negativeR τto positive, the solution proportional to
+ym,1 is given by Eq. (112), and NR,1  c
+                                         ≡ −iγ 2 NR,1
+                                                   ∗
+                                                      . It is        exp[+i µ(τ̃ )dτ̃ ] switches from positive frequency
+convenient to rewrite Eq. (118) in the equivalent Dirac-             to negative frequency,
+                                                                                       Rτ      while the solution propor-
+like form                                                            tional to exp[−i µ(τ̃ )dτ̃ ] switches from negative
+                                                                     frequency to positive frequency. Thus, the Bogoli-
+                     (i∂
+                       / − µ)N1 = 0,                   (119)         ubov β coefficient should be maximal (|β| → 1) in
+                                                                     the long-wavelength (p → 0) limit.
+where we have defined the Majorana spinor
+                                                                Now let us return to the exact solution of Eq. (119).
+                                 c                              In Appendix A, we show that the exact solutions of
+                    N1 ≡ NR,1 + NR,1                   (120)
+                                                                Eq. (119) may be expressed in terms of parabolic cylinder
+and its effective mass µ(τ ) ≡ ym,1 Φ(τ ). With the so-         functions Dp (z); and that, by using the known asymp-
+lution (117) for Φ(τ ), we see that the effective neutrino      totic expansions for these functions, we can determine
+mass µ(τ ) is given by                                          the exact Bogoliubov transformation between the ingo-
+                                                                ing and outgoing positive and negative frequency solu-
+                         µ(τ ) = γτ                    (121)    tions. In particular, we find that that Bogoliubov β co-
+                                                                efficient between the ingoing and outgoing modes (which
+with constant coefficient
+                                                                measures the inequivalence between the corresponding in
+                     γ ≡ ym,1 (2ρ1 )1/2 .              (122)    and out vacua) satisfies:
+
+                                                                                                    πp2
+                                                                                                       
+  Our goal is to solve the Dirac equation (119). We can                         |β(p, h)| = exp −         .         (125)
+proceed by finding all solutions, and then restricting to                                           2γ
+the Majorana solutions (satisfying N1 = −iγ 2 N1∗ ) at the
+end.                                                            As a check, we note that this exact formula has the limit-
+  Now, before analyzing the exact solution of (119), let        ing behavior expected from our approximate arguments
+us begin by thinking about how the solution should be-          above: |β| approaches zero exponentially in the short-
+have in the large p and small p limits:                         wavelength limit p ≫ γ 1/2 , and |β| approaches unity in
+                                                                the long-wavelength limit p ≪ γ 1/2 .
+   • Large p limit. The comoving frequency is: ω 2 =
+     p2 + µ2 = p2 + (2ρ1 )ym,1
+                           2
+                               τ 2 . Thus, for fixed p,
+     the dimensionless WKB parameter ω ′ /ω 2 reaches                        B.   Dark matter predictions
+     a maximal value
+                         3/2         1/2
+                                                                   Now we discuss our dark matter predictions: we pre-
+              ω′         2      ym,1 ρ1                         dict the mass of the dark matter particle; and we explain
+                      =                          (123a)
+              ω 2 max    3          p2                          why our mechanism automatically predicts that the dark
+                                                                matter is adiabatic and cold, with ultra-weak interac-
+      at a time                                                 tions.
+                                p
+                     τp =           1/2
+                                          .          (123b)
+                            2 ym,1 ρ1
+                                                                                  1.   Dark matter mass
+      From here we see that, in the Bogoliubov transfor-
+      mation between the ingoing and outgoing modes,               Eq. (125) gives the size of the Bogoliubov coefficient
+      the Bogoliubov β coefficient should vanish expo-          |β(p, h)| = |sin[λ(p)]| (between the ingoing vacuum and
+      nentially for p2 ≫ γ (since the WKB parameter             the outgoing vacuum). Then, using the results of Subsec-
+      is always much less than unity for such large p           tion III E, we infer the size of the corresponding Bogoli-
+      modes).                                                   ubov coefficient |β+ (p, h)| = |sin[λ(p)/2]| (between the
+                                                                                                                                17
+
+CPT-invariant vacuum and the outgoing vacuum):                                               2.     Adiabaticity
+                         n1                o
+        |β+ (p, h)| = sin arcsin |β(p, h)| ,          (126)                Observations seem to indicate that the primordial per-
+                           2
+                                                                        turbations were adiabatic. There is no evidence for any
+so that the comoving number density of dark matter neu-                 of the physically plausible isocurvature modes, and the
+trinos (according to late-time observers like us, assuming              observational upper limits are at the few percent level
+the universe is actually in the CPT invariant state) is                 [1]. Adiabaticity requires that the dark matter density
+             X Z d3 p                                                   ρdm (x) and the radiation density ρrad (x) vary in lock-
+                                      2
+    ndm =                  |β+ (p, h)| = (γ/π)3/2 I (127)               step from point to point in such a way that:
+                     (2π)3
+            h=1,2
+                                                                                       δρdm (x, t)   3 δρrad (x, t)
+where I is a dimensionless constant defined as follows:                                            =                .        (136)
+              Z ∞                                                                        ρ̄dm (t)    4 ρ̄rad (t)
+           1           2
+                         h     p
+                                      −x2
+                                          i
+    I ≡            dx x    1 −  1 − e       ≈ 0.01276.                  To see that our mechanism achieves exactly this relation,
+          2π 2 0                                                        consider Eq. (132). This equation says that the predicted
+                                                    (128)               dark matter number density ndm is proportional to the
+To compare with observations, we want a quantity that                   radiation entropy density s, with a proportionality con-
+will not dilute over time, so we consider the dark matter               stant that only depends on the effective number of rela-
+yield                                                                   tivistic degrees of freedom g∗ , and the mass of the dark
+                           Ydm = ndm /s,                        (129)   matter particle. This equation was derived assuming s
+                                                                        was homogeneous, but if we imagine that s varies slowly
+where now ndm and s are the dark matter number density                  from point to point, then in a local region of the uni-
+and total entropy density, respectively, at any moment in               verse where s (and hence ρrad ∝ s4/3 ) is slightly higher,
+the cosmic expansion. In the early universe (after the de-              this equation predicts that the local dark matter number
+cay of the two unstable heavy neutrino species, but before              density ndm (and hence the dark matter energy density
+the electroweak phase transition) the energy density and                ρdm ∝ ndm ) is slightly higher as well, with precisely the
+entropy density were dominated by the radiation fluid,                  desired excess (δρdm )/ρdm = 34 (δρrad )/ρrad required for
+with                                                                    adiabaticity.
+                               π2
+                           ρ =    g∗ T 4 ,                     (130a)
+                               30
+                                                                                               3.    Coldness
+                               2π 2
+                           s =      g∗ T 3 ,                   (130b)
+                                45
+                                                                           In our scenario, the dark matter particles were never
+and hence                                                               in thermal contact with the radiation bath, but one can
+                    (2ρ)3/4   3
+                                       
+                                            15
+                                                    1/4                check that they were born non-relativistic: i.e. they are
+                            =                              ,    (131)   only created on comoving wavenumbers k 2 < γ, and by
+                       s      2            g∗ π 2                       the time such particles enter the horizon, their kinetic
+where g∗ = 106.75 is the number of effective degrees                    energy is already subdominant compared to their rest
+of freedom in the standard model, excluding the right-                  mass (and they just continue to get more and more non-
+handed neutrinos (see Ch. 3 in Ref. [55]). By combining                 relativistic after horizon re-entry). Thus, these neutrinos
+Eqs. (112, 122, 127, 131), we obtain the following expres-              are automatically an extremely cold form of dark matter.
+sion for the dark matter yield Ydm :                                       Purely gravitational interactions. As discussed above,
+                          1/4         3/2                           the same Z2 symmetry that stabilizes the dark-matter
+                      3I 15          M1                                 neutrino also forbids its couplings to the other standard
+             Ydm = 2                                 (132)
+                     2π    g∗         µ̂                                model fields (so that it only interacts with gravity). This
+                                                                        means that, if this Z2 symmetry is exact, we neatly ex-
+where M1 is the dark matter mass, and µ̂ is given by
+                                                                        plain why the dark matter is only seen via its gravita-
+Eq. (110). The predicted present-day dark matter energy
+                                                                        tional effects, and why a series of increasingly sensitive
+density is then
+                                                                        direct-detection and indirect-detection experiments have
+                    (0)          (0)
+               ρdm = M1 ndm = M1 Ydm s(0)                       (133)   so far failed to detect any dark matter particles in other
+                                                                        (non-gravitational) ways. Unfortunately, this also means
+where s(0) ≈ 2.3 × 10−38 GeV3 is the present entropy                    that it is hopeless to detect this dark matter candidate,
+density [55]. If we equate this prediction to the observed              directly or indirectly, using any currently-imagined non-
+value of the present-day dark matter density [1]                        gravitational detection scheme.
+                     (0)
+                                                                           It is worth adding that the Z2 might be only approxi-
+                    ρdm ≈ 9.7 × 10−48 GeV4 ,                    (134)   mate: in order for the dark matter predictions derived in
+we find that the dark matter neutrino must have mass:                   this section to be valid, the non-gravitational couplings
+                                                                        of the dark matter neutrinos do not have to strictly van-
+                      M1 = 4.8 × 108 GeV.                       (135)   ish – they merely must be small enough that the dark
+                                                                                                                              18
+
+matter remains essentially decoupled from the thermal                          D.      Other predictions
+bath in the early universe, and has a lifetime that is long
+relative to the current Hubble time. This opens up the          Let us mention a few other predictions that follow from
+possibility that our dark matter neutrino might be in-        our scenario:
+directly detected via its decay. (Indeed, this may have
+already happened: see the note added to the Discussion,
+regarding Ref. [72].)                                              1.   Light neutrinos are majorana; one is massless
+
+                                                                 First, in our scenario, the three light neutrinos obtain
+                  C.     Self-consistency
+                                                              their masses by the usual see-saw mechanism, and hence
+                                                              are majorana particles (a prediction that will be tested
+   Let us add two remarks concerning the self-consistency     by future experiments, including searches for neutrinoless
+of our dark matter calculations:                              double beta decay [56]).
+   • From Eq. (123): for a fixed wavenumber p, the               Second, since the first row of Yν vanishes (to guarantee
+     dimensionless WKB parameter |ω ′ /ω 2 | reaches a        the stability of the dark matter particle N1 ), the neutrino
+                                                       1/2    Dirac mass matrix MD = hhiYν has vanishing determi-
+     maximum at a conformal time τp = p/(2ym,1 ρ1 )           nant, and hence the light-neutrino seesaw mass matrix
+     before and after the bang; and, at its peak, |ω /ω 2 |
+                                                     ′
+                                                              MD T
+                                                                   M −1 MD does, too, which implies that the one of the
+     is only & 1 (i.e. the dark matter neutrino N1 is only    three light neutrinos must be massless.
+                         1/2 1/4
+     produced) if p . ym ρ1 . These facts together im-           Thus,Pthe sum of the three light neutrino masses
+     ply that N1 ’s are produced at a characteristic con-                 3
+                                                              mtot = i=1 mi should be as small as possible, given the
+                             1/2 1/4
+     formal time τ∗ ∼ 1/(ym ρ1 ) before and after the         mass-difference constraints from neutrino oscillations. In
+     bang. If we re-express this in terms of the tradi-       other words, the mtot must be ∼ 0.05 eV (∼ 0.10 eV) in
+     tional "physical" FRW time coordinate t (i.e. the        the normal (inverted) hierarchy. This prediction will be
+     proper time of a comoving observer in the Weyl           tested by future cosmological observations. (The current
+     gauge where the N1 ’s mass is constant), it says         observational upper limit is mtot < 0.23 ev [1].)
+     that the N1 ’s are produced at a characteristic time        If the sum of the three light neutrino masses is found
+     t∗ ∼ 1/M1 before and after the Bang (i.e. when the       to be one of these two minimal values, this will be im-
+     age of the universe is roughly equal to their "Comp-     portant evidence in favor of this dark matter candidate.
+     ton period"). Our above calculation of the dark          If, instead, the sum is found to be anything else, this will
+     matter abundance in Subsection V A is only con-          be an important milestone, as it will rule out the last
+     sistent if, during this time period (−t∗ < t < t∗ ),     remaining dark matter candidate in the standard model
+     the N1 may be treated as a free particle, interact-      (including a right-handed neutrino in each generation).
+     ing only with gravity, and undisturbed by other
+     interactions and scattering events. This condition
+     is satisfied for right-handed neutrinos, but not for                       2.    Thermal leptogenesis
+     the other particle species in the standard model
+     (which all experience their first gauge-boson inter-        So far, we have focused on the stable right-handed
+     action long before the age of the universe reaches       neutrino N1 . The other two right-handed neutrinos, N2
+     their Compton period).                                   and N3 , can neatly account for the observed cosmolog-
+                                                              ical matter/anti-matter asymmetry via leptogenesis: in
+   • As we have just seen, the N1 ’s are produced at a
+                                             1/2 1/4          other words, due to CP violation in the neutrino sec-
+     characteristic conformal time τ∗ ∼ 1/(ym ρ1 ) be-        tor, the N2 and N3 particles can decay to give a lepton
+     fore and after the bang. At this time, the ratio of      asymmetry, which is then converted to a baryon asymme-
+     ρN (the N1 energy density predicted by our mech-         try by sphaleron processes above the electroweak phase
+     anism) to ρrad (the radiation density) is                transition.
+                        ρN                                       These neutrinos will also be created by the mismatch
+                            ≈ (M1 /µ̂)2 .            (137)    of the CPT-invariant vacuum and the late time vacuum
+                       ρrad
+                                                              and their abundances can be calculated in a similar way
+      In other words: since the mass M1 of the N1 par-        to N1 . Explicitly we have
+      ticle is far below the Planck scale µ̂, these N1 ’s                                            1/4           3/2
+      are a very subdominant contribution to the cos-
+                                                                                            
+                                                                                      3I        15            M2,3
+      mic energy budget when they are born. This is a                      Y2,3 =                                           (138)
+                                                                                     2π 2       g∗             µ̂
+      self-consistency check for our calculation (since we
+      treat the neutrinos as living on a background driven    for the primordial yield.
+      by the radiation density, while neglect the neu-           However, at temperatures above their mass, these neu-
+      trino back-reaction on the cosmic expansion near        trinos have unsuppressed interactions with the thermal
+      the bang).                                              bath and quickly equilibrate with it, washing out any
+                                                                                                                    19
+
+evidence of this primordial abundance. We have run nu-        • The sign flip in the fermion mass as we cross the
+merical simulations and confirmed that this washout is          bang (in the time direction) is an interesting tem-
+effective for all masses M2,3 . O(MP ). By the time the         poral analogue of the sign flip in the fermion mass
+temperature drops below the neutrino’s mass and the in-         as we cross (in the spatial direction) the bound-
+teractions freeze out the abundance is identical to the         ary separating two distinct topological phases (see
+standard thermal scenario and no evidence of the pri-           [59, 60]). In the latter case, one finds gapless modes
+mordial abundance remains. Thus, we expect the usual            living on the boundary [59, 61]. It is interesting to
+thermal leptogenesis predictions to hold: see Section 4.2       consider what the analogous statement is for the
+in Ref. [32].                                                   Big Bang surface.
+
+                                                              • Our picture, where the regions before and after the
+   3.   No primordial long-wavelength gravitational waves       bang are related by CP T , is also an interesting tem-
+                                                                poral analogue of the eternal ADS black hole (and
+  Whether a particle experiences a non-trivial Bogoli-          its thermofield double state [62]), where the black
+ubov transformation across the bang depends, not on its         hole’s two exterior regions are related by CP T .
+spin, but on whether it is massive or massless (see Ap-
+pendix A). Since gravitational waves are massless spin-       • An important question is whether current obser-
+two fields, the Bogoliubov transformation relating the          vations allow the standard model to remain valid
+pre-bang modes to the post-bang modes is trivial. In            up to the Planck energy scale: see [13] for more
+this case, the "in" vacuum, the "out" vacuum and the            discussion. Even if future observations make this
+CP T -invariant vacuum are all the same. Thus, we pre-          untenable, and force us to add new fields below
+dict that there are no primordial long-wavelength gravi-        the Planck scale, the basic idea introduced here
+tational waves (and explain why no such waves have been         of following the cosmological solution through the
+detected thus far, by increasingly sensitive searches).         bang, imposing CPT, and then noticing that we
+                                                                can thereby explain certain features of our universe
+                                                                and predict a non-zero cosmological abundance of
+                   VI.   DISCUSSION                             a stable massive particle, even if it is completely
+                                                                decoupled from all other particles, remains valid.
+   We begin with a brief summary of our results. In           • Let us mention a different perspective on our pic-
+Sections 2 and 3, we showed how to construct the pre-           ture: in order for the two halves of spacetime (be-
+ferred CP T invariant vacuum on an FRW background               fore and after the bang) to be related by CP T ,
+with time-reversal symmetry. (We carried out the con-
+                                                                the spatial vierbeins eji , and hence their determi-
+struction for spin 0 and spin 1/2, but the extension to
+arbitrary spin is straightforward.) Then, in Section 4,         nant a3 = det[eji ], must flip sign as we cross the
+we explained how this construction applies to our own           bang. Hence, by continuity, the scale a(τ ) must
+universe – i.e. to the standard model of particle physics       pass through zero in the middle (or else make an
+(with a right-handed neutrino in each generation), liv-         excursion into the complex plane). If this picture is
+ing on an FRW background that is radiation-dominated            correct, then attempts to desingularize the bang by
+near the bang. The only dark matter candidate in this           making a(τ ) bounce at a finite (non-zero) minimum
+model is the right-handed neutrino νR,1 : if this particle      radius are misguided. In our picture, the bang is a
+is stable, it implies the Lagrangian has a Z2 symmetry          special surface in spacetime – the surface fixed by
+under νR,1 → −νR,1 which eliminates all of the νR,1 ’s          CP T ; and it is desingularized in a different way, via
+non-gravitational couplings (so that it is completely de-       Weyl transformation (see [14, 15, 19–23] for related
+coupled from the thermal bath). Nevertheless, if we as-         earlier ideas about passing through the bang). It is
+sume the universe is in its CP T -invariant vacuum, it fol-     interesting to consider the possibility that the low
+lows that this completely decoupled neutrino has a non-         entropy (and, in particular, the low gravitational
+zero abundance (according to late-time observers like us);      entropy) of the early universe may be explained by
+and, in fact, it neatly accounts for the observed dark          the requirement that the CP T -invariant surface is
+matter if its mass is 4.8 × 108 GeV. We point out sev-          non-singular in this sense [13]. This is reminiscent
+eral other predictions that follow from this scenario: the      of an old suggestion by Penrose [63].
+light neutrinos must be Majorana, the lightest one must       • In this initial paper, we do not yet attempt to
+be massless, the matter/anti-matter asymmetry is ac-            explain certain observed features of the universe
+counted for by thermal leptogenesis, and there are no           that are sometimes attributed to inflation, includ-
+primordial long-wavelength gravitational waves.                 ing spatial homogeneity, isotropy, and flatness, and
+   Let us end with several remarks:                             the primordial scalar power spectrum. However,
+   • There is an intriguing relationship between the sta-       our approach does already explain several other
+     bility of the dark matter neutrino, the lightness of       observed facts about the primordial scalar, vector
+     the up quark, and the strong CP problem: see [13].         and tensor perturbations [13]. Moreover, since our
+                                                                                                                 20
+
+description of cosmic history includes a pre-bang              of its allowed range (again assuming instantaneous
+phase (the CP T image of the post-bang phase),                 reheating) this pushes the predicted value of M1
+there is no horizon problem, nor any causality con-            up by an order of magnitude. And, regardless of
+straint preventing one from generating a scale in-             the value of HI , the effect of non-instantaneous re-
+variant spectrum of fluctuations around a flat FRW             heating (i.e. w < 1/3 and ρre ≪ ρI ) is to push
+background.                                                    the predicted value of M1 a bit higher although, as
+In fact, one could even imagine adding an early in-            may be seen from Eq. (139), the dependence on the
+flationary phase to our story (a de Sitter like neck           ratio ρI /ρre is rather weak. Thus, we find that the
+which connects the contracting phase to the ex-                predicted value of the neutrino dark matter mass
+panding phase, while preserving the time-reversal              M1 , if we add an inflationary epoch, is in the range
+isometry), to render the universe homogeneous,                 4.8 × 108 GeV < M1 < HImax .
+isotropic and spatially flat, and to generate the              However, adding an early inflationary phase would
+primordial density perturbations by the usual in-              result, as usual, in a number of additional assump-
+flationary mechanism.                                          tions and free parameters which we would prefer
+                                                               to avoid. Given the extreme economy of our ex-
+If the Hubble scale HI during inflation is higher
+                                                               planation of the cosmic dark matter, at this point
+than the mass M1 of the stable heavy neutrino, a
+                                                               we are more interested in investigating deeper and
+non-trivial Bogoliubov transformation will again be
+                                                               more economical explanations of why the universe
+generated between the CP T -symmetric and late-
+                                                               is homogeneous, isotropic and spatially flat, and
+time vacua (due to the neutrino modes exiting and
+                                                               how the primordial density perturbations were gen-
+re-entering the horizon), so that a cosmological
+                                                               erated. Follow-up work will present a new non-
+abundance of this particle will again be generated.
+                                                               inflationary approach to these issues.
+To estimate the abundance of such particles, we can
+use essentially the same argument as in the "Neu-            • The discussion in this paper has also been restricted
+trino Dark Matter" section of Ref. [13]. Just as in            to the level of QFT in curved spacetime. Follow-up
+that case, the Bogoliubov transformation is trivial            work will present a deeper viewpoint on the story
+(|β(k)| ∼ 0) for k > kcut and maximal (|β(k)| ∼                presented here, inspired by the Hartle-Hawking
+1) for k < kcut ; except in this case, instead of              wavefunction of the universe proposal [69].[81]
+kcut = γ 1/2 , we have kcut = (M1 /HI )2/3 kend ,
+where kend /aend = HI is the Hubble wavenumber               • After our first paper [13] appeared on the arXiv, a
+at the end of inflation. Via this line of reasoning, we        follow-up paper [72] suggested that the anomalous
+find that, in order to match the observed dark mat-            upgoing events observed by the ANITA experiment
+ter density today, the mass M1 of the dark matter              might in fact be interpreted as evidence for our dark
+neutrino must be:                                              matter candidate (the idea being that if our dark
+                                                               matter candidate collected in the earth over cos-
+         "                   1−3w #1/3                       mic time, and then decayed with an appropriate
+          ρdm,0 3/2 1/2 ρI 4(1+w)
+M1 ∼ (2π)      mpl HI                 ,          (139)         lifetime, its decays might explain the anomalous
+           s0            ρre                                   ANITA events). However, a subsequent analysis by
+                                                               the IceCube experiment [73] seems to cast doubt on
+where s0 ∼ 2.3 × 10−38GeV3 is the present entropy              this intriguing possibility.
+density (in the CMB and neutrinos) [55], ρdm,0 ∼
+9.7 × 10−48GeV4 is the present dark matter energy
+density [1], mpl = (8πG/3)−1/2 ∼ 4 × 1018 GeV,                              Acknowledgments
+ρI is the energy density during inflation (or, more
+correctly, at the end of inflation), ρre is the en-          We thank Claudio Bunster, Job Feldbrugge, Angelika
+ergy density at the beginning of the radiation era,       Fertig, Steffen Gielen, Jaume Gomis, David B. Kaplan,
+and w is the effective equation of state during the       Ue-Li Pen, Laura Sberna, Edward Witten and other par-
+reheating epoch (between the end of inflation and         ticipants in the workshop "The Path Integral for Grav-
+the start of the radiation era). If this is the mech-     ity" at Perimeter Institute in November 2017, for valu-
+anism by which the dark matter is produced, HI            able discussions. Research at Perimeter Institute is sup-
+must lie in the range MI . HI . HImax , where             ported by the Government of Canada through Innova-
+the upper bound HImax ∼ 10−5 mpl comes from               tion, Science and Economic Development, Canada and
+the non-detection of primordial gravitational waves       by the Province of Ontario through the Ministry of Re-
+in searches for B-mode polarization of the CMB            search, Innovation and Science.
+[68]. If we push HI to the lower end of its al-              Note added. Long after our paper appeared, it was
+lowed range, and assume instantaneous reheating           pointed out to us that the idea that the universe before
+(corresponding to ρI = ρre or w = 1/3), we re-            the bang could be the CPT image of the universe after
+cover our earlier prediction (135) for M1 : M1 =          the bang seems to have been first mentioned in a pair of
+4.8 × 108 GeV. If we push HI to the upper end             remarkable short papers by Sakharov [74, 75].
+                                                                                                                                 21
+
+  Appendix A: Bogoliubov transformation between                       • for s → +∞ (arg s = 0), we use formula 1 in Section
+           ingoing and outgoing modes                                   9.246 of [76] to find the asymptotic expression
+
+                                                                                exp( πb
+                                                                                               2
+                                                                                     4 )
+                                                                                                                
+   In this Appendix, we calculate the Bogoliubov trans-                                          s            π
+                                                                     fb (s) ≈            exp  +i   + b ln s +      ;         (A7a)
+formation relating the ingoing modes (before the bang) to                         s1/2           4            8
+the outgoing modes (after the bang): first for a massive
+scalar field, and then for a massive spinor field.                    • and for s → −∞ (arg s = π), we use formula 2 in
+   In particular, we derive the result quoted in Eq. (125):             Section 9.246 of [76] to find the asymptotic expres-
+that the Bogoliubov β coefficient between the ingoing and               sion
+                                             2
+outgoing modes satisfies |β(p)| = exp(− πp 2γ ).                                                                  √
+                                                                            exp(− πb
+                                                                                             2
+   We take the background FRW spacetime in the vicin-                               4 )         s             3π      i 2π
+                                                                   fb (s) ≈             exp  −i    +b  ln|s|+
+ity of the bang to be radiation-dominated: a(τ ) = a0 τ                       |s|1/2             4             8 Γ( 21 −ib)
+(where a0 > 0 is a constant).                                               exp(− 3πb
+                                                                                              2
+                                                                                    4 )
+                                                                                                                 
+                                                                                                s             3π
+                                                                          +             exp +i      +b ln|s|−       .   (A7b)
+                                                                              |s|1/2             4             8
+                      1.     Scalar field
+                                                                  From these expansions, we see that
+  First consider the scalar case: we want to solve the                • in the far future (i.e. for s → +∞), fb (s) has neg-
+Klein-Gordon equation (8).                                              ative frequency, and fb∗ (s) has positive frequency;
+  Since a(τ ) ∝ τ , the effective mass µ(τ ) = a(τ )m ap-               while
+pearing in (8) is given by
+                                                                      • in the far past (i.e. for s → −∞), fb (−s) has posi-
+                             µ = γτ,                     (A1)           tive frequency, and fb∗ (−s) has negative frequency.
+where γ > 0 is a constant.                                        Thus we see that the ingoing positive frequency solution
+   First consider the boundary condition (11) for the             u− to the Klein-Gordon equation (8) has the form
+scalar mode functions u± . As τ → ±∞, we have
+                                       p 2
+ω(τ ) = [µ2 + p2 ]1/2 → ±γτ [1 + 12 ( γτ ) ], so that (11)                           u− (p, τ ) = c(p)fb (−s).                (A8)
+becomes
+                                                                  In the τ → −∞ limit, we use the asymptotic expansion
+                                           p2
+                                               
+                1             γ 2                 ±τ
+ u± (p, τ ) → √      exp ∓i     (τ −τ02 )+ ln           .         (A7a) to find that, in order for the expression (A8) to
+               ±2γτ           2            2γ     τ0              satisfy the boundary condition (A2), the coefficient c(p)
+                                                     (A2)         must be
+   Now let us solve the Klein-Gordon equation (8) for u± .
+                                                                            exp(− πb
+                                                                                              2
+If we define the dimensionless quantities:                                          4 )
+                                                                                                                  
+                                                                                                s0              π
+                                                                    c(p) =              exp  −i    + b ln s 0 +      , (A9)
+                                                  p2                          (2γ)1/4           4               8
+             s ≡ (2γ)1/2 τ       and        b≡       ,   (A3)
+                                                  2γ
+                                                                  where s0 (p) ≡ (2γ)1/2 τ0 (p).
+Eq. (8) takes the form                                               Now, the ingoing positive frequency solution u− (p, τ )
+                                                                  can be expressed as a linear combination of the outgoing
+                  d2 ϕ    1                                       positive and negative frequency solutions, u+ (p, τ ) and
+                       + ( s2 + b)ϕ = 0.            (A4)
+                  ds2     4                                       u∗+ (p, τ ), as in Eq. (25). To extract the Bogoliubov coef-
+We can express the general solution of this equation in           ficients α(p) and β(p), we expand both sides of Eq. (25)
+terms of the parabolic cylinder function Dp (z). Dp (z)           in the τ → +∞ limit: (i) we expand the left side by
+(where z and p may both be complex) is defined in Sec-            using the expression (A8) for u− , along with the asymp-
+tion 9.24-9.25 of Gradshteyn and Ryzhik [76]. Dp (z) and          totic expansion (A7b); and (ii) we expand the right side
+Dp (−z) are two independent solutions of the differential         by using the outgoing boundary condition (A2). By com-
+equation (see 9.255 in [76])                                      paring these two expansions, we infer that the Bogoliubov
+                                                                  coefficients α(p) and β(p) in Eq. (25) are:
+                         1 1 2
+            Dp′′ (z) + (p +− z )Dp (z) = 0.              (A5)                 √
+                         2 4
+                                                                                       h           2                      i
+                                                                                             2      s0 (p)   p2
+                                                                                2π exp − πp4γ  − i    2    + γ  ln(s 0 (p))
+If we define the new function                                       α(p) =                                                    (A10a)
+                                                                                                1       p2
+                                                                                             Γ( 2 − i 2γ )
+                 fb (s) ≡ D− 21 +ib (s e−iπ/4 )          (A6)
+                                                                                      πp2
+we see that fb (s), fb (−s), fb∗ (s) and fb∗ (−s) are all solu-     β(p) = −i exp(−       ).                               (A10b)
+                                                                                      2γ
+tions of Eq. (A4) for s real.
+   To see how these solutions behave in the far past or           As expected from Section (II C): (i) the coefficient β(p)
+far future, we use the asymptotic expansions of Dp (z).           is pure imaginary; and (ii) without loss of generality, we
+In particular:                                                    can choose τ0 (p) so that α(p) is real and positive.
+                                                                                                                                22
+
+   Furthermore, we can use the identity |Γ( 12 + iy)|2 =           where the function χ±
+                                                                                       p,h (τ ) is a solution of the differential
+π/cosh(πy) for y real (see Eq.      8.332, formula 2,              equation
+in Ref. [76]) to check that α and β satisfy the re-                                      2   2       ±
+quired constraint for a bosonic Bogoliubov transforma-                          χ±  ′′            ′
+                                                                                 p,h + (p + µ ± iµ )χp,h = 0,                (A15)
+tion: |α(p)|2 − |β(p)|2 = 1.                                       and the time-independent 4-component Dirac spinor
+                                                                                                         !
+                                                                                                ǫ(p̂, h)
+                      2.   Spinor field                                           Ξ± (p̂, h) =                    (A16)
+                                                                                               ±ǫ(p̂, h)
+
+  Now consider the spinor case: we want to solve the               is an eigenvector of γ 0 with eigenvalue ±1, while the time-
+Dirac equation (54) or (119).                                      independent 2-component spinor ǫ(p̂, h) is an eigenvector
+  Since a(τ ) ∝ τ , the effective mass µ(τ ) = a(τ )m ap-          of the helicity operator 12 p̂ · ~σ with eigenvalue h = ±1/2:
+pearing in (54) or (119) is again given by                                                   
+                                                                                     1
+                                                                                       p̂ · ~σ ǫ(p̂, h) = h ǫ(p̂, h).      (A17)
+                            µ = γτ.                        (A11)                     2
+                                                                   The solution to the original Dirac equation (54) is then
+   Without loss of generality, we focus on the case where          the sum of the "+" and "−" Klein-Gordon-like solutions
+the ingoing positive frequency mode has momentum in                (A14)
+the ẑ direction (p = pẑ) and positive helicity (h = 21 ):
+u− (pẑ, 12 , τ ). As we see from Eq. (78), this ingoing mode      ψ = ψ + + ψ − = eipx [χ+                     −
+                                                                                          p,h (τ )Ξ+ (p̂, h) + χp,h (τ )Ξ− (p̂, h)]
+is a linear combination of the outgoing positive frequency                                                                 (A18)
+mode u+ (pẑ, 12 , τ ) and the outgoing negative frequency         where the pair of solutions χ+ p,h (τ ) and χ −
+                                                                                                                 p,h (τ ) must   be
+mode v+ (−pẑ, 21 , τ ).                                           related as follows:
+   We begin with the boundary conditions for these spinor
+                                                                             iχ+  ′         +               −
+                                                                               p,h (τ ) − µχp,h (τ ) = −2hpχp,h (τ ),       (A19a)
+mode functions:
+   First, consider the boundary conditions for                               iχ−  ′         −
+                                                                               p,h (τ ) + µχp,h (τ )   =   −2hpχ+
+                                                                                                                p,h (τ ).   (A19b)
+u± (pẑ, 21 , τ ). In the limit τ → ±∞, with µ = γτ ,
+                                                  p 2              If we use the fact that µ = γτ , and define the dimension-
+we have ω(τ ) = [µ2 + p2 ]1/2 → ±γτ [1 + 12 ( γτ   ) ]; so that    less quantities
+the boundary condition (59, 60) says that, as τ → ±∞,                                                   2        
+u± (pẑ, 1/2, τ ) has the asymptotic form                                       1/2                      p      i
+                                                                        s ≡ (2γ) τ       and     b± ≡        ±      ,  (A20)
+                                                                                                         2γ     2
+                                                       p
+                                                         
+                                                 ±1 − 2γτ
+                                                                   Eq. (A15) becomes
+                              p2
+                                         
+ 1               γ 2                    ±τ          0
+                                                          
+√ exp ∓i           (τ − τ02 )+ ln                      p .
+                                                         
+  2              2            2γ        τ0
+                                               
+                                                +1 ± 2γτ                         d2 χ±
+                                                                                      p,h      1
+                                                                                           + ( s2 + b± )χ±
+                                                                                                          p,h = 0.           (A21)
+                                                       0                            ds2        4
+                                                   (A12a)          This is the same as Eq. (A4) with b → b± ; so if we define
+Then we use Eq. (67) to infer the corresponding bound-             fb (s) as in Eq. (A6), we see that fb± (s), fb± (−s), fb∗∓ (s)
+ary condition for v± (−pẑ, 21 , τ ): as τ → ±∞ it has the         and fb∗∓ (−s) are all solutions of Eq. (A21) for real s.
+asymptotic form                                                       We again use the expansions (A7a, A7b) to find that:
+                                           p
+                                     −1 ∓ 2γτ
+                                                                     • in the far future (i.e. for s → +∞), fb± (s) has neg-
+ i
+      
+         γ 2          p2
+                          
+                            ±τ
+                                                                     ative frequency, and fb∗∓ (s) has positive frequency;
+                                        0
+                                              
+√ exp ±i   (τ − τ02 )+ ln                  p .                          while
+                                             
+         2            2γ    τ0
+                                   
+  2                                 ±1 − 2γτ 
+                                                       0               • in the far past (i.e. for s → −∞), fb± (−s) has
+                                                   (A12b)                positive frequency, and fb∗∓ (−s) has negative fre-
+  Now, to obtain the mode functions u± and v± , we must                  quency.
+solve the Dirac equation (54). Our first step is to act on         Thus, if we combine this with Eq. (A18), we see that the
+Eq. (54) from the left with the operator −(i∂/ + µ) to             ingoing positive frequency solution of the Dirac equation
+obtain                                                             (54) has the form ei(pẑ)x u− (pẑ, 21 , τ ), where
+                      ~ 2 + µ2 + iµ′ γ 0 )ψ = 0.
+               (∂τ2 − ∇                                    (A13)
+                                                                                                                      
+                                                                                                      1                   1
+                                                                            1                      0
+                                                                                                   
+                                                                                                                        0
+                                                                                                                        
+This Klein-Gordon-like equation (A13) has a basis of so-            u− (pẑ, , τ ) = c+ (p)fb+(−s)  + c− (p)fb−(−s) .
+lutions of the form                                                         2                     +1                 −1
+                                                                                                      0                   0
+                 ψ ± = eipx χ±
+                             p,h (τ )Ξ± (p̂, h),           (A14)                                                        (A22)
+                                                                                                                           23
+
+In the τ → −∞ limit, we use the asymptotic expansion            the outgoing positive frequency solution u+ (pẑ, 12 , τ ) and
+(A7a) to find that, in order for the expression (A22) to        the outgoing negative frequency solution v+ (−pẑ, 12 , τ )
+satisfy the boundary condition (A12a), the coefficients         as in Eq. (78). To extract the Bogoliubov coefficients
+c± (p) must be given by                                         α and β, we expand both sides of Eq. (78) in the
+                                                                τ → +∞ limit: (i) we expand the left side using the
+                   1±1
+                             πp2     s0 p 2
+                                     2
+                                                                expression (A22) for u− , along with the asymptotic
+                                                      
+  ±1          p      2
+                                                   π π
+  √                    exp −     −i     + ln s0 + ±             expansion (A7b); and (ii) we expand the right side
+    2 (2γ)1/2                8γ       4 2γ         8 8
+                                                       (A23)    using the outgoing boundary conditions (A12a, A12b).
+where, as before, s0 (p) ≡ (2γ)1/2 τ0 (p).                      By comparing these two expansions, we infer that the
+  Now, the ingoing positive frequency solution                  Bogoliubov coefficients α and β are
+u− (pẑ, 21 , τ ) can be expressed as a linear combination of
+
+
+
+
+                                                     πp2
+                                      (4πγ)1/2 exp(− 4γ )
+                                                                2
+                                                                  s0 (p) p2
+                                                                                            
+                                                                                          π
+                        α(pẑ, 1/2) =                 2   exp  −i       +   ln(s 0 (p)) −                             (A24a)
+                                         p      Γ(−i p )   2γ
+                                                                    2     γ               4
+                                                  πp2
+                        β(pẑ, 1/2) = −i exp(−        ).                                                              (A24b)
+                                                  2γ
+
+
+
+Note that β is given by the same expression as in the           π/[ysinh(πy)] (see Eq. 8.332, formula 1, in Ref. [76])
+scalar case, but α is different.                                to check that α and β satisfy the required constraint for
+   As expected from Section (III C): (i) the coefficient β      a fermionic Bogoliubov transformation: |α|2 + |β|2 = 1.
+is pure imaginary; and (ii) without loss of generality we
+can choose τ0 (p) so that α(p) is real and positive.              Eq. (A24b) confirms he result quoted in Eq. (125):
+                                                                                    2
+   Furthermore, we can use the identity |Γ(iy)|2 =              |β(p, h)| = exp(− πp
+                                                                                  2γ ).
+
+
+
+
+ [1] P. A. R. Ade et al. [Planck Collaboration], “Planck 2015        mogeneity, Isotropy and Primordial Monopole Prob-
+     results. XIII. Cosmological parameters,” Astron. Astro-         lems,” Phys. Lett. 108B, 389 (1982). doi:10.1016/0370-
+     phys. 594, A13 (2016) doi:10.1051/0004-6361/201525830           2693(82)91219-9
+     [arXiv:1502.01589 [astro-ph.CO]].                           [8] A. Albrecht and P. J. Steinhardt, “Cosmology for
+ [2] N. Aghanim et al. [Planck Collaboration], “Planck 2015          Grand Unified Theories with Radiatively Induced Sym-
+     results. XI. CMB power spectra, likelihoods, and robust-        metry Breaking,” Phys. Rev. Lett. 48, 1220 (1982).
+     ness of parameters,” Astron. Astrophys. 594, A11 (2016)         doi:10.1103/PhysRevLett.48.1220
+     doi:10.1051/0004-6361/201526926        [arXiv:1507.02704    [9] D. Kazanas, “Dynamics of the Universe and Spontaneous
+     [astro-ph.CO]].                                                 Symmetry Breaking,” Astrophys. J. 241, L59 (1980).
+ [3] P. A. R. Ade et al. [Planck Collaboration], “Planck             doi:10.1086/183361
+     2015 results. XVI. Isotropy and statistics of the CMB,”    [10] A. A. Starobinsky, “A New Type of Isotropic Cosmolog-
+     Astron. Astrophys. 594, A16 (2016) doi:10.1051/0004-            ical Models Without Singularity,” Phys. Lett. 91B, 99
+     6361/201526681 [arXiv:1506.07135 [astro-ph.CO]].                (1980). doi:10.1016/0370-2693(80)90670-X
+ [4] P. A. R. Ade et al. [Planck Collaboration], “Planck        [11] K. Sato, “Cosmological Baryon Number Domain Struc-
+     2015 results. XVII. Constraints on primordial non-              ture and the First Order Phase Transition of a Vac-
+     Gaussianity,” Astron. Astrophys. 594, A17 (2016)                uum,” Phys. Lett. 99B, 66 (1981). doi:10.1016/0370-
+     doi:10.1051/0004-6361/201525836        [arXiv:1502.01592        2693(81)90805-4
+     [astro-ph.CO]].                                            [12] K. Sato, “First Order Phase Transition of a Vacuum and
+ [5] P. A. R. Ade et al. [Planck Collaboration], “Planck 2015        Expansion of the Universe,” Mon. Not. Roy. Astron. Soc.
+     results - XVIII. Background geometry and topology               195, 467 (1981).
+     of the Universe,” Astron. Astrophys. 594, A18 (2016)       [13] L. Boyle, K. Finn and N. Turok, “CPT-Symmetric Uni-
+     doi:10.1051/0004-6361/201525829        [arXiv:1502.01593        verse," Phys. Rev. Lett. 121, no. 25, 251301 (2018)
+     [astro-ph.CO]].                                                 doi:10.1103/PhysRevLett.121.251301 [arXiv:1803.08928
+ [6] A. H. Guth, “The Inflationary Universe: A Possible Solu-        [hep-ph]].
+     tion to the Horizon and Flatness Problems,” Phys. Rev.     [14] S. Gielen and N. Turok, “Perfect Quantum Cosmologi-
+     D 23, 347 (1981). doi:10.1103/PhysRevD.23.347                   cal Bounce,” Phys. Rev. Lett. 117, no. 2, 021301 (2016)
+ [7] A. D. Linde, “A New Inflationary Universe Scenario:             doi:10.1103/PhysRevLett.117.021301 [arXiv:1510.00699
+     A Possible Solution of the Horizon, Flatness, Ho-               [hep-th]].
+                                                                                                                                 24
+
+[15] S. Gielen and N. Turok, “Quantum propagation                        “Leptogenesis      as    the      origin    of    matter,”
+     across cosmological singularities,” Phys. Rev. D 95,                Ann. Rev. Nucl. Part. Sci. 55, 311 (2005)
+     no. 10, 103510 (2017) doi:10.1103/PhysRevD.95.103510                doi:10.1146/annurev.nucl.55.090704.151558
+     [arXiv:1612.02792 [gr-qc]].                                         [hep-ph/0502169].
+[16] J. Feldbrugge, J. L. Lehners and N. Turok, “No res-            [33] L. Boyle and N. Turok, “Two-Sheeted Universe, Analytic-
+     cue for the no boundary proposal: Pointers to the                   ity and the Arrow of Time,” [arXiv:2109.06204 [hep-th]].
+     future of quantum cosmology,” Phys. Rev. D 97,                 [34] L. Boyle and N. Turok, “Cancelling the vacuum en-
+     no. 2, 023509 (2018) doi:10.1103/PhysRevD.97.023509                 ergy and Weyl anomaly in the standard model with
+     [arXiv:1708.05104 [hep-th]].                                        dimension-zero scalar fields,” [arXiv:2110.06258 [hep-th]].
+[17] J. Feldbrugge, J. L. Lehners and N. Turok, “No smooth          [35] L. Boyle and N. Turok, in preparation.
+     beginning for spacetime,” Phys. Rev. Lett. 119, no.            [36] Steven Weinberg, The Quantum Theory of Fields: Vol-
+     17, 171301 (2017) doi:10.1103/PhysRevLett.119.171301                ume 1, Foundations, Cambridge University Press (1995).
+     [arXiv:1705.00192 [hep-th]].                                   [37] B. Allen, “Vacuum States in de Sitter Space,” Phys. Rev.
+[18] J. Feldbrugge, J. L. Lehners and N. Turok, “Lorentzian              D 32, 3136 (1985). doi:10.1103/PhysRevD.32.3136
+     Quantum Cosmology,” Phys. Rev. D 95, no. 10,                   [38] Paul Langacker, The standard model and beyond, 2nd
+     103508       (2017)      doi:10.1103/PhysRevD.95.103508             edition, CRC Press (2017).
+     [arXiv:1703.02076 [hep-th]].                                   [39] Steven Weinberg, Gravitation and Cosmology: Princi-
+[19] I. Bars, S. H. Chen and N. Turok, “Geodesically Complete            ples and Applications of the General Theory of Relativity,
+     Analytic Solutions for a Cyclic Universe,” Phys. Rev.               John Wiley & Sons, Inc. (1972).
+     D 84, 083513 (2011) doi:10.1103/PhysRevD.84.083513             [40] C. G. Callan, Jr., S. R. Coleman and R. Jackiw, “A New
+     [arXiv:1105.3606 [hep-th]].                                         improved energy - momentum tensor,” Annals Phys. 59,
+[20] I. Bars, S. H. Chen, P. J. Steinhardt and                           42 (1970). doi:10.1016/0003-4916(70)90394-5
+     N. Turok, “Antigravity and the Big Crunch/Big                  [41] M. Atkins and X. Calmet, “Bounds on the Non-
+     Bang Transition,” Phys. Lett. B 715, 278 (2012)                     minimal Coupling of the Higgs Boson to Grav-
+     doi:10.1016/j.physletb.2012.07.071         [arXiv:1112.2470         ity,” Phys. Rev. Lett. 110, no. 5, 051301 (2013)
+     [hep-th]].                                                          doi:10.1103/PhysRevLett.110.051301 [arXiv:1211.0281
+[21] I. Bars, S. H. Chen, P. J. Steinhardt and N. Turok,                 [hep-ph]].
+     “Complete Set of Homogeneous Isotropic Analytic So-            [42] S. Dodelson and L. M. Widrow, “Sterile-neutrinos
+     lutions in Scalar-Tensor Cosmology with Radiation                   as dark matter,” Phys. Rev. Lett. 72, 17 (1994)
+     and Curvature,” Phys. Rev. D 86, 083542 (2012)                      doi:10.1103/PhysRevLett.72.17 [hep-ph/9303287].
+     doi:10.1103/PhysRevD.86.083542 [arXiv:1207.1940 [hep-          [43] X. D. Shi and G. M. Fuller, “A New dark matter
+     th]].                                                               candidate: Nonthermal sterile neutrinos,” Phys. Rev.
+[22] I. Bars, P. Steinhardt and N. Turok, “Local Conformal               Lett. 82, 2832 (1999) doi:10.1103/PhysRevLett.82.2832
+     Symmetry in Physics and Cosmology,” Phys. Rev. D 89,                [astro-ph/9810076].
+     no. 4, 043515 (2014) doi:10.1103/PhysRevD.89.043515            [44] A. D. Dolgov and S. H. Hansen, “Massive sterile neutrinos
+     [arXiv:1307.1848 [hep-th]].                                         as warm dark matter,” Astropart. Phys. 16, 339 (2002)
+[23] I. Bars, P. J. Steinhardt and N. Turok, “Cyclic                     doi:10.1016/S0927-6505(01)00115-3 [hep-ph/0009083].
+     Cosmology, Conformal Symmetry and the Metasta-                 [45] K. Abazajian, G. M. Fuller and M. Patel, “Sterile neu-
+     bility of the Higgs,” Phys. Lett. B 726, 50 (2013)                  trino hot, warm, and cold dark matter,” Phys. Rev.
+     doi:10.1016/j.physletb.2013.08.071 [arXiv:1307.8106 [gr-            D 64, 023501 (2001) doi:10.1103/PhysRevD.64.023501
+     qc]].                                                               [astro-ph/0101524].
+[24] C. Wetterich, “Hot big bang or slow freeze?,” Phys. Lett.      [46] T. Asaka, S. Blanchet and M. Shaposhnikov, “The
+     B 736, 506 (2014) doi:10.1016/j.physletb.2014.08.013                nuMSM, dark matter and neutrino masses,” Phys. Lett.
+     [arXiv:1401.5313 [astro-ph.CO]].                                    B 631, 151 (2005) doi:10.1016/j.physletb.2005.09.070
+[25] N. D. Birrell and P. C. W. Davies, Quantum fields in                [hep-ph/0503065].
+     curved space, Cambridge University Press (1984).               [47] K. Abazajian and S. M. Koushiappas, “Constraints
+[26] V. Mukhanov and S. Winitzki, Introduction to quantum                on Sterile Neutrino Dark Matter,” Phys. Rev. D
+     effects in gravity, Cambridge University Press (2007).              74, 023527 (2006) doi:10.1103/PhysRevD.74.023527
+[27] M. G. Albrow, “CPT conservation in the oscillating                  [astro-ph/0605271].
+     model of the universe,” Nature Phys. Sci. 241, 56 (1973).      [48] A. Boyarsky, O. Ruchayskiy and M. Shaposh-
+     doi:10.1038/physci241056a0                                          nikov, “The Role of sterile neutrinos in cosmology
+[28] E. C. G. Stueckelberg, “La signification du temps propre            and astrophysics,” Ann. Rev. Nucl. Part. Sci. 59,
+     en méchanique ondulatoire," “Significance of proper time            191 (2009) doi:10.1146/annurev.nucl.010909.083654
+     in wave mechanics," Helv. Phys. Acta 14, 322 (1941).                [arXiv:0901.0011 [hep-ph]].
+[29] E. C. G. Stueckelberg, “Remarque à propos de la création       [49] L. Canetti, M. Drewes, T. Frossard and M. Shaposh-
+     de paires de particules en théorie de relativité," “Remarks         nikov, “Dark Matter, Baryogenesis and Neutrino Os-
+     on the creation of pairs of particles in the theory of rela-        cillations from Right Handed Neutrinos,” Phys. Rev.
+     tivity,” Helv. Phys. Acta 14, 588 (1941).                           D 87, 093006 (2013) doi:10.1103/PhysRevD.87.093006
+[30] R. P. Feynman, “The Theory of Positrons,” Phys. Rev.                [arXiv:1208.4607 [hep-ph]].
+     76, 749 (1949). doi:10.1103/PhysRev.76.749                     [50] E. C. G. Stueckelberg, “Interaction energy in electrody-
+[31] M. Fukugita and T. Yanagida, “Baryogenesis With-                    namics and in the field theory of nuclear forces,” Helv.
+     out Grand Unification,” Phys. Lett. B 174, 45 (1986).               Phys. Acta 11, 225 (1938). doi:10.5169/seals-110852
+     doi:10.1016/0370-2693(86)91126-3                               [51] E. C. G. Stueckelberg, “Interaction forces in electrody-
+[32] W. Buchmuller, R. D. Peccei and T. Yanagida,                        namics and in the field theory of nuclear forces,” Helv.
+                                                                                                                                25
+
+     Phys. Acta 11, 299 (1938).                                       [astro-ph.CO].
+[52] A. Codello, G. D’Odorico, C. Pagani and R. Percacci,        [69] J. B. Hartle and S. W. Hawking, “Wave Function
+     “The Renormalization Group and Weyl-invariance,”                 of the Universe,” Phys. Rev. D 28, 2960 (1983).
+     Class. Quant. Grav. 30, 115015 (2013) doi:10.1088/0264-          doi:10.1103/PhysRevD.28.2960
+     9381/30/11/115015 [arXiv:1210.3284 [hep-th]].               [70] S. W. Hawking, “The Arrow of Time in Cos-
+[53] H. Weyl, “Gravitation and electricity,” Sitzungsber.             mology,”       Phys. Rev. D 32,               2489   (1985).
+     Preuss. Akad. Wiss. Berlin (Math. Phys. ) 1918, 465              doi:10.1103/PhysRevD.32.2489
+     (1918).                                                     [71] J. Hartle and T. Hertog, “Arrows of Time in
+[54] R. H. Dicke, “Mach’s principle and invariance under              the Bouncing Universes of the No-boundary Quan-
+     transformation of units,” Phys. Rev. 125, 2163 (1962).           tum State,” Phys. Rev. D 85, 103524 (2012)
+     doi:10.1103/PhysRev.125.2163                                     doi:10.1103/PhysRevD.85.103524 [arXiv:1104.1733 [hep-
+[55] E. Kolb and M. Turner, The Early Universe (1990).                th]].
+[56] J. J. Gomez-Cadenas, J. Martin-Albo, M. Mezzetto,           [72] L. A. Anchordoqui, V. Barger, J. G. Learned, D. Marfa-
+     F. Monrabal and M. Sorel, “The Search for neutri-                tia and T. J. Weiler, “Upgoing ANITA events as evidence
+     noless double beta decay,” Riv. Nuovo Cim. 35, 29                of the CPT symmetric universe,” LHEP 1, no. 1, 13
+     (2012) doi:10.1393/ncr/i2012-10074-9 [arXiv:1109.5515            (2018) doi:10.31526/LHEP.1.2018.03 [arXiv:1803.11554
+     [hep-ex]].                                                       [hep-ph]].
+[57] J. C. Pati and A. Salam, “Lepton Number as the Fourth       [73] M. G. Aartsen et al. [IceCube], “A search for IceCube
+     Color,” Phys. Rev. D 10, 275 (1974) Erratum: [Phys.              events in the direction of ANITA neutrino candidates,”
+     Rev. D 11, 703 (1975)]. doi:10.1103/PhysRevD.10.275,             doi:10.3847/1538-4357/ab791d [arXiv:2001.01737 [astro-
+     10.1103/PhysRevD.11.703.2                                        ph.HE]].
+[58] D. B. Kaplan and A. V. Manohar, “Current Mass Ratios        [74] A.D. Sakharov, “Violation of CP invariance, C asymme-
+     of the Light Quarks,” Phys. Rev. Lett. 56, 2004 (1986).          try, and baryon asymmetry," JETP Lett. 5, 24-27 (1967).
+     doi:10.1103/PhysRevLett.56.2004                             [75] A.D. Sakharov, “Cosmological models of the universe
+[59] D. B. Kaplan, “A Method for simulating chiral fermions           with the reversal of time’s arrow," Sov. Phys. JETP 52,
+     on the lattice,” Phys. Lett. B 288, 342 (1992)                   349-351 (1980).
+     doi:10.1016/0370-2693(92)91112-M [hep-lat/9206013].         [76] I.S. Gradshteyn and I.M. Ryzhik, Table of Integrals, Se-
+[60] A. Kitaev, “Periodic table for topological insulators and        ries and Products, 7th Edition, Academic Press (2007).
+     superconductors,” AIP Conf. Proc. 1134, 22 (2009)           [77] This phenomenon is responsible for the Unruh radiation
+     doi:10.1063/1.3149495 [arXiv:0901.2686 [cond-mat.mes-            seen by an accelerated observer, the Hawking radiation
+     hall]].                                                          produced by a black hole, and the primordial perturba-
+[61] V. A. Rubakov and M. E. Shaposhnikov, “Do We Live                tions produced by inflation [25, 26].
+     Inside a Domain Wall?,” Phys. Lett. 125B, 136 (1983).       [78] At first glance, a negative fermion mass might sound
+     doi:10.1016/0370-2693(83)91253-4                                 pathological. But in fact, when the spinor mass m is a
+[62] J. M. Maldacena, “Eternal black holes in anti-de                 constant, only its absolute value is of physical signifi-
+     Sitter,” JHEP 0304, 021 (2003) doi:10.1088/1126-                 cance: we can flip a negative mass −m to a positive
+     6708/2003/04/021 [hep-th/0106112].                               mass m by a change of variables (a chiral transformation
+[63] R. Penrose, "Singularities and time-asymmetry," in Gen-          ψ → exp[iγ 5 π/2]ψ).
+     eral Relativity: An Einstein Centenary Survey, edited       [79] In Weyl’s original paper [53], he presented a general tech-
+     by S. W. Hawking and W. Israel (Cambridge University             nique for promoting a theory S that is diff invariant to
+     Press, Cambridge, 1979).                                         a corresponding theory S̃ that is both diff and Weyl in-
+[64] G. Degrassi, S. Di Vita, J. Elias-Miro, J. R. Espinosa,          variant, by gauging the group of scale transformations.
+     G. F. Giudice, G. Isidori and A. Strumia, “Higgs mass            In Weyl’s approach, the new (gauged) theory S̃ contains
+     and vacuum stability in the Standard Model at NNLO,”             an extra gauge field bµ , and thus is not equivalent to
+     JHEP 1208, 098 (2012) doi:10.1007/JHEP08(2012)098                the original (ungauged) theory. By contrast, the Stueck-
+     [arXiv:1205.6497 [hep-ph]].                                      elberg trick described in this subsection produces a new
+[65] D. Buttazzo, G. Degrassi, P. P. Giardino, G. F. Giu-             theory S̃ that is equivalent to the original theory S. It was
+     dice, F. Sala, A. Salvio and A. Strumia, “Investigating          later understood that the Stueckelberg trick corresponds
+     the near-criticality of the Higgs boson,” JHEP 1312, 089         to the special case of Weyl’s technique in which the new
+     (2013) doi:10.1007/JHEP12(2013)089 [arXiv:1307.3536              gauge boson is pure gauge: bµ = ∂µ χ. See Ref. [52] for a
+     [hep-ph]].                                                       nice explanation of this point, and various other aspects
+[66] A. V. Bednyakov, B. A. Kniehl, A. F. Pikelner                    of the issues issues discussed in this subsection and the
+     and O. L. Veretin, “Stability of the Electroweak                 previous one.
+     Vacuum: Gauge Independence and Advanced Preci-              [80] In particular, we have gµν → Ω2 gµν (for the metric),
+     sion,” Phys. Rev. Lett. 115, no. 20, 201802 (2015)               eaµ → Ω1 eaµ (for the veirbein fields), φ → Ω−1 φ (for a
+     doi:10.1103/PhysRevLett.115.201802 [arXiv:1507.08833             scalar field), ψ → Ω−3/2 ψ (for a fermion field), and Aµ →
+     [hep-ph]].                                                       Ω0 Aµ (for a gauge field).
+[67] M. Shaposhnikov and C. Wetterich, “Asymptotic safety        [81] It has been argued that the Hartle-Hawking wavefunction
+     of gravity and the Higgs boson mass,” Phys. Lett.                is CP T symmetric in a certain sense [70], and that it
+     B 683, 196 (2010) doi:10.1016/j.physletb.2009.12.022             predicts that the thermodynamic arrow of time reverses
+     [arXiv:0912.0208 [hep-th]].                                      at a cosmological bounce [70, 71].
+[68] Y. Akrami et al. [Planck Collaboration], “Planck 2018
+     results. X. Constraints on inflation,” arXiv:1807.06211
+

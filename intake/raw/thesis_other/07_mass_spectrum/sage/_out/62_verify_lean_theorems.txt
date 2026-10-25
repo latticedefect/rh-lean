@@ -1,0 +1,63 @@
+=== VERIFY EVERY LEAN THEOREM STATEMENT ===
+
+§1. ZERO IN-PLANE EDGES
+  Plane R: PASS — zero in-plane edges
+  Plane G: PASS — zero in-plane edges
+  Plane B: PASS — zero in-plane edges
+
+§2. B3 IN-PLANE ON RED
+  B3 in-plane on R: [(1, 4, 1), (4, 1, 1), (4, 7, 1), (7, 4, 1)]
+  Nonempty: True
+
+§3. BLOCK DETERMINANTS
+  Block 1 {0,1}: det = -2 (should be -2)
+  Block 2 {2,11}: det = -3 (should be -3)
+  Product: 6 (should be 6)
+  Correct: det1=True, det2=True, product=True
+
+§4. CLIFFORD A²
+  (B[0,1]-B[1,0])² = (2-1)² = 1² = 1 (should be 1)
+  (B[2,11]-B[11,2])² = (1-3)² = -2² = 4 (should be 4)
+  So A²_block1 = -1/4 = -1/4 (should be -1/4)
+  So A²_block2 = -4/4 = -1 (should be -1)
+
+§5. MASS OPERATOR
+  Tr(gamma * gamma_dag) = 0*0 + 0*0 + 1*1 + 0*0
+  = 1 (should be 1)
+  Physical meaning: mass eigenvalue = sqrt(1) * m_e = m_e = 0.511 MeV
+  But wait — is this actually right? The mass operator is hop_12 * hop_21.
+  hop_12 = [[B2[0,2], B2[0,11]], [B2[1,2], B2[1,11]]] = [[0, 0], [1, 0]]
+  hop_21 = [[B2[2,0], B2[2,1]], [B2[11,0], B2[11,1]]] = [[0, 1], [0, 0]]
+  mass_op = [0, 0, 0, 1]
+  eigenvalues = [1, 0]
+  trace = 1
+  The Lean theorem says Tr = 1 — this IS the trace, not the eigenvalue.
+  For a rank-1 operator, trace = the nonzero eigenvalue, so eigenvalue = 1. OK.
+
+§6. [B2, B3] = 0
+  B2*B3 == B3*B2: True
+
+§7. TRANSITION TRACE
+  Tr(B3) = 6 (should be 6)
+  Tr(B2) = 4 (should be 4)
+  Tr(B3) - Tr(B2) = 2 (should be 2)
+
+§8. ROOTS PER CURVE
+  240 / 15 = 16 (should be 16)
+  3 * 16 = 48 (should be 48 = |Phi(F4)|)
+  (15-3) * 16 = 192 (should be 192)
+
+§9. PHYSICAL CROSS-CHECK: does eigenvalue 1 → m_e?
+  The mass operator has eigenvalue 1.
+  The claim: sqrt(eigenvalue) × m_e = m_e.
+  This is TRIVIALLY TRUE — it just says the hopping gives unit coupling.
+  The REAL question: is this the RIGHT mass operator?
+  The hopping is between blocks (0, 1) and (2, 11).
+  These are the j=1728 and j=0 vertices — the enhanced-automorphism curves.
+  The hop goes: vertex 1 → vertex 2 (B2[1,2] = 1), then vertex 2 → vertex 1 (B2[2,1] = 1).
+  The round-trip amplitude is 1*1 = 1. The other channels are zero.
+  So the mass operator trace = 1 because there is exactly ONE path
+  between the two chiral blocks, and it has unit amplitude.
+  This is a STRUCTURAL statement about the graph, not a calculation → m_e.
+  The identification eigenvalue=1 → mass=m_e is IDENTIFICATION-grade,
+  not computation-grade. The computation is that the eigenvalue IS 1.

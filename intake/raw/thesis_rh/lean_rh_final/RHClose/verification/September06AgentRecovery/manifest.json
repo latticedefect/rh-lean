@@ -1,0 +1,114 @@
+{
+  "date": "2026-09-06",
+  "reason": "Agent work preserved after user-reported OOM",
+  "live_sessions_restored": false,
+  "concrete_shell_builds_verified": false,
+  "lean_worker_limit": 2,
+  "files": [
+    {
+      "source": "RHClose/AGENT-RECOVERY-2026-09-06.md",
+      "sha256": "545f308ddf8f4d29cab3240459fc5d88df447868d4cdfa663e0ebc9e57b9b9b6",
+      "bytes": 8849
+    },
+    {
+      "source": "RHClose/QuadraticShellBound.lean",
+      "sha256": "08da57d82b83d2dd102c07a28ccb3f01af68845406392f69849031f39b4dbdaa",
+      "bytes": 9636
+    },
+    {
+      "source": "RHClose/HomShellData167.lean",
+      "sha256": "a62c932b29213d0dbc8213b1fe8008d1e76f190ff6ce0a1b85e72dad37b010a6",
+      "bytes": 93702
+    },
+    {
+      "source": "RHClose/HomShellFinite167.lean",
+      "sha256": "972a4855f64fbac375f3c26dca3c98c543006b72b36647a3c07456ebc316d073",
+      "bytes": 2935
+    },
+    {
+      "source": "RHClose/HomShellArithmetic167.lean",
+      "sha256": "bd9c96453575375b70d42f196942786edb2369af15b9b5f772768b6baf52430a",
+      "bytes": 9139
+    },
+    {
+      "source": "RHClose/HOM-SHELL-ARITHMETIC-AUDIT-2026-09-06.md",
+      "sha256": "ca56cc50bc9d93da3cfe7caf2ad587691136840e83cdf76ea90927cd7aa5d8d0",
+      "bytes": 7532
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.audit.json",
+      "sha256": "6441fa54c3e3c3a3687a7434d60bfa5b7346ded04c5485b234ed09661a960087",
+      "bytes": 1920
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.build.out",
+      "sha256": "90bae369aa2f52550461d872e28facd1aefb8d855e5d8a1344321e7d6cf5ec00",
+      "bytes": 42
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.lean",
+      "sha256": "9d026fc0696e7d2071a00dc0eabc1878452e79be0f6bf6c22e2fa5637091a69d",
+      "bytes": 700
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.mcp.json",
+      "sha256": "18930b24fb28634df91809f0717e78a96c967c1d854c2db58cd33eaea2635fe5",
+      "bytes": 566
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.mcp.md",
+      "sha256": "0f252443408294f1756369928d0bf6dd1aa83fadce811ec6c72870213f8bebd1",
+      "bytes": 1082
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.out",
+      "sha256": "fd4904e87d29ff3eadba162a5ba687ce6729dec2d1f8ee6f589db9d3e9db5961",
+      "bytes": 1134
+    },
+    {
+      "source": "RHClose/verification/September06QuadraticShellBound.sha256",
+      "sha256": "bfb3d729303aa845e0cedd8839feb0a86c7603c38f3ef6094799950b6a6c3280",
+      "bytes": 724
+    },
+    {
+      "source": "RHClose/verification/September06HomShellExport.json",
+      "sha256": "392f517792b7036c60fdde6a5f2b6b1252589c96720de47139a954fd242eee38",
+      "bytes": 1615244
+    },
+    {
+      "source": "RHClose/verification/September06HomShellExport.out",
+      "sha256": "d829d6fe30b2aa214bb0fa719b8d2b3420f7fd336a354afa30b5ff174d5c4ac9",
+      "bytes": 713
+    },
+    {
+      "source": "RHClose/verification/September06HomShellExport.py",
+      "sha256": "750a77e439fe3cf965496152e039ef903e9e10a57ac3e662d28ff81937607c69",
+      "bytes": 12962
+    },
+    {
+      "source": "RHClose/verification/September06HomShellLeanData.json",
+      "sha256": "d1bee4b39fac147815f7fa3e1633736ca22f99ae647be94b661aa690c2c913c4",
+      "bytes": 2076
+    },
+    {
+      "source": "RHClose/verification/September06HomShellLeanData.out",
+      "sha256": "eb97896af9e7e884c8d19dac3bd1d0c4fd59b6125d781e496120cdd43081e9bb",
+      "bytes": 891
+    },
+    {
+      "source": "RHClose/verification/September06HomShellLeanData.py",
+      "sha256": "11a31a43ae0d9c5196d38684185b94be385c0b1a20819894916a4d58ec1561f0",
+      "bytes": 12142
+    },
+    {
+      "source": "RHClose/verification/September06HomShellRootCheck.json",
+      "sha256": "957dac3b208730cf7bb6f7450ae81e125d6fe1653ee37cb1741ed78347f80246",
+      "bytes": 1121
+    },
+    {
+      "source": "RHClose/verification/September06HomShellRootCheck.py",
+      "sha256": "c9ec6e0f21ec67696fb81f53761434042312edcfc73da0a385cfe0da52d82e91",
+      "bytes": 4967
+    }
+  ]
+}

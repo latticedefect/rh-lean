@@ -1,0 +1,41 @@
+202 modules; 473 renamed names
+ Classical.choice,
+ Quot.sound]
+ℹ [7579/7760] Replayed OAI.Bridge.MotiveSpine
+info: OAI/Bridge/MotiveSpine.lean:272:0: 'OAI.Bridge.MotiveSpine.motiveProduct_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:273:0: 'OAI.Bridge.MotiveSpine.motiveClauseAt_of_two_thirds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:274:0: 'OAI.Bridge.MotiveSpine.beta_le_of_photonSplitMotiveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:275:0: 'OAI.Bridge.MotiveSpine.zeta_ne_zero_of_photonSplitMotiveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:276:0: 'OAI.Bridge.MotiveSpine.beta_le_of_threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:277:0: 'OAI.Bridge.MotiveSpine.zeta_ne_zero_of_threeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveSpine.lean:278:0: 'OAI.Bridge.MotiveSpine.motiveProduct_eq_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [12616/12805] Replayed OAI.Bridge.MotiveHecke
+info: OAI/Bridge/MotiveHecke.lean:681:0: 'OAI.Bridge.MotiveHecke.eisEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:682:0: 'OAI.Bridge.MotiveHecke.chiOf_unitCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:683:0: 'OAI.Bridge.MotiveHecke.series_psiO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:684:0: 'OAI.Bridge.MotiveHecke.aph_eq_psiO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:685:0: 'OAI.Bridge.MotiveHecke.aph_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:686:0: 'OAI.Bridge.MotiveHecke.motiveProduct_eq_series_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:687:0: 'OAI.Bridge.MotiveHecke.motiveContinuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:688:0: 'OAI.Bridge.MotiveHecke.motiveL_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:689:0: 'OAI.Bridge.MotiveHecke.motiveClauseAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:690:0: 'OAI.Bridge.MotiveHecke.beta_le_of_photonSplitZeroAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:691:0: 'OAI.Bridge.MotiveHecke.rh_of_photonSplitZero_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OAI/Bridge/MotiveHecke.lean:692:0: 'OAI.Bridge.MotiveHecke.riemannHypothesis_of_photonSplitZero_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: OAI/Bridge/DescentBMotive.lean:95:0: 'OAI.Bridge.DescentBMotive.beta_le_descB' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+warning: OAI/Bridge/HalfChain/PrimeRows/DyadIntegral.lean:88:5: Variable name `hσ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hσ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [12804/12805] Built OAI.Bridge.HalfChain (3.4s)
+info: OAI/Bridge/HalfChain.lean:42:0: 'OAI.Bridge.HalfChain.riemannHypothesis_half' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ℹ [12805/12805] Built OAI.Bridge.HalfChainMotive (3.6s)
+info: OAI/Bridge/HalfChainMotive.lean:102:0: 'OAI.Bridge.HalfChainMotive.riemannHypothesis_half_motive' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (12805 jobs).

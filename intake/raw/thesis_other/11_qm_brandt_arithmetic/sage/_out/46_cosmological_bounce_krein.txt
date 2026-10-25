@@ -1,0 +1,46 @@
+==============================================================================
+ Cosmological bounce from the Krein (8+,7-) frustration  (Ch12 12.8)
+==============================================================================
+
+ (1) Krein split of B_2(167):  (8+, 7-) = (rank E_8, b) = (8, 7) ? True
+     Hartnoll-Yang primon-gas partition function Z(q) = prod_lambda 1/(1 - q*lambda):
+     8 POSITIVE modes condense at q = 1/lambda (poles); first pole = photon lambda=3:
+       condensation coupling q_c = 1/lambda_max = 1/3 = 0.3333  (the photon pole q=1/3) OK
+     7 NEGATIVE modes never condense: 1/(1 - q*lambda) = 1/(1 + q|lambda|) < 1 for all q>0:
+       lambda = -0.0682 -> 1/(1+q|lambda|) at q=1/3 = 0.9778 < 1 ? True
+       lambda = -0.9774 -> 1/(1+q|lambda|) at q=1/3 = 0.7543 < 1 ? True
+       lambda = -1.1893 -> 1/(1+q|lambda|) at q=1/3 = 0.7161 < 1 ? True
+       lambda = -1.3263 -> 1/(1+q|lambda|) at q=1/3 = 0.6934 < 1 ? True
+       lambda = -1.6180 -> 1/(1+q|lambda|) at q=1/3 = 0.6496 < 1 ? True
+       lambda = -2.4303 -> 1/(1+q|lambda|) at q=1/3 = 0.5525 < 1 ? True
+       lambda = -2.5489 -> 1/(1+q|lambda|) at q=1/3 = 0.5406 < 1 ? True
+     => the 7- frustration is the stable floor (repulsion); it cannot collapse.
+
+ (2) ECKS-like modified Friedmann  H^2 ∝ rho_m a^-3 - rho_S a^-6  (7- sources rho_S):
+     rho_S=0.001 : bounce at a_min = (rho_S/rho_m)^(1/3) = 0.1000
+     rho_S=0.010 : bounce at a_min = (rho_S/rho_m)^(1/3) = 0.2154
+     rho_S=0.100 : bounce at a_min = (rho_S/rho_m)^(1/3) = 0.4642
+
+     H^2(a) near the bounce (rho_S=0.010, a_min=0.2154):
+              a |        H^2 ∝ | allowed?
+         0.1077 |   -5600.0000 | FORBIDDEN (no singularity)
+         0.1939 |     -50.9934 | FORBIDDEN (no singularity)
+         0.2154 |       0.0000 | yes (expansion)
+         0.3232 |      20.8505 | yes (expansion)
+         0.6463 |       3.5665 | yes (expansion)
+         2.1544 |       0.0999 | yes (expansion)
+     at a = a_min: H = 0 and a-double-dot > 0  + (repulsive -> bounce)  -- the universe bounces, no r=0.
+
+ (3) ontological cap: curvature = spectral gap (3 - lambda, GR keystone), Ramanujan-bounded:
+     max curvature = 3 - lambda_min = 3 - (-2.5489) = 5.5489
+     Ramanujan/Deligne cap 3 + 2sqrt2 = 5.8284 ; max gap <= cap ? True
+     => the curvature CANNOT diverge (bounded by Deligne) -- no infinite-curvature singularity,
+        independent of dynamics. The discreteness + Ramanujan bound cap the curvature.
+
+  Reading: the 7- negative-Krein frustration (b=7) is the stable floor that never
+  condenses (12.1.5) and sources an a^-6 repulsion -- the framework realization of
+  Poplawski's ECKS torsion bounce. Discreteness removes the singularity ontologically;
+  the 7- frustration removes it DYNAMICALLY (finite a_min). Tiers: (1) computation;
+  7- = ECKS-torsion identification; (2) toy model -- the bounce SCALE a_min from the
+  Brandt data (the frustration density rho_S) is the remaining open piece.
+==============================================================================

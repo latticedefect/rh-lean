@@ -1,0 +1,20 @@
+=== (1) BTV anomaly system (the phi^4 field = dim-0 scalar n_s0) ===
+  content (n_A,n_F,n_s1,n_s0) = (12, 48, 0, 36)  (Z_A, s1*Z_A, 0, n_c*Z_A)
+  anomalies WITH phi^4:    vac=0 euler=0 weyl2=0
+  anomalies WITHOUT phi^4: vac=-72 euler=1008 weyl2=288  <- negative vacuum
+  nullspace ratio (n_A:n_F:n_s1:n_s0) = ['1', '4', '0', '3']  matches (1:4:0:3)? True
+  phi^4 + phi^-4 = 7  = b = L_4 = 7 ? True
+
+=== (2) CPT mirror sigma on the golden pair ===
+  sigma(-phi) = 1/2*a - 1/2 ,  sigma(1/phi) = -1/2*a - 1/2   swaps the pair? True
+  golden field norm (-phi)*(1/phi) = -1  (rational, single-scale)
+  p=167 L=4: Q_J(fermion)=-0.1783 [neg=True]  Q_E(boson)=+3.2566 [pos=True]  W=+0.1676
+  p=167 L=6: Q_J(fermion)=-9.0426 [neg=True]  Q_E(boson)=+11.2594 [pos=True]  W=+0.5397
+  p=173 L=4: Q_J(fermion)=+0.4453 [neg=False]  Q_E(boson)=+3.1877 [pos=True]  W=+0.1676
+  p=173 L=6: Q_J(fermion)=-5.4469 [neg=True]  Q_E(boson)=+9.0334 [pos=True]  W=+0.5397
+
+=== BRIDGE ===
+  BTV vacuum WITHOUT phi^4 = -72 (<0);  fermion witness Q_J(167) < 0 both L.
+  BTV vacuum WITH phi^4 = 0;  the dim-0 scalar (n_s0=36=n_c*Z_A) is the
+  unique canceller (nullspace ratio 1:4:0:3). Same deficit, both sectors.
+saved sage/_out/253_phi4_field_bridge.json

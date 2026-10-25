@@ -1,0 +1,70 @@
+{
+  "stationary_weights": [
+    "3/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "6/83",
+    "2/83",
+    "6/83",
+    "6/83",
+    "6/83"
+  ],
+  "edge_count": 19,
+  "relative_phase": {
+    "potential": "-coupling*(cos(electron_phase - photon_phase) - 1)",
+    "mass_matrix": "[ coupling -coupling]\n[-coupling  coupling]",
+    "nonzero_frequency_squared": "coupling/electron_inertia + coupling/photon_inertia",
+    "scope": "two fixed-amplitude regions of an edge-phase action; identifying them as electron and photon is additional"
+  },
+  "target_width_diagnostic_only": {
+    "half_width": "pi/137",
+    "full_width_radians": "0.045862666475763404941060",
+    "cosine_threshold": "0.99973708849918391560453",
+    "relative_energy_threshold_over_coupling": "0.00026291150081608439546748",
+    "status": "values required by the target, not predictions"
+  },
+  "status": "phase_measure_partly_derived_exchange_window_unselected",
+  "checks_passed": 25,
+  "checks": [
+    "fifteen Brandt states",
+    "reversible metric",
+    "row-sum Ward identity",
+    "unique constant kernel",
+    "normalized stationary measure",
+    "Ward projector is idempotent",
+    "left and right Ward kernels",
+    "no single-site stationary weight equals backbone duty",
+    "every nonempty site-selection gate exceeds backbone duty in this measure",
+    "actual Brandt quadratic action equals sum of edge differences",
+    "every reversible edge-weight tangent has zero finite Ward transition",
+    "existing cosine rate partition averages to one half",
+    "relative-phase coupling preserves common shift",
+    "common phase remains a zero mode",
+    "relative phase has positive squared frequency",
+    "relative thermal weight remains even",
+    "uncoupled relative measure is uniform",
+    "coupled relative measure need not be uniform",
+    "uniform phase-window fraction",
+    "half-cycle acceptance yields one half",
+    "one in 137 needs specified angular width",
+    "another window is allowed by the same common symmetry",
+    "existing Landau potential does not select phase window",
+    "golden factor persists in the tested matrix",
+    "radial determinant action has no phase variable"
+  ],
+  "source_sha256": "e3a4cef7067e6219a4dffbd35660708d18356cfddccb589aa964ffb339381596",
+  "limits": [
+    "no 137-state phase space or 1/137 gate imposed as a prediction",
+    "common-phase Haar measure does not determine relative-phase occupation",
+    "relative coupling retains a zero mode but introduces a coupling and inertia",
+    "no photon emission rate or normalized QED matrix element derived",
+    "zero Ward mixing concerns pure finite metric deformations, not every interaction"
+  ]
+}
