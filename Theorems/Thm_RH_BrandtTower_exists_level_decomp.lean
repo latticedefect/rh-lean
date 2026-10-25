@@ -1,0 +1,35 @@
+-- GENERATED from new-physics/brandt_bridge/BrandtBridge/LevelFull.lean @ 677706748
+-- by skeleton subtraction (scripts/extract_decl_graph.lean + extract_sketch_info.lean spans). statement stub of BrandtBridge.Bridge.BrandtTower.exists_level_decomp as RH.BrandtTower.exists_level_decomp (proof cut at `:=`, `by sorry`).
+-- Renaming: the source namespace prefix `BrandtBridge.Bridge.` becomes `RH.` (structure, variables, dot notation kept);
+-- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
+-- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
+import Architect
+import Definitions.Def_RH_CMWindow_Level
+import Definitions.Def_RH_BrandtTower_Tower
+import Definitions.Def_RH_BrandtTower_Metric
+import Definitions.Def_RH_BrandtTower_Euclid
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Group.Nat.Defs
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Nat.Prime.Defs
+
+namespace RH
+
+noncomputable section
+open scoped BigOperators
+open Complex Matrix
+
+namespace BrandtTower
+
+variable {p : ℕ} (B : BrandtTower p)
+
+@[blueprint "thm:brandt-exists-level-decomp"]
+lemma exists_level_decomp (hp : p.Prime) (n : ℕ) (hn0 : 0 < n) :
+    ∃ k m, 0 < m ∧ Nat.Coprime m p ∧ n = p ^ k * m := by sorry
+
+end BrandtTower
+
+end
+
+end RH
