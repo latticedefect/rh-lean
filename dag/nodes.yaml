@@ -1,3 +1,34 @@
 # dag/nodes.yaml — node registry (see README.md). No status field, ever: status is computed from Lean.
-# One entry per Theorems/Thm_<id>.lean, added in the same commit as the statement. Empty until the first node lands.
-nodes: []
+# One entry per Theorems/Thm_<id>.lean, added in the same commit as the statement.
+nodes:
+  - id: RH_riemann_hypothesis
+    name: RH.riemann_hypothesis
+    tier: Theorem
+    statement: >-
+      The Riemann Hypothesis in Mathlib's formulation: for every complex $s$ with $\zeta(s)=0$ that is not a
+      trivial zero $s=-2(n+1)$, $n\in\mathbb N$, and is not $s=1$, the real part of $s$ equals $1/2$. Here $\zeta$
+      is Mathlib's `riemannZeta`, the meromorphic continuation with its pole at $1$ removed by Mathlib's convention.
+    source: Mathlib.NumberTheory.LSeries.RiemannZeta, `RiemannHypothesis` (0df444a)
+    receipts: []
+    blueprint: thm:rh
+  - id: RH_riemann_hypothesis_of_zeta_ne_zero
+    name: RH.riemann_hypothesis_of_zeta_ne_zero
+    tier: Theorem
+    statement: >-
+      If $\zeta(s)\neq 0$ for every complex $s$ with $\operatorname{Re} s>1/2$, then Mathlib's `RiemannHypothesis`
+      holds. The content is the bookkeeping of the functional equation $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$:
+      a zero with real part below $1/2$ that is neither trivial nor $1$ reflects to a zero with real part above $1/2$,
+      and the factors other than $\zeta(s)$ do not vanish there.
+    source: new-physics/brandt_bridge/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeta_ne_zero @ 677706748 (Mathlib-only; the OpenAI-side original reached it through DeBruijnLadder)
+    receipts: []
+    blueprint: thm:rh-of-zeta-ne-zero
+  - id: RH_zeta_ne_zero_of_half_lt_re
+    name: RH.zeta_ne_zero_of_half_lt_re
+    tier: Conjecture
+    statement: >-
+      For every complex $s$ with $\operatorname{Re} s>1/2$, $\zeta(s)\neq 0$. This is the half-plane form of the
+      Riemann Hypothesis; with the functional equation it is equivalent to the root. It is the leaf every route in the
+      live proof ends in (the κ route, the Weil sectors, the Möbius door each conclude it or the root from their inputs).
+    source: LIVE_PROOF.md §7.9 (the open input); equivalent to `RiemannHypothesis` by Thm_RH_riemann_hypothesis_of_zeta_ne_zero and the trivial converse
+    receipts: []
+    blueprint: thm:zeta-ne-zero-half
