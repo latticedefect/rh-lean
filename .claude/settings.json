@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard-edit.sh" } ] },
+      { "matcher": "Bash", "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/guard-bash.sh" } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit", "hooks": [ { "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR\"/scripts/hooks/post-edit-scan.sh" } ] }
+    ]
+  }
+}
