@@ -1,9 +1,7 @@
 name: Compile blueprint
 
+# Manual only for now (Tom, 2026-10-25); run from the Actions tab to publish the blueprint.
 on:
-  push:
-    branches:
-      - main # Trigger on pushes to the default branch
   workflow_dispatch:        # Allow manual triggering of the workflow from the GitHub Actions interface
 
 # Cancel previous runs if a new commit is pushed to the same PR or branch

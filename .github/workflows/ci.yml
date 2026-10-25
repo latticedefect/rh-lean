@@ -1,0 +1,61 @@
+name: CI
+
+# Manual only for now (Tom, 2026-10-25): run from the Actions tab when wanted. Re-enable pull_request/push
+# triggers when the swarm starts, with an eye on the 2,000 free minutes a month (about 5 min per run).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: build, scan, lock
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free disk space (Mathlib's build cache does not fit otherwise)
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be # v1.3.0
+        with:
+          tool-cache: false
+          android: true
+          dotnet: false
+          haskell: false
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Forbidden constructs
+        run: sh scripts/forbidden-scan.sh
+
+      - name: Statement lock
+        run: sh scripts/lock-check.sh
+
+      - name: Receipts index is current
+        run: |
+          python3 scripts/receipts-index.py
+          git diff --exit-code -- compute/INDEX.md || { echo "compute/INDEX.md is stale: run scripts/receipts-index.py"; exit 1; }
+
+      - name: Umbrella roots are current
+        run: |
+          sh scripts/mk_roots.sh
+          git diff --exit-code -- P2M.lean Definitions.lean Theorems.lean Solutions.lean || { echo "root modules stale: run scripts/mk_roots.sh"; exit 1; }
+
+      # lean4checker (kernel replay of our .olean files) is OFF: lean4checker has no release for Lean 4.33.x
+      # (newest tag v4.29.0-rc8 at 2026-10-25), and lean-action checks out a tag named after the toolchain.
+      # Re-enable (lean4checker: true) when a v4.33.1 tag exists. The final comparator run covers this rung at the end.
+      - name: Build (Mathlib cache)
+        uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709 # 2025-07-02
+        with:
+          build: true
+          lint: false
+          mk_all-check: false
+          lean4checker: false
+          build-args: P2M Definitions Theorems Solutions Certificates
+
+      - name: FinalCheck (informational until the root closes)
+        run: lake build FinalCheck || echo "::notice::FinalCheck does not pass yet (expected while any node is open)"
