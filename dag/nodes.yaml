@@ -1,0 +1,3 @@
+# dag/nodes.yaml — node registry (see README.md). No status field, ever: status is computed from Lean.
+# One entry per Theorems/Thm_<id>.lean, added in the same commit as the statement. Empty until the first node lands.
+nodes: []
