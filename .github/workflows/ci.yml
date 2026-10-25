@@ -49,7 +49,7 @@ jobs:
       # (newest tag v4.29.0-rc8 at 2026-10-25), and lean-action checks out a tag named after the toolchain.
       # Re-enable (lean4checker: true) when a v4.33.1 tag exists. The final comparator run covers this rung at the end.
       - name: Build (Mathlib cache)
-        uses: leanprover/lean-action@434f25c2f80ded67bba02502ad3a86f25db50709 # 2025-07-02
+        uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # 2025-07-02
         with:
           build: true
           lint: false
