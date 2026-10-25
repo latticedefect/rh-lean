@@ -2,6 +2,7 @@
 # Forbidden constructs (FLT's list plus debug.skipKernelTC). Exit 1 on any hit.
 #   Solutions/, Definitions/, P2M/: everything below is forbidden, including `sorry`.
 #   Theorems/: an OPEN target ends in `by sorry` by design (Prove2me workspace shape); everything else is forbidden.
+#   intake/ is raw material to be read and rebuilt: not scanned, not built.
 set -e
 cd "$(dirname "$0")/.."
 BASE='\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC'
