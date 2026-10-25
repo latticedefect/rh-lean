@@ -1,0 +1,67 @@
+# Architecture
+
+One repository with one job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, grown as a DAG of frozen
+statements and generated solutions, with nothing trusted beyond Lean's three standard axioms. The layout is Prove2me's
+workspace; the operating shape is the one anthropics/fermats-last-theorem used on top of it; the receipt and ledger
+disciplines are this project's own.
+
+## Principles
+1. **The root is frozen and is Mathlib's definition.** `Theorems/Thm_RH_riemann_hypothesis.lean` will state
+   `theorem RH.riemann_hypothesis : RiemannHypothesis` and nothing else; no file may restate or weaken it.
+2. **Statements live apart from proofs, and are frozen.** `Theorems/Thm_<id>.lean` holds one theorem; once committed
+   its text is locked (`statements.lock`); the only later edit is the closing line that proves it from its solution.
+3. **Solutions are generated, never typed.** `Solutions/S_<id>.lean` is produced from a source project by the
+   Prove2me pipeline (declaration graph, proof-span oracle, skeleton subtraction) and carries a provenance header.
+4. **Lean is the only status.** Open, reduced, proved is read off the build: `FinalCheck`'s axiom list, the
+   blueprint's `\leanok`, the declaration graph. No file stores a status.
+5. **Every number has a receipt; every negative is registered.** `compute/receipts/` and `LIVE_PROOF.md` §8.
+6. **External theorems not in Mathlib are leaf nodes, never axioms.** `Imported`-tier statements stay visible on the
+   frontier until proved.
+7. **One environment.** Lean 4.33.1 / Mathlib `0df444a`, Prove2me's default, committed; changed only on a `bump/` branch.
+
+## Layout
+| Path | Role |
+|---|---|
+| `Theorems/Thm_<id>.lean` | one statement each, fully-dotted name under `RH.`, ASCII identifier; open ⇒ ends `by sorry`; proved ⇒ ends `p2m_exact_reverting @P2MW.S_<id>.solution` |
+| `Solutions/S_<id>.lean` | `theorem solution` in `namespace P2MW.S_<id>`; imports exactly the `Theorems.Thm_*` it cites plus Mathlib; a solution importing an open statement is a reduction |
+| `Definitions/Def_<name>.lean` | defs, structures, instances, trivial simp lemmas; frozen once a statement uses them |
+| `Certificates/Cert_<name>.lean` | data from `compute/`, checked by `decide`/`rfl`; never `native_decide` |
+| `Refutations/` | `theorem <id>.refutation : ¬ <statement>`; a disproof is a first-class outcome |
+| `ForMathlib/` | general lemmas in Mathlib's layout, upstream candidates |
+| `P2M/Util.lean` | FLT's tactics (`p2m_exact_reverting`, `#p2m_type_eq`, namespace plumbing), verbatim |
+| `FinalCheck.lean` | `#guard_msgs` on `#print axioms RH.riemann_hypothesis`; explicit target until it passes, then default |
+| `intake/` | material copied in as-is to be read and rebuilt; not built; shrinks as the ledger fills |
+| `dag/nodes.yaml`, `dag/transfer.yaml` | node registry (no status) and the transfer ledger |
+| `compute/sage/`, `compute/receipts/`, `compute/INDEX.md` | generators, append-only dated receipts, generated index |
+| `blueprint/` | LeanArchitect + leanblueprint: the human-readable DAG with `\leanok` from Lean |
+| `LIVE_PROOF.md` | the map; §8 the register of negatives |
+| `literature/`, `paper/` | references (`papers/<key>.{pdf,md}`, `refs.bib`); the write-up with dated frozen versions |
+| `docs/` | this file, `TRUST.md`, `SWARM.md` |
+| `scripts/` | the two Prove2me extraction scripts; `forbidden-scan`, `lock-check/update`, `mk_roots`, `blueprint`, `receipts-index`; `hooks/` |
+| `.claude/settings.json`, `.mcp.json` | hooks that enforce the rules on Claude; lean-lsp MCP |
+| `.github/` | CODEOWNERS; workflows |
+
+## The flow (where work stops)
+```
+exp/<name>       Sage run → receipt folder → verdict; negative ⇒ LIVE_PROOF §8 the same day → PR (data only)
+replan/<topic>   STATEMENTS ONLY: Thm_ stub + nodes.yaml entry + @[blueprint] + lock update + blind read-back
+                 GATE A: Tom compares read-back to intent and merges. Statement frozen.
+node/<id>        ONE SOLUTION: S_<id>.lean generated from the source; the stub's closing line; build, scan, lock-check,
+                 #p2m_type_eq; FinalCheck lists remaining sorryAx       GATE B: PR, auditor review, Tom merges, tag sealed/<id>
+platform         when Tom says: private mission on Prove2me; statements then solutions, leaves first; verdicts into LIVE_PROOF
+root             FinalCheck passes → default target → comparator on a Linux box          GATE C
+```
+Main holds only: the pin and tooling, confirmed statements, merged solutions, receipts, documents. Never a solution
+with `sorry`, never an unconfirmed statement, never an unreceipted number, never a hand-written status.
+
+## Moving material in
+Nothing is vendored. Sources (`new-physics/brandt_bridge`, the OpenAI-side Bridge modules, the thesis Lean) are read
+in place or copied into `intake/` to be read; the pipeline's Stage 1/2 run against the built source; the generated
+file is rebuilt clean on the pin; `dag/transfer.yaml` records source path, commit, declaration, destination and stage.
+Receipts and the thesis chapter are cited by path and commit, not copied. `LIVE_PROOF.md` moves once and then grows here.
+
+## Branches and commits
+Trunk-based. `main` protected by hooks (and by GitHub rules when available); every change on a short branch:
+`infra/`, `exp/`, `replan/` (statement changes only, never mixed with proofs), `node/<id>` (one solution), `bump/`
+(the pin). Commit prefixes `infra:`, `node(<id>):`, `replan:`, `exp:`, `bump:`. A proved node gets an annotated tag
+`sealed/<id>`; a frozen paper version gets `paper/v<N>`.
