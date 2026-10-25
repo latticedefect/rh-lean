@@ -1,3 +1,7 @@
 # dag/transfer.yaml — the transfer ledger (see README.md). One row per source declaration selected by the plan.
-# Updated in the same commit as the file it describes. Empty until the first vendored snapshot is planned.
-transfers: []
+# Updated in the same commit as the file it describes.
+transfers:
+  - source: new-physics/brandt_bridge@677706748/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeta_ne_zero
+    node: RH_riemann_hypothesis_of_zeta_ne_zero
+    stage: solution-generated
+    note: "no inline helpers, no definitions; source `import Mathlib` replaced by targeted imports (16); no drift v4.34.1 -> v4.33.1"
