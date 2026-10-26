@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Aleft_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -55,7 +57,7 @@ variable (L : StripLevel Tg)
 /-! ### 2. `Λ ≠ 0` far to the left -/
 
 @[blueprint "thm:cmstrip-striplevel-aleft-le"]
-lemma Aleft_le : Aleft L ≤ -1 := by sorry
+lemma Aleft_le : Aleft L ≤ -1 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Aleft_le.solution
 
 /-! ### 3. The explicit formula without `hleft` -/
 

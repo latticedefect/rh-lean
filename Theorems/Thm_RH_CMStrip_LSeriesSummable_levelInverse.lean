@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_LSeriesSummable_levelInverse
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -45,7 +47,7 @@ variable {T : StripTarget}
 `Re s > 9/2`. Any `a'` with `a * a' = 1` qualifies. -/
 @[blueprint "thm:cmstrip-lseriessummable-levelinverse"]
 theorem LSeriesSummable_levelInverse (L : StripLevel T) {a' : ArithmeticFunction ℂ}
-    (ha : L.levelArith * a' = 1) {s : ℂ} (hs : 9 / 2 < s.re) : LSeriesSummable ⇑a' s := by sorry
+    (ha : L.levelArith * a' = 1) {s : ℂ} (hs : 9 / 2 < s.re) : LSeriesSummable ⇑a' s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_LSeriesSummable_levelInverse.solution
 
 /-! ### The dual side
 

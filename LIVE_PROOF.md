@@ -90,6 +90,8 @@ three-node cluster (`vonMangoldtOf`) stand alone until their wave-2/3 consumers 
 Gate A: `dag/readbacks/2026-10-25_unit3_wave1.md`, main 02e189d. Gate B: branch `node/unit3-wave1`. Waves 2 and 3 (22 nodes,
 bundles LevelArith, ZerosIn, Aleft, LevelInv) wait on these seals (plan `dag/plans/2026-10-25_unit3_finite_level.md` §8).
 
+**Unit 3 wave 2 (2026-10-26), 15 more nodes closed by generated solutions, all `[propext, Classical.choice, Quot.sound]`, below component 2:** the level's arithmetic (`levelArith_one`, `abscissa_levelArith_lt`, `LSeriesSummable_levelInverse`), F′/F = −Σ Λ_a n^{−s} (`logDeriv_F_eq_vonMangoldt`, its η-shift and window forms), the finite-height explicit formula `level_explicit_formula` with `mem_zerosIn_iff`, the Qlevel zero sum (`Qlevel_eq_zero_sum`, its Re = 1 form, `Qlevel_self_re_nonneg`) and the left edge (`Aleft_le`, `hleft_of_le`, `boundary_zero_free_unconditional`), on the J2 bundles LevelArith, ZerosIn, Aleft, with 13 single-use helpers inline and no drift repair; Gate A `dag/readbacks/2026-10-25_unit3_wave2.md`, main 2d8dd9b; Gate B branch `node/unit3-wave2`; the DAG now has 5 components, and wave 3 (bundle LevelInv, 7 nodes) waits on these seals.
+
 ### 0.2 The spine and the side chains (planned)
 
 Units 3–5 attach to the leaf `RH.zeta_ne_zero_of_half_lt_re` (unit 2 stands apart as the L(η) component, §0.1). One spine, the κ route (§7.9, §7.12.14,

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_levelArith_one_ne
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -41,7 +43,7 @@ namespace StripLevel
 variable (L : StripLevel T)
 
 @[blueprint "thm:cmstrip-striplevel-levelarith-one-ne"]
-lemma levelArith_one_ne : L.levelArith 1 ≠ 0 := by sorry
+lemma levelArith_one_ne : L.levelArith 1 ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_levelArith_one_ne.solution
 
 end StripLevel
 

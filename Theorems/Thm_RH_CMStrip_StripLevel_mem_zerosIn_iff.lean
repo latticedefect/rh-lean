@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_mem_zerosIn_iff
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -53,7 +55,7 @@ variable (L : StripLevel Tg)
 
 @[blueprint "thm:cmstrip-striplevel-mem-zerosin-iff"]
 lemma mem_zerosIn_iff {a b T : ℝ} (hab : a ≤ b) (hT : 0 ≤ T) {ρ : ℂ} :
-    ρ ∈ zerosIn L a b T ↔ (a ≤ ρ.re ∧ ρ.re ≤ b ∧ |ρ.im| ≤ T) ∧ L.Lam ρ = 0 := by sorry
+    ρ ∈ zerosIn L a b T ↔ (a ≤ ρ.re ∧ ρ.re ≤ b ∧ |ρ.im| ≤ T) ∧ L.Lam ρ = 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_mem_zerosIn_iff.solution
 
 /-! ### 3. The window form of the level at finite height -/
 

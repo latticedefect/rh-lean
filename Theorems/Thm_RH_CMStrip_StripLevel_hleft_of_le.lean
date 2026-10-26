@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_hleft_of_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -58,7 +60,7 @@ variable (L : StripLevel Tg)
 /-- **`hleft` discharged.** For every `a ≤ A_L` the left segment `Re s = a` is zero-free (all `Im s`). -/
 @[blueprint "thm:cmstrip-striplevel-hleft-of-le"]
 theorem hleft_of_le {a : ℝ} (ha : a ≤ Aleft L) (T : ℝ) :
-    ∀ s : ℂ, s.re = a → |s.im| ≤ T → L.Lam s ≠ 0 := by sorry
+    ∀ s : ℂ, s.re = a → |s.im| ≤ T → L.Lam s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_hleft_of_le.solution
 
 /-! ### 3. The explicit formula without `hleft` -/
 
