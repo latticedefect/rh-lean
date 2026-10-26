@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_level_explicit_formula_edges_conductor
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -103,7 +105,7 @@ theorem level_explicit_formula_edges_conductor {a b T : ℝ} {h : ℂ → ℂ} (
             (Complex.log (((Real.sqrt L.q / (2 * π) : ℝ) : ℂ))
               - Complex.log (((L.q / N₀) / (4 * π ^ 2) : ℝ) : ℂ)
               - logDeriv Complex.Gamma (2 - ((a : ℂ) + y * I))
-              - logDeriv (fun w => 1 + R L N₀ w) (2 - ((a : ℂ) + y * I)))) := by sorry
+              - logDeriv (fun w => 1 + R L N₀ w) (2 - ((a : ℂ) + y * I)))) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_level_explicit_formula_edges_conductor.solution
 
 /-! ### 3. The window form of the level at finite height -/
 

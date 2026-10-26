@@ -88,3 +88,26 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   `levelArith_apply`, `zerosIn`, `Aleft`) → `verified`. **Nothing moved to `processed/`:** checked on the Stage 1 graph, every
   unit file keeps leftovers (`LevelLogDeriv.lean`: the wave-3 `levelInv` material, the bundle `levelInv` and
   `levelArith_mul_levelInv`, `logDeriv_F_eq_vonMangoldt_levelInv`, `logDeriv_F_eq_vonMangoldt_of_gt`; `LevelExplicit`, `LeftEdge`: wave-3 nodes and plan §7).
+- 2026-10-26 · **Unit 3 wave 3, the canonical inverse, the right edge and the four-edge explicit formula (Gate B)**, branch
+  `node/unit3-wave3` (Gate A: blind read-back `dag/readbacks/2026-10-26_unit3_wave3.md`, merged main 5bb8f23). 7 solutions
+  generated from `raw/brandt_bridge/BrandtBridge/{LevelLogDeriv,LevelExplicitEdges,LevelExplicit,LeftEdge}.lean` @ 406163015 by
+  `scripts/pipeline/gen.py --units unit2,unit3 --wave 3 --solutions` (skeleton subtraction over the Stage 1 graph and Stage 2
+  spans; 4 private single-use helpers inline, none shared: `levelArith_mul_levelInv`, `logDeriv_F_eq_vonMangoldt_of_gt` in N104,
+  `rectIntegral_Lam_edges` in N117, `exists_window` in N126, as plan §3 lists; `import Mathlib` replaced by targeted imports).
+  Drift check 170/170 identical (51 unit-2/2b, 104 unit-3 wave 1, 15 wave 2), none rewritten. `units/unit3.json`: the
+  `flow_add` patch re-marked wave 5 (it was 3; the flow block's wave split, `dag/plans/2026-10-26_unit3_wave4_flow_block.md`),
+  not applied. **Mathlib drift:** the recorded rename `logDeriv_fun_mul` → `logDeriv_mul` applied at generation in N114 (×2,
+  plan §5); no proof patch, no helper repair. `levelInv` comes from its bundle (rule J2 on the sealed `levelArith_one_ne`).
+  Checks: `lake build Solutions` first time clean; `lake build Theorems Solutions Definitions Certificates P2M` "Build completed
+  successfully (4084 jobs)."; `#p2m_type_eq` holds for 7/7; `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 7
+  solutions and all 7 statements (before the closing lines 6 solutions carried `sorryAx` through still-open wave-3 stubs; N104's
+  was standard already); the 7 closing lines were written through the Gate B hook in level order 5→9; `statements.lock`
+  regenerated (180); `forbidden-scan: clean`; `lock-check: ok`; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open
+  leaf). Ledger: 7 node rows and the bundle-definition row `levelInv` → `verified`; no `statement-registered` row remains.
+  **Moved to `processed/`:** `LevelLogDeriv.lean` (checked on the Stage 1 graph: every declaration is a node, a bundle definition
+  or an inlined helper; plan §8 expected it). Stay in `raw/`: `LevelExplicit.lean` (`level_explicit_formula_simple`,
+  `level_explicit_formula_edges_simple`), `LeftEdge.lean` (`Lam_ne_zero_of_small_re`), `LevelExplicitEdges.lean`
+  (`logDeriv_Lam_right_real`, `continuousOn_logDeriv_Lam_horizontal`, `hEdge_intervalIntegrable`,
+  `hEdge_integrable_of_boundary_zero_free`), exactly the plan §7 / J7 leftovers. **Unit 3's three planned waves are complete**
+  (126 nodes, 19 bundles); the Krein–Langer flow block is a separate addendum per
+  `dag/plans/2026-10-26_unit3_wave4_flow_block.md`.

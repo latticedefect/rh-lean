@@ -1171,7 +1171,7 @@
   "BrandtBridge.Bridge.KreinLanger.flow_add": {
    "why": "source sets synthInstance.maxHeartbeats 400000 (forbidden); the two instances supplied by hand (Sonnet repair 2026-10-25, compiles in the source tree)",
    "text": "/-- The group law `e^{i(s+t)H} = e^{isH} e^{itH}`. -/\ntheorem flow_add (ℓ : ℕ) (s t : ℝ) : flow B ℓ (s + t) = flow B ℓ s * flow B ℓ t := by\n  apply Subtype.ext\n  show (flow B ℓ (s + t) : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) =\n    (flow B ℓ s : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) * (flow B ℓ t)\n  rw [flow_coe, flow_coe, flow_coe]\n  have hc : Commute (Complex.I • ((s : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ))))\n      (Complex.I • ((t : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ)))) :=\n    Commute.smul_left (Commute.smul_right (Commute.smul_left (Commute.smul_right (Commute.refl _) _) _) _) _\n  haveI hna : NormedAlgebra ℚ (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := NormedAlgebra.restrictScalars ℚ ℂ _\n  haveI hcs : CompleteSpace (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := ContinuousLinearMap.instCompleteSpace\n  rw [← NormedSpace.exp_add_of_commute hc]\n  congr 1\n  apply ContinuousLinearMap.ext\n  intro x\n  simp only [_root_.add_apply, _root_.smul_apply]\n  push_cast\n  module\n",
-   "wave": 3
+   "wave": 5
   }
  },
  "mathlib_renames": {

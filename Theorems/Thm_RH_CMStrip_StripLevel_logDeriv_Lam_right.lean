@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_logDeriv_Lam_right
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -63,7 +65,7 @@ Mangoldt coefficients (`= Λ_η` on the window `n < N`, `logDeriv_F_eq_vonMangol
 theorem logDeriv_Lam_right {s : ℂ} (hs : 9 / 2 < s.re) :
     logDeriv L.Lam s =
       Complex.log (((Real.sqrt L.q / (2 * π) : ℝ) : ℂ)) + logDeriv Complex.Gamma s
-        - LSeries ⇑(vonMangoldtOf L.levelArith L.levelInv) s := by sorry
+        - LSeries ⇑(vonMangoldtOf L.levelArith L.levelInv) s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_logDeriv_Lam_right.solution
 
 /-! ### The left edge -/
 
