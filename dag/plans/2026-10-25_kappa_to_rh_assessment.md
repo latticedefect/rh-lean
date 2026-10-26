@@ -52,7 +52,10 @@ A finite-level proof of "visible zeros on the line" that does not look at the ze
 level's explicit formula. `LevelExplicit` (Lean) and `level_explicit/` (Sage, 1e−13) give, exactly:
 `zero side = arch_p + dual − comb_S − comb_D`, and on windows of support `< log N` this equals L(η)'s Weil form term for
 term (conductor from the dual's `log N₀`, the Γ-shift and the mirror comb from the dual remainder). So the per-level form
-on windows **is** L(η)'s Weil form on those windows. Its positivity (κ = 0 for η, no pole; κ = 1 for ζ with the pole as the
+on windows **is** L(η)'s Weil form on those windows. **[Corrected 2026-10-26, audit: false on window test functions.
+The identity holds term by term for Gaussian-type test functions, which kill the finite level's far-left zeros; on
+window-supported test functions, which grow like e^{|β−½|L/2} off the line, the level's form is decided by those far-left
+zeros and is not L(η)'s form at all (receipt 2026-10-25_dual_remainder; `2026-10-26_dual_remainder_audit.md` §B, §D).]** Its positivity (κ = 0 for η, no pole; κ = 1 for ζ with the pole as the
 one ghost) for all windows is Weil's criterion, i.e. GRH for the limit.
 
 The hoped-for finite mechanism was: the coefficient side is a Gram in the Brandt module (Eichler or pencil metric, positive
