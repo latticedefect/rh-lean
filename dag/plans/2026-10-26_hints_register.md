@@ -786,10 +786,10 @@ the pencil carries across primes).
 
 ## Counts
 
-78 hints (H1–H76, H78, H79; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted).
+79 hints (H1–H76, H78–H80; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted).
 Recounted by script 2026-10-26 after the merge of that day's runs (C1 `kappa_resonance`, C2 `ward_identity`, `sector_split`, C3 `fricke_parity`, C5 `gross_waldspurger`,
 C4 `front_law`) against the first "- Status: **X**" word of every entry; a later "Status (added …)" line gives the run.
-- **UNTESTED: 16** — H4, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H76, H78, H79. (Moved out since the first count: H16 by C1 `kappa_resonance`,
+- **UNTESTED: 17** — H4, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H76, H78, H79, H80 (added after the merge). (Moved out since the first count: H16 by C1 `kappa_resonance`,
   H22 by C2 `ward_identity`, H2 by `sector_split` and `front_law`, H35 by `sector_split` and `fricke_parity`, H58 by `gross_waldspurger`, H11 by `front_law`; H78 and H79
   entered. H23 is addressed by the `ward_identity` §8 entry, item (3), but its entry carries no run line; left as written.)
 - **TOUCHED: 57** — of these, 9 are "partial", with an untested core named in the entry: H2 (the growth law of the level's front in p, answered NEG for HB + pinning by
@@ -844,3 +844,8 @@ approaches its limit; pinning to an off-line zero of the limit would look the sa
 Status: **UNTESTED** for the shell conjecture beyond the leading shell (the leading shell, the Bessel law, the C(p) values and the sign rule are TEST in the receipt).
 Status (added 2026-10-26, thesis read after the merge; `compute/receipts/2026-10-26_front_law/THESIS_READ.md`): the second shell's mechanism is NOT new and should not be called so: ι = (s ↔ 2 − s) acts on the edge theta as u ↦ 1/u, swaps (1,4) ↔ (4,1), fixes (1,1), so Im E is the Mellin transform of the ι-odd part (Tom's "the two shells swap in the involution", an identity, checked to 12 digits); the mechanism is in the thesis at 167 on Hom lattices (`thesis_final/16_riemann_hypothesis/sage/70_poisson_dual_is_fricke.sage`: Poisson u ↦ 1/u = Fricke W, 11 fixed classes + 2 swapped pairs; Ch.4 l.1617: the W = −1 sector on the swapped cells), and in words for the Elser–Sloane shells under the Galois map (Wick paper §5.2a l.432–437; a different involution on different shells). New here: the CM(−108) edge shells, the Bessel law, the (1,4)/(4,1) coefficients and nodes πk/log 2, C(p) by p mod 27, the sign rule. Open: why no (1,3) shell; derive c₁₄ − c₄₁ from the CM(−108) order by script 70's method.
 Bears on: §0.4 items 1 and 8; H11, H10, H2, H35 (the channel law); R15, R26; OI-fwd (the heights `H_k` any tower needs).
+
+**H80 (added 2026-10-26 on Tom's "they are different or the same thing seen different?" and "or the pencil but write the above down in the logs and lets chase/test it"; a reading by the orchestrator, written before the test, not a quotation of Tom).**
+The two shells are one conjugation. The run's (j, m) ↔ (m, j) swap is the conjugation of the split algebra ℚ ⊕ ℚ (swap of the null coordinates of a signature-(1,1) form, product jm invariant); the thesis's √5 ↦ −√5 is the conjugation of ℚ(√5) (conjugate norms 6 ± 2√5, product 16). ℚ(√5) ⊗ ℝ = ℝ ⊕ ℝ, so at the real place they are the same involution; over ℚ one is split and one is not, and they coincide only at 167 (the golden pair = the W = −1 sector by dimension). The CM window is the Euclidean (definite, ℚ(ω)) part and the edge shells the Lorentzian (split, K-Bessel) part: the thesis's §4.5.2c dictionary made concrete, with W as the Wick map rather than the Galois map. Test as in §0.4 item 9: derive the shells from the CM(−108) quaternion order by script 70's method; the split sublattice; c₁₁, c₁₄ − c₄₁, the sign of C; the (1, 3) question; κ(p mod 27) as a cubic residue symbol.
+Status: **UNTESTED** (the real-place identification is algebra; the lattice origin of the shells is the test).
+Bears on: §0.4 items 8 and 9; H79, H78 (the S₃ structure), H58/H59 (the golden pair, the Wick), H35 (channel law), H34 (the "Kerr involution"), H7 (complex time).

@@ -176,6 +176,24 @@ are drawn as blue dashed edges in `dag/graphs/connections.svg`.
    on one node frequency, and nothing is said about zeros above t = 40 or about RH. Test: derive c₁₁, κ(p mod 27) and the (1, 4) coefficient from the lattice; then the Lean statements
    ∫₀^∞ t^{s−2}e^{−X(t+1/t)} dt = 2K_{s−1}(2X) and a `norm_F_sub_L_le` with rate e^{−4π√p/108}. Why: it would give the heights H_k a tower needs as a function of p (≈ 0.116√p·u*, not 0.074√p)
    and the sign condition for collisions. Hint H79.
+9. **The two shells are one conjugation: the same at the real place, different over ℚ.** (Tom, 2026-10-26: "they are different or the same
+   thing seen different?"; written down before the test, after the thesis read `compute/receipts/2026-10-26_front_law/THESIS_READ.md`.) The run's
+   involution exchanges the exponents of e^{−X(ju + m/u)} keeping jm fixed: the swap of the two null coordinates of a split form, the conjugation of
+   ℚ ⊕ ℚ. The thesis's involution is the Galois map √5 ↦ −√5 swapping the conjugate norms 6 ± 2√5 with product 16: the conjugation of ℚ(√5). Since
+   ℚ(√5) ⊗ ℝ = ℝ ⊕ ℝ through the two real embeddings, Galois conjugation IS the swap of the two factors, so over ℝ the two involutions are one map,
+   the exchange of the two null lines of a Lorentzian plane; in both the even part is the symmetric combination and the odd part the antisymmetric
+   one, and the −1 sector lives in the odd part. Over ℚ they differ: the run's algebra is split (j, m rational, present at every level); the
+   thesis's is ℚ(√5), non-split, and meets the W = −1 sector only at 167, where the golden pair fills it by dimension (`gross_waldspurger`). The
+   thesis's Euclidean/Lorentzian dictionary (rational shell ↔ Euclidean, golden shell ↔ Lorentzian; Ch.4 §4.5.2c, a proposal) becomes concrete here:
+   the CM window is the definite part (ℚ(ω) imaginary quadratic, weight-1 theta), the edge shells the indefinite part (a two-sided exponential is the
+   theta of a split rank-2 form; its Mellin transform is K-Bessel). That change of signature is what a Wick rotation is; the thesis attached the
+   word to the Galois map, and the right map was W. **Test (the pencil, `compute/`):** derive the edge theta at 167, 1013, 5003 from the quaternion
+   order over the CM(−108) points by script 70's method (`thesis_final/16_riemann_hypothesis/sage/70_poisson_dual_is_fricke.sage`: dual Hom lattices
+   = Fricke partners by exact isometry); exhibit the split rank-2 sublattice whose norm form is jm (or show there is none); read c₁₁, c₁₄ − c₄₁ and
+   the sign of C from it and compare with the measured values; decide whether a (1, 3) shell exists for a lattice reason (if the shells are ℤ[ω]-ideal
+   norms it should, at argument 2√3·X with nodes at 2πk/log 3, and it is not seen); and whether κ(p mod 27) is the cubic residue symbol of p. If the
+   coefficients come out of the sublattice, the two pictures are one object; if not, they share only the real-place shadow. **Lean candidates**, ranked
+   in `dag/plans/2026-10-26_lean_candidates.md`. Hint H80.
 
 ### 0.5 The hints register (2026-10-26)
 
