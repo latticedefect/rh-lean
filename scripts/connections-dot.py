@@ -1,6 +1,14 @@
 import collections
 # nodes: key -> (label, flags)  flags: R restatement, G sealed, g partially sealed
 N = {
+ # --- proposed connections to explore (Tom, 2026-10-26; LIVE_PROOF.md §0.4) ---
+ 'Front': ("the front: height below which the\nlevel's zeros are L(eta)'s (5.2, 10.5, >20)\nlaw in p: NOT WRITTEN", ''),
+ 'WardId': ("the Ward identity: photon-eigenvalue subtraction\n= Grassmann counterterm = level renormalisation\n'same subtraction in three coats, not written'", ''),
+ 'GrossW': ("Gross-Waldspurger: the level weights w_f\n= central values L(f x theta_eta, 1) (up to factors)\nmeasured 10-18, script missing, no Lean", ''),
+ 'Krein7': ("the thesis's Krein space Pi_7 at 167\n(energy form <x,Sy>, golden pair across the sign)\nvs the pencil Pi_1: relation not written", ''),
+ 'JointLimit': ("the (p,k) joint limit of level and weight\n(thesis receipts 220/221: where the pole and\nthe archimedean term first appear)", ''),
+ 'Six': ("the coincidence of 6: sextic gain 1/6, motive line 7/12,\nsix units of Z[omega], mass sum w_f = 6\n(one object or not: untested)", ''),
+
  'DualSide': ("the level's dual side\nD(n) = <P, B(n) W P>\n(vanishes below N = p/|D|)", ''),
  'Fricke': ("Fricke / Atkin-Lehner\ninvolution W = B_p(p)", ''),
  'Poisson': ("Poisson dual of the\nHom lattices L_ij", ''),
@@ -52,6 +60,18 @@ N = {
 }
 # rows: n, from, to, type, text(<=12 words), where, edgelabel suffix
 R = [
+('E1','CollidedPairs','Front','X',"PROPOSED: a law for the front in p from the level error, the Gross weights and the Ward zeros","to explore; cached levels; LIVE_PROOF §0.4 item 1"),
+('E1b','Front','LevelZeros','X',"PROPOSED: the front law gives the heights H_k any tower needs","LIVE_PROOF §0.4 item 1"),
+('E2','Photon','WardId','X',"PROPOSED: write the Ward identity on the photon line (exact Dirichlet-series identity)","§7.5 step 3, §7.9; LIVE_PROOF §0.4 item 2"),
+('E2b','WardId','RenormLevel','X',"PROPOSED: the same subtraction as PhotonRenorm","LIVE_PROOF §0.4 item 2"),
+('E2c','WardId','InvL','X',"PROPOSED: the counterterm side = the inverse object (bit 5)","LIVE_PROOF §0.4 item 2"),
+('E3','GrossSum','GrossW','X',"PROPOSED: w_f >= 0 and one root number as a theorem about central values, not a field","LIVE_PROOF §0.4 item 3"),
+('E4','Krein7','PencilPi1','X',"PROPOSED: which Krein metric, and where the Fricke sign sector sits (generator test part D)","§7.12.15; LIVE_PROOF §0.4 item 4"),
+('E5','EichlerSelberg','JointLimit','X',"PROPOSED: the joint (p,k) limit against the dual-side conductor result","§7.12.10 (ii); LIVE_PROOF §0.4 item 5"),
+('E5b','JointLimit','ConductorForm','X',"PROPOSED: does the joint limit reproduce arch_108 where the weight aspect alone failed","LIVE_PROOF §0.4 item 5"),
+('E6','Six','GrossSum','X',"PROPOSED: is the 6 of the mass, the sextic gain and the motive line one object","§7.5 hints; LIVE_PROOF §0.4 item 6"),
+('E6b','Six','Probe','X',"PROPOSED: the sextic gain 1/6","LIVE_PROOF §0.4 item 6"),
+
 (1,'DualSide','Fricke','T',"dual side equals Fricke involution acting by x -> -x","CMStripLevel.fricke, levelCoeff_fricke; DualCancel"),
 (2,'Poisson','Fricke','C',"Poisson dual of each lattice is Fricke partner; exact, 225 pairs","sage/70_poisson_dual_is_fricke.sage"),
 (3,'PhotonTarget','Leta0','T',"photon dual correction equals L(eta0,s-1) times conductor power","PhotonLevelSignal.norm_F_sub_R_le"),
@@ -105,7 +125,7 @@ R = [
 (47,'PhotonTower','RH','T',"PreTower data is the other input to riemannHypothesis_of_kappaOne (47b)","KappaRH.lean"),
 ]
 OPEN = ('DualRemainder','PosRemainder')
-sty = {'T':('black','solid','1.6'),'C':('gray55','solid','1.6'),'P':('black','dashed','1.4'),
+sty = {'X':('#2b6cb0','dashed','1.6'),'T':('black','solid','1.6'),'C':('gray55','solid','1.6'),'P':('black','dashed','1.4'),
        'N':('red','dotted','2.0'),'S':('darkorange','dashed','2.2')}
 def esc(s): return s.replace('"','\\"').replace('\n','\\n')
 L=[]
@@ -122,6 +142,7 @@ CL = {
  'photon target (OpenAI) and the pencil polynomial': ['PhotonTarget','Leta0','PencilPoly','LevelDet','EichlerSelberg','LeeYang'],
  'archimedean side': ['ArchWeight','RS','Throat','HeatMellin'],
  'probe, golden, de Bruijn-Newman': ['Golden','Probe','ThetaStar','DBN'],
+ 'to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)': ['Front','WardId','GrossW','Krein7','JointLimit','Six'],
 }
 inCl={k for v in CL.values() for k in v}
 assert inCl==set(N), (set(N)-inCl, inCl-set(N))
@@ -165,6 +186,7 @@ leg = '''<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" BGCOL
 <TR><TD ALIGN="LEFT"><FONT COLOR="red">N  dotted red: tested negative (no such link)</FONT></TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="darkorange">S  dashed orange: Lean with a sorry</FONT></TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="red"><B>thick red: the one connection not established</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="#2b6cb0"><B>X  blue dashed: proposed connection to explore (2026-10-26, LIVE_PROOF 0.4), not yet tested or written</B></FONT></TD></TR>
 <TR><TD ALIGN="LEFT">grey hatched node: RH-equivalent in disguise ("restatement")</TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green border</B></FONT>: sealed in this repository (0.1)</TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green dashed border</B></FONT>: pieces sealed, whole not</TD></TR>

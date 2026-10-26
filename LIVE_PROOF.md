@@ -108,6 +108,42 @@ Each unit gets a planning document in `dag/plans/` (statements verbatim, tiers, 
 processing order) before its `replan/` branch, and a rendered graph in `dag/graphs/`. The inherited §8 stays the
 register of negatives and continues here; nothing recorded there is rebuilt.
 
+### 0.4 Connections to explore (proposed 2026-10-26; nothing here is tested or written in Lean yet)
+
+Tom, 2026-10-26: "write them down as things to explore and try in this new environment." Each item is a connection
+between objects that are already proved or measured, not a new way of restating RH. Status is given as it stands; each
+one that gets run becomes a receipt in `compute/` and an entry in §8 the same day, and a proved one becomes a node. They
+are drawn as blue dashed edges in `dag/graphs/connections.svg`.
+
+1. **The front law.** Below a height (5.2, 10.5, > 20 at p = 5003, 20021, 50021) the level's zeros are L(η)'s to 1e−7;
+   above it, collided pairs (an L zero next to a Ward zero of E at 2 or 3). Not written: the front as a function of p from
+   the level's own data (the level error against the zero gaps, the Gross weights, the Ward zeros). Status: three measured
+   points; a Lean bound in the OpenAI tree only (`Front.zero_free_below_front`, √q). Test: the collision condition on the
+   cached levels, and the predicted front against the measured one; a day of Sage. Why it matters: any tower needs its
+   heights H_k, and this is a quantitative statement that is not RH restated.
+2. **The Ward identity joining bits 1 and 5.** The photon-eigenvalue subtraction on the tower (`PhotonWardCentering`),
+   the Grassmann counterterm `exp(li(P^{1−s}))` (`WardGrassmann`) and the photon renormalisation of the levels
+   (`PhotonRenorm`) are "the same subtraction in three coats, identity not yet written" (§7.5 step 3, §7.9). Status: not
+   written, not tested. Test: an exact identity of Dirichlet series on the photon line, checkable in Sage at one level and
+   then a Lean statement. Why: the only link between the forward objects and the one inverse object.
+3. **Gross–Waldspurger.** The level weights `w_f = |⟪P_η, f⟫|²/‖f‖²` are central values `L(f ⊗ θ_η, 1)` up to explicit
+   factors, nonnegative with one root number. Status: measured on 2026-10-18 (Ch7 Link 14b) but the cited script
+   `defect_picture/cm_touch.sage` exists nowhere in the trees (intake MANIFEST), so there is no receipt; in Lean the
+   weights are a structure field. Test: recompute at one level with a receipt; then the Lean statement. Why: it turns
+   the level's function into a positive combination of `L(f, s)` with a common sign, the Davenport–Heilbronn shape that
+   the collided pairs show.
+4. **The thesis's Krein space against the pencil Π₁.** The Π₇ energy form `⟨x, Sy⟩` at 167 with the golden pair across
+   the sign (§7.12.15) and the pencil metric with the photon as the one ghost (`PontryaginPencil`): same family, two
+   metrics, no written relation. Status: prose only. Test: part D of the fitted-generator experiment
+   (`exp_hecke_generator`, running 2026-10-26): how W acts on the fitted generator in each metric.
+5. **The (p, k) joint limit.** The pencil polynomial is the Eichler–Selberg weight generating function (proved,
+   `weight_aspect` (1)); the thesis's receipts 220/221 put the first appearance of the pole and the archimedean term in
+   the joint limit over level and weight. Status: the weight aspect at fixed p is closed negative for the family sum
+   (§7.12.10); the joint limit was never set against the dual-side conductor result (`F_eq_conductor_form`). Test:
+   reading 220/221 first, then `arch` of the joint limit against `arch_108` on the spans.
+6. **The coincidence of 6.** OpenAI's sextic gain `1/6`, the motive's critical line `7/12`, the six units of `ℤ[ω]`, the
+   mass `Σ_f w_f = 6` (§7.5 hints). Status: untested. Test: cheap; one object explaining all four, or nothing.
+
 ### 0.3 Rules carried over, binding here
 §6 of the inherited map, and CLAUDE.md: read §8 before proposing a route; slice, do not copy; a failing step becomes a
 named input, never a new "RH from X" spine; every negative is entered the day it happens with a pointer to its record;
