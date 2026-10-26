@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_T_pow_mul_T_pow
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -61,7 +63,7 @@ variable {ℓ : ℕ}
 @[blueprint "thm:localweil-t-pow-mul-t-pow"]
 theorem T_pow_mul_T_pow (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (j k : ℕ) :
     B.T (ℓ ^ j) * B.T (ℓ ^ k) =
-      ∑ i ∈ Finset.range (min j k + 1), (ℓ : ℂ) ^ i • B.T (ℓ ^ (j + k - 2 * i)) := by sorry
+      ∑ i ∈ Finset.range (min j k + 1), (ℓ : ℂ) ^ i • B.T (ℓ ^ (j + k - 2 * i)) := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_T_pow_mul_T_pow.solution
 
 end Hecke
 

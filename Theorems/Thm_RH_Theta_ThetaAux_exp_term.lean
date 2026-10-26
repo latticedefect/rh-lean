@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_exp_term
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Real.Sqrt
@@ -32,7 +34,7 @@ open Set
 
 @[blueprint "thm:theta-thetaaux-exp-term"]
 lemma exp_term (q t : ℝ) (n : ℕ) :
-    Real.exp (-2 * π * n * t / Real.sqrt q) = Real.exp (-(2 * π / Real.sqrt q * t) * n) := by sorry
+    Real.exp (-2 * π * n * t / Real.sqrt q) = Real.exp (-(2 * π / Real.sqrt q * t) * n) := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_exp_term.solution
 
 end ThetaAux
 

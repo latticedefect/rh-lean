@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_mul_logDeriv_entire
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Theorems.Thm_RH_ArgumentPrinciple_finite_zeros_rect
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -58,6 +60,6 @@ theorem rectIntegral_mul_logDeriv_entire {f h : ℂ → ℂ} (hf : Differentiabl
     (hbd : ∀ s ∈ bdry z w, f s ≠ 0) (hh : ∀ x ∈ rect z w, DifferentiableAt ℂ h x) :
     rectIntegral (fun s => h s * logDeriv f s) z w =
       2 * π * I * ∑ ρ ∈ (finite_zeros_rect hf hf0 z w).toFinset,
-        (analyticOrderNatAt f ρ : ℂ) * h ρ := by sorry
+        (analyticOrderNatAt f ρ : ℂ) * h ρ := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_mul_logDeriv_entire.solution
 
 end RH.ArgumentPrinciple

@@ -1170,15 +1170,79 @@
  "patches": {
   "BrandtBridge.Bridge.KreinLanger.flow_add": {
    "why": "source sets synthInstance.maxHeartbeats 400000 (forbidden); the two instances supplied by hand (Sonnet repair 2026-10-25, compiles in the source tree)",
-   "text": "/-- The group law `e^{i(s+t)H} = e^{isH} e^{itH}`. -/\ntheorem flow_add (ℓ : ℕ) (s t : ℝ) : flow B ℓ (s + t) = flow B ℓ s * flow B ℓ t := by\n  apply Subtype.ext\n  show (flow B ℓ (s + t) : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) =\n    (flow B ℓ s : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) * (flow B ℓ t)\n  rw [flow_coe, flow_coe, flow_coe]\n  have hc : Commute (Complex.I • ((s : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ))))\n      (Complex.I • ((t : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ)))) :=\n    Commute.smul_left (Commute.smul_right (Commute.smul_left (Commute.smul_right (Commute.refl _) _) _) _) _\n  haveI hna : NormedAlgebra ℚ (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := NormedAlgebra.restrictScalars ℚ ℂ _\n  haveI hcs : CompleteSpace (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := ContinuousLinearMap.instCompleteSpace\n  rw [← NormedSpace.exp_add_of_commute hc]\n  congr 1\n  apply ContinuousLinearMap.ext\n  intro x\n  simp only [_root_.add_apply, _root_.smul_apply]\n  push_cast\n  module\n"
+   "text": "/-- The group law `e^{i(s+t)H} = e^{isH} e^{itH}`. -/\ntheorem flow_add (ℓ : ℕ) (s t : ℝ) : flow B ℓ (s + t) = flow B ℓ s * flow B ℓ t := by\n  apply Subtype.ext\n  show (flow B ℓ (s + t) : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) =\n    (flow B ℓ s : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) * (flow B ℓ t)\n  rw [flow_coe, flow_coe, flow_coe]\n  have hc : Commute (Complex.I • ((s : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ))))\n      (Complex.I • ((t : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ)))) :=\n    Commute.smul_left (Commute.smul_right (Commute.smul_left (Commute.smul_right (Commute.refl _) _) _) _) _\n  haveI hna : NormedAlgebra ℚ (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := NormedAlgebra.restrictScalars ℚ ℂ _\n  haveI hcs : CompleteSpace (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := ContinuousLinearMap.instCompleteSpace\n  rw [← NormedSpace.exp_add_of_commute hc]\n  congr 1\n  apply ContinuousLinearMap.ext\n  intro x\n  simp only [_root_.add_apply, _root_.smul_apply]\n  push_cast\n  module\n",
+   "wave": 2
   }
  },
  "mathlib_renames": {
-  "eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE": "mem_codiscreteWithin_iff_forall_mem_nhdsNE",
-  "logDeriv_fun_mul": "logDeriv_mul",
-  "logDeriv_fun_prod": "logDeriv_prod",
-  "logDeriv_fun_comp": "logDeriv_comp",
-  "logDeriv_neg": "(no equivalent at the pin: needs a two-line local lemma)",
-  "logDeriv_mul": "(kept name, changed statement form; check at the pin)"
+  "eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE": {
+   "to": "mem_codiscreteWithin_iff_forall_mem_nhdsNE",
+   "why": "absent at 0df444a; the pin's lemma is the membership form (plan §5)"
+  },
+  "logDeriv_fun_mul": {
+   "to": "logDeriv_mul",
+   "why": "absent at 0df444a; the pin's logDeriv_mul is the fun-form, same hypotheses in the same order (plan §5)"
+  },
+  "logDeriv_fun_prod": {
+   "to": "logDeriv_prod",
+   "why": "absent at 0df444a; the pin's logDeriv_prod is the fun-form (plan §5)"
+  },
+  "logDeriv_fun_comp": {
+   "to": "logDeriv_comp",
+   "why": "absent at 0df444a; the pin has only the `f ∘ g` form (plan §5)"
+  },
+  "logDeriv_neg": {
+   "to": null,
+   "why": "absent at 0df444a, no equivalent: a two-line private local lemma (proof_patches)"
+  },
+  "logDeriv_mul": {
+   "to": null,
+   "why": "same name, changed statement form (Pi-form at the source pin, fun-form at 0df444a): repaired by proof_patches where it fails"
+  }
+ },
+ "proof_patches": {
+  "BrandtBridge.Bridge.ArgumentPrinciple.exists_factor_of_finite_divisor": [
+   {
+    "name": "codiscrete_mem_form",
+    "why": "after the rename to mem_codiscreteWithin_iff_forall_mem_nhdsNE, h1 gives `y ∈ {x | ...} ∪ Vᶜ` (membership form), not an implication; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "old": "    simpa using hy1 hy2\n",
+    "new": "    exact hy1.resolve_right (fun h => h hy2)\n"
+   }
+  ],
+  "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_mul_logDeriv_of_factor": [
+   {
+    "name": "logDeriv_mul_fun_form",
+    "why": "logDeriv_mul is the fun-form at 0df444a; the source's `show ... = ... * g from rfl` rewrite to the Pi-form is dropped; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "old": "    rw [show (fun s => (∏ i ∈ S, (s - ρ i) ^ m i) * g s) =\n        (fun s => ∏ i ∈ S, (s - ρ i) ^ m i) * g from rfl]\n",
+    "new": ""
+   }
+  ],
+  "BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_left_swap": [
+   {
+    "name": "logDeriv_neg_local",
+    "why": "logDeriv_neg is absent at 0df444a; the source Mathlib's own lemma and proof, over ℂ, emitted private before its one user; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "prepend": "private theorem logDeriv_neg (f : ℂ → ℂ) : logDeriv (fun x => -f x) = logDeriv f := by\n  funext x; simp [logDeriv_apply, neg_div_neg_eq]\n"
+   },
+   {
+    "name": "logDeriv_comp_show",
+    "why": "the pin's logDeriv_comp is stated for `f ∘ g`: the goal is first restated in that form; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "old": "  rw [logDeriv_comp (f := completed L.D L.coeff L.q) (hD (2 - s)) h2s]\n",
+    "new": "  show logDeriv (completed L.D L.coeff L.q ∘ HSub.hSub 2) s = _\n  rw [logDeriv_comp (f := completed L.D L.coeff L.q) (hD (2 - s)) h2s]\n"
+   }
+  ],
+  "BrandtBridge.Bridge.FreeItems.logDeriv_F_conductor": [
+   {
+    "name": "logDeriv_comp_show_Gamma",
+    "why": "the pin's logDeriv_comp is stated for `f ∘ g`: the goal is first restated in that form; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "old": "    rw [logDeriv_comp hΓ2s h2s]\n",
+    "new": "    show logDeriv (Complex.Gamma ∘ HSub.hSub 2) s = _\n    rw [logDeriv_comp hΓ2s h2s]\n"
+   },
+   {
+    "name": "logDeriv_comp_show_R",
+    "why": "as logDeriv_comp_show_Gamma; Sonnet repair 2026-10-25, compiles at 0df444a (lake env lean, no errors)",
+    "old": "    rw [logDeriv_comp (f := fun w => 1 + R L N₀ w) hRd h2s]\n",
+    "new": "    show logDeriv ((fun w => 1 + R L N₀ w) ∘ HSub.hSub 2) s = _\n    rw [logDeriv_comp (f := fun w => 1 + R L N₀ w) hRd h2s]\n"
+   }
+  ]
  }
 }

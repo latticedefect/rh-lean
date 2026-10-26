@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_logDeriv_LSeries_eq_neg_vonMangoldtOf
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -45,7 +47,7 @@ open WeilWindow CMWindow Theta
 @[blueprint "thm:cmstrip-logderiv-lseries-eq-neg-vonmangoldtof"]
 theorem logDeriv_LSeries_eq_neg_vonMangoldtOf {a a' : ArithmeticFunction ℂ} (ha : a * a' = 1)
     {s : ℂ} (hs : LSeries.abscissaOfAbsConv ⇑a < s.re) (hsum' : LSeriesSummable ⇑a' s) :
-    logDeriv (LSeries ⇑a) s = -LSeries ⇑(vonMangoldtOf a a') s := by sorry
+    logDeriv (LSeries ⇑a) s = -LSeries ⇑(vonMangoldtOf a a') s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_logDeriv_LSeries_eq_neg_vonMangoldtOf.solution
 
 variable {T : StripTarget}
 

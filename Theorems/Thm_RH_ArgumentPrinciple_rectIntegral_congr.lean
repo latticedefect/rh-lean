@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_congr
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -27,7 +29,7 @@ variable {z w : ℂ}
 /-- The boundary integral only sees the values on the boundary. -/
 @[blueprint "thm:argumentprinciple-rectintegral-congr"]
 lemma rectIntegral_congr {f g : ℂ → ℂ} (h : EqOn f g (bdry z w)) :
-    rectIntegral f z w = rectIntegral g z w := by sorry
+    rectIntegral f z w = rectIntegral g z w := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_congr.solution
 
 end linear
 

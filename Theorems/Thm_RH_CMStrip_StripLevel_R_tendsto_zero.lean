@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_R_tendsto_zero
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -63,7 +65,7 @@ include hN₀ in
 /-- **`R → 0` as `Re w → ∞`.** -/
 @[blueprint "thm:cmstrip-striplevel-r-tendsto-zero"]
 theorem R_tendsto_zero :
-    Tendsto (fun w : ℂ => R L N₀ w) (comap Complex.re atTop) (𝓝 0) := by sorry
+    Tendsto (fun w : ℂ => R L N₀ w) (comap Complex.re atTop) (𝓝 0) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_R_tendsto_zero.solution
 
 end RBound
 

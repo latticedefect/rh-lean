@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_logDeriv_Lam_left
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -70,7 +72,7 @@ theorem logDeriv_Lam_left (N₀ : ℕ) (hN₀ : L.D N₀ ≠ 0) (hD : ∀ n < N�
     logDeriv L.Lam s =
       Complex.log (((Real.sqrt L.q / (2 * π) : ℝ) : ℂ))
         - Complex.log (((L.q / N₀) / (4 * π ^ 2) : ℝ) : ℂ)
-        - logDeriv Complex.Gamma (2 - s) - logDeriv (fun w => 1 + R L N₀ w) (2 - s) := by sorry
+        - logDeriv Complex.Gamma (2 - s) - logDeriv (fun w => 1 + R L N₀ w) (2 - s) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_logDeriv_Lam_left.solution
 
 /-! ### The zeros in a box, and the horizontal edges -/
 

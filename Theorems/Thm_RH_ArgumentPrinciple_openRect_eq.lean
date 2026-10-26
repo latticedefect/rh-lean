@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_openRect_eq
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -28,7 +30,7 @@ namespace RH.ArgumentPrinciple
 
 @[blueprint "thm:argumentprinciple-openrect-eq"]
 lemma openRect_eq {z w : ℂ} (hre : z.re ≤ w.re) (him : z.im ≤ w.im) :
-    openRect z w = Ioo z.re w.re ×ℂ Ioo z.im w.im := by sorry
+    openRect z w = Ioo z.re w.re ×ℂ Ioo z.im w.im := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_openRect_eq.solution
 
 /-! ### Item 2: finitely many zeros in a compact set -/
 

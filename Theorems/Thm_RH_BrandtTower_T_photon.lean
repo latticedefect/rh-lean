@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_T_photon
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -39,7 +41,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- `T ℓ 𝟙 = (ℓ + 1) 𝟙` at a prime `ℓ ∤ p`. -/
 @[blueprint "thm:brandttower-t-photon"]
 theorem T_photon (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) :
-    B.T ℓ *ᵥ photon B.H = ((ℓ : ℂ) + 1) • photon B.H := by sorry
+    B.T ℓ *ᵥ photon B.H = ((ℓ : ℂ) + 1) • photon B.H := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_T_photon.solution
 
 /-! ### 4. Negative on the photon -/
 

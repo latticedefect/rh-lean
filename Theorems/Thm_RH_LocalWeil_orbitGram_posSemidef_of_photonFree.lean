@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_orbitGram_posSemidef_of_photonFree
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -64,7 +66,7 @@ variable {ℓ : ℕ}
 @[blueprint "thm:localweil-orbitgram-possemidef-of-photonfree"]
 theorem orbitGram_posSemidef_of_photonFree (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p)
     (v : Fin B.H → ℂ) (hv : B.ip (photon B.H) v = 0) (m : ℕ) :
-    (Matrix.of fun j k : Fin m => B.pen ℓ (B.T (ℓ ^ (j : ℕ)) *ᵥ v) (B.T (ℓ ^ (k : ℕ)) *ᵥ v)).PosSemidef := by sorry
+    (Matrix.of fun j k : Fin m => B.pen ℓ (B.T (ℓ ^ (j : ℕ)) *ᵥ v) (B.T (ℓ ^ (k : ℕ)) *ᵥ v)).PosSemidef := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_orbitGram_posSemidef_of_photonFree.solution
 
 /-! ### 5. The named recipe: Fricke-parity Gram (a definition, not a theorem) -/
 

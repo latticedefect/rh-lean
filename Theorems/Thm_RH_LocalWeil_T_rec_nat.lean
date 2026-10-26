@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_T_rec_nat
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -57,7 +59,7 @@ variable {ℓ : ℕ}
 /-- `T_rec` with the scalar as a natural-number cast. -/
 @[blueprint "thm:localweil-t-rec-nat"]
 lemma T_rec_nat (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (k : ℕ) :
-    B.T (ℓ ^ (k + 2)) = B.T ℓ * B.T (ℓ ^ (k + 1)) - (ℓ : ℂ) • B.T (ℓ ^ k) := by sorry
+    B.T (ℓ ^ (k + 2)) = B.T ℓ * B.T (ℓ ^ (k + 1)) - (ℓ : ℂ) • B.T (ℓ ^ k) := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_T_rec_nat.solution
 
 end Hecke
 

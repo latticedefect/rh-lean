@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_ham_selfAdjoint_ip
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -47,7 +49,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:kreinlanger-ham-selfadjoint-ip"]
 theorem ham_selfAdjoint_ip (ℓ : ℕ) (u v : Fin B.H → ℂ) :
-    B.ip (ham B ℓ *ᵥ u) v = B.ip u (ham B ℓ *ᵥ v) := by sorry
+    B.ip (ham B ℓ *ᵥ u) v = B.ip u (ham B ℓ *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_ham_selfAdjoint_ip.solution
 
 /-! ### 3. W -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_rate_pos
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -30,7 +32,7 @@ namespace ThetaAux
 open Set
 
 @[blueprint "thm:theta-thetaaux-rate-pos"]
-lemma rate_pos {q : ℝ} (hq : 0 < q) : 0 < 2 * π / Real.sqrt q := by sorry
+lemma rate_pos {q : ℝ} (hq : 0 < q) : 0 < 2 * π / Real.sqrt q := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_rate_pos.solution
 
 end ThetaAux
 

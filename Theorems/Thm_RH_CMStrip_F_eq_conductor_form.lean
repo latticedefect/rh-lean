@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_F_eq_conductor_form
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -36,7 +38,7 @@ variable {T : StripTarget}
 theorem F_eq_conductor_form (L : StripLevel T) (N₀ : ℕ) (hN₀ : L.D N₀ ≠ 0)
     (hbelow : ∀ n < N₀, L.D n = 0) {s : ℂ} (hs : s.re < -1 / 2) (hΓ : Complex.Gamma s ≠ 0) :
     L.F s = -(L.D N₀ / (L.c * N₀)) * (((L.q / N₀) / (4 * π ^ 2) : ℂ)) ^ (1 - s) *
-      (Complex.Gamma (2 - s) / Complex.Gamma s) * (1 + R L N₀ (2 - s)) := by sorry
+      (Complex.Gamma (2 - s) / Complex.Gamma s) * (1 + R L N₀ (2 - s)) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_F_eq_conductor_form.solution
 
 end CMStrip
 

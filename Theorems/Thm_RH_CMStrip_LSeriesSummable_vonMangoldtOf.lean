@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_LSeriesSummable_vonMangoldtOf
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -43,7 +45,7 @@ variable {T : StripTarget}
 @[blueprint "thm:cmstrip-lseriessummable-vonmangoldtof"]
 theorem LSeriesSummable_vonMangoldtOf {a a' : ArithmeticFunction ℂ}
     {s : ℂ} (hs : LSeries.abscissaOfAbsConv ⇑a < s.re) (hsum' : LSeriesSummable ⇑a' s) :
-    LSeriesSummable ⇑(vonMangoldtOf a a') s := by sorry
+    LSeriesSummable ⇑(vonMangoldtOf a a') s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_LSeriesSummable_vonMangoldtOf.solution
 
 /-! ### The dual side
 

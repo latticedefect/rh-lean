@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_orbitGram_card_negEigen_le_one
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -71,7 +73,7 @@ photon component of `v`). -/
 theorem orbitGram_card_negEigen_le_one (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (hH : 0 < B.H)
     (v : Fin B.H → ℂ) (m : ℕ) :
     ∃ hQ : (Matrix.of fun j k : Fin m => B.pen ℓ (B.T (ℓ ^ (j : ℕ)) *ᵥ v) (B.T (ℓ ^ (k : ℕ)) *ᵥ v)).IsHermitian,
-      (Finset.univ.filter fun i => hQ.eigenvalues i < 0).card ≤ 1 := by sorry
+      (Finset.univ.filter fun i => hQ.eigenvalues i < 0).card ≤ 1 := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_orbitGram_card_negEigen_le_one.solution
 
 /-! ### 5. The named recipe: Fricke-parity Gram (a definition, not a theorem) -/
 

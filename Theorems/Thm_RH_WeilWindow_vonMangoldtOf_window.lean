@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilWindow_vonMangoldtOf_window
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -38,7 +40,7 @@ then `Λ_a = Λ_b` below `N`: the scalar cancels between `a · log` and `a'`. -/
 @[blueprint "thm:weilwindow-vonmangoldtof-window"]
 theorem vonMangoldtOf_window {a b a' b' : ArithmeticFunction ℂ} {c : ℂ} (hc : c ≠ 0)
     (ha : a * a' = 1) (hb : b * b' = 1) {N : ℕ} (hw : ∀ n, n < N → a n = c * b n) :
-    ∀ n, n < N → vonMangoldtOf a a' n = vonMangoldtOf b b' n := by sorry
+    ∀ n, n < N → vonMangoldtOf a a' n = vonMangoldtOf b b' n := by p2m_exact_reverting @P2MW.S_RH_WeilWindow_vonMangoldtOf_window.solution
 
 variable {p : ℕ} {B : BrandtTower p} {T : StripTarget}
 

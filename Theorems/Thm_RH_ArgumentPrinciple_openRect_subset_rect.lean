@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_openRect_subset_rect
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -24,7 +26,7 @@ namespace RH.ArgumentPrinciple
 /-! ### Item 1: one simple pole -/
 
 @[blueprint "thm:argumentprinciple-openrect-subset-rect"]
-lemma openRect_subset_rect (z w : ℂ) : openRect z w ⊆ rect z w := by sorry
+lemma openRect_subset_rect (z w : ℂ) : openRect z w ⊆ rect z w := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_openRect_subset_rect.solution
 
 /-! ### Item 4: the argument principle, given a factorisation -/
 

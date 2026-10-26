@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_pen_cusp_nonneg
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -34,7 +36,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- **Nonnegative on the cusp hyperplane** (Deligne at the prime `ℓ`). -/
 @[blueprint "thm:brandttower-pen-cusp-nonneg"]
 theorem pen_cusp_nonneg (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (w : Fin B.H → ℂ)
-    (hw : B.ip (photon B.H) w = 0) : 0 ≤ (B.pen ℓ w w).re := by sorry
+    (hw : B.ip (photon B.H) w = 0) : 0 ≤ (B.pen ℓ w w).re := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_pen_cusp_nonneg.solution
 
 /-! ### 3. The photon is an eigenvector at a prime -/
 

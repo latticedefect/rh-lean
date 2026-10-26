@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_mul_logDeriv_of_factor
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Field.Defs
@@ -59,7 +61,7 @@ theorem rectIntegral_mul_logDeriv_of_factor {z w : ℂ} (hre : z.re ≤ w.re) (h
     (hg : ∀ x ∈ rect z w, AnalyticAt ℂ g x) (hg0 : ∀ x ∈ rect z w, g x ≠ 0)
     (hh : ∀ x ∈ rect z w, DifferentiableAt ℂ h x) :
     rectIntegral (fun s => h s * logDeriv f s) z w =
-      2 * π * I * ∑ i ∈ S with ρ i ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im, (m i : ℂ) * h (ρ i) := by sorry
+      2 * π * I * ∑ i ∈ S with ρ i ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im, (m i : ℂ) * h (ρ i) := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_mul_logDeriv_of_factor.solution
 
 /-! ### Item 2: finitely many zeros in a compact set -/
 

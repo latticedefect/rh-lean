@@ -72,6 +72,24 @@ BrandtProbe_{RowFamily,DualRow}, CMStrip_{StripTarget,StripLevel,StripTendsto}).
 @ 677706748; `StripRow`, `StripTendsto`, `Target`, `Level` are fully consumed and moved to `intake/processed/`
 (`intake/LOG.md`). Gate A: `dag/readbacks/2026-10-25_unit2_*.md`, main 11a93ef. Gate B: main a20ad8e, tags `sealed/<id>` ×22.
 
+**Unit 3 wave 1 (2026-10-25), the finite-level theorems, 104 nodes, all closed by generated solutions, all
+`[propext, Classical.choice, Quot.sound]`, hanging below component 2.** It adds the argument principle on a rectangle for an
+entire function (`RH.ArgumentPrinciple.two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire`, with `finite_zeros_rect`, Cauchy's
+formula `rectIntegral_mul_inv_sub` and their API; ForMathlib candidates), the level's completed function Λ (`Lam_differentiable`,
+`Lam_not_identically_zero`, Λ ≠ 0 for Re s ≥ 7/2 and for Re s ≤ A, a zero-free rectangle boundary at a good height), the left
+edge (`logDeriv_Lam_left_swap`, `logDeriv_Lam_left`, `FreeItems.logDeriv_F_conductor`), the dual conductor
+(`CMStrip.F_eq_conductor_form`), the Dirichlet-series pair `logDeriv_LSeries_eq_neg_vonMangoldtOf` / `vonMangoldtOf_window`,
+the Theta helpers of unit 2 as nodes of their own (the unit-2 solution `F_differentiableOn` now imports
+`completed_differentiable` instead of carrying them), and the Brandt positivity layer (pole-paid `pen_add_photon_nonneg`, the
+Hecke relation `T_pow_mul_T_pow` at ℓ ∤ p, at most one negative eigenvalue for pencil, orbit and kernel Gram matrices, the
+Eichler kernel ⪰ 0). 15 new bundles (`Def_RH_ArgumentPrinciple_Rect`, `CMStrip_{Window,Lam,Qlevel,DualTail}`,
+`WeilWindow_{VonMangoldt,EtaCoeff}`, `BrandtTower_{Pencil,NegPlaneG,NegPlane,GramForm}`, `KreinLanger_{Ham,Kernel,Realisation}`);
+69 single-use helpers inline; Mathlib drift repaired by recorded renames and patches in `scripts/pipeline/units/unit3.json`. No
+open leaf: every input is a field of a structure never constructed here or an explicit hypothesis. Six wave-1 nodes and one
+three-node cluster (`vonMangoldtOf`) stand alone until their wave-2/3 consumers arrive (`scripts/dag-dot.py`: 9 components).
+Gate A: `dag/readbacks/2026-10-25_unit3_wave1.md`, main 02e189d. Gate B: branch `node/unit3-wave1`. Waves 2 and 3 (22 nodes,
+bundles LevelArith, ZerosIn, Aleft, LevelInv) wait on these seals (plan `dag/plans/2026-10-25_unit3_finite_level.md` §8).
+
 ### 0.2 The spine and the side chains (planned)
 
 Units 3–5 attach to the leaf `RH.zeta_ne_zero_of_half_lt_re` (unit 2 stands apart as the L(η) component, §0.1). One spine, the κ route (§7.9, §7.12.14,

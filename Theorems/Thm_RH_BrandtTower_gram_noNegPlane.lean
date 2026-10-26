@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_gram_noNegPlane
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -50,7 +52,7 @@ any finite family. -/
 @[blueprint "thm:brandttower-gram-nonegplane"]
 theorem gram_noNegPlane {V : Type*} [AddCommGroup V] [Module ℂ V] (f : V → V → ℂ) (h0 : f 0 0 = 0)
     (hf : ∀ u v : V, ¬ NegPlaneG f u v) {m : ℕ} (vec : Fin m → V) :
-    ∀ a b : Fin m → ℂ, ¬ NegPlaneG (gramForm f vec) a b := by sorry
+    ∀ a b : Fin m → ℂ, ¬ NegPlaneG (gramForm f vec) a b := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_gram_noNegPlane.solution
 
 /-! ### 8. Hermitian matrices: negative eigenvalues give negative planes -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_inv_sub
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
@@ -25,7 +27,7 @@ namespace RH.ArgumentPrinciple
 
 @[blueprint "thm:argumentprinciple-rectintegral-inv-sub"]
 theorem rectIntegral_inv_sub {z w ρ : ℂ} (hρ : ρ ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im) :
-    rectIntegral (fun s => (s - ρ)⁻¹) z w = 2 * π * I := by sorry
+    rectIntegral (fun s => (s - ρ)⁻¹) z w = 2 * π * I := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_inv_sub.solution
 
 /-! ### Item 1: one simple pole -/
 

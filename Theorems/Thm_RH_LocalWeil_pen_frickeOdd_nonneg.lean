@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_pen_frickeOdd_nonneg
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -52,7 +54,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- **The Fricke-odd sector has no ghost.** -/
 @[blueprint "thm:localweil-pen-frickeodd-nonneg"]
 theorem pen_frickeOdd_nonneg (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (u : Fin B.H → ℂ)
-    (hu : B.T p *ᵥ u = -u) : 0 ≤ (B.pen ℓ u u).re := by sorry
+    (hu : B.T p *ᵥ u = -u) : 0 ≤ (B.pen ℓ u u).re := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_pen_frickeOdd_nonneg.solution
 
 /-! ### 3. The Hecke relation at a prime `ℓ ∤ p` -/
 

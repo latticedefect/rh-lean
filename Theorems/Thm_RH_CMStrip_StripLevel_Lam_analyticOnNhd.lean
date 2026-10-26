@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Lam_analyticOnNhd
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -48,7 +50,7 @@ variable (L : StripLevel Tg)
 
 /-- `Λ` is analytic everywhere. -/
 @[blueprint "thm:cmstrip-striplevel-lam-analyticonnhd"]
-lemma Lam_analyticOnNhd : AnalyticOnNhd ℂ L.Lam Set.univ := by sorry
+lemma Lam_analyticOnNhd : AnalyticOnNhd ℂ L.Lam Set.univ := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Lam_analyticOnNhd.solution
 
 /-! ### The right edge -/
 

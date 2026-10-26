@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_mellin_indicator_Ioi_one
 import Definitions.Def_RH_Theta
 import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -42,7 +44,7 @@ open Set
 
 @[blueprint "thm:theta-thetaaux-mellin-indicator-ioi-one"]
 lemma mellin_indicator_Ioi_one (f : ℝ → ℂ) (s : ℂ) :
-    mellin (indicator (Ioi 1) f) s = ∫ t : ℝ in Ioi (1 : ℝ), (t : ℂ) ^ (s - 1) * f t := by sorry
+    mellin (indicator (Ioi 1) f) s = ∫ t : ℝ in Ioi (1 : ℝ), (t : ℂ) ^ (s - 1) * f t := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_mellin_indicator_Ioi_one.solution
 
 end ThetaAux
 

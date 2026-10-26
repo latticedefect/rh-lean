@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_finite_zeros_of_isCompact
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -42,7 +44,7 @@ only finitely many zeros in any compact `K ⊆ U`. -/
 @[blueprint "thm:argumentprinciple-finite-zeros-of-iscompact"]
 theorem finite_zeros_of_isCompact {U K : Set ℂ} {f : ℂ → ℂ} (hUc : IsPreconnected U)
     (hKU : K ⊆ U) (hK : IsCompact K) (hf : AnalyticOnNhd ℂ f U) (hne : ∃ s ∈ U, f s ≠ 0) :
-    {s ∈ K | f s = 0}.Finite := by sorry
+    {s ∈ K | f s = 0}.Finite := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_finite_zeros_of_isCompact.solution
 
 /-! ### Item 3: global factorisation of a finite zero set -/
 

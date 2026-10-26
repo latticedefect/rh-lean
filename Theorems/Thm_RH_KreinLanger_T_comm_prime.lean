@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_T_comm_prime
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -55,7 +57,7 @@ variable {p : ℕ} (B : BrandtTower p)
 structure fields, so `n = 0` is excluded.) -/
 @[blueprint "thm:kreinlanger-t-comm-prime"]
 theorem T_comm_prime (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) :
-    ∀ n : ℕ, 0 < n → Commute (B.T ℓ) (B.T n) := by sorry
+    ∀ n : ℕ, 0 < n → Commute (B.T ℓ) (B.T n) := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_T_comm_prime.solution
 
 /-! ### 2b. The flow -/
 

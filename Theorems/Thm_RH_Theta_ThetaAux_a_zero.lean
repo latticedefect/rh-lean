@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_a_zero
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Normed.Group.Defs
@@ -32,7 +34,7 @@ open Set
 
 /-- A coefficient sequence with the `n^{3/2}` bound vanishes at `0`. -/
 @[blueprint "thm:theta-thetaaux-a-zero"]
-lemma a_zero {a : ℕ → ℂ} (hb : ∀ n : ℕ, ‖a n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2)) : a 0 = 0 := by sorry
+lemma a_zero {a : ℕ → ℂ} (hb : ∀ n : ℕ, ‖a n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2)) : a 0 = 0 := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_a_zero.solution
 
 end ThetaAux
 

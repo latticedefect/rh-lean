@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_le_one_negEigen_of_noNegPlane
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -55,7 +57,7 @@ two eigenvectors), so `NoNegPlane` for the form means at most one negative eigen
 @[blueprint "thm:brandttower-le-one-negeigen-of-nonegplane"]
 theorem le_one_negEigen_of_noNegPlane {m : ℕ} (M : Matrix (Fin m) (Fin m) ℂ) (hM : M.IsHermitian)
     (h : ∀ u v : Fin m → ℂ, ¬ NegPlaneG (matForm M) u v) :
-    ∀ i j, i ≠ j → ¬ (hM.eigenvalues i < 0 ∧ hM.eigenvalues j < 0) := by sorry
+    ∀ i j, i ≠ j → ¬ (hM.eigenvalues i < 0 ∧ hM.eigenvalues j < 0) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_le_one_negEigen_of_noNegPlane.solution
 
 end BrandtTower
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMWindow_Level_coeff_one
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -34,7 +36,7 @@ namespace CMWindow.Level
 
 /-- `S(1) = Σ_f w_f λ_f(1) = Σ_f w_f = 6` (port of OpenAI's `CMWindow.Level.coeff_one`). -/
 @[blueprint "thm:cmwindow-level-coeff-one"]
-theorem coeff_one (L : Level) : L.coeff 1 = 6 := by sorry
+theorem coeff_one (L : Level) : L.coeff 1 = 6 := by p2m_exact_reverting @P2MW.S_RH_CMWindow_Level_coeff_one.solution
 
 end CMWindow.Level
 

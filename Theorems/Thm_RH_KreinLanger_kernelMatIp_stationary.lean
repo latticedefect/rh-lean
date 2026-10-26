@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_kernelMatIp_stationary
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -69,7 +71,7 @@ variable {m : ℕ}
 theorem kernelMatIp_stationary (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] (Fin B.H → ℂ))
     (hiso : ∀ s u v, B.ip (U s u) (U s v) = B.ip u v)
     (hgrp : ∀ s s', U (s + s') = U s ∘ₗ U s') (e₀ : Fin B.H → ℂ) (t : Fin m → ℝ) (i j : Fin m) :
-    kernelMatIp B U e₀ t i j = B.ip e₀ (U (t j - t i) e₀) := by sorry
+    kernelMatIp B U e₀ t i j = B.ip e₀ (U (t j - t i) e₀) := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_kernelMatIp_stationary.solution
 
 end Kernel
 

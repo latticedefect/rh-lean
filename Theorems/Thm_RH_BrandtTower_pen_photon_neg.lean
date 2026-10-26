@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_pen_photon_neg
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -37,7 +39,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:brandttower-pen-photon-neg"]
 theorem pen_photon_neg (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (hH : 0 < B.H) :
-    (B.pen ℓ (photon B.H) (photon B.H)).re < 0 := by sorry
+    (B.pen ℓ (photon B.H) (photon B.H)).re < 0 := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_pen_photon_neg.solution
 
 /-! ### 5. Negative planes -/
 

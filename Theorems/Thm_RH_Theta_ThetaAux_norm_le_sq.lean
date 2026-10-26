@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_norm_le_sq
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Normed.Group.Defs
@@ -32,7 +34,7 @@ open Set
 
 @[blueprint "thm:theta-thetaaux-norm-le-sq"]
 lemma norm_le_sq {a : ℕ → ℂ} (hb : ∀ n : ℕ, ‖a n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2)) (n : ℕ) :
-    ‖a n‖ ≤ 6 * (n : ℝ) ^ 2 := by sorry
+    ‖a n‖ ≤ 6 * (n : ℝ) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_norm_le_sq.solution
 
 end ThetaAux
 
