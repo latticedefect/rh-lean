@@ -69,3 +69,22 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   stay; checked on the Stage 1 graph, every declaration of both is now a bundle definition, a node or an inlined helper:
   unit 3 promoted their unit-2 leftovers). `LevelLogDeriv.lean` stays (its wave-2/3 nodes); the other unit files keep the
   leftovers of plan §7 and the wave-2/3 nodes.
+- 2026-10-26 · **Unit 3 wave 2, the level arithmetic, the explicit formula and the left edge (Gate B)**, branch
+  `node/unit3-wave2` (Gate A: blind read-back `dag/readbacks/2026-10-25_unit3_wave2.md`, merged main 2d8dd9b). 15 solutions
+  generated from `raw/brandt_bridge/BrandtBridge/{LevelLogDeriv,LevelExplicit,LeftEdge,Window}.lean` @ 406163015 by
+  `scripts/pipeline/gen.py --units unit2,unit3 --wave 2 --solutions` (skeleton subtraction over the Stage 1 graph and Stage 2
+  spans; 13 private single-use helpers inline, none shared, among them `two_pi_I_ne` in N116, a source-private lemma the plan's
+  "inline: none" missed; `import Mathlib` replaced by targeted imports). `gen.py`: the solutions pass writes only the active
+  wave's solutions (the last unit's wave N under `--wave N`) plus `--regen`, and only compares every other existing solution;
+  drift check 155/155 identical (51 unit-2/2b, 104 unit-3 wave 1), none rewritten. `units/unit3.json`: the `flow_add` patch
+  re-marked wave 3 so a `--wave 2` run cannot apply it. **No Mathlib drift repair needed:** none of the six recorded renames or
+  the proof patches occurs in the wave-2 source spans; `levelArith_apply` (rfl simp lemma) and `Aleft` (`Classical.choose
+  (exists_A_le L)`, so N118 is `.choose_spec.1`) come from their bundles. Checks: `lake build Solutions` first time clean;
+  `lake build Theorems Solutions Definitions Certificates P2M` "Build completed successfully (4069 jobs)."; `#p2m_type_eq` holds
+  for 15/15; `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 15 solutions and all 15 statements (before the
+  closing lines 9 solutions carried `sorryAx` through still-open wave-2 stubs); the 15 closing lines were written through the
+  Gate B hook in level order 1→9; `statements.lock` regenerated (173); `forbidden-scan: clean`; `lock-check: ok`; blueprint ok;
+  `FinalCheck` unchanged (one `sorryAx`, the open leaf). Ledger: 15 node rows and 4 bundle-definition rows (`levelArith`,
+  `levelArith_apply`, `zerosIn`, `Aleft`) → `verified`. **Nothing moved to `processed/`:** checked on the Stage 1 graph, every
+  unit file keeps leftovers (`LevelLogDeriv.lean`: the wave-3 `levelInv` material, the bundle `levelInv` and
+  `levelArith_mul_levelInv`, `logDeriv_F_eq_vonMangoldt_levelInv`, `logDeriv_F_eq_vonMangoldt_of_gt`; `LevelExplicit`, `LeftEdge`: wave-3 nodes and plan §7).

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_logDeriv_F_add_eta_eq
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -51,7 +53,7 @@ theorem logDeriv_F_add_eta_eq (L : StripLevel T) {a' e' : ArithmeticFunction ℂ
     (hsum' : LSeriesSummable ⇑a' s)
     (hsumη : LSeriesSummable ⇑(vonMangoldtOf (etaCoeff T) e') s) :
     logDeriv L.F s + LSeries ⇑(vonMangoldtOf (etaCoeff T) e') s =
-      -LSeries ⇑(vonMangoldtOf L.levelArith a' - vonMangoldtOf (etaCoeff T) e') s := by sorry
+      -LSeries ⇑(vonMangoldtOf L.levelArith a' - vonMangoldtOf (etaCoeff T) e') s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_logDeriv_F_add_eta_eq.solution
 
 /-! ### The dual side
 

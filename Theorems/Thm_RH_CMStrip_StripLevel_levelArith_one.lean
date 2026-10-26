@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_levelArith_one
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -44,7 +46,7 @@ variable (L : StripLevel T)
 
 /-- `a 1 = 6`, so the Dirichlet inverse exists (derived, not assumed). -/
 @[blueprint "thm:cmstrip-striplevel-levelarith-one"]
-lemma levelArith_one : L.levelArith 1 = 6 := by sorry
+lemma levelArith_one : L.levelArith 1 = 6 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_levelArith_one.solution
 
 end StripLevel
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Qlevel_self_re_nonneg
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -76,7 +78,7 @@ theorem Qlevel_self_re_nonneg {a b T : ℝ} (hab : a ≤ b) (hT : 0 ≤ T)
     Qlevel L a b T Φ Φ =
       ((∑ ρ ∈ zerosIn L a b T, (analyticOrderNatAt L.Lam ρ : ℝ) *
         Complex.normSq (Φ (ρ.im : ℂ)) : ℝ) : ℂ) ∧
-    0 ≤ ∑ ρ ∈ zerosIn L a b T, (analyticOrderNatAt L.Lam ρ : ℝ) * Complex.normSq (Φ (ρ.im : ℂ)) := by sorry
+    0 ≤ ∑ ρ ∈ zerosIn L a b T, (analyticOrderNatAt L.Lam ρ : ℝ) * Complex.normSq (Φ (ρ.im : ℂ)) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Qlevel_self_re_nonneg.solution
 
 end StripLevel
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Qlevel_eq_zero_sum_online
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -75,7 +77,7 @@ theorem Qlevel_eq_zero_sum_online {a b T : ℝ} (hab : a ≤ b) (hT : 0 ≤ T)
     (hline : ∀ ρ ∈ zerosIn L a b T, ρ.re = 1) :
     Qlevel L a b T Φ Ψ =
       ∑ ρ ∈ zerosIn L a b T, (analyticOrderNatAt L.Lam ρ : ℂ) *
-        (starRingEnd ℂ (Φ (ρ.im : ℂ)) * Ψ (ρ.im : ℂ)) := by sorry
+        (starRingEnd ℂ (Φ (ρ.im : ℂ)) * Ψ (ρ.im : ℂ)) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Qlevel_eq_zero_sum_online.solution
 
 end StripLevel
 

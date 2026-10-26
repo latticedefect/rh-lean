@@ -8,8 +8,9 @@ Usage: gen.py <scratch> <source_root> <repo_root> <commit> --units unit2,unit3 [
   --wave N  restrict generation to the bundles/nodes of wave <= N of the LAST unit (earlier units are taken whole;
             an entry without a wave is wave 1)
   --only-new  never overwrite an existing file (replan/ runs); the solutions pass never writes Theorems/ or Definitions/
-  --regen ID,...  (with --solutions) also rewrite these existing earlier-unit solutions; every other existing earlier-unit
-            solution is never rewritten, only compared (drift report, modulo the header comment)
+  --regen ID,...  (with --solutions) also rewrite these existing solutions; the solutions pass writes only the solutions of
+            the active wave (the LAST unit's wave N with --wave N, the whole LAST unit without it) plus --regen; every other
+            existing solution (earlier units, earlier waves) is never rewritten, only compared (drift report, modulo the header)
   Recorded repairs (per-unit config, applied to solutions only, each reported per solution): `patches` (a declaration's
   whole text replaced; optional `wave`), `mathlib_renames` ({old: {to, why}}, identifier-exact inside proofs; `to: null` =
   handled by a proof patch), `proof_patches` ({decl: [{name, why, old, new} | {name, why, prepend}]}: `old` must occur exactly
@@ -26,7 +27,8 @@ BrandtBridge.Bridge.X` / `BrandtBridge.X` and fully qualified `open BrandtBridge
 blueprint attribute is placed after any leading `open/include/omit ... in` prefix and merged into an existing `@[...]`
 block; the header records the source commit and the config/wave; existing files that would be regenerated differently
 are reported (never rewritten); a bundle, stub or solution of the LAST unit imports only the bundles of that unit's waves <=
-its own wave (earlier units' bundles in full), so files of an earlier wave regenerate byte-identically in a later wave's run."""
+its own wave (earlier units' bundles in full), so files of an earlier wave regenerate byte-identically in a later wave's run;
+the solutions pass writes only the active wave's solutions (plus --regen) and only compares every other existing one."""
 import json,os,re,sys,collections
 S,SRC,REPO,COMMIT=sys.argv[1:5]
 def opt(name,default=None):
@@ -508,14 +510,15 @@ if '--solutions' in sys.argv:
              "-- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.\n")
         body=hdr+'\n'.join(imps)+'\n\n'+'\n\n'.join(blocks)
         rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
-        if os.path.exists(p) and NUNIT[n]!=LAST and nid not in REGEN:
-            # an earlier unit's sealed solution: never rewritten; reported if regeneration would differ (drift check)
+        if os.path.exists(p) and not (NUNIT[n]==LAST and (WAVE is None or NWAVE[n]==WAVE)) and nid not in REGEN:
+            # a sealed solution outside the active wave (earlier unit or earlier wave): never rewritten; reported if
+            # regeneration would differ (drift check)
             (sol_kept if norm(open(p,encoding='utf-8').read())==norm(body) else sol_drift).append(rel); continue
         assert nid not in REGEN or os.path.exists(p),('--regen of a missing solution',nid)
         os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(body)
         sol_written.append((nid,sorted(inl),sorted(nodedeps),APPLIED.get(nid,[])))
     json.dump(sol_written,open(S+'/gen_solutions.json','w'),indent=1,ensure_ascii=False)
     print(len(sol_written),'solutions written (regenerated: '+', '.join(sorted(REGEN))+')')
-    print('earlier-unit solutions kept, regeneration identical:',len(sol_kept))
-    print('earlier-unit solutions kept although regeneration differs (drift):',len(sol_drift)); print('\n'.join('  ~ '+w for w in sol_drift))
+    print('existing solutions outside the active wave kept, regeneration identical:',len(sol_kept))
+    print('existing solutions outside the active wave kept although regeneration differs (drift):',len(sol_drift)); print('\n'.join('  ~ '+w for w in sol_drift))
     print('patches/renames applied:'); print('\n'.join(f'  {k}: {v}' for k,v in sorted(APPLIED.items()) if v))
