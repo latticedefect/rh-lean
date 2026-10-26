@@ -1,0 +1,46 @@
+{
+ "p": 5003,
+ "NMAX": 1029,
+ "T": 20.0,
+ "step": 0.03,
+ "A-independence rel. diff for eps = +1 / -1": [
+  1.1973710309586744e-16,
+  0.39952454766798107
+ ],
+ "eps": 1,
+ "table": [
+  {
+   "T": 5,
+   "zeros_Lambda_plus": 5,
+   "zeros_Lambda_minus": 5,
+   "darg_over_pi": 5.095251557551667,
+   "Nsm_p": 5.067810351891522,
+   "Nsm_108": 2.0154876868404825
+  },
+  {
+   "T": 10,
+   "zeros_Lambda_plus": 12,
+   "zeros_Lambda_minus": 12,
+   "darg_over_pi": 12.072462215593573,
+   "Nsm_p": 12.0999478796658,
+   "Nsm_108": 5.995302549563721
+  },
+  {
+   "T": 15,
+   "zeros_Lambda_plus": 20,
+   "zeros_Lambda_minus": 19,
+   "darg_over_pi": 19.91623327679136,
+   "Nsm_p": 19.96308665881273,
+   "Nsm_108": 10.806118663659614
+  },
+  {
+   "T": 20,
+   "zeros_Lambda_plus": 28,
+   "zeros_Lambda_minus": 28,
+   "darg_over_pi": 28.362652158370533,
+   "Nsm_p": 28.366588298837804,
+   "Nsm_108": 16.157297638633647
+  }
+ ],
+ "seconds": 1071.5876688957214
+}
