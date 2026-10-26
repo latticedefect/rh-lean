@@ -1,0 +1,37 @@
+[p=257    0.2s] H = 22, CM cells [9, 17, 19], #x per cell [2, 2, 2]
+[p=257    0.2s] pair (0,0): G+ = [(31, -2), (-2, 1)], (108/p)G- = [(31, -2), (-2, 1)], r = [[113/54, 113/27], [19/27, 49/54]], det(other plane) = 1783323
+[p=257    0.2s] pair (0,1): G+ = [(19, 7), (7, 4)], (108/p)G- = [(124, -33), (-33, 9)], r = [[226/27, -791/54], [-25/18, 55/18]], det(other plane) = 1783323
+[p=257    0.2s] pair (0,2): G+ = [(19, -7), (-7, 4)], (108/p)G- = [(124, -95), (-95, 73)], r = [[226/27, 791/54], [-301/54, -547/54]], det(other plane) = 1783323
+[p=257    0.2s] pair (1,0): G+ = [(139, -23), (-23, 4)], (108/p)G- = [(124, -33), (-33, 9)], r = [[226/27, 2599/54], [-25/18, -173/18]], det(other plane) = 1783323
+[p=257    0.3s] pair (1,1): G+ = [(52, 5), (5, 1)], (108/p)G- = [(124, 401), (401, 1297)], r = [[199/54, -565/27], [370/27, -3727/54]], det(other plane) = 1783323
+[p=257    0.3s] pair (1,2): G+ = [(19, 7), (7, 4)], (108/p)G- = [(31, 2), (2, 1)], r = [[-199/54, 191/27], [49/54, -79/54]], det(other plane) = 1783323
+[p=257    0.3s] pair (2,0): G+ = [(27, -9), (-9, 4)], (108/p)G- = [(124, -95), (-95, 73)], r = [[226/27, 113/6], [-301/54, -79/6]], det(other plane) = 1783323
+[p=257    0.3s] pair (2,1): G+ = [(37, -11), (-11, 4)], (108/p)G- = [(31, 2), (2, 1)], r = [[-199/54, -635/54], [49/54, 64/27]], det(other plane) = 1783323
+[p=257    0.3s] pair (2,2): G+ = [(108, -9), (-9, 1)], (108/p)G- = [(124, 91), (91, 67)], r = [[199/54, 113/3], [175/54, 181/6]], det(other plane) = 1783323
+[p=257    0.4s] check: split decomposition reproduces theta_series_vector of all 9 L_ab to n = 60: True
+[p=257    0.4s] check: sum_ab zeta^(b-a) theta(L_ab cap K) = 6 theta_eta exactly to n = 60: True
+[p=257    0.4s] coset denominators lcm = 54; working in Q(zeta_54)
+[p=257    0.4s] j = 108 n(beta)/p integral for all beta with j <= 40: True
+[p=257    0.5s] c_{1,1}/sqrt(p/108) = -1.1472129308 +5.55e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=257    0.5s] c_{1,4}/sqrt(p/108) = -6.6839024913 +1.33e-15i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x + 262144)
+[p=257    0.5s] c_{1,7}/sqrt(p/108) = 2.3886343668 -2.22e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=257    0.5s] c_{1,9}/sqrt(p/108) = 6.8229482556 -1.78e-15i   (x^3 - 36*x - 72)
+[p=257    0.5s] c_{4,1}/sqrt(p/108) = 3.3419512457 -6.66e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x - 512)
+[p=257    0.5s] c_{4,7}/sqrt(p/108) = -1.1472129308 +5.55e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=257    0.5s] c_{4,9}/sqrt(p/108) = 2.3695850618 -6.66e-16i   (x^3 - 36*x + 72)
+[p=257    0.5s] c_{7,1}/sqrt(p/108) = -4.7772687336 +4.44e-16i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x - 262144)
+[p=257    0.5s] c_{7,4}/sqrt(p/108) = -4.5888517234 +2.22e-15i   (x^9 - 576*x^7 + 110592*x^5 - 7864320*x^3 + 150994944*x + 134217728)
+[p=257    0.5s] c_{7,7}/sqrt(p/108) = -7.1490611226 +1.33e-15i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x - 262144)
+[p=257    0.5s] c_{7,9}/sqrt(p/108) = 8.9067263876 -1.78e-15i   (x^3 - 144*x + 576)
+[p=257    0.5s] c_{9,1}/sqrt(p/108) = -4.4533631938 +8.88e-16i   (x^3 - 36*x - 72)
+[p=257    0.5s] c_{9,4}/sqrt(p/108) = 13.6458965112 -3.55e-15i   (x^3 - 144*x - 576)
+[p=257    0.5s] c_{9,7}/sqrt(p/108) = -2.3695850618 +6.66e-16i   (x^3 - 36*x - 72)
+[p=257    0.5s] wrote sl_257.json
+[p=257    0.5s] RULE (1) the split reproduces theta_series_vector of all 9 L_ab, n <= 60 : True
+[p=257    0.5s] RULE (2) sum zeta_3^(b-a) theta(L_ab cap K) = 6 theta_eta exactly, n <= 60 : True
+[p=257    0.5s] RULE (3) j = 108 n(beta)/p integral for all beta kept : True
+[p=257    0.5s] RULE (4) zero modes c_{j,0} all vanish (13 of them) : True
+[p=257    0.5s] RULE (5) every nonzero (j, m) has j, m values of the disc -108 forms; 3 not a value; no (1,3) or (3,1) : True
+[p=257    0.5s] RULE (6) 5 divides j*m to an even power at every nonzero entry : True
+[p=257    0.5s] RULE (7) c_11 = 4cos(pi b/27), c_14 = 8cos(2 pi b/27), c_41 = -c_14/2 exactly in Q(zeta_54), b = 16 : True
+IDENTITIES (exact part) at p = 257, JM = 40: hold ; b = [16, 38], c11/sqrt(p/108) = -1.1472129308443608 (4cos(pi b/27)), c14/sqrt(p/108) = -6.683902491303492 ; registered H80 (same object as the Galois map of Q(sqrt5)): not decided here
