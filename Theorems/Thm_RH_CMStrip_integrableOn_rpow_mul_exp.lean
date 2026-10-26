@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_integrableOn_rpow_mul_exp
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -45,7 +47,7 @@ is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 
 @[blueprint "thm:strip-integrableon-rpow-mul-exp"]
 lemma integrableOn_rpow_mul_exp {m b : ℝ} (hm : -1 < m) (hb : 0 < b) :
-    IntegrableOn (fun t : ℝ => t ^ m * Real.exp (-b * t)) (Set.Ioi 1) := by sorry
+    IntegrableOn (fun t : ℝ => t ^ m * Real.exp (-b * t)) (Set.Ioi 1) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_integrableOn_rpow_mul_exp.solution
 
 /-! ### The target's theta function: Mellin transform, small-`t` behaviour -/
 

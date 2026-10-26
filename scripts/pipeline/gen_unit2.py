@@ -297,7 +297,8 @@ HDR=lambda src,what:(f"-- GENERATED from new-physics/brandt_bridge/BrandtBridge/
 written=[]
 def write(rel,s):
     p=os.path.join(REPO,rel)
-    if '--only-new' in sys.argv and os.path.exists(p): return  # replan/ runs: never touch a committed statement or bundle
+    if os.path.exists(p) and ('--only-new' in sys.argv or ('--solutions' in sys.argv and rel.startswith(('Theorems/','Definitions/')))):
+        return  # never touch a committed statement or bundle: replan/ runs write only new stubs; node/ runs write only Solutions/
     os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); written.append(rel)
 # ---------- Def bundles
 bundle_deps={}

@@ -1,8 +1,8 @@
 -- GENERATED from new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean @ 677706748 :: BrandtBridge.Bridge.CMStrip.strip_tendsto_of_log
 -- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its
--- inline helpers ['eventually_N_gt', 'lattice_theta_small', 'normFiber_bound', 'norm_coeff_le', 'norm_coeff_le_deligne', 'rpow_three_halves_le_sq', 'scale_pos', 'tail_term_le'] (each module's skeleton kept: namespaces, variables, opens),
+-- inline helpers ['eventually_N_gt', 'lattice_theta_small', 'normFiber_bound', 'tail_term_le'] (each module's skeleton kept: namespaces, variables, opens),
 -- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_RH_CMStrip_strip_tendsto_of_log.solution`;
--- node dependencies imported as their Theorems/ stubs: ['RH_CMStrip_norm_F_sub_L_le'].
+-- node dependencies imported as their Theorems/ stubs: ['RH_CMStrip_norm_F_sub_L_le', 'RH_CMStrip_rpow_three_halves_le_sq', 'RH_CMStrip_scale_pos', 'RH_CMWindow_Level_norm_coeff_le'].
 -- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
@@ -11,11 +11,9 @@ import Definitions.Def_RH_CMStrip_StripTarget
 import Definitions.Def_RH_CMStrip_StripLevel
 import Definitions.Def_RH_CMStrip_StripTendsto
 import Theorems.Thm_RH_CMStrip_norm_F_sub_L_le
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.CharZero.Defs
+import Theorems.Thm_RH_CMStrip_rpow_three_halves_le_sq
+import Theorems.Thm_RH_CMStrip_scale_pos
+import Theorems.Thm_RH_CMWindow_Level_norm_coeff_le
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.GroupWithZero.Defs
@@ -23,7 +21,6 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Floor.Defs
 import Mathlib.Algebra.Order.Group.Defs
@@ -61,16 +58,10 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Defs
-import Mathlib.Data.Fintype.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Star
 import Mathlib.Data.Set.Defs
-import Mathlib.Data.SetLike.Basic
-import Mathlib.Logic.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.NumberTheory.Divisors
 import Mathlib.NumberTheory.LSeries.AbstractFuncEq
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.AtTopBot.Defs
@@ -81,7 +72,6 @@ import Mathlib.Order.Filter.Tendsto
 import Mathlib.Order.Interval.Set.Defs
 import Mathlib.Order.Lattice
 import Mathlib.Order.Max
-import Mathlib.Order.RelClasses
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -110,53 +100,6 @@ import Mathlib.Topology.UniformSpace.Defs
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Topology.UniformSpace.UniformConvergence
 
--- ---- from StripLevel.lean
-namespace RH
-
-noncomputable section
-open scoped Classical BigOperators
-open Complex Real
-
-namespace CMWindow
-
-namespace Level
-
-variable (L : Level)
-
-/-- **Positivity + Deligne:** `|S(n)| ≤ 6·d(n)√n`. -/
-private theorem norm_coeff_le_deligne (n : ℕ) :
-    ‖L.coeff n‖ ≤ 6 * ((n.divisors.card : ℝ) * Real.sqrt n) := by
-  unfold coeff
-  calc ‖∑ f, ((L.w f : ℝ) : ℂ) * ((L.lam f n : ℝ) : ℂ)‖
-      ≤ ∑ f, ‖((L.w f : ℝ) : ℂ) * ((L.lam f n : ℝ) : ℂ)‖ := norm_sum_le _ _
-    _ = ∑ f, L.w f * |L.lam f n| := by
-        refine Finset.sum_congr rfl (fun f _ => ?_)
-        rw [norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg (L.w_nonneg f)]
-    _ ≤ ∑ f, L.w f * ((n.divisors.card : ℝ) * Real.sqrt n) :=
-        Finset.sum_le_sum (fun f _ => mul_le_mul_of_nonneg_left (L.deligne f n) (L.w_nonneg f))
-    _ = 6 * ((n.divisors.card : ℝ) * Real.sqrt n) := by rw [← Finset.sum_mul, L.mass]
-
-/-- `|S(n)| ≤ 6·n^{3/2}`. -/
-private theorem norm_coeff_le (n : ℕ) : ‖L.coeff n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by
-  refine (L.norm_coeff_le_deligne n).trans ?_
-  have hd : (n.divisors.card : ℝ) ≤ n := by exact_mod_cast Nat.card_divisors_le_self n
-  have hpow : (n : ℝ) ^ ((3 : ℝ) / 2) = n * Real.sqrt n := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_one_add' (Nat.cast_nonneg n) (by norm_num)]
-    norm_num
-  rw [hpow]
-  exact mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
-
-end Level
-
-end CMWindow
-
-end
-
-end RH
-
-
 -- ---- from StripTendsto.lean
 namespace RH
 
@@ -174,9 +117,6 @@ variable {T : StripTarget}
 For `t ≥ 1`, a theta function `θ_b` whose coefficients vanish below `N` and grow at most like `n²`
 is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 
-private lemma scale_pos {q : ℝ} (hq : 0 < q) : 0 < scale q := by
-  unfold scale; positivity
-
 /-! ### The target's theta function: Mellin transform, small-`t` behaviour -/
 
 /-- Small-`x` bound for the lattice theta function of a strong pair: `f(x) = O(x)` as `x → 0⁺`. -/
@@ -192,14 +132,6 @@ private lemma lattice_theta_small (T : StripTarget) :
   have hmem := hsub ⟨hx, hxτ⟩
   simp only [Set.mem_ofPred_eq, Real.rpow_one, Real.norm_eq_abs, abs_of_pos hx] at hmem
   exact hmem.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hx.le)
-
-private lemma rpow_three_halves_le_sq (n : ℕ) : (n : ℝ) ^ ((3 : ℝ) / 2) ≤ (n : ℝ) ^ 2 := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp
-  · have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-    calc (n : ℝ) ^ ((3 : ℝ) / 2) ≤ (n : ℝ) ^ ((2 : ℕ) : ℝ) :=
-          Real.rpow_le_rpow_of_exponent_le h1 (by norm_num)
-      _ = (n : ℝ) ^ 2 := by rw [Real.rpow_natCast]
 
 /-! ### The sequence of levels -/
 

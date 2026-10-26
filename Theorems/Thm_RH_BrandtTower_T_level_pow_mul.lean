@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_T_level_pow_mul
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
@@ -28,7 +30,7 @@ namespace BrandtTower
 variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:brandt-t-level-pow-mul"]
-lemma T_level_pow_mul (k m : ℕ) : B.T (p ^ k * m) = B.T p ^ k * B.T m := by sorry
+lemma T_level_pow_mul (k m : ℕ) : B.T (p ^ k * m) = B.T p ^ k * B.T m := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_T_level_pow_mul.solution
 
 end BrandtTower
 

@@ -1,16 +1,22 @@
 -- GENERATED from new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean @ 677706748 :: BrandtBridge.Bridge.BrandtTower.prime_pow_norm_bound
 -- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its
--- inline helpers ['Op_isSymmetric', 'Op_mapsTo_K', 'Op_toE', 'abs_T_le', 'abs_U_le', 'chebyshev_vec_bound', 'fromE_apply', 'fromE_toE', 'ip_def', 'ip_photon_mulVec', 'ip_photon_mulVec_cusp', 'ip_self_re_eq', 'ip_smul_left', 'mem_K', 'mem_K_toE', 'seq_eq', 'sq_pos', 'toE_apply', 'toE_fromE'] (each module's skeleton kept: namespaces, variables, opens),
+-- inline helpers ['abs_T_le', 'abs_U_le', 'chebyshev_vec_bound', 'seq_eq'] (each module's skeleton kept: namespaces, variables, opens),
 -- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_RH_BrandtTower_prime_pow_norm_bound.solution`;
--- node dependencies imported as their Theorems/ stubs: ['RH_BrandtTower_ip_eq_inner', 'RH_BrandtTower_ip_mulVec_left'].
+-- node dependencies imported as their Theorems/ stubs: ['RH_BrandtTower_Op_isSymmetric', 'RH_BrandtTower_Op_mapsTo_K', 'RH_BrandtTower_Op_toE', 'RH_BrandtTower_ip_eq_inner', 'RH_BrandtTower_ip_photon_mulVec_cusp', 'RH_BrandtTower_ip_self_re_eq', 'RH_BrandtTower_mem_K', 'RH_BrandtTower_mem_K_toE', 'RH_BrandtTower_toE_fromE'].
 -- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
+import Theorems.Thm_RH_BrandtTower_Op_isSymmetric
+import Theorems.Thm_RH_BrandtTower_Op_mapsTo_K
+import Theorems.Thm_RH_BrandtTower_Op_toE
 import Theorems.Thm_RH_BrandtTower_ip_eq_inner
-import Theorems.Thm_RH_BrandtTower_ip_mulVec_left
+import Theorems.Thm_RH_BrandtTower_ip_photon_mulVec_cusp
+import Theorems.Thm_RH_BrandtTower_ip_self_re_eq
+import Theorems.Thm_RH_BrandtTower_mem_K
+import Theorems.Thm_RH_BrandtTower_mem_K_toE
+import Theorems.Thm_RH_BrandtTower_toE_fromE
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.CharP.Defs
@@ -18,7 +24,6 @@ import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.GroupWithZero.Action.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.GroupWithZero.Defs
-import Mathlib.Algebra.GroupWithZero.Nat
 import Mathlib.Algebra.GroupWithZero.NeZero
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Algebra.Module.Defs
@@ -55,7 +60,6 @@ import Mathlib.Analysis.Complex.Order
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Analysis.InnerProductSpace.Orthogonal
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Analysis.InnerProductSpace.Subspace
@@ -85,7 +89,6 @@ import Mathlib.Data.Matrix.Diagonal
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Star
-import Mathlib.Data.Set.Defs
 import Mathlib.Data.Set.Operations
 import Mathlib.Data.SetLike.Basic
 import Mathlib.GroupTheory.GroupAction.Hom
@@ -93,10 +96,6 @@ import Mathlib.GroupTheory.GroupAction.Ring
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Matrix.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.NumberTheory.ArithmeticFunction.Defs
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Order.Lattice
 import Mathlib.Order.RelClasses
 import Mathlib.RingTheory.PicardGroup
@@ -121,20 +120,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 /-! ### The Eichler inner product -/
 
-private lemma ip_def (u v : Fin B.H → ℂ) :
-    B.ip u v = ∑ i, (starRingEnd ℂ) (u i) * v i * (((B.weight i)⁻¹ : ℝ) : ℂ) := rfl
-
-private lemma ip_smul_left (a : ℂ) (u v : Fin B.H → ℂ) :
-    B.ip (a • u) v = (starRingEnd ℂ) a * B.ip u v := by
-  simp only [ip_def, Pi.smul_apply, smul_eq_mul, map_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => by ring
-
 /-! ### Self-adjointness and the photon -/
-
-private lemma ip_photon_mulVec (n : ℕ) (hn : Nat.Coprime n p) (v : Fin B.H → ℂ) :
-    B.ip (photon B.H) (B.T n *ᵥ v) = (sigma n : ℂ) * B.ip (photon B.H) v := by
-  rw [← ip_mulVec_left, B.photon_eigen n hn, ip_smul_left, Complex.conj_ofReal]
-  rfl
 
 /-! ### The exact photon/cusp split -/
 
@@ -239,61 +225,6 @@ private lemma chebyshev_vec_bound {F : Type*} [NormedAddCommGroup F] [InnerProdu
     _ = (k + 1) * c ^ k * ‖x 0‖ := by ring
 
 /-! ### Transport to Mathlib's Euclidean space -/
-
-private lemma sq_pos (i : Fin B.H) : 0 < B.sq i := Real.sqrt_pos.2 (B.weight_pos i)
-
-private lemma toE_apply (v : Fin B.H → ℂ) (i : Fin B.H) : B.toE v i = v i / (B.sq i : ℂ) := rfl
-
-private lemma fromE_apply (x : EuclideanSpace ℂ (Fin B.H)) (i : Fin B.H) :
-    B.fromE x i = (B.sq i : ℂ) * x i := rfl
-
-private lemma toE_fromE (x : EuclideanSpace ℂ (Fin B.H)) : B.toE (B.fromE x) = x := by
-  ext i
-  have : (B.sq i : ℂ) ≠ 0 := by exact_mod_cast (B.sq_pos i).ne'
-  simp only [toE_apply, fromE_apply]
-  field_simp
-
-private lemma fromE_toE (v : Fin B.H → ℂ) : B.fromE (B.toE v) = v := by
-  ext i
-  have : (B.sq i : ℂ) ≠ 0 := by exact_mod_cast (B.sq_pos i).ne'
-  simp only [toE_apply, fromE_apply]
-  field_simp
-
-private lemma ip_self_re_eq (v : Fin B.H → ℂ) : (B.ip v v).re = ‖B.toE v‖ ^ 2 := by
-  rw [ip_eq_inner, inner_self_eq_norm_sq_to_K]
-  norm_cast
-
-private lemma Op_toE (n : ℕ) (v : Fin B.H → ℂ) : B.Op n (B.toE v) = B.toE (B.T n *ᵥ v) := by
-  simp [Op, fromE_toE]
-
-/-- Eichler self-adjointness, in Mathlib's `IsSymmetric` form. -/
-private lemma Op_isSymmetric (n : ℕ) : (B.Op n).IsSymmetric := by
-  intro x y
-  have := B.ip_mulVec_left n (B.fromE x) (B.fromE y)
-  rw [ip_eq_inner, ip_eq_inner, toE_fromE] at this
-  have hx : B.Op n x = B.toE (B.T n *ᵥ B.fromE x) := rfl
-  have hy : B.Op n y = B.toE (B.T n *ᵥ B.fromE y) := rfl
-  rw [hx, hy]
-  rw [toE_fromE] at this
-  exact this
-
-private lemma mem_K {x : EuclideanSpace ℂ (Fin B.H)} : x ∈ B.K ↔ B.ip (photon B.H) (B.fromE x) = 0 := by
-  rw [K, Submodule.mem_orthogonal_singleton_iff_inner_right, ip_eq_inner, toE_fromE]
-
-private lemma mem_K_toE {w : Fin B.H → ℂ} : B.toE w ∈ B.K ↔ B.ip (photon B.H) w = 0 := by
-  rw [mem_K, fromE_toE]
-
-/-- The cusp space is invariant under every `T n`, `n` coprime to the level. -/
-private lemma ip_photon_mulVec_cusp (n : ℕ) (hn : Nat.Coprime n p) (w : Fin B.H → ℂ)
-    (hw : B.ip (photon B.H) w = 0) : B.ip (photon B.H) (B.T n *ᵥ w) = 0 := by
-  rw [ip_photon_mulVec B n hn, hw, mul_zero]
-
-private lemma Op_mapsTo_K (n : ℕ) (hn : Nat.Coprime n p) : Set.MapsTo (B.Op n) B.K B.K := by
-  intro x hx
-  rw [SetLike.mem_coe, mem_K] at hx ⊢
-  have : B.Op n x = B.toE (B.T n *ᵥ B.fromE x) := rfl
-  rw [this, fromE_toE]
-  exact B.ip_photon_mulVec_cusp n hn _ hx
 
 /-- **Operator-norm bound on the cusp space at a prime power** (Hecke/Chebyshev): for `ℓ` prime to the level and
 `w` in the cusp space, `‖T(ℓ^k) w‖ ≤ (k+1) ℓ^{k/2} ‖w‖` in the Eichler norm. -/

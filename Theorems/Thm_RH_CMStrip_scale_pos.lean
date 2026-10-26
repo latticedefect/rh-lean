@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_scale_pos
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -33,7 +35,7 @@ For `t ≥ 1`, a theta function `θ_b` whose coefficients vanish below `N` and g
 is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 
 @[blueprint "thm:strip-scale-pos"]
-lemma scale_pos {q : ℝ} (hq : 0 < q) : 0 < scale q := by sorry
+lemma scale_pos {q : ℝ} (hq : 0 < q) : 0 < scale q := by p2m_exact_reverting @P2MW.S_RH_CMStrip_scale_pos.solution
 
 /-! ### The target's theta function: Mellin transform, small-`t` behaviour -/
 

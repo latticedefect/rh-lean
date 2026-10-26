@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMWindow_Level_norm_coeff_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -30,7 +32,7 @@ variable (L : Level)
 
 /-- `|S(n)| ≤ 6·n^{3/2}`. -/
 @[blueprint "thm:level-norm-coeff-le"]
-theorem norm_coeff_le (n : ℕ) : ‖L.coeff n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by sorry
+theorem norm_coeff_le (n : ℕ) : ‖L.coeff n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by p2m_exact_reverting @P2MW.S_RH_CMWindow_Level_norm_coeff_le.solution
 
 end Level
 

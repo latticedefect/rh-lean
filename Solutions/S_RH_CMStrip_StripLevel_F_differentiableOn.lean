@@ -1,17 +1,15 @@
 -- GENERATED from new-physics/brandt_bridge/BrandtBridge/StripLevel.lean @ 677706748 :: BrandtBridge.Bridge.CMStrip.StripLevel.F_differentiableOn
 -- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its
--- inline helpers ['a_zero', 'completed_differentiable', 'completed_eq_mellin', 'exp_term', 'mellin_indicator_Ioi_one', 'norm_coeff_le', 'norm_coeff_le_deligne', 'norm_le_sq', 'rate_pos', 'tail_mellin', 'theta_bound', 'theta_continuousOn'] (each module's skeleton kept: namespaces, variables, opens),
+-- inline helpers ['a_zero', 'completed_differentiable', 'completed_eq_mellin', 'exp_term', 'mellin_indicator_Ioi_one', 'norm_le_sq', 'rate_pos', 'tail_mellin', 'theta_bound', 'theta_continuousOn'] (each module's skeleton kept: namespaces, variables, opens),
 -- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_RH_CMStrip_StripLevel_F_differentiableOn.solution`;
--- node dependencies imported as their Theorems/ stubs: [].
+-- node dependencies imported as their Theorems/ stubs: ['RH_CMWindow_Level_norm_coeff_le'].
 -- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_CMStrip_StripTarget
 import Definitions.Def_RH_CMStrip_StripLevel
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
+import Theorems.Thm_RH_CMWindow_Level_norm_coeff_le
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Algebra.CharZero.Defs
 import Mathlib.Algebra.Field.Defs
@@ -23,7 +21,6 @@ import Mathlib.Algebra.Module.Defs
 import Mathlib.Algebra.Notation.Indicator
 import Mathlib.Algebra.Notation.Pi.Defs
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Floor.Defs
 import Mathlib.Algebra.Order.Group.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
@@ -74,12 +71,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Defs
-import Mathlib.Data.Fintype.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Defs
-import Mathlib.Data.SetLike.Basic
 import Mathlib.Logic.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
@@ -92,7 +85,6 @@ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 import Mathlib.MeasureTheory.Measure.Restrict
 import Mathlib.MeasureTheory.OuterMeasure.AE
-import Mathlib.NumberTheory.Divisors
 import Mathlib.Order.Filter.AtTopBot.Defs
 import Mathlib.Order.Filter.Basic
 import Mathlib.Order.Filter.Defs
@@ -303,41 +295,6 @@ namespace RH
 noncomputable section
 open scoped Classical BigOperators
 open Complex Real
-
-namespace CMWindow
-
-namespace Level
-
-variable (L : Level)
-
-/-- **Positivity + Deligne:** `|S(n)| ≤ 6·d(n)√n`. -/
-private theorem norm_coeff_le_deligne (n : ℕ) :
-    ‖L.coeff n‖ ≤ 6 * ((n.divisors.card : ℝ) * Real.sqrt n) := by
-  unfold coeff
-  calc ‖∑ f, ((L.w f : ℝ) : ℂ) * ((L.lam f n : ℝ) : ℂ)‖
-      ≤ ∑ f, ‖((L.w f : ℝ) : ℂ) * ((L.lam f n : ℝ) : ℂ)‖ := norm_sum_le _ _
-    _ = ∑ f, L.w f * |L.lam f n| := by
-        refine Finset.sum_congr rfl (fun f _ => ?_)
-        rw [norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs,
-          abs_of_nonneg (L.w_nonneg f)]
-    _ ≤ ∑ f, L.w f * ((n.divisors.card : ℝ) * Real.sqrt n) :=
-        Finset.sum_le_sum (fun f _ => mul_le_mul_of_nonneg_left (L.deligne f n) (L.w_nonneg f))
-    _ = 6 * ((n.divisors.card : ℝ) * Real.sqrt n) := by rw [← Finset.sum_mul, L.mass]
-
-/-- `|S(n)| ≤ 6·n^{3/2}`. -/
-private theorem norm_coeff_le (n : ℕ) : ‖L.coeff n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by
-  refine (L.norm_coeff_le_deligne n).trans ?_
-  have hd : (n.divisors.card : ℝ) ≤ n := by exact_mod_cast Nat.card_divisors_le_self n
-  have hpow : (n : ℝ) ^ ((3 : ℝ) / 2) = n * Real.sqrt n := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_one_add' (Nat.cast_nonneg n) (by norm_num)]
-    norm_num
-  rw [hpow]
-  exact mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right hd (Real.sqrt_nonneg _)) (by norm_num)
-
-end Level
-
-end CMWindow
 
 namespace CMStrip
 open CMWindow

@@ -1,8 +1,8 @@
 -- GENERATED from new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean @ 677706748 :: BrandtBridge.Bridge.CMStrip.norm_theta_le
 -- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its
--- inline helpers ['exp_theta_eq', 'inv_one_sub_exp_le', 'sq_mul_exp_le'] (each module's skeleton kept: namespaces, variables, opens),
+-- inline helpers ['inv_one_sub_exp_le', 'sq_mul_exp_le'] (each module's skeleton kept: namespaces, variables, opens),
 -- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_RH_CMStrip_norm_theta_le.solution`;
--- node dependencies imported as their Theorems/ stubs: [].
+-- node dependencies imported as their Theorems/ stubs: ['RH_CMStrip_exp_theta_eq'].
 -- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
@@ -10,6 +10,7 @@ import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_CMStrip_StripTarget
 import Definitions.Def_RH_CMStrip_StripLevel
 import Definitions.Def_RH_CMStrip_StripTendsto
+import Theorems.Thm_RH_CMStrip_exp_theta_eq
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.GroupWithZero.Defs
@@ -82,13 +83,6 @@ variable {T : StripTarget}
 
 For `t ≥ 1`, a theta function `θ_b` whose coefficients vanish below `N` and grow at most like `n²`
 is at most `160·B·X³·e^{−Nt/(2X)}`. -/
-
-private lemma exp_theta_eq {q : ℝ} (hq : 0 < q) (n : ℕ) (t : ℝ) :
-    Real.exp (-2 * π * n * t / Real.sqrt q) = Real.exp (-((n : ℝ) * t / scale q)) := by
-  congr 1
-  unfold scale
-  have : Real.sqrt q ≠ 0 := (Real.sqrt_pos.2 hq).ne'
-  field_simp
 
 private lemma sq_mul_exp_le {X t : ℝ} (hX : 0 < X) (ht : 1 ≤ t) (n : ℕ) :
     (n : ℝ) ^ 2 * Real.exp (-((n : ℝ) * t / X)) ≤
