@@ -92,6 +92,36 @@ NODES=[  # (source name, blueprint label, proof-lines, prose)
  (P+'BrandtProbe.exists_stripLevel_principal','thm:brandt-strip-level-principal'),
  (P+'CMStrip.strip_zeroFree_iff_at','thm:strip-zerofree-iff-at'),
  (P+'BrandtProbe.brandt_rows_zeroFree_iff','thm:brandt-rows-zerofree-iff'),
+ # ---- unit 2b: the 29 helpers shared by two or more unit-2 solutions, promoted to nodes (replan/unit2-helpers)
+ (P+'BrandtTower.ip_def','thm:brandt-ip-def'),
+ (P+'BrandtTower.sq_pos','thm:brandt-sq-pos'),
+ (P+'BrandtTower.toE_apply','thm:brandt-toe-apply'),
+ (P+'CMWindow.Level.norm_coeff_le','thm:level-norm-coeff-le'),
+ (P+'CMWindow.Level.norm_coeff_le_deligne','thm:level-norm-coeff-le-deligne'),
+ (P+'BrandtTower.Op_toE','thm:brandt-op-toe'),
+ (P+'BrandtTower.fromE_apply','thm:brandt-frome-apply'),
+ (P+'BrandtTower.fromE_toE','thm:brandt-frome-toe'),
+ (P+'BrandtTower.ip_photon_mulVec','thm:brandt-ip-photon-mulvec'),
+ (P+'BrandtTower.ip_photon_mulVec_cusp','thm:brandt-ip-photon-mulvec-cusp'),
+ (P+'BrandtTower.ip_self_re_eq','thm:brandt-ip-self-re-eq'),
+ (P+'BrandtTower.ip_smul_left','thm:brandt-ip-smul-left'),
+ (P+'BrandtTower.toE_fromE','thm:brandt-toe-frome'),
+ (P+'CMStrip.rpow_three_halves_le_sq','thm:strip-rpow-three-halves-le-sq'),
+ (P+'BrandtTower.Op_isSymmetric','thm:brandt-op-issymmetric'),
+ (P+'BrandtTower.Op_mapsTo_K','thm:brandt-op-mapsto-k'),
+ (P+'BrandtTower.Op_mul','thm:brandt-op-mul'),
+ (P+'BrandtTower.Op_one','thm:brandt-op-one'),
+ (P+'BrandtTower.T_level_pow_mul','thm:brandt-t-level-pow-mul'),
+ (P+'BrandtTower.exists_level_decomp','thm:brandt-exists-level-decomp'),
+ (P+'BrandtTower.mem_K','thm:brandt-mem-k'),
+ (P+'BrandtTower.mem_K_toE','thm:brandt-mem-k-toe'),
+ (P+'CMStrip.diffCoeff_bound','thm:strip-diffcoeff-bound'),
+ (P+'CMStrip.diffCoeff_window','thm:strip-diffcoeff-window'),
+ (P+'CMStrip.exp_theta_eq','thm:strip-exp-theta-eq'),
+ (P+'CMStrip.integrableOn_rpow_mul_exp','thm:strip-integrableon-rpow-mul-exp'),
+ (P+'CMStrip.norm_theta_cpow_le','thm:strip-norm-theta-cpow-le'),
+ (P+'CMStrip.scale_pos','thm:strip-scale-pos'),
+ (P+'CMStrip.theta_a_eq','thm:strip-theta-a-eq'),
 ]
 node_names=[n for n,_ in NODES]
 def node_id(n): return mapname(n).replace('.','_')
@@ -266,7 +296,9 @@ HDR=lambda src,what:(f"-- GENERATED from new-physics/brandt_bridge/BrandtBridge/
   "-- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.\n")
 written=[]
 def write(rel,s):
-    p=os.path.join(REPO,rel); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); written.append(rel)
+    p=os.path.join(REPO,rel)
+    if '--only-new' in sys.argv and os.path.exists(p): return  # replan/ runs: never touch a committed statement or bundle
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); written.append(rel)
 # ---------- Def bundles
 bundle_deps={}
 for b,(m,names) in BUNDLES.items():

@@ -208,3 +208,235 @@ nodes:
     source: new-physics/brandt_bridge/BrandtBridge/StripRow.lean :: BrandtBridge.Bridge.BrandtProbe.brandt_rows_zeroFree_iff @ 677706748 (lines 131-157; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound])
     receipts: []
     blueprint: thm:brandt-rows-zerofree-iff
+  - id: RH_BrandtTower_ip_def
+    name: RH.BrandtTower.ip_def
+    tier: Theorem
+    statement: >-
+      For a Brandt tower $B$ at level $p$ and $u,v\in\mathbb C^H$, the Eichler inner product unfolds to its defining sum: $\langle u,v\rangle_B=\sum_i \overline{u_i}\,v_i\,(w_i)^{-1}$, with $w$ the tower's weights.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_def @ 677706748 (lines 89-90; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-ip-def
+  - id: RH_BrandtTower_sq_pos
+    name: RH.BrandtTower.sq_pos
+    tier: Theorem
+    statement: >-
+      For every cell $i$, the cell scale $\mathrm{sq}_i$ of the tower's metric (by which `toE` rescales) is strictly positive.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.sq_pos @ 677706748 (lines 345-345; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-sq-pos
+  - id: RH_BrandtTower_toE_apply
+    name: RH.BrandtTower.toE_apply
+    tier: Theorem
+    statement: >-
+      The transport to Euclidean space acts coordinatewise: $(\mathrm{toE}\,v)_i = v_i/\mathrm{sq}_i$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.toE_apply @ 677706748 (lines 362-362; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-toe-apply
+  - id: RH_CMWindow_Level_norm_coeff_le
+    name: RH.CMWindow.Level.norm_coeff_le
+    tier: Theorem
+    statement: >-
+      For a spectral level $L$ (`CMWindow.Level`) and every $n$: $\|L.\mathrm{coeff}(n)\|\le 6\,n^{3/2}$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripLevel.lean :: BrandtBridge.Bridge.CMWindow.Level.norm_coeff_le @ 677706748 (lines 50-59; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:level-norm-coeff-le
+  - id: RH_CMWindow_Level_norm_coeff_le_deligne
+    name: RH.CMWindow.Level.norm_coeff_le_deligne
+    tier: Theorem
+    statement: >-
+      For a spectral level $L$ and every $n$: $\|L.\mathrm{coeff}(n)\|\le 6\,d(n)\sqrt n$, $d(n)$ the number of divisors.
+    source: new-physics/brandt_bridge/BrandtBridge/StripLevel.lean :: BrandtBridge.Bridge.CMWindow.Level.norm_coeff_le_deligne @ 677706748 (lines 36-48; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:level-norm-coeff-le-deligne
+  - id: RH_BrandtTower_Op_toE
+    name: RH.BrandtTower.Op_toE
+    tier: Theorem
+    statement: >-
+      The Euclidean operator is the Hecke matrix transported: $\mathrm{Op}_n(\mathrm{toE}\,v)=\mathrm{toE}(T(n)v)$ for every $n$ and $v\in\mathbb C^H$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.Op_toE @ 677706748 (lines 402-403; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-op-toe
+  - id: RH_BrandtTower_fromE_apply
+    name: RH.BrandtTower.fromE_apply
+    tier: Theorem
+    statement: >-
+      The transport back from Euclidean space acts coordinatewise: $(\mathrm{fromE}\,x)_i=\mathrm{sq}_i\,x_i$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.fromE_apply @ 677706748 (lines 364-365; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-frome-apply
+  - id: RH_BrandtTower_fromE_toE
+    name: RH.BrandtTower.fromE_toE
+    tier: Theorem
+    statement: >-
+      $\mathrm{fromE}(\mathrm{toE}\,v)=v$ for every $v\in\mathbb C^H$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.fromE_toE @ 677706748 (lines 373-377; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-frome-toe
+  - id: RH_BrandtTower_ip_photon_mulVec
+    name: RH.BrandtTower.ip_photon_mulVec
+    tier: Theorem
+    statement: >-
+      For $n$ coprime to the level $p$ and every $v$: $\langle\mathbb 1,T(n)v\rangle_B=\sigma(n)\,\langle\mathbb 1,v\rangle_B$, with $\sigma$ the tower's photon eigenvalue $\sigma_1(n)$ cast to $\mathbb C$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_photon_mulVec @ 677706748 (lines 164-167; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-ip-photon-mulvec
+  - id: RH_BrandtTower_ip_photon_mulVec_cusp
+    name: RH.BrandtTower.ip_photon_mulVec_cusp
+    tier: Theorem
+    statement: >-
+      The cusp space is stable: for $n$ coprime to $p$, if $\langle\mathbb 1,w\rangle_B=0$ then $\langle\mathbb 1,T(n)w\rangle_B=0$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_photon_mulVec_cusp @ 677706748 (lines 425-428; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-ip-photon-mulvec-cusp
+  - id: RH_BrandtTower_ip_self_re_eq
+    name: RH.BrandtTower.ip_self_re_eq
+    tier: Theorem
+    statement: >-
+      $\mathrm{Re}\,\langle v,v\rangle_B=\|\mathrm{toE}\,v\|^2$ for every $v\in\mathbb C^H$ (Euclidean norm).
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_self_re_eq @ 677706748 (lines 394-396; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-ip-self-re-eq
+  - id: RH_BrandtTower_ip_smul_left
+    name: RH.BrandtTower.ip_smul_left
+    tier: Theorem
+    statement: >-
+      The Eichler product is conjugate-linear on the left: $\langle a\cdot u,v\rangle_B=\bar a\,\langle u,v\rangle_B$ for $a\in\mathbb C$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_smul_left @ 677706748 (lines 108-111; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-ip-smul-left
+  - id: RH_BrandtTower_toE_fromE
+    name: RH.BrandtTower.toE_fromE
+    tier: Theorem
+    statement: >-
+      $\mathrm{toE}(\mathrm{fromE}\,x)=x$ for every $x$ in $\mathrm{EuclideanSpace}\,\mathbb C\,(\mathrm{Fin}\,H)$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.toE_fromE @ 677706748 (lines 367-371; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-toe-frome
+  - id: RH_CMStrip_rpow_three_halves_le_sq
+    name: RH.CMStrip.rpow_three_halves_le_sq
+    tier: Theorem
+    statement: >-
+      For every natural $n$, as real numbers, $n^{3/2}\le n^2$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.rpow_three_halves_le_sq @ 677706748 (lines 416-422; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-rpow-three-halves-le-sq
+  - id: RH_BrandtTower_Op_isSymmetric
+    name: RH.BrandtTower.Op_isSymmetric
+    tier: Theorem
+    statement: >-
+      For every $n$, the operator $\mathrm{Op}_n$ on $\mathrm{EuclideanSpace}\,\mathbb C\,(\mathrm{Fin}\,H)$ is symmetric (Mathlib's `LinearMap.IsSymmetric`).
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.Op_isSymmetric @ 677706748 (lines 405-414; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-op-issymmetric
+  - id: RH_BrandtTower_Op_mapsTo_K
+    name: RH.BrandtTower.Op_mapsTo_K
+    tier: Theorem
+    statement: >-
+      For $n$ coprime to $p$, $\mathrm{Op}_n$ maps the cusp subspace $K$ into itself.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.Op_mapsTo_K @ 677706748 (lines 430-435; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-op-mapsto-k
+  - id: RH_BrandtTower_Op_mul
+    name: RH.BrandtTower.Op_mul
+    tier: Theorem
+    statement: >-
+      For coprime $m,n$ and every $x$: $\mathrm{Op}_{mn}\,x=\mathrm{Op}_m(\mathrm{Op}_n\,x)$.
+    source: new-physics/brandt_bridge/BrandtBridge/Spectral.lean :: BrandtBridge.Bridge.BrandtTower.Op_mul @ 677706748 (lines 59-63; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-op-mul
+  - id: RH_BrandtTower_Op_one
+    name: RH.BrandtTower.Op_one
+    tier: Theorem
+    statement: >-
+      $\mathrm{Op}_1\,x=x$ for every $x$.
+    source: new-physics/brandt_bridge/BrandtBridge/Spectral.lean :: BrandtBridge.Bridge.BrandtTower.Op_one @ 677706748 (lines 56-57; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-op-one
+  - id: RH_BrandtTower_T_level_pow_mul
+    name: RH.BrandtTower.T_level_pow_mul
+    tier: Theorem
+    statement: >-
+      At the level: $T(p^k m)=T(p)^k\,T(m)$ for all $k,m$ (from `T_level_mul`).
+    source: new-physics/brandt_bridge/BrandtBridge/LevelFull.lean :: BrandtBridge.Bridge.BrandtTower.T_level_pow_mul @ 677706748 (lines 41-46; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-t-level-pow-mul
+  - id: RH_BrandtTower_exists_level_decomp
+    name: RH.BrandtTower.exists_level_decomp
+    tier: Theorem
+    statement: >-
+      For $p$ prime and $0<n$ there are $k,m$ with $0<m$, $\gcd(m,p)=1$ and $n=p^k m$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelFull.lean :: BrandtBridge.Bridge.BrandtTower.exists_level_decomp @ 677706748 (lines 59-65; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-exists-level-decomp
+  - id: RH_BrandtTower_mem_K
+    name: RH.BrandtTower.mem_K
+    tier: Theorem
+    statement: >-
+      $x\in K\iff\langle\mathbb 1,\mathrm{fromE}\,x\rangle_B=0$: membership in the cusp subspace is photon-orthogonality after transport back.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.mem_K @ 677706748 (lines 419-420; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-mem-k
+  - id: RH_BrandtTower_mem_K_toE
+    name: RH.BrandtTower.mem_K_toE
+    tier: Theorem
+    statement: >-
+      $\mathrm{toE}\,w\in K\iff\langle\mathbb 1,w\rangle_B=0$.
+    source: new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.mem_K_toE @ 677706748 (lines 422-423; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:brandt-mem-k-toe
+  - id: RH_CMStrip_diffCoeff_bound
+    name: RH.CMStrip.diffCoeff_bound
+    tier: Theorem
+    statement: >-
+      For a strip level $Lv$ of a target $T$ with $\|T.a(n)\|\le n^2$ for all $n$: $\|\mathrm{diffCoeff}(Lv,n)\|\le 12\,n^2$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.diffCoeff_bound @ 677706748 (lines 424-434; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-diffcoeff-bound
+  - id: RH_CMStrip_diffCoeff_window
+    name: RH.CMStrip.diffCoeff_window
+    tier: Theorem
+    statement: >-
+      For a strip level $Lv$ with $Lv.c=6$ and $n<Lv.N$ (inside the window): $\mathrm{diffCoeff}(Lv,n)=0$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.diffCoeff_window @ 677706748 (lines 410-414; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-diffcoeff-window
+  - id: RH_CMStrip_exp_theta_eq
+    name: RH.CMStrip.exp_theta_eq
+    tier: Theorem
+    statement: >-
+      For $q>0$: $e^{-2\pi n t/\sqrt q}=e^{-n t/\mathrm{scale}(q)}$, with $\mathrm{scale}(q)=\sqrt q/2\pi$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.exp_theta_eq @ 677706748 (lines 40-45; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-exp-theta-eq
+  - id: RH_CMStrip_integrableOn_rpow_mul_exp
+    name: RH.CMStrip.integrableOn_rpow_mul_exp
+    tier: Theorem
+    statement: >-
+      For $m>-1$ and $b>0$, $t\mapsto t^m e^{-bt}$ is integrable on $(1,\infty)$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.integrableOn_rpow_mul_exp @ 677706748 (lines 154-158; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-integrableon-rpow-mul-exp
+  - id: RH_CMStrip_norm_theta_cpow_le
+    name: RH.CMStrip.norm_theta_cpow_le
+    tier: Theorem
+    statement: >-
+      Under the hypotheses of `norm_theta_le` ($q>0$, $1\le\mathrm{scale}(q)$, $1\le t$, $0\le B$, $b(n)=0$ for $n<N$, $\|b(n)\|\le Bn^2$) and $\mathrm{Re}\,w\le m$: $\|\theta_b(q,t)\,t^{w}\|\le 160\,B\,\mathrm{scale}(q)^3\,t^m e^{-Nt/(2\,\mathrm{scale}(q))}$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.norm_theta_cpow_le @ 677706748 (lines 208-222; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-norm-theta-cpow-le
+  - id: RH_CMStrip_scale_pos
+    name: RH.CMStrip.scale_pos
+    tier: Theorem
+    statement: >-
+      $q>0\Rightarrow\mathrm{scale}(q)>0$.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.scale_pos @ 677706748 (lines 37-38; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-scale-pos
+  - id: RH_CMStrip_theta_a_eq
+    name: RH.CMStrip.theta_a_eq
+    tier: Theorem
+    statement: >-
+      For a strip target $T$ and $q,t>0$: $\theta_{T.a}(q,t)=\tfrac16\,f\!\big(\tfrac{2}{\sqrt q}\,t\big)$, where $f$ is the first function of the target's strong functional-equation pair.
+    source: new-physics/brandt_bridge/BrandtBridge/StripTendsto.lean :: BrandtBridge.Bridge.CMStrip.theta_a_eq @ 677706748 (lines 284-295; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-2 census)
+    receipts: []
+    blueprint: thm:strip-theta-a-eq
