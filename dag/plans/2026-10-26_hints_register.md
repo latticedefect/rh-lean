@@ -330,6 +330,7 @@ also the carrier of the archimedean place".
 - Status: **TOUCHED** (partial) — `level_explicit` (the dual carries the conductor exactly; the Γ pair differs by `(1 − s)`);
   `gram_dual` (NEG: the Fricke-dual orbit does not reproduce `Arch_108`, distance 0.98–1.00). The literal comparison (the twisted
   vector's Fricke data against the throat measure or its Jacobi matrix) was never made.
+- Status (added 2026-10-26, `fricke_parity`, receipt `compute/receipts/2026-10-26_fricke_parity/`): the twisted vector's Fricke data, as the dual component of the full-range lit Gram (Brandt columns to K = N₀N, which `gram_dual` could not reach), in each Fricke sector, help the random row as much as the η row (distance lowered by up to 0.32 at 5003 and 0.14 at 20021 for both), so no sign that they carry the window form's archimedean term; the dual's conductor content is the W-weighted trace D = s⁺ − s⁻, not a sector. Still partial: the literal comparison with the throat measure or its Jacobi matrix was not made.
 - Bears on: R1, R6, R28, R29; R6-gap.
 
 **H34.** Tom 10-20 09:33 [e2f0], TR l.325: "what about the kerr involution archemidiaen place or anything else we have in
@@ -348,10 +349,11 @@ recipe (untested)"; and Tom 10-25 ~01:10, LP l.2990–2991: "or is the Möbius w
 (the Möbius fermion is `U_p = W`).
 - Points at: a Fricke-parity split in which the even sector carries the ghost and the whole conductor term, and the odd sector
   carries neither.
-- Status: **TOUCHED** (partial; was UNTESTED; see the sector_split line below) — `ScatteringChannel` proves W1's channel bounds for the Eisenstein scattering channels only;
+- Status: **TOUCHED** NEG (was UNTESTED; run 2026-10-26, see the fricke_parity line below) — `ScatteringChannel` proves W1's channel bounds for the Eisenstein scattering channels only;
   `pen_frickeOdd_nonneg` proved; `FrickeParityGram` defined in Lean, "Whether the recipe holds at 5003/20021 is a numerical
   question … it has not been run" (LP l.1833–1834); `hecke_generator` D measured only `[A, W]`.
 - Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): the W-split itself was run on the η row, with the correct W at all five levels (20021, 50021 validated through the sectors' functional-equation signs): the photon weight ⟨𝟙, x_η⟩ is 0, the two sectors carry equal Gross mass (3 / 3) and the same conductor-p zero count (44 / 43, 55 / 55, 65 / 65, 74 / 74, 80 / 80 on Re s = 1; a measurement of the zeros, not of the explicit-formula conductor term). The convention: W = B(p) has eigenvalue +ε_f on a newform (a_p = −w_p), so the Fricke-odd sector W = −1 is the ε = −1 sector, whose Atkin–Lehner eigenvalue w_p is +1; "Atkin–Lehner −1" in W1's sentence is the W = −1 sector in this sense. **Untested:** the `FrickeParityGram` recipe, the odd-sector window form, and whether the conductor term of the level's explicit formula lives in the W-even part (C3 (a), (b)).
+- Status (added 2026-10-26, `fricke_parity`, receipt `compute/receipts/2026-10-26_fricke_parity/`, branch `exp/fricke-parity`; C3): **NEG on all three claims.** (i) The conductor term is in both Fricke sectors equally and the −log N₀ is in the difference: S = s⁺ + s⁻ and D = s⁺ − s⁻ exactly (1e−13, p = 1013, 5003, 20021), s⁺ = s⁻ below N₀, each sector function Λ^± = Λ_S ± Λ_D self-dual with conductor p and the conductor-p zero count (28 / 28 against 28.4 for p and 16.2 for 108 at 5003, T = 20); D = ⟨e, S(n)We⟩ is the W-weighted trace and carries exactly −log(p/108): W1's "difference channel negligible" does not carry to the η row. (ii) The ghost: forced and already in Lean for the module (pencil on W = −1: (2,0,0), (36,0,0), (194,0,0); on W = +1 one negative direction) and for Q_ζ, Q_Z₀ (odd sine span: none; even: one, aligned with cosh(w/2)); but P_η is photon-free, so both Fricke sectors of the η orbit are positive semidefinite and Q_η is positive definite on both spans. (iii) `FrickeParityGram` is false at 1013, 5003, 20021 for every Fricke-odd row, c > 0 and coefficient map: Q_η on the odd window span has rank 15 against M ≤ 8; free-coefficient floor 0.62 / 0.74 (5003, ℓ = 2 / 3) and 0.38 / 0.61 (20021); fixed maps 0.55–0.84, at the random-row and swapped-parity level, never best for the hint's pairing. Nothing of H35 itself remains untested; the object to carry forward is D as a statement about the twisted trace (`F_eq_conductor_form`). LIVE_PROOF §8 2026-10-26.
 - Bears on: #4; R1, R7, R17; KappaOne; `OddSectorPositive`.
 
 **H36.** W1 §1: "what a crystal-tower proof of `GroundStateBound` needs is a sequence `Q_N ≥ 0` converging to
@@ -479,6 +481,7 @@ readings of one identity" (LP l.2996).
 **H53.** Tom 10-24 ~22:30, LP l.1738: "shove it into our gaps and see".
 - Status: **TOUCHED** — `PencilGaps` (the diagonal Gram hypothesis is equivalent to its conclusion; Sylvester: "X is a pencil
   Gram" ⟺ κ(X) ≤ 1); the one untested recipe `FrickeParityGram` is H35.
+- Status (added 2026-10-26, `fricke_parity`, receipt `compute/receipts/2026-10-26_fricke_parity/`): the one untested recipe was evaluated: `FrickeParityGram` is false at p = 1013, 5003, 20021 for every Fricke-odd row, every c > 0 and every coefficient map (rank of Q_η on the odd window span 15 against M ≤ 8); `oddSectorPositive_windows_of_frickeParityGram` is true and vacuous there. `PencilGaps` stands.
 - Bears on: R17, R23.
 
 ### Golden, E₈, quasicrystal, the 6
@@ -692,7 +695,7 @@ calcelaiton"; "the grassmann peice solves it". Untouched.
 
 W1: "The ENTIRE log-conductor divergence lives in the Fricke-EVEN (trace) channel; the Fricke-ODD (Atkin–Lehner −1) channel is
 asymptotically NEGLIGIBLE." LP l.3012: "the fermionic sector is ghost-free". Tom: "or is the Möbius work I did giving you this more
-mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`) and has never been evaluated (LP l.1833). Untouched. (Added 2026-10-26: the W-split of the η row itself was run in `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`, see H35; neither (a) nor (b) below was evaluated.)
+mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`) and has never been evaluated (LP l.1833). Untouched. (Added 2026-10-26: the W-split of the η row itself was run in `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`, see H35; neither (a) nor (b) below was evaluated.) (Added 2026-10-26: run as `fricke_parity`, receipt `compute/receipts/2026-10-26_fricke_parity/`, NEG on (a) and (b) and on the ghost reading; see H35, H33, H53.)
 
 - **QUESTION:** At p = 5003 (N = 46) and 20021 (N = 185), split the η level's window data by the Fricke involution `W = B_p(p)`
   (W² = 1, checked; 20021 needs a correct W, since `find_v`'s cached pairing fails `W T_q = T_q W`). (a) Does the odd-sector

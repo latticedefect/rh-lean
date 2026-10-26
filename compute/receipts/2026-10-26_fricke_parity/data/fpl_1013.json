@@ -1,0 +1,62 @@
+{
+ "p": 1013,
+ "NMAX": 360,
+ "T": 30.0,
+ "step": 0.025,
+ "A-independence rel. diff for eps = +1 / -1": [
+  2.9249715706675906e-16,
+  1.0306759009673008
+ ],
+ "eps": 1,
+ "table": [
+  {
+   "T": 5,
+   "zeros_Lambda_plus": 4,
+   "zeros_Lambda_minus": 3,
+   "darg_over_pi": 3.8204471418263455,
+   "Nsm_p": 3.7968614389137807,
+   "Nsm_108": 2.0154876868404825
+  },
+  {
+   "T": 10,
+   "zeros_Lambda_plus": 10,
+   "zeros_Lambda_minus": 9,
+   "darg_over_pi": 9.530355605082503,
+   "Nsm_p": 9.558050053710318,
+   "Nsm_108": 5.995302549563721
+  },
+  {
+   "T": 15,
+   "zeros_Lambda_plus": 16,
+   "zeros_Lambda_minus": 16,
+   "darg_over_pi": 16.080907862394607,
+   "Nsm_p": 16.15023991987951,
+   "Nsm_108": 10.806118663659614
+  },
+  {
+   "T": 20,
+   "zeros_Lambda_plus": 23,
+   "zeros_Lambda_minus": 23,
+   "darg_over_pi": 23.312083258418713,
+   "Nsm_p": 23.28279264692684,
+   "Nsm_108": 16.157297638633647
+  },
+  {
+   "T": 25,
+   "zeros_Lambda_plus": 31,
+   "zeros_Lambda_minus": 30,
+   "darg_over_pi": 30.783373425244545,
+   "Nsm_p": 30.817307681871846,
+   "Nsm_108": 21.910438921505357
+  },
+  {
+   "T": 30,
+   "zeros_Lambda_plus": 39,
+   "zeros_Lambda_minus": 36,
+   "darg_over_pi": 36.53465748027881,
+   "Nsm_p": 38.67220091859957,
+   "Nsm_108": 27.983958406159783
+  }
+ ],
+ "seconds": 1187.037124156952
+}
