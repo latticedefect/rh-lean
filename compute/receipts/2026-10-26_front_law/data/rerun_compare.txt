@@ -1,0 +1,34 @@
+# Packaging rerun of the agent's unchanged scripts (work folder with the same sibling layout) against the agent's saved outputs; compared by the packager's script (numbers: max relative difference; logs: lines after removing the [p=.. ..s] time stamps)
+fix_10007.json           json: max rel diff of numbers 0.00e+00 ; other differences: []
+fix_100019.json          json: max rel diff of numbers 0.00e+00 ; other differences: []
+fix_10007.log            log: 7 lines, 0 differ (after removing the time stamps)
+fix_100019.log           log: 7 lines, 0 differ (after removing the time stamps)
+main_167.json            json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_167.log             log: 32 lines, 0 differ (after removing the time stamps)
+main_1013.json           json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_1013.log            log: 32 lines, 0 differ (after removing the time stamps)
+main_5003.json           json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_5003.log            log: 32 lines, 0 differ (after removing the time stamps)
+main_10007.json          json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_10007.log           log: 32 lines, 0 differ (after removing the time stamps)
+main_20021.json          json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_20021.log           log: 32 lines, 0 differ (after removing the time stamps)
+main_50021.json          json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_50021.log           log: 32 lines, 0 differ (after removing the time stamps)
+main_100019.json         json: max rel diff of numbers 0.00e+00 ; other differences: []
+main_100019.log          log: 31 lines, 0 differ (after removing the time stamps)
+law.json                 json: max rel diff of numbers 0.00e+00 ; other differences: []
+law.log                  log: 25 lines, 0 differ (after removing the time stamps)
+odd.json                 json: max rel diff of numbers 0.00e+00 ; other differences: []
+odd.log                  log: 25 lines, 0 differ (after removing the time stamps)
+verify.log               log: 12 lines, 0 differ (after removing the time stamps)
+leanfront.log            log: 15 lines, 0 differ (after removing the time stamps)
+xi_grid_5003.json        json: max rel diff of numbers 0.00e+00 ; other differences: []
+xi_pairs_20.json         json: max rel diff of numbers 0.00e+00 ; other differences: []
+xi_pairs_20.log          log: 75 lines, 0 differ (after removing the time stamps)
+xi_pairs_26.json         json: max rel diff of numbers 0.00e+00 ; other differences: []
+xi_pairs_26.log          log: 107 lines, 0 differ (after removing the time stamps)
+tables.md byte-identical
+lstar_line.npz: arrays equal (v, zeros, t), max |dv| 0.0; stdout (zero list) equal to lstar_line.log except the timing
+rows_<p>.npz rebuilt by build_level.sage for 10007, 29033, 29123, 29147, 29201, 29231, 29303, 100019: byte-identical to the agent's (sha256 in RUN.md); build logs equal except timings (wall: 10007 12.9 s, 29033 28.9 s, 100019 117.7 s)
+xi_grid_5003 rerun: 308 s (agent's log: 218 s)

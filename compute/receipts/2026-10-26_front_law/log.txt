@@ -1,0 +1,662 @@
+# log.txt -- the agent's saved logs, concatenated unchanged under headers (scratch folder exp_front_law, 2026-10-26). run_main_<p>.out are byte-identical to main_<p>.log (six levels) and are not repeated.
+
+==================== build_time.log ====================
+sage build_level.sage 10007 3 14920 > build_10007.log 2>&1  8.84s user 6.37s system 151% cpu 10.059 total
+sage build_level.sage 100019 4 148360 > build_100019.log 2>&1  84.37s user 71.92s system 185% cpu 1:24.08 total
+
+==================== build_10007.log ====================
+[p=10007     2.1s] H = 835, window N = 92, NMAX = 14920
+[p=10007     5.6s] CM cells [311, 313, 580]; Eichler mass ok: True
+[p=10007     5.6s] CM pair theta series done
+[p=10007     5.7s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 93 (N = 92)
+[p=10007     5.8s] wrote rows_10007.npz
+
+==================== build_100019.log ====================
+[p=100019    45.8s] H = 8336, window N = 926, NMAX = 148360
+[p=100019    77.4s] CM cells [200, 202, 591]; Eichler mass ok: True
+[p=100019    77.6s] CM pair theta series done
+[p=100019    78.5s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 927 (N = 926)
+[p=100019    79.4s] wrote rows_100019.npz
+
+==================== fix_10007.log ====================
+p=10007 f=0 D-sign +1: A-independence rel. error 1.13e+00
+p=10007 f=0 D-sign -1: A-independence rel. error 9.47e-01
+p=10007 f=1 D-sign +1: A-independence rel. error 1.13e+00
+p=10007 f=1 D-sign -1: A-independence rel. error 9.47e-01
+p=10007 f=2 D-sign +1: A-independence rel. error 3.00e-17
+p=10007 f=2 D-sign -1: A-independence rel. error 1.12e+00
+chosen f = 2, D-sign +1 (error 3.0e-17); D(n) = 0 for n < 93, window N = 92
+
+==================== fix_100019.log ====================
+p=100019 f=0 D-sign +1: A-independence rel. error 6.95e-05
+p=100019 f=0 D-sign -1: A-independence rel. error 2.32e-05
+p=100019 f=1 D-sign +1: A-independence rel. error 6.95e-05
+p=100019 f=1 D-sign -1: A-independence rel. error 2.32e-05
+p=100019 f=2 D-sign +1: A-independence rel. error 1.19e-17
+p=100019 f=2 D-sign -1: A-independence rel. error 9.26e-05
+chosen f = 2, D-sign +1 (error 1.2e-17); D(n) = 0 for n < 927, window N = 926
+
+==================== main_167.log ====================
+[p=167    0.0s] N = 1, n0 = 2, NMAX = 16000, X = 2 pi sqrt p/108 = 0.7518, 2X = 1.5036, register front 8 sqrt p/108 = 0.957
+[p=167    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=167    0.0s] P3: C = g(1) e^{2X} = 3.38116, k = 1.1998 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.394, on [1/5,5] = 1.288
+[p=167    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 0.769 1.020 1.025 0.914 0.684 0.276
+[p=167    0.3s] P1 t=  0.5 E_edge +1.3021181202e+00-1.0530998786e-01j | Lam_S(QR)-Phi rel diff 5.8e-15 | Lean 3-piece (mpmath) rel diff 5.1e-16 | |E|/|Phi| = 1.42e-01 | E_K rel diff 5.09e-02
+[p=167    0.7s] P1 t=  4.0 E_edge -1.8912024937e-02+2.2540893794e-02j | Lam_S(QR)-Phi rel diff 1.7e-14 | Lean 3-piece (mpmath) rel diff 1.3e-15 | |E|/|Phi| = 2.34e-01 | E_K rel diff 9.12e-01
+[p=167    1.2s] P1 t=  9.0 E_edge -5.8295957026e-07+2.0906658766e-05j | Lam_S(QR)-Phi rel diff 3.5e-14 | Lean 3-piece (mpmath) rel diff 3.4e-15 | |E|/|Phi| = 3.10e-01 | E_K rel diff 1.10e+00
+[p=167    1.8s] P1 t= 15.0 E_edge -3.3150748414e-09-7.9325274013e-09j | Lam_S(QR)-Phi rel diff 9.3e-15 | Lean 3-piece (mpmath) rel diff 1.4e-15 | |E|/|Phi| = 1.25e+00 | E_K rel diff 1.01e+00
+[p=167    2.7s] P1 t= 22.0 E_edge -1.3938982023e-14-1.3629298219e-13j | Lam_S(QR)-Phi rel diff 2.2e-14 | Lean 3-piece (mpmath) rel diff 8.3e-15 | |E|/|Phi| = 9.36e-01 | E_K rel diff 9.80e-01
+[p=167    3.8s] P1 t= 30.0 E_edge -3.3198165870e-19+1.0767203889e-18j | Lam_S(QR)-Phi rel diff 3.5e-14 | Lean 3-piece (mpmath) rel diff 1.9e-15 | |E|/|Phi| = 1.96e+00 | E_K rel diff 9.92e-01
+[p=167    3.8s] zeros: Lambda+ 44 (predicted 44), Lambda- 43 (predicted 44); source exp_sector_split/zeros_167.json (QR + Newton)
+[p=167    4.2s] P2 plus : 44 zeros, one-to-one True; pred(exact E)/measured over 0 zeros with 1e-10<|dev|<1e-3: min nan median nan max nan
+[p=167    4.2s]     Bessel form: predK/measured median 0.007, IQR -0.042..0.081, |log10 ratio| <= 0.3 for 6/44
+[p=167    4.2s]     front at 1e-08: measured 2.364015139953362 | exact-E prediction 2.364015139953362 | Bessel prediction 2.364015139953362
+[p=167    4.2s]     front at 1e-06: measured 2.364015139953362 | exact-E prediction 2.364015139953362 | Bessel prediction 2.364015139953362
+[p=167    4.2s]     front at 0.0001: measured 2.364015139953362 | exact-E prediction 2.364015139953362 | Bessel prediction 2.364015139953362
+[p=167    4.2s]     front at 0.001: measured 2.364015139953362 | exact-E prediction 2.364015139953362 | Bessel prediction 2.364015139953362
+[p=167    4.2s]     front at 0.01: measured 2.364015139953362 | exact-E prediction 2.364015139953362 | Bessel prediction 2.364015139953362
+[p=167    4.6s] P2 minus: 43 zeros, one-to-one True; pred(exact E)/measured over 0 zeros with 1e-10<|dev|<1e-3: min nan median nan max nan
+[p=167    4.6s]     Bessel form: predK/measured median -0.008, IQR -0.049..0.018, |log10 ratio| <= 0.3 for 1/43
+[p=167    4.6s]     front at 1e-08: measured 2.85996257120729 | exact-E prediction 2.85996257120729 | Bessel prediction 2.85996257120729
+[p=167    4.6s]     front at 1e-06: measured 2.85996257120729 | exact-E prediction 2.85996257120729 | Bessel prediction 2.85996257120729
+[p=167    4.6s]     front at 0.0001: measured 2.85996257120729 | exact-E prediction 2.85996257120729 | Bessel prediction 2.85996257120729
+[p=167    4.6s]     front at 0.001: measured 2.85996257120729 | exact-E prediction 2.85996257120729 | Bessel prediction 2.85996257120729
+[p=167    4.6s]     front at 0.01: measured 2.85996257120729 | exact-E prediction 2.85996257120729 | Bessel prediction 2.85996257120729
+[p=167    5.3s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 0.01, Bessel 0.01
+[p=167    6.0s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 0.01, Bessel 0.01
+[p=167    6.5s] |E/Phi| on [0.0, 0.8): min 1.37e-01 max 1.48e-01
+[p=167    6.5s] |E/Phi| on [0.8, 1.5): min 1.48e-01 max 1.88e-01
+[p=167    6.5s] |E/Phi| on [1.5, 2.3): min 1.90e-01 max 2.93e-01
+[p=167    6.5s] |E/Phi| on [2.3, 40.6): min 2.01e-02 max 1.96e+00
+[p=167    6.5s] done
+
+==================== main_1013.log ====================
+[p=1013    0.0s] N = 9, n0 = 10, NMAX = 16000, X = 2 pi sqrt p/108 = 1.8517, 2X = 3.7033, register front 8 sqrt p/108 = 2.358
+[p=1013    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=1013    0.0s] P3: C = g(1) e^{2X} = -3.55317, k = 0.8154 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.379, on [1/5,5] = 0.558
+[p=1013    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 0.919 0.810 0.937 1.178 1.475 1.748
+[p=1013    0.7s] P1 t=  0.5 E_edge -1.1159986946e-01-5.0061525127e-03j | Lam_S(QR)-Phi rel diff 1.2e-13 | Lean 3-piece (mpmath) rel diff 3.7e-16 | |E|/|Phi| = 4.92e-03 | E_K rel diff 4.13e-02
+[p=1013    1.5s] P1 t=  4.0 E_edge -1.1855816955e-02-2.6453049380e-03j | Lam_S(QR)-Phi rel diff 5.3e-14 | Lean 3-piece (mpmath) rel diff 4.2e-15 | |E|/|Phi| = 3.92e-02 | E_K rel diff 1.59e-01
+[p=1013    2.7s] P1 t=  9.0 E_edge -1.4113753540e-05+6.6036459961e-06j | Lam_S(QR)-Phi rel diff 1.4e-13 | Lean 3-piece (mpmath) rel diff 5.6e-15 | |E|/|Phi| = 9.38e-02 | E_K rel diff 9.22e-01
+[p=1013    4.1s] P1 t= 15.0 E_edge +3.7746957194e-10-1.0422807857e-09j | Lam_S(QR)-Phi rel diff 9.6e-14 | Lean 3-piece (mpmath) rel diff 4.6e-15 | |E|/|Phi| = 6.55e-02 | E_K rel diff 1.03e+00
+[p=1013    6.1s] P1 t= 22.0 E_edge +2.0624861707e-14+3.5795360508e-14j | Lam_S(QR)-Phi rel diff 1.4e-13 | Lean 3-piece (mpmath) rel diff 6.6e-15 | |E|/|Phi| = 1.15e-01 | E_K rel diff 1.08e+00
+[p=1013    8.6s] P1 t= 30.0 E_edge -7.1510373372e-19-2.5734226517e-19j | Lam_S(QR)-Phi rel diff 2.5e-14 | Lean 3-piece (mpmath) rel diff 4.4e-15 | |E|/|Phi| = 5.37e-01 | E_K rel diff 1.01e+00
+[p=1013    8.7s] zeros: Lambda+ 55 (predicted 56), Lambda- 55 (predicted 55); source exp_sector_split/zeros_1013.json (QR + Newton)
+[p=1013    9.3s] P2 plus : 55 zeros, one-to-one True; pred(exact E)/measured over 1 zeros with 1e-10<|dev|<1e-3: min 1.0040 median 1.0040 max 1.0040
+[p=1013    9.3s]     Bessel form: predK/measured median 0.017, IQR -0.025..0.148, |log10 ratio| <= 0.3 for 12/55
+[p=1013    9.3s]     front at 1e-08: measured 1.0439234185906854 | exact-E prediction 1.0439234185906854 | Bessel prediction 1.0439234185906854
+[p=1013    9.3s]     front at 1e-06: measured 1.0439234185906854 | exact-E prediction 1.0439234185906854 | Bessel prediction 1.0439234185906854
+[p=1013    9.3s]     front at 0.0001: measured 1.0439234185906854 | exact-E prediction 1.0439234185906854 | Bessel prediction 1.0439234185906854
+[p=1013    9.3s]     front at 0.001: measured 1.0439234185906854 | exact-E prediction 1.0439234185906854 | Bessel prediction 1.0439234185906854
+[p=1013    9.3s]     front at 0.01: measured 3.637490505654805 | exact-E prediction 3.637490505654805 | Bessel prediction 3.637490505654805
+[p=1013   10.0s] P2 minus: 55 zeros, one-to-one True; pred(exact E)/measured over 0 zeros with 1e-10<|dev|<1e-3: min nan median nan max nan
+[p=1013   10.0s]     Bessel form: predK/measured median 0.005, IQR -0.028..0.046, |log10 ratio| <= 0.3 for 6/55
+[p=1013   10.0s]     front at 1e-08: measured 1.9742430543943787 | exact-E prediction 1.9742430543943787 | Bessel prediction 1.9742430543943787
+[p=1013   10.0s]     front at 1e-06: measured 1.9742430543943787 | exact-E prediction 1.9742430543943787 | Bessel prediction 1.9742430543943787
+[p=1013   10.0s]     front at 0.0001: measured 1.9742430543943787 | exact-E prediction 1.9742430543943787 | Bessel prediction 1.9742430543943787
+[p=1013   10.0s]     front at 0.001: measured 1.9742430543943787 | exact-E prediction 1.9742430543943787 | Bessel prediction 3.0735783444790696
+[p=1013   10.0s]     front at 0.01: measured 6.194887660520643 | exact-E prediction 6.194887660520643 | Bessel prediction None
+[p=1013   11.0s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 0.01, Bessel 0.01
+[p=1013   12.0s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 0.01, Bessel 0.01
+[p=1013   12.7s] |E/Phi| on [0.0, 1.9): min 4.66e-03 max 1.08e-02
+[p=1013   12.7s] |E/Phi| on [1.9, 3.7): min 1.11e-02 max 3.68e-02
+[p=1013   12.7s] |E/Phi| on [3.7, 5.6): min 3.32e-02 max 4.84e-02
+[p=1013   12.7s] |E/Phi| on [5.6, 40.6): min 8.44e-03 max 5.91e-01
+[p=1013   12.7s] done
+
+==================== main_5003.log ====================
+[p=5003    0.0s] N = 46, n0 = 47, NMAX = 7560, X = 2 pi sqrt p/108 = 4.1150, 2X = 8.2300, register front 8 sqrt p/108 = 5.239
+[p=5003    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=5003    0.0s] P3: C = g(1) e^{2X} = -10.7832, k = 0.9997 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.052, on [1/5,5] = 0.242
+[p=5003    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 0.882 0.963 0.988 1.016 1.066 1.274
+[p=5003    1.4s] P1 t=  0.5 E_edge -2.4408168521e-03-8.1735070640e-07j | Lam_S(QR)-Phi rel diff 8.3e-12 | Lean 3-piece (mpmath) rel diff 2.1e-15 | |E|/|Phi| = 4.84e-05 | E_K rel diff 4.41e-04
+[p=5003    3.0s] P1 t=  4.0 E_edge -9.7207744427e-04-5.5431526818e-07j | Lam_S(QR)-Phi rel diff 3.6e-12 | Lean 3-piece (mpmath) rel diff 3.4e-15 | |E|/|Phi| = 1.41e-03 | E_K rel diff 6.61e-04
+[p=5003    5.3s] P1 t=  9.0 E_edge -1.4337755981e-05+1.0720876378e-08j | Lam_S(QR)-Phi rel diff 3.7e-13 | Lean 3-piece (mpmath) rel diff 1.5e-15 | |E|/|Phi| = 3.89e-02 | E_K rel diff 5.00e-03
+[p=5003    8.3s] P1 t= 15.0 E_edge +3.0458586796e-10+1.6292312907e-09j | Lam_S(QR)-Phi rel diff 5.3e-13 | Lean 3-piece (mpmath) rel diff 6.7e-16 | |E|/|Phi| = 4.41e-02 | E_K rel diff 1.01e+00
+[p=5003   12.4s] P1 t= 22.0 E_edge +2.4035159051e-14+5.4607812203e-14j | Lam_S(QR)-Phi rel diff 4.6e-13 | Lean 3-piece (mpmath) rel diff 6.9e-15 | |E|/|Phi| = 7.45e-02 | E_K rel diff 9.54e-01
+[p=5003   17.6s] P1 t= 30.0 E_edge -9.4286591524e-20+4.4562556633e-19j | Lam_S(QR)-Phi rel diff 4.6e-13 | Lean 3-piece (mpmath) rel diff 1.5e-15 | |E|/|Phi| = 1.45e-01 | E_K rel diff 1.01e+00
+[p=5003   17.7s] zeros: Lambda+ 65 (predicted 66), Lambda- 65 (predicted 65); source exp_sector_split/zeros_5003.json (QR + Newton)
+[p=5003   18.9s] P2 plus : 65 zeros, one-to-one True; pred(exact E)/measured over 9 zeros with 1e-10<|dev|<1e-3: min 0.9923 median 1.0001 max 1.0128
+[p=5003   18.9s]     Bessel form: predK/measured median 0.285, IQR -0.064..0.996, |log10 ratio| <= 0.3 for 30/65
+[p=5003   18.9s]     front at 1e-08: measured 0.6875748983937299 | exact-E prediction 0.6875748983937299 | Bessel prediction 0.6875748983937299
+[p=5003   18.9s]     front at 1e-06: measured 0.6875748983937299 | exact-E prediction 0.6875748983937299 | Bessel prediction 0.6875748983937299
+[p=5003   18.9s]     front at 0.0001: measured 2.8609089766904434 | exact-E prediction 2.8609089766904434 | Bessel prediction 2.8609089766904434
+[p=5003   18.9s]     front at 0.001: measured 5.341818176332176 | exact-E prediction 5.341818176332176 | Bessel prediction 5.341818176332176
+[p=5003   18.9s]     front at 0.01: measured 25.199388823239666 | exact-E prediction 25.199388823239666 | Bessel prediction None
+[p=5003   20.2s] P2 minus: 65 zeros, one-to-one True; pred(exact E)/measured over 17 zeros with 1e-10<|dev|<1e-3: min 0.9804 median 1.0000 max 1.0147
+[p=5003   20.2s]     Bessel form: predK/measured median 0.000, IQR -0.000..0.000, |log10 ratio| <= 0.3 for 0/65
+[p=5003   20.2s]     front at 1e-08: measured 1.3564544109592054 | exact-E prediction 1.3564544109592054 | Bessel prediction 3.252143038673952
+[p=5003   20.2s]     front at 1e-06: measured 5.767445325761914 | exact-E prediction 5.767445325761914 | Bessel prediction 7.151534985088
+[p=5003   20.2s]     front at 0.0001: measured 9.925952375386494 | exact-E prediction 9.925952375386494 | Bessel prediction None
+[p=5003   20.2s]     front at 0.001: measured 11.95272288594569 | exact-E prediction 11.95272288594569 | Bessel prediction None
+[p=5003   20.2s]     front at 0.01: measured 15.659607452043222 | exact-E prediction 15.659607452043222 | Bessel prediction None
+[p=5003   21.7s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 2.07, Bessel 2.11
+[p=5003   23.3s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 3.5699999999999994, Bessel 3.6099999999999994
+[p=5003   24.5s] |E/Phi| on [0.0, 4.1): min 4.50e-05 max 1.62e-03
+[p=5003   24.5s] |E/Phi| on [4.1, 8.2): min 1.67e-03 max 2.61e-02
+[p=5003   24.5s] |E/Phi| on [8.2, 12.3): min 6.97e-03 max 5.03e-02
+[p=5003   24.5s] |E/Phi| on [12.3, 40.6): min 1.36e-02 max 1.52e-01
+[p=5003   24.5s] done
+
+==================== main_10007.log ====================
+[p=10007    0.0s] N = 92, n0 = 93, NMAX = 14920, X = 2 pi sqrt p/108 = 5.8198, 2X = 11.6396, register front 8 sqrt p/108 = 7.410
+[p=10007    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=10007    0.0s] P3: C = g(1) e^{2X} = -22.9927, k = 1.0000 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.003, on [1/5,5] = 0.030
+[p=10007    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 0.983 0.987 0.991 1.009 1.015 1.030
+[p=10007    1.8s] P1 t=  0.5 E_edge -1.4579333125e-04-4.4994643505e-10j | Lam_S(QR)-Phi rel diff 2.6e-10 | Lean 3-piece (mpmath) rel diff 7.7e-14 | |E|/|Phi| = 2.04e-06 | E_K rel diff 4.16e-06
+[p=10007    4.1s] P1 t=  4.0 E_edge -7.5700126459e-05-3.4104325260e-10j | Lam_S(QR)-Phi rel diff 5.7e-11 | Lean 3-piece (mpmath) rel diff 1.3e-13 | |E|/|Phi| = 7.78e-05 | E_K rel diff 5.80e-06
+[p=10007    7.5s] P1 t=  9.0 E_edge -4.4336178864e-06+1.0298323311e-11j | Lam_S(QR)-Phi rel diff 1.1e-12 | Lean 3-piece (mpmath) rel diff 1.6e-14 | |E|/|Phi| = 8.49e-03 | E_K rel diff 1.81e-05
+[p=10007   11.6s] P1 t= 15.0 E_edge -1.4227035664e-09+8.1282227126e-12j | Lam_S(QR)-Phi rel diff 5.8e-13 | Lean 3-piece (mpmath) rel diff 6.3e-15 | |E|/|Phi| = 2.67e-02 | E_K rel diff 5.86e-03
+[p=10007   17.1s] P1 t= 22.0 E_edge +1.1094629929e-14-9.0686595510e-15j | Lam_S(QR)-Phi rel diff 1.9e-12 | Lean 3-piece (mpmath) rel diff 2.7e-14 | |E|/|Phi| = 1.26e-02 | E_K rel diff 7.49e-01
+[p=10007   24.3s] P1 t= 30.0 E_edge -1.1926398290e-19+3.0169024997e-19j | Lam_S(QR)-Phi rel diff 3.0e-13 | Lean 3-piece (mpmath) rel diff 6.9e-15 | |E|/|Phi| = 7.30e-02 | E_K rel diff 9.50e-01
+[p=10007   25.4s] zeros: Lambda+ 70 (predicted 70), Lambda- 69 (predicted 70); source recomputed here (QR on 8 bands, step 0.004, brentq)
+[p=10007   27.0s] P2 plus : 70 zeros, one-to-one True; pred(exact E)/measured over 18 zeros with 1e-10<|dev|<1e-3: min 0.9998 median 1.0002 max 1.0071
+[p=10007   27.0s]     Bessel form: predK/measured median 0.998, IQR 0.475..1.002, |log10 ratio| <= 0.3 for 52/70
+[p=10007   27.0s]     front at 1e-08: measured 0.597528576306 | exact-E prediction 0.597528576306 | Bessel prediction 0.597528576306
+[p=10007   27.0s]     front at 1e-06: measured 1.745115666446 | exact-E prediction 1.745115666446 | Bessel prediction 1.745115666446
+[p=10007   27.0s]     front at 0.0001: measured 5.666842907581 | exact-E prediction 5.666842907581 | Bessel prediction 5.666842907581
+[p=10007   27.0s]     front at 0.001: measured 8.944187077509 | exact-E prediction 8.944187077509 | Bessel prediction 8.944187077509
+[p=10007   27.0s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=10007   28.5s] P2 minus: 69 zeros, one-to-one True; pred(exact E)/measured over 30 zeros with 1e-10<|dev|<1e-3: min 0.9820 median 1.0000 max 1.0093
+[p=10007   28.5s]     Bessel form: predK/measured median 0.000, IQR -0.000..0.000, |log10 ratio| <= 0.3 for 0/64
+[p=10007   28.5s]     front at 1e-08: measured 7.278374844473 | exact-E prediction 7.278374844473 | Bessel prediction None
+[p=10007   28.5s]     front at 1e-06: measured 11.759422039746 | exact-E prediction 11.759422039746 | Bessel prediction None
+[p=10007   28.5s]     front at 0.0001: measured 16.913611804954 | exact-E prediction 16.913611804954 | Bessel prediction None
+[p=10007   28.5s]     front at 0.001: measured 20.219030909198 | exact-E prediction 20.219030909198 | Bessel prediction None
+[p=10007   28.5s]     front at 0.01: measured 30.160341939027 | exact-E prediction 30.160341939027 | Bessel prediction None
+[p=10007   30.4s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 4.329999999999999, Bessel 4.409999999999999
+[p=10007   32.3s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 0.01, Bessel 0.01; 0.001: exact 6.409999999999999, Bessel 6.409999999999999
+[p=10007   33.9s] |E/Phi| on [0.0, 5.8): min 1.89e-06 max 5.51e-04
+[p=10007   33.9s] |E/Phi| on [5.8, 11.6): min 5.69e-04 max 2.74e-02
+[p=10007   33.9s] |E/Phi| on [11.6, 17.5): min 4.55e-04 max 5.74e-02
+[p=10007   33.9s] |E/Phi| on [17.5, 40.6): min 4.80e-04 max 8.49e-02
+[p=10007   33.9s] done
+
+==================== main_20021.log ====================
+[p=20021    0.0s] N = 185, n0 = 186, NMAX = 34275, X = 2 pi sqrt p/108 = 8.2319, 2X = 16.4638, register front 8 sqrt p/108 = 10.481
+[p=20021    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=20021    0.0s] P3: C = g(1) e^{2X} = -15.6198, k = 1.0000 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.001, on [1/5,5] = 0.041
+[p=20021    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 0.979 0.987 0.991 1.009 1.014 1.042
+[p=20021    2.4s] P1 t=  0.5 E_edge -6.7293720880e-07-1.0070062260e-13j | Lam_S(QR)-Phi rel diff 6.0e-08 | Lean 3-piece (mpmath) rel diff 5.7e-14 | |E|/|Phi| = 6.67e-09 | E_K rel diff 2.04e-07
+[p=20021    5.4s] P1 t=  4.0 E_edge -4.2196997703e-07-8.4461713287e-14j | Lam_S(QR)-Phi rel diff 2.5e-08 | Lean 3-piece (mpmath) rel diff 1.1e-13 | |E|/|Phi| = 3.07e-07 | E_K rel diff 2.65e-07
+[p=20021    9.6s] P1 t=  9.0 E_edge -5.8750498311e-08+3.9447137974e-15j | Lam_S(QR)-Phi rel diff 1.2e-10 | Lean 3-piece (mpmath) rel diff 6.3e-14 | |E|/|Phi| = 7.96e-05 | E_K rel diff 5.03e-07
+[p=20021    9.7s] P1 t= 15.0 E_edge -5.2874673823e-10+8.0130945481e-15j | Lam_S(QR)-Phi rel diff 3.4e-12 | |E|/|Phi| = 7.03e-03 | E_K rel diff 1.55e-05
+[p=20021   10.0s] P1 t= 22.0 E_edge +1.1359392992e-14-7.0798974400e-17j | Lam_S(QR)-Phi rel diff 1.7e-11 | |E|/|Phi| = 7.09e-03 | E_K rel diff 7.52e-03
+[p=20021   10.5s] P1 t= 30.0 E_edge +4.7888423208e-20-1.2219069798e-19j | Lam_S(QR)-Phi rel diff 2.1e-12 | |E|/|Phi| = 2.09e-02 | E_K rel diff 9.39e-01
+[p=20021   10.5s] zeros: Lambda+ 74 (predicted 75), Lambda- 74 (predicted 74); source exp_sector_split/zeros_20021.json (QR + Newton)
+[p=20021   12.4s] P2 plus : 74 zeros, one-to-one True; pred(exact E)/measured over 40 zeros with 1e-10<|dev|<1e-3: min 0.9973 median 1.0000 max 1.0034
+[p=20021   12.4s]     Bessel form: predK/measured median 1.000, IQR 0.561..1.000, |log10 ratio| <= 0.3 for 60/74
+[p=20021   12.4s]     front at 1e-08: measured 2.4425525185424823 | exact-E prediction 2.4425525185424823 | Bessel prediction 2.4425525185424823
+[p=20021   12.4s]     front at 1e-06: measured 6.500081445078957 | exact-E prediction 6.500081445078957 | Bessel prediction 6.500081445078957
+[p=20021   12.4s]     front at 0.0001: measured 11.87747114242531 | exact-E prediction 11.87747114242531 | Bessel prediction 11.87747114242531
+[p=20021   12.4s]     front at 0.001: measured 15.131094272057545 | exact-E prediction 15.131094272057545 | Bessel prediction 15.131094272057545
+[p=20021   12.4s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=20021   14.3s] P2 minus: 74 zeros, one-to-one True; pred(exact E)/measured over 37 zeros with 1e-10<|dev|<1e-3: min 0.9902 median 1.0000 max 1.0076
+[p=20021   14.3s]     Bessel form: predK/measured median -0.000, IQR -0.000..0.000, |log10 ratio| <= 0.3 for 0/59
+[p=20021   14.3s]     front at 1e-08: measured 14.869964112789718 | exact-E prediction 14.869964112789718 | Bessel prediction None
+[p=20021   14.3s]     front at 1e-06: measured 19.113044382561874 | exact-E prediction 19.113044382561874 | Bessel prediction None
+[p=20021   14.3s]     front at 0.0001: measured 24.660316542964296 | exact-E prediction 24.660316542964296 | Bessel prediction None
+[p=20021   14.3s]     front at 0.001: measured 28.60417637572457 | exact-E prediction 28.60417637572457 | Bessel prediction None
+[p=20021   14.3s]     front at 0.01: measured 33.90318730797952 | exact-E prediction 33.90318730797952 | Bessel prediction None
+[p=20021   16.5s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 3.1499999999999995, Bessel 3.2099999999999995; 0.001: exact 8.87, Bessel 8.909999999999998
+[p=20021   18.8s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 0.01, Bessel 0.01; 1e-06: exact 4.929999999999999, Bessel 5.009999999999999; 0.001: exact 11.949999999999998, Bessel 12.009999999999998
+[p=20021   20.6s] |E/Phi| on [0.0, 8.2): min 6.16e-09 max 3.14e-05
+[p=20021   20.6s] |E/Phi| on [8.2, 16.5): min 3.23e-05 max 1.27e-02
+[p=20021   20.6s] |E/Phi| on [16.5, 24.7): min 8.23e-05 max 2.46e-02
+[p=20021   20.6s] |E/Phi| on [24.7, 40.6): min 9.57e-04 max 9.34e-02
+[p=20021   20.6s] done
+
+==================== main_50021.log ====================
+[p=50021    0.0s] N = 463, n0 = 464, NMAX = 214419, X = 2 pi sqrt p/108 = 13.0116, 2X = 26.0233, register front 8 sqrt p/108 = 16.567
+[p=50021    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=50021    0.0s] P3: C = g(1) e^{2X} = 51.406, k = 1.0000 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.000, on [1/5,5] = 0.000
+[p=50021    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 1.000 0.988 0.991 1.009 1.012 1.000
+[p=50021    3.1s] P1 t=  0.5 E_edge +1.2489756670e-10+4.4752352212e-22j | Lam_S(QR)-Phi rel diff 4.8e-04 | Lean 3-piece (mpmath) rel diff 1.4e-10 | |E|/|Phi| = 7.84e-13 | E_K rel diff 4.34e-09
+[p=50021    6.9s] P1 t=  4.0 E_edge +9.2751229322e-11+4.7740631492e-21j | Lam_S(QR)-Phi rel diff 7.4e-05 | Lean 3-piece (mpmath) rel diff 1.8e-10 | |E|/|Phi| = 4.26e-11 | E_K rel diff 3.48e-08
+[p=50021   12.5s] P1 t=  9.0 E_edge +2.6850388722e-11-5.1702392988e-22j | Lam_S(QR)-Phi rel diff 4.8e-07 | Lean 3-piece (mpmath) rel diff 2.2e-11 | |E|/|Phi| = 2.30e-08 | E_K rel diff 7.97e-08
+[p=50021   12.7s] P1 t= 15.0 E_edge +1.6014619280e-12+6.3314720843e-23j | Lam_S(QR)-Phi rel diff 1.6e-09 | |E|/|Phi| = 1.35e-05 | E_K rel diff 1.38e-07
+[p=50021   13.0s] P1 t= 22.0 E_edge +7.2712897093e-15-2.6415250215e-24j | Lam_S(QR)-Phi rel diff 1.7e-11 | |E|/|Phi| = 2.87e-03 | E_K rel diff 2.22e-07
+[p=50021   13.6s] P1 t= 30.0 E_edge +1.8272134088e-19-8.8363516626e-26j | Lam_S(QR)-Phi rel diff 8.2e-12 | |E|/|Phi| = 1.84e-02 | E_K rel diff 9.55e-07
+[p=50021   13.7s] zeros: Lambda+ 80 (predicted 81), Lambda- 80 (predicted 80); source exp_sector_split/zeros_50021.json (QR + Newton)
+[p=50021   16.0s] P2 plus : 80 zeros, one-to-one True; pred(exact E)/measured over 44 zeros with 1e-10<|dev|<1e-3: min 0.9977 median 1.0000 max 1.0020
+[p=50021   16.0s]     Bessel form: predK/measured median 1.000, IQR 1.000..1.000, |log10 ratio| <= 0.3 for 72/72
+[p=50021   16.0s]     front at 1e-08: measured 9.857368484193827 | exact-E prediction 9.857368484193827 | Bessel prediction 9.857368484193827
+[p=50021   16.0s]     front at 1e-06: measured 14.526155588371044 | exact-E prediction 14.526155588371044 | Bessel prediction 14.526155588371044
+[p=50021   16.0s]     front at 0.0001: measured 19.40097608789581 | exact-E prediction 19.40097608789581 | Bessel prediction 19.40097608789581
+[p=50021   16.0s]     front at 0.001: measured 24.1663419270276 | exact-E prediction 24.1663419270276 | Bessel prediction 24.1663419270276
+[p=50021   16.0s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=50021   18.4s] P2 minus: 80 zeros, one-to-one True; pred(exact E)/measured over 28 zeros with 1e-10<|dev|<1e-3: min 0.9986 median 1.0000 max 1.0001
+[p=50021   18.4s]     Bessel form: predK/measured median -0.014, IQR -0.590..-0.001, |log10 ratio| <= 0.3 for 4/28
+[p=50021   18.4s]     front at 1e-08: measured 32.9673870855496 | exact-E prediction 32.9673870855496 | Bessel prediction None
+[p=50021   18.4s]     front at 1e-06: measured 38.29495532026776 | exact-E prediction 38.29495532026776 | Bessel prediction None
+[p=50021   18.4s]     front at 0.0001: measured None | exact-E prediction None | Bessel prediction None
+[p=50021   18.4s]     front at 0.001: measured None | exact-E prediction None | Bessel prediction None
+[p=50021   18.4s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=50021   21.3s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 4.43, Bessel 4.509999999999999; 1e-06: exact 9.729999999999999, Bessel 9.809999999999999; 0.001: exact 16.269999999999996, Bessel 16.31
+[p=50021   24.1s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 6.409999999999999, Bessel 6.409999999999999; 1e-06: exact 12.409999999999998, Bessel 12.409999999999998; 0.001: exact 20.309999999999995, Bessel 20.309999999999995
+[p=50021   26.4s] |E/Phi| on [0.0, 13.0): min 7.21e-13 max 2.07e-06
+[p=50021   26.4s] |E/Phi| on [13.0, 26.0): min 2.08e-06 max 2.20e-02
+[p=50021   26.4s] |E/Phi| on [26.0, 39.0): min 2.18e-06 max 2.78e-02
+[p=50021   26.4s] |E/Phi| on [39.0, 40.6): min 8.46e-05 max 1.12e-02
+[p=50021   26.4s] done
+
+==================== main_100019.log ====================
+[p=100019    0.0s] N = 926, n0 = 927, NMAX = 148360, X = 2 pi sqrt p/108 = 18.3991, 2X = 36.7983, register front 8 sqrt p/108 = 23.427
+[p=100019    0.0s] g imaginary part max 0.0e+00 (real t)
+[p=100019    0.0s] P3: C = g(1) e^{2X} = -108.78, k = 1.0002 (read at t = 1); g one sign on [0.2, 5]: True; max |r| on [1/3,3] = 0.000, on [1/5,5] = 0.000
+[p=100019    0.0s]     h(t) t^k / C at t = 0.2, 1/3, 0.5, 2, 3, 5: 1.000 0.988 0.991 1.009 1.013 1.000
+[p=100019    4.5s] P1 t=  0.5 E_edge -4.6615348993e-15+4.0459257514e-24j | Lam_S(QR)-Phi rel diff 2.0e+01 | Lean 3-piece (mpmath) rel diff 3.3e-08 | |E|/|Phi| = 2.07e-17 | E_K rel diff 2.90e-06
+[p=100019   10.1s] P1 t=  4.0 E_edge -3.7733659481e-15+3.1254379473e-23j | Lam_S(QR)-Phi rel diff 6.2e+00 | Lean 3-piece (mpmath) rel diff 4.0e-08 | |E|/|Phi| = 1.23e-15 | E_K rel diff 2.32e-05
+[p=100019   18.0s] P1 t=  9.0 E_edge -1.5706317652e-15+1.3851613462e-23j | Lam_S(QR)-Phi rel diff 1.6e-02 | Lean 3-piece (mpmath) rel diff 1.8e-08 | |E|/|Phi| = 9.52e-13 | E_K rel diff 5.26e-05
+[p=100019   18.3s] P1 t= 15.0 E_edge -2.1976929649e-16+1.7578048214e-25j | Lam_S(QR)-Phi rel diff 2.0e-05 | |E|/|Phi| = 1.31e-09 | E_K rel diff 8.93e-05
+[p=100019   18.7s] P1 t= 22.0 E_edge -5.8072802393e-18+1.8241399851e-29j | Lam_S(QR)-Phi rel diff 1.7e-08 | |E|/|Phi| = 1.62e-06 | E_K rel diff 1.36e-04
+[p=100019   19.6s] P1 t= 30.0 E_edge -1.2256566914e-20-1.2884675607e-34j | Lam_S(QR)-Phi rel diff 1.2e-10 | |E|/|Phi| = 8.72e-04 | E_K rel diff 2.00e-04
+[p=100019   21.4s] zeros: Lambda+ 84 (predicted 85), Lambda- 84 (predicted 85); source recomputed here (QR on 8 bands, step 0.004, brentq)
+[p=100019   24.8s] P2 plus : 84 zeros, one-to-one True; pred(exact E)/measured over 44 zeros with 1e-10<|dev|<1e-3: min 0.9970 median 1.0000 max 1.0009
+[p=100019   24.8s]     Bessel form: predK/measured median 1.000, IQR 1.000..1.000, |log10 ratio| <= 0.3 for 58/58
+[p=100019   24.8s]     front at 1e-08: measured 18.956056223671 | exact-E prediction 18.956056223671 | Bessel prediction 18.956056223671
+[p=100019   24.8s]     front at 1e-06: measured 23.870547387847 | exact-E prediction 23.870547387847 | Bessel prediction 23.870547387847
+[p=100019   24.8s]     front at 0.0001: measured 29.931508761366 | exact-E prediction 29.931508761366 | Bessel prediction 29.931508761366
+[p=100019   24.8s]     front at 0.001: measured 34.214500678009 | exact-E prediction 34.214500678009 | Bessel prediction 34.214500678009
+[p=100019   24.8s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=100019   28.1s] P2 minus: 84 zeros, one-to-one True; pred(exact E)/measured over 0 zeros with 1e-10<|dev|<1e-3: min nan median nan max nan
+[p=100019   28.1s]     Bessel form: predK/measured median nan, IQR nan..nan, |log10 ratio| <= 0.3 for 0/1
+[p=100019   28.1s]     front at 1e-08: measured None | exact-E prediction None | Bessel prediction 28.897923414461
+[p=100019   28.1s]     front at 1e-06: measured None | exact-E prediction None | Bessel prediction 38.203666755901
+[p=100019   28.1s]     front at 0.0001: measured None | exact-E prediction None | Bessel prediction None
+[p=100019   28.1s]     front at 0.001: measured None | exact-E prediction None | Bessel prediction None
+[p=100019   28.1s]     front at 0.01: measured None | exact-E prediction None | Bessel prediction None
+[p=100019   32.4s] F2 sigma=0.5: first t with |F-L| > tol: 1e-09: exact 12.029999999999998, Bessel 12.109999999999998; 1e-06: exact 18.009999999999998, Bessel 18.009999999999998; 0.001: exact 25.269999999999996, Bessel 25.309999999999995
+[p=100019   36.8s] F2 sigma=1.0: first t with |F-L| > tol: 1e-09: exact 14.789999999999997, Bessel 14.809999999999997; 1e-06: exact 21.449999999999996, Bessel 21.509999999999998; 0.001: exact 30.249999999999996, Bessel 30.309999999999995
+[p=100019   39.9s] |E/Phi| on [0.0, 18.4): min 1.90e-17 max 3.62e-08
+[p=100019   39.9s] |E/Phi| on [18.4, 36.8): min 3.72e-08 max 1.88e-02
+[p=100019   39.9s] |E/Phi| on [36.8, 55.2): min 1.80e-02 max 3.39e-02
+[p=100019   39.9s] done
+
+==================== law.log ====================
+p=  5003 delta=1e-08: measured Lambda+ front 0.6875748983937299 | envelope (exact K) 0.05 | uniform asymptotic 0.05 | |L|->1 0.05 | 2X 8.23 | 8sqrt(p)/108 5.24
+p=  5003 delta=1e-06: measured Lambda+ front 0.6875748983937299 | envelope (exact K) 0.05 | uniform asymptotic 0.05 | |L|->1 0.05 | 2X 8.23 | 8sqrt(p)/108 5.24
+p=  5003 delta=0.0001: measured Lambda+ front 2.8609089766904434 | envelope (exact K) 2.5 | uniform asymptotic 2.5 | |L|->1 2.5500000000000003 | 2X 8.23 | 8sqrt(p)/108 5.24
+p=  5003 delta=0.001: measured Lambda+ front 5.341818176332176 | envelope (exact K) 5.15 | uniform asymptotic 5.1000000000000005 | |L|->1 5.050000000000001 | 2X 8.23 | 8sqrt(p)/108 5.24
+p=  5003: max rho below 2X 6.26e-03; median rho on (2X, 2X+4) 7.29e-03
+p= 10007 delta=1e-08: measured Lambda+ front 0.597528576306 | envelope (exact K) 0.05 | uniform asymptotic 0.05 | |L|->1 0.05 | 2X 11.64 | 8sqrt(p)/108 7.41
+p= 10007 delta=1e-06: measured Lambda+ front 1.745115666446 | envelope (exact K) 1.1 | uniform asymptotic 1.05 | |L|->1 0.05 | 2X 11.64 | 8sqrt(p)/108 7.41
+p= 10007 delta=0.0001: measured Lambda+ front 5.666842907581 | envelope (exact K) 5.65 | uniform asymptotic 5.6000000000000005 | |L|->1 5.6000000000000005 | 2X 11.64 | 8sqrt(p)/108 7.41
+p= 10007 delta=0.001: measured Lambda+ front 8.944187077509 | envelope (exact K) 8.35 | uniform asymptotic 8.3 | |L|->1 8.25 | 2X 11.64 | 8sqrt(p)/108 7.41
+p= 10007: max rho below 2X 5.91e-03; median rho on (2X, 2X+4) 7.71e-03
+p= 20021 delta=1e-08: measured Lambda+ front 2.4425525185424823 | envelope (exact K) 2.25 | uniform asymptotic 2.25 | |L|->1 2.3000000000000003 | 2X 16.46 | 8sqrt(p)/108 10.48
+p= 20021 delta=1e-06: measured Lambda+ front 6.500081445078957 | envelope (exact K) 6.300000000000001 | uniform asymptotic 6.25 | |L|->1 6.3500000000000005 | 2X 16.46 | 8sqrt(p)/108 10.48
+p= 20021 delta=0.0001: measured Lambda+ front 11.87747114242531 | envelope (exact K) 11.4 | uniform asymptotic 11.350000000000001 | |L|->1 11.200000000000001 | 2X 16.46 | 8sqrt(p)/108 10.48
+p= 20021 delta=0.001: measured Lambda+ front 15.131094272057545 | envelope (exact K) 14.75 | uniform asymptotic 14.65 | |L|->1 14.55 | 2X 16.46 | 8sqrt(p)/108 10.48
+p= 20021: max rho below 2X 2.21e-03; median rho on (2X, 2X+4) 2.57e-03
+p= 50021 delta=1e-08: measured Lambda+ front 9.857368484193827 | envelope (exact K) 9.75 | uniform asymptotic 9.75 | |L|->1 9.850000000000001 | 2X 26.02 | 8sqrt(p)/108 16.57
+p= 50021 delta=1e-06: measured Lambda+ front 14.526155588371044 | envelope (exact K) 14.3 | uniform asymptotic 14.3 | |L|->1 14.25 | 2X 26.02 | 8sqrt(p)/108 16.57
+p= 50021 delta=0.0001: measured Lambda+ front 19.40097608789581 | envelope (exact K) 19.400000000000002 | uniform asymptotic 19.400000000000002 | |L|->1 19.700000000000003 | 2X 26.02 | 8sqrt(p)/108 16.57
+p= 50021 delta=0.001: measured Lambda+ front 24.1663419270276 | envelope (exact K) 23.8 | uniform asymptotic 23.650000000000002 | |L|->1 23.450000000000003 | 2X 26.02 | 8sqrt(p)/108 16.57
+p= 50021: max rho below 2X 2.94e-03; median rho on (2X, 2X+4) 3.31e-03
+p=100019 delta=1e-08: measured Lambda+ front 18.956056223671 | envelope (exact K) 18.75 | uniform asymptotic 18.75 | |L|->1 18.75 | 2X 36.80 | 8sqrt(p)/108 23.43
+p=100019 delta=1e-06: measured Lambda+ front 23.870547387847 | envelope (exact K) 23.8 | uniform asymptotic 23.75 | |L|->1 23.650000000000002 | 2X 36.80 | 8sqrt(p)/108 23.43
+p=100019 delta=0.0001: measured Lambda+ front 29.931508761366 | envelope (exact K) 29.6 | uniform asymptotic 29.55 | |L|->1 29.75 | 2X 36.80 | 8sqrt(p)/108 23.43
+p=100019 delta=0.001: measured Lambda+ front 34.214500678009 | envelope (exact K) 34.0 | uniform asymptotic 33.9 | |L|->1 33.9 | 2X 36.80 | 8sqrt(p)/108 23.43
+p=100019: max rho below 2X 2.48e-03; median rho on (2X, 2X+4) 3.52e-03
+
+==================== odd.log ====================
+p=  5003 4X=16.46: Delta = c14 - c41 = -55.905 (g_odd(2) = -9.928e-07, g_even(2) = -1.839e-04); Lambda- pred/measured over 65 zeros with |dev|>1e-11: median 0.7181209608313572, IQR 0.05250400235766987..0.9883655267137246, within x2: 35
+    Lambda- front at 1e-08: measured 1.3564544109592054 | two-shell law 1.3564544109592054
+    Lambda- front at 1e-06: measured 5.767445325761914 | two-shell law 5.767445325761914
+    Lambda- front at 0.0001: measured 9.925952375386494 | two-shell law 9.925952375386494
+    Lambda- front at 0.001: measured 11.95272288594569 | two-shell law 11.95272288594569
+p= 10007 4X=23.28: Delta = c14 - c41 = -33.145 (g_odd(2) = -6.432e-10, g_even(2) = -5.518e-06); Lambda- pred/measured over 67 zeros with |dev|>1e-11: median 0.9657272026340341, IQR 0.10212011673039412..1.001094691738511, within x2: 41
+    Lambda- front at 1e-08: measured 7.278374844473 | two-shell law 7.278374844473
+    Lambda- front at 1e-06: measured 11.759422039746 | two-shell law 11.759422039746
+    Lambda- front at 0.0001: measured 16.913611804954 | two-shell law 16.913611804954
+    Lambda- front at 0.001: measured 20.219030909198 | two-shell law 20.219030909198
+p= 20021 4X=32.93: Delta = c14 - c41 = -136.51 (g_odd(2) = -1.709e-13, g_even(2) = -9.016e-09); Lambda- pred/measured over 61 zeros with |dev|>1e-11: median 0.9999712163578336, IQR 0.996704638896003..1.0001139722084644, within x2: 61
+    Lambda- front at 1e-08: measured 14.869964112789718 | two-shell law 14.869964112789718
+    Lambda- front at 1e-06: measured 19.113044382561874 | two-shell law 19.113044382561874
+    Lambda- front at 0.0001: measured 24.660316542964296 | two-shell law 24.660316542964296
+    Lambda- front at 0.001: measured 28.60417637572457 | two-shell law 28.60417637572457
+p= 50021 4X=52.05: Delta = c14 - c41 = -74.068 (g_odd(2) = -4.613e-22, g_even(2) = 1.918e-13); Lambda- pred/measured over 33 zeros with |dev|>1e-11: median 0.9999975829903451, IQR 0.9999628959003242..1.0000071196010956, within x2: 33
+    Lambda- front at 1e-08: measured 32.9673870855496 | two-shell law 32.9673870855496
+    Lambda- front at 1e-06: measured 38.29495532026776 | two-shell law 38.29495532026776
+    Lambda- front at 0.0001: measured None | two-shell law None
+    Lambda- front at 0.001: measured None | two-shell law None
+p=100019 4X=73.60: Delta = c14 - c41 = 218.07 (g_odd(2) = 5.943e-31, g_even(2) = -5.740e-19); Lambda- pred/measured over 0 zeros with |dev|>1e-11: median None, IQR None..None, within x2: 0
+    Lambda- front at 1e-08: measured None | two-shell law None
+    Lambda- front at 1e-06: measured None | two-shell law None
+    Lambda- front at 0.0001: measured None | two-shell law None
+    Lambda- front at 0.001: measured None | two-shell law None
+
+==================== verify.log ====================
+5003 g(0.4): float -1.748560901202e-04  mpmath -1.748560901202e-04  rel 4.9e-15
+5003 g(1.0): float -2.874042334901e-03  mpmath -2.874042334901e-03  rel 1.1e-14
+5003 g(2.5): float -2.902304191663e-05  mpmath -2.902304191663e-05  rel 8.9e-16
+5003 E(1+0.5i): edge-Mellin float -2.4408168521e-03-8.1735070640e-07j | Lean 3-piece mpmath -2.4408168521e-03-8.1735070640e-07j | rel 2.1e-15
+5003 E(1+6.0i): edge-Mellin float -2.8852331188e-04+7.0803360948e-07j | Lean 3-piece mpmath -2.8852331188e-04+7.0803360948e-07j | rel 2.0e-16
+5003 E(1+12.0i): edge-Mellin float 5.7191668522e-10-2.6129124816e-08j | Lean 3-piece mpmath 5.7191668522e-10-2.6129124816e-08j | rel 2.2e-14
+5003 E(1+25.0i): edge-Mellin float -5.4325774378e-16-3.5532369775e-16j | Lean 3-piece mpmath -5.4325774378e-16-3.5532369775e-16j | rel 4.5e-15
+5003 plus zero 5.341818176332: mpmath Lambda_S there: Re 2.25e-17 Im -1.09e-01 (|Lambda_S| 1.09e-01)
+5003 minus zero 5.767445325762: mpmath Lambda_S there: Re 4.91e-02 Im -4.23e-17 (|Lambda_S| 4.91e-02)
+10007 plus zero 8.326290403536: mpmath Lambda_S: Re -3.71e-15 Im 1.62e-03 (|Lambda_S| 1.62e-03)
+10007 minus zero 8.638751361335: mpmath Lambda_S: Re -8.80e-04 Im 1.96e-15 (|Lambda_S| 8.80e-04)
+Mellin of C t^-1 e^{-X(t+1/t)} at 1+3.7i: quad (-0.00111510743864 - 1.83670992316e-40j), 2C K_{s-1}(2X) (-0.00111510743864 + 0.0j)
+
+==================== leanfront.log ====================
+p=  5003 delta=1e-06: sealed-bound value at t=0: 2.17e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p=  5003 delta=0.001: sealed-bound value at t=0: 2.17e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 10007 delta=1e-06: sealed-bound value at t=0: 4.01e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 10007 delta=0.001: sealed-bound value at t=0: 4.01e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 20021 delta=1e-06: sealed-bound value at t=0: 6.18e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 20021 delta=0.001: sealed-bound value at t=0: 6.18e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 50021 delta=1e-06: sealed-bound value at t=0: 7.36e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p= 50021 delta=0.001: sealed-bound value at t=0: 7.36e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p=100019 delta=1e-06: sealed-bound value at t=0: 5.41e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p=100019 delta=0.001: sealed-bound value at t=0: 5.41e+06; certified front t = none (bound > delta already at t = 0) (true F2 front from E: see main log)
+p=1e+06 delta=1e-06: certified front none; 2X = 4 pi sqrt p/108 = 116.4; record 8 sqrt p/108 = 74.1
+p=1e+07 delta=1e-06: certified front 3.51; 2X = 4 pi sqrt p/108 = 367.9; record 8 sqrt p/108 = 234.2
+p=3e+07 delta=1e-06: certified front 23.90; 2X = 4 pi sqrt p/108 = 637.3; record 8 sqrt p/108 = 405.7
+p=1e+08 delta=1e-06: certified front 64.62; 2X = 4 pi sqrt p/108 = 1163.6; record 8 sqrt p/108 = 740.7
+p=1e+09 delta=1e-06: certified front 262.64; 2X = 4 pi sqrt p/108 = 3679.5; record 8 sqrt p/108 = 2342.4
+
+==================== lstar_line.log ====================
+zeros of Lambda_* on the line, t <= 26: 24 [1.1632, 2.2662, 4.556, 6.7985, 6.8824, 8.0397, 10.2752, 11.2492, 11.3309, 12.6016, 14.1347, 15.7046, 15.8633, 15.9944, 18.262, 18.3208, 20.3956, 20.4558, 21.022, 21.7136, 24.0401, 24.0594, 24.928, 25.0109] 39s
+
+==================== xi_grid.log ====================
+p=5003 done 218s
+p=20021 done 371s
+p=50021 done 497s
+p=10007 done 382s
+p=100019 done 896s
+
+==================== xi_pairs_20.log ====================
+p=  5003 2X=8.23 8sqrt(p)/108=5.24: Lambda_* zeros in [0.3,20] 16, Xi_p line zeros 12; C_ph = -10.776 (eta-row C = -10.783240611656993); Bessel |E_R - 2C_ph K|/|E_R| max t<X 1.7e-03, X..2X 4.5e-03
+    criterion A : off-line zeros TP 4 FP 2 FN 0
+    criterion AK: off-line zeros TP 4 FP 2 FN 0
+    criterion B : off-line zeros TP 4 FP 4 FN 0
+    criterion B4: off-line zeros TP 4 FP 4 FN 0
+    criterion C : off-line zeros TP 4 FP 4 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -5.25e-06, e_K -5.25e-06, |e|/|L*'| 2.43e-01 vs g/2 0.042, literal 7.5e+00
+    cluster [11.249, 11.331]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e +1.09e-08, e_K +1.09e-08, |e|/|L*'| 4.68e-01 vs g/2 0.041, literal 7.0e+03
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e -2.10e-11, e_K -1.35e-11, |e|/|L*'| 2.44e+00 vs g/2 0.079, literal 1.9e+07
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e -1.29e-11, e_K -1.42e-11, |e|/|L*'| 1.60e+00 vs g/2 0.066, literal 1.9e+07
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e -2.48e-13, e_K -1.45e-13, |e|/|L*'| 2.64e-01 vs g/2 0.029, literal 1.7e+08
+p= 10007 2X=11.64 8sqrt(p)/108=7.41: Lambda_* zeros in [0.3,20] 16, Xi_p line zeros 12; C_ph = -22.993 (eta-row C = -22.99268841841239); Bessel |E_R - 2C_ph K|/|E_R| max t<X 1.6e-05, X..2X 5.8e-05
+    criterion A : off-line zeros TP 4 FP 0 FN 0
+    criterion AK: off-line zeros TP 4 FP 0 FN 0
+    criterion B : off-line zeros TP 4 FP 4 FN 0
+    criterion B4: off-line zeros TP 4 FP 4 FN 0
+    criterion C : off-line zeros TP 4 FP 4 FN 0
+    cluster [6.799, 6.882]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e +1.10e-06, e_K +1.10e-06, |e|/|L*'| 5.14e-02 vs g/2 0.042, literal 3.8e-01
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -1.47e-08, e_K -1.47e-08, |e|/|L*'| 6.32e-01 vs g/2 0.041, literal 3.5e+02
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e -1.46e-11, e_K -1.46e-11, |e|/|L*'| 1.69e+00 vs g/2 0.079, literal 9.7e+05
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e -7.44e-12, e_K -7.38e-12, |e|/|L*'| 9.30e-01 vs g/2 0.066, literal 9.7e+05
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +7.27e-14, e_K +8.80e-14, |e|/|L*'| 7.95e-02 vs g/2 0.029, literal 8.7e+06
+p= 20021 2X=16.46 8sqrt(p)/108=10.48: Lambda_* zeros in [0.3,20] 16, Xi_p line zeros 14; C_ph = -15.62 (eta-row C = -15.619784529432266); Bessel |E_R - 2C_ph K|/|E_R| max t<X 7.3e-07, X..2X 1.6e-05
+    criterion A : off-line zeros TP 2 FP 0 FN 0
+    criterion AK: off-line zeros TP 2 FP 0 FN 0
+    criterion B : off-line zeros TP 2 FP 2 FN 0
+    criterion B4: off-line zeros TP 2 FP 2 FN 0
+    criterion C : off-line zeros TP 2 FP 4 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -5.40e-09, e_K -5.40e-09, |e|/|L*'| 2.53e-04 vs g/2 0.042, literal 1.5e-03
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e +4.00e-12, e_K +4.00e-12, |e|/|L*'| 1.00e-04 vs g/2 0.041, literal 1.4e+00
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +6.58e-12, e_K +6.58e-12, |e|/|L*'| 7.32e-01 vs g/2 0.079, literal 3.8e+03
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.95e-12, e_K +1.95e-12, |e|/|L*'| 2.54e-01 vs g/2 0.066, literal 3.8e+03
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +6.84e-14, e_K +6.84e-14, |e|/|L*'| 7.28e-02 vs g/2 0.029, literal 3.4e+04
+p= 50021 2X=26.02 8sqrt(p)/108=16.57: Lambda_* zeros in [0.3,20] 16, Xi_p line zeros 16; C_ph = 51.406 (eta-row C = 51.406020315448345); Bessel |E_R - 2C_ph K|/|E_R| max t<X 5.0e-09, X..2X 5.6e-09
+    criterion A : off-line zeros TP 0 FP 0 FN 0
+    criterion AK: off-line zeros TP 0 FP 0 FN 0
+    criterion B : off-line zeros TP 0 FP 0 FN 0
+    criterion B4: off-line zeros TP 0 FP 0 FN 0
+    criterion C : off-line zeros TP 0 FP 4 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -1.20e-12, e_K -1.20e-12, |e|/|L*'| 5.63e-08 vs g/2 0.042, literal 2.1e-07
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -3.76e-13, e_K -3.76e-13, |e|/|L*'| 1.63e-05 vs g/2 0.041, literal 2.0e-04
+    cluster [15.705, 15.863, 15.994]: on line 3, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +4.08e-16, e_K +4.08e-16, |e|/|L*'| 2.75e-04 vs g/2 0.079, literal 5.5e-01
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.64e-14, e_K +1.64e-14, |e|/|L*'| 1.92e-03 vs g/2 0.066, literal 5.5e-01
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +6.26e-15, e_K +6.26e-15, |e|/|L*'| 6.75e-03 vs g/2 0.029, literal 5.0e+00
+p=100019 2X=36.80 8sqrt(p)/108=23.43: Lambda_* zeros in [0.3,20] 16, Xi_p line zeros 16; C_ph = -108.78 (eta-row C = -108.77983517116493); Bessel |E_R - 2C_ph K|/|E_R| max t<X 2.4e-04, X..2X 3.7e-05
+    criterion A : off-line zeros TP 0 FP 0 FN 0
+    criterion AK: off-line zeros TP 0 FP 0 FN 0
+    criterion B : off-line zeros TP 0 FP 0 FN 0
+    criterion B4: off-line zeros TP 0 FP 0 FN 0
+    criterion C : off-line zeros TP 0 FP 0 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e +8.44e-18, e_K +8.44e-18, |e|/|L*'| 3.74e-13 vs g/2 0.042, literal 6.7e-12
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -1.34e-17, e_K -1.34e-17, |e|/|L*'| 5.78e-10 vs g/2 0.041, literal 6.2e-09
+    cluster [15.705, 15.863, 15.994]: on line 3, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +3.79e-18, e_K +3.79e-18, |e|/|L*'| 4.32e-07 vs g/2 0.079, literal 1.7e-05
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.45e-18, e_K +1.45e-18, |e|/|L*'| 1.87e-07 vs g/2 0.066, literal 1.7e-05
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e -1.45e-18, e_K -1.45e-18, |e|/|L*'| 1.56e-06 vs g/2 0.029, literal 1.6e-04
+
+==================== xi_pairs_26.log ====================
+p=  5003 2X=8.23 8sqrt(p)/108=5.24: Lambda_* zeros in [0.3,26] 24, Xi_p line zeros 16; C_ph = -10.776 (eta-row C = -10.783240611656993); Bessel |E_R - 2C_ph K|/|E_R| max t<X 1.7e-03, X..2X 4.5e-03
+    criterion A : off-line zeros TP 5 FP 3 FN 3
+    criterion AK: off-line zeros TP 5 FP 3 FN 3
+    criterion B : off-line zeros TP 7 FP 7 FN 1
+    criterion B4: off-line zeros TP 7 FP 7 FN 1
+    criterion C : off-line zeros TP 7 FP 7 FN 1
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -5.25e-06, e_K -5.25e-06, |e|/|L*'| 2.43e-01 vs g/2 0.042, literal 7.5e+00
+    cluster [11.249, 11.331]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e +1.09e-08, e_K +1.09e-08, |e|/|L*'| 4.68e-01 vs g/2 0.041, literal 7.0e+03
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e -2.10e-11, e_K -1.35e-11, |e|/|L*'| 2.44e+00 vs g/2 0.079, literal 1.9e+07
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e -1.29e-11, e_K -1.42e-11, |e|/|L*'| 1.60e+00 vs g/2 0.066, literal 1.9e+07
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e -2.48e-13, e_K -1.45e-13, |e|/|L*'| 2.64e-01 vs g/2 0.029, literal 1.7e+08
+    cluster [20.396, 20.456]: on line 1, off 1; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 20.396/20.456 gap 0.0601: H +1.68e-16, e +3.16e-14, e_K +6.38e-15, |e|/|L*'| 3.15e+00 vs g/2 0.030, literal 1.6e+10
+    cluster [21.714]: on line 0, off 1; predicted off A 0 AK 0 B 0 B4 0 C 0
+    cluster [24.04, 24.059]: on line 1, off 1; predicted off A 2 AK 0 B 2 B4 2 C 2
+        hump 24.040/24.059 gap 0.0194: H +8.72e-20, e -1.40e-16, e_K +3.11e-17, |e|/|L*'| 8.00e+00 vs g/2 0.010, literal 9.3e+12
+    cluster [24.928, 25.011]: on line 1, off 1; predicted off A 0 AK 2 B 2 B4 2 C 2
+        hump 24.928/25.011 gap 0.0829: H +3.27e-19, e +2.62e-17, e_K -5.84e-18, |e|/|L*'| 1.67e+00 vs g/2 0.041, literal 1.0e+13
+p= 10007 2X=11.64 8sqrt(p)/108=7.41: Lambda_* zeros in [0.3,26] 24, Xi_p line zeros 16; C_ph = -22.993 (eta-row C = -22.99268841841239); Bessel |E_R - 2C_ph K|/|E_R| max t<X 1.6e-05, X..2X 5.8e-05
+    criterion A : off-line zeros TP 6 FP 0 FN 2
+    criterion AK: off-line zeros TP 6 FP 0 FN 2
+    criterion B : off-line zeros TP 7 FP 7 FN 1
+    criterion B4: off-line zeros TP 7 FP 7 FN 1
+    criterion C : off-line zeros TP 7 FP 7 FN 1
+    cluster [6.799, 6.882]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e +1.10e-06, e_K +1.10e-06, |e|/|L*'| 5.14e-02 vs g/2 0.042, literal 3.8e-01
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -1.47e-08, e_K -1.47e-08, |e|/|L*'| 6.32e-01 vs g/2 0.041, literal 3.5e+02
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e -1.46e-11, e_K -1.46e-11, |e|/|L*'| 1.69e+00 vs g/2 0.079, literal 9.7e+05
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e -7.44e-12, e_K -7.38e-12, |e|/|L*'| 9.30e-01 vs g/2 0.066, literal 9.7e+05
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +7.27e-14, e_K +8.80e-14, |e|/|L*'| 7.95e-02 vs g/2 0.029, literal 8.7e+06
+    cluster [20.396, 20.456]: on line 1, off 1; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 20.396/20.456 gap 0.0601: H +1.68e-16, e +1.98e-14, e_K +2.03e-14, |e|/|L*'| 1.97e+00 vs g/2 0.030, literal 8.0e+08
+    cluster [21.022]: on line 0, off 1; predicted off A 0 AK 0 B 0 B4 0 C 0
+    cluster [24.04, 24.059]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 24.040/24.059 gap 0.0194: H +8.72e-20, e +1.51e-17, e_K +4.06e-17, |e|/|L*'| 8.65e-01 vs g/2 0.010, literal 4.6e+11
+    cluster [24.928, 25.011]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 24.928/25.011 gap 0.0829: H +3.27e-19, e -5.58e-18, e_K -1.26e-17, |e|/|L*'| 3.56e-01 vs g/2 0.041, literal 5.2e+11
+p= 20021 2X=16.46 8sqrt(p)/108=10.48: Lambda_* zeros in [0.3,26] 24, Xi_p line zeros 22; C_ph = -15.62 (eta-row C = -15.619784529432266); Bessel |E_R - 2C_ph K|/|E_R| max t<X 7.3e-07, X..2X 1.6e-05
+    criterion A : off-line zeros TP 2 FP 0 FN 0
+    criterion AK: off-line zeros TP 2 FP 0 FN 0
+    criterion B : off-line zeros TP 2 FP 8 FN 0
+    criterion B4: off-line zeros TP 2 FP 8 FN 0
+    criterion C : off-line zeros TP 2 FP 10 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -5.40e-09, e_K -5.40e-09, |e|/|L*'| 2.53e-04 vs g/2 0.042, literal 1.5e-03
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e +4.00e-12, e_K +4.00e-12, |e|/|L*'| 1.00e-04 vs g/2 0.041, literal 1.4e+00
+    cluster [15.705, 15.863, 15.994]: on line 1, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +6.58e-12, e_K +6.58e-12, |e|/|L*'| 7.32e-01 vs g/2 0.079, literal 3.8e+03
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.95e-12, e_K +1.95e-12, |e|/|L*'| 2.54e-01 vs g/2 0.066, literal 3.8e+03
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +6.84e-14, e_K +6.84e-14, |e|/|L*'| 7.28e-02 vs g/2 0.029, literal 3.4e+04
+    cluster [20.396, 20.456]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 20.396/20.456 gap 0.0601: H +1.68e-16, e +2.79e-15, e_K +2.79e-15, |e|/|L*'| 2.73e-01 vs g/2 0.030, literal 3.1e+06
+    cluster [24.04, 24.059]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 24.040/24.059 gap 0.0194: H +8.72e-20, e +9.86e-18, e_K +1.03e-17, |e|/|L*'| 5.65e-01 vs g/2 0.010, literal 1.8e+09
+    cluster [24.928, 25.011]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 24.928/25.011 gap 0.0829: H +3.27e-19, e +1.08e-18, e_K +1.03e-18, |e|/|L*'| 6.90e-02 vs g/2 0.041, literal 2.0e+09
+p= 50021 2X=26.02 8sqrt(p)/108=16.57: Lambda_* zeros in [0.3,26] 24, Xi_p line zeros 22; C_ph = 51.406 (eta-row C = 51.406020315448345); Bessel |E_R - 2C_ph K|/|E_R| max t<X 5.0e-09, X..2X 5.6e-09
+    criterion A : off-line zeros TP 2 FP 0 FN 0
+    criterion AK: off-line zeros TP 2 FP 0 FN 0
+    criterion B : off-line zeros TP 2 FP 4 FN 0
+    criterion B4: off-line zeros TP 2 FP 4 FN 0
+    criterion C : off-line zeros TP 2 FP 8 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e -1.20e-12, e_K -1.20e-12, |e|/|L*'| 5.63e-08 vs g/2 0.042, literal 2.1e-07
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -3.76e-13, e_K -3.76e-13, |e|/|L*'| 1.63e-05 vs g/2 0.041, literal 2.0e-04
+    cluster [15.705, 15.863, 15.994]: on line 3, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +4.08e-16, e_K +4.08e-16, |e|/|L*'| 2.75e-04 vs g/2 0.079, literal 5.5e-01
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.64e-14, e_K +1.64e-14, |e|/|L*'| 1.92e-03 vs g/2 0.066, literal 5.5e-01
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e +6.26e-15, e_K +6.26e-15, |e|/|L*'| 6.75e-03 vs g/2 0.029, literal 5.0e+00
+    cluster [20.396, 20.456]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 20.396/20.456 gap 0.0601: H +1.68e-16, e +1.07e-15, e_K +1.07e-15, |e|/|L*'| 1.06e-01 vs g/2 0.030, literal 4.6e+02
+    cluster [24.04, 24.059]: on line 2, off 0; predicted off A 0 AK 0 B 2 B4 2 C 2
+        hump 24.040/24.059 gap 0.0194: H +8.72e-20, e +1.62e-17, e_K +1.62e-17, |e|/|L*'| 9.31e-01 vs g/2 0.010, literal 2.6e+05
+    cluster [24.928, 25.011]: on line 0, off 2; predicted off A 2 AK 2 B 2 B4 2 C 2
+        hump 24.928/25.011 gap 0.0829: H +3.27e-19, e -2.77e-18, e_K -2.77e-18, |e|/|L*'| 1.77e-01 vs g/2 0.041, literal 2.9e+05
+p=100019 2X=36.80 8sqrt(p)/108=23.43: Lambda_* zeros in [0.3,26] 24, Xi_p line zeros 24; C_ph = -108.78 (eta-row C = -108.77983517116493); Bessel |E_R - 2C_ph K|/|E_R| max t<X 2.4e-04, X..2X 3.7e-05
+    criterion A : off-line zeros TP 0 FP 0 FN 0
+    criterion AK: off-line zeros TP 0 FP 0 FN 0
+    criterion B : off-line zeros TP 0 FP 0 FN 0
+    criterion B4: off-line zeros TP 0 FP 0 FN 0
+    criterion C : off-line zeros TP 0 FP 4 FN 0
+    cluster [6.799, 6.882]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 6.799/6.882 gap 0.0839: H -4.88e-07, e +8.44e-18, e_K +8.44e-18, |e|/|L*'| 3.74e-13 vs g/2 0.042, literal 6.7e-12
+    cluster [11.249, 11.331]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 11.249/11.331 gap 0.0817: H -4.98e-10, e -1.34e-17, e_K -1.34e-17, |e|/|L*'| 5.78e-10 vs g/2 0.041, literal 6.2e-09
+    cluster [15.705, 15.863, 15.994]: on line 3, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 15.705/15.863 gap 0.1586: H -6.19e-13, e +3.79e-18, e_K +3.79e-18, |e|/|L*'| 4.32e-07 vs g/2 0.079, literal 1.7e-05
+        hump 15.863/15.994 gap 0.1311: H +3.53e-13, e +1.45e-18, e_K +1.45e-18, |e|/|L*'| 1.87e-07 vs g/2 0.066, literal 1.7e-05
+    cluster [18.262, 18.321]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 18.262/18.321 gap 0.0589: H +1.43e-14, e -1.45e-18, e_K -1.45e-18, |e|/|L*'| 1.56e-06 vs g/2 0.029, literal 1.6e-04
+    cluster [20.396, 20.456]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 0
+        hump 20.396/20.456 gap 0.0601: H +1.68e-16, e -2.72e-19, e_K -2.72e-19, |e|/|L*'| 2.68e-05 vs g/2 0.030, literal 1.4e-02
+    cluster [24.04, 24.059]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 24.040/24.059 gap 0.0194: H +8.72e-20, e -3.13e-20, e_K -3.13e-20, |e|/|L*'| 1.79e-03 vs g/2 0.010, literal 8.3e+00
+    cluster [24.928, 25.011]: on line 2, off 0; predicted off A 0 AK 0 B 0 B4 0 C 2
+        hump 24.928/25.011 gap 0.0829: H +3.27e-19, e +1.60e-20, e_K +1.60e-20, |e|/|L*'| 1.02e-03 vs g/2 0.041, literal 9.2e+00
+
+==================== build_c.log ====================
+built
+
+==================== build_29033.log ====================
+[p=29033     7.5s] H = 2420, window N = 268, NMAX = 43080
+[p=29033    28.6s] CM cells [2277, 2326, 2383]; Eichler mass ok: True
+[p=29033    28.8s] CM pair theta series done
+[p=29033    29.1s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 269 (N = 268)
+[p=29033    29.3s] wrote rows_29033.npz
+
+==================== build_29123.log ====================
+[p=29123     7.4s] H = 2428, window N = 269, NMAX = 43240
+[p=29123    28.1s] CM cells [1566, 1567, 2227]; Eichler mass ok: True
+[p=29123    28.3s] CM pair theta series done
+[p=29123    28.6s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 270 (N = 269)
+[p=29123    28.9s] wrote rows_29123.npz
+
+==================== build_29147.log ====================
+[p=29147     6.7s] H = 2430, window N = 269, NMAX = 43240
+[p=29147    24.9s] CM cells [485, 1075, 1076]; Eichler mass ok: True
+[p=29147    25.0s] CM pair theta series done
+[p=29147    25.2s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 270 (N = 269)
+[p=29147    25.5s] wrote rows_29147.npz
+
+==================== build_29201.log ====================
+[p=29201    11.1s] H = 2434, window N = 270, NMAX = 43400
+[p=29201    37.0s] CM cells [1125, 1418, 1676]; Eichler mass ok: True
+[p=29201    37.2s] CM pair theta series done
+[p=29201    37.6s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 271 (N = 270)
+[p=29201    38.0s] wrote rows_29201.npz
+
+==================== build_29231.log ====================
+[p=29231     7.5s] H = 2437, window N = 270, NMAX = 43400
+[p=29231    29.4s] CM cells [1731, 1733, 1769]; Eichler mass ok: True
+[p=29231    29.5s] CM pair theta series done
+[p=29231    29.8s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 271 (N = 270)
+[p=29231    30.1s] wrote rows_29231.npz
+
+==================== build_29303.log ====================
+[p=29303     7.5s] H = 2443, window N = 271, NMAX = 43560
+[p=29303    28.8s] CM cells [937, 2339, 2341]; Eichler mass ok: True
+[p=29303    29.0s] CM pair theta series done
+[p=29303    29.2s] eta row: G_1(n) = 6 a_eta(n) for 1 <= n < 272 (N = 271)
+[p=29303    29.5s] wrote rows_29303.npz
+
+==================== fix_29033.log ====================
+p=29033 f=0 D-sign +1: A-independence rel. error 1.79e-18
+p=29033 f=0 D-sign -1: A-independence rel. error 1.18e-01
+p=29033 f=1 D-sign +1: A-independence rel. error 8.91e-02
+p=29033 f=1 D-sign -1: A-independence rel. error 2.99e-02
+p=29033 f=2 D-sign +1: A-independence rel. error 8.91e-02
+p=29033 f=2 D-sign -1: A-independence rel. error 2.99e-02
+chosen f = 0, D-sign +1 (error 1.8e-18); D(n) = 0 for n < 269, window N = 268
+
+==================== fix_29123.log ====================
+p=29123 f=0 D-sign +1: A-independence rel. error 8.80e-02
+p=29123 f=0 D-sign -1: A-independence rel. error 2.95e-02
+p=29123 f=1 D-sign +1: A-independence rel. error 8.80e-02
+p=29123 f=1 D-sign -1: A-independence rel. error 2.95e-02
+p=29123 f=2 D-sign +1: A-independence rel. error 5.38e-18
+p=29123 f=2 D-sign -1: A-independence rel. error 1.17e-01
+chosen f = 2, D-sign +1 (error 5.4e-18); D(n) = 0 for n < 270, window N = 269
+
+==================== fix_29147.log ====================
+p=29147 f=0 D-sign +1: A-independence rel. error 2.47e-19
+p=29147 f=0 D-sign -1: A-independence rel. error 1.17e-01
+p=29147 f=1 D-sign +1: A-independence rel. error 8.77e-02
+p=29147 f=1 D-sign -1: A-independence rel. error 2.94e-02
+p=29147 f=2 D-sign +1: A-independence rel. error 8.77e-02
+p=29147 f=2 D-sign -1: A-independence rel. error 2.94e-02
+chosen f = 0, D-sign +1 (error 2.5e-19); D(n) = 0 for n < 270, window N = 269
+
+==================== fix_29201.log ====================
+p=29201 f=0 D-sign +1: A-independence rel. error 8.71e-02
+p=29201 f=0 D-sign -1: A-independence rel. error 2.91e-02
+p=29201 f=1 D-sign +1: A-independence rel. error 8.71e-02
+p=29201 f=1 D-sign -1: A-independence rel. error 2.91e-02
+p=29201 f=2 D-sign +1: A-independence rel. error 1.80e-17
+p=29201 f=2 D-sign -1: A-independence rel. error 1.16e-01
+chosen f = 2, D-sign +1 (error 1.8e-17); D(n) = 0 for n < 271, window N = 270
+
+==================== fix_29231.log ====================
+p=29231 f=0 D-sign +1: A-independence rel. error 8.67e-02
+p=29231 f=0 D-sign -1: A-independence rel. error 2.90e-02
+p=29231 f=1 D-sign +1: A-independence rel. error 8.67e-02
+p=29231 f=1 D-sign -1: A-independence rel. error 2.90e-02
+p=29231 f=2 D-sign +1: A-independence rel. error 1.28e-17
+p=29231 f=2 D-sign -1: A-independence rel. error 1.15e-01
+chosen f = 2, D-sign +1 (error 1.3e-17); D(n) = 0 for n < 271, window N = 270
+
+==================== fix_29303.log ====================
+p=29303 f=0 D-sign +1: A-independence rel. error 7.88e-18
+p=29303 f=0 D-sign -1: A-independence rel. error 1.14e-01
+p=29303 f=1 D-sign +1: A-independence rel. error 8.59e-02
+p=29303 f=1 D-sign -1: A-independence rel. error 2.87e-02
+p=29303 f=2 D-sign +1: A-independence rel. error 8.59e-02
+p=29303 f=2 D-sign -1: A-independence rel. error 2.87e-02
+chosen f = 0, D-sign +1 (error 7.9e-18); D(n) = 0 for n < 272, window N = 271
+
+==================== c_test.log ====================
+29123 mod27 17 C -39.22436 |C|/sqrt(Nr) 2.38863
+29231 mod27 17 C -39.29702 |C|/sqrt(Nr) 2.38863
+29033 mod27 8 C 25.97627 |C|/sqrt(Nr) 1.58432
+29303 mod27 8 C -26.09677 |C|/sqrt(Nr) 1.58432
+29147 mod27 14 C 18.84643 |C|/sqrt(Nr) 1.14721
+29201 mod27 14 C -18.86388 |C|/sqrt(Nr) 1.14721

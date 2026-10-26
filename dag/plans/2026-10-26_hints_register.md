@@ -58,7 +58,11 @@ two inputs of `riemannHypothesis_of_kappaOne`).
 inside the front) combined with the pinning of the zeros to `½ + iγ`: by itself weaker than convexity; the question is
 whether it constrains the growth of the front in `p`."
 - Points at: a growth law for the front from HB + pinning (a quantitative, non-RH statement).
-- Status: **UNTESTED** (`hb_region` measured HB as data; nobody computed the front growth from it).
+- Status: **TOUCHED** NEG (was UNTESTED; `hb_region` measured HB as data) — run 2026-10-26 `front_law`, receipt `compute/receipts/2026-10-26_front_law/`: HB + pinning does not constrain the front. The front law found
+  (the level error on the η row is E(s) = 2C(p)·K_{s−1}(4π√p/108), turning point t = 4π√p/108 = 0.116√p; each sector zero moves by −Re E or −Im E over |Φ|φ′) uses no Hermite–Biehler input: on
+  Re s = 1 HB is the equality |Λ_D| = |Λ_S|, and inside the front it restates L(η)'s functional equation (`hb_region`). The growth in p comes from the window edge at norm p/108, so from the window length
+  through 2X = 4π√p/108. (If merged with the `sector_split` line, which leads with "TOUCHED (partial)": keep its leading words; its "Untested: the growth law of the level's front in p" is answered
+  here, as a law that does not use HB.)
 - Bears on: #1; R14, R15, R34; OI-fwd (the heights `H_k` any tower needs).
 
 **H3.** Tom 10-20 20:07 [73ff], TR l.481: "find the strong one.. the cert will give you hints but tis right there what do you
@@ -128,6 +132,9 @@ read"; 23:17, TR l.633: "did you now see how the zero's in the strip show up whe
 - Status: **TOUCHED** — `wigner` sweep (TEST, consistent, "RH for L(η₀) up to height 16, which was already known");
   `PhotonLightUp` is an iff (restatement); `PoleCheck` (FIX: `RenormalizedTower` was empty). Where the zeros come from, as a
   law, untested (see H11).
+- Status (added 2026-10-26, `front_law`, receipt `compute/receipts/2026-10-26_front_law/`): where the zeros come from, as a law, is now measured on the η row: the level error is the K-Bessel function E(s) = 2C(p)·K_{s−1}(4π√p/108)
+  (the Mellin transform of the edge theta), and a sector zero of the level leaves L(η)'s phase point by −Re E (Λ⁺) or −Im E (Λ⁻) divided by |Φ|φ′ (predicted/measured 0.98–1.015, median 1.0000, at five levels;
+  see H11). The "light-up" of the photon level's zeros (Ξ_p) was tested as the register's collision rule (NEG, see H10).
 - Bears on: R14, R15, R26; #1.
 
 **H10.** Tom's "zeros moving to ½" (LP l.2146, the 10-20 data) and 10-20 19:57 [73ff], TR l.478: "yeah we've exablished
@@ -136,6 +143,12 @@ alrieady at the limit it moves across off al them".
   back as p grows (LP §7.12.5).
 - Status: **TOUCHED** (data only) — `PHOTON_RESULTS.md` l.100–119; `dh_control` reproduced the close-pair grid failure (0.05 grid
   misses, 0.004 finds). No law extracted.
+- Status (added 2026-10-26, `front_law`, receipt `compute/receipts/2026-10-26_front_law/`): **NEG for the register's collision rule on Ξ_p; the decision is a sign.** The unsigned rule "the level error exceeds half the gap" (|e|/|Λ_*′| ≥ g/2, C4) gives false positives at 4 of 5 levels
+  (6.80/6.88 at 5003: |e|/|Λ_*′| = 0.24 against g/2 = 0.042, both zeros on the line; 11.25/11.33 at 10007: 0.63 against 0.041, on; 24.04/24.06 at 20021: 0.57 against 0.010, on), and "separating back as p grows" is not
+  monotone (11.25/11.33 is off at 5003 and on at 10007; 6.80/6.88 on at 5003 and off at 10007; 24.93/25.01 on at 20021 and off at 50021). A pair leaves the line only when e(t) has the sign opposite to Λ_*'s hump between the
+  two zeros and is larger than it; with e from the Bessel form this reproduces every collided cluster with no false positive or negative at 10007 (t ≤ 17.5), 20021, 50021, 100019 (t ≤ 26) and 5003 (t ≤ 16), and fails beyond
+  1.5–2 × the turning point at the smallest levels. Collisions also occur below the turning point (6.80 < 11.64 at 10007; 24.93 < 26.02 at 50021); for Ξ_p the "front" is pair-dependent. The line counts of PHOTON_RESULTS
+  reproduce (12, 14, 16 of 16).
 - Bears on: R26; #1; KappaOne (the collided pair is where a per-level `hκ` would first fail).
 
 **H11.** Session, LP §0.4 #1 (l.116–121): "Not written: the front as a function of p from the level's own data (the level error
@@ -143,13 +156,20 @@ against the zero gaps, the Gross weights, the Ward zeros) … Test: the collisio
 front against the measured one". Also the 10-20 rate table, TR l.133: `e^{−4π√p/108}` vs measured; "Front t_f ≈ 0.074√p: 5.2,
 10.5, 16.6, 23.4".
 - Points at: a quantitative front law (heights `H_k`), not RH restated.
-- Status: **UNTESTED** (three measured points; `Front.zero_free_below_front` is a √q bound in the OpenAI tree only).
+- Status: **TOUCHED** (partial; was UNTESTED) — run 2026-10-26 `front_law`, receipt `compute/receipts/2026-10-26_front_law/`: the collision reading is NEG (see H10) and the front law is TEST. "Front t_f ≈ 0.074√p: 5.2, 10.5, 16.6, 23.4" is a formula (8√p/108, from
+  the heuristic ‖1/Γ‖ ≈ e^{π|t|/2} times the rate, `Front.lean` l.15–17, where `hrate` is a hypothesis), never a measurement, and it is the tangent 1 − (π/2)u of the true law at u = t/2X = 0. The law: E(s) = Λ_S − Φ is the Mellin transform
+  of the edge theta g = θ_S − 6θ_target (exact, the sealed `F_sub_L_eq`), g(t) = C t⁻¹e^{−X(t+1/t)}, X = 2π√p/108, so E(s) = 2C(p)·K_{s−1}(4π√p/108) (to 4e−4 / 6e−6 / 2e−7 / 1e−6 below 2X at 5003 / 10007 / 20021 / 50021); the error is
+  evanescent below the turning point t = 4π√p/108 = 0.116√p (exp(−2X·G(t/2X)), G(u) = √(1−u²) − u·arccos u), stops growing above it (the first-order displacement ρ = 2|C||K_{it}(2X)|/(|Φ|φ′) has median 2.6–7.7e−3 on (2X, 2X+4) at the five levels), and at t = 0.0741√p the true relative error is still about e^{−0.42X}, not 1. Every Λ⁺ front at δ = 1e−8…1e−3
+  and the F2 fronts are reproduced, including the new levels 10007 and 100019; C(p) by p mod 27 was predicted at six unseen levels to 5 digits. Three different fronts had been joined (F1 the formula, F2 forward_zeros' |F − L| ≥ ε, F3 the sector-zero
+  displacement); F2 and F3 are functionals of the one quantity E. **Untested:** c_jm, κ and the sign of C from the quaternion lattice (H79); heights above t = 40; any Lean statement of the law; the front against the hiding radius (H12).
 - Bears on: #1; R15, R26; PreTower (heights).
 
 **H12.** Session, LP l.2147: the levels "can't fake a failure of the wall": collisions happen above the front, where
 `hidden_zero_le` hides them.
 - Points at: the coupling of the front and the hiding radius (`γ² ≥ (β − 5/6)² + (β − ½) log N`).
 - Status: **UNTESTED** (a reading; no computation of the two against each other).
+- Observation (added 2026-10-26, `front_law`, receipt `compute/receipts/2026-10-26_front_law/`; not run): the front against the hiding radius was not computed. What the run adds to the premise: for Ξ_p collisions also occur below the Bessel turning point (6.80 < 11.64 at 10007; 24.93 < 26.02 at 50021), so
+  "collisions happen above the front" holds for no single curve in p; the status stays UNTESTED.
 - Bears on: #1; R13, R26.
 
 **H13.** Audit 10-26, LP l.3259–3260: "the archimedean transfer has to be stated on the strip or below the front"; and
@@ -703,7 +723,9 @@ mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`)
 LP §0.4 #1: "Not written: the front as a function of p from the level's own data (the level error against the zero gaps, the Gross
 weights, the Ward zeros) … Test: the collision condition on the cached levels, and the predicted front against the measured one".
 Tom: "zeros moving to ½"; "when the constraints tighen the zeros show up and its where nothing is". Stitch (2): HB + pinning "the
-question is whether it constrains the growth of the front in p". Untouched beyond three points.
+question is whether it constrains the growth of the front in p". Untouched beyond three points. (Run 2026-10-26, `front_law`, receipt
+`compute/receipts/2026-10-26_front_law/`: the collision rule is NEG, the front law is TEST; see H11, H10, H2, H9, H12 and H79. The "5.2, 10.5, > 20" above is not a measurement:
+5.24 and 10.48 are the formula 8√p/108, 16.57 is the same formula at 50021, and 20 is the top of the certificate box.)
 
 - **QUESTION:** Is the front (5.2, 10.5, > 20 at p = 5003, 20021, 50021) predicted by the collision condition: a level zero leaves
   the line at the first height where the level error `|R_k − L_*|` (measured rate `e^{−4π√p/108}`, TR l.133) exceeds half the gap
@@ -746,12 +768,14 @@ the pencil carries across primes).
 
 ## Counts
 
-76 hints (H1–H76), plus 6 standing method instructions (M1–M6, not counted).
-- **UNTESTED: 20** — H2, H4, H11, H12, H13, H16, H22, H23, H28, H29, H30, H35, H37, H41, H45, H49, H50, H54, H58, H76.
-- **TOUCHED: 51** — of these, 7 are "partial", with an untested core named in the entry: H3 (`hκ` per level), H8 (the condition
-  that forces; the light-up DH control), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H40 (CM points as
+77 hints (H1–H76 and H79; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted). Recounted by script on 2026-10-26 (`front_law`) against the first
+"- Status: **X**" word of every entry; H78 is on `exp/gross-waldspurger` and the total is 78 once that branch is merged. H16, H22, H35 and H58 still lead with UNTESTED on this branch (H16, H22, H35 are fixed on `exp/sector-split`, H35 also on
+`exp/fricke-parity`, H58 on `exp/gross-waldspurger`): left as written; the merged counts are to be recomputed by script.
+- **UNTESTED: 19** — H4, H12, H13, H16, H22, H23, H28, H29, H30, H35, H37, H41, H45, H49, H50, H54, H58, H76, H79.
+- **TOUCHED: 53** — of these, 8 are "partial", with an untested core named in the entry: H3 (`hκ` per level), H8 (the condition
+  that forces; the light-up DH control), H11 (the derivation of the shell coefficients, heights above 40, the front against the hiding radius), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H40 (CM points as
   elliptic terms), H42 (GW identity, ε = −1 vanishing, positivity on 𝒮_p), H55 (the level-(167) module over ℚ(√5)). H15 is
-  touched for consistency only (κ at three N); its conservation form is C1.
+  touched for consistency only (κ at three N); its conservation form is C1. H2 (NEG) and H11 moved from UNTESTED with the `front_law` run.
 - **SUPERSEDED: 5** — H39, H61, H67, H68, H75.
 - Tom's words: 66 distinct message lines of the transcript register's verbatim section (TR l. ≥ 267) are quoted in the entries
   and in M1–M6, together with his 10-24 to 10-26 words as recorded in LIVE_PROOF. Messages that are only commit orders, status
@@ -766,3 +790,17 @@ Status: **UNTESTED** in the Bridge; the thesis's own test of pentagonal frustrat
 Bears on: §0.4 (none yet), the κ-resonance test's conserved quantity (running 2026-10-26).
 **Open question for Tom (2026-10-26): "φ scalars" — if this names an object beyond the golden pair / golden levels /
 icosian photon line (H56–H58), it is not in this register; name where it lives in the thesis.**
+
+**H79 (added 2026-10-26 from the `front_law` run, receipt `compute/receipts/2026-10-26_front_law/`, on Tom's "run c4 and c5 something is missing"; a structure the run found, not a quotation of Tom).**
+The edge theta as a sum of two-sided shells; the K-Bessel front law E = 2C·K_{s−1}(4π√p/108); C(p) by p mod 27; the sign rule for collisions. On the η row of the Brandt level p ≡ 2 mod 3, the level error
+E(s) = Λ_S(s) − 6Γ(s)(√p/2π)^s L(η, s) is the Mellin transform of the edge theta g = θ_S − 6θ_target (exact: the sealed `F_sub_L_eq` rearranged), and g(t) = C t⁻¹ e^{−X(t+1/t)} with X = 2π√p/108, C and the exponent read at t = 1
+(k = 1.0000 at N ≥ 92; log-residual on [1/3, 3] 0.05 / 0.003 / 0.001 / < 1e−3 / < 1e−3 at 5003 / 10007 / 20021 / 50021 / 100019), so E(s) = 2C(p)·K_{s−1}(4π√p/108): evanescent below the turning point t = 4π√p/108 = 0.116√p, no longer growing
+above it (displacement ρ, median 2.6–7.7e−3 on (2X, 2X+4)); the record's 0.0741√p is its tangent. |C|/√(p/108) depends only on p mod 27 (1.58432 at ≡ 8, 1.14721 at ≡ 14, 2.38863 at ≡ 17, 3.5745 at ≡ 11; six unseen levels predicted to 5 digits; the sign not explained) and is the same for the
+trivial (photon) row and the η row. The W-odd channel carries the second shell pair (1, 4)/(4, 1) (Im E(1+it) = 2(c₁₄ − c₄₁) sin(t log 2) K_{it}(8π√p/108), nodes at πk/log 2 independent of p; post-hoc), an e^{−2X} remainder to the Fricke-even leading error (W1's channel
+law, H35, in the front). **Conjecture, a connection to explore (§0.4 item 8):** θ_S − 6θ_target = t⁻¹ Σ_{j,m} c_jm(p) e^{−(2π√p/108)(jt + m/t)} over shell norms 1, 4, …, equivalently Λ_level − Φ_target = Σ 2c_jm (m/j)^{(s−1)/2} K_{s−1}(4π√(jmp)/108), with
+c₁₁ = ±κ(p mod 27)·√(p/108) for every character row. Consequences: the heights H(p) a tower needs are ≈ 0.116√p·u*, not 0.074√p; the error saturates above the turning point; whether a close pair of Ξ_p collides is a sign condition, not monotone in p. Against, or not shown:
+c_jm, κ and the sign of C are measured, not derived from the quaternion lattice (the coset decomposition of O ⊃ ℤ[6ω] ⊕ ℤ[6ω]j); 5–24% residuals at N = 46; the shell set rests on one node frequency; nothing about zeros above t = 40 or about RH (the law describes how a level
+approaches its limit; pinning to an off-line zero of the limit would look the same); noted, not tested: log 4 is also the frequency of the Ward factor E₂. Lean candidates (not nodes): ∫₀^∞ t^{s−2} e^{−X(t+1/t)} dt = 2K_{s−1}(2X) (Mathlib at 0df444a not checked for Bessel K), and "edge theta within ε(t) of C t⁻¹e^{−X(t+1/t)}
+⇒ |E(s) − 2C K_{s−1}(2X)| ≤ ∫ε(t)t^{σ−1}dt", which would sharpen `norm_F_sub_L_le` from rate e^{−(π/2)√p/108} to e^{−4π√p/108}.
+Status: **UNTESTED** for the shell conjecture beyond the leading shell (the leading shell, the Bessel law, the C(p) values and the sign rule are TEST in the receipt).
+Bears on: §0.4 items 1 and 8; H11, H10, H2, H35 (the channel law); R15, R26; OI-fwd (the heights `H_k` any tower needs).
