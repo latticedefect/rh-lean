@@ -1,0 +1,140 @@
+digraph G {
+graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=1.0, splines=true, overlap=false, label="The connections between the pieces of the Riemann-hypothesis work (LIVE_PROOF.md 7.14, with the 2026-10-25 entries): typed by what kind of connection each is", labelloc=t, labeljust=l, fontsize=18, newrank=true];
+node [shape=box, style="filled,rounded", fillcolor="white", fontname="Helvetica", fontsize=11, margin="0.12,0.07", penwidth=1.2];
+edge [fontname="Helvetica", fontsize=11, arrowsize=0.8];
+subgraph cluster_0 { label="forward route to L(eta)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"RowS" [label="eta row S(n) = <P_eta, B(n) P_eta>\nand its Dirichlet/Moebius inverse\n(near-band deficit)"];
+"Aeta" [label="6*a_eta(n), n < N\n(Deuring window)"];
+"Fk" [label="forward level F_k\n[sealed: strip_tendsto]", color="#1a9850", penwidth=4.0];
+"LevelZeros" [label="zeros of the levels\n[sealed: Hurwitz local form,\nbrandt_rows_zeroFree_iff]", color="#1a9850", penwidth=4.0];
+"Leta" [label="L(eta), cubic character\nconductor 108"];
+"InvL" [label="1/L(eta): coefficients,\nvon Mangoldt = Lambda_eta,\nOpenAI's c=0 signal", color="#1a9850", penwidth=4.0, style="filled,rounded,dashed"];
+"RenormLevel" [label="renormalised level R = F + ...\n(and its inverses 1/R_k)"];
+"ZeroCount" [label="eta level's zero count\nto height 40 (39/40/41)"];
+"CollidedPairs" [label="collided pairs: an L zero next to\na Ward zero of E, above the front"];
+"Jensen" [label="Jensen polynomials J^(d,n)\nhyperbolic"];
+}
+subgraph cluster_1 { label="the dual side (Fricke, conductor)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"DualSide" [label="the level's dual side\nD(n) = <P, B(n) W P>\n(vanishes below N = p/|D|)"];
+"Fricke" [label="Fricke / Atkin-Lehner\ninvolution W = B_p(p)"];
+"Poisson" [label="Poisson dual of the\nHom lattices L_ij"];
+"CharEta2" [label="character with eta-bar^2 != 1\n(cubic orthogonality)"];
+"ConductorForm" [label="conductor form of the level\nconductor q/N0 = |D| ~ 108\n[sealed: F_eq_conductor_form]", color="#1a9850", penwidth=4.0];
+"ScatChannel" [label="level-p Eisenstein scattering\nchannel's phase correction (W1)"];
+}
+subgraph cluster_2 { label="the level explicit formula (unit 3)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"ArgPrinciple" [label="argument principle on a\nrectangle (Mathlib only)\n[sealed]", color="#1a9850", penwidth=4.0];
+"LevelExpl" [label="the level's explicit formula\n(finite-height zero sum)\n[pieces sealed; formula in waves 2-3]", color="#1a9850", penwidth=4.0, style="filled,rounded,dashed"];
+"DualRemainder" [label="the level's dual remainder\n1 + R(2-s)\n[Lambda_S != 0 left: sealed]", color="#1a9850", penwidth=4.0, style="filled,rounded,dashed"];
+"PosRemainder" [label="remainder positive on every\nwindow, uniform in p\n(= archimedean transfer W1)", color="red", penwidth=4.0, fillcolor="#ffe5e5"];
+"GrossSum" [label="Gross-weighted family sum\nSum w_f W_L(f)"];
+}
+subgraph cluster_3 { label="the kappa instrument (Weil form, pole, pencil)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"WindowForm" [label="window form Q = arch - comb\n(pole-free Weil form;\nkappa = # negative squares)"];
+"Pole" [label="the pole of zeta(s)zeta(s-1)\n(of zeta)"];
+"Photon" [label="the photon (all-ones vector)\n= Eisenstein eigenvector sigma_1(n)"];
+"PencilPi1" [label="pencil Pi_1 space (metric)\none negative direction\n[sealed: Brandt positivity]", color="#1a9850", penwidth=4.0];
+"CombTrunc" [label="comb truncated short of\nthe test functions' reach"];
+"MP" [label="Mellin-Parseval\nself-convolution of a level"];
+"SumWeil" [label="W_0 + W_eta + W_eta-bar\n(Weil form of zeta_H)"];
+}
+subgraph cluster_4 { label="the RH end: restatements and the tower"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"KappaEvery" [label="kappa(arch - comb) = 1\non every window\nRESTATEMENT (Weil criterion)", shape=box, style="striped", fillcolor="gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95", penwidth=1.6];
+"KappaOne" [label="KappaOne (ghosted form, <= 1\nnegative square) at every level\nRESTATEMENT", shape=box, style="striped", fillcolor="gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95", penwidth=1.6];
+"Cert" [label="per-level certificate:\nevery zero below the height\nis on the line"];
+"HB" [label="Hermite-Biehler domination of\nthe Fricke pair below Re s = 1\nRESTATEMENT (vacuous)", shape=box, style="striped", fillcolor="gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95", penwidth=1.6];
+"PhotonTower" [label="symmetric photon tower:\nexistence fields (PreTower)\nRESTATEMENT", shape=box, style="striped", fillcolor="gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95:gray84:gray95", penwidth=1.6];
+"RH" [label="RH\n[sealed: reduction to zeta != 0\non Re s > 1/2, the open leaf]", color="#1a9850", penwidth=4.0, style="filled,rounded,dashed"];
+}
+subgraph cluster_5 { label="photon target (OpenAI) and the pencil polynomial"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"PhotonTarget" [label="photon tower's dual correction\nand target Lambda_b"];
+"Leta0" [label="L(eta0) (conductor 3)\nL_* = L(eta0)*E"];
+"PencilPoly" [label="pencil polynomial 1 - t x + n x^2\n= local Euler/Hecke factor,\nWard factor E"];
+"LevelDet" [label="level determinant\ndet(I - u B_q + q u^2)"];
+"EichlerSelberg" [label="Eichler-Selberg weight-k\nelliptic weights;\nRamanujan range t^2 < 4n"];
+"LeeYang" [label="roots on |p^(1/2-s)| = 1\n(Lee-Yang, GraphRH)"];
+}
+subgraph cluster_6 { label="archimedean side"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"ArchWeight" [label="Weil archimedean weight\n(level's factor X^s Gamma(s))"];
+"RS" [label="Riemann-Siegel phase velocity\n2 theta' + log pi"];
+"Throat" [label="throat measure |Gamma(1/4+it/2)|^2\n(Fourier side 1/sqrt(cosh))"];
+"HeatMellin" [label="Mellin transform of the\ndilated heat state"];
+}
+subgraph cluster_7 { label="probe, golden, de Bruijn-Newman"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"Golden" [label="golden / pentagonal / quasicrystal\nstructures (Q(zeta_5), E8->H4,\ngolden Hecke block)"];
+"Probe" [label="OpenAI's probe\n(every length free)"];
+"ThetaStar" [label="theta* ~ 0.8749571\n(OpenAI's 7/8)"];
+"DBN" [label="de Bruijn-Newman\nLambda <= 9/128"];
+}
+"DualSide" -> "Fricke" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 1 ", tooltip="dual side equals Fricke involution acting by x -> -x"];
+"Poisson" -> "Fricke" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 2 ", tooltip="Poisson dual of each lattice is Fricke partner; exact, 225 pairs"];
+"PhotonTarget" -> "Leta0" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 3 ", tooltip="photon dual correction equals L(eta0,s-1) times conductor power"];
+"RenormLevel" -> "Leta0" [color="darkorange", style=dashed, penwidth=2.2, fontcolor="darkorange", label=" 4 ", tooltip="renormalised level tends to L_*; tower existence carries a sorry"];
+"ZeroCount" -> "ConductorForm" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 5 ", tooltip="eta level zero count matches conductor 108, not p"];
+"DualSide" -> "ConductorForm" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 6 ", tooltip="D vanishing gives conductor |D| form (proved); its remainder open"];
+"ScatChannel" -> "ConductorForm" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 7 ", tooltip="scattering channel phase correction is its own conductor divergence"];
+"DualSide" -> "CharEta2" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 8 ", tooltip="D vanishes on the window iff eta-bar^2 != 1"];
+"DualSide" -> "Photon" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 9 ", tooltip="cancelled dual leaves no real-character weight; zeta comes from photon"];
+"RowS" -> "Aeta" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 10 ", tooltip="S(n) equals 6 a_eta(n) for every n below N"];
+"RowS" -> "InvL" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 11 ", tooltip="Dirichlet inverse of the row on the window is 1/L(eta)"];
+"RowS" -> "InvL" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 12 ", tooltip="Moebius-inverted eta row matches OpenAI's c=0 signal of 1/L(eta)"];
+"RenormLevel" -> "InvL" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 13 ", tooltip="inverses 1/R_k on Re s=3 tend to 1/L(eta)"];
+"Fk" -> "Leta" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 14 ", tooltip="F_k tends to L(eta) locally uniformly on Re s > 1/2"];
+"LevelZeros" -> "Leta" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 15 ", tooltip="each level zero is near an L(eta) zero or above front"];
+"Photon" -> "Pole" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 16 ", tooltip="photon is the Eisenstein vector; pole of zeta(s)zeta(s-1)"];
+"Photon" -> "PencilPi1" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 17 ", tooltip="photon is the pencil metric's one negative direction"];
+"Pole" -> "WindowForm" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 18 ", tooltip="pole is the Weil form's one negative square; kappa 1 for zeta"];
+"KappaEvery" -> "RH" [color="black", style=dashed, penwidth=1.4, fontcolor="black", label=" 19 ", tooltip="kappa = 1 on every window iff RH (Weil criterion)"];
+"WindowForm" -> "CombTrunc" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 20 ", tooltip="kappa above RH value iff comb truncated short of reach"];
+"PencilPoly" -> "EichlerSelberg" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 21 ", tooltip="pencil polynomial generates Eichler-Selberg weights; positive range is Ramanujan"];
+"GrossSum" -> "LevelExpl" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 22 ", tooltip="Gross-weighted family sum is not the level's explicit formula"];
+"PencilPi1" -> "WindowForm" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 23 ", tooltip="no Gram correspondence between pencil space and window form"];
+"PencilPoly" -> "LeeYang" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 24 ", tooltip="Euler factor roots lie on |p^(1/2-s)|=1; Lee-Yang, GraphRH"];
+"LevelDet" -> "PencilPoly" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 25 ", tooltip="level determinant is a product of pencils (Bowen-Lanford)"];
+"LevelZeros" -> "CollidedPairs" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 26 ", tooltip="off-line zeros of finite levels are collided pairs above front"];
+"PencilPoly" -> "Leta0" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 27 ", tooltip="Ward factor E is Hecke polynomials at 2, 3; L_* = L(eta0)E"];
+"ArchWeight" -> "RS" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 28a ", tooltip="Weil archimedean weight equals Riemann-Siegel phase velocity (28a)"];
+"ArchWeight" -> "Throat" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 28b ", tooltip="Weil archimedean weight and throat measure, Fourier side positive (28b)"];
+"ArchWeight" -> "HeatMellin" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 29 ", tooltip="level's X^s Gamma(s) is Mellin of dilated heat state"];
+"PhotonTarget" -> "Leta0" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 30 ", tooltip="photon target's Lambda_b is OpenAI's completed L, conductor 3"];
+"SumWeil" -> "WindowForm" [color="black", style=dashed, penwidth=1.4, fontcolor="black", label=" 31 ", tooltip="W_0 + W_eta + W_eta-bar is Weil form of zeta_H"];
+"RowS" -> "Pole" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 32a ", tooltip="near-band deficit not paid by the pole (32a)"];
+"RowS" -> "Golden" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 32b ", tooltip="nor by golden pair, icosian line or census (32b)"];
+"Jensen" -> "Leta" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 33 ", tooltip="Jensen polynomials hyperbolic for Xi, Lambda_eta, both rows"];
+"HB" -> "RH" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 34 ", tooltip="Hermite-Biehler domination iff zero statement; vacuous as stated"];
+"Probe" -> "ThetaStar" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 35 ", tooltip="probe with every length free tops out at theta* ~ 0.875"];
+"Golden" -> "Probe" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 36 ", tooltip="Q(zeta_5) gives theta gain 1/10, no amplification"];
+"Golden" -> "Fricke" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 37 ", tooltip="golden Hecke block: eigenvalues -phi, 1/phi, Fricke-odd at 107, 167, 191"];
+"ThetaStar" -> "DBN" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 38 ", tooltip="7/8 gives |Re rho - 1/2| <= 3/8, hence Lambda <= 9/128"];
+"LeeYang" -> "DBN" [color="black", style=dashed, penwidth=1.4, fontcolor="black", label=" 39 ", tooltip="Lee-Yang, heat semigroup, symmetry: three sources of real-rootedness"];
+"Golden" -> "Aeta" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 40 ", tooltip="quasicrystals have no stated link to Deuring window or Fricke dual"];
+"MP" -> "WindowForm" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 41 ", tooltip="Mellin-Parseval self-convolution is blind to off-line zeros"];
+"ArgPrinciple" -> "LevelExpl" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 42 ", tooltip="argument principle: contour integral equals weighted zero sum (Mathlib only)"];
+"LevelExpl" -> "ConductorForm" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 43a ", tooltip="zero sum: left edge is the conductor q/N0 = |D| (43a)"];
+"LevelExpl" -> "InvL" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 43b ", tooltip="zero sum: right edge is von Mangoldt series, Lambda_eta on window (43b)"];
+"WindowForm" -> "LevelExpl" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 44 ", tooltip="finite-height window form equals its zero sum; nonnegative on the line"];
+"KappaOne" -> "Cert" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 45 ", tooltip="kappa <= 1 of ghosted window form gives zeros on the line"];
+"DualRemainder" -> "LevelExpl" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 46 ", tooltip="||R(w)|| < 1 makes Lambda_S nonzero on Re s <= Aleft"];
+"KappaOne" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 47a ", tooltip="tower with KappaOne at every level gives RH (47a)"];
+"PhotonTower" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 47b ", tooltip="PreTower data is the other input to riemannHypothesis_of_kappaOne (47b)"];
+"PosRemainder" -> "WindowForm" [style=invis];
+"DualRemainder" -> "PosRemainder" [color="red", penwidth=7, arrowsize=1.4, fontcolor="red", fontsize=13, label="6 => (OPEN)\nOPEN: refuted in the dual-remainder form\nat p = 5003 (receipt 2026-10-25);\nstrip-restricted form = the pinning\n(restatement)"];
+Legend [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" BGCOLOR="white">
+<TR><TD ALIGN="LEFT"><B>Legend</B> (edge label = row of the 7.14 table)</TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="black">T  solid black: proved in Lean, standard axioms</FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="gray35">C  solid grey: Sage/Python measurement with receipt</FONT></TD></TR>
+<TR><TD ALIGN="LEFT">P  dashed black: derivation / prose only</TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="red">N  dotted red: tested negative (no such link)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="darkorange">S  dashed orange: Lean with a sorry</FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="red"><B>thick red: the one connection not established</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT">grey hatched node: RH-equivalent in disguise ("restatement")</TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green border</B></FONT>: sealed in this repository (0.1)</TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green dashed border</B></FONT>: pieces sealed, whole not</TD></TR>
+<TR><TD ALIGN="LEFT">28a/28b, 32a/32b, 43a/43b, 47a/47b: one row, two edges</TD></TR>
+<TR><TD ALIGN="LEFT"><B>2026-10-25 receipts</B></TD></TR>
+<TR><TD ALIGN="LEFT">dh_control (TEST, positive): kappa of the window form (node "window form")<BR ALIGN="LEFT"/>sees off-line zeros inside its span's reach; DH zeros at 85.7, 114.2<BR ALIGN="LEFT"/>are out of reach of the standard spans (no information).<BR ALIGN="LEFT"/></TD></TR>
+<TR><TD ALIGN="LEFT">dual_remainder (NEG): at p = 5003 the level's own window form is<BR ALIGN="LEFT"/>indefinite (kappa 2-3); far-left zeros of Lambda_S are the cause.<BR ALIGN="LEFT"/></TD></TR>
+<TR><TD ALIGN="LEFT">KappaOne iff visible zeros on the line and simple (assessment 1):<BR ALIGN="LEFT"/>row 47's input is a restatement.<BR ALIGN="LEFT"/></TD></TR>
+</TABLE>>];
+{rank=sink; Legend}
+}
