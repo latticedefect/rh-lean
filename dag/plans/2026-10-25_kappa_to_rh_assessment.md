@@ -89,6 +89,8 @@ form and the Hecke-side form at the three levels and their difference") is this 
    formally rather than by reading. It belongs in `Refutations/` only once unit 4's definitions are ported; until then it
    is this note.
 
+2026-10-25, later: item 1's dual-remainder form tested and refuted at p = 5003 (receipt `compute/receipts/2026-10-25_dual_remainder/`, `LIVE_PROOF.md` §8, 2026-10-25): the archimedean transfer must be stated on the strip or inside the front, where it is the pinning. The level's full window form Q_level = Q_η + R_level is indefinite on both spans (κ = 3 cosine, 2 thesis; λ_min −1.5e13 and −1.5e12) because the finite level's far-left zeros (Re s down to −18.2) carry window weight up to 8.3e13; the strip-zero part alone is indefinite but shrinks with p. N = 185 and 463 were not computed.
+
 ## 5. Bottom line for the DAG
 
 The open leaf `RH.zeta_ne_zero_of_half_lt_re` stays. The κ route cannot reduce it to anything weaker than itself with the

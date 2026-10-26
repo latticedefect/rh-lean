@@ -1,0 +1,247 @@
+# log.txt: the saved logs of the run, concatenated with headers. Scratch folder of the run: exp_dual_remainder/.
+# Sections are ordered by stage (validation, far zeros, forms, contour check, analysis), not by finish time. Not a single process's stdout:
+# each section is one script's saved log.
+# Not saved by the run (numbers only in RESULTS.md): stdout of dr_strip.py, dr_zweights.py, dr_profile.py, dr_zeroside.py.
+# The command lines in the section headers are RECONSTRUCTED from each log's own first line, its argument order in the script and the
+# output file names; the run did not record them. Where a trailing argument is a script default it is shown for clarity.
+
+================================================================================
+== test_synthetic.log  <-  dr_test.py (synthetic dual with known zeros; defaults N=46 a=1.2 MF2=17)
+================================================================================
+[  12.8s] binned 2^13 vs exact right, entry (0,0): 61.22597731653696051709480296873982804201638475609641676412398011383900784651 vs 63.11601164256306158819014985647697458481747895675616783949944469836980228588, diff -1.890e+00
+  entry (0, 0): exact comb 6.311601164256e+01 | left expansion 3.997278e-02 - zero sum -6.307604e+01 = 6.311601164256e+01 | diff 2.05e-17 (zero-sum size 6.31e+01)
+  entry (1, 3): exact comb -3.671378784044e+00 | left expansion -2.999262e-03 - zero sum 3.668380e+00 = -3.671378784044e+00 | diff 1.93e-17 (zero-sum size 3.67e+00)
+[  18.3s] binned 2^15 vs exact right, entry (0,0): 62.73545197771504599399325231995427877514734899326045631867203330994465486624 vs 63.11601164256306158819014985647697458481747895675616783949944469836980228588, diff -3.806e-01
+  entry (0, 0): exact comb 6.311601164256e+01 | left expansion 3.997278e-02 - zero sum -6.307604e+01 = 6.311601164256e+01 | diff 2.05e-17 (zero-sum size 6.31e+01)
+  entry (1, 3): exact comb -3.671378784044e+00 | left expansion -2.999262e-03 - zero sum 3.668380e+00 = -3.671378784044e+00 | diff 1.93e-17 (zero-sum size 3.67e+00)
+[ 100.4s] binned 2^17 vs exact right, entry (0,0): 63.08770160114308720759072557707960595379883927983816370871630374069897969702 vs 63.11601164256306158819014985647697458481747895675616783949944469836980228588, diff -2.831e-02
+  entry (0, 0): exact comb 6.311601164256e+01 | left expansion 3.997278e-02 - zero sum -6.307604e+01 = 6.311601164256e+01 | diff 2.05e-17 (zero-sum size 6.31e+01)
+  entry (1, 3): exact comb -3.671378784044e+00 | left expansion -2.999262e-03 - zero sum 3.668380e+00 = -3.671378784044e+00 | diff 1.93e-17 (zero-sum size 3.67e+00)
+
+[exited with code 0]
+
+================================================================================
+== farzeros_5003.log  <-  dr_farzeros.py 5003 5 20 1200   (box Re w in [5,20], Im <= 1200)
+================================================================================
+[    0.1s] p=5003 N0=47: 6988 terms for the grid (tail at Re w = 5: 0.0e+00; NMAX = 7560); box [5, 20] x (0, 1200], H = 0.1
+[   53.8s] x = 7.00: 8 zeros so far, max phase step 2.70
+[  122.4s] x = 9.00: 12 zeros so far, max phase step 2.94
+[  182.6s] x = 11.00: 13 zeros so far, max phase step 2.94
+[  245.4s] x = 13.00: 16 zeros so far, max phase step 2.94
+[  321.1s] x = 15.00: 20 zeros so far, max phase step 2.94
+[  384.4s] x = 17.00: 21 zeros so far, max phase step 2.94
+[  444.7s] x = 19.00: 23 zeros so far, max phase step 2.94
+[  474.5s] zeros found: 23 (cells with winding: 23), max phase step on the grid 2.936 (must be < pi)
+[  474.5s]   w = 9.46135494 +77.914453i  <->  s = -7.46135494 -77.914453i  |P_D/D(N0) N0^-w| resid 5.6e-16
+[  474.5s]   w = 14.19763818 +145.587894i  <->  s = -12.19763818 -145.587894i  |P_D/D(N0) N0^-w| resid 8.9e-16
+[  474.5s]   w = 7.24025333 +163.688741i  <->  s = -5.24025333 -163.688741i  |P_D/D(N0) N0^-w| resid 6.0e-16
+[  474.5s]   w = 7.31941763 +221.261010i  <->  s = -5.31941763 -221.261010i  |P_D/D(N0) N0^-w| resid 1.3e-15
+[  474.5s]   w = 12.11398120 +348.596503i  <->  s = -10.11398120 -348.596503i  |P_D/D(N0) N0^-w| resid 3.4e-15
+[  474.5s]   w = 7.27894440 +381.103592i  <->  s = -5.27894440 -381.103592i  |P_D/D(N0) N0^-w| resid 3.2e-15
+[  474.5s]   w = 11.13596899 +399.115870i  <->  s = -9.13596899 -399.115870i  |P_D/D(N0) N0^-w| resid 1.5e-15
+[  474.5s]   w = 6.97919069 +438.708154i  <->  s = -4.97919069 -438.708154i  |P_D/D(N0) N0^-w| resid 3.2e-15
+[  474.5s]   w = 14.53978175 +454.865883i  <->  s = -12.53978175 -454.865883i  |P_D/D(N0) N0^-w| resid 4.0e-16
+[  474.5s]   w = 5.78546427 +457.655883i  <->  s = -3.78546427 -457.655883i  |P_D/D(N0) N0^-w| resid 1.2e-15
+[  474.5s]   w = 6.77449207 +532.615732i  <->  s = -4.77449207 -532.615732i  |P_D/D(N0) N0^-w| resid 1.1e-14
+[  474.5s]   w = 6.72426407 +545.586577i  <->  s = -4.72426407 -545.586577i  |P_D/D(N0) N0^-w| resid 1.6e-14
+[  474.5s]   w = 11.47531648 +663.996245i  <->  s = -9.47531648 -663.996245i  |P_D/D(N0) N0^-w| resid 2.1e-15
+[  474.5s]   w = 14.68931732 +706.902600i  <->  s = -12.68931732 -706.902600i  |P_D/D(N0) N0^-w| resid 4.1e-15
+[  474.5s]   w = 5.27662717 +736.871835i  <->  s = -3.27662717 -736.871835i  |P_D/D(N0) N0^-w| resid 5.9e-15
+[  474.5s]   w = 17.87102370 +759.666547i  <->  s = -15.87102370 -759.666547i  |P_D/D(N0) N0^-w| resid 8.5e-16
+[  474.5s]   w = 6.41047417 +781.633577i  <->  s = -4.41047417 -781.633577i  |P_D/D(N0) N0^-w| resid 1.1e-14
+[  474.5s]   w = 15.76528558 +976.089695i  <->  s = -13.76528558 -976.089695i  |P_D/D(N0) N0^-w| resid 4.3e-15
+[  474.5s]   w = 13.56055519 +1023.976221i  <->  s = -11.56055519 -1023.976221i  |P_D/D(N0) N0^-w| resid 5.9e-15
+[  474.5s]   w = 17.53113604 +1065.055220i  <->  s = -15.53113604 -1065.055220i  |P_D/D(N0) N0^-w| resid 5.6e-15
+[  474.5s]   w = 5.65753962 +1086.137264i  <->  s = -3.65753962 -1086.137264i  |P_D/D(N0) N0^-w| resid 1.9e-14
+[  474.5s]   w = 6.94744135 +1119.113336i  <->  s = -4.94744135 -1119.113336i  |P_D/D(N0) N0^-w| resid 2.3e-14
+[  474.5s]   w = 7.34530136 +1146.715845i  <->  s = -5.34530136 -1146.715845i  |P_D/D(N0) N0^-w| resid 1.6e-14
+[  474.5s] done
+
+================================================================================
+== farzeros_5003_hi.log  <-  dr_farzeros.py 5003 15 32 3500 0.1 1199.95   (box Re w in [15,32], Im in (1199.95, 3500]; the log's own header prints (0, 3500])
+================================================================================
+[    0.4s] p=5003 N0=47: 229 terms for the grid (tail at Re w = 15: 9.9e-13; NMAX = 7560); box [15, 32] x (0, 3500], H = 0.1
+[    9.2s] x = 17.00: 8 zeros so far, max phase step 3.14
+[   18.4s] x = 19.00: 9 zeros so far, max phase step 3.14
+[   26.7s] x = 21.00: 11 zeros so far, max phase step 3.14
+[   35.5s] x = 23.00: 11 zeros so far, max phase step 3.14
+[   43.3s] x = 25.00: 11 zeros so far, max phase step 3.14
+[   48.6s] x = 27.00: 11 zeros so far, max phase step 3.14
+[   54.1s] x = 29.00: 11 zeros so far, max phase step 3.14
+[   59.1s] x = 31.00: 11 zeros so far, max phase step 3.14
+[   61.0s] zeros found: 11 (cells with winding: 11), max phase step on the grid 3.138 (must be < pi)
+[   61.0s]   w = 16.20475934 +1287.320171i  <->  s = -14.20475934 -1287.320171i  |P_D/D(N0) N0^-w| resid 1.3e-15
+[   61.0s]   w = 15.90023644 +1379.204033i  <->  s = -13.90023644 -1379.204033i  |P_D/D(N0) N0^-w| resid 6.1e-15
+[   61.0s]   w = 16.47214687 +1595.588711i  <->  s = -14.47214687 -1595.588711i  |P_D/D(N0) N0^-w| resid 1.7e-15
+[   61.0s]   w = 16.66745772 +1651.611660i  <->  s = -14.66745772 -1651.611660i  |P_D/D(N0) N0^-w| resid 2.0e-15
+[   61.0s]   w = 17.38683350 +1901.823408i  <->  s = -15.38683350 -1901.823408i  |P_D/D(N0) N0^-w| resid 8.4e-15
+[   61.0s]   w = 16.68045688 +1962.961888i  <->  s = -14.68045688 -1962.961888i  |P_D/D(N0) N0^-w| resid 9.9e-15
+[   61.0s]   w = 15.28670980 +2501.035688i  <->  s = -13.28670980 -2501.035688i  |P_D/D(N0) N0^-w| resid 5.9e-15
+[   61.0s]   w = 16.59538021 +2582.009324i  <->  s = -14.59538021 -2582.009324i  |P_D/D(N0) N0^-w| resid 2.1e-14
+[   61.0s]   w = 15.47741206 +2801.579715i  <->  s = -13.47741206 -2801.579715i  |P_D/D(N0) N0^-w| resid 4.4e-15
+[   61.0s]   w = 20.16474634 +3108.065180i  <->  s = -18.16474634 -3108.065180i  |P_D/D(N0) N0^-w| resid 5.5e-15
+[   61.0s]   w = 19.72790549 +3414.912438i  <->  s = -17.72790549 -3414.912438i  |P_D/D(N0) N0^-w| resid 6.3e-15
+[   61.0s] done
+
+================================================================================
+== forms_5003_19.log  <-  dr_forms.py 5003 19 400 17,18,19 350   (corrected code; the trailing block is /usr/bin/time -l output)
+================================================================================
+[    0.0s] p=5003 N=46 N0=47 NMAX=7560 L=3.8286413964 MF=2^19 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 8.88e-16; 7 nonzero terms
+[    0.6s] dual: 6987 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 2162 (NMAX = 7560; 0 n beyond NMAX, all with L - lambda < 0.0000)
+[   16.5s] log series 2^17: 4.9s, max rel ball radius 8.55e-112, max|ell| 1.565e+40
+[   16.5s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:7.21e+00 0.96:7.94e+06 1.44:1.96e+12 1.91:1.73e+17 2.39:1.98e+23 2.87:7.63e+28 3.35:8.33e+33
+[   49.3s] log series 2^18: 11.3s, max rel ball radius 2.45e-112, max|ell| 1.217e+40
+[   49.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:2.09e+00 0.96:4.67e+06 1.44:4.27e+11 1.91:1.21e+17 2.39:2.81e+22 2.87:4.93e+28 3.35:3.73e+33
+[   84.4s] log series 2^19: 19.1s, max rel ball radius 5.09e-113, max|ell| 1.386e+40
+[   84.4s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:4.17e-05 0.96:3.26e+06 1.44:1.08e+11 1.91:1.63e+17 2.39:8.54e+22 2.87:3.43e+28 3.35:1.15e+34
+[  129.7s] sampled 22 functions on 2^19 + 1 points
+[  251.7s] kernels built: ['archK_128', 'archK_16', 'archK_256', 'archK_32', 'archK_64', 'archK_8', 'combD_17', 'combD_18', 'combD_19', 'gam_128', 'gam_16', 'gam_256', 'gam_32', 'gam_64', 'gam_8']
+[  529.3s] pair correlations done (157 pairs)
+[  530.7s] coarse grid 2^12: M0 and comb_eta done
+[  533.7s] coarse grid 2^13: M0 and comb_eta done
+[  533.7s] grid check 2^12 vs 2^13: comb_eta max dev 5.05e-27, M0 max dev 5.98e-27
+[  551.6s] zero sides: 39 strip zeros, 1 far zeros, 41 L(eta) zeros
+[  578.3s] truncation profile done
+[  578.4s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_dual_remainder/forms_5003_19.json
+      603.99 real       421.31 user         7.69 sys
+          6804799488  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1073416  page reclaims
+                  12  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   1  signals received
+                  17  voluntary context switches
+              324706  involuntary context switches
+            17211292  instructions retired
+            10352182  cycles elapsed
+             1212728  peak memory footprint
+
+================================================================================
+== check5_5003.log  <-  dr_check5.py forms_5003_19.json farzeros_5003_all.json 5 3500   (contour shift to Re w = 5)
+================================================================================
+p=5003 X=5: 6987 dual terms; truncation tail of the series at Re w = X: n > NMAX=7560 not available (sum |r| (n/N0)^-X over the last 10% of kept terms 6.9e-08)
+min |1 + R| on the line: 1.351e-02 at tau = 2945.77
+zeros with Re w > 5 used: 34; |ghat|^2 at tau = TAUMAX: 3.1e-24
+I_X (first 4x4):
+ [[ 26.663422 -23.373307  22.488078 -18.906943]
+ [-23.373307  24.3308   -21.983741  18.132256]
+ [ 22.488078 -21.983741  19.335243 -15.750707]
+ [-18.906943  18.132256 -15.750707  12.219122]]
+zero sum (4x4):
+ [[-2.867015e+11  2.822094e+11 -2.691268e+11  2.485890e+11]
+ [ 2.822094e+11 -2.777227e+11  2.646561e+11 -2.441444e+11]
+ [-2.691268e+11  2.646561e+11 -2.516371e+11  2.312031e+11]
+ [ 2.485890e+11 -2.441444e+11  2.312031e+11 -2.108963e+11]]
+I_X - zero sum (4x4):
+ [[ 2.867015e+11 -2.822094e+11  2.691268e+11 -2.485890e+11]
+ [-2.822094e+11  2.777227e+11 -2.646561e+11  2.441444e+11]
+ [ 2.691268e+11 -2.646561e+11  2.516371e+11 -2.312031e+11]
+ [-2.485890e+11  2.441444e+11 -2.312031e+11  2.108963e+11]]
+comb_D^rem (ii) (4x4):
+ [[ 2.866999e+11 -2.822078e+11  2.691252e+11 -2.485873e+11]
+ [-2.822078e+11  2.777211e+11 -2.646545e+11  2.441427e+11]
+ [ 2.691252e+11 -2.646545e+11  2.516354e+11 -2.312015e+11]
+ [-2.485873e+11  2.441427e+11 -2.312015e+11  2.108946e+11]]
+relative difference max over computed entries: 4.447e-06 (cosine block), 7.344e-06 (thesis block)
+runtime 88.3s
+
+================================================================================
+== analyse_5003_19.txt  <-  dr_analyse.py forms_5003_19.json zeroside_5003_farzeros_5003_all.json   (stdout; also kept as analyse_5003_19.txt)
+================================================================================
+p=5003 N=46 N0=47 L=3.828641396; comb_D^rem binning levels 2^[17, 18, 19]; log(p/108N0) = -0.0144858
+
+== span cosine (dim 16): binning error (op norm, 2^19 vs 2^18) 7.69e+8 [previous step 1.15e+9]; quadrature 1.41e-30; tol_R 7.69e+9
+   Q_eta vs pontryagin_index mp_window_46 (60 digits): max |eigenvalue diff| = 4.81e-20 (lowest 0.000301026772457 vs 0.000301026772457)
+   Q_eta                              inertia [16, 0, 0]   lam_min 0.00030102677  ||.|| 8.8789      mirror cos_w 0.7884 cos_s 0.8117
+                                      ev: 0.00030103 1.7671 3.5504 3.7839 4.5425 4.8966 5.3354 6.0192 6.1162 6.3149 6.7819 6.932 7.2259 7.5162 8.1383 8.8789
+   Q_level (ii)                       inertia [1, 14, 1]   lam_min -1.526557e+13  ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.2319e+5 -56.374 0.018695 3.4917 3.822 4.7714 5.402 5.8686 6.2415 6.5646 6.6468 10.303 139.29 1.0758e+5 4.1887e+12
+   R_level (ii)                       inertia [1, 14, 1]   lam_min -1.526557e+13  ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.232e+5 -63.207 -0.52197 -0.26406 -0.16232 -0.047095 9.0532e-5 0.0030855 0.020323 0.057432 0.25698 4.3566 132.5 1.0757e+5 4.1887e+12
+   Gamma_corr                         inertia [16, 0, 0]   lam_min 0.00075483069  ||.|| 1.0997      mirror cos_w 0.001639 cos_s 0.001687
+                                      ev: 0.00075483 0.00088323 0.0010229 0.0011985 0.0014246 0.001722 0.002124 0.0026855 0.0035032 0.0047591 0.0068314 0.010611 0.018626 0.040447 0.13687 1.0997
+   comb_D^rem (ii)                    inertia [1, 14, 1]   lam_min -4.1887243e+12 ||.|| 1.5266e+13  mirror cos_w 0.1349 cos_s 0.1389
+                                      ev: -4.1887e+12 -1.0757e+5 -132.33 -4.3505 -0.32022 -0.2039 -0.15556 0.023795 0.11405 0.19841 0.3267 0.42519 0.75051 63.042 7.232e+5 1.5266e+13
+   Q_level (i) strip+far              inertia [15, 0, 1]   lam_min -4.4308576e+8  ||.|| 4.4309e+8   mirror cos_w 0.1169 cos_s 0.1203
+                                      ev: -4.4309e+8 0.0015522 2.8849 3.641 3.8574 4.631 5.1559 5.4872 5.9986 6.1866 6.3495 6.606 6.6228 7.0705 7.6619 3.2483e+7
+   R_level (i) = (i) - Q_eta          inertia [8, 0, 8]    lam_min -4.4308576e+8  ||.|| 4.4309e+8   mirror cos_w 0.1169 cos_s 0.1203
+                                      ev: -4.4309e+8 -1.1691 -1.0604 -0.506 -0.42559 -0.26253 -0.085799 -0.039208 0.00015864 0.0034056 0.015377 0.040281 0.13717 0.26671 0.53552 3.2483e+7
+   Z strip zeros                      inertia [16, 0, 0]   lam_min 0.00030899312  ||.|| 8.0162      mirror cos_w 0.7887 cos_s 0.812
+                                      ev: 0.00030899 1.7847 3.562 3.8115 4.5849 5.0056 5.3045 5.9351 6.1678 6.2437 6.3418 6.5614 6.7547 6.9296 7.3496 8.0162
+   Z far zeros (dual json)            inertia [1, 14, 1]   lam_min -4.4308576e+8  ||.|| 4.4309e+8   mirror cos_w 0.1169 cos_s 0.1203
+                                      ev: -4.4309e+8 -6.9265e-43 -1.3312e-43 -6.9611e-44 -1.7511e-44 -1.4904e-44 -7.1344e-45 -2.6583e-45 5.0426e-46 2.3574e-45 1.1388e-44 2.0926e-44 2.9914e-44 4.5836e-44 1.959e-43 3.2483e+7
+   Z L(eta) zeros<=40                 inertia [16, 0, 0]   lam_min 0.00029546811  ||.|| 8.8083      mirror cos_w 0.7884 cos_s 0.8118
+                                      ev: 0.00029547 1.7592 3.5503 3.7839 4.5421 4.8952 5.311 6.0167 6.1155 6.2745 6.726 6.8666 7.14 7.4994 8.1282 8.8083
+   comb_D^rem (contour shift X=5)     inertia [1, 14, 1]   lam_min -4.1886094e+12 ||.|| 1.5266e+13  mirror cos_w 0.1349 cos_s 0.1389
+                                      ev: -4.1886e+12 -1.0757e+5 -132.33 -4.3505 -0.32019 -0.20388 -0.15556 0.023772 0.11407 0.19843 0.32672 0.42521 0.75052 63.042 7.232e+5 1.5266e+13
+   R_level (contour shift)            inertia [1, 14, 1]   lam_min -1.5265993e+13 ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.232e+5 -63.206 -0.52198 -0.26407 -0.16232 -0.04712 8.0236e-5 0.0030695 0.020283 0.057416 0.25698 4.3566 132.5 1.0757e+5 4.1886e+12
+   Q_level (contour shift)            inertia [1, 14, 1]   lam_min -1.5265993e+13 ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.2319e+5 -56.374 0.018684 3.4917 3.8219 4.7714 5.402 5.8686 6.2415 6.5646 6.6468 10.303 139.29 1.0758e+5 4.1886e+12
+   R(ii) - R(contour shift)           inertia [0, 16, 0]   lam_min -1258073.9     ||.|| 5.3879e+8   mirror cos_w 0.2438 cos_s 0.251
+                                      ev: -1.2581e+6 -11.705 -0.00043771 -4.2794e-5 -3.1292e-5 -1.535e-5 -3.6303e-6 -2.1136e-6 1.4069e-5 2.4533e-5 3.6823e-5 4.2058e-5 6.6455e-5 0.00055659 113.27 5.3879e+8
+   Z ext far zeros [farzeros_5003_all.json, 34] inertia [5, 5, 6]    lam_min -1.5265993e+13 ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.2367e+5 -0.23117 -9.0693e-9 -1.3697e-14 -6.5248e-26 -2.4915e-31 -1.0268e-39 1.6656e-41 7.9805e-40 3.2272e-36 2.8838e-19 1.6498e-5 30.143 1.0796e+5 4.1886e+12
+   Q_level (i) strip+ext              inertia [14, 0, 2]   lam_min -1.5265993e+13 ||.|| 1.5266e+13  mirror cos_w 0.2741 cos_s 0.2822
+                                      ev: -1.5266e+13 -7.2366e+5 0.014722 3.45 3.7862 4.5536 5.1611 5.7801 6.0946 6.437 6.5916 6.6074 7.0038 35.815 1.0796e+5 4.1886e+12
+   (ii) - (i)ext = omitted zeros      inertia [0, 16, 0]   lam_min -1257727.1     ||.|| 5.3879e+8   mirror cos_w 0.244 cos_s 0.2512
+                                      ev: -1.2577e+6 -670.76 -0.96377 -0.00015409 -4.0874e-9 -1.7121e-10 -1.0651e-11 4.3854e-12 1.4545e-11 2.0912e-11 6.9733e-11 1.6494e-10 8.9759e-8 25.212 860.01 5.3879e+8
+   R_level  ev at binning 2^17: -1.52662879e+13 -723088.422 -63.2603653 -0.521964607 -0.26408048 -0.162336967 -0.0470939321 9.05202886e-5 0.0030854091 0.0203214772 0.0574279945 0.256981784 4.33926901 132.456961 107569.925 4.18778947e+12
+   R_level  ev at binning 2^18: -1.5265879e+13 -723163.533 -63.2267886 -0.521967252 -0.264071013 -0.162325167 -0.0470944199 9.05246213e-5 0.00308546131 0.0203221682 0.0574305981 0.256980524 4.35019772 132.485243 107572.99 4.1883598e+12
+   R_level  ev at binning 2^19: -1.52655703e+13 -723195.264 -63.2068171 -0.521968055 -0.264064742 -0.162318418 -0.0470946443 9.05315277e-5 0.00308551342 0.0203226089 0.0574320159 0.256980228 4.35658614 132.502617 107574.401 4.18872435e+12
+   Q_level  ev at binning 2^17: -1.52662879e+13 -723082.362 -56.4284527 0.0186802461 3.49161971 3.82191597 4.77119339 5.40178145 5.86852073 6.24138168 6.56460749 6.6468454 10.2869852 139.24499 107575.433 4.18778947e+12
+   Q_level  ev at binning 2^18: -1.5265879e+13 -723157.473 -56.3945014 0.0186895274 3.49165879 3.82194718 4.77132022 5.4019102 5.86858623 6.24144363 6.56460886 6.64684466 10.2972992 139.273078 107578.498 4.1883598e+12
+   Q_level  ev at binning 2^19: -1.52655703e+13 -723189.203 -56.3743061 0.0186948371 3.49168099 3.82196484 4.77139266 5.40198253 5.86862316 6.24147893 6.56460957 6.64684424 10.3033382 139.290333 107579.909 4.18872435e+12
+   per-eigenvalue inertia (|lam_i| > 10 |shift_i| + 10 x quadrature floor): R_level [9, 0, 7], Q_level [13, 0, 3]
+   eigenvalue tracking 2^19 vs 2^18: max shift R 3.65e+8, Q_level 3.65e+8; inertia at 10x shift: R_level [1, 14, 1], Q_level [1, 14, 1]
+
+== span thesis (dim 6): binning error (op norm, 2^19 vs 2^18) 3.69e+8 [previous step 5.8e+8]; quadrature 1.41e-30; tol_R 3.69e+9
+   Q_eta                              inertia [6, 0, 0]    lam_min 0.00039383905  ||.|| 6.5011      mirror cos_w 0.7873 cos_s 0.8168
+                                      ev: 0.00039384 1.8788 3.56 3.7937 4.9206 6.5011
+   Q_level (ii)                       inertia [1, 4, 1]    lam_min -1.5168861e+12 ||.|| 5.4264e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44525.0 0.39816 4.0391 29.037 5.4264e+12
+   R_level (ii)                       inertia [1, 4, 1]    lam_min -1.5168861e+12 ||.|| 5.4264e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44529.0 -0.0008881 0.0056288 25.365 5.4264e+12
+   Gamma_corr                         inertia [6, 0, 0]    lam_min 0.0063542795   ||.|| 1.0935      mirror cos_w 0.01419 cos_s 0.01473
+                                      ev: 0.0063543 0.010156 0.018167 0.039627 0.13453 1.0935
+   comb_D^rem (ii)                    inertia [1, 4, 1]    lam_min -5.4263709e+12 ||.|| 5.4264e+12  mirror cos_w 0.01135 cos_s 0.01178
+                                      ev: -5.4264e+12 -25.462 -0.00025544 0.68158 44529.0 1.5169e+12
+   Q_level (i) strip+far              inertia [5, 0, 1]    lam_min -62650048.0    ||.|| 6.265e+7    mirror cos_w 0.06018 cos_s 0.06243
+                                      ev: -6.265e+7 0.0019949 3.2472 3.7145 5.0609 9.508e+6
+   R_level (i) = (i) - Q_eta          inertia [4, 0, 2]    lam_min -62650054.0    ||.|| 6.265e+7    mirror cos_w 0.06018 cos_s 0.06243
+                                      ev: -6.265e+7 -0.03648 0.00012913 0.0029563 0.017365 9.508e+6
+   Z strip zeros                      inertia [6, 0, 0]    lam_min 0.00041230742  ||.|| 6.4543      mirror cos_w 0.7874 cos_s 0.8169
+                                      ev: 0.00041231 1.9114 3.5685 3.8178 4.8468 6.4543
+   Z far zeros (dual json)            inertia [1, 4, 1]    lam_min -62650054.0    ||.|| 6.265e+7    mirror cos_w 0.06018 cos_s 0.06243
+                                      ev: -6.265e+7 -1.9888e-40 -1.4638e-43 -4.5245e-45 2.0061e-44 9.508e+6
+   Z L(eta) zeros<=40                 inertia [6, 0, 0]    lam_min 0.00039245978  ||.|| 6.482       mirror cos_w 0.7873 cos_s 0.8168
+                                      ev: 0.00039246 1.8771 3.5599 3.7934 4.9169 6.482
+   comb_D^rem (contour shift X=5)     inertia [1, 4, 1]    lam_min -5.4262855e+12 ||.|| 5.4263e+12  mirror cos_w 0.01135 cos_s 0.01178
+                                      ev: -5.4263e+12 -25.467 -0.00025639 0.68158 44529.0 1.5169e+12
+   R_level (contour shift)            inertia [1, 4, 1]    lam_min -1.5169103e+12 ||.|| 5.4263e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44529.0 -0.0008875 0.0056292 25.37 5.4263e+12
+   Q_level (contour shift)            inertia [1, 4, 1]    lam_min -1.5169103e+12 ||.|| 5.4263e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44525.0 0.39816 4.0391 29.042 5.4263e+12
+   R(ii) - R(contour shift)           inertia [0, 6, 0]    lam_min -772483.83     ||.|| 1.1042e+8   mirror cos_w 0.3256 cos_s 0.3378
+                                      ev: -7.7248e+5 -0.0092956 1.6489e-11 2.4512e-7 3.0954 1.1042e+8
+   Z ext far zeros [farzeros_5003_all.json, 34] inertia [3, 0, 3]    lam_min -1.5169103e+12 ||.|| 5.4263e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44530.0 -0.0022703 1.693e-18 25.372 5.4263e+12
+   Q_level (i) strip+ext              inertia [4, 0, 2]    lam_min -1.5169103e+12 ||.|| 5.4263e+12  mirror cos_w 0.3769 cos_s 0.391
+                                      ev: -1.5169e+12 -44527.0 0.39816 4.0391 29.039 5.4263e+12
+   (ii) - (i)ext = omitted zeros      inertia [0, 6, 0]    lam_min -772521.45     ||.|| 1.1042e+8   mirror cos_w 0.3256 cos_s 0.3378
+                                      ev: -7.7252e+5 -0.002314 1.6309e-11 1.1814e-7 4.4019 1.1042e+8
+   R_level  ev at binning 2^17: -1.51687235e+12 -44483.4448 -0.000886299113 0.0056299176 25.3655323 5.4254755e+12
+   R_level  ev at binning 2^18: -1.51688297e+12 -44513.6305 -0.000887502523 0.00562918707 25.3654316 5.42602389e+12
+   R_level  ev at binning 2^19: -1.51688608e+12 -44528.6767 -0.000888101009 0.00562882359 25.3651566 5.42637095e+12
+   Q_level  ev at binning 2^17: -1.51687235e+12 -44479.5602 0.398151649 4.03907559 29.0373033 5.4254755e+12
+   Q_level  ev at binning 2^18: -1.51688297e+12 -44509.7458 0.398154269 4.03907652 29.0371863 5.42602389e+12
+   Q_level  ev at binning 2^19: -1.51688608e+12 -44524.7921 0.398155343 4.03907698 29.0369031 5.42637095e+12
+   per-eigenvalue inertia (|lam_i| > 10 |shift_i| + 10 x quadrature floor): R_level [3, 0, 3], Q_level [4, 0, 2]
+   eigenvalue tracking 2^19 vs 2^18: max shift R 3.47e+8, Q_level 3.47e+8; inertia at 10x shift: R_level [1, 4, 1], Q_level [1, 4, 1]

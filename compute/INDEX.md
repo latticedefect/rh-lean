@@ -2,4 +2,4 @@
 
 | date | run | question | verdict | nodes | receipt |
 |---|---|---|---|---|---|
-| — | — | no runs yet | — | — | — |
+| 2026-10-25 | dual_remainder | Is the dual remainder R_level of the eta level's own explicit formula (level_explicit section B: second comb copy and Gamma-shift), as a window form on the thesis (M = 6) and cosine (M = 16) spans at p = 5003 (N = 46), positive semidefinite, so that the level's full window form Q_level = Q_eta + R_level has kappa = 0 (LIVE_PROOF 7.13 last paragraph / 7.14 'The one connection not established', dual-side form)? | **negative** | (none) | [2026-10-25_dual_remainder](receipts/2026-10-25_dual_remainder/) |

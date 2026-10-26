@@ -1,0 +1,36 @@
+[    0.0s] p=20021 N=185 N0=186 NMAX=34275 L=5.2203558250 MF=2^19 Delta=9.957e-06 PREC=640
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 1.18e-15; 23 nonzero terms
+[    1.3s] dual: 31750 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 34410 (NMAX = 34275; 134 n beyond NMAX, all with L - lambda < 0.0039)
+[   13.0s] log series 2^17: 4.1s, max rel ball radius 1.33e-183, max|ell| 4.374e+89
+[   13.0s]    |ell_j| at lambda = 0.00:6.93e-01 0.65:1.07e+08 1.31:4.13e+19 1.96:1.19e+31 2.61:6.01e+42 3.26:2.80e+54 3.92:1.50e+66 4.57:8.04e+77
+[   37.0s] log series 2^18: 9.3s, max rel ball radius 1.06e-183, max|ell| 1.272e+109
+[   37.0s]    |ell_j| at lambda = 0.00:6.93e-01 0.65:1.01e+10 1.31:7.83e+23 1.96:4.33e+37 2.61:4.76e+51 3.26:2.09e+66 3.92:4.79e+80 4.57:8.63e+94
+[   81.4s] log series 2^19: 16.0s, max rel ball radius 1.23e-183, max|ell| 1.136e+126
+[   81.4s]    |ell_j| at lambda = 0.00:6.93e-01 0.65:6.75e+11 1.31:3.38e+27 1.96:9.05e+43 2.61:3.73e+60 3.26:9.13e+76 3.92:1.44e+93 4.57:5.06e+108
+[  157.3s] sampled 22 functions on 2^19 + 1 points
+[  280.1s] kernels built: ['archK_128', 'archK_16', 'archK_256', 'archK_32', 'archK_64', 'archK_8', 'combD_17', 'combD_18', 'combD_19', 'gam_128', 'gam_16', 'gam_256', 'gam_32', 'gam_64', 'gam_8']
+[  982.4s] pair correlations done (157 pairs)
+[  988.5s] coarse grid 2^12: M0 and comb_eta done
+[ 1001.5s] coarse grid 2^13: M0 and comb_eta done
+[ 1001.5s] grid check 2^12 vs 2^13: comb_eta max dev 3.52e-23, M0 max dev 2.15e-23
+[ 1046.2s] zero sides: 41 strip zeros, 2 far zeros, 41 L(eta) zeros
+[ 1108.7s] truncation profile done
+[ 1108.8s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_dual_remainder/forms_20021_19.json
+     1147.22 real       654.49 user        16.97 sys
+          9468002304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1956790  page reclaims
+                  41  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1829  voluntary context switches
+              996100  involuntary context switches
+            17493630  instructions retired
+            12894335  cycles elapsed
+             1179960  peak memory footprint
