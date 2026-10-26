@@ -1,0 +1,41 @@
+-- GENERATED from new-physics/brandt_bridge/BrandtBridge/Theta.lean @ 406163015
+-- by skeleton subtraction (scripts/extract_decl_graph.lean + extract_sketch_info.lean spans). statement stub of BrandtBridge.Theta.ThetaAux.rate_pos as RH.Theta.ThetaAux.rate_pos (proof cut at `:=`, `by sorry`).
+-- Generator: scripts/pipeline/gen.py; config scripts/pipeline/units/unit3.json, wave <= 1 (gen.py --units unit2,unit3 --wave 1).
+-- Renaming: the source namespace prefix `BrandtBridge.Bridge.` becomes `RH.` (structure, variables, dot notation kept);
+-- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
+-- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
+import Architect
+import Definitions.Def_RH_Theta
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Order.Filter.Basic
+import Mathlib.Topology.Defs.Filter
+
+namespace RH
+
+noncomputable section
+open Filter Topology MeasureTheory Complex
+open scoped Real
+
+namespace Theta
+
+/-! ### Auxiliary analysis of the theta functions and the split Mellin integral -/
+
+namespace ThetaAux
+
+open Set
+
+@[blueprint "thm:theta-thetaaux-rate-pos"]
+lemma rate_pos {q : ℝ} (hq : 0 < q) : 0 < 2 * π / Real.sqrt q := by sorry
+
+end ThetaAux
+
+end Theta
+
+end
+
+end RH

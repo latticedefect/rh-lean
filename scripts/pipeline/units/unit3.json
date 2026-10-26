@@ -1,0 +1,1184 @@
+{
+ "unit": "unit3",
+ "source_commit": "406163015",
+ "bundles": {
+  "Def_RH_ArgumentPrinciple_Rect": {
+   "module": "ArgumentPrinciple",
+   "names": [
+    "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral",
+    "BrandtBridge.Bridge.ArgumentPrinciple.rect",
+    "BrandtBridge.Bridge.ArgumentPrinciple.openRect",
+    "BrandtBridge.Bridge.ArgumentPrinciple.bdry"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_Window": {
+   "module": "LevelExplicit",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.llc",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.urc",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.llc_re",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.llc_im",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.urc_re",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.urc_im",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.reflectFn"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_Lam": {
+   "module": "LevelExplicitEdges",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.Lam",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.hEdge"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_Qlevel": {
+   "module": "LevelExplicit",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.hPair",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_DualR": {
+   "module": "DualConductor",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.R"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_Rmaj": {
+   "module": "LeftEdge",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.Rmaj"
+   ],
+   "wave": 1
+  },
+  "Def_RH_WeilWindow_VonMangoldt": {
+   "module": "WeilWindow",
+   "names": [
+    "BrandtBridge.Bridge.WeilWindow.logC",
+    "BrandtBridge.Bridge.WeilWindow.vonMangoldtOf"
+   ],
+   "wave": 1
+  },
+  "Def_RH_WeilWindow_EtaCoeff": {
+   "module": "WeilWindow",
+   "names": [
+    "BrandtBridge.Bridge.WeilWindow.etaCoeff"
+   ],
+   "wave": 1
+  },
+  "Def_RH_CMStrip_LevelArith": {
+   "module": "LevelLogDeriv",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.levelArith",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.levelArith_apply"
+   ],
+   "wave": 2
+  },
+  "Def_RH_CMStrip_LevelInv": {
+   "module": "LevelLogDeriv",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.levelInv"
+   ],
+   "wave": 3
+  },
+  "Def_RH_CMStrip_ZerosIn": {
+   "module": "LevelExplicit",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.zerosIn"
+   ],
+   "wave": 2
+  },
+  "Def_RH_CMStrip_Aleft": {
+   "module": "LeftEdge",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripLevel.Aleft"
+   ],
+   "wave": 2
+  },
+  "Def_RH_BrandtTower_Pencil": {
+   "module": "PontryaginPencil",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.pen"
+   ],
+   "wave": 1
+  },
+  "Def_RH_BrandtTower_NegPlaneG": {
+   "module": "PontryaginPencil",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.NegPlaneG"
+   ],
+   "wave": 1
+  },
+  "Def_RH_BrandtTower_NegPlane": {
+   "module": "PontryaginPencil",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.NegPlane",
+    "BrandtBridge.Bridge.BrandtTower.NoNegPlane"
+   ],
+   "wave": 1
+  },
+  "Def_RH_BrandtTower_GramForm": {
+   "module": "PontryaginPencil",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.gramForm",
+    "BrandtBridge.Bridge.BrandtTower.matForm"
+   ],
+   "wave": 1
+  },
+  "Def_RH_KreinLanger_Ham": {
+   "module": "KreinLanger",
+   "names": [
+    "BrandtBridge.Bridge.KreinLanger.ham"
+   ],
+   "wave": 1
+  },
+  "Def_RH_KreinLanger_Kernel": {
+   "module": "KreinLanger",
+   "names": [
+    "BrandtBridge.Bridge.KreinLanger.kernelMat",
+    "BrandtBridge.Bridge.KreinLanger.kernelMatIp"
+   ],
+   "wave": 1
+  },
+  "Def_RH_KreinLanger_Realisation": {
+   "module": "KreinLanger",
+   "names": [
+    "BrandtBridge.Bridge.KreinLanger.EichlerRealisation",
+    "BrandtBridge.Bridge.KreinLanger.PencilRealisation"
+   ],
+   "wave": 1
+  }
+ },
+ "nodes": [
+  {
+   "N": 1,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.exists_factor_of_finite_divisor",
+   "rh": "RH.ArgumentPrinciple.exists_factor_of_finite_divisor",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-exists-factor-of-finite-divisor"
+  },
+  {
+   "N": 2,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_inv_sub",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_inv_sub",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-inv-sub"
+  },
+  {
+   "N": 3,
+   "src": "BrandtBridge.Bridge.BrandtTower.T_photon",
+   "rh": "RH.BrandtTower.T_photon",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-t-photon"
+  },
+  {
+   "N": 4,
+   "src": "BrandtBridge.Bridge.BrandtTower.gram_noNegPlane",
+   "rh": "RH.BrandtTower.gram_noNegPlane",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-gram-nonegplane"
+  },
+  {
+   "N": 5,
+   "src": "BrandtBridge.Bridge.BrandtTower.le_one_negEigen_of_noNegPlane",
+   "rh": "RH.BrandtTower.le_one_negEigen_of_noNegPlane",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-le-one-negeigen-of-nonegplane"
+  },
+  {
+   "N": 6,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_cusp_nonneg",
+   "rh": "RH.BrandtTower.pen_cusp_nonneg",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-pen-cusp-nonneg"
+  },
+  {
+   "N": 7,
+   "src": "BrandtBridge.Bridge.CMStrip.completed_swap",
+   "rh": "RH.CMStrip.completed_swap",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmstrip-completed-swap"
+  },
+  {
+   "N": 8,
+   "src": "BrandtBridge.Bridge.KreinLanger.T_comm_prime",
+   "rh": "RH.KreinLanger.T_comm_prime",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-t-comm-prime"
+  },
+  {
+   "N": 9,
+   "src": "BrandtBridge.Bridge.KreinLanger.eichlerRealisation_posSemidef",
+   "rh": "RH.KreinLanger.eichlerRealisation_posSemidef",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-eichlerrealisation-possemidef"
+  },
+  {
+   "N": 10,
+   "src": "BrandtBridge.Bridge.KreinLanger.kernelMatIp_stationary",
+   "rh": "RH.KreinLanger.kernelMatIp_stationary",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-kernelmatip-stationary"
+  },
+  {
+   "N": 11,
+   "src": "BrandtBridge.Bridge.KreinLanger.kernelMat_stationary",
+   "rh": "RH.KreinLanger.kernelMat_stationary",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-kernelmat-stationary"
+  },
+  {
+   "N": 12,
+   "src": "BrandtBridge.Bridge.KreinLanger.kernel_posSemidef",
+   "rh": "RH.KreinLanger.kernel_posSemidef",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-kernel-possemidef"
+  },
+  {
+   "N": 13,
+   "src": "BrandtBridge.Bridge.PencilGaps.cusp_hecke_contraction",
+   "rh": "RH.PencilGaps.cusp_hecke_contraction",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:pencilgaps-cusp-hecke-contraction"
+  },
+  {
+   "N": 14,
+   "src": "BrandtBridge.Bridge.WeilWindow.vonMangoldtOf_window",
+   "rh": "RH.WeilWindow.vonMangoldtOf_window",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:weilwindow-vonmangoldtof-window"
+  },
+  {
+   "N": 15,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.bot_mem_bdry",
+   "rh": "RH.ArgumentPrinciple.bot_mem_bdry",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-bot-mem-bdry"
+  },
+  {
+   "N": 16,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.divisor_ne_zero_of_zero",
+   "rh": "RH.ArgumentPrinciple.divisor_ne_zero_of_zero",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-divisor-ne-zero-of-zero"
+  },
+  {
+   "N": 17,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.left_mem_bdry",
+   "rh": "RH.ArgumentPrinciple.left_mem_bdry",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-left-mem-bdry"
+  },
+  {
+   "N": 18,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.openRect_eq",
+   "rh": "RH.ArgumentPrinciple.openRect_eq",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-openrect-eq"
+  },
+  {
+   "N": 19,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.openRect_subset_rect",
+   "rh": "RH.ArgumentPrinciple.openRect_subset_rect",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-openrect-subset-rect"
+  },
+  {
+   "N": 20,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_const_mul",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_const_mul",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-const-mul"
+  },
+  {
+   "N": 21,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.right_mem_bdry",
+   "rh": "RH.ArgumentPrinciple.right_mem_bdry",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-right-mem-bdry"
+  },
+  {
+   "N": 22,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.top_mem_bdry",
+   "rh": "RH.ArgumentPrinciple.top_mem_bdry",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:argumentprinciple-top-mem-bdry"
+  },
+  {
+   "N": 23,
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_add_right",
+   "rh": "RH.BrandtTower.ip_add_right",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-ip-add-right"
+  },
+  {
+   "N": 24,
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_conj",
+   "rh": "RH.BrandtTower.ip_conj",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-ip-conj"
+  },
+  {
+   "N": 25,
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_photon_photon",
+   "rh": "RH.BrandtTower.ip_photon_photon",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-ip-photon-photon"
+  },
+  {
+   "N": 26,
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_smul_right",
+   "rh": "RH.BrandtTower.ip_smul_right",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-ip-smul-right"
+  },
+  {
+   "N": 27,
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_sub_right",
+   "rh": "RH.BrandtTower.ip_sub_right",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-ip-sub-right"
+  },
+  {
+   "N": 28,
+   "src": "BrandtBridge.Bridge.BrandtTower.mass_pos",
+   "rh": "RH.BrandtTower.mass_pos",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-mass-pos"
+  },
+  {
+   "N": 29,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_add_left",
+   "rh": "RH.BrandtTower.pen_add_left",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-pen-add-left"
+  },
+  {
+   "N": 30,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_smul_left",
+   "rh": "RH.BrandtTower.pen_smul_left",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-pen-smul-left"
+  },
+  {
+   "N": 31,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_zero_left",
+   "rh": "RH.BrandtTower.pen_zero_left",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:brandttower-pen-zero-left"
+  },
+  {
+   "N": 32,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.hPair_differentiable",
+   "rh": "RH.CMStrip.StripLevel.hPair_differentiable",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-hpair-differentiable"
+  },
+  {
+   "N": 33,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.sqrtScale_ne",
+   "rh": "RH.CMStrip.StripLevel.sqrtScale_ne",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-sqrtscale-ne"
+  },
+  {
+   "N": 34,
+   "src": "BrandtBridge.Bridge.CMStrip.arith_sub_apply",
+   "rh": "RH.CMStrip.arith_sub_apply",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmstrip-arith-sub-apply"
+  },
+  {
+   "N": 35,
+   "src": "BrandtBridge.Bridge.CMStrip.coe_vonMangoldtOf",
+   "rh": "RH.CMStrip.coe_vonMangoldtOf",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmstrip-coe-vonmangoldtof"
+  },
+  {
+   "N": 36,
+   "src": "BrandtBridge.Bridge.CMWindow.Level.coeff_one",
+   "rh": "RH.CMWindow.Level.coeff_one",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:cmwindow-level-coeff-one"
+  },
+  {
+   "N": 37,
+   "src": "BrandtBridge.Bridge.KreinLanger.ham_mulVec",
+   "rh": "RH.KreinLanger.ham_mulVec",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:kreinlanger-ham-mulvec"
+  },
+  {
+   "N": 38,
+   "src": "BrandtBridge.Bridge.LocalWeil.T_pow_one",
+   "rh": "RH.LocalWeil.T_pow_one",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:localweil-t-pow-one"
+  },
+  {
+   "N": 39,
+   "src": "BrandtBridge.Bridge.LocalWeil.T_pow_zero",
+   "rh": "RH.LocalWeil.T_pow_zero",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:localweil-t-pow-zero"
+  },
+  {
+   "N": 40,
+   "src": "BrandtBridge.Bridge.LocalWeil.T_rec'",
+   "rh": "RH.LocalWeil.T_rec_nat",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:localweil-t-rec-nat"
+  },
+  {
+   "N": 41,
+   "src": "BrandtBridge.Theta.ThetaAux.a_zero",
+   "rh": "RH.Theta.ThetaAux.a_zero",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-a-zero"
+  },
+  {
+   "N": 42,
+   "src": "BrandtBridge.Theta.ThetaAux.exp_term",
+   "rh": "RH.Theta.ThetaAux.exp_term",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-exp-term"
+  },
+  {
+   "N": 43,
+   "src": "BrandtBridge.Theta.ThetaAux.mellin_indicator_Ioi_one",
+   "rh": "RH.Theta.ThetaAux.mellin_indicator_Ioi_one",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-mellin-indicator-ioi-one"
+  },
+  {
+   "N": 44,
+   "src": "BrandtBridge.Theta.ThetaAux.norm_le_sq",
+   "rh": "RH.Theta.ThetaAux.norm_le_sq",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-norm-le-sq"
+  },
+  {
+   "N": 45,
+   "src": "BrandtBridge.Theta.ThetaAux.rate_pos",
+   "rh": "RH.Theta.ThetaAux.rate_pos",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-rate-pos"
+  },
+  {
+   "N": 46,
+   "src": "BrandtBridge.Theta.ThetaAux.tail_mellin",
+   "rh": "RH.Theta.ThetaAux.tail_mellin",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-tail-mellin"
+  },
+  {
+   "N": 47,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.finite_zeros_of_isCompact",
+   "rh": "RH.ArgumentPrinciple.finite_zeros_of_isCompact",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:argumentprinciple-finite-zeros-of-iscompact"
+  },
+  {
+   "N": 48,
+   "src": "BrandtBridge.Bridge.BrandtTower.card_negEigen_le_one",
+   "rh": "RH.BrandtTower.card_negEigen_le_one",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-card-negeigen-le-one"
+  },
+  {
+   "N": 49,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_noNegPlane",
+   "rh": "RH.BrandtTower.pen_noNegPlane",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-pen-nonegplane"
+  },
+  {
+   "N": 50,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_photon",
+   "rh": "RH.BrandtTower.pen_photon",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-pen-photon"
+  },
+  {
+   "N": 51,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Lam_eq_of_Gamma_ne",
+   "rh": "RH.CMStrip.StripLevel.Lam_eq_of_Gamma_ne",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-lam-eq-of-gamma-ne"
+  },
+  {
+   "N": 52,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_LSeries_eq_neg_vonMangoldtOf",
+   "rh": "RH.CMStrip.logDeriv_LSeries_eq_neg_vonMangoldtOf",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:cmstrip-logderiv-lseries-eq-neg-vonmangoldtof"
+  },
+  {
+   "N": 53,
+   "src": "BrandtBridge.Bridge.CMWindow.Level.LSeries_ne_zero",
+   "rh": "RH.CMWindow.Level.LSeries_ne_zero",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:cmwindow-level-lseries-ne-zero"
+  },
+  {
+   "N": 54,
+   "src": "BrandtBridge.Bridge.KreinLanger.ham_cusp_bounds",
+   "rh": "RH.KreinLanger.ham_cusp_bounds",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:kreinlanger-ham-cusp-bounds"
+  },
+  {
+   "N": 55,
+   "src": "BrandtBridge.Bridge.KreinLanger.ham_photon",
+   "rh": "RH.KreinLanger.ham_photon",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:kreinlanger-ham-photon"
+  },
+  {
+   "N": 56,
+   "src": "BrandtBridge.Bridge.KreinLanger.ham_selfAdjoint_ip",
+   "rh": "RH.KreinLanger.ham_selfAdjoint_ip",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:kreinlanger-ham-selfadjoint-ip"
+  },
+  {
+   "N": 57,
+   "src": "BrandtBridge.Bridge.LocalWeil.pen_frickeOdd_nonneg",
+   "rh": "RH.LocalWeil.pen_frickeOdd_nonneg",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:localweil-pen-frickeodd-nonneg"
+  },
+  {
+   "N": 58,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_add",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_add",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-add"
+  },
+  {
+   "N": 59,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_congr",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_congr",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-congr"
+  },
+  {
+   "N": 60,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_add_right",
+   "rh": "RH.BrandtTower.pen_add_right",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-pen-add-right"
+  },
+  {
+   "N": 61,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_conj",
+   "rh": "RH.BrandtTower.pen_conj",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-pen-conj"
+  },
+  {
+   "N": 62,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_smul_right",
+   "rh": "RH.BrandtTower.pen_smul_right",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:brandttower-pen-smul-right"
+  },
+  {
+   "N": 63,
+   "src": "BrandtBridge.Bridge.CMStrip.D_zero",
+   "rh": "RH.CMStrip.D_zero",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:cmstrip-d-zero"
+  },
+  {
+   "N": 64,
+   "src": "BrandtBridge.Bridge.CMStrip.LSeriesSummable_vonMangoldtOf",
+   "rh": "RH.CMStrip.LSeriesSummable_vonMangoldtOf",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:cmstrip-lseriessummable-vonmangoldtof"
+  },
+  {
+   "N": 65,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.abscissa_levelArith_lt",
+   "rh": "RH.CMStrip.StripLevel.abscissa_levelArith_lt",
+   "level": 1,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-abscissa-levelarith-lt"
+  },
+  {
+   "N": 66,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.levelArith_one",
+   "rh": "RH.CMStrip.StripLevel.levelArith_one",
+   "level": 1,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-levelarith-one"
+  },
+  {
+   "N": 67,
+   "src": "BrandtBridge.Bridge.LocalWeil.commute_T_pow_T_pow",
+   "rh": "RH.LocalWeil.commute_T_pow_T_pow",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:localweil-commute-t-pow-t-pow"
+  },
+  {
+   "N": 68,
+   "src": "BrandtBridge.Theta.ThetaAux.mellin_theta_eq",
+   "rh": "RH.Theta.ThetaAux.mellin_theta_eq",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-mellin-theta-eq"
+  },
+  {
+   "N": 69,
+   "src": "BrandtBridge.Theta.ThetaAux.theta_bound",
+   "rh": "RH.Theta.ThetaAux.theta_bound",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-theta-bound"
+  },
+  {
+   "N": 70,
+   "src": "BrandtBridge.Theta.ThetaAux.theta_continuousOn",
+   "rh": "RH.Theta.ThetaAux.theta_continuousOn",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-theta-continuouson"
+  },
+  {
+   "N": 71,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.finite_zeros_rect",
+   "rh": "RH.ArgumentPrinciple.finite_zeros_rect",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:argumentprinciple-finite-zeros-rect"
+  },
+  {
+   "N": 72,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_mul_inv_sub",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_mul_inv_sub",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-mul-inv-sub"
+  },
+  {
+   "N": 73,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_gram_noNegPlane",
+   "rh": "RH.BrandtTower.pen_gram_noNegPlane",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:brandttower-pen-gram-nonegplane"
+  },
+  {
+   "N": 74,
+   "src": "BrandtBridge.Bridge.BrandtTower.pen_photon_neg",
+   "rh": "RH.BrandtTower.pen_photon_neg",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:brandttower-pen-photon-neg"
+  },
+  {
+   "N": 75,
+   "src": "BrandtBridge.Bridge.CMStrip.LSeriesSummable_levelInverse",
+   "rh": "RH.CMStrip.LSeriesSummable_levelInverse",
+   "level": 2,
+   "wave": 2,
+   "label": "thm:cmstrip-lseriessummable-levelinverse"
+  },
+  {
+   "N": 76,
+   "src": "BrandtBridge.Bridge.CMStrip.LSeries_dual_factor",
+   "rh": "RH.CMStrip.LSeries_dual_factor",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:cmstrip-lseries-dual-factor"
+  },
+  {
+   "N": 77,
+   "src": "BrandtBridge.Bridge.LocalWeil.T_pow_mul_T_pow",
+   "rh": "RH.LocalWeil.T_pow_mul_T_pow",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:localweil-t-pow-mul-t-pow"
+  },
+  {
+   "N": 78,
+   "src": "BrandtBridge.Bridge.LocalWeil.pen_add_photon_nonneg",
+   "rh": "RH.LocalWeil.pen_add_photon_nonneg",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:localweil-pen-add-photon-nonneg"
+  },
+  {
+   "N": 79,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.N₀_ne_zero",
+   "rh": "RH.CMStrip.StripLevel.N0_ne_zero",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-n0-ne-zero"
+  },
+  {
+   "N": 80,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.levelArith_one_ne",
+   "rh": "RH.CMStrip.StripLevel.levelArith_one_ne",
+   "level": 2,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-levelarith-one-ne"
+  },
+  {
+   "N": 81,
+   "src": "BrandtBridge.Bridge.PencilGaps.gramForm_pen_eq_matForm",
+   "rh": "RH.PencilGaps.gramForm_pen_eq_matForm",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:pencilgaps-gramform-pen-eq-matform"
+  },
+  {
+   "N": 82,
+   "src": "BrandtBridge.Theta.ThetaAux.completed_differentiable",
+   "rh": "RH.Theta.ThetaAux.completed_differentiable",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-completed-differentiable"
+  },
+  {
+   "N": 83,
+   "src": "BrandtBridge.Theta.ThetaAux.mellin_theta_split",
+   "rh": "RH.Theta.ThetaAux.mellin_theta_split",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:theta-thetaaux-mellin-theta-split"
+  },
+  {
+   "N": 84,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_mul_logDeriv_of_factor",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_mul_logDeriv_of_factor",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-mul-logderiv-of-factor"
+  },
+  {
+   "N": 85,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Lam_differentiable",
+   "rh": "RH.CMStrip.StripLevel.Lam_differentiable",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-lam-differentiable"
+  },
+  {
+   "N": 86,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.R_tendsto_zero",
+   "rh": "RH.CMStrip.StripLevel.R_tendsto_zero",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-r-tendsto-zero"
+  },
+  {
+   "N": 87,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_left_swap",
+   "rh": "RH.CMStrip.StripLevel.logDeriv_Lam_left_swap",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-logderiv-lam-left-swap"
+  },
+  {
+   "N": 88,
+   "src": "BrandtBridge.Bridge.CMStrip.completed_dual_eq_LSeries",
+   "rh": "RH.CMStrip.completed_dual_eq_LSeries",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-completed-dual-eq-lseries"
+  },
+  {
+   "N": 89,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_LSeries_dual",
+   "rh": "RH.CMStrip.logDeriv_LSeries_dual",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-logderiv-lseries-dual"
+  },
+  {
+   "N": 90,
+   "src": "BrandtBridge.Bridge.LocalWeil.orbitGram_posSemidef_of_photonFree",
+   "rh": "RH.LocalWeil.orbitGram_posSemidef_of_photonFree",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:localweil-orbitgram-possemidef-of-photonfree"
+  },
+  {
+   "N": 91,
+   "src": "BrandtBridge.Bridge.LocalWeil.pen_orbit_eq",
+   "rh": "RH.LocalWeil.pen_orbit_eq",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:localweil-pen-orbit-eq"
+  },
+  {
+   "N": 92,
+   "src": "BrandtBridge.Bridge.PencilGaps.poleFreeForm_noNegPlane_of_pencilGram",
+   "rh": "RH.PencilGaps.poleFreeForm_noNegPlane_of_pencilGram",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:pencilgaps-polefreeform-nonegplane-of-pencilgram"
+  },
+  {
+   "N": 93,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.F_eq_LSeries",
+   "rh": "RH.CMStrip.StripLevel.F_eq_LSeries",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-f-eq-lseries"
+  },
+  {
+   "N": 94,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.rectIntegral_mul_logDeriv_entire",
+   "rh": "RH.ArgumentPrinciple.rectIntegral_mul_logDeriv_entire",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:argumentprinciple-rectintegral-mul-logderiv-entire"
+  },
+  {
+   "N": 95,
+   "src": "BrandtBridge.Bridge.CMStrip.F_eq_conductor_form",
+   "rh": "RH.CMStrip.F_eq_conductor_form",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:cmstrip-f-eq-conductor-form"
+  },
+  {
+   "N": 96,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Lam_ne_zero_of_large_re",
+   "rh": "RH.CMStrip.StripLevel.Lam_ne_zero_of_large_re",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-lam-ne-zero-of-large-re"
+  },
+  {
+   "N": 97,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt",
+   "rh": "RH.CMStrip.logDeriv_F_eq_vonMangoldt",
+   "level": 4,
+   "wave": 2,
+   "label": "thm:cmstrip-logderiv-f-eq-vonmangoldt"
+  },
+  {
+   "N": 98,
+   "src": "BrandtBridge.Bridge.PencilGaps.pencilGram_card_negEigen_le_one",
+   "rh": "RH.PencilGaps.pencilGram_card_negEigen_le_one",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:pencilgaps-pencilgram-card-negeigen-le-one"
+  },
+  {
+   "N": 99,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Lam_analyticOnNhd",
+   "rh": "RH.CMStrip.StripLevel.Lam_analyticOnNhd",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-lam-analyticonnhd"
+  },
+  {
+   "N": 100,
+   "src": "BrandtBridge.Bridge.ArgumentPrinciple.two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire",
+   "rh": "RH.ArgumentPrinciple.two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:argumentprinciple-two-pi-i-inv-mul-rectintegral-mul-logderiv-entire"
+  },
+  {
+   "N": 101,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Lam_not_identically_zero",
+   "rh": "RH.CMStrip.StripLevel.Lam_not_identically_zero",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-lam-not-identically-zero"
+  },
+  {
+   "N": 102,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.boundary_zero_free",
+   "rh": "RH.CMStrip.StripLevel.boundary_zero_free",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-boundary-zero-free"
+  },
+  {
+   "N": 103,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_F_add_eta_eq",
+   "rh": "RH.CMStrip.logDeriv_F_add_eta_eq",
+   "level": 5,
+   "wave": 2,
+   "label": "thm:cmstrip-logderiv-f-add-eta-eq"
+  },
+  {
+   "N": 104,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt_levelInv",
+   "rh": "RH.CMStrip.logDeriv_F_eq_vonMangoldt_levelInv",
+   "level": 5,
+   "wave": 3,
+   "label": "thm:cmstrip-logderiv-f-eq-vonmangoldt-levelinv"
+  },
+  {
+   "N": 105,
+   "src": "BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt_window",
+   "rh": "RH.CMStrip.logDeriv_F_eq_vonMangoldt_window",
+   "level": 5,
+   "wave": 2,
+   "label": "thm:cmstrip-logderiv-f-eq-vonmangoldt-window"
+  },
+  {
+   "N": 106,
+   "src": "BrandtBridge.Bridge.FreeItems.logDeriv_F_conductor",
+   "rh": "RH.FreeItems.logDeriv_F_conductor",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:freeitems-logderiv-f-conductor"
+  },
+  {
+   "N": 107,
+   "src": "BrandtBridge.Bridge.KreinLanger.kernel_card_negEigen_le_one",
+   "rh": "RH.KreinLanger.kernel_card_negEigen_le_one",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:kreinlanger-kernel-card-negeigen-le-one"
+  },
+  {
+   "N": 108,
+   "src": "BrandtBridge.Bridge.KreinLanger.pencilRealisation_card_negEigen_le_one",
+   "rh": "RH.KreinLanger.pencilRealisation_card_negEigen_le_one",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:kreinlanger-pencilrealisation-card-negeigen-le-one"
+  },
+  {
+   "N": 109,
+   "src": "BrandtBridge.Bridge.LocalWeil.orbitGram_card_negEigen_le_one",
+   "rh": "RH.LocalWeil.orbitGram_card_negEigen_le_one",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:localweil-orbitgram-card-negeigen-le-one"
+  },
+  {
+   "N": 110,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.exists_A_le",
+   "rh": "RH.CMStrip.StripLevel.exists_A_le",
+   "level": 6,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-exists-a-le"
+  },
+  {
+   "N": 111,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.exists_rect_boundary_zero_free",
+   "rh": "RH.CMStrip.StripLevel.exists_rect_boundary_zero_free",
+   "level": 6,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-exists-rect-boundary-zero-free"
+  },
+  {
+   "N": 112,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula",
+   "rh": "RH.CMStrip.StripLevel.level_explicit_formula",
+   "level": 6,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-level-explicit-formula"
+  },
+  {
+   "N": 113,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_left",
+   "rh": "RH.CMStrip.StripLevel.logDeriv_Lam_left",
+   "level": 6,
+   "wave": 1,
+   "label": "thm:cmstrip-striplevel-logderiv-lam-left"
+  },
+  {
+   "N": 114,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_right",
+   "rh": "RH.CMStrip.StripLevel.logDeriv_Lam_right",
+   "level": 6,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-logderiv-lam-right"
+  },
+  {
+   "N": 115,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.mem_zerosIn_iff",
+   "rh": "RH.CMStrip.StripLevel.mem_zerosIn_iff",
+   "level": 6,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-mem-zerosin-iff"
+  },
+  {
+   "N": 116,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_eq_zero_sum",
+   "rh": "RH.CMStrip.StripLevel.Qlevel_eq_zero_sum",
+   "level": 7,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-qlevel-eq-zero-sum"
+  },
+  {
+   "N": 117,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges",
+   "rh": "RH.CMStrip.StripLevel.level_explicit_formula_edges",
+   "level": 7,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-level-explicit-formula-edges"
+  },
+  {
+   "N": 118,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Aleft_le",
+   "rh": "RH.CMStrip.StripLevel.Aleft_le",
+   "level": 7,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-aleft-le"
+  },
+  {
+   "N": 119,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.hleft_of_le",
+   "rh": "RH.CMStrip.StripLevel.hleft_of_le",
+   "level": 7,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-hleft-of-le"
+  },
+  {
+   "N": 120,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_edges",
+   "rh": "RH.CMStrip.StripLevel.Qlevel_edges",
+   "level": 8,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-qlevel-edges"
+  },
+  {
+   "N": 121,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_eq_zero_sum_online",
+   "rh": "RH.CMStrip.StripLevel.Qlevel_eq_zero_sum_online",
+   "level": 8,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-qlevel-eq-zero-sum-online"
+  },
+  {
+   "N": 122,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.boundary_zero_free_unconditional",
+   "rh": "RH.CMStrip.StripLevel.boundary_zero_free_unconditional",
+   "level": 8,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-boundary-zero-free-unconditional"
+  },
+  {
+   "N": 123,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_conductor",
+   "rh": "RH.CMStrip.StripLevel.level_explicit_formula_edges_conductor",
+   "level": 8,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-level-explicit-formula-edges-conductor"
+  },
+  {
+   "N": 124,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_unconditional",
+   "rh": "RH.CMStrip.StripLevel.level_explicit_formula_edges_unconditional",
+   "level": 8,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-level-explicit-formula-edges-unconditional"
+  },
+  {
+   "N": 125,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_self_re_nonneg",
+   "rh": "RH.CMStrip.StripLevel.Qlevel_self_re_nonneg",
+   "level": 9,
+   "wave": 2,
+   "label": "thm:cmstrip-striplevel-qlevel-self-re-nonneg"
+  },
+  {
+   "N": 126,
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.exists_level_explicit_formula",
+   "rh": "RH.CMStrip.StripLevel.exists_level_explicit_formula",
+   "level": 9,
+   "wave": 3,
+   "label": "thm:cmstrip-striplevel-exists-level-explicit-formula"
+  }
+ ],
+ "decl_renames": {
+  "BrandtBridge.Bridge.LocalWeil.T_rec'": "RH.LocalWeil.T_rec_nat",
+  "BrandtBridge.Bridge.CMStrip.StripLevel.N₀_ne_zero": "RH.CMStrip.StripLevel.N0_ne_zero"
+ },
+ "patches": {
+  "BrandtBridge.Bridge.KreinLanger.flow_add": {
+   "why": "source sets synthInstance.maxHeartbeats 400000 (forbidden); the two instances supplied by hand (Sonnet repair 2026-10-25, compiles in the source tree)",
+   "text": "/-- The group law `e^{i(s+t)H} = e^{isH} e^{itH}`. -/\ntheorem flow_add (ℓ : ℕ) (s t : ℝ) : flow B ℓ (s + t) = flow B ℓ s * flow B ℓ t := by\n  apply Subtype.ext\n  show (flow B ℓ (s + t) : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) =\n    (flow B ℓ s : EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) * (flow B ℓ t)\n  rw [flow_coe, flow_coe, flow_coe]\n  have hc : Commute (Complex.I • ((s : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ))))\n      (Complex.I • ((t : ℂ) • LinearMap.toContinuousLinearMap (opM B (ham B ℓ)))) :=\n    Commute.smul_left (Commute.smul_right (Commute.smul_left (Commute.smul_right (Commute.refl _) _) _) _) _\n  haveI hna : NormedAlgebra ℚ (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := NormedAlgebra.restrictScalars ℚ ℂ _\n  haveI hcs : CompleteSpace (EuclideanSpace ℂ (Fin B.H) →L[ℂ] EuclideanSpace ℂ (Fin B.H)) := ContinuousLinearMap.instCompleteSpace\n  rw [← NormedSpace.exp_add_of_commute hc]\n  congr 1\n  apply ContinuousLinearMap.ext\n  intro x\n  simp only [_root_.add_apply, _root_.smul_apply]\n  push_cast\n  module\n"
+  }
+ },
+ "mathlib_renames": {
+  "eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE": "mem_codiscreteWithin_iff_forall_mem_nhdsNE",
+  "logDeriv_fun_mul": "logDeriv_mul",
+  "logDeriv_fun_prod": "logDeriv_prod",
+  "logDeriv_fun_comp": "logDeriv_comp",
+  "logDeriv_neg": "(no equivalent at the pin: needs a two-line local lemma)",
+  "logDeriv_mul": "(kept name, changed statement form; check at the pin)"
+ }
+}

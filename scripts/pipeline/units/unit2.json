@@ -1,0 +1,307 @@
+{
+ "unit": "unit2",
+ "source_commit": "677706748",
+ "note": "Dumped verbatim from scripts/pipeline/gen_unit2.py (BUNDLES, NODES, RENAME) when gen.py generalised it; unit 2 and unit 2b (the last 29 nodes). Every file of this unit is committed; gen.py --only-new never rewrites them.",
+ "bundles": {
+  "Def_RH_Target": {
+   "module": "Target",
+   "names": [
+    "BrandtBridge.Target"
+   ]
+  },
+  "Def_RH_Theta": {
+   "module": "Theta",
+   "names": [
+    "BrandtBridge.Theta.theta",
+    "BrandtBridge.Theta.completed"
+   ]
+  },
+  "Def_RH_CMWindow_Level": {
+   "module": "Level",
+   "names": [
+    "BrandtBridge.Bridge.CMWindow.Level",
+    "BrandtBridge.Bridge.CMWindow.Level.coeff"
+   ]
+  },
+  "Def_RH_BrandtTower_Tower": {
+   "module": "BrandtTower",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.eip",
+    "BrandtBridge.Bridge.BrandtTower.photon",
+    "BrandtBridge.Bridge.BrandtTower"
+   ]
+  },
+  "Def_RH_BrandtTower_Metric": {
+   "module": "BrandtTower",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.ip",
+    "BrandtBridge.Bridge.BrandtTower.mass",
+    "BrandtBridge.Bridge.BrandtTower.sigma",
+    "BrandtBridge.Bridge.BrandtTower.photonCoeff",
+    "BrandtBridge.Bridge.BrandtTower.cusp",
+    "BrandtBridge.Bridge.BrandtTower.sq"
+   ]
+  },
+  "Def_RH_BrandtTower_Euclid": {
+   "module": "BrandtTower",
+   "names": [
+    "BrandtBridge.Bridge.BrandtTower.toE",
+    "BrandtBridge.Bridge.BrandtTower.fromE",
+    "BrandtBridge.Bridge.BrandtTower.Op",
+    "BrandtBridge.Bridge.BrandtTower.K"
+   ]
+  },
+  "Def_RH_BrandtProbe_RowFamily": {
+   "module": "BrandtProbe",
+   "names": [
+    "BrandtBridge.Bridge.BrandtProbe.RowFamily",
+    "BrandtBridge.Bridge.BrandtProbe.RowFamily.cuspRow",
+    "BrandtBridge.Bridge.BrandtProbe.RowFamily.cuspMass",
+    "BrandtBridge.Bridge.BrandtProbe.RowFamily.coeff"
+   ]
+  },
+  "Def_RH_BrandtProbe_DualRow": {
+   "module": "BrandtProbe",
+   "names": [
+    "BrandtBridge.Bridge.BrandtProbe.DualRow"
+   ]
+  },
+  "Def_RH_CMStrip_StripTarget": {
+   "module": "StripLevel",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.StripTarget"
+   ]
+  },
+  "Def_RH_CMStrip_StripLevel": {
+   "module": "StripLevel",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.LevelOf",
+    "BrandtBridge.Bridge.CMStrip.StripLevel",
+    "BrandtBridge.Bridge.CMStrip.StripLevel.F"
+   ]
+  },
+  "Def_RH_CMStrip_StripTendsto": {
+   "module": "StripTendsto",
+   "names": [
+    "BrandtBridge.Bridge.CMStrip.scale",
+    "BrandtBridge.Bridge.CMStrip.diffCoeff",
+    "BrandtBridge.Bridge.CMStrip.tailConst",
+    "BrandtBridge.Bridge.CMStrip.LogWindow"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "src": "BrandtBridge.exists_joint_basis",
+   "label": "thm:joint-basis"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_mulVec_left",
+   "label": "thm:brandt-ip-mulvec-left"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_eq_inner",
+   "label": "thm:brandt-ip-eq-inner"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.eigen_all",
+   "label": "thm:brandt-eigen-all"
+  },
+  {
+   "src": "BrandtBridge.Bridge.Hurwitz.hurwitz_ne_zero_local",
+   "label": "thm:hurwitz-local"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.norm_theta_le",
+   "label": "thm:strip-norm-theta-le"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.StripTarget.L_differentiableOn",
+   "label": "thm:strip-l-differentiable"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.F_differentiableOn",
+   "label": "thm:strip-f-differentiable"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.StripTarget.a_zero",
+   "label": "thm:strip-a-zero"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.prime_pow_norm_bound",
+   "label": "thm:brandt-prime-pow-norm-bound"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.F_sub_L_eq",
+   "label": "thm:strip-f-sub-l-eq"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.cusp_norm_bound",
+   "label": "thm:brandt-cusp-norm-bound"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.norm_F_sub_L_le",
+   "label": "thm:strip-norm-f-sub-l-le"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.cusp_bound_full",
+   "label": "thm:brandt-cusp-bound-full"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.strip_tendsto_of_log",
+   "label": "thm:strip-tendsto-of-log"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.exists_cusp_spectral_data_full",
+   "label": "thm:brandt-spectral-data-full"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.strip_tendsto",
+   "label": "thm:strip-tendsto"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.exists_level_full",
+   "label": "thm:brandt-exists-level-full"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.strip_zeros_light_up",
+   "label": "thm:strip-zeros-light-up"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtProbe.exists_stripLevel_principal",
+   "label": "thm:brandt-strip-level-principal"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.strip_zeroFree_iff_at",
+   "label": "thm:strip-zerofree-iff-at"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtProbe.brandt_rows_zeroFree_iff",
+   "label": "thm:brandt-rows-zerofree-iff"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_def",
+   "label": "thm:brandt-ip-def"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.sq_pos",
+   "label": "thm:brandt-sq-pos"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.toE_apply",
+   "label": "thm:brandt-toe-apply"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMWindow.Level.norm_coeff_le",
+   "label": "thm:level-norm-coeff-le"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMWindow.Level.norm_coeff_le_deligne",
+   "label": "thm:level-norm-coeff-le-deligne"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.Op_toE",
+   "label": "thm:brandt-op-toe"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.fromE_apply",
+   "label": "thm:brandt-frome-apply"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.fromE_toE",
+   "label": "thm:brandt-frome-toe"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_photon_mulVec",
+   "label": "thm:brandt-ip-photon-mulvec"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_photon_mulVec_cusp",
+   "label": "thm:brandt-ip-photon-mulvec-cusp"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_self_re_eq",
+   "label": "thm:brandt-ip-self-re-eq"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.ip_smul_left",
+   "label": "thm:brandt-ip-smul-left"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.toE_fromE",
+   "label": "thm:brandt-toe-frome"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.rpow_three_halves_le_sq",
+   "label": "thm:strip-rpow-three-halves-le-sq"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.Op_isSymmetric",
+   "label": "thm:brandt-op-issymmetric"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.Op_mapsTo_K",
+   "label": "thm:brandt-op-mapsto-k"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.Op_mul",
+   "label": "thm:brandt-op-mul"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.Op_one",
+   "label": "thm:brandt-op-one"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.T_level_pow_mul",
+   "label": "thm:brandt-t-level-pow-mul"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.exists_level_decomp",
+   "label": "thm:brandt-exists-level-decomp"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.mem_K",
+   "label": "thm:brandt-mem-k"
+  },
+  {
+   "src": "BrandtBridge.Bridge.BrandtTower.mem_K_toE",
+   "label": "thm:brandt-mem-k-toe"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.diffCoeff_bound",
+   "label": "thm:strip-diffcoeff-bound"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.diffCoeff_window",
+   "label": "thm:strip-diffcoeff-window"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.exp_theta_eq",
+   "label": "thm:strip-exp-theta-eq"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.integrableOn_rpow_mul_exp",
+   "label": "thm:strip-integrableon-rpow-mul-exp"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.norm_theta_cpow_le",
+   "label": "thm:strip-norm-theta-cpow-le"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.scale_pos",
+   "label": "thm:strip-scale-pos"
+  },
+  {
+   "src": "BrandtBridge.Bridge.CMStrip.theta_a_eq",
+   "label": "thm:strip-theta-a-eq"
+  }
+ ],
+ "decl_renames": {},
+ "mathlib_module_renames": {
+  "Mathlib.Algebra.Group.DivInvMonoid": "Mathlib.Algebra.Group.Defs",
+  "Mathlib.Algebra.Group.Monoid": "Mathlib.Algebra.Group.Defs",
+  "Mathlib.Algebra.Group.Semigroup": "Mathlib.Algebra.Group.Defs",
+  "Mathlib.Basic.Logic.Basic": "Mathlib.Logic.Basic",
+  "Mathlib.Topology.Algebra.Group.ContinuousInv": "Mathlib.Topology.Algebra.Group.Basic"
+ }
+}
