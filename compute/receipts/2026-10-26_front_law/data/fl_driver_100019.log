@@ -1,0 +1,19 @@
+[p=100019   36.4s] dual cell f=0 D-sign +1: A-independence rel. error 6.95e-05
+[p=100019   72.9s] dual cell f=0 D-sign -1: A-independence rel. error 2.32e-05
+[p=100019  109.4s] dual cell f=1 D-sign +1: A-independence rel. error 6.95e-05
+[p=100019  145.8s] dual cell f=1 D-sign -1: A-independence rel. error 2.32e-05
+[p=100019  182.3s] dual cell f=2 D-sign +1: A-independence rel. error 1.19e-17
+[p=100019  218.7s] dual cell f=2 D-sign -1: A-independence rel. error 9.26e-05
+[p=100019  218.7s] chosen: f = 2, D-sign +1 (error 1.2e-17)
+[p=100019  218.7s] (0) N = 926, n0 = 927, S = 6 a_eta on 1..N and D = 0 on 0..N: True
+[p=100019  218.7s] (2) C = g(1) e^{2X} = -108.78, k = 1.0002, g one sign on [0.2, 5]: True, max |log residual| on [1/3, 3] = 0.000235 (registered line 0.5; the law is registered for N >= 46)
+[p=100019  224.6s] (1,3) t =  0.5: E = -4.66153490e-15+4.046e-24j | Lean three-piece (mpmath) rel diff 3.3e-08 | 2C K_{s-1}(2X) rel diff 2.0e-08 (k read: 2.9e-06)
+[p=100019  231.9s] (1,3) t =  4.0: E = -3.77336595e-15+3.125e-23j | Lean three-piece (mpmath) rel diff 4.0e-08 | 2C K_{s-1}(2X) rel diff 2.7e-08 (k read: 2.3e-05)
+[p=100019  242.2s] (1,3) t =  9.0: E = -1.57063177e-15+1.385e-23j | Lean three-piece (mpmath) rel diff 1.8e-08 | 2C K_{s-1}(2X) rel diff 9.3e-09 (k read: 5.3e-05)
+[p=100019  242.2s] (4) |C|/sqrt(p/108) = 3.57453, p mod 27 = 11, registered 3.57450, relative difference 8.6e-06; sign of C: -
+[p=100019  242.2s] RULE window exact (S = 6 a_eta, 1 <= n <= N; D = 0, n <= N; n0 = N + 1)                                             pass
+[p=100019  242.2s] RULE I3 product form (k = 1 to 1e-2, g one sign on [1/5, 5], |r| <= 0.5 on [1/3, 3])                                pass
+[p=100019  242.2s] RULE I1 E (edge Mellin) = Lean three-piece form to 1e-8 at t = 0.5, 4, 9                                            FAIL
+[p=100019  242.2s] RULE I4 E = 2C K_{s-1}(2X) to 1e-3 at the heights t <= X (0.5, 4.0, 9.0)                                            pass
+[p=100019  242.2s] RULE C(p): |C|/sqrt(p/108) = 3.57450 for p mod 27 = 11, to 1e-3                                                     pass
+[p=100019  242.2s] FRONT LAW (closed-form part) at p = 100019: FAILS ; N = 926, 2X = 4 pi sqrt p/108 = 36.798 (turning point), 8 sqrt p/108 = 23.427 (the record's), C = -108.78, |C|/sqrt(p/108) = 3.57453 ; registered hypothesis (collision rule on Xi_p), fronts against measured zeros, W-odd channel: not decided here
