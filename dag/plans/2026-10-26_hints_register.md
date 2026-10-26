@@ -1,0 +1,752 @@
+# Hints register (2026-10-26)
+
+Built for: "you're missing the hints we already found" (Tom, 2026-10-26). Read-only extraction; nothing in rh-lean or
+new-physics was modified.
+
+**Sources, read in full.** `rh-lean/LIVE_PROOF.md` §0 (incl. §0.4), §7.0–7.5, §7.9, §7.10 tracks K and L, §7.11,
+§7.12.1–7.12.16, §7.13, §7.14 (table and closing paragraph), §8 (all dates, for status only). The transcript register
+`intake/raw/research/notes/2026-10-24_transcript_register_oct19-24.md` (769 lines, all of it). `HARD_LOOK_2026-10-20.md`,
+`W1_archimedean_witness_2026-09-02.md`. The proposals of `compute/receipts/2026-10-25_dh_control/`,
+`2026-10-25_dual_remainder/`, `2026-10-26_hecke_generator/` (the scratch copy `scratchpad/exp_hecke_generator/proposal.md`
+is byte-identical to the receipt copy).
+
+**Pointers.** `LP l.N` = line of `LIVE_PROOF.md` (as of `2a8f2b0`). `TR l.N` = line of the transcript register. Tom's words are
+quoted exactly as recorded, typos included. `[e2f0]`, `[73ff]`, `[dd43]` = session, as in the register.
+
+**What counts.** A hint points at where a mechanism might be, and is not a proved theorem, a measured negative, or RH
+restated. Status: **UNTESTED** = no receipt or §8 item bears on it; **TOUCHED** = a test bore on it, verdict given (often
+only part of the hint was tested; the untested part is named); **SUPERSEDED** = replaced by a later correction, with a
+pointer. "Bears on" names §0.4 items (#1 front law, #2 Ward identity, #3 Gross–Waldspurger, #4 Krein vs pencil, #5 (p,k)
+joint limit, #6 the 6), §7.14 rows (R1…R47), and the open input ("OI-fwd" = the forward levels eventually zero-free
+uniformly in p, §7.9; "R6-gap" = the one connection not established, §7.14 closing paragraph; "KappaOne" / "PreTower" = the
+two inputs of `riemannHypothesis_of_kappaOne`).
+
+---
+
+## A0. Standing method instructions (not counted as hints; every brief should obey them)
+
+- **M1. Identities, not computations.** Tom 10-20 17:48 [73ff], TR l.449: "we're not going to claculate our way to RH we do
+  it to find the pattterns and idneitiies"; 10-21 01:07, TR l.568: "Like at this point we should probably be solving with
+  identities and algebra. Not like this calculation."; 10-20 12:38 [e2f0], TR l.380: "I dont think you're thinking
+  mechanismtically about this just computations". All three 10-25/26 briefs measure a sign or a fit, not an identity.
+- **M2. Lean before pencils.** Tom 10-20 20:02, TR l.480: "I told you we should be doing this not running calcualtions";
+  10-24 ~21:35, LP l.2474: "so instead of these tests why can we integrate and test in Lean".
+- **M3. Look in what exists first.** Tom 10-23 00:05/00:07, TR l.645–646: "Find a solution form the other work it's there" /
+  "Looks for in the bridge work"; 10-23 09:27, TR l.664: "you should see how we proved it in the bridge and weave in";
+  10-24 ~20:55, LP l.2387: "so did you not check the openai bridge work, we did this"; 10-24 11:21, TR l.726: "we had all of
+  this penciled out with sage and the thing working".
+- **M4. Not the ½ equality as a goal.** Tom 10-24, LP l.838: "integrate the bits, but not the equality to ½ seriously";
+  "on its own if needed".
+- **M5. Exclusion.** Tom 10-24 ~19:00, LP l.2278: "we've gone the Mellin" (the Mellin–Parseval self-convolution is not to be
+  re-run; §8 10-24).
+- **M6. Write the connections down and try them here.** Tom 2026-10-26, LP l.113: "write them down as things to explore and
+  try in this new environment."
+
+---
+
+## A. The register
+
+### Stitching, certificates, the shape of a closing argument
+
+**H1.** Tom 10-24 late, LP l.2003: "new math comes from stitching them together if they are all true at the same signal".
+- Points at: a stitch that uses two simultaneous truths at the same signal to force a third, uniformly in the level.
+- Status: **TOUCHED** — stitch (1), the joint Weil window form over the row family, NEG (`joint_weil`, LP l.2007–2024);
+  the pentagonal rows as payers NEG (`pentagonal_rows`, LP §7.12.7). Stitch (2) is H2.
+- Bears on: OI-fwd; R14, R15, R32; #1.
+
+**H2.** Session, LP l.2025–2027: "(2) Hermite–Biehler across the level's line (exact, `|L(η, 2−s)| ≲ (p/4π²)^{σ−1}|L(η,s)|`
+inside the front) combined with the pinning of the zeros to `½ + iγ`: by itself weaker than convexity; the question is
+whether it constrains the growth of the front in `p`."
+- Points at: a growth law for the front from HB + pinning (a quantitative, non-RH statement).
+- Status: **UNTESTED** (`hb_region` measured HB as data; nobody computed the front growth from it).
+- Bears on: #1; R14, R15, R34; OI-fwd (the heights `H_k` any tower needs).
+
+**H3.** Tom 10-20 20:07 [73ff], TR l.481: "find the strong one.. the cert will give you hints but tis right there what do you
+need to prove"; 19:46, TR l.474: "its eq to rh itself but its not RH itself we have abuilt a beuatiful machine around it its
+fucking obvious".
+- Points at: the per-level certificate of the symmetric photon level `Ξ_p` (box count vs line count) as the source of what
+  to prove; now the Lean certificate `visible_on_line_of_κ` (κ ≤ 1 of the ghosted window form on a resolving span ⇒ visible
+  zeros on the line, LP §7.12.14).
+- Status: **TOUCHED** (partial) — `PHOTON_RESULTS.md` 12/16, 14/16, 16/16 (TEST); certificate proved in Lean. **Never run:** the
+  Gram-signature check `hκ` on `QΞ − P*P` at any level (LP l.~2961 lists `hbd`, `hsimple`, `hstrip` as checkable from
+  `PHOTON_RESULTS.md` and `hκ` as "a Gram-signature test"). `dual_remainder` computed the η row's form, not this one.
+- Bears on: KappaOne (directly, per level); R45, R47.
+
+**H4.** HARD_LOOK (10-20), §"What a closing statement has to look like": "It must be a property P of an object defined without
+the zeros, provable level by level by finite means, that passes to the limit as the location of the zeros." And: "The missing
+link is the passage from a proved per-level property to the global zeros."
+- Points at: the acceptance test for any brief; the per-level properties that are proved (Eichler self-adjointness, Ramanujan
+  / GraphRH, Fricke symmetry, Ward cancellation of the polar terms) as the only legitimate inputs.
+- Status: **UNTESTED** as a criterion (no 10-25/26 brief states which per-level property it transports).
+- Bears on: OI-fwd; R24, R17; KappaOne.
+
+**H5.** Session, LP §7.11 l.~1995–2001: if RH is true "the proof is a theorem about the *family* of levels at once … a
+level-uniform inequality (a sieve, a positivity, a Hermite–Biehler domination across ½) for the forward object inside the
+front, proved from the uniform structure" (θ_S^c > 0 and log-concave at every level, the exact window, the exact Fricke pair,
+Deligne at every index, uniform coefficient bounds, Eichler self-adjointness).
+- Points at: which uniform structure carries an inequality.
+- Status: **TOUCHED** — sieve NEG (`brandt_lp`), HB a restatement (`hb_region`), positivity/log-concavity measured true but
+  not used (`forward_zeros`). No uniform-in-p statement tested.
+- Bears on: OI-fwd; R14, R34, R10.
+
+### The zeros: vanishing, hidden, lighting up, moving to ½
+
+**H6.** Tom 10-24 night, LP l.1244: "where they vanish is the zeros".
+- Points at: the window vanishing of the dual coefficients `D(n) = 0, n < N` as the mechanism: the level's completed function
+  is a forward short sum (zeros of L(η) = zeros of a forward sum inside the front, no inverse object needed); and (LP §7.12.10
+  correction) the dual's vanishing window removes the conductor excess, effective conductor `p/N = |D| = 108`.
+- Status: **TOUCHED** — `forward_zeros` (TEST: positivity, log-concavity; Lee–Yang fails; HB a restatement); `level_explicit`
+  (TEST: conductor exact, Γ pair off by `(1−s)`, dual remainder carries the second comb copy); `DualConductor.F_eq_conductor_form`
+  (proved); `dual_remainder` (NEG: the η level's own window form is indefinite on window-supported test functions, κ = 3 / 2);
+  audit 10-26 (FIX: "term by term" holds only for Gaussian-type test functions).
+- Bears on: R6-gap; R5, R6, R8, R10; #1, #5.
+
+**H7.** Tom 10-20 15:32 [73ff], TR l.439: "its working your are missing the hidden the zero's are hidden"; 15:54, TR l.440:
+"I told you it was hidden all the times"; 18:48, TR l.460: "shouldn't we be using comlpex time"; 23:43–23:45, TR l.531–532:
+"isi the openAI using complex time?" / "isn't all our shit in complex time".
+- Points at: OpenAI's Gaussian hides zeros above `√log x`; the complex-time shift `5/6 + iT` un-hides them (LP §7.5 Potentials
+  "Complex time", l.1173).
+- Status: **TOUCHED** — `TIGHTEN_RESULTS` / `LARGE_LEVELS_RESULTS` (TEST: the un-hidden exponent climbs 0.26 → 0.48, R(½) flat
+  `N^{0.001}`), `CMShift.lean` proved; `photon_time_split` (A2) numerics only, unprovable as stated (`LowPhotonRowSpan`). The DH
+  positive control for this instrument (expected exponent ≈ 0.81, `R(½) ~ N^{0.31}`) was **not run** (dh_control RESULTS says so).
+- Bears on: R13; OI-fwd.
+
+**H8.** Tom 10-20 16:34 [73ff], TR l.443–444, on the Davenport–Heilbronn control: "buddy this test is pretty good" / "you
+don't need to solve it numerically there is a conditions to force this that's why we did it".
+- Points at: a structural condition (Euler product / Hecke multiplicativity, which DH lacks) that forces the zeros; the DH
+  function as the discriminator of that condition, not as a sensitivity check.
+- Status: **TOUCHED** (partial) — `dh_control` 2026-10-25 (VERDICT positive: the κ instrument and the box count see off-line
+  zeros inside their reach). **Untested:** the "condition that forces" (what DH lacks that L(η) has, and where the instrument
+  shows it), and the light-up DH control of H7.
+- Bears on: OI-fwd; R26, R18, R19.
+
+**H9.** Tom 10-22 22:35 [73ff], TR l.625: "when the constraints tighen the zeros show up and its where nothing is.. did you not
+read"; 23:17, TR l.633: "did you now see how the zero's in the strip show up where nothing is.. and light up when we tighten";
+10-21 00:24, TR l.547: "impossible interesting for disapearing zeo".
+- Points at: the light-up dynamics — level zeros appear where the limit has none and lock onto the line as the level tightens
+  (`wigner/sweep.py`: j = 3 … 64); the disappearing zero at s = 1 (`PoleCheck`).
+- Status: **TOUCHED** — `wigner` sweep (TEST, consistent, "RH for L(η₀) up to height 16, which was already known");
+  `PhotonLightUp` is an iff (restatement); `PoleCheck` (FIX: `RenormalizedTower` was empty). Where the zeros come from, as a
+  law, untested (see H11).
+- Bears on: R14, R15, R26; #1.
+
+**H10.** Tom's "zeros moving to ½" (LP l.2146, the 10-20 data) and 10-20 19:57 [73ff], TR l.478: "yeah we've exablished
+alrieady at the limit it moves across off al them".
+- Points at: the collided pairs — an L zero next to a local Ward zero of E at 2 or 3, off the line above the front, separating
+  back as p grows (LP §7.12.5).
+- Status: **TOUCHED** (data only) — `PHOTON_RESULTS.md` l.100–119; `dh_control` reproduced the close-pair grid failure (0.05 grid
+  misses, 0.004 finds). No law extracted.
+- Bears on: R26; #1; KappaOne (the collided pair is where a per-level `hκ` would first fail).
+
+**H11.** Session, LP §0.4 #1 (l.116–121): "Not written: the front as a function of p from the level's own data (the level error
+against the zero gaps, the Gross weights, the Ward zeros) … Test: the collision condition on the cached levels, and the predicted
+front against the measured one". Also the 10-20 rate table, TR l.133: `e^{−4π√p/108}` vs measured; "Front t_f ≈ 0.074√p: 5.2,
+10.5, 16.6, 23.4".
+- Points at: a quantitative front law (heights `H_k`), not RH restated.
+- Status: **UNTESTED** (three measured points; `Front.zero_free_below_front` is a √q bound in the OpenAI tree only).
+- Bears on: #1; R15, R26; PreTower (heights).
+
+**H12.** Session, LP l.2147: the levels "can't fake a failure of the wall": collisions happen above the front, where
+`hidden_zero_le` hides them.
+- Points at: the coupling of the front and the hiding radius (`γ² ≥ (β − 5/6)² + (β − ½) log N`).
+- Status: **UNTESTED** (a reading; no computation of the two against each other).
+- Bears on: #1; R13, R26.
+
+**H13.** Audit 10-26, LP l.3259–3260: "the archimedean transfer has to be stated on the strip or below the front"; and
+`dual_remainder` RESULTS (LP §8 10-25): the strip-restricted part (level strip zeros minus L(η)'s) "is indefinite and shrinks
+with p (cosine λ_min −1.66, −0.28, −0.0072 at N = 46, 185, 463)".
+- Points at: the rate at which the strip-restricted difference vanishes, against the front.
+- Status: **UNTESTED** (the rate was observed, not modelled; the audit classes the strip statement itself as the pinning).
+- Bears on: #1; R6-gap; R15.
+
+### The conserved index and the photon
+
+**H14.** Tom 10-21 00:41 [73ff], TR l.557: "Its the photon.. it perfectly colour balanced".
+- Points at: the photon (Eisenstein line, `σ₁(n)`) as the one negative direction balancing the prime comb; the pole as the
+  one ghost of the Weil form.
+- Status: **TOUCHED** — `pontryagin_index` (TEST: κ = 1 for ζ, 0 for η, the ghost is the mirror mode `cosh(w/2)` = the pole; the
+  pencil Π₁'s ghost is the photon); (F) NEG (no Gram correspondence); `gram_dual` NEG; `hecke_generator` NEG (the photon's pencil
+  mass is ≈ 500× too light to be the pole).
+- Bears on: R16–R19, R23; #4; KappaOne.
+
+**H15.** Tom 10-21 00:43, TR l.558: "yes like 2d naviar stokes" (LP l.2170–2172: "the statement to prove is that κ = 1 is
+conserved, the way the vanishing vortex-stretching term conserves enstrophy"; κ "can change only where the form on the span
+degenerates, 'a zero-energy resonance'").
+- Points at: a conservation law for κ as the window grows, and the term whose vanishing conserves it.
+- Status: **TOUCHED** (consistency only) — `pontryagin_index` (A–D) measured κ at N = 46, 185, 463 and along nested bases; the
+  thesis's smallest positive eigenvalue 8e−8 → 3e−24 "never crossing" (TR l.167). The evolution in continuous L, the degeneracy
+  points, and the "vanishing term" were never computed.
+- Bears on: R19, R20; KappaOne.
+
+**H16.** Tom 10-21 00:38, TR l.555: "Prime are resonances.. so the window s make sense".
+- Points at: the window grows through resonances at `L = log n` (prime powers entering the comb); if κ changes at all it is
+  there.
+- Status: **UNTESTED** (`pontryagin_index` D shows κ exceeds its RH value when the comb is truncated short of the reach: the
+  complementary fact, not this one).
+- Bears on: R19, R20; KappaOne.
+
+**H17.** Tom 10-21 00:45, TR l.559: "You can't fold a prime number... but if you squeeze it 's always on the 1/2"; 00:46, TR
+l.560: "yep down to its fiber". Session, TR l.167: "Squeezed primes (local factors on ½) don't own the global zeros; fibers
+proved (GraphRH), gluing (adelic lift) not done."
+- Points at: local RH at every prime (roots of `1 − a p^{−s} + p^{1−2s}` on `|p^{½−s}| = 1`) and the missing gluing.
+- Status: **TOUCHED** — the local facts are proved (R24; `GraphRH`, `heckePoly_ne_zero`); `BowenLanford.not_tower_of_periodic`
+  NEG for products of one-prime determinants; gluing untested (HARD_LOOK's missing link).
+- Bears on: R24, R25; OI-fwd.
+
+**H18.** Session, LP l.2185–2187: "The honest risk: the near-band negativity of the archimedean kernel (… `k(τ) < 0` on
+`(0, τ₀)`, `τ₀ = 6.2898`) must come out as the ghost's contribution in the Gram picture, and nothing yet says it does."
+- Points at: identifying the arch kernel's near band with the ghost.
+- Status: **TOUCHED** — `joint_weil` NEG (the pole is nearly orthogonal to the η near-band deficit); `pentagonal_rows` NEG.
+- Bears on: R18, R32.
+
+**H19.** Tom 10-21 00:51, TR l.563: "what problem are you looking for .. would induction solve it with Lee-Yang proof".
+- Points at: Lee–Yang induction over primes.
+- Status: **TOUCHED** NEG — `LeeYangPrimes` (finite stages = partial Euler products, Deep RH; the collided pairs are levels
+  failing Lee–Yang, TR l.168); `forward_zeros` (Lee–Yang fails for every row: coefficients on n ≡ 1 mod 6).
+- Bears on: R24.
+
+**H20.** Tom 10-24 ~19:00, LP l.2277: "so what do we do about the archimedean side.. and are you sure the photon is negative..
+so what does that mean".
+- Points at: the photon's sign as the pole's sign (Pontryagin: one slot, taken by the pole); a map carrying the archimedean
+  term between the two Π₁ spaces.
+- Status: **TOUCHED** — sign proved (`WilsonPencil`, R17); the map: `pontryagin_index` F NEG, `gram_dual` NEG, `hecke_generator` NEG.
+- Bears on: R17, R18, R23; #4.
+
+### Pole, Ward, Grassmann
+
+**H21.** Tom 10-24 late, LP l.1311: "we had the pole stuff done already"; 10-20 18:14 [73ff], TR l.458: "what is the proof is
+telling us is staring at in the face now.. chapter 9 we have the pole calcelaiton".
+- Points at: the pole handled by `PaymentPhoton.paid_nonneg` / `PhotonRenorm` (the photon pole becomes a zero); the ch9 pole
+  cancellation.
+- Status: **TOUCHED** — identities proved (`PhotonRenorm`, `E_eq_photon_div_ward`); `PoleCheck` (FIX: `RenormalizedTower` empty,
+  repaired with `Rreg`); for pole-free targets "No theorem covers M₀ = 0 windows" (archimedean cluster, NEG). The ch9
+  cancellation's link to the Ward identity untested (H22).
+- Bears on: R4, R16, R27; #2.
+
+**H22.** Session, LP §7.5 l.~1145: "**Hint:** Ward centering on the Brandt tower and the Grassmann counterterm are the same
+subtraction; the identity is not written down. It would be the first identity joining bits 1 and 5." Promoted at LP l.1242–1243
+to "the concrete next design question, not a hint"; §0.4 #2: "the same subtraction in three coats, identity not yet written".
+- Points at: an exact identity of Dirichlet series on the photon line between `PhotonWardCentering`, `WardGrassmann`'s
+  `exp(li(P^{1−s}))` and `PhotonRenorm`.
+- Status: **UNTESTED**.
+- Bears on: #2; R4, R16, R27; the only link between the forward objects and the one inverse object.
+
+**H23.** Session 10-22 12:27 [73ff], TR l.182: "(1 − p^{1−s}) belongs to ζ(s−1), not ζ itself; the Ward step is the mass shift
+μ = −3 from det M = −¼ to det M = 2 (explains `E_ne_zero` at 2)" (Wilson kernel = the Hecke pencil at 2, `1 − λz + 2z²`,
+`λ = 3 + μ`; the photon gives `det M₃ = −¼`).
+- Points at: the concrete per-prime form of H22: the Ward subtraction as a mass shift in the pencil.
+- Status: **UNTESTED** (transcript only; TR l.758 lists it as never written to a file).
+- Bears on: #2; R17, R27.
+
+**H24.** Tom 10-20 13:22 [73ff], TR l.396: "you didn't remove the einstinena".
+- Points at: removing the Eisenstein (photon) line from OpenAI's Gram.
+- Status: **TOUCHED** — `GramPhotonSplit.low_exponent_of_split` (COND: b/12 removed if photon fraction `Z^{−κ}`, κ ≥ b/6);
+  41500/48000 conditional on `photon_time_split`; `LowPhotonRowSpan.photon_split_trivial` (NEG as stated).
+- Bears on: R16.
+
+**H25.** Tom 10-20 10:13 [e2f0], TR l.336: "we have so much work from the photon line and how it produces"; 12:43, TR l.383:
+"did you check the work around my photon line? buddy? or just say huh durr it mathces.."; 02:11, TR l.308: "we have that and
+the photon line and stuff you don't serach well".
+- Points at: the photon line producing ζ (`ζ(s)ζ(s−1)` on the Eisenstein line; the photon tower to `L(η₀) = ζ·L(χ₋₃)`).
+- Status: **TOUCHED** — the photon tower is built (§7.12.16); every tower input is RH-strength (HARD_LOOK).
+- Bears on: R16, R30; PreTower.
+
+**H26.** W1 (2026-09-02, §1): "can the crystal's OWN Eisenstein/continuous-spectrum data (which the cuspidal witness of
+231/252/254/266 explicitly discards — the 'photon' eigenvector, subtracted as `e²`) supply the missing pole/arch piece
+instead?"; Design C: "is `e` a crystal discretization of the pole moment `M₀(g)`?" (predicted refuted, P-W1e).
+- Points at: the photon/Eisenstein data as the carrier of the pole and archimedean term.
+- Status: **TOUCHED** — W1 Design A run (receipt 277: the scattering channel's correction is its own conductor divergence;
+  `ScatteringChannel.delta_residual_le` proved); `hecke_generator` (C) NEG (photon ≈ 500× too light to be the pole).
+- Bears on: R7, R16–R18.
+
+**H27.** Tom 10-22 13:19 [73ff], TR l.596: "the grassmann peice solves it"; 13:20, TR l.597: "you're not looking to where it
+should fit"; 10:35, TR l.591: "can you serach the thesis to find the grassmanian structure and solution here and see if it
+applies".
+- Points at: the Grassmann (fermionic) determinant `det(I − uB)·Σ h_k u^k = 1` as the inverse object, and a place it fits.
+- Status: **TOUCHED** — `WardGrassmann` (COND: `WardConvergence` RH-equivalent); Grassmann cluster (NEG: every transfer to the
+  strip is an axiom or a named Prop); `Corner` (Plücker relations exclude nothing). The fit point named in the record is the
+  Ward identity (H22), untested.
+- Bears on: #2; R25, R27.
+
+**H28.** Tom 10-20 12:44 [e2f0], TR l.384: "and the grassmanian show the action on the saddle".
+- Points at: the ch10 Berezin integral `e^{Γ₀(z)} = z^{122} e^{−z} det(zI − B)` and its saddle (`z* = 137.035999084`, Gaussian
+  saddle vs exact integral 6e−4, TR l.74).
+- Status: **UNTESTED** (read once in transcript; no computation on the levels).
+- Bears on: R25.
+
+**H29.** Tom 10-22 12:30 [73ff], TR l.594 (after `WilsonPencil`, "does that solve things"): "Yes — I'll point you to where it
+carries across primes."
+- Points at: a way the one-prime pencil carries across primes, which Tom said he would show.
+- Status: **UNTESTED** — never recorded in any file or transcript line after it; the record says the pencil is local
+  (`BowenLanford`, L6 sweep). Ask Tom.
+- Bears on: R17, R24, R25; KappaOne (the Sylvester embedding needs vectors common to all primes, LP l.3015–3016).
+
+**H30.** Session 10-22 14:37–14:44, TR l.187 / l.760: "Convergence (photon levels) and zero-freeness (inverse Ward products)
+hold in two different families. The mollified family Φ_k·W_k was started and then stopped". With Tom 14:37, TR l.604: "they come
+together and proof it collectively with convergence jackass".
+- Points at: the product of the forward levels and the inverse Ward products as one family carrying both properties.
+- Status: **UNTESTED** (stopped at Tom's interrupt before any number).
+- Bears on: #2; R4, R13, R27.
+
+### The dual side and the archimedean place
+
+**H31.** Tom 10-24 ~20:45, LP l.2369: "you sure … it not a mistake … the 1/L L work in OpenAI showed the identity"; ~21:00, LP
+l.2404: the identity is explicit "with the L and the 1/L(n)".
+- Points at: `PhotonLevelSignal.norm_F_sub_R_le` (the dual side is the target L at the reflected argument times the conductor
+  power `∝ q^{1−s}`), `Window.inverse_window` (1/L(η)'s coefficients exactly on the window), `PhotonRenorm` (subtracts the dual).
+- Status: **TOUCHED** — superseded the `weight_aspect` verdict (FIX, LP l.2369ff); `level_explicit` (TEST); `DualConductor`
+  (proved); `dual_remainder` NEG — but on the η row, where `1 + R(2−s)` "is not a known L-function" (LP l.2459). The photon
+  (symmetric) level, where the dual *is* a known L-function, has never had its window form computed.
+- Bears on: R3, R4, R6, R11–R13; R6-gap.
+
+**H32.** Tom 10-24 ~21:05, LP l.2414: "we've done this work before in Sage" (thesis 70, 12, 247, 198, 211, 277, 371; Bridge
+`photon_renorm(.signal)`, `afe_test/afe_zeros`, `photon_xi_count/local`).
+- Points at: existing instruments to reuse first.
+- Status: **TOUCHED** (partial) — `level_explicit` was redirected to them. Not reused since: `247_finite_explicit_formula`
+  (spectral side = integer closed-geodesic counts, `N₇ = 144`; "the POINTWISE upgrade = RH") and `371_weilform_zero_side_vs_prime_side`.
+- Bears on: R2, R7, R43, R44.
+
+**H33.** Tom 10-20 14:39 [73ff], TR l.428: "the twisted vector is the throat"; with bit 4's addition (LP l.906–912): "the dual is
+also the carrier of the archimedean place".
+- Points at: the twisted CM vector `P_η` (and its Fricke dual) as carrying the throat — the archimedean factor
+  (`⟨ξ|U_x|ξ⟩ = 1/√cosh x`; Jacobi `b_n = √(n(n − ½))`).
+- Status: **TOUCHED** (partial) — `level_explicit` (the dual carries the conductor exactly; the Γ pair differs by `(1 − s)`);
+  `gram_dual` (NEG: the Fricke-dual orbit does not reproduce `Arch_108`, distance 0.98–1.00). The literal comparison (the twisted
+  vector's Fricke data against the throat measure or its Jacobi matrix) was never made.
+- Bears on: R1, R6, R28, R29; R6-gap.
+
+**H34.** Tom 10-20 09:33 [e2f0], TR l.325: "what about the kerr involution archemidiaen place or anything else we have in
+rhclose what do we need the magic/wicki function"; 10-21 01:09, TR l.570: "Like the Archimedean, the Kerry thought is that not
+wired to the signal?"; 10-24 10:29, TR l.718: "yeah a lot of this should come together the archemidian"; 10-24 late, LP l.1006:
+"and the archimedean to supply that".
+- Points at: the archimedean place (an involution Tom calls Kerr, the throat, the Wick function) wired into the signal / level.
+- Status: **TOUCHED** — `ArchimedeanJoin` (proved: Weil weight = Riemann–Siegel phase velocity); `weight_aspect` (NEG for the
+  family sum); W1 obstruction; dual-as-carrier correction (H31). The "Kerr involution" is not identified anywhere in this repo.
+- Bears on: R28, R29; R6-gap.
+
+**H35.** W1 (§2, "Bonus structural finding"): "The ENTIRE log-conductor divergence lives in the Fricke-EVEN (trace) channel;
+the Fricke-ODD (Atkin–Lehner −1) channel is asymptotically NEGLIGIBLE." With LP §7.12.15 l.3010–3014: "the fermionic sector is
+ghost-free: `W u = −u ⇒ ip(𝟙, u) = 0 ⇒ pen(u, u) ≥ 0` … gives `OddSectorPositive`-on-windows from the named `FrickeParityGram`
+recipe (untested)"; and Tom 10-25 ~01:10, LP l.2990–2991: "or is the Möbius work I did giving you this more mechanistically"
+(the Möbius fermion is `U_p = W`).
+- Points at: a Fricke-parity split in which the even sector carries the ghost and the whole conductor term, and the odd sector
+  carries neither.
+- Status: **UNTESTED** — `ScatteringChannel` proves W1's channel bounds for the Eisenstein scattering channels only;
+  `pen_frickeOdd_nonneg` proved; `FrickeParityGram` defined in Lean, "Whether the recipe holds at 5003/20021 is a numerical
+  question … it has not been run" (LP l.1833–1834); `hecke_generator` D measured only `[A, W]`.
+- Bears on: #4; R1, R7, R17; KappaOne; `OddSectorPositive`.
+
+**H36.** W1 §1: "what a crystal-tower proof of `GroundStateBound` needs is a sequence `Q_N ≥ 0` converging to
+`energy(x,g) − κ(x)‖g‖²` as a WHOLE"; "the archimedean+pole piece of W is already closed, term-by-term, in Lean, without any
+Brandt tower"; §2 verdict: "The archimedean place cannot be reached by varying the crystal's LEVEL p; it requires varying
+something else in the family (the record's own 'weight aspect' naming)".
+- Points at: a witness family varying a second parameter (weight), converging as a whole.
+- Status: **TOUCHED** — `weight_aspect` NEG at fixed p (family sum; arch108 is the k = 1 kernel, outside the pencil); partly
+  superseded by the dual-carrier correction (H31). The joint limit is H37.
+- Bears on: #5; R21, R22.
+
+**H37.** Session, LP §0.4 #5 (l.139–143): "the thesis's receipts 220/221 put the first appearance of the pole and the
+archimedean term in the joint limit over level and weight … the joint limit was never set against the dual-side conductor
+result (`F_eq_conductor_form`). Test: reading 220/221 first".
+- Points at: the (p, k) joint limit as where the archimedean term enters.
+- Status: **UNTESTED** (220/221 not read in this record).
+- Bears on: #5; R6, R21.
+
+**H38.** W1 Design B: "for `x < 4` … every witness in this family is IDENTICALLY ZERO, for every p, unconditionally" while
+`W_x(g) = P(g, L) = 2M₀(g)² + arch(g) ≠ 0`.
+- Points at: a witness must carry the pole + arch at small windows; the level's comb is empty there.
+- Status: **TOUCHED** (W1, theorem-grade obstruction for the cuspidal witness family).
+- Bears on: R28; KappaOne at small N.
+
+**H39.** Session, LP §7.12.10 (i), l.2304–2312: the level's archimedean place is "right in shape (Γ) and wrong in size
+(conductor)"; "the extra zeros must sit above the front on the level's own line `Re s = 1`".
+- Points at: where the conductor-excess zeros live.
+- Status: **SUPERSEDED** — `dual_remainder` FIX (LP §8 10-25): for the η row the extra zeros are 34 far-left zeros with Re s in
+  [−18.2, −3.3] below Im 3500, not on Re s = 1 (the trivial row's are on Re s = 1).
+- Bears on: R5, R6.
+
+**H40.** Session, LP §7.12.10 (ii), l.2312–2320: the pencil polynomial is the generating function of the Eichler–Selberg
+elliptic weights; "its photon direction is the identity (volume) term, and the elliptic terms are Tom's CM points (Hurwitz class
+numbers; cf. receipt 203 and `ClassNumberComb`)".
+- Points at: CM points as the elliptic terms of the trace formula, read through the pencil.
+- Status: **TOUCHED** (partial) — the generating-function identity verified (`weight_aspect` (1), k ≤ 60, 240/240); the CM-point
+  reading of the elliptic terms untested.
+- Bears on: R21; #5.
+
+**H41.** Session, LP §7.2 bit 12, l.1004–1006: what the determinant needs, "in the thesis's words (Ch13 l.89): (i) the product
+over all finite places, (ii) the ramified place, (iii) `Γ_ℂ(s)`, (iv) the continuation and functional equation 'which is where
+the global zeros live'".
+- Points at: the four missing pieces of the per-prime determinant route.
+- Status: **UNTESTED** (no brief addresses (ii)–(iv); the receipt-193 Hasse–Weil product is unsaved and diverged).
+- Bears on: R25; R28.
+
+### Positivity structures
+
+**H42.** Session, LP §7.5 Potentials l.1156–1163 and §0.4 #3: Gross–Waldspurger — `w_f = |⟪P_η, f⟫|²/‖f‖²` are central values,
+nonnegative, one root number; "measured exactly on 2026-10-18 … Gross's vector `e_D` has zero component on every root-number −1
+orbit"; "This makes `𝒮_p(s) = Σ_f w_f L(f, s)` a positive combination with a common Γ-factor and sign"; §0.4 #3: "the
+Davenport–Heilbronn shape that the collided pairs show".
+- Points at: positivity arguments on the level's own `𝒮_p`; the DH mechanism of a positive combination.
+- Status: **TOUCHED** (partial) — `weight_aspect` (2) saw `P_η` spread over all weight-2 eigenforms, `Σ w_f = 6`. The 10-18
+  measurement has no receipt (`cm_touch.sage` exists nowhere); the central-value identity, the root-number −1 vanishing and any
+  positivity argument on `𝒮_p` are untested.
+- Bears on: #3; R10; OI-fwd.
+
+**H43.** Session, LP §7.5 Correction l.1255–1258: "a statement positivity can address: Pólya's criterion / the Laguerre–Pólya
+class for the Mellin transform of `θ_S^c`, the Lee–Yang sectors … applied to the level's own partition function, the Krein
+structure of the Fricke pair `(S, D)`."
+- Status: **TOUCHED** — `forward_zeros` (θ_S^c > 0, log-concave; Lee–Yang fails); `hb_region` (HB is data, a restatement).
+- Bears on: R33, R34; OI-fwd.
+
+**H44.** Session, LP Potentials l.1164–1169: the spectral large sieve over the Brandt eigenbasis "may be the missing (iii)".
+- Status: **TOUCHED** NEG — `brandt_rows` (normalised constant ~ `K^{0.54}`), `brandt_lp` (θ = 1 under DI; dimension wall).
+- Bears on: R35.
+
+**H45.** Session, LP Potentials l.1170–1172: convexity/subconvexity in the level, "the one estimate that already beats the
+trivial bound on a forward level object by a power".
+- Status: **UNTESTED**.
+- Bears on: OI-fwd; R14.
+
+**H46.** Session, LP Potentials l.1173–1177: complex time — "a probe whose low bound is taken after the time integral sees only
+the exceptional kernel's top few directions".
+- Status: **TOUCHED** — `kernel_time_decay.py` (≤ 1.6 % outside top 5); (A1) proved, (A2) numerics only; `photon_time_split`
+  unprovable as stated (`LowPhotonRowSpan`).
+- Bears on: R13.
+
+**H47.** Session, LP Potentials l.1178–1182: the collective over dilations — "a positivity statement on the connected levels over
+`j` would be the thesis's 'levels collectively' RH". Tom 10-22 22:30, TR l.624: "born and perfect squares its there.. and it will
+force".
+- Status: **TOUCHED** NEG — `C_j` changes sign in j; a Born square forces ≥ 0, never > 0 (TR l.195); the DH-type
+  `PhotonCollective` test (`θ_{x²+5y²} + c·θ_{2x²+2xy+3y²}`, 10-22 22:30) was not run (dh_control used the same two thetas on the
+  window instrument, not on the collective).
+- Bears on: R13; OI-fwd.
+
+**H48.** Tom 10-24 ~19:30, LP l.2496: "and the grassmannian and amplituhedron is not giving you the hint"; session hint LP
+l.2529–2531: "the Grassmannian positivity that decides real-rootedness is the full minor hierarchy of the Pólya kernel in the log
+variable, and the finite level's departure from it can be located at a definite order and scale."
+- Status: **TOUCHED** — `total_positivity` (FIX: PF∞ framing wrong; the Toeplitz/Jensen hierarchy is consistent for Ξ, Λ_η, both
+  rows; "taken and not decisive"). Note: the η rows' PF₄ failure sits at the window scale `½ log N`, not the front.
+- Bears on: R33, R39.
+
+**H49.** Session, LP §7.12.11 (ii), l.2505–2510: "the three structural sources of real-rootedness (Tom, 2026-09-04: 'you could
+use E8')": coupling positivity, the heat semigroup, symmetry (charpoly of a real symmetric / quasi-Hermitian matrix,
+`B₂(167)` real spectrum proved); caveat "what symmetry does not supply is the convergence … H-283".
+- Status: **UNTESTED** in this record.
+- Bears on: R39.
+
+**H50.** Session 10-21 00:33 [73ff], TR l.165: "Interlacing test between consecutive levels (Hermite–Kakeya–Obreschkoff,
+Marcus–Spielman–Srivastava) proposed."
+- Points at: interlacing of the zero sets of levels p < p′ as the transported per-level property.
+- Status: **UNTESTED** (proposed, not run).
+- Bears on: R14, R15; OI-fwd.
+
+### Krein, Turok, the generator
+
+**H51.** Tom 10-25 ~01:10, LP l.2990–2992: "that's the exact same as Turok's work, Krein and the ghost space, Born rule or Ward
+identity; or is the Möbius work I did giving you this more mechanistically"; "or I thought some of this work was already done".
+With the thesis's `5_cover_email.md`: "Ward identity, the Born rule, the Krein space, and the gravitational entropy — five
+readings of one identity" (LP l.2996).
+- Points at: one identity read five ways; the thesis Π₇ (Hecke-eigenvalue sign) vs the pencil Π₁ (photon only).
+- Status: **TOUCHED** — §0.4 #4 answered by `hecke_generator` (NEG: W neither commutes nor anticommutes with the fitted
+  generator); `LocalWeil` parity theorem proved. The "one identity" itself was never written as a test.
+- Bears on: #4, #2; R17.
+
+**H52.** Tom 2026-09-05, LP l.1769: "I had hand delivered an operator that works" (`RHClose/BrandtUnitary.lean`,
+`U(t) = e^{−iS₂t}`, `H = 3I − B₂`); 10-24 ~22:45, LP l.1763: "look for a v".
+- Status: **TOUCHED** NEG — `KreinLanger` (proved), `find_v` stopped before any fit, `hecke_generator` (the window kernel's
+  generator is not in the Hecke algebra in any form tried).
+- Bears on: R23; KappaOne.
+
+**H53.** Tom 10-24 ~22:30, LP l.1738: "shove it into our gaps and see".
+- Status: **TOUCHED** — `PencilGaps` (the diagonal Gram hypothesis is equivalent to its conclusion; Sylvester: "X is a pencil
+  Gram" ⟺ κ(X) ≤ 1); the one untested recipe `FrickeParityGram` is H35.
+- Bears on: R17, R23.
+
+### Golden, E₈, quasicrystal, the 6
+
+**H54.** Session, LP §7.5 Hints l.1184–1186, §0.4 #6: "OpenAI's sextic gain `1/6` is the pole of `L(η₀, 6z)`; the motive is
+`L(3.7.b.a, 6s)` with critical line `7/12`; `6` is the unit group of ℤ[ω] and the mass `Σ_f w_f = 6` … Whether one object
+explains all three is untested."
+- Status: **UNTESTED**.
+- Bears on: #6; R16, R10.
+
+**H55.** Tom 10-20 13:24 [73ff], TR l.397: "we think the 12 and 240 all of that comes from e8"; 13:22, TR l.395: "you're not
+seeing the phi and eurliers idenity and the base 240 of e8 everywehre"; 10-21 00:34, TR l.553: "well its based on e8". Session,
+LP bit 11 l.977–985: "the icosian ring is the E₈ photon … A hint, not a probe … Sage first step if pursued: Brandt matrices of
+the level-(167) Eichler order in `(−1,−1)_{ℚ(√5)}` … whether its cusp eigenvalues at (2) are the predicted `−a − 3`".
+- Status: **TOUCHED** (partial) — `Constant232` (OpenAI's 12 and 240 are bookkeeping, NEG); `pentagonal_rows` (b) (the icosian
+  photon line worsens the η deficit, NEG). The level-(167) Brandt module over ℚ(√5) — "the object nobody has built" — untested.
+- Bears on: R16; #6.
+
+**H56.** Tom 10-20 12:57 [73ff], TR l.387: "the diagnonal and golden primes phi 1/phi"; 13:17, TR l.392: "it will have phases of
+pi where we can actually get e as well and phi"; session LP l.1191–1193: golden levels carry `det = e^{iπ}` at q = 2 and q = P,
+"If the quasicrystal sequence has a place in the probe it is in the choice of levels"; Tom 10-24, LP l.2355: "golden primes will
+land on exactly the window, the others won't".
+- Status: **TOUCHED** NEG — `GoldenPhase` (det signs look random; phase totals do not match Fricke-odd levels); `weight_aspect`
+  (golden primes no better than controls, one smooth curve in log p).
+- Bears on: R37.
+
+**H57.** Tom 10-24 late, LP l.1009: "you're missing the quasicrystal pentagonal"; Tom's cascade, LP l.1056–1057: triangles(3) →
+hexagons(6) → golden spiral(5, φ), "the golden pair … carries the matter and the root number −1"; session working hypothesis LP
+l.1036–1041: the quasicrystal is the cut-and-project structure of the level (Brandt Hom lattice as superspace, CM order as
+slice, Deuring window as acceptance window, Fricke dual as perpendicular side; Dyson's zeros-as-quasicrystal).
+- Status: **TOUCHED** — pentagonal step in OpenAI's probe NEG (10-20, `FifthFrequency`, `FieldWall`); pentagonal rows in the
+  joint Weil form NEG (10-24); the cut-and-project hypothesis is "not in the thesis" and was never tested.
+- Bears on: R40, R36; R10, R1.
+
+**H58.** Tom's "the golden pair … carries the matter and the root number −1" (LP l.1057) set against the 10-18 Gross measurement
+(LP l.1158–1160): "Gross's vector `e_D` has zero component on every root-number −1 orbit (the golden pair at 167, the electron line
+and the quintic at 197)".
+- Points at: the CM vector is blind exactly to Tom's "matter" sector; the photon/CM side and the root-number −1 side are
+  complementary.
+- Status: **UNTESTED** (a juxtaposition the record never makes; the 10-18 measurement has no receipt).
+- Bears on: #3; R10, R37.
+
+**H59.** Tom 10-20 01:12 [e2f0], TR l.299: "you're missing some thing from the wick rotation.. you've barely looked ait"; 01:27,
+TR l.300: "didn't we have the seize rotation or moving". Session 10-20 23:43–23:45, TR l.153: "Wick rotation turns `LemmaA` into
+lower-boundedness of the generator (Weil / Stability Lemma)".
+- Status: **TOUCHED** — Wick = Frob₂ on ℚ(ζ₅) (TEST); the sheet prediction NEG (§4e; Coxeter/Elser–Sloane z = −1.15); "the Wick
+  rotation is the engine of OpenAI's row count". Wick → lower-boundedness of the generator untested.
+- Bears on: R36; KappaOne (lower-boundedness ↔ one negative square).
+
+**H60.** Tom 10-20 10:04 [e2f0], TR l.333: "and can we stick rom the open ai.. its sqrt2, sqrt3 and sqr 5".
+- Status: **TOUCHED** NEG — `FieldWall` (11/12 for ℚ(ζ₅), 143/144 combined; stale penalty, ordering survives).
+- Bears on: R36.
+
+### OpenAI-frame hints (most closed)
+
+**H61.** Tom 10-24, LP l.835–837: "the bridge and thesis bit should be connected, all the bits together should be enough to prove
+RH, but the structure, how they fit, I was hoping to emulate using the OpenAI".
+- Status: **SUPERSEDED** — by Tom's correction LP l.1244–1251 ("The slot of §7.1 was OpenAI's way of making an inverse appear; the
+  level does not need it"); the lift itself NEG (`brandt_lp`).
+- Bears on: R35.
+
+**H62.** Tom 10-24 ~20:20, LP l.2568–2570: "that still tells us where to look.. should we find the exact or pivot back to OpenAI's
+framework and shrink the bound; we found useful work in the L and 1/L there; why not lift and shift that bridge". Session's
+answer, LP l.2580: "the exact direction: weight 1, the kernel in `u = log t`, the minor hierarchy" (the CM theta `θ_η` of
+conductor 108 itself).
+- Status: **TOUCHED** — pivot NEG (`brandt_lp`); the weight-1 direction consistent, not decisive (`total_positivity`).
+- Bears on: R33, R35.
+
+**H63.** Tom 10-20 12:56 [73ff], TR l.386: "its the brandt which is a comilation of their gram".
+- Status: **TOUCHED** NEG — the exceptional Gram block is not a photon Gram (10-23, indefinite kernel); a Brandt-compiled Gram's top
+  eigenvalue is capped by the large sieve (TR l.84).
+- Bears on: R16.
+
+**H64.** Tom 10-20 01:02 [e2f0], TR l.298: "we have the row count in the brandt.. did n't you fill it you're doing a half ass job".
+- Status: **TOUCHED** NEG — `brandt_lp` (the window forces `p ≥ x|D|`: dimension wall `(1 + s)/2`).
+- Bears on: R35.
+
+**H65.** Tom 10-20 14:29 [73ff], TR l.422: "no you're not seeing the shedding and the connection for hecke"; 14:38, TR l.426–427:
+"the connection is there for th L function" / "weight 5 weight 7?" (with the 14:30 instruction: the Schur complement at the shed
+cell gives the `1/L(η, s)` coefficients?).
+- Status: **TOUCHED** NEG — `OMEGA_CELL_RESULTS` (L, not 1/L; weight-2 Euler factors; weight 1 unreachable from a definite algebra);
+  the scalar inverse does give 1/L(η) on the window (`inverse_window`, proved).
+- Bears on: R11, R12.
+
+**H66.** Tom 10-20 00:19 [e2f0], TR l.287: "Test whether a twist of the Brandt/Eichler-Selberg family average can put 1/L(s, eta)
+at s (not 4s) while keeping the square-only main term".
+- Status: **TOUCHED** NEG — gap note §4c; `brandt_lp` (6): the operator inverse's factor is `ζ(2s−1)/ζ(4s−2)·E`.
+- Bears on: R11.
+
+**H67.** Session, LP §7.5 Hints l.1187–1190: "A probe built on `R` rather than `F` has its 'high bound' error already identified as
+the dual term, with explicit `X^{2−2σ}` growth: a place where `β` could enter a high bound honestly."
+- Status: **SUPERSEDED** — the inverse-probe route was shelved (DECISION 10-24; LP l.~1508 "kept for the record").
+- Bears on: R4.
+
+**H68.** Session, LP l.1239–1241: "The Brandt analogue would be a Möbius-weighted combination over a *second* family of rows (a dual
+variable), not the character twists alone."
+- Status: **SUPERSEDED** — by Tom's correction LP l.1244 ("O5 is reframed: not a Möbius-weighted dual variable, but the positivity
+  structure of θ_S^c").
+- Bears on: R11, R12.
+
+**H69.** Tom 10-20 09:59 [e2f0], TR l.332: "casimir and levy? …"; session LP l.1194–1197: "OpenAI's `β ≤ θ` is a Casimir statement
+about the whole Hecke family. Any probe gives a Casimir level; the thesis's Casimir machinery … was built for ½ only."
+- Status: **TOUCHED** — `HalfFill.casimir_level_of_contract` (proved); Lévy not wired (a lower bound; `ArchDominatesComb`
+  RH-equivalent); W1 §1: the open content is the single cross-term `κ(x)‖g‖² ≤ energy(x, g)` (`groundState_iff_rh`).
+- Bears on: R38.
+
+**H70.** Tom 10-20 21:41 [73ff], TR l.502: "okay same thing same mechanism same as the hidden zero its where it doesn't cancel" (on
+OpenAI's exceptional block, where the sextic character does not cancel, `χ(a₁⁶) = 1`).
+- Points at: the exceptional (non-cancelling) block and the hidden zeros as one mechanism.
+- Status: **TOUCHED** — exceptional block not a photon Gram (NEG 10-23); `photon_time_split` unprovable as stated. The identity
+  Tom names was not written.
+- Bears on: R13, R16.
+
+**H71.** Tom 10-20 21:23 [73ff], TR l.492: "we need the gram and the two to start to braid more"; 21:42, TR l.503: "like I said
+braid them together".
+- Status: **TOUCHED** — `ProbeBraid`, `ContractProbe`, `ContractHigh` proved; braid not wired (`fixed_high_bound` is for K slots);
+  route shelved.
+- Bears on: R16.
+
+**H72.** Tom 10-23/24 [dd43], TR l.707–709: "why are we. even doing that though don't we have hte idneitity for the zeros" / "we
+have the cancelation".
+- Status: **TOUCHED** NEG — `Φ_x(j) = C_j(1 + 2ix)` must be negative near every zero height (TR l.248).
+- Bears on: R13.
+
+**H73.** Tom 10-20 08:58 [e2f0], TR l.318: "did you look at the teeth and all that in the work".
+- Status: **TOUCHED** — `TeethFit` / `TeethContour` (retracted; z_a correction, 31/36 later retracted to 13/15).
+- Bears on: R35.
+
+**H74.** Tom 10-21 00:35, TR l.554: "you can borrow stuff from sphere packing.. and have canaceling"; 10-20 11:58–12:00, TR
+l.351–353: "is there some we have a variable geomtry with ricci flow" / "we have that jerk".
+- Status: **TOUCHED** NEG — sphere packing: one certificate vs every window (TR l.166); Ricci flow: LP convexity (TR l.82).
+- Bears on: R35.
+
+**H75.** Tom 2026-10-26, LP l.3245: "figure out if you made a mistake and the connection needs to be massaged".
+- Status: **SUPERSEDED** (answered) — audit: "No massaged form is both new and strong enough; the archimedean transfer has to be
+  stated on the strip or below the front" (LP l.3259–3260; that sentence is H13).
+- Bears on: R6-gap.
+
+**H76.** Session, LP §7.12.14, L3d finding (ii), l.~2955: "the Sage `Ξ_p = ½[Λ_R(s) + Λ_R(1−s)]` does have simple poles at 0 and 1,
+for which the argument principle on `s(s−1)Ξ` would give `Q = Σ_ρ − h(0) − h(1)` … a rank-2 indefinite piece and not a single square —
+not formalised".
+- Points at: the actual Sage level's ghost is rank-2 indefinite, not the single square `KappaOne` assumes.
+- Status: **UNTESTED** (neither numerically nor in Lean).
+- Bears on: KappaOne; R45, R47.
+
+---
+
+## B. The three 2026-10-25/26 briefs against the register
+
+| brief | hints used | hints ignored though they bore on its question | what a hint-driven version would have asked |
+|---|---|---|---|
+| **dh_control** (2026-10-25; "off-line-zero controls for the window instrument") | H8 (the 10-20 DH control; the register's "never run"); H47 (the two Epstein thetas of the 10-22 22:30 proposal, used as control B); H10 (box/line count, close-pair grid); H14/H15 (the κ instrument) | **H8's second half**: Tom said the DH test matters because "there is a conditions to force this" — the brief tested only whether the instrument is blind, never what DH lacks that L(η) has. **H7**: the 10-20 control was proposed for the light-up / complex-time instrument with a stated prediction (exponent ≈ 0.81, `R(½) ~ N^{0.31}`); RESULTS admits it was not run. **H47**: the Epstein pair was proposed for `PhotonCollective` (moment non-vanishing), not the window form. **H15/H16**: with a known off-line pair at 85.7 the brief had the one function where κ must change as the reach grows; it built a span aimed at the zero ("chosen knowing the zero") instead of following κ through the threshold, which is Tom's "zero-energy resonance" made visible. **H9/H10**: no DH analogue of the level tower, so no test of whether the "zeros moving to ½" dynamics fails without an Euler product. | Follow the DH and ζ window forms continuously in L and watch the threshold where the 85.7 pair enters the reach: does κ change through a degeneracy (an eigenvalue through 0), only there, while for ζ / L(η) the near-degeneracies sit at `L = log(prime power)` and never cross? And, for "the condition that forces": build the lattice-theta "levels" of the DH-type combination `θ_{x²+5y²} + c·θ_{2x²+2xy+3y²}` (the `PhotonCollective` form Tom's register item proposes) and ask whether its collided pairs separate as the level grows (L(η₀)'s do) or stay off the line at the DH zeros. |
+| **dual_remainder** (2026-10-25; η level's own window form `Q_level`, remainder `R_level`) | H6 (where they vanish); H31 (the level explicit formula, the dual remainder); the R6-gap sentence of §7.13/7.14 | **Its own a-priori section predicted the NEG** (far-left zeros weigh `e^{8L} ≈ 1e13`), so it tested a hypothesis the orchestrator already expected false on that span. **H31**: Tom's "the 1/L L work in OpenAI showed the identity" points at the *photon* level, where the dual is a known L-function (`L(η₀, s−1)`, `norm_F_sub_R_le`); the brief chose the η row, where `1 + R(2−s)` "is not a known L-function" (LP l.2459). **H3**: the per-level certificate `hκ` on the symmetric level — the actual input of the terminal theorem — was available and not computed. **H12/H13/H11**: no restriction to the strip or below the front, which the 10-24 record already said is where the transfer can be stated (and the audit repeated). The level's own line: the session's 10-20 note (TR l.131, "The levels' functional equation is symmetric about Re s = 1, not ½") and the Lean `Qlevel` centred at 1 were ignored (centre ½; audit FIX). **H35**: no Fricke-parity split, though W1 says the whole conductor divergence sits in the even channel. | On the symmetric photon level `Ξ_p` (dual = `L(η₀)` at the reflected argument; centre ½ legitimately), compute the ghosted window form `QΞ − P*P` on a span resolving the visible zeros below the front at 5003, 20021, 50021, i.e. `KappaOne` per level with `hbd`, `hsimple`, `hstrip` checked from `PHOTON_RESULTS.md`; and at 5003 / 20021, where collided pairs sit above the front, ask whether a second negative square appears exactly when the span's reach covers the collided pair's height (H3 + H10). Second question, from H35: split the η level's conductor term by Fricke parity and check W1's even/odd channel law on the η row. |
+| **hecke_generator** (2026-10-26; is the window kernel's Krein–Langer generator in the Hecke algebra?) | H52 (BrandtUnitary, "look for a v", Krein–Langer); H14/H20 (the photon as ghost, part C); H51 (§0.4 #4, part D); H48 (Toeplitz minors, part E); H27 (the determinant, part F); H42 (Gross weights as spectral masses) | **H36/W1 and H-283**: the brief wrote "Expected (H-283): Plancherel/Kesten–McKay-shaped" for (A) and still posed H that a Hecke element realises a kernel containing `arch_108`; W1 and `weight_aspect` had already shown the level aspect carries no archimedean term, and arch108 is the weight-1 kernel outside the pencil. So the negative follows from the record. **H6/H31/H33**: the span `V_N = span{S(n)e : n < N}` is the forward window only, with no `W P_η` or `n ≥ N` component, which is where the record puts the archimedean term (the dual). **H35**: part D measured `[A, W]` but not the parity split W1 and `LocalWeil` predict (conductor in the even channel, no ghost in the odd channel). **ε = 0.2 Gaussian**: by the 10-26 audit, Gaussian test functions make the level's form L(η)'s, so the target was L(η)'s kernel, not the level's own; that cuts against Tom's forward-route reading. **H26**: W1 Design C already predicted "photon = discretised pole" refuted; the run found it again (500× too light). | Ask the question the hints pose: does the level's own Fricke pair carry the archimedean kernel by parity? Take `K_arch` (the `Γ_ℂ`, conductor-108 kernel alone; it is explicit) and test realisation on `span{S(n)P_η, S(n)W P_η}`, split into W = ±1 sectors: is the `log(p/108)` conductor term all in the even sector and the odd sector ghost-free, as W1's channels and `pen_frickeOdd_nonneg` say? Note that `gram_dual` already found the unsplit dual orbit at distance 0.98–1.00 from `Arch_108`, so the parity split is the only new element; Tom's "the twisted vector is the throat" (H33) is the literal target. |
+
+---
+
+## C. The five hints with the most content that no test has touched (ranked)
+
+Each test follows from the hint's own words. Where the record gives an expectation, it is the record's, not the
+orchestrator's.
+
+### C1. κ is conserved as the window grows, and the primes are where it could change (H15, H16, with H14)
+
+Tom 10-21 00:38–00:43: "Prime are resonances.. so the window s make sense"; "Its the photon.. it perfectly colour balanced";
+"yes like 2d naviar stokes". LP l.2170–2172: κ "can change only where the form on the span degenerates, 'a zero-energy
+resonance'". Untouched part: the evolution in L and the location of near-degeneracies. Only three discrete N were ever measured.
+
+- **QUESTION:** As the window length L grows continuously (L ∈ [1.0, 7.0], step ≤ 0.005, fixed-shape span rescaled with L:
+  the 16-cosine span `cos(2πkw/L)β`, and the 6-function thesis span), where do the generalized eigenvalues of the pole-free window
+  form `Q = arch − comb` come closest to zero for ζ (second eigenvalue; the first is the pole), L(η) (first eigenvalue), and the
+  Davenport–Heilbronn function (control; off-line pair at 0.80852 + 85.69935i)? Are those near-degeneracies at the resonances
+  `L = log n` (n a prime power entering the comb), and does κ change anywhere?
+- **HYPOTHESIS (Tom's reading, LP §7.12.6):** for ζ and L(η), κ stays at 1 and 0 for every L (conservation), and the local minima of
+  the near-zero eigenvalue sit at the resonances `L = log(prime power)` (within the cutoff width δ). For DH, κ changes exactly once
+  below its first off-line height, at the L where the span's frequency reach first covers 85.70, through an eigenvalue passing
+  through zero (a zero-energy resonance).
+- **WHAT WOULD REFUTE IT:** near-degeneracy minima for ζ / L(η) no closer to `log(prime powers)` than for a control comb with the
+  same weights at shuffled positions (equal effort, five seeds); or DH's κ changing at an L unrelated to the reach threshold, or
+  changing with no eigenvalue crossing zero (a jump through the null space). A crossing for ζ or L(η) at these heights would be an
+  instrument error (RH is verified there), not evidence.
+- **NODES:** none of the κ chain is registered yet (unit 4: `KappaRH`, `PhotonLevelExplicit`); bears on
+  `RH_PencilGaps_poleFreeForm_noNegPlane_of_pencilGram`, `RH_BrandtTower_pen_gram_noNegPlane`, `RH_zeta_ne_zero_of_half_lt_re`.
+
+### C2. The Ward identity: one subtraction in three coats (H22, H23, with H21, H27, H30)
+
+LP §7.5 l.~1145 and §0.4 #2: "Ward centering on the Brandt tower and the Grassmann counterterm are the same subtraction; the
+identity is not written down"; promoted at l.1242 to "the concrete next design question". Session 10-22 12:27: "the Ward step is
+the mass shift μ = −3 from det M = −¼ to det M = 2". Tom: "we had the pole stuff done already"; "chapter 9 we have the pole
+calcelaiton"; "the grassmann peice solves it". Untouched.
+
+- **QUESTION:** Are the three photon-line subtractions one identity of Dirichlet series: (a) Ward centering on the Brandt tower
+  (`PhotonWardCentering`: the photon eigenvalue `ℓ + 1` subtracted from the `T_ℓ` coefficient; per prime, the pencil mass shift
+  μ = −3, `det M`: −¼ → 2), (b) the Grassmann counterterm `R_P(s) = ∏_{ℓ≤P}(1 − ℓ^{−s})·exp(li(P^{1−s}))` (`WardGrassmann`), and
+  (c) the photon renormalisation `R = F + X^{2−2s}Γ(2−s)/Γ(s)·L_*(2−s)` with `E_ℓ = photon_ℓ / W_ℓ` (`PhotonRenorm`)? Checked exactly
+  at p = 167 and 5003, coefficient by coefficient (n ≤ 10⁴, exact rationals for the Euler parts; the li counterterm to 50 digits).
+- **HYPOTHESIS (the record's):** the local factors of (a), (b), (c) agree prime by prime for every ℓ ∤ 6p, up to the counterterm's
+  archimedean piece, so "three coats" is an identity, and the mass shift is the local form of it.
+- **WHAT WOULD REFUTE IT:** a prime ℓ ∤ 6p where the three local factors differ in exact arithmetic, or agreement only after a
+  non-multiplicative correction. Either outcome is recorded: a refutation removes the hint from §7.5 / §0.4.
+- **NODES:** none registered (`PhotonRenorm`, `WardGrassmann`, `Corner` are unit 4/5); bears on `RH_BrandtTower_pen_photon_neg`,
+  `RH_BrandtTower_T_photon`, `RH_LocalWeil_pen_add_photon_nonneg`.
+
+### C3. The Fricke parity carries the ghost and the conductor (H35, with H33, H53)
+
+W1: "The ENTIRE log-conductor divergence lives in the Fricke-EVEN (trace) channel; the Fricke-ODD (Atkin–Lehner −1) channel is
+asymptotically NEGLIGIBLE." LP l.3012: "the fermionic sector is ghost-free". Tom: "or is the Möbius work I did giving you this more
+mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`) and has never been evaluated (LP l.1833). Untouched.
+
+- **QUESTION:** At p = 5003 (N = 46) and 20021 (N = 185), split the η level's window data by the Fricke involution `W = B_p(p)`
+  (W² = 1, checked; 20021 needs a correct W, since `find_v`'s cached pairing fails `W T_q = T_q W`). (a) Does the odd-sector
+  window form of L(η) equal `c·pen(orbitVec g, orbitVec h)` for a Fricke-odd row (the `FrickeParityGram` recipe, odd window test
+  functions, orbit `ℓ^j < N`, ℓ = 2, 3), up to one positive scalar? (b) In the η level's own explicit formula, is the conductor
+  term `log N₀·ĥ(0)/2π` carried entirely by the W-even part, as W1's sum/difference channels are for the Eisenstein scattering?
+- **HYPOTHESIS:** (b) yes, as W1's channel law; (a) the record expects it to fail "for the W1 reason" (LP l.1814), so the content is
+  whether the parity split leaves the odd sector closer to a pencil Gram than the unsplit forms were (relative distance after the
+  scalar fit, against `pontryagin_index` F's 0.77–1.00 and `gram_dual`'s 0.88–1.00).
+- **WHAT WOULD REFUTE IT:** (b) the conductor term splitting between parities in proportion to their dimensions; (a) odd-sector
+  distance at the random-vector control level (≥ 0.7) at both levels.
+- **NODES:** `RH_LocalWeil_pen_frickeOdd_nonneg`, `RH_LocalWeil_pen_orbit_eq`, `RH_LocalWeil_orbitGram_posSemidef_of_photonFree`,
+  `RH_CMStrip_F_eq_conductor_form`.
+
+### C4. The front law from the collision condition (H11, H10, H2, with H9, H12)
+
+LP §0.4 #1: "Not written: the front as a function of p from the level's own data (the level error against the zero gaps, the Gross
+weights, the Ward zeros) … Test: the collision condition on the cached levels, and the predicted front against the measured one".
+Tom: "zeros moving to ½"; "when the constraints tighen the zeros show up and its where nothing is". Stitch (2): HB + pinning "the
+question is whether it constrains the growth of the front in p". Untouched beyond three points.
+
+- **QUESTION:** Is the front (5.2, 10.5, > 20 at p = 5003, 20021, 50021) predicted by the collision condition: a level zero leaves
+  the line at the first height where the level error `|R_k − L_*|` (measured rate `e^{−4π√p/108}`, TR l.133) exceeds half the gap
+  between an L(η₀) zero and the nearest Ward zero of E at 2 or 3 (predicted Ward zeros 1.16, 2.27, 4.56, …, LP l.2137–2139)? And
+  does the HB bound across the level's line plus pinning give the same growth in p?
+- **HYPOTHESIS:** the measured off-line pairs (L(χ₋₃) 11.25 / E₂ 11.33 at 5003; 15.70 / 15.86 at 20021) are exactly the pairs whose
+  gap is below the level error at their height, none is missed, and the predicted front matches the measured one at the three cached
+  levels and at two new ones (p ≈ 10007, 100019) to within one zero spacing.
+- **WHAT WOULD REFUTE IT:** an off-line collided pair whose gap exceeds the level error at its height; an on-line pair whose gap is
+  below it; or a predicted front off by more than one zero spacing at a new level.
+- **NODES:** `RH_CMStrip_strip_zeros_light_up`, `RH_CMStrip_strip_tendsto`, `RH_CMStrip_norm_F_sub_L_le` (the `Front*` theorems
+  are inherited, not nodes yet).
+
+### C5. Gross–Waldspurger with one root number, and the matter sector the CM vector cannot see (H42, H58, with H57)
+
+LP l.1156–1163 and §0.4 #3: the weights are central values, nonnegative, one root number; "Gross's vector `e_D` has zero component on
+every root-number −1 orbit (the golden pair at 167 …)", measured 10-18 with no surviving script. Tom: "the golden pair … carries the
+matter and the root number −1". §0.4 #3: the positive combination is "the Davenport–Heilbronn shape that the collided pairs show".
+Partly touched (`weight_aspect` saw the spread and `Σ w_f = 6`); the identity, the ε = −1 vanishing and the DH reading are untouched.
+
+- **QUESTION:** At p = 167, 197 (reproducing the lost 10-18 measurement, with a receipt) and 5003: (a) is
+  `w_f = c_p · L(f ⊗ θ_η, 1)/⟨f, f⟩` with one constant `c_p` across all eigenforms f, and is `w_f = 0` on every root-number −1
+  form, including the golden pair at 167? (b) the DH reading: at the level's off-line strip zeros (5003: Re 0.53–0.56, heights 7–11,
+  per the 10-26 audit), how is `𝒮_p(ρ) = Σ_f w_f L(f, ρ)` distributed over its terms: a few comparable dominant terms cancelling, as
+  in a Davenport–Heilbronn combination, or many?
+- **HYPOTHESIS:** (a) exact to working precision at all three levels, with zero weight on ε = −1 forms (Gross's theorem plus the 10-18
+  measurement). (b) The record states only "the Davenport–Heilbronn shape"; registered as: the off-line strip zeros are where two or
+  three high-weight terms have comparable modulus and opposite phase.
+- **WHAT WOULD REFUTE IT:** (a) any ε = −1 form with `w_f ≠ 0`, or a non-constant ratio `w_f / L(f ⊗ θ_η, 1)`; (b) the off-line zeros
+  showing no concentration (the top three terms below half of `Σ_f |w_f L(f, ρ)|`).
+- **NODES:** `RH_BrandtTower_exists_cusp_spectral_data_full`, `RH_BrandtProbe_exists_stripLevel_principal`,
+  `RH_BrandtProbe_brandt_rows_zeroFree_iff`.
+
+Next in line (untouched, high content, not ranked into the five): H37 (the (p, k) joint limit, receipts 220/221: W1's own
+prescription); H55 (the level-(167) Brandt module over ℚ(√5), the E₈ photon's cusp side); H30 (the mollified family `Φ_k·W_k`);
+H50 (interlacing of consecutive levels); H3 / H76 (`hκ` per level, and the rank-2 ghost of the Sage `Ξ_p`); H29 (ask Tom where
+the pencil carries across primes).
+
+---
+
+## Counts
+
+76 hints (H1–H76), plus 6 standing method instructions (M1–M6, not counted).
+- **UNTESTED: 20** — H2, H4, H11, H12, H13, H16, H22, H23, H28, H29, H30, H35, H37, H41, H45, H49, H50, H54, H58, H76.
+- **TOUCHED: 51** — of these, 7 are "partial", with an untested core named in the entry: H3 (`hκ` per level), H8 (the condition
+  that forces; the light-up DH control), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H40 (CM points as
+  elliptic terms), H42 (GW identity, ε = −1 vanishing, positivity on 𝒮_p), H55 (the level-(167) module over ℚ(√5)). H15 is
+  touched for consistency only (κ at three N); its conservation form is C1.
+- **SUPERSEDED: 5** — H39, H61, H67, H68, H75.
+- Tom's words: 66 distinct message lines of the transcript register's verbatim section (TR l. ≥ 267) are quoted in the entries
+  and in M1–M6, together with his 10-24 to 10-26 words as recorded in LIVE_PROOF. Messages that are only commit orders, status
+  questions or complaints with no pointer are left out; the register's other ~380 messages were read and are of that kind.
+
+**H77 (added 2026-10-26 by the orchestrator on Tom's prompt "are you looking out for … entropy").** The thesis's own entropy
+statement: the arithmetic "comma / prime quasicrystal" of `14_number_theory` (S-unit log lags in `(0, U]`), with
+"RH ⟺ C(S) = exp(o(k))" open (LIVE_PROOF.md §7.2 bit 13 (B), `2026-10-24_quasicrystal_strand.md`; `|S| = 2` polylog bound
+proven; BRS route ruled out; Franel–Landau door "pending exact bookkeeping"). What it points at: an entropy-growth
+constant whose subexponential growth is RH; the Navier–Stokes conserved-quantity reading (H15) is its κ-side twin.
+Status: **UNTESTED** in the Bridge; the thesis's own test of pentagonal frustration against the comb was negative (H-261).
+Bears on: §0.4 (none yet), the κ-resonance test's conserved quantity (running 2026-10-26).
+**Open question for Tom (2026-10-26): "φ scalars" — if this names an object beyond the golden pair / golden levels /
+icosian photon line (H56–H58), it is not in this register; name where it lives in the thesis.**

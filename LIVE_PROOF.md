@@ -149,6 +149,19 @@ are drawn as blue dashed edges in `dag/graphs/connections.svg`.
 6. **The coincidence of 6.** OpenAI's sextic gain `1/6`, the motive's critical line `7/12`, the six units of `ℤ[ω]`, the
    mass `Σ_f w_f = 6` (§7.5 hints). Status: untested. Test: cheap; one object explaining all four, or nothing.
 
+### 0.5 The hints register (2026-10-26)
+
+Tom, 2026-10-26: "how are you instructing the agents, just to try and confirm or test; you're missing the hints we
+already found." The three experiments of 2026-10-25/26 each tested a hypothesis the orchestrator framed, not the hints on
+record. From now on every experiment brief is built from `dag/plans/2026-10-26_hints_register.md`: 77 hints (H1–H77, 66
+of them Tom's words verbatim with date and line), 6 standing instructions (M1–M6), each hint with what it points at,
+its status (untested / touched with verdict / superseded) and what it bears on; §B scores the three briefs against the
+hints they ignored; §C gives the five untouched hints with the most content as proposal blocks written from the hint
+itself. The brief hands the agent the hint and the record and lets it design the test; the orchestrator checks the
+proposal against the register before the run. Running from §C on 2026-10-26: C1 (κ conserved, primes as resonances),
+C2 (the Ward identity), C3 (Fricke parity carries the ghost and the conductor). Next: C4 (the front law), C5
+(Gross–Waldspurger with one root number). Open line for Tom in H77: where "φ scalars" live, if beyond H56–H58.
+
 ### 0.3 Rules carried over, binding here
 §6 of the inherited map, and CLAUDE.md: read §8 before proposing a route; slice, do not copy; a failing step becomes a
 named input, never a new "RH from X" spine; every negative is entered the day it happens with a pointer to its record;
