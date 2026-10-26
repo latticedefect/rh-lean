@@ -1,0 +1,12 @@
+p = 5003 (p mod 27 = 8, p mod 4 = 3, b = 17, sqrt(p/108) = 6.806179, X = 4.1150)
+  closed form:   c11 = -10.783159  c14 = -37.365468  c41 = 18.682734  Sigma = c14 + c41 = -18.682734  Delta = c14 - c41 = -56.048202
+  shell_lattice: c11 = -10.783159  c14 = -37.365468  c41 = 18.682734  Sigma = -18.682734  Delta = -56.048202   (exact table, data/sl_5003.json)
+  this run:      C = g(1)e^{2X} = -10.783241  Sigma (from g+(2)) = -18.650656  Delta (from g-(2)) = -55.905376  Delta (from E-(1+2i)) = -55.760805
+  run / closed form - 1:   C 7.54e-06   Sigma -1.72e-03   Delta -2.55e-03   (Delta from E-(1+2i): -5.13e-03)
+  two-term model zero near the measured off-line E+ zero -0.42862+18.40355i:  with the run's (C, Sigma): -0.55761+18.76483i ;  with the lattice (c11, Sigma): -0.56097+18.76537i ;  |term2/term1| there (lattice) 1.092
+p = 20021 (p mod 27 = 14, p mod 4 = 1, b = 16, sqrt(p/108) = 13.615419, X = 8.2319)
+  closed form:   c11 = -15.619785  c14 = -91.004132  c41 = 45.502066  Sigma = c14 + c41 = -45.502066  Delta = c14 - c41 = -136.506198
+  shell_lattice: c11 = -15.619785  c14 = -91.004132  c41 = 45.502066  Sigma = -45.502066  Delta = -136.506198   (exact table, data/sl_20021.json)
+  this run:      C = g(1)e^{2X} = -15.619785  Sigma (from g+(2)) = -45.501812  Delta (from g-(2)) = -136.505774  Delta (from E-(1+2i)) = -136.504222
+  run / closed form - 1:   C 5.48e-11   Sigma -5.58e-06   Delta -3.10e-06   (Delta from E-(1+2i): -1.45e-05)
+  two-term model zero near the measured off-line E+ zero -0.01358+31.21129i:  with the run's (C, Sigma): -0.01360+31.20965i ;  with the lattice (c11, Sigma): -0.01361+31.20965i ;  |term2/term1| there (lattice) 1.001
