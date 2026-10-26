@@ -25,7 +25,8 @@ cites a node theorem in its type imports that node's stub (Thm -> Thm, plan unit
 BrandtBridge.Bridge.X` / `BrandtBridge.X` and fully qualified `open BrandtBridge...` rewritten like the nested forms; the
 blueprint attribute is placed after any leading `open/include/omit ... in` prefix and merged into an existing `@[...]`
 block; the header records the source commit and the config/wave; existing files that would be regenerated differently
-are reported (never rewritten)."""
+are reported (never rewritten); a bundle, stub or solution of the LAST unit imports only the bundles of that unit's waves <=
+its own wave (earlier units' bundles in full), so files of an earlier wave regenerate byte-identically in a later wave's run."""
 import json,os,re,sys,collections
 S,SRC,REPO,COMMIT=sys.argv[1:5]
 def opt(name,default=None):
@@ -149,8 +150,10 @@ def closure(m):
         out.append(x); work+=proj_imports(x)
     return out
 BUNDLE_ORDER=[b for b in BUNDLES if active_bundle(b)]
-def bundles_of_modules(ms):
-    return [b for b in BUNDLE_ORDER if BUNDLES[b][0] in ms]
+def bundles_of_modules(ms,cap=None):
+    # cap: the wave of the importing file when it belongs to the LAST unit; it then imports only the bundles of the last
+    # unit's waves <= cap (so a wave-1 file regenerates identically after wave-2 bundles exist)
+    return [b for b in BUNDLE_ORDER if BUNDLES[b][0] in ms and (cap is None or BUNIT[b]!=LAST or BWAVE[b]<=cap)]
 NS_IMPORT={'Asymptotics':'Mathlib.Analysis.Asymptotics.Defs','Filter':'Mathlib.Order.Filter.Basic','Topology':'Mathlib.Topology.Defs.Filter',
            'MeasureTheory':'Mathlib.MeasureTheory.Integral.Bochner.Basic','Metric':'Mathlib.Topology.MetricSpace.Pseudo.Defs','Matrix':'Mathlib.Data.Matrix.Basic',
            'Real':'Mathlib.Data.Real.Basic','Complex':'Mathlib.Data.Complex.Basic','Set':'Mathlib.Data.Set.Defs','Module':'Mathlib.Algebra.Module.Defs',
@@ -385,7 +388,8 @@ for b,(m,names) in BUNDLES.items():
             elif d in byname: raise SystemExit(f'{b}: def {c} depends on unbundled def {d}')
     bundle_deps[b]=sorted(deps); bundle_thm[b]=sorted(thm_imps)
     cl=[x for x in closure(m) if x!=m]
-    bimps=[x for x in bundles_of_modules(cl)]+[x for x in BUNDLE_ORDER[:BUNDLE_ORDER.index(b)] if BUNDLES[x][0]==m]
+    bcap=BWAVE[b] if BUNIT[b]==LAST else None
+    bimps=[x for x in bundles_of_modules(cl,bcap)]+[x for x in BUNDLE_ORDER[:BUNDLE_ORDER.index(b)] if BUNDLES[x][0]==m and (bcap is None or BUNIT[x]!=LAST or BWAVE[x]<=bcap)]
     avail=set().union(*[proj_namespaces(BUNDLES[x][0]) for x in bimps])|proj_namespaces(m)
     body=skeleton(m,fs,'def',avail_ns=avail)
     for d in deps: assert d in bimps,(b,d)
@@ -408,7 +412,7 @@ for n,label in NODES:
             if d in NODESET and active_node(d): thm.add(node_id(d))   # Thm -> Thm: the statement cites a node theorem
             else: raise SystemExit(f'{n}: statement cites theorem {d}, which is not an active node')
     stub_deps[n]=sorted(tdeps); stub_thm[n]=sorted(thm)
-    bimps=bundles_of_modules(closure(m))
+    bimps=bundles_of_modules(closure(m),NWAVE[n] if NUNIT[n]==LAST else None)
     for d in tdeps: assert d in bimps,(n,d)
     avail=set().union(*[proj_namespaces(BUNDLES[x][0]) for x in bimps])|proj_namespaces(m)
     body=skeleton(m,[f],'stub',labels={id(f):label},avail_ns=avail)
@@ -477,7 +481,7 @@ if '--solutions' in sys.argv:
         for x in keep_by_mod:
             if x not in order: order.append(x)
         order=[x for x in order if x!=m]+[m]
-        bimps=bundles_of_modules(closure(m))
+        bimps=bundles_of_modules(closure(m),NWAVE[n] if NUNIT[n]==LAST else None)
         avail=set().union(*[proj_namespaces(BUNDLES[x][0]) for x in bimps])|set().union(*[proj_namespaces(x) for x in order])
         for d in nodedeps: avail|=proj_namespaces(modof(d))
         root_ns=set()

@@ -1272,3 +1272,123 @@ nodes:
     source: new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_left @ 406163015 (lines 228-301; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 1, plan N113)
     receipts: []
     blueprint: thm:cmstrip-striplevel-logderiv-lam-left
+  - id: RH_CMStrip_StripLevel_abscissa_levelArith_lt
+    name: RH.CMStrip.StripLevel.abscissa_levelArith_lt
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)): the abscissa of absolute convergence of $\sum_nS(n)\,n^{-s}$ (Mathlib's `LSeries.abscissaOfAbsConv`, an extended real) is $<\operatorname{Re}s$ for every $s$ with $\operatorname{Re}s>5/2$; equivalently the series converges absolutely on $\operatorname{Re}s>5/2$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.abscissa_levelArith_lt @ 406163015 (lines 120-131; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N65)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-abscissa-levelarith-lt
+  - id: RH_CMStrip_StripLevel_levelArith_one
+    name: RH.CMStrip.StripLevel.levelArith_one
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)): $S(1)=6$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.levelArith_one @ 406163015 (lines 108-109; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N66)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-levelarith-one
+  - id: RH_CMStrip_LSeriesSummable_levelInverse
+    name: RH.CMStrip.LSeriesSummable_levelInverse
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)): if $a'$ is a Dirichlet inverse of $S$ ($S\star a'=1$), then $\sum_na'(n)\,n^{-s}$ is absolutely summable (Mathlib's `LSeriesSummable`) for every $s$ with $\operatorname{Re}s>9/2$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.LSeriesSummable_levelInverse @ 406163015 (lines 135-144; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N75)
+    receipts: []
+    blueprint: thm:cmstrip-lseriessummable-levelinverse
+  - id: RH_CMStrip_StripLevel_levelArith_one_ne
+    name: RH.CMStrip.StripLevel.levelArith_one_ne
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)): $S(1)\neq0$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.levelArith_one_ne @ 406163015 (lines 111-111; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N80)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-levelarith-one-ne
+  - id: RH_CMStrip_logDeriv_F_eq_vonMangoldt
+    name: RH.CMStrip.logDeriv_F_eq_vonMangoldt
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)), $a'$ with $S\star a'=1$, and $s$ with $\operatorname{Re}s>5/2$ and $\sum_na'(n)\,n^{-s}$ summable: $F'(s)/F(s)=-\sum_n\Lambda_a(n)\,n^{-s}$ (Mathlib's `logDeriv`, i.e. $f'/f$).
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt @ 406163015 (lines 195-201; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N97)
+    receipts: []
+    blueprint: thm:cmstrip-logderiv-f-eq-vonmangoldt
+  - id: RH_CMStrip_logDeriv_F_add_eta_eq
+    name: RH.CMStrip.logDeriv_F_add_eta_eq
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)), $a'$ with $S\star a'=1$, an arbitrary complex arithmetic function $e'$ (no inverse hypothesis), $\Lambda_\eta=(T.a\cdot\log)\star e'$ (`vonMangoldtOf (etaCoeff T) e'`), and $s$ with $\operatorname{Re}s>5/2$, $\sum_na'(n)\,n^{-s}$ summable and $\sum_n\Lambda_\eta(n)\,n^{-s}$ summable: $F'(s)/F(s)+\sum_n\Lambda_\eta(n)\,n^{-s}=-\sum_n(\Lambda_a-\Lambda_\eta)(n)\,n^{-s}$. A linear rewrite of `logDeriv_F_eq_vonMangoldt`; since nothing ties $e'$ to $T.a$, $\Lambda_\eta$ is a von Mangoldt function only in name.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.logDeriv_F_add_eta_eq @ 406163015 (lines 254-272; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N103)
+    receipts: []
+    blueprint: thm:cmstrip-logderiv-f-add-eta-eq
+  - id: RH_CMStrip_logDeriv_F_eq_vonMangoldt_window
+    name: RH.CMStrip.logDeriv_F_eq_vonMangoldt_window
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)), $a'$ with $S\star a'=1$, $e'$ with $T.a\star e'=1$ (`etaCoeff T * e' = 1`; satisfiable only if $T.a(1)\neq0$, which the window forces when $N\ge2$), and $s$ with $\operatorname{Re}s>5/2$ and $\sum_na'(n)\,n^{-s}$ summable: $F'(s)/F(s)=-\sum_{n<N}\Lambda_\eta(n)\,n^{-s}-\sum_{n\ge N}\Lambda_a(n)\,n^{-s}$, $\Lambda_\eta=(T.a\cdot\log)\star e'$ (the finite sum is of `LSeries.term`, whose $n=0$ term is $0$). Below the window $N$ the level's von Mangoldt coefficients are the target's.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt_window @ 406163015 (lines 234-252; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N105)
+    receipts: []
+    blueprint: thm:cmstrip-logderiv-f-eq-vonmangoldt-window
+  - id: RH_CMStrip_StripLevel_level_explicit_formula
+    name: RH.CMStrip.StripLevel.level_explicit_formula
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), reals $a\le b$ and $T\ge0$, $\Lambda(s)\neq0$ on the boundary of the rectangle with corners $a-iT$, $b+iT$ (`bdry (llc a T) (urc b T)`), and $h$ complex-differentiable at every point of the closed rectangle: $2\pi i\sum_{\rho\in Z}\operatorname{ord}_\rho\Lambda\cdot h(\rho)=\oint h(s)\,\Lambda'(s)/\Lambda(s)\,ds$, the counter-clockwise boundary integral (the four-edge `rectIntegral`), $Z$ = `zerosIn L a b T` the finite set of zeros of $\Lambda$ in the closed rectangle $[a,b]\times[-T,T]$, $\operatorname{ord}_\rho$ Mathlib's `analyticOrderNatAt`.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula @ 406163015 (lines 109-118; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N112)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula
+  - id: RH_CMStrip_StripLevel_mem_zerosIn_iff
+    name: RH.CMStrip.StripLevel.mem_zerosIn_iff
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le b$ and $T\ge0$: $\rho$ lies in `zerosIn L a b T` iff $a\le\operatorname{Re}\rho\le b$, $|\operatorname{Im}\rho|\le T$ and $\Lambda(\rho)=0$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.mem_zerosIn_iff @ 406163015 (lines 82-87; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N115)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-mem-zerosin-iff
+  - id: RH_CMStrip_StripLevel_Qlevel_eq_zero_sum
+    name: RH.CMStrip.StripLevel.Qlevel_eq_zero_sum
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le b$, $T\ge0$, $\Lambda(s)\neq0$ on the boundary of the rectangle with corners $a-iT$, $b+iT$ (`bdry (llc a T) (urc b T)`), and $\Phi,\Psi$ entire: the window form $Q(\Phi,\Psi)=(2\pi i)^{-1}\oint\overline{\Phi(\bar\gamma)}\,\Psi(\gamma)\,\Lambda'(s)/\Lambda(s)\,ds$, $\gamma=(s-1)/i$, counter-clockwise around the rectangle (`Qlevel L a b T Φ Ψ`) equals $\sum_{\rho\in Z}\operatorname{ord}_\rho\Lambda\cdot\overline{\Phi(\overline{\gamma_\rho})}\,\Psi(\gamma_\rho)$, $\gamma_\rho=(\rho-1)/i$, $Z$ = `zerosIn L a b T` the finite set of zeros of $\Lambda$ in the closed rectangle $[a,b]\times[-T,T]$, $\operatorname{ord}_\rho$ Mathlib's `analyticOrderNatAt`.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_eq_zero_sum @ 406163015 (lines 290-302; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N116)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-qlevel-eq-zero-sum
+  - id: RH_CMStrip_StripLevel_Aleft_le
+    name: RH.CMStrip.StripLevel.Aleft_le
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$): $A_L\le-1$, where $A_L$ = `Aleft L` is the threshold chosen (by `Classical.choose`) from `exists_A_le`. True by the definition of $A_L$; the content is in `exists_A_le`.
+    source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Aleft_le @ 406163015 (lines 217-217; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N118)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-aleft-le
+  - id: RH_CMStrip_StripLevel_hleft_of_le
+    name: RH.CMStrip.StripLevel.hleft_of_le
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le A_L$ ($A_L$ = `Aleft L`) and any real $T$: $\Lambda(s)\neq0$ for every $s$ with $\operatorname{Re}s=a$ and $|\operatorname{Im}s|\le T$. The bound $|\operatorname{Im}s|\le T$ is not needed (the conclusion holds on the whole line $\operatorname{Re}s=a$, by the definition of $A_L$), and the statement is empty for $T<0$.
+    source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.hleft_of_le @ 406163015 (lines 223-226; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N119)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-hleft-of-le
+  - id: RH_CMStrip_StripLevel_Qlevel_eq_zero_sum_online
+    name: RH.CMStrip.StripLevel.Qlevel_eq_zero_sum_online
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le b$, $T\ge0$, $\Lambda(s)\neq0$ on the boundary of the rectangle with corners $a-iT$, $b+iT$ (`bdry (llc a T) (urc b T)`), $\Phi,\Psi$ entire, and every zero $\rho\in Z$ on $\operatorname{Re}\rho=1$: the window form $Q(\Phi,\Psi)=(2\pi i)^{-1}\oint\overline{\Phi(\bar\gamma)}\,\Psi(\gamma)\,\Lambda'(s)/\Lambda(s)\,ds$, $\gamma=(s-1)/i$, counter-clockwise around the rectangle (`Qlevel L a b T Φ Ψ`) equals $\sum_{\rho\in Z}\operatorname{ord}_\rho\Lambda\cdot\overline{\Phi(\operatorname{Im}\rho)}\,\Psi(\operatorname{Im}\rho)$, $Z$ = `zerosIn L a b T` the finite set of zeros of $\Lambda$ in the closed rectangle $[a,b]\times[-T,T]$, $\operatorname{ord}_\rho$ Mathlib's `analyticOrderNatAt`.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_eq_zero_sum_online @ 406163015 (lines 304-317; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N121)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-qlevel-eq-zero-sum-online
+  - id: RH_CMStrip_StripLevel_boundary_zero_free_unconditional
+    name: RH.CMStrip.StripLevel.boundary_zero_free_unconditional
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le A_L$ ($A_L$ = `Aleft L`), $b\ge7/2$, $T\ge0$, and $\Lambda(s)\neq0$ whenever $a\le\operatorname{Re}s\le b$ and $|\operatorname{Im}s|=T$: $\Lambda\neq0$ on the whole boundary of the rectangle with corners $a-iT$, $b+iT$. Despite the name, zero-freeness of the two horizontal edges is a hypothesis; only the vertical edges are discharged (the left by $A_L$, the right by $b\ge7/2$).
+    source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.boundary_zero_free_unconditional @ 406163015 (lines 261-265; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N122)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-boundary-zero-free-unconditional
+  - id: RH_CMStrip_StripLevel_Qlevel_self_re_nonneg
+    name: RH.CMStrip.StripLevel.Qlevel_self_re_nonneg
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$), $a\le b$, $T\ge0$, $\Lambda(s)\neq0$ on the boundary of the rectangle with corners $a-iT$, $b+iT$ (`bdry (llc a T) (urc b T)`), $\Phi$ entire, and every zero $\rho\in Z$ on $\operatorname{Re}\rho=1$: the window form $Q(\Phi,\Phi)=(2\pi i)^{-1}\oint\overline{\Phi(\bar\gamma)}\,\Phi(\gamma)\,\Lambda'(s)/\Lambda(s)\,ds$, $\gamma=(s-1)/i$, counter-clockwise around the rectangle (`Qlevel L a b T Φ Φ`) equals the real number $\sum_{\rho\in Z}\operatorname{ord}_\rho\Lambda\cdot|\Phi(\operatorname{Im}\rho)|^2$ (cast to $\mathbb C$), and that number is $\ge0$; $Z$ = `zerosIn L a b T` the finite set of zeros of $\Lambda$ in the closed rectangle $[a,b]\times[-T,T]$, $\operatorname{ord}_\rho$ Mathlib's `analyticOrderNatAt`. The second conjunct holds without any hypothesis; the positivity rests on the assumption that the zeros in the window lie on $\operatorname{Re}\rho=1$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_self_re_nonneg @ 406163015 (lines 319-332; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N125)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-qlevel-self-re-nonneg
