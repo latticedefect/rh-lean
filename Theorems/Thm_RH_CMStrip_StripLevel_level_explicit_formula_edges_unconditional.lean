@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_level_explicit_formula_edges_unconditional
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -98,7 +100,7 @@ theorem level_explicit_formula_edges_unconditional {a b T : ℝ} {h : ℂ → �
             (Complex.log (((Real.sqrt L.q / (2 * π) : ℝ) : ℂ)) + logDeriv Complex.Gamma ((b : ℂ) + y * I)
               - LSeries ⇑(vonMangoldtOf L.levelArith L.levelInv) ((b : ℂ) + y * I)))
         - I * (∫ y : ℝ in (-T)..T, h ((a : ℂ) + y * I) *
-            (-logDeriv (completed L.D L.coeff L.q) (2 - ((a : ℂ) + y * I)))) := by sorry
+            (-logDeriv (completed L.D L.coeff L.q) (2 - ((a : ℂ) + y * I)))) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_level_explicit_formula_edges_unconditional.solution
 
 end StripLevel
 

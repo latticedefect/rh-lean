@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_logDeriv_F_eq_vonMangoldt_levelInv
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -46,7 +48,7 @@ variable {T : StripTarget}
 /-- **Item 1 with the canonical inverse `levelInv`** (which exists since `a 1 = 6`): no hypothesis but `Re s > 9/2`. -/
 @[blueprint "thm:cmstrip-logderiv-f-eq-vonmangoldt-levelinv"]
 theorem logDeriv_F_eq_vonMangoldt_levelInv (L : StripLevel T) {s : ℂ} (hs : 9 / 2 < s.re) :
-    logDeriv L.F s = -LSeries ⇑(vonMangoldtOf L.levelArith L.levelInv) s := by sorry
+    logDeriv L.F s = -LSeries ⇑(vonMangoldtOf L.levelArith L.levelInv) s := by p2m_exact_reverting @P2MW.S_RH_CMStrip_logDeriv_F_eq_vonMangoldt_levelInv.solution
 
 /-! ### The dual side
 
