@@ -1,0 +1,38 @@
+# rerun at packaging, 2026-10-26 (written by the packager; sha256 of the regenerated file | cmp against the agent's file)
+## (1) driver compute/sage/diagonal_shells.sage p 100 -> sl_<p>.json (DS_OUT in scratch)
+167  7708fccd8893c64c82e4e450f6d3d213d958c8f3593be1bc26886889a1897a52  byte-identical to the agent's sl_167.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1013  0281cad610917c02ccd1c3177c85738ed8a21a88c97440f57d9861676db61d0e  byte-identical to the agent's sl_1013.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+5003  accc47b4999a494418b9985c0f6f7dfef693d1c841956e246c739ab4a4afb57c  byte-identical to the agent's sl_5003.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+20021  2f7d800a34c5c4bd870b25e75c47ad37072ce6fc333e289178c637ca8528e88b  byte-identical to the agent's sl_20021.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1019  c89f2d24e5202bdc71e33225fac6728b42629bbf44fcaa7480808c8a0920a8c3  byte-identical to the agent's sl_1019.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1049  3fc595325490a973bf52c458ee9fc5c1e11f04220052417faa182503c04b0d16  byte-identical to the agent's sl_1049.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1061  9dbc6d4436fa2ad5ca3f472e39f901f4cba8b18401991f5a0a0147fb12d10f6e  byte-identical to the agent's sl_1061.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1091  a638d1b0d53b06105f54f229089748cb572f453e38d8e69e3c374648e5cb9214  byte-identical to the agent's sl_1091.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1097  891b917444332406316860af9a8512afda6a80e39e14bd511ab354741f7e2c8a  byte-identical to the agent's sl_1097.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1103  2e601a64915fabbf935dcdf24d9d3057a3e964c66a74359197734d08ae4c42ba  byte-identical to the agent's sl_1103.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1109  bc2272ea29d8352653e102344a409c51feaa35436256e5400e5696f588ab0e95  byte-identical to the agent's sl_1109.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1151  3397481af8b5247149284388d0673d7bab1d25042fe7864400781437352452a8  byte-identical to the agent's sl_1151.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1163  74030a12ef9345aaac50106e81fc61ccdf37a99ab323478498ca5578cfa0cdd5  byte-identical to the agent's sl_1163.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1181  a44cd2d160cc726c55bbcbc1537330f0dbf02096561334c7de60f64e5b2eba1c  byte-identical to the agent's sl_1181.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1187  e61577f47ff297e7a18755fe9c969a5f2569959270b96f8ee4e38f71d1ad4b40  byte-identical to the agent's sl_1187.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1193  7c0f856a4faa4a7c7229c68741d99b66105addd21aa6cb929d265fa38d2daba2  byte-identical to the agent's sl_1193.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1283  4653e00cc80c36768a64e25316c86101ae6900d583de476824707acd2f6beb1f  byte-identical to the agent's sl_1283.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1361  7a772c4ca42d97fa2b17f1b2b6c387982998c747bb171bad02b00f1f6580ce22  byte-identical to the agent's sl_1361.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+1889  feb85edd4765056311cf17143b55a9e476f69dcc50caf1a91c010c14e5c43b71  byte-identical to the agent's sl_1889.json ; rule hold=True (12 items), diagonal nonzero 14 values, zeros 194
+## (2) the agent's scripts, run in a work folder on those sl_<p>.json (ds_p5.py as a copy with two paths changed)
+phaseA.json  1467ea050f88d94d0b31c690a4c3f364fa2722abbde6d73a00e3f54f944b6946  byte-identical to the agent's
+phaseA.log  ab0f36edaaa76bdc0af5940fe8b174e493e1d89c876c26544ea35b4089716726  byte-identical to the agent's
+mech_5003.json  4a6b35af92fc614e1cc6031daa250be01483ab8cd436b1e201cbe57caee2ae94  byte-identical to the agent's
+mech_5003.log  c50ac0d0cb24b704fb6dde0bf91d017576f9faaa258cd8e696dab5e8d655a720  byte-identical to the agent's
+phaseB.json  f8e99533f3ea9770fb0ebe63482667ecc1f219f9a5942a15825b70058e2e7e92  byte-identical to the agent's
+phaseB.log  d2203d96cd18104c3d7d22ff25170343da00feb23d10313684fd690a2c8e1930  byte-identical to the agent's
+mcols_5003.json  eed041ec494ed2d5a4145b997093056df0f9e0b3a79e1526d3fcd4ecc444a1ca  byte-identical to the agent's
+mcols_5003.log  936bdf3ae432ea0d54645e4352a62183420341ed98ab07b6add01b85f15254be  byte-identical to the agent's
+p5.json  f74fb2751b18ef7970428bc2c6e737bfa4a907cb12f6527b59bc53f60b7690ae  byte-identical to the agent's
+p5.log  452953f5a7b93bc08e329bb2f816f76ade01dcb002237e3db7d5f466354effa6  byte-identical to the agent's
+swapratio.json  b0e416bdc10eb3d6623fa630a9052b8d9e82f0daf44cdeb93faf624acb1316f8  byte-identical to the agent's
+swapratio.log  0e490251a6fd17ef7bbfb0782c723edcedeb272b526dc472d191d6e758338dbb  byte-identical to the agent's
+diagclosed.json  70438cee7caf2396ee3816c0298f32a951b9871bf6db42b271b913e98860c082  byte-identical to the agent's
+diagclosed.log  6758b58a47dc1bc308cdec4b03ff36865be77f5765b0d8caca7a4215da89e438  byte-identical to the agent's
+tables.md  7f163de05c19033b3a5b97d53d0521282fcb949098c862b370b50d66e08c8773  byte-identical to the agent's
+## wall times (s, load about 3.5 on 15 cores): sl_build/driver per level 4.2 - 9.2 (167: 4.7); ds_phaseA 3.5, ds_mech 3.7, ds_phaseB 9.5, ds_mcols 4.5, ds_p5 0.9, ds_swapratio 3.6, ds_diagclosed 3.9, ds_tables 3.6

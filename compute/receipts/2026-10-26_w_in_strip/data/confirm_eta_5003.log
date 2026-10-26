@@ -1,0 +1,4 @@
+[eta_5003    2.2s] boundary winding E+ on [0.01,1.99]x[0.02,39.98], step 0.002: 12.0000 (max phase step 0.006)
+[eta_5003    4.1s] boundary winding E- on [0.01,1.99]x[0.02,39.98], step 0.002: 14.0000 (max phase step 0.100)
+[eta_5003   13.5s] mpmath at z0 = (0.04248701865994116+32.87941584259846j): |E-(z0)| = 7.288e-36 (closed form), |E(z0)-E(2-z0)|/2 = 7.288e-36, |E+(z0)| = 5.350e-21
+[eta_5003  265.1s] mpmath circle r = 0.03 around z0: winding of E- = 1.000, min/max |E-| on circle 9.430e-23 / 1.062e-22, |E-(z0)|/min = 7.73e-14

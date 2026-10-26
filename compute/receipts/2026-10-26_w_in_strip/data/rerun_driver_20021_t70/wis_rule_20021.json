@@ -1,0 +1,139 @@
+{
+ "p": 20021,
+ "TTOP": 70.6,
+ "N": 185,
+ "n0": 186,
+ "NMAX": 34275,
+ "rule": {
+  "(1) rows integer-valued; window D = 0, S = 6a on 1..N = 185, D(N+1) != 0": true,
+  "(2) closed forms of g+- at real u = 1.1, 1.25, 1.5, 2: g+ + g- = g (1e-30), g+- = (g +- iota g)/2 (1e-25), direct sums at 1/u": true,
+  "(3) node values at 256 and 384 bits agree to 1e-15": true,
+  "(4) E+- from the nodes = mpmath closed form = (E(s) +- E(2-s))/2 of the Lean three-piece form, and E+ + E- = E(s), to 1e-8 at 5 points": true,
+  "(5) line test: E+(1+it) = Re E(1+it), E-(1+it) = i Im E(1+it) to 1e-8 of |E|, 0.1 <= t < 40": true,
+  "(6) band-edge continuity of the quadrature to 1e-10": true
+ },
+ "identities_hold": true,
+ "closed_forms_real_u": [
+  {
+   "u": 1.1,
+   "gp": -9.325288363850952e-07,
+   "gm": -7.178543785145639e-16,
+   "g": -9.325288371029495e-07,
+   "iota_g": -9.325288356672408e-07,
+   "rel_sum": 3.60233325638241e-57,
+   "rel_plus": 3.55906914363768e-55,
+   "rel_minus": 4.576613180941368e-46
+  },
+  {
+   "u": 1.25,
+   "gp": -5.859930953661052e-07,
+   "gm": -6.732709957806314e-15,
+   "g": -5.859931020988151e-07,
+   "iota_g": -5.859930886333953e-07,
+   "rel_sum": 7.772967184647962e-57,
+   "rel_plus": 1.586951279468837e-55,
+   "rel_minus": 1.4488839562300497e-47
+  },
+  {
+   "u": 1.5,
+   "gp": -1.8690503004994503e-07,
+   "gm": -5.780277887468411e-14,
+   "g": -1.869050878527239e-07,
+   "iota_g": -1.8690497224716617e-07,
+   "rel_sum": 3.908551445927057e-58,
+   "rel_plus": 5.360631067836291e-55,
+   "rel_minus": 1.734621355169777e-48
+  },
+  {
+   "u": 2.0,
+   "gp": -9.01567739113818e-09,
+   "gm": -1.7094324781919984e-13,
+   "g": -9.015848334385998e-09,
+   "iota_g": -9.01550644789036e-09,
+   "rel_sum": 3.669258968151927e-58,
+   "rel_plus": 3.4899324446518976e-54,
+   "rel_minus": 1.8404234908937116e-49
+  }
+ ],
+ "nodes_256_vs_384_max": 0.0,
+ "band_edge_continuity_max": 8.317350089295237e-13,
+ "mp_points": [
+  {
+   "s": [
+    1.0,
+    2.0
+   ],
+   "absEplus": 6.023810522614892e-07,
+   "absEminus": 2.755247093685077e-13,
+   "rel_plus_nodes_vs_closed": 1.764195363941539e-16,
+   "rel_minus_nodes_vs_closed": 1.837788738288228e-16,
+   "rel_plus_closed_vs_lean": 0.0,
+   "rel_minus_closed_vs_lean": 0.0,
+   "rel_E_nodes_vs_lean": 1.7641954549649056e-16
+  },
+  {
+   "s": [
+    0.5,
+    3.0
+   ],
+   "absEplus": 5.23398157524117e-07,
+   "absEminus": 2.459671091319566e-13,
+   "rel_plus_nodes_vs_closed": 8.116325422068321e-16,
+   "rel_minus_nodes_vs_closed": 2.0525954918248605e-16,
+   "rel_plus_closed_vs_lean": 0.0,
+   "rel_minus_closed_vs_lean": 0.0,
+   "rel_E_nodes_vs_lean": 8.116324890689868e-16
+  },
+  {
+   "s": [
+    1.5,
+    10.0
+   ],
+   "absEplus": 3.2803676686073423e-08,
+   "absEminus": 4.631172538483047e-14,
+   "rel_plus_nodes_vs_closed": 2.0793724250228194e-16,
+   "rel_minus_nodes_vs_closed": 2.7466046201470803e-16,
+   "rel_plus_closed_vs_lean": 0.0,
+   "rel_minus_closed_vs_lean": 0.0,
+   "rel_E_nodes_vs_lean": 2.0793708259118743e-16
+  },
+  {
+   "s": [
+    0.3,
+    15.0
+   ],
+   "absEplus": 5.4242921794439e-10,
+   "absEminus": 9.465407478295383e-15,
+   "rel_plus_nodes_vs_closed": 4.2623811968221413e-16,
+   "rel_minus_nodes_vs_closed": 1.5836248620054045e-15,
+   "rel_plus_closed_vs_lean": 0.0,
+   "rel_minus_closed_vs_lean": 0.0,
+   "rel_E_nodes_vs_lean": 4.765433167562547e-16
+  },
+  {
+   "s": [
+    1.0,
+    22.0
+   ],
+   "absEplus": 1.1359392991994883e-14,
+   "absEminus": 7.079897439996651e-17,
+   "rel_plus_nodes_vs_closed": 8.071270415372906e-16,
+   "rel_minus_nodes_vs_closed": 6.618271263539898e-16,
+   "rel_plus_closed_vs_lean": 0.0,
+   "rel_minus_closed_vs_lean": 0.0,
+   "rel_E_nodes_vs_lean": 8.074421497999785e-16
+  }
+ ],
+ "line_test": {
+  "n_points": 399,
+  "max_rel_Eplus_minus_ReE": 2.722226425657967e-13,
+  "max_rel_Eminus_minus_iImE": 1.5390302223180957e-13,
+  "max_ImEplus_over_absEplus": 8.569952291795727e-14,
+  "max_ReEminus_over_absEminus": 2.5677554739787322e-12
+ },
+ "sage": "SageMath version 10.9, Release Date: 2026-05-04",
+ "python": "3.14.3",
+ "numpy": "2.4.4",
+ "mpmath": "1.4.1",
+ "seconds": 305.98191690444946
+}

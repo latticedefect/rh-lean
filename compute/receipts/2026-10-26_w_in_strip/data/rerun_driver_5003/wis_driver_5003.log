@@ -1,0 +1,41 @@
+[p=5003    0.0s] rows: p = 5003, N = p/108 = 46, n0 = 47, NMAX = 7560, a has 7561 entries; integer-valued True; window (D = 0, S = 6a on 1..N, D(N+1) != 0): True
+[p=5003    0.2s] closed forms at u = 1.10: g+ = -2.516843e-03, g- = -7.914502e-08; |g+ + g- - g|/|g| = 1.9e-58; |g+ - (g + iota g)/2|/|g+| = 6.7e-59; |g- - (g - iota g)/2|/|g-| = 3.9e-54
+[p=5003    0.3s] closed forms at u = 1.25: g+ = -1.871729e-03, g- = -2.489957e-07; |g+ + g- - g|/|g| = 6.6e-59; |g+ - (g + iota g)/2|/|g+| = 2.0e-58; |g- - (g - iota g)/2|/|g-| = 1.0e-54
+[p=5003    0.5s] closed forms at u = 1.50: g+ = -9.652599e-04, g- = -6.682171e-07; |g+ + g- - g|/|g| = 2.2e-59; |g+ - (g + iota g)/2|/|g+| = 7.1e-60; |g- - (g - iota g)/2|/|g-| = 2.2e-56
+[p=5003    0.6s] closed forms at u = 2.00: g+ = -1.839424e-04, g- = -9.928447e-07; |g+ + g- - g|/|g| = 8.7e-60; |g+ - (g + iota g)/2|/|g+| = 1.7e-58; |g- - (g - iota g)/2|/|g-| = 3.4e-56
+[p=5003    0.9s] [256 bit    0.2s] band 0 [0,4) alpha=0.0000 nodes=2760 v in [-3.43,3.43] max rel radius 5.35e-66
+[p=5003    1.2s] [256 bit    0.5s] band 1 [4,8) alpha=0.5708 nodes=2900 v in [-3.62,3.62] max rel radius 6.68e-68
+[p=5003    1.6s] [256 bit    0.9s] band 2 [8,12) alpha=0.9041 nodes=3140 v in [-3.91,3.91] max rel radius 2.53e-61
+[p=5003    2.2s] [256 bit    1.5s] band 3 [12,16) alpha=1.0708 nodes=3620 v in [-4.19,4.19] max rel radius 5.00e-41
+[p=5003    3.0s] [256 bit    2.3s] band 4 [16,20) alpha=1.1708 nodes=4520 v in [-4.38,4.38] max rel radius 1.19e-20
+[p=5003    4.1s] [256 bit    3.4s] band 5 [20,24) alpha=1.2375 nodes=5480 v in [-4.57,4.57] max rel radius 4.47e-01
+[p=5003    5.4s] [256 bit    4.7s] band 6 [24,28) alpha=1.2851 nodes=6440 v in [-4.77,4.67] max rel radius 1.00e+00
+[p=5003    7.1s] [256 bit    6.4s] band 7 [28,32) alpha=1.3208 nodes=7420 v in [-4.86,4.86] max rel radius 1.00e+00
+[p=5003    9.2s] [256 bit    8.5s] band 8 [32,36) alpha=1.3486 nodes=8380 v in [-4.96,4.96] max rel radius 1.00e+00
+[p=5003   12.1s] [256 bit   11.4s] band 9 [36,40.6) alpha=1.3738 nodes=9560 v in [-5.15,5.05] max rel radius 1.00e+00
+[p=5003   12.4s] [384 bit    0.2s] band 0 [0,4) alpha=0.0000 nodes=2760 v in [-3.43,3.43] max rel radius 1.57e-104
+[p=5003   12.8s] [384 bit    0.6s] band 1 [4,8) alpha=0.5708 nodes=2900 v in [-3.62,3.62] max rel radius 1.96e-106
+[p=5003   13.3s] [384 bit    1.1s] band 2 [8,12) alpha=0.9041 nodes=3140 v in [-3.91,3.91] max rel radius 7.40e-100
+[p=5003   14.0s] [384 bit    1.8s] band 3 [12,16) alpha=1.0708 nodes=3620 v in [-4.19,4.19] max rel radius 1.44e-79
+[p=5003   15.0s] [384 bit    2.8s] band 4 [16,20) alpha=1.1708 nodes=4520 v in [-4.38,4.38] max rel radius 3.47e-59
+[p=5003   16.2s] [384 bit    4.1s] band 5 [20,24) alpha=1.2375 nodes=5480 v in [-4.57,4.57] max rel radius 9.39e-40
+[p=5003   17.9s] [384 bit    5.7s] band 6 [24,28) alpha=1.2851 nodes=6440 v in [-4.77,4.67] max rel radius 1.01e-18
+[p=5003   19.9s] [384 bit    7.7s] band 7 [28,32) alpha=1.3208 nodes=7420 v in [-4.86,4.86] max rel radius 1.00e+00
+[p=5003   22.3s] [384 bit   10.2s] band 8 [32,36) alpha=1.3486 nodes=8380 v in [-4.96,4.96] max rel radius 1.00e+00
+[p=5003   25.5s] [384 bit   13.3s] band 9 [36,40.6) alpha=1.3738 nodes=9560 v in [-5.15,5.05] max rel radius 1.00e+00
+[p=5003   25.5s] 256-bit against 384-bit node values: max over 10 bands and g+-, max |diff| / max |w g| = 0.00e+00
+[p=5003   25.5s] W_SAVE_NODES set: nodes written to /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/pkg_wis/rerun_5003 (leave them out of git)
+[p=5003   25.5s] band-edge continuity of the quadrature (both neighbouring rays at the shared t, sigma 0.2, 1, 1.8): max rel diff 7.34e-14
+[p=5003   28.8s] s = (1+2j): |E+| = 1.965e-03 |E-| = 2.122e-06 | nodes vs mpmath closed form: + 6.6e-16 - 8.0e-16 | closed form vs Lean three-piece at s and 2-s: + 0.0e+00 - 0.0e+00 | E = E+ + E- nodes vs Lean 6.6e-16
+[p=5003   32.1s] s = (0.5+3j): |E+| = 1.491e-03 |E-| = 1.773e-06 | nodes vs mpmath closed form: + 3.6e-17 - 4.1e-16 | closed form vs Lean three-piece at s and 2-s: + 0.0e+00 - 0.0e+00 | E = E+ + E- nodes vs Lean 1.5e-16
+[p=5003   36.5s] s = (1.5+10j): |E+| = 3.518e-06 |E-| = 8.326e-08 | nodes vs mpmath closed form: + 4.3e-16 - 5.2e-16 | closed form vs Lean three-piece at s and 2-s: + 0.0e+00 - 0.0e+00 | E = E+ + E- nodes vs Lean 5.3e-16
+[p=5003   42.4s] s = (0.3+15j): |E+| = 1.012e-09 |E-| = 1.960e-09 | nodes vs mpmath closed form: + 1.5e-15 - 1.8e-15 | closed form vs Lean three-piece at s and 2-s: + 0.0e+00 - 0.0e+00 | E = E+ + E- nodes vs Lean 2.2e-15
+[p=5003   49.1s] s = (1+22j): |E+| = 2.404e-14 |E-| = 5.461e-14 | nodes vs mpmath closed form: + 7.9e-16 - 7.3e-16 | closed form vs Lean three-piece at s and 2-s: + 0.0e+00 - 0.0e+00 | E = E+ + E- nodes vs Lean 6.0e-16
+[p=5003   50.6s] line test, 399 points 0.1 <= t < 40: |E+ - Re E|/|E| max 3.3e-14; |E- - i Im E|/|E| max 4.0e-14; |Im E+|/|E+| max 5.9e-13; |Re E-|/|E-| max 3.8e-13
+[p=5003   50.6s] RULE (1) rows integer-valued; window D = 0, S = 6a on 1..N = 46, D(N+1) != 0 : True
+[p=5003   50.6s] RULE (2) closed forms of g+- at real u = 1.1, 1.25, 1.5, 2: g+ + g- = g (1e-30), g+- = (g +- iota g)/2 (1e-25), direct sums at 1/u : True
+[p=5003   50.6s] RULE (3) node values at 256 and 384 bits agree to 1e-15 : True
+[p=5003   50.6s] RULE (4) E+- from the nodes = mpmath closed form = (E(s) +- E(2-s))/2 of the Lean three-piece form, and E+ + E- = E(s), to 1e-8 at 5 points : True
+[p=5003   50.6s] RULE (5) line test: E+(1+it) = Re E(1+it), E-(1+it) = i Im E(1+it) to 1e-8 of |E|, 0.1 <= t < 40 : True
+[p=5003   50.6s] RULE (6) band-edge continuity of the quadrature to 1e-10 : True
+IDENTITIES (closed-form part) at p = 5003: hold ; registered P1 (every zero of E+ and E- in the box on Re s = 1): not decided here (agent's wis_zeros.py; the receipt's RESULTS.md)

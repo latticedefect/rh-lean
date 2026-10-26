@@ -1,0 +1,44 @@
+[p=1013    0.4s] H = 85, CM cells [50, 55, 56], #x per cell [2, 2, 2]
+[p=1013    0.4s] pair (0,0): G+ = [(36, -3), (-3, 1)], (108/p)G- = [(171, -183), (-183, 196)], r = [[-73/18, -73/6], [235/54, 113/9]], det(other plane) = 27706563
+[p=1013    0.4s] pair (0,1): G+ = [(4, -3), (-3, 9)], (108/p)G- = [(19, 26), (26, 37)], r = [[-73/18, 23/54], [41/9, 175/54]], det(other plane) = 27706563
+[p=1013    0.4s] pair (0,2): G+ = [(4, 5), (5, 13)], (108/p)G- = [(9, -24), (-24, 67)], r = [[-19/9, 43/18], [181/54, 1/54]], det(other plane) = 27706563
+[p=1013    0.4s] pair (1,0): G+ = [(4, 3), (3, 9)], (108/p)G- = [(19, -7), (-7, 4)], r = [[73/18, 23/54], [155/18, -76/27]], det(other plane) = 27706563
+[p=1013    0.4s] pair (1,1): G+ = [(28, -1), (-1, 1)], (108/p)G- = [(171, 240), (240, 337)], r = [[73/18, 73/18], [142/27, 311/54]], det(other plane) = 27706563
+[p=1013    0.4s] pair (1,2): G+ = [(28, 69), (69, 171)], (108/p)G- = [(1, 0), (0, 27)], r = [[73/18, 43/54], [0, 1/2]], det(other plane) = 27706563
+[p=1013    0.4s] pair (2,0): G+ = [(7, 8), (8, 13)], (108/p)G- = [(9, -3), (-3, 4)], r = [[19/9, 5/18], [-161/54, -173/54]], det(other plane) = 27706563
+[p=1013    0.4s] pair (2,1): G+ = [(28, -41), (-41, 61)], (108/p)G- = [(1, 1), (1, 28)], r = [[131/27, -43/54], [235/54, -8/27]], det(other plane) = 27706563
+[p=1013    0.4s] pair (2,2): G+ = [(28, 1), (1, 1)], (108/p)G- = [(171, -69), (-69, 28)], r = [[73/18, -73/18], [-65/54, 46/27]], det(other plane) = 27706563
+[p=1013    0.5s] check: split decomposition reproduces theta_series_vector of all 9 L_ab to n = 60: True
+[p=1013    0.5s] check: sum_ab zeta^(b-a) theta(L_ab cap K) = 6 theta_eta exactly to n = 60: True
+[p=1013    0.5s] coset denominators lcm = 54; working in Q(zeta_54)
+[p=1013    0.7s] j = 108 n(beta)/p integral for all beta with j <= 100: True
+[p=1013    0.8s] c_{1,1}/sqrt(p/108) = -1.1472129308 +5.55e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=1013    0.8s] c_{1,4}/sqrt(p/108) = -6.6839024913 +1.33e-15i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x + 262144)
+[p=1013    0.8s] c_{1,7}/sqrt(p/108) = 2.3886343668 -2.22e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=1013    0.8s] c_{1,9}/sqrt(p/108) = 6.8229482556 -1.78e-15i   (x^3 - 36*x - 72)
+[p=1013    0.8s] c_{4,1}/sqrt(p/108) = 3.3419512457 -6.66e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x - 512)
+[p=1013    0.8s] c_{4,7}/sqrt(p/108) = -1.1472129308 +5.55e-16i   (x^9 - 36*x^7 + 432*x^5 - 1920*x^3 + 2304*x + 512)
+[p=1013    0.8s] c_{4,9}/sqrt(p/108) = 2.3695850618 -6.66e-16i   (x^3 - 36*x + 72)
+[p=1013    0.8s] c_{7,1}/sqrt(p/108) = -4.7772687336 +4.44e-16i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x - 262144)
+[p=1013    0.8s] c_{7,4}/sqrt(p/108) = -4.5888517234 +2.22e-15i   (x^9 - 576*x^7 + 110592*x^5 - 7864320*x^3 + 150994944*x + 134217728)
+[p=1013    0.8s] c_{7,7}/sqrt(p/108) = -7.1490611226 +1.33e-15i   (x^9 - 144*x^7 + 6912*x^5 - 122880*x^3 + 589824*x - 262144)
+[p=1013    0.8s] c_{7,9}/sqrt(p/108) = 8.9067263876 -1.78e-15i   (x^3 - 144*x + 576)
+[p=1013    0.8s] c_{9,1}/sqrt(p/108) = -4.4533631938 +8.88e-16i   (x^3 - 36*x - 72)
+[p=1013    0.8s] c_{9,4}/sqrt(p/108) = 13.6458965112 -3.55e-15i   (x^3 - 144*x - 576)
+[p=1013    0.8s] c_{9,7}/sqrt(p/108) = -2.3695850618 +6.66e-16i   (x^3 - 36*x - 72)
+[p=1013    0.8s] wrote sl_1013.json
+[p=1013    0.8s] RULE (1) the split reproduces theta_series_vector of all 9 L_ab, n <= 60 : True
+[p=1013    0.8s] RULE (2) sum zeta_3^(b-a) theta(L_ab cap K) = 6 theta_eta exactly, n <= 60 : True
+[p=1013    0.8s] RULE (3) j = 108 n(beta)/p integral for all beta kept : True
+[p=1013    0.8s] RULE (4) c_11 = 4cos(pi b/27) exactly in Q(zeta_54), b = 16 : True
+[p=1013    0.8s] RULE (5) c_jj != 0 exactly for j in D = [1, 7, 13, 19, 25, 31, 37, 43, 61, 67, 73, 79, 91, 97], zero for the other 13 values of V : True
+[p=1013    0.8s] RULE (6) c_jj = lambda(j) sigma_j(c_11) on D (lambda in LAMBDA, multiplicative on 91 = 7 * 13, = 2 a_eta(l) at the primes) : True
+[p=1013    0.8s] RULE (7) the frozen zero rule on all 729 cells of V x V (194 zeros) : True
+[p=1013    0.8s] RULE (8) 5 not in V; no nonzero c_jm with 5 || j or 5 || m : True
+[p=1013    0.8s] RULE (9) S: c_{25j,m} = c_{j,25m} on [(1, 1), (1, 4), (4, 1), (4, 4)] : True
+[p=1013    0.8s] RULE (10) G: c_{25j,25m} = sigma_25(c_jm) on the same cells : True
+[p=1013    0.8s] RULE (11) c_{1,25} = c_{25,1} = sigma_5(c_11) != 0 and c_{25,25} = sigma_25(c_11) != 0 : True
+[p=1013    0.8s] RULE (12) c_{1,m} != 0 and rho(1,m) = c_{m,1}/c_{1,m} = the rational of RHO = the product of local factors, for the 18 values m in RHO with m <= JM : True
+[p=1013    0.8s] pre-registered conjecture 'c_jj = 0 for every j > 1': REFUTED, c_jj != 0 at j = [7, 13, 19, 25, 31, 37, 43, 61, 67, 73, 79, 91, 97]
+[p=1013    0.8s] c_jj/sqrt(p/108) (float) at j in D: [(1, -1.1472129308443615), (7, -7.149061122587299), (13, -4.777268733622289), (19, 5.48993310294987), (25, -3.341951245651746), (31, 6.337276256626512), (37, -7.784358964638592), (43, -0.9303172625676138), (61, -7.149061122587299), (67, -4.777268733622289), (73, 5.48993310294987), (79, 6.683902491303492), (91, 15.568717929277184), (97, 0.4651586312838069)]
+IDENTITIES (exact part) at p = 1013, JM = 100: hold ; b = 16, diagonal nonzero at [1, 7, 13, 19, 25, 31, 37, 43, 61, 67, 73, 79, 91, 97], zeros on the V x V square: 194 ; pre-registered c_jj = 0 for j > 1: refuted ; the Q_1 = Q_2 pair-sum identity, the column law, P5 and the tables are the agent's scripts, not run here

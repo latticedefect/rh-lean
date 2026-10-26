@@ -12,3 +12,7 @@ Later commits add tooling taken verbatim from **anthropics/fermats-last-theorem*
 - `P2M/Util.lean` — verbatim (`p2m_exact_reverting`, `#p2m_type_eq`, namespace plumbing).
 - `scripts/forbidden-scan.sh` — the forbidden-construct list from its README (`axiom`, `sorry`, `native_decide`,
   `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`), plus `debug.skipKernelTC`; the script itself is ours.
+- `Definitions/Def_RH_Bessel.lean` and `Theorems/Thm_RH_Bessel_*.lean` (15; unit 6, 2026-10-26) — generated from Prove2me public
+  content (the definition `LanglandsTunnell_ArchBessel` and 15 theorem statements, `intake/raw/prove2me/bessel/`), which the
+  platform records as imported from anthropics/fermats-last-theorem @ aa2d8b3 (Apache-2.0); namespace root renamed to
+  `RH.Bessel`, option lines dropped. Their solutions (Gate B) are generated from the platform's accepted submissions.
