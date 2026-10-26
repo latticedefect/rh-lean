@@ -1392,3 +1392,59 @@ nodes:
     source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_self_re_nonneg @ 406163015 (lines 319-332; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 2, plan N125)
     receipts: []
     blueprint: thm:cmstrip-striplevel-qlevel-self-re-nonneg
+  - id: RH_CMStrip_logDeriv_F_eq_vonMangoldt_levelInv
+    name: RH.CMStrip.logDeriv_F_eq_vonMangoldt_levelInv
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ of a strip target $T$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$, window $N$ with $S(n)=c\,T.a(n)$ for $n<N$; $F(s)=\mathrm{completed}(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$, `L.F`; $S$ taken as the arithmetic function `L.levelArith`, $\star$ the Dirichlet product with unit $1=\delta_{n,1}$, $\Lambda_a=(S\cdot\log)\star a'$ (`vonMangoldtOf`)) and $s$ with $\operatorname{Re}s>9/2$: $F'(s)/F(s)=-\sum_n\Lambda_a(n)\,n^{-s}$ with $a'=S^{-1}$ = `L.levelInv`, the canonical Dirichlet inverse of $S$ (Mathlib's `dirichletInverse`, which exists because $S(1)=6\neq0$; $S^{-1}(1)=1/6$). No hypothesis besides $\operatorname{Re}s>9/2$.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelLogDeriv.lean :: BrandtBridge.Bridge.CMStrip.logDeriv_F_eq_vonMangoldt_levelInv @ 406163015 (lines 210-213; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N104)
+    receipts: []
+    blueprint: thm:cmstrip-logderiv-f-eq-vonmangoldt-levelinv
+  - id: RH_CMStrip_StripLevel_logDeriv_Lam_right
+    name: RH.CMStrip.StripLevel.logDeriv_Lam_right
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$ the level's von Mangoldt coefficients, $S^{-1}$ = `L.levelInv` the Dirichlet inverse of $S$) and $s$ with $\operatorname{Re}s>9/2$: $\Lambda'(s)/\Lambda(s)=\log\frac{\sqrt q}{2\pi}+\psi(s)-\sum_n\Lambda_a(n)\,n^{-s}$, $\psi=\Gamma'/\Gamma$, $\log$ the complex logarithm of a positive real (equal to the real one).
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_right @ 406163015 (lines 161-203; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N114)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-logderiv-lam-right
+  - id: RH_CMStrip_StripLevel_level_explicit_formula_edges
+    name: RH.CMStrip.StripLevel.level_explicit_formula_edges
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$, $\Lambda_D=\mathrm{completed}(D,S,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$, $S^{-1}$ = `L.levelInv`), reals $a\le b$ with $b>9/2$ and $T\ge0$, $\Lambda(s)\neq0$ on the horizontal edges ($a\le\operatorname{Re}s\le b$, $|\operatorname{Im}s|=T$) and on the left edge ($\operatorname{Re}s=a$, $|\operatorname{Im}s|\le T$), and $h$ complex-differentiable at every point of the closed rectangle $[a,b]\times[-T,T]$ (`rect (llc a T) (urc b T)`): $2\pi i\sum_{\rho\in Z}\operatorname{ord}_\rho\Lambda\cdot h(\rho)=H(-T)-H(T)+i\int_{-T}^{T}h(b+iy)\big[\log\frac{\sqrt q}{2\pi}+\psi(b+iy)-\sum_n\Lambda_a(n)\,n^{-(b+iy)}\big]dy-i\int_{-T}^{T}h(a+iy)\big(-\Lambda_D'/\Lambda_D(2-(a+iy))\big)dy$, where $H(t)=\int_a^bh(x+it)\,\Lambda'/\Lambda(x+it)\,dx$ (`hEdge L a b t h`), $\psi=\Gamma'/\Gamma$, $Z$ = `zerosIn L a b T` the finite set of zeros of $\Lambda$ in the closed rectangle, $\operatorname{ord}_\rho$ Mathlib's `analyticOrderNatAt`. The right edge needs no zero-free hypothesis ($b>9/2$).
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges @ 406163015 (lines 141-170; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N117)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula-edges
+  - id: RH_CMStrip_StripLevel_Qlevel_edges
+    name: RH.CMStrip.StripLevel.Qlevel_edges
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$, $\Lambda_D=\mathrm{completed}(D,S,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$, $S^{-1}$ = `L.levelInv`), the hypotheses of `level_explicit_formula_edges` ($a\le b$, $b>9/2$, $T\ge0$, $\Lambda\neq0$ on the horizontal and left edges) and $\Phi,\Psi$ entire: the window form $Q(\Phi,\Psi)$ (`Qlevel L a b T Φ Ψ`) equals $(2\pi i)^{-1}$ times the four edge terms of that theorem with $h=h_{\Phi\Psi}$ (`hPair Φ Ψ`, $h_{\Phi\Psi}(s)=\overline{\Phi(\bar\gamma)}\,\Psi(\gamma)$, $\gamma=(s-1)/i$): $(2\pi i)^{-1}\big(H(-T)-H(T)+i\int_{-T}^{T}h_{\Phi\Psi}(b+iy)[\log\frac{\sqrt q}{2\pi}+\psi(b+iy)-\sum_n\Lambda_a(n)n^{-(b+iy)}]dy-i\int_{-T}^{T}h_{\Phi\Psi}(a+iy)(-\Lambda_D'/\Lambda_D(2-(a+iy)))dy\big)$, $H(t)$ = `hEdge L a b t (hPair Φ Ψ)`. No zero count is involved: the identity unfolds the boundary integral defining $Q$ and rewrites the two vertical integrands pointwise, so only $b>9/2$ is needed; the other hypotheses are carried, not used.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Qlevel_edges @ 406163015 (lines 334-353; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N120)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-qlevel-edges
+  - id: RH_CMStrip_StripLevel_level_explicit_formula_edges_conductor
+    name: RH.CMStrip.StripLevel.level_explicit_formula_edges_conductor
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$, $S^{-1}$ = `L.levelInv`), the hypotheses of `level_explicit_formula_edges` ($a\le b$, $b>9/2$, $T\ge0$, $\Lambda\neq0$ on the horizontal and left edges, $h$ differentiable on the closed rectangle), $a<-1/2$, $N_0$ with $D(N_0)\neq0$ and $D(n)=0$ for $n<N_0$, and at every point $s=a+iy$, $y\in[-T,T]$: $\Gamma(s)\neq0$, $\Gamma(2-s)\neq0$, $1+R(2-s)\neq0$ and $1+R$ complex-differentiable at $2-s$, $R(w)=\sum_{n>N_0}(D(n)/D(N_0))(n/N_0)^{-w}$: the identity of `level_explicit_formula_edges` holds with the left integrand $h(s)\big[\log\frac{\sqrt q}{2\pi}-\log\frac{q/N_0}{4\pi^2}-\psi(2-s)-(1+R)'/(1+R)(2-s)\big]$. The hypothesis $\Gamma(a+iy)\neq0$ does not enter the conclusion but, since $y=0$ is in range and Mathlib's $\Gamma$ vanishes at its poles, it excludes $a\in\{-1,-2,\dots\}$; $\Gamma(2-s)\neq0$ and the differentiability of $1+R$ hold automatically ($\operatorname{Re}(2-s)>5/2$), and $1+R(2-s)\neq0$ amounts to $\Lambda(s)\neq0$ there, overlapping the left-edge hypothesis.
+    source: new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_conductor @ 406163015 (lines 172-201; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N123)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula-edges-conductor
+  - id: RH_CMStrip_StripLevel_level_explicit_formula_edges_unconditional
+    name: RH.CMStrip.StripLevel.level_explicit_formula_edges_unconditional
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$, $S^{-1}$ = `L.levelInv`), $a\le A_L$ ($A_L$ = `Aleft L`), $b>9/2$, $T\ge0$, $\Lambda(s)\neq0$ on the horizontal edges ($a\le\operatorname{Re}s\le b$, $|\operatorname{Im}s|=T$), and $h$ complex-differentiable on the closed rectangle $[a,b]\times[-T,T]$: the edge-split identity of `level_explicit_formula_edges` holds. "Unconditional" means only that the left-edge hypothesis is discharged ($\Lambda\neq0$ on $\operatorname{Re}s\le A_L$, and $a\le b$ follows from $A_L\le-1$); zero-freeness of the horizontal edges is still a hypothesis. $A_L$ is the threshold chosen (by `Classical.choose`) from `exists_A_le`: some $A\le-1$, not explicit.
+    source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_unconditional @ 406163015 (lines 230-242; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N124)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula-edges-unconditional
+  - id: RH_CMStrip_StripLevel_exists_level_explicit_formula
+    name: RH.CMStrip.StripLevel.exists_level_explicit_formula
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$, constant $c\neq0$; $\Lambda=\mathrm{completed}(S,D,q)$; $\Lambda_a=(S\cdot\log)\star S^{-1}$, $S^{-1}$ = `L.levelInv`), $a\le A_L$ ($A_L$ = `Aleft L`, the threshold chosen from `exists_A_le`, some $A\le-1$, not explicit), $b>9/2$ and $T_0\ge0$: there is $T$ with $T_0\le T\le T_0+1$ such that for every $h$ complex-differentiable on the closed rectangle $[a,b]\times[-T,T]$ the edge-split identity of `level_explicit_formula_edges` holds at height $T$ (one $T$ for all $h$). No zero-free hypothesis remains: the height is chosen to avoid the zeros.
+    source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.exists_level_explicit_formula @ 406163015 (lines 244-259; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N126)
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-exists-level-explicit-formula
