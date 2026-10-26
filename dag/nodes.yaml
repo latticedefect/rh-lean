@@ -1448,3 +1448,51 @@ nodes:
     source: new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.exists_level_explicit_formula @ 406163015 (lines 244-259; Lean v4.34.1, Mathlib-only; axioms at source [propext, Classical.choice, Quot.sound] per the unit-3 census; unit 3 wave 3, plan N126)
     receipts: []
     blueprint: thm:cmstrip-striplevel-exists-level-explicit-formula
+  - id: RH_Mellin_inv_eq
+    name: RH.Mellin.inv_eq
+    tier: Theorem
+    statement: >-
+      For every function $g:\mathbb R\to\mathbb C$ and every $s\in\mathbb C$, the Mellin transform $\mathcal M f(s)=\int_0^\infty u^{s-1}f(u)\,du$ (Mathlib's `mellin`, a Bochner integral over $(0,\infty)$, equal to $0$ when it does not converge) of $(\iota g)(u)=u^{-2}g(1/u)$ at $s$ equals $\mathcal Mg(2-s)$. The involution $\iota$ (the Fricke / time-mirror swap of the edge shells) is $s\leftrightarrow 2-s$ on the Mellin side; its fixed line is $\operatorname{Re}s=1$. No hypothesis: the substitution $u\mapsto1/u$ is an identity of Bochner integrals, convergent or not.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 1 (branch replan/shell-swap); the identity as in compute/receipts/2026-10-26_front_law/THESIS_READ.md §5(b).4"
+    receipts: [compute/receipts/2026-10-26_front_law/]
+    blueprint: thm:mellin-inv-eq
+  - id: RH_Mellin_im_eq_zero_of_inv_fixed
+    name: RH.Mellin.im_eq_zero_of_inv_fixed
+    tier: Theorem
+    statement: >-
+      Let $g:\mathbb R\to\mathbb R$ satisfy $u^{-2}g(1/u)=g(u)$ for every $u>0$ (fixed by the involution $\iota$). Then for every real $t$ the Mellin transform of $g$ (viewed as complex-valued, Mathlib's `mellin`) at $s=1+it$ has imaginary part $0$. Reason: $\mathcal M(\iota g)(s)=\mathcal Mg(2-s)$, $2-s=\bar s$ on $\operatorname{Re}s=1$, and $\mathcal Mg(\bar s)=\overline{\mathcal Mg(s)}$ for real $g$. No integrability hypothesis (a divergent transform is $0$, which is real). For a real edge the imaginary part on the line is the transform of the $\iota$-odd part, so a single $\iota$-fixed shell has no $\Lambda^-$ front.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 1 (branch replan/shell-swap); compute/receipts/2026-10-26_front_law/RESULTS.md addendum and THESIS_READ.md §5(b).4"
+    receipts: [compute/receipts/2026-10-26_front_law/]
+    blueprint: thm:mellin-im-eq-zero-of-inv-fixed
+  - id: RH_CMPoints_fricke_pairing_eq_zero
+    name: RH.CMPoints.fricke_pairing_eq_zero
+    tier: Theorem
+    statement: >-
+      Let $\omega\in\mathbb C$ be a primitive cube root of unity and $\eta(k)=\omega^{k}$ for $k\in\mathbb Z/3$ (with $k$ read as its representative in $\{0,1,2\}$), a cubic character on the three CM points of discriminant $-108$ labelled by $\mathbb Z/3$. Let $\sigma$ be a transposition of $\mathbb Z/3$ (swapping two points, fixing the third), the action of the Fricke involution $W$ on those points. Then $\sum_{k}\overline{\eta(k)}\,\eta(\sigma k)=0$, i.e. $\langle P_\eta,WP_\eta\rangle=0$ for $P_\eta=\sum_k\eta(k)e_k$ with equal weights on the three points ($D(1)=0$). The content is $1+\omega+\omega^2=0$ (character orthogonality), not Gross's theorem. Stated on $\mathbb Z/3$: no Definitions bundle carries the CM points or $W$ on them.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 3 (branch replan/shell-swap); compute/receipts/2026-10-26_gross_waldspurger/RESULTS.md I1 (W x_η = ζ₃·x̄_η, W a reflection on the three CM points)"
+    receipts: [compute/receipts/2026-10-26_gross_waldspurger/, compute/receipts/2026-10-26_sector_split/]
+    blueprint: thm:cmpoints-fricke-pairing-eq-zero
+  - id: RH_CMPoints_fricke_mass_eq_half
+    name: RH.CMPoints.fricke_mass_eq_half
+    tier: Theorem
+    statement: >-
+      With $\omega$ a primitive cube root of unity, $\eta(k)=\omega^{k}$ on $\mathbb Z/3$ and $\sigma$ a transposition of $\mathbb Z/3$ (the Fricke involution $W$ on the three CM points, $(WP)(k)=P(\sigma k)$): $\sum_k|(\eta(k)+\eta(\sigma k))/2|^2=3/2$ and $\sum_k|(\eta(k)-\eta(\sigma k))/2|^2=3/2$. That is, the $W=+1$ part $e_+=(P_\eta+WP_\eta)/2$ and the $W=-1$ part $e_-=(P_\eta-WP_\eta)/2$ each carry half of $\|P_\eta\|^2=3$, the three points weighted equally (a common positive weight scales all sums alike; the receipts' masses $3/3$ with $\|P_\eta\|^2=6$ are this split).
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 3 (branch replan/shell-swap); compute/receipts/2026-10-26_gross_waldspurger/RESULTS.md I1 (masses (S(1) ± S(p))/2 = 3 each) and compute/receipts/2026-10-26_sector_split/RESULTS.md (Gross mass 3 / 3)"
+    receipts: [compute/receipts/2026-10-26_gross_waldspurger/, compute/receipts/2026-10-26_sector_split/]
+    blueprint: thm:cmpoints-fricke-mass-eq-half
+  - id: RH_BrandtTower_exists_cusp_spectral_data_signed
+    name: RH.BrandtTower.exists_cusp_spectral_data_signed
+    tier: Theorem
+    statement: >-
+      For a Brandt tower $B$ at level $p$ with $H>0$ cells (Hecke matrices $T(n)$, Eichler inner product $\langle\cdot,\cdot\rangle$, level involution $W=T(p)$: $W^2=1$, $W$ commuting with every $T(n)$, self-adjoint, all fields of the tower) and a vector $P$ orthogonal to the photon: there are $m$, weights $w_f\ge0$, real sequences $\lambda_f$ and signs $\varepsilon_f$ ($f<m$) with $\sum_fw_f=\operatorname{Re}\langle P,P\rangle$, $\lambda_f(1)=1$, $|\lambda_f(n)|\le d(n)\sqrt n$ for $n\ge1$, $\langle P,T(n)P\rangle=\sum_fw_f\lambda_f(n)$ for $n\ge1$ (the five conclusions of `exists_cusp_spectral_data_full`), and in addition $\varepsilon_f\in\{1,-1\}$, $\lambda_f(p)=\varepsilon_f$ (the $W$-eigenvalue), and $\langle P,T(n)\,W P\rangle=\sum_fw_f\varepsilon_f\lambda_f(n)$ for $n\ge1$. Grouping $f$ by $\varepsilon_f$: $S=s_++s_-$ and $D=s_+-s_-$ with $D(n)=\langle P,T(n)WP\rangle$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 2 (branch replan/shell-swap); extends Theorems/Thm_RH_BrandtTower_exists_cusp_spectral_data_full.lean (binders and first five conclusions copied); compute/receipts/2026-10-26_fricke_parity/, 2026-10-26_sector_split/ (W = B(p) eigenvalue +ε_f), 2026-10-26_gross_waldspurger/"
+    receipts: [compute/receipts/2026-10-26_fricke_parity/, compute/receipts/2026-10-26_sector_split/, compute/receipts/2026-10-26_gross_waldspurger/]
+    blueprint: thm:brandt-spectral-data-signed
+  - id: RH_CMStrip_StripLevel_Lam_re_im_on_line
+    name: RH.CMStrip.StripLevel.Lam_re_im_on_line
+    tier: Theorem
+    statement: >-
+      For a strip level $L$ (coefficients $S$, duals $D$, level $q>0$; $\Lambda_S=\mathrm{completed}(S,D,q)$ = `L.Lam`, $\Lambda_D=\mathrm{completed}(D,S,q)$) and every real $t$, at $s=1+it$: $(\Lambda_S(s)-\Lambda_D(s))/2=\operatorname{Re}\Lambda_S(s)$ and $(\Lambda_S(s)+\Lambda_D(s))/2=i\operatorname{Im}\Lambda_S(s)$. Convention: in the Lean $\Lambda_S(s)=-\Lambda_D(2-s)$ identically (`completed_swap`); the Sage runs store the dual as $D_{\rm Sage}=-D$, so their sectors $\Lambda^\pm=(\Lambda_S\pm\Lambda_{D,\rm Sage})/2$ are $\Lambda^+=(\Lambda_S-\Lambda_D)/2=\operatorname{Re}\Lambda_S$ and $\Lambda^-=(\Lambda_S+\Lambda_D)/2=i\operatorname{Im}\Lambda_S$ on the line. No hypothesis: $S$ is real by construction, $\theta_D$ is real on $(0,\infty)$ by the Fricke field, so $\Lambda_S(\bar s)=\overline{\Lambda_S(s)}$, and $2-s=\bar s$ on $\operatorname{Re}s=1$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 4 (branch replan/shell-swap); compute/receipts/2026-10-26_sector_split/RESULTS.md (Λ⁺ = Re Λ_S, Λ⁻ = i·Im Λ_S on Re s = 1; D_Lean = −D_Sage)"
+    receipts: [compute/receipts/2026-10-26_sector_split/]
+    blueprint: thm:cmstrip-striplevel-lam-re-im-on-line

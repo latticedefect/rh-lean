@@ -35,3 +35,7 @@ line: what it states; what the Definitions already carry; difficulty at the pin 
 
 Order suggested: (1), (3), (2), (4) as one `replan/shell-swap` Gate A (statements only, blind read-back), then (5) after the pencil test of
 §0.4 item 9 says what the edge is.
+
+Gate A for (1), (3), (2), (4) is on branch `replan/shell-swap` (2026-10-26): six statements by sorry (`RH_Mellin_inv_eq`,
+`RH_Mellin_im_eq_zero_of_inv_fixed`, `RH_CMPoints_fricke_pairing_eq_zero`, `RH_CMPoints_fricke_mass_eq_half`,
+`RH_BrandtTower_exists_cusp_spectral_data_signed`, `RH_CMStrip_StripLevel_Lam_re_im_on_line`); "ι = W on the edge" not stated (see intake/LOG.md).

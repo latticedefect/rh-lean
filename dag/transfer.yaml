@@ -985,3 +985,27 @@ transfers:
     node: RH_CMStrip_StripLevel_exists_level_explicit_formula
     stage: verified
     note: "unit 3 wave 3 node, plan N126 (level 9); Gate A: blind read-back dag/readbacks/2026-10-26_unit3_wave3.md, merged main 5bb8f23; solution generated on node/unit3-wave3 by scripts/pipeline/gen.py --wave 3 --solutions (1 private single-use helper(s) left inline; 2 node dependencies imported as stubs; source `import Mathlib` replaced by targeted imports; no drift patch v4.34.1 -> v4.33.1); #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 1) :: RH.Mellin.inv_eq
+    node: RH_Mellin_inv_eq
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 1) :: RH.Mellin.im_eq_zero_of_inv_fixed
+    node: RH_Mellin_im_eq_zero_of_inv_fixed
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 3) :: RH.CMPoints.fricke_pairing_eq_zero
+    node: RH_CMPoints_fricke_pairing_eq_zero
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 3) :: RH.CMPoints.fricke_mass_eq_half
+    node: RH_CMPoints_fricke_mass_eq_half
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 2) :: RH.BrandtTower.exists_cusp_spectral_data_signed
+    node: RH_BrandtTower_exists_cusp_spectral_data_signed
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"
+  - source: (none — NEW statement, dag/plans/2026-10-26_lean_candidates.md item 4) :: RH.CMStrip.StripLevel.Lam_re_im_on_line
+    node: RH_CMStrip_StripLevel_Lam_re_im_on_line
+    stage: statement-registered
+    note: "new statement with no source declaration, written by hand for Gate A on replan/shell-swap (2026-10-26); a solution needs a source to be generated from (none exists yet)"

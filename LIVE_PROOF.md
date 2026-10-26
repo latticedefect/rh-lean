@@ -194,6 +194,7 @@ are drawn as blue dashed edges in `dag/graphs/connections.svg`.
    norms it should, at argument 2√3·X with nodes at 2πk/log 3, and it is not seen); and whether κ(p mod 27) is the cubic residue symbol of p. If the
    coefficients come out of the sublattice, the two pictures are one object; if not, they share only the real-place shadow. **Lean candidates**, ranked
    in `dag/plans/2026-10-26_lean_candidates.md`. Hint H80.
+   Gate A 2026-10-26 for candidates 1, 3, 2, 4 (six statements, `by sorry`) is on branch `replan/shell-swap`, awaiting the blind read-back and Tom's merge.
 
 ### 0.5 The hints register (2026-10-26)
 

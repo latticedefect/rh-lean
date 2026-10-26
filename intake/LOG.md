@@ -111,3 +111,23 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   `hEdge_integrable_of_boundary_zero_free`), exactly the plan §7 / J7 leftovers. **Unit 3's three planned waves are complete**
   (126 nodes, 19 bundles); the Krein–Langer flow block is a separate addendum per
   `dag/plans/2026-10-26_unit3_wave4_flow_block.md`.
+- 2026-10-26 · **The shell swap, six new statements without a source (Gate A)**, branch `replan/shell-swap` (from main 17e670e).
+  Nothing consumed from `raw/`; nothing moves to `processed/`. Statements written by hand from `dag/plans/2026-10-26_lean_candidates.md`
+  items 1, 3, 2, 4 (Tom: "okay start the replan lean statements"), each with a `-- NEW statement (no source)` header naming the plan
+  item and the receipts that fix the mathematics: `compute/receipts/2026-10-26_front_law/` (RESULTS.md addendum, THESIS_READ.md §5),
+  `2026-10-26_gross_waldspurger/` (I1), `2026-10-26_fricke_parity/`, `2026-10-26_sector_split/`. Precedent for a sourceless
+  statement: the leaf `RH_zeta_ne_zero_of_half_lt_re` (unit 1). Stubs: `RH_Mellin_inv_eq`, `RH_Mellin_im_eq_zero_of_inv_fixed` (item 1;
+  no hypotheses needed, Mathlib's `mellin_comp_inv` / `mellin_cpow_smul` are unconditional), `RH_CMPoints_fricke_pairing_eq_zero`,
+  `RH_CMPoints_fricke_mass_eq_half` (item 3; on `ZMod 3` with `ω` primitive and `σ.IsSwap`, because `PhotonLevelCM.levelCoeff_fricke`
+  exists only in `intake/`, not in `Definitions/`), `RH_BrandtTower_exists_cusp_spectral_data_signed` (item 2; the tower already
+  carries the Fricke operator as its field `T p` with `T_level_sq`, `T_level_comm`, `eichler`, so `W = B.T p` and no `W`
+  hypothesis; binders and the five conclusions of the sealed `exists_cusp_spectral_data_full` copied, plus `ε`, `ε f = ±1`,
+  `lam f p = ε f`, `⟨P, T n (T p P)⟩ = Σ w ε λ`), `RH_CMStrip_StripLevel_Lam_re_im_on_line` (item 4; no hypothesis: `coeff` is
+  real by construction and `θ_D` is real on (0, ∞) by `fricke`; Λ_D written `completed L.D L.coeff L.q` as in the sealed
+  explicit-formula stubs; the receipts' Λ⁺ = (Λ_S + Λ_{D,Sage})/2 is (L.Lam − Λ_D)/2 here since D_Sage = −L.D). **Not stated:**
+  "ι = W on the level's edge θ_S − 6θ_a" (plan item 1, second half): `StripLevel.fricke` gives only ι θ_S = −θ_D (an S ↔ D
+  exchange, the field itself after y ↦ 1/y), not ι-invariance of the edge or ι = W; that needs D(n) = Σ w_f ε_f λ_f(n) (the signed
+  statement) on a level that carries W, and `StripLevel` has no W. The Re/Im = ι-even/odd decomposition is not stated separately
+  (it is `inv_eq` plus conjugate symmetry plus linearity under `MellinConvergent`). No Definitions bundle added. Checks below in
+  the commit message; ledger: 6 rows `statement-registered` with source `(none — NEW statement, …)`; `dag/nodes.yaml` +6;
+  blueprint chapter "The shell swap" added; `statements.lock` regenerated (186). Blind read-back pending (not by the author).
