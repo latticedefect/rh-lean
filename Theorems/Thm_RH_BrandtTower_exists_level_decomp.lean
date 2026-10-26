@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_exists_level_decomp
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
@@ -26,7 +28,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:brandt-exists-level-decomp"]
 lemma exists_level_decomp (hp : p.Prime) (n : ℕ) (hn0 : 0 < n) :
-    ∃ k m, 0 < m ∧ Nat.Coprime m p ∧ n = p ^ k * m := by sorry
+    ∃ k m, 0 < m ∧ Nat.Coprime m p ∧ n = p ^ k * m := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_exists_level_decomp.solution
 
 end BrandtTower
 

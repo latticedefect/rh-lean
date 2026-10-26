@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_Op_toE
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -40,7 +42,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-! ### Transport to Mathlib's Euclidean space -/
 
 @[blueprint "thm:brandt-op-toe"]
-lemma Op_toE (n : ℕ) (v : Fin B.H → ℂ) : B.Op n (B.toE v) = B.toE (B.T n *ᵥ v) := by sorry
+lemma Op_toE (n : ℕ) (v : Fin B.H → ℂ) : B.Op n (B.toE v) = B.toE (B.T n *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_Op_toE.solution
 
 end BrandtTower
 

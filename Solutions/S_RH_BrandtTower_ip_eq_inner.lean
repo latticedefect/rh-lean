@@ -1,12 +1,15 @@
 -- GENERATED from new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean @ 677706748 :: BrandtBridge.Bridge.BrandtTower.ip_eq_inner
 -- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `solution`, plus its
--- inline helpers ['ip_def', 'sq_mul_sq', 'sq_pos', 'toE_apply'] (each module's skeleton kept: namespaces, variables, opens),
+-- inline helpers ['sq_mul_sq'] (each module's skeleton kept: namespaces, variables, opens),
 -- declared `private` in their real namespaces (so dot notation finds them and files cannot clash); the node is `_root_.P2MW.S_RH_BrandtTower_ip_eq_inner.solution`;
--- node dependencies imported as their Theorems/ stubs: [].
+-- node dependencies imported as their Theorems/ stubs: ['RH_BrandtTower_ip_def', 'RH_BrandtTower_sq_pos', 'RH_BrandtTower_toE_apply'].
 -- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
+import Theorems.Thm_RH_BrandtTower_ip_def
+import Theorems.Thm_RH_BrandtTower_sq_pos
+import Theorems.Thm_RH_BrandtTower_toE_apply
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Field.Defs
@@ -69,9 +72,6 @@ variable {p : ℕ} (B : BrandtTower p)
 
 /-! ### The Eichler inner product -/
 
-private lemma ip_def (u v : Fin B.H → ℂ) :
-    B.ip u v = ∑ i, (starRingEnd ℂ) (u i) * v i * (((B.weight i)⁻¹ : ℝ) : ℂ) := rfl
-
 /-! ### Self-adjointness and the photon -/
 
 /-! ### The exact photon/cusp split -/
@@ -80,12 +80,8 @@ private lemma ip_def (u v : Fin B.H → ℂ) :
 
 /-! ### Transport to Mathlib's Euclidean space -/
 
-private lemma sq_pos (i : Fin B.H) : 0 < B.sq i := Real.sqrt_pos.2 (B.weight_pos i)
-
 private lemma sq_mul_sq (i : Fin B.H) : B.sq i * B.sq i = B.weight i :=
   Real.mul_self_sqrt (B.weight_pos i).le
-
-private lemma toE_apply (v : Fin B.H → ℂ) (i : Fin B.H) : B.toE v i = v i / (B.sq i : ℂ) := rfl
 
 lemma _root_.P2MW.S_RH_BrandtTower_ip_eq_inner.solution (u v : Fin B.H → ℂ) : B.ip u v = inner ℂ (B.toE u) (B.toE v) := by
   rw [ip_def, EuclideanSpace.inner_eq_star_dotProduct]

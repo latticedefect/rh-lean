@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_diffCoeff_bound
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -39,7 +41,7 @@ is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 @[blueprint "thm:strip-diffcoeff-bound"]
 lemma diffCoeff_bound (Lv : StripLevel T)
     (ha : ∀ n, ‖T.a n‖ ≤ 1 * (n : ℝ) ^ 2) (n : ℕ) :
-    ‖diffCoeff Lv n‖ ≤ 12 * (n : ℝ) ^ 2 := by sorry
+    ‖diffCoeff Lv n‖ ≤ 12 * (n : ℝ) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_diffCoeff_bound.solution
 
 /-! ### The sequence of levels -/
 

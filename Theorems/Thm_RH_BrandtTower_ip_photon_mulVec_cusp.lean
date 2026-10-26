@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_ip_photon_mulVec_cusp
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -36,7 +38,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- The cusp space is invariant under every `T n`, `n` coprime to the level. -/
 @[blueprint "thm:brandt-ip-photon-mulvec-cusp"]
 lemma ip_photon_mulVec_cusp (n : ℕ) (hn : Nat.Coprime n p) (w : Fin B.H → ℂ)
-    (hw : B.ip (photon B.H) w = 0) : B.ip (photon B.H) (B.T n *ᵥ w) = 0 := by sorry
+    (hw : B.ip (photon B.H) w = 0) : B.ip (photon B.H) (B.T n *ᵥ w) = 0 := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_ip_photon_mulVec_cusp.solution
 
 end BrandtTower
 

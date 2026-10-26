@@ -4,6 +4,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_exp_theta_eq
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -37,7 +39,7 @@ is at most `160·B·X³·e^{−Nt/(2X)}`. -/
 
 @[blueprint "thm:strip-exp-theta-eq"]
 lemma exp_theta_eq {q : ℝ} (hq : 0 < q) (n : ℕ) (t : ℝ) :
-    Real.exp (-2 * π * n * t / Real.sqrt q) = Real.exp (-((n : ℝ) * t / scale q)) := by sorry
+    Real.exp (-2 * π * n * t / Real.sqrt q) = Real.exp (-((n : ℝ) * t / scale q)) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_exp_theta_eq.solution
 
 /-! ### The target's theta function: Mellin transform, small-`t` behaviour -/
 

@@ -31,3 +31,12 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   declarations, listed in `dag/plans/2026-10-25_unit2_brandt_forward.md` §7). The route is a closed L(η) component:
   it does not reach the root's open leaf `RH_zeta_ne_zero_of_half_lt_re` (plan §0). `FinalCheck` still prints exactly
   one `sorryAx`, from that leaf.
+- 2026-10-25 · **Unit 2b, the shared helpers promoted to nodes (Gate B)**, branch `node/unit2-helpers` (Gate A merged at main
+  4ba275a). The 29 lemmas that two or more unit-2 solutions had each proved privately are now frozen statements with generated
+  solutions; the 22 unit-2 solutions were regenerated to import those stubs instead of inlining (private helper copies across
+  `Solutions/`: 124 → 46, all single-use). `scripts/pipeline/gen_unit2.py`: `--only-new` (replan runs write only new stubs) and
+  the solutions pass never writes `Theorems/` or `Definitions/`. Checks: all five libraries build; `#p2m_type_eq` holds for all
+  51 nodes; `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 51 solutions and all 51 statements;
+  `statements.lock` 54; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf). Ledger: 29 rows → `verified`, the 22
+  unit-2 rows re-noted. The existing `sealed/<id>` tags of the 22 stay on commit a20ad8e (the first seal); the re-seal is this
+  commit, recorded in the ledger; no tag is moved (no force pushes). Nothing moved to `processed/` (no new file consumed).

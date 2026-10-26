@@ -16,7 +16,7 @@ The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repositor
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A
 (statements, blind read-back, Tom's merge) and Gate B (one generated solution per node, Tom's merge, `sealed/` tag).
 
-### 0.1 What stands (main @ a20ad8e, 2026-10-25)
+### 0.1 What stands (main @ 21c4252 + node/unit2-helpers, 2026-10-25)
 
 Two connected components; picture in `dag/graphs/dag.svg` (regenerated from the Lean by `scripts/dag-dot.py`).
 
@@ -31,7 +31,9 @@ Source of the sealed node: `intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean` 
 stays in `raw/` until the other five are processed).
 
 **Component 2 — the forward Brandt route for the cubic L(η) (unit 2), 22 nodes, all SEALED, all
-`[propext, Classical.choice, Quot.sound]`.** Statements are for an abstract `StripTarget`, whose `L` comes from a *strong*
+`[propext, Classical.choice, Quot.sound]`, plus (unit 2b, 2026-10-25) the 29 helper lemmas that two or more of those
+solutions had each proved privately, promoted to nodes of their own (`ip_def`, `sq_pos`, `toE_apply`, `Op_*`, `mem_K*`, the
+`CMStrip` theta and scale helpers, `Level.norm_coeff_le*`); 46 single-use helpers remain inline, one solution each.** Statements are for an abstract `StripTarget`, whose `L` comes from a *strong*
 functional-equation pair and is therefore entire; `riemannZeta` has a pole, so **this component does not connect to the
 root** (decision recorded in `dag/plans/2026-10-25_unit2_brandt_forward.md` §0; Tom chose to include it as the L(η)
 component because units 3 and 4 reuse its machinery). It has **no open leaf**: the endpoint is an equivalence and neither
