@@ -21,6 +21,7 @@ Axiom facts were checked in one of two ways. Some were printed by `lake env lean
 > simplicity added (the §8 finding of 2026-10-20 on `symmetricLevelTower_exists`, again). The connection κ ⇒ RH is open
 > mathematical work outside this repository until Tom says otherwise; the open leaf `RH.zeta_ne_zero_of_half_lt_re`
 > stays as it is. This document remains the inventory of what the sources contain and what a port would need.
+> What that work is, read from the Lean and §8: `2026-10-25_kappa_to_rh_assessment.md` (same folder).
 
 
 **What the terminal theorem concludes, read from the Lean.**
