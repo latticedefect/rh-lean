@@ -491,3 +491,13 @@ at 10007), and the Bessel Mellin identity to 12 digits.
 | 20021 | 16.46 | -15.62 | -15.62 | 2 | 2/0/0 | 2/0/0 | 2/8/0 | 2/8/0 | 2/10/0 |
 | 50021 | 26.02 | 51.406 | 51.406 | 2 | 2/0/0 | 2/0/0 | 2/4/0 | 2/4/0 | 2/8/0 |
 | 100019 | 36.80 | -108.78 | -108.78 | 0 | 0/0/0 | 0/0/0 | 0/0/0 | 0/0/0 | 0/4/0 |
+
+## Addendum 2026-10-26 (after the merge): the two shells, the involution, the thesis
+
+Tom: "there is two shells that is known read the theiss. on Λ⁻ front needed a second shell. complex time"; "the two shells swap in the involution". A read-only thesis read was made; its note is `THESIS_READ.md` in this folder.
+
+- The swap is an identity. ι: g(u) ↦ u⁻²g(1/u) is s ↔ 2 − s on the Mellin side; it sends the shell (j, m) to (m, j), fixes (1,1), swaps (1,4) ↔ (4,1). For real g on Re s = 1, Im E is the Mellin transform of the ι-odd part of g, so an ι-fixed edge has Im E ≡ 0 exactly. The one-shell failure for Λ⁻ (section I5 above) is a parity fact. The pair's antisymmetric Mellin factor is 4^{it/2} − 4^{−it/2} = 2i·sin(t log 2) at Bessel argument 4X; this is I5's formula term for term (algebra checked by hand and in mpmath to 12 digits; at 5003 the closed form gives g_odd(2) ≈ −9.9e−7, the measured value of T6).
+- ι = W on the edge rests on the `gross_waldspurger` identity (s ↔ 2 − s) ∘ W = identity on the window data, not rerun here.
+- In the thesis the mechanism is present at p = 167 on Hom lattices (script 70: Poisson u ↦ 1/u = Fricke W; 11 fixed classes, 2 swapped pairs; Ch.4 l.1617: the W = −1 sector on the swapped cells), and in words for the Elser–Sloane shells under the Galois map (Wick paper §5.2a), which is a different involution on different shells. The CM(−108) edge shells, the Bessel law, sin(t log 2), the nodes πk/log 2 and the E₂ tie are not in the thesis.
+- "Complex time" in the thesis is the Wick rotation, the Galois map, η ↦ iη or the KISSING phase z; in the bridge the shift s → s + iT. None is u ↦ 1/u. The pair's multipliers 2^{±it} are a theta-side realisation of KISSING's two-flip phase at q = 2.
+- Open: the shell set rests on one node frequency; a (1,3) pair would decay more slowly and put nodes at 2πk/log 3, and its absence is unexplained; c₁₄ − c₄₁ is measured, not derived (script 70's method is the tool).
