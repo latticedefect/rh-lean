@@ -14,7 +14,8 @@ namespace RH.CMPoints
 `ω` a primitive cube root of unity, and `σ` a transposition of `ZMod 3` (the Fricke involution `W` on the three CM
 points), split `P_η = e₊ + e₋` with `e± = (P_η ± W P_η)/2`, `(W P)(k) = P(σ k)`. Then each part carries half the mass
 `Σ_k |η k|² = 3`: `Σ_k |(η k + η(σ k))/2|² = 3/2` and `Σ_k |(η k − η(σ k))/2|² = 3/2`, the three points weighted
-equally (a common positive weight scales both sides; the receipts' `3 / 3` with `‖P_η‖² = 6` is this split). Equivalent
+equally: the Lean's total is `3`, split `3/2 + 3/2` (the receipts' `3 / 3` with `‖P_η‖² = 6` is this split with weight
+`2` per point, a common factor not in the statement). Equivalent
 to `fricke_pairing_eq_zero` given `|η k| = 1`: the masses are `(‖P_η‖² ± Re ⟨P_η, W P_η⟩)/2` and the pairing is `0`. -/
 @[blueprint "thm:cmpoints-fricke-mass-eq-half"]
 theorem fricke_mass_eq_half {ω : ℂ} (hω : IsPrimitiveRoot ω 3) {σ : Equiv.Perm (ZMod 3)} (hσ : σ.IsSwap) :

@@ -32,7 +32,10 @@ variable {p : ℕ} (B : BrandtTower p)
 `n ≥ 1`, for `P` orthogonal to the photon), and in addition signs `ε_f ∈ {1, −1}` with `λ_f(p) = ε_f` (the eigenvalue
 of the level involution `W = T p`) such that the dual coefficients `D(n) = ⟨P, T(n) W P⟩` are the signed sums
 `Σ_f w_f ε_f λ_f(n)` for `n ≥ 1`. `W` is the tower's own field `T p` (`T_level_sq : T p * T p = 1`, `T_level_comm`,
-self-adjoint by `eichler`); no extra operator is assumed. Splitting `f` by `ε_f` gives `S = s₊ + s₋`, `D = s₊ − s₋`. -/
+self-adjoint by `eichler`); no extra operator is assumed. Splitting `f` by `ε_f` gives `S = s₊ + s₋`, `D = s₊ − s₋`.
+Convention (blind read-back 2026-10-26): `ε_f` is by definition the eigenvalue of `T p` (the Hecke eigenvalue `a_p` on the
+quaternion side), which the `sector_split` receipt measured to equal the root number of `L(f, s)`; it is `−w_p`, the
+negative of the Atkin–Lehner eigenvalue `w_p`. Read "Fricke sign" as the `T p` eigenvalue, not as `w_p`. -/
 @[blueprint "thm:brandt-spectral-data-signed"]
 theorem exists_cusp_spectral_data_signed (hH : 0 < B.H) (P : Fin B.H → ℂ)
     (hP : B.ip (photon B.H) P = 0) :
