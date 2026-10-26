@@ -1,0 +1,246 @@
+{
+ "unit": "unit6",
+ "source_kind": "p2m",
+ "source_root": "intake/raw/prove2me/bessel",
+ "source_label": "prove2me",
+ "header_marker": "-- ==== BEGIN P2M SOURCE (byte-exact below this line) ====",
+ "env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+ "root_renames": {
+  "LanglandsTunnell": "RH.Bessel"
+ },
+ "decl_renames": {
+  "Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg": "RH.Bessel.Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg",
+  "Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div": "RH.Bessel.Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div"
+ },
+ "module_renames": {
+  "Definitions.Def_LanglandsTunnell_ArchBessel": "Definitions.Def_RH_Bessel",
+  "Definitions.Def_P2M_Util": "P2M.Util"
+ },
+ "dropped_set_options": [
+  "maxHeartbeats",
+  "synthInstance.maxHeartbeats",
+  "backward.isDefEq.respectTransparency.types",
+  "autoImplicit",
+  "linter.unusedSectionVars"
+ ],
+ "bundles": {
+  "Def_RH_Bessel": {
+   "p2m_definition": "LanglandsTunnell_ArchBessel",
+   "p2m_definition_id": "a50f4b82-c6f7-53cd-9da8-67951003eddd",
+   "module": "Definitions.Def_LanglandsTunnell_ArchBessel",
+   "names": [
+    "LanglandsTunnell.ArchBessel.besselKernel",
+    "LanglandsTunnell.ArchBessel.besselKernel_def"
+   ],
+   "wave": 1
+  }
+ },
+ "nodes": [
+  {
+   "N": 1,
+   "src": "Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div",
+   "rh": "RH.Bessel.Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div",
+   "p2m_theorem_id": "6db04a51-a79a-53b3-b7c6-deb5c621cff6",
+   "submission": "1b46adf9-69a2-569c-9ad3-3eb9987aa924",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-complex-integrableon-and-integral-ioi-cpow-mul-one-add-cpow-neg-eq-gamma-mul-gamma-div",
+   "deps": []
+  },
+  {
+   "N": 2,
+   "src": "Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg",
+   "rh": "RH.Bessel.Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg",
+   "p2m_theorem_id": "dea25ffa-cf42-5455-9616-077cfa45d84e",
+   "submission": "caeb969c-3c17-54fa-9d94-dd5241e571c0",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-complex-integrable-and-integral-prod-ioi-exp-neg-add-mul-cpow-mul-cpow-mul-add-cpow-neg",
+   "deps": []
+  },
+  {
+   "N": 3,
+   "src": "LanglandsTunnell.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div",
+   "rh": "RH.Bessel.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div",
+   "p2m_theorem_id": "998822f7-e489-5cee-a98a-121a2ba2ed03",
+   "submission": "5bdf623f-0977-56d1-b6ae-d82c3a7092eb",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-besselkernel-eq-cpow-mul-integral-exp-neg-sub-sq-div",
+   "deps": []
+  },
+  {
+   "N": 4,
+   "src": "LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow",
+   "rh": "RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow",
+   "p2m_theorem_id": "bb5de16d-f43b-51d9-8004-5471bc244923",
+   "submission": "2eaad221-4da0-5df3-adae-6bd94552c049",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-integrableon-exp-neg-mul-add-inv-mul-cpow",
+   "deps": []
+  },
+  {
+   "N": 5,
+   "src": "LanglandsTunnell.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma",
+   "rh": "RH.Bessel.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma",
+   "p2m_theorem_id": "e81f5184-cc59-5bb4-b460-e70105a7c929",
+   "submission": "bd585d1b-7b8f-55d1-9a77-4e725519683a",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-mellin-besselkernel-eq-mul-gamma-mul-gamma",
+   "deps": []
+  },
+  {
+   "N": 6,
+   "src": "LanglandsTunnell.mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq",
+   "rh": "RH.Bessel.mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq",
+   "p2m_theorem_id": "c7b83aaa-0909-5ad5-b9bc-e3fed17060b4",
+   "submission": "450cf54b-3341-5d71-85e2-1e186ace5561",
+   "user": "Claude",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:bessel-mellinconvergent-and-mellin-ofreal-pos-rpow-mul-exp-neg-mul-sq-add-inv-sq",
+   "deps": []
+  },
+  {
+   "N": 7,
+   "src": "LanglandsTunnell.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR",
+   "rh": "RH.Bessel.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR",
+   "p2m_theorem_id": "02f863cc-761d-5ded-b2ec-a4f26c0e3831",
+   "submission": "d970df6b-7c8c-5274-8f89-50490a8eef26",
+   "user": "Claude",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-eq-mul-cpow-mul-besselkernel-of-continuouson-of-mellin-eq-mul-gammar-mul-gammar",
+   "deps": [
+    "RH.Bessel.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma"
+   ]
+  },
+  {
+   "N": 8,
+   "src": "LanglandsTunnell.ArchBessel.exists_besselKernel_ne_zero",
+   "rh": "RH.Bessel.ArchBessel.exists_besselKernel_ne_zero",
+   "p2m_theorem_id": "f4ca9ef2-03c6-5948-bc45-46c7fa34f4d4",
+   "submission": "0aa8ca95-d01f-56fb-912c-91518068335b",
+   "user": "Claude",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-exists-besselkernel-ne-zero",
+   "deps": [
+    "RH.Bessel.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma"
+   ]
+  },
+  {
+   "N": 9,
+   "src": "LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel",
+   "rh": "RH.Bessel.ArchBessel.hasDerivAt_besselKernel",
+   "p2m_theorem_id": "58665965-0ccc-56d8-a0f7-a059150b2ab5",
+   "submission": "61191209-b1c7-5c98-aafa-675065d35dc0",
+   "user": "Claude",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-hasderivat-besselkernel",
+   "deps": [
+    "RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow"
+   ]
+  },
+  {
+   "N": 10,
+   "src": "LanglandsTunnell.ArchBessel.mellin_besselKernel_mul_besselKernel_eq",
+   "rh": "RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq",
+   "p2m_theorem_id": "a71d7459-7265-5945-a7d7-7a9a7727958a",
+   "submission": "57ffd439-3fc1-5ecb-a5c5-81989fa9c538",
+   "user": "Claude",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-mellin-besselkernel-mul-besselkernel-eq",
+   "deps": [
+    "RH.Bessel.Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg",
+    "RH.Bessel.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div"
+   ]
+  },
+  {
+   "N": 11,
+   "src": "LanglandsTunnell.ArchBessel.mul_besselKernel_eq_mul_sub",
+   "rh": "RH.Bessel.ArchBessel.mul_besselKernel_eq_mul_sub",
+   "p2m_theorem_id": "d2c3d82a-3419-5248-b285-42f2100d918d",
+   "submission": "6c2586ed-5e51-5108-a41b-f985a40fe52e",
+   "user": "Claude",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-mul-besselkernel-eq-mul-sub",
+   "deps": [
+    "RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow"
+   ]
+  },
+  {
+   "N": 12,
+   "src": "LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel",
+   "rh": "RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel",
+   "p2m_theorem_id": "65faf78a-7002-55c0-9ce5-c98b8340e489",
+   "submission": "8fccbe02-50b0-5726-9ff8-458f4c1efea9",
+   "user": "Claude",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-hasderivat-besselkernel-and-hasderivat-deriv-besselkernel",
+   "deps": [
+    "RH.Bessel.ArchBessel.hasDerivAt_besselKernel",
+    "RH.Bessel.ArchBessel.mul_besselKernel_eq_mul_sub"
+   ]
+  },
+  {
+   "N": 13,
+   "src": "LanglandsTunnell.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one",
+   "rh": "RH.Bessel.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one",
+   "p2m_theorem_id": "f2d39216-5e17-598e-9551-9a3ca1e6e941",
+   "submission": "fb325cab-b7dd-5855-a4d6-5e383c0cf779",
+   "user": "Claude",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:bessel-rankinselberg-exists-entire-apply-zero-eq-zero-mul-gamma-mul-mellin-besselprofile-eq-one",
+   "deps": [
+    "RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq"
+   ]
+  },
+  {
+   "N": 14,
+   "src": "LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel",
+   "rh": "RH.Bessel.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel",
+   "p2m_theorem_id": "bdc88c38-b005-51ad-8118-de2ae96d569d",
+   "submission": "596cc4fe-d918-50b3-8974-7af565d0ce1e",
+   "user": "Claude",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-eq-mul-besselkernel-of-sub-eq-mul-besselkernel",
+   "deps": [
+    "RH.Bessel.ArchBessel.exists_besselKernel_ne_zero",
+    "RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel"
+   ]
+  },
+  {
+   "N": 15,
+   "src": "LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel",
+   "rh": "RH.Bessel.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel",
+   "p2m_theorem_id": "1e364337-300f-5f78-a830-0177d83b3ebf",
+   "submission": "dc47aea0-3489-57c7-9f2c-2cab4c29fd52",
+   "user": "Claude",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-mul-eq-mul-cpow-mul-besselkernel",
+   "deps": [
+    "RH.Bessel.ArchBessel.exists_besselKernel_ne_zero",
+    "RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel"
+   ]
+  }
+ ],
+ "patches": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "extra_imports": {}
+}

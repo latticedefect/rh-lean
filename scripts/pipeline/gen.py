@@ -2,6 +2,8 @@
 Solutions by skeleton subtraction from the Stage 1/2 facts, driven by per-unit JSON configurations.
 
 Usage: gen.py <scratch> <source_root> <repo_root> <commit> --units unit2,unit3 [--wave N] [--only-new] [--solutions]
+       gen.py <scratch> intake/raw/prove2me/<cluster> <repo_root> p2m --units unit6 [--only-new] [--solutions]   (a unit whose
+            config says "source_kind": "p2m": per-declaration Prove2me copies; each header cites the node's submission id)
 
   --units   comma-separated list of scripts/pipeline/units/<unit>.json, merged in order (bundles of a later unit import
             those of an earlier one through the source module import closure; nodes may depend on earlier nodes)
@@ -44,6 +46,196 @@ CFG={u:json.load(open(os.path.join(REPO,'scripts/pipeline/units',u+'.json'),enco
 if CFG[LAST].get('source_commit') and CFG[LAST]['source_commit']!=COMMIT:
     raise SystemExit(f'commit {COMMIT} given but {LAST}.json says source_commit {CFG[LAST]["source_commit"]}')
 UNIT_COMMIT={u:CFG[u].get('source_commit',COMMIT) for u in UNITS}
+# ---------- P2M-shaped sources (a unit config with "source_kind": "p2m"; unit 6). The BrandtBridge path below is untouched.
+# The source root holds one intake copy per declaration (a provenance header, then the platform's text byte for byte after
+# the config's `header_marker`): <definition>.lean, <theorem>.statement.lean (preamble + formal_statement), <theorem>.lean
+# (the first ACCEPTED solution). Stage 1/2 (<scratch>/decl_graph.jsonl, used_mods.jsonl, sketch_info.<Module>.jsonl) were run
+# on these copies laid out as the platform's modules (Definitions.Def_<definition>, Theorems.Thm_<slug>, Solutions.S_<slug>,
+# slug = the P2M name with dots -> underscores), so every Stage 2 offset is an offset into the intake file. The "commit" cited
+# in a header is the node's P2M submission id (the definition's id for a bundle); the <commit> argument is not used.
+# Rules (each one mechanical, each one reported per file): the statement stub is the platform statement with `@[blueprint]`
+# inserted before its declaration; the solution is the platform solution with every declaration not reached from `solution`
+# dropped (Stage 1 value/type deps + Stage 2 refs, closure inside the file), helpers kept where they are (they already sit in
+# the per-file namespace P2MW.S_<id>); `root_renames` (whole-token namespace roots, also in namespace/end/open lines and in
+# the p2m_* plumbing strings), `decl_renames` (identifier-exact), module slugs S_/Thm_<slug> -> S_/Thm_<id>; the config's
+# `dropped_set_options`, `#print axioms` lines and the trailing `export P2MW.S_... (solution)` are removed; imports: Mathlib
+# modules named by the source are kept, `import Mathlib` becomes the Mathlib modules of the kept constants (+ tactic front
+# doors + `extra_imports`, a recorded repair), `module_renames` apply, a Theorems/ import is kept only if the kept text uses it.
+if CFG[LAST].get('source_kind')=='p2m':
+    assert len(UNITS)==1,'a p2m unit is generated on its own (--units <unit>)'
+    PC=CFG[LAST]; MARKB=(PC['header_marker']+'\n').encode()
+    SROOT=SRC if os.path.isabs(SRC) else os.path.join(REPO,SRC)
+    p2m_rows=[json.loads(l) for l in open(S+'/decl_graph.jsonl') if l.strip()]
+    p2m_used={}
+    for l in open(S+'/used_mods.jsonl'):
+        if l.strip(): u=json.loads(l); p2m_used[u['name']]=u
+    def p2m_facts(mod):
+        fs=[];rs=[]
+        for l in open(f'{S}/sketch_info.{mod}.jsonl'):
+            if l.strip(): f=json.loads(l); (fs if f['kind']=='decl' else rs).append(f)
+        return fs,rs
+    def p2m_read(fn):
+        b=open(os.path.join(SROOT,fn),'rb').read(); i=b.index(MARKB)+len(MARKB); return b,i
+    P_NODES=[v for v in PC['nodes'] if WAVE is None or v.get('wave',1)<=WAVE]
+    SLUG2ID={v['src'].replace('.','_'):v['rh'].replace('.','_') for v in PC['nodes']}
+    STUB2NODE={v['src']:v for v in PC['nodes']}
+    DROP_RE=re.compile(r'^[ \t]*set_option[ \t]+('+'|'.join(re.escape(o) for o in PC.get('dropped_set_options',[]))+r')[ \t]+\S+[ \t]*$')
+    def p2m_ren(t):
+        for o,n in PC.get('decl_renames',{}).items(): t=re.sub(r"(?<![\w.'])"+re.escape(o)+r"(?![\w'])",n,t)
+        for o,n in sorted(SLUG2ID.items(),key=lambda kv:-len(kv[0])): t=re.sub(r"(?<![\w])(S|Thm)_"+re.escape(o)+r"(?![\w])",lambda m:m.group(1)+'_'+n,t)
+        for o,n in PC.get('root_renames',{}).items(): t=re.sub(r"(?<![\w'])"+re.escape(o)+r"(?![\w'])",n,t)
+        return t
+    def p2m_lines(t,rep):
+        out=[]
+        for ln in t.split('\n'):
+            if DROP_RE.match(ln): rep.append('dropped `'+ln.strip()+'`'); continue
+            if ln.startswith('#print'): rep.append('dropped `'+ln.strip()+'`'); continue
+            if re.match(r'^export P2MW\.S_\S+ \(solution\)\s*$',ln): rep.append('dropped the trailing `export ... (solution)`'); continue
+            out.append(ln)
+        return re.sub(r'\n{3,}','\n\n','\n'.join(out))
+    def p2m_split_imports(t):
+        ls=t.split('\n'); k=0
+        while k<len(ls) and (ls[k].startswith('import ') or ls[k].strip()==''): k+=1
+        return [x.split()[1] for x in ls[:k] if x.startswith('import ')],'\n'.join(ls[k:])
+    def p2m_mexists(m): return os.path.exists(os.path.join(PIN_MATHLIB,m.replace('.','/')+'.lean'))
+    P_TACTICS=['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring','Mathlib.Tactic.Positivity','Mathlib.Tactic.LinearCombination','Mathlib.Tactic.FieldSimp']
+    def p2m_mathlib(consts):
+        mods=set()
+        for c in consts:
+            u=p2m_used.get(c)
+            if u: mods|=set(u['typeMods'])|set(u['valueMods'])
+        keep=sorted(m for m in mods if m.startswith('Mathlib.') and not m.startswith('Mathlib.Tactic') and p2m_mexists(m))
+        if any(m.startswith('Mathlib.Analysis') for m in keep):
+            keep=[m for m in keep if not m.startswith(('Mathlib.Algebra.Group.','Mathlib.Algebra.Ring.','Mathlib.Order.Defs','Mathlib.Order.Basic','Mathlib.Data.Nat.','Mathlib.Data.Int.','Mathlib.Logic.'))]
+        return keep+P_TACTICS
+    def p2m_hdr(name,cid,lines):
+        return (f"-- GENERATED from {PC.get('source_label','prove2me')}/{name}@{cid}\n"+''.join('-- '+l+'\n' for l in lines)+
+                f"-- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/{LAST}.json (gen.py --units {LAST}"+
+                (f" --wave {WAVE}" if WAVE is not None else '')+"). Do not edit; regenerate.\n")
+    RENAME_NOTE=('renaming: namespace root '+', '.join(f'`{o}` -> `{n}`' for o,n in PC.get('root_renames',{}).items())+' (sub-namespaces kept); '+
+                 f"{len(PC.get('decl_renames',{}))} declaration rename(s) (config `decl_renames`); module slugs follow the node ids.")
+    def p2m_dropnote(rep):   # never spells an option name: the forbidden scan reads comments too
+        n=sum(1 for x in rep if x.startswith('dropped `set_option')); k=sum(1 for x in rep if x.startswith('dropped `#print'))
+        e=any(x.startswith('dropped the trailing') for x in rep)
+        return (f"Dropped: {n} `set_option` line(s) of the source (config `dropped_set_options`)"+(f", {k} `#print axioms` line(s)" if k else '')+
+                (", the trailing `export ... (solution)`" if e else '')+'.')
+    p_written=[]; p_kept_differs=[]; p_report={}
+    def p2m_write(rel,s):
+        p=os.path.join(REPO,rel)
+        if os.path.exists(p) and ('--only-new' in sys.argv or ('--solutions' in sys.argv and rel.startswith(('Theorems/','Definitions/')))):
+            if open(p,encoding='utf-8').read()!=s: p_kept_differs.append(rel)
+            return
+        os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); p_written.append(rel)
+    def p2m_imports(src_imps,rep,keep_thm=None,extra=()):
+        defs=[];thms=[];ml=set(extra);util=[]
+        for m in src_imps:
+            if m=='Mathlib': rep.append('`import Mathlib` replaced by targeted imports'); continue
+            mm=PC.get('module_renames',{}).get(m,m)
+            if mm=='P2M.Util': util.append(mm); continue
+            if mm.startswith('Definitions.'): defs.append(mm); continue
+            if m.startswith('Theorems.Thm_'):
+                slug=m[len('Theorems.Thm_'):]; nid=SLUG2ID.get(slug)
+                assert nid,('import of a theorem outside the unit',m)
+                if keep_thm is not None and nid not in keep_thm: rep.append(f'source import {m} dropped (unused by the kept text)'); continue
+                thms.append('Theorems.Thm_'+nid); continue
+            assert mm.startswith('Mathlib.') and p2m_mexists(mm),('unknown import',m)
+            ml.add(mm)
+        return defs,util,thms,sorted(ml)
+    # --- the bundle(s): the platform definition text, renamed, options dropped
+    for b,v in PC['bundles'].items():
+        if WAVE is not None and v.get('wave',1)>WAVE: continue
+        raw,i=p2m_read(v['p2m_definition']+'.lean'); rep=[]
+        imps,rest=p2m_split_imports(raw[i:].decode('utf-8'))
+        defs,util,thms,ml=p2m_imports(imps,rep)
+        body=p2m_ren(p2m_lines(rest,rep)).strip('\n')+'\n'
+        hdr=p2m_hdr(v['p2m_definition'],v['p2m_definition_id'],[
+            f"(P2M definition {v['p2m_definition_id']}; intake copy {PC['source_root']}/{v['p2m_definition']}.lean) Def bundle {b}: "+', '.join(n.split('.')[-1] for n in v['names'])+'.',
+            'The platform text verbatim except the '+RENAME_NOTE, p2m_dropnote(rep)])
+        p2m_write(f'Definitions/{b}.lean',hdr+'\n'.join('import '+x for x in defs+util+thms+ml)+'\n\n'+body)
+        p_report[b]=rep
+    # --- the statement stubs: the platform statement, `@[blueprint]` before the declaration
+    for v in P_NODES:
+        fn=v['src']+'.statement.lean'; raw,i=p2m_read(fn); mod='Theorems.Thm_'+v['src'].replace('.','_')
+        fs,_=p2m_facts(mod); f=[f for f in fs if f['nameText']==v['src']]
+        assert len(f)==1,(mod,len(f)); f=f[0]; assert f['docstring'] is None and f['declStart']['offset']>=i
+        txt=raw[:f['declStart']['offset']]+('@[blueprint "'+v['label']+'"]\n').encode()+raw[f['declStart']['offset']:]
+        rep=[]; imps,rest=p2m_split_imports(txt[i:].decode('utf-8'))
+        defs,util,thms,ml=p2m_imports(imps,rep)
+        assert not thms,('a statement citing a theorem',v['src'])
+        body=p2m_ren(p2m_lines(rest,rep)).strip('\n')+'\n'
+        assert body.rstrip().endswith(':= by sorry'),v['src']
+        hdr=p2m_hdr(v['src'],v['submission'],[
+            f"(P2M theorem {v['p2m_theorem_id']}, its statement as the platform stores it: preamble + formal_statement; intake copy {PC['source_root']}/{fn})",
+            f"statement stub of {v['src']} as {v['rh']} (`by sorry`, as on the platform); `@[blueprint \"{v['label']}\"]` inserted.",
+            'The platform text verbatim except the '+RENAME_NOTE, p2m_dropnote(rep)])
+        p2m_write(f"Theorems/Thm_{v['rh'].replace('.','_')}.lean",hdr+'\n'.join('import '+x for x in ['Architect']+defs+util+thms+ml)+'\n\n'+body)
+    print(len(p_written),'files written'); print('\n'.join('  + '+w for w in p_written))
+    print('existing files kept although regeneration differs:',len(p_kept_differs)); print('\n'.join('  ~ '+w for w in p_kept_differs))
+    # --- the solutions (Gate B half): skeleton subtraction inside the platform solution file
+    if '--solutions' in sys.argv:
+        stubconst={r['userName']:r['module'] for r in p2m_rows if r['module'].startswith('Theorems.')}
+        sol_rep=[]
+        for v in P_NODES:
+            nid=v['rh'].replace('.','_'); slug=v['src'].replace('.','_'); mod='Solutions.S_'+slug
+            raw,i=p2m_read(v['src']+'.lean'); fs,rs=p2m_facts(mod)
+            mrows=[r for r in p2m_rows if r['module']==mod and r['startLine']>0]
+            names={r['userName']:r for r in p2m_rows if r['module']==mod}
+            solname=f'P2MW.S_{slug}.solution'; assert solname in names,solname
+            def fact_at(line): 
+                g=[f for f in fs if f['declStart']['line']<=line<=f['declEnd']['line']]; return g[0] if g else None
+            seen=set(); work=[solname]; ndeps=set()
+            while work:
+                x=work.pop()
+                if x in seen: continue
+                seen.add(x); r=names.get(x)
+                if r is None: continue
+                nxt=set(r['valueDeps'])|set(r['typeDeps'])
+                f=fact_at(r['startLine']) if r['startLine']>0 else None
+                if f:
+                    nxt|={rf['const'] for rf in rs if f['declStart']['offset']<=rf['start']['offset'] and rf['end']['offset']<=f['declEnd']['offset']}
+                for d in nxt:
+                    if d in names: work.append(d)
+                    elif d in stubconst:
+                        src_name=d; assert src_name in STUB2NODE,('cites a theorem outside the unit',d); ndeps.add(STUB2NODE[src_name]['rh'].replace('.','_'))
+            assert nid not in ndeps,('a solution importing its own statement',nid)
+            drop=[]
+            for f in fs:
+                inside=[r for r in mrows if f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]
+                if inside and not any(r['userName'] in seen for r in inside): drop.append((f,[r['userName'] for r in inside]))
+            b=raw
+            for f,_ in sorted(drop,key=lambda d:-d[0]['declStart']['offset']):
+                s0,e0=f['declStart']['offset'],f['declEnd']['offset']
+                while e0<len(b) and b[e0:e0+1]==b'\n': e0+=1
+                b=b[:s0]+b[e0:]
+            rep=[f"unreached declaration dropped: {n[len('P2MW.S_'+slug+'.'):] if n.startswith('P2MW.S_'+slug+'.') else n}" for f,ns in drop for n in ns]
+            imps,rest=p2m_split_imports(b[i:].decode('utf-8'))
+            rest=p2m_lines(rest,rep)
+            kept=[x for x in seen if x in names and names[x]['startLine']>0]
+            extra=list(PC.get('extra_imports',{}).get(v['src'],[]))
+            computed=p2m_mathlib(kept) if 'Mathlib' in imps else []
+            defs,util,thms,ml=p2m_imports(imps,rep,keep_thm=ndeps,extra=computed+extra)
+            if not re.search(r'(?m)^\s*p2m_',rest): util=[]
+            elif not util: util=['P2M.Util']
+            body=p2m_ren(rest).strip('\n')+'\n'
+            for k in PC.get('proof_patches',{}).get(v['src'],[]):
+                assert body.count(k['old'])==1,('proof patch does not apply exactly once',v['src'],k['name']); body=body.replace(k['old'],k['new']); rep.append('proof patch '+k['name'])
+            dropped=[x for x in rep if x.startswith('unreached')]
+            hdr=p2m_hdr(v['src'],v['submission'],[
+                f"(P2M theorem {v['p2m_theorem_id']}; solution = submission {v['submission']}, user {v['user']}, the first ACCEPTED; intake copy {PC['source_root']}/{v['src']}.lean) :: P2MW.S_{slug}.solution",
+                f"by skeleton subtraction (Stage 1/2 spans): the platform solution file with its {len(dropped)} unreached declaration(s) dropped; the node is `P2MW.S_{nid}.solution`;",
+                f"node dependencies imported as their Theorems/ stubs: {sorted(ndeps)}.",
+                'The platform text verbatim except the '+RENAME_NOTE,
+                p2m_dropnote(rep)+(' `import Mathlib` -> the Mathlib modules of the kept constants + tactic front doors.' if computed else '')+
+                (f' Unused source imports dropped: {sum(1 for x in rep if x.startswith("source import"))}.' if any(x.startswith('source import') for x in rep) else '')+
+                (f" Recorded repairs: {[x for x in rep if x.startswith('proof patch')]+(['extra_imports '+str(extra)] if extra else [])}." if extra or any(x.startswith('proof patch') for x in rep) else '')])
+            rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
+            os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(hdr+'\n'.join('import '+x for x in defs+util+thms+ml)+'\n\n'+body)
+            sol_rep.append({'id':nid,'node_deps':sorted(ndeps),'kept_decls':len(kept),'report':rep,'extra_imports':extra})
+        json.dump(sol_rep,open(S+'/gen_solutions.json','w'),indent=1,ensure_ascii=False)
+        print(len(sol_rep),'solutions written')
+        for x in sol_rep: print(' ',x['id'],'| deps',len(x['node_deps']),'| kept decls',x['kept_decls'],'|',len([r for r in x['report'] if r.startswith('unreached')]),'dropped decls')
+    json.dump({'unit':LAST,'wave':WAVE,'nodes':P_NODES,'bundles':PC['bundles']},open(S+'/gen_plan.json','w'),indent=1,ensure_ascii=False)
+    sys.exit(0)
 BUNDLES=collections.OrderedDict(); BUNIT={}; BWAVE={}
 NODES=[]; NUNIT={}; NWAVE={}
 DECL_RENAMES={}; RENAME={}
