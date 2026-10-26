@@ -1,0 +1,618 @@
+# log.txt -- the agent's saved logs of the Gross-Waldspurger run, concatenated unchanged under headers, ordered by file mtime (2026-10-26 EDT).
+# No log records a command line or a `time` output (the scripts' Usage lines and survey_groups.txt are the only record of the commands; see RUN.md). Two logs are labelled in their headers:
+# ga_lvals_167_prec19_killed.log (a stalled run, killed) and ga_orbits5003.log (a superseded, wrong matching). `.log` files are written by the scripts themselves or by the agent's redirection;
+# nothing here was edited. ga_lvals_{167,197}.log carry PARI's own lfuncheckfeq warnings ('#an < ...') as printed.
+
+====================================================================================================
+== ga_exact_167.log (mtime 09:44:17)
+====================================================================================================
+[p=167    0.3s] H = 15, CM(-108) cells [7, 8, 14] units [2, 2, 2]; j=0 cell(s) [11]; window N = 1
+[p=167   15.1s] W on CM cells: [(7, 8), (8, 7), (14, 14)]  W on j=0 cell: 11  #W-fixed classes: 11
+[p=167   15.3s] {'<eta,eta>, <x0,x0>, <x1,x1>': ['6', '6', '6'], 'photon weights <1,x>: eta, x0, x1': ['0', '3', '1'], 'W x_eta = c * conj(x_eta): c': 'zeta3', 'D(1) = <x_eta, W x_eta>': '0', 'W x0 = x0, W x1 = x1': [True, True], 'S(n), n<=12': ['6', '0', '4', '0', '-2', '2', '-10', '0', '0', '2', '0', '2'], 'D(n), n<=12': ['0', '6', '4', '0', '4', '8', '8', '-6', '12', '-4', '0', '-4'], 'n0 = first n with D != 0; S(n0), D(n0), s+(n0), s-(n0)': [2, '0', '6', '3', '-3'], 'CM block of T(n)U, n = 1..n0': {1: [[2, 0, 0], [0, 2, 0], [0, 0, 2]], 2: [[0, 2, 0], [2, 0, 0], [0, 0, 2]]}, 'I2: x0 vs Hecke image of x1': {'(T3-1)T2 x1': {'proportional': True, 'lam': '1/3', 'support': [7, 8, 14]}, '(T3^t-1)T2^t x1': {'proportional': True, 'lam': '1/9', 'support': [7, 8, 14]}, 'U(T3-1)T2 U^-1 x1': {'proportional': True, 'lam': '1', 'support': [7, 8, 14]}}}
+[p=167   15.3s] orbit dim 1 W +1 eis True a2 x - 3 | mass eta 0 P0 108/83 x1 12/83 | quad subfields [] | I2 ratio 1/9
+[p=167   15.3s] orbit dim 2 W -1 eis False a2 x^2 + x - 1 | mass eta 3 P0 0 x1 0 | quad subfields ['x^2 + 18*x + 76'] | I2 ratio None
+[p=167   15.3s]    w_eta = 3/10*t + 21/5  minpoly x^2 - 3*x + 9/5  in terms of sqrt5: [(0.8291796067500631?, 0.618033988749895?), (2.170820393249937?, -1.618033988749895?)]
+[p=167   15.4s] orbit dim 12 W +1 eis False a2 x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9 | mass eta 3 P0 390/83 x1 486/83 | quad subfields [] | I2 ratio 1/9
+[p=167   15.4s] CHECK <eta,eta>, <x0,x0>, <x1,x1> : ['6', '6', '6']
+[p=167   15.4s] CHECK photon weights <1,x>: eta, x0, x1 : ['0', '3', '1']
+[p=167   15.4s] CHECK W x_eta = c * conj(x_eta): c : zeta3
+[p=167   15.4s] CHECK D(1) = <x_eta, W x_eta> : 0
+[p=167   15.4s] CHECK W x0 = x0, W x1 = x1 : [True, True]
+[p=167   15.4s] CHECK S(n), n<=12 : ['6', '0', '4', '0', '-2', '2', '-10', '0', '0', '2', '0', '2']
+[p=167   15.4s] CHECK D(n), n<=12 : ['0', '6', '4', '0', '4', '8', '8', '-6', '12', '-4', '0', '-4']
+[p=167   15.4s] CHECK n0 = first n with D != 0; S(n0), D(n0), s+(n0), s-(n0) : [2, '0', '6', '3', '-3']
+[p=167   15.4s] CHECK CM block of T(n)U, n = 1..n0 : {1: [[2, 0, 0], [0, 2, 0], [0, 0, 2]], 2: [[0, 2, 0], [2, 0, 0], [0, 0, 2]]}
+[p=167   15.4s] CHECK I2: x0 vs Hecke image of x1 : {'(T3-1)T2 x1': {'proportional': True, 'lam': '1/3', 'support': [7, 8, 14]}, '(T3^t-1)T2^t x1': {'proportional': True, 'lam': '1/9', 'support': [7, 8, 14]}, 'U(T3-1)T2 U^-1 x1': {'proportional': True, 'lam': '1', 'support': [7, 8, 14]}}
+[p=167   15.4s] CHECK eta mass W=+1 / W=-1 (cusp) : ['3', '3']
+[p=167   15.4s] CHECK zeta5 periods are roots of x^2+x-1 : [True, True]
+[p=167   15.4s] CHECK Frob2 (z->z^2) swaps the periods : True
+[p=167   15.4s] CHECK Frob2 on sqrt5 = 2(z+z^4)+1 : -1
+[p=167   15.4s] done
+
+====================================================================================================
+== ga_exact_197.log (mtime 09:44:37)
+====================================================================================================
+[p=197    0.3s] H = 17, CM(-108) cells [10, 11, 14] units [2, 2, 2]; j=0 cell(s) [16]; window N = 1
+[p=197   16.4s] W on CM cells: [(10, 11), (11, 10), (14, 14)]  W on j=0 cell: 16  #W-fixed classes: 5
+[p=197   16.6s] {'<eta,eta>, <x0,x0>, <x1,x1>': ['6', '6', '6'], 'photon weights <1,x>: eta, x0, x1': ['0', '3', '1'], 'W x_eta = c * conj(x_eta): c': 'zeta3', 'D(1) = <x_eta, W x_eta>': '0', 'W x0 = x0, W x1 = x1': [True, True], 'S(n), n<=12': ['6', '-2', '4', '0', '2', '0', '-10', '2', '4', '0', '-2', '-8'], 'D(n), n<=12': ['0', '4', '4', '0', '8', '0', '8', '-4', '4', '0', '10', '4'], 'n0 = first n with D != 0; S(n0), D(n0), s+(n0), s-(n0)': [2, '-2', '4', '1', '-3'], 'CM block of T(n)U, n = 1..n0': {1: [[2, 0, 0], [0, 2, 0], [0, 0, 2]], 2: [[0, 2, 0], [2, 0, 0], [0, 0, 0]]}, 'I2: x0 vs Hecke image of x1': {'(T3-1)T2 x1': {'proportional': True, 'lam': '1/3', 'support': [10, 11, 14]}, '(T3^t-1)T2^t x1': {'proportional': True, 'lam': '1/9', 'support': [10, 11, 14]}, 'U(T3-1)T2 U^-1 x1': {'proportional': True, 'lam': '1', 'support': [10, 11, 14]}}}
+[p=197   16.6s] orbit dim 1 W +1 eis True a2 x - 3 | mass eta 0 P0 54/49 x1 6/49 | quad subfields [] | I2 ratio 1/9
+[p=197   16.6s] orbit dim 1 W -1 eis False a2 x + 2 | mass eta 3/5 P0 0 x1 0 | quad subfields [] | I2 ratio None
+[p=197   16.6s] orbit dim 5 W -1 eis False a2 x^5 - 5*x^3 + x^2 + 3*x - 1 | mass eta 12/5 P0 0 x1 0 | quad subfields [] | I2 ratio None
+[p=197   16.7s] orbit dim 10 W +1 eis False a2 x^10 - 15*x^8 + x^7 + 78*x^6 - 7*x^5 - 165*x^4 + 15*x^3 + 123*x^2 - 9*x - 26 | mass eta 3 P0 240/49 x1 288/49 | quad subfields [] | I2 ratio 1/9
+[p=197   16.7s] CHECK <eta,eta>, <x0,x0>, <x1,x1> : ['6', '6', '6']
+[p=197   16.7s] CHECK photon weights <1,x>: eta, x0, x1 : ['0', '3', '1']
+[p=197   16.7s] CHECK W x_eta = c * conj(x_eta): c : zeta3
+[p=197   16.7s] CHECK D(1) = <x_eta, W x_eta> : 0
+[p=197   16.7s] CHECK W x0 = x0, W x1 = x1 : [True, True]
+[p=197   16.7s] CHECK S(n), n<=12 : ['6', '-2', '4', '0', '2', '0', '-10', '2', '4', '0', '-2', '-8']
+[p=197   16.7s] CHECK D(n), n<=12 : ['0', '4', '4', '0', '8', '0', '8', '-4', '4', '0', '10', '4']
+[p=197   16.7s] CHECK n0 = first n with D != 0; S(n0), D(n0), s+(n0), s-(n0) : [2, '-2', '4', '1', '-3']
+[p=197   16.7s] CHECK CM block of T(n)U, n = 1..n0 : {1: [[2, 0, 0], [0, 2, 0], [0, 0, 2]], 2: [[0, 2, 0], [2, 0, 0], [0, 0, 0]]}
+[p=197   16.7s] CHECK I2: x0 vs Hecke image of x1 : {'(T3-1)T2 x1': {'proportional': True, 'lam': '1/3', 'support': [10, 11, 14]}, '(T3^t-1)T2^t x1': {'proportional': True, 'lam': '1/9', 'support': [10, 11, 14]}, 'U(T3-1)T2 U^-1 x1': {'proportional': True, 'lam': '1', 'support': [10, 11, 14]}}
+[p=197   16.7s] CHECK eta mass W=+1 / W=-1 (cusp) : ['3', '3']
+[p=197   16.7s] CHECK zeta5 periods are roots of x^2+x-1 : [True, True]
+[p=197   16.7s] CHECK Frob2 (z->z^2) swaps the periods : True
+[p=197   16.7s] CHECK Frob2 on sqrt5 = 2(z+z^4)+1 : -1
+[p=197   16.7s] done
+
+====================================================================================================
+== survey_3.log (mtime 09:51:42)
+====================================================================================================
+179 n0 2 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+233 n0 3 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.0s
+263 n0 3 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+311 n0 3 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+359 n0 4 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+419 n0 4 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+461 n0 5 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+503 n0 5 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+563 n0 6 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.1s
+599 n0 6 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.1s
+653 n0 7 m 103 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+701 n0 7 m 55 S(n0) -6 D(n0) 0 6a(n0) -6 0.1s
+773 n0 8 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.2s
+827 n0 8 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+881 n0 9 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.2s
+941 n0 9 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.2s
+977 n0 10 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1031 n0 10 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.2s
+1097 n0 11 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.2s
+1163 n0 11 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+1217 n0 12 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1277 n0 12 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1307 n0 13 m 97 S(n0) -8 D(n0) 4 6a(n0) -6 0.3s
+1373 n0 13 m 31 S(n0) -2 D(n0) 4 6a(n0) -6 0.3s
+1439 n0 14 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1493 n0 14 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1553 n0 15 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1601 n0 15 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1637 n0 16 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.3s
+1721 n0 16 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1823 n0 17 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1889 n0 18 m 55 S(n0) 0 D(n0) 0 6a(n0) 0 0.4s
+1931 n0 18 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1997 n0 19 m 55 S(n0) -6 D(n0) 0 6a(n0) -6 0.4s
+2063 n0 20 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+2099 n0 20 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+2153 n0 20 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+2243 n0 21 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.4s
+2309 n0 22 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2357 n0 22 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.6s
+2411 n0 23 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2447 n0 23 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2543 n0 24 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.6s
+
+====================================================================================================
+== survey_4.log (mtime 09:51:42)
+====================================================================================================
+191 n0 2 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+239 n0 3 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.0s
+269 n0 3 m 55 S(n0) 0 D(n0) 0 6a(n0) 0 0.1s
+317 n0 3 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+383 n0 4 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.1s
+431 n0 4 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.1s
+467 n0 5 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+509 n0 5 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+569 n0 6 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+617 n0 6 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+659 n0 7 m 97 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+719 n0 7 m 37 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+797 n0 8 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+839 n0 8 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+887 n0 9 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.2s
+947 n0 9 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+983 n0 10 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1049 n0 10 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.2s
+1103 n0 11 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.2s
+1181 n0 11 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1223 n0 12 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1283 n0 12 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1319 n0 13 m 85 S(n0) -6 D(n0) 0 6a(n0) -6 0.3s
+1409 n0 14 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1451 n0 14 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1499 n0 14 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1559 n0 15 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1607 n0 15 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1667 n0 16 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1733 n0 17 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1847 n0 18 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1901 n0 18 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.4s
+1949 n0 19 m 103 S(n0) -8 D(n0) 4 6a(n0) -6 0.4s
+2003 n0 19 m 49 S(n0) -6 D(n0) 6 6a(n0) -6 0.4s
+2069 n0 20 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.4s
+2111 n0 20 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.5s
+2207 n0 21 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2267 n0 21 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.4s
+2333 n0 22 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.6s
+2381 n0 23 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2417 n0 23 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2459 n0 23 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.5s
+2549 n0 24 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.6s
+
+====================================================================================================
+== survey_1.log (mtime 09:51:42)
+====================================================================================================
+167 n0 2 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.2s
+197 n0 2 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.0s
+251 n0 3 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+281 n0 3 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+347 n0 4 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.1s
+389 n0 4 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+443 n0 5 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+479 n0 5 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+521 n0 5 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+587 n0 6 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+641 n0 6 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+677 n0 7 m 79 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+743 n0 7 m 13 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+809 n0 8 m 55 S(n0) 0 D(n0) 0 6a(n0) 0 0.2s
+857 n0 8 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+911 n0 9 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+953 n0 9 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1013 n0 10 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1061 n0 10 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1109 n0 11 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1187 n0 11 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+1229 n0 12 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1289 n0 12 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1361 n0 13 m 43 S(n0) -2 D(n0) 4 6a(n0) -6 0.3s
+1427 n0 14 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.3s
+1481 n0 14 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.3s
+1511 n0 14 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.3s
+1571 n0 15 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.3s
+1613 n0 15 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1697 n0 16 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.3s
+1787 n0 17 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.3s
+1871 n0 18 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1907 n0 18 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1973 n0 19 m 79 S(n0) -8 D(n0) 4 6a(n0) -6 0.4s
+2027 n0 19 m 25 S(n0) -4 D(n0) 2 6a(n0) -6 0.4s
+2081 n0 20 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2129 n0 20 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.4s
+2213 n0 21 m 55 S(n0) 0 D(n0) 0 6a(n0) 0 0.4s
+2273 n0 22 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2339 n0 22 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2393 n0 23 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.5s
+2423 n0 23 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2477 n0 23 m 7 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2579 n0 24 m 13 S(n0) -2 D(n0) 4 6a(n0) 0 0.6s
+
+====================================================================================================
+== survey_2.log (mtime 09:51:42)
+====================================================================================================
+173 n0 2 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.2s
+227 n0 3 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.0s
+257 n0 3 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+293 n0 3 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+353 n0 4 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+401 n0 4 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.1s
+449 n0 5 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.1s
+491 n0 5 m 49 S(n0) 0 D(n0) 6 6a(n0) 0 0.1s
+557 n0 6 m 91 S(n0) 2 D(n0) 8 6a(n0) 0 0.1s
+593 n0 6 m 55 S(n0) 0 D(n0) 0 6a(n0) 0 0.1s
+647 n0 6 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.1s
+683 n0 7 m 73 S(n0) -8 D(n0) 4 6a(n0) -6 0.1s
+761 n0 8 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.1s
+821 n0 8 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.2s
+863 n0 8 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+929 n0 9 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.2s
+971 n0 9 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.2s
+1019 n0 10 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1091 n0 11 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1151 n0 11 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1193 n0 12 m 103 S(n0) -2 D(n0) 4 6a(n0) 0 0.2s
+1259 n0 12 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1301 n0 13 m 103 S(n0) -8 D(n0) 4 6a(n0) -6 0.3s
+1367 n0 13 m 37 S(n0) -8 D(n0) 4 6a(n0) -6 0.3s
+1433 n0 14 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1487 n0 14 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.3s
+1523 n0 15 m 97 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1583 n0 15 m 37 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1619 n0 15 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.4s
+1709 n0 16 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.3s
+1811 n0 17 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.4s
+1877 n0 18 m 67 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+1913 n0 18 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.4s
+1979 n0 19 m 73 S(n0) -8 D(n0) 4 6a(n0) -6 0.4s
+2039 n0 19 m 13 S(n0) -8 D(n0) 4 6a(n0) -6 0.4s
+2087 n0 20 m 73 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2141 n0 20 m 19 S(n0) -2 D(n0) 4 6a(n0) 0 0.5s
+2237 n0 21 m 31 S(n0) 4 D(n0) 4 6a(n0) 0 0.4s
+2297 n0 22 m 79 S(n0) -2 D(n0) 4 6a(n0) 0 0.4s
+2351 n0 22 m 25 S(n0) 2 D(n0) 2 6a(n0) 0 0.5s
+2399 n0 23 m 85 S(n0) 0 D(n0) 0 6a(n0) 0 0.5s
+2441 n0 23 m 43 S(n0) 4 D(n0) 4 6a(n0) 0 0.5s
+2531 n0 24 m 61 S(n0) -2 D(n0) 4 6a(n0) 0 0.6s
+2591 n0 24 m 1 S(n0) 2 D(n0) 2 6a(n0) 0 0.5s
+
+====================================================================================================
+== ga_survey_fit.log (mtime 09:54:27)
+====================================================================================================
+primes: 174 167 ... 2591
+W fixes exactly one CM cell at every prime: True
+D phase: D(n0) real at 174 of 174
+k1_D 1073 / 1073
+k1_S 1073 / 1073
+all_D 1180 / 1218
+all_S 1214 / 1218
+n0_D 174 / 174
+n0_S 174 / 174
+first failures:
+   (167, 5, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (167, 6, 'all-k candidate, #k=3', '2', '8', 0, 2, 14)
+   (167, 8, 'all-k candidate, #k=5', '0', '-6', 0, 0, 8)
+   (173, 5, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (173, 6, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (173, 8, 'all-k candidate, #k=4', '0', '0', 0, 4, 8)
+   (179, 5, 'all-k candidate, #k=3', '0', '6', 0, 0, 8)
+   (179, 6, 'all-k candidate, #k=3', '2', '8', 0, 2, 12)
+   (179, 7, 'all-k candidate, #k=4', '-8', '4', -6, -2, 8)
+   (179, 8, 'all-k candidate, #k=4', '2', '-4', 0, 0, 8)
+   (191, 6, 'all-k candidate, #k=3', '4', '4', 0, 4, 6)
+   (191, 7, 'all-k candidate, #k=3', '-6', '0', -6, 0, 4)
+   (191, 8, 'all-k candidate, #k=4', '-4', '2', 0, -2, 10)
+   (197, 6, 'all-k candidate, #k=3', '0', '0', 0, 0, 4)
+   (197, 8, 'all-k candidate, #k=4', '2', '-4', 0, 0, 12)
+   (227, 7, 'all-k candidate, #k=3', '-4', '2', -6, 2, 4)
+   (227, 8, 'all-k candidate, #k=3', '0', '12', 0, 0, 16)
+   (233, 7, 'all-k candidate, #k=3', '-8', '4', -6, -2, 8)
+   (233, 9, 'all-k candidate, #k=4', '4', '4', 0, 4, 12)
+   (239, 7, 'all-k candidate, #k=3', '-6', '0', -6, 0, 4)
+   (239, 8, 'all-k candidate, #k=3', '2', '2', 0, 2, 8)
+   (239, 9, 'all-k candidate, #k=4', '4', '10', 0, 4, 6)
+   (251, 7, 'all-k candidate, #k=3', '-6', '0', -6, 0, 2)
+   (251, 8, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (251, 9, 'all-k candidate, #k=3', '2', '8', 0, 2, 12)
+   (257, 8, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (257, 9, 'all-k candidate, #k=3', '0', '0', 0, 0, 4)
+   (263, 8, 'all-k candidate, #k=3', '4', '4', 0, 4, 6)
+   (263, 9, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (269, 8, 'all-k candidate, #k=3', '0', '0', 0, 0, 4)
+   (281, 8, 'all-k candidate, #k=3', '0', '0', 0, 0, 4)
+   (281, 9, 'all-k candidate, #k=3', '4', '4', 0, 4, 8)
+   (293, 9, 'all-k candidate, #k=3', '2', '8', 0, 2, 12)
+   (311, 9, 'all-k candidate, #k=3', '-2', '4', 0, -2, 8)
+   (317, 9, 'all-k candidate, #k=3', '0', '0', 0, 0, 4)
+   (347, 10, 'all-k candidate, #k=3', '4', '4', 0, 4, 8)
+   (353, 10, 'all-k candidate, #k=3', '4', '4', 0, 4, 8)
+   (359, 10, 'all-k candidate, #k=3', '2', '8', 0, 2, 10)
+by (rK(m), a_eta(m)) at n0:
+   (0, 0) 15 [(239, 85, '0', '0'), (269, 55, '0', '0'), (347, 85, '0', '0'), (563, 85, '0', '0')]
+   (1, 1) 19 [(191, 25, '2', '2'), (431, 1, '2', '2'), (647, 1, '2', '2'), (839, 25, '2', '2')]
+   (2, -1) 99 [(179, 37, '-2', '4'), (197, 19, '-2', '4'), (227, 97, '-2', '4'), (251, 73, '-2', '4')]
+   (2, 2) 22 [(173, 43, '4', '4'), (281, 43, '4', '4'), (293, 31, '4', '4'), (389, 43, '4', '4')]
+   (3, 0) 10 [(167, 49, '0', '6'), (383, 49, '0', '6'), (491, 49, '0', '6'), (599, 49, '0', '6')]
+   (4, 1) 9 [(233, 91, '2', '8'), (449, 91, '2', '8'), (557, 91, '2', '8'), (773, 91, '2', '8')]
+
+====================================================================================================
+== ga_dh_5003.log (mtime 10:00:08)
+====================================================================================================
+[    0.8s] H 418 CM [199, 402, 404] W on CM [199, 404, 402]
+[    5.6s] CM columns to n = 800 done
+[    5.7s] S(1..6) [6. 0. 0. 0. 0. 0.] D(1..6) [0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j 0.+0.j] S(47), D(47) (-1.9999999999999991+0j) (3.9999999999999996-6.90312545915335e-18j)
+[    5.8s] generic eig min gap 3.347e-05
+[    6.2s] joint eigenvector residual max_q ||A_q E - E diag|| = 2.04e-09
+[    6.2s] sum w = 6.000000000000; eps range -1.000..1.000; mass eps=+1 3.000000000000, eps=-1 3.000000000000
+[    6.2s] Eisenstein index 417 w_eis = 1.97e-33
+[    6.4s] check sum_f S_f(n) = S(n): 7.11e-14 ; sum_f eps_f S_f(n) = D(n): 1.49e-11 (n <= 800)
+[    6.4s] check S_f(q) = w_f lambda_f(q), q <= 43: 2.47e-12
+[    7.5s] zero_online  s=0.5006+2.8209i |Λ_S|/Σ|t| 4.01e-15 (rows 1.63e-16) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.024 0.047 0.069 0.112 0.196 n_half 45 PR 119.3
+[    8.7s] zero_online  s=0.5019+4.5361i |Λ_S|/Σ|t| 5.17e-14 (rows 2.79e-16) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.028 0.053 0.078 0.118 0.200 n_half 40 PR 112.2
+[    9.8s] zero_online  s=0.5075+6.1268i |Λ_S|/Σ|t| 2.66e-13 (rows 2.26e-16) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.029 0.053 0.074 0.115 0.207 n_half 43 PR 113.3
+[   10.9s] zero_offline s=0.5340+7.2013i |Λ_S|/Σ|t| 9.68e-13 (rows 1.31e-16) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.029 0.058 0.084 0.121 0.196 n_half 44 PR 116.4
+[   12.0s] zero_offline s=0.5571+8.6480i |Λ_S|/Σ|t| 8.32e-12 (rows 4.03e-14) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.023 0.046 0.067 0.105 0.180 n_half 43 PR 121.7
+[   13.0s] zero_offline s=0.5603+9.8249i |Λ_S|/Σ|t| 4.31e-11 (rows 1.98e-13) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.030 0.053 0.074 0.114 0.190 n_half 43 PR 118.9
+[   14.1s] zero_offline s=0.4704+10.7254i |Λ_S|/Σ|t| 8.47e-11 (rows 2.72e-13) |Λ+|/|Λ-| 1.0000 top1/2/3/5/10 0.029 0.057 0.082 0.124 0.207 n_half 43 PR 112.2
+[   15.1s] random       s=0.5438+10.5889i |Λ_S|/Σ|t| 7.66e-03 (rows 7.66e-03) |Λ+|/|Λ-| 1.0183 top1/2/3/5/10 0.031 0.055 0.078 0.121 0.205 n_half 43 PR 113.0
+[   16.2s] random       s=0.5664+7.9008i |Λ_S|/Σ|t| 4.00e-02 (rows 4.00e-02) |Λ+|/|Λ-| 1.0925 top1/2/3/5/10 0.030 0.059 0.085 0.129 0.220 n_half 38 PR 103.2
+[   17.2s] random       s=0.4950+10.4942i |Λ_S|/Σ|t| 7.82e-03 (rows 7.82e-03) |Λ+|/|Λ-| 1.0062 top1/2/3/5/10 0.033 0.056 0.077 0.116 0.197 n_half 44 PR 116.3
+[   18.3s] random       s=0.4508+10.2849i |Λ_S|/Σ|t| 8.44e-03 (rows 8.44e-03) |Λ+|/|Λ-| 0.9829 top1/2/3/5/10 0.035 0.057 0.076 0.112 0.187 n_half 45 PR 119.8
+[   19.3s] random       s=0.5696+8.8717i |Λ_S|/Σ|t| 1.91e-02 (rows 1.91e-02) |Λ+|/|Λ-| 0.9610 top1/2/3/5/10 0.025 0.048 0.071 0.110 0.178 n_half 44 PR 122.1
+[   20.3s] random       s=0.4955+8.1137i |Λ_S|/Σ|t| 2.49e-02 (rows 2.49e-02) |Λ+|/|Λ-| 1.0011 top1/2/3/5/10 0.028 0.055 0.079 0.122 0.204 n_half 40 PR 110.2
+[   21.2s] random       s=0.4882+8.7803i |Λ_S|/Σ|t| 8.02e-03 (rows 8.02e-03) |Λ+|/|Λ-| 0.9834 top1/2/3/5/10 0.023 0.045 0.066 0.103 0.175 n_half 44 PR 124.8
+[   22.2s] random       s=0.5257+9.2140i |Λ_S|/Σ|t| 2.40e-02 (rows 2.40e-02) |Λ+|/|Λ-| 1.0426 top1/2/3/5/10 0.031 0.057 0.078 0.114 0.187 n_half 45 PR 119.4
+[   23.2s] random       s=0.5993+10.1706i |Λ_S|/Σ|t| 2.10e-02 (rows 2.10e-02) |Λ+|/|Λ-| 0.9537 top1/2/3/5/10 0.039 0.062 0.084 0.118 0.190 n_half 44 PR 114.9
+[   24.1s] random       s=0.5433+10.9558i |Λ_S|/Σ|t| 1.29e-02 (rows 1.29e-02) |Λ+|/|Λ-| 0.9949 top1/2/3/5/10 0.040 0.067 0.092 0.137 0.226 n_half 40 PR 101.6
+[   25.1s] random       s=0.4823+7.6408i |Λ_S|/Σ|t| 1.92e-02 (rows 1.92e-02) |Λ+|/|Λ-| 1.0126 top1/2/3/5/10 0.033 0.062 0.090 0.131 0.208 n_half 41 PR 108.5
+[   26.2s] random       s=0.5419+7.1758i |Λ_S|/Σ|t| 1.75e-03 (rows 1.75e-03) |Λ+|/|Λ-| 1.0028 top1/2/3/5/10 0.029 0.057 0.083 0.120 0.196 n_half 44 PR 116.9
+[   27.3s] random       s=0.4554+9.0596i |Λ_S|/Σ|t| 1.46e-02 (rows 1.46e-02) |Λ+|/|Λ-| 1.0016 top1/2/3/5/10 0.026 0.050 0.072 0.108 0.178 n_half 45 PR 124.3
+[   28.3s] random       s=0.5199+10.6687i |Λ_S|/Σ|t| 3.36e-03 (rows 3.36e-03) |Λ+|/|Λ-| 1.0071 top1/2/3/5/10 0.029 0.056 0.080 0.124 0.207 n_half 42 PR 111.9
+[   29.4s] random       s=0.5444+9.0565i |Λ_S|/Σ|t| 2.47e-02 (rows 2.47e-02) |Λ+|/|Λ-| 0.9965 top1/2/3/5/10 0.029 0.055 0.076 0.114 0.185 n_half 45 PR 120.4
+[   30.4s] random       s=0.5245+7.9901i |Λ_S|/Σ|t| 3.13e-02 (rows 3.13e-02) |Λ+|/|Λ-| 1.0491 top1/2/3/5/10 0.029 0.058 0.081 0.125 0.213 n_half 39 PR 106.8
+[   31.5s] random       s=0.4518+7.7696i |Λ_S|/Σ|t| 1.90e-02 (rows 1.90e-02) |Λ+|/|Λ-| 1.0385 top1/2/3/5/10 0.031 0.059 0.086 0.126 0.206 n_half 41 PR 109.7
+[   32.6s] random       s=0.5538+7.8024i |Λ_S|/Σ|t| 3.53e-02 (rows 3.53e-02) |Λ+|/|Λ-| 1.0794 top1/2/3/5/10 0.031 0.060 0.088 0.132 0.220 n_half 39 PR 103.7
+[   33.7s] random       s=0.5054+7.0149i |Λ_S|/Σ|t| 9.19e-03 (rows 9.19e-03) |Λ+|/|Λ-| 0.9838 top1/2/3/5/10 0.027 0.052 0.073 0.111 0.190 n_half 46 PR 121.6
+[   34.8s] random       s=0.5745+7.6178i |Λ_S|/Σ|t| 3.17e-02 (rows 3.17e-02) |Λ+|/|Λ-| 0.9996 top1/2/3/5/10 0.034 0.066 0.094 0.140 0.218 n_half 40 PR 102.8
+[   35.8s] line1        s=1.0000+8.0000i |Λ_S|/Σ|t| 5.71e-01 (rows 5.71e-01) |Λ+|/|Λ-| 1.8784 top1/2/3/5/10 0.052 0.100 0.148 0.224 0.339 n_half 22 PR 56.9
+[   36.8s] line1        s=1.0000+10.0000i |Λ_S|/Σ|t| 4.73e-01 (rows 4.73e-01) |Λ+|/|Λ-| 2.4087 top1/2/3/5/10 0.051 0.083 0.112 0.165 0.265 n_half 28 PR 75.8
+[   36.8s] done
+
+====================================================================================================
+== ga_lvals_167_prec19_killed.log (mtime 10:00:18)  [STALLED: the first 19-digit PARI run at p = 167, stuck in mfcoefs and killed (SIGTERM); kept as found, superseded by ga_lvals_167.log (10 digits)]
+====================================================================================================
+PARI stack size set to 6000000000 bytes, maximum size set to 6000001024
+[p=167    0.0s] coefficients needed: deg4 322385, sym2 2355, twist 371
+[p=167    0.0s] eigenforms (Galois orbits): 2 [y^2 - y - 1, y^12 - 2*y^11 - 17*y^10 + 33*y^9 + 103*y^8 - 189*y^7 - 277*y^6 + 447*y^5 + 363*y^4 - 433*y^3 - 205*y^2 + 120*y + 9]
+[p=167    0.1s] rho data done
+/usr/local/bin/sage: line 39: 34512 Terminated: 15          /usr/bin/env PYTHONUSERBASE="$USERBASE" SSL_CERT_FILE="$SSL_CERT_FILE" "$SYMLINK"/venv/bin/sage "$@"
+
+====================================================================================================
+== ga_orbits5003.log (mtime 10:01:21)  [SUPERSEDED, WRONG: matched the roots of the degree-194 / 220 factors to eigenforms with double-precision roots, which gave mixed W signs per factor (impossible); the assignment used in RESULTS.md is ga_orbits5003c.log (exact power sums) and ga_orbits5003b.log (W)]
+====================================================================================================
+charpoly(T2) factored in 9.3s; squarefree: True; degrees: [1, 3, 194, 220]
+{'deg': 1, 'poly': 'x - 3', 'W': [1], 'mass_eta': 1.9740781929969167e-33, 'min_w': 1.9740781929969167e-33, 'quad_subfields': [], 'has_sqrt5': None, 'disc_sqfree': None}
+{'deg': 3, 'poly': 'x^3 + x^2 - 2*x - 1', 'W': [1], 'mass_eta': 1.2128798389835228e-29, 'min_w': 8.955640069084296e-32, 'quad_subfields': [], 'has_sqrt5': False, 'disc_sqfree': None}
+{'deg': 194, 'poly': 'deg 194', 'W': [-1, 1], 'mass_eta': 3.155648843752217, 'min_w': 7.745072481674354e-07, 'quad_subfields': 'skipped (deg>12)', 'has_sqrt5': None, 'disc_sqfree': None}
+{'deg': 220, 'poly': 'deg 220', 'W': [-1, 1], 'mass_eta': 2.844351156247784, 'min_w': 1.2348429218876189e-08, 'quad_subfields': 'skipped (deg>12)', 'has_sqrt5': None, 'disc_sqfree': None}
+eta mass by W: {1: 1.2130772468028225e-29, -1: 0}
+orbits carrying the W=-1 half: []
+orbits with sqrt5: []
+forms with w_f < 1e-10: [(2, 1.063756108420693e-29, 1.0, 1.2469796037174696), (14, 8.955640069084296e-32, 1.0, -0.44504186791262795), (93, 1.4016809049374551e-30, 1.0, -1.8019377358048358), (417, 1.9740781929969167e-33, 1.0, 3.0000000000000484)]
+
+====================================================================================================
+== ga_orbits5003c.log (mtime 10:03:14)
+====================================================================================================
+factor degree 194 power sums p1 p2 p3 = -20 562 -137
+factor degree 220 power sums p1 p2 p3 = 21 683 141
+
+====================================================================================================
+== ga_orbits5003b.log (mtime 10:05:06)
+====================================================================================================
+j=0 cell(s): [222]  sizes: Eis 1, cubic 3  W=-1 rest 194  W=+1 rest 220
+power sum k=1 over W=-1 forms: float -20.000000  trace(B2^k (1-W)/2) -20.000000
+power sum k=2 over W=-1 forms: float 562.000000  trace(B2^k (1-W)/2) 562.000000
+power sum k=3 over W=-1 forms: float -137.000000  trace(B2^k (1-W)/2) -137.000000
+{
+ "mass_eta": {
+  "eis": 1.9740781929969167e-33,
+  "cubic": 1.2128798389835228e-29,
+  "W_minus_194": 3.0,
+  "W_plus_220": 3.000000000000001
+ },
+ "mass_P0": {
+  "cubic": 1.3411222571695326e-29,
+  "W_minus": 1.7158640523691122e-24,
+  "W_plus": 5.956817273090765
+ },
+ "mass_x1": {
+  "cubic": 5.6701062751461555e-30,
+  "W_minus": 1.8377605697462056e-24,
+  "W_plus": 5.995201919232304
+ },
+ "cubic_lambda2": [
+  -1.8019377358048358,
+  1.2469796037174696,
+  -0.44504186791262795
+ ],
+ "cubic_eps": [
+  1.0000000000000007,
+  1.0000000000000024,
+  0.9999999999999981
+ ],
+ "cubic_max_abs_component_on_CM_cells": 1.4259426972529354e-15,
+ "cubic_max_abs_component_on_j0": 9.610368056911511e-16,
+ "cubic_max_abs_component_anywhere": 0.13840117037788993,
+ "W_minus_count": 194,
+ "W_plus_count": 220
+}
+I2 at 5003: max_f |w(P0) - a2^2(a3-1)^2 w(x1)/9| = 5.24e-13 (max w(P0) = 0.256)
+I2 vector identity at 5003: max |x0 - (B3-1)B2 x1/3| = 0.00e+00
+
+====================================================================================================
+== ga_lvals_167.log (mtime 10:05:59)
+====================================================================================================
+PARI stack size set to 6000000000 bytes, maximum size set to 6000001024
+[p=167    0.0s] coefficients needed: deg4 121401, sym2 1141, twist 243
+[p=167    0.0s] eigenforms (Galois orbits): 2 [y^2 - y - 1, y^12 - 2*y^11 - 17*y^10 + 33*y^9 + 103*y^8 - 189*y^7 - 277*y^6 + 447*y^5 + 363*y^4 - 433*y^3 - 205*y^2 + 120*y + 9]
+[p=167    0.0s] rho data done
+[p=167  155.1s] orbit 1: degree 2, mfcoefs 155.1s
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  155.4s]   emb 1: a2 -1.618034 a_p -1 | L(f x rho,1) 5.34292669768 (feq -26) | L(Sym2,2) 0.962344543344 (feq -21) | L(f,1) 0 (feq -38) | L(f x chi3,1) 0 eps -1 (feq -41)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  155.6s]   emb 2: a2 +0.618034 a_p -1 | L(f x rho,1) 1.32131239861 (feq -25) | L(Sym2,2) 0.623063299933 (feq -21) | L(f,1) 0 (feq -41) | L(f x chi3,1) 0 eps -1 (feq -36)
+[p=167  332.8s] orbit 2: degree 12, mfcoefs 177.2s
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  333.2s]   emb 1: a2 -2.548916 a_p +1 | L(f x rho,1) 0.122136135598 (feq -25) | L(Sym2,2) 4.92831834626 (feq -23) | L(f,1) 0.88257 (feq -39) | L(f x chi3,1) 4.28977 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  333.5s]   emb 2: a2 -2.430348 a_p +1 | L(f x rho,1) 0.0155380528334 (feq -23) | L(Sym2,2) 2.77155918104 (feq -22) | L(f,1) 0.526364 (feq -36) | L(f x chi3,1) 5.91336 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  333.8s]   emb 3: a2 -1.326316 a_p +1 | L(f x rho,1) 0.553274072724 (feq -25) | L(Sym2,2) 2.52948640968 (feq -24) | L(f,1) 1.15922 (feq -41) | L(f x chi3,1) 2.99489 eps +1 (feq -45)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  334.2s]   emb 4: a2 -1.189287 a_p +1 | L(f x rho,1) 1.12730452571 (feq -24) | L(Sym2,2) 2.47167895984 (feq -23) | L(f,1) 0.277541 (feq -41) | L(f x chi3,1) 3.22508 eps +1 (feq -45)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  334.5s]   emb 5: a2 -0.977398 a_p +1 | L(f x rho,1) 0.0604988072789 (feq -25) | L(Sym2,2) 1.23780793449 (feq -23) | L(f,1) 0.670682 (feq -37) | L(f x chi3,1) 1.23246 eps +1 (feq -43)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  334.8s]   emb 6: a2 -0.068250 a_p +1 | L(f x rho,1) 0.44952169887 (feq -25) | L(Sym2,2) 1.03322626139 (feq -21) | L(f,1) 1.29194 (feq -41) | L(f x chi3,1) 1.46471 eps +1 (feq -40)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  335.0s]   emb 7: a2 +0.466291 a_p +1 | L(f x rho,1) 3.67200724577 (feq -25) | L(Sym2,2) 1.79277716459 (feq -21) | L(f,1) 1.75947 (feq -41) | L(f x chi3,1) 0.0371736 eps +1 (feq -45)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  335.3s]   emb 8: a2 +1.559353 a_p +1 | L(f x rho,1) 2.16643895621 (feq -26) | L(Sym2,2) 1.08727078301 (feq -24) | L(f,1) 2.10775 (feq -42) | L(f x chi3,1) 1.08529 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  335.6s]   emb 9: a2 +1.604238 a_p +1 | L(f x rho,1) 1.62287919073 (feq -23) | L(Sym2,2) 3.80780850088 (feq -23) | L(f,1) 1.50458 (feq -42) | L(f x chi3,1) 0.574857 eps +1 (feq -39)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  335.9s]   emb 10: a2 +1.859707 a_p +1 | L(f x rho,1) 5.08940231846 (feq -27) | L(Sym2,2) 2.90605140646 (feq -24) | L(f,1) 2.37434 (feq -42) | L(f x chi3,1) 0.895131 eps +1 (feq -38)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  336.2s]   emb 11: a2 +2.411599 a_p +1 | L(f x rho,1) 0.461652696288 (feq -28) | L(Sym2,2) 2.42284430065 (feq -21) | L(f,1) 2.31342 (feq -42) | L(f x chi3,1) 0.232158 eps +1 (feq -41)
+  *** lfuncheckfeq: Warning: #an = 121401 < 216230, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1141 < 1430, results may be imprecise.
+[p=167  336.5s]   emb 12: a2 +2.639327 a_p +1 | L(f x rho,1) 0.377448902859 (feq -26) | L(Sym2,2) 5.05355132608 (feq -23) | L(f,1) 2.30987 (feq -41) | L(f x chi3,1) 1.17699 eps +1 (feq -42)
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_gross_waldspurger/ga_lvals.sage.py", line 73, in <module>
+    json.dump(dict(p=p, X=dict(deg4=X4, sym2=XS, twist=X2), forms=out, seconds=time.time() - t0), open("ga_lvals_%d.json" % p, "w"), indent=_sage_const_1 )
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Integer is not JSON serializable
+when serializing dict item 'deg4'
+when serializing dict item 'X'
+
+====================================================================================================
+== ga_gw_ratio_167.log (mtime 10:08:03)
+====================================================================================================
+dim  2 W -1 a_p -1 a2 -1.618034 | w_eta 2.17082039 L(f x rho,1) 5.3429266977 L(Sym2,2) 0.9623445433 R_eta 0.390998656 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 1.1e-08
+dim  2 W -1 a_p -1 a2 +0.618034 | w_eta 0.82917961 L(f x rho,1) 1.3213123986 L(Sym2,2) 0.6230632999 R_eta 0.390998664 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 1.1e-08
+dim 12 W +1 a_p +1 a2 -2.548916 | w_eta 0.00968993 L(f x rho,1) 0.1221361356 L(Sym2,2) 4.9283183463 R_eta 0.390998647 | w_x1 4.506e-01 L(f,1)L(fxchi,1) 3.786e+00 R_1 0.586497497 | worst feq -23 match 4.8e-07
+dim 12 W +1 a_p +1 a2 -2.430348 | w_eta 0.00219204 L(f x rho,1) 0.0155380528 L(Sym2,2) 2.7715591810 R_eta 0.390998696 | w_x1 6.587e-01 L(f,1)L(fxchi,1) 3.113e+00 R_1 0.586497798 | worst feq -22 match 4.3e-07
+dim 12 W +1 a_p +1 a2 -1.326316 | w_eta 0.08552306 L(f x rho,1) 0.5532740727 L(Sym2,2) 2.5294864097 R_eta 0.390998655 | w_x1 8.050e-01 L(f,1)L(fxchi,1) 3.472e+00 R_1 0.586500830 | worst feq -24 match 3.1e-07
+dim 12 W +1 a_p +1 a2 -1.189287 | w_eta 0.17833002 L(f x rho,1) 1.1273045257 L(Sym2,2) 2.4716789598 R_eta 0.390998655 | w_x1 2.124e-01 L(f,1)L(fxchi,1) 8.951e-01 R_1 0.586497563 | worst feq -23 match 4.6e-07
+dim 12 W +1 a_p +1 a2 -0.977398 | w_eta 0.01911036 L(f x rho,1) 0.0604988073 L(Sym2,2) 1.2378079345 R_eta 0.390998632 | w_x1 3.917e-01 L(f,1)L(fxchi,1) 8.266e-01 R_1 0.586499255 | worst feq -23 match 4.2e-07
+dim 12 W +1 a_p +1 a2 -0.068250 | w_eta 0.17011025 L(f x rho,1) 0.4495216989 L(Sym2,2) 1.0332262614 R_eta 0.390998658 | w_x1 1.074e+00 L(f,1)L(fxchi,1) 1.892e+00 R_1 0.586497018 | worst feq -21 match 4.2e-07
+dim 12 W +1 a_p +1 a2 +0.466291 | w_eta 0.80085240 L(f x rho,1) 3.6720072458 L(Sym2,2) 1.7927771646 R_eta 0.390998654 | w_x1 2.140e-02 L(f,1)L(fxchi,1) 6.541e-02 R_1 0.586499095 | worst feq -21 match 7.7e-08
+dim 12 W +1 a_p +1 a2 +1.559353 | w_eta 0.77908350 L(f x rho,1) 2.1664389562 L(Sym2,2) 1.0872707830 R_eta 0.390998657 | w_x1 1.234e+00 L(f,1)L(fxchi,1) 2.288e+00 R_1 0.586499688 | worst feq -24 match 3.2e-07
+dim 12 W +1 a_p +1 a2 +1.604238 | w_eta 0.16664272 L(f x rho,1) 1.6228791907 L(Sym2,2) 3.8078085009 R_eta 0.390998653 | w_x1 1.332e-01 L(f,1)L(fxchi,1) 8.649e-01 R_1 0.586497630 | worst feq -23 match 3.9e-07
+dim 12 W +1 a_p +1 a2 +1.859707 | w_eta 0.68476059 L(f x rho,1) 5.0894023185 L(Sym2,2) 2.9060514065 R_eta 0.390998656 | w_x1 4.289e-01 L(f,1)L(fxchi,1) 2.125e+00 R_1 0.586497058 | worst feq -24 match 4.9e-07
+dim 12 W +1 a_p +1 a2 +2.411599 | w_eta 0.07450152 L(f x rho,1) 0.4616526963 L(Sym2,2) 2.4228443007 R_eta 0.390998651 | w_x1 1.300e-01 L(f,1)L(fxchi,1) 5.371e-01 R_1 0.586499561 | worst feq -21 match 3.3e-07
+dim 12 W +1 a_p +1 a2 +2.639327 | w_eta 0.02920362 L(f x rho,1) 0.3774489029 L(Sym2,2) 5.0535513261 R_eta 0.390998653 | w_x1 3.155e-01 L(f,1)L(fxchi,1) 2.719e+00 R_1 0.586498374 | worst feq -23 match 3.2e-07
+R_eta: mean 0.3909986561, relative spread (max-min)/mean 1.63e-07 over 14 forms
+R_1 (eps=+1): mean 0.5864984472, relative spread 6.50e-06 over 12 forms
+eps = -1 forms: w_x1 = [0.0, 0.0]  w_eta = [2.17082039, 0.82917961]
+L(f x rho, 1) > 0 for all f: True ; ratio R_eta / R_1 (mean): 0.6666661404196401
+
+====================================================================================================
+== ga_lvals_197.log (mtime 10:14:31)
+====================================================================================================
+PARI stack size set to 6000000000 bytes, maximum size set to 6000001024
+[p=197    0.0s] coefficients needed: deg4 143201, sym2 1333, twist 260
+[p=197    0.0s] eigenforms (Galois orbits): 3 [y, y^5 - 5*y^3 - y^2 + 3*y + 1, y^10 - 15*y^8 - y^7 + 78*y^6 + 7*y^5 - 165*y^4 - 15*y^3 + 123*y^2 + 9*y - 26]
+[p=197    0.0s] rho data done
+[p=197  298.2s] orbit 1: degree 1, mfcoefs 298.2s
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  298.5s]   emb 1: a2 -2.000000 a_p -1 | L(f x rho,1) 2.61493293503 (feq -24) | L(Sym2,2) 1.44455747423 (feq -21) | L(f,1) 0 (feq -37) | L(f x chi3,1) 0 eps -1 (feq -42)
+[p=197  575.7s] orbit 2: degree 5, mfcoefs 277.2s
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  576.0s]   emb 1: a2 +1.960027 a_p -1 | L(f x rho,1) 1.58471980298 (feq -25) | L(Sym2,2) 4.83347308137 (feq -23) | L(f,1) 0 (feq -38) | L(f x chi3,1) 0 eps -1 (feq -36)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  576.2s]   emb 2: a2 +0.722813 a_p -1 | L(f x rho,1) 0.637429815138 (feq -27) | L(Sym2,2) 1.04671057437 (feq -22) | L(f,1) 0 (feq -38) | L(f x chi3,1) 0 eps -1 (feq -41)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  576.5s]   emb 3: a2 +0.369680 a_p -1 | L(f x rho,1) 0.455692747804 (feq -27) | L(Sym2,2) 1.00622695434 (feq -21) | L(f,1) 0 (feq -40) | L(f x chi3,1) 0 eps -1 (feq -39)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  576.8s]   emb 4: a2 -0.878095 a_p -1 | L(f x rho,1) 6.05318769041 (feq -26) | L(Sym2,2) 1.29875328477 (feq -23) | L(f,1) 0 (feq -38) | L(f x chi3,1) 0 eps -1 (feq -40)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  577.1s]   emb 5: a2 -2.174425 a_p -1 | L(f x rho,1) 5.20458149041 (feq -28) | L(Sym2,2) 4.37250224096 (feq -23) | L(f,1) 0 (feq -37) | L(f x chi3,1) 0 eps -1 (feq -41)
+[p=197  845.9s] orbit 3: degree 10, mfcoefs 268.8s
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  846.3s]   emb 1: a2 +2.271039 a_p +1 | L(f x rho,1) 0.000427799091287 (feq -25) | L(Sym2,2) 2.01392233259 (feq -17) | L(f,1) 2.69389 (feq -42) | L(f x chi3,1) 1.09917 eps +1 (feq -42)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  846.6s]   emb 2: a2 +2.225826 a_p +1 | L(f x rho,1) 0.994908881135 (feq -23) | L(Sym2,2) 1.8494171804 (feq -19) | L(f,1) 2.15304 (feq -41) | L(f x chi3,1) 0.865899 eps +1 (feq -41)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  846.9s]   emb 3: a2 +1.829645 a_p +1 | L(f x rho,1) 2.58292989571 (feq -23) | L(Sym2,2) 1.1719713397 (feq -22) | L(f,1) 2.34594 (feq -44) | L(f x chi3,1) 0.266658 eps +1 (feq -42)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  847.2s]   emb 4: a2 +0.896375 a_p +1 | L(f x rho,1) 4.36887490439 (feq -25) | L(Sym2,2) 2.41828519512 (feq -23) | L(f,1) 2.17115 (feq -42) | L(f x chi3,1) 0.604943 eps +1 (feq -43)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  847.5s]   emb 5: a2 +0.669007 a_p +1 | L(f x rho,1) 0.700308261266 (feq -26) | L(Sym2,2) 1.2815898207 (feq -23) | L(f,1) 1.80467 (feq -42) | L(f x chi3,1) 1.65102 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  847.8s]   emb 6: a2 -0.530276 a_p +1 | L(f x rho,1) 1.83104909543 (feq -22) | L(Sym2,2) 0.819006169289 (feq -19) | L(f,1) 1.20809 (feq -40) | L(f x chi3,1) 0.788554 eps +1 (feq -43)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  848.1s]   emb 7: a2 -0.931586 a_p +1 | L(f x rho,1) 0.366954411002 (feq -24) | L(Sym2,2) 0.841949143725 (feq -21) | L(f,1) 0.45978 (feq -40) | L(f x chi3,1) 2.40465 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  848.4s]   emb 8: a2 -1.852184 a_p +1 | L(f x rho,1) 0.0858195909769 (feq -25) | L(Sym2,2) 3.36436424788 (feq -24) | L(f,1) 0.902947 (feq -39) | L(f x chi3,1) 4.85665 eps +1 (feq -44)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  848.7s]   emb 9: a2 -1.948734 a_p +1 | L(f x rho,1) 4.21160437818 (feq -26) | L(Sym2,2) 3.82002816189 (feq -23) | L(f,1) 1.16529 (feq -39) | L(f x chi3,1) 2.87855 eps +1 (feq -45)
+  *** lfuncheckfeq: Warning: #an = 143201 < 258185, results may be imprecise.
+  *** lfuncheckfeq: Warning: #an = 1333 < 1710, results may be imprecise.
+[p=197  849.0s]   emb 10: a2 -2.629112 a_p +1 | L(f x rho,1) 0.441455931835 (feq -24) | L(Sym2,2) 2.82430915393 (feq -23) | L(f,1) 0.612159 (feq -39) | L(f x chi3,1) 5.92259 eps +1 (feq -47)
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_gross_waldspurger/ga_lvals.sage.py", line 73, in <module>
+    json.dump(dict(p=p, X=dict(deg4=X4, sym2=XS, twist=X2), forms=out, seconds=time.time() - t0), open("ga_lvals_%d.json" % p, "w"), indent=_sage_const_1 )
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 444, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 413, in _iterencode_dict
+    yield from chunks
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 451, in _iterencode
+    newobj = _default(o)
+  File "/var/tmp/sage-10.9-current/local/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type Integer is not JSON serializable
+when serializing dict item 'deg4'
+when serializing dict item 'X'
+
+====================================================================================================
+== ga_gw_ratio_197.log (mtime 10:14:49)
+====================================================================================================
+dim  1 W -1 a_p -1 a2 -2.000000 | w_eta 0.60000000 L(f x rho,1) 2.6149329350 L(Sym2,2) 1.4445574742 R_eta 0.331455722 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 0.0e+00
+dim  5 W -1 a_p -1 a2 +1.960027 | w_eta 0.10867226 L(f x rho,1) 1.5847198030 L(Sym2,2) 4.8334730814 R_eta 0.331455714 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 3.8e-07
+dim  5 W -1 a_p -1 a2 +0.722813 | w_eta 0.20185117 L(f x rho,1) 0.6374298151 L(Sym2,2) 1.0467105744 R_eta 0.331455717 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -22 match 3.0e-07
+dim  5 W -1 a_p -1 a2 +0.369680 | w_eta 0.15010726 L(f x rho,1) 0.4556927478 L(Sym2,2) 1.0062269543 R_eta 0.331455716 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 3.8e-07
+dim  5 W -1 a_p -1 a2 -0.878095 | w_eta 1.54483818 L(f x rho,1) 6.0531876904 L(Sym2,2) 1.2987532848 R_eta 0.331455716 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 9.8e-08
+dim  5 W -1 a_p -1 a2 -2.174425 | w_eta 0.39453114 L(f x rho,1) 5.2045814904 L(Sym2,2) 4.3725022410 R_eta 0.331455715 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 2.0e-07
+dim 10 W +1 a_p +1 a2 +2.271039 | w_eta 0.00007041 L(f x rho,1) 0.0004277991 L(Sym2,2) 2.0139223326 R_eta 0.331451309 | w_x1 7.310e-01 L(f,1)L(fxchi,1) 2.961e+00 R_1 0.497185252 | worst feq -17 match 1.5e-07
+dim 10 W +1 a_p +1 a2 +2.225826 | w_eta 0.17830928 L(f x rho,1) 0.9949088811 L(Sym2,2) 1.8494171804 R_eta 0.331455717 | w_x1 5.012e-01 L(f,1)L(fxchi,1) 1.864e+00 R_1 0.497184719 | worst feq -19 match 4.5e-07
+dim 10 W +1 a_p +1 a2 +1.829645 | w_eta 0.73050155 L(f x rho,1) 2.5829298957 L(Sym2,2) 1.1719713397 R_eta 0.331455719 | w_x1 2.654e-01 L(f,1)L(fxchi,1) 6.256e-01 R_1 0.497184747 | worst feq -22 match 7.7e-08
+dim 10 W +1 a_p +1 a2 +0.896375 | w_eta 0.59880802 L(f x rho,1) 4.3688749044 L(Sym2,2) 2.4182851951 R_eta 0.331455716 | w_x1 2.700e-01 L(f,1)L(fxchi,1) 1.313e+00 R_1 0.497183073 | worst feq -23 match 2.7e-08
+dim 10 W +1 a_p +1 a2 +0.669007 | w_eta 0.18111971 L(f x rho,1) 0.7003082613 L(Sym2,2) 1.2815898207 R_eta 0.331455716 | w_x1 1.156e+00 L(f,1)L(fxchi,1) 2.980e+00 R_1 0.497181809 | worst feq -23 match 1.5e-07
+dim 10 W +1 a_p +1 a2 -0.530276 | w_eta 0.74103434 L(f x rho,1) 1.8310490954 L(Sym2,2) 0.8190061693 R_eta 0.331455719 | w_x1 5.783e-01 L(f,1)L(fxchi,1) 9.526e-01 R_1 0.497184046 | worst feq -19 match 3.2e-07
+dim 10 W +1 a_p +1 a2 -0.931586 | w_eta 0.14446138 L(f x rho,1) 0.3669544110 L(Sym2,2) 0.8419491437 R_eta 0.331455720 | w_x1 6.529e-01 L(f,1)L(fxchi,1) 1.106e+00 R_1 0.497184100 | worst feq -21 match 3.3e-07
+dim 10 W +1 a_p +1 a2 -1.852184 | w_eta 0.00845491 L(f x rho,1) 0.0858195910 L(Sym2,2) 3.3643642479 R_eta 0.331455708 | w_x1 6.481e-01 L(f,1)L(fxchi,1) 4.385e+00 R_1 0.497183223 | worst feq -24 match 3.2e-07
+dim 10 W +1 a_p +1 a2 -1.948734 | w_eta 0.36543195 L(f x rho,1) 4.2116043782 L(Sym2,2) 3.8200281619 R_eta 0.331455715 | w_x1 4.366e-01 L(f,1)L(fxchi,1) 3.354e+00 R_1 0.497182899 | worst feq -23 match 1.7e-07
+dim 10 W +1 a_p +1 a2 -2.629112 | w_eta 0.05180846 L(f x rho,1) 0.4414559318 L(Sym2,2) 2.8243091539 R_eta 0.331455721 | w_x1 6.382e-01 L(f,1)L(fxchi,1) 3.626e+00 R_1 0.497183146 | worst feq -23 match 3.4e-07
+R_eta: mean 0.3314554413, relative spread (max-min)/mean 1.33e-05 over 16 forms
+R_1 (eps=+1): mean 0.4971837015, relative spread 6.92e-06 over 10 forms
+eps = -1 forms: w_x1 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  w_eta = [0.6, 0.10867226, 0.20185117, 0.15010726, 1.54483818, 0.39453114]
+L(f x rho, 1) > 0 for all f: True ; ratio R_eta / R_1 (mean): 0.6666659432852761

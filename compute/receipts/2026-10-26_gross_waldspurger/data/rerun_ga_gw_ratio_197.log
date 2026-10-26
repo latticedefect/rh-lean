@@ -1,0 +1,20 @@
+dim  1 W -1 a_p -1 a2 -2.000000 | w_eta 0.60000000 L(f x rho,1) 2.6149329350 L(Sym2,2) 1.4445574742 R_eta 0.331455722 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 0.0e+00
+dim  5 W -1 a_p -1 a2 +1.960027 | w_eta 0.10867226 L(f x rho,1) 1.5847198030 L(Sym2,2) 4.8334730814 R_eta 0.331455714 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 0.0e+00
+dim  5 W -1 a_p -1 a2 +0.722813 | w_eta 0.20185117 L(f x rho,1) 0.6374298151 L(Sym2,2) 1.0467105744 R_eta 0.331455717 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -22 match 0.0e+00
+dim  5 W -1 a_p -1 a2 +0.369680 | w_eta 0.15010726 L(f x rho,1) 0.4556927478 L(Sym2,2) 1.0062269543 R_eta 0.331455716 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -21 match 5.6e-17
+dim  5 W -1 a_p -1 a2 -0.878095 | w_eta 1.54483818 L(f x rho,1) 6.0531876904 L(Sym2,2) 1.2987532848 R_eta 0.331455716 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 0.0e+00
+dim  5 W -1 a_p -1 a2 -2.174425 | w_eta 0.39453114 L(f x rho,1) 5.2045814904 L(Sym2,2) 4.3725022410 R_eta 0.331455715 | w_x1 0.000e+00 L(f,1)L(fxchi,1) 0.000e+00 R_1 - | worst feq -23 match 0.0e+00
+dim 10 W +1 a_p +1 a2 +2.271039 | w_eta 0.00007041 L(f x rho,1) 0.0004277991 L(Sym2,2) 2.0139223326 R_eta 0.331451309 | w_x1 7.310e-01 L(f,1)L(fxchi,1) 2.961e+00 R_1 0.497183580 | worst feq -17 match 8.9e-16
+dim 10 W +1 a_p +1 a2 +2.225826 | w_eta 0.17830928 L(f x rho,1) 0.9949088811 L(Sym2,2) 1.8494171804 R_eta 0.331455717 | w_x1 5.012e-01 L(f,1)L(fxchi,1) 1.864e+00 R_1 0.497183577 | worst feq -19 match 0.0e+00
+dim 10 W +1 a_p +1 a2 +1.829645 | w_eta 0.73050155 L(f x rho,1) 2.5829298957 L(Sym2,2) 1.1719713397 R_eta 0.331455719 | w_x1 2.654e-01 L(f,1)L(fxchi,1) 6.256e-01 R_1 0.497183578 | worst feq -22 match 3.8e-15
+dim 10 W +1 a_p +1 a2 +0.896375 | w_eta 0.59880802 L(f x rho,1) 4.3688749044 L(Sym2,2) 2.4182851951 R_eta 0.331455716 | w_x1 2.700e-01 L(f,1)L(fxchi,1) 1.313e+00 R_1 0.497183574 | worst feq -23 match 1.1e-16
+dim 10 W +1 a_p +1 a2 +0.669007 | w_eta 0.18111971 L(f x rho,1) 0.7003082613 L(Sym2,2) 1.2815898207 R_eta 0.331455716 | w_x1 1.156e+00 L(f,1)L(fxchi,1) 2.980e+00 R_1 0.497183571 | worst feq -23 match 1.1e-16
+dim 10 W +1 a_p +1 a2 -0.530276 | w_eta 0.74103434 L(f x rho,1) 1.8310490954 L(Sym2,2) 0.8190061693 R_eta 0.331455719 | w_x1 5.783e-01 L(f,1)L(fxchi,1) 9.526e-01 R_1 0.497183579 | worst feq -19 match 1.4e-15
+dim 10 W +1 a_p +1 a2 -0.931586 | w_eta 0.14446138 L(f x rho,1) 0.3669544110 L(Sym2,2) 0.8419491437 R_eta 0.331455720 | w_x1 6.529e-01 L(f,1)L(fxchi,1) 1.106e+00 R_1 0.497183579 | worst feq -21 match 3.9e-15
+dim 10 W +1 a_p +1 a2 -1.852184 | w_eta 0.00845491 L(f x rho,1) 0.0858195910 L(Sym2,2) 3.3643642479 R_eta 0.331455708 | w_x1 6.481e-01 L(f,1)L(fxchi,1) 4.385e+00 R_1 0.497183572 | worst feq -24 match 6.4e-15
+dim 10 W +1 a_p +1 a2 -1.948734 | w_eta 0.36543195 L(f x rho,1) 4.2116043782 L(Sym2,2) 3.8200281619 R_eta 0.331455715 | w_x1 4.366e-01 L(f,1)L(fxchi,1) 3.354e+00 R_1 0.497183572 | worst feq -23 match 1.8e-14
+dim 10 W +1 a_p +1 a2 -2.629112 | w_eta 0.05180846 L(f x rho,1) 0.4414559318 L(Sym2,2) 2.8243091539 R_eta 0.331455721 | w_x1 6.382e-01 L(f,1)L(fxchi,1) 3.626e+00 R_1 0.497183577 | worst feq -23 match 0.0e+00
+R_eta: mean 0.3314554413, relative spread (max-min)/mean 1.33e-05 over 16 forms
+R_1 (eps=+1): mean 0.4971835759, relative spread 1.93e-08 over 10 forms
+eps = -1 forms: w_x1 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  w_eta = [0.6, 0.10867226, 0.20185117, 0.15010726, 1.54483818, 0.39453114]
+L(f x rho, 1) > 0 for all f: True ; ratio R_eta / R_1 (mean): 0.666666111670867
