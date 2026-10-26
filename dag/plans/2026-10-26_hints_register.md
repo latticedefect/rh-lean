@@ -230,6 +230,7 @@ to "the concrete next design question, not a hint"; §0.4 #2: "the same subtract
   `exp(li(P^{1−s}))` and `PhotonRenorm`.
 - Status: **UNTESTED**.
 - Bears on: #2; R4, R16, R27; the only link between the forward objects and the one inverse object.
+- Status (added 2026-10-26): run 2026-10-26, NEG, receipt `compute/receipts/2026-10-26_ward_identity/` (the three operations differ, local factors 0 / 1 − X / 1; the exact identity found is 1 − p^{1−s} = −(s−1)∂ₛK_{log p}(s); §8 entries of that date).
 
 **H23.** Session 10-22 12:27 [73ff], TR l.182: "(1 − p^{1−s}) belongs to ζ(s−1), not ζ itself; the Ward step is the mass shift
 μ = −3 from det M = −¼ to det M = 2 (explains `E_ne_zero` at 2)" (Wilson kernel = the Hecke pencil at 2, `1 − λz + 2z²`,
@@ -662,6 +663,7 @@ calcelaiton"; "the grassmann peice solves it". Untouched.
   non-multiplicative correction. Either outcome is recorded: a refutation removes the hint from §7.5 / §0.4.
 - **NODES:** none registered (`PhotonRenorm`, `WardGrassmann`, `Corner` are unit 4/5); bears on `RH_BrandtTower_pen_photon_neg`,
   `RH_BrandtTower_T_photon`, `RH_LocalWeil_pen_add_photon_nonneg`.
+- **STATUS (added 2026-10-26):** run 2026-10-26, NEG, receipt `compute/receipts/2026-10-26_ward_identity/` (the local factors of (a), (b), (c) at ℓ ∤ 6p are 0 / 1 − X / 1; the exact identity found is 1 − p^{1−s} = −(s−1)∂ₛK_{log p}(s), joining bits 1 and 5; the Brandt photon line is ζ(s)ζ(s−1)(1 − p^{1−s}) with no pole at s = 1; LIVE_PROOF §8, 2026-10-26).
 
 ### C3. The Fricke parity carries the ghost and the conductor (H35, with H33, H53)
 

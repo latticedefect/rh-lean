@@ -1,0 +1,94 @@
+-- UNCOMPILED: this file has never been run through Lean. It is a candidate statement file for a future unit (statements only, every sorry an obligation, no axiom);
+-- copied unchanged from the 2026-10-26 run (exp_ward_identity), the original begins on the next line.
+/-
+identity.lean.txt — NOT COMPILED. For the pipeline (exp_ward_identity, 2026-10-26). Statements only; every `sorry` is a proof
+obligation, none is an axiom. Objects as defined in intake/raw/brandt_bridge/BrandtBridge/{BrandtTower,PhotonRenorm}.lean and
+intake/raw/openai_bridge/lean/OAI/Bridge/WardGrassmann.lean (`wardCounter` is restated verbatim below because the brandt_bridge
+tree has no WardGrassmann port).
+
+What is here (all checked in Sage: exactly where symbolic, to ≥ 59 digits where numeric; see RESULTS.md):
+  (W0) the photon eigenvalue of the full Brandt tower at every n (from the tower's fields);
+  (W1) ∂ₛ K_L(s) = −(1 − e^{(1−s)L})/(s − 1)            [Grassmann counterterm, closed-form derivative];
+  (W2) photonPoly ℓ s = (1 − ℓ^{−s}) · (−(s − 1) · ∂ₛ K_{log ℓ}(s))   [per prime: photon = Grassmann factor × derivative];
+  (W3) Σ_n λ_ph(n) n^{−s} = −Z(s) ζ(s−1) ∂ₛ K_{log p}(s), Z(s) = (s − 1)ζ(s)  (Re s > 2)  [the level's photon line];
+  (W4) the photon line is regular at s = 1 with value −(log p)/2 (the level factor 1 − p^{1−s} cancels ζ's pole);
+  (N1)–(N3) the three exact negatives that make "one subtraction" false as stated.
+(W1)–(W3) are the only exact identities found joining bit 1 (the Brandt photon line) and bit 5 (the Grassmann counterterm).
+They are elementary (W1 is differentiation under the integral) and join the LEVEL's Euler factor at p, not Ward centering.
+-/
+import BrandtBridge.BrandtTower
+import BrandtBridge.PhotonRenorm
+
+namespace BrandtBridge.Bridge.WardIdentity
+
+noncomputable section
+open Complex ArithmeticFunction
+open Bridge.BrandtTower Bridge.PhotonRenorm
+
+/-- `OAI.Bridge.WardGrassmann.wardCounter`, verbatim: `K_L(s) = ∫₀^L (e^{(1−s)u} − e^{−u})/u du`. -/
+def wardCounter (L : ℝ) (s : ℂ) : ℂ := ∫ u in (0 : ℝ)..L, (cexp ((1 - s) * u) - cexp (-(u : ℂ))) / u
+
+/-- The photon eigenvalue of `T n` on the full tower: `σ₁` of the part of `n` prime to `p`. -/
+def photonEig (p n : ℕ) : ℕ := sigma 1 (n / p ^ (n.factorization p))
+
+/-- (W0) The photon is an eigenvector of every `T n`, `n ≥ 1`, eigenvalue `photonEig p n`
+(from `photon_eigen`, `T_level_mul`, `photon_level`; Sage: all n ≤ 10⁴ at 167, n ≤ 2000 at 1013, 43-smooth n ≤ 2000 at 5003). -/
+theorem photon_eigen_all {p : ℕ} (B : BrandtTower p) (n : ℕ) (hn : 0 < n) :
+    B.T n *ᵥ photon B.H = ((photonEig p n : ℝ) : ℂ) • photon B.H := by
+  sorry
+
+/-- (W1) The Grassmann counterterm's derivative in `s` (closed form; `L ≥ 0`, `s ≠ 1`). -/
+theorem hasDerivAt_wardCounter {L : ℝ} (hL : 0 ≤ L) {s : ℂ} (hs : s ≠ 1) :
+    HasDerivAt (wardCounter L) (-(1 - cexp ((1 - s) * L)) / (s - 1)) s := by
+  sorry
+
+/-- (W1') The same identity in the form used below: `1 − P^{1−s} = −(s − 1)·∂ₛK_{log P}(s)`, `P > 0` real, `s ≠ 1`. -/
+theorem one_sub_cpow_eq_deriv_wardCounter {P : ℕ} (hP : 1 ≤ P) {s : ℂ} (hs : s ≠ 1) :
+    1 - (P : ℂ) ^ (1 - s) = -(s - 1) * deriv (wardCounter (Real.log P)) s := by
+  sorry
+
+/-- (W2) Per prime: the Eisenstein photon's local polynomial is the Grassmann (fermionic) factor `1 − ℓ^{−s}` times
+`−(s − 1)·∂ₛK_{log ℓ}(s)`. `ward_one` is the vanishing of the second factor's `(s − 1)` at `s = 1`. -/
+theorem photonPoly_eq_grassmann_mul_deriv {ℓ : ℕ} (hℓ : 1 < ℓ) {s : ℂ} (hs : s ≠ 1) :
+    photonPoly ℓ s = (1 - (ℓ : ℂ) ^ (-s)) * (-(s - 1) * deriv (wardCounter (Real.log ℓ)) s) := by
+  sorry
+
+/-- (W3) **The level's photon line through the Grassmann counterterm at cutoff `P = p`.** On `Re s > 2`,
+`Σ_n photonEig p n · n^{−s} = −((s − 1)ζ(s)) · ζ(s − 1) · ∂ₛK_{log p}(s)`.
+(Equivalently `ζ(s)ζ(s−1)(1 − p^{1−s})`; the thesis's restricted `heckeL_photon_zeta` is this times `1 − p^{−s}`.) -/
+theorem photon_LSeries_eq_grassmann {p : ℕ} (hp : p.Prime) {s : ℂ} (hs : 2 < s.re) :
+    LSeries (fun n => ((photonEig p n : ℕ) : ℂ)) s =
+      -((s - 1) * riemannZeta s) * riemannZeta (s - 1) * deriv (wardCounter (Real.log p)) s := by
+  sorry
+
+/-- (W4) The photon line has no pole at `s = 1`: `ζ(s)ζ(s−1)(1 − p^{1−s}) → −(log p)/2` (= `−Z(1)·ζ(0)·K'_{log p}(1)`,
+`K'_{log p}(1) = −log p`). Its only pole is at `s = 2`, residue `ζ(2)(1 − 1/p)`. -/
+theorem photon_line_tendsto_one {p : ℕ} (hp : p.Prime) :
+    Filter.Tendsto (fun s : ℂ => riemannZeta s * riemannZeta (s - 1) * (1 - (p : ℂ) ^ (1 - s)))
+      (nhdsWithin 1 {1}ᶜ) (nhds (-(Real.log p : ℂ) / 2)) := by
+  sorry
+
+/-! ### The negatives (each a finite check; `decide`/`norm_num` sized) -/
+
+/-- (N1) `E` is not on the photon line: the coefficient of `ζ(s)ζ(s−1)·E(s)` at `n = 3` is `3`, the photon's is `σ₁(3) = 4`.
+(`E` belongs to the CM(−108) row's target `L_* = L(η₀)·E`.) -/
+theorem E_not_photon_line : (sigma 1 3 : ℤ) ≠ (sigma 1 3 : ℤ) * 1 + (sigma 1 1 : ℤ) * (-1) := by
+  decide
+
+/-- (N2) Ward centering (`PhotonWardCentering`, coefficient of `T₁` replaced) has zero constant term, so the centered series
+is not an Euler product: for every tower, `T 1 − photonEig p 1 • 1 = 0`. -/
+theorem wardCentered_one_eq_zero {p : ℕ} (B : BrandtTower p) :
+    B.T 1 - ((photonEig p 1 : ℝ) : ℂ) • (1 : Matrix (Fin B.H) (Fin B.H) ℂ) = 0 := by
+  sorry
+
+/-- (N3) Per prime ℓ, with `a = a_f(ℓ)` (pencil `1 − aX + ℓX²`), the `X²` (i.e. `n = ℓ²`) coefficients of the three
+centerings are: additive (`PhotonWardCentering`) `a² − ℓ − σ₁(ℓ²)`; mass-shifted pencil (H23, μ = −(ℓ+1))
+`(a − ℓ − 1)² − ℓ`; multiplicative (`L(f)/(ζ(s)ζ(s−1))`) `a² − (ℓ+1)a`. All three agree at `n = ℓ` (`a − ℓ − 1`) and
+the first two never agree at `n = ℓ²` for integer `a` (their difference is `2(ℓ+1)a − (2ℓ² + 3ℓ + 2) ≡ −1 mod (ℓ+1)`). -/
+theorem centerings_differ_at_square (ℓ : ℤ) (hℓ : 1 ≤ ℓ) (a : ℤ) :
+    (a ^ 2 - ℓ) - (1 + ℓ + ℓ ^ 2) ≠ (a - ℓ - 1) ^ 2 - ℓ := by
+  sorry
+
+end
+
+end BrandtBridge.Bridge.WardIdentity
