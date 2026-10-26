@@ -1,0 +1,74 @@
+-- GENERATED from new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean @ 406163015
+-- by skeleton subtraction (scripts/extract_decl_graph.lean + extract_sketch_info.lean spans). statement stub of BrandtBridge.Bridge.CMStrip.StripLevel.boundary_zero_free_unconditional as RH.CMStrip.StripLevel.boundary_zero_free_unconditional (proof cut at `:=`, `by sorry`).
+-- Generator: scripts/pipeline/gen.py; config scripts/pipeline/units/unit3.json, wave <= 2 (gen.py --units unit2,unit3 --wave 2).
+-- Renaming: the source namespace prefix `BrandtBridge.Bridge.` becomes `RH.` (structure, variables, dot notation kept);
+-- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
+-- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
+import Architect
+import Definitions.Def_RH_Target
+import Definitions.Def_RH_Theta
+import Definitions.Def_RH_CMWindow_Level
+import Definitions.Def_RH_BrandtTower_Tower
+import Definitions.Def_RH_BrandtTower_Metric
+import Definitions.Def_RH_BrandtTower_Euclid
+import Definitions.Def_RH_BrandtProbe_RowFamily
+import Definitions.Def_RH_BrandtProbe_DualRow
+import Definitions.Def_RH_CMStrip_StripTarget
+import Definitions.Def_RH_CMStrip_StripLevel
+import Definitions.Def_RH_CMStrip_StripTendsto
+import Definitions.Def_RH_ArgumentPrinciple_Rect
+import Definitions.Def_RH_CMStrip_Window
+import Definitions.Def_RH_CMStrip_Lam
+import Definitions.Def_RH_CMStrip_Qlevel
+import Definitions.Def_RH_CMStrip_DualR
+import Definitions.Def_RH_CMStrip_Rmaj
+import Definitions.Def_RH_WeilWindow_VonMangoldt
+import Definitions.Def_RH_WeilWindow_EtaCoeff
+import Definitions.Def_RH_CMStrip_LevelArith
+import Definitions.Def_RH_CMStrip_ZerosIn
+import Definitions.Def_RH_CMStrip_Aleft
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Order.Group.Unbundled.Abs
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.Order.Filter.Basic
+import Mathlib.Topology.Defs.Filter
+
+namespace RH
+
+noncomputable section
+open Filter Topology Complex MeasureTheory intervalIntegral
+open scoped Real
+
+namespace CMStrip
+open WeilWindow CMWindow Theta
+open RH.ArgumentPrinciple
+
+variable {Tg : StripTarget}
+
+namespace StripLevel
+
+variable (L : StripLevel Tg)
+
+/-! ### 0. A first nonzero dual index exists -/
+
+/-! ### 1. The remainder `R` tends to `0` -/
+
+/-! ### 2. `Λ ≠ 0` far to the left -/
+
+/-! ### 3. The explicit formula without `hleft` -/
+
+/-- The unconditional zero-freeness of the whole boundary. -/
+@[blueprint "thm:cmstrip-striplevel-boundary-zero-free-unconditional"]
+theorem boundary_zero_free_unconditional {a b T : ℝ} (ha : a ≤ Aleft L) (hb : 7 / 2 ≤ b) (hT : 0 ≤ T)
+    (hhor : ∀ s : ℂ, a ≤ s.re → s.re ≤ b → |s.im| = T → L.Lam s ≠ 0) :
+    ∀ s ∈ bdry (llc a T) (urc b T), L.Lam s ≠ 0 := by sorry
+
+end StripLevel
+
+end CMStrip
+end
+end RH
