@@ -166,7 +166,10 @@ with p (cosine λ_min −1.66, −0.28, −0.0072 at N = 46, 185, 463)".
   one ghost of the Weil form.
 - Status: **TOUCHED** — `pontryagin_index` (TEST: κ = 1 for ζ, 0 for η, the ghost is the mirror mode `cosh(w/2)` = the pole; the
   pencil Π₁'s ghost is the photon); (F) NEG (no Gram correspondence); `gram_dual` NEG; `hecke_generator` NEG (the photon's pencil
-  mass is ≈ 500× too light to be the pole).
+  mass is ≈ 500× too light to be the pole). Run 2026-10-26 (C1): the ghost is the mirror mode at every window length, the negative
+  eigenvector of ζ overlapping cosh(u/2) with cos ≥ 0.984 (≥ 0.9999 by L ≈ 4–5) and λ₁ = −R_pole·Φ, Φ ∈ [0.906, 0.99999]; the arch alone
+  adds one negative square per unit L and the true comb cancels all six to ~1e−60 (RH-strength cancellation, not a per-prime mechanism);
+  receipt `compute/receipts/2026-10-26_kappa_resonance/`.
 - Bears on: R16–R19, R23; #4; KappaOne.
 
 **H15.** Tom 10-21 00:43, TR l.558: "yes like 2d naviar stokes" (LP l.2170–2172: "the statement to prove is that κ = 1 is
@@ -175,14 +178,21 @@ degenerates, 'a zero-energy resonance'").
 - Points at: a conservation law for κ as the window grows, and the term whose vanishing conserves it.
 - Status: **TOUCHED** (consistency only) — `pontryagin_index` (A–D) measured κ at N = 46, 185, 463 and along nested bases; the
   thesis's smallest positive eigenvalue 8e−8 → 3e−24 "never crossing" (TR l.167). The evolution in continuous L, the degeneracy
-  points, and the "vanishing term" were never computed.
+  points, and the "vanishing term" were never computed. **Run 2026-10-26 (C1): consistent for conservation, and automatic.** κ = 1 (ζ), 0 (L(η),
+  DH on the standard spans, W = Q + Pole, Q on M0⊥) at all 1301 window lengths L ∈ [0.5, 7] on two fixed-shape spans; "changes only
+  through a zero-energy resonance" holds for any continuous pencil with positive Gram; the "vanishing term" is the off-line part of the
+  zero side (the explicit formula restated, not a new invariant); DH's κ goes 0 → 1 once per off-line pair at L = 3.9–5.3 depending on the
+  taper (a resolution threshold); receipt `compute/receipts/2026-10-26_kappa_resonance/`.
 - Bears on: R19, R20; KappaOne.
 
 **H16.** Tom 10-21 00:38, TR l.555: "Prime are resonances.. so the window s make sense".
 - Points at: the window grows through resonances at `L = log n` (prime powers entering the comb); if κ changes at all it is
   there.
 - Status: **UNTESTED** (`pontryagin_index` D shows κ exceeds its RH value when the comb is truncated short of the reach: the
-  complementary fact, not this one).
+  complementary fact, not this one). **Run 2026-10-26 (C1): NEG for resonances at log p^k, TOUCHED.** The near-degeneracy minima of ζ's λ₂ are no closer
+  to log(prime powers) than uniform random points (median 0.043 / 0.044 against 0.040; the true comb ranks 10th / 6th of 11 against shuffled
+  combs); every comb entry kinks every eigenvalue track, and Davenport–Heilbronn (no Euler product) kinks as hard at the composite entries
+  6, 12, 14, 18: the resonances are the comb's entries, not primes; receipt `compute/receipts/2026-10-26_kappa_resonance/`.
 - Bears on: R19, R20; KappaOne.
 
 **H17.** Tom 10-21 00:45, TR l.559: "You can't fold a prime number... but if you squeeze it 's always on the 1/2"; 00:46, TR
@@ -643,6 +653,10 @@ resonance'". Untouched part: the evolution in L and the location of near-degener
   instrument error (RH is verified there), not evidence.
 - **NODES:** none of the κ chain is registered yet (unit 4: `KappaRH`, `PhotonLevelExplicit`); bears on
   `RH_PencilGaps_poleFreeForm_noNegPlane_of_pencilGram`, `RH_BrandtTower_pen_gram_noNegPlane`, `RH_zeta_ne_zero_of_half_lt_re`.
+- **Status: run 2026-10-26, NEG for resonances / consistent for conservation (automatic), receipt `compute/receipts/2026-10-26_kappa_resonance/`.** Resonances at log p^k refuted (features
+  no closer than random; comb entries kink every track, DH alike at composite entries); κ = 1 / 0 / 0 for ζ / L(η) / DH at all 1301 L on two spans;
+  DH's κ changes once per off-line pair by a transversal crossing at the instrument's resolution threshold (L = 3.9–5.3 with the taper, inside
+  dh_control's brackets for the β instrument); the one negative square is the pole's mirror mode at every L; §8 entries 2026-10-26.
 
 ### C2. The Ward identity: one subtraction in three coats (H22, H23, with H21, H27, H30)
 
