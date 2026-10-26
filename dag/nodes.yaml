@@ -1496,3 +1496,158 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-26_lean_candidates.md item 4 (branch replan/shell-swap); compute/receipts/2026-10-26_sector_split/RESULTS.md (Λ⁺ = Re Λ_S, Λ⁻ = i·Im Λ_S on Re s = 1; D_Lean = −D_Sage)"
     receipts: [compute/receipts/2026-10-26_sector_split/]
     blueprint: thm:cmstrip-striplevel-lam-re-im-on-line
+  - id: RH_Bessel_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+    name: RH.Bessel.Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+    tier: Theorem
+    statement: >-
+      For complex $a,b$ with $\operatorname{Re}a>0$, $\operatorname{Re}b>0$: $v\mapsto v^{a-1}(1+v)^{-(a+b)}$ is integrable
+      on $(0,\infty)$ and $\int_0^\infty v^{a-1}(1+v)^{-(a+b)}\,dv=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ (the Beta integral of the
+      second kind; complex powers are Mathlib's `cpow` of the real coercions).
+    source: "prove2me/Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div@1b46adf9-69a2-569c-9ad3-3eb9987aa924 (P2M theorem 6db04a51-a79a-53b3-b7c6-deb5c621cff6, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/Complex.integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-complex-integrableon-and-integral-ioi-cpow-mul-one-add-cpow-neg-eq-gamma-mul-gamma-div
+  - id: RH_Bessel_Complex_integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg
+    name: RH.Bessel.Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg
+    tier: Theorem
+    statement: >-
+      For complex $\alpha,\beta,\gamma$ with $\operatorname{Re}\alpha>0$, $\operatorname{Re}\beta>0$,
+      $\operatorname{Re}(\alpha+\beta-\gamma)>0$: $(p_1,p_2)\mapsto
+      e^{-(p_1+p_2)}p_1^{\alpha-1}p_2^{\beta-1}(p_1+p_2)^{-\gamma}$ is integrable for the product of Lebesgue measure
+      restricted to $(0,\infty)$ with itself, and its integral is
+      $\Gamma(\alpha+\beta-\gamma)\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)$.
+    source: "prove2me/Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg@caeb969c-3c17-54fa-9d94-dd5241e571c0 (P2M theorem dea25ffa-cf42-5455-9616-077cfa45d84e, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/Complex.integrable_and_integral_prod_Ioi_exp_neg_add_mul_cpow_mul_cpow_mul_add_cpow_neg.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-complex-integrable-and-integral-prod-ioi-exp-neg-add-mul-cpow-mul-cpow-mul-add-cpow-neg
+  - id: RH_Bessel_ArchBessel_besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div
+    name: RH.Bessel.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div
+    tier: Theorem
+    statement: >-
+      For complex $\nu$ and real $x>0$: $k_\nu(x)=(2/x)^\nu\int_0^\infty e^{-(\tau+x^2/(4\tau))}\tau^{\nu-1}\,d\tau$, where
+      $k_\nu(x)=\int_0^\infty e^{-x(t+t^{-1})/2}t^{\nu-1}\,dt$ is `besselKernel` ($=2K_\nu(x)$). The substitution
+      $\tau=xt/2$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div@5bdf623f-0977-56d1-b6ae-d82c3a7092eb (P2M theorem 998822f7-e489-5cee-a98a-121a2ba2ed03, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-besselkernel-eq-cpow-mul-integral-exp-neg-sub-sq-div
+  - id: RH_Bessel_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
+    name: RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow
+    tier: Theorem
+    statement: >-
+      For every complex $\nu$ and real $x>0$, the integrand of `besselKernel`, $t\mapsto e^{-x(t+t^{-1})/2}t^{\nu-1}$, is
+      integrable on $(0,\infty)$; so for $x>0$ the Bochner integral defining $k_\nu(x)$ is a genuine integral.
+    source: "prove2me/LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow@2eaad221-4da0-5df3-adae-6bd94552c049 (P2M theorem bb5de16d-f43b-51d9-8004-5471bc244923, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-integrableon-exp-neg-mul-add-inv-mul-cpow
+  - id: RH_Bessel_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
+    name: RH.Bessel.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma
+    tier: Theorem
+    statement: >-
+      For complex $\nu,s$ with $|\operatorname{Re}\nu|<\operatorname{Re}s$: $x\mapsto k_\nu(x)$ is Mellin-convergent at $s$
+      (Mathlib's `MellinConvergent`) and its Mellin transform is $\int_0^\infty
+      x^{s-1}k_\nu(x)\,dx=2^{s-1}\Gamma((s+\nu)/2)\Gamma((s-\nu)/2)$. With $\nu=s'-1$, $x=2X$ this is the Mellin side of the
+      identity $\int_0^\infty u^{s'-2}e^{-X(u+1/u)}du=k_{s'-1}(2X)$, which holds by the definition of $k$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma@bd585d1b-7b8f-55d1-9a77-4e725519683a (P2M theorem e81f5184-cc59-5bb4-b460-e70105a7c929, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-mellin-besselkernel-eq-mul-gamma-mul-gamma
+  - id: RH_Bessel_mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
+    name: RH.Bessel.mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
+    tier: Theorem
+    statement: >-
+      For real $b>0$ and real $N$, the real function $w\mapsto w^N e^{-b(w^2+w^{-2})}$ (coerced to $\mathbb C$; $w^N$ is
+      `Real.rpow`) is Mellin-convergent at every complex $s$, and at every real point $x$ its Mellin transform equals a
+      strictly positive real number $r$.
+    source: "prove2me/LanglandsTunnell.mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq@450cf54b-3341-5d71-85e2-1e186ace5561 (P2M theorem c7b83aaa-0909-5ad5-b9bc-e3fed17060b4, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-mellinconvergent-and-mellin-ofreal-pos-rpow-mul-exp-neg-mul-sq-add-inv-sq
+  - id: RH_Bessel_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
+    name: RH.Bessel.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
+    tier: Theorem
+    statement: >-
+      Mellin uniqueness for the archimedean $\Gamma_{\mathbb R}\Gamma_{\mathbb R}$ factor. Let $f:\mathbb R\to\mathbb C$ be
+      continuous on $(0,\infty)$, $A,p,q\in\mathbb C$, $\sigma_0\in\mathbb R$, and suppose that for every $s$ with
+      $\operatorname{Re}s>\sigma_0$, $f$ is Mellin-convergent at $s$ and $\mathcal Mf(s)=A\,\Gamma_{\mathbb
+      R}(s+p)\Gamma_{\mathbb R}(s+q)$ (Mathlib's `Complex.Gammaℝ`, $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$). Then for
+      every $t>0$: $f(t)=2A\,t^{(p+q)/2}\,k_{(p-q)/2}(2\pi t)$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR@d970df6b-7c8c-5274-8f89-50490a8eef26 (P2M theorem 02f863cc-761d-5ded-b2ec-a4f26c0e3831, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-eq-mul-cpow-mul-besselkernel-of-continuouson-of-mellin-eq-mul-gammar-mul-gammar
+  - id: RH_Bessel_ArchBessel_exists_besselKernel_ne_zero
+    name: RH.Bessel.ArchBessel.exists_besselKernel_ne_zero
+    tier: Theorem
+    statement: >-
+      For every complex $\nu$ there is $x>0$ with $k_\nu(x)\neq0$ (the kernel is not identically zero on $(0,\infty)$, for
+      any index).
+    source: "prove2me/LanglandsTunnell.ArchBessel.exists_besselKernel_ne_zero@0aa8ca95-d01f-56fb-912c-91518068335b (P2M theorem f4ca9ef2-03c6-5948-bc45-46c7fa34f4d4, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.exists_besselKernel_ne_zero.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-exists-besselkernel-ne-zero
+  - id: RH_Bessel_ArchBessel_hasDerivAt_besselKernel
+    name: RH.Bessel.ArchBessel.hasDerivAt_besselKernel
+    tier: Theorem
+    statement: >-
+      For complex $\nu$ and real $x>0$, $y\mapsto k_\nu(y)$ (real variable, complex values) has derivative
+      $-(k_{\nu-1}(x)+k_{\nu+1}(x))/2$ at $x$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel@61191209-b1c7-5c98-aafa-675065d35dc0 (P2M theorem 58665965-0ccc-56d8-a0f7-a059150b2ab5, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-hasderivat-besselkernel
+  - id: RH_Bessel_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
+    name: RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq
+    tier: Theorem
+    statement: >-
+      For complex $\mu,\nu,s$ with $|\operatorname{Re}\mu|+|\operatorname{Re}\nu|<\operatorname{Re}s$: $x\mapsto
+      k_\mu(x)k_\nu(x)$ is Mellin-convergent at $s$ and its Mellin transform is
+      $2^{s-1}\Gamma(\tfrac{s+\mu+\nu}2)\Gamma(\tfrac{s+\mu-\nu}2)\Gamma(\tfrac{s-\mu+\nu}2)\Gamma(\tfrac{s-\mu-\nu}2)/\Gamma(s)$
+      (the archimedean Rankin–Selberg integral).
+    source: "prove2me/LanglandsTunnell.ArchBessel.mellin_besselKernel_mul_besselKernel_eq@57ffd439-3fc1-5ecb-a5c5-81989fa9c538 (P2M theorem a71d7459-7265-5945-a7d7-7a9a7727958a, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.mellin_besselKernel_mul_besselKernel_eq.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-mellin-besselkernel-mul-besselkernel-eq
+  - id: RH_Bessel_ArchBessel_mul_besselKernel_eq_mul_sub
+    name: RH.Bessel.ArchBessel.mul_besselKernel_eq_mul_sub
+    tier: Theorem
+    statement: >-
+      The index recurrence: for complex $\nu$ and real $x>0$, $\nu\,k_\nu(x)=\tfrac x2\,(k_{\nu+1}(x)-k_{\nu-1}(x))$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.mul_besselKernel_eq_mul_sub@6c2586ed-5e51-5108-a41b-f985a40fe52e (P2M theorem d2c3d82a-3419-5248-b285-42f2100d918d, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.mul_besselKernel_eq_mul_sub.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-mul-besselkernel-eq-mul-sub
+  - id: RH_Bessel_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
+    name: RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
+    tier: Theorem
+    statement: >-
+      For complex $\nu$ and real $x>0$: $k_\nu'(x)=-k_{\nu+1}(x)+(\nu/x)k_\nu(x)$, and the function $y\mapsto k_\nu'(y)$
+      (Mathlib's `deriv`) has derivative $(1+\nu^2/x^2)k_\nu(x)-k_\nu'(x)/x$ at $x$; that is, $k_\nu$ solves the modified
+      Bessel equation $x^2k''+xk'-(x^2+\nu^2)k=0$ on $(0,\infty)$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel@8fccbe02-50b0-5726-9ff8-458f4c1efea9 (P2M theorem 65faf78a-7002-55c0-9ce5-c98b8340e489, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-hasderivat-besselkernel-and-hasderivat-deriv-besselkernel
+  - id: RH_Bessel_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
+    name: RH.Bessel.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
+    tier: Theorem
+    statement: >-
+      For real $C>0$, a natural number $a\ge1$ and complex $\nu$ with ($a=1\Rightarrow\operatorname{Re}\nu=0$ or
+      $\operatorname{Im}\nu=0$): there is an entire $H:\mathbb C\to\mathbb C$ with $H(0)=0$ such that for every $s$ with
+      $1-a+2|\operatorname{Re}\nu|<\operatorname{Re}s$ and $\operatorname{Re}s>0$,
+      $H(s)\cdot\tfrac12\pi^{-s}\Gamma(s)\int_{\mathbb R}C|y|^a|k_\nu(2\pi|y|)|^2\,|y|^{s-2}\,dy=1$ (the integral over the
+      whole real line, the integrand real and coerced). So the archimedean Rankin–Selberg factor of the Bessel profile
+      $y\mapsto C|y|^a|k_\nu(2\pi|y|)|^2$ has an entire inverse on that half-plane, vanishing at $0$.
+    source: "prove2me/LanglandsTunnell.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one@fb325cab-b7dd-5855-a4d6-5e383c0cf779 (P2M theorem f2d39216-5e17-598e-9551-9a3ca1e6e941, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-rankinselberg-exists-entire-apply-zero-eq-zero-mul-gamma-mul-mellin-besselprofile-eq-one
+  - id: RH_Bessel_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel
+    name: RH.Bessel.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel
+    tier: Theorem
+    statement: >-
+      Let $\nu,\mu,c,C_0,C_1\in\mathbb C$ and $P,Q:\mathbb R\to\mathbb C$ be differentiable on $(0,\infty)$ with
+      differentiable derivatives there, solving the Whittaker-type equations $y^2P''+(\tfrac14-\nu^2+2\pi cy-4\pi^2y^2)P=0$
+      and $y^2Q''+(\tfrac14-\nu^2-2\pi cy-4\pi^2y^2)Q=0$ for $y>0$. If $C_0,C_1\neq0$ and for $y>0$,
+      $P(y)+Q(y)=C_0\,y\,k_\mu(2\pi y)$ and $P(y)-Q(y)=C_1\,y\,k_{\mu+1}(2\pi y)$, then $(\mu+\tfrac12)^2=\nu^2$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel@596cc4fe-d918-50b3-8974-7af565d0ce1e (P2M theorem bdc88c38-b005-51ad-8118-de2ae96d569d, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-eq-mul-besselkernel-of-sub-eq-mul-besselkernel
+  - id: RH_Bessel_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel
+    name: RH.Bessel.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel
+    tier: Theorem
+    statement: >-
+      Same equations for $P,Q$ (differentiable on $(0,\infty)$ with differentiable derivatives, parameters $\nu,c$). If
+      $C\neq0$, $a=\tfrac12$ or $a=\tfrac32$, and for some $\varepsilon,\mu\in\mathbb C$ and all $y>0$, $P(y)+\varepsilon
+      Q(y)=C\,y^a\,k_\mu(2\pi y)$ (complex power), then $\mu^2=\nu^2$.
+    source: "prove2me/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel@dc47aea0-3489-57c7-9f2c-2cab4c29fd52 (P2M theorem 1e364337-300f-5f78-a830-0177d83b3ebf, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
+    receipts: []
+    blueprint: thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-mul-eq-mul-cpow-mul-besselkernel
