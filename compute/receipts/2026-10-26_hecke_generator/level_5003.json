@@ -1,0 +1,21 @@
+{
+ "rows sum q+1": true,
+ "B_q diag(u) symmetric": true,
+ "B_q commute (q<=11)": true,
+ "CM": [
+  199,
+  402,
+  404
+ ],
+ "W^2 = 1": true,
+ "u o W = u": true,
+ "W B_q = B_q W (all q)": true,
+ "#fixed classes": 30,
+ "W on CM cells": [
+  199,
+  404,
+  402
+ ],
+ "W == hecke_matrix(p)": "skipped (hecke_matrix(p) at p = 5003 is too slow; W from the left-order pairing, checked by W T_q = T_q W)",
+ "seconds": 285.39456272125244
+}
