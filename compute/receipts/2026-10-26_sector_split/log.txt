@@ -1,0 +1,647 @@
+# log.txt -- the agent's saved logs of the sector-split run, concatenated unchanged under headers, ordered by file mtime (2026-10-26 EDT).
+# No log records a command line, a version or a total wall time. run_*.out are the agent's stdout captures of ss_zeros.py / ss_ctrl_zeros.py; where one equals the
+# saved zeros_<p>.log / ctrlz_<p>.log (5003, 20021, 50021, ctrlz_*) only the .log is included; for 167 and 1013 the .out files hold lines the append-mode .log lacks
+# (zeros_167.log 35 lines against 45 in the two .out files), so they are included too, so some lines appear twice. ss_front.py, ss_sigzero.py, ss_qrcheck.py wrote their own logs.
+
+====================================================================================================
+== ss_exact_167.log (mtime 08:41:42)
+====================================================================================================
+[p=167     0.3s] H = 15, CM cells [7, 8, 14] (units [2, 2, 2]), window N = 1
+[p=167    50.3s] Hecke matrices q <= 61 and W = hecke_matrix(p) done
+[p=167    50.3s] {'W^2 = 1': True, 'W permutation': True, 'W U symmetric (W self-adjoint)': True, 'W T_q = T_q W, q <= 61': True, 'T_q U symmetric': True, 'W 1 = 1 (Eisenstein in W=+1)': True, 'W on CM cells': [8, 7, 14]}
+[p=167    51.0s] S(n), n<12: [6, 0, 4, 0, -2, 2, -10, 0, 0, 2, 0]
+[p=167    51.0s] D(n), n<12: [0, 6, 4, 0, 4, 8, 8, -6, 12, -4, 0]
+[p=167    51.0s] S+(n), n<12: [3, 3, 4, 0, 1, 5, -1, -3, 6, -1, 0]
+[p=167    51.0s] S-(n), n<12: [3, -3, 0, 0, -3, -3, -9, 3, -6, 3, 0]
+[p=167    52.3s] charpoly(T2+3T3+7T5) factor degrees: [1, 2, 12]
+[p=167    52.4s] {'W^2 = 1': True, 'W permutation': True, 'W U symmetric (W self-adjoint)': True, 'W T_q = T_q W, q <= 61': True, 'T_q U symmetric': True, 'W 1 = 1 (Eisenstein in W=+1)': True, 'W on CM cells': [8, 7, 14], 'W x = U (W P) (W acts on P as on x)': True, '<1, x> (photon weight, exact)': '0', 'S, D, S+, S- rational (n < 61)': True, 'S = S+ + S- (n < 61)': True, 'D = S+ - S- (n < 61)': True, '<x+, x-> = 0': '0', 'first n with D(n) != 0': 2, 'S+(n) = S-(n) = 3 a_eta(n) for n < first D != 0': True, 'S(n) = 6 a_eta(n): first failure': 3, 'generic T charpoly squarefree': True, 'orbit weights rational and >= 0': True, 'Eisenstein weight': ['0'], 'sum of weights (= S(1))': '6', 'sum of weights, W=+1 cusp / W=-1 cusp': ['3', '3'], 'dims W=+1 cusp / W=-1 cusp': [12, 2], 'factors with zero weight (dims)': [], 'W x0 = x0 (trivial row W-fixed)': True, 'trivial row cusp weights W=+1 / W=-1': ['390/83', '0']}
+[p=167    52.6s] modular symbols factors: 2 (0.2s)
+[p=167    52.6s] matching: True True True
+[p=167    52.8s] control: support [3, 6, 10, 12], coefficients [-11/20, -29/100, 13/125, 92/125], W(support) [3, 4, 10, 12]; theta pairs 36 to n = 16000
+[p=167    54.0s] theta series done
+[p=167    57.8s] CHECK W^2 = 1 : True
+[p=167    57.8s] CHECK W permutation : True
+[p=167    57.8s] CHECK W U symmetric (W self-adjoint) : True
+[p=167    57.8s] CHECK W T_q = T_q W, q <= 61 : True
+[p=167    57.8s] CHECK T_q U symmetric : True
+[p=167    57.8s] CHECK W 1 = 1 (Eisenstein in W=+1) : True
+[p=167    57.8s] CHECK W on CM cells : [8, 7, 14]
+[p=167    57.8s] CHECK W x = U (W P) (W acts on P as on x) : True
+[p=167    57.8s] CHECK <1, x> (photon weight, exact) : 0
+[p=167    57.8s] CHECK S, D, S+, S- rational (n < 61) : True
+[p=167    57.8s] CHECK S = S+ + S- (n < 61) : True
+[p=167    57.8s] CHECK D = S+ - S- (n < 61) : True
+[p=167    57.8s] CHECK <x+, x-> = 0 : 0
+[p=167    57.8s] CHECK first n with D(n) != 0 : 2
+[p=167    57.8s] CHECK S+(n) = S-(n) = 3 a_eta(n) for n < first D != 0 : True
+[p=167    57.8s] CHECK S(n) = 6 a_eta(n): first failure : 3
+[p=167    57.8s] CHECK generic T charpoly squarefree : True
+[p=167    57.8s] CHECK orbit weights rational and >= 0 : True
+[p=167    57.8s] CHECK Eisenstein weight : ['0']
+[p=167    57.8s] CHECK sum of weights (= S(1)) : 6
+[p=167    57.8s] CHECK sum of weights, W=+1 cusp / W=-1 cusp : ['3', '3']
+[p=167    57.8s] CHECK dims W=+1 cusp / W=-1 cusp : [12, 2]
+[p=167    57.8s] CHECK factors with zero weight (dims) : []
+[p=167    57.8s] CHECK W x0 = x0 (trivial row W-fixed) : True
+[p=167    57.8s] CHECK trivial row cusp weights W=+1 / W=-1 : ['390/83', '0']
+[p=167    57.8s] CHECK Brandt factors matched to MS factors (unique T2 poly) : True
+[p=167    57.8s] CHECK W eigenvalue == a_p (Hecke T_p) on every factor : True
+[p=167    57.8s] CHECK W eigenvalue == -AL eigenvalue on every factor : True
+[p=167    57.8s] CHECK theta M(n)_{ab} == (T(n) U)_{ab} on CM cells, n < 30 : True
+[p=167    57.8s] CHECK theta M(n) == T(n) U on control classes, n < 20 : True
+[p=167    57.8s] CHECK theta rows == full-module rows (S, D), n < 61 : True
+[p=167    57.8s] CHECK theta: first n with D != 0 (n0) : 2
+[p=167    57.8s] CHECK theta: S+ = S- = 3 a_eta for all n < n0 : True
+[p=167    57.8s] CHECK theta: S = 6 a_eta first failure : 3
+[p=167    57.8s] CHECK control S(1), D(1) : [1.878224, 1.710024]
+[p=167    57.8s] CHECK control: first n with S_v(n) != 0 besides 1, and D_v(1..5) : [2, [1.710024, 2.804784, -1.09476, 4.398744, 1.25756]]
+[p=167    57.8s] factors (dim, W, weight): [(1, 1, '0'), (2, -1, '3'), (12, 1, '3')]
+[p=167    57.8s] match (dim, W, AL, a_p): [(2, -1, [1], [-1]), (12, 1, [-1], [1])]
+[p=167    57.8s] done
+
+====================================================================================================
+== leta.log (mtime 08:42:57)
+====================================================================================================
+conductor [108, 1, [0, 1]] FE check -72
+zeros gamma <= 41: 42 [2.8216141092351217, 4.540121154488832, 6.1434937428452105, 7.206552300746996]
+check |L(eta,1/2+i gamma_1)| = 6.504023227464574e-17
+done 5.5s
+
+====================================================================================================
+== ss_exact_1013.log (mtime 08:43:02)
+====================================================================================================
+[p=1013     0.3s] H = 85, CM cells [50, 55, 56] (units [2, 2, 2]), window N = 9
+[p=1013    37.4s] Hecke matrices q <= 31 and W = hecke_matrix(p) done
+[p=1013    37.4s] {'W^2 = 1': True, 'W permutation': True, 'W U symmetric (W self-adjoint)': True, 'W T_q = T_q W, q <= 31': True, 'T_q U symmetric': True, 'W 1 = 1 (Eisenstein in W=+1)': True, 'W on CM cells': [50, 56, 55]}
+[p=1013    42.1s] S(n), n<12: [6, 0, 0, 0, 0, 0, -6, 0, 0, -2, -2]
+[p=1013    42.1s] D(n), n<12: [0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4]
+[p=1013    42.1s] S+(n), n<12: [3, 0, 0, 0, 0, 0, -3, 0, 0, 1, 1]
+[p=1013    42.1s] S-(n), n<12: [3, 0, 0, 0, 0, 0, -3, 0, 0, -3, -3]
+[p=1013    43.5s] charpoly(T2+3T3+7T5) factor degrees: [1, 36, 48]
+[p=1013    47.3s] {'W^2 = 1': True, 'W permutation': True, 'W U symmetric (W self-adjoint)': True, 'W T_q = T_q W, q <= 31': True, 'T_q U symmetric': True, 'W 1 = 1 (Eisenstein in W=+1)': True, 'W on CM cells': [50, 56, 55], 'W x = U (W P) (W acts on P as on x)': True, '<1, x> (photon weight, exact)': '0', 'S, D, S+, S- rational (n < 31)': True, 'S = S+ + S- (n < 31)': True, 'D = S+ - S- (n < 31)': True, '<x+, x-> = 0': '0', 'first n with D(n) != 0': 10, 'S+(n) = S-(n) = 3 a_eta(n) for n < first D != 0': True, 'S(n) = 6 a_eta(n): first failure': 10, 'generic T charpoly squarefree': True, 'orbit weights rational and >= 0': True, 'Eisenstein weight': ['0'], 'sum of weights (= S(1))': '6', 'sum of weights, W=+1 cusp / W=-1 cusp': ['3', '3'], 'dims W=+1 cusp / W=-1 cusp': [48, 36], 'factors with zero weight (dims)': [], 'W x0 = x0 (trivial row W-fixed)': True, 'trivial row cusp weights W=+1 / W=-1': ['1464/253', '0']}
+[p=1013    49.3s] modular symbols factors: 2 (2.0s)
+[p=1013    49.3s] matching: True True True
+[p=1013    49.5s] control: support [27, 30, 49, 68], coefficients [-11/20, -29/100, 13/125, 92/125], W(support) [24, 28, 51, 69]; theta pairs 66 to n = 16000
+[p=1013    50.8s] theta series done
+[p=1013    58.7s] CHECK W^2 = 1 : True
+[p=1013    58.7s] CHECK W permutation : True
+[p=1013    58.7s] CHECK W U symmetric (W self-adjoint) : True
+[p=1013    58.7s] CHECK W T_q = T_q W, q <= 31 : True
+[p=1013    58.7s] CHECK T_q U symmetric : True
+[p=1013    58.7s] CHECK W 1 = 1 (Eisenstein in W=+1) : True
+[p=1013    58.7s] CHECK W on CM cells : [50, 56, 55]
+[p=1013    58.7s] CHECK W x = U (W P) (W acts on P as on x) : True
+[p=1013    58.7s] CHECK <1, x> (photon weight, exact) : 0
+[p=1013    58.7s] CHECK S, D, S+, S- rational (n < 31) : True
+[p=1013    58.7s] CHECK S = S+ + S- (n < 31) : True
+[p=1013    58.7s] CHECK D = S+ - S- (n < 31) : True
+[p=1013    58.7s] CHECK <x+, x-> = 0 : 0
+[p=1013    58.7s] CHECK first n with D(n) != 0 : 10
+[p=1013    58.7s] CHECK S+(n) = S-(n) = 3 a_eta(n) for n < first D != 0 : True
+[p=1013    58.7s] CHECK S(n) = 6 a_eta(n): first failure : 10
+[p=1013    58.7s] CHECK generic T charpoly squarefree : True
+[p=1013    58.7s] CHECK orbit weights rational and >= 0 : True
+[p=1013    58.7s] CHECK Eisenstein weight : ['0']
+[p=1013    58.7s] CHECK sum of weights (= S(1)) : 6
+[p=1013    58.7s] CHECK sum of weights, W=+1 cusp / W=-1 cusp : ['3', '3']
+[p=1013    58.7s] CHECK dims W=+1 cusp / W=-1 cusp : [48, 36]
+[p=1013    58.7s] CHECK factors with zero weight (dims) : []
+[p=1013    58.7s] CHECK W x0 = x0 (trivial row W-fixed) : True
+[p=1013    58.7s] CHECK trivial row cusp weights W=+1 / W=-1 : ['1464/253', '0']
+[p=1013    58.7s] CHECK Brandt factors matched to MS factors (unique T2 poly) : True
+[p=1013    58.7s] CHECK W eigenvalue == a_p (Hecke T_p) on every factor : True
+[p=1013    58.7s] CHECK W eigenvalue == -AL eigenvalue on every factor : True
+[p=1013    58.7s] CHECK theta M(n)_{ab} == (T(n) U)_{ab} on CM cells, n < 30 : True
+[p=1013    58.7s] CHECK theta M(n) == T(n) U on control classes, n < 20 : True
+[p=1013    58.7s] CHECK theta rows == full-module rows (S, D), n < 31 : True
+[p=1013    58.7s] CHECK theta: first n with D != 0 (n0) : 10
+[p=1013    58.7s] CHECK theta: S+ = S- = 3 a_eta for all n < n0 : True
+[p=1013    58.7s] CHECK theta: S = 6 a_eta first failure : 10
+[p=1013    58.7s] CHECK control S(1), D(1) : [1.878224, 0.0]
+[p=1013    58.7s] CHECK control: first n with S_v(n) != 0 besides 1, and D_v(1..5) : [2, [0.0, 0.659632, 0.7732, -1.6192, 1.083392]]
+[p=1013    58.7s] factors (dim, W, weight): [(1, 1, '0'), (36, -1, '3'), (48, 1, '3')]
+[p=1013    58.7s] match (dim, W, AL, a_p): [(36, -1, [1], [-1]), (48, 1, [-1], [1])]
+[p=1013    58.7s] done
+
+====================================================================================================
+== signal_1013.log (mtime 08:48:09)
+====================================================================================================
+[p=1013    0.4s] window[2,N] row   : exponent T=0 +0.447 | median T>=3 +0.255 (IQR +0.003..+0.431) | maxR(1/2) 0.5654 (0.4) 0.7043 (0.3) 0.8774 | |s - s_L|/|s_L| max 4.59e+00 median 4.39e-01
+[p=1013    0.4s] window[2,N] plus  : exponent T=0 +1.046 | median T>=3 +0.300 (IQR +0.041..+0.440) | maxR(1/2) 0.6339 (0.4) 0.7897 (0.3) 0.9838 | |s - s_L|/|s_L| max 1.07e+01 median 5.71e-01
+[p=1013    0.4s] window[2,N] minus : exponent T=0 +1.065 | median T>=3 +0.256 (IQR +0.112..+0.458) | maxR(1/2) 0.6561 (0.4) 0.8173 (0.3) 1.0182 | |s - s_L|/|s_L| max 7.79e+00 median 7.74e-01
+[p=1013    0.4s] window[2,N] L     : exponent T=0 +0.444 | median T>=3 +0.191 (IQR -0.054..+0.357) | maxR(1/2) 0.4674 (0.4) 0.5822 (0.3) 0.7253 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=1013    0.4s] window[2,N] crow  : exponent T=0 -0.091 | median T>=3 +0.346 (IQR +0.174..+0.534) | maxR(1/2) 0.6135 (0.4) 0.7642 (0.3) 0.9520 | |s - s_L|/|s_L| max 8.68e+00 median 1.18e+00
+[p=1013    0.4s] window[2,N] cplus : exponent T=0 +2.650 | median T>=3 +0.345 (IQR +0.089..+0.515) | maxR(1/2) 0.5859 (0.4) 0.7299 (0.3) 0.9093 | |s - s_L|/|s_L| max 9.52e+00 median 1.05e+00
+[p=1013    0.4s] window[2,N] cminus: exponent T=0 +1.060 | median T>=3 +0.524 (IQR +0.364..+0.793) | maxR(1/2) 1.0510 (0.4) 1.3092 (0.3) 1.6309 | |s - s_L|/|s_L| max 1.80e+01 median 1.70e+00
+[p=1013    0.4s] window[2,N] exponent(S+) - exponent(S-) over T >= 3: median +0.0168, max |.| 1.5844
+[p=1013    0.4s] window[2,N] inverse_window: mu+ = mu- = mu_L for n < n0 = 10: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 10
+[p=1013    2.1s] beyond[9,100] row   : exponent T=0 +0.121 | median T>=3 +0.699 (IQR +0.480..+0.987) | maxR(1/2) 1.3095 (0.4) 2.0754 (0.3) 3.2893 | |s - s_L|/|s_L| max 2.84e+02 median 2.35e+00
+[p=1013    2.1s] beyond[9,100] plus  : exponent T=0 +0.010 | median T>=3 +0.876 (IQR +0.536..+1.191) | maxR(1/2) 2.4540 (0.4) 3.8893 (0.3) 6.1641 | |s - s_L|/|s_L| max 2.92e+02 median 3.88e+00
+[p=1013    2.1s] beyond[9,100] minus : exponent T=0 +0.986 | median T>=3 +0.935 (IQR +0.585..+1.186) | maxR(1/2) 2.6188 (0.4) 4.1505 (0.3) 6.5781 | |s - s_L|/|s_L| max 4.85e+02 median 5.31e+00
+[p=1013    2.1s] beyond[9,100] L     : exponent T=0 +0.120 | median T>=3 +0.576 (IQR +0.189..+0.800) | maxR(1/2) 0.6963 (0.4) 1.1035 (0.3) 1.7489 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=1013    2.1s] beyond[9,100] crow  : exponent T=0 +0.371 | median T>=3 +0.914 (IQR +0.686..+1.119) | maxR(1/2) 1.6880 (0.4) 2.6752 (0.3) 4.2400 | |s - s_L|/|s_L| max 4.77e+02 median 3.80e+00
+[p=1013    2.1s] beyond[9,100] cplus : exponent T=0 +1.179 | median T>=3 +0.993 (IQR +0.676..+1.195) | maxR(1/2) 2.8332 (0.4) 4.4903 (0.3) 7.1167 | |s - s_L|/|s_L| max 1.35e+02 median 4.65e+00
+[p=1013    2.1s] beyond[9,100] cminus: exponent T=0 +0.983 | median T>=3 +0.911 (IQR +0.680..+1.132) | maxR(1/2) 2.5860 (0.4) 4.0986 (0.3) 6.4958 | |s - s_L|/|s_L| max 1.05e+03 median 5.94e+00
+[p=1013    2.1s] beyond[9,100] exponent(S+) - exponent(S-) over T >= 3: median -0.0279, max |.| 1.4921
+[p=1013    2.1s] beyond[9,100] inverse_window: mu+ = mu- = mu_L for n < n0 = 10: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 10
+[p=1013    2.1s] done
+
+====================================================================================================
+== signal_5003.log (mtime 08:48:12)
+====================================================================================================
+[p=5003    1.0s] window[2,N] row   : exponent T=0 +0.284 | median T>=3 +0.337 (IQR +0.151..+0.423) | maxR(1/2) 0.5866 (0.4) 0.8602 (0.3) 1.2615 | |s - s_L|/|s_L| max 4.27e+01 median 3.80e-01
+[p=5003    1.0s] window[2,N] plus  : exponent T=0 +1.009 | median T>=3 +0.231 (IQR -0.004..+0.452) | maxR(1/2) 0.5264 (0.4) 0.7719 (0.3) 1.1320 | |s - s_L|/|s_L| max 4.22e+01 median 8.23e-01
+[p=5003    1.0s] window[2,N] minus : exponent T=0 +1.057 | median T>=3 +0.359 (IQR +0.114..+0.538) | maxR(1/2) 0.7206 (0.4) 1.0568 (0.3) 1.5497 | |s - s_L|/|s_L| max 6.21e+01 median 1.03e+00
+[p=5003    1.0s] window[2,N] L     : exponent T=0 +0.284 | median T>=3 +0.289 (IQR +0.052..+0.433) | maxR(1/2) 0.6156 (0.4) 0.9028 (0.3) 1.3239 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=5003    1.0s] window[2,N] exponent(S+) - exponent(S-) over T >= 3: median -0.1343, max |.| 1.1951
+[p=5003    1.0s] window[2,N] inverse_window: mu+ = mu- = mu_L for n < n0 = 47: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 47
+[p=5003    1.0s] done
+
+====================================================================================================
+== signal_20021.log (mtime 08:48:38)
+====================================================================================================
+[p=20021    2.1s] window[2,N] row   : exponent T=0 +0.198 | median T>=3 +0.407 (IQR +0.245..+0.523) | maxR(1/2) 0.7024 (0.4) 1.1838 (0.3) 1.9953 | |s - s_L|/|s_L| max 7.05e+00 median 8.72e-02
+[p=20021    2.1s] window[2,N] plus  : exponent T=0 +0.992 | median T>=3 +0.436 (IQR +0.279..+0.619) | maxR(1/2) 0.9480 (0.4) 1.5977 (0.3) 2.6929 | |s - s_L|/|s_L| max 3.21e+01 median 1.21e+00
+[p=20021    2.1s] window[2,N] minus : exponent T=0 +1.039 | median T>=3 +0.463 (IQR +0.223..+0.594) | maxR(1/2) 0.9656 (0.4) 1.6274 (0.3) 2.7429 | |s - s_L|/|s_L| max 2.63e+01 median 1.30e+00
+[p=20021    2.1s] window[2,N] L     : exponent T=0 +0.198 | median T>=3 +0.404 (IQR +0.223..+0.530) | maxR(1/2) 0.7425 (0.4) 1.2515 (0.3) 2.1093 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=20021    2.1s] window[2,N] exponent(S+) - exponent(S-) over T >= 3: median -0.0045, max |.| 0.6626
+[p=20021    2.1s] window[2,N] inverse_window: mu+ = mu- = mu_L for n < n0 = 186: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 186
+[p=20021    2.1s] done
+
+====================================================================================================
+== signal_50021.log (mtime 08:48:45)
+====================================================================================================
+[p=50021    4.9s] window[2,N] row   : exponent T=0 +0.158 | median T>=3 +0.468 (IQR +0.317..+0.523) | maxR(1/2) 0.7758 (0.4) 1.4331 (0.3) 2.6475 | |s - s_L|/|s_L| max 8.56e+00 median 2.57e-03
+[p=50021    4.9s] window[2,N] plus  : exponent T=0 +0.990 | median T>=3 +0.526 (IQR +0.418..+0.610) | maxR(1/2) 1.3292 (0.4) 2.4555 (0.3) 4.5363 | |s - s_L|/|s_L| max 6.13e+01 median 1.56e+00
+[p=50021    4.9s] window[2,N] minus : exponent T=0 +1.026 | median T>=3 +0.521 (IQR +0.420..+0.626) | maxR(1/2) 1.3772 (0.4) 2.5442 (0.3) 4.7002 | |s - s_L|/|s_L| max 6.13e+01 median 1.25e+00
+[p=50021    4.9s] window[2,N] L     : exponent T=0 +0.158 | median T>=3 +0.469 (IQR +0.316..+0.517) | maxR(1/2) 0.7791 (0.4) 1.4394 (0.3) 2.6591 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=50021    4.9s] window[2,N] exponent(S+) - exponent(S-) over T >= 3: median -0.0046, max |.| 0.3931
+[p=50021    4.9s] window[2,N] inverse_window: mu+ = mu- = mu_L for n < n0 = 464: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 464
+[p=50021    4.9s] done
+
+====================================================================================================
+== signal_167.log (mtime 08:48:49)
+====================================================================================================
+[p=167    2.0s] beyond[2,100] row   : exponent T=0 +0.216 | median T>=3 +0.880 (IQR +0.772..+1.002) | maxR(1/2) 3.1992 (0.4) 5.0704 (0.3) 8.0360 | |s - s_L|/|s_L| max 6.05e+02 median 7.05e+00
+[p=167    2.0s] beyond[2,100] plus  : exponent T=0 +0.152 | median T>=3 +0.944 (IQR +0.735..+1.186) | maxR(1/2) 4.7297 (0.4) 7.4961 (0.3) 11.8806 | |s - s_L|/|s_L| max 5.41e+02 median 1.03e+01
+[p=167    2.0s] beyond[2,100] minus : exponent T=0 +1.056 | median T>=3 +0.954 (IQR +0.755..+1.120) | maxR(1/2) 4.5512 (0.4) 7.2132 (0.3) 11.4322 | |s - s_L|/|s_L| max 2.49e+02 median 1.18e+01
+[p=167    2.0s] beyond[2,100] L     : exponent T=0 +0.231 | median T>=3 +0.388 (IQR +0.153..+0.517) | maxR(1/2) 0.6963 (0.4) 1.1035 (0.3) 1.7489 | |s - s_L|/|s_L| max 0.00e+00 median 0.00e+00
+[p=167    2.0s] beyond[2,100] crow  : exponent T=0 +0.108 | median T>=3 +0.874 (IQR +0.684..+1.037) | maxR(1/2) 3.9482 (0.4) 6.2575 (0.3) 9.9175 | |s - s_L|/|s_L| max 5.86e+02 median 9.60e+00
+[p=167    2.0s] beyond[2,100] cplus : exponent T=0 +0.121 | median T>=3 +0.899 (IQR +0.695..+1.055) | maxR(1/2) 4.6736 (0.4) 7.4072 (0.3) 11.7396 | |s - s_L|/|s_L| max 5.79e+02 median 1.05e+01
+[p=167    2.0s] beyond[2,100] cminus: exponent T=0 +1.056 | median T>=3 +0.941 (IQR +0.712..+1.121) | maxR(1/2) 3.2522 (0.4) 5.1544 (0.3) 8.1692 | |s - s_L|/|s_L| max 8.38e+02 median 1.05e+01
+[p=167    2.0s] beyond[2,100] exponent(S+) - exponent(S-) over T >= 3: median +0.0695, max |.| 1.0019
+[p=167    2.0s] beyond[2,100] inverse_window: mu+ = mu- = mu_L for n < n0 = 2: max dev 0.0e+00, 0.0e+00; first n with |mu+ - mu_L| > 1e-9: 2
+[p=167    2.0s] done
+
+====================================================================================================
+== run_z1013c.out (mtime 08:49:44)
+====================================================================================================
+[p=1013     0.0s] window N = 9, first D != 0 at n0 = 10, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=1013    11.3s] crow: grid zeros 51 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 49.0000 (max step 0.04), found 49: on Re s=1 0, off 49; Re range [np.float64(0.14575944543253355), np.float64(1.0116480222984423)]
+[p=1013    24.1s] crow: min_t d/dt arg Lambda(1+it) on (0,40] = -84.62 at t = 15.215; zeros with Re >= 1: 1 [(np.float64(1.0116480222984423), np.float64(15.21444286295585))]
+[p=1013    24.1s] crow: done in 24.1s
+[p=1013    74.2s] cplus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 4.7e-11, eps=-1: 1.8e+00
+[p=1013    84.9s] cplus: grid zeros 56 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 0.02), found 55: on Re s=1 55, off 0; Re range [np.float64(0.999999999999998), np.float64(1.0000000000000016)]
+[p=1013    92.0s] cplus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (9.732764378424857+0j); line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013    92.0s] cplus: done in 67.9s
+[p=1013   124.8s] cminus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 3.1e-08
+[p=1013   136.4s] cminus: grid zeros 55 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 1.33), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999979), np.float64(1.0000000000000042)]
+[p=1013   143.0s] cminus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013   143.0s] cminus: done in 50.9s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/ss_zeros.py", line 86, in <module>
+    rec["fe"] = {str(k): v for k, v in fe_check(name, base, (1, -1)).items()}
+                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/ss_zeros.py", line 54, in fe_check
+    a = fz.lam_mp(d, s, A=1.0, dps=dps); b = fz.lam_mp(d, s, A=1.3, dps=dps)
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/fz_common.py", line 221, in lam_mp
+    G0, sg = d["G0"], d["sig"]
+             ~^^^^^^
+KeyError: 'G0'
+
+====================================================================================================
+== run_z167.out (mtime 08:50:04)
+====================================================================================================
+[p=167     0.0s] window N = 1, first D != 0 at n0 = 2, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=167     9.7s] row: grid zeros 40 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 39.0000 (max step 0.13), found 39: on Re s=1 0, off 39; Re range [np.float64(0.5370148901107138), np.float64(1.0948037759643001)]
+[p=167    21.2s] row: min_t d/dt arg Lambda(1+it) on (0,40] = -80.26 at t = 38.525; zeros with Re >= 1: 6 [(np.float64(1.0641859166859162), np.float64(15.355420604164019)), (np.float64(1.0389106086998736), np.float64(20.100069186574718)), (np.float64(1.0227500364526816), np.float64(24.802287082150702)), (np.float64(1.0948037759643001), np.float64(29.713087603755344)), (np.float64(1.0332845842317793), np.float64(33.910918624215164)), (np.float64(1.0122001910793177), np.float64(38.5256286353212))]
+[p=167    21.2s] row: done in 21.2s
+[p=167    40.3s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 2.8e-17, eps=-1: 1.9e+00
+[p=167    49.2s] plus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 44.0000 (max step 0.07), found 44: on Re s=1 44, off 0; Re range [np.float64(0.9999999999999901), np.float64(1.000000000000002)]
+[p=167    55.7s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (11.432379663979248+0j); line zeros on (0,40]: 44; smooth count theta(40)/pi+1 = 44.7
+[p=167    55.7s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 44; sector front (first zero with |dev| > tol) 1e-6: 2.364015139953362, 1e-3: 2.364015139953362, 1e-2: 2.364015139953362; first devs ['2.36:2.1e-01', '3.79:4.0e-02', '4.97:-1.8e-01', '6.33:-1.1e-01', '7.63:8.6e-02', '8.75:-1.1e-02']
+[p=167    55.7s] plus: distance of line zeros to nearest gamma_eta: median 0.213, min 0.003 (mean spacing of sector zeros 0.909)
+[p=167    55.7s] plus: done in 34.5s
+[p=167    75.2s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 1.6e-17
+[p=167    84.6s] minus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 1.33), found 43: on Re s=1 43, off 0; Re range [np.float64(0.9999999999999976), np.float64(1.0000000000000047)]
+[p=167    90.8s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167    90.8s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 43; sector front (first zero with |dev| > tol) 1e-6: 2.85996257120729, 1e-3: 2.85996257120729, 1e-2: 2.85996257120729; first devs ['2.86:-5.9e-02', '4.34:-1.6e-01', '6.12:2.0e-01', '7.15:1.3e-01', '8.32:8.2e-02', '9.27:-4.7e-02']
+[p=167    90.8s] minus: distance of line zeros to nearest gamma_eta: median 0.190, min 0.010 (mean spacing of sector zeros 0.930)
+[p=167    90.8s] minus: done in 35.1s
+[p=167    98.9s] crow: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 0.16), found 43: on Re s=1 0, off 43; Re range [np.float64(0.9596961624342265), np.float64(1.0012897877875484)]
+[p=167   104.5s] crow: min_t d/dt arg Lambda(1+it) on (0,40] = -2453 at t = 17.083; zeros with Re >= 1: 2 [(np.float64(1.0003860612442492), np.float64(17.08309133259016)), (np.float64(1.0012897877875484), np.float64(37.20094693297154))]
+[p=167   104.6s] crow: done in 13.7s
+[p=167   115.1s] cplus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 5.5e-09, eps=-1: 1.9e+00
+[p=167   122.2s] cplus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 0.16), found 43: on Re s=1 43, off 0; Re range [np.float64(0.999999999999997), np.float64(1.0000000000000033)]
+[p=167   128.6s] cplus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (7.01201668941847+0j); line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167   128.6s] cplus: done in 24.0s
+[p=167   150.6s] cminus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 1.5e-07
+[p=167   158.4s] cminus: grid zeros 44 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 1.33), found 43: on Re s=1 43, off 0; Re range [np.float64(0.9999999999999967), np.float64(1.0000000000000027)]
+[p=167   163.2s] cminus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167   163.3s] cminus: done in 34.6s
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/ss_zeros.py", line 86, in <module>
+    rec["fe"] = {str(k): v for k, v in fe_check(name, base, (1, -1)).items()}
+                                       ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/ss_zeros.py", line 54, in fe_check
+    a = fz.lam_mp(d, s, A=1.0, dps=dps); b = fz.lam_mp(d, s, A=1.3, dps=dps)
+  File "/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_sector_split/fz_common.py", line 221, in lam_mp
+    G0, sg = d["G0"], d["sig"]
+             ~^^^^^^
+KeyError: 'G0'
+
+====================================================================================================
+== zeros_5003.log (mtime 08:51:56)
+====================================================================================================
+[p=5003     0.0s] window N = 46, first D != 0 at n0 = 47, NMAX = 7560; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=5003    12.8s] row: grid zeros 39 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 39.0000 (max step 0.02), found 39: on Re s=1 0, off 39; Re range [np.float64(0.3872486548426797), np.float64(0.7160009894879041)]
+[p=5003    26.8s] row: min_t d/dt arg Lambda(1+it) on (0,40] = 2.276 at t = 0.001; zeros with Re >= 1: 0 []
+[p=5003    26.8s] row: done in 26.7s
+[p=5003   125.0s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e-17, eps=-1: 1.6e+00
+[p=5003   137.7s] plus: grid zeros 66 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 65.0000 (max step 0.05), found 65: on Re s=1 65, off 0; Re range [np.float64(0.9999999999999989), np.float64(1.000000000000002)]
+[p=5003   146.3s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (55.02047317573604+0j); line zeros on (0,40]: 65; smooth count theta(40)/pi+1 = 66.3
+[p=5003   146.3s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 65; sector front (first zero with |dev| > tol) 1e-6: 0.6875748983937299, 1e-3: 5.341818176332176, 1e-2: 25.199388823239666; first devs ['0.69:-2.3e-05', '1.97:5.8e-05', '2.86:-1.5e-04', '3.72:3.2e-04', '4.54:-6.3e-04', '5.34:1.2e-03']
+[p=5003   146.3s] plus: distance of line zeros to nearest gamma_eta: median 0.188, min 0.002 (mean spacing of sector zeros 0.615)
+[p=5003   146.3s] plus: done in 119.5s
+[p=5003   256.0s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.2e+00, eps=-1: 2.8e-17
+[p=5003   268.0s] minus: grid zeros 65 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 65.0000 (max step 1.33), found 65: on Re s=1 65, off 0; Re range [np.float64(0.9999999999999982), np.float64(1.000000000000002)]
+[p=5003   275.4s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 65; smooth count theta(40)/pi+1 = 66.3
+[p=5003   275.4s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 65; sector front (first zero with |dev| > tol) 1e-6: 5.767445325761914, 1e-3: 11.95272288594569, 1e-2: 15.659607452043222; first devs ['1.36:-2.7e-07', '2.48:-2.1e-07', '3.25:-3.4e-07', '4.17:-2.2e-07', '4.91:3.4e-07', '5.77:-3.9e-06']
+[p=5003   275.4s] minus: distance of line zeros to nearest gamma_eta: median 0.256, min 0.021 (mean spacing of sector zeros 0.615)
+[p=5003   275.4s] minus: done in 129.1s
+[p=5003   275.4s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 65, B 65; failures 0, first at None; min gap/mean spacing 0.735 at t = 29.560; failure heights []
+[p=5003   275.4s] done
+
+====================================================================================================
+== ctrl_1013.log (mtime 08:51:56)
+====================================================================================================
+[p=1013     0.7s] H = 85, right ideals done
+[p=1013     0.9s] seed 0: support [3, 4, 23, 57, 73, 83] (W-fixed 1), sector masses 5.9285 / 4.9556
+[p=1013     0.9s] seed 1: support [16, 23, 38, 42, 77, 80] (W-fixed 3), sector masses 5.3926 / 2.1787
+[p=1013     0.9s] seed 2: support [0, 13, 18, 19, 52, 59] (W-fixed 1), sector masses 4.2865 / 4.2849
+[p=1013     0.9s] seed 3: support [21, 26, 36, 51, 82, 83] (W-fixed 2), sector masses 4.7904 / 4.0172
+[p=1013     0.9s] seed 4: support [11, 30, 54, 58, 71, 82] (W-fixed 1), sector masses 5.0630 / 4.5673
+[p=1013     0.9s] seed 5: support [13, 26, 39, 65, 72, 73] (W-fixed 0), sector masses 6.9818 / 6.9818
+[p=1013     0.9s] theta pairs: 353 to n = 4000
+[p=1013     5.1s] theta done
+[p=1013     5.1s] seed 0 raw: S(1) = 10.8840, D(1) = 9.7290e-01, S(2..4) = [ 0.      1.3097 10.884 ], D(2..4) = [-0.4733  4.9216  2.2826]
+[p=1013     5.1s] seed 0 bal: S(1) = 2.0000, D(1) = 1.9082e-16, S(2..4) = [0.0078 0.1611 1.9783], D(2..4) = [-0.0877  0.89    0.2426]
+[p=1013     5.1s] seed 1 raw: S(1) = 7.5712, D(1) = 3.2139e+00, S(2..4) = [0.     0.7663 8.6304], D(2..4) = [0.     3.7877 6.8721]
+[p=1013     5.1s] seed 1 bal: S(1) = 2.0000, D(1) = -2.6368e-16, S(2..4) = [ 0.     -0.2712  1.8409], D(2..4) = [0.     1.1157 1.0339]
+[p=1013     5.1s] seed 2 raw: S(1) = 8.5714, D(1) = 1.5323e-03, S(2..4) = [ 1.5000e-03 -3.7682e+00  8.5714e+00], D(2..4) = [2.1535 3.6698 0.1816]
+[p=1013     5.1s] seed 2 bal: S(1) = 2.0000, D(1) = -4.6010e-16, S(2..4) = [ 3.000e-04 -8.794e-01  2.000e+00], D(2..4) = [0.5025 0.8565 0.042 ]
+[p=1013     5.1s] seed 3 raw: S(1) = 8.8076, D(1) = 7.7323e-01, S(2..4) = [ 0.0126  0.     10.3297], D(2..4) = [6.0243 2.7129 0.7858]
+[p=1013     5.1s] seed 3 bal: S(1) = 2.0000, D(1) = 4.8572e-17, S(2..4) = [-0.1181 -0.0545  2.3481], D(2..4) = [ 1.3783  0.6208 -0.0277]
+[p=1013     5.2s] seed 4 raw: S(1) = 9.6304, D(1) = 4.9570e-01, S(2..4) = [ 0.9914 -6.7301  9.1666], D(2..4) = [0.9953 2.249  3.0562]
+[p=1013     5.2s] seed 4 bal: S(1) = 2.0000, D(1) = 3.8708e-16, S(2..4) = [ 0.1958 -1.4255  1.876 ], D(2..4) = [0.1966 0.5404 0.5381]
+[p=1013     5.2s] seed 5 raw: S(1) = 13.9636, D(1) = 0.0000e+00, S(2..4) = [ 0.     -4.3731  6.2783], D(2..4) = [ 9.6849  7.1543 -5.5991]
+[p=1013     5.2s] seed 5 bal: S(1) = 2.0000, D(1) = 0.0000e+00, S(2..4) = [ 0.     -0.6264  0.8992], D(2..4) = [ 1.3872  1.0247 -0.802 ]
+[p=1013     5.2s] done
+
+====================================================================================================
+== ctrl_5003.log (mtime 08:52:17)
+====================================================================================================
+[p=5003     3.1s] H = 418, right ideals done
+[p=5003     3.4s] seed 0: support [1, 165, 254, 281, 308, 319] (W-fixed 1), sector masses 5.6882 / 3.5407
+[p=5003     3.4s] seed 1: support [47, 64, 111, 176, 355, 408] (W-fixed 0), sector masses 1.9740 / 1.9740
+[p=5003     3.4s] seed 2: support [39, 174, 194, 319, 328, 335] (W-fixed 0), sector masses 3.6583 / 3.6583
+[p=5003     3.4s] theta pairs: 219 to n = 8000
+[p=5003     6.3s] theta done
+[p=5003     6.3s] seed 0 raw: S(1) = 9.2288, D(1) = 2.1475e+00, S(2..4) = [ 1.4285  0.     11.3763], D(2..4) = [0.3313 1.1525 5.7236]
+[p=5003     6.3s] seed 0 bal: S(1) = 2.0000, D(1) = -1.5613e-17, S(2..4) = [ 0.3096 -0.0614  2.3014], D(2..4) = [-3.000e-04  2.641e-01  7.048e-01]
+[p=5003     6.3s] seed 1 raw: S(1) = 3.9480, D(1) = 0.0000e+00, S(2..4) = [0.    0.    3.948], D(2..4) = [0. 0. 0.]
+[p=5003     6.3s] seed 1 bal: S(1) = 2.0000, D(1) = 0.0000e+00, S(2..4) = [0. 0. 2.], D(2..4) = [0. 0. 0.]
+[p=5003     6.3s] seed 2 raw: S(1) = 7.3167, D(1) = 0.0000e+00, S(2..4) = [0.     0.     7.3167], D(2..4) = [ 5.2289  0.     -0.3799]
+[p=5003     6.3s] seed 2 bal: S(1) = 2.0000, D(1) = 0.0000e+00, S(2..4) = [0. 0. 2.], D(2..4) = [ 1.4293  0.     -0.1038]
+[p=5003     6.3s] done
+
+====================================================================================================
+== eigen_167.log (mtime 08:53:45)
+====================================================================================================
+p: 167
+H: 15
+eig_offdiag: 3.4952638236627126e-13
+W_offdiag: 5.687235770074076e-16
+W_eigs_pm1: 1.6653345369377348e-15
+eis_lambda2: 3.0000000000000004
+eis_W: 0.9999999999999998
+eis_weight: 2.105842118866392e-33
+sum_w: 6.000000000000001
+sum_w_plus: 2.999999999999999
+sum_w_minus: 3.0000000000000018
+dim_plus: 12
+dim_minus: 2
+min_w: 0.0021920363210534677
+n_w_below_1em10: 0
+triv_w_plus: 4.69879518072289
+triv_w_minus: 4.7336053628989925e-31
+triv_max_w_minus: 4.55373226291404e-31
+deligne_max: 0.9712726318939695
+n_checked: 3298
+max_rel_dev_sectors: 6.905602167182923e-13
+QMAX: 47
+NM: 16000
+w_plus_sorted_top: [0.8008523968382489, 0.779083495388322, 0.6847605865860056, 0.17833001776033325, 0.1701102532994874, 0.16664272304786595]
+w_minus_sorted_top: [2.170820393249939, 0.829179606750063]
+
+====================================================================================================
+== eigen_1013.log (mtime 08:53:47)
+====================================================================================================
+p: 1013
+H: 85
+eig_offdiag: 2.2239987629291136e-12
+W_offdiag: 7.00223084200164e-14
+W_eigs_pm1: 2.6645352591003757e-15
+eis_lambda2: 2.9999999999999885
+eis_W: 1.0000000000000007
+eis_weight: 7.703719777548943e-34
+sum_w: 6.000000000000002
+sum_w_plus: 3.0
+sum_w_minus: 3.0000000000000018
+dim_plus: 48
+dim_minus: 36
+min_w: 1.0222180074433058e-06
+n_w_below_1em10: 0
+triv_w_plus: 5.786561264822133
+triv_w_minus: 1.7610263682434685e-27
+triv_max_w_minus: 7.916476778929695e-28
+deligne_max: 0.995383543458834
+n_checked: 3298
+max_rel_dev_sectors: 5.508073727264341e-13
+QMAX: 47
+NM: 16000
+w_plus_sorted_top: [0.3728721332553959, 0.3534539487669847, 0.2884744856682411, 0.2264688114619306, 0.1786137103164898, 0.17405712640452065]
+w_minus_sorted_top: [0.3950222443960726, 0.3100269767778384, 0.29625629058045755, 0.2593850290828605, 0.23431045370451062, 0.1389561840659693]
+
+====================================================================================================
+== eigen_5003.log (mtime 08:53:52)
+====================================================================================================
+p: 5003
+H: 418
+eig_offdiag: 9.951053643660265e-11
+W_offdiag: 1.558614857046498e-11
+W_eigs_pm1: 3.9968028886505635e-15
+eis_lambda2: 3.0000000000000355
+eis_W: 0.9999999999999993
+eis_weight: 1.311981996715473e-29
+sum_w: 6.000000000000001
+sum_w_plus: 3.000000000000001
+sum_w_minus: 3.0
+dim_plus: 223
+dim_minus: 194
+min_w: 3.574453754409798e-30
+n_w_below_1em10: 3
+triv_w_plus: 5.956817273090768
+triv_w_minus: 3.4291816305489005e-24
+triv_max_w_minus: 2.8930935300195096e-24
+deligne_max: 0.9993208557175647
+n_checked: 1936
+max_rel_dev_sectors: 2.694953520191286e-12
+QMAX: 43
+NM: 7560
+w_plus_sorted_top: [0.13937239497138962, 0.11554038745234603, 0.0954990662584669, 0.08964596123117229, 0.08357579526902831, 0.07888635766232999]
+w_minus_sorted_top: [0.15320331704009402, 0.11114356309485318, 0.10521653258912003, 0.10284129163523809, 0.08162001074315853, 0.0798700659134313]
+
+====================================================================================================
+== ctrlz_5003.log (mtime 08:54:51)
+====================================================================================================
+[p=5003    24.2s] seed 0 raw (D(1)/S(1) = +0.233, W-fixed in support 1): Lambda_S zeros in box 65, Re quartiles ['0.693', '0.833', '0.867', '0.897', '0.948'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 0.811 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003    47.0s] seed 0 bal (D(1)/S(1) = -0.000, W-fixed in support 1): Lambda_S zeros in box 55, Re quartiles ['0.403', '0.704', '0.803', '0.860', '0.934'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 1.3 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003    70.2s] seed 1 raw (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 51, Re quartiles ['0.091', '0.694', '0.780', '0.813', '0.888'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 1.59 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003    91.9s] seed 1 bal (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 51, Re quartiles ['0.091', '0.694', '0.780', '0.813', '0.888'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 1.59 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003   113.1s] seed 2 raw (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 61, Re quartiles ['0.708', '0.877', '0.903', '0.913', '0.953'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 1.04 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003   134.8s] seed 2 bal (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 61, Re quartiles ['0.708', '0.877', '0.903', '0.913', '0.953'], Re>=1: 0; line: Re-zeros 65, Im-zeros 65, interlacing failures 0 (first None); min d/dt arg 1.04 (frac <0: 0.000); sectors in box (all/on line): + (65, 65), - (65, 65)
+[p=5003   134.8s] done
+
+====================================================================================================
+== ctrlz_1013.log (mtime 08:56:11)
+====================================================================================================
+[p=1013    20.1s] seed 0 raw (D(1)/S(1) = +0.089, W-fixed in support 1): Lambda_S zeros in box 56, Re quartiles ['0.042', '0.687', '0.769', '0.867', '0.967'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 0.984 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013    39.5s] seed 0 bal (D(1)/S(1) = +0.000, W-fixed in support 1): Lambda_S zeros in box 49, Re quartiles ['0.353', '0.652', '0.776', '0.862', '0.971'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 1.18 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013    60.0s] seed 1 raw (D(1)/S(1) = +0.424, W-fixed in support 3): Lambda_S zeros in box 55, Re quartiles ['0.739', '0.883', '0.909', '0.944', '0.973'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 0.417 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013    78.1s] seed 1 bal (D(1)/S(1) = -0.000, W-fixed in support 3): Lambda_S zeros in box 48, Re quartiles ['0.217', '0.694', '0.809', '0.884', '0.963'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 1.03 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013    96.5s] seed 2 raw (D(1)/S(1) = +0.000, W-fixed in support 1): Lambda_S zeros in box 48, Re quartiles ['0.118', '0.750', '0.812', '0.882', '0.946'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 0.983 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   113.8s] seed 2 bal (D(1)/S(1) = -0.000, W-fixed in support 1): Lambda_S zeros in box 49, Re quartiles ['0.001', '0.749', '0.806', '0.882', '0.946'], Re>=1: 0; line: Re-zeros 55, Im-zeros 55, interlacing failures 0 (first None); min d/dt arg 0.983 (frac <0: 0.000); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   131.6s] seed 3 raw (D(1)/S(1) = +0.088, W-fixed in support 2): Lambda_S zeros in box 51, Re quartiles ['0.507', '0.819', '0.888', '0.928', '1.029'], Re>=1: 2; line: Re-zeros 55, Im-zeros 55, interlacing failures 4 (first 24.72); min d/dt arg -130 (frac <0: 0.011); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   148.7s] seed 3 bal (D(1)/S(1) = +0.000, W-fixed in support 2): Lambda_S zeros in box 51, Re quartiles ['0.599', '0.829', '0.877', '0.923', '1.029'], Re>=1: 2; line: Re-zeros 55, Im-zeros 55, interlacing failures 4 (first 24.72); min d/dt arg -126 (frac <0: 0.011); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   165.8s] seed 4 raw (D(1)/S(1) = +0.051, W-fixed in support 1): Lambda_S zeros in box 48, Re quartiles ['0.117', '0.757', '0.874', '0.924', '1.014'], Re>=1: 1; line: Re-zeros 55, Im-zeros 55, interlacing failures 2 (first 37.79); min d/dt arg -69.8 (frac <0: 0.005); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   181.6s] seed 4 bal (D(1)/S(1) = +0.000, W-fixed in support 1): Lambda_S zeros in box 43, Re quartiles ['0.326', '0.825', '0.875', '0.939', '1.014'], Re>=1: 1; line: Re-zeros 55, Im-zeros 55, interlacing failures 2 (first 37.79); min d/dt arg -69.8 (frac <0: 0.005); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   198.1s] seed 5 raw (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 51, Re quartiles ['0.463', '0.819', '0.882', '0.929', '1.031'], Re>=1: 2; line: Re-zeros 55, Im-zeros 55, interlacing failures 4 (first 15.14); min d/dt arg -545 (frac <0: 0.010); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   214.8s] seed 5 bal (D(1)/S(1) = +0.000, W-fixed in support 0): Lambda_S zeros in box 51, Re quartiles ['0.463', '0.819', '0.882', '0.929', '1.031'], Re>=1: 2; line: Re-zeros 55, Im-zeros 55, interlacing failures 4 (first 15.14); min d/dt arg -545 (frac <0: 0.010); sectors in box (all/on line): + (55, 55), - (55, 55)
+[p=1013   214.8s] done
+
+====================================================================================================
+== run_z167b.out (mtime 08:56:59)
+====================================================================================================
+[p=167     0.0s] window N = 1, first D != 0 at n0 = 2, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=167    19.6s] triv: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 7.6e-09, eps=-1: 1.8e+00
+[p=167    29.3s] triv: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 44.0000 (max step 0.02), found 44: on Re s=1 44, off 0; Re range [np.float64(0.9999999999999984), np.float64(1.0000000000000038)]
+[p=167    34.4s] triv: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (14.233761950677497+0j); line zeros on (0,40]: 44; smooth count theta(40)/pi+1 = 44.7
+[p=167    34.4s] triv: done in 34.4s
+[p=167    34.4s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 44, B 43; failures 12, first at 15.254313559866064; min gap/mean spacing 0.079 at t = 29.003; failure heights ['15.25', '16.09', '20.05', '20.89', '24.78', '25.26', '29.63', '30.41', '33.88', '34.74', '38.49', '39.16']
+[p=167    34.4s] INTERLACE control sectors: zeros A 43, B 43; failures 4, first at 17.08307876070912; min gap/mean spacing 0.009 at t = 26.305; failure heights ['17.08', '17.67', '37.16', '38.00']
+[p=167    34.4s] done
+
+====================================================================================================
+== zeros_167.log (mtime 08:56:59)
+====================================================================================================
+[p=167     0.0s] window N = 1, first D != 0 at n0 = 2, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=167     9.7s] row: grid zeros 40 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 39.0000 (max step 0.13), found 39: on Re s=1 0, off 39; Re range [np.float64(0.5370148901107138), np.float64(1.0948037759643001)]
+[p=167    21.2s] row: min_t d/dt arg Lambda(1+it) on (0,40] = -80.26 at t = 38.525; zeros with Re >= 1: 6 [(np.float64(1.0641859166859162), np.float64(15.355420604164019)), (np.float64(1.0389106086998736), np.float64(20.100069186574718)), (np.float64(1.0227500364526816), np.float64(24.802287082150702)), (np.float64(1.0948037759643001), np.float64(29.713087603755344)), (np.float64(1.0332845842317793), np.float64(33.910918624215164)), (np.float64(1.0122001910793177), np.float64(38.5256286353212))]
+[p=167    21.2s] row: done in 21.2s
+[p=167    40.3s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 2.8e-17, eps=-1: 1.9e+00
+[p=167    49.2s] plus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 44.0000 (max step 0.07), found 44: on Re s=1 44, off 0; Re range [np.float64(0.9999999999999901), np.float64(1.000000000000002)]
+[p=167    55.7s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (11.432379663979248+0j); line zeros on (0,40]: 44; smooth count theta(40)/pi+1 = 44.7
+[p=167    55.7s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 44; sector front (first zero with |dev| > tol) 1e-6: 2.364015139953362, 1e-3: 2.364015139953362, 1e-2: 2.364015139953362; first devs ['2.36:2.1e-01', '3.79:4.0e-02', '4.97:-1.8e-01', '6.33:-1.1e-01', '7.63:8.6e-02', '8.75:-1.1e-02']
+[p=167    55.7s] plus: distance of line zeros to nearest gamma_eta: median 0.213, min 0.003 (mean spacing of sector zeros 0.909)
+[p=167    55.7s] plus: done in 34.5s
+[p=167    75.2s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 1.6e-17
+[p=167    84.6s] minus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 1.33), found 43: on Re s=1 43, off 0; Re range [np.float64(0.9999999999999976), np.float64(1.0000000000000047)]
+[p=167    90.8s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167    90.8s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 43; sector front (first zero with |dev| > tol) 1e-6: 2.85996257120729, 1e-3: 2.85996257120729, 1e-2: 2.85996257120729; first devs ['2.86:-5.9e-02', '4.34:-1.6e-01', '6.12:2.0e-01', '7.15:1.3e-01', '8.32:8.2e-02', '9.27:-4.7e-02']
+[p=167    90.8s] minus: distance of line zeros to nearest gamma_eta: median 0.190, min 0.010 (mean spacing of sector zeros 0.930)
+[p=167    90.8s] minus: done in 35.1s
+[p=167    98.9s] crow: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 0.16), found 43: on Re s=1 0, off 43; Re range [np.float64(0.9596961624342265), np.float64(1.0012897877875484)]
+[p=167   104.5s] crow: min_t d/dt arg Lambda(1+it) on (0,40] = -2453 at t = 17.083; zeros with Re >= 1: 2 [(np.float64(1.0003860612442492), np.float64(17.08309133259016)), (np.float64(1.0012897877875484), np.float64(37.20094693297154))]
+[p=167   104.6s] crow: done in 13.7s
+[p=167   115.1s] cplus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 5.5e-09, eps=-1: 1.9e+00
+[p=167   122.2s] cplus: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 0.16), found 43: on Re s=1 43, off 0; Re range [np.float64(0.999999999999997), np.float64(1.0000000000000033)]
+[p=167   128.6s] cplus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (7.01201668941847+0j); line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167   128.6s] cplus: done in 24.0s
+[p=167   150.6s] cminus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 1.5e-07
+[p=167   158.4s] cminus: grid zeros 44 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 43.0000 (max step 1.33), found 43: on Re s=1 43, off 0; Re range [np.float64(0.9999999999999967), np.float64(1.0000000000000027)]
+[p=167   163.2s] cminus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 43; smooth count theta(40)/pi+1 = 44.7
+[p=167   163.3s] cminus: done in 34.6s
+[p=167     0.0s] window N = 1, first D != 0 at n0 = 2, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=167    19.6s] triv: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 7.6e-09, eps=-1: 1.8e+00
+[p=167    29.3s] triv: grid zeros 44 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 44.0000 (max step 0.02), found 44: on Re s=1 44, off 0; Re range [np.float64(0.9999999999999984), np.float64(1.0000000000000038)]
+[p=167    34.4s] triv: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (14.233761950677497+0j); line zeros on (0,40]: 44; smooth count theta(40)/pi+1 = 44.7
+[p=167    34.4s] triv: done in 34.4s
+[p=167    34.4s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 44, B 43; failures 12, first at 15.254313559866064; min gap/mean spacing 0.079 at t = 29.003; failure heights ['15.25', '16.09', '20.05', '20.89', '24.78', '25.26', '29.63', '30.41', '33.88', '34.74', '38.49', '39.16']
+[p=167    34.4s] INTERLACE control sectors: zeros A 43, B 43; failures 4, first at 17.08307876070912; min gap/mean spacing 0.009 at t = 26.305; failure heights ['17.08', '17.67', '37.16', '38.00']
+[p=167    34.4s] done
+
+====================================================================================================
+== run_z1013b.out (mtime 08:58:07)
+====================================================================================================
+[p=1013     0.0s] window N = 9, first D != 0 at n0 = 10, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=1013    46.5s] triv: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 4.1e-10, eps=-1: 1.8e+00
+[p=1013    56.8s] triv: grid zeros 56 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 0.03), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999969), np.float64(1.0000000000000027)]
+[p=1013    62.9s] triv: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (67.72338088059774+0j); line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013    62.9s] triv: done in 62.9s
+[p=1013    62.9s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 55, B 55; failures 0, first at None; min gap/mean spacing 0.421 at t = 29.607; failure heights []
+[p=1013    62.9s] INTERLACE control sectors: zeros A 55, B 55; failures 2, first at 15.20211778909207; min gap/mean spacing 0.066 at t = 15.202; failure heights ['15.20', '15.72']
+[p=1013    62.9s] done
+
+====================================================================================================
+== zeros_1013.log (mtime 08:58:07)
+====================================================================================================
+[p=1013     0.0s] window N = 9, first D != 0 at n0 = 10, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=1013     8.8s] row: grid zeros 40 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 39.0000 (max step 0.02), found 39: on Re s=1 0, off 39; Re range [np.float64(0.22638667811155383), np.float64(0.9027526560821648)]
+[p=1013    19.3s] row: min_t d/dt arg Lambda(1+it) on (0,40] = 1.483 at t = 0.001; zeros with Re >= 1: 0 []
+[p=1013    19.3s] row: done in 19.3s
+[p=1013    63.3s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 3.4e-17, eps=-1: 1.8e+00
+[p=1013    73.2s] plus: grid zeros 56 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 0.02), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999982), np.float64(1.0000000000000027)]
+[p=1013    78.9s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (24.643714720872282+0j); line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013    78.9s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 55; sector front (first zero with |dev| > tol) 1e-6: 1.0439234185906854, 1e-3: 1.0439234185906854, 1e-2: 3.637490505654805; first devs ['1.04:-3.8e-03', '2.62:8.8e-03', '3.64:-1.4e-02', '4.69:1.3e-02', '5.73:-6.3e-03', '6.58:1.6e-04']
+[p=1013    78.9s] plus: distance of line zeros to nearest gamma_eta: median 0.217, min 0.002 (mean spacing of sector zeros 0.727)
+[p=1013    78.9s] plus: done in 59.6s
+[p=1013   125.6s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 1.2e-17
+[p=1013   135.3s] minus: grid zeros 55 (not inside cell 2); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 1.33), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999984), np.float64(1.0000000000000016)]
+[p=1013   141.5s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013   141.5s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 55; sector front (first zero with |dev| > tol) 1e-6: 1.9742430543943787, 1e-3: 1.9742430543943787, 1e-2: 6.194887660520643; first devs ['1.97:-1.1e-03', '3.07:2.7e-03', '4.23:-2.5e-03', '5.17:-5.6e-03', '6.19:3.1e-02', '6.95:-5.8e-02']
+[p=1013   141.5s] minus: distance of line zeros to nearest gamma_eta: median 0.252, min 0.005 (mean spacing of sector zeros 0.727)
+[p=1013   141.5s] minus: done in 62.6s
+[p=1013   141.5s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 55, B 55; failures 0, first at None; min gap/mean spacing 0.421 at t = 29.607; failure heights []
+[p=1013   141.5s] done
+[p=1013     0.0s] window N = 9, first D != 0 at n0 = 10, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=1013    11.3s] crow: grid zeros 51 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 49.0000 (max step 0.04), found 49: on Re s=1 0, off 49; Re range [np.float64(0.14575944543253355), np.float64(1.0116480222984423)]
+[p=1013    24.1s] crow: min_t d/dt arg Lambda(1+it) on (0,40] = -84.62 at t = 15.215; zeros with Re >= 1: 1 [(np.float64(1.0116480222984423), np.float64(15.21444286295585))]
+[p=1013    24.1s] crow: done in 24.1s
+[p=1013    74.2s] cplus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 4.7e-11, eps=-1: 1.8e+00
+[p=1013    84.9s] cplus: grid zeros 56 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 0.02), found 55: on Re s=1 55, off 0; Re range [np.float64(0.999999999999998), np.float64(1.0000000000000016)]
+[p=1013    92.0s] cplus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (9.732764378424857+0j); line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013    92.0s] cplus: done in 67.9s
+[p=1013   124.8s] cminus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.3e+00, eps=-1: 3.1e-08
+[p=1013   136.4s] cminus: grid zeros 55 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 1.33), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999979), np.float64(1.0000000000000042)]
+[p=1013   143.0s] cminus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013   143.0s] cminus: done in 50.9s
+[p=1013     0.0s] window N = 9, first D != 0 at n0 = 10, NMAX = 16000; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=1013    46.5s] triv: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 4.1e-10, eps=-1: 1.8e+00
+[p=1013    56.8s] triv: grid zeros 56 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 55.0000 (max step 0.03), found 55: on Re s=1 55, off 0; Re range [np.float64(0.9999999999999969), np.float64(1.0000000000000027)]
+[p=1013    62.9s] triv: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (67.72338088059774+0j); line zeros on (0,40]: 55; smooth count theta(40)/pi+1 = 56.1
+[p=1013    62.9s] triv: done in 62.9s
+[p=1013    62.9s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 55, B 55; failures 0, first at None; min gap/mean spacing 0.421 at t = 29.607; failure heights []
+[p=1013    62.9s] INTERLACE control sectors: zeros A 55, B 55; failures 2, first at 15.20211778909207; min gap/mean spacing 0.066 at t = 15.202; failure heights ['15.20', '15.72']
+[p=1013    62.9s] done
+
+====================================================================================================
+== zeros_20021.log (mtime 08:58:56)
+====================================================================================================
+[p=20021     0.0s] window N = 185, first D != 0 at n0 = 186, NMAX = 34275; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=20021    15.6s] row: grid zeros 41 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 40.0000 (max step 0.06), found 40: on Re s=1 0, off 40; Re range [np.float64(0.40858139153990136), np.float64(0.6865434661063988)]
+[p=20021    30.4s] row: min_t d/dt arg Lambda(1+it) on (0,40] = 2.969 at t = 0.001; zeros with Re >= 1: 0 []
+[p=20021    30.4s] row: done in 30.4s
+[p=20021   258.3s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.5e-17, eps=-1: 1.2e+00
+[p=20021   271.9s] plus: grid zeros 75 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 74.0000 (max step 0.03), found 74: on Re s=1 74, off 0; Re range [np.float64(0.9999999999999978), np.float64(1.0000000000000024)]
+[p=20021   279.9s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (110.07064075432498+0j); line zeros on (0,40]: 74; smooth count theta(40)/pi+1 = 75.1
+[p=20021   279.9s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 74; sector front (first zero with |dev| > tol) 1e-6: 6.500081445078957, 1e-3: 15.131094272057545, 1e-2: None; first devs ['0.53:-5.2e-08', '1.56:-1.6e-07', '2.44:-4.4e-07', '3.10:-5.2e-08', '3.86:-3.2e-07', '4.54:-7.7e-08']
+[p=20021   279.9s] plus: distance of line zeros to nearest gamma_eta: median 0.234, min 0.000 (mean spacing of sector zeros 0.541)
+[p=20021   279.9s] plus: done in 249.4s
+[p=20021   489.0s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.1e+00, eps=-1: 2.6e-17
+[p=20021   501.6s] minus: grid zeros 74 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 74.0000 (max step 1.33), found 74: on Re s=1 74, off 0; Re range [np.float64(0.9999999999999978), np.float64(1.0000000000000062)]
+[p=20021   509.0s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 74; smooth count theta(40)/pi+1 = 75.1
+[p=20021   509.0s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 74; sector front (first zero with |dev| > tol) 1e-6: 19.113044382561874, 1e-3: 28.60417637572457, 1e-2: 33.90318730797952; first devs ['1.05:-1.5e-07', '2.03:-3.5e-07', '2.78:-1.2e-07', '3.47:-2.7e-08', '4.23:-4.0e-07', '4.85:-4.0e-08']
+[p=20021   509.0s] minus: distance of line zeros to nearest gamma_eta: median 0.223, min 0.011 (mean spacing of sector zeros 0.541)
+[p=20021   509.0s] minus: done in 229.1s
+[p=20021   509.0s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 74, B 74; failures 0, first at None; min gap/mean spacing 0.753 at t = 34.111; failure heights []
+[p=20021   509.0s] done
+
+====================================================================================================
+== zeros_50021.log (mtime 09:04:27)
+====================================================================================================
+[p=50021     0.1s] window N = 463, first D != 0 at n0 = 464, NMAX = 214419; S+(n) = S-(n) = 3 a_eta(n) for n < n0: True; S+(1), S-(1) = 3, 3
+[p=50021    16.9s] row: grid zeros 41 (not inside cell 0); box [0.001,1.999]x[0.001,40]: winding 41.0000 (max step 0.03), found 41: on Re s=1 0, off 41; Re range [np.float64(0.3966612174368369), np.float64(0.5842919935294942)]
+[p=50021    35.2s] row: min_t d/dt arg Lambda(1+it) on (0,40] = 3.427 at t = 0.001; zeros with Re >= 1: 0 []
+[p=50021    35.2s] row: done in 35.1s
+[p=50021   373.5s] plus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 4.7e-18, eps=-1: 9.7e-01
+[p=50021   385.8s] plus: grid zeros 81 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 80.0000 (max step 0.03), found 80: on Re s=1 80, off 0; Re range [np.float64(0.9999999999999979), np.float64(1.0000000000000018)]
+[p=50021   393.3s] plus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = (173.98219246020713+0j); line zeros on (0,40]: 80; smooth count theta(40)/pi+1 = 81.0
+[p=50021   393.3s] plus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 80; sector front (first zero with |dev| > tol) 1e-6: 14.004508650379227, 1e-3: 24.1663419270276, 1e-2: None; first devs ['0.46:-3.3e-08', '1.36:-4.4e-08', '2.19:-2.5e-07', '2.83:-3.0e-07', '3.46:-2.6e-07', '4.15:-2.2e-08']
+[p=50021   393.3s] plus: distance of line zeros to nearest gamma_eta: median 0.204, min 0.008 (mean spacing of sector zeros 0.500)
+[p=50021   393.3s] plus: done in 358.1s
+[p=50021   670.7s] minus: FE A-independence (mpmath, A=1 vs 1.3), eps=+1: 1.1e+00, eps=-1: 1.5e-17
+[p=50021   682.2s] minus: grid zeros 80 (not inside cell 1); box [0.001,1.999]x[0.001,40]: winding 80.0000 (max step 1.33), found 80: on Re s=1 80, off 0; Re range [np.float64(0.9999999999999976), np.float64(1.0000000000000027)]
+[p=50021   689.1s] minus: |other part|/|Lambda| on Re s = 1: 0.0e+00; Lambda(1) = 0j; line zeros on (0,40]: 80; smooth count theta(40)/pi+1 = 81.0
+[p=50021   689.1s] minus: predicted (Re/Im of 6 G_p L(eta) on Re s = 1) zeros <= 40: 80; sector front (first zero with |dev| > tol) 1e-6: 37.86102905771877, 1e-3: None, 1e-2: None; first devs ['0.91:-1.6e-07', '1.79:-2.9e-07', '2.54:-4.1e-07', '3.13:-2.3e-08', '3.82:-3.3e-07', '4.45:-1.3e-07']
+[p=50021   689.1s] minus: distance of line zeros to nearest gamma_eta: median 0.238, min 0.006 (mean spacing of sector zeros 0.500)
+[p=50021   689.1s] minus: done in 295.8s
+[p=50021   689.1s] INTERLACE eta sectors (Lambda+, Lambda-/i): zeros A 80, B 80; failures 0, first at None; min gap/mean spacing 0.794 at t = 31.907; failure heights []
+[p=50021   689.1s] done
+
+====================================================================================================
+== front.log (mtime 09:04:35)
+====================================================================================================
+p=  167 plus : zeros 44, predicted 44, one-to-one True; first height with |dev| > tol: 1e-08:2.36, 1e-06:2.36, 0.0001:2.36, 0.001:2.36, 0.01:2.36, 0.1:2.36; |dev| median (t<10) 1.1e-01, max 3.6e-01
+p=  167 minus: zeros 43, predicted 43, one-to-one True; first height with |dev| > tol: 1e-08:2.86, 1e-06:2.86, 0.0001:2.86, 0.001:2.86, 0.01:2.86, 0.1:4.34; |dev| median (t<10) 1.0e-01, max 3.3e-01
+p=  167: zeros of Re Lambda_S(1+it) vs Lambda+ zeros: max diff 2.9e-06; Im Lambda_S vs Lambda-/i: 5.6e-06 (step-0.002 interpolation on the row side)
+p= 1013 plus : zeros 55, predicted 55, one-to-one True; first height with |dev| > tol: 1e-08:1.04, 1e-06:1.04, 0.0001:1.04, 0.001:1.04, 0.01:3.64, 0.1:24.29; |dev| median (t<10) 9.9e-03, max 1.2e-01
+p= 1013 minus: zeros 55, predicted 55, one-to-one True; first height with |dev| > tol: 1e-08:1.97, 1e-06:1.97, 0.0001:1.97, 0.001:1.97, 0.01:6.19, 0.1:none; |dev| median (t<10) 3.0e-02, max 8.8e-02
+p= 1013: zeros of Re Lambda_S(1+it) vs Lambda+ zeros: max diff 2.8e-06; Im Lambda_S vs Lambda-/i: 2.1e-06 (step-0.002 interpolation on the row side)
+p= 5003 plus : zeros 65, predicted 65, one-to-one True; first height with |dev| > tol: 1e-08:0.69, 1e-06:0.69, 0.0001:2.86, 0.001:5.34, 0.01:25.20, 0.1:none; |dev| median (t<10) 1.7e-03, max 1.8e-02
+p= 5003 minus: zeros 65, predicted 65, one-to-one True; first height with |dev| > tol: 1e-08:1.36, 1e-06:5.77, 0.0001:9.93, 0.001:11.95, 0.01:15.66, 0.1:none; |dev| median (t<10) 6.9e-06, max 2.5e-02
+p= 5003: zeros of Re Lambda_S(1+it) vs Lambda+ zeros: max diff 2.0e-06; Im Lambda_S vs Lambda-/i: 2.5e-06 (step-0.002 interpolation on the row side)
+p=20021 plus : zeros 74, predicted 74, one-to-one True; first height with |dev| > tol: 1e-08:2.44, 1e-06:6.50, 0.0001:11.88, 0.001:15.13, 0.01:none, 0.1:none; |dev| median (t<10) 4.6e-07, max 5.5e-03
+p=20021 minus: zeros 74, predicted 74, one-to-one True; first height with |dev| > tol: 1e-08:14.87, 1e-06:19.11, 0.0001:24.66, 0.001:28.60, 0.01:33.90, 0.1:none; |dev| median (t<10) 4.3e-13, max 1.3e-02
+p=20021: zeros of Re Lambda_S(1+it) vs Lambda+ zeros: max diff 2.1e-06; Im Lambda_S vs Lambda-/i: 2.2e-06 (step-0.002 interpolation on the row side)
+p=50021 plus : zeros 80, predicted 80, one-to-one True; first height with |dev| > tol: 1e-08:9.86, 1e-06:14.53, 0.0001:19.40, 0.001:24.17, 0.01:none, 0.1:none; |dev| median (t<10) 8.1e-11, max 3.8e-03
+p=50021 minus: zeros 80, predicted 80, one-to-one True; first height with |dev| > tol: 1e-08:32.97, 1e-06:38.29, 0.0001:none, 0.001:none, 0.01:none, 0.1:none; |dev| median (t<10) 1.2e-14, max 3.0e-06
+p=50021: zeros of Re Lambda_S(1+it) vs Lambda+ zeros: max diff 2.3e-06; Im Lambda_S vs Lambda-/i: 1.9e-06 (step-0.002 interpolation on the row side)
+
+====================================================================================================
+== sigzero.log (mtime 09:04:41)
+====================================================================================================
+[p=167 beyond] plus : Spearman(exponent, -dist to own zeros) = -0.314 ; (exponent, -dist to gamma_eta) = -0.184 ; mean exponent at T within 0.15 of an own zero 0.813 vs farther 0.978
+[p=167 beyond] minus: Spearman(exponent, -dist to own zeros) = -0.289 ; (exponent, -dist to gamma_eta) = -0.143 ; mean exponent at T within 0.15 of an own zero 0.872 vs farther 0.965
+[p=167 beyond] row  : Spearman(exponent, -dist to own zeros) = +0.070 ; (exponent, -dist to gamma_eta) = +0.070 ; mean exponent at T within 0.15 of an own zero 0.898 vs farther 0.864
+[p=167 beyond] L    : Spearman(exponent, -dist to own zeros) = -0.226 ; (exponent, -dist to gamma_eta) = -0.226 ; mean exponent at T within 0.15 of an own zero 0.311 vs farther 0.315
+[p=1013 window] plus : Spearman(exponent, -dist to own zeros) = +0.121 ; (exponent, -dist to gamma_eta) = +0.271 ; mean exponent at T within 0.15 of an own zero 0.262 vs farther 0.165
+[p=1013 window] minus: Spearman(exponent, -dist to own zeros) = +0.192 ; (exponent, -dist to gamma_eta) = +0.077 ; mean exponent at T within 0.15 of an own zero 0.266 vs farther 0.193
+[p=1013 window] row  : Spearman(exponent, -dist to own zeros) = +0.285 ; (exponent, -dist to gamma_eta) = +0.285 ; mean exponent at T within 0.15 of an own zero 0.269 vs farther 0.095
+[p=1013 window] L    : Spearman(exponent, -dist to own zeros) = +0.380 ; (exponent, -dist to gamma_eta) = +0.380 ; mean exponent at T within 0.15 of an own zero 0.227 vs farther 0.093
+[p=1013 beyond] plus : Spearman(exponent, -dist to own zeros) = -0.122 ; (exponent, -dist to gamma_eta) = -0.348 ; mean exponent at T within 0.15 of an own zero 0.837 vs farther 0.898
+[p=1013 beyond] minus: Spearman(exponent, -dist to own zeros) = -0.162 ; (exponent, -dist to gamma_eta) = -0.183 ; mean exponent at T within 0.15 of an own zero 0.809 vs farther 0.894
+[p=1013 beyond] row  : Spearman(exponent, -dist to own zeros) = -0.214 ; (exponent, -dist to gamma_eta) = -0.214 ; mean exponent at T within 0.15 of an own zero 0.615 vs farther 0.757
+[p=1013 beyond] L    : Spearman(exponent, -dist to own zeros) = -0.323 ; (exponent, -dist to gamma_eta) = -0.323 ; mean exponent at T within 0.15 of an own zero 0.477 vs farther 0.527
+[p=5003 window] plus : Spearman(exponent, -dist to own zeros) = +0.066 ; (exponent, -dist to gamma_eta) = +0.013 ; mean exponent at T within 0.15 of an own zero 0.248 vs farther 0.165
+[p=5003 window] minus: Spearman(exponent, -dist to own zeros) = +0.019 ; (exponent, -dist to gamma_eta) = -0.103 ; mean exponent at T within 0.15 of an own zero 0.339 vs farther 0.372
+[p=5003 window] row  : Spearman(exponent, -dist to own zeros) = -0.052 ; (exponent, -dist to gamma_eta) = -0.052 ; mean exponent at T within 0.15 of an own zero 0.276 vs farther 0.244
+[p=5003 window] L    : Spearman(exponent, -dist to own zeros) = -0.085 ; (exponent, -dist to gamma_eta) = -0.085 ; mean exponent at T within 0.15 of an own zero 0.227 vs farther 0.224
+[p=20021 window] plus : Spearman(exponent, -dist to own zeros) = -0.070 ; (exponent, -dist to gamma_eta) = -0.344 ; mean exponent at T within 0.15 of an own zero 0.426 vs farther 0.444
+[p=20021 window] minus: Spearman(exponent, -dist to own zeros) = -0.057 ; (exponent, -dist to gamma_eta) = -0.331 ; mean exponent at T within 0.15 of an own zero 0.392 vs farther 0.421
+[p=20021 window] row  : Spearman(exponent, -dist to own zeros) = -0.281 ; (exponent, -dist to gamma_eta) = -0.281 ; mean exponent at T within 0.15 of an own zero 0.354 vs farther 0.369
+[p=20021 window] L    : Spearman(exponent, -dist to own zeros) = -0.276 ; (exponent, -dist to gamma_eta) = -0.276 ; mean exponent at T within 0.15 of an own zero 0.363 vs farther 0.374
+[p=50021 window] plus : Spearman(exponent, -dist to own zeros) = -0.105 ; (exponent, -dist to gamma_eta) = -0.304 ; mean exponent at T within 0.15 of an own zero 0.500 vs farther 0.536
+[p=50021 window] minus: Spearman(exponent, -dist to own zeros) = -0.093 ; (exponent, -dist to gamma_eta) = -0.357 ; mean exponent at T within 0.15 of an own zero 0.523 vs farther 0.526
+[p=50021 window] row  : Spearman(exponent, -dist to own zeros) = -0.190 ; (exponent, -dist to gamma_eta) = -0.190 ; mean exponent at T within 0.15 of an own zero 0.415 vs farther 0.431
+[p=50021 window] L    : Spearman(exponent, -dist to own zeros) = -0.210 ; (exponent, -dist to gamma_eta) = -0.210 ; mean exponent at T within 0.15 of an own zero 0.411 vs farther 0.432
+
+====================================================================================================
+== qrcheck.log (mtime 09:13:58)
+====================================================================================================
+p=1013 plus: |QR/mpmath - 1| at 6 points: 5.6e-16 2.5e-13 5.1e-15 8.6e-15 2.0e-13 1.2e-14 (max 2.5e-13)
+p=1013 minus: |QR/mpmath - 1| at 6 points: 7.2e-16 3.8e-15 2.1e-15 4.5e-16 5.1e-14 1.2e-13 (max 1.2e-13)
+p=5003 plus: |QR/mpmath - 1| at 6 points: 1.4e-16 2.0e-15 3.8e-15 1.4e-14 1.4e-13 3.5e-14 (max 1.4e-13)
+p=5003 minus: |QR/mpmath - 1| at 6 points: 3.8e-16 7.5e-15 7.5e-15 8.3e-15 7.4e-14 1.7e-13 (max 1.7e-13)
+p=20021 plus: |QR/mpmath - 1| at 6 points: 2.3e-16 9.9e-15 1.6e-14 1.3e-14 7.5e-14 1.7e-14 (max 7.5e-14)
+p=20021 minus: |QR/mpmath - 1| at 6 points: 2.1e-16 2.7e-15 5.7e-15 2.7e-14 1.3e-13 2.8e-14 (max 1.3e-13)

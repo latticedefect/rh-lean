@@ -58,7 +58,7 @@ two inputs of `riemannHypothesis_of_kappaOne`).
 inside the front) combined with the pinning of the zeros to `½ + iγ`: by itself weaker than convexity; the question is
 whether it constrains the growth of the front in `p`."
 - Points at: a growth law for the front from HB + pinning (a quantitative, non-RH statement).
-- Status: **UNTESTED** (`hb_region` measured HB as data; nobody computed the front growth from it).
+- Status: **TOUCHED** (partial; was UNTESTED) — run 2026-10-26 `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`: HB across the level's line is the interlacing of the two root-number colours, Λ⁺(1+it) = Re Λ_S(1+it) and Λ⁻(1+it)/i = Im Λ_S(1+it) (the unnamed pair (A, B) of `forward_zeros`). It holds for the η row at 1013, 5003, 20021, 50021 (minimal phase derivative 1.5, 2.3, 3.0, 3.4; minimal gap 0.42–0.79 of the mean spacing) and fails at 167 only at the six zeros of Λ_S with Re ≥ 1, and it is **generic** for photon-free Brandt vectors (random controls interlace at 5003, 4 of 4; they fail at 1013 on 4 of 7 supports, always at a zero of their own Λ_S right of the line); the η window keeps Λ_S's zeros off the line (max Re 0.903 / 0.716 at 1013 / 5003 against 0.946–1.031 / 0.888–0.953). **Untested:** the growth law of the level's front in p (`hb_region` measured HB as data; the sector front, 1e−6 level: 0.69 / 5.77 at 5003, 6.50 / 19.11 at 20021, 14.5 / 38.3 at 50021 for Λ⁺ / Λ⁻, is the sectors' deviation from L(η)'s phase on the 1-line, not the level's front).
 - Bears on: #1; R14, R15, R34; OI-fwd (the heights `H_k` any tower needs).
 
 **H3.** Tom 10-20 20:07 [73ff], TR l.481: "find the strong one.. the cert will give you hints but tis right there what do you
@@ -87,6 +87,7 @@ Deligne at every index, uniform coefficient bounds, Eichler self-adjointness).
 - Points at: which uniform structure carries an inequality.
 - Status: **TOUCHED** — sieve NEG (`brandt_lp`), HB a restatement (`hb_region`), positivity/log-concavity measured true but
   not used (`forward_zeros`). No uniform-in-p statement tested.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): HB across the level's line is generic for photon-free Brandt vectors at these heights (see H2): it does not distinguish the CM row, the pinning does.
 - Bears on: OI-fwd; R14, R34, R10.
 
 ### The zeros: vanishing, hidden, lighting up, moving to ½
@@ -99,6 +100,7 @@ Deligne at every index, uniform coefficient bounds, Eichler self-adjointness).
   (TEST: conductor exact, Γ pair off by `(1−s)`, dual remainder carries the second comb copy); `DualConductor.F_eq_conductor_form`
   (proved); `dual_remainder` (NEG: the η level's own window form is indefinite on window-supported test functions, κ = 3 / 2);
   audit 10-26 (FIX: "term by term" holds only for Gaussian-type test functions).
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): the dual window D(n) = 0, n ≤ N, is exactly the colour balance S⁺(n) = S⁻(n) = 3a_η(n) for n ≤ N (first failure at n = N + 1 at all five levels), with equal Gross mass 3 / 3 (automatic: D(1) = 1 + ω + ω² = 0).
 - Bears on: R6-gap; R5, R6, R8, R10; #1, #5.
 
 **H7.** Tom 10-20 15:32 [73ff], TR l.439: "its working your are missing the hidden the zero's are hidden"; 15:54, TR l.440:
@@ -109,6 +111,7 @@ Deligne at every index, uniform coefficient bounds, Eichler self-adjointness).
 - Status: **TOUCHED** — `TIGHTEN_RESULTS` / `LARGE_LEVELS_RESULTS` (TEST: the un-hidden exponent climbs 0.26 → 0.48, R(½) flat
   `N^{0.001}`), `CMShift.lean` proved; `photon_time_split` (A2) numerics only, unprovable as stated (`LowPhotonRowSpan`). The DH
   positive control for this instrument (expected exponent ≈ 0.81, `R(½) ~ N^{0.31}`) was **not run** (dh_control RESULTS says so).
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): the squeezed Möbius-inverse signal of the two root-number sectors climbs at the TIGHTEN rate for both (Λ⁺ / Λ⁻ exponents 0.30 / 0.26, 0.23 / 0.36, 0.44 / 0.46, 0.53 / 0.52 at N = 9, 46, 185, 463; the row 0.255, 0.337, 0.407, 0.468), but neither sector's signal is 1/L(η)'s (median relative deviation 0.57–1.56 at every level, not shrinking with p); only the balanced row converges (0.44, 0.38, 0.087, 0.0026).
 - Bears on: R13; OI-fwd.
 
 **H8.** Tom 10-20 16:34 [73ff], TR l.443–444, on the Davenport–Heilbronn control: "buddy this test is pretty good" / "you
@@ -136,6 +139,7 @@ alrieady at the limit it moves across off al them".
   back as p grows (LP §7.12.5).
 - Status: **TOUCHED** (data only) — `PHOTON_RESULTS.md` l.100–119; `dh_control` reproduced the close-pair grid failure (0.05 grid
   misses, 0.004 finds). No law extracted.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): **NEG for the sectors; the move to ½ is a property of the balanced sum.** The zeros that move to ½ + iγ_η as p grows are the zeros of Λ_S = Λ⁺ + Λ⁻; each root-number sector has all its zeros on Re s = 1 (none off the line at any level; none at ½ + iγ_η) and moves only along the line, toward the phase points of L(η) on the 1-line. The collided pairs are zeros of Ξ_p and leave no mark on the sectors (ten and twelve sector zeros alternate across 11.25 / 11.33 at 5003 and 15.70 / 15.86 at 20021).
 - Bears on: R26; #1; KappaOne (the collided pair is where a per-level `hκ` would first fail).
 
 **H11.** Session, LP §0.4 #1 (l.116–121): "Not written: the front as a function of p from the level's own data (the level error
@@ -170,6 +174,7 @@ with p (cosine λ_min −1.66, −0.28, −0.0072 at N = 46, 185, 463)".
   eigenvector of ζ overlapping cosh(u/2) with cos ≥ 0.984 (≥ 0.9999 by L ≈ 4–5) and λ₁ = −R_pole·Φ, Φ ∈ [0.906, 0.99999]; the arch alone
   adds one negative square per unit L and the true comb cancels all six to ~1e−60 (RH-strength cancellation, not a per-prime mechanism);
   receipt `compute/receipts/2026-10-26_kappa_resonance/`.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): **the colour balance is exact and structural** on the η row: the two root-number colours carry equal mass (3 / 3) and equal Hecke moments on the window (S⁺ = S⁻ = 3a_η), and on the level's line they are Re and Im of one function, Λ⁺ = Re Λ_S, Λ⁻ = i·Im Λ_S. L(η)'s zeros are produced by the balanced sum and carried by neither colour (the row's squeezed-signal deviation from 1/L(η) is 0.0026 at 50021, either colour's 1.2–1.6).
 - Bears on: R16–R19, R23; #4; KappaOne.
 
 **H15.** Tom 10-21 00:43, TR l.558: "yes like 2d naviar stokes" (LP l.2170–2172: "the statement to prove is that κ = 1 is
@@ -188,8 +193,8 @@ degenerates, 'a zero-energy resonance'").
 **H16.** Tom 10-21 00:38, TR l.555: "Prime are resonances.. so the window s make sense".
 - Points at: the window grows through resonances at `L = log n` (prime powers entering the comb); if κ changes at all it is
   there.
-- Status: **UNTESTED** (`pontryagin_index` D shows κ exceeds its RH value when the comb is truncated short of the reach: the
-  complementary fact, not this one). **Run 2026-10-26 (C1): NEG for resonances at log p^k, TOUCHED.** The near-degeneracy minima of ζ's λ₂ are no closer
+- Status: **TOUCHED** NEG (was UNTESTED; `pontryagin_index` D shows κ exceeds its RH value when the comb is truncated short of the reach: the
+  complementary fact, not this one). **Run 2026-10-26 (C1): NEG for resonances at log p^k.** The near-degeneracy minima of ζ's λ₂ are no closer
   to log(prime powers) than uniform random points (median 0.043 / 0.044 against 0.040; the true comb ranks 10th / 6th of 11 against shuffled
   combs); every comb entry kinks every eigenvalue track, and Davenport–Heilbronn (no Euler product) kinks as hard at the composite entries
   6, 12, 14, 18: the resonances are the comb's entries, not primes; receipt `compute/receipts/2026-10-26_kappa_resonance/`.
@@ -238,7 +243,7 @@ subtraction; the identity is not written down. It would be the first identity jo
 to "the concrete next design question, not a hint"; §0.4 #2: "the same subtraction in three coats, identity not yet written".
 - Points at: an exact identity of Dirichlet series on the photon line between `PhotonWardCentering`, `WardGrassmann`'s
   `exp(li(P^{1−s}))` and `PhotonRenorm`.
-- Status: **UNTESTED**.
+- Status: **TOUCHED** NEG (was UNTESTED; the line below, added by the ward_identity packaging; this Counts fix moves it).
 - Bears on: #2; R4, R16, R27; the only link between the forward objects and the one inverse object.
 - Status (added 2026-10-26): run 2026-10-26, NEG, receipt `compute/receipts/2026-10-26_ward_identity/` (the three operations differ, local factors 0 / 1 − X / 1; the exact identity found is 1 − p^{1−s} = −(s−1)∂ₛK_{log p}(s); §8 entries of that date).
 
@@ -308,6 +313,7 @@ l.2404: the identity is explicit "with the L and the 1/L(n)".
 - Status: **TOUCHED** — superseded the `weight_aspect` verdict (FIX, LP l.2369ff); `level_explicit` (TEST); `DualConductor`
   (proved); `dual_remainder` NEG — but on the η row, where `1 + R(2−s)` "is not a known L-function" (LP l.2459). The photon
   (symmetric) level, where the dual *is* a known L-function, has never had its window form computed.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): `inverse_window` passes to the root-number sectors (μ⁺ = μ⁻ = μ_L for n ≤ N, first difference at n = N + 1), but beyond the window the sectors' own zeros on Re s = 1 enter and neither sector's squeezed signal is 1/L(η)'s (see H7).
 - Bears on: R3, R4, R6, R11–R13; R6-gap.
 
 **H32.** Tom 10-24 ~21:05, LP l.2414: "we've done this work before in Sage" (thesis 70, 12, 247, 198, 211, 277, 371; Bridge
@@ -342,9 +348,10 @@ recipe (untested)"; and Tom 10-25 ~01:10, LP l.2990–2991: "or is the Möbius w
 (the Möbius fermion is `U_p = W`).
 - Points at: a Fricke-parity split in which the even sector carries the ghost and the whole conductor term, and the odd sector
   carries neither.
-- Status: **UNTESTED** — `ScatteringChannel` proves W1's channel bounds for the Eisenstein scattering channels only;
+- Status: **TOUCHED** (partial; was UNTESTED; see the sector_split line below) — `ScatteringChannel` proves W1's channel bounds for the Eisenstein scattering channels only;
   `pen_frickeOdd_nonneg` proved; `FrickeParityGram` defined in Lean, "Whether the recipe holds at 5003/20021 is a numerical
   question … it has not been run" (LP l.1833–1834); `hecke_generator` D measured only `[A, W]`.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): the W-split itself was run on the η row, with the correct W at all five levels (20021, 50021 validated through the sectors' functional-equation signs): the photon weight ⟨𝟙, x_η⟩ is 0, the two sectors carry equal Gross mass (3 / 3) and the same conductor-p zero count (44 / 43, 55 / 55, 65 / 65, 74 / 74, 80 / 80 on Re s = 1; a measurement of the zeros, not of the explicit-formula conductor term). The convention: W = B(p) has eigenvalue +ε_f on a newform (a_p = −w_p), so the Fricke-odd sector W = −1 is the ε = −1 sector, whose Atkin–Lehner eigenvalue w_p is +1; "Atkin–Lehner −1" in W1's sentence is the W = −1 sector in this sense. **Untested:** the `FrickeParityGram` recipe, the odd-sector window form, and whether the conductor term of the level's explicit formula lives in the W-even part (C3 (a), (b)).
 - Bears on: #4; R1, R7, R17; KappaOne; `OddSectorPositive`.
 
 **H36.** W1 §1: "what a crystal-tower proof of `GroundStateBound` needs is a sequence `Q_N ≥ 0` converging to
@@ -401,6 +408,7 @@ Davenport–Heilbronn shape that the collided pairs show".
 - Status: **TOUCHED** (partial) — `weight_aspect` (2) saw `P_η` spread over all weight-2 eigenforms, `Σ w_f = 6`. The 10-18
   measurement has no receipt (`cm_touch.sage` exists nowhere); the central-value identity, the root-number −1 vanishing and any
   positivity argument on `𝒮_p` are untested.
+- Status (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`): the 10-18 measurement now has a receipt at 167 and 1013 (exact) and 5003 (float64): Gross's vector e_D has weight exactly 0 on every W = −1 (ε = −1) form (3.4e−24 at 5003), w_f ≥ 0, Σ w_f = 6. But the η row's own mass is 3 / 3 over the two root numbers, so "a common sign" holds for e_D and not for the η row (FIX, LIVE_PROOF §8 2026-10-26), and the Davenport–Heilbronn reading is **NEG up to t = 40** for the one-root-number sectors (44 sectors, every zero on its own line). Still untested: w_f = c_p·L(f ⊗ θ_η, 1)/⟨f, f⟩, the 10-18 range at p = 197, any positivity argument on 𝒮_p.
 - Bears on: #3; R10; OI-fwd.
 
 **H43.** Session, LP §7.5 Correction l.1255–1258: "a statement positivity can address: Pólya's criterion / the Laguerre–Pólya
@@ -511,6 +519,7 @@ and the quintic at 197)".
 - Points at: the CM vector is blind exactly to Tom's "matter" sector; the photon/CM side and the root-number −1 side are
   complementary.
 - Status: **UNTESTED** (a juxtaposition the record never makes; the 10-18 measurement has no receipt).
+- Observation (added 2026-10-26, `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`; untested): at 167 the η vector puts exactly half its mass on the golden pair (the ε = −1 sector, W = −1), with weights (3/2)(1 ± 1/√5) = 2.1708, 0.8292, where Gross's e_D puts 0 (exact). Nothing was done with it; the status stays UNTESTED.
 - Bears on: #3; R10, R37.
 
 **H59.** Tom 10-20 01:12 [e2f0], TR l.299: "you're missing some thing from the wick rotation.. you've barely looked ait"; 01:27,
@@ -683,7 +692,7 @@ calcelaiton"; "the grassmann peice solves it". Untouched.
 
 W1: "The ENTIRE log-conductor divergence lives in the Fricke-EVEN (trace) channel; the Fricke-ODD (Atkin–Lehner −1) channel is
 asymptotically NEGLIGIBLE." LP l.3012: "the fermionic sector is ghost-free". Tom: "or is the Möbius work I did giving you this more
-mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`) and has never been evaluated (LP l.1833). Untouched.
+mechanistically". The recipe `FrickeParityGram` is defined in Lean (`LocalWeil`) and has never been evaluated (LP l.1833). Untouched. (Added 2026-10-26: the W-split of the η row itself was run in `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`, see H35; neither (a) nor (b) below was evaluated.)
 
 - **QUESTION:** At p = 5003 (N = 46) and 20021 (N = 185), split the η level's window data by the Fricke involution `W = B_p(p)`
   (W² = 1, checked; 20021 needs a correct W, since `find_v`'s cached pairing fails `W T_q = T_q W`). (a) Does the odd-sector
@@ -722,7 +731,7 @@ question is whether it constrains the growth of the front in p". Untouched beyon
 LP l.1156–1163 and §0.4 #3: the weights are central values, nonnegative, one root number; "Gross's vector `e_D` has zero component on
 every root-number −1 orbit (the golden pair at 167 …)", measured 10-18 with no surviving script. Tom: "the golden pair … carries the
 matter and the root number −1". §0.4 #3: the positive combination is "the Davenport–Heilbronn shape that the collided pairs show".
-Partly touched (`weight_aspect` saw the spread and `Σ w_f = 6`); the identity, the ε = −1 vanishing and the DH reading are untouched.
+Partly touched (`weight_aspect` saw the spread and `Σ w_f = 6`); the identity, the ε = −1 vanishing and the DH reading are untouched. (Added 2026-10-26: `sector_split`, receipt `compute/receipts/2026-10-26_sector_split/`, gave the ε = −1 vanishing of e_D exactly at 167, 1013 and 5003, the 3 / 3 split of the η row over the two root numbers, and the NEG for the Davenport–Heilbronn reading of the one-root-number sectors to t = 40; the central-value identity (a) and (b) are still untested; see H42.)
 
 - **QUESTION:** At p = 167, 197 (reproducing the lost 10-18 measurement, with a receipt) and 5003: (a) is
   `w_f = c_p · L(f ⊗ θ_η, 1)/⟨f, f⟩` with one constant `c_p` across all eigenforms f, and is `w_f = 0` on every root-number −1
@@ -746,12 +755,16 @@ the pencil carries across primes).
 
 ## Counts
 
-76 hints (H1–H76), plus 6 standing method instructions (M1–M6, not counted).
-- **UNTESTED: 20** — H2, H4, H11, H12, H13, H16, H22, H23, H28, H29, H30, H35, H37, H41, H45, H49, H50, H54, H58, H76.
-- **TOUCHED: 51** — of these, 7 are "partial", with an untested core named in the entry: H3 (`hκ` per level), H8 (the condition
-  that forces; the light-up DH control), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H40 (CM points as
-  elliptic terms), H42 (GW identity, ε = −1 vanishing, positivity on 𝒮_p), H55 (the level-(167) module over ℚ(√5)). H15 is
-  touched for consistency only (κ at three N); its conservation form is C1.
+76 hints (H1–H76), plus 6 standing method instructions (M1–M6, not counted). Recounted 2026-10-26 after the runs of that day (C1 `kappa_resonance`,
+C2 `ward_identity`, `sector_split`): the status word of each entry's first "Status" line decides; a later "Status (added …)" line gives the run.
+- **UNTESTED: 16** — H4, H11, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H58, H76. (Moved out since the first count: H16 by C1 `kappa_resonance`,
+  H22 by C2 `ward_identity`, H2 and H35 by `sector_split`. H23 is addressed by the `ward_identity` §8 entry, item (3), but its entry carries no status line; left as written.
+  H58 stays UNTESTED: `sector_split` recorded an observation on it, no test.)
+- **TOUCHED: 55** — of these, 9 are "partial", with an untested core named in the entry: H2 (the growth law of the level's front in p), H3 (`hκ` per level), H8 (the condition
+  that forces; the light-up DH control), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H35 (the `FrickeParityGram` recipe and the conductor channels),
+  H40 (CM points as elliptic terms), H42 (the central-value identity, the 10-18 range at p = 197, positivity on 𝒮_p), H55 (the level-(167) module over ℚ(√5)).
+  H15 is touched for consistency only (κ at three N, and conservation automatic in C1). Newly touched 2026-10-26: H16 (NEG), H22 (NEG), H2, H35 (partial).
+  Entries that gained a line from `sector_split` without changing status: H5, H6, H7, H10, H14, H31, H42, H58 (observation).
 - **SUPERSEDED: 5** — H39, H61, H67, H68, H75.
 - Tom's words: 66 distinct message lines of the transcript register's verbatim section (TR l. ≥ 267) are quoted in the entries
   and in M1–M6, together with his 10-24 to 10-26 words as recorded in LIVE_PROOF. Messages that are only commit orders, status
