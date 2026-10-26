@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_mul_inv_sub
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
@@ -41,7 +43,7 @@ rectangle and `ρ` in the open rectangle (with `z` the lower-left corner),
 theorem rectIntegral_mul_inv_sub {z w ρ : ℂ} {h : ℂ → ℂ}
     (hρ : ρ ∈ Ioo z.re w.re ×ℂ Ioo z.im w.im)
     (hh : ∀ x ∈ rect z w, DifferentiableAt ℂ h x) :
-    rectIntegral (fun s => h s * (s - ρ)⁻¹) z w = 2 * π * I * h ρ := by sorry
+    rectIntegral (fun s => h s * (s - ρ)⁻¹) z w = 2 * π * I * h ρ := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_mul_inv_sub.solution
 
 /-! ### Item 4: the argument principle, given a factorisation -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_completed_swap
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -33,7 +35,7 @@ variable {T : StripTarget}
 /-- **Item 2.** `Λ_S(s) = −Λ_D(2 − s)`. -/
 @[blueprint "thm:cmstrip-completed-swap"]
 theorem completed_swap (L : StripLevel T) (s : ℂ) :
-    completed L.coeff L.D L.q s = -completed L.D L.coeff L.q (2 - s) := by sorry
+    completed L.coeff L.D L.q s = -completed L.D L.coeff L.q (2 - s) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_completed_swap.solution
 
 end CMStrip
 

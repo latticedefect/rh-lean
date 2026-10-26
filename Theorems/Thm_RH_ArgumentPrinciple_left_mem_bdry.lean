@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_left_mem_bdry
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Real.Basic
@@ -19,7 +21,7 @@ open scoped Interval Real
 namespace RH.ArgumentPrinciple
 
 @[blueprint "thm:argumentprinciple-left-mem-bdry"]
-lemma left_mem_bdry {z w : ℂ} {y : ℝ} (hy : y ∈ [[z.im, w.im]]) : (re z + y * I : ℂ) ∈ bdry z w := by sorry
+lemma left_mem_bdry {z w : ℂ} {y : ℝ} (hy : y ∈ [[z.im, w.im]]) : (re z + y * I : ℂ) ∈ bdry z w := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_left_mem_bdry.solution
 
 /-! ### Linearity and congruence of the boundary integral -/
 

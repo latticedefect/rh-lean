@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_mellin_theta_eq
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Complex.Norm
@@ -42,7 +44,7 @@ open Set
 lemma mellin_theta_eq {a : ℕ → ℂ} (hb : ∀ n : ℕ, ‖a n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2)) {q : ℝ}
     (hq : 0 < q) {s : ℂ} (hs : 5 / 2 < s.re) :
     mellin (theta a q) s =
-      Complex.Gamma s * (((2 * π / Real.sqrt q : ℝ) : ℂ)) ^ (-s) * LSeries a s := by sorry
+      Complex.Gamma s * (((2 * π / Real.sqrt q : ℝ) : ℂ)) ^ (-s) * LSeries a s := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_mellin_theta_eq.solution
 
 end ThetaAux
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_eichlerRealisation_posSemidef
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -64,7 +66,7 @@ variable {p : ℕ} (B : BrandtTower p)
 @[blueprint "thm:kreinlanger-eichlerrealisation-possemidef"]
 theorem eichlerRealisation_posSemidef (Q : (ℝ → ℝ) → (ℝ → ℝ) → ℂ) (hQ : EichlerRealisation B Q)
     {m : ℕ} (g : Fin m → (ℝ → ℝ)) :
-    (Matrix.of fun i j => Q (g i) (g j) : Matrix (Fin m) (Fin m) ℂ).PosSemidef := by sorry
+    (Matrix.of fun i j => Q (g i) (g j) : Matrix (Fin m) (Fin m) ℂ).PosSemidef := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_eichlerRealisation_posSemidef.solution
 
 /-! ### 6. The Brandt flow as a realisation datum -/
 

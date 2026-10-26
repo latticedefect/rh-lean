@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_finite_zeros_rect
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
@@ -44,6 +46,6 @@ namespace RH.ArgumentPrinciple
 /-- The zeros of a nonzero entire function in a closed rectangle form a finite set (item 2). -/
 @[blueprint "thm:argumentprinciple-finite-zeros-rect"]
 theorem finite_zeros_rect {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : ∃ s, f s ≠ 0)
-    (z w : ℂ) : {s ∈ rect z w | f s = 0}.Finite := by sorry
+    (z w : ℂ) : {s ∈ rect z w | f s = 0}.Finite := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_finite_zeros_rect.solution
 
 end RH.ArgumentPrinciple

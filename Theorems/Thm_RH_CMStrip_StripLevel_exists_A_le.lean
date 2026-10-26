@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_exists_A_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -53,7 +55,7 @@ variable (L : StripLevel Tg)
 
 /-- **The left edge is zero-free far enough left.** There is `A ≤ −1` with `Λ(s) ≠ 0` whenever `Re s ≤ A`. -/
 @[blueprint "thm:cmstrip-striplevel-exists-a-le"]
-theorem exists_A_le : ∃ A : ℝ, A ≤ -1 ∧ ∀ s : ℂ, s.re ≤ A → L.Lam s ≠ 0 := by sorry
+theorem exists_A_le : ∃ A : ℝ, A ≤ -1 ∧ ∀ s : ℂ, s.re ≤ A → L.Lam s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_exists_A_le.solution
 
 /-! ### 3. The explicit formula without `hleft` -/
 

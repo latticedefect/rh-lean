@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_logDeriv_LSeries_dual
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -63,7 +65,7 @@ logarithmic derivative of the dual series is `−log N₀ + (1+R)'/(1+R)`, with 
 theorem logDeriv_LSeries_dual (L : StripLevel T) (N₀ : ℕ) (hN₀ : L.D N₀ ≠ 0)
     (hbelow : ∀ n < N₀, L.D n = 0) {w : ℂ} (hw : 5 / 2 < w.re) (hne : LSeries L.D w ≠ 0) :
     DifferentiableAt ℂ (fun z => 1 + R L N₀ z) w ∧
-      logDeriv (LSeries L.D) w = -(Real.log N₀ : ℂ) + logDeriv (fun z => 1 + R L N₀ z) w := by sorry
+      logDeriv (LSeries L.D) w = -(Real.log N₀ : ℂ) + logDeriv (fun z => 1 + R L N₀ z) w := by p2m_exact_reverting @P2MW.S_RH_CMStrip_logDeriv_LSeries_dual.solution
 
 end CMStrip
 end

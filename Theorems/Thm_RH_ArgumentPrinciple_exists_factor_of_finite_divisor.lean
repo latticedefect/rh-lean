@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_exists_factor_of_finite_divisor
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.GroupWithZero.Defs
@@ -59,7 +61,7 @@ theorem exists_factor_of_finite_divisor {V : Set ℂ} {f : ℂ → ℂ} (hV : Is
     (hfin : (MeromorphicOn.divisor f V).support.Finite) :
     ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g V ∧ (∀ u ∈ V, g u ≠ 0) ∧
       ∀ x ∈ V, f =ᶠ[𝓝 x]
-        fun s => (∏ u ∈ hfin.toFinset, (s - u) ^ analyticOrderNatAt f u) * g s := by sorry
+        fun s => (∏ u ∈ hfin.toFinset, (s - u) ^ analyticOrderNatAt f u) * g s := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_exists_factor_of_finite_divisor.solution
 
 /-! ### Item 5: the argument principle for an entire function -/
 

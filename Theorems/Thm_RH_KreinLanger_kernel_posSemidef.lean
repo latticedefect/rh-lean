@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_kernel_posSemidef
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -65,7 +67,7 @@ variable {m : ℕ}
 semidefinite. -/
 @[blueprint "thm:kreinlanger-kernel-possemidef"]
 theorem kernel_posSemidef (U : ℝ → (Fin B.H → ℂ) →ₗ[ℂ] (Fin B.H → ℂ)) (e₀ : Fin B.H → ℂ) (t : Fin m → ℝ) :
-    (kernelMatIp B U e₀ t).PosSemidef := by sorry
+    (kernelMatIp B U e₀ t).PosSemidef := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_kernel_posSemidef.solution
 
 end Kernel
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_card_negEigen_le_one
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -57,7 +59,7 @@ variable {p : ℕ} (B : BrandtTower p)
 @[blueprint "thm:brandttower-card-negeigen-le-one"]
 theorem card_negEigen_le_one {m : ℕ} (M : Matrix (Fin m) (Fin m) ℂ) (hM : M.IsHermitian)
     (h : ∀ u v : Fin m → ℂ, ¬ NegPlaneG (matForm M) u v) :
-    (Finset.univ.filter fun i => hM.eigenvalues i < 0).card ≤ 1 := by sorry
+    (Finset.univ.filter fun i => hM.eigenvalues i < 0).card ≤ 1 := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_card_negEigen_le_one.solution
 
 end BrandtTower
 

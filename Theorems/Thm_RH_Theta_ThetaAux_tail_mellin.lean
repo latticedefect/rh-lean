@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_tail_mellin
 import Definitions.Def_RH_Theta
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
@@ -49,7 +51,7 @@ open Asymptotics in
 lemma tail_mellin {f : ℝ → ℂ} {C ρ : ℝ} (hρ : 0 < ρ) (hc : ContinuousOn f (Ici 1))
     (hf : ∀ t : ℝ, 1 ≤ t → ‖f t‖ ≤ C * Real.exp (-ρ * t)) :
     (∀ s : ℂ, MellinConvergent (indicator (Ioi 1) f) s) ∧
-    (∀ s : ℂ, DifferentiableAt ℂ (mellin (indicator (Ioi 1) f)) s) := by sorry
+    (∀ s : ℂ, DifferentiableAt ℂ (mellin (indicator (Ioi 1) f)) s) := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_tail_mellin.solution
 
 end ThetaAux
 

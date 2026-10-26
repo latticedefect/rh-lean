@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_exists_rect_boundary_zero_free
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -52,7 +54,7 @@ variable (L : StripLevel Tg)
 @[blueprint "thm:cmstrip-striplevel-exists-rect-boundary-zero-free"]
 theorem exists_rect_boundary_zero_free (a b T₀ : ℝ) :
     ∃ T : ℝ, T₀ ≤ T ∧ T ≤ T₀ + 1 ∧
-      ∀ s : ℂ, a ≤ s.re → s.re ≤ b → |s.im| = T → L.Lam s ≠ 0 := by sorry
+      ∀ s : ℂ, a ≤ s.re → s.re ≤ b → |s.im| = T → L.Lam s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_exists_rect_boundary_zero_free.solution
 
 end StripLevel
 

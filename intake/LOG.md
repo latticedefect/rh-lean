@@ -40,3 +40,32 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   `statements.lock` 54; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf). Ledger: 29 rows → `verified`, the 22
   unit-2 rows re-noted. The existing `sealed/<id>` tags of the 22 stay on commit a20ad8e (the first seal); the re-seal is this
   commit, recorded in the ledger; no tag is moved (no force pushes). Nothing moved to `processed/` (no new file consumed).
+- 2026-10-25 · **Unit 3 wave 1, the finite-level theorems (Gate B)**, branch `node/unit3-wave1` (Gate A: blind read-back
+  `dag/readbacks/2026-10-25_unit3_wave1.md`, merged main 02e189d). 104 solutions generated from
+  `raw/brandt_bridge/BrandtBridge/{ArgumentPrinciple,DualConductor,LevelExplicitEdges,LevelExplicit,LeftEdge,LevelLogDeriv,
+  PontryaginPencil,PencilGaps,KreinLanger,LocalWeil,WeilWindow,FreeItems,Theta,StripLevel,BrandtTower,Window}.lean` @ 406163015 by
+  `scripts/pipeline/gen.py --units unit2,unit3 --wave 1 --solutions --regen RH_CMStrip_StripLevel_F_differentiableOn`
+  (skeleton subtraction over the Stage 1 graph and Stage 2 spans; 69 private single-use helpers inline, none shared; `import
+  Mathlib` replaced by targeted imports). Plan J3(a): the unit-2 solution `S_RH_CMStrip_StripLevel_F_differentiableOn` was
+  regenerated to import the new stub `Thm_RH_Theta_ThetaAux_completed_differentiable` instead of its 10 private Theta copies
+  (now 0); the 50 other unit-2/2b solutions regenerate identically (generator drift check: 0 differences) and were not
+  rewritten; private helper copies across `Solutions/`: 46 → 105, all single-use, plus one recorded local lemma.
+  `gen.py`: `--regen`, the solutions pass writes only the last unit's solutions plus `--regen`, a node of an inactive wave is
+  never treated as a node; recorded repairs read from the unit config and applied at generation only (`patches` with a
+  `wave`, `mathlib_renames` {old: {to, why}}, `proof_patches`), each reported per solution. **Mathlib drift v4.34.1 → v4.33.1,
+  all in `units/unit3.json`:** renames `eventuallyEq_codiscreteWithin_iff_forall_eventually_nhdsNE` →
+  `mem_codiscreteWithin_iff_forall_mem_nhdsNE` (N1), `logDeriv_fun_prod` → `logDeriv_prod` (N84), `logDeriv_fun_mul` →
+  `logDeriv_mul` (N113 ×2, N106 ×3), `logDeriv_fun_comp` → `logDeriv_comp` (N87, N106 ×2); proof patches (Sonnet repairs,
+  each compiled at 0df444a) `codiscrete_mem_form` (N1), `logDeriv_mul_fun_form` (N84: the source's Pi-form `show … from rfl`
+  dropped), `logDeriv_comp_show` (N87), `logDeriv_comp_show_Gamma`, `logDeriv_comp_show_R` (N106); local lemma
+  `logDeriv_neg_local` (N87: the source Mathlib's `logDeriv_neg` over ℂ, emitted `private`). `logDeriv_mul` in N89 elaborates
+  unchanged. The `flow_add` patch is marked wave 2 and was not applied. Checks: `lake build Theorems Solutions Definitions
+  Certificates P2M` "Build completed successfully (4035 jobs)."; `#p2m_type_eq` holds for 105/105 (the 104 and the regenerated
+  unit-2 node); `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 105 solutions and all 105 statements; the
+  104 closing lines were written through the Gate B hook in level order 0→6; `statements.lock` regenerated (158);
+  `forbidden-scan: clean`; `lock-check: ok`; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf). Ledger: 104
+  node rows and 31 bundle-definition rows → `verified`, the regenerated unit-2 row re-noted. **Moved to `processed/`:**
+  `ArgumentPrinciple.lean`, `PontryaginPencil.lean` (plan §8), and `Theta.lean`, `StripLevel.lean` (plan §8 expected them to
+  stay; checked on the Stage 1 graph, every declaration of both is now a bundle definition, a node or an inlined helper:
+  unit 3 promoted their unit-2 leftovers). `LevelLogDeriv.lean` stays (its wave-2/3 nodes); the other unit files keep the
+  leftovers of plan §7 and the wave-2/3 nodes.

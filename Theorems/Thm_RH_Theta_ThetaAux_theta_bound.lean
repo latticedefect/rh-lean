@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_theta_bound
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.Norm
@@ -44,7 +46,7 @@ lemma theta_bound {a : ℕ → ℂ} (hb : ∀ n : ℕ, ‖a n‖ ≤ 6 * (n : �
     ‖theta a q t‖ ≤
       (6 * Real.exp (2 * π / Real.sqrt q) *
         ∑' n : ℕ, (n : ℝ) ^ 2 * Real.exp (-(2 * π / Real.sqrt q) * n)) *
-        Real.exp (-(2 * π / Real.sqrt q) * t) := by sorry
+        Real.exp (-(2 * π / Real.sqrt q) * t) := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_theta_bound.solution
 
 end ThetaAux
 

@@ -8,6 +8,12 @@ Usage: gen.py <scratch> <source_root> <repo_root> <commit> --units unit2,unit3 [
   --wave N  restrict generation to the bundles/nodes of wave <= N of the LAST unit (earlier units are taken whole;
             an entry without a wave is wave 1)
   --only-new  never overwrite an existing file (replan/ runs); the solutions pass never writes Theorems/ or Definitions/
+  --regen ID,...  (with --solutions) also rewrite these existing earlier-unit solutions; every other existing earlier-unit
+            solution is never rewritten, only compared (drift report, modulo the header comment)
+  Recorded repairs (per-unit config, applied to solutions only, each reported per solution): `patches` (a declaration's
+  whole text replaced; optional `wave`), `mathlib_renames` ({old: {to, why}}, identifier-exact inside proofs; `to: null` =
+  handled by a proof patch), `proof_patches` ({decl: [{name, why, old, new} | {name, why, prepend}]}: `old` must occur exactly
+  once; `prepend` is a private local lemma emitted just before the declaration)
   <commit>  the source commit cited in new headers when a unit config has no `source_commit` (it must match the last
             unit's when both are given)
 
@@ -38,6 +44,7 @@ UNIT_COMMIT={u:CFG[u].get('source_commit',COMMIT) for u in UNITS}
 BUNDLES=collections.OrderedDict(); BUNIT={}; BWAVE={}
 NODES=[]; NUNIT={}; NWAVE={}
 DECL_RENAMES={}; RENAME={}
+PATCHES={}; ML_RENAMES={}; PROOF_PATCHES={}
 for u in UNITS:
     c=CFG[u]
     for b,v in c['bundles'].items():
@@ -48,8 +55,17 @@ for u in UNITS:
         NODES.append((n,v['label'])); NUNIT[n]=u; NWAVE[n]=v.get('wave',1)
     DECL_RENAMES.update(c.get('decl_renames',{}))
     RENAME.update(c.get('mathlib_module_renames',{}))
+    for k,v in c.get('patches',{}).items(): PATCHES[k]=dict(v,unit=u)
+    for k,v in c.get('mathlib_renames',{}).items():
+        if isinstance(v,dict) and v.get('to'): ML_RENAMES[k]=v['to']
+    for k,v in c.get('proof_patches',{}).items(): PROOF_PATCHES.setdefault(k,[]).extend(v)
 def active_bundle(b): return BUNIT[b]!=LAST or WAVE is None or BWAVE[b]<=WAVE
 def active_node(n): return NUNIT[n]!=LAST or WAVE is None or NWAVE[n]<=WAVE
+def active_patch(k):   # a recorded declaration patch of a later wave of the last unit is not applied
+    v=PATCHES[k]; return v['unit']!=LAST or WAVE is None or v.get('wave',1)<=WAVE
+ML_RE=re.compile(r"(?<![\w.'])("+'|'.join(re.escape(k) for k in sorted(ML_RENAMES,key=len,reverse=True))+r")(?![\w'])") if ML_RENAMES else None
+APPLIED=collections.defaultdict(list)   # solution id -> recorded patches/renames applied while generating it
+CUR=[None]
 CFGTAG=lambda u:(f"scripts/pipeline/units/{u}.json"+(f", wave <= {WAVE}" if u==LAST and WAVE is not None else '')+
                    f" (gen.py --units {','.join(UNITS)}"+(f" --wave {WAVE}" if WAVE is not None else '')+")")
 # ---------- Stage 1 facts
@@ -213,6 +229,21 @@ def kept_decl_text(m,f,mode,label=None,newname=None):
     out=seg.decode('utf-8')
     if m in ('Level','LevelFull','StripLevel'): out=re.sub(r'(?<![A-Za-z0-9_.])ι(?![A-Za-z0-9_])','iota',out)
     if mode=='stub': out=out.rstrip()+' := by sorry\n'
+    if mode=='sol':
+        names=[r['userName'] for r in rows_in(m,f)]
+        for k in names:   # a recorded whole-declaration patch (the source text replaced, e.g. a forbidden set_option)
+            if k in PATCHES and active_patch(k):
+                out=PATCHES[k]['text']; APPLIED[CUR[0]].append(f"patch {k.split('.')[-1]}")
+        if ML_RE is not None:   # Mathlib renames source pin -> 0df444a, identifier-exact, inside proofs
+            hits=ML_RE.findall(out)
+            if hits:
+                out=ML_RE.sub(lambda mm: ML_RENAMES[mm.group(1)],out)
+                for h in sorted(set(hits)): APPLIED[CUR[0]].append(f"rename {h} -> {ML_RENAMES[h]} ({names[0].split('.')[-1]}, x{hits.count(h)})")
+        for k in names:   # recorded textual proof repairs: each `old` must occur exactly once in the declaration
+            for pp in PROOF_PATCHES.get(k,[]):
+                if 'old' not in pp: continue
+                assert out.count(pp['old'])==1,('proof patch does not apply exactly once',k,pp['old'][:80],out.count(pp['old']))
+                out=out.replace(pp['old'],pp['new']); APPLIED[CUR[0]].append(f"proof patch {pp['name']} ({k.split('.')[-1]})")
     return out
 def strip_root(nm):
     for p in ('BrandtBridge.Bridge.','BrandtBridge.','RH.','Bridge.'):
@@ -252,6 +283,11 @@ def skeleton(m,keep_facts,mode,labels=None,renames=None,avail_ns=None,privatize=
             if privatize and id(f) in privatize and not re.search(r'(?m)^\s*(?:@\[[^\]]*\]\s*)*private\b',kt):
                 kt,nsub=re.subn(r'(?m)^(\s*(?:@\[[^\]]*\]\s*)*(?:noncomputable\s+)?)(theorem|lemma|def|abbrev|instance)\b',r'\1private \2',kt,count=1)
                 assert nsub==1,('privatize failed',m,kt[:120])
+            if mode=='sol':   # recorded local lemmas (a Mathlib lemma absent at the pin), emitted private just before their user
+                for r in rows_in(m,f):
+                    for pp in PROOF_PATCHES.get(r['userName'],[]):
+                        if 'prepend' in pp:
+                            kt=pp['prepend'].rstrip('\n')+'\n\n'+kt; APPLIED[CUR[0]].append(f"local lemma {pp['name']} ({r['userName'].split('.')[-1]})")
             out+=kt.encode()
         pos=e
     out+=b[pos:]
@@ -399,7 +435,7 @@ if '--solutions' in sys.argv:
         r=name2row.get(n)
         if r is None: return None
         u=r['userName']
-        if u in NODESET: return 'NODE'
+        if u in NODESET and active_node(u): return 'NODE'
         if u in const2bundle: return 'DEF'
         if r['kind']=='theorem': return 'INLINE'
         return 'DEF?'  # a def/structure outside every bundle
@@ -427,10 +463,11 @@ if '--solutions' in sys.argv:
                     if u not in inl: inl.add(u); work.append(u)
                 elif c=='DEF?': unbundled.add(d)
         return inl,nodes,unbundled
-    sol_written=[]
+    sol_written=[]; sol_kept=[]; sol_drift=[]
+    REGEN=set(x for x in (opt('--regen','') or '').split(',') if x)
     for n,label in NODES:
         if not active_node(n): continue
-        m=modof(n); nid=node_id(n)
+        m=modof(n); nid=node_id(n); CUR[0]=nid
         inl,nodedeps,unb=inline_closure(n)
         assert not unb, (n, unb)
         keep_by_mod=collections.defaultdict(list)
@@ -466,6 +503,15 @@ if '--solutions' in sys.argv:
              f"-- Generator: scripts/pipeline/gen.py; config {CFGTAG(NUNIT[n])}.\n"
              "-- `import Mathlib` -> the Mathlib modules of the kept constants (translated to 0df444a) + tactic front doors. Do not edit; regenerate.\n")
         body=hdr+'\n'.join(imps)+'\n\n'+'\n\n'.join(blocks)
-        write(f'Solutions/S_{nid}.lean',body); sol_written.append((nid,sorted(inl),sorted(nodedeps)))
-    json.dump(sol_written,open(S+'/gen_solutions.json','w'),indent=1)
-    print(len(sol_written),'solutions written')
+        rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
+        if os.path.exists(p) and NUNIT[n]!=LAST and nid not in REGEN:
+            # an earlier unit's sealed solution: never rewritten; reported if regeneration would differ (drift check)
+            (sol_kept if norm(open(p,encoding='utf-8').read())==norm(body) else sol_drift).append(rel); continue
+        assert nid not in REGEN or os.path.exists(p),('--regen of a missing solution',nid)
+        os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(body)
+        sol_written.append((nid,sorted(inl),sorted(nodedeps),APPLIED.get(nid,[])))
+    json.dump(sol_written,open(S+'/gen_solutions.json','w'),indent=1,ensure_ascii=False)
+    print(len(sol_written),'solutions written (regenerated: '+', '.join(sorted(REGEN))+')')
+    print('earlier-unit solutions kept, regeneration identical:',len(sol_kept))
+    print('earlier-unit solutions kept although regeneration differs (drift):',len(sol_drift)); print('\n'.join('  ~ '+w for w in sol_drift))
+    print('patches/renames applied:'); print('\n'.join(f'  {k}: {v}' for k,v in sorted(APPLIED.items()) if v))

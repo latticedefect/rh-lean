@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_rectIntegral_add
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Normed.Ring.Basic
@@ -30,7 +32,7 @@ variable {z w : ℂ}
 @[blueprint "thm:argumentprinciple-rectintegral-add"]
 lemma rectIntegral_add {f g : ℂ → ℂ} (hf : ContinuousOn f (bdry z w))
     (hg : ContinuousOn g (bdry z w)) :
-    rectIntegral (fun s => f s + g s) z w = rectIntegral f z w + rectIntegral g z w := by sorry
+    rectIntegral (fun s => f s + g s) z w = rectIntegral f z w + rectIntegral g z w := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_rectIntegral_add.solution
 
 end linear
 

@@ -2,4 +2,5 @@
 
 | date | run | question | verdict | nodes | receipt |
 |---|---|---|---|---|---|
+| 2026-10-25 | dh_control | Does the window form's negative-square count kappa(Arch - Comb on a span) (and the box-versus-line zero count) detect off-line zeros when they exist, using Davenport-Heilbronn (no Euler product, functional equation, off-line zeros from height 85.7) and the Epstein combinations F_c = (Z_1 + c Z_2)/2 of Q(sqrt-5) as controls, against zeta, L(eta), zeta_K, L(chi_-4)L(chi_5), L(chi_-4) baselines? | **positive** | (none) | [2026-10-25_dh_control](receipts/2026-10-25_dh_control/) |
 | 2026-10-25 | dual_remainder | Is the dual remainder R_level of the eta level's own explicit formula (level_explicit section B: second comb copy and Gamma-shift), as a window form on the thesis (M = 6) and cosine (M = 16) spans at p = 5003 (N = 46), positive semidefinite, so that the level's full window form Q_level = Q_eta + R_level has kappa = 0 (LIVE_PROOF 7.13 last paragraph / 7.14 'The one connection not established', dual-side form)? | **negative** | (none) | [2026-10-25_dual_remainder](receipts/2026-10-25_dual_remainder/) |

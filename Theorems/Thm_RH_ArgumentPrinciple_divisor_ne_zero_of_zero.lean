@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ArgumentPrinciple_divisor_ne_zero_of_zero
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Mathlib.Algebra.GroupWithZero.Defs
 import Mathlib.Analysis.Analytic.Basic
@@ -45,7 +47,7 @@ namespace RH.ArgumentPrinciple
 @[blueprint "thm:argumentprinciple-divisor-ne-zero-of-zero"]
 lemma divisor_ne_zero_of_zero {V : Set ℂ} {f : ℂ → ℂ} (hf : AnalyticOnNhd ℂ f V) {u : ℂ}
     (hu : u ∈ V) (hord : analyticOrderAt f u ≠ ⊤) (h0 : f u = 0) :
-    MeromorphicOn.divisor f V u = analyticOrderNatAt f u ∧ analyticOrderNatAt f u ≠ 0 := by sorry
+    MeromorphicOn.divisor f V u = analyticOrderNatAt f u ∧ analyticOrderNatAt f u ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_ArgumentPrinciple_divisor_ne_zero_of_zero.solution
 
 /-! ### Item 3: global factorisation of a finite zero set -/
 

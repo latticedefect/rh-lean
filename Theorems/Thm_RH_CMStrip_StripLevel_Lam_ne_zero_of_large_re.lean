@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Lam_ne_zero_of_large_re
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -46,7 +48,7 @@ variable (L : StripLevel Tg)
 /-- **`Λ ≠ 0` for `Re s ≥ 7/2`** (explicit bound; `Λ = (√q/2π)^s Γ(s) · LSeries coeff s`, and
 `|LSeries coeff s − 6| < 6` there). -/
 @[blueprint "thm:cmstrip-striplevel-lam-ne-zero-of-large-re"]
-theorem Lam_ne_zero_of_large_re {s : ℂ} (hs : 7 / 2 ≤ s.re) : L.Lam s ≠ 0 := by sorry
+theorem Lam_ne_zero_of_large_re {s : ℂ} (hs : 7 / 2 ≤ s.re) : L.Lam s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Lam_ne_zero_of_large_re.solution
 
 /-! ### The right edge -/
 

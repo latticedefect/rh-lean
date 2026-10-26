@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_pen_add_photon_nonneg
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -49,7 +51,7 @@ variable {p : ℕ} (B : BrandtTower p)
 @[blueprint "thm:localweil-pen-add-photon-nonneg"]
 theorem pen_add_photon_nonneg (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (hH : 0 < B.H)
     (u : Fin B.H → ℂ) :
-    0 ≤ (B.pen ℓ u u).re + ((ℓ : ℝ) - 1) ^ 2 * ‖B.ip (photon B.H) u‖ ^ 2 / B.mass := by sorry
+    0 ≤ (B.pen ℓ u u).re + ((ℓ : ℝ) - 1) ^ 2 * ‖B.ip (photon B.H) u‖ ^ 2 / B.mass := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_pen_add_photon_nonneg.solution
 
 /-! ### 2. The Fricke-odd sector and photon-free vectors -/
 

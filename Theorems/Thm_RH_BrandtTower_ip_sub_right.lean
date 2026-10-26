@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_ip_sub_right
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -25,7 +27,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-! ### The Eichler inner product -/
 
 @[blueprint "thm:brandttower-ip-sub-right"]
-lemma ip_sub_right (u v w : Fin B.H → ℂ) : B.ip u (v - w) = B.ip u v - B.ip u w := by sorry
+lemma ip_sub_right (u v w : Fin B.H → ℂ) : B.ip u (v - w) = B.ip u v - B.ip u w := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_ip_sub_right.solution
 
 /-! ### Self-adjointness and the photon -/
 

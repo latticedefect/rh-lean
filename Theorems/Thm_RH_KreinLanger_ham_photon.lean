@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_ham_photon
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -49,7 +51,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:kreinlanger-ham-photon"]
 theorem ham_photon (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) :
-    ham B ℓ *ᵥ photon B.H = 0 := by sorry
+    ham B ℓ *ᵥ photon B.H = 0 := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_ham_photon.solution
 
 /-! ### 3. W -/
 

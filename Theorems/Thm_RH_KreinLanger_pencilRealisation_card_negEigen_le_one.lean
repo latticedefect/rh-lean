@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_pencilRealisation_card_negEigen_le_one
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -71,7 +73,7 @@ variable {p : ℕ} (B : BrandtTower p)
 theorem pencilRealisation_card_negEigen_le_one (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (hH : 0 < B.H)
     (Q : (ℝ → ℝ) → (ℝ → ℝ) → ℂ) (hQ : PencilRealisation B ℓ Q) {m : ℕ} (g : Fin m → (ℝ → ℝ)) :
     ∃ hH' : (Matrix.of fun i j => Q (g i) (g j) : Matrix (Fin m) (Fin m) ℂ).IsHermitian,
-      (Finset.univ.filter fun i => hH'.eigenvalues i < 0).card ≤ 1 := by sorry
+      (Finset.univ.filter fun i => hH'.eigenvalues i < 0).card ≤ 1 := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_pencilRealisation_card_negEigen_le_one.solution
 
 /-! ### 6. The Brandt flow as a realisation datum -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Theta_ThetaAux_mellin_theta_split
 import Definitions.Def_RH_Theta
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Complex.Norm
@@ -37,7 +39,7 @@ lemma mellin_theta_split {S D : ℕ → ℂ} {q : ℝ} (hq : 0 < q)
     (hS : ∀ n : ℕ, ‖S n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2))
     (hD : ∀ n : ℕ, ‖D n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2))
     (hfr : ∀ y : ℝ, 0 < y → theta S q (1 / y) = -((y : ℂ) ^ 2) * theta D q y) (s : ℂ) :
-    MellinConvergent (theta S q) s ∧ mellin (theta S q) s = completed S D q s := by sorry
+    MellinConvergent (theta S q) s ∧ mellin (theta S q) s = completed S D q s := by p2m_exact_reverting @P2MW.S_RH_Theta_ThetaAux_mellin_theta_split.solution
 
 end ThetaAux
 

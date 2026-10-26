@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Lam_eq_of_Gamma_ne
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -47,7 +49,7 @@ variable (L : StripLevel Tg)
 /-- `Λ = c · (√q/2π)^s · Γ(s) · F(s)` where `Γ(s) ≠ 0`. -/
 @[blueprint "thm:cmstrip-striplevel-lam-eq-of-gamma-ne"]
 lemma Lam_eq_of_Gamma_ne {s : ℂ} (hΓ : Complex.Gamma s ≠ 0) :
-    L.Lam s = L.c * ((((Real.sqrt L.q / (2 * π) : ℝ) : ℂ) ^ s * Complex.Gamma s) * L.F s) := by sorry
+    L.Lam s = L.c * ((((Real.sqrt L.q / (2 * π) : ℝ) : ℂ) ^ s * Complex.Gamma s) * L.F s) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Lam_eq_of_Gamma_ne.solution
 
 /-! ### The right edge -/
 

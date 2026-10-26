@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_pen_smul_left
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -34,7 +36,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:brandttower-pen-smul-left"]
 lemma pen_smul_left (ℓ : ℕ) (a : ℂ) (u v : Fin B.H → ℂ) :
-    B.pen ℓ (a • u) v = (starRingEnd ℂ) a * B.pen ℓ u v := by sorry
+    B.pen ℓ (a • u) v = (starRingEnd ℂ) a * B.pen ℓ u v := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_pen_smul_left.solution
 
 /-! ### 2. Nonnegative on the cusp space -/
 
