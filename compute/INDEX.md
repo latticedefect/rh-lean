@@ -2,4 +2,4 @@
 
 | date | run | question | verdict | nodes | receipt |
 |---|---|---|---|---|---|
-| — | — | no runs yet | — | — | — |
+| 2026-10-25 | dh_control | Does the window form's negative-square count kappa(Arch - Comb on a span) (and the box-versus-line zero count) detect off-line zeros when they exist, using Davenport-Heilbronn (no Euler product, functional equation, off-line zeros from height 85.7) and the Epstein combinations F_c = (Z_1 + c Z_2)/2 of Q(sqrt-5) as controls, against zeta, L(eta), zeta_K, L(chi_-4)L(chi_5), L(chi_-4) baselines? | **positive** | (none) | [2026-10-25_dh_control](receipts/2026-10-25_dh_control/) |

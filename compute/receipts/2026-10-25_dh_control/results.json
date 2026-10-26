@@ -1,0 +1,45 @@
+{
+ "verdict": "positive",
+ "checks": [
+  {
+   "check": "baselines kappa (60 digits, cosine span): zeta 1, zeta_K 1, L(eta) 0, L(chi_-4)L(chi_5) 0, L(chi_-4) 0, all N",
+   "ok": true,
+   "detail": "{46: {'zeta': 1, 'eta': 0, 'zK20': 1, 'L2_20': 0, 'chi-4': 0}, 185: {'zeta': 1, 'eta': 0, 'zK20': 1, 'L2_20': 0, 'chi-4': 0}, 463: {'zeta': 1, 'eta': 0, 'zK20': 1, 'L2_20': 0, 'chi-4': 0}}"
+  },
+  {
+   "check": "Epstein c = 1/2: kappa(Q) = 2 at every N (baseline zeta_K 1)",
+   "ok": true,
+   "detail": "{46: 'Q 2 / W 1', 185: 'Q 2 / W 1', 463: 'Q 2 / W 2'}"
+  },
+  {
+   "check": "Epstein c = 3: kappa(Q) >= 2 at every N",
+   "ok": true,
+   "detail": "{46: 'Q 6 / W 5', 185: 'Q 7 / W 6', 463: 'Q 7 / W 6'}"
+  },
+  {
+   "check": "DH on the standard cosine span: kappa = baseline 0 (no information, first off-line zero is above the span's reach)",
+   "ok": true,
+   "detail": "{46: 0, 185: 0, 463: 0}"
+  },
+  {
+   "check": "DH targeted span at 85.7: one negative square at N = 185, 463 with chi_-4 positive on the identical span",
+   "ok": true,
+   "detail": "{46: 'n- 0, lowest 0.414, chi_-4 n- 0', 185: 'n- 1, lowest -1.627, chi_-4 n- 0', 463: 'n- 1, lowest -2.949, chi_-4 n- 0'}"
+  },
+  {
+   "check": "specificity: baselines chi_-4, L(chi_-4)L(chi_5), zeta have no negative square at any centre 20..110, any N",
+   "ok": true,
+   "detail": "hf_scan_N*.json"
+  },
+  {
+   "check": "specificity: DH has no negative square for centres <= 80 (no off-line zero covered)",
+   "ok": true,
+   "detail": "hf_scan_N*.json"
+  },
+  {
+   "check": "box count: DH has exactly 2 off-line pairs below 130, N_box - N_line = 4",
+   "ok": true,
+   "detail": "pairs 2, excess 4.0"
+  }
+ ]
+}
