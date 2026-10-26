@@ -786,16 +786,19 @@ the pencil carries across primes).
 
 ## Counts
 
-76 hints (H1–H76), plus 6 standing method instructions (M1–M6, not counted). Recounted 2026-10-26 after the runs of that day (C1 `kappa_resonance`,
-C2 `ward_identity`, `sector_split`): the status word of each entry's first "Status" line decides; a later "Status (added …)" line gives the run.
-- **UNTESTED: 16** — H4, H11, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H58, H76. (Moved out since the first count: H16 by C1 `kappa_resonance`,
-  H22 by C2 `ward_identity`, H2 and H35 by `sector_split`. H23 is addressed by the `ward_identity` §8 entry, item (3), but its entry carries no status line; left as written.
-  H58 stays UNTESTED: `sector_split` recorded an observation on it, no test.)
-- **TOUCHED: 55** — of these, 9 are "partial", with an untested core named in the entry: H2 (the growth law of the level's front in p), H3 (`hκ` per level), H8 (the condition
-  that forces; the light-up DH control), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H35 (the `FrickeParityGram` recipe and the conductor channels),
-  H40 (CM points as elliptic terms), H42 (the central-value identity, the 10-18 range at p = 197, positivity on 𝒮_p), H55 (the level-(167) module over ℚ(√5)).
-  H15 is touched for consistency only (κ at three N, and conservation automatic in C1). Newly touched 2026-10-26: H16 (NEG), H22 (NEG), H2, H35 (partial).
-  Entries that gained a line from `sector_split` without changing status: H5, H6, H7, H10, H14, H31, H42, H58 (observation).
+78 hints (H1–H76, H78, H79; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted).
+Recounted by script 2026-10-26 after the merge of that day's runs (C1 `kappa_resonance`, C2 `ward_identity`, `sector_split`, C3 `fricke_parity`, C5 `gross_waldspurger`,
+C4 `front_law`) against the first "- Status: **X**" word of every entry; a later "Status (added …)" line gives the run.
+- **UNTESTED: 16** — H4, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H76, H78, H79. (Moved out since the first count: H16 by C1 `kappa_resonance`,
+  H22 by C2 `ward_identity`, H2 by `sector_split` and `front_law`, H35 by `sector_split` and `fricke_parity`, H58 by `gross_waldspurger`, H11 by `front_law`; H78 and H79
+  entered. H23 is addressed by the `ward_identity` §8 entry, item (3), but its entry carries no run line; left as written.)
+- **TOUCHED: 57** — of these, 9 are "partial", with an untested core named in the entry: H2 (the growth law of the level's front in p, answered NEG for HB + pinning by
+  `front_law`; "partial" kept from the `sector_split` line), H3 (`hκ` per level), H8 (the condition that forces; the light-up DH control), H11 (the derivation of the shell
+  coefficients, heights above 40, the front against the hiding radius), H32 (Sage 247, 371), H33 (twisted vector vs throat, literally), H40 (CM points as elliptic terms),
+  H42 (a positivity argument on 𝒮_p; the ratio at 5003), H55 (the level-(167) module over ℚ(√5)). H15 is touched for consistency only (κ at three N, and conservation
+  automatic in C1). Newly touched 2026-10-26: H16 (NEG), H22 (NEG), H2 (partial), H35 (NEG), H58, H11 (partial). Entries that gained a line on 2026-10-26 without
+  changing status: H5, H6, H7, H14, H31 (`sector_split`); H10 (`sector_split`, `front_law`); H42 (`sector_split`, `gross_waldspurger`); H33, H53 (`fricke_parity`);
+  H34, H57, H59 (`gross_waldspurger`); H9 and H12 (`front_law`; H12 stays UNTESTED).
 - **SUPERSEDED: 5** — H39, H61, H67, H68, H75.
 - Tom's words: 66 distinct message lines of the transcript register's verbatim section (TR l. ≥ 267) are quoted in the entries
   and in M1–M6, together with his 10-24 to 10-26 words as recorded in LIVE_PROOF. Messages that are only commit orders, status
