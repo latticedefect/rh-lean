@@ -66,6 +66,25 @@ subgraph cluster_7 { label="probe, golden, de Bruijn-Newman"; fontsize=14; fontc
 "ThetaStar" [label="theta* ~ 0.8749571\n(OpenAI's 7/8)"];
 "DBN" [label="de Bruijn-Newman\nLambda <= 9/128"];
 }
+subgraph cluster_8 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"Front" [label="the front: height below which the\nlevel's zeros are L(eta)'s (5.2, 10.5, >20)\nlaw in p: NOT WRITTEN"];
+"WardId" [label="the Ward identity: photon-eigenvalue subtraction\n= Grassmann counterterm = level renormalisation\n'same subtraction in three coats, not written'"];
+"GrossW" [label="Gross-Waldspurger: the level weights w_f\n= central values L(f x theta_eta, 1) (up to factors)\nmeasured 10-18, script missing, no Lean"];
+"Krein7" [label="the thesis's Krein space Pi_7 at 167\n(energy form <x,Sy>, golden pair across the sign)\nvs the pencil Pi_1: relation not written"];
+"JointLimit" [label="the (p,k) joint limit of level and weight\n(thesis receipts 220/221: where the pole and\nthe archimedean term first appear)"];
+"Six" [label="the coincidence of 6: sextic gain 1/6, motive line 7/12,\nsix units of Z[omega], mass sum w_f = 6\n(one object or not: untested)"];
+}
+"CollidedPairs" -> "Front" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E1 ", tooltip="PROPOSED: a law for the front in p from the level error, the Gross weights and the Ward zeros"];
+"Front" -> "LevelZeros" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E1b ", tooltip="PROPOSED: the front law gives the heights H_k any tower needs"];
+"Photon" -> "WardId" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E2 ", tooltip="PROPOSED: write the Ward identity on the photon line (exact Dirichlet-series identity)"];
+"WardId" -> "RenormLevel" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E2b ", tooltip="PROPOSED: the same subtraction as PhotonRenorm"];
+"WardId" -> "InvL" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E2c ", tooltip="PROPOSED: the counterterm side = the inverse object (bit 5)"];
+"GrossSum" -> "GrossW" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E3 ", tooltip="PROPOSED: w_f >= 0 and one root number as a theorem about central values, not a field"];
+"Krein7" -> "PencilPi1" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E4 ", tooltip="PROPOSED: which Krein metric, and where the Fricke sign sector sits (generator test part D)"];
+"EichlerSelberg" -> "JointLimit" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E5 ", tooltip="PROPOSED: the joint (p,k) limit against the dual-side conductor result"];
+"JointLimit" -> "ConductorForm" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E5b ", tooltip="PROPOSED: does the joint limit reproduce arch_108 where the weight aspect alone failed"];
+"Six" -> "GrossSum" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E6 ", tooltip="PROPOSED: is the 6 of the mass, the sextic gain and the motive line one object"];
+"Six" -> "Probe" [color="#2b6cb0", style=dashed, penwidth=1.6, fontcolor="#2b6cb0", label=" E6b ", tooltip="PROPOSED: the sextic gain 1/6"];
 "DualSide" -> "Fricke" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 1 ", tooltip="dual side equals Fricke involution acting by x -> -x"];
 "Poisson" -> "Fricke" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 2 ", tooltip="Poisson dual of each lattice is Fricke partner; exact, 225 pairs"];
 "PhotonTarget" -> "Leta0" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 3 ", tooltip="photon dual correction equals L(eta0,s-1) times conductor power"];
@@ -127,6 +146,7 @@ Legend [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CEL
 <TR><TD ALIGN="LEFT"><FONT COLOR="red">N  dotted red: tested negative (no such link)</FONT></TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="darkorange">S  dashed orange: Lean with a sorry</FONT></TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="red"><B>thick red: the one connection not established</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="#2b6cb0"><B>X  blue dashed: proposed connection to explore (2026-10-26, LIVE_PROOF 0.4), not yet tested or written</B></FONT></TD></TR>
 <TR><TD ALIGN="LEFT">grey hatched node: RH-equivalent in disguise ("restatement")</TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green border</B></FONT>: sealed in this repository (0.1)</TD></TR>
 <TR><TD ALIGN="LEFT"><FONT COLOR="#1a9850"><B>thick green dashed border</B></FONT>: pieces sealed, whole not</TD></TR>

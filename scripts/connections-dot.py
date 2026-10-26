@@ -199,7 +199,7 @@ leg = '''<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" BGCOL
 L.append(f'Legend [shape=plain, label={leg}];')
 L.append('{rank=sink; Legend}')
 L.append('}')
-open('connections.dot','w').write('\n'.join(L))
+open('dag/graphs/connections.dot','w').write('\n'.join(L))
 
 # markdown
 cnt=collections.Counter(t for *_,t,_,_ in [(r[0],r[1],r[2],r[3],r[4],r[5]) for r in R])
@@ -244,5 +244,5 @@ md+=['',f'The 47 table rows draw as {len(R)} edges (rows 28, 32, 43, 47 are each
 "- dual_remainder (NEG): at p = 5003 the level's own window form is indefinite (kappa 2-3, lambda_min -1.5e13), because of far-left zeros of Lambda_S; the dual-remainder form of the open edge is refuted as a statement uniform in p.",'',
 "## The graph's one missing edge",'',
 "The edge from the level's dual remainder to a remainder that is positive on every window, uniformly in p (row 6's \"=>\", the archimedean transfer W1), is the only connection the table calls not established, and it is the one that would turn the measured, per-level, finite statements into a statement about L(eta) and zeta. Its dual-remainder form was refuted at p = 5003 on 2026-10-25, because the far-left zeros of the finite level make the full window form indefinite, so what survives is the strip-restricted form. That form says the level's strip zeros sit on L(eta)'s zeros, which is the pinning of rows 14, 15 and 45 to 47, a restatement of KappaOne, so the missing edge is not an unproved lemma beside proved ones but an edge whose only surviving form is the conclusion.",'']
-open('connections.md','w').write('\n'.join(md))
+open('dag/graphs/connections.md','w').write('\n'.join(md))
 print(ec,rc,len(R))

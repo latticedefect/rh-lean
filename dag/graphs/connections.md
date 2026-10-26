@@ -6,6 +6,17 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 
 | row | from | to | type | what it says | where |
 |---|---|---|---|---|---|
+| E1 | collided pairs: an L zero next to | the front: height below which the | X | PROPOSED: a law for the front in p from the level error, the Gross weights and the Ward zeros | to explore; cached levels; LIVE_PROOF §0.4 item 1 |
+| E1b | the front: height below which the | zeros of the levels | X | PROPOSED: the front law gives the heights H_k any tower needs | LIVE_PROOF §0.4 item 1 |
+| E2 | the photon (all-ones vector) | the Ward identity: photon-eigenvalue subtraction | X | PROPOSED: write the Ward identity on the photon line (exact Dirichlet-series identity) | §7.5 step 3, §7.9; LIVE_PROOF §0.4 item 2 |
+| E2b | the Ward identity: photon-eigenvalue subtraction | renormalised level R = F + ... | X | PROPOSED: the same subtraction as PhotonRenorm | LIVE_PROOF §0.4 item 2 |
+| E2c | the Ward identity: photon-eigenvalue subtraction | 1/L(eta): coefficients, | X | PROPOSED: the counterterm side = the inverse object (bit 5) | LIVE_PROOF §0.4 item 2 |
+| E3 | Gross-weighted family sum | Gross-Waldspurger: the level weights w_f | X | PROPOSED: w_f >= 0 and one root number as a theorem about central values, not a field | LIVE_PROOF §0.4 item 3 |
+| E4 | the thesis's Krein space Pi_7 at 167 | pencil Pi_1 space (metric) | X | PROPOSED: which Krein metric, and where the Fricke sign sector sits (generator test part D) | §7.12.15; LIVE_PROOF §0.4 item 4 |
+| E5 | Eichler-Selberg weight-k | the (p,k) joint limit of level and weight | X | PROPOSED: the joint (p,k) limit against the dual-side conductor result | §7.12.10 (ii); LIVE_PROOF §0.4 item 5 |
+| E5b | the (p,k) joint limit of level and weight | conductor form of the level | X | PROPOSED: does the joint limit reproduce arch_108 where the weight aspect alone failed | LIVE_PROOF §0.4 item 5 |
+| E6 | the coincidence of 6: sextic gain 1/6, motive line 7/12, | Gross-weighted family sum | X | PROPOSED: is the 6 of the mass, the sextic gain and the motive line one object | §7.5 hints; LIVE_PROOF §0.4 item 6 |
+| E6b | the coincidence of 6: sextic gain 1/6, motive line 7/12, | OpenAI's probe | X | PROPOSED: the sextic gain 1/6 | LIVE_PROOF §0.4 item 6 |
 | 1 | the level's dual side | Fricke / Atkin-Lehner | T | dual side equals Fricke involution acting by x -> -x | CMStripLevel.fricke, levelCoeff_fricke; DualCancel |
 | 2 | Poisson dual of the | Fricke / Atkin-Lehner | C | Poisson dual of each lattice is Fricke partner; exact, 225 pairs | sage/70_poisson_dual_is_fricke.sage |
 | 3 | photon tower's dual correction | L(eta0) (conductor 3) | T | photon dual correction equals L(eta0,s-1) times conductor power | PhotonLevelSignal.norm_F_sub_R_le |
@@ -69,9 +80,9 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 | N tested negative | 8 | 7 |
 | S Lean with a sorry | 1 | 1 |
 | OPEN (thick red, not a table row) | 1 | 0 |
-| total | 52 | 47 |
+| total | 63 | 58 |
 
-The 47 table rows draw as 51 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
+The 47 table rows draw as 62 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
 
 ## Nodes marked as restatements (RH-equivalent in disguise)
 
