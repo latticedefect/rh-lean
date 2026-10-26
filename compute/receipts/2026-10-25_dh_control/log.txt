@@ -1,0 +1,447 @@
+# log.txt -- the scratch run's logs/ files concatenated in name order, each under its own header (originals unchanged).
+# Files of zero length are listed as (empty). mp_A_*.log also hold the /usr/bin/time -p lines. No log exists for attribution.py,
+# l2_check.py, fe_quick.py or the make_tables/zero_tables/hf_table runs: their outputs are quoted in RESULTS.md / the tables only.
+
+===== logs/fl_185.log (1660 bytes) =====
+N=185 thesis   zeta     inertia(Q)=[3, 2, 1] inertia(W)=[3, 3, 0] low3=['-17.37', '1.422e-11', '2.414e-09']  [2s]
+N=185 thesis   eta      inertia(Q)=[6, 0, 0]  low3=['1.288e-06', '0.003565', '0.7887']  [2s]
+N=185 thesis   zK20     inertia(Q)=[5, 0, 1] inertia(W)=[5, 1, 0] low3=['-17.21', '0.002677', '0.1265']  [2s]
+N=185 thesis   L2_20    inertia(Q)=[5, 1, 0]  low3=['2.377e-09', '1.836e-06', '0.002805']  [2s]
+N=185 thesis   chi-4    inertia(Q)=[4, 2, 0]  low3=['6.24e-12', '1.769e-07', '6.192e-05']  [2s]
+N=185 thesis   DH       inertia(Q)=[4, 2, 0]  low3=['1.656e-09', '9.183e-08', '0.000198']  [2s]
+N=185 thesis   B3       inertia(Q)=[3, 0, 3] inertia(W)=[3, 1, 2] low3=['-449.1', '-15.71', '-6.47']  [2s]
+N=185 thesis   B0.5     inertia(Q)=[5, 0, 1] inertia(W)=[6, 0, 0] low3=['-16.62', '0.000335', '0.2104']  [2s]
+N=185 cosine   zeta     inertia(Q)=[7, 8, 1] inertia(W)=[7, 9, 0] low3=['-17.54', '1.857e-13', '2.229e-13']  [5s]
+N=185 cosine   eta      inertia(Q)=[16, 0, 0]  low3=['5.836e-10', '0.0001571', '0.7214']  [5s]
+N=185 cosine   zK20     inertia(Q)=[14, 1, 1] inertia(W)=[14, 2, 0] low3=['-17.35', '4.826e-11', '3.858e-07']  [5s]
+N=185 cosine   L2_20    inertia(Q)=[13, 3, 0]  low3=['1.029e-13', '2.751e-13', '4.39e-11']  [5s]
+N=185 cosine   chi-4    inertia(Q)=[10, 6, 0]  low3=['1.363e-14', '5.966e-14', '9.037e-14']  [5s]
+N=185 cosine   DH       inertia(Q)=[11, 5, 0]  low3=['1.459e-14', '5.952e-14', '8.967e-14']  [5s]
+N=185 cosine   B3       inertia(Q)=[9, 0, 7] inertia(W)=[9, 1, 6] low3=['-2640', '-347.2', '-16.73']  [5s]
+N=185 cosine   B0.5     inertia(Q)=[13, 1, 2] inertia(W)=[13, 2, 1] low3=['-16.78', '-2.185', '3.702e-11']  [5s]
+
+===== logs/fl_46.log (1614 bytes) =====
+N=46 thesis   zeta     inertia(Q)=[4, 1, 1] inertia(W)=[4, 2, 0] low3=['-9.708', '2.553e-09', '2.844e-06']  [1s]
+N=46 thesis   eta      inertia(Q)=[6, 0, 0]  low3=['0.0003938', '1.879', '3.56']  [1s]
+N=46 thesis   zK20     inertia(Q)=[5, 0, 1] inertia(W)=[6, 0, 0] low3=['-9.129', '0.08579', '2.412']  [1s]
+N=46 thesis   L2_20    inertia(Q)=[5, 1, 0]  low3=['3.977e-07', '0.0001118', '0.06795']  [1s]
+N=46 thesis   chi-4    inertia(Q)=[5, 1, 0]  low3=['1.838e-09', '7.121e-06', '0.01228']  [1s]
+N=46 thesis   DH       inertia(Q)=[5, 1, 0]  low3=['1.926e-08', '1.379e-05', '0.05394']  [1s]
+N=46 thesis   B3       inertia(Q)=[3, 0, 3] inertia(W)=[3, 0, 3] low3=['-32.9', '-14.97', '-3.474']  [1s]
+N=46 thesis   B0.5     inertia(Q)=[5, 0, 1] inertia(W)=[6, 0, 0] low3=['-9.429', '0.0986', '2.384']  [1s]
+N=46 cosine   zeta     inertia(Q)=[8, 7, 1] inertia(W)=[8, 8, 0] low3=['-9.849', '1.88e-13', '2.262e-13']  [4s]
+N=46 cosine   eta      inertia(Q)=[16, 0, 0]  low3=['0.000301', '1.767', '3.55']  [4s]
+N=46 cosine   zK20     inertia(Q)=[15, 0, 1] inertia(W)=[16, 0, 0] low3=['-9.263', '0.01042', '1.857']  [4s]
+N=46 cosine   L2_20    inertia(Q)=[15, 1, 0]  low3=['3.111e-11', '6.455e-07', '0.009519']  [4s]
+N=46 cosine   chi-4    inertia(Q)=[13, 3, 0]  low3=['2.011e-14', '8.905e-14', '1.905e-13']  [4s]
+N=46 cosine   DH       inertia(Q)=[14, 2, 0]  low3=['2.265e-14', '8.856e-14', '2.429e-11']  [4s]
+N=46 cosine   B3       inertia(Q)=[10, 0, 6] inertia(W)=[11, 0, 5] low3=['-184', '-33.31', '-14']  [4s]
+N=46 cosine   B0.5     inertia(Q)=[14, 0, 2] inertia(W)=[15, 0, 1] low3=['-9.578', '-0.08365', '0.0649']  [4s]
+
+===== logs/fl_463.log (1668 bytes) =====
+N=463 thesis   zeta     inertia(Q)=[3, 2, 1] inertia(W)=[3, 3, 0] low3=['-25.5', '3.332e-13', '7.175e-10']  [3s]
+N=463 thesis   eta      inertia(Q)=[5, 1, 0]  low3=['2.122e-07', '0.0006258', '0.4203']  [3s]
+N=463 thesis   zK20     inertia(Q)=[5, 0, 1] inertia(W)=[5, 1, 0] low3=['-24.99', '0.0001397', '0.03086']  [3s]
+N=463 thesis   L2_20    inertia(Q)=[4, 2, 0]  low3=['7.138e-13', '2.01e-07', '0.001214']  [3s]
+N=463 thesis   chi-4    inertia(Q)=[4, 2, 0]  low3=['2.2e-13', '3.213e-08', '1.992e-05']  [3s]
+N=463 thesis   DH       inertia(Q)=[4, 2, 0]  low3=['1.005e-11', '9.33e-09', '0.0001589']  [3s]
+N=463 thesis   B3       inertia(Q)=[2, 1, 3] inertia(W)=[2, 2, 2] low3=['-717.5', '-25.62', '-6.533']  [3s]
+N=463 thesis   B0.5     inertia(Q)=[5, 0, 1] inertia(W)=[5, 1, 0] low3=['-25.19', '0.0001688', '0.04191']  [3s]
+N=463 cosine   zeta     inertia(Q)=[6, 9, 1] inertia(W)=[6, 10, 0] low3=['-25.68', '1.81e-13', '2.274e-13']  [7s]
+N=463 cosine   eta      inertia(Q)=[15, 1, 0]  low3=['1.04e-13', '8.56e-10', '4.218e-05']  [7s]
+N=463 cosine   zK20     inertia(Q)=[13, 2, 1] inertia(W)=[13, 3, 0] low3=['-25.15', '2.919e-13', '5.589e-12']  [7s]
+N=463 cosine   L2_20    inertia(Q)=[12, 4, 0]  low3=['8.225e-14', '2.634e-13', '3.322e-13']  [7s]
+N=463 cosine   chi-4    inertia(Q)=[9, 7, 0]  low3=['9.337e-15', '4.857e-14', '7.765e-14']  [7s]
+N=463 cosine   DH       inertia(Q)=[10, 6, 0]  low3=['7.355e-15', '5.257e-14', '8.248e-14']  [7s]
+N=463 cosine   B3       inertia(Q)=[8, 2, 6] inertia(W)=[8, 3, 5] low3=['-1.518e+04', '-1101', '-198.2']  [7s]
+N=463 cosine   B0.5     inertia(Q)=[12, 2, 2] inertia(W)=[12, 3, 1] low3=['-25.45', '-2.968', '3.211e-13']  [7s]
+
+===== logs/fl_hf_185.log (773 bytes) =====
+N=185 hf       zeta     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['0.0008003', '0.04166', '0.3777']  [6s]
+N=185 hf       eta      inertia(Q)=[7, 0, 0]  low3=['6.914', '7.441', '8.744']  [6s]
+N=185 hf       zK20     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['3.574', '5.137', '6.288']  [6s]
+N=185 hf       L2_20    inertia(Q)=[7, 0, 0]  low3=['1.449', '3.649', '4.943']  [6s]
+N=185 hf       chi-4    inertia(Q)=[7, 0, 0]  low3=['0.07561', '0.9357', '2.283']  [6s]
+N=185 hf       DH       inertia(Q)=[6, 0, 1]  low3=['-1.627', '0.2153', '3.226']  [6s]
+N=185 hf       B3       inertia(Q)=[5, 0, 2] inertia(W)=[5, 0, 2] low3=['-422.5', '-30.91', '0.8916']  [6s]
+N=185 hf       B0.5     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['2.76', '5.538', '8.84']  [6s]
+
+===== logs/fl_hf_46.log (758 bytes) =====
+N=46 hf       zeta     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['0.01525', '0.07548', '0.5411']  [7s]
+N=46 hf       eta      inertia(Q)=[7, 0, 0]  low3=['7.655', '9.216', '9.589']  [7s]
+N=46 hf       zK20     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['4.444', '4.748', '5.957']  [7s]
+N=46 hf       L2_20    inertia(Q)=[7, 0, 0]  low3=['4.75', '5.067', '5.996']  [7s]
+N=46 hf       chi-4    inertia(Q)=[7, 0, 0]  low3=['1.317', '2.065', '3.077']  [7s]
+N=46 hf       DH       inertia(Q)=[7, 0, 0]  low3=['0.414', '3.168', '3.462']  [7s]
+N=46 hf       B3       inertia(Q)=[5, 0, 2] inertia(W)=[5, 0, 2] low3=['-48.25', '-4.358', '5.588']  [7s]
+N=46 hf       B0.5     inertia(Q)=[7, 0, 0] inertia(W)=[7, 0, 0] low3=['4.396', '4.501', '6.234']  [7s]
+
+===== logs/gate_B3.log (1449 bytes) =====
+B3     N=46 omega=3.66: zero side (zeros Im<=100) (offline pairs: 20) = 1.5010432536e+00 ; Pole+Arch-Comb = 1.5010432536e+00 ; diff = 2.438e-13 ; rel = 1.62e-13 ; (|top-10 band terms| 7.2e-26)
+   off-line zeros contribute 1.501026e+00 of the zero side (line zeros: 1.676604e-05)
+   parts: pole 2.079110e-01  arch 5.635099e-01  comb -7.296223e-01 (unnormalised)
+B3     N=46 omega=14.00: zero side (zeros Im<=100) (offline pairs: 20) = 2.8552444779e+00 ; Pole+Arch-Comb = 2.8552444779e+00 ; diff = -7.576e-13 ; rel = 2.65e-13 ; (|top-10 band terms| 9.4e-25)
+   off-line zeros contribute 1.906515e+00 of the zero side (line zeros: 9.487295e-01)
+   parts: pole 5.736797e-12  arch 1.722786e+00  comb -1.132458e+00 (unnormalised)
+B3     N=46 omega=21.00: zero side (zeros Im<=100) (offline pairs: 20) = 2.4760142354e+00 ; Pole+Arch-Comb = 2.4760145600e+00 ; diff = -3.246e-07 ; rel = 1.31e-07 ; (|top-10 band terms| 1.8e-23)
+   off-line zeros contribute 1.451418e+00 of the zero side (line zeros: 1.024597e+00)
+   parts: pole 5.727930e-16  arch 2.030899e+00  comb -4.451158e-01 (unnormalised)
+B3     N=46 omega=40.00: zero side (zeros Im<=100) (offline pairs: 20) = 2.5178939382e+00 ; Pole+Arch-Comb = 2.5178837864e+00 ; diff = 1.015e-05 ; rel = 4.03e-06 ; (|top-10 band terms| 4.0e-21)
+   off-line zeros contribute 1.516488e+00 of the zero side (line zeros: 1.001406e+00)
+   parts: pole 1.777603e-20  arch 2.517221e+00  comb -6.632461e-04 (unnormalised)
+
+===== logs/gate_E.log (3605 bytes) =====
+zeta   N=46 omega=12.00: zero side (zeros Im<=678) = 2.5639379333e-01 ; Pole+Arch-Comb = 2.5639379333e-01 ; diff = -3.664e-14 ; rel = 1.43e-13 ; (|top-10 band terms| 2.0e-32)
+   off-line zeros contribute 0.000000e+00 of the zero side (line zeros: 2.563938e-01)
+zeta   N=46 omega=25.00: zero side (zeros Im<=678) = 5.8585748488e-01 ; Pole+Arch-Comb = 5.8585748488e-01 ; diff = 4.174e-14 ; rel = 7.13e-14 ; (|top-10 band terms| 6.3e-33)
+   off-line zeros contribute 0.000000e+00 of the zero side (line zeros: 5.858575e-01)
+DH     N=46 omega=60.00: zero side (zeros Im<=130) (offline pairs: 2) = 1.4686315400e+00 ; Pole+Arch-Comb = 1.4686324247e+00 ; diff = -8.848e-07 ; rel = 6.02e-07 ; (|top-10 band terms| 1.8e-24)
+   off-line zeros contribute 1.204399e-17 of the zero side (line zeros: 1.468632e+00)
+DH     N=46 omega=82.00: zero side (zeros Im<=130) (offline pairs: 2) = 1.5364228906e+00 ; Pole+Arch-Comb = 1.5364078239e+00 ; diff = 1.507e-05 ; rel = 9.81e-06 ; (|top-10 band terms| 4.5e-21)
+   off-line zeros contribute 9.765460e-02 of the zero side (line zeros: 1.438768e+00)
+DH     N=46 omega=85.70: zero side (zeros Im<=130) (offline pairs: 2) = 1.6879564952e+00 ; Pole+Arch-Comb = 1.6879583281e+00 ; diff = -1.833e-06 ; rel = 1.09e-06 ; (|top-10 band terms| 2.8e-20)
+   off-line zeros contribute 1.113263e+00 of the zero side (line zeros: 5.746939e-01)
+DH     N=185 omega=85.70: zero side (zeros Im<=130) (offline pairs: 2) = 2.5476032934e+00 ; Pole+Arch-Comb = 2.5476016166e+00 ; diff = 1.677e-06 ; rel = 6.58e-07 ; (|top-10 band terms| 1.1e-22)
+   off-line zeros contribute 2.097687e+00 of the zero side (line zeros: 4.499163e-01)
+DH     N=185 omega=114.20: zero side (zeros Im<=130) (offline pairs: 2) = 2.5951674012e+00 ; Pole+Arch-Comb = 2.5951633611e+00 ; diff = 4.040e-06 ; rel = 1.56e-06 ; (|top-10 band terms| 1.9e-08)
+   off-line zeros contribute 2.050946e+00 of the zero side (line zeros: 5.442212e-01)
+B0.5   N=46 omega=15.40: zero side (zeros Im<=100) (offline pairs: 11) = 1.8669399958e+00 ; Pole+Arch-Comb = 1.8669399954e+00 ; diff = 3.731e-10 ; rel = 2.00e-10 ; (|top-10 band terms| 3.9e-26)
+   off-line zeros contribute 1.116231e+00 of the zero side (line zeros: 7.507094e-01)
+B0.5   N=46 omega=30.00: zero side (zeros Im<=100) (offline pairs: 11) = 2.3588850704e+00 ; Pole+Arch-Comb = 2.3589235305e+00 ; diff = -3.846e-05 ; rel = 1.63e-05 ; (|top-10 band terms| 1.4e-24)
+   off-line zeros contribute 1.119198e+00 of the zero side (line zeros: 1.239687e+00)
+B0.5   N=185 omega=15.40: zero side (zeros Im<=100) (offline pairs: 11) = 2.7059657998e+00 ; Pole+Arch-Comb = 2.7059657998e+00 ; diff = 1.060e-11 ; rel = 3.92e-12 ; (|top-10 band terms| 5.6e-28)
+   off-line zeros contribute 2.108089e+00 of the zero side (line zeros: 5.978763e-01)
+B3     N=46 omega=3.66: zero side (zeros Im<=100) (offline pairs: 20) = 1.5010432536e+00 ; Pole+Arch-Comb = 1.5010432536e+00 ; diff = 2.438e-13 ; rel = 1.62e-13 ; (|top-10 band terms| 7.2e-26)
+   off-line zeros contribute 1.501026e+00 of the zero side (line zeros: 1.676604e-05)
+B3     N=46 omega=14.00: zero side (zeros Im<=100) (offline pairs: 20) = 2.8552444779e+00 ; Pole+Arch-Comb = 2.8552444779e+00 ; diff = -7.576e-13 ; rel = 2.65e-13 ; (|top-10 band terms| 9.4e-25)
+   off-line zeros contribute 1.906515e+00 of the zero side (line zeros: 9.487295e-01)
+B3     N=185 omega=21.00: zero side (zeros Im<=100) (offline pairs: 20) = 4.4898798121e+00 ; Pole+Arch-Comb = 4.4898798140e+00 ; diff = -1.919e-09 ; rel = 4.27e-10 ; (|top-10 band terms| 1.2e-24)
+   off-line zeros contribute 3.112566e+00 of the zero side (line zeros: 1.377314e+00)
+
+===== logs/hf_extra.log (1856 bytes) =====
+N=46 oc= 114.16 DH: nneg=0 min=0.9713  chi-4: nneg=0 min=1.485  L2_20: nneg=0 min=4.771  zeta: nneg=0 min=0.1352
+N=46 oc= 105.00 DH: nneg=0 min=1.647  chi-4: nneg=0 min=1.422  L2_20: nneg=0 min=4.273  zeta: nneg=0 min=0.01845
+N=46 oc= 120.00 DH: nneg=0 min=1.511  chi-4: nneg=0 min=1.671  L2_20: nneg=0 min=5.093  zeta: nneg=0 min=0.2162
+N=46 oc=  85.70 DH: nneg=0 min=0.414  chi-4: nneg=0 min=1.317  L2_20: nneg=0 min=4.75  zeta: nneg=0 min=0.01525
+N=100 oc= 114.16 DH: nneg=0 min=0.06888  chi-4: nneg=0 min=1.193  L2_20: nneg=0 min=3.805  zeta: nneg=0 min=0.01521
+N=100 oc= 105.00 DH: nneg=0 min=1.289  chi-4: nneg=0 min=1.126  L2_20: nneg=0 min=3.428  zeta: nneg=0 min=0.008779
+N=100 oc= 120.00 DH: nneg=0 min=1.645  chi-4: nneg=0 min=1.076  L2_20: nneg=0 min=3.785  zeta: nneg=0 min=0.0104
+N=100 oc=  85.70 DH: nneg=1 min=-1.109  chi-4: nneg=0 min=0.3507  L2_20: nneg=0 min=2.66  zeta: nneg=0 min=0.002328
+N=185 oc= 114.16 DH: nneg=1 min=-0.3338  chi-4: nneg=0 min=0.1311  L2_20: nneg=0 min=1.519  zeta: nneg=0 min=0.002013
+N=185 oc= 105.00 DH: nneg=0 min=0.8021  chi-4: nneg=0 min=0.109  L2_20: nneg=0 min=2.774  zeta: nneg=0 min=0.00116
+N=185 oc= 120.00 DH: nneg=0 min=1.216  chi-4: nneg=0 min=0.2042  L2_20: nneg=0 min=2.053  zeta: nneg=0 min=0.001097
+N=185 oc=  85.70 DH: nneg=1 min=-1.627  chi-4: nneg=0 min=0.07561  L2_20: nneg=0 min=1.449  zeta: nneg=0 min=0.0008003
+N=463 oc= 114.16 DH: nneg=1 min=-0.5448  chi-4: nneg=0 min=0.04735  L2_20: nneg=0 min=0.9665  zeta: nneg=0 min=0.0004635
+N=463 oc= 105.00 DH: nneg=0 min=0.0692  chi-4: nneg=0 min=0.01883  L2_20: nneg=0 min=1.884  zeta: nneg=0 min=7.773e-05
+N=463 oc= 120.00 DH: nneg=0 min=0.17  chi-4: nneg=0 min=0.02673  L2_20: nneg=0 min=1.191  zeta: nneg=0 min=0.0001767
+N=463 oc=  85.70 DH: nneg=1 min=-2.949  chi-4: nneg=0 min=0.009009  L2_20: nneg=0 min=0.5783  zeta: nneg=0 min=7.341e-05
+
+===== logs/hf_scan_185.log (1955 bytes) =====
+N=185 oc=  20.00 DH: nneg=0 min=0.000455  chi-4: nneg=0 min=9.3e-05  L2_20: nneg=0 min=1.4  zeta: nneg=0 min=1.59e-10
+N=185 oc=  30.00 DH: nneg=0 min=0.00964  chi-4: nneg=0 min=0.00143  L2_20: nneg=0 min=0.0734  zeta: nneg=0 min=2.82e-07
+N=185 oc=  40.00 DH: nneg=0 min=0.014  chi-4: nneg=0 min=0.00348  L2_20: nneg=0 min=0.479  zeta: nneg=0 min=1.8e-06
+N=185 oc=  50.00 DH: nneg=0 min=0.0279  chi-4: nneg=0 min=0.0151  L2_20: nneg=0 min=3.07  zeta: nneg=0 min=2.22e-05
+N=185 oc=  60.00 DH: nneg=0 min=0.123  chi-4: nneg=0 min=0.0108  L2_20: nneg=0 min=0.895  zeta: nneg=0 min=1.27e-05
+N=185 oc=  70.00 DH: nneg=0 min=0.168  chi-4: nneg=0 min=0.0603  L2_20: nneg=0 min=2.25  zeta: nneg=0 min=9.39e-05
+N=185 oc=  75.00 DH: nneg=0 min=0.44  chi-4: nneg=0 min=0.0516  L2_20: nneg=0 min=3.42  zeta: nneg=0 min=0.000116
+N=185 oc=  80.00 DH: nneg=0 min=0.717  chi-4: nneg=0 min=0.0347  L2_20: nneg=0 min=2.55  zeta: nneg=0 min=4.53e-05
+N=185 oc=  82.00 DH: nneg=1 min=-0.55  chi-4: nneg=0 min=0.113  L2_20: nneg=0 min=1.59  zeta: nneg=0 min=3.55e-05
+N=185 oc=  84.00 DH: nneg=1 min=-1.71  chi-4: nneg=0 min=0.0991  L2_20: nneg=0 min=1.69  zeta: nneg=0 min=6.09e-05
+N=185 oc=  85.70 DH: nneg=1 min=-1.63  chi-4: nneg=0 min=0.0756  L2_20: nneg=0 min=1.45  zeta: nneg=0 min=0.0008
+N=185 oc=  87.00 DH: nneg=1 min=-1.61  chi-4: nneg=0 min=0.19  L2_20: nneg=0 min=1.87  zeta: nneg=0 min=0.000722
+N=185 oc=  88.00 DH: nneg=1 min=-1.62  chi-4: nneg=0 min=0.278  L2_20: nneg=0 min=2.48  zeta: nneg=0 min=0.000651
+N=185 oc=  90.00 DH: nneg=1 min=-0.185  chi-4: nneg=0 min=0.132  L2_20: nneg=0 min=2.78  zeta: nneg=0 min=7.99e-05
+N=185 oc=  95.00 DH: nneg=0 min=0.594  chi-4: nneg=0 min=0.161  L2_20: nneg=0 min=1.95  zeta: nneg=0 min=0.00141
+N=185 oc= 100.00 DH: nneg=0 min=0.298  chi-4: nneg=0 min=0.475  L2_20: nneg=0 min=5.82  zeta: nneg=0 min=0.000548
+N=185 oc= 110.00 DH: nneg=0 min=0.219  chi-4: nneg=0 min=0.442  L2_20: nneg=0 min=2.23  zeta: nneg=0 min=0.000145
+
+===== logs/hf_scan_46.log (1872 bytes) =====
+N=46 oc=  20.00 DH: nneg=0 min=0.0587  chi-4: nneg=0 min=0.0208  L2_20: nneg=0 min=1  zeta: nneg=0 min=2.01e-08
+N=46 oc=  30.00 DH: nneg=0 min=0.282  chi-4: nneg=0 min=0.0286  L2_20: nneg=0 min=1.02  zeta: nneg=0 min=1.25e-05
+N=46 oc=  40.00 DH: nneg=0 min=0.436  chi-4: nneg=0 min=0.612  L2_20: nneg=0 min=2.63  zeta: nneg=0 min=8.84e-05
+N=46 oc=  50.00 DH: nneg=0 min=1.59  chi-4: nneg=0 min=1.29  L2_20: nneg=0 min=4.52  zeta: nneg=0 min=0.00023
+N=46 oc=  60.00 DH: nneg=0 min=1.96  chi-4: nneg=0 min=1.79  L2_20: nneg=0 min=3.23  zeta: nneg=0 min=0.00391
+N=46 oc=  70.00 DH: nneg=0 min=0.997  chi-4: nneg=0 min=0.868  L2_20: nneg=0 min=4.26  zeta: nneg=0 min=0.0113
+N=46 oc=  75.00 DH: nneg=0 min=1.24  chi-4: nneg=0 min=2.22  L2_20: nneg=0 min=4.77  zeta: nneg=0 min=0.00945
+N=46 oc=  80.00 DH: nneg=0 min=1.45  chi-4: nneg=0 min=1.34  L2_20: nneg=0 min=4.8  zeta: nneg=0 min=0.0211
+N=46 oc=  82.00 DH: nneg=0 min=0.648  chi-4: nneg=0 min=1.31  L2_20: nneg=0 min=4.7  zeta: nneg=0 min=0.00441
+N=46 oc=  84.00 DH: nneg=0 min=0.459  chi-4: nneg=0 min=1.32  L2_20: nneg=0 min=4.75  zeta: nneg=0 min=0.00959
+N=46 oc=  85.70 DH: nneg=0 min=0.414  chi-4: nneg=0 min=1.32  L2_20: nneg=0 min=4.75  zeta: nneg=0 min=0.0152
+N=46 oc=  87.00 DH: nneg=0 min=0.386  chi-4: nneg=0 min=1.43  L2_20: nneg=0 min=4.75  zeta: nneg=0 min=0.0307
+N=46 oc=  88.00 DH: nneg=0 min=0.224  chi-4: nneg=0 min=1.67  L2_20: nneg=0 min=4.88  zeta: nneg=0 min=0.0101
+N=46 oc=  90.00 DH: nneg=0 min=0.674  chi-4: nneg=0 min=1.55  L2_20: nneg=0 min=4.1  zeta: nneg=0 min=0.0143
+N=46 oc=  95.00 DH: nneg=0 min=2.88  chi-4: nneg=0 min=1.64  L2_20: nneg=0 min=4.1  zeta: nneg=0 min=0.0087
+N=46 oc= 100.00 DH: nneg=0 min=1.61  chi-4: nneg=0 min=1.63  L2_20: nneg=0 min=4.2  zeta: nneg=0 min=0.0311
+N=46 oc= 110.00 DH: nneg=0 min=1.37  chi-4: nneg=0 min=1.73  L2_20: nneg=0 min=4.3  zeta: nneg=0 min=0.0431
+
+===== logs/hf_scan_463.log (1994 bytes) =====
+N=463 oc=  20.00 DH: nneg=0 min=3.85e-05  chi-4: nneg=0 min=1.06e-05  L2_20: nneg=0 min=0.657  zeta: nneg=0 min=3.2e-11
+N=463 oc=  30.00 DH: nneg=0 min=0.000908  chi-4: nneg=0 min=0.000133  L2_20: nneg=0 min=0.0148  zeta: nneg=0 min=2.56e-08
+N=463 oc=  40.00 DH: nneg=0 min=0.000347  chi-4: nneg=0 min=0.00113  L2_20: nneg=0 min=0.162  zeta: nneg=0 min=9.45e-08
+N=463 oc=  50.00 DH: nneg=0 min=0.00548  chi-4: nneg=0 min=0.00132  L2_20: nneg=0 min=2.11  zeta: nneg=0 min=3.53e-06
+N=463 oc=  60.00 DH: nneg=0 min=0.0102  chi-4: nneg=0 min=0.00304  L2_20: nneg=0 min=0.424  zeta: nneg=0 min=6.56e-07
+N=463 oc=  70.00 DH: nneg=0 min=0.0112  chi-4: nneg=0 min=0.00464  L2_20: nneg=0 min=1.27  zeta: nneg=0 min=9.59e-06
+N=463 oc=  75.00 DH: nneg=0 min=0.0226  chi-4: nneg=0 min=0.00639  L2_20: nneg=0 min=2.56  zeta: nneg=0 min=1.54e-05
+N=463 oc=  80.00 DH: nneg=0 min=0.0442  chi-4: nneg=0 min=0.0135  L2_20: nneg=0 min=2.16  zeta: nneg=0 min=1.02e-05
+N=463 oc=  82.00 DH: nneg=1 min=-0.415  chi-4: nneg=0 min=0.00899  L2_20: nneg=0 min=1.02  zeta: nneg=0 min=4.86e-06
+N=463 oc=  84.00 DH: nneg=1 min=-3.39  chi-4: nneg=0 min=0.007  L2_20: nneg=0 min=0.554  zeta: nneg=0 min=3.73e-05
+N=463 oc=  85.70 DH: nneg=1 min=-2.95  chi-4: nneg=0 min=0.00901  L2_20: nneg=0 min=0.578  zeta: nneg=0 min=7.34e-05
+N=463 oc=  87.00 DH: nneg=1 min=-3.16  chi-4: nneg=0 min=0.02  L2_20: nneg=0 min=1.41  zeta: nneg=0 min=1.28e-05
+N=463 oc=  88.00 DH: nneg=1 min=-3.04  chi-4: nneg=0 min=0.00724  L2_20: nneg=0 min=1.46  zeta: nneg=0 min=3.28e-05
+N=463 oc=  90.00 DH: nneg=1 min=-0.0654  chi-4: nneg=0 min=0.00748  L2_20: nneg=0 min=2.32  zeta: nneg=0 min=9.62e-06
+N=463 oc=  95.00 DH: nneg=0 min=0.0729  chi-4: nneg=0 min=0.0127  L2_20: nneg=0 min=1.06  zeta: nneg=0 min=0.000167
+N=463 oc= 100.00 DH: nneg=0 min=0.0261  chi-4: nneg=0 min=0.0139  L2_20: nneg=0 min=3.89  zeta: nneg=0 min=1.99e-05
+N=463 oc= 110.00 DH: nneg=1 min=-0.0642  chi-4: nneg=0 min=0.0393  L2_20: nneg=0 min=0.833  zeta: nneg=0 min=2.47e-05
+
+===== logs/mp_A_185.log (136 bytes) =====
+[  351.3s] N=185 level coarse: 6153 t-nodes, 183 comb matrices, 351.2s
+[  351.4s] wrote mp_A_185.pkl
+real 352.36
+user 2233.50
+sys 28.28
+
+===== logs/mp_A_46.log (203 bytes) =====
+[  214.2s] N=46 level coarse: 4688 t-nodes, 44 comb matrices, 214.1s
+[ 1355.1s] N=46 level fine: 9360 t-nodes, 44 comb matrices, 1140.8s
+[ 1355.1s] wrote mp_A_46.pkl
+real 1355.97
+user 8433.38
+sys 110.42
+
+===== logs/mp_A_463.log (136 bytes) =====
+[  429.9s] N=463 level coarse: 7325 t-nodes, 461 comb matrices, 429.8s
+[  430.0s] wrote mp_A_463.pkl
+real 431.67
+user 2708.31
+sys 36.72
+
+===== logs/photon_style_B05.log (315 bytes) =====
+B0.5 t in [   0.5,   10.0]: N_line =  4 | N_box =   4.000 (max phase step 0.09) -> all on line   line zeros at ~ 1.90, 5.01, 7.27, 8.98
+B0.5 t in [  10.0,   20.0]: N_line =  5 | N_box =   7.000 (max phase step 0.47) -> MISMATCH 2 zeros not seen by the line count   line zeros at ~ 10.62, 12.70, 13.30, 17.57, 19.02
+
+===== logs/photon_style_DH.log (1126 bytes) =====
+DH   t in [   0.3,   20.0]: N_line =  6 | N_box =   6.000 (max phase step 0.08) -> all on line   line zeros at ~ 5.08, 8.92, 12.12, 14.39, 17.09, 19.26
+DH   t in [  20.0,   40.0]: N_line =  9 | N_box =   9.000 (max phase step 0.27) -> all on line   line zeros at ~ 22.15, 23.30, 26.05, 27.90, 30.15, 31.95, 33.65, 35.85, 37.45
+DH   t in [  40.0,   60.0]: N_line = 13 | N_box =  13.000 (max phase step 0.27) -> all on line   line zeros at ~ 40.15, 40.65, 43.05, 44.90, 46.45, 48.45, 50.20, 51.25, 53.65, 54.80, 57.00, 58.35, 59.
+DH   t in [  60.0,   80.0]: N_line = 12 | N_box =  12.000 (max phase step 0.13) -> all on line   line zeros at ~ 61.70, 63.25, 64.65, 66.65, 68.30, 68.90, 71.40, 72.50, 74.30, 75.90, 77.20, 78.70
+DH   t in [  80.0,  100.0]: N_line = 12 | N_box =  14.000 (max phase step 0.15) -> MISMATCH 2 zeros not seen by the line count   line zeros at ~ 80.30, 81.90, 83.10, 87.60, 89.40, 90.70, 92.15, 93.75,
+DH   t in [ 100.0,  120.0]: N_line = 12 | N_box =  14.000 (max phase step 0.15) -> MISMATCH 2 zeros not seen by the line count   line zeros at ~ 100.55, 102.80, 103.60, 104.95, 106.55, 108.20, 109.20,
+
+===== logs/photon_style_baselines.log (966 bytes) =====
+ZK   t in [   0.5,   20.0]: N_line = 11 | N_box =  11.000 (max phase step 0.16) -> all on line   line zeros at ~ 2.35, 4.64, 7.42, 8.79, 10.64, 12.79, 14.10, 14
+L2   t in [   0.5,   20.0]: N_line = 11 | N_box =  11.000 (max phase step 0.15) -> all on line   line zeros at ~ 6.01, 6.64, 9.81, 10.20, 11.96, 12.98, 16.00, 1
+ZK   t in [  20.0,   40.0]: N_line = 20 | N_box =  20.000 (max phase step 0.19) -> all on line   line zeros at ~ 20.50, 21.00, 21.60, 23.75, 24.90, 25.00, 26.35
+L2   t in [  20.0,   40.0]: N_line = 19 | N_box =  19.000 (max phase step 0.19) -> all on line   line zeros at ~ 21.45, 22.20, 23.25, 24.55, 25.70, 26.75, 28.35
+ZK   t in [  40.0,   60.0]: N_line = 23 | N_box =  23.000 (max phase step 0.22) -> all on line   line zeros at ~ 40.90, 41.35, 42.45, 43.30, 43.70, 44.55, 46.60
+L2   t in [  40.0,   60.0]: N_line = 20 | N_box =  22.000 (max phase step 0.22) -> MISMATCH 2 zeros not seen by the line count   line zeros at ~ 40.30, 44.00, 4
+
+===== logs/run_mpA.out (0 bytes) =====
+(empty)
+
+===== logs/run_mpA2.out (0 bytes) =====
+(empty)
+
+===== logs/zeros_B0.5.log (2187 bytes) =====
+[167s] line scan: 4977 points, 83 sign changes, max |Im|/|Re| on the line = 4.1e-24
+  strip [0.5, 5.5]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [5.5, 10.5]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [10.5, 15.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [15.5, 20.5]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [20.5, 25.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [25.5, 30.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [30.5, 35.5]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [35.5, 40.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [40.5, 45.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [45.5, 50.5]: N_box = 6.000  N_line = 6  diff = 0.000
+  strip [50.5, 55.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [55.5, 60.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [60.5, 65.5]: N_box = 7.000  N_line = 3  diff = 4.000
+  strip [65.5, 70.5]: N_box = 6.000  N_line = 6  diff = 0.000
+  strip [70.5, 75.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [75.5, 80.5]: N_box = 7.000  N_line = 3  diff = 4.000
+  strip [80.5, 85.5]: N_box = 7.000  N_line = 7  diff = 0.000
+  strip [85.5, 90.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [90.5, 95.5]: N_box = 6.000  N_line = 6  diff = -0.000
+  strip [95.5, 100.0]: N_box = 7.000  N_line = 5  diff = 2.000
+TOTAL t in [0.5, 100.0]: N_box = 105.000, N_line = 83
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 11
+   beta = 0.8338363260  gamma = 15.40727664  (box multiplicity 1)
+   beta = 0.9274767878  gamma = 30.22839092  (box multiplicity 1)
+   beta = 0.7985008261  gamma = 43.77630398  (box multiplicity 1)
+   beta = 0.6034260239  gamma = 52.83077574  (box multiplicity 1)
+   beta = 0.8183815072  gamma = 58.69583369  (box multiplicity 1)
+   beta = 0.7892558410  gamma = 60.91285826  (box multiplicity 1)
+   beta = 0.6562319265  gamma = 65.21412964  (box multiplicity 1)
+   beta = 0.7958827610  gamma = 75.61042544  (box multiplicity 1)
+   beta = 0.6919122117  gamma = 79.29525709  (box multiplicity 1)
+   beta = 0.8619827018  gamma = 89.35042553  (box multiplicity 1)
+   beta = 0.8545346263  gamma = 95.88536770  (box multiplicity 1)
+done 449s
+
+===== logs/zeros_B3.log (2778 bytes) =====
+[286s] line scan: 4977 points, 65 sign changes, max |Im|/|Re| on the line = 3.1e-24
+  strip [0.5, 5.5]: N_box = 2.000  N_line = 0  diff = 2.000
+  strip [5.5, 10.5]: N_box = 2.000  N_line = 0  diff = 2.000
+  strip [10.5, 15.5]: N_box = 4.000  N_line = 2  diff = 2.000
+  strip [15.5, 20.5]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [20.5, 25.5]: N_box = 6.000  N_line = 2  diff = 4.000
+  strip [25.5, 30.5]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [30.5, 35.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [35.5, 40.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [40.5, 45.5]: N_box = 6.000  N_line = 2  diff = 4.000
+  strip [45.5, 50.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [50.5, 55.5]: N_box = 5.000  N_line = 3  diff = 2.000
+  strip [55.5, 60.5]: N_box = 7.000  N_line = 5  diff = 2.000
+  strip [60.5, 65.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [65.5, 70.5]: N_box = 6.000  N_line = 2  diff = 4.000
+  strip [70.5, 75.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [75.5, 80.5]: N_box = 7.000  N_line = 5  diff = 2.000
+  strip [80.5, 85.5]: N_box = 7.000  N_line = 5  diff = 2.000
+  strip [85.5, 90.5]: N_box = 6.000  N_line = 4  diff = 2.000
+  strip [90.5, 95.5]: N_box = 7.000  N_line = 5  diff = 2.000
+  strip [95.5, 100.0]: N_box = 6.000  N_line = 4  diff = 2.000
+TOTAL t in [0.5, 100.0]: N_box = 105.000, N_line = 65
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 20
+   beta = 1.8750523827  gamma = 3.66275525  (box multiplicity 1)
+   beta = 0.9884268383  gamma = 8.05253705  (box multiplicity 1)
+   beta = 2.3448773105  gamma = 14.03475996  (box multiplicity 1)
+   beta = 1.6891698119  gamma = 20.99989297  (box multiplicity 1)
+   beta = 1.2782698365  gamma = 24.62852199  (box multiplicity 1)
+   beta = 2.3496935338  gamma = 31.50890346  (box multiplicity 1)
+   beta = 1.2808920108  gamma = 37.51053295  (box multiplicity 1)
+   beta = 1.0561606241  gamma = 41.43603390  (box multiplicity 1)
+   beta = 1.5853606457  gamma = 42.28279556  (box multiplicity 1)
+   beta = 2.1726592208  gamma = 49.26204573  (box multiplicity 1)
+   beta = 0.9354131399  gamma = 53.39863565  (box multiplicity 1)
+   beta = 2.2891219102  gamma = 59.55638971  (box multiplicity 1)
+   beta = 1.8680421668  gamma = 66.56275683  (box multiplicity 1)
+   beta = 0.9648414925  gamma = 69.42298911  (box multiplicity 1)
+   beta = 0.7794302157  gamma = 70.89683344  (box multiplicity 1)
+   beta = 2.3112770712  gamma = 77.09001547  (box multiplicity 1)
+   beta = 1.2467039526  gamma = 83.19549816  (box multiplicity 1)
+   beta = 1.5219780855  gamma = 88.01274107  (box multiplicity 1)
+   beta = 2.3263977792  gamma = 94.80035647  (box multiplicity 1)
+   beta = 0.5667405372  gamma = 95.95688725  (box multiplicity 1)
+done 862s
+
+===== logs/zeros_DH.log (1524 bytes) =====
+[42s] line scan: 4993 points, 52 sign changes, max |Im|/|Re| on the line = 1.9e-21
+  strip [0.3, 5.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [5.3, 10.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [10.3, 15.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [15.3, 20.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [20.3, 25.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [25.3, 30.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [30.3, 35.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [35.3, 40.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [40.3, 45.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [45.3, 50.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [50.3, 55.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [55.3, 60.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [60.3, 65.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [65.3, 70.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [70.3, 75.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [75.3, 80.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [80.3, 85.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [85.3, 90.3]: N_box = 4.000  N_line = 2  diff = 2.000
+  strip [90.3, 95.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [95.3, 100.0]: N_box = 4.000  N_line = 4  diff = 0.000
+TOTAL t in [0.3, 100.0]: N_box = 54.000, N_line = 52
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 1
+   beta = 0.8085171825  gamma = 85.69934849  (box multiplicity 1)
+done 61s
+
+===== logs/zeros_DH_130.log (1976 bytes) =====
+[78s] line scan: 6481 points, 71 sign changes, max |Im|/|Re| on the line = 1.2e-22
+  strip [0.3, 5.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [5.3, 10.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [10.3, 15.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [15.3, 20.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [20.3, 25.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [25.3, 30.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [30.3, 35.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [35.3, 40.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [40.3, 45.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [45.3, 50.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [50.3, 55.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [55.3, 60.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [60.3, 65.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [65.3, 70.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [70.3, 75.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [75.3, 80.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [80.3, 85.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [85.3, 90.3]: N_box = 4.000  N_line = 2  diff = 2.000
+  strip [90.3, 95.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [95.3, 100.3]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [100.3, 105.3]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [105.3, 110.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [110.3, 115.3]: N_box = 4.000  N_line = 2  diff = 2.000
+  strip [115.3, 120.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [120.3, 125.3]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [125.3, 130.0]: N_box = 3.000  N_line = 3  diff = 0.000
+TOTAL t in [0.3, 130.0]: N_box = 75.000, N_line = 71
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 2
+   beta = 0.8085171825  gamma = 85.69934849  (box multiplicity 1)
+   beta = 0.6508300806  gamma = 114.16334273  (box multiplicity 1)
+done 111s
+
+===== logs/zeros_DH_30.log (584 bytes) =====
+[3s] line scan: 1489 points, 10 sign changes, max |Im|/|Re| on the line = 4.6e-24
+  strip [0.3, 5.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [5.3, 10.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [10.3, 15.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [15.3, 20.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [20.3, 25.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [25.3, 30.0]: N_box = 2.000  N_line = 2  diff = 0.000
+TOTAL t in [0.3, 30.0]: N_box = 10.000, N_line = 10
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 0
+done 4s
+
+===== logs/zeros_DH_H100.log (1524 bytes) =====
+[42s] line scan: 4993 points, 52 sign changes, max |Im|/|Re| on the line = 1.9e-21
+  strip [0.3, 5.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [5.3, 10.3]: N_box = 1.000  N_line = 1  diff = 0.000
+  strip [10.3, 15.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [15.3, 20.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [20.3, 25.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [25.3, 30.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [30.3, 35.3]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [35.3, 40.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [40.3, 45.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [45.3, 50.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [50.3, 55.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [55.3, 60.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [60.3, 65.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [65.3, 70.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [70.3, 75.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [75.3, 80.3]: N_box = 3.000  N_line = 3  diff = -0.000
+  strip [80.3, 85.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [85.3, 90.3]: N_box = 4.000  N_line = 2  diff = 2.000
+  strip [90.3, 95.3]: N_box = 3.000  N_line = 3  diff = 0.000
+  strip [95.3, 100.0]: N_box = 4.000  N_line = 4  diff = 0.000
+TOTAL t in [0.3, 100.0]: N_box = 54.000, N_line = 52
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 1
+   beta = 0.8085171825  gamma = 85.69934849  (box multiplicity 1)
+done 61s
+
+===== logs/zeros_L2.log (0 bytes) =====
+(empty)
+
+===== logs/zeros_ZK.log (961 bytes) =====
+[78s] line scan: 2977 points, 54 sign changes, max |Im|/|Re| on the line = 7.0e-25
+  strip [0.5, 5.5]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [5.5, 10.5]: N_box = 2.000  N_line = 2  diff = 0.000
+  strip [10.5, 15.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [15.5, 20.5]: N_box = 2.000  N_line = 2  diff = -0.000
+  strip [20.5, 25.5]: N_box = 6.000  N_line = 6  diff = 0.000
+  strip [25.5, 30.5]: N_box = 4.000  N_line = 4  diff = 0.000
+  strip [30.5, 35.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [35.5, 40.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [40.5, 45.5]: N_box = 6.000  N_line = 6  diff = -0.000
+  strip [45.5, 50.5]: N_box = 6.000  N_line = 6  diff = 0.000
+  strip [50.5, 55.5]: N_box = 5.000  N_line = 5  diff = 0.000
+  strip [55.5, 60.0]: N_box = 6.000  N_line = 6  diff = 0.000
+TOTAL t in [0.5, 60.0]: N_box = 54.000, N_line = 54
+right-half-plane zeros (beta > 0.504) found by quadrisection+findroot: 0
+done 130s
+
