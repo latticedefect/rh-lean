@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
@@ -18,4 +20,4 @@ theorem RH.Bessel.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_m
       ∀ s : ℂ, 1 - (a : ℝ) + 2 * |ν.re| < s.re → 0 < s.re →
         H s * ((1 / 2 : ℂ) * (Real.pi : ℂ) ^ (-s) * Complex.Gamma s *
           ∫ y : ℝ, (((C * |y| ^ a * ‖besselKernel ν (2 * Real.pi * |y|)‖ ^ 2 : ℝ) : ℝ) : ℂ) *
-            ((|y| : ℝ) : ℂ) ^ (s - 2)) = 1 := by sorry
+            ((|y| : ℝ) : ℂ) ^ (s - 2)) = 1 := by p2m_exact_reverting @P2MW.S_RH_Bessel_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one.solution

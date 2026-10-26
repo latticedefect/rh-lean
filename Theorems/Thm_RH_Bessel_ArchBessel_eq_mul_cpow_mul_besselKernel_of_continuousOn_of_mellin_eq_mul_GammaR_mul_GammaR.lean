@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -19,4 +21,4 @@ theorem RH.Bessel.ArchBessel.eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mel
     (hM : ∀ s : ℂ, σ₀ < s.re →
       MellinConvergent f s ∧ mellin f s = A * Complex.Gammaℝ (s + p) * Complex.Gammaℝ (s + q)) :
     ∀ t : ℝ, 0 < t →
-      f t = 2 * A * ((t : ℂ) ^ ((p + q) / 2)) * besselKernel ((p - q) / 2) (2 * Real.pi * t) := by sorry
+      f t = 2 * A * ((t : ℂ) ^ ((p + q) / 2)) * besselKernel ((p - q) / 2) (2 * Real.pi * t) := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR.solution

@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_mellin_besselKernel_mul_besselKernel_eq
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -18,4 +20,4 @@ theorem RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq (μ ν s : 
       mellin (fun x : ℝ => besselKernel μ x * besselKernel ν x) s =
         (2 : ℂ) ^ (s - 1) *
           (Complex.Gamma ((s + μ + ν) / 2) * Complex.Gamma ((s + μ - ν) / 2) *
-            Complex.Gamma ((s - μ + ν) / 2) * Complex.Gamma ((s - μ - ν) / 2)) / Complex.Gamma s := by sorry
+            Complex.Gamma ((s - μ + ν) / 2) * Complex.Gamma ((s - μ - ν) / 2)) / Complex.Gamma s := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_mellin_besselKernel_mul_besselKernel_eq.solution

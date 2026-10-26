@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 
@@ -15,4 +17,4 @@ theorem RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_bessel
     (ν : ℂ) (x : ℝ) (hx : 0 < x) :
     HasDerivAt (fun x : ℝ => besselKernel ν x) (-besselKernel (ν + 1) x + ν / (x : ℂ) * besselKernel ν x) x ∧
       HasDerivAt (deriv fun x : ℝ => besselKernel ν x)
-        ((1 + ν ^ 2 / (x : ℂ) ^ 2) * besselKernel ν x - (deriv (fun x : ℝ => besselKernel ν x) x) / (x : ℂ)) x := by sorry
+        ((1 + ν ^ 2 / (x : ℂ) ^ 2) * besselKernel ν x - (deriv (fun x : ℝ => besselKernel ν x) x) / (x : ℂ)) x := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel.solution

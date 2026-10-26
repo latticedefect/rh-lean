@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_mul_besselKernel_eq_mul_sub
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 
@@ -12,4 +14,4 @@ open RH.Bessel.ArchBessel
 
 @[blueprint "thm:bessel-archbessel-mul-besselkernel-eq-mul-sub"]
 theorem RH.Bessel.ArchBessel.mul_besselKernel_eq_mul_sub (ν : ℂ) (x : ℝ) (hx : 0 < x) :
-    ν * besselKernel ν x = (x : ℂ) / 2 * (besselKernel (ν + 1) x - besselKernel (ν - 1) x) := by sorry
+    ν * besselKernel ν x = (x : ℂ) / 2 * (besselKernel (ν + 1) x - besselKernel (ν - 1) x) := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_mul_besselKernel_eq_mul_sub.solution

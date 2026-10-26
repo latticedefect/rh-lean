@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 
@@ -13,4 +15,4 @@ open RH.Bessel.ArchBessel
 @[blueprint "thm:bessel-archbessel-integrableon-exp-neg-mul-add-inv-mul-cpow"]
 theorem RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow (ν : ℂ) (x : ℝ) (hx : 0 < x) :
     MeasureTheory.IntegrableOn
-      (fun t : ℝ => (Real.exp (-(x * (t + t⁻¹) / 2)) : ℂ) * ((t : ℂ) ^ (ν - 1))) (Set.Ioi 0) := by sorry
+      (fun t : ℝ => (Real.exp (-(x * (t + t⁻¹) / 2)) : ℂ) * ((t : ℂ) ^ (ν - 1))) (Set.Ioi 0) := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow.solution

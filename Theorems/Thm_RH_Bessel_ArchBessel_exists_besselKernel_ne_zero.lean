@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_exists_besselKernel_ne_zero
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.MellinTransform
 
@@ -12,4 +14,4 @@ open RH.Bessel.ArchBessel
 
 @[blueprint "thm:bessel-archbessel-exists-besselkernel-ne-zero"]
 theorem RH.Bessel.ArchBessel.exists_besselKernel_ne_zero (ν : ℂ) :
-    ∃ x : ℝ, 0 < x ∧ besselKernel ν x ≠ 0 := by sorry
+    ∃ x : ℝ, 0 < x ∧ besselKernel ν x ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_exists_besselKernel_ne_zero.solution

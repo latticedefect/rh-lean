@@ -5,6 +5,8 @@
 -- Dropped: 4 `set_option` line(s) of the source (config `dropped_set_options`).
 -- Generator: scripts/pipeline/gen.py (source_kind p2m); config scripts/pipeline/units/unit6.json (gen.py --units unit6). Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Bessel_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel
 import Definitions.Def_RH_Bessel
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.MellinTransform
@@ -25,4 +27,4 @@ theorem RH.Bessel.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselK
     (hC₀ : C₀ ≠ 0) (hC₁ : C₁ ≠ 0)
     (hadd : ∀ y : ℝ, 0 < y → P y + Q y = C₀ * (y : ℂ) * besselKernel μ (2 * Real.pi * y))
     (hsub : ∀ y : ℝ, 0 < y → P y - Q y = C₁ * (y : ℂ) * besselKernel (μ + 1) (2 * Real.pi * y)) :
-    (μ + 1 / 2) ^ 2 = ν ^ 2 := by sorry
+    (μ + 1 / 2) ^ 2 = ν ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Bessel_ArchBessel_sq_eq_sq_of_whittakerODE_pair_of_add_eq_mul_besselKernel_of_sub_eq_mul_besselKernel.solution

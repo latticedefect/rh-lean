@@ -144,3 +144,26 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   "Unit 6"; `statements.lock` regenerated (201); `ATTRIBUTION.md` entry. No Mathlib drift (the platform env is our pin). Nothing moves
   to `processed/` (the files move when the 15 rows reach `verified` at Gate B; `P2M_Util.lean` stays as a build aid). Blind read-back
   pending (not by the author). A Gate B dry run of the 15 solutions is on `node/unit6-bessel-dry` (not for merge).
+- 2026-10-26 · **Unit 6, the Prove2me Bessel cluster (Gate B)**, branch `node/unit6-bessel-gateB` (from main 5d6ffe8; Gate A: blind
+  read-back `dag/readbacks/2026-10-26_unit6_bessel.md`, merged main 5d6ffe8; the name `node/unit6-bessel` is the fetch/plan branch
+  eb48797, already in main). 15 solutions generated from `raw/prove2me/bessel/` (each the first ACCEPTED Prove2me submission, cited by
+  submission id in its header) by `scripts/pipeline/gen.py <scratch> intake/raw/prove2me/bessel . p2m --units unit6 --solutions` (p2m
+  source mode; Stage 1/2 data of the Gate A run; skeleton subtraction inside each platform solution file: 119 helper declarations kept
+  inline in their per-file namespaces `P2MW.S_<id>`, 13 unreached dropped, 13 node edges imported as stubs; `import Mathlib` in 9 sources
+  replaced by targeted imports; N10's unused import of the N1 statement dropped; every platform option line dropped). The output is
+  byte-identical to the dry run `node/unit6-bessel-dry` @ 61cce7e (15/15, and `gen_solutions.json`); the 180 existing solutions are
+  byte-identical (sha256 before/after; the p2m pass writes only the unit's own). **Budget rule (plan §8):** every solution builds at the
+  default budget; no split, no `proof_patches`, no `extra_imports`, no raise, nothing for Tom's yes; `units/unit6.json` unchanged.
+  Checks: `lake build Solutions` "Build completed successfully (4073 jobs)." first time; `#p2m_type_eq` 15/15; before the closing lines
+  6 solutions printed `[propext, Classical.choice, Quot.sound]` and 9 carried `sorryAx` through still-open unit-6 stubs; the 15 closing
+  lines were written through the Gate B hook in level order 0 → 3 (N1–N6, N7–N11, N12–N13, N14–N15), each level built before the next;
+  after: `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 15 solutions and all 15 statements, `#p2m_type_eq` 15/15;
+  `statements.lock` regenerated (201); `lake build Theorems Solutions Definitions Certificates P2M` "Build completed successfully (4123
+  jobs)." (the only `sorry` warnings: the open leaf and the six shell-swap statements); `forbidden-scan: clean`; `lock-check: ok`;
+  blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf: the root's import closure holds no Bessel or shell-swap module).
+  Ledger: 15 node rows and the 2 bundle-definition rows (`besselKernel`, `besselKernel_def`) → `verified`; the 6 shell-swap rows stay
+  `statement-registered`. **Moved to `processed/`:** 31 files, `prove2me/bessel/LanglandsTunnell_ArchBessel.lean` (the bundle) and the
+  15 `*.statement.lean` + 15 solution copies (every declaration they contribute is a verified row: the statement, the node, or a helper
+  inlined in the node's solution; unit 3 precedent). Stay in `raw/prove2me/bessel/`: `P2M_Util.lean` (build aid, not ported; plan §7)
+  and `README.md` (the fetch record). The generated headers name the intake copies at their `raw/` paths as of generation; a
+  regeneration passes `intake/processed/prove2me/bessel` as `<source_root>`.
