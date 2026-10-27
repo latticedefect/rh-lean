@@ -3,15 +3,17 @@
 *The η row of the Brandt module at prime level p ≡ 2 (mod 3): identities, refutations, Lean state and conjectures, as
 recorded on 2026-10-26.*
 
-Working draft (`paper/current/main.md`, branch `paper/2026-10-26-identities` from `main` @ de50f30). Not a frozen version;
-a version is frozen only at a milestone, which is Tom's call.
+Working draft (`paper/current/main.md`; first written on branch `paper/2026-10-26-identities` from `main` @ de50f30, then
+addended on branch `paper/2026-10-26-addendum` from `main` @ 13d750b). The addendum lands the `w_in_strip` and
+`diagonal_shells` receipts, adds §13 (`far_left_zeros`), records unit 6 as sealed and the hints register at 84. Not a frozen
+version; a version is frozen only at a milestone, which is Tom's call.
 
 ## 0. What this is and is not
 
 This is a record of identities about one finite object: the η row of the Brandt module of prime level p ≡ 2 (mod 3), seen
 from the three CM(−108) points. Each identity is either numerically exact in a receipt (exact arithmetic in Sage, or
-floating point to a stated precision, at stated levels) or a Lean statement whose state is given with it. Most were found on
-2026-10-26, in eight experiments with packaged receipts and two runs whose receipts are not yet packaged.
+floating point to a stated precision, at stated levels) or a Lean statement whose state is given with it. Most were found on 2026-10-26, in eleven
+experiments, each with a packaged receipt.
 
 None of it moves the open leaf `RH.zeta_ne_zero_of_half_lt_re` (∀ s, ½ < Re s → ζ(s) ≠ 0; blueprint
 `thm:zeta-ne-zero-half`; `by sorry`), which the sealed `RH.riemann_hypothesis_of_zeta_ne_zero` turns into Mathlib's
@@ -25,13 +27,12 @@ Words with fixed meanings here (docs/TRUST.md and the receipts' verdict lines):
   tagged `sealed/<id>`; checked by the Lean kernel on `propext`, `Classical.choice`, `Quot.sound`.
 - **Gate A**: a statement confirmed by Tom after a blind read-back, frozen in `statements.lock`, still `by sorry`. That it
   means what its prose says is the auditor's reading and Tom's confirmation; no tool checks that. Where prose and Lean
-  differ, the Lean is what is stated. **Gate A pending**: read back on a `replan/` branch, not merged.
+  differ, the Lean is what is stated.
 - **TEST**: a receipt in which the stated identity held at the stated levels and precision. This is Sage output; TRUST.md
   does not trust it as proof until a `Certificates/` file checks it in the kernel, and none here has been.
 - **NEG**: a receipt in which the hypothesis as registered before the run was refuted. Each is in LIVE_PROOF §8 under
   2026-10-26.
 - **post-hoc**: found after the pre-registered test failed or passed, and checked on the same levels.
-- **pending**: a RESULTS.md that exists in a scratch folder and is not yet packaged as a receipt.
 
 Receipts cited (each folder has RESULTS.md and RUN.md; RUN.md lists what was not done):
 
@@ -42,17 +43,18 @@ Receipts cited (each folder has RESULTS.md and RUN.md; RUN.md lists what was not
 | `gross_waldspurger` | `compute/receipts/2026-10-26_gross_waldspurger/` | negative; I1–I6 TEST |
 | `front_law` | `compute/receipts/2026-10-26_front_law/` (with `THESIS_READ.md`) | negative; the front law TEST |
 | `shell_lattice` | `compute/receipts/2026-10-26_shell_lattice/` | negative; the lattice derivation TEST |
-| `diagonal_shells` | `compute/receipts/2026-10-26_diagonal_shells/` (pending) | FAIL as conjectured; the zero rule PASS |
-| `w_in_strip` | `compute/receipts/2026-10-26_w_in_strip/` (pending) | negative |
+| `diagonal_shells` | `compute/receipts/2026-10-26_diagonal_shells/` | negative; the diagonal closed form, the zero rule, S and G TEST |
+| `w_in_strip` | `compute/receipts/2026-10-26_w_in_strip/` | negative |
+| `far_left_zeros` | `compute/receipts/2026-10-26_far_left_zeros/` | positive for the connection; NEG for uniform scaling and the two-term heuristic (§13) |
 | `ward_identity`, `hecke_generator`, `kappa_resonance` | `compute/receipts/2026-10-26_<key>/` | negative (§9.2) |
-| `dh_control`, `dual_remainder` | `compute/receipts/2026-10-25_<key>/` | positive; negative (§9.2, §12) |
+| `dh_control`, `dual_remainder` | `compute/receipts/2026-10-25_<key>/` | positive; negative (§9.2, §13, §14) |
 
 ## 1. The objects
 
 **The level.** p is prime, p ≡ 2 (mod 3). The Brandt module of the definite quaternion algebra ramified at p and ∞ has H
 classes, Brandt matrices B(n) and the Eichler inner product ⟨·,·⟩; W = B(p) is the Fricke (Atkin–Lehner) involution. Levels
-used: 167, 197, 1013, 5003, 10007, 20021, 50021, 100019, six levels near 29000, a survey of 174 primes (150 < p < 2600) and
-one of 503 primes (167 ≤ p < 20000).
+used: 167, 197, 1013, 5003, 10007, 20021, 50021, 100019, six levels near 29000, fifteen primes between 1019 and 1889
+(`diagonal_shells`), a survey of 174 primes (150 < p < 2600) and one of 503 primes (167 ≤ p < 20000).
 
 **The CM points and the η row.** O = ℤ[6ω] has discriminant −108, class number 3 and O^× = ±1. Its optimal embeddings give
 three CM cells a ∈ {0, 1, 2}. The η row is P_η = Σ_a ω^a e_a, with η the primitive cubic ring class character of O and
@@ -360,7 +362,7 @@ is K-Bessel.
 
 ## 7. The diagonal and the swap ratio
 
-Source: `diagonal_shells`, receipt `compute/receipts/2026-10-26_diagonal_shells/` (pending). It computes c_jm exactly in
+Source: `diagonal_shells`, receipt `compute/receipts/2026-10-26_diagonal_shells/`. It computes c_jm exactly in
 ℚ(ζ₅₄) for j, m ≤ 100 at 19 levels covering all 18 classes mod 108 (167, 1013, 5003, fifteen primes between 1019 and 1889,
 and 20021). The four exact checks of `shell_lattice` pass at each level, and the tables agree with `shell_lattice` on their
 overlap.
@@ -408,7 +410,7 @@ agree with the reading at 5003 to 2.4e−11 and 2.0e−12 (relative).
 
 ## 8. W in the strip
 
-Source: `w_in_strip`, receipt `compute/receipts/2026-10-26_w_in_strip/` (pending); levels 5003 and 20021.
+Source: `w_in_strip`, receipt `compute/receipts/2026-10-26_w_in_strip/`; levels 5003 and 20021.
 
 Let E^±(s) = (E(s) ± E(2 − s))/2. These are the Mellin transforms of g^± = (g ± ιg)/2. For u ≥ 1 the `fricke` field gives
 g^± = θ_{S^± − 3a}(u) ∓ 3√(p/108)·u⁻¹θ_a(up/108), with S^± = (S ± D)/2; both coefficient vectors vanish on the window. So E^±
@@ -430,14 +432,17 @@ zeros of E^± were found:
   0.0724 + 66.7477i.
 - 20021, E⁺: a pair at −0.0136 + 31.2113i, 0.0136 outside the strip.
 
-The two-term model places the 20021 E⁺ zero to 2e−5 (post-hoc). So "the W-parity parts of the edge are line-zeroed" holds
+The two-term model places the 20021 E⁺ zero to 2e−5 in Re s (post-hoc; checked at two measured zeros only: at 5003 it
+gives −0.558 + 18.765i against the measured −0.429 + 18.404i). So "the W-parity parts of the edge are line-zeroed" holds
 only in the single-shell range, which grows like √p.
 
 **The level's off-line zeros.** Φ was computed independently of E. At every zero of Λ_S (39 at 5003, 40 at 20021),
-Φ + E⁺ + E⁻ = 0 to ≤ 2.4e−12 of the largest piece. Below about 2X the zero is a balance of Φ and E⁺. Take the four off-line
-zeros of Λ_S at 5003 (0.534 + 7.201i, 0.557 + 8.648i, 0.560 + 9.825i, 0.470 + 10.725i): there |Φ| = |E⁺| to 0.1–6%, and
-arg E⁺ − arg Φ = π to 0.03. At the zeros below about 2X, |E⁻|/|E⁺| is 6e−4…7e−2 at 5003, and 2e−7…1e−2 at 20021 (below
-t ≈ 24). Above 2X the three pieces are of comparable size. None of the three vanishes at a zero of Λ_S.
+Φ + E⁺ + E⁻ = 0 to ≤ 2.4e−12 of the largest piece at 5003 and ≤ 2.0e−9 at 20021. Below about 2X the zero is a balance of Φ
+and E⁺. Take the four off-line zeros of Λ_S at 5003 (0.534 + 7.201i, 0.557 + 8.648i, 0.560 + 9.825i, 0.470 + 10.725i): there
+|Φ| = |E⁺| to 0.07–5.8% (0.006–5.8% over the seven zeros with t ≤ 10.73), and arg E⁺ − arg Φ = π to 0.051. At the zeros below
+about 2X, |E⁻|/|E⁺| is 6e−4…7e−2 at 5003, and 2e−7…5.6e−2 at 20021 (the 21 zeros with t ≤ 24.1, phase to 0.030). Above 2X
+the three pieces are of comparable size. None of the three vanishes at a zero of Λ_S (the smallest piece-to-largest ratio at
+5003 is 6.2e−4; at 20021, 16 of the 40 zeros have E⁻ below 1e−3 of the largest, the smallest 2.1e−7).
 
 **The control.** The random photon-free vectors at 5003 have no window and so no target: for them E = Λ_S, and E^± are their
 sectors. All their zeros in the box are on Re s = 1, 65/65 per sector. The η row's own sectors Λ^± are line-zeroed too
@@ -462,8 +467,10 @@ sectors. All their zeros in the box are on Re s = 1, 65/65 per sector. The η ro
 | κ(p mod 27) is the cubic residue symbol of p | κ = 4\|cos(πb/27)\| | `shell_lattice` |
 | a (1,3) shell is expected if the shells are ℤ[ω]-ideal norms | none: the conductor 6 of ℤ[6ω] | `shell_lattice` |
 | the k ≥ 2 failure of I5's extension is the Möbius correction for non-optimal embeddings | ℤ[ω] counts against disc −108 shell counts (the exact k ≥ 2 terms not computed) | `shell_lattice` |
-| the diagonal is empty beyond (1,1) | c_jj = λ(j)σ_j(c₁₁), nonzero for 14 of 27 values ≤ 100 | `diagonal_shells` (pending) |
-| the W-parity parts E^± of the edge are line-zeroed in the strip ("W in the strip is obvious") | off-line zeros at 5003 (t = 32.88, 50.70) and 20021 (t ≥ 55.5; one pair 0.0136 outside the strip at 31.2) | `w_in_strip` (pending) |
+| c_jj = 0 for every j > 1, so the ι-fixed part of the edge is the single shell (1,1) (registered before the run) | c_jj = λ(j)σ_j(c₁₁), nonzero for 14 of 27 values ≤ 100, exact at 19 levels; the smallest counterexample is c₇₇ = −2σ₇(c₁₁), and c₂₅,₂₅ = σ₂₅(c₁₁) was derived before the run | `diagonal_shells` |
+| every zero of the W-parity parts E^± of the edge in 0 < Re s < 2 is on Re s = 1 ("W in the strip is obvious"; registered before the run) | off-line zeros at 5003 (0.0425 + 32.8794i, inside the registered box; 0.6233 + 50.7044i) and 20021 (t ≥ 55.5; a pair of E⁺ 0.0136 outside the strip at t = 31.2); Pólya protects each single shell, not their sum | `w_in_strip` |
+| the far zeros of Λ_S sit where consecutive ideal-count terms balance, Re w ≈ N₀·log\|D(n+1)/D(n)\| (two-term heuristic); the polynomial approximation in e^{−w/N₀} | 1 of 23 zeros within 0.5 (the values are 13.52, 19.06, 32.58); the polynomial puts 20 points at Re w 5.1–6.1 where the zeros reach 17.9; the zeros are those of the full ideal-count series (§13) | `far_left_zeros` |
+| the far-left zeros march left linearly in p, with height spacing 2πN₀ | a law per residue class m₀ = 108N₀ − p in τ = w/N₀: median Re w 7.35, 7.66, 8.62 on a fixed band; 5 zeros in the scaled box at 50021 (m₀ = 91); mean spacing 52 against 295 at 5003; weights 8.3e13, 1.1e114, 4.5e113, not monotone in p | `far_left_zeros` |
 
 ### 9.2 Other negatives of 2026-10-26 (not about the η row's finite level)
 
@@ -476,7 +483,7 @@ sectors. All their zeros in the box are on Re s = 1, 65/65 per sector. The η ro
   positive Gram.
 - The audit of `dual_remainder` (LIVE_PROOF §8, 2026-10-26, `dag/plans/2026-10-26_dual_remainder_audit.md`): no massaged
   window form is both new and strong enough. On window-supported test functions, the level's form is decided by its far-left
-  zeros (Re s down to −18.2 at 5003).
+  zeros (Re s down to −18.2 at 5003; these are the zeros of §13).
 
 ## 10. What is in Lean
 
@@ -505,20 +512,26 @@ are inputs and are never constructed here. The axiom line of `lake build FinalCh
 No statement changed after the read-back. These statements have no source declaration, so their solutions cannot be
 generated by skeleton subtraction. How they will be produced is to be settled before Gate B.
 
-**Gate A pending: unit 6, the Bessel cluster** (branch `replan/unit6-bessel`, not merged; plan
-`dag/plans/2026-10-26_unit6_bessel.md` on that branch).
-- The unit is one Definitions bundle, `Def_RH_Bessel`, with besselKernel ν x = ∫₀^∞ e^{−x(t+t⁻¹)/2}t^{ν−1}dt (which is
-  2K_ν(x) for x > 0), and 15 statements. All are ported verbatim, up to the namespace root, from the Prove2me FLT
-  `LanglandsTunnell.ArchBessel` cluster, and they form a separate component.
-- With k = besselKernel, ∫₀^∞ u^{s−2}e^{−X(u+1/u)}du = k_{s−1}(2X) holds by definition. The unit adds integrability for every
-  index, the Mellin transform 2^{s−1}Γ((s+ν)/2)Γ((s−ν)/2), Mellin uniqueness, the index recurrence, the derivative and the
-  Bessel ODE, ∃ x > 0 with k_ν(x) ≠ 0, a second integral form, and the Mellin transform of k_μk_ν.
+**Sealed: unit 6, the Bessel cluster** (Gate A read-back `dag/readbacks/2026-10-26_unit6_bessel.md`; Gate B on main in d8643a5,
+`intake/LOG.md`, 2026-10-26; tags `sealed/RH_Bessel_*`, 15).
+- The unit is one Definitions bundle, `Def_RH_Bessel` (`besselKernel`, `besselKernel_def`), with
+  `besselKernel ν x = ∫₀^∞ e^{−x(t+t⁻¹)/2}t^{ν−1}dt`, which is 2K_ν(x) for x > 0 (and 0 for x ≤ 0, where Mathlib's integral takes
+  the junk value), and 15 statements. All are ported from the Prove2me FLT `LanglandsTunnell.ArchBessel` cluster, up to the
+  namespace root (`RH.Bessel`), and they form a separate component: `FinalCheck` is unchanged, since the root's import closure
+  holds no Bessel module.
+- With k = besselKernel, ∫₀^∞ u^{s−2}e^{−X(u+1/u)}du = k_{s−1}(2X) holds by definition. Two of the 15 are what the front law's
+  Bessel form needs. `RH.Bessel.ArchBessel.integrableOn_exp_neg_mul_add_inv_mul_cpow` says the integrand is integrable for
+  every index ν and every x > 0, so the integral is not Mathlib's junk 0. `RH.Bessel.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma`
+  says that for |Re ν| < Re s, `MellinConvergent` holds for k_ν and `mellin` k_ν s = 2^{s−1}Γ((s+ν)/2)Γ((s−ν)/2), the transform
+  in x. The rest of the unit is Mellin uniqueness, the index recurrence, the derivative and the Bessel ODE, ∃ x > 0 with
+  k_ν(x) ≠ 0, a second integral form, the Mellin transform of k_μk_ν, two Beta-type integrals, Mellin convergence and
+  positivity at real s for w^N e^{−b(w²+w⁻²)}, and the Whittaker-pair and Rankin–Selberg statements that import the
+  definition.
 - It does not contain k_{−ν} = k_ν, any asymptotics or turning point, or Pólya's theorem.
-- The blind read-back is done (`dag/readbacks/2026-10-26_unit6_bessel.md` on that branch): none vacuous, none false, none a
-  Mathlib restatement.
-- A Gate B dry run on `node/unit6-bessel-dry` (61cce7e, not for merge) generated the 15 solutions. All build at the default
-  heartbeat budget with no option; `#p2m_type_eq` holds 15/15; the 6 solutions with no imported statement print the three
-  standard axioms.
+- The blind read-back was done: none vacuous, none false, none a Mathlib restatement.
+- Gate B: the 15 solutions are the first accepted Prove2me submissions, generated by the pipeline with the platform's option
+  lines dropped. All build at the default heartbeat budget (no split, no raise); `#p2m_type_eq` holds 15/15; `#print axioms` is
+  `[propext, Classical.choice, Quot.sound]` for all 15 solutions and all 15 statements. The 15 tags are on main.
 
 **Candidates not yet stated.**
 - ι = W on the level's edge (lean_candidates item 1, left out of the shell-swap Gate A).
@@ -528,6 +541,8 @@ generated by skeleton subtraction. How they will be produced is to be settled be
 - The odd pair 4·sinh((s − 1)log 2)·K_{s−1}(4X) vanishes only on Re s = 1 (`w_in_strip`, candidate 2).
 - The half-Poisson identity, which needs a rank-2 version of Mathlib's `Complex.tsum_exp_neg_quadratic` (`shell_lattice`).
 - A `decide` certificate that 5 represents 0 only trivially for the three disc −108 forms (`diagonal_shells`).
+- I5 as a statement, with the r_K values as `decide` certificates; and its consequence that Λ_S has zeros with
+  Re s ≤ 2 − c(m₀)·N₀ (`far_left_zeros`, §13).
 - D(N₀) = 2r_K(108N₀ − p) as a certificate at 167, once Brandt matrices exist in Lean (they do not at the pin).
 - The `ward_identity` statements, uncompiled in that receipt's `identity.lean.txt`.
 
@@ -535,8 +550,9 @@ One statement must not be made: "every zero of E^± in 0 < Re s < 2 lies on Re s
 
 ## 11. Conjectures with their evidence
 
-The hints register (`dag/plans/2026-10-26_hints_register.md`, Counts block) has 80 hints (H1–H76, H78–H81): 17 untested,
-58 touched (9 of them partial), 5 superseded. H78 and H81 are among the untested.
+The hints register (`dag/plans/2026-10-26_hints_register.md`, Counts block) has 84 hints (H1–H76, H78–H85; H77 is a note and
+is not counted): 20 untested, 59 touched (9 of them partial), 5 superseded. H78, H81, H82, H83 and H85 are among the
+untested; H84 is touched.
 
 **H78: the level function as a twisted harmonic first moment.** By I3, 𝒮_p(s) = Σ_f w_f L(f, s) =
 (2π√108/p)·Σ_f [L(f ⊗ ρ_η, 1)/L(Sym²f, 2)]·L(f, s). Read this way, the window S(n) = 6a_η(n) for n < p/108 says that the
@@ -545,10 +561,11 @@ window, the Fricke dual and the positivity (`RowFamily.window`, `DualRow`, `exis
 inputs in the Lean) would then be one object: S₃ on the CM points, plus Waldspurger with sign +1.
 - For: I3 at 30 forms and two levels to 1e−7, with the explicit constant; I4 with the predicted 2/3; I1 and I5 exact at 174
   primes; and the 3/3 split, D(1) = 0, the fixed cell, the edge at p/108 and D(N₀) all follow from the one structure
-  (`gross_waldspurger`).
+  (`gross_waldspurger`). I5 also holds for every n with 108n < 2p at 5003, 20021, 50021: 46, 185, 463 values, 0 mismatches
+  (`far_left_zeros`).
 - Against: nothing connects the moment to where the zeros are. The terms show no few-term structure at the 5003 strip zeros.
-  w_f ≥ 0 was already a theorem, so moving the weights to L-values gives no new sign. The k ≥ 2 terms are not pinned down
-  (§6 gives only why the naive form fails).
+  w_f ≥ 0 was already a theorem, so moving the weights to L-values gives no new sign. The k ≥ 2 terms (n ≥ 2N₀) are not
+  pinned down (§6 gives only why the naive form fails); `far_left_zeros` shows they are not needed for Re w ≥ 8.
 - Literature not yet checked: the exact averages of Michel–Ramakrishnan and Feigon–Whitehouse are the likely source, and
   neither paper is in `literature/` or has been read.
 
@@ -557,24 +574,111 @@ E_p(s) = Σ_{j,m} 2√(p/108)·w_jm(p mod 108)·(m/j)^{(s−1)/2}·K_{s−1}(4π
 finite Weil-representation (theta-lift) formula on the discriminant forms of the two disc −108 planes.
 - For: the series is exact (`shell_lattice`); c₁₁, c₁₄, c₄₁ are in closed form with 503/503 holdout; the Galois covariance in
   p mod 108 holds at 12 levels; and c_jj = λ(j)σ_j(c₁₁) with the frozen zero rule exact at 16 held-out levels
-  (`diagonal_shells`, pending).
+  (`diagonal_shells`).
 - Against: the general w_jm is not written down. That the carrier is the W-fixed cell is read off, not derived. λ(j) is
   fitted, and the 2- and 3-adic zeros are read off. The D row was not computed.
 
-**H82: the Φ + E⁺ balance as the mechanism of the level's off-line zeros.** Proposed with the pending `w_in_strip` receipt and
-not yet entered in the register, which ends at H81. Below the turning point 2X, the off-line zeros of Λ_S are where the
-W-even edge error E⁺ cancels the target Φ, with E⁻ a correction of 6e−4 to 7e−2 of E⁺ at 5003.
-- For: the four 5003 zeros (|Φ| = |E⁺| to 0.1–6%, phase difference π to 0.03), and the 21 zeros below t ≈ 24 at 20021.
-- Against, or open: it is a description at the zero, not a prediction of where zeros fall. Above 2X all three pieces are
-  comparable. It was tested at two levels only.
+**H82: the Φ + E⁺ balance as the mechanism of the level's off-line zeros.** Entered in the register (untested) with the
+`w_in_strip` receipt. Below the turning point 2X, the off-line zeros of Λ_S are where the W-even edge error E⁺ cancels the
+target Φ, with E⁻ a correction of 6e−4 to 7e−2 of E⁺ at 5003.
+- For: the four 5003 zeros (|Φ| = |E⁺| to 0.07–5.8%, phase difference π to 0.051), the seven zeros with t ≤ 10.73 at 5003 and
+  the 21 with t ≤ 24.1 at 20021; Φ + E⁺ + E⁻ = 0 at all 39 and 40 zeros of Λ_S, with Φ computed independently of E.
+- Against, or open: it describes the zero and does not predict where zeros fall. Below 2X it may be a tautology (Λ_S = 0 with
+  E⁻ negligible forces Φ + E⁺ = 0); the content would be the smallness of E⁻, and that no piece vanishes. It does not say why
+  Φ and E⁺ are opposite in phase. Above 2X all three pieces are comparable. Two levels, heights ≤ 40. The far-left zeros of §13
+  are a different range of zeros and play no part in the balance.
 
-**The cubic symbol of 2 in the swap ratio.** In `diagonal_shells` (pending, post-hoc), ρ(1, ℓ) = −2 or +1 according as 2 is
-or is not a cube mod ℓ, and λ(ℓ) = 2a_η(ℓ) on the diagonal.
-- For: ρ is rational and level-independent for 161 of 213 swapped pairs, and multiplicative for m prime to 6. The ι-odd part
-  vanishes exactly at m = 25, 31, 43, and the column law was confirmed beyond 100 by pre-registered predictions.
-- Against: it was found after the run; λ and ρ are fitted, not derived; and only 31 and 43 represent the "cube" case below 100.
+**H83: the swap ratio by the cubic symbol of 2, and 5 on the swap's fixed locus.** In `diagonal_shells` (post-hoc for the
+ratio and the diagonal), ρ(1, ℓ) = −2 when 2 is not a cube mod ℓ and +1 when it is (31, 43); λ(ℓ) = 2a_η(ℓ) on the diagonal;
+c_{25j,m} = c_{j,25m} and c_{25j,25m} = σ₂₅(c_jm). Conjectured for every inert prime ℓ ∤ 108p in place of 5, and for ρ(1, ℓ) at
+every split ℓ.
+- For: ρ is rational and level-independent for 161 of 213 swapped pairs, and multiplicative for m prime to 6 (ρ(1, 91) = 4);
+  S and G were derived before the run and are exact at 19 levels; the ι-odd part vanishes exactly at m = 25, 31, 43; the zero
+  rule was frozen on three levels and is exact on 729 cells at 16 more; the column law was confirmed beyond 100 by
+  pre-registered predictions.
+- Against: λ and ρ are fitted (14 values of λ), not derived; the 2- and 3-adic zero rules are read off; S and G are tested only
+  at ℓ = 5; only 31 and 43 represent the cube case below 100; the other 52 swapped pairs (examples with 9 | m) are irrational
+  and level-dependent; one row (η), no D row.
 
-## 12. What none of this says about RH
+**H84: the far-left zeros as the ideal-count series** (§13). Registered before the run: the far zeros of Λ_S are the zeros of
+the Dirichlet series of the ideal counts of 108n − p, at Re w ≈ N₀·log|D(n+1)/D(n)| with height spacing ≈ 2πN₀, scaling with
+N₀, so they march left linearly in p and their window weights grow.
+- For: 23 of 23 zeros at 5003 from the cached row and from the 30-term series (Re w ≥ 8 within 0.025); 23 of 23 and 46 of 46 at
+  20021 and 50021 for Re w ≥ 19.8 and ≥ 20; I5 exact over its range at three levels; the photon row has none; the weights grow
+  from 8.3e13 to 1.1e114.
+- Against: the two-term balance, the height spacing, the polynomial approximation at 5003 and uniform scaling in p are NEG
+  (§9.1); the law holds per class m₀ (H85), and the weight is not monotone in p.
+- Touched: positive for the connection, NEG for the scaling.
+
+**H85: the theta limit.** With τ = w/N₀ the far-left zeros converge to the zeros of the m₀ mod 108 component of the weight-1
+theta series of ℤ[ω]; the obstruction to a uniform window positivity is this arithmetic object and grows with p. Conjectured
+for every prime p ≡ 2 (mod 3).
+- For: convergence at m₀ = 73 and 67 with error halving per doubling of N₀ (max |τ − τ_∞| 0.32 → 0.0018 and 0.70 → 0.0013); the
+  zero-free bounds track the classes (x_max/N₀ = 0.6235, 0.6251, 0.3484 against 0.600, 0.619, 0.346); all 18 classes computed.
+- Against: a proof sketch (dominated convergence and Hurwitz) that assumes I5 for every p, verified at three levels here and at
+  the first window break at 174 primes; the theta identification is checked only through r_K; no completeness certificate;
+  Re w < 5 and large heights not searched; the k ≥ 2 terms unknown; the window form not recomputed beyond 5003.
+
+## 13. The far-left zeros and the obstruction
+
+Source: `far_left_zeros`, receipt `compute/receipts/2026-10-26_far_left_zeros/`; the prediction (LIVE_PROOF §0.4 item 10, H84)
+was registered before the run, after Tom's "is the far left windows just 2 and 3".
+
+**What `dual_remainder` found.** At 5003 the level's own window form is indefinite (κ = 3 on the cosine span, λ_min = −1.53e13)
+because of 34 far-left zeros of Λ_S, Re s ∈ [−18.2, −3.3]. The dominant one, s = −12.20 + 145.6i, weighs 8.3e13.
+
+**The connection.** The zeros of Λ_S at s = 2 − w are the zeros of P_D(w) = Σ_{n≥N₀} D(n)n^{−w} (`fricke`, `completed`, the sign
+of `sector_split`); the far-left ones are its zeros at Re w ∈ [5, 20]. For large Re w, P_D is its first terms past the window,
+the ideal-count law I5: D(n) = 2·r_K(108n − p) for 108n < 2p. I5 now holds over its whole range at three levels.
+
+| | 5003 | 20021 | 50021 |
+|---|---|---|---|
+| N₀, m₀ = 108N₀ − p | 47, 73 | 186, 67 | 464, 91 |
+| I5 values checked, mismatches | 46, 0 | 185, 0 | 463, 0 |
+| zeros, full row against series | 23 of 23 (Re w ≥ 8 within 0.025) | 23 of 23 (Re w ≥ 19.8, to 1.2e−5) | 46 of 46 (Re w ≥ 20, to 3.7e−5) |
+| zeros on Re w ∈ [5, 20]; median Re w | 23; 7.35 | 76; 7.66 | 202; 8.62 |
+| zeros in the scaled box | 23 | 23 | 5 |
+| no zero with Re s below | −27.3 | −114.3 | −159.6 |
+| dominant weight, cosine span | 8.3e13 | 1.1e114 | 4.5e113 |
+
+At 5003 all 23 zeros of the `dual_remainder` receipt on [5, 20] × (0, 1200] are reproduced from the cached row to 1.2e−13 (count
+23, so the receipt missed none). The 30-term series alone, with no Brandt data, has 23 zeros there. Every zero with Re w ≥ 8
+(11 of them) is within 0.025 of the full row's, all 23 within 0.334, and the match improves with Re w (median |Δw| 0.19 on
+[5, 6), 2e−4 on [16, 20)).
+
+**The law per class.** With m₀ = 108N₀ − p, D(N₀ + k)/D(N₀) = r_K(m₀ + 108k)/r_K(m₀) does not depend on p. For τ = w/N₀ the
+series tends to Σ_k r_K(m₀ + 108k)e^{−kτ}/r_K(m₀), the m₀ mod 108 component of the weight-1 theta series of ℤ[ω], and by
+Hurwitz the zeros converge to its zeros. Measured: max |τ − τ_∞| goes 0.32 → 0.0018 (m₀ = 73) and 0.70 → 0.0013 (m₀ = 67) as N₀
+goes 47 → about 2·10⁴, halving per doubling from N₀ = 1000 on. The 18 classes (m₀ ≡ 1 mod 6) each have 8 to 20 limit zeros per
+period. Along a class the zeros recede linearly in p.
+
+**Refuted.** (1) Uniform "march left linearly in p": the band median is 7.35, 7.66, 8.62, and 50021 has 5 zeros in the scaled
+box because m₀ = 91 = 7·13 gives D(N₀) = 8 against neighbours of 4. (2) The two-term heuristic Re w ≈ N₀·log|D(n+1)/D(n)|: 1 of
+23 zeros within 0.5. (3) The height spacing 2πN₀: the mean spacing is 52 at 5003 against 295. (4) The polynomial approximation
+at 5003: it puts 20 points at Re w 5.1 to 6.1, where the zeros reach 17.9.
+
+**The weights.** 8.3e13 → 1.1e114 → 4.5e113: the obstruction grows by about a hundred orders of magnitude and is not monotone in
+p, because the class m₀ sets the constants. The photon row's dual has no zero on the box: it has no window, so this is an
+η-row phenomenon.
+
+**What it means.** The far-left zeros are not the Ward zeros at 2 and 3 (2 and 3 enter only through 108 = 2²·3³ and ℚ(√−3)),
+nor zeros of ζ_{ℚ(ω)}. The obstruction to a uniform window positivity is an explicit arithmetic object, the ideal counts of ℤ[ω]
+along m ≡ −p mod 108, not a spectral one, and it grows with p. Any statement that assumes a zero's real part is nonnegative,
+such as the inherited `OAI.Bridge.TowerProbe.visible_zero_le` (`intake/raw/openai_bridge/lean/OAI/Bridge/TowerProbe.lean`, not
+built here), fails at every large p by the limit law (a sketch, not a theorem), not only at 5003.
+
+**Lean candidates** (none written). I5 as `∀ n, N ≤ n → 108 * n < 2 * p → D_Lean n = -(2 * rK (108 * n - p))`, `rK m = Σ_{d ∣ m} χ₋₃(d)`:
+as a `StripLevel` field it is an input like `dual_window`; as a theorem it needs the Brandt module in Lean, which is absent.
+The r_K values are decidable (r_K(73) = 2, r_K(67) = 2, r_K(91) = 4). The consequence that Λ_S has zeros with
+Re s ≤ 2 − c(m₀)·N₀ needs Hurwitz or Rouché, not in Mathlib in this form.
+
+**Caveats.** The zero search is an argument-principle sampling heuristic, with no completeness certificate. Re w < 5 and heights
+above 1200·N₀/47 were not searched, except a 5003 strip (42 zeros, down to s = −25.1, weights O(1)); at 50021 the dominant
+weight is over the zeros located. The limit is a sketch that assumes I5 for every p; the theta identification is checked only
+through r_K; I5 for n ≥ 2N₀ is unknown (not needed for Re w ≥ 8); the window form was not recomputed at 20021 or 50021.
+H84 is touched, H85 untested (§11).
+
+## 14. What none of this says about RH
 
 Every statement above describes how one finite level approaches its limit L(η) and how its data are organised: two Fricke
 sectors, one S₃, a lattice that writes the error as K-Bessel shells. None constrains where the zeros of L(η) are. The level
@@ -583,11 +687,12 @@ same (`front_law`). In the Λ_S normalisation, the half-plane the η window meas
 left of it at 1013 and 5003 (`sector_split`). That is the half-plane where L(η)'s Euler product converges and its
 non-vanishing is classical, not the strip where it would matter. The line-zeroing that appears (the sectors, the single
 shells) is generic: random photon-free vectors share it, and Pólya gives it for one shell. It fails as soon as the target is
-subtracted or two shells are added (`sector_split`, `w_in_strip`, pending). No positivity shape has appeared:
-- the level's own window form is not positive (`dual_remainder`);
+subtracted or two shells are added (`sector_split`, `w_in_strip`). No positivity shape has appeared:
+- the level's own window form is not positive (`dual_remainder`; the cause is explicit, §13);
 - the Fricke-parity recipe is false (`fricke_parity`);
 - the Davenport–Heilbronn reading shows no structure (`gross_waldspurger`);
 - the generator is not Hecke (`hecke_generator`);
 - κ conservation is the explicit formula restated (`kappa_resonance`).
 
-The target here is L(η), not ζ, and the component it lives in does not reach the open leaf.
+The target here is L(η), not ζ, and the component it lives in does not reach the open leaf. The obstruction to a uniform
+positivity of the window is now explicit and grows with p (§13), so a path would have to go around it, not through the window.
