@@ -1,0 +1,64 @@
+# Packaging rerun, 2026-10-27 (from the repository root; Sage 10.9, Python 3.14.3, numpy 2.4.4, mpmath 1.4.1; load 6 - 9 on 15 cores; nice 5 - 10)
+
+## 1. The driver (the cheap part)
+    L5_OUT=compute/receipts/2026-10-27_link5/data/rerun_driver nice -n 5 sage -python compute/sage/link5.py        (295 s)
+  -> data/rerun_driver/link5_driver.log, link5_rule.json; prints "CHEAP PART at p = 5003: hold" (6 items). Key values (the same as a first run of the same code before the NODES comment was edited, 259 s / 490 s at other loads):
+  pencil inertia (417, 0, 1) at l = 2, 3 (numerics, exact Sturm); photon eigenvalue 3.000000 / 4.000000, next |lambda| 2.826506 / 3.456357; explicit-vector residuals 5.1e-14 / 2.0e-14; Weyl bound -lambda_2 = 2 attained to 1.3e-15, -lambda_1 = 30 attained, 2000 random vec: min 30.0825 (photon-free 30.0329);
+  rows dictionary max relative deviation 8.2e-18 (ip, pen2, pen3 of T(m)P_eta, T(m)P_0, m <= 12); theta extension to n = 20000: M(n) and the four rows equal the cache on n <= 7560, Deligne ratio 0.1890 (n = 7);
+  a = L/8: Q_eta lambda_min 1.9562 (cosine) / 2.0136 (thesis); Q_level kappa 2 (-55.137, -2.30390) / 0 (smallest eigenvalue 2.01); X5 vs X6 on the negatives 1.3e-12, 4.7e-13; ||R_level|| 147.59 / 1.850; ||cond A0|| 0.014486 (log(p/108N0) = -0.014486).
+
+## 2. The agent's scripts, the kept copies, in work folders (cp of compute/sage/link5/*) from the agent's intermediates or the cached rows
+Work folder 1 (analysis stage; the agent's weil_5003.npz, weil_5003_x6.npz, pencil_5003.npz and forms_*.json copied in; run in this order, nice -n 10 sage -python):
+    l5_analyse.py x   l5_kappa.py   l5_decomp.py   l5_binned_cmp.py   l5_strip.py   l5_mpcheck.py   l5_p2.py 5003 | 20021 | 50021   l5_p2_binned.py   l5_p2_mp.py   l5_tables.py          (about 4 min in all)
+Work folder 2 (from the cached rows; nice -n 10):
+    sage l5_extend_rows.sage 5003 20000 4   sage l5_extend_rows.sage 5003 410000 4   sage -python l5_pencil.py   sage -python l5_weil.py 5003 (7 min 48 s user)   sage -python l5_weil_x6.py 5003 (4 min 16 s user)
+    sage -python l5_highzero_check.py   sage -python l5_highzero_mp.py   sage -python l5_mpcheck.py
+Comparison with the agent's files (compare script: scratchpad pkg_link5/cmp_all.py; "equal after removing time stamps" = the seconds in the log lines):
+
+A. work folder 1 (analysis stage from the agent's kept intermediates: weil_5003.npz, weil_5003_x6.npz, pencil_5003.npz, forms_*.json), outputs in out/:
+  IDENT      analysis_5003.json
+  IDENT      kappa_5003.json
+  IDENT      decomp_5003.json
+  IDENT      binned_cmp.json
+  IDENT      strip_iv.json
+  IDENT      p2_5003.json
+  IDENT      p2_20021.json
+  IDENT      p2_50021.json
+  DIFFERENT  p2_binned.json
+  IDENT      p2_binned_mp.json
+  IDENT      analysis_5003.log
+  IDENT      kappa_5003.log
+  IDENT      decomp_5003.log
+  IDENT      binned_cmp.log
+  IDENT      strip_iv.log
+  IDENT      mpcheck.log
+  IDENT      p2_5003.log
+  IDENT      p2_20021.log
+  IDENT-LOG  p2_50021.log (equal after removing time stamps)
+  DIFFERENT  p2_binned.log
+  IDENT      p2_binned_mp.log (rerun) vs p2_binned_mp_all.log (agent)
+  tables.md: l5_tables.py output is a byte-for-byte prefix of the agent's tables.md up to the T6 caveat: True
+B. work folder 2 (regenerated from the cached rows):
+  IDENT       rows_ext_5003_20000.npz  (every array equal: True, same keys: True)
+  IDENT       rows_ext_5003_410000.npz  (every array equal: True, same keys: True)
+  IDENT       pencil_5003.npz  (every array equal: True, same keys: True)
+  IDENT       weil_5003.npz  (every array equal: True, same keys: True)
+  IDENT       weil_5003_x6.npz  (every array equal: True, same keys: True)
+  IDENT      weil_5003.json
+  IDENT      weil_5003_x6.json
+  IDENT      highzero_check.log
+  IDENT      highzero_mp.log
+  IDENT      mpcheck.log
+
+Notes. p2_binned.json / p2_binned.log: the agent's kept versions are from 10:46:19, before the three L/2 forms (20021 and 50021 at support log 46) existed; run again, l5_p2_binned.py gives the same lines for the L/8 and L/4 spans (the same 8 entries) and adds the four L/2 entries (20021 and 50021, cosine and thesis); the rerun is kept as data/rerun_packaging/p2_binned.json and p2_binned.log.
+The 'p2_binned_mp.json' (the agent's, 10:53:20) is equal to the rerun; the agent's earlier p2_binned_mp.log (10:46:42, six forms) is in log.txt.
+Not rerun: the eight dr_forms_frac.py runs (forms_5003_{18,17}_frac*.json, forms_{20021,50021}_{17,18,18}_frac*.json).
+
+## 3. std_basis_check.py (written at packaging; data/rerun_packaging/std_basis_check.py), in work folder 1:
+    sage -python std_basis_check.py
+L/2 cos cond(A0) 8.24e+01 standard negatives ['-1.522e+12', '-1.376e+06', '-109.7'] resolved standard kappa 3 generalised kappa 3
+L/2 thesis cond(A0) 1.83e+07 standard negatives ['-1.563e+12', '-25.52'] resolved standard kappa 2 generalised kappa 2
+L/4 cos cond(A0) 1.69e+03 standard negatives ['-263.4', '-13.42', '-0.8486'] resolved standard kappa 3 generalised kappa 3
+L/4 thesis cond(A0) 2.13e+08 standard negatives ['-8.832'] resolved standard kappa 1 generalised kappa 1
+L/8 cos cond(A0) 1.05e+05 standard negatives ['-1.031', '-0.0007164'] resolved standard kappa 2 generalised kappa 2
+L/8 thesis cond(A0) 1.23e+10 standard negatives [] resolved standard kappa 0 generalised kappa 0

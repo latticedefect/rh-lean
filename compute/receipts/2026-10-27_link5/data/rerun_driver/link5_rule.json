@@ -1,0 +1,127 @@
+{
+ "rule": {
+  "(1) pencil at 5003: M_l = T_l diag(u) symmetric, T_l 1 = (l+1) 1, inertia (H - 1, 0, 1) = (417, 0, 1) numerically and by an exact Sturm count at l = 2, 3; photon eigenvalue l + 1 > 2 sqrt l > every other |lambda| (z = 0); Eichler mass (p-1)/24": true,
+  "(2) Sylvester / Weyl on pen_2 at 5003: Q with n_- <= 1 is the Gram of explicit vec (relative residual <= 1e-8), Q > 0 the Gram of photon-free vec; for Q with n_- = 2 the bound -lambda_2 (photon-free: -lambda_1) is attained by the constructed nearest Gram (to 1e-8 relative) and not undercut by 2000 random vec": true,
+  "(3) rows dictionary: the Brandt-direct ip and pen_l (l = 2, 3) Gram of T(m) P_r (r = 0, 1; m, n <= 12) equals the integer combination of the cached rows to <= 1e-9 relative": true,
+  "(4) row extension to n = 20000 by the theta series of the three CM cells reproduces the cache exactly on n <= 7560 (M(n), S eta, P_0 row, D eta, D P_0), real D, and the extended eta row has Deligne ratio <= 0.2": true,
+  "(5) a = L/8 at 5003: Q_eta positive definite on both spans (lambda_min about 1.96 / 2.01); the contour shifts at X = 5 and X = 6 agree on every eigenvalue to 1e-6 relative to the largest negative; the conductor term has norm 0.01449 (log(p/108N0) = -0.01449)": true,
+  "(6) a = L/8 at 5003, Q_level: cosine span kappa = 2 (negatives -55.137, -2.3039 to 1e-3 relative), thesis span kappa = 0 (smallest eigenvalue 2.01); so the Lean hypothesis (some vec; kappa <= 1) is FALSE on the cosine span with minimal defect 2.304 over every l and vec (photon-free: 55.14) and TRUE on the thesis span (defect 0); ||R_level|| = 147.6 cosine / 1.85 thesis": true
+ },
+ "cheap_part_holds": true,
+ "info": {
+  "pencil": {
+   "2": {
+    "sym": true,
+    "rows_sum": true,
+    "inertia_numeric": [
+     417,
+     0,
+     1
+    ],
+    "margin": 0.010862618623325382,
+    "photon_eig": 2.999999999999996,
+    "second_abs": 2.8265062146361317,
+    "ramanujan": 2.8284271247461903,
+    "exact_count_lambda2_le_4q": 417,
+    "exact_G4q_nonzero": true,
+    "pen_asymmetry": 0.0
+   },
+   "3": {
+    "sym": true,
+    "rows_sum": true,
+    "inertia_numeric": [
+     417,
+     0,
+     1
+    ],
+    "margin": 0.0535985938643222,
+    "photon_eig": 4.000000000000001,
+    "second_abs": 3.4563566665110934,
+    "ramanujan": 3.4641016151377544,
+    "exact_count_lambda2_le_4q": 417,
+    "exact_G4q_nonzero": true,
+    "pen_asymmetry": 0.0
+   }
+  },
+  "weyl": {
+   "res_n_le_1": 5.05721222711135e-14,
+   "res_psd": 2.0370445233388072e-14,
+   "photon_component": 5.416615691168703e-15,
+   "attained": 1.9999999999999987,
+   "bound_lambda2": 2.0,
+   "attained_pf": 30.0,
+   "bound_lambda1": 30.0,
+   "min_random": 30.082501973815276,
+   "min_random_pf": 30.032857997260063
+  },
+  "dictionary_deviation": {
+   "row0 ip": 0.0,
+   "row0 pen2": 0.0,
+   "row0 pen3": 0.0,
+   "row1 ip": 3.111506983994482e-18,
+   "row1 pen2": 8.168865170941772e-18,
+   "row1 pen3": 5.5208426740612404e-18
+  },
+  "extension": {
+   "NNEW": 20000,
+   "gate_M": true,
+   "S": true,
+   "P0": true,
+   "D": true,
+   "D0": true,
+   "deligne": 0.1889822365046136
+  },
+  "weil_L8": {
+   "cos": {
+    "Qeta_inertia": [
+     16,
+     0,
+     0
+    ],
+    "Qeta_lmin": 1.956205908924462,
+    "kappa": 2,
+    "unresolved": 0,
+    "negatives": [
+     -55.136991972476444,
+     -2.303897069339039
+    ],
+    "shifts_on_negatives": [
+     1.2576606422953773e-12,
+     4.742872761198669e-13
+    ],
+    "smallest_positive": 2.0822478918858525,
+    "X5_vs_X6_max": 3.439026841078885e-12,
+    "norm_R": 147.5912384398696,
+    "cond_norm": 0.014485817346073572,
+    "hyp_true": false,
+    "defect_any": 2.303897069339039,
+    "defect_photonfree": 55.136991972476444
+   },
+   "thesis": {
+    "Qeta_inertia": [
+     6,
+     0,
+     0
+    ],
+    "Qeta_lmin": 2.0135675216590374,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "shifts_on_negatives": [],
+    "smallest_positive": 2.0098793601059297,
+    "X5_vs_X6_max": 3.941241288885067e-08,
+    "norm_R": 1.8502521662971425,
+    "cond_norm": 0.014485817353465073,
+    "hyp_true": true,
+    "defect_any": 0.0,
+    "defect_photonfree": 0.0
+   }
+  }
+ },
+ "sage": "SageMath version 10.9, Release Date: 2026-05-04",
+ "python": "3.14.3",
+ "numpy": "2.4.4",
+ "machine": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+ "git_commit": "7ea1b65",
+ "seconds": 295.083270072937
+}

@@ -1,0 +1,24 @@
+[    5.3s] (A) Brandt module at p = 5003
+[    9.1s] H = 418; unit counts [2, 4, 6]; Eichler mass sum 1/u = (p-1)/24: True
+[   18.9s]    l = 2: M_l = T_l diag(u) symmetric True, T_l 1 = (l+1) 1 True; inertia numeric (417, 0, 1) (margin min|4l - lambda^2| 0.01086); photon eigenvalue 3.000000, next |lambda| 2.826506 < 2 sqrt l = 2.828427; exact Sturm: #{lambda^2 < 4l} = 417 of 418, G(4l) != 0: True
+[   28.9s]    l = 3: M_l = T_l diag(u) symmetric True, T_l 1 = (l+1) 1 True; inertia numeric (417, 0, 1) (margin min|4l - lambda^2| 0.0536); photon eigenvalue 4.000000, next |lambda| 3.456357 < 2 sqrt l = 3.464102; exact Sturm: #{lambda^2 < 4l} = 417 of 418, G(4l) != 0: True
+[   28.9s] (A') Sylvester / Weyl on pen_2: explicit vectors for a Q with n_- <= 1; Weyl distances
+[   29.9s]    Q with n_- = 1: V^T pen_2 V = Q to 5.1e-14 (relative); Q > 0: photon-free V, Gram = Q to 2.0e-14, photon component of V: 5.4e-15
+[   29.9s]    Q with eigenvalues (-30, -2, ...): nearest Gram (n_- <= 1) at spectral distance 2 = -lambda_2 = 2; photon-free nearest 30 = -lambda_1 = 30; min over 2000 random vec: 30.0825 (>= 2), photon-free random: 30.0329 (>= 30)
+[   29.9s] (A'') direct pencil Gram of T(m) P_r, m <= 12, against the cached rows
+[   30.0s]    1254 theta columns to n = 12 (0.2s)
+[   30.5s]    max relative deviation direct vs rows (m, n <= 12): {'row0 ip': '0.0e+00', 'row0 pen2': '0.0e+00', 'row0 pen3': '0.0e+00', 'row1 ip': '3.1e-18', 'row1 pen2': '8.2e-18', 'row1 pen3': '5.5e-18'}
+[   30.5s] (B) theta-series extension of the rows to n = 20000; gate against the cache (NMAX = 7560)
+[   30.6s]    theta to 20000 (0.1s); gate: M(n) = cache on n <= 7560: True; rows S(eta) True, P_0 row True, D(eta) True, D(P_0) True; imaginary part of D(eta) max 0.0e+00; extended eta row Deligne ratio max 0.1890 (n = 7)
+[   30.6s] (C) Weil side at p = 5003, a = L/8 = 0.47858 (support |w| < a), cosine M = 16 and thesis M = 6
+[  205.8s]    comb_D^rem by contour shift at X = 5: 34 far zeros subtracted, 174.4s, min |1 + R| 0.0135, terms 19119
+[  295.0s]    comb_D^rem by contour shift at X = 6: 31 far zeros subtracted, 89.2s
+[  295.0s]    cos    Q_eta inertia (16, 0, 0) lambda_min 1.956 | Q_level kappa = 2 (unresolved 0) negatives ['-55.137', '-2.3039'] (X5 vs X6 shifts ['1.3e-12', '4.7e-13']), smallest positive 2.082 | ||R_level|| 147.6, ||cond A0|| 0.01449 (log(p/108N0) = -0.01449) | hypothesis (kappa <= 1) FALSE, minimal defect any vec 2.304, photon-free 55.14
+[  295.0s]    thesis Q_eta inertia (6, 0, 0) lambda_min 2.014 | Q_level kappa = 0 (unresolved 0) negatives [] (X5 vs X6 shifts []), smallest positive 2.01 | ||R_level|| 1.85, ||cond A0|| 0.01449 (log(p/108N0) = -0.01449) | hypothesis (kappa <= 1) TRUE, minimal defect any vec 0, photon-free 0
+[  295.0s] RULE (1) pencil at 5003: M_l = T_l diag(u) symmetric, T_l 1 = (l+1) 1, inertia (H - 1, 0, 1) = (417, 0, 1) numerically and by an exact Sturm count at l = 2, 3; photon eigenvalue l + 1 > 2 sqrt l > every other |lambda| (z = 0); Eichler mass (p-1)/24 : True
+[  295.0s] RULE (2) Sylvester / Weyl on pen_2 at 5003: Q with n_- <= 1 is the Gram of explicit vec (relative residual <= 1e-8), Q > 0 the Gram of photon-free vec; for Q with n_- = 2 the bound -lambda_2 (photon-free: -lambda_1) is attained by the constructed nearest Gram (to 1e-8 relative) and not undercut by 2000 random vec : True
+[  295.0s] RULE (3) rows dictionary: the Brandt-direct ip and pen_l (l = 2, 3) Gram of T(m) P_r (r = 0, 1; m, n <= 12) equals the integer combination of the cached rows to <= 1e-9 relative : True
+[  295.0s] RULE (4) row extension to n = 20000 by the theta series of the three CM cells reproduces the cache exactly on n <= 7560 (M(n), S eta, P_0 row, D eta, D P_0), real D, and the extended eta row has Deligne ratio <= 0.2 : True
+[  295.0s] RULE (5) a = L/8 at 5003: Q_eta positive definite on both spans (lambda_min about 1.96 / 2.01); the contour shifts at X = 5 and X = 6 agree on every eigenvalue to 1e-6 relative to the largest negative; the conductor term has norm 0.01449 (log(p/108N0) = -0.01449) : True
+[  295.0s] RULE (6) a = L/8 at 5003, Q_level: cosine span kappa = 2 (negatives -55.137, -2.3039 to 1e-3 relative), thesis span kappa = 0 (smallest eigenvalue 2.01); so the Lean hypothesis (some vec; kappa <= 1) is FALSE on the cosine span with minimal defect 2.304 over every l and vec (photon-free: 55.14) and TRUE on the thesis span (defect 0); ||R_level|| = 147.6 cosine / 1.85 thesis : True
+CHEAP PART at p = 5003: hold ; registered P1 at a = L/2, L/4 and the second evaluation, P2 (fixed support at 20021, 50021), P3 (refinements), P4: not decided here (agent's scripts; the receipt's RESULTS.md)

@@ -1,0 +1,835 @@
+================================================================================
+== ext_5003_20000.log  (file time 2026-10-27 10:12:21 EDT)
+================================================================================
+theta done to 20000 in 1.1s
+gate: extended M equals cached M on n <= 7560: True
+gate rows: S(eta) True, P0 row True, D(eta) True, D(P0) True
+wrote rows_ext_5003_20000.npz, total 1.2s
+nice -n 10 sage l5_extend_rows.sage 5003 20000 4  5.88s user 0.71s system 77% cpu 8.490 total
+
+================================================================================
+== ext_5003_410000.log  (file time 2026-10-27 10:12:43 EDT)
+================================================================================
+theta done to 410000 in 3.9s
+gate: extended M equals cached M on n <= 7560: True
+gate rows: S(eta) True, P0 row True, D(eta) True, D(P0) True
+wrote rows_ext_5003_410000.npz, total 5.6s
+nice -n 10 sage l5_extend_rows.sage 5003 410000 4  16.04s user 0.71s system 150% cpu 11.149 total
+
+================================================================================
+== pencil_5003.log  (file time 2026-10-27 10:17:09 EDT)
+================================================================================
+rows to n = 410000; S(1) eta = 6, P0 = 6; D imag max 0.0e+00
+Deligne ratio max over 2..410000: 0.1890 (at n = 7); over n > 7560: 0.1656
+a=L/2: M1 n<e^a: [1, 2, 3, 4, 5, 6]; M2 n<e^2a: 45 terms (max 45); (ii) dual n in [47, 318]; max index needed (l=3) 910116 vs rows 410000
+   [   0.6s] row eta done
+   [   0.8s] row P0 done
+a=L/4: M1 n<e^a: [1, 2]; M2 n<e^2a: 6 terms (max 6); (ii) dual n in [47, 122]; max index needed (l=3) 133956 vs rows 410000
+   [   0.9s] row eta done
+   [   0.9s] row P0 done
+a=L/8: M1 n<e^a: [1]; M2 n<e^2a: 2 terms (max 2); (ii) dual n in [47, 75]; max index needed (l=3) 50625 vs rows 410000
+   [   0.9s] row eta done
+   [   0.9s] row P0 done
+wrote pencil_5003.npz (127 matrices); 0.9s
+nice -n 10 sage -python l5_pencil.py  1.37s user 0.06s system 87% cpu 1.629 total
+
+================================================================================
+== mpcheck.log  (file time 2026-10-27 10:19:58 EDT)
+================================================================================
+ghat_0 at -12.198+145.588i: mp (264817.894407 + 462033.792183j) | float (264817.89440742566+462033.79218337726j) | rel 1.14e-12
+ghat_5 at -12.198+145.588i: mp (-322367.195866 - 393101.977831j) | float (-322367.19586662494-393101.9778307735j) | rel 5.83e-13
+ghat_17 at -12.198+145.588i: mp (34698.493916 + 95450.5771096j) | float (34698.49391609238+95450.57710972946j) | rel 1.51e-12
+A0[0,0]: mp 3.53149402287577 float 3.53149402287552 rel 7.2e-14
+A_03(log 7): mp -0.0237834576095528 float -0.0237834576095512 rel 6.7e-14
+
+================================================================================
+== weil_5003.log  (file time 2026-10-27 10:24:05 EDT)
+================================================================================
+p=5003 N=46 N0=47; D terms to n=20000; far zeros (Re w>5) 34; strip zeros 39 (Re 0.387..0.716, Im <= 39.5); L(eta) zeros 41 (<= 39.7)
+[ 150.9s] a=L/2=1.9143 done (150.8s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 2.4133969496571665e-09, 'min_den': 0.013510201456951108, 'gh_end': 3.0859100386630606e-24, 'nzeros': 34}
+[ 301.2s] a=L/4=0.9572 done (150.4s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 2.4133969496571665e-09, 'min_den': 0.013510201456951108, 'gh_end': 6.0730963405164e-29, 'nzeros': 34}
+[ 451.2s] a=L/8=0.4786 done (149.9s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 2.4133969496571665e-09, 'min_den': 0.013510201456951108, 'gh_end': 1.5375470528431315e-30, 'nzeros': 34}
+wrote weil_5003.npz; 451.2s
+nice -n 10 sage -python l5_weil.py 5003  448.25s user 1.67s system 99% cpu 7:31.90 total
+
+================================================================================
+== strip_iv.log  (file time 2026-10-27 10:25:10 EDT)
+================================================================================
+p= 5003 L/2 cos    strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 1.66 lmin -1.66 | Q_iv inertia (16, 0, 0) lmin 0.000316 (Q_eta lmin 0.000301)
+p= 5003 L/2 thesis strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 0.0986 lmin -0.0986 | Q_iv inertia (6, 0, 0) lmin 0.000414 (Q_eta lmin 0.000394)
+p= 5003 L/4 cos    strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 0.811 lmin -0.764 | Q_iv inertia (16, 0, 0) lmin 0.549 (Q_eta lmin 0.552)
+p= 5003 L/4 thesis strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 0.237 lmin -0.237 | Q_iv inertia (6, 0, 0) lmin 0.58 (Q_eta lmin 0.584)
+p= 5003 L/8 cos    strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 0.52 lmin -0.52 | Q_iv inertia (16, 0, 0) lmin 1.96 (Q_eta lmin 1.96)
+p= 5003 L/8 thesis strip zeros 39 (off-line 39, H 39.5): |Zst-Zeta| 0.503 lmin -0.503 | Q_iv inertia (6, 0, 0) lmin 2.02 (Q_eta lmin 2.01)
+p=20021 L/2 cos    strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 0.315 lmin -0.292 | Q_iv inertia (16, 0, 0) lmin 0.000297 (Q_eta lmin 0.000301)
+p=20021 L/2 thesis strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 0.0411 lmin -0.0411 | Q_iv inertia (6, 0, 0) lmin 0.0004 (Q_eta lmin 0.000394)
+p=20021 L/4 cos    strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 1.71 lmin -0.347 | Q_iv inertia (16, 0, 0) lmin 0.552 (Q_eta lmin 0.552)
+p=20021 L/4 thesis strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 0.0879 lmin -0.0369 | Q_iv inertia (6, 0, 0) lmin 0.584 (Q_eta lmin 0.584)
+p=20021 L/8 cos    strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 0.83 lmin -0.0798 | Q_iv inertia (16, 0, 0) lmin 1.96 (Q_eta lmin 1.96)
+p=20021 L/8 thesis strip zeros 41 (off-line 39, H 39.7): |Zst-Zeta| 0.687 lmin -0.0572 | Q_iv inertia (6, 0, 0) lmin 2.02 (Q_eta lmin 2.01)
+p=50021 L/2 cos    strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.396 lmin -0.0644 | Q_iv inertia (16, 0, 0) lmin 0.000299 (Q_eta lmin 0.000301)
+p=50021 L/2 thesis strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.00609 lmin -0.00609 | Q_iv inertia (6, 0, 0) lmin 0.000394 (Q_eta lmin 0.000394)
+p=50021 L/4 cos    strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.203 lmin -0.203 | Q_iv inertia (16, 0, 0) lmin 0.552 (Q_eta lmin 0.552)
+p=50021 L/4 thesis strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.00827 lmin -0.00377 | Q_iv inertia (6, 0, 0) lmin 0.584 (Q_eta lmin 0.584)
+p=50021 L/8 cos    strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.0872 lmin -0.0872 | Q_iv inertia (16, 0, 0) lmin 1.96 (Q_eta lmin 1.96)
+p=50021 L/8 thesis strip zeros 41 (off-line 33, H 39.8): |Zst-Zeta| 0.0826 lmin -0.0826 | Q_iv inertia (6, 0, 0) lmin 2.01 (Q_eta lmin 2.01)
+
+================================================================================
+== weil_5003_x6.log  (file time 2026-10-27 10:28:15 EDT)
+================================================================================
+p=5003 N=46 N0=47; D terms to n=20000; far zeros (Re w>5) 34; strip zeros 39 (Re 0.387..0.716, Im <= 39.5); L(eta) zeros 41 (<= 39.7)
+[  75.8s] a=L/2=1.9143 done (75.8s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 5.992962187339818e-12, 'min_den': 0.040811702755637, 'gh_end': 9.71944606842817e-23, 'nzeros': 31}
+[ 151.2s] a=L/4=0.9572 done (75.4s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 5.992962187339818e-12, 'min_den': 0.040811702755637, 'gh_end': 2.655973715122962e-28, 'nzeros': 31}
+[ 226.5s] a=L/8=0.4786 done (75.3s); cs: {'N0': 47, 'nterms': 19119, 'tail_lastdecile': 5.992962187339818e-12, 'min_den': 0.040811702755637, 'gh_end': 2.4904755143855816e-30, 'nzeros': 31}
+wrote weil_5003_x6.npz; 226.5s
+
+================================================================================
+== analysis_5003.log  (file time 2026-10-27 10:28:47 EDT)
+================================================================================
+====================================================================================================
+L/2 cos
+  Q_eta      inertia (16, 0, 0)  lmin 0.000301  norm 8.879
+  Q_level cs inertia (2, 12, 2) (Lean basis (2, 12, 2))  l1 -1.5266e+13  l2 -723193  norm 1.527e+13  tol 1.5e+04
+     spectrum: -1.5266e+13, -7.2319e+05, -56.374, 0.018394, 3.4926, 3.8222, 4.7714, 5.402, 5.8688, 6.2413, 6.5651, 6.6469, 10.304, 139.29, 1.0758e+05, 4.1886e+12
+  Q_level cs X=6 inertia (2, 12, 2) l1 -1.5266e+13 l2 -723193  Weyl |X6 - X5| 0
+  Q_level (ii) receipt inertia (2, 12, 2) l1 -1.52656e+13 l2 -723189  Weyl |ii - cs| 5.39e+08
+     spectrum: -1.5266e+13, -7.2319e+05, -56.374, 0.01791, 3.4914, 3.822, 4.7714, 5.4018, 5.8687, 6.2415, 6.5644, 6.6471, 10.303, 139.29, 1.0758e+05, 4.1887e+12
+  checks vs receipt (max rel entry): A0 7.2e-14 arch108 1.1e-13 Gamma 5.6e-14 comb_eta1 7.2e-14 combD 4.4e-06
+  Q_level zero side (39 strip + 34 far) inertia (2, 12, 2) l1 -1.5266e+13 l2 -723664; Weyl |z - cs| 2.38e+03
+     piece R_level                                    norm 1.527e+13 inertia (2, 12, 2) lmin -1.527e+13
+     piece Gamma_corr                                 norm 1.1 inertia (16, 0, 0) lmin 0.0007548
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 16) lmin -0.01449
+     piece comb_eta1s                                 norm 1.07 inertia (8, 0, 8) lmin -1.07
+     piece -combD_rem                                 norm 1.527e+13 inertia (2, 12, 2) lmin -1.527e+13
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 1.527e+13 inertia (2, 12, 2) lmin -4.189e+12
+  (iv) strip-limited inertia (16, 0, 0) lmin 0.0003156 dist to Q_eta 1.662
+  M0: min defect any vec 7.232e+05 ; photon-free 1.527e+13 ; hypothesis true: False
+     pencil P0_ip_M1           inertia (6, 10, 0)   rank  6 lmin  -3.66e-15 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      27.3 dfit(η) 0.879 dfit(lev) 0.647
+     pencil P0_ip_M1cond       inertia (16, 0, 0)   rank 16 lmin       4.15 |Δlev|  1.527e+13 Δlev inertia (2, 10, 4)   |Δη| 4.008e+06 dfit(η) 0.997 dfit(lev) 0.973
+     pencil P0_ip_M1twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (6, 10, 0)   rank  6 lmin  -1.46e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     128.7 dfit(η) 0.879 dfit(lev) 0.647
+     pencil P0_ip_M2           inertia (16, 0, 0)   rank 16 lmin    0.00883 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     564.5 dfit(η) 0.951 dfit(lev) 0.686
+     pencil P0_ip_M2twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (16, 0, 0)   rank 16 lmin     0.0353 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      2276 dfit(η) 0.951 dfit(lev) 0.686
+     pencil P0_pen2_M1         inertia (6, 10, 0)   rank  6 lmin  -1.67e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     67.74 dfit(η) 0.865 dfit(lev) 0.642
+     pencil P0_pen2_M1cond     inertia (15, 0, 1)   rank 16 lmin  -3.98e+06 |Δlev|  1.527e+13 Δlev inertia (3, 7, 6)    |Δη| 3.984e+06 dfit(η) 0.998 dfit(lev) 0.974
+     pencil P0_pen2_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (6, 10, 0)   rank  6 lmin   -6.7e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     291.2 dfit(η) 0.865 dfit(lev) 0.642
+     pencil P0_pen2_M2         inertia (15, 0, 1)   rank 16 lmin      -3.16 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      1307 dfit(η) 0.943 dfit(lev) 0.646
+     pencil P0_pen2_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (15, 0, 1)   rank 16 lmin      -12.6 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      5249 dfit(η) 0.943 dfit(lev) 0.646
+     pencil P0_pen3_M1         inertia (6, 10, 0)   rank  6 lmin   -1.6e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     135.9 dfit(η) 0.876 dfit(lev) 0.767
+     pencil P0_pen3_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (6, 10, 0)   rank  6 lmin  -6.42e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     563.8 dfit(η) 0.876 dfit(lev) 0.767
+     pencil P0_pen3_M2         inertia (15, 0, 1)   rank 16 lmin      -24.9 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      2357 dfit(η) 0.940 dfit(lev) 0.662
+     pencil P0_pen3_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     8.879 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (15, 0, 1)   rank 16 lmin      -99.7 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      9447 dfit(η) 0.940 dfit(lev) 0.662
+     pencil eta_ip_M1          inertia (6, 10, 0)   rank  6 lmin  -1.36e-15 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     7.786 dfit(η) 0.829 dfit(lev) 0.902
+     pencil eta_ip_M1cond      inertia (16, 0, 0)   rank 16 lmin   1.13e+03 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      7839 dfit(η) 0.540 dfit(lev) 0.947
+     pencil eta_ip_M1twm       inertia (6, 10, 0)   rank  6 lmin  -2.72e-15 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     11.21 dfit(η) 0.829 dfit(lev) 0.902
+     pencil eta_ip_M1twp       inertia (6, 10, 0)   rank  6 lmin  -2.72e-15 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     11.21 dfit(η) 0.829 dfit(lev) 0.902
+     pencil eta_ip_M2          inertia (16, 0, 0)   rank 16 lmin    0.00501 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     208.1 dfit(η) 0.929 dfit(lev) 0.676
+     pencil eta_ip_M2twm       inertia (16, 0, 0)   rank 16 lmin     0.0113 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     403.2 dfit(η) 0.927 dfit(lev) 0.675
+     pencil eta_ip_M2twp       inertia (16, 0, 0)   rank 16 lmin    0.00765 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     446.3 dfit(η) 0.932 dfit(lev) 0.682
+     pencil eta_pen2_M1        inertia (6, 10, 0)   rank  6 lmin  -5.67e-15 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      49.1 dfit(η) 0.855 dfit(lev) 0.951
+     pencil eta_pen2_M1cond    inertia (16, 0, 0)   rank 16 lmin   5.67e+03 |Δlev|  1.527e+13 Δlev inertia (2, 7, 7)    |Δη| 3.917e+04 dfit(η) 0.565 dfit(lev) 0.947
+     pencil eta_pen2_M1twm     inertia (6, 10, 0)   rank  6 lmin  -1.86e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|       104 dfit(η) 0.858 dfit(lev) 0.951
+     pencil eta_pen2_M1twp     inertia (6, 10, 0)   rank  6 lmin   -2.3e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     103.4 dfit(η) 0.854 dfit(lev) 0.951
+     pencil eta_pen2_M2        inertia (16, 0, 0)   rank 16 lmin     0.0252 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      1269 dfit(η) 0.933 dfit(lev) 0.697
+     pencil eta_pen2_M2twm     inertia (16, 0, 0)   rank 16 lmin     0.0552 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      2496 dfit(η) 0.933 dfit(lev) 0.694
+     pencil eta_pen2_M2twp     inertia (16, 0, 0)   rank 16 lmin     0.0377 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      2602 dfit(η) 0.933 dfit(lev) 0.703
+     pencil eta_pen3_M1        inertia (6, 10, 0)   rank  6 lmin  -1.16e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     68.46 dfit(η) 0.842 dfit(lev) 0.949
+     pencil eta_pen3_M1twm     inertia (6, 10, 0)   rank  6 lmin  -3.13e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     142.5 dfit(η) 0.843 dfit(lev) 0.949
+     pencil eta_pen3_M1twp     inertia (6, 10, 0)   rank  6 lmin   -2.4e-14 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|     142.6 dfit(η) 0.842 dfit(lev) 0.950
+     pencil eta_pen3_M2        inertia (16, 0, 0)   rank 16 lmin     0.0402 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      1920 dfit(η) 0.931 dfit(lev) 0.694
+     pencil eta_pen3_M2twm     inertia (16, 0, 0)   rank 16 lmin     0.0914 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      3666 dfit(η) 0.930 dfit(lev) 0.694
+     pencil eta_pen3_M2twp     inertia (16, 0, 0)   rank 16 lmin     0.0624 |Δlev|  1.527e+13 Δlev inertia (2, 12, 2)   |Δη|      4044 dfit(η) 0.933 dfit(lev) 0.697
+====================================================================================================
+L/2 thesis
+  Q_eta      inertia (6, 0, 0)  lmin 0.0003938  norm 6.501
+  Q_level cs inertia (1, 3, 2) (Lean basis (1, 4, 1))  l1 -1.51691e+12  l2 -44519.4  norm 5.426e+12  tol 5.4e+03
+     spectrum: -1.5169e+12, -44519, 0.40071, 4.0136, 29.228, 5.4263e+12
+  Q_level cs X=6 inertia (1, 3, 2) l1 -1.51691e+12 l2 -44519.4  Weyl |X6 - X5| 3.41e-10
+  Q_level (ii) receipt inertia (1, 3, 2) l1 -1.51689e+12 l2 -44524.5  Weyl |ii - cs| 1.1e+08
+     spectrum: -1.5169e+12, -44525, 0.39735, 4.0508, 29.26, 5.4264e+12
+  checks vs receipt (max rel entry): A0 7.2e-14 arch108 1.1e-13 Gamma 5.8e-14 comb_eta1 7.3e-14 combD 7.3e-06
+  Q_level zero side (39 strip + 34 far) inertia (1, 3, 2) l1 -1.51691e+12 l2 -44522; Weyl |z - cs| 331
+     piece R_level                                    norm 5.426e+12 inertia (1, 3, 2) lmin -1.517e+12
+     piece Gamma_corr                                 norm 1.094 inertia (6, 0, 0) lmin 0.006354
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 6) lmin -0.01449
+     piece comb_eta1s                                 norm 0.9422 inertia (3, 0, 3) lmin -0.7407
+     piece -combD_rem                                 norm 5.426e+12 inertia (1, 3, 2) lmin -1.517e+12
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 5.426e+12 inertia (2, 3, 1) lmin -5.426e+12
+  (iv) strip-limited inertia (6, 0, 0) lmin 0.0004139 dist to Q_eta 0.09859
+  M0: min defect any vec 4.452e+04 ; photon-free 1.517e+12 ; hypothesis true: False
+     pencil P0_ip_M1           inertia (6, 0, 0)    rank  6 lmin     0.0521 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     11.74 dfit(η) 0.693 dfit(lev) 0.893
+     pencil P0_ip_M1cond       inertia (6, 0, 0)    rank  6 lmin   1.11e+03 |Δlev|  5.426e+12 Δlev inertia (1, 2, 3)    |Δη|  3.81e+06 dfit(η) 0.985 dfit(lev) 0.993
+     pencil P0_ip_M1twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (6, 0, 0)    rank  6 lmin      0.208 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|      62.6 dfit(η) 0.693 dfit(lev) 0.893
+     pencil P0_ip_M2           inertia (6, 0, 0)    rank  6 lmin     0.0179 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 5.703e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil P0_ip_M2twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (6, 0, 0)    rank  6 lmin     0.0716 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 2.281e+08 dfit(η) 0.821 dfit(lev) 0.354
+     pencil P0_pen2_M1         inertia (6, 0, 0)    rank  6 lmin      0.141 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|        32 dfit(η) 0.657 dfit(lev) 0.870
+     pencil P0_pen2_M1cond     inertia (5, 0, 1)    rank  6 lmin  -3.78e+06 |Δlev|  5.426e+12 Δlev inertia (2, 1, 3)    |Δη| 3.784e+06 dfit(η) 0.987 dfit(lev) 0.993
+     pencil P0_pen2_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (6, 0, 0)    rank  6 lmin      0.563 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     144.3 dfit(η) 0.657 dfit(lev) 0.870
+     pencil P0_pen2_M2         inertia (5, 0, 1)    rank  6 lmin      -70.2 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|  5.91e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil P0_pen2_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (5, 0, 1)    rank  6 lmin       -281 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 2.364e+08 dfit(η) 0.821 dfit(lev) 0.354
+     pencil P0_pen3_M1         inertia (6, 0, 0)    rank  6 lmin      0.279 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     74.26 dfit(η) 0.674 dfit(lev) 0.846
+     pencil P0_pen3_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (6, 0, 0)    rank  6 lmin       1.11 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     313.8 dfit(η) 0.674 dfit(lev) 0.846
+     pencil P0_pen3_M2         inertia (5, 0, 1)    rank  6 lmin       -664 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 8.039e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil P0_pen3_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     6.501 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (5, 0, 1)    rank  6 lmin  -2.66e+03 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 3.216e+08 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_ip_M1          inertia (6, 0, 0)    rank  6 lmin     0.0353 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     4.225 dfit(η) 0.548 dfit(lev) 0.901
+     pencil eta_ip_M1cond      inertia (6, 0, 0)    rank  6 lmin   1.33e+03 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|      7124 dfit(η) 0.566 dfit(lev) 0.909
+     pencil eta_ip_M1twm       inertia (6, 0, 0)    rank  6 lmin     0.0706 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     4.169 dfit(η) 0.548 dfit(lev) 0.901
+     pencil eta_ip_M1twp       inertia (6, 0, 0)    rank  6 lmin     0.0706 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     4.169 dfit(η) 0.548 dfit(lev) 0.901
+     pencil eta_ip_M2          inertia (6, 0, 0)    rank  6 lmin     0.0067 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 6.761e+06 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_ip_M2twm       inertia (6, 0, 0)    rank  6 lmin    0.00783 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 4.238e+06 dfit(η) 0.821 dfit(lev) 0.355
+     pencil eta_ip_M2twp       inertia (6, 0, 0)    rank  6 lmin     0.0112 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|  2.28e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_pen2_M1        inertia (6, 0, 0)    rank  6 lmin       0.14 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     18.16 dfit(η) 0.603 dfit(lev) 0.929
+     pencil eta_pen2_M1cond    inertia (6, 0, 0)    rank  6 lmin   6.38e+03 |Δlev|  5.426e+12 Δlev inertia (1, 0, 5)    |Δη| 3.507e+04 dfit(η) 0.600 dfit(lev) 0.935
+     pencil eta_pen2_M1twm     inertia (6, 0, 0)    rank  6 lmin      0.272 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     40.01 dfit(η) 0.616 dfit(lev) 0.943
+     pencil eta_pen2_M1twp     inertia (6, 0, 0)    rank  6 lmin      0.289 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     39.88 dfit(η) 0.594 dfit(lev) 0.914
+     pencil eta_pen2_M2        inertia (6, 0, 0)    rank  6 lmin     0.0267 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 2.771e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_pen2_M2twm     inertia (6, 0, 0)    rank  6 lmin      0.034 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 2.273e+07 dfit(η) 0.821 dfit(lev) 0.356
+     pencil eta_pen2_M2twp     inertia (6, 0, 0)    rank  6 lmin     0.0448 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|  8.81e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_pen3_M1        inertia (6, 0, 0)    rank  6 lmin      0.275 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     27.51 dfit(η) 0.587 dfit(lev) 0.919
+     pencil eta_pen3_M1twm     inertia (6, 0, 0)    rank  6 lmin      0.539 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|      57.9 dfit(η) 0.590 dfit(lev) 0.917
+     pencil eta_pen3_M1twp     inertia (6, 0, 0)    rank  6 lmin      0.558 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|     59.23 dfit(η) 0.588 dfit(lev) 0.920
+     pencil eta_pen3_M2        inertia (6, 0, 0)    rank  6 lmin     0.0564 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη|  5.08e+07 dfit(η) 0.821 dfit(lev) 0.354
+     pencil eta_pen3_M2twm     inertia (6, 0, 0)    rank  6 lmin     0.0649 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 3.787e+07 dfit(η) 0.821 dfit(lev) 0.356
+     pencil eta_pen3_M2twp     inertia (6, 0, 0)    rank  6 lmin      0.085 |Δlev|  5.426e+12 Δlev inertia (1, 3, 2)    |Δη| 1.653e+08 dfit(η) 0.821 dfit(lev) 0.354
+====================================================================================================
+L/4 cos
+  Q_eta      inertia (16, 0, 0)  lmin 0.5519  norm 8.978
+  Q_level cs inertia (13, 0, 3) (Lean basis (13, 0, 3))  l1 -196293  l2 -24.5572  norm 1.963e+05  tol 0.0002
+     spectrum: -1.9629e+05, -24.557, -0.88605, 0.92464, 4.1793, 5.2408, 5.8825, 6.1188, 6.4589, 6.8527, 7.4383, 8.0181, 9.0453, 11.384, 19.674, 3197.8
+  Q_level cs X=6 inertia (13, 0, 3) l1 -196293 l2 -24.5572  Weyl |X6 - X5| 1.05e-12
+  Q_level zero side (39 strip + 34 far) inertia (14, 0, 2) l1 -196297 l2 -30.9916; Weyl |z - cs| 13.6
+     piece R_level                                    norm 1.963e+05 inertia (7, 0, 9) lmin -1.963e+05
+     piece Gamma_corr                                 norm 0.6871 inertia (16, 0, 0) lmin 0.0001812
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 16) lmin -0.01449
+     piece comb_eta1s                                 norm 0 inertia (0, 16, 0) lmin 0
+     piece -combD_rem                                 norm 1.963e+05 inertia (6, 0, 10) lmin -1.963e+05
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 1.963e+05 inertia (9, 0, 7) lmin -3190
+  (iv) strip-limited inertia (16, 0, 0) lmin 0.5485 dist to Q_eta 0.8106
+  M0: min defect any vec 24.56 ; photon-free 1.963e+05 ; hypothesis true: False
+     pencil P0_ip_M1           inertia (2, 14, 0)   rank  2 lmin  -1.03e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     15.26 dfit(η) 0.941 dfit(lev) 1.000
+     pencil P0_ip_M1cond       inertia (16, 0, 0)   rank 16 lmin        951 |Δlev|  2.664e+05 Δlev inertia (0, 0, 16)   |Δη| 2.275e+05 dfit(η) 0.990 dfit(lev) 0.997
+     pencil P0_ip_M1twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (2, 14, 0)   rank  2 lmin   -4.1e-13 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     81.42 dfit(η) 0.941 dfit(lev) 1.000
+     pencil P0_ip_M2           inertia (6, 10, 0)   rank  6 lmin  -5.35e-15 |Δlev|  1.964e+05 Δlev inertia (12, 0, 4)   |Δη|     63.39 dfit(η) 0.956 dfit(lev) 0.580
+     pencil P0_ip_M2twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (6, 10, 0)   rank  6 lmin  -2.14e-14 |Δlev|  1.965e+05 Δlev inertia (12, 0, 4)   |Δη|     275.4 dfit(η) 0.956 dfit(lev) 0.580
+     pencil P0_pen2_M1         inertia (2, 14, 0)   rank  2 lmin  -4.72e-14 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|      44.1 dfit(η) 0.940 dfit(lev) 1.000
+     pencil P0_pen2_M1cond     inertia (15, 0, 1)   rank 16 lmin  -2.16e+05 |Δlev|  2.103e+05 Δlev inertia (1, 0, 15)   |Δη| 2.158e+05 dfit(η) 0.991 dfit(lev) 1.000
+     pencil P0_pen2_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (2, 14, 0)   rank  2 lmin  -1.89e-13 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     197.6 dfit(η) 0.940 dfit(lev) 1.000
+     pencil P0_pen2_M2         inertia (6, 10, 0)   rank  6 lmin  -3.21e-14 |Δlev|  1.964e+05 Δlev inertia (12, 0, 4)   |Δη|     180.1 dfit(η) 0.956 dfit(lev) 0.591
+     pencil P0_pen2_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (6, 10, 0)   rank  6 lmin  -1.28e-13 |Δlev|  1.969e+05 Δlev inertia (11, 0, 5)   |Δη|     742.4 dfit(η) 0.956 dfit(lev) 0.591
+     pencil P0_pen3_M1         inertia (2, 14, 0)   rank  2 lmin   -2.9e-13 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     125.6 dfit(η) 0.941 dfit(lev) 1.000
+     pencil P0_pen3_M1cond     inertia (15, 0, 1)   rank 16 lmin  -8.75e+05 |Δlev|  8.663e+05 Δlev inertia (1, 0, 15)   |Δη| 8.751e+05 dfit(η) 0.999 dfit(lev) 1.000
+     pencil P0_pen3_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (2, 14, 0)   rank  2 lmin  -1.16e-12 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     523.5 dfit(η) 0.941 dfit(lev) 1.000
+     pencil P0_pen3_M2         inertia (6, 10, 0)   rank  6 lmin  -3.66e-14 |Δlev|  1.967e+05 Δlev inertia (11, 0, 5)   |Δη|     425.5 dfit(η) 0.956 dfit(lev) 0.570
+     pencil P0_pen3_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|  1.963e+05 Δlev inertia (13, 0, 3)   |Δη|     8.978 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (6, 10, 0)   rank  6 lmin  -1.46e-13 |Δlev|  1.977e+05 Δlev inertia (11, 0, 5)   |Δη|      1725 dfit(η) 0.956 dfit(lev) 0.570
+     pencil eta_ip_M1          inertia (2, 14, 0)   rank  2 lmin  -6.01e-14 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     9.832 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_ip_M1cond      inertia (16, 0, 0)   rank 16 lmin        903 |Δlev|  1.991e+05 Δlev inertia (1, 0, 15)   |Δη|      3553 dfit(η) 0.436 dfit(lev) 0.944
+     pencil eta_ip_M1twm       inertia (2, 14, 0)   rank  2 lmin   -1.2e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     26.13 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_ip_M1twp       inertia (2, 14, 0)   rank  2 lmin   -1.2e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     26.13 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_ip_M2          inertia (6, 10, 0)   rank  6 lmin  -8.59e-15 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     45.41 dfit(η) 0.959 dfit(lev) 0.623
+     pencil eta_ip_M2twm       inertia (6, 10, 0)   rank  6 lmin  -1.72e-14 |Δlev|  1.964e+05 Δlev inertia (12, 0, 4)   |Δη|      98.1 dfit(η) 0.959 dfit(lev) 0.623
+     pencil eta_ip_M2twp       inertia (6, 10, 0)   rank  6 lmin  -1.72e-14 |Δlev|  1.964e+05 Δlev inertia (12, 0, 4)   |Δη|      98.1 dfit(η) 0.959 dfit(lev) 0.623
+     pencil eta_pen2_M1        inertia (2, 14, 0)   rank  2 lmin  -1.05e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     91.77 dfit(η) 0.952 dfit(lev) 1.000
+     pencil eta_pen2_M1cond    inertia (16, 0, 0)   rank 16 lmin   4.42e+03 |Δlev|  2.113e+05 Δlev inertia (0, 0, 16)   |Δη| 1.828e+04 dfit(η) 0.446 dfit(lev) 0.937
+     pencil eta_pen2_M1twm     inertia (2, 14, 0)   rank  2 lmin  -2.09e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     190.4 dfit(η) 0.952 dfit(lev) 1.000
+     pencil eta_pen2_M1twp     inertia (2, 14, 0)   rank  2 lmin  -2.09e-13 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     190.4 dfit(η) 0.952 dfit(lev) 1.000
+     pencil eta_pen2_M2        inertia (6, 10, 0)   rank  6 lmin   -3.1e-14 |Δlev|  1.965e+05 Δlev inertia (12, 0, 4)   |Δη|     287.6 dfit(η) 0.959 dfit(lev) 0.642
+     pencil eta_pen2_M2twm     inertia (6, 10, 0)   rank  6 lmin  -3.18e-14 |Δlev|  1.967e+05 Δlev inertia (11, 0, 5)   |Δη|     582.7 dfit(η) 0.959 dfit(lev) 0.642
+     pencil eta_pen2_M2twp     inertia (6, 10, 0)   rank  6 lmin  -6.02e-14 |Δlev|  1.967e+05 Δlev inertia (11, 0, 5)   |Δη|     582.8 dfit(η) 0.959 dfit(lev) 0.642
+     pencil eta_pen3_M1        inertia (2, 14, 0)   rank  2 lmin  -4.98e-14 |Δlev|  1.963e+05 Δlev inertia (12, 0, 4)   |Δη|     141.3 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_pen3_M1cond    inertia (16, 0, 0)   rank 16 lmin   6.88e+03 |Δlev|   2.17e+05 Δlev inertia (0, 0, 16)   |Δη| 2.898e+04 dfit(η) 0.456 dfit(lev) 0.954
+     pencil eta_pen3_M1twm     inertia (2, 14, 0)   rank  2 lmin  -9.96e-14 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     289.4 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_pen3_M1twp     inertia (2, 14, 0)   rank  2 lmin  -9.96e-14 |Δlev|  1.963e+05 Δlev inertia (11, 0, 5)   |Δη|     289.4 dfit(η) 0.946 dfit(lev) 1.000
+     pencil eta_pen3_M2        inertia (6, 10, 0)   rank  6 lmin  -9.34e-14 |Δlev|  1.967e+05 Δlev inertia (12, 0, 4)   |Δη|     466.6 dfit(η) 0.959 dfit(lev) 0.625
+     pencil eta_pen3_M2twm     inertia (6, 10, 0)   rank  6 lmin  -8.42e-14 |Δlev|   1.97e+05 Δlev inertia (11, 0, 5)   |Δη|     939.4 dfit(η) 0.959 dfit(lev) 0.626
+     pencil eta_pen3_M2twp     inertia (6, 10, 0)   rank  6 lmin  -9.78e-14 |Δlev|   1.97e+05 Δlev inertia (11, 0, 5)   |Δη|     941.9 dfit(η) 0.959 dfit(lev) 0.623
+====================================================================================================
+L/4 thesis
+  Q_eta      inertia (6, 0, 0)  lmin 0.5843  norm 6.913
+  Q_level cs inertia (5, 0, 1) (Lean basis (5, 0, 1))  l1 -7678.53  l2 0.79402  norm 7679  tol 7.7e-06
+     spectrum: -7678.5, 0.79402, 4.1869, 5.2598, 6.1965, 78.342
+  Q_level cs X=6 inertia (5, 0, 1) l1 -7678.53 l2 0.79402  Weyl |X6 - X5| 7.45e-08
+  Q_level zero side (39 strip + 34 far) inertia (5, 0, 1) l1 -7683.56 l2 0.791288; Weyl |z - cs| 7.09
+     piece R_level                                    norm 7685 inertia (3, 0, 3) lmin -7685
+     piece Gamma_corr                                 norm 0.6775 inertia (6, 0, 0) lmin 0.001593
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 6) lmin -0.01449
+     piece comb_eta1s                                 norm 0 inertia (0, 6, 0) lmin 0
+     piece -combD_rem                                 norm 7685 inertia (2, 0, 4) lmin -7685
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 7685 inertia (3, 0, 3) lmin -72.52
+  (iv) strip-limited inertia (6, 0, 0) lmin 0.58 dist to Q_eta 0.2373
+  M0: min defect any vec 0 ; photon-free 7679 ; hypothesis true: True
+     pencil P0_ip_M1           inertia (2, 3, 1)    rank  3 lmin  -2.71e-09 |Δlev|       7681 Δlev inertia (3, 0, 3)    |Δη|     6.347 dfit(η) 0.823 dfit(lev) 0.975
+     pencil P0_ip_M1cond       inertia (6, 0, 0)    rank  6 lmin   1.22e+03 |Δlev|  2.161e+05 Δlev inertia (0, 0, 6)    |Δη| 2.153e+05 dfit(η) 0.985 dfit(lev) 0.990
+     pencil P0_ip_M1twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (2, 3, 1)    rank  3 lmin  -1.08e-08 |Δlev|       7688 Δlev inertia (3, 0, 3)    |Δη|     27.34 dfit(η) 0.823 dfit(lev) 0.975
+     pencil P0_ip_M2           inertia (4, 2, 0)    rank  4 lmin   2.19e-10 |Δlev|  1.081e+07 Δlev inertia (4, 0, 2)    |Δη|  1.08e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil P0_ip_M2twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (4, 2, 0)    rank  4 lmin   8.75e-10 |Δlev|  4.321e+07 Δlev inertia (3, 0, 3)    |Δη| 4.321e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil P0_pen2_M1         inertia (3, 3, 0)    rank  3 lmin  -1.38e-10 |Δlev|       7684 Δlev inertia (3, 0, 3)    |Δη|     15.38 dfit(η) 0.824 dfit(lev) 0.981
+     pencil P0_pen2_M1cond     inertia (5, 0, 1)    rank  6 lmin  -2.04e+05 |Δlev|  2.032e+05 Δlev inertia (1, 0, 5)    |Δη|  2.04e+05 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (3, 3, 0)    rank  3 lmin  -5.54e-10 |Δlev|       7700 Δlev inertia (3, 0, 3)    |Δη|      75.8 dfit(η) 0.824 dfit(lev) 0.981
+     pencil P0_pen2_M2         inertia (4, 2, 0)    rank  4 lmin   1.84e-09 |Δlev|  2.461e+07 Δlev inertia (3, 0, 3)    |Δη|  2.46e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil P0_pen2_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (4, 2, 0)    rank  4 lmin   7.37e-09 |Δlev|   9.84e+07 Δlev inertia (2, 0, 4)    |Δη| 9.839e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil P0_pen3_M1         inertia (3, 3, 0)    rank  3 lmin  -1.12e-10 |Δlev|       7693 Δlev inertia (3, 0, 3)    |Δη|     43.54 dfit(η) 0.823 dfit(lev) 0.975
+     pencil P0_pen3_M1cond     inertia (5, 0, 1)    rank  6 lmin  -8.27e+05 |Δlev|  8.259e+05 Δlev inertia (1, 0, 5)    |Δη| 8.267e+05 dfit(η) 0.998 dfit(lev) 0.998
+     pencil P0_pen3_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (3, 3, 0)    rank  3 lmin  -4.48e-10 |Δlev|       7736 Δlev inertia (3, 0, 3)    |Δη|     189.7 dfit(η) 0.823 dfit(lev) 0.975
+     pencil P0_pen3_M2         inertia (4, 2, 0)    rank  4 lmin  -5.88e-10 |Δlev|   5.28e+07 Δlev inertia (3, 0, 3)    |Δη| 5.279e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil P0_pen3_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|       7679 Δlev inertia (5, 0, 1)    |Δη|     6.913 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (4, 2, 0)    rank  4 lmin  -2.35e-09 |Δlev|  2.112e+08 Δlev inertia (2, 0, 4)    |Δη| 2.112e+08 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_ip_M1          inertia (2, 3, 1)    rank  3 lmin  -1.27e-09 |Δlev|       7680 Δlev inertia (4, 0, 2)    |Δη|     6.382 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_ip_M1cond      inertia (6, 0, 0)    rank  6 lmin   1.31e+03 |Δlev|  1.047e+04 Δlev inertia (0, 0, 6)    |Δη|      3330 dfit(η) 0.450 dfit(lev) 0.860
+     pencil eta_ip_M1twm       inertia (2, 3, 1)    rank  3 lmin  -2.54e-09 |Δlev|       7681 Δlev inertia (3, 0, 3)    |Δη|     8.716 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_ip_M1twp       inertia (2, 3, 1)    rank  3 lmin  -2.54e-09 |Δlev|       7681 Δlev inertia (3, 0, 3)    |Δη|     8.716 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_ip_M2          inertia (4, 2, 0)    rank  4 lmin   1.85e-10 |Δlev|  4.795e+06 Δlev inertia (4, 0, 2)    |Δη| 4.788e+06 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_ip_M2twm       inertia (4, 2, 0)    rank  4 lmin    3.7e-10 |Δlev|  9.583e+06 Δlev inertia (4, 0, 2)    |Δη| 9.576e+06 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_ip_M2twp       inertia (4, 2, 0)    rank  4 lmin    3.7e-10 |Δlev|  9.583e+06 Δlev inertia (4, 0, 2)    |Δη| 9.576e+06 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen2_M1        inertia (2, 3, 1)    rank  3 lmin  -2.14e-08 |Δlev|       7683 Δlev inertia (3, 0, 3)    |Δη|     35.41 dfit(η) 0.866 dfit(lev) 0.995
+     pencil eta_pen2_M1cond    inertia (6, 0, 0)    rank  6 lmin   6.12e+03 |Δlev|  2.268e+04 Δlev inertia (0, 0, 6)    |Δη| 1.658e+04 dfit(η) 0.494 dfit(lev) 0.839
+     pencil eta_pen2_M1twm     inertia (2, 3, 1)    rank  3 lmin  -4.29e-08 |Δlev|       7688 Δlev inertia (3, 0, 3)    |Δη|     75.75 dfit(η) 0.866 dfit(lev) 0.995
+     pencil eta_pen2_M1twp     inertia (2, 3, 1)    rank  3 lmin  -4.29e-08 |Δlev|       7688 Δlev inertia (3, 0, 3)    |Δη|     75.75 dfit(η) 0.866 dfit(lev) 0.995
+     pencil eta_pen2_M2        inertia (4, 2, 0)    rank  4 lmin   9.07e-10 |Δlev|  2.228e+07 Δlev inertia (3, 0, 3)    |Δη| 2.227e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen2_M2twm     inertia (4, 2, 0)    rank  4 lmin  -1.42e-10 |Δlev|  4.518e+07 Δlev inertia (2, 0, 4)    |Δη| 4.517e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen2_M2twp     inertia (4, 2, 0)    rank  4 lmin   4.15e-09 |Δlev|  4.393e+07 Δlev inertia (2, 0, 4)    |Δη| 4.393e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen3_M1        inertia (2, 3, 1)    rank  3 lmin  -1.48e-08 |Δlev|       7688 Δlev inertia (3, 0, 3)    |Δη|     55.58 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_pen3_M1cond    inertia (6, 0, 0)    rank  6 lmin   9.67e+03 |Δlev|  3.225e+04 Δlev inertia (0, 0, 6)    |Δη| 2.761e+04 dfit(η) 0.488 dfit(lev) 0.858
+     pencil eta_pen3_M1twm     inertia (2, 3, 1)    rank  3 lmin  -2.96e-08 |Δlev|       7697 Δlev inertia (3, 0, 3)    |Δη|     116.1 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_pen3_M1twp     inertia (2, 3, 1)    rank  3 lmin  -2.96e-08 |Δlev|       7697 Δlev inertia (3, 0, 3)    |Δη|     116.1 dfit(η) 0.846 dfit(lev) 0.990
+     pencil eta_pen3_M2        inertia (4, 2, 0)    rank  4 lmin   1.08e-09 |Δlev|   4.06e+07 Δlev inertia (2, 0, 4)    |Δη| 4.059e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen3_M2twm     inertia (4, 2, 0)    rank  4 lmin   6.14e-10 |Δlev|  8.295e+07 Δlev inertia (2, 0, 4)    |Δη| 8.294e+07 dfit(η) 0.849 dfit(lev) 0.526
+     pencil eta_pen3_M2twp     inertia (4, 2, 0)    rank  4 lmin   1.32e-09 |Δlev|  7.943e+07 Δlev inertia (2, 0, 4)    |Δη| 7.943e+07 dfit(η) 0.849 dfit(lev) 0.526
+====================================================================================================
+L/8 cos
+  Q_eta      inertia (16, 0, 0)  lmin 1.956  norm 10.39
+  Q_level cs inertia (14, 0, 2) (Lean basis (14, 0, 2))  l1 -55.137  l2 -2.3039  norm 157.9  tol 1.6e-07
+     spectrum: -55.137, -2.3039, 2.0822, 5.337, 6.2249, 7.4565, 8.0216, 8.5846, 8.7526, 9.1947, 9.2325, 9.3088, 9.5909, 10.449, 31.78, 157.89
+  Q_level cs X=6 inertia (14, 0, 2) l1 -55.137 l2 -2.3039  Weyl |X6 - X5| 5.41e-12
+  Q_level zero side (39 strip + 34 far) inertia (12, 1, 3) l1 -63.2471 l2 -11.5331; Weyl |z - cs| 11
+     piece R_level                                    norm 147.6 inertia (6, 0, 10) lmin -64.21
+     piece Gamma_corr                                 norm 0.3841 inertia (16, 0, 0) lmin 4.351e-05
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 16) lmin -0.01449
+     piece comb_eta1s                                 norm 0 inertia (0, 16, 0) lmin 0
+     piece -combD_rem                                 norm 147.6 inertia (5, 0, 11) lmin -64.21
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 147.6 inertia (10, 0, 6) lmin -147.6
+  (iv) strip-limited inertia (16, 0, 0) lmin 1.958 dist to Q_eta 0.52
+  M0: min defect any vec 2.304 ; photon-free 55.14 ; hypothesis true: False
+     pencil P0_ip_M1           inertia (1, 15, 0)   rank  1 lmin  -2.03e-14 |Δlev|      157.4 Δlev inertia (13, 0, 3)   |Δη|     25.23 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_ip_M1cond       inertia (16, 0, 0)   rank 16 lmin   1.22e+03 |Δlev|  4.816e+04 Δlev inertia (0, 0, 16)   |Δη| 4.816e+04 dfit(η) 0.932 dfit(lev) 0.998
+     pencil P0_ip_M1twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (1, 15, 0)   rank  1 lmin  -8.11e-14 |Δlev|      156.6 Δlev inertia (13, 0, 3)   |Δη|     125.4 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_ip_M2           inertia (2, 14, 0)   rank  2 lmin  -1.08e-13 |Δlev|       1320 Δlev inertia (14, 0, 2)   |Δη|      1387 dfit(η) 0.961 dfit(lev) 0.873
+     pencil P0_ip_M2twm        inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (2, 14, 0)   rank  2 lmin  -4.32e-13 |Δlev|       5505 Δlev inertia (14, 0, 2)   |Δη|      5578 dfit(η) 0.961 dfit(lev) 0.873
+     pencil P0_pen2_M1         inertia (1, 15, 0)   rank  1 lmin  -5.89e-14 |Δlev|      156.8 Δlev inertia (13, 0, 3)   |Δη|     91.99 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_pen2_M1cond     inertia (15, 0, 1)   rank 16 lmin  -4.11e+04 |Δlev|   4.11e+04 Δlev inertia (1, 0, 15)   |Δη|  4.11e+04 dfit(η) 0.837 dfit(lev) 0.980
+     pencil P0_pen2_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (1, 15, 0)   rank  1 lmin  -2.36e-13 |Δlev|      391.1 Δlev inertia (13, 0, 3)   |Δη|     392.8 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_pen2_M2         inertia (2, 14, 0)   rank  2 lmin  -7.78e-13 |Δlev|       4109 Δlev inertia (14, 0, 2)   |Δη|      4181 dfit(η) 0.961 dfit(lev) 0.873
+     pencil P0_pen2_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (2, 14, 0)   rank  2 lmin  -3.11e-12 |Δlev|  1.668e+04 Δlev inertia (14, 0, 2)   |Δη| 1.675e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil P0_pen3_M1         inertia (1, 15, 0)   rank  1 lmin  -1.18e-13 |Δlev|        191 Δlev inertia (13, 0, 3)   |Δη|     192.2 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_pen3_M1cond     inertia (15, 0, 1)   rank 16 lmin  -1.72e+05 |Δlev|   1.72e+05 Δlev inertia (1, 0, 15)   |Δη|  1.72e+05 dfit(η) 0.941 dfit(lev) 0.991
+     pencil P0_pen3_M1twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (1, 15, 0)   rank  1 lmin  -4.71e-13 |Δlev|      791.9 Δlev inertia (13, 0, 3)   |Δη|     793.8 dfit(η) 0.970 dfit(lev) 0.998
+     pencil P0_pen3_M2         inertia (2, 14, 0)   rank  2 lmin  -9.78e-13 |Δlev|       8299 Δlev inertia (14, 0, 2)   |Δη|      8372 dfit(η) 0.961 dfit(lev) 0.873
+     pencil P0_pen3_M2twm      inertia (0, 16, 0)   rank  0 lmin          0 |Δlev|      157.9 Δlev inertia (14, 0, 2)   |Δη|     10.39 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (2, 14, 0)   rank  2 lmin  -3.91e-12 |Δlev|  3.344e+04 Δlev inertia (14, 0, 2)   |Δη| 3.352e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_ip_M1          inertia (1, 15, 0)   rank  1 lmin  -2.03e-14 |Δlev|      157.4 Δlev inertia (13, 0, 3)   |Δη|     25.23 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_ip_M1cond      inertia (16, 0, 0)   rank 16 lmin        961 |Δlev|       2529 Δlev inertia (0, 0, 16)   |Δη|      2535 dfit(η) 0.352 dfit(lev) 0.950
+     pencil eta_ip_M1twm       inertia (1, 15, 0)   rank  1 lmin  -4.06e-14 |Δlev|        157 Δlev inertia (13, 0, 3)   |Δη|     58.59 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_ip_M1twp       inertia (1, 15, 0)   rank  1 lmin  -4.06e-14 |Δlev|        157 Δlev inertia (13, 0, 3)   |Δη|     58.59 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_ip_M2          inertia (2, 14, 0)   rank  2 lmin  -1.17e-13 |Δlev|       1320 Δlev inertia (14, 0, 2)   |Δη|      1387 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_ip_M2twm       inertia (2, 14, 0)   rank  2 lmin  -2.34e-13 |Δlev|       2713 Δlev inertia (14, 0, 2)   |Δη|      2784 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_ip_M2twp       inertia (2, 14, 0)   rank  2 lmin  -2.34e-13 |Δlev|       2713 Δlev inertia (14, 0, 2)   |Δη|      2784 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen2_M1        inertia (1, 15, 0)   rank  1 lmin  -1.18e-13 |Δlev|        191 Δlev inertia (13, 0, 3)   |Δη|     192.2 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen2_M1cond    inertia (16, 0, 0)   rank 16 lmin   4.35e+03 |Δlev|  1.248e+04 Δlev inertia (0, 0, 16)   |Δη| 1.249e+04 dfit(η) 0.354 dfit(lev) 0.948
+     pencil eta_pen2_M1twm     inertia (1, 15, 0)   rank  1 lmin  -2.36e-13 |Δlev|      391.1 Δlev inertia (13, 0, 3)   |Δη|     392.8 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen2_M1twp     inertia (1, 15, 0)   rank  1 lmin  -2.36e-13 |Δlev|      391.1 Δlev inertia (13, 0, 3)   |Δη|     392.8 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen2_M2        inertia (2, 14, 0)   rank  2 lmin  -9.45e-13 |Δlev|       8299 Δlev inertia (14, 0, 2)   |Δη|      8372 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen2_M2twm     inertia (2, 14, 0)   rank  2 lmin  -1.89e-12 |Δlev|  1.668e+04 Δlev inertia (14, 0, 2)   |Δη| 1.675e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen2_M2twp     inertia (2, 14, 0)   rank  2 lmin  -1.89e-12 |Δlev|  1.668e+04 Δlev inertia (14, 0, 2)   |Δη| 1.675e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen3_M1        inertia (1, 15, 0)   rank  1 lmin  -1.33e-13 |Δlev|        291 Δlev inertia (13, 0, 3)   |Δη|     292.5 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen3_M1cond    inertia (16, 0, 0)   rank 16 lmin   6.82e+03 |Δlev|  2.128e+04 Δlev inertia (0, 0, 16)   |Δη| 2.128e+04 dfit(η) 0.393 dfit(lev) 0.953
+     pencil eta_pen3_M1twm     inertia (1, 15, 0)   rank  1 lmin  -2.66e-13 |Δlev|      591.4 Δlev inertia (13, 0, 3)   |Δη|     593.3 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen3_M1twp     inertia (1, 15, 0)   rank  1 lmin  -2.66e-13 |Δlev|      591.4 Δlev inertia (13, 0, 3)   |Δη|     593.3 dfit(η) 0.970 dfit(lev) 0.998
+     pencil eta_pen3_M2        inertia (2, 14, 0)   rank  2 lmin  -1.21e-12 |Δlev|  1.249e+04 Δlev inertia (14, 0, 2)   |Δη| 1.256e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen3_M2twm     inertia (2, 14, 0)   rank  2 lmin  -2.42e-12 |Δlev|  2.506e+04 Δlev inertia (14, 0, 2)   |Δη| 2.514e+04 dfit(η) 0.961 dfit(lev) 0.873
+     pencil eta_pen3_M2twp     inertia (2, 14, 0)   rank  2 lmin  -2.42e-12 |Δlev|  2.506e+04 Δlev inertia (14, 0, 2)   |Δη| 2.514e+04 dfit(η) 0.961 dfit(lev) 0.873
+====================================================================================================
+L/8 thesis
+  Q_eta      inertia (6, 0, 0)  lmin 2.014  norm 8.273
+  Q_level cs inertia (6, 0, 0) (Lean basis (5, 1, 0))  l1 2.00988  l2 5.2914  norm 9.691  tol 9.8e-09
+     spectrum: 2.0099, 5.2914, 6.215, 7.4867, 8.0108, 9.6907
+  Q_level cs X=6 inertia (6, 0, 0) l1 2.00988 l2 5.2914  Weyl |X6 - X5| 5.63e-08
+  Q_level zero side (39 strip + 34 far) inertia (6, 0, 0) l1 1.97582 l2 5.14006; Weyl |z - cs| 4.15
+     piece R_level                                    norm 1.85 inertia (3, 0, 3) lmin -0.674
+     piece Gamma_corr                                 norm 0.3734 inertia (6, 0, 0) lmin 0.000379
+     piece cond*A0                                    norm 0.01449 inertia (0, 0, 6) lmin -0.01449
+     piece comb_eta1s                                 norm 0 inertia (0, 6, 0) lmin 0
+     piece -combD_rem                                 norm 1.854 inertia (2, 0, 4) lmin -0.7071
+     piece combD_rem - (Gamma+cond*A0+comb_eta1s)     norm 1.85 inertia (3, 0, 3) lmin -1.85
+  (iv) strip-limited inertia (6, 0, 0) lmin 2.017 dist to Q_eta 0.5032
+  M0: min defect any vec 0 ; photon-free 0 ; hypothesis true: True
+     pencil P0_ip_M1           inertia (1, 5, 0)    rank  1 lmin  -9.02e-13 |Δlev|      9.448 Δlev inertia (5, 0, 1)    |Δη|     8.143 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_ip_M1cond       inertia (6, 0, 0)    rank  6 lmin   2.56e+03 |Δlev|  4.403e+04 Δlev inertia (0, 0, 6)    |Δη| 4.403e+04 dfit(η) 0.937 dfit(lev) 0.938
+     pencil P0_ip_M1twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M1twp        inertia (1, 5, 0)    rank  1 lmin  -3.61e-12 |Δlev|      49.15 Δlev inertia (5, 0, 1)    |Δη|     49.17 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_ip_M2           inertia (2, 4, 0)    rank  2 lmin   -4.9e-10 |Δlev|  3.548e+06 Δlev inertia (5, 0, 1)    |Δη| 3.548e+06 dfit(η) 0.865 dfit(lev) 0.834
+     pencil P0_ip_M2twm        inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_ip_M2twp        inertia (2, 4, 0)    rank  2 lmin  -1.96e-09 |Δlev|  1.419e+07 Δlev inertia (5, 0, 1)    |Δη| 1.419e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil P0_pen2_M1         inertia (1, 5, 0)    rank  1 lmin  -8.76e-13 |Δlev|      35.27 Δlev inertia (5, 0, 1)    |Δη|     35.28 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_pen2_M1cond     inertia (5, 0, 1)    rank  6 lmin  -3.66e+04 |Δlev|  3.663e+04 Δlev inertia (1, 0, 5)    |Δη| 3.663e+04 dfit(η) 0.947 dfit(lev) 0.944
+     pencil P0_pen2_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M1twp      inertia (1, 5, 0)    rank  1 lmin   -3.5e-12 |Δlev|      160.4 Δlev inertia (5, 0, 1)    |Δη|     160.4 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_pen2_M2         inertia (2, 4, 0)    rank  2 lmin  -5.73e-10 |Δlev|  1.048e+07 Δlev inertia (5, 0, 1)    |Δη| 1.048e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil P0_pen2_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen2_M2twp      inertia (2, 4, 0)    rank  2 lmin  -2.29e-09 |Δlev|  4.194e+07 Δlev inertia (4, 0, 2)    |Δη| 4.194e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil P0_pen3_M1         inertia (1, 5, 0)    rank  1 lmin  -1.75e-12 |Δlev|      76.94 Δlev inertia (5, 0, 1)    |Δη|     76.97 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_pen3_M1cond     inertia (5, 0, 1)    rank  6 lmin  -1.55e+05 |Δlev|  1.551e+05 Δlev inertia (1, 0, 5)    |Δη| 1.551e+05 dfit(η) 0.992 dfit(lev) 0.991
+     pencil P0_pen3_M1twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M1twp      inertia (1, 5, 0)    rank  1 lmin  -7.01e-12 |Δlev|      327.3 Δlev inertia (5, 0, 1)    |Δη|     327.3 dfit(η) 0.915 dfit(lev) 0.921
+     pencil P0_pen3_M2         inertia (2, 4, 0)    rank  2 lmin  -3.33e-11 |Δlev|  2.129e+07 Δlev inertia (5, 0, 1)    |Δη| 2.129e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil P0_pen3_M2twm      inertia (0, 6, 0)    rank  0 lmin          0 |Δlev|      9.691 Δlev inertia (6, 0, 0)    |Δη|     8.273 dfit(η) 1.000 dfit(lev) 1.000
+     pencil P0_pen3_M2twp      inertia (2, 4, 0)    rank  2 lmin  -1.33e-10 |Δlev|  8.516e+07 Δlev inertia (4, 0, 2)    |Δη| 8.516e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_ip_M1          inertia (1, 5, 0)    rank  1 lmin  -9.02e-13 |Δlev|      9.448 Δlev inertia (5, 0, 1)    |Δη|     8.143 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_ip_M1cond      inertia (6, 0, 0)    rank  6 lmin   1.26e+03 |Δlev|       1966 Δlev inertia (0, 0, 6)    |Δη|      1967 dfit(η) 0.337 dfit(lev) 0.351
+     pencil eta_ip_M1twm       inertia (1, 5, 0)    rank  1 lmin   -1.8e-12 |Δlev|      21.41 Δlev inertia (5, 0, 1)    |Δη|     21.42 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_ip_M1twp       inertia (1, 5, 0)    rank  1 lmin   -1.8e-12 |Δlev|      21.41 Δlev inertia (5, 0, 1)    |Δη|     21.42 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_ip_M2          inertia (2, 4, 0)    rank  2 lmin  -6.76e-10 |Δlev|  3.428e+06 Δlev inertia (5, 0, 1)    |Δη| 3.428e+06 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_ip_M2twm       inertia (2, 4, 0)    rank  2 lmin  -1.35e-09 |Δlev|  6.856e+06 Δlev inertia (5, 0, 1)    |Δη| 6.856e+06 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_ip_M2twp       inertia (2, 4, 0)    rank  2 lmin  -1.35e-09 |Δlev|  6.856e+06 Δlev inertia (5, 0, 1)    |Δη| 6.856e+06 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen2_M1        inertia (1, 5, 0)    rank  1 lmin  -1.75e-12 |Δlev|      76.94 Δlev inertia (5, 0, 1)    |Δη|     76.97 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen2_M1cond    inertia (6, 0, 0)    rank  6 lmin   5.58e+03 |Δlev|       9666 Δlev inertia (0, 0, 6)    |Δη|      9667 dfit(η) 0.313 dfit(lev) 0.328
+     pencil eta_pen2_M1twm     inertia (1, 5, 0)    rank  1 lmin   -3.5e-12 |Δlev|      160.4 Δlev inertia (5, 0, 1)    |Δη|     160.4 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen2_M1twp     inertia (1, 5, 0)    rank  1 lmin   -3.5e-12 |Δlev|      160.4 Δlev inertia (5, 0, 1)    |Δη|     160.4 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen2_M2        inertia (2, 4, 0)    rank  2 lmin  -1.05e-09 |Δlev|  2.041e+07 Δlev inertia (5, 0, 1)    |Δη| 2.041e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen2_M2twm     inertia (2, 4, 0)    rank  2 lmin   -2.1e-09 |Δlev|  4.081e+07 Δlev inertia (5, 0, 1)    |Δη| 4.081e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen2_M2twp     inertia (2, 4, 0)    rank  2 lmin   -2.1e-09 |Δlev|  4.081e+07 Δlev inertia (5, 0, 1)    |Δη| 4.081e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen3_M1        inertia (1, 5, 0)    rank  1 lmin  -7.88e-12 |Δlev|      118.7 Δlev inertia (5, 0, 1)    |Δη|     118.7 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen3_M1cond    inertia (6, 0, 0)    rank  6 lmin   8.91e+03 |Δlev|  1.681e+04 Δlev inertia (0, 0, 6)    |Δη| 1.681e+04 dfit(η) 0.349 dfit(lev) 0.354
+     pencil eta_pen3_M1twm     inertia (1, 5, 0)    rank  1 lmin  -1.58e-11 |Δlev|      243.8 Δlev inertia (5, 0, 1)    |Δη|     243.9 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen3_M1twp     inertia (1, 5, 0)    rank  1 lmin  -1.58e-11 |Δlev|      243.8 Δlev inertia (5, 0, 1)    |Δη|     243.9 dfit(η) 0.915 dfit(lev) 0.921
+     pencil eta_pen3_M2        inertia (2, 4, 0)    rank  2 lmin  -2.56e-09 |Δlev|  3.085e+07 Δlev inertia (5, 0, 1)    |Δη| 3.085e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen3_M2twm     inertia (2, 4, 0)    rank  2 lmin  -5.12e-09 |Δlev|   6.17e+07 Δlev inertia (5, 0, 1)    |Δη|  6.17e+07 dfit(η) 0.865 dfit(lev) 0.834
+     pencil eta_pen3_M2twp     inertia (2, 4, 0)    rank  2 lmin  -5.12e-09 |Δlev|   6.17e+07 Δlev inertia (5, 0, 1)    |Δη|  6.17e+07 dfit(η) 0.865 dfit(lev) 0.834
+
+================================================================================
+== kappa_5003.log  (file time 2026-10-27 10:28:47 EDT)
+================================================================================
+L/2 cos     kappa(Q_level) = 3  inertia (n+, unresolved, n-) = (13, 0, 3)  negatives ['-1.5266e+13', '-723193', '-56.3739']  (shifts ['4e+08', '4', '0.0002'])  smallest positive 0.01839 ± 0.0005
+L/2 thesis  kappa(Q_level) = 2  inertia (n+, unresolved, n-) = (4, 0, 2)  negatives ['-1.51691e+12', '-44519.4']  (shifts ['2e+07', '5'])  smallest positive 0.4007 ± 0.003
+L/4 cos     kappa(Q_level) = 3  inertia (n+, unresolved, n-) = (13, 0, 3)  negatives ['-196293', '-24.5572', '-0.886048']  (shifts ['3e-11', '1e-12', '2e-12'])  smallest positive 0.9246 ± 2e-12
+L/4 thesis  kappa(Q_level) = 1  inertia (n+, unresolved, n-) = (5, 0, 1)  negatives ['-7678.53']  (shifts ['6e-08'])  smallest positive 0.794 ± 5e-11
+L/8 cos     kappa(Q_level) = 2  inertia (n+, unresolved, n-) = (14, 0, 2)  negatives ['-55.137', '-2.3039']  (shifts ['1e-12', '5e-13'])  smallest positive 2.082 ± 5e-15
+L/8 thesis  kappa(Q_level) = 0  inertia (n+, unresolved, n-) = (6, 0, 0)  negatives []  (shifts [])  smallest positive 2.01 ± 1e-10
+
+================================================================================
+== decomp_5003.log  (file time 2026-10-27 10:30:08 EDT)
+================================================================================
+L/2 cos    |R_level| 1.527e+13  |R - Zfar - (Zstrip-Zeta)| 2381  kappa(Q_eta + Zfar) 2  Zfar inertia (3, 11, 2) lmin -1.527e+13
+L/2 thesis |R_level| 5.426e+12  |R - Zfar - (Zstrip-Zeta)| 298.5  kappa(Q_eta + Zfar) 2  Zfar inertia (2, 2, 2) lmin -1.517e+12
+L/4 cos    |R_level| 1.963e+05  |R - Zfar - (Zstrip-Zeta)| 13.25  kappa(Q_eta + Zfar) 2  Zfar inertia (3, 9, 4) lmin -1.963e+05
+L/4 thesis |R_level| 7685  |R - Zfar - (Zstrip-Zeta)| 6.921  kappa(Q_eta + Zfar) 1  Zfar inertia (2, 2, 2) lmin -7690
+L/8 cos    |R_level| 147.6  |R - Zfar - (Zstrip-Zeta)| 1.75  kappa(Q_eta + Zfar) 2  Zfar inertia (4, 7, 5) lmin -64.33
+L/8 thesis |R_level| 1.85  |R - Zfar - (Zstrip-Zeta)| 1.56  kappa(Q_eta + Zfar) 0  Zfar inertia (3, 1, 2) lmin -0.07176
+
+================================================================================
+== forms_frac0.5.log  (file time 2026-10-27 10:32:50 EDT)
+================================================================================
+[    0.0s] p=5003 N=46 N0=47 NMAX=7560 L=1.9143206982 MF=2^18 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 8.88e-16; 7 nonzero terms
+[    0.1s] dual: 6987 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 2162 (NMAX = 7560; 0 n beyond NMAX, all with L - lambda < 0.0000)
+[    1.6s] log series 2^16: 0.5s, max rel ball radius 4.97e-114, max|ell| 1.315e+18
+[    1.6s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:0.00e+00 0.48:7.21e+00 0.72:1.09e+04 0.96:7.94e+06 1.20:6.40e+09 1.44:1.96e+12 1.68:1.45e+15
+[    4.8s] log series 2^17: 1.1s, max rel ball radius 3.47e-114, max|ell| 8.831e+17
+[    4.8s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:0.00e+00 0.48:2.09e+00 0.72:1.00e+04 0.96:4.67e+06 1.20:3.41e+09 1.44:4.27e+11 1.68:1.02e+15
+[   12.1s] log series 2^18: 3.1s, max rel ball radius 8.60e-114, max|ell| 1.291e+18
+[   12.1s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:0.00e+00 0.48:4.17e-05 0.72:2.60e+04 0.96:3.26e+06 1.20:8.45e+08 1.44:1.08e+11 1.68:1.26e+15
+[   20.8s] sampled 22 functions on 2^18 + 1 points
+[   42.7s] kernels built: ['archK_128', 'archK_16', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_16', 'combD_17', 'combD_18', 'gam_128', 'gam_16', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[  129.4s] pair correlations done (157 pairs)
+[  130.1s] coarse grid 2^12: M0 and comb_eta done
+[  131.5s] coarse grid 2^13: M0 and comb_eta done
+[  131.5s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 1.62e-38
+[  149.7s] zero sides: 39 strip zeros, 1 far zeros, 41 L(eta) zeros
+[  177.2s] truncation profile done
+[  177.3s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_5003_18_frac0.5.json
+
+================================================================================
+== forms_frac0.25.log  (file time 2026-10-27 10:34:54 EDT)
+================================================================================
+[    0.0s] p=5003 N=46 N0=47 NMAX=7560 L=0.9571603491 MF=2^17 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 8.88e-16; 7 nonzero terms
+[    0.1s] dual: 6987 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 2162 (NMAX = 7560; 0 n beyond NMAX, all with L - lambda < 0.0000)
+[    0.8s] log series 2^15: 0.2s, max rel ball radius 3.87e-115, max|ell| 2.000e+07
+[    0.8s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:0.00e+00 0.24:0.00e+00 0.36:0.00e+00 0.48:7.21e+00 0.60:8.76e+02 0.72:1.09e+04 0.84:7.21e+05
+[    2.4s] log series 2^16: 0.6s, max rel ball radius 1.78e-115, max|ell| 1.488e+07
+[    2.4s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:0.00e+00 0.24:0.00e+00 0.36:0.00e+00 0.48:2.09e+00 0.60:4.16e+02 0.72:1.00e+04 0.84:3.69e+05
+[    6.3s] log series 2^17: 1.8s, max rel ball radius 1.10e-114, max|ell| 2.735e+07
+[    6.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:0.00e+00 0.24:0.00e+00 0.36:0.00e+00 0.48:4.17e-05 0.60:6.51e+01 0.72:2.60e+04 0.84:1.04e+05
+[   10.7s] sampled 22 functions on 2^17 + 1 points
+[   23.2s] kernels built: ['archK_16', 'archK_2', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_15', 'combD_16', 'combD_17', 'gam_16', 'gam_2', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[   66.9s] pair correlations done (157 pairs)
+[   67.6s] coarse grid 2^12: M0 and comb_eta done
+[   69.0s] coarse grid 2^13: M0 and comb_eta done
+[   69.0s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 8.86e-53
+[   86.7s] zero sides: 39 strip zeros, 1 far zeros, 41 L(eta) zeros
+[  113.3s] truncation profile done
+[  113.4s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_5003_17_frac0.25.json
+
+================================================================================
+== binned_cmp.log  (file time 2026-10-27 10:35:13 EDT)
+================================================================================
+L/4 cos    binned 2^[16, 17, 18]: n- = [3, 3, 3] | binned (finest) negatives ['-196293', '-24.5572', '-0.886048'] | cs negatives ['-196293', '-24.5572', '-0.886048'] | max per-eig shift binned-vs-cs (neg ones) ['2.4e-02', '2.3e-05', '1.4e-07'] | combD rel entry diff 1.5e-06 | pieces {'A0': '7e-14', 'arch108': '1e-13', 'Gamma': '6e-14'}
+      smallest positive: binned 0.924639 / cs 0.924639 ; binning step shift there 5.1e-07
+L/4 thesis binned 2^[16, 17, 18]: n- = [1, 1, 1] | binned (finest) negatives ['-7678.53'] | cs negatives ['-7678.53'] | max per-eig shift binned-vs-cs (neg ones) ['9.5e-04'] | combD rel entry diff 2.9e-06 | pieces {'A0': '7e-14', 'arch108': '1e-13', 'Gamma': '6e-14'}
+      smallest positive: binned 0.79402 / cs 0.79402 ; binning step shift there 5.9e-08
+L/8 cos    binned 2^[15, 16, 17]: n- = [2, 2, 2] | binned (finest) negatives ['-55.137', '-2.30389'] | cs negatives ['-55.137', '-2.3039'] | max per-eig shift binned-vs-cs (neg ones) ['3.5e-05', '5.5e-06'] | combD rel entry diff 1.6e-07 | pieces {'A0': '7e-14', 'arch108': '9e-14', 'Gamma': '6e-14'}
+      smallest positive: binned 2.08225 / cs 2.08225 ; binning step shift there 5.0e-07
+L/8 thesis binned 2^[15, 16, 17]: n- = [0, 0, 0] | binned (finest) negatives [] | cs negatives [] | max per-eig shift binned-vs-cs (neg ones) [] | combD rel entry diff 8.7e-11 | pieces {'A0': '7e-14', 'arch108': '8e-14', 'Gamma': '6e-14'}
+      smallest positive: binned 2.00988 / cs 2.00988 ; binning step shift there 6.6e-08
+
+================================================================================
+== forms_20021_L8.log  (file time 2026-10-27 10:37:44 EDT)
+================================================================================
+[    0.0s] p=20021 N=185 N0=186 NMAX=34275 L=0.9571603491 MF=2^17 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 1.18e-15; 23 nonzero terms
+[    0.4s] dual: 31749 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 34410 (NMAX = 34275; 134 n beyond NMAX, all with L - lambda < -4.2593)
+[    1.2s] log series 2^15: 0.2s, max rel ball radius 7.09e-114, max|ell| 2.205e+30
+[    1.2s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:1.63e+00 0.24:1.28e+05 0.36:4.33e+08 0.48:2.28e+13 0.60:2.15e+17 0.72:5.01e+21 0.84:6.72e+24
+[    2.8s] log series 2^16: 0.5s, max rel ball radius 1.30e-113, max|ell| 6.221e+36
+[    2.8s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:0.00e+00 0.24:4.94e+06 0.36:8.04e+08 0.48:1.56e+16 0.60:8.47e+20 0.72:1.82e+26 0.84:2.76e+31
+[    6.2s] log series 2^17: 1.2s, max rel ball radius 5.04e-114, max|ell| 2.112e+39
+[    6.2s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:0.00e+00 0.24:1.30e+07 0.36:1.02e+10 0.48:1.73e+17 0.60:6.01e+22 0.72:5.89e+27 0.84:6.60e+33
+[   11.0s] sampled 22 functions on 2^17 + 1 points
+[   24.2s] kernels built: ['archK_16', 'archK_2', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_15', 'combD_16', 'combD_17', 'gam_16', 'gam_2', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[   68.9s] pair correlations done (157 pairs)
+[   69.6s] coarse grid 2^12: M0 and comb_eta done
+[   71.1s] coarse grid 2^13: M0 and comb_eta done
+[   71.1s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 8.86e-53
+[   90.0s] zero sides: 41 strip zeros, 2 far zeros, 41 L(eta) zeros
+[  117.3s] truncation profile done
+[  117.4s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_20021_17_frac0.18335155326464989.json
+
+================================================================================
+== forms_50021_L8.log  (file time 2026-10-27 10:39:50 EDT)
+================================================================================
+[    0.0s] p=50021 N=463 N0=464 NMAX=214419 L=0.9571603491 MF=2^17 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 2.37e-15; 49 nonzero terms
+[    2.8s] dual: 204663 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 214832 (NMAX = 214419; 412 n beyond NMAX, all with L - lambda < -5.1786)
+[    3.7s] log series 2^15: 0.2s, max rel ball radius 1.41e-110, max|ell| 2.362e+24
+[    3.7s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:9.97e+00 0.24:2.90e+03 0.36:5.61e+05 0.48:1.36e+10 0.60:1.61e+13 0.72:1.80e+16 0.84:6.28e+20
+[    5.4s] log series 2^16: 0.5s, max rel ball radius 5.03e-111, max|ell| 1.321e+28
+[    5.4s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:7.70e+00 0.24:2.14e+04 0.36:9.07e+07 0.48:9.64e+11 0.60:3.06e+15 0.72:5.45e+18 0.84:2.71e+23
+[    8.7s] log series 2^17: 1.0s, max rel ball radius 7.44e-111, max|ell| 2.877e+32
+[    8.7s]    |ell_j| at lambda = 0.00:0.00e+00 0.12:2.77e+00 0.24:5.08e+04 0.36:6.61e+09 0.48:1.45e+14 0.60:2.13e+18 0.72:3.47e+22 0.84:6.12e+27
+[   13.1s] sampled 22 functions on 2^17 + 1 points
+[   25.8s] kernels built: ['archK_16', 'archK_2', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_15', 'combD_16', 'combD_17', 'gam_16', 'gam_2', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[   70.3s] pair correlations done (157 pairs)
+[   71.1s] coarse grid 2^12: M0 and comb_eta done
+[   72.6s] coarse grid 2^13: M0 and comb_eta done
+[   72.6s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 8.86e-53
+[   91.0s] zero sides: 41 strip zeros, 0 far zeros, 41 L(eta) zeros
+[  118.0s] truncation profile done
+[  118.1s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_50021_17_frac0.155947037182932.json
+
+================================================================================
+== forms_20021_L4.log  (file time 2026-10-27 10:42:57 EDT)
+================================================================================
+[    0.0s] p=20021 N=185 N0=186 NMAX=34275 L=1.9143206982 MF=2^18 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 1.18e-15; 23 nonzero terms
+[    0.4s] dual: 31749 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 34410 (NMAX = 34275; 134 n beyond NMAX, all with L - lambda < -3.3021)
+[    2.0s] log series 2^16: 0.5s, max rel ball radius 3.27e-113, max|ell| 2.033e+64
+[    2.0s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:1.28e+05 0.48:2.28e+13 0.72:5.01e+21 0.96:2.13e+29 1.20:3.19e+38 1.44:9.42e+46 1.68:1.97e+55
+[    5.3s] log series 2^17: 1.1s, max rel ball radius 1.37e-112, max|ell| 3.791e+77
+[    5.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:4.94e+06 0.48:1.56e+16 0.72:1.82e+26 0.96:5.37e+36 1.20:6.25e+46 1.44:3.69e+56 1.68:3.70e+66
+[   12.0s] log series 2^18: 2.4s, max rel ball radius 3.95e-113, max|ell| 7.807e+82
+[   12.0s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:1.30e+07 0.48:1.73e+17 0.72:5.89e+27 0.96:1.11e+38 1.20:4.61e+49 1.44:5.13e+60 1.68:3.98e+71
+[   20.9s] sampled 22 functions on 2^18 + 1 points
+[   42.0s] kernels built: ['archK_128', 'archK_16', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_16', 'combD_17', 'combD_18', 'gam_128', 'gam_16', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[  131.7s] pair correlations done (157 pairs)
+[  132.4s] coarse grid 2^12: M0 and comb_eta done
+[  133.9s] coarse grid 2^13: M0 and comb_eta done
+[  133.9s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 1.62e-38
+[  152.8s] zero sides: 41 strip zeros, 2 far zeros, 41 L(eta) zeros
+[  180.0s] truncation profile done
+[  180.0s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_20021_18_frac0.36670310652929977.json
+
+================================================================================
+== forms_50021_L4.log  (file time 2026-10-27 10:46:07 EDT)
+================================================================================
+[    0.0s] p=50021 N=463 N0=464 NMAX=214419 L=1.9143206982 MF=2^18 Delta=7.303e-06 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 2.37e-15; 49 nonzero terms
+[    2.6s] dual: 204663 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 214832 (NMAX = 214419; 412 n beyond NMAX, all with L - lambda < -4.2215)
+[    4.3s] log series 2^16: 0.5s, max rel ball radius 2.43e-109, max|ell| 2.023e+52
+[    4.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:2.90e+03 0.48:1.36e+10 0.72:1.80e+16 0.96:1.44e+24 1.20:2.15e+31 1.44:1.59e+38 1.68:7.06e+44
+[    7.6s] log series 2^17: 1.1s, max rel ball radius 1.22e-110, max|ell| 2.474e+60
+[    7.6s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:2.14e+04 0.48:9.64e+11 0.72:5.45e+18 0.96:5.01e+27 1.20:1.06e+36 1.44:1.64e+44 1.68:2.09e+52
+[   14.2s] log series 2^18: 2.2s, max rel ball radius 1.86e-110, max|ell| 2.358e+69
+[   14.2s]    |ell_j| at lambda = 0.00:0.00e+00 0.24:5.08e+04 0.48:1.45e+14 0.72:3.47e+22 0.96:2.63e+32 1.20:1.44e+41 1.44:7.06e+50 1.68:6.33e+59
+[   22.9s] sampled 22 functions on 2^18 + 1 points
+[   43.9s] kernels built: ['archK_128', 'archK_16', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_16', 'combD_17', 'combD_18', 'gam_128', 'gam_16', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[  131.4s] pair correlations done (157 pairs)
+[  132.1s] coarse grid 2^12: M0 and comb_eta done
+[  133.6s] coarse grid 2^13: M0 and comb_eta done
+[  133.6s] grid check 2^12 vs 2^13: comb_eta max dev 0.00e+00, M0 max dev 1.62e-38
+[  151.4s] zero sides: 41 strip zeros, 0 far zeros, 41 L(eta) zeros
+[  177.7s] truncation profile done
+[  177.7s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_50021_18_frac0.311894074365864.json
+
+================================================================================
+== p2_binned.log  (file time 2026-10-27 10:46:19 EDT)
+================================================================================
+20021 L=0.9572 cos: Q_eta lmin 1.956 | Q_level by binning 2^[15, 16, 17]: lmin ['-1.13e+14', '-1.13e+14', '-1.13e+14'] ; n- [3, 3, 3] ; |lambda|max ['1.13e+14', '1.13e+14', '1.13e+14']
+20021 L=0.9572 thesis: Q_eta lmin 2.014 | Q_level by binning 2^[15, 16, 17]: lmin ['-9.87e+11', '-9.87e+11', '-9.87e+11'] ; n- [2, 2, 2] ; |lambda|max ['9.87e+11', '9.87e+11', '9.87e+11']
+20021 L=1.9143 cos: Q_eta lmin 0.5519 | Q_level by binning 2^[16, 17, 18]: lmin ['-1.73e+35', '-1.73e+35', '-1.73e+35'] ; n- [9, 9, 8] ; |lambda|max ['1.73e+35', '1.73e+35', '1.73e+35']
+20021 L=1.9143 thesis: Q_eta lmin 0.5843 | Q_level by binning 2^[16, 17, 18]: lmin ['-1.16e+34', '-1.16e+34', '-1.16e+34'] ; n- [3, 2, 3] ; |lambda|max ['1.16e+34', '1.16e+34', '1.16e+34']
+50021 L=0.9572 cos: Q_eta lmin 1.956 | Q_level by binning 2^[15, 16, 17]: lmin ['-1.36e+03', '-1.36e+03', '-1.36e+03'] ; n- [1, 1, 1] ; |lambda|max ['1.36e+03', '1.36e+03', '1.36e+03']
+50021 L=0.9572 thesis: Q_eta lmin 2.014 | Q_level by binning 2^[15, 16, 17]: lmin ['1.96', '1.96', '1.96'] ; n- [0, 0, 0] ; |lambda|max ['7.92', '7.92', '7.92']
+50021 L=1.9143 cos: Q_eta lmin 0.5519 | Q_level by binning 2^[16, 17, 18]: lmin ['-3.61e+11', '-3.7e+11', '-3.73e+11'] ; n- [2, 2, 2] ; |lambda|max ['5.55e+15', '5.71e+15', '5.76e+15']
+50021 L=1.9143 thesis: Q_eta lmin 0.5843 | Q_level by binning 2^[16, 17, 18]: lmin ['-2.13e+11', '-2.18e+11', '-2.2e+11'] ; n- [1, 1, 1] ; |lambda|max ['4.03e+14', '4.15e+14', '4.18e+14']
+
+================================================================================
+== p2_binned_detail.log  (file time 2026-10-27 10:46:20 EDT)
+================================================================================
+20021 L=0.9572 cos resolved inertia (13, 0, 3) Q_eta lmin 1.956
+   finest: -1.12618e+14 -6700.87 -0.214825 2.23406 5.59759 6.70866 7.11983 7.57417 8.23379 8.5679 8.78437 9.18874 9.40145 15.3905 29.6913 1.31255e+12
+   shift : 2.0e+10 9.9e+00 9.2e-04 1.3e-05 1.2e-02 1.2e-03 2.8e-03 2.6e-04 1.0e-04 3.5e-04 1.4e-04 6.0e-04 1.6e-03 3.9e-03 8.5e-03 1.4e+09
+20021 L=0.9572 thesis resolved inertia (4, 0, 2) Q_eta lmin 2.014
+   finest: -9.87186e+11 -8.05427 2.61566 5.96039 7.32305 5.28438e+09
+   shift : 2.9e+08 3.2e-02 7.7e-04 1.5e-03 5.2e-03 4.9e+06
+20021 L=1.9143 cos resolved inertia (2, 13, 1) Q_eta lmin 0.5519
+   finest: -1.73005e+35 -8.45747e+18 -1.97851e+18 -1.55487e+18 -7.15336e+17 -4.32021e+17 -3.13149e+16 -7.36829e+15 6.09528e+15 2.01579e+17 3.02658e+17 5.99521e+17 7.57636e+18 1.87482e+19 5.58928e+22 3.00298e+32
+   shift : 3.3e+32 6.1e+18 5.4e+18 2.5e+17 7.5e+17 1.3e+17 6.5e+16 4.4e+16 1.5e+16 2.0e+17 1.6e+17 7.7e+17 4.3e+18 1.1e+19 2.5e+20 1.9e+29
+20021 L=1.9143 thesis resolved inertia (2, 3, 1) Q_eta lmin 0.5843
+   finest: -1.16231e+34 -1.05517e+20 -2.10265e+17 2.18049e+19 1.09997e+22 2.65595e+31
+   shift : 2.0e+31 9.1e+19 4.9e+18 2.1e+19 1.4e+20 2.2e+28
+50021 L=0.9572 cos resolved inertia (15, 0, 1) Q_eta lmin 1.956
+   finest: -1356.48 2.03551 5.44049 6.61803 7.41817 7.81535 8.29508 8.66412 8.81541 9.07716 9.2818 9.58395 10.0286 10.247 10.7133 63.7959
+   shift : 5.4e-02 2.2e-07 1.4e-07 1.1e-07 8.8e-08 1.1e-07 8.2e-08 5.8e-08 2.6e-07 1.2e-08 5.5e-08 1.5e-08 9.7e-08 2.9e-07 2.3e-07 2.2e-03
+50021 L=0.9572 thesis resolved inertia (6, 0, 0) Q_eta lmin 2.014
+   finest: 1.95889 4.78767 5.67387 6.70545 7.47237 7.91792
+   shift : 6.5e-06 1.1e-04 2.9e-05 3.0e-06 1.2e-06 1.6e-06
+50021 L=1.9143 cos resolved inertia (14, 0, 2) Q_eta lmin 0.5519
+   finest: -3.73331e+11 -4230.25 0.912768 4.43222 5.52801 6.2486 6.77144 7.19522 7.5845 7.67127 7.90137 8.19812 8.37636 8.81183 158.582 5.75623e+15
+   shift : 9.1e+09 3.8e-01 3.4e-02 2.7e-01 6.5e-02 2.9e-02 1.4e-02 1.2e-02 7.2e-03 7.5e-02 5.6e-02 7.8e-02 1.1e-01 2.5e-01 4.9e-02 1.5e+14
+50021 L=1.9143 thesis resolved inertia (2, 3, 1) Q_eta lmin 0.5843
+   finest: -2.1996e+11 0.832478 3.08253 4.32448 79.7573 4.18358e+14
+   shift : 5.2e+09 5.9e-02 8.9e-01 1.8e+00 3.0e+01 1.1e+13
+
+================================================================================
+== p2_binned_mp.log  (file time 2026-10-27 10:46:42 EDT)
+================================================================================
+20021 a=0.4786 cos resolved inertia (13, 0, 3)
+   ev   : -1.12618e+14 -6700.87 -0.213924 2.23412 5.59217 6.7079 7.11802 7.57394 8.23375 8.56784 8.78447 9.18901 9.40095 15.3929 29.6904 1.31255e+12
+   shift: 2.0e+10 9.9 8.8e-5 3.4e-5 2.7e-5 2.0e-5 1.5e-5 4.0e-6 9.1e-6 5.0e-5 3.3e-5 3.9e-5 1.4e-5 0.0023 0.0081 1.4e+9
+20021 a=0.4786 thesis resolved inertia (4, 0, 2)
+   ev   : -9.87186e+11 -8.05197 2.61573 5.96088 7.32071 5.28438e+9
+   shift: 2.9e+8 0.028 0.00028 7.8e-5 4.7e-5 4.9e+6
+20021 a=0.9572 cos resolved inertia (12, 0, 4)
+   ev   : -1.73005e+35 -7.49702e+18 -1.0272e+10 -2.71536 1.62388 4.79641 5.94285 6.70669 7.1914 7.61366 8.07155 8.32205 22.9983 7.92694e+9 5.58899e+22 3.00298e+32
+   shift: 3.3e+32 5.6e+16 3.9e+7 0.018 0.0012 0.00018 9.1e-5 3.5e-5 3.7e-5 1.0e-5 6.8e-5 5.4e-6 0.034 2.2e+8 2.6e+20 1.9e+29
+20021 a=0.9572 thesis resolved inertia (4, 0, 2)
+   ev   : -1.16231e+34 -8.30582e+17 3.29185 8.10064e+6 1.11014e+22 2.65595e+31
+   shift: 2.0e+31 7.4e+14 5.5e-8 2.8e+5 4.3e+19 2.2e+28
+50021 a=0.4786 cos resolved inertia (15, 0, 1)
+   ev   : -1356.48 2.03551 5.44049 6.61803 7.41817 7.81535 8.29508 8.66412 8.81541 9.07716 9.2818 9.58395 10.0286 10.247 10.7133 63.7959
+   shift: 0.054 2.2e-7 1.4e-7 1.1e-7 8.8e-8 1.1e-7 8.2e-8 5.8e-8 2.6e-7 1.2e-8 5.5e-8 1.5e-8 9.7e-8 2.9e-7 2.3e-7 0.0022
+50021 a=0.4786 thesis resolved inertia (6, 0, 0)
+   ev   : 1.95889 4.78767 5.67387 6.70545 7.47237 7.91792
+   shift: 6.5e-6 0.00011 2.9e-5 3.0e-6 1.2e-6 1.6e-6
+50021 a=0.9572 cos resolved inertia (14, 0, 2)
+   ev   : -3.73331e+11 -4230.34 0.898059 4.30792 5.4997 6.24261 6.78108 7.19546 7.58041 7.63845 7.86665 8.12995 8.39606 8.6558 158.558 5.75623e+15
+   shift: 9.1e+9 0.36 3.2e-7 4.4e-7 4.6e-7 4.4e-7 3.7e-7 3.3e-7 1.0e-5 3.8e-5 1.1e-5 5.0e-6 2.9e-6 2.1e-6 0.0081 1.5e+14
+50021 a=0.9572 thesis resolved inertia (5, 0, 1)
+   ev   : -2.1996e+11 0.863122 4.21818 5.7929 83.4356 4.18358e+14
+   shift: 5.2e+9 7.0e-6 8.9e-6 4.3e-6 0.0094 1.1e+13
+5003 a=0.4786 cos resolved inertia (14, 0, 2)
+   ev   : -55.137 -2.30389 2.08225 5.33697 6.22486 7.45646 8.0216 8.58461 8.75257 9.19472 9.23253 9.30884 9.59086 10.4492 31.7802 157.89
+   shift: 0.00041 5.8e-5 8.1e-7 1.9e-7 1.7e-8 1.3e-8 7.2e-8 2.1e-8 7.0e-9 2.0e-8 5.4e-8 6.7e-9 3.7e-7 2.4e-7 3.2e-5 0.0022
+5003 a=0.4786 thesis resolved inertia (6, 0, 0)
+   ev   : 2.00988 5.2914 6.215 7.48668 8.01077 9.69071
+   shift: 8.3e-8 1.3e-7 1.1e-8 2.4e-7 2.4e-7 6.8e-6
+5003 a=0.9572 cos resolved inertia (13, 0, 3)
+   ev   : -196293.0 -24.5572 -0.886048 0.924639 4.17926 5.24081 5.88248 6.11885 6.45889 6.8527 7.43832 8.01808 9.04529 11.3842 19.6745 3197.77
+   shift: 5.3 6.8e-5 5.5e-6 7.1e-7 1.2e-8 1.8e-8 4.5e-6 1.1e-7 4.4e-9 2.8e-7 2.2e-7 1.9e-7 4.7e-6 7.2e-7 8.9e-7 0.087
+5003 a=0.9572 thesis resolved inertia (5, 0, 1)
+   ev   : -7678.53 0.79402 4.18691 5.25985 6.19648 78.3421
+   shift: 0.21 1.2e-7 5.4e-8 1.4e-7 1.0e-7 0.0019
+
+================================================================================
+== forms_20021_L2.log  (file time 2026-10-27 10:50:00 EDT)
+================================================================================
+[    0.0s] p=20021 N=185 N0=186 NMAX=34275 L=3.8286413964 MF=2^18 Delta=1.461e-05 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 1.18e-15; 23 nonzero terms
+[    0.4s] dual: 31749 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 34410 (NMAX = 34275; 134 n beyond NMAX, all with L - lambda < -1.3878)
+[    2.1s] log series 2^16: 0.5s, max rel ball radius 1.19e-111, max|ell| 2.382e+121
+[    2.1s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:2.43e+12 0.96:4.07e+27 1.44:9.99e+42 1.91:3.68e+58 2.39:1.86e+74 2.87:9.99e+89 3.35:5.14e+105
+[    5.3s] log series 2^17: 1.1s, max rel ball radius 5.83e-112, max|ell| 6.566e+132
+[    5.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:2.28e+13 0.96:2.13e+29 1.44:9.42e+46 1.91:3.53e+63 2.39:1.83e+81 2.87:3.77e+98 3.35:2.57e+115
+[   12.3s] log series 2^18: 2.8s, max rel ball radius 1.99e-111, max|ell| 4.000e+159
+[   12.3s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:1.56e+16 0.96:5.37e+36 1.44:3.69e+56 1.91:1.52e+77 2.39:5.11e+97 2.87:1.99e+118 3.35:1.62e+138
+[   20.8s] sampled 22 functions on 2^18 + 1 points
+[   41.2s] kernels built: ['archK_128', 'archK_16', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_16', 'combD_17', 'combD_18', 'gam_128', 'gam_16', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[  130.0s] pair correlations done (157 pairs)
+[  131.4s] coarse grid 2^12: M0 and comb_eta done
+[  134.3s] coarse grid 2^13: M0 and comb_eta done
+[  134.3s] grid check 2^12 vs 2^13: comb_eta max dev 5.05e-27, M0 max dev 5.98e-27
+[  152.9s] zero sides: 41 strip zeros, 2 far zeros, 41 L(eta) zeros
+[  179.8s] truncation profile done
+[  179.8s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_20021_18_frac0.7334062130585995.json
+
+================================================================================
+== forms_50021_L2.log  (file time 2026-10-27 10:53:12 EDT)
+================================================================================
+[    0.0s] p=50021 N=463 N0=464 NMAX=214419 L=3.8286413964 MF=2^18 Delta=1.461e-05 PREC=400
+[    0.0s] Lambda_eta (Euler product) vs c_S of the level on n < N: max |diff| = 2.37e-15; 49 nonzero terms
+[    2.6s] dual: 204663 nonzero D(n), n in [N0, NMAX]; frequencies < L need n < N0*N = 214832 (NMAX = 214419; 412 n beyond NMAX, all with L - lambda < -2.3072)
+[    4.4s] log series 2^16: 0.6s, max rel ball radius 7.81e-110, max|ell| 3.596e+104
+[    4.4s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:3.38e+09 0.96:1.02e+23 1.44:1.01e+36 1.91:1.69e+48 2.39:8.94e+63 2.87:2.18e+77 3.35:3.03e+90
+[    7.7s] log series 2^17: 1.1s, max rel ball radius 5.89e-108, max|ell| 3.740e+108
+[    7.7s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:1.36e+10 0.96:1.44e+24 1.44:1.59e+38 1.91:5.32e+51 2.39:1.62e+66 2.87:1.12e+80 3.35:9.30e+93
+[   14.6s] log series 2^18: 2.6s, max rel ball radius 6.91e-110, max|ell| 2.309e+125
+[   14.6s]    |ell_j| at lambda = 0.00:0.00e+00 0.48:9.64e+11 0.96:5.01e+27 1.44:1.64e+44 1.91:2.19e+60 2.39:1.88e+75 2.87:5.79e+92 3.35:1.26e+109
+[   22.8s] sampled 22 functions on 2^18 + 1 points
+[   43.4s] kernels built: ['archK_128', 'archK_16', 'archK_32', 'archK_4', 'archK_64', 'archK_8', 'combD_16', 'combD_17', 'combD_18', 'gam_128', 'gam_16', 'gam_32', 'gam_4', 'gam_64', 'gam_8']
+[  131.5s] pair correlations done (157 pairs)
+[  133.0s] coarse grid 2^12: M0 and comb_eta done
+[  135.9s] coarse grid 2^13: M0 and comb_eta done
+[  135.9s] grid check 2^12 vs 2^13: comb_eta max dev 5.05e-27, M0 max dev 5.98e-27
+[  153.8s] zero sides: 41 strip zeros, 0 far zeros, 41 L(eta) zeros
+[  180.2s] truncation profile done
+[  180.3s] wrote /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/exp_link5/forms_50021_18_frac0.623788148731728.json
+
+================================================================================
+== p2_binned_mp_all.log  (file time 2026-10-27 10:53:20 EDT)
+================================================================================
+20021 a=0.4786 cos resolved inertia (13, 0, 3)
+   ev   : -1.12618e+14 -6700.87 -0.213924 2.23412 5.59217 6.7079 7.11802 7.57394 8.23375 8.56784 8.78447 9.18901 9.40095 15.3929 29.6904 1.31255e+12
+   shift: 2.0e+10 9.9 8.8e-5 3.4e-5 2.7e-5 2.0e-5 1.5e-5 4.0e-6 9.1e-6 5.0e-5 3.3e-5 3.9e-5 1.4e-5 0.0023 0.0081 1.4e+9
+20021 a=0.4786 thesis resolved inertia (4, 0, 2)
+   ev   : -9.87186e+11 -8.05197 2.61573 5.96088 7.32071 5.28438e+9
+   shift: 2.9e+8 0.028 0.00028 7.8e-5 4.7e-5 4.9e+6
+20021 a=0.9572 cos resolved inertia (12, 0, 4)
+   ev   : -1.73005e+35 -7.49702e+18 -1.0272e+10 -2.71536 1.62388 4.79641 5.94285 6.70669 7.1914 7.61366 8.07155 8.32205 22.9983 7.92694e+9 5.58899e+22 3.00298e+32
+   shift: 3.3e+32 5.6e+16 3.9e+7 0.018 0.0012 0.00018 9.1e-5 3.5e-5 3.7e-5 1.0e-5 6.8e-5 5.4e-6 0.034 2.2e+8 2.6e+20 1.9e+29
+20021 a=0.9572 thesis resolved inertia (4, 0, 2)
+   ev   : -1.16231e+34 -8.30582e+17 3.29185 8.10064e+6 1.11014e+22 2.65595e+31
+   shift: 2.0e+31 7.4e+14 5.5e-8 2.8e+5 4.3e+19 2.2e+28
+20021 a=1.9143 cos resolved inertia (7, 6, 3)
+   ev   : -2.99019e+80 -3.96922e+60 -8.7703e+56 -5.85772e+36 -1.65909e+22 -8.09833e+15 0.942525 4.33395 5.5888 7936.48 3.39144e+10 2.66736e+28 4.32508e+33 2.21783e+53 4.96371e+65 2.29808e+77
+   shift: 4.3e+78 7.2e+58 1.4e+56 2.0e+36 9.3e+22 7.6e+14 0.00015 0.00045 0.00068 3.3e+3 9.7e+8 1.6e+28 1.8e+33 1.1e+52 1.9e+64 4.6e+74
+20021 a=1.9143 thesis resolved inertia (3, 0, 3)
+   ev   : -9.42018e+79 -2.46679e+66 -9.23296e+52 8.8134e+36 9.68094e+61 2.37362e+77
+   shift: 1.1e+78 4.2e+64 3.6e+51 8.4e+35 3.7e+60 1.2e+74
+50021 a=0.4786 cos resolved inertia (15, 0, 1)
+   ev   : -1356.48 2.03551 5.44049 6.61803 7.41817 7.81535 8.29508 8.66412 8.81541 9.07716 9.2818 9.58395 10.0286 10.247 10.7133 63.7959
+   shift: 0.054 2.2e-7 1.4e-7 1.1e-7 8.8e-8 1.1e-7 8.2e-8 5.8e-8 2.6e-7 1.2e-8 5.5e-8 1.5e-8 9.7e-8 2.9e-7 2.3e-7 0.0022
+50021 a=0.4786 thesis resolved inertia (6, 0, 0)
+   ev   : 1.95889 4.78767 5.67387 6.70545 7.47237 7.91792
+   shift: 6.5e-6 0.00011 2.9e-5 3.0e-6 1.2e-6 1.6e-6
+50021 a=0.9572 cos resolved inertia (14, 0, 2)
+   ev   : -3.73331e+11 -4230.34 0.898059 4.30792 5.4997 6.24261 6.78108 7.19546 7.58041 7.63845 7.86665 8.12995 8.39606 8.6558 158.558 5.75623e+15
+   shift: 9.1e+9 0.36 3.2e-7 4.4e-7 4.6e-7 4.4e-7 3.7e-7 3.3e-7 1.0e-5 3.8e-5 1.1e-5 5.0e-6 2.9e-6 2.1e-6 0.0081 1.5e+14
+50021 a=0.9572 thesis resolved inertia (5, 0, 1)
+   ev   : -2.1996e+11 0.863122 4.21818 5.7929 83.4356 4.18358e+14
+   shift: 5.2e+9 7.0e-6 8.9e-6 4.3e-6 0.0094 1.1e+13
+50021 a=1.9143 cos resolved inertia (9, 6, 1)
+   ev   : -1.26394e+51 -5.17747e+41 -5.28317e+31 -2.64155e+12 0.162628 3.6508 4.81685 5.21399 5.74862 6.29419 6.74951 19.0656 1.56483e+9 8.77415e+27 4.7498e+43 1.27999e+56
+   shift: 6.4e+49 2.4e+43 5.2e+31 9.2e+11 0.00078 0.00014 0.0012 0.0042 0.00061 0.00015 8.1e-5 0.65 7.7e+8 1.3e+29 4.0e+43 7.4e+54
+50021 a=1.9143 thesis resolved inertia (1, 4, 1)
+   ev   : -8.40541e+51 -4.3235e+40 -2.92802e+11 1.64494e+29 2.01342e+46 3.7266e+55
+   shift: 4.0e+50 1.4e+40 1.1e+28 8.4e+28 9.9e+45 2.0e+54
+5003 a=0.4786 cos resolved inertia (14, 0, 2)
+   ev   : -55.137 -2.30389 2.08225 5.33697 6.22486 7.45646 8.0216 8.58461 8.75257 9.19472 9.23253 9.30884 9.59086 10.4492 31.7802 157.89
+   shift: 0.00041 5.8e-5 8.1e-7 1.9e-7 1.7e-8 1.3e-8 7.2e-8 2.1e-8 7.0e-9 2.0e-8 5.4e-8 6.7e-9 3.7e-7 2.4e-7 3.2e-5 0.0022
+5003 a=0.4786 thesis resolved inertia (6, 0, 0)
+   ev   : 2.00988 5.2914 6.215 7.48668 8.01077 9.69071
+   shift: 8.3e-8 1.3e-7 1.1e-8 2.4e-7 2.4e-7 6.8e-6
+5003 a=0.9572 cos resolved inertia (13, 0, 3)
+   ev   : -196293.0 -24.5572 -0.886048 0.924639 4.17926 5.24081 5.88248 6.11885 6.45889 6.8527 7.43832 8.01808 9.04529 11.3842 19.6745 3197.77
+   shift: 5.3 6.8e-5 5.5e-6 7.1e-7 1.2e-8 1.8e-8 4.5e-6 1.1e-7 4.4e-9 2.8e-7 2.2e-7 1.9e-7 4.7e-6 7.2e-7 8.9e-7 0.087
+5003 a=0.9572 thesis resolved inertia (5, 0, 1)
+   ev   : -7678.53 0.79402 4.18691 5.25985 6.19648 78.3421
+   shift: 0.21 1.2e-7 5.4e-8 1.4e-7 1.0e-7 0.0019
+
+================================================================================
+== p2_5003.log  (file time 2026-10-27 10:53:55 EDT)
+================================================================================
+p=5003 N0=47: 34 located far zeros (Re w 5.28..20.16, Im <= 3415); cond coefficient log(p/108N0) = -0.01449
+[  0.2s] L/2 cos    top weights (s, Im, log10 w): [(-12.198, 145.59, 13.92), (-15.871, 759.67, 9.41), (-7.461, 77.91, 8.64)] | located far-zero form: resolved inertia (3, 11, 2), |λ|max 1e13.2
+[  0.2s] L/2 thesis top weights (s, Im, log10 w): [(-12.198, 145.59, 13.24), (-15.871, 759.67, 8.85), (-7.461, 77.91, 7.89)] | located far-zero form: resolved inertia (2, 2, 2), |λ|max 1e12.7
+[  0.3s] L/4 cos    top weights (s, Im, log10 w): [(-12.198, 145.59, 5.0), (-7.461, 77.91, 3.7), (-5.24, 163.69, -1.13)] | located far-zero form: resolved inertia (3, 9, 4), |λ|max 1e5.3
+[  0.3s] L/4 thesis top weights (s, Im, log10 w): [(-12.198, 145.59, 3.58), (-7.461, 77.91, 2.09), (-12.54, 454.87, -2.41)] | located far-zero form: resolved inertia (2, 2, 2), |λ|max 1e3.9
+[  0.5s] L/8 cos    top weights (s, Im, log10 w): [(-12.198, 145.59, 2.08), (-7.461, 77.91, 1.29), (-5.24, 163.69, -1.05)] | located far-zero form: resolved inertia (4, 7, 5), |λ|max 1e2.2
+[  0.5s] L/8 thesis top weights (s, Im, log10 w): [(-7.461, 77.91, -0.15), (-12.198, 145.59, -0.42), (-5.24, 163.69, -3.61)] | located far-zero form: resolved inertia (3, 1, 2), |λ|max 1e-0.2
+
+================================================================================
+== p2_20021.log  (file time 2026-10-27 10:53:57 EDT)
+================================================================================
+p=20021 N0=186: 99 located far zeros (Re w 5.06..62.26, Im <= 4728); cond coefficient log(p/108N0) = -0.00334
+[  0.4s] L/2 cos    top weights (s, Im, log10 w): [(-56.03, 406.89, 80.44), (-54.903, 778.84, 73.64), (-58.08, 1590.9, 71.25)] | located far-zero form: resolved inertia (1, 14, 1), |λ|max 1e80.5
+[  0.4s] L/2 thesis top weights (s, Im, log10 w): [(-56.03, 406.89, 79.84), (-54.903, 778.84, 73.08), (-58.08, 1590.9, 70.72)] | located far-zero form: resolved inertia (1, 4, 1), |λ|max 1e80.0
+[  0.8s] L/4 cos    top weights (s, Im, log10 w): [(-56.03, 406.89, 35.01), (-54.903, 778.84, 29.16), (-58.08, 1590.9, 24.13)] | located far-zero form: resolved inertia (1, 14, 1), |λ|max 1e35.2
+[  0.8s] L/4 thesis top weights (s, Im, log10 w): [(-56.03, 406.89, 33.81), (-54.903, 778.84, 28.01), (-58.08, 1590.9, 23.02)] | located far-zero form: resolved inertia (1, 4, 1), |λ|max 1e34.1
+[  1.2s] L/8 cos    top weights (s, Im, log10 w): [(-56.03, 406.89, 13.88), (-54.903, 778.84, 8.59), (-22.313, 226.1, 3.89)] | located far-zero form: resolved inertia (1, 13, 2), |λ|max 1e14.1
+[  1.2s] L/8 thesis top weights (s, Im, log10 w): [(-56.03, 406.89, 11.77), (-54.903, 778.84, 6.58), (-22.313, 226.1, 1.58)] | located far-zero form: resolved inertia (1, 3, 2), |λ|max 1e12.0
+
+================================================================================
+== p2_50021.log  (file time 2026-10-27 10:54:01 EDT)
+================================================================================
+p=50021 N0=464: 248 located far zeros (Re w 5.01..65.36, Im <= 11697); cond coefficient log(p/108N0) = -0.00182
+[  0.9s] L/2 cos    top weights (s, Im, log10 w): [(-63.358, 7730.79, 71.19), (-59.796, 10680.09, 66.21), (-59.196, 4781.57, 64.97)] | located far-zero form: resolved inertia (2, 12, 2), |λ|max 1e71.3
+[  0.9s] L/2 thesis top weights (s, Im, log10 w): [(-63.358, 7730.79, 70.56), (-59.796, 10680.09, 65.57), (-59.196, 4781.57, 64.4)] | located far-zero form: resolved inertia (1, 3, 2), |λ|max 1e70.8
+[  1.8s] L/4 cos    top weights (s, Im, log10 w): [(-63.358, 7730.79, 18.14), (-59.796, 10680.09, 15.9), (-49.87, 1831.29, 15.51)] | located far-zero form: resolved inertia (4, 8, 4), |λ|max 1e17.2
+[  1.9s] L/4 thesis top weights (s, Im, log10 w): [(-63.358, 7730.79, 17.07), (-59.796, 10680.09, 15.14), (-49.87, 1831.29, 14.41)] | located far-zero form: resolved inertia (3, 1, 2), |λ|max 1e16.8
+[  2.8s] L/8 cos    top weights (s, Im, log10 w): [(-18.015, 200.34, 2.83), (-19.26, 368.94, -0.15), (-49.87, 1831.29, -2.78)] | located far-zero form: resolved inertia (3, 10, 3), |λ|max 1e3.1
+[  2.8s] L/8 thesis top weights (s, Im, log10 w): [(-18.015, 200.34, 0.46), (-19.26, 368.94, -2.31), (-49.87, 1831.29, -4.7)] | located far-zero form: resolved inertia (2, 2, 2), |λ|max 1e0.5
+
+================================================================================
+== highzero_check.log  (file time 2026-10-27 10:54:45 EDT)
+================================================================================
+zero w = 65.3581027618618 7730.7932051998905
+MC=2^13: scaled ghat_0 = 1.751751e-17  (log10|ghat_0| = 36.334)
+MC=2^14: scaled ghat_0 = 1.720634e-17  (log10|ghat_0| = 36.326)
+MC=2^16: scaled ghat_0 = 8.233185e-19  (log10|ghat_0| = 35.006)
+MC=2^18: scaled ghat_0 = 2.410549e-19  (log10|ghat_0| = 34.472)
+MC=2^20: scaled ghat_0 = 1.154298e-20  (log10|ghat_0| = 33.153)
+mpmath (400 pieces on the left transition + rest): |scaled ghat_0| = 2.4089018e-17 ; log10|ghat_0| = 36.472
+
+================================================================================
+== highzero_mp.log  (file time 2026-10-27 10:59:48 EDT)
+================================================================================
+a=log46/2 zero w=65.358+7730.79i: log10|ghat_0| = 23.602  (=> single-zero term ~ 2|ghat|^2: 1e47.5)
+a=log46/2 zero w=61.796+10680.09i: log10|ghat_0| = 15.821  (=> single-zero term ~ 2|ghat|^2: 1e31.9)
+a=log46/2 zero w=61.196+4781.57i: log10|ghat_0| = 26.045  (=> single-zero term ~ 2|ghat|^2: 1e52.4)
+a=log46/2 zero w=51.870+1831.29i: log10|ghat_0| = 26.655  (=> single-zero term ~ 2|ghat|^2: 1e53.6)
+a=log46/2 zero w=20.015+200.34i: log10|ghat_0| = 9.714  (=> single-zero term ~ 2|ghat|^2: 1e19.7)
+a=log46/4 zero w=65.358+7730.79i: log10|ghat_0| = -2.943  (=> single-zero term ~ 2|ghat|^2: 1e-5.6)
+a=log46/4 zero w=61.796+10680.09i: log10|ghat_0| = -9.244  (=> single-zero term ~ 2|ghat|^2: 1e-18.2)
+a=log46/4 zero w=61.196+4781.57i: log10|ghat_0| = 1.230  (=> single-zero term ~ 2|ghat|^2: 1e2.8)
+a=log46/4 zero w=51.870+1831.29i: log10|ghat_0| = 5.717  (=> single-zero term ~ 2|ghat|^2: 1e11.7)
+a=log46/4 zero w=20.015+200.34i: log10|ghat_0| = 2.017  (=> single-zero term ~ 2|ghat|^2: 1e4.3)
+a=log46/8 zero w=65.358+7730.79i: log10|ghat_0| = -15.633  (=> single-zero term ~ 2|ghat|^2: 1e-31.0)
+a=log46/8 zero w=61.796+10680.09i: log10|ghat_0| = -21.091  (=> single-zero term ~ 2|ghat|^2: 1e-41.9)
+a=log46/8 zero w=61.196+4781.57i: log10|ghat_0| = -10.719  (=> single-zero term ~ 2|ghat|^2: 1e-21.1)
+a=log46/8 zero w=51.870+1831.29i: log10|ghat_0| = -4.468  (=> single-zero term ~ 2|ghat|^2: 1e-8.6)
+a=log46/8 zero w=20.015+200.34i: log10|ghat_0| = -1.750  (=> single-zero term ~ 2|ghat|^2: 1e-3.2)
