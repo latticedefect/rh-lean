@@ -1,0 +1,33 @@
+[    4.0s] building the r_K sieve to 4.5e6
+[    6.2s] ideals_of_bdd_norm of QQ(sqrt -3) vs the sieve, m <= 3000: mismatches 0
+[    6.2s] sum_{d|m} kronecker(-3, d) vs the sieve, 2000 random m <= 4.5e6 (seed 20261026): mismatches 0
+[    6.2s] r_K(73), r_K(67), r_K(91) = 2 2 4
+[    6.2s] p = 5003: N0 = 47, NMAX = 7560, D(N0) = 4, m0 = 108 N0 - p = 73, integer-valued True; I5 range n = 47 ... 92 (46 values, 108 n < 2p): mismatches 0; r_K of those m vs Sage divisor sums: mismatches 0
+[    6.2s]     (information, not in the rule) n = 2 N0 - 1 = 93 is outside the I5 range (108 n = 10044 >= 2p = 10006): D(93) = 2, 2 r_K(108 n - p) = 2
+[    6.2s] p = 20021: N0 = 186, NMAX = 34275, D(N0) = 4, m0 = 108 N0 - p = 67, integer-valued True; I5 range n = 186 ... 370 (185 values, 108 n < 2p): mismatches 0; r_K of those m vs Sage divisor sums: mismatches 0
+[    6.2s]     (information, not in the rule) n = 2 N0 - 1 = 371 is outside the I5 range (108 n = 40068 >= 2p = 40042): D(371) = 4, 2 r_K(108 n - p) = 4
+[    6.2s] p = 50021: N0 = 464, NMAX = 214419, D(N0) = 8, m0 = 108 N0 - p = 91, integer-valued True; I5 range n = 464 ... 926 (463 values, 108 n < 2p): mismatches 0; r_K of those m vs Sage divisor sums: mismatches 0
+[    6.2s]     (information, not in the rule) n = 2 N0 - 1 = 927 is outside the I5 range (108 n = 100116 >= 2p = 100042): D(927) = 0, 2 r_K(108 n - p) = 0
+[    6.2s] the dual_remainder receipt's far zeros of P_D in [5, 20] x (0, 1200] at 5003: 23 (compute/receipts/2026-10-25_dual_remainder/farzeros_5003_5_20_1200.json)
+[    6.2s] P1: the full cached row, p = 5003 (6988 nonzero terms)
+[    9.9s]     grid 15 x 120 cells (CW 1, CH 10, hcap 0.5): total winding 23, located 23; samples 70521, refinements 215 / 1980, max |winding - integer| 1.33e-14; 3.7 s
+[   15.8s]     grid 20 x 165 cells (CW 0.75, CH 7.3, hcap 0.2): total winding 23, located 23; samples 153054, refinements 212 / 2383, max |winding - integer| 2.15e-14; 5.9 s
+[   16.0s] P1: 23 receipt zeros, 23 located (winding 23; second grid: located 23, winding 23); max |w - receipt| 1.17e-13; extra zeros (not within 1e-6 of a receipt zero) 0; max grid1-grid2 1.19e-13; max |F| at the zeros 2.2e-14; real axis [4, 40]: min F 1.650194, max |Im F| 0.0e+00
+[   33.2s] P1: floats against mpmath (dps 30, exact integer D, all 6988 terms): max |w_float - w_mp| = 1.06e-12 (17 s)
+[   33.2s] P2: the I5 series alone, p = 5003
+[   33.2s]     30 nonzero terms, n = 47 ... 92, ideal counts only (no Brandt data)
+[   33.4s]     grid 15 x 120 cells (CW 1, CH 10, hcap 0.5): total winding 23, located 23; samples 52868, refinements 322 / 2449, max |winding - integer| 1.94e-14; 0.2 s
+[   33.5s]     Re w in [5, 6): n = 3, median |dw| 1.94e-01, max 3.34e-01
+[   33.5s]     Re w in [6, 8): n = 9, median |dw| 1.29e-01, max 2.28e-01
+[   33.5s]     Re w in [8, 10): n = 1, median |dw| 2.50e-02, max 2.50e-02
+[   33.5s]     Re w in [10, 16): n = 8, median |dw| 2.58e-03, max 6.35e-03
+[   33.5s]     Re w in [16, 20): n = 2, median |dw| 2.00e-04, max 2.27e-04
+[   33.5s] P2: I5 count 23 (winding 23) against the full row's 23; Re w >= 8: 11 zeros, max |dw| 0.0250 (pass line 0.5); all 23 zeros: max |dw| 0.3336
+[   33.5s] P2: floats against mpmath (dps 30, exact integer coefficients): max |w_float - w_mp| = 1.14e-12 (0 s)
+[   33.5s] RULE (1) cached rows integer-valued at 5003, 20021, 50021; D(n) = 0 for n < N0 = p//108 + 1, D(N0) != 0 : True
+[   33.5s] RULE (2) I5: D(n) = 2 r_K(108 n - p) for every n >= N0 with 108 n < 2p: 46 / 185 / 463 values, 0 mismatches : True
+[   33.5s] RULE (3) the r_K sieve = Sage (ideals m <= 3000; 2000 random divisor sums; every m of (2)); r_K(73), r_K(67), r_K(91) = 2, 2, 4 : True
+[   33.5s] RULE (4) P1 at 5003: winding = located = 23 on both grids; 23 receipt zeros reproduced to 1e-6, none extra; grids agree to 1e-6; no real zero on [4, 40]; |F| <= 1e-12 : True
+[   33.5s] RULE (5) floats against mpmath (dps 30) to 1e-10: full row and I5 series : True
+[   33.5s] RULE (6) P2: I5 winding = located = the full row's count (23); every receipt zero with Re w >= 8 has an I5 zero within 0.5 : True
+CHEAP PART at p = 5003, 20021, 50021: hold ; registered P3 (scaling), P4 (weights), P5 (control), E1 - E3, the limit E2 / E2b: not decided here (agent's scripts; the receipt's RESULTS.md)

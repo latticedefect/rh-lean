@@ -1,0 +1,190 @@
+# rerun at packaging, 2026-10-26 (after the driver): the kept (final) copies of the agent's scripts, run in a work folder (scratchpad pkg_fl/work, a copy of compute/sage/far_left_zeros/ with ONE line of fl_analyse.py changed: R points at this worktree's copy of the dual_remainder receipt), load 6 - 9 on 15 cores, nice 5
+# commands (three shell scripts written at packaging from the agent's meta fields and file times; see compute/sage/far_left_zeros/README.md):
+
+## chunks.sh (50021 P3a, six height chunks in parallel)
+cd "$(dirname "$0")/work"
+R="sage -python fl_run.py eta 50021 5 20"
+nice -n 5 $R 1970.001 1 10 P3a_eta_50021_c0 > log_P3a_eta_50021_c0.txt 2>&1 &
+nice -n 5 $R 3940.002 1 10 P3a_eta_50021_c1 0.5 1970.001 > log_P3a_eta_50021_c1.txt 2>&1 &
+nice -n 5 $R 5910.003 1 10 P3a_eta_50021_c2 0.5 3940.002 > log_P3a_eta_50021_c2.txt 2>&1 &
+nice -n 5 $R 7880.004 1 10 P3a_eta_50021_c3 0.5 5910.003 > log_P3a_eta_50021_c3.txt 2>&1 &
+nice -n 5 $R 9850.005 1 10 P3a_eta_50021_c4 0.5 7880.004 > log_P3a_eta_50021_c4.txt 2>&1 &
+nice -n 5 $R 11846.81 1 10 P3a_eta_50021_c5 0.5 9850.005 > log_P3a_eta_50021_c5.txt 2>&1 &
+wait
+echo chunks done
+
+## rest.sh
+cd "$(dirname "$0")/work"
+run() { tag=$1; shift; nice -n 5 sage -python fl_run.py "$@" $tag > log_$tag.txt 2>&1; }
+# fl_run.py KIND P X0 X1 Y1 CW CH TAG [HCAP] ; TAG last-but-optional -> write explicitly
+nice -n 5 sage -python fl_run.py eta 5003 5 20 1200 1 10 P1_eta_5003 > log_P1_eta_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 5003 5 20 1200 0.75 7.3 P1_eta_5003_grid2 0.2 > log_P1_eta_5003_grid2.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 5003 5 20 1200 1 10 P2_i5_5003 > log_P2_i5_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 20021 19.787234 126.638298 4748.94 3.957447 39.574468 P3b_eta_20021 > log_P3b_eta_20021.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 50021 49.361702 315.914894 11846.81 9.87234 98.723404 P3b_eta_50021 > log_P3b_eta_50021.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 5003 5 32 1200 1 10 P3b_eta_5003 > log_P3b_eta_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 20021 19.787234 126.638298 4748.94 3.957447 39.574468 P3b_i5_20021 > log_P3b_i5_20021.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 50021 49.361702 315.914894 11846.81 9.87234 98.723404 P3b_i5_50021 > log_P3b_i5_50021.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 5003 5 32 1200 1 10 P3b_i5_5003 > log_P3b_i5_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 20021 5 20 4748.94 1 10 P3a_i5_20021 > log_P3a_i5_20021.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 50021 5 20 11846.81 1 10 P3a_i5_50021 > log_P3a_i5_50021.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 50021 20 49.361702 11846.81 1 10 P3gap_eta_50021 > log_P3gap_eta_50021.txt 2>&1
+nice -n 5 sage -python fl_run.py i5 50021 20 49.361702 11846.81 1 10 P3gap_i5_50021 > log_P3gap_i5_50021.txt 2>&1
+nice -n 5 sage -python fl_run.py photon 5003 5 20 1200 1 10 P5_photon_5003 > log_P5_photon_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 5003 20 29.31 30000 1 10 E3_high_eta_5003 > log_E3_high_eta_5003.txt 2>&1
+nice -n 5 sage -python fl_run.py eta 20021 5 20 4748.94 1 10 P3a_eta_20021 > log_P3a_eta_20021.txt 2>&1
+sage -python fl_mpcheck.py zeros_P1_eta_5003.json > log_mpcheck_P1_eta_5003.txt 2>&1
+sage -python fl_mpcheck.py zeros_P2_i5_5003.json > log_mpcheck_P2_i5_5003.txt 2>&1
+sage -python fl_limit.py > log_E2_limit.txt 2>&1
+sage -python fl_qinf_classes.py > log_E2b_qinf_classes.txt 2>&1
+sage fl_rk_check.sage > log_rk_check.txt 2>&1
+echo rest done
+
+## post.sh
+cd "$(dirname "$0")/work"
+W=/Users/tomblackburn/Developer/rh-lean/.worktrees/far-left-zeros
+sage -python fl_merge.py > log_merge_50021.txt 2>&1
+: > log_compare_i5.txt
+for t in P3a_eta_20021:P3a_i5_20021 P3b_eta_20021:P3b_i5_20021 P3b_eta_50021:P3b_i5_50021 P3gap_eta_50021:P3gap_i5_50021 P3b_eta_5003:P3b_i5_5003 P3a_eta_50021_merged:P3a_i5_50021; do
+  a=${t%%:*}; b=${t##*:}; sage -python fl_compare.py zeros_$a.json zeros_$b.json >> log_compare_i5.txt 2>&1
+done
+sage -python fl_weights.py 46 weights_test_5003.json $W/compute/receipts/2026-10-25_dual_remainder/farzeros_5003_all.json > log_weights_validate_5003.txt 2>&1
+sage -python fl_weights.py 46 weights_E3_5003.json zeros_E3_high_eta_5003.json > log_weights_E3_5003.txt 2>&1
+sage -python fl_weights.py 46 weights_5003.json zeros_E3_high_eta_5003.json zeros_P3b_eta_5003.json > log_weights_5003.txt 2>&1
+sage -python fl_weights.py 185 weights_20021.json zeros_P3a_eta_20021.json zeros_P3b_eta_20021.json > log_weights_20021.txt 2>&1
+sage -python fl_weights.py 463 weights_50021.json zeros_P3a_eta_50021_merged.json zeros_P3b_eta_50021.json zeros_P3gap_eta_50021.json > log_weights_50021.txt 2>&1
+sage -python fl_weights_mp.py 46 weights_5003.json 3 > log_weights_mp_5003.txt 2>&1
+sage -python fl_weights_mp.py 185 weights_20021.json 4 validate > log_weights_mp_20021.txt 2>&1
+sage -python fl_weights_mp.py 463 weights_50021.json 4 validate > log_weights_mp_50021.txt 2>&1
+for t in 46:5003 185:20021 463:50021; do sage -python fl_proxy.py ${t%%:*} weights_${t##*:}.json > log_proxy_${t##*:}.txt 2>&1; done
+sage -python fl_analyse.py > log_analyse.txt 2>&1
+echo post done
+
+# comparison with the agent's files (cmp_all.py; json: equal in every field except seconds, src and the fields later versions of the scripts added -- ystart in zeros_*, reliable in weights_*):
+== json: rerun (final scripts, work folder) against the agent's (scratch), identical = equal in every field except `seconds`, `src` and the fields later versions added (`ystart` in zeros_*, `reliable` in weights_*)
+  analysis.json                                    identical True
+  limit_E2.json                                    identical True
+  mpcheck_P1_eta_5003.json                         identical True
+  mpcheck_P2_i5_5003.json                          identical True
+  qinf_classes.json                                identical True
+  weights_20021.json                               identical True
+  weights_50021.json                               identical True
+  weights_5003.json                                identical True
+  weights_E3_5003.json                             identical True
+  weights_mp_20021.json                            identical True
+  weights_mp_50021.json                            identical True
+  weights_mp_5003.json                             identical True
+  weights_test_5003.json                           identical False  max numeric diff 2.869e+03
+  zeros_E3_high_eta_5003.json                      identical True
+  zeros_P1_eta_5003.json                           identical True
+  zeros_P1_eta_5003_grid2.json                     identical True
+  zeros_P2_i5_5003.json                            identical True
+  zeros_P3a_eta_20021.json                         identical True
+  zeros_P3a_eta_50021_c0.json                      identical True
+  zeros_P3a_eta_50021_c1.json                      identical True
+  zeros_P3a_eta_50021_c2.json                      identical True
+  zeros_P3a_eta_50021_c3.json                      identical True
+  zeros_P3a_eta_50021_c4.json                      identical True
+  zeros_P3a_eta_50021_c5.json                      identical True
+  zeros_P3a_eta_50021_merged.json                  identical True
+  zeros_P3a_i5_20021.json                          identical True
+  zeros_P3a_i5_50021.json                          identical True
+  zeros_P3b_eta_20021.json                         identical True
+  zeros_P3b_eta_50021.json                         identical True
+  zeros_P3b_eta_5003.json                          identical True
+  zeros_P3b_i5_20021.json                          identical True
+  zeros_P3b_i5_50021.json                          identical True
+  zeros_P3b_i5_5003.json                           identical True
+  zeros_P3gap_eta_50021.json                       identical True
+  zeros_P3gap_i5_50021.json                        identical True
+  zeros_P5_photon_5003.json                        identical True
+== logs: equal after removing the leading time stamps
+  log_E2_limit.txt                                 equal
+  log_E2b_qinf_classes.txt                         equal
+  log_E3_high_eta_5003.txt                         equal
+  log_P1_eta_5003.txt                              equal
+  log_P1_eta_5003_grid2.txt                        DIFFERENT lines: 28 (of 28 / 3)
+  log_P2_i5_5003.txt                               equal
+  log_P3a_eta_20021.txt                            equal
+  log_P3a_eta_50021_c0.txt                         equal
+  log_P3a_eta_50021_c1.txt                         equal
+  log_P3a_eta_50021_c2.txt                         equal
+  log_P3a_eta_50021_c3.txt                         equal
+  log_P3a_eta_50021_c4.txt                         equal
+  log_P3a_eta_50021_c5.txt                         equal
+  log_P3a_i5_20021.txt                             equal
+  log_P3a_i5_50021.txt                             equal
+  log_P3b_eta_20021.txt                            equal
+  log_P3b_eta_50021.txt                            equal
+  log_P3b_eta_5003.txt                             equal
+  log_P3b_i5_20021.txt                             equal
+  log_P3b_i5_50021.txt                             equal
+  log_P3b_i5_5003.txt                              equal
+  log_P3gap_eta_50021.txt                          equal
+  log_P3gap_i5_50021.txt                           equal
+  log_P5_photon_5003.txt                           equal
+  log_analyse.txt                                  equal
+  log_compare_i5.txt                               equal
+  log_merge_50021.txt                              DIFFERENT lines: 6 (of 7 / 7)
+  log_mpcheck_P1_eta_5003.txt                      equal
+  log_mpcheck_P2_i5_5003.txt                       equal
+  log_proxy_20021.txt                              (no counterpart in the agent's folder)
+  log_proxy_50021.txt                              (no counterpart in the agent's folder)
+  log_proxy_5003.txt                               (no counterpart in the agent's folder)
+  log_rk_check.txt                                 equal
+  log_weights_20021.txt                            equal
+  log_weights_50021.txt                            equal
+  log_weights_5003.txt                             equal
+  log_weights_E3_5003.txt                          (no counterpart in the agent's folder)
+  log_weights_mp_20021.txt                         equal
+  log_weights_mp_50021.txt                         equal
+  log_weights_mp_5003.txt                          equal
+  log_weights_validate_5003.txt                    DIFFERENT lines: 8 (of 9 / 9)
+== tables.md
+  tables.md byte-identical
+
+# notes on the five lines that are not 'identical / equal':
+#  weights_test_5003.json: equal field by field when matched by zero (the agent's early version of fl_weights.py did not sort by reliability and had no 'reliable' field, so the list order differs); log_weights_validate_5003.txt equal after removing the ' reliable' tags.
+#  log_P1_eta_5003_grid2.txt: the agent's file holds 3 lines only (the grid line, the windings line, the 'wrote' line; the series, meta and per-zero lines are not in it); those three equal the rerun's after removing the time stamps (the zeros are in zeros_P1_eta_5003_grid2.json, bit-identical). log_merge_50021.txt: differs only in the 'seconds' of each chunk (71 / 204 / 219 / 204 / 209 / 219 against 72 / 207 / 221 / 207 / 210 / 222).
+#  log_proxy_<p>.txt, log_weights_E3_5003.txt: new at packaging (the agent's fl_proxy.py output was not saved; the E3 weights log likewise). tables.md: byte-identical.
+
+# fl_proxy.py output (new):
+## p = 5003
+proxy 13.4  reliable True  weight 13.92  w = 14.1976+145.59i
+proxy 10.1  reliable True  weight 9.41  w = 17.8710+759.67i
+proxy 8.4  reliable True  weight 8.04  w = 14.5398+454.87i
+proxy 7.5  reliable True  weight 8.65  w = 9.4614+77.91i
+proxy 6.5  reliable True  weight 5.53  w = 17.5311+1065.06i
+proxy 6.0  reliable True  weight 5.83  w = 12.1140+348.60i
+proxy 5.4  reliable True  weight 4.80  w = 14.6893+706.90i
+proxy 4.4  reliable True  weight 3.52  w = 15.7653+976.09i
+proxy 3.6  reliable True  weight 3.34  w = 11.1360+399.12i
+proxy 2.0  reliable False  weight 0.18  w = 27.0720+4316.92i
+proxy 1.5  reliable True  weight 2.01  w = 7.2403+163.69i
+proxy 1.2  reliable False  weight -0.66  w = 25.6581+4011.43i
+## p = 20021
+proxy 114.9  reliable True  weight 114.06  w = 58.0296+406.89i
+proxy 107.9  reliable True  weight 106.11  w = 60.0799+1590.90i
+proxy 107.8  reliable True  weight 106.58  w = 56.9026+778.84i
+proxy 98.8  reliable False  weight 96.48  w = 62.2600+3953.90i
+proxy 95.3  reliable False  weight 93.16  w = 57.9323+2771.66i
+proxy 88.5  reliable False  weight 86.57  w = 52.6941+1968.05i
+proxy 55.4  reliable False  weight 53.18  w = 41.2555+3160.12i
+proxy 46.0  reliable True  weight 44.99  w = 28.1754+528.43i
+proxy 45.2  reliable False  weight -  w = 39.2134+4260.62i
+proxy 45.1  reliable False  weight -  w = 35.0096+2485.71i
+proxy 44.8  reliable False  weight -  w = 37.7738+3684.65i
+proxy 42.0  reliable True  weight 41.61  w = 24.3130+226.10i
+## p = 50021
+proxy 116.4  reliable False  weight 113.65  w = 61.1963+4781.57i
+proxy 116.0  reliable False  weight 112.94  w = 65.3581+7730.79i
+proxy 107.6  reliable True  weight 105.52  w = 51.8698+1831.29i
+proxy 97.1  reliable False  weight 93.81  w = 61.7959+10680.09i
+proxy 75.3  reliable False  weight 72.18  w = 51.7222+9034.49i
+proxy 69.9  reliable False  weight -  w = 45.7555+6068.15i
+proxy 64.4  reliable True  weight 62.68  w = 33.4572+1108.05i
+proxy 53.0  reliable False  weight -  w = 34.2345+3086.14i
+proxy 48.6  reliable False  weight -  w = 32.7544+3170.18i
+proxy 44.9  reliable False  weight -  w = 36.6554+6287.20i
+proxy 43.3  reliable True  weight 41.83  w = 24.1575+749.33i
+proxy 42.5  reliable True  weight 40.53  w = 26.7456+1599.82i
