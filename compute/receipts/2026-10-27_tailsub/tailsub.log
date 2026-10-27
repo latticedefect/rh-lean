@@ -1,0 +1,57 @@
+building zeta*L(chi_-3) table: 126 sigma x 590 y x 2
+table done 0s
+
+=== p = 5003  N = 46  Y = 4.3753  S0 = 9  X = 11.257  rows: /Users/tomblackburn/Developer/new-physics/openai-math/research/sage_2026-10-24/brandt_rows/rows_5003.npz
+window: S(n) = 6 b_*(n) for 1 <= n < 47 (N = 46); Fricke theta(1/y) vs y^2 theta(y), y=1.3: 82.12236911 82.12236911 (rel 2.2e-16)
+mp check s=(0.6+2.3j): mpmath R=(0.08080763652155494+0.13040893041214105j) numpy R=(0.08080763652156175+0.13040893041212875j) rel diff 9.16e-14
+mp check s=(1.5+0.7j): mpmath R=(0.9621989775955417-0.6510546167892454j) numpy R=(0.9621989775955422-0.6510546167892466j) rel diff 1.11e-15
+max |R_py - L_*| over box away from s=1 (|s-1|>0.3): 1.288e-02 at s=(0.55+4.3752950738j) ; relative 1.462e-02 ; max |R_py - L_*| for y>=Y/2: 1.288e-02
+omega 0.05: zeros 0 (winding -1.0000, max step 0.19); min|R_py| 6.114e-02 at [0.55, 1.16] | A: M=1.48017 (at [0.55 0.63]) target 1.4802 ratio 0.999981 | B: M=8.34626 target 8.32828 ratio 1.002158
+omega 0.10: zeros 0 (winding -1.0000, max step 0.09); min|R_py| 1.183e-01 at [0.6, 1.17] | A: M=1.35577 (at [0.6    0.6749]) target 1.35574 ratio 1.000022 | B: M=4.29151 target 4.28655 ratio 1.001158
+omega 0.25: zeros 0 (winding -1.0000, max step 0.04); min|R_py| 2.693e-01 at [0.75, 1.22] | A: M=1.08295 (at [0.75 0.77]) target 1.08283 ratio 1.000114 | B: M=1.85749 target 1.85705 ratio 1.000237
+omega 0.50: zeros None (winding -0.0000, max step 3.14); min|R_py| 4.456e-01 at [1.0, 1.47] | A: M=0.941047 (at [3. 0.]) target 0.941046 ratio 1.000000 | B: M=1.04549 target 1.04547 ratio 1.000020
+level done 5s
+
+=== p = 10007  N = 92  Y = 4.7549  S0 = 9  X = 15.921  rows: /Users/tomblackburn/Developer/rh-lean/.worktrees/tailsub/compute/receipts/2026-10-27_tailsub/rows_10007.npz
+window: S(n) = 6 b_*(n) for 1 <= n < 93 (N = 92); Fricke theta(1/y) vs y^2 theta(y), y=1.3: 113.5150986 113.5150986 (rel 2.2e-16)
+mp check s=(0.6+2.3j): mpmath R=(0.08142369688278725+0.13112056149602164j) numpy R=(0.08142369688277196+0.13112056149602402j) rel diff 1.00e-13
+mp check s=(1.5+0.7j): mpmath R=(0.9621968988636757-0.6510690351788989j) numpy R=(0.9621968988636769-0.6510690351788995j) rel diff 1.13e-15
+max |R_py - L_*| over box away from s=1 (|s-1|>0.3): 1.361e-03 at s=(0.55+4.7548862116j) ; relative 4.332e-03 ; max |R_py - L_*| for y>=Y/2: 1.361e-03
+omega 0.05: zeros 0 (winding -1.0000, max step 0.19); min|R_py| 6.131e-02 at [0.55, 1.16] | A: M=1.4802 (at [0.55 0.63]) target 1.4802 ratio 1.000000 | B: M=8.32892 target 8.32828 ratio 1.000077
+omega 0.10: zeros 0 (winding -1.0000, max step 0.09); min|R_py| 1.184e-01 at [0.6, 1.17] | A: M=1.35575 (at [0.6    0.6747]) target 1.35574 ratio 1.000003 | B: M=4.28666 target 4.28655 ratio 1.000026
+omega 0.25: zeros 0 (winding -1.0000, max step 0.04); min|R_py| 2.693e-01 at [0.75, 1.22] | A: M=1.08283 (at [0.75 0.77]) target 1.08283 ratio 1.000006 | B: M=1.85705 target 1.85705 ratio 1.000002
+omega 0.50: zeros None (winding -0.0000, max step 3.14); min|R_py| 4.455e-01 at [1.0, 1.47] | A: M=0.941046 (at [3. 0.]) target 0.941046 ratio 1.000000 | B: M=1.04546 target 1.04547 ratio 0.999999
+level done 12s
+
+=== p = 20021  N = 185  Y = 5.1090  S0 = 9  X = 22.520  rows: /Users/tomblackburn/Developer/new-physics/openai-math/research/sage_2026-10-24/brandt_rows/rows_20021.npz
+window: S(n) = 6 b_*(n) for 1 <= n < 186 (N = 185); Fricke theta(1/y) vs y^2 theta(y), y=1.3: 159.491624 159.491624 (rel 3.3e-16)
+mp check s=(0.6+2.3j): mpmath R=(0.08147486026842762+0.1311233876629491j) numpy R=(0.081474860268413+0.13112338766295828j) rel diff 1.12e-13
+mp check s=(1.5+0.7j): mpmath R=(0.9621966878528738-0.6510695265124398j) numpy R=(0.962196687852874-0.6510695265124405j) rel diff 6.14e-16
+max |R_py - L_*| over box away from s=1 (|s-1|>0.3): 1.061e-05 at s=(0.55+5.1089900299j) ; relative 2.111e-05 ; max |R_py - L_*| for y>=Y/2: 1.061e-05
+omega 0.05: zeros 0 (winding -1.0000, max step 0.19); min|R_py| 6.132e-02 at [0.55, 1.16] | A: M=1.4802 (at [0.55 0.63]) target 1.4802 ratio 1.000000 | B: M=8.32828 target 8.32828 ratio 1.000000
+omega 0.10: zeros 0 (winding -1.0000, max step 0.09); min|R_py| 1.184e-01 at [0.6, 1.17] | A: M=1.35574 (at [0.6    0.6747]) target 1.35574 ratio 1.000000 | B: M=4.28655 target 4.28655 ratio 1.000000
+omega 0.25: zeros 0 (winding -1.0000, max step 0.04); min|R_py| 2.693e-01 at [0.75, 1.22] | A: M=1.08283 (at [0.75 0.77]) target 1.08283 ratio 1.000000 | B: M=1.85705 target 1.85705 ratio 1.000000
+omega 0.50: zeros None (winding -0.0000, max step 3.14); min|R_py| 4.455e-01 at [1.0, 1.47] | A: M=0.941046 (at [3. 0.]) target 0.941046 ratio 1.000000 | B: M=1.04547 target 1.04547 ratio 1.000000
+level done 18s
+
+=== p = 50021  N = 463  Y = 5.5397  S0 = 9  X = 35.596  rows: /Users/tomblackburn/Developer/new-physics/openai-math/research/sage_2026-10-24/brandt_rows/rows_50021.npz
+window: S(n) = 6 b_*(n) for 1 <= n < 464 (N = 463); Fricke theta(1/y) vs y^2 theta(y), y=1.3: 251.8043388 251.8043388 (rel 2.2e-16)
+mp check s=(0.6+2.3j): mpmath R=(0.08147501325097448+0.13112325257254712j) numpy R=(0.0814750132509845+0.13112325257255364j) rel diff 7.75e-14
+mp check s=(1.5+0.7j): mpmath R=(0.962196686954067-0.6510695276769705j) numpy R=(0.9621966869540678-0.6510695276769706j) rel diff 7.32e-16
+max |R_py - L_*| over box away from s=1 (|s-1|>0.3): 5.319e-07 at s=(2+0j) ; relative 3.973e-07 ; max |R_py - L_*| for y>=Y/2: 3.630e-09
+omega 0.05: zeros 0 (winding -1.0000, max step 0.19); min|R_py| 6.132e-02 at [0.55, 1.16] | A: M=1.4802 (at [0.55 0.63]) target 1.4802 ratio 1.000000 | B: M=8.32828 target 8.32828 ratio 1.000000
+omega 0.10: zeros 0 (winding -1.0000, max step 0.09); min|R_py| 1.184e-01 at [0.6, 1.17] | A: M=1.35574 (at [0.6    0.6747]) target 1.35574 ratio 1.000000 | B: M=4.28655 target 4.28655 ratio 1.000000
+omega 0.25: zeros 0 (winding -1.0000, max step 0.04); min|R_py| 2.693e-01 at [0.75, 1.22] | A: M=1.08283 (at [0.75 0.77]) target 1.08283 ratio 1.000000 | B: M=1.85705 target 1.85705 ratio 1.000000
+omega 0.50: zeros None (winding 0.0000, max step 3.14); min|R_py| 4.455e-01 at [1.0, 1.47] | A: M=0.941046 (at [3. 0.]) target 0.941046 ratio 1.000000 | B: M=1.04547 target 1.04547 ratio 1.000000
+level done 27s
+
+=== p = 100019  N = 926  Y = 5.8442  S0 = 9  X = 50.334  rows: /Users/tomblackburn/Developer/rh-lean/.worktrees/tailsub/compute/receipts/2026-10-27_tailsub/rows_100019.npz
+window: S(n) = 6 b_*(n) for 1 <= n < 927 (N = 926); Fricke theta(1/y) vs y^2 theta(y), y=1.3: 356.053652 356.053652 (rel 1.1e-16)
+mp check s=(0.6+2.3j): mpmath R=(0.08147501325657461+0.13112325260234306j) numpy R=(0.0814750132565969+0.13112325260224433j) rel diff 6.56e-13
+mp check s=(1.5+0.7j): mpmath R=(0.9621966869541815-0.6510695276768946j) numpy R=(0.9621966869541821-0.6510695276768951j) rel diff 8.88e-16
+max |R_py - L_*| over box away from s=1 (|s-1|>0.3): 5.319e-07 at s=(2+0j) ; relative 3.973e-07 ; max |R_py - L_*| for y>=Y/2: 1.956e-11
+omega 0.05: zeros 0 (winding -1.0000, max step 0.19); min|R_py| 6.132e-02 at [0.55, 1.16] | A: M=1.4802 (at [0.55 0.63]) target 1.4802 ratio 1.000000 | B: M=8.32828 target 8.32828 ratio 1.000000
+omega 0.10: zeros 0 (winding -1.0000, max step 0.09); min|R_py| 1.184e-01 at [0.6, 1.17] | A: M=1.35574 (at [0.6    0.6747]) target 1.35574 ratio 1.000000 | B: M=4.28655 target 4.28655 ratio 1.000000
+omega 0.25: zeros 0 (winding -1.0000, max step 0.04); min|R_py| 2.693e-01 at [0.75, 1.22] | A: M=1.08283 (at [0.75 0.77]) target 1.08283 ratio 1.000000 | B: M=1.85705 target 1.85705 ratio 1.000000
+omega 0.50: zeros None (winding 0.0000, max step 3.14); min|R_py| 4.455e-01 at [1.0, 1.47] | A: M=0.941046 (at [3. 0.]) target 0.941046 ratio 1.000000 | B: M=1.04547 target 1.04547 ratio 1.000000
+level done 37s
