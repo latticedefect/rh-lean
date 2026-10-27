@@ -1,0 +1,120 @@
+# Unit 7, the pencil: the Wilson pencil and the elementary Lee–Yang over primes. Gate A plan
+
+**Gate A plan. Nothing frozen until Tom confirms and the blind read-back is done.** Date 2026-10-27. Planner: Claude Opus.
+Branch `replan/unit7-pencil` from main c319588. Tom: "cheap pencil please swing for it".
+
+## 0. Scope
+
+A small, self-contained piece of OpenAI's Bridge (`new-physics/openai-math/lean`, HEAD d95f025cd, Lean v4.34.1, Mathlib
+d13f23b7), all proved there with the three standard axioms: per prime, the QED Wilson time kernel is the Hecke pencil at 2
+and the positivity of its invariant metric is Ramanujan at 2 (`WilsonPencil`); every finite product of squeezed Euler
+factors is zero-free on Re s > ½ through the Lee–Yang induction (`LeeYangPrimes`, elementary part); the PhotonRenorm
+pieces they use. **Not on any route to the root** (unit-4 tail plan §0 item 3: `prod_sites`, `euler_sites_nonzero` are not
+in the dependency graph of `riemannHypothesis_of_tailSubordinate`; nothing on that route imports `WilsonPencil`).
+
+Sources: the intake mirror `intake/raw/openai_bridge/lean/OAI/Bridge/{WilsonPencil,LeeYangPrimes,PhotonRenorm,GraphRH}.lean`,
+byte-identical to OpenAI's live files at d95f025cd (`cmp`, 2026-10-27; also `CMWindow.lean`). Each read end to end.
+
+## 1. Stage 1 (run in OpenAI's built tree, read-only)
+
+`scripts/extract_decl_graph.lean` with the EDIT lines `import OAI.Bridge.WilsonPencil`, `import OAI.Bridge.GraphRH` and
+prefix `OAI`, run as `lake +leanprover/lean4:v4.34.1 -d <openai-math/lean> env lean stage1.lean` from the session scratchpad
+(`unit7/run/decl_graph.jsonl`, 41,457 declarations; nothing written in OpenAI's tree); a used-modules pass (Mathlib modules
+of each constant's type/value constants) beside it (`unit7/run/used_mods.jsonl`). Closure of the requested declarations
+(type + value dependencies, spanless rows dropped):
+
+| module | kind | declaration | lines | statement uses | proof uses (project) |
+|---|---|---|---|---|---|
+| PhotonRenorm | def | `heckePoly` | 46–48 | | |
+| PhotonRenorm | thm | `quad_ne_zero` | 50–70 | | |
+| PhotonRenorm | thm | `heckePoly_ne_zero` | 72–85 | heckePoly | quad_ne_zero |
+| PhotonRenorm | def | `photonPoly` | 119–120 | | heckePoly |
+| PhotonRenorm | thm | `photonPoly_eq` | 122–125 | photonPoly | |
+| GraphRH | thm | `deligne_sq_le` | 30–40 | Level, lam, ι | Level.deligne |
+| LeeYangPrimes | def | `LeeYang` | 44–46 | | |
+| LeeYangPrimes | thm | `site` | 48–52 | | quad_ne_zero |
+| LeeYangPrimes | thm | `prod_sites` | 54–64 | LeeYang | site |
+| LeeYangPrimes | def | `fugacity` | 66–67 | | |
+| LeeYangPrimes | thm | `norm_fugacity` | 69–73 | fugacity | |
+| LeeYangPrimes | thm | `norm_fugacity_lt_one` | 75–77 | fugacity | norm_fugacity |
+| LeeYangPrimes | thm | `site_eq_heckePoly` | 79–100 | fugacity, heckePoly | |
+| LeeYangPrimes | thm | `euler_sites_nonzero` | 102–125 | heckePoly | prod_sites, norm_fugacity_lt_one, site_eq_heckePoly, LeeYang, fugacity |
+| LeeYangPrimes | thm | `level_sites_nonzero` | 129–134 | Level, lam, ι, heckePoly | deligne_sq_le, euler_sites_nonzero |
+| LeeYangPrimes | thm | `level_euler_sites_nonzero` | 136–140 | Level, fin, lam, ι, heckePoly | level_sites_nonzero |
+| WilsonPencil | def | `pencil` | 37–38 | | |
+| WilsonPencil | thm | `kernel_minus`, `kernel_plus` | 40–46 | pencil | |
+| WilsonPencil | thm | `pencil_eq_heckePoly` | 48–50 | pencil, heckePoly | |
+| WilsonPencil | thm | `pencil_massless` | 52–55 | pencil | |
+| WilsonPencil | thm | `pencil_massless_photonPoly` | 57–60 | pencil, photonPoly | pencil_massless, photonPoly_eq |
+| WilsonPencil | def | `T`, `M` | 62–66 | | |
+| WilsonPencil | thm | `transfer_metric` | 68–72 | T, M | |
+| WilsonPencil | thm | `det_metric` | 74–75 | M | |
+| WilsonPencil | thm | `ramanujan_of_metric` | 77–81 | M, heckePoly | det_metric, heckePoly_ne_zero |
+| WilsonPencil | thm | `photon_metric_indefinite` | 83–85 | M | det_metric |
+
+No definition cites a theorem (`heckePoly`, `photonPoly`, `LeeYang`, `fugacity`, `pencil`, `T`, `M`: value dependencies are
+defs only), so rule J2 is not engaged. `CMWindow.Level`: OpenAI's structure (CMWindow.lean:41–56, `Level`, `coeff`) is the
+same text as rh-lean's frozen `Definitions/Def_RH_CMWindow_Level.lean` (brandt `Level.lean` @ 677706748) except the field
+name `ι`, which rh-lean's bundle spells `iota` (the unit-2 ASCII rename). So `level_sites_nonzero` and
+`level_euler_sites_nonzero` are kept, against the frozen bundle, with the reference `L.ι` → `L.iota` (a recorded field
+rename in `units/unit7.json`). No new Level bundle.
+
+## 2. Bundles (new; one per concept)
+
+| bundle | names | source |
+|---|---|---|
+| `Def_RH_PhotonRenorm_HeckePoly` | `heckePoly`, `photonPoly` | PhotonRenorm |
+| `Def_RH_LeeYangPrimes_Sites` | `LeeYang`, `fugacity` | LeeYangPrimes |
+| `Def_RH_WilsonPencil_Pencil` | `pencil`, `T`, `M` | WilsonPencil |
+| (existing, frozen) `Def_RH_CMWindow_Level` | `Level`, `coeff` | imported, not regenerated |
+
+## 3. Nodes (21, tier Theorem; names `OAI.Bridge.` → `RH.`), by level of the node graph
+
+Every kept theorem is a node (the smallest form: no inline helpers). `GraphRH.deligne_sq_le` (11 lines, needed by
+`level_sites_nonzero`) is a node too, under the unit-4 node rule (≥ 10 lines).
+
+| N | node | level | node deps |
+|---|---|---|---|
+| 1 | `RH.PhotonRenorm.quad_ne_zero` | 0 | |
+| 2 | `RH.PhotonRenorm.photonPoly_eq` | 0 | |
+| 3 | `RH.GraphRH.deligne_sq_le` | 0 | |
+| 4 | `RH.LeeYangPrimes.norm_fugacity` | 0 | |
+| 5 | `RH.LeeYangPrimes.site_eq_heckePoly` | 0 | |
+| 6 | `RH.WilsonPencil.kernel_minus` | 0 | |
+| 7 | `RH.WilsonPencil.kernel_plus` | 0 | |
+| 8 | `RH.WilsonPencil.pencil_eq_heckePoly` | 0 | |
+| 9 | `RH.WilsonPencil.pencil_massless` | 0 | |
+| 10 | `RH.WilsonPencil.transfer_metric` | 0 | |
+| 11 | `RH.WilsonPencil.det_metric` | 0 | |
+| 12 | `RH.PhotonRenorm.heckePoly_ne_zero` | 1 | 1 |
+| 13 | `RH.LeeYangPrimes.site` | 1 | 1 |
+| 14 | `RH.LeeYangPrimes.norm_fugacity_lt_one` | 1 | 4 |
+| 15 | `RH.WilsonPencil.pencil_massless_photonPoly` | 1 | 9, 2 |
+| 16 | `RH.WilsonPencil.photon_metric_indefinite` | 1 | 11 |
+| 17 | `RH.WilsonPencil.ramanujan_of_metric` | 2 | 11, 12 |
+| 18 | `RH.LeeYangPrimes.prod_sites` | 2 | 13 |
+| 19 | `RH.LeeYangPrimes.euler_sites_nonzero` | 3 | 18, 14, 5 |
+| 20 | `RH.LeeYangPrimes.level_sites_nonzero` | 4 | 3, 19 |
+| 21 | `RH.LeeYangPrimes.level_euler_sites_nonzero` | 5 | 20 |
+
+No statement cites a theorem (no Thm → Thm imports). One wave.
+
+## 4. Set aside, and why
+
+- `LeeYangPrimes` section `Tail` (`TailSubordinate`, `riemannHypothesis_of_tailSubordinate`): excluded by Tom; the
+  root-facing route, J2 round 5 (unit-4 tail plan §4).
+- `PhotonRenorm` beyond the four pieces: `E`, `E_ne_zero`, `E_zero`, `heckePoly_differentiable`, `E_differentiable`,
+  `heckePoly_two/three`, `ward*`, `E_eq_photon_div_ward`, `Lstar`, `RenormalizedTower` and its theorems,
+  `renormalizedTower_exists` (a `sorry` in the source): not used by the kept declarations.
+- `GraphRH.level_cusp_heckePoly_ne_zero`, `level_graphRH`: not used by the kept declarations.
+- `CMWindow` beyond `Level`/`coeff` (already frozen in rh-lean): not used.
+
+## 5. Generator
+
+`scripts/pipeline/gen.py` gets a self-contained `"source_kind": "oai"` block (unit 6's p2m block as template; the brandt
+and p2m paths untouched), driven by `scripts/pipeline/units/unit7.json`: module skeleton per file (wrapper `namespace OAI` →
+`namespace RH`, `Bridge.` dropped from namespace/end/open lines, open tokens naming project namespaces absent from the
+file's imports dropped), Stage 2 reference ranges rewritten (`OAI.Bridge.` → `RH.`, the field rename `ι` → `iota`), module
+docstrings, `/-! -/` section comments and `#print axioms` lines dropped, Mathlib imports computed from the used-modules pass
+and filtered to the pin, `@[blueprint]` before each statement, header `-- GENERATED from openai-math/lean/OAI/Bridge/<M>.lean
+@ d95f025cd`.
