@@ -148,3 +148,45 @@ Re-run after the step-3 repairs inside the oai block (an `open` continued on ind
 `Def_RH_WilsonPencil_Pencil` (the `!![…]` notation is syntax; the used-modules pass cannot see it; first build failed with
 "unexpected token ';'"). Two source-pin modules have no counterpart at the pin and are dropped (`Mathlib.Algebra.Group.
 {DivInvMonoid, Monoid}`, foundational). `lake build` of the 24 new modules: "Build completed successfully (2084 jobs)."
+
+
+## 8. Gate B dry run (2026-10-27; nothing committed but this section)
+
+`scripts/pipeline/gen.py <scratch>/unit7/run intake/raw/openai_bridge/lean . d95f025cd --units unit7 --solutions` wrote the 21
+solutions into the tree (each the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_<id>.solution`; node
+dependencies imported as their Theorems/ stubs; no inline helper; Mathlib imports targeted; no option line, no `import Mathlib`;
+Theorems/ and Definitions/ untouched: "existing files kept although regeneration differs: 0"). `mathlib_renames` hits: 0;
+`proof_patches`: none needed. `lake build` of the 21 solution modules: **"Build completed successfully (2104 jobs)."** at the
+default budget, first time. Scratch check file (`#p2m_type_eq <statement> P2MW.S_<id>.solution` and `#print axioms` per node,
+`lake env lean`, exit 0): `#p2m_type_eq` 21/21. No closing line was written. The generated files were then removed
+(`git clean -f` of exactly `Solutions/S_RH_{PhotonRenorm,GraphRH,LeeYangPrimes,WilsonPencil}_*.lean`; copies in the session
+scratchpad `unit7/dry_solutions/`, log `unit7/gateB_build.log`, check `unit7/check.lean`, `check.out`), so no Solution is on
+this branch.
+
+| N | node | level | build | `#p2m_type_eq` | `#print axioms` of the solution (before closing lines) |
+|---|---|---|---|---|---|
+| 1 | `RH.PhotonRenorm.quad_ne_zero` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 2 | `RH.PhotonRenorm.photonPoly_eq` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 3 | `RH.GraphRH.deligne_sq_le` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 4 | `RH.LeeYangPrimes.norm_fugacity` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 5 | `RH.LeeYangPrimes.site_eq_heckePoly` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 6 | `RH.WilsonPencil.kernel_minus` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 7 | `RH.WilsonPencil.kernel_plus` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 8 | `RH.WilsonPencil.pencil_eq_heckePoly` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 9 | `RH.WilsonPencil.pencil_massless` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 10 | `RH.WilsonPencil.transfer_metric` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 11 | `RH.WilsonPencil.det_metric` | 0 | builds at default budget | ok | `[propext, Classical.choice, Quot.sound]` |
+| 12 | `RH.PhotonRenorm.heckePoly_ne_zero` | 1 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `quad_ne_zero`) |
+| 13 | `RH.LeeYangPrimes.site` | 1 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `quad_ne_zero`) |
+| 14 | `RH.LeeYangPrimes.norm_fugacity_lt_one` | 1 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `norm_fugacity`) |
+| 15 | `RH.WilsonPencil.pencil_massless_photonPoly` | 1 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `pencil_massless`, `photonPoly_eq`) |
+| 16 | `RH.WilsonPencil.photon_metric_indefinite` | 1 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `det_metric`) |
+| 17 | `RH.WilsonPencil.ramanujan_of_metric` | 2 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `det_metric`, `heckePoly_ne_zero`) |
+| 18 | `RH.LeeYangPrimes.prod_sites` | 2 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `site`) |
+| 19 | `RH.LeeYangPrimes.euler_sites_nonzero` | 3 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `prod_sites`, `norm_fugacity_lt_one`, `site_eq_heckePoly`) |
+| 20 | `RH.LeeYangPrimes.level_sites_nonzero` | 4 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `deligne_sq_le`, `euler_sites_nonzero`) |
+| 21 | `RH.LeeYangPrimes.level_euler_sites_nonzero` | 5 | builds at default budget | ok | `[propext, sorryAx, Classical.choice, Quot.sound]` (through the open unit-7 stubs it imports: `level_sites_nonzero`) |
+
+Summary: **21/21 build at the default budget; no recorded `proof_patch`, no budget raise for Tom, no other failure.** The 10
+`sorryAx` entries are the reductions to still-open unit-7 statements; after Gate A, closing the stubs in level order 0 → 5
+(as unit 6 did) should leave all 21 at the three standard axioms. `units/unit7.json` unchanged by the dry run.
