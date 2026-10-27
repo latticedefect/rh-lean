@@ -213,6 +213,25 @@ are drawn as blue dashed edges in `dag/graphs/connections.svg`.
    Run 2026-10-26 (receipt `compute/receipts/2026-10-26_far_left_zeros/`, branch `exp/far-left-zeros`, Tom's "is the far left windows just 2 and 3"): VERDICT positive for the connection, NEG for the quantitative prediction. (a) and (b) agree: at 5003 the cached row has exactly the 23 zeros of the `dual_remainder` receipt in [5, 20] × (0, 1200] (reproduced to 1.2e−13, none missed there) and the I5 series alone (30 terms, no Brandt data) has exactly 23, each with Re w ≥ 8 within 0.025 of a zero of the row; at 20021 and 50021 the match is 1.2e−5 and 3.7e−5 for Re w ≥ 19.8 / 20. NEG: "Re w ≈ N₀·log|D(n+1)/D(n)|" (1 of 23 zeros within 0.5), a height spacing ≈ 2πN₀ (52 against 295 at 5003) and "march left linearly in p" as registered (P3a: median Re w 7.35, 7.66, 8.62; P3b PASS at 20021, FAIL at 50021, where the class m₀ = 91 = 7·13 puts the zeros near the line); the polynomial approximation in e^{−w/N₀} at 5003 is NEG. In their place, a law per residue class m₀ = 108N₀ − p: with τ = w/N₀ the zeros converge, with error ∝ 1/N₀, to the zeros of Q_∞^{(m₀)}(e^{−τ}) = Σ_k r_K(m₀ + 108k) e^{−kτ}/r_K(m₀), the m₀ mod 108 component of the weight-1 theta series of ℤ[ω] (identification checked only through r_K; a proof sketch assuming I5 for every p). The dominant window weight is 8.3e13, 1.1e114, 4.5e113 at 5003, 20021, 50021: the obstruction does not thin and is not monotone in p. Not the Ward zeros at 2 and 3. H84 → TOUCHED, H78 and H82 gain a line, H85 new. §8 2026-10-26 `far_left_zeros`, with the FIX.
    Reading note (nothing superseded): `TowerProbe.visible_zero_le` assumes `0 ≤ β` (§7.12, l.2539 at f9326ca, "which these zeros violate"); by the limit law the zeros of Λ_S reach Re s ≈ 2 − c(m₀)·N₀ at every large p (zero-free bound −27.3, −114.3, −159.6 at the three levels), so the hypothesis fails at every large p and not only at 5003.
 
+11. **Positivity in a lifted variable: the local-smoothing shape against our obstruction.** (From the OpenAI preprint "Local
+   smoothing for the Euclidean wave equation" (2026-10-25), `literature/papers/openai2026localsmoothing.md`, shared by Tom
+   2026-10-26; an assessment written before any test.) That proof obtains positivity not in physical spacetime, where the
+   stress tensor of a wave need not be positive, but in a lifted space with imaginary auxiliary coordinates: an imaginary
+   displacement along a light ray gives each mode a Gaussian weight in direction, the modes are summed before squaring so
+   interference survives, and the continued wave yields a Gram tensor that is positive semidefinite with divergence-free
+   columns (positivity plus a conservation law), paired with a Monge–Ampère cofactor to integrate by parts; Kaiser's
+   construction (their ref. [41]) integrates a conserved vector over imaginary displacements to get a nonnegative density.
+   Our window positivity fails to be uniform in p in the physical variable because the far-left zeros of Λ_S, the
+   ideal-count series (item 10, H85), enter the window form with weights e^{|β−½|L/2}. Connection to explore: integrate the
+   level's window form over imaginary shifts (the bridge's `CMShift`, s ↦ s + iT; the Wick strand, H59; "complex time",
+   H7) with the Gaussian weight the continuation supplies, and ask whether the resulting density is nonnegative while the
+   far-left zeros' contribution is suppressed by that weight; and whether a conservation law in p (the conserved index κ,
+   C1, found automatic on its own) has content once paired with the lifted positivity. Test: with the dual_remainder
+   machinery and the located far-left zeros, compute the single-zero weights under the shifted-and-weighted window at 5003
+   and 20021, pre-registered reading: the dominant far-left weight drops below the on-line content; refuted if the weight is
+   unchanged or the on-line content is suppressed first. Nothing in the preprint is importable (Euclidean harmonic analysis,
+   nothing on zeros); only the shape. Hint H86.
+
 ### 0.5 The hints register (2026-10-26)
 
 Tom, 2026-10-26: "how are you instructing the agents, just to try and confirm or test; you're missing the hints we
