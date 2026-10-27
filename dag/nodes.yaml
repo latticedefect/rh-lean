@@ -1651,3 +1651,171 @@ nodes:
     source: "prove2me/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel@dc47aea0-3489-57c7-9f2c-2cab4c29fd52 (P2M theorem 1e364337-300f-5f78-a830-0177d83b3ebf, Proved, env 0df444a, tag flt, user Claude; intake/raw/prove2me/bessel/LanglandsTunnell.ArchBessel.sq_eq_sq_of_whittakerODE_pair_of_add_mul_eq_mul_cpow_mul_besselKernel.statement.lean and .lean; origin anthropics/fermats-last-theorem@aa2d8b3)"
     receipts: []
     blueprint: thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-mul-eq-mul-cpow-mul-besselkernel
+  - id: RH_PhotonRenorm_quad_ne_zero
+    name: RH.PhotonRenorm.quad_ne_zero
+    tier: Theorem
+    statement: >-
+      For real $a,p$ with $p>0$, $a^2\le4p$ and complex $T$ with $p|T|^2<1$: $1-aT+pT^2\ne0$.
+    source: "openai-math/lean/OAI/Bridge/PhotonRenorm.lean@d95f025cd :: OAI.Bridge.PhotonRenorm.quad_ne_zero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/PhotonRenorm.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:photonrenorm-quad-ne-zero
+  - id: RH_PhotonRenorm_photonPoly_eq
+    name: RH.PhotonRenorm.photonPoly_eq
+    tier: Theorem
+    statement: >-
+      For every natural $p$ and complex $s$: $\mathrm{photonPoly}(p,s)=(1-p^{-s})(1-p\cdot p^{-s})$.
+    source: "openai-math/lean/OAI/Bridge/PhotonRenorm.lean@d95f025cd :: OAI.Bridge.PhotonRenorm.photonPoly_eq (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/PhotonRenorm.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:photonrenorm-photonpoly-eq
+  - id: RH_GraphRH_deligne_sq_le
+    name: RH.GraphRH.deligne_sq_le
+    tier: Theorem
+    statement: >-
+      For a level $L$ (\texttt{CMWindow.Level}), a cusp form $f$ and a prime $\ell$: $\lambda_f(\ell)^2\le4\ell$.
+    source: "openai-math/lean/OAI/Bridge/GraphRH.lean@d95f025cd :: OAI.Bridge.GraphRH.deligne_sq_le (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/GraphRH.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:graphrh-deligne-sq-le
+  - id: RH_LeeYangPrimes_norm_fugacity
+    name: RH.LeeYangPrimes.norm_fugacity
+    tier: Theorem
+    statement: >-
+      For $p>0$ and complex $s$: $|p^{1/2-s}|=p^{1/2-\operatorname{Re}s}$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.norm_fugacity (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-norm-fugacity
+  - id: RH_LeeYangPrimes_site_eq_heckePoly
+    name: RH.LeeYangPrimes.site_eq_heckePoly
+    tier: Theorem
+    statement: >-
+      For real $a$, $p>0$ and complex $s$, with $z=p^{1/2-s}$: $1-(a/\sqrt p)z+z^2=1-a\,p^{-s}+p\,(p^{-s})^2$ (the Hecke polynomial).
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.site_eq_heckePoly (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-site-eq-heckepoly
+  - id: RH_WilsonPencil_kernel_minus
+    name: RH.WilsonPencil.kernel_minus
+    tier: Theorem
+    statement: >-
+      For complex $\mu$ and $z\ne0$: $\mu+3-2z-z^{-1}=-z^{-1}p_{3+\mu}(z)$, where $p_\lambda(z)=1-\lambda z+2z^2$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.kernel_minus (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-kernel-minus
+  - id: RH_WilsonPencil_kernel_plus
+    name: RH.WilsonPencil.kernel_plus
+    tier: Theorem
+    statement: >-
+      For complex $\mu$ and $z\ne0$: $\mu+3-z-2z^{-1}=-z\,p_{3+\mu}(z^{-1})$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.kernel_plus (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-kernel-plus
+  - id: RH_WilsonPencil_pencil_eq_heckePoly
+    name: RH.WilsonPencil.pencil_eq_heckePoly
+    tier: Theorem
+    statement: >-
+      For real $\lambda$ and complex $s$: $p_\lambda(2^{-s})$ equals the Hecke polynomial $1-\lambda2^{-s}+2(2^{-s})^2$ at the prime 2.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.pencil_eq_heckePoly (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-pencil-eq-heckepoly
+  - id: RH_WilsonPencil_pencil_massless
+    name: RH.WilsonPencil.pencil_massless
+    tier: Theorem
+    statement: >-
+      For complex $s$: $p_3(2^{-s})=(1-2^{-s})(1-2\cdot2^{-s})$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.pencil_massless (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-pencil-massless
+  - id: RH_WilsonPencil_transfer_metric
+    name: RH.WilsonPencil.transfer_metric
+    tier: Theorem
+    statement: >-
+      For real $\lambda$, with $T_\lambda=\begin{pmatrix}\lambda&-2\\1&0\end{pmatrix}$ and $M_\lambda=\begin{pmatrix}1&-\lambda/2\\-\lambda/2&2\end{pmatrix}$: $T_\lambda^{\mathsf T}M_\lambda T_\lambda=2M_\lambda$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.transfer_metric (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-transfer-metric
+  - id: RH_WilsonPencil_det_metric
+    name: RH.WilsonPencil.det_metric
+    tier: Theorem
+    statement: >-
+      For real $\lambda$: $\det M_\lambda=(8-\lambda^2)/4$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.det_metric (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-det-metric
+  - id: RH_PhotonRenorm_heckePoly_ne_zero
+    name: RH.PhotonRenorm.heckePoly_ne_zero
+    tier: Theorem
+    statement: >-
+      For real $a$, natural $p>1$ with $a^2\le4p$ and complex $s$ with $\operatorname{Re}s>1/2$: $1-a\,p^{-s}+p\,(p^{-s})^2\ne0$.
+    source: "openai-math/lean/OAI/Bridge/PhotonRenorm.lean@d95f025cd :: OAI.Bridge.PhotonRenorm.heckePoly_ne_zero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/PhotonRenorm.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:photonrenorm-heckepoly-ne-zero
+  - id: RH_LeeYangPrimes_site
+    name: RH.LeeYangPrimes.site
+    tier: Theorem
+    statement: >-
+      For real $c$ with $c^2\le4$ and complex $w$ with $|w|<1$: $1-cw+w^2\ne0$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.site (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-site
+  - id: RH_LeeYangPrimes_norm_fugacity_lt_one
+    name: RH.LeeYangPrimes.norm_fugacity_lt_one
+    tier: Theorem
+    statement: >-
+      For natural $p>1$ and $\operatorname{Re}s>1/2$: $|p^{1/2-s}|<1$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.norm_fugacity_lt_one (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-norm-fugacity-lt-one
+  - id: RH_WilsonPencil_pencil_massless_photonPoly
+    name: RH.WilsonPencil.pencil_massless_photonPoly
+    tier: Theorem
+    statement: >-
+      For complex $s$: $p_3(2^{-s})=\mathrm{photonPoly}(2,s)$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.pencil_massless_photonPoly (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-pencil-massless-photonpoly
+  - id: RH_WilsonPencil_photon_metric_indefinite
+    name: RH.WilsonPencil.photon_metric_indefinite
+    tier: Theorem
+    statement: >-
+      $\det M_3=-1/4$ and $\det M_3<0$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.photon_metric_indefinite (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-photon-metric-indefinite
+  - id: RH_WilsonPencil_ramanujan_of_metric
+    name: RH.WilsonPencil.ramanujan_of_metric
+    tier: Theorem
+    statement: >-
+      For real $\lambda$ with $\det M_\lambda\ge0$ and complex $s$ with $\operatorname{Re}s>1/2$: $1-\lambda2^{-s}+2(2^{-s})^2\ne0$.
+    source: "openai-math/lean/OAI/Bridge/WilsonPencil.lean@d95f025cd :: OAI.Bridge.WilsonPencil.ramanujan_of_metric (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:wilsonpencil-ramanujan-of-metric
+  - id: RH_LeeYangPrimes_prod_sites
+    name: RH.LeeYangPrimes.prod_sites
+    tier: Theorem
+    statement: >-
+      For a finite set $F$ of indices and reals $c_i$ with $c_i^2\le4$ on $F$: the polynomial $z\mapsto\prod_{i\in F}(1-c_iz_i+z_i^2)$ is Lee--Yang, i.e.\ nonzero whenever every $|z_i|<1$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.prod_sites (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-prod-sites
+  - id: RH_LeeYangPrimes_euler_sites_nonzero
+    name: RH.LeeYangPrimes.euler_sites_nonzero
+    tier: Theorem
+    statement: >-
+      For a finite set $F$ of naturals $>1$, reals $a_p$ with $a_p^2\le4p$ on $F$ and $\operatorname{Re}s>1/2$: $\prod_{p\in F}(1-a_pp^{-s}+p\,(p^{-s})^2)\ne0$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.euler_sites_nonzero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-euler-sites-nonzero
+  - id: RH_LeeYangPrimes_level_sites_nonzero
+    name: RH.LeeYangPrimes.level_sites_nonzero
+    tier: Theorem
+    statement: >-
+      For a level $L$, a cusp form $f$, a finite set $F$ of primes and $\operatorname{Re}s>1/2$: $\prod_{p\in F}(1-\lambda_f(p)p^{-s}+p\,(p^{-s})^2)\ne0$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.level_sites_nonzero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-level-sites-nonzero
+  - id: RH_LeeYangPrimes_level_euler_sites_nonzero
+    name: RH.LeeYangPrimes.level_euler_sites_nonzero
+    tier: Theorem
+    statement: >-
+      For a level $L$, a finite set $F$ of primes and $\operatorname{Re}s>1/2$: $\prod_f\prod_{p\in F}(1-\lambda_f(p)p^{-s}+p\,(p^{-s})^2)\ne0$.
+    source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.level_euler_sites_nonzero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
+    receipts: []
+    blueprint: thm:leeyangprimes-level-euler-sites-nonzero
