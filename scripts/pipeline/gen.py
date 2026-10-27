@@ -250,7 +250,8 @@ if CFG[LAST].get('source_kind')=='p2m':
 # a project namespace absent from the file's imports dropped (Mathlib namespaces kept, their front-door module imported);
 # every kept theorem is a node (no inline helpers); imports = exactly the bundles and node stubs the kept text uses (Stage 1
 # deps + Stage 2 refs) + the Mathlib modules of its constants (used-modules pass, filtered to the pin) (+ tactic front doors for
-# bundles and solutions); `proof_patches` and `mathlib_renames` (solutions only, reported per solution).
+# bundles and solutions); `extra_imports` ({bundle: {modules, why}}, a recorded repair for what the used-modules pass cannot
+# see, e.g. a notation's module); `proof_patches` and `mathlib_renames` (solutions only, reported per solution).
 if CFG[LAST].get('source_kind')=='oai':
     assert len(UNITS)==1,'an oai unit is generated on its own (--units <unit>)'
     OC=CFG[LAST]; OCOMMIT=UNIT_COMMIT[LAST]
@@ -322,6 +323,7 @@ if CFG[LAST].get('source_kind')=='oai':
         for m in mods:
             if not m.startswith('Mathlib.') or m.startswith('Mathlib.Tactic'): continue
             if o_mexists(m): keep.add(m)
+            elif o_mexists(m.replace('Mathlib.Basic.','Mathlib.Data.')): keep.add(m.replace('Mathlib.Basic.','Mathlib.Data.'))   # source-pin layout, as the brandt path
             else: o_unmapped.add(m)
         keep=sorted(keep)
         if any(m.startswith('Mathlib.Analysis') for m in keep):
@@ -381,8 +383,12 @@ if CFG[LAST].get('source_kind')=='oai':
             pos=e
         out+=b[pos:]
         t=re.sub(r'/-!.*?-/','',out.decode('utf-8'),flags=re.S)
+        raw=[]
+        for ln in t.split('\n'):   # an `open` line continued on indented lines is joined first
+            if raw and raw[-1].startswith('open ') and re.match(r"^[ \t]+[\w.'\s]+$",ln): raw[-1]=raw[-1].rstrip()+' '+ln.strip(); continue
+            raw.append(ln)
         lines=[]
-        for ln in t.split('\n'):
+        for ln in raw:
             if ln.startswith('#'): continue
             ln=re.sub(r'^namespace OAI$','namespace RH',ln); ln=re.sub(r'^end OAI$','end RH',ln)
             ln=re.sub(r'^(namespace|end) (?:OAI\.)?(?:Bridge\.)?',r'\1 ',ln) if re.match(r'^(namespace|end) (OAI\.|Bridge\.)',ln) else ln
@@ -463,8 +469,10 @@ if CFG[LAST].get('source_kind')=='oai':
         if ts: raise SystemExit(f'J2 REFUSED: bundle {b} cites theorem(s) {sorted(ts)}')
         avail=set().union(set(),*[o_file_ns(f'Definitions/{x}.lean') for x in bs])
         body=o_skeleton(m,fs,'def',avail|o_ns_in_text(o_text[m].decode('utf-8')))
-        imps=[f'Definitions.{x}' for x in o_bsort(bs)]+sorted(set(o_mathlib(consts,True,True))|o_ns_imports(body))
-        o_write(f'Definitions/{b}.lean',o_hdr(m,[f"Def bundle {b}: "+', '.join(n.split('.')[-1] for n in v['names'])+'.'])+'\n'.join('import '+x for x in imps)+'\n\n'+body)
+        ex=OC.get('extra_imports',{}).get(b,{}).get('modules',[])
+        for x in ex: assert o_mexists(x),('extra import missing at the pin',x)
+        imps=[f'Definitions.{x}' for x in o_bsort(bs)]+sorted(set(o_mathlib(consts,True,True))|o_ns_imports(body)|set(ex))
+        o_write(f'Definitions/{b}.lean',o_hdr(m,[f"Def bundle {b}: "+', '.join(n.split('.')[-1] for n in v['names'])+'.'+(f" Recorded extra import(s) (config `extra_imports`): {ex}." if ex else '')])+'\n'.join('import '+x for x in imps)+'\n\n'+body)
     # --- statement stubs
     for v in O_NODES:
         n=v['src']; m=o_by[n]['module']; f=o_fact(n)

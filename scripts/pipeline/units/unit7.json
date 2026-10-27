@@ -61,6 +61,14 @@
    "why": "absent at 0df444a (unit-4 tail plan §7)"
   }
  },
+ "extra_imports": {
+  "Def_RH_WilsonPencil_Pencil": {
+   "modules": [
+    "Mathlib.LinearAlgebra.Matrix.Notation"
+   ],
+   "why": "the `!![a, b; c, d]` matrix notation of T and M is syntax, not a constant, so the used-modules pass does not see its module"
+  }
+ },
  "proof_patches": {},
  "nodes": [
   {

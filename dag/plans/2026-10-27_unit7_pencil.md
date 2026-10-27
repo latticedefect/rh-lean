@@ -136,3 +136,15 @@ symlinked for the pin check), on the Stage 1/2 data kept from the original runs,
 So the generator change moves nothing: every output of units 2, 3, 6 is byte-identical before and after it. The
 differences against the committed tree are the generator's pre-existing header/wave drift, reproduced bit for bit by the
 old generator; no committed file was touched. Scripts and outputs: session scratchpad `unit7/zerodiff/`.
+
+Re-run after the step-3 repairs inside the oai block (an `open` continued on indented lines is joined; the source pin's
+`Mathlib.Basic.*` module names translated to `Mathlib.Data.*` as on the brandt path; `extra_imports` for bundles): units 2,
+2+3, 6 again byte-identical old vs new (stdout and trees).
+
+## 7. Statements generated (step 3)
+
+`scripts/pipeline/gen.py <scratch>/unit7/run intake/raw/openai_bridge/lean . d95f025cd --units unit7 --only-new`: 3 bundles
++ 21 stubs, all new. One recorded repair: `extra_imports` `Mathlib.LinearAlgebra.Matrix.Notation` for
+`Def_RH_WilsonPencil_Pencil` (the `!![…]` notation is syntax; the used-modules pass cannot see it; first build failed with
+"unexpected token ';'"). Two source-pin modules have no counterpart at the pin and are dropped (`Mathlib.Algebra.Group.
+{DivInvMonoid, Monoid}`, foundational). `lake build` of the 24 new modules: "Build completed successfully (2084 jobs)."
