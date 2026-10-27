@@ -1,0 +1,36 @@
+[    3.4s] work folder (rebuilt rows live here, not in git): /private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/pkg_pc/work
+[    3.4s] (A) row gates: p = 1571 (class 59) and 5003
+[   11.0s]    rows p = 1571 to n = 200000 built in 7.6s (H = 132, CM cells [19, 23, 34], fixed cell 2)
+[   11.0s]    p = 1571: fixed cell 2, I5 mismatches 0, theta FE defect 1.50e-15; other cells: FE ['1.73', '1.73'], I5 mismatches [10, 10]; S = 6 a_eta below N0: True (S(N0) - 6a_eta(N0) = 0)
+[   21.0s]    rows p = 5003 to n = 410000 built in 10.0s (H = 418, CM cells [199, 402, 404], fixed cell 0)
+[   21.0s]    p = 5003: fixed cell 0, I5 mismatches 0, theta FE defect 6.94e-16; other cells: FE ['0.982', '0.982'], I5 mismatches [30, 30]; S = 6 a_eta below N0: True (S(N0) - 6a_eta(N0) = -2)
+[   30.5s]    rows p = 20021 to n = 150000 built in 9.5s (H = 1669, CM cells [25, 32, 1209], fixed cell 2)
+[   30.5s]    p = 20021: fixed cell 2, I5 mismatches 0, theta FE defect 7.42e-16; other cells: FE ['0.0262', '0.0262'], I5 mismatches [114, 114]; S = 6 a_eta below N0: True (S(N0) - 6a_eta(N0) = -2)
+[   55.9s]    rows p = 50021 to n = 600000 built in 25.3s (H = 4169, CM cells [927, 928, 1609], fixed cell 2)
+[   55.9s]    p = 50021: fixed cell 2, I5 mismatches 0, theta FE defect 1.74e-15; other cells: FE ['0.000274', '0.000274'], I5 mismatches [274, 274]; S = 6 a_eta below N0: True (S(N0) - 6a_eta(N0) = 2)
+[   55.9s] (A') rebuilt rows against the cached rows of new-physics (read in place), n >= 1, common range
+[   55.9s]    p = 5003: n = 1 .. 7560: S equal True, D equal True; fixed cell 0 (cached 0); I5 mismatches 0; wrong cells' FE defect ['0.982', '0.982']
+[   55.9s]    p = 20021: n = 1 .. 34275: S equal True, D equal True; fixed cell 2 (cached 2); I5 mismatches 0; wrong cells' FE defect ['0.0262', '0.0262']
+[   56.0s]    p = 50021: n = 1 .. 214419: S equal True, D equal True; fixed cell 2 (cached 2); I5 mismatches 0; wrong cells' FE defect ['0.000274', '0.000274']
+[   56.0s] (B) Q^(X) at p = 5003 (rows to 410000), own spans a = (log 46)/2, /4; X = 2.5 and the contrast X = 4
+[  137.1s]    p = 5003 own L/2 (a = 1.9143) X = 2.5 cos   : kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.00031639, lambda_min(Q_eta) = 0.00030103, ratio 1.0510, half-row change 1.6e-08 rel
+[  137.1s]    p = 5003 own L/2 (a = 1.9143) X = 2.5 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.00041357, lambda_min(Q_eta) = 0.00039384, ratio 1.0501, half-row change 5.5e-09 rel
+[  226.4s]    p = 5003 own L/2 (a = 1.9143) X = 4.0 cos   : kappa 1 (unresolved 0) negatives -55.129, lambda_min(Q^(X)) = -55.129, lambda_min(Q_eta) = 0.00030103, ratio -183135.8838, half-row change 5.4e-10 rel
+[  226.4s]    p = 5003 own L/2 (a = 1.9143) X = 4.0 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.00036203, lambda_min(Q_eta) = 0.00039384, ratio 0.9192, half-row change 1.6e-09 rel
+[  314.8s]    p = 5003 own L/4 (a = 0.9572) X = 2.5 cos   : kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.54869, lambda_min(Q_eta) = 0.55194, ratio 0.9941, half-row change 5.8e-11 rel
+[  314.8s]    p = 5003 own L/4 (a = 0.9572) X = 2.5 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.57987, lambda_min(Q_eta) = 0.58429, ratio 0.9924, half-row change 1.7e-10 rel
+[  446.5s]    p = 5003 own L/4 (a = 0.9572) X = 4.0 cos   : kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.52903, lambda_min(Q_eta) = 0.55194, ratio 0.9585, half-row change 6.9e-12 rel
+[  446.5s]    p = 5003 own L/4 (a = 0.9572) X = 4.0 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.57637, lambda_min(Q_eta) = 0.58429, ratio 0.9864, half-row change 6.2e-11 rel
+[  446.5s] (B') p = 1571 (class 59, rows to 200000), own span a = (log 14)/2; X = 2.5 and 3
+[  478.7s]    p = 1571 own L/2 (a = 1.3195) X = 2.5 cos   : kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.11844, lambda_min(Q_eta) = 0.10896, ratio 1.0870, half-row change 4.2e-09 rel
+[  478.7s]    p = 1571 own L/2 (a = 1.3195) X = 2.5 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.13197, lambda_min(Q_eta) = 0.12312, ratio 1.0719, half-row change 1.5e-08 rel
+[  512.5s]    p = 1571 own L/2 (a = 1.3195) X = 3.0 cos   : kappa 1 (unresolved 0) negatives -0.15022, lambda_min(Q^(X)) = -0.15022, lambda_min(Q_eta) = 0.10896, ratio -1.3787, half-row change 4.6e-07 rel
+[  512.5s]    p = 1571 own L/2 (a = 1.3195) X = 3.0 thesis: kappa 0 (unresolved 0), lambda_min(Q^(X)) = 0.051576, lambda_min(Q_eta) = 0.12312, ratio 0.4189, half-row change 2.0e-08 rel
+[  512.5s] RULE (1) p = 1571: the fixed cell of W is the one with 0 I5 mismatches and theta-FE defect <= 2e-15; the other two cells have I5 mismatches and FE defect >= 0.5; S = 6 a_eta below N0 : True
+[  512.5s] RULE (2) p = 5003: the fixed cell of W is the one with 0 I5 mismatches and theta-FE defect <= 2e-15; the other two cells have I5 mismatches and FE defect >= 0.5; S = 6 a_eta below N0 : True
+[  512.5s] RULE (3) the rebuilt rows at 5003 (to 410000), 20021 (to 150000), 50021 (to 600000) equal the cached rows bit for bit on n = 1 .. 7560 / 34275 / 214419, with the cached fixed cell and 0 I5 mismatches : True
+[  512.5s] RULE (4) Q^(2.5) at 5003 on the four own spans (cosine / thesis, a = (log 46)/2, /4): positive definite (kappa 0, nothing unresolved), lambda_min ratio to Q_eta in [0.815, 1.200], half-row change <= 5e-7 relative : True
+[  512.5s] RULE (5) the registered number: lambda_min(Q^(2.5)) at 5003, cosine, a = (log 46)/2 equals 3.164e-4 to 1e-3 relative (Q_eta: 3.01e-4) : True
+[  512.5s] RULE (6) the contrast X = 4 at 5003, cosine, a = (log 46)/2: exactly one resolved negative square, -55.13 to 1e-3 relative (the shallow band zero at s = -1.72211 + 39.0746i, found post hoc) : True
+[  512.5s] RULE (7) p = 1571, own L/2, cosine: Q^(2.5) positive definite with the ratio in [0.815, 1.200]; Q^(3) has one resolved negative square, -0.150 to 1e-2 relative (the shallow band zero at s = -0.99237 + 15.2061i) : True
+CHEAP PART (row gates at 1571 and 5003, rebuilt rows = cached rows at 5003 / 20021 / 50021, Q^(2.5) against Q_eta at 5003 and 1571): hold ; registered (A) the Brandt-free decomposition, (B) the 17 class levels, (C) beyond height 40, (D) larger spans, (E) controls, (F) the 50021 weight: not decided here (agent's scripts; the receipt's RESULTS.md)

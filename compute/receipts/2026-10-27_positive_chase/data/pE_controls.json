@@ -1,0 +1,210 @@
+{
+ "res": {
+  "L/2 cos": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 3.708393649523899e-17,
+   "QDH_offline_part_lmin": -1.3798846747630876e-05,
+   "Qeta_lmin": 0.0003010267724328911,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 0.00031561716795755045,
+   "ystar_uniform_plus": 0.05,
+   "ystar_uniform_minus": 0.05,
+   "ystar_single": {
+    "1": [
+     0.05,
+     0.05
+    ],
+    "2": [
+     0.2,
+     0.2
+    ],
+    "3": [
+     0.4,
+     0.4
+    ],
+    "4": [
+     0.75,
+     0.75
+    ],
+    "5": [
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "L/2 thesis": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 1.9255245866224263e-08,
+   "QDH_offline_part_lmin": -2.261134876495799e-06,
+   "Qeta_lmin": 0.0003938390446444172,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 0.0004138900681108802,
+   "ystar_uniform_plus": 0.05,
+   "ystar_uniform_minus": 0.05,
+   "ystar_single": {
+    "1": [
+     0.05,
+     0.05
+    ],
+    "2": [
+     0.2,
+     0.2
+    ],
+    "3": [
+     0.4,
+     0.4
+    ],
+    "4": [
+     0.75,
+     0.75
+    ],
+    "5": [
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "L/4 cos": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 0.0005598070464790171,
+   "QDH_offline_part_lmin": -5.462312794722093e-05,
+   "Qeta_lmin": 0.5519381934613182,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 0.5485397328431453,
+   "ystar_uniform_plus": 1.5,
+   "ystar_uniform_minus": 1.5,
+   "ystar_single": {
+    "1": [
+     1.0,
+     1.0
+    ],
+    "2": [
+     3.0,
+     3.0
+    ],
+    "3": [
+     2.0,
+     2.0
+    ],
+    "4": [
+     2.0,
+     2.0
+    ],
+    "5": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  "L/4 thesis": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 0.0006746231045937951,
+   "QDH_offline_part_lmin": -2.938772018543426e-06,
+   "Qeta_lmin": 0.5842922187517411,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 0.5799878383948559,
+   "ystar_uniform_plus": 1.5,
+   "ystar_uniform_minus": 1.5,
+   "ystar_single": {
+    "1": [
+     1.5,
+     1.5
+    ],
+    "2": [
+     3.0,
+     3.0
+    ],
+    "3": [
+     2.0,
+     2.0
+    ],
+    "4": [
+     2.0,
+     2.0
+    ],
+    "5": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  "L/8 cos": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 0.41706054502686174,
+   "QDH_offline_part_lmin": -0.010518985596024346,
+   "Qeta_lmin": 1.956205908924462,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 1.9579355001849013,
+   "ystar_uniform_plus": null,
+   "ystar_uniform_minus": null,
+   "ystar_single": {
+    "1": [
+     null,
+     null
+    ],
+    "2": [
+     null,
+     null
+    ],
+    "3": [
+     null,
+     null
+    ],
+    "4": [
+     null,
+     null
+    ],
+    "5": [
+     null,
+     null
+    ]
+   }
+  },
+  "L/8 thesis": {
+   "QDH_kappa": 0,
+   "QDH_lmin": 0.4476197544210204,
+   "QDH_offline_part_lmin": -6.7142560152288755e-06,
+   "Qeta_lmin": 2.0135675216590374,
+   "Qlim40_kappa": 0,
+   "Qlim40_lmin": 2.017293613872745,
+   "ystar_uniform_plus": null,
+   "ystar_uniform_minus": null,
+   "ystar_single": {
+    "1": [
+     null,
+     null
+    ],
+    "2": [
+     null,
+     null
+    ],
+    "3": [
+     null,
+     null
+    ],
+    "4": [
+     null,
+     null
+    ],
+    "5": [
+     null,
+     null
+    ]
+   }
+  }
+ },
+ "level": {
+  "max |beta - 1/2| of the 5003 strip zeros": 0.21600098948789126,
+  "H": 39.46579669432708,
+  "n_eta_zeros_below_H": 40,
+  "lowest eta zeros": [
+   2.8216141092351217,
+   4.540121154488831,
+   6.143493742845211,
+   7.206552300746995,
+   8.645382261510086
+  ],
+  "max |beta-1/2| at 20021": 0.570481327802436,
+  "max |beta-1/2| at 50021": 0.10333878256316004
+ }
+}

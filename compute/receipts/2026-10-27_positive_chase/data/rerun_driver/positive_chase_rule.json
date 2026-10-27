@@ -1,0 +1,345 @@
+{
+ "rule": {
+  "(1) p = 1571: the fixed cell of W is the one with 0 I5 mismatches and theta-FE defect <= 2e-15; the other two cells have I5 mismatches and FE defect >= 0.5; S = 6 a_eta below N0": true,
+  "(2) p = 5003: the fixed cell of W is the one with 0 I5 mismatches and theta-FE defect <= 2e-15; the other two cells have I5 mismatches and FE defect >= 0.5; S = 6 a_eta below N0": true,
+  "(3) the rebuilt rows at 5003 (to 410000), 20021 (to 150000), 50021 (to 600000) equal the cached rows bit for bit on n = 1 .. 7560 / 34275 / 214419, with the cached fixed cell and 0 I5 mismatches": true,
+  "(4) Q^(2.5) at 5003 on the four own spans (cosine / thesis, a = (log 46)/2, /4): positive definite (kappa 0, nothing unresolved), lambda_min ratio to Q_eta in [0.815, 1.200], half-row change <= 5e-7 relative": true,
+  "(5) the registered number: lambda_min(Q^(2.5)) at 5003, cosine, a = (log 46)/2 equals 3.164e-4 to 1e-3 relative (Q_eta: 3.01e-4)": true,
+  "(6) the contrast X = 4 at 5003, cosine, a = (log 46)/2: exactly one resolved negative square, -55.13 to 1e-3 relative (the shallow band zero at s = -1.72211 + 39.0746i, found post hoc)": true,
+  "(7) p = 1571, own L/2, cosine: Q^(2.5) positive definite with the ratio in [0.815, 1.200]; Q^(3) has one resolved negative square, -0.150 to 1e-2 relative (the shallow band zero at s = -0.99237 + 15.2061i)": true
+ },
+ "cheap_part_holds": true,
+ "info": {
+  "gates": {
+   "1571": {
+    "fix": 2,
+    "fe_chosen": 1.4972962744315719e-15,
+    "i5_chosen": 0,
+    "wrong_fe": [
+     1.7320508075688787,
+     1.7320508075688787
+    ],
+    "wrong_i5": [
+     10,
+     10
+    ],
+    "gate_S": true,
+    "edge_N0": 0.0,
+    "N0": 15,
+    "m0": 49,
+    "H": 132,
+    "NMAX": 200000
+   },
+   "5003": {
+    "fix": 0,
+    "fe_chosen": 6.938893903907228e-16,
+    "i5_chosen": 0,
+    "wrong_fe": [
+     0.9818307937312879,
+     0.9818307937312879
+    ],
+    "wrong_i5": [
+     30,
+     30
+    ],
+    "gate_S": true,
+    "edge_N0": -2.0,
+    "N0": 47,
+    "m0": 73,
+    "H": 418,
+    "NMAX": 410000
+   },
+   "20021": {
+    "fix": 2,
+    "fe_chosen": 7.417027061973336e-16,
+    "i5_chosen": 0,
+    "wrong_fe": [
+     0.026187059136168263,
+     0.026187059136168263
+    ],
+    "wrong_i5": [
+     114,
+     114
+    ],
+    "gate_S": true,
+    "edge_N0": -2.0,
+    "N0": 186,
+    "m0": 67,
+    "H": 1669,
+    "NMAX": 150000
+   },
+   "50021": {
+    "fix": 2,
+    "fe_chosen": 1.7360245185837897e-15,
+    "i5_chosen": 0,
+    "wrong_fe": [
+     0.0002737379689323874,
+     0.0002737379689323874
+    ],
+    "wrong_i5": [
+     274,
+     274
+    ],
+    "gate_S": true,
+    "edge_N0": 2.0,
+    "N0": 464,
+    "m0": 91,
+    "H": 4169,
+    "NMAX": 600000
+   }
+  },
+  "cached_rows": {
+   "5003": {
+    "common_range": 7560,
+    "S_equal": true,
+    "D_equal": true,
+    "fixed_cell_same": true,
+    "S0_rebuilt": 0.0,
+    "S0_cached": 0.0,
+    "D0_cached": 0.0,
+    "i5_mismatch": 0,
+    "sha256_cached": "e12c365c29b3dce6510aabf5976d611534798ede6d74398362ca5da9b9b5a532"
+   },
+   "20021": {
+    "common_range": 34275,
+    "S_equal": true,
+    "D_equal": true,
+    "fixed_cell_same": true,
+    "S0_rebuilt": 0.0,
+    "S0_cached": 0.0,
+    "D0_cached": 0.0,
+    "i5_mismatch": 0,
+    "sha256_cached": "d1d8de5c9e81c833a82dfb240395432e26abf2a9fffedeb044089f2a682501ad"
+   },
+   "50021": {
+    "common_range": 214419,
+    "S_equal": true,
+    "D_equal": true,
+    "fixed_cell_same": true,
+    "S0_rebuilt": 0.0,
+    "S0_cached": 0.0,
+    "D0_cached": 0.0,
+    "i5_mismatch": 0,
+    "sha256_cached": "6ee88cc2cacf2fc2893118e34a0b02c799c8b5ea83839d0cdae7f1bf84b01e74"
+   }
+  },
+  "Q_X_5003": {
+   "own L/2|2.5|cos": {
+    "p": 5003,
+    "support": "own L/2",
+    "a": 1.9143206982445475,
+    "X": 2.5,
+    "span": "cos",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.0003163934493180795,
+    "lmin_halfrow": 0.00031639345449419227,
+    "Qeta_lmin": 0.0003010267724328911,
+    "ratio": 1.0510475422534522,
+    "halfrow_rel_change": 1.635973439003107e-08,
+    "floor": 1.1945969075927667e-14
+   },
+   "own L/2|2.5|thesis": {
+    "p": 5003,
+    "support": "own L/2",
+    "a": 1.9143206982445475,
+    "X": 2.5,
+    "span": "thesis",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.0004135653272506397,
+    "lmin_halfrow": 0.0004135653295248874,
+    "Qeta_lmin": 0.0003938390446444172,
+    "ratio": 1.0500871685386923,
+    "halfrow_rel_change": 5.499125615353642e-09,
+    "floor": 1.1945969075927667e-14
+   },
+   "own L/2|4|cos": {
+    "p": 5003,
+    "support": "own L/2",
+    "a": 1.9143206982445475,
+    "X": 4.0,
+    "span": "cos",
+    "NMAX": 410000,
+    "kappa": 1,
+    "unresolved": 0,
+    "negatives": [
+     -55.128804022026856
+    ],
+    "lmin": -55.128804022026856,
+    "lmin_halfrow": -55.12880399251961,
+    "Qeta_lmin": 0.0003010267724328911,
+    "ratio": -183135.88381683527,
+    "halfrow_rel_change": 5.352419433695525e-10,
+    "floor": 6.575547064497711e-13
+   },
+   "own L/2|4|thesis": {
+    "p": 5003,
+    "support": "own L/2",
+    "a": 1.9143206982445475,
+    "X": 4.0,
+    "span": "thesis",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.00036203045780487306,
+    "lmin_halfrow": 0.0003620304583904387,
+    "Qeta_lmin": 0.0003938390446444172,
+    "ratio": 0.919234552104241,
+    "halfrow_rel_change": 1.6174486276266053e-09,
+    "floor": 6.575547064497711e-13
+   },
+   "own L/4|2.5|cos": {
+    "p": 5003,
+    "support": "own L/4",
+    "a": 0.9571603491222738,
+    "X": 2.5,
+    "span": "cos",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.5486860772924721,
+    "lmin_halfrow": 0.5486860773242631,
+    "Qeta_lmin": 0.5519381934613182,
+    "ratio": 0.9941078254642038,
+    "halfrow_rel_change": 5.794026052640392e-11,
+    "floor": 1.2051548158423583e-15
+   },
+   "own L/4|2.5|thesis": {
+    "p": 5003,
+    "support": "own L/4",
+    "a": 0.9571603491222738,
+    "X": 2.5,
+    "span": "thesis",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.5798675540479612,
+    "lmin_halfrow": 0.5798675539501875,
+    "Qeta_lmin": 0.5842922187517411,
+    "ratio": 0.9924273085251203,
+    "halfrow_rel_change": 1.6861381079216126e-10,
+    "floor": 1.2051548158423583e-15
+   },
+   "own L/4|4|cos": {
+    "p": 5003,
+    "support": "own L/4",
+    "a": 0.9571603491222738,
+    "X": 4.0,
+    "span": "cos",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.5290251131186431,
+    "lmin_halfrow": 0.5290251131223077,
+    "Qeta_lmin": 0.5519381934613182,
+    "ratio": 0.9584861482424645,
+    "halfrow_rel_change": 6.927127028203784e-12,
+    "floor": 5.176646801461768e-15
+   },
+   "own L/4|4|thesis": {
+    "p": 5003,
+    "support": "own L/4",
+    "a": 0.9571603491222738,
+    "X": 4.0,
+    "span": "thesis",
+    "NMAX": 410000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.5763685748571986,
+    "lmin_halfrow": 0.5763685748211812,
+    "Qeta_lmin": 0.5842922187517411,
+    "ratio": 0.9864389022474572,
+    "halfrow_rel_change": 6.249024122212626e-11,
+    "floor": 5.176646801461768e-15
+   }
+  },
+  "Q_X_1571": {
+   "own L/2|2.5|cos": {
+    "p": 1571,
+    "support": "own L/2",
+    "a": 1.3195286648076292,
+    "X": 2.5,
+    "span": "cos",
+    "NMAX": 200000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.1184431318186476,
+    "lmin_halfrow": 0.11844313132111192,
+    "Qeta_lmin": 0.10896042682177065,
+    "ratio": 1.0870288899692735,
+    "halfrow_rel_change": 4.200629210685e-09,
+    "floor": 2.626136206581042e-15
+   },
+   "own L/2|2.5|thesis": {
+    "p": 1571,
+    "support": "own L/2",
+    "a": 1.3195286648076292,
+    "X": 2.5,
+    "span": "thesis",
+    "NMAX": 200000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.13197105737424814,
+    "lmin_halfrow": 0.13197105533165876,
+    "Qeta_lmin": 0.12312267627223776,
+    "ratio": 1.071866380506915,
+    "halfrow_rel_change": 1.5477555579666156e-08,
+    "floor": 2.626136206581042e-15
+   },
+   "own L/2|3|cos": {
+    "p": 1571,
+    "support": "own L/2",
+    "a": 1.3195286648076292,
+    "X": 3.0,
+    "span": "cos",
+    "NMAX": 200000,
+    "kappa": 1,
+    "unresolved": 0,
+    "negatives": [
+     -0.1502224010279258
+    ],
+    "lmin": -0.1502224010279258,
+    "lmin_halfrow": -0.1502223318746215,
+    "Qeta_lmin": 0.10896042682177065,
+    "ratio": -1.3786877071769224,
+    "halfrow_rel_change": 4.603394955208429e-07,
+    "floor": 1.2019966890273992e-14
+   },
+   "own L/2|3|thesis": {
+    "p": 1571,
+    "support": "own L/2",
+    "a": 1.3195286648076292,
+    "X": 3.0,
+    "span": "thesis",
+    "NMAX": 200000,
+    "kappa": 0,
+    "unresolved": 0,
+    "negatives": [],
+    "lmin": 0.051575818210868984,
+    "lmin_halfrow": 0.051575819251265156,
+    "Qeta_lmin": 0.12312267627223776,
+    "ratio": 0.41889779992134984,
+    "halfrow_rel_change": 2.017216998357881e-08,
+    "floor": 1.2019966890273992e-14
+   }
+  }
+ },
+ "sage": "SageMath version 10.9, Release Date: 2026-05-04",
+ "python": "3.14.3",
+ "numpy": "2.4.4",
+ "machine": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+ "git_commit": "44f8603",
+ "seconds": 512.5612931251526
+}

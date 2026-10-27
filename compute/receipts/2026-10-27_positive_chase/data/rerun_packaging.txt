@@ -1,0 +1,31 @@
+rerun at packaging, 2026-10-27 ~12:40 - 13:00 EDT, repository root /Users/tomblackburn/Developer/rh-lean at 44f8603 (branch exp/positive-chase); work folder = a scratch copy of the layout described in compute/sage/positive_chase/README.md
+
+== 1. driver compute/sage/positive_chase.py: data/rerun_driver/ (positive_chase_driver.log, positive_chase_rule.json), 512 s, CHEAP PART ... hold
+
+== 2. rows: sage pB_rows.sage <p> <n> for the 17 class levels (n = 200000), 167 (12000), 20021 (150000), 50021 (600000), and sage l5_extend_rows.sage 5003 <20000|410000> 4 (link5's): sha256 of the rebuilt .npz against the agent's:
+   20 of 20 files byte-identical (rows_1013 ... rows_1889 incl. rows_167, ext20021/rows_20021.npz, ext50021/rows_50021.npz); rows_ext_5003_20000.npz 9a029988e2824b428e952df0d4a670f3f2a70341fa931a9b532947447b6009cf and rows_ext_5003_410000.npz c8cf8325086b4679ddfb05b911845acfbca33b778ae7ea55fb2f0a2ee92e88d7 equal link5's
+
+== 3. kept scripts rerun in the work folder (outputs in data/rerun_packaging/), compared with the kept json:
+pG_sweep.py 5003: 8 entries, kappa/unresolved/NMAX identical: True, max relative difference of lmin, lmin_halfrow, Qeta_lmin 0.0e+00
+pG_sweep.py 20021: 8 entries, kappa/unresolved/NMAX identical: True, max relative difference of lmin, lmin_halfrow, Qeta_lmin 0.0e+00
+pF_weight.py: 4 runs, max |difference| in log10 0.0e+00; log10 weight [113.654503]
+pcheck_mp.py: 8 points, max rel (float vs mpmath) 2.1e-11, max difference to the kept rel 2.1e-11
+pD5.py: 4 cases x 3 lowest eigenvalues x (row, half row), max relative difference 0.0e+00
+
+   pD5: real	1m2.802s
+   pF_weight: real	1m54.265s
+   pG_sweep_20021: real	1m37.504s
+   pG_sweep_5003: real	5m43.114s
+   pcheck_mp: real	0m25.209s
+
+pcheck_mp.py per point: kept json (written 11:54:37, class-level rows then at n = 12000: 11.6k - 11.7k float terms) vs rerun (class-level rows at n = 200000: 198.5k - 198.8k float terms; G_line drops terms below eps = 1e-12, which is the 1e-11):
+   5003   kept 3.92e-14  rerun 3.92e-14
+   20021  kept 2.98e-14  rerun 2.98e-14
+   50021  kept 3.03e-15  rerun 3.03e-15
+   1013   kept 1.51e-14  rerun 2.11e-11
+   1049   kept 4.74e-15  rerun 1.02e-11
+   1187   kept 1.21e-14  rerun 1.65e-11
+   1889   kept 6.41e-15  rerun 1.49e-12
+   ghat   kept 7.17e-14  rerun 7.17e-14
+
+check of that cause (one point, p = 1013, G(3.5 + 39.0746i), the n = 200000 row, pcore.G_line with its eps argument): eps = 1e-12 (the default of the kept script): 198843 terms, relative difference to mpmath 2.1e-11; eps = 1e-14: 198859 of 198860 terms, 1.3e-14; eps = 1e-16, 1e-20: 1.3e-14. The 1e-11 is the truncation of the Dirichlet series at an absolute 1e-12, not rounding; the half-row checks of the sweeps measure the larger cut effects (<= 5e-7 relative on lambda_min).
