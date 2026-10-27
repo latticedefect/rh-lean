@@ -4,6 +4,8 @@ Solutions by skeleton subtraction from the Stage 1/2 facts, driven by per-unit J
 Usage: gen.py <scratch> <source_root> <repo_root> <commit> --units unit2,unit3 [--wave N] [--only-new] [--solutions]
        gen.py <scratch> intake/raw/prove2me/<cluster> <repo_root> p2m --units unit6 [--only-new] [--solutions]   (a unit whose
             config says "source_kind": "p2m": per-declaration Prove2me copies; each header cites the node's submission id)
+       gen.py <scratch> intake/raw/openai_bridge/lean <repo_root> <commit> --units unit7 [--only-new] [--solutions]   (a unit whose
+            config says "source_kind": "oai": OpenAI's tree layout OAI/<Path>/<M>.lean; see the oai block below)
 
   --units   comma-separated list of scripts/pipeline/units/<unit>.json, merged in order (bundles of a later unit import
             those of an earlier one through the source module import closure; nodes may depend on earlier nodes)
@@ -235,6 +237,275 @@ if CFG[LAST].get('source_kind')=='p2m':
         print(len(sol_rep),'solutions written')
         for x in sol_rep: print(' ',x['id'],'| deps',len(x['node_deps']),'| kept decls',x['kept_decls'],'|',len([r for r in x['report'] if r.startswith('unreached')]),'dropped decls')
     json.dump({'unit':LAST,'wave':WAVE,'nodes':P_NODES,'bundles':PC['bundles']},open(S+'/gen_plan.json','w'),indent=1,ensure_ascii=False)
+    sys.exit(0)
+# ---------- OpenAI-shaped sources (a unit config with "source_kind": "oai"; unit 7). The brandt and p2m paths are untouched.
+# The source root holds OpenAI's tree layout `OAI/<Path>/<M>.lean` (rh-lean's intake mirror of openai-math/lean). Stage 1/2
+# (<scratch>/decl_graph.jsonl, used_mods.jsonl, sketch_info.OAI.<Path>.<M>.jsonl) were run in OpenAI's built tree with prefix
+# `OAI`, Stage 2 on the intake copies, so every offset is an offset into the intake file. Rules (each mechanical):
+# names `OAI.Bridge.X` / `OAI.X` -> `RH.X` (wrapper `namespace OAI` -> `namespace RH`, a leading `Bridge.` dropped from
+# namespace/end/open lines and from Stage 2 reference ranges); `field_renames` ({const: new last component}, through the
+# reference ranges, e.g. the unit-2 ASCII field `ι` -> `iota`); `external_bundles` (constants that already live in a frozen
+# rh-lean bundle: imported, never regenerated); per file, the module skeleton with every declaration not kept dropped, module
+# docstring, `/-! -/` section comments and `#print` lines dropped, empty namespace/section blocks removed, open tokens naming
+# a project namespace absent from the file's imports dropped (Mathlib namespaces kept, their front-door module imported);
+# every kept theorem is a node (no inline helpers); imports = exactly the bundles and node stubs the kept text uses (Stage 1
+# deps + Stage 2 refs) + the Mathlib modules of its constants (used-modules pass, filtered to the pin) (+ tactic front doors for
+# bundles and solutions); `proof_patches` and `mathlib_renames` (solutions only, reported per solution).
+if CFG[LAST].get('source_kind')=='oai':
+    assert len(UNITS)==1,'an oai unit is generated on its own (--units <unit>)'
+    OC=CFG[LAST]; OCOMMIT=UNIT_COMMIT[LAST]
+    OROOT=SRC if os.path.isabs(SRC) else os.path.join(REPO,SRC)
+    o_rows=[json.loads(l) for l in open(S+'/decl_graph.jsonl') if l.strip()]
+    o_by={r['userName']:r for r in o_rows}
+    o_used={}
+    for l in open(S+'/used_mods.jsonl'):
+        if l.strip(): u=json.loads(l); o_used[u['name']]=u
+    def o_map(n):
+        p=n.split('.'); assert p[0]=='OAI',n; p=p[1:]
+        if p and p[0]=='Bridge': p=p[1:]
+        return 'RH.'+'.'.join(p)
+    def o_maptext(t):
+        root=''
+        if t.startswith('_root_.'): root='_root_.'; t=t[len('_root_.'):]
+        if t.startswith('OAI.'): return root+o_map(t)
+        if t.startswith('Bridge.'): return root+t[len('Bridge.'):]
+        return None
+    def o_strip(ns):
+        for p in ('OAI.Bridge.','OAI.','Bridge.'):
+            if ns.startswith(p): return ns[len(p):]
+        return ns
+    O_ALL_NS=set()
+    for r in o_rows:
+        p=o_strip(r['userName']).split('.')
+        for i in range(1,len(p)): O_ALL_NS.add('.'.join(p[:i]))
+    o_text={}; o_facts={}; o_refs={}
+    def o_load(m):
+        if m in o_text: return
+        o_text[m]=open(os.path.join(OROOT,m.replace('.','/')+'.lean'),'rb').read()
+        fs=[];rs=[]
+        for l in open(f'{S}/sketch_info.{m}.jsonl'):
+            if l.strip(): f=json.loads(l); (fs if f['kind']=='decl' else rs).append(f)
+        o_facts[m]=fs; o_refs[m]=rs
+    def o_fact(n):
+        r=o_by[n]; m=r['module']; o_load(m)
+        g=[f for f in o_facts[m] if f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]
+        assert len(g)==1,(n,len(g)); return g[0]
+    def o_rows_in(m,f): return [r for r in o_rows if r['module']==m and r['startLine']>0 and f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]
+    def o_refs_in(n):
+        f=o_fact(n); m=o_by[n]['module']
+        return {rf['const'] for rf in o_refs[m] if f['declStart']['offset']<=rf['start']['offset'] and rf['end']['offset']<=f['declEnd']['offset']}-{n}
+    # bundles and nodes
+    O_C2B={}
+    for b,v in OC['bundles'].items():
+        for n in v['names']:
+            for r in o_rows_in(v['module'],o_fact(n)): O_C2B[r['userName']]=b
+    for b,v in OC.get('external_bundles',{}).items():
+        assert os.path.exists(os.path.join(REPO,'Definitions',b+'.lean')),('external bundle missing',b)
+        for r in o_rows:
+            if any(r['userName']==p or r['userName'].startswith(p+'.') for p in v['prefixes']): O_C2B[r['userName']]=b
+    O_NODES=[v for v in OC['nodes'] if WAVE is None or v.get('wave',1)<=WAVE]
+    O_NODE={v['src']:v for v in OC['nodes']}
+    for v in OC['nodes']: assert o_map(v['src'])==v['rh'],(v['src'],o_map(v['src']),v['rh'])
+    O_FIELD=OC.get('field_renames',{})
+    O_ML=OC.get('mathlib_renames',{})
+    O_TACTICS=['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring','Mathlib.Tactic.Positivity','Mathlib.Tactic.LinearCombination','Mathlib.Tactic.FieldSimp']
+    O_NS_IMPORT={'Filter':'Mathlib.Order.Filter.Basic','Topology':'Mathlib.Topology.Defs.Filter','Complex':'Mathlib.Data.Complex.Basic',
+                 'Real':'Mathlib.Data.Real.Basic','Matrix':'Mathlib.Data.Matrix.Basic','Set':'Mathlib.Data.Set.Defs','BigOperators':'Mathlib.Algebra.BigOperators.Basic'}
+    def o_mexists(m): return os.path.exists(os.path.join(PIN_MATHLIB,m.replace('.','/')+'.lean'))
+    o_unmapped=set()
+    def o_mathlib(consts,with_values,with_tactics):
+        mods=set()
+        for c in consts:
+            u=o_used.get(c)
+            if u: mods|=set(u['typeMods'])|(set(u['valueMods']) if with_values else set())
+        keep=set()
+        for m in mods:
+            if not m.startswith('Mathlib.') or m.startswith('Mathlib.Tactic'): continue
+            if o_mexists(m): keep.add(m)
+            else: o_unmapped.add(m)
+        keep=sorted(keep)
+        if any(m.startswith('Mathlib.Analysis') for m in keep):
+            keep=[m for m in keep if not m.startswith(('Mathlib.Algebra.Group.','Mathlib.Algebra.Ring.','Mathlib.Order.Defs','Mathlib.Order.Basic','Mathlib.Data.Nat.','Mathlib.Data.Int.','Mathlib.Logic.'))]
+        return keep+(O_TACTICS if with_tactics else [])
+    def o_ns_in_text(t):
+        out=set(); stack=[]
+        for ln in t.split('\n'):
+            mm=re.match(r'^namespace (\S+)\s*$',ln); me=re.match(r'^end(?:\s+(\S+))?\s*$',ln); ms=re.match(r'^(noncomputable )?section\b',ln)
+            if mm:
+                nm=mm.group(1)
+                if nm in ('RH','OAI'): stack.append(None); continue
+                stack.append(o_strip(nm)); p='.'.join(x for x in stack if x).split('.')
+                for i in range(1,len(p)+1): out.add('.'.join(p[:i]))
+            elif ms: stack.append(None)
+            elif me and stack: stack.pop()
+        return out
+    def o_body_start(b):
+        t=b.decode('utf-8'); imps=[x for x in t.split('\n') if x.startswith('import ')]
+        i=max(t.find(x)+len(x) for x in imps); j=t.find('/-!',i)
+        if j!=-1 and t[i:j].strip()=='': i=t.find('-/',j)+2
+        return len(t[:i].encode('utf-8'))
+    def o_decl_text(m,f,mode,label=None,newname=None):
+        b=o_text[m]; s=f['declStart']['offset']; e=f['declEnd']['offset']
+        end=f['valStart']['offset'] if mode=='stub' else e
+        seg=b[s:end]; edits={}
+        for r in o_refs[m]:
+            a,z=r['start']['offset'],r['end']['offset']
+            if not (s<=a and z<=end): continue
+            t=b[a:z].decode('utf-8')
+            if r['const'] in O_FIELD:
+                old=r['const'].split('.')[-1]; assert t.endswith(old),(r['const'],t)
+                edits[(a-s,z-s)]=(t[:-len(old)]+O_FIELD[r['const']]).encode(); continue
+            mt=o_maptext(t)
+            if mt: edits[(a-s,z-s)]=mt.encode()
+        if newname:
+            bind=[r for r in o_refs[m] if r['const']==newname[0] and s<=r['start']['offset']<f['valStart']['offset']]
+            assert len(bind)==1,(newname,len(bind))
+            edits[(bind[0]['start']['offset']-s,bind[0]['end']['offset']-s)]=newname[1].encode()
+        edits=[(a,z,rep) for (a,z),rep in edits.items()]
+        if mode=='stub':
+            if f['docstring']: cut=f['docstring']['end']['offset']-s; ins='\n@[blueprint "'+label+'"]'
+            else: cut=0; ins='@[blueprint "'+label+'"]\n'
+            assert not seg[cut:].lstrip().startswith(b'@['),('attribute merge not implemented',m,label)
+            edits.append((cut,cut,ins.encode()))
+        for a,z,rep in sorted(edits,key=lambda x:(x[0],x[1]),reverse=True): seg=seg[:a]+rep+seg[z:]
+        out=seg.decode('utf-8')
+        if mode=='stub': out=out.rstrip()+' := by sorry\n'
+        return out
+    def o_skeleton(m,keep,mode,avail,label=None,newname=None):
+        o_load(m); b=o_text[m]; pos=o_body_start(b); out=b''
+        for f in sorted(o_facts[m],key=lambda f:f['declStart']['offset']):
+            s,e=f['declStart']['offset'],f['declEnd']['offset']
+            if s<pos: continue
+            out+=b[pos:s]
+            if any(f is k for k in keep): out+=o_decl_text(m,f,mode,label,newname).encode()
+            pos=e
+        out+=b[pos:]
+        t=re.sub(r'/-!.*?-/','',out.decode('utf-8'),flags=re.S)
+        lines=[]
+        for ln in t.split('\n'):
+            if ln.startswith('#'): continue
+            ln=re.sub(r'^namespace OAI$','namespace RH',ln); ln=re.sub(r'^end OAI$','end RH',ln)
+            ln=re.sub(r'^(namespace|end) (?:OAI\.)?(?:Bridge\.)?',r'\1 ',ln) if re.match(r'^(namespace|end) (OAI\.|Bridge\.)',ln) else ln
+            if ln.startswith('open '):
+                toks=ln[len('open '):].split(); suffix=''
+                if toks and toks[-1]=='in': suffix=' in'; toks=toks[:-1]
+                sc=bool(toks) and toks[0]=='scoped'
+                if sc: toks=toks[1:]
+                toks=[o_strip(x) for x in toks]
+                toks=[x for x in toks if x in O_NS_IMPORT or not (x in O_ALL_NS and x not in avail)]
+                if not toks: continue
+                ln='open '+('scoped ' if sc else '')+' '.join(toks)+suffix
+            lines.append(ln)
+        t='\n'.join(lines)
+        changed=True
+        while changed:
+            changed=False; ls=t.split('\n'); i=0
+            while i<len(ls):
+                mm=re.match(r'^(namespace|section|noncomputable section)\b',ls[i])
+                if mm:
+                    depth=0; j=None
+                    for k in range(i,len(ls)):
+                        if re.match(r'^(namespace|section|noncomputable section)\b',ls[k]): depth+=1
+                        elif re.match(r'^end\b',ls[k]):
+                            depth-=1
+                            if depth==0: j=k; break
+                    if j is not None and all(re.match(r'^(\s*$|open\b|variable\b|omit\b|include\b)',x) for x in ls[i+1:j]):
+                        del ls[i:j+1]; changed=True; t='\n'.join(ls); break
+                i+=1
+        t=re.sub(r'\n{3,}','\n\n',t)
+        return t.strip('\n')+'\n'
+    def o_ns_imports(body):
+        out=set()
+        for ln in body.split('\n'):
+            if ln.startswith('open '):
+                for tok in ln[len('open '):].replace('scoped ','').split():
+                    if tok in O_NS_IMPORT and o_mexists(O_NS_IMPORT[tok]): out.add(O_NS_IMPORT[tok])
+        return out
+    def o_file_ns(rel): return o_ns_in_text(open(os.path.join(REPO,rel),encoding='utf-8').read())
+    def o_hdr(m,lines,extra=''):
+        return (f"-- GENERATED from openai-math/lean/{m.replace('.','/')}.lean @ {OCOMMIT}{extra}\n"
+                f"-- (intake copy {OC['source_root']}/{m.replace('.','/')}.lean, byte-identical to the source at that commit)\n"
+                +''.join('-- '+l+'\n' for l in lines)+
+                f"-- Generator: scripts/pipeline/gen.py (source_kind oai); config scripts/pipeline/units/{LAST}.json (gen.py --units {LAST}"+
+                (f" --wave {WAVE}" if WAVE is not None else '')+").\n"
+                "-- Renaming: `OAI.Bridge.` -> `RH.` (wrapper `namespace OAI` -> `namespace RH`, `Bridge.` dropped)"+
+                (', fields '+', '.join(f"`{k.split('.')[-1]}` -> `{v}`" for k,v in O_FIELD.items()) if O_FIELD else '')+
+                "; Mathlib imports = the modules of the kept constants (filtered to 0df444a).\n"
+                "-- Module docstring, section comments and `#print axioms` lines dropped. Do not edit; regenerate.\n")
+    o_written=[]; o_kept_differs=[]
+    def o_write(rel,s):
+        p=os.path.join(REPO,rel)
+        if os.path.exists(p) and ('--only-new' in sys.argv or ('--solutions' in sys.argv and rel.startswith(('Theorems/','Definitions/')))):
+            if open(p,encoding='utf-8').read()!=s: o_kept_differs.append(rel)
+            return
+        os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); o_written.append(rel)
+    def o_classify(n,deps,own_bundle=None):
+        bs=set(); ts=set()
+        for d in deps:
+            if d==n: continue
+            if d in O_C2B:
+                if O_C2B[d]!=own_bundle: bs.add(O_C2B[d])
+            elif d in O_NODE: ts.add(O_NODE[d]['rh'].replace('.','_'))
+            elif d in o_by and o_by[d]['startLine']>0: raise SystemExit(f'{n}: uses {d}, which is neither in a bundle nor a node')
+        return bs,ts
+    BORDER=list(OC['bundles'])+list(OC.get('external_bundles',{}))
+    def o_bsort(bs): return sorted(bs,key=BORDER.index)
+    # --- bundles
+    for b,v in OC['bundles'].items():
+        m=v['module']; fs=[]
+        for n in v['names']:
+            f=o_fact(n)
+            if not any(f is x for x in fs): fs.append(f)
+        consts=[r['userName'] for f in fs for r in o_rows_in(m,f)]
+        deps=set()
+        for c in consts: deps|=set(o_by[c]['typeDeps'])|set(o_by[c]['valueDeps'])|o_refs_in(c)
+        bs,ts=o_classify(b,deps,own_bundle=b)
+        if ts: raise SystemExit(f'J2 REFUSED: bundle {b} cites theorem(s) {sorted(ts)}')
+        avail=set().union(set(),*[o_file_ns(f'Definitions/{x}.lean') for x in bs])
+        body=o_skeleton(m,fs,'def',avail|o_ns_in_text(o_text[m].decode('utf-8')))
+        imps=[f'Definitions.{x}' for x in o_bsort(bs)]+sorted(set(o_mathlib(consts,True,True))|o_ns_imports(body))
+        o_write(f'Definitions/{b}.lean',o_hdr(m,[f"Def bundle {b}: "+', '.join(n.split('.')[-1] for n in v['names'])+'.'])+'\n'.join('import '+x for x in imps)+'\n\n'+body)
+    # --- statement stubs
+    for v in O_NODES:
+        n=v['src']; m=o_by[n]['module']; f=o_fact(n)
+        # the statement's own references only (refs before the value)
+        deps=set(o_by[n]['typeDeps'])|{rf['const'] for rf in o_refs[m] if f['declStart']['offset']<=rf['start']['offset'] and rf['end']['offset']<=f['valStart']['offset']}
+        bs,ts=o_classify(n,deps)
+        if ts: raise SystemExit(f'{n}: statement cites node theorem(s) {sorted(ts)} (Thm -> Thm not implemented for oai)')
+        avail=set().union(set(),*[o_file_ns(f'Definitions/{x}.lean') for x in bs])|o_ns_in_text(o_text[m].decode('utf-8'))
+        body=o_skeleton(m,[f],'stub',avail,label=v['label'])
+        imps=['Architect']+[f'Definitions.{x}' for x in o_bsort(bs)]+sorted(set(o_mathlib([n],False,False))|o_ns_imports(body))
+        o_write(f"Theorems/Thm_{v['rh'].replace('.','_')}.lean",o_hdr(m,[f"statement stub of {n} as {v['rh']} (proof cut at `:=`, `by sorry`); `@[blueprint \"{v['label']}\"]` inserted."])+'\n'.join('import '+x for x in imps)+'\n\n'+body)
+    print(len(o_written),'files written'); print('\n'.join('  + '+w for w in o_written))
+    print('existing files kept although regeneration differs:',len(o_kept_differs)); print('\n'.join('  ~ '+w for w in o_kept_differs))
+    # --- solutions (Gate B half): the node's declaration with its proof, renamed `_root_.P2MW.S_<id>.solution`
+    if '--solutions' in sys.argv:
+        ML_O=re.compile(r"(?<![\w.'])("+'|'.join(re.escape(k) for k in sorted(O_ML,key=len,reverse=True))+r")(?![\w'])") if O_ML else None
+        sol_rep=[]
+        for v in O_NODES:
+            n=v['src']; m=o_by[n]['module']; f=o_fact(n); nid=v['rh'].replace('.','_'); rep=[]
+            deps=set(o_by[n]['typeDeps'])|set(o_by[n]['valueDeps'])|o_refs_in(n)
+            bs,ts=o_classify(n,deps)
+            assert nid not in ts,('a solution importing its own statement',nid)
+            avail=set().union(set(),*[o_file_ns(f'Definitions/{x}.lean') for x in bs],*[o_file_ns(f'Theorems/Thm_{x}.lean') for x in ts])|o_ns_in_text(o_text[m].decode('utf-8'))
+            body=o_skeleton(m,[f],'sol',avail,newname=(n,'_root_.P2MW.S_'+nid+'.solution'))
+            if ML_O is not None:
+                hits=ML_O.findall(body)
+                if hits:
+                    body=ML_O.sub(lambda mm:O_ML[mm.group(1)]['to'],body); rep+=[f'rename {h} -> {O_ML[h]["to"]}' for h in sorted(set(hits))]
+            for k in OC.get('proof_patches',{}).get(n,[]):
+                assert body.count(k['old'])==1,('proof patch does not apply exactly once',n,k['name']); body=body.replace(k['old'],k['new']); rep.append('proof patch '+k['name'])
+            imps=[f'Definitions.{x}' for x in o_bsort(bs)]+[f'Theorems.Thm_{x}' for x in sorted(ts)]+sorted(set(o_mathlib([n],True,True))|o_ns_imports(body))
+            hdr=o_hdr(m,[f"by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed; the node is `_root_.P2MW.S_{nid}.solution`;",
+                         f"node dependencies imported as their Theorems/ stubs: {sorted(ts)}."+(f' Recorded repairs: {rep}.' if rep else '')],extra=f' :: {n}')
+            rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
+            os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(hdr+'\n'.join('import '+x for x in imps)+'\n\n'+body)
+            sol_rep.append({'id':nid,'node_deps':sorted(ts),'bundles':o_bsort(bs),'report':rep})
+        json.dump(sol_rep,open(S+'/gen_solutions.json','w'),indent=1,ensure_ascii=False)
+        print(len(sol_rep),'solutions written')
+        for x in sol_rep: print(' ',x['id'],'| deps',x['node_deps'],'|',x['report'])
+    print('unmapped Mathlib modules (dropped):',sorted(o_unmapped))
+    json.dump({'unit':LAST,'wave':WAVE,'nodes':O_NODES,'bundles':OC['bundles']},open(S+'/gen_plan.json','w'),indent=1,ensure_ascii=False)
     sys.exit(0)
 BUNDLES=collections.OrderedDict(); BUNIT={}; BWAVE={}
 NODES=[]; NUNIT={}; NWAVE={}

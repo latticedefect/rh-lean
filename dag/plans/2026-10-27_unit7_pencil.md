@@ -118,3 +118,21 @@ file's imports dropped), Stage 2 reference ranges rewritten (`OAI.Bridge.` → `
 docstrings, `/-! -/` section comments and `#print axioms` lines dropped, Mathlib imports computed from the used-modules pass
 and filtered to the pin, `@[blueprint]` before each statement, header `-- GENERATED from openai-math/lean/OAI/Bridge/<M>.lean
 @ d95f025cd`.
+
+## 6. The 0-difference check (gen.py before/after the oai block)
+
+The change is a pure insertion (271 lines, `git diff` has no deleted line): the usage docstring gains two lines and the
+`"source_kind": "oai"` block sits between the p2m block's `sys.exit(0)` and the brandt path, guarded by the config's
+`source_kind` (no unit 2/3/6 config has `oai`) and ending in `sys.exit(0)`. Run: `gen.py` at HEAD (`git show HEAD:…`) and
+the new `gen.py`, each in its own scratch copy of `Theorems/ Definitions/ Solutions/ scripts/pipeline/units/` (`.lake`
+symlinked for the pin check), on the Stage 1/2 data kept from the original runs, with `--only-new --solutions`:
+
+| run | inputs | old vs new: stdout | old vs new: every file in the tree | new vs committed |
+|---|---|---|---|---|
+| unit 2 | `--units unit2`, brandt_bridge `git archive 677706748`, scratch `unit2/` | identical | identical | 51 written solutions differ in the header only (the committed unit-2 files predate the `-- Generator:` line) plus 1 beyond the header (`S_RH_CMStrip_StripLevel_F_differentiableOn`: a unit-2-only run inlines helpers that unit 3 later promoted to nodes; the committed file is the units 2+3 output; the old generator gives the same bytes); 0 Theorems/Definitions differ |
+| units 2+3 | `--units unit2,unit3`, brandt_bridge `git archive 406163015`, scratch `unit3/` | identical | identical | 126 written solutions differ only in the `-- Generator:` header line (committed with `--wave N`); 15 Theorems/Definitions "kept although regeneration differs" (pre-existing, same with the old generator) |
+| unit 6 | `--units unit6` (p2m), `intake/processed/prove2me/bessel`, scratch `bessel/stage/` | identical | identical | 0 files differ (byte-identical) |
+
+So the generator change moves nothing: every output of units 2, 3, 6 is byte-identical before and after it. The
+differences against the committed tree are the generator's pre-existing header/wave drift, reproduced bit for bit by the
+old generator; no committed file was touched. Scripts and outputs: session scratchpad `unit7/zerodiff/`.

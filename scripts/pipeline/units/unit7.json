@@ -1,0 +1,281 @@
+{
+ "unit": "unit7",
+ "source_kind": "oai",
+ "source_root": "intake/raw/openai_bridge/lean",
+ "source_label": "openai-math",
+ "source_commit": "d95f025cd",
+ "source_env": "Lean v4.34.1 / Mathlib d13f23b7 (OpenAI's tree); target Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+ "bundles": {
+  "Def_RH_PhotonRenorm_HeckePoly": {
+   "module": "OAI.Bridge.PhotonRenorm",
+   "names": [
+    "OAI.Bridge.PhotonRenorm.heckePoly",
+    "OAI.Bridge.PhotonRenorm.photonPoly"
+   ],
+   "wave": 1
+  },
+  "Def_RH_LeeYangPrimes_Sites": {
+   "module": "OAI.Bridge.LeeYangPrimes",
+   "names": [
+    "OAI.Bridge.LeeYangPrimes.LeeYang",
+    "OAI.Bridge.LeeYangPrimes.fugacity"
+   ],
+   "wave": 1
+  },
+  "Def_RH_WilsonPencil_Pencil": {
+   "module": "OAI.Bridge.WilsonPencil",
+   "names": [
+    "OAI.Bridge.WilsonPencil.pencil",
+    "OAI.Bridge.WilsonPencil.T",
+    "OAI.Bridge.WilsonPencil.M"
+   ],
+   "wave": 1
+  }
+ },
+ "external_bundles": {
+  "Def_RH_CMWindow_Level": {
+   "prefixes": [
+    "OAI.Bridge.CMWindow.Level"
+   ],
+   "why": "OpenAI's CMWindow.Level (CMWindow.lean:41-56, with coeff) is the text of rh-lean's frozen bundle (brandt Level.lean @ 677706748) except the field name ι, spelled iota there (unit-2 ASCII rename); imported, never regenerated"
+  }
+ },
+ "field_renames": {
+  "OAI.Bridge.CMWindow.Level.ι": "iota"
+ },
+ "mathlib_renames": {
+  "ite_eq_left": {
+   "to": "if_pos",
+   "why": "absent at 0df444a, same signature (unit-4 tail plan §7)"
+  },
+  "ite_eq_right": {
+   "to": "if_neg",
+   "why": "absent at 0df444a, same signature (unit-4 tail plan §7)"
+  },
+  "ite_eq_left_of_eq_true": {
+   "to": "ite_cond_eq_true",
+   "why": "absent at 0df444a (unit-4 tail plan §7)"
+  },
+  "ite_eq_right_of_eq_false": {
+   "to": "ite_cond_eq_false",
+   "why": "absent at 0df444a (unit-4 tail plan §7)"
+  }
+ },
+ "proof_patches": {},
+ "nodes": [
+  {
+   "N": 1,
+   "src": "OAI.Bridge.PhotonRenorm.quad_ne_zero",
+   "rh": "RH.PhotonRenorm.quad_ne_zero",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:photonrenorm-quad-ne-zero",
+   "deps": []
+  },
+  {
+   "N": 2,
+   "src": "OAI.Bridge.PhotonRenorm.photonPoly_eq",
+   "rh": "RH.PhotonRenorm.photonPoly_eq",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:photonrenorm-photonpoly-eq",
+   "deps": []
+  },
+  {
+   "N": 3,
+   "src": "OAI.Bridge.GraphRH.deligne_sq_le",
+   "rh": "RH.GraphRH.deligne_sq_le",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:graphrh-deligne-sq-le",
+   "deps": []
+  },
+  {
+   "N": 4,
+   "src": "OAI.Bridge.LeeYangPrimes.norm_fugacity",
+   "rh": "RH.LeeYangPrimes.norm_fugacity",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:leeyangprimes-norm-fugacity",
+   "deps": []
+  },
+  {
+   "N": 5,
+   "src": "OAI.Bridge.LeeYangPrimes.site_eq_heckePoly",
+   "rh": "RH.LeeYangPrimes.site_eq_heckePoly",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:leeyangprimes-site-eq-heckepoly",
+   "deps": []
+  },
+  {
+   "N": 6,
+   "src": "OAI.Bridge.WilsonPencil.kernel_minus",
+   "rh": "RH.WilsonPencil.kernel_minus",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-kernel-minus",
+   "deps": []
+  },
+  {
+   "N": 7,
+   "src": "OAI.Bridge.WilsonPencil.kernel_plus",
+   "rh": "RH.WilsonPencil.kernel_plus",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-kernel-plus",
+   "deps": []
+  },
+  {
+   "N": 8,
+   "src": "OAI.Bridge.WilsonPencil.pencil_eq_heckePoly",
+   "rh": "RH.WilsonPencil.pencil_eq_heckePoly",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-pencil-eq-heckepoly",
+   "deps": []
+  },
+  {
+   "N": 9,
+   "src": "OAI.Bridge.WilsonPencil.pencil_massless",
+   "rh": "RH.WilsonPencil.pencil_massless",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-pencil-massless",
+   "deps": []
+  },
+  {
+   "N": 10,
+   "src": "OAI.Bridge.WilsonPencil.transfer_metric",
+   "rh": "RH.WilsonPencil.transfer_metric",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-transfer-metric",
+   "deps": []
+  },
+  {
+   "N": 11,
+   "src": "OAI.Bridge.WilsonPencil.det_metric",
+   "rh": "RH.WilsonPencil.det_metric",
+   "level": 0,
+   "wave": 1,
+   "label": "thm:wilsonpencil-det-metric",
+   "deps": []
+  },
+  {
+   "N": 12,
+   "src": "OAI.Bridge.PhotonRenorm.heckePoly_ne_zero",
+   "rh": "RH.PhotonRenorm.heckePoly_ne_zero",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:photonrenorm-heckepoly-ne-zero",
+   "deps": [
+    "RH.PhotonRenorm.quad_ne_zero"
+   ]
+  },
+  {
+   "N": 13,
+   "src": "OAI.Bridge.LeeYangPrimes.site",
+   "rh": "RH.LeeYangPrimes.site",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:leeyangprimes-site",
+   "deps": [
+    "RH.PhotonRenorm.quad_ne_zero"
+   ]
+  },
+  {
+   "N": 14,
+   "src": "OAI.Bridge.LeeYangPrimes.norm_fugacity_lt_one",
+   "rh": "RH.LeeYangPrimes.norm_fugacity_lt_one",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:leeyangprimes-norm-fugacity-lt-one",
+   "deps": [
+    "RH.LeeYangPrimes.norm_fugacity"
+   ]
+  },
+  {
+   "N": 15,
+   "src": "OAI.Bridge.WilsonPencil.pencil_massless_photonPoly",
+   "rh": "RH.WilsonPencil.pencil_massless_photonPoly",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:wilsonpencil-pencil-massless-photonpoly",
+   "deps": [
+    "RH.WilsonPencil.pencil_massless",
+    "RH.PhotonRenorm.photonPoly_eq"
+   ]
+  },
+  {
+   "N": 16,
+   "src": "OAI.Bridge.WilsonPencil.photon_metric_indefinite",
+   "rh": "RH.WilsonPencil.photon_metric_indefinite",
+   "level": 1,
+   "wave": 1,
+   "label": "thm:wilsonpencil-photon-metric-indefinite",
+   "deps": [
+    "RH.WilsonPencil.det_metric"
+   ]
+  },
+  {
+   "N": 17,
+   "src": "OAI.Bridge.WilsonPencil.ramanujan_of_metric",
+   "rh": "RH.WilsonPencil.ramanujan_of_metric",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:wilsonpencil-ramanujan-of-metric",
+   "deps": [
+    "RH.WilsonPencil.det_metric",
+    "RH.PhotonRenorm.heckePoly_ne_zero"
+   ]
+  },
+  {
+   "N": 18,
+   "src": "OAI.Bridge.LeeYangPrimes.prod_sites",
+   "rh": "RH.LeeYangPrimes.prod_sites",
+   "level": 2,
+   "wave": 1,
+   "label": "thm:leeyangprimes-prod-sites",
+   "deps": [
+    "RH.LeeYangPrimes.site"
+   ]
+  },
+  {
+   "N": 19,
+   "src": "OAI.Bridge.LeeYangPrimes.euler_sites_nonzero",
+   "rh": "RH.LeeYangPrimes.euler_sites_nonzero",
+   "level": 3,
+   "wave": 1,
+   "label": "thm:leeyangprimes-euler-sites-nonzero",
+   "deps": [
+    "RH.LeeYangPrimes.prod_sites",
+    "RH.LeeYangPrimes.norm_fugacity_lt_one",
+    "RH.LeeYangPrimes.site_eq_heckePoly"
+   ]
+  },
+  {
+   "N": 20,
+   "src": "OAI.Bridge.LeeYangPrimes.level_sites_nonzero",
+   "rh": "RH.LeeYangPrimes.level_sites_nonzero",
+   "level": 4,
+   "wave": 1,
+   "label": "thm:leeyangprimes-level-sites-nonzero",
+   "deps": [
+    "RH.GraphRH.deligne_sq_le",
+    "RH.LeeYangPrimes.euler_sites_nonzero"
+   ]
+  },
+  {
+   "N": 21,
+   "src": "OAI.Bridge.LeeYangPrimes.level_euler_sites_nonzero",
+   "rh": "RH.LeeYangPrimes.level_euler_sites_nonzero",
+   "level": 5,
+   "wave": 1,
+   "label": "thm:leeyangprimes-level-euler-sites-nonzero",
+   "deps": [
+    "RH.LeeYangPrimes.level_sites_nonzero"
+   ]
+  }
+ ]
+}
