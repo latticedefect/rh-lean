@@ -784,12 +784,17 @@ the pencil carries across primes).
 
 ---
 
+**H84 (added 2026-10-26 on Tom's "is the far left windows just 2 and 3" and "write it up in the notes unless you can find something else that connects"; the orchestrator's reading, written before the test).**
+The far-left zeros of Λ_S that make the window form indefinite (`dual_remainder`, 2026-10-25: 34 zeros at 5003, Re s ∈ [−18, −3], heights 78–3400; the one at −12.20 + 145.6i weighs 8e13 on the cosine span) are not the Ward zeros at 2 and 3; they are the mirror of the dual function's zeros at Re w ∈ [5, 20], and for large Re w the dual series Σ D(n)n^{−w} is dominated by its first terms past the window, which the ideal-count law gives: D(n) = 2·r_K(108n − p) for 108n < 2p (`gross_waldspurger` I5). Prediction: the far zeros are the zeros of the Dirichlet series of the ideal counts of 108n − p, at Re w ≈ N₀·log|D(n+1)/D(n)| with height spacing ≈ 2πN₀; they scale with N₀ = ⌊p/108⌋ + 1, so the obstruction marches left linearly in p and its window weights grow. Test as in §0.4 item 10.
+Status: **UNTESTED**.
+Bears on: §0.4 items 7 and 10; `dual_remainder` (the obstruction), H78 (I5), H82 (the balance), R10.
+
 ## Counts
 
-82 hints (H1–H76, H78–H83; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted).
+83 hints (H1–H76, H78–H84; H77 is the orchestrator's note after this block and is not counted), plus 6 standing method instructions (M1–M6, not counted).
 Recounted by script 2026-10-26 after the merge of that day's runs (C1 `kappa_resonance`, C2 `ward_identity`, `sector_split`, C3 `fricke_parity`, C5 `gross_waldspurger`,
 C4 `front_law`, then `shell_lattice`: H80 moved, H81 added, then `w_in_strip`: H82 added, and then `diagonal_shells`: H83 added) against the first "- Status: **X**" word of every entry; a later "Status (added …)" line gives the run.
-- **UNTESTED: 19** — H4, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H76, H78, H79, H81, H82, H83 (H81 added by `shell_lattice`, H82 by `w_in_strip`, H83 by `diagonal_shells`; H80, which was added after the merge, moved to TOUCHED by `shell_lattice`). (Moved out since the first count: H16 by C1 `kappa_resonance`,
+- **UNTESTED: 20** — H4, H12, H13, H23, H28, H29, H30, H37, H41, H45, H49, H50, H54, H76, H78, H79, H81, H82, H83, H84 (H81 added by `shell_lattice`, H82 by `w_in_strip`, H83 by `diagonal_shells`, H84 by the orchestrator after the merge on the far-left zeros; H80, which was added after the merge, moved to TOUCHED by `shell_lattice`). (Moved out since the first count: H16 by C1 `kappa_resonance`,
   H22 by C2 `ward_identity`, H2 by `sector_split` and `front_law`, H35 by `sector_split` and `fricke_parity`, H58 by `gross_waldspurger`, H11 by `front_law`; H78 and H79
   entered. H23 is addressed by the `ward_identity` §8 entry, item (3), but its entry carries no run line; left as written.)
 - **TOUCHED: 58** — of these, 9 are "partial", with an untested core named in the entry: H2 (the growth law of the level's front in p, answered NEG for HB + pinning by
