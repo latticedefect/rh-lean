@@ -1,0 +1,6 @@
+p=1013 N=9 N1=10 NMAX=200000 X=2.5 rows loaded 0.1s
+p= 1013 own4 a=0.5493 oscos | Q^(2.5)_OS inertia (8, 0, 8) lmin -1.33 lmax 0.3865 (half row -1.33) | OS+ (6, 0, 10) OS- (7, 0, 9) | Q_eta_OS (0, 6, 10) lmin -1.254 | Weil QX (16, 0, 0) lmin 3.144 | arch (0, 6, 10) Gamma (1, 15, 0) comb (0, 16, 0) dual (8, 0, 8) | 284s
+p= 1013 own4 a=0.5493 ossites | Q^(2.5)_OS inertia (3, 0, 3) lmin -1.171 lmax 0.3534 (half row -1.171) | OS+ (1, 0, 5) OS- (3, 0, 3) | Q_eta_OS (0, 0, 6) lmin -1.063 | Weil QX (6, 0, 0) lmin 3.282 | arch (0, 0, 6) Gamma (1, 5, 0) comb (0, 6, 0) dual (3, 0, 3) | 305s
+p= 1013 own2 a=1.0986 oscos | Q^(2.5)_OS inertia (7, 0, 9) lmin -1.664 lmax 1.695 (half row -1.664) | OS+ (5, 0, 11) OS- (7, 0, 9) | Q_eta_OS (4, 0, 12) lmin -1.237 | Weil QX (16, 0, 0) lmin 1.673 | arch (0, 6, 10) Gamma (1, 15, 0) comb (4, 9, 3) dual (7, 0, 9) | 440s
+p= 1013 own2 a=1.0986 ossites | Q^(2.5)_OS inertia (3, 0, 3) lmin -1.025 lmax 0.7428 (half row -1.025) | OS+ (1, 0, 5) OS- (3, 0, 3) | Q_eta_OS (1, 0, 5) lmin -1.054 | Weil QX (6, 0, 0) lmin 1.82 | arch (0, 0, 6) Gamma (1, 5, 0) comb (2, 2, 2) dual (3, 0, 3) | 460s
+done 460s
