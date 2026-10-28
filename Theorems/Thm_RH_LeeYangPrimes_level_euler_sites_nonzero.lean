@@ -5,6 +5,8 @@
 -- Renaming: `OAI.Bridge.` -> `RH.` (wrapper `namespace OAI` -> `namespace RH`, `Bridge.` dropped), fields `ι` -> `iota`; Mathlib imports = the modules of the kept constants (filtered to 0df444a).
 -- Module docstring, section comments and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LeeYangPrimes_level_euler_sites_nonzero
 import Definitions.Def_RH_PhotonRenorm_HeckePoly
 import Definitions.Def_RH_CMWindow_Level
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -32,7 +34,7 @@ open PhotonRenorm
 At one prime this is `GraphRH.level_graphRH`. -/
 @[blueprint "thm:leeyangprimes-level-euler-sites-nonzero"]
 theorem level_euler_sites_nonzero (L : CMWindow.Level) (F : Finset ℕ) (hF : ∀ p ∈ F, p.Prime)
-    {s : ℂ} (hs : 1 / 2 < s.re) : ∏ f, ∏ p ∈ F, heckePoly (L.lam f p) p s ≠ 0 := by sorry
+    {s : ℂ} (hs : 1 / 2 < s.re) : ∏ f, ∏ p ∈ F, heckePoly (L.lam f p) p s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_LeeYangPrimes_level_euler_sites_nonzero.solution
 
 end LeeYangPrimes
 

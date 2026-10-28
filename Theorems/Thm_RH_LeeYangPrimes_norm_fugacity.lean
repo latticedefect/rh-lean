@@ -5,6 +5,8 @@
 -- Renaming: `OAI.Bridge.` -> `RH.` (wrapper `namespace OAI` -> `namespace RH`, `Bridge.` dropped), fields `ι` -> `iota`; Mathlib imports = the modules of the kept constants (filtered to 0df444a).
 -- Module docstring, section comments and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LeeYangPrimes_norm_fugacity
 import Definitions.Def_RH_LeeYangPrimes_Sites
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Normed.Group.Defs
@@ -23,7 +25,7 @@ namespace LeeYangPrimes
 
 @[blueprint "thm:leeyangprimes-norm-fugacity"]
 theorem norm_fugacity {p : ℕ} (hp : 0 < p) (s : ℂ) :
-    ‖fugacity p s‖ = (p : ℝ) ^ ((1 / 2 : ℝ) - s.re) := by sorry
+    ‖fugacity p s‖ = (p : ℝ) ^ ((1 / 2 : ℝ) - s.re) := by p2m_exact_reverting @P2MW.S_RH_LeeYangPrimes_norm_fugacity.solution
 
 end LeeYangPrimes
 

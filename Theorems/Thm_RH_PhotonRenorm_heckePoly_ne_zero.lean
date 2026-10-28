@@ -5,6 +5,8 @@
 -- Renaming: `OAI.Bridge.` -> `RH.` (wrapper `namespace OAI` -> `namespace RH`, `Bridge.` dropped), fields `ι` -> `iota`; Mathlib imports = the modules of the kept constants (filtered to 0df444a).
 -- Module docstring, section comments and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonRenorm_heckePoly_ne_zero
 import Definitions.Def_RH_PhotonRenorm_HeckePoly
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Cast.Defs
@@ -23,7 +25,7 @@ namespace PhotonRenorm
 /-- **Ramanujan local factors are zero-free on `Re s > ½`.** -/
 @[blueprint "thm:photonrenorm-heckepoly-ne-zero"]
 theorem heckePoly_ne_zero {a : ℝ} {p : ℕ} (hp : 1 < p) (ha : a ^ 2 ≤ 4 * p) {s : ℂ}
-    (hs : 1 / 2 < s.re) : heckePoly a p s ≠ 0 := by sorry
+    (hs : 1 / 2 < s.re) : heckePoly a p s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_PhotonRenorm_heckePoly_ne_zero.solution
 
 end PhotonRenorm
 

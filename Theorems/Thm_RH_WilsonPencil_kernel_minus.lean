@@ -5,6 +5,8 @@
 -- Renaming: `OAI.Bridge.` -> `RH.` (wrapper `namespace OAI` -> `namespace RH`, `Bridge.` dropped), fields `ι` -> `iota`; Mathlib imports = the modules of the kept constants (filtered to 0df444a).
 -- Module docstring, section comments and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WilsonPencil_kernel_minus
 import Definitions.Def_RH_WilsonPencil_Pencil
 import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Cast.Defs
@@ -19,7 +21,7 @@ namespace WilsonPencil
 
 /-- `K₋(z) = −z⁻¹ p_λ(z)`, `λ = 3 + μ`. -/
 @[blueprint "thm:wilsonpencil-kernel-minus"]
-theorem kernel_minus (μ z : ℂ) (hz : z ≠ 0) : μ + 3 - 2 * z - z⁻¹ = -z⁻¹ * pencil (3 + μ) z := by sorry
+theorem kernel_minus (μ z : ℂ) (hz : z ≠ 0) : μ + 3 - 2 * z - z⁻¹ = -z⁻¹ * pencil (3 + μ) z := by p2m_exact_reverting @P2MW.S_RH_WilsonPencil_kernel_minus.solution
 
 end WilsonPencil
 
