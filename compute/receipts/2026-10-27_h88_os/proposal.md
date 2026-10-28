@@ -81,3 +81,45 @@ route the pole/photon term (kernel e^{|t|/2}-type).
   W as θ, for a structural reason (Hankel vs Toeplitz; Weil positivity is the Bochner/"Wightman" side, OS is the
   Euclidean side, and the explicit formula's prime side is not Euclidean-continuable term by term), and no RP finite form
   can converge to Q_η on spans where Q_η^OS is indefinite.
+
+---
+## Addendum (iv), registered 2026-10-27 20:39 EDT (file time of the append) before computing it (coordinator, Tom: "shoot the j"; and (iv)(d), Tom: "the indefinite non golden have the mass gap")
+
+**(iv) Sum of squares in the joint Hecke eigenbasis.** Orchestrator's hypothesis: Q^OS(g) = Σ_f w_f |A_f(g)|² with
+w_f = |⟨f, P_η⟩|² ≥ 0 (Gross–Waldspurger), so reflection-positive by construction.
+- **My registered reading before computing: FAIL, for three reasons I can state now.**
+  (0) Part (i) has already measured Q^(2.5)_OS indefinite at 5003 on every span. A Σ_f w_f |A_f|² with w_f ≥ 0 is PSD, so
+  no such representation exists for any functionals A_f.
+  (1) The natural per-eigenform piece is the Weil form of L(f, s): Q_f = arch_f − Σ_n Λ_f(n) n^{−½}(δ(t − log n) +
+  δ(t + log n)), with Λ_f(q^k) = (α^k + β^k) log q from a_f(q) = λ_f(q)/√q. Its OS block is the archimedean part (kernel
+  Σ_{k≥1} e^{−kt}, negative semidefinite) plus involutions J_n (indefinite). So **every Q_f^OS is indefinite** as soon as
+  2a exceeds log q for the first q with a_f(q) ≠ 0 (q = 2 for generic f: a > 0.35), and is negative semidefinite below.
+  It is never PSD. The W eigenvalue ε_f does not enter Weil's form of L(f) (the root number appears in the functional
+  equation, not the explicit formula), so W cannot turn a piece into a square; the conjugation W·P_η = ζ₃P̄_η acts on
+  the vector, not on the per-f form.
+  (2) Σ_f w_f Q_f^OS ≠ Q^OS (check (b) fails). The explicit formula is linear in −L′/L, and Λ_S = Σ_f w_f Λ_f is a sum,
+  not a product. The prime terms agree to first order (c_S(q)/S(1) is the w-average of λ_f(q)·(normalisation)); the
+  composite-n terms c_S(n) ≠ 0 (n = q₁q₂, …) and the dual remainder (the far-left and band zeros of Λ_S, which no L(f) has)
+  have no counterpart in Σ_f w_f Q_f.
+- Measured at 5003 (20021 if time; there is no cached Hecke data at 20021 in the scratchpad: if absent, not done):
+  (a) inertia of each Q_f^OS on oscos / ossites at a = (log 46)/8, /4, /2; (b) ‖Σ_f w_f Q_f^OS / Σ w_f − Q^OS‖ against
+  ‖Q^OS‖, split into the prime-power part and the rest; (c) the indefinite f by W sector (ε_f = ±1).
+- PASS / FAIL as the coordinator wrote: PASS iff every per-eigenform piece is PSD. My reading: FAIL.
+- Photon row P₀ (W·P₀ = P₀), if time: same pieces; Σ_f w_f^0 Q_f^OS minus the pole. Prediction: the pole term is a
+  positive OS square, not a negative one (RESULTS (iv)), so "Σ w|A|² − |pole|²" has the wrong sign structure for OS.
+
+**(iv)(d) Mass gap.** ham_ℓ = (ℓ+1) − T_ℓ, cusp spectrum h_f ∈ [(√ℓ − 1)², (√ℓ + 1)²] (sealed
+RH.KreinLanger.ham_cusp_bounds).
+- How the gap enters (derived before computing): the ℓ-term of Q_f^OS is −a_f(ℓ) log ℓ/√ℓ · J_ℓ with
+  a_f(ℓ) = λ_f(ℓ)/√ℓ = ((ℓ + 1) − h_f)/√ℓ. So the gap appears as h_f · (log ℓ/ℓ) · J_ℓ, a positive multiple of an
+  involution, which is itself indefinite (±1 eigenvalues). The gap-weighted "mass" has a negative part equal to its
+  positive part. The gap can shift the coefficient of J_ℓ, but a nonzero multiple of an involution cannot be dominated
+  that way.
+- Registered reading: **FAIL**. The negative part of an indefinite piece equals its positive part term by term, so no gap
+  term absorbs it. Test: for each indefinite f at 5003, the negative mass n_f = Σ(negative eigenvalues of Q_f^OS)
+  against the gap term G_f := Σ_{ℓ < e^{2a}} h_f(ℓ) (log ℓ/ℓ) times the involution's norm (= 1), and whether
+  n_f/G_f decreases with support. PASS iff every indefinite piece has |λ_min(Q_f^OS)| ≤ the gap-weighted positive bound
+  at every span.
+- "Golden": at 167, N = 1 and the window is trivial (positive_chase: no window), so Q^(X) is not computable there. At 5003
+  the eigenforms are classified by W sector and Hecke-orbit degree (exact T₂ factors 1 (Eis), 3 (cubic), 194, 220 from
+  the gross_waldspurger receipt). Whether the degree-194 / 220 fields contain ℚ(√5) is not decided here.
