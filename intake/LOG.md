@@ -183,3 +183,26 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   `renormalizedTower_exists`) and of `GraphRH`. Ledger: 28 rows `statement-registered` (21 nodes, 7 bundle definitions);
   `dag/nodes.yaml` +21; blueprint chapter "Unit 7"; `statements.lock` regenerated (222). Blind read-back pending (not by the
   author). Gate B dry run results in the plan file (no Solution committed).
+- 2026-10-27 · **Unit 7, the Wilson pencil and Lee–Yang over primes (Gate B)**, branch `node/unit7-pencil` (from main b51770c; Gate A:
+  blind read-back `dag/readbacks/2026-10-27_unit7_pencil.md`, merged main b51770c; Tom: "okay prove it"). 21 solutions generated from
+  `raw/openai_bridge/lean/OAI/Bridge/` (source `openai-math/lean` @ d95f025cd via the intake mirror) by `scripts/pipeline/gen.py
+  <scratch>/unit7/run intake/raw/openai_bridge/lean . d95f025cd --units unit7 --solutions` (oai source kind; Stage 1/2 data of the
+  Gate A run; each solution the node's declaration verbatim with its proof, renamed `P2MW.S_<id>.solution`; no inline helper; node
+  dependencies imported as their stubs; Mathlib imports targeted; no option line, no `import Mathlib`). The output is byte-identical
+  to the Gate B dry run (21/21, and `gen_solutions.json`); the 195 existing solutions are byte-identical (sha256 before/after);
+  `mathlib_renames` hits 0, `proof_patches` none, `units/unit7.json` and `gen.py` unchanged. Checks: `lake build Solutions` "Build
+  completed successfully (4110 jobs)."; `#p2m_type_eq` 21/21; before the closing lines 11 solutions printed `[propext,
+  Classical.choice, Quot.sound]` and 10 carried `sorryAx` through still-open unit-7 stubs; the 21 closing lines were written through
+  the Gate B hook in level order 0 → 5 (N1–N11, N12–N16, N17–N18, N19, N20, N21), each level built before the next; after:
+  `#print axioms` is `[propext, Classical.choice, Quot.sound]` for all 21 solutions and all 21 statements, `#p2m_type_eq` 21/21;
+  `statements.lock` regenerated (222); roots regenerated; `lake build Theorems Solutions Definitions Certificates P2M` "Build completed
+  successfully (4168 jobs)." (the only `sorry` warnings: the open leaf and the six shell-swap statements); `forbidden-scan: clean`;
+  `lock-check: ok`; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf: the root's import closure holds no unit-7
+  module). Ledger: 21 node rows and the 7 bundle-definition rows (`heckePoly`, `photonPoly`, `LeeYang`, `fugacity`, `pencil`, `T`,
+  `M`) → `verified`. **Moved to `processed/`:** 1 file, `openai_bridge/lean/OAI/Bridge/WilsonPencil.lean` (every declaration it
+  contributes, `pencil`, `T`, `M` and its nine theorems, is a verified row). Stay in `raw/openai_bridge/lean/OAI/Bridge/`:
+  `LeeYangPrimes.lean` (its `Tail` section is not ported), `PhotonRenorm.lean` (`E`, `ward*`, `RenormalizedTower` and the rest are not
+  ported), `GraphRH.lean` (`level_cusp_heckePoly_ne_zero`, `level_graphRH` not ported), `CMWindow.lean` (only `Level`/`coeff`, already
+  frozen from brandt). The generated headers name the intake copies at their `raw/` paths as of generation; a regeneration of unit 7
+  needs `WilsonPencil.lean` from `intake/processed/openai_bridge/lean/` beside the rest of the `raw/` tree (the mirror's `All.lean`,
+  `WeilParity.lean`, `BowenLanford.lean` import it; the mirror is not built, and Stage 1 runs in OpenAI's own tree).
