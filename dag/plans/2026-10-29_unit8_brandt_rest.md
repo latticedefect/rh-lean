@@ -453,6 +453,22 @@ Gate A follows the Gate B seal of the cited nodes.
   unit-3 comparisons against the pristine tree.
 - Mathlib drift v4.34.1 → v4.33.1: exactly the §1 table; nothing else at the pin (all 32 modules build).
 
+**Checks on the branch (step 5, after the statement commit b2eae70), as printed:**
+- `lake build Definitions Theorems`: "Build completed successfully (4490 jobs)."; 198 `declaration uses \`sorry\`` warnings =
+  the 191 new stubs + the 7 pre-existing open statements (the leaf `RH_zeta_ne_zero_of_half_lt_re`, the six shell-swap
+  statements); no error.
+- `lake build` (Solutions, default): "Build completed successfully (4110 jobs)."
+- `sh scripts/forbidden-scan.sh`: "forbidden-scan: clean". `sh scripts/lock-check.sh`: "lock-check: ok" (statements.lock 413).
+- `sh scripts/mk_roots.sh`: "roots regenerated" (no change after the statement commit).
+- `/usr/bin/python3 scripts/receipts-index.py`: "INDEX.md: 18 run(s)" (no change).
+- `sh scripts/blueprint.sh`: "blueprint: web built at blueprint/web, declarations checked" (exit 0).
+- `lake build FinalCheck`: fails by design, as on main: "'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx,
+  Classical.choice, Quot.sound]" (the one open leaf; no unit-8 module is in the root's import closure).
+- `dag/nodes.yaml`, `dag/transfer.yaml`: the new entries parse as YAML on their own; the files as a whole did not parse
+  with PyYAML before this branch either (pre-existing unquoted `::` values, e.g. transfer.yaml line 4, nodes.yaml line 22).
+- Registry prose: `statement:` of each new node is the source docstring verbatim (or "no source docstring"), marked as
+  not machine-checked; no hand-written KaTeX prose was produced for 191 statements. The blind read-back reads the Lean.
+
 ## 9. Gate B dry run
 
 (filled at step 6)
