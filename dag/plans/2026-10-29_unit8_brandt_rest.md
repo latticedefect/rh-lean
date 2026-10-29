@@ -469,9 +469,32 @@ Gate A follows the Gate B seal of the cited nodes.
 - Registry prose: `statement:` of each new node is the source docstring verbatim (or "no source docstring"), marked as
   not machine-checked; no hand-written KaTeX prose was produced for 191 statements. The blind read-back reads the Lean.
 
-## 9. Gate B dry run
+## 9. Gate B dry run (2026-10-29; scratch only, nothing committed but this section)
 
-(filled at step 6)
+In a fresh scratch copy of the branch at 98c8dc7 (session scratchpad `unit8/dry/`: the repository's lakefile, pin,
+`Definitions/ Theorems/ Solutions/`, `scripts/pipeline/`, `.lake/packages` symlinked, `.lake/build` cloned), with one
+scratch-only change, `units/unit3.json` `proof_patches` emptied (§8: the fixed source already carries them):
+`gen.py <scratch>/runpin <scratch>/src . 406163015 --units unit2,unit3,unit8 --wave 1 --solutions` → "191 solutions
+written"; "existing solutions outside the active wave kept, regeneration identical: 80"; "… although regeneration differs
+(drift): 100" (import/open lines, as §8; none rewritten); patches applied: `RH_BrandtTower_exists_level: proof patch
+level_field_iota`. No Solution file is on the branch.
+
+`lake build` of the 191 solution modules (`unit8/dry_build.log`): **189/191 build at the default budget**, no
+`maxHeartbeats` or other option, no further repair. The 2 that fail are exactly the J2 case of §6:
+- `S_RH_PhotonRenorm_riemannHypothesis_of_renormalized`, `S_RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels`:
+  "Invalid field `toPhotonTower`: The environment does not contain `RH.PhotonRenorm.RenormalizedTower.toPhotonTower`"
+  (resp. `RH.SymmetricLevels.SymmetricLevelTower.toPhotonTower`): their proofs use the J2-deferred `toPhotonTower`
+  bundles. Their statements are frozen here; their solutions wait for those bundles.
+
+Check file (`unit8/dry/check_u8.lean`, `lake env lean`, exit 0) over the 189: `#p2m_type_eq` **189/189**; `#print axioms`
+of the solutions (before any closing line): **93 × `[propext, Classical.choice, Quot.sound]`**, **96 × `[propext,
+sorryAx, Classical.choice, Quot.sound]`**. Of the 96, 3 are the open-in-source statements of §5 (`renormalizedTower_exists`,
+`photonTower_exists`, `symmetricLevelTower_exists`: a `sorry` in their own source proof); the other 93 carry `sorryAx` only
+through the still-open unit-8 stubs they import (reductions), as units 6 and 7 did before their closing lines. Closing
+lines in level order 0 → 9 at Gate B should leave those 93 at the three standard axioms; the 3 open ones and anything
+whose solution imports them stay open.
+
+Summary: **189/191 build, 189/189 type-equal, 0 drift repairs beyond §1 and `level_field_iota`; 2 blocked by J2 only.**
 
 ## Appendix A. The statements, quoted from the source (fixed tree; binders and conclusion unchanged)
 
