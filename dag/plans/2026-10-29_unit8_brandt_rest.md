@@ -1690,3 +1690,18 @@ theorem archIntegrable_of_isTest (f : ℝ → ℝ) (hf : IsTest f) : ArchIntegra
 ```lean
 theorem archIntegrable_conv {g : ℝ → ℝ} (hg : IsTest g) : ArchIntegrable (conv g g)
 ```
+
+## 10. Gate A read-back and drops (2026-10-29)
+
+Blind read-back: `dag/readbacks/2026-10-29_unit8_brandt.md` (two Opus auditors, Lean only; 179/191 OK, no statement false).
+Dropped at Tom's word ("drop the ones that don't work"), ledger rows → `dropped` with the reason, stubs, registry entries,
+blueprint lines and `units/unit8.json` entries removed, lock regenerated (407):
+- N55 `RH.PhotonRenorm.renormalizedTower_exists`, N67 `RH.PhotonSector.photonTower_exists`,
+  N74 `RH.SymmetricLevels.symmetricLevelTower_exists`: unconditional RH-strength targets (each equivalent to RH together with
+  RH for L(χ₋₃) on Re s > ½), open in source. §5 is now empty.
+- `RH.CMStrip.L_ne_zero_of_HB`, `RH.CMStrip.L_ne_zero_of_HBOn`, `RH.CMStrip.StripLevel.F_ne_zero_of_HB`: the domination
+  hypothesis cannot hold for θ < 1 (real coefficients give equal completed norms on Re s = 1; the source's own Correction
+  note, HermiteBiehler.lean:29). Checked by the orchestrator against the stub and the definition. The bundle
+  `Def_RH_CMStrip_HBDominant` stays: two other stubs import it.
+Unit 8 now freezes 185 statements, none open in source; in the dry run 183 of them build (the two that wait for the held
+`toPhotonTower` bundles are unchanged). Removal only, so no second read-back.

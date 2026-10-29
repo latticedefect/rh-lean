@@ -2176,13 +2176,6 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.E_eq_photon_div_ward (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:photonrenorm-e-eq-photon-div-ward
-  - id: RH_PhotonRenorm_renormalizedTower_exists
-    name: RH.PhotonRenorm.renormalizedTower_exists
-    tier: Theorem
-    statement: "Source docstring (verbatim, not machine-checked): **The target (open).** Eventually zero-free renormalized photon levels. RH-strength as stated: the constant tower `R_k = L_*` works if RH holds. The content is the construction from the CM(−108) levels. OPEN IN SOURCE: the source proof uses a source sorry; no solution planned."
-    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.renormalizedTower_exists (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:photonrenorm-renormalizedtower-exists
   - id: RH_DualCancel_mainCoeff_eq
     name: RH.DualCancel.mainCoeff_eq
     tier: Theorem
@@ -2260,13 +2253,6 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.photon_LSeries (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:photonsector-photon-lseries
-  - id: RH_PhotonSector_photonTower_exists
-    name: RH.PhotonSector.photonTower_exists
-    tier: Theorem
-    statement: "Source docstring (verbatim, not machine-checked): **The target (open).** An eventually zero-free photon tower. As stated this is equivalent to RH, so the work is a non-circular construction from the photon sector: the trivial-character CM levels, with their uncancelled dual absorbed by the photon's `ζ(s) ζ(s−1)` (`photon_LSeries`). OPEN IN SOURCE: the source proof uses a source sorry; no solution planned."
-    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.photonTower_exists (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:photonsector-photontower-exists
   - id: RH_ScatteringChannel_Dscat_ge
     name: RH.ScatteringChannel.Dscat_ge
     tier: Theorem
@@ -2309,13 +2295,6 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.locallyZeroFree (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:symmetriclevels-symmetricleveltower-locallyzerofree
-  - id: RH_SymmetricLevels_symmetricLevelTower_exists
-    name: RH.SymmetricLevels.symmetricLevelTower_exists
-    tier: Theorem
-    statement: "Source docstring (verbatim, not machine-checked): **The target (open).** Symmetric levels from the CM(−108) photon tower, with `visible_on_line` proved level by level. OPEN IN SOURCE: the source proof uses a source sorry; no solution planned."
-    source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.symmetricLevelTower_exists (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:symmetriclevels-symmetricleveltower-exists
   - id: RH_HilbertPolya_Tower_evolution_coe
     name: RH.HilbertPolya.Tower.evolution_coe
     tier: Theorem
@@ -2841,20 +2820,6 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.hasSum_digamma_of_re_pos (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:digammaseries-hassum-digamma-of-re-pos
-  - id: RH_CMStrip_StripLevel_F_ne_zero_of_HB
-    name: RH.CMStrip.StripLevel.F_ne_zero_of_HB
-    tier: Theorem
-    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
-    source: "new-physics/brandt_bridge/BrandtBridge/HermiteBiehler.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_HB (intake/raw/brandt_bridge/BrandtBridge/HermiteBiehler.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:cmstrip-striplevel-f-ne-zero-of-hb
-  - id: RH_CMStrip_L_ne_zero_of_HBOn
-    name: RH.CMStrip.L_ne_zero_of_HBOn
-    tier: Theorem
-    statement: "Source docstring (verbatim, not machine-checked): **The open input in Hermite–Biehler form.** If the strip levels are eventually dominated on every compact of `Re s > θ`, `L(η)` is zero-free there."
-    source: "new-physics/brandt_bridge/BrandtBridge/HermiteBiehler.lean@406163015 :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HBOn (intake/raw/brandt_bridge/BrandtBridge/HermiteBiehler.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:cmstrip-l-ne-zero-of-hbon
   - id: RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
     name: RH.Hurwitz.riemannHypothesis_of_zeroFree_limit
     tier: Theorem
@@ -2988,13 +2953,6 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Ostmann.density_digamma_hasSum (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:ostmann-density-digamma-hassum
-  - id: RH_CMStrip_L_ne_zero_of_HB
-    name: RH.CMStrip.L_ne_zero_of_HB
-    tier: Theorem
-    statement: "Source docstring (verbatim, not machine-checked): The uniform form: eventually dominated on the whole half-plane."
-    source: "new-physics/brandt_bridge/BrandtBridge/HermiteBiehler.lean@406163015 :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HB (intake/raw/brandt_bridge/BrandtBridge/HermiteBiehler.lean; compiled at the pin with the plan §1 fixes)"
-    receipts: []
-    blueprint: thm:cmstrip-l-ne-zero-of-hb
   - id: RH_PencilGaps_windowPositive_of_eichlerGram_pol
     name: RH.PencilGaps.windowPositive_of_eichlerGram_pol
     tier: Theorem

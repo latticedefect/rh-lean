@@ -1395,8 +1395,8 @@ transfers:
     note: "unit 8 node, plan N54 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.renormalizedTower_exists
     node: RH_PhotonRenorm_renormalizedTower_exists
-    stage: statement-registered
-    note: "unit 8 node, plan N55 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N55 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.mainCoeff_eq
     node: RH_DualCancel_mainCoeff_eq
     stage: statement-registered
@@ -1443,8 +1443,8 @@ transfers:
     note: "unit 8 node, plan N66 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.photonTower_exists
     node: RH_PhotonSector_photonTower_exists
-    stage: statement-registered
-    note: "unit 8 node, plan N67 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N67 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.Dscat_ge
     node: RH_ScatteringChannel_Dscat_ge
     stage: statement-registered
@@ -1471,8 +1471,8 @@ transfers:
     note: "unit 8 node, plan N73 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.symmetricLevelTower_exists
     node: RH_SymmetricLevels_symmetricLevelTower_exists
-    stage: statement-registered
-    note: "unit 8 node, plan N74 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N74 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.Tower.evolution_coe
     node: RH_HilbertPolya_Tower_evolution_coe
     stage: statement-registered
@@ -1775,12 +1775,12 @@ transfers:
     note: "unit 8 node, plan N154 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_HB
     node: RH_CMStrip_StripLevel_F_ne_zero_of_HB
-    stage: statement-registered
-    note: "unit 8 node, plan N155 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N155 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HBOn
     node: RH_CMStrip_L_ne_zero_of_HBOn
-    stage: statement-registered
-    note: "unit 8 node, plan N156 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N156 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit
     node: RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
     stage: statement-registered
@@ -1859,8 +1859,8 @@ transfers:
     note: "unit 8 node, plan N179 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HB
     node: RH_CMStrip_L_ne_zero_of_HB
-    stage: statement-registered
-    note: "unit 8 node, plan N180 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+    stage: dropped
+    note: "unit 8 node, plan N180 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
   - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.windowPositive_of_eichlerGram_pol
     node: RH_PencilGaps_windowPositive_of_eichlerGram_pol
     stage: statement-registered

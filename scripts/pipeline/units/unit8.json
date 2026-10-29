@@ -1,7 +1,7 @@
 {
  "unit": "unit8",
  "source_commit": "406163015",
- "note": "Unit 8, the rest of brandt_bridge, one unit (plan dag/plans/2026-10-29_unit8_brandt_rest.md). Source: the brandt_bridge tree @ 406163015 compiled at the rh-lean pin with the plan §1 drift fixes (scratch unit8/src). wave 0 = reused, already frozen (unit 7, identical text: never rewritten); wave 1 = this Gate A; wave 2 = deferred by rule J2(i) only (a bundle citing a wave-1 theorem; its Gate A follows that theorem's seal). open_in_source = the source proof depends on a source sorry: statement frozen, no solution planned.",
+ "note": "Unit 8, the rest of brandt_bridge, one unit (plan dag/plans/2026-10-29_unit8_brandt_rest.md). Source: the brandt_bridge tree @ 406163015 compiled at the rh-lean pin with the plan §1 drift fixes (scratch unit8/src). wave 0 = reused, already frozen (unit 7, identical text: never rewritten); wave 1 = this Gate A; wave 2 = deferred by rule J2(i) only (a bundle citing a wave-1 theorem; its Gate A follows that theorem's seal). open_in_source = the source proof depends on a source sorry: statement frozen, no solution planned. Dropped at Gate A (Tom, 2026-10-29, read-back §3): N55, N67, N74 (unconditional RH-strength, open in source) and the three CMStrip Hermite-Biehler statements (hypothesis unsatisfiable below 1).",
  "bundles": {
   "Def_RH_WeilParity_Weil": {
    "module": "WeilParity",
@@ -746,15 +746,6 @@
    "label": "thm:photonrenorm-e-eq-photon-div-ward"
   },
   {
-   "N": 55,
-   "src": "BrandtBridge.Bridge.PhotonRenorm.renormalizedTower_exists",
-   "rh": "RH.PhotonRenorm.renormalizedTower_exists",
-   "level": 0,
-   "wave": 1,
-   "label": "thm:photonrenorm-renormalizedtower-exists",
-   "open_in_source": true
-  },
-  {
    "N": 56,
    "src": "BrandtBridge.Bridge.DualCancel.mainCoeff_eq",
    "rh": "RH.DualCancel.mainCoeff_eq",
@@ -843,15 +834,6 @@
    "label": "thm:photonsector-photon-lseries"
   },
   {
-   "N": 67,
-   "src": "BrandtBridge.Bridge.PhotonSector.photonTower_exists",
-   "rh": "RH.PhotonSector.photonTower_exists",
-   "level": 0,
-   "wave": 1,
-   "label": "thm:photonsector-photontower-exists",
-   "open_in_source": true
-  },
-  {
    "N": 68,
    "src": "BrandtBridge.Bridge.ScatteringChannel.Dscat_ge",
    "rh": "RH.ScatteringChannel.Dscat_ge",
@@ -898,15 +880,6 @@
    "level": 0,
    "wave": 1,
    "label": "thm:symmetriclevels-symmetricleveltower-locallyzerofree"
-  },
-  {
-   "N": 74,
-   "src": "BrandtBridge.Bridge.SymmetricLevels.symmetricLevelTower_exists",
-   "rh": "RH.SymmetricLevels.symmetricLevelTower_exists",
-   "level": 0,
-   "wave": 1,
-   "label": "thm:symmetriclevels-symmetricleveltower-exists",
-   "open_in_source": true
   },
   {
    "N": 75,
@@ -1549,22 +1522,6 @@
    "label": "thm:digammaseries-hassum-digamma-of-re-pos"
   },
   {
-   "N": 155,
-   "src": "BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_HB",
-   "rh": "RH.CMStrip.StripLevel.F_ne_zero_of_HB",
-   "level": 2,
-   "wave": 1,
-   "label": "thm:cmstrip-striplevel-f-ne-zero-of-hb"
-  },
-  {
-   "N": 156,
-   "src": "BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HBOn",
-   "rh": "RH.CMStrip.L_ne_zero_of_HBOn",
-   "level": 2,
-   "wave": 1,
-   "label": "thm:cmstrip-l-ne-zero-of-hbon"
-  },
-  {
    "N": 157,
    "src": "BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit",
    "rh": "RH.Hurwitz.riemannHypothesis_of_zeroFree_limit",
@@ -1747,14 +1704,6 @@
    "level": 3,
    "wave": 1,
    "label": "thm:ostmann-density-digamma-hassum"
-  },
-  {
-   "N": 180,
-   "src": "BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HB",
-   "rh": "RH.CMStrip.L_ne_zero_of_HB",
-   "level": 3,
-   "wave": 1,
-   "label": "thm:cmstrip-l-ne-zero-of-hb"
   },
   {
    "N": 181,

@@ -231,3 +231,8 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   unit-8 stubs); the 2 failures need the J2-deferred `toPhotonTower`; one recorded repair `level_field_iota`; the unit-3
   `proof_patches` must be skipped at Gate B (already in the fixed source; plan §8). No Solution committed. Blind read-back pending
   (not by the author).
+- 2026-10-29 · **Unit 8 Gate A read-back and drops**, branch `replan/unit8-brandt`. Blind read-back
+  `dag/readbacks/2026-10-29_unit8_brandt.md` (two Opus auditors, Lean only: A 88/90, B 91/101 OK; no statement false). Tom: "drop
+  the ones that don't work". Dropped 6 (ledger `dropped` with reasons, plan §10): N55, N67, N74 (unconditional RH-strength, open in
+  source) and the three CMStrip Hermite–Biehler statements (hypothesis unsatisfiable for θ < 1). `statements.lock` regenerated (407);
+  roots regenerated; `forbidden-scan: clean`; `lock-check: ok`. Unit 8 freezes 185 statements. Awaiting Tom's merge (Gate A).
