@@ -7,3 +7,4 @@ brandt_sos log, 2026-10-29 (EDT)
 10:58 bs_run 101 + 167 (6 s)
 11:00 Brandt 389 (100 s, all checks pass); bs_run 389 (2 s)
 11:01 Brandt 1009 (249 s; 248 s of it the 25 prime matrices, all checks pass); bs_run 1009 (3 s)
+11:03 5003 skipped: bs_brandt killed by its 180 s cap after B(41). tables.md (bs_summary.py), RESULTS.md, RUN.md written
