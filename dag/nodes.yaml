@@ -3426,3 +3426,19 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §11"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-weil-positivity
+  - id: RH_Shot_weil_rect_converse
+    name: RH.Shot.weil_rect_converse
+    tier: Theorem
+    statement: >-
+      If every zero of $\xi$ in a rectangle with zero-free boundary has real part $1/2$, then $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$. With `weil_rect`, Weil's criterion on rectangles is an equivalence.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §12"
+    receipts: []
+    blueprint: thm:shot-weil-rect-converse
+  - id: RH_Shot_xi_zero_one_sub_conj
+    name: RH.Shot.xi_zero_one_sub_conj
+    tier: Theorem
+    statement: >-
+      If $\xi(\rho)=0$ then $\xi(1-\bar\rho)=0$ (from $\xi(1-s)=\xi(s)$ and $\xi(\bar s)=\overline{\xi(s)}$).
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §12"
+    receipts: []
+    blueprint: thm:shot-xi-zero-one-sub-conj
