@@ -16,7 +16,7 @@ def fstage(args):
 def main():
     D = sys.argv[1]
     t0 = time.time()
-    cache = os.path.join(D, 'fn_cache.pkl')
+    cache = os.environ.get('GC_CACHE', os.path.join(D, 'fn_cache.pkl'))
     if os.path.exists(cache):
         FN = pickle.load(open(cache, 'rb'))
     else:
