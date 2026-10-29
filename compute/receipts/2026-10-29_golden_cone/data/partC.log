@@ -1,0 +1,16 @@
+decompositions 1.2s
+## Part C (addendum) — rational approximations and sums of squares
+
+### C1, C2, C4 — counts over 6 levels × 3 g × 13 GRID supports (234 elements per ring per k)
+
+| ring | k | w tot. pos. | w_d tot. pos. | breaks (w tp, w_d not) | b odd (obstructed) | decomposed: 3 / 4 / 5 squares | not found in budget | max candidates tested | max seconds |
+|---|---|---|---|---|---|---|---|---|---|
+| Z[phi] | 2 | 234 | 224 | 10 | — | 224 / 0 / 0 | 0 | 599 | 0.0 |
+| Z[phi] | 4 | 234 | 234 | 0 | — | 234 / 0 / 0 | 0 | 8238 | 0.002 |
+| Z[phi] | 6 | 234 | 234 | 0 | — | 234 / 0 / 0 | 0 | 70855 | 0.005 |
+| Z[sqrt2] | 2 | 194 | 189 | 5 | 75 | 114 / 0 / 0 | 0 | 468 | 0.0 |
+| Z[sqrt2] | 4 | 194 | 193 | 1 | 83 | 110 / 0 / 0 | 0 | 4354 | 0.001 |
+| Z[sqrt2] | 6 | 194 | 194 | 0 | 75 | 119 / 0 / 0 | 0 | 22997 | 0.003 |
+| Z[sqrt3] | 2 | 187 | 183 | 4 | 71 | 112 / 0 / 0 | 0 | 355 | 0.0 |
+| Z[sqrt3] | 4 | 187 | 187 | 0 | 80 | 107 / 0 / 0 | 0 | 3407 | 0.001 |
+done 1.2s
