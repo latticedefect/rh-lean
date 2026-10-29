@@ -3226,3 +3226,27 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md (branch replan/closing-shot)"
     receipts: []
     blueprint: thm:shot-photon-outside-band
+  - id: RH_Shot_eigenvalue_im_eq_zero
+    name: RH.Shot.eigenvalue_im_eq_zero
+    tier: Theorem
+    statement: >-
+      For a complex Hilbert space $E$, a self-adjoint bounded operator $A$ and $v\ne0$ with $Av=\mu v$: $\operatorname{Im}\mu=0$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §3 (branch replan/closing-shot)"
+    receipts: []
+    blueprint: thm:shot-eigenvalue-im-eq-zero
+  - id: RH_Shot_zeta_ne_zero_of_hilbertPolya
+    name: RH.Shot.zeta_ne_zero_of_hilbertPolya
+    tier: Theorem
+    statement: >-
+      If a self-adjoint bounded operator $A$ on a complex Hilbert space has, for every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$, an eigenvector with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement).
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §3 (branch replan/closing-shot)"
+    receipts: []
+    blueprint: thm:shot-zeta-ne-zero-of-hilbertpolya
+  - id: RH_Shot_zeta_ne_zero_of_tower
+    name: RH.Shot.zeta_ne_zero_of_tower
+    tier: Theorem
+    statement: >-
+      For a tower `Tw` (one self-adjoint operator per level, Def `RH.HilbertPolya.Tower`): if every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ has an eigenvector of some level's operator with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §3 (branch replan/closing-shot)"
+    receipts: []
+    blueprint: thm:shot-zeta-ne-zero-of-tower
