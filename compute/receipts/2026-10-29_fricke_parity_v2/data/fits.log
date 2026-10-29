@@ -1,0 +1,586 @@
+p=1013 done (1s)
+p=5003 done (5s)
+p=20021 done (11s)
+
+== p = 1013 (N = 9); targets: {'Q_eta (mp)': (2.559714, 0), 'Q^(2.5)': (2.800541, 0), 'Q^(3.5)': (2.798695, 0), 'Q^(5)': (-14.761427, 1)}; gate Q_eta float vs mp: 2.5304789187490723e-14
+Brandt  eta      E    Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=1.81e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=2.82e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=2.01e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=2.49e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.556  {'s': 0.1888121752571847, 'c': 1.7119471033091211}
+Brandt  eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.553  {'s': 0.1888121752571847, 'beta': 0.25, 'c': 2.260316258719439}
+Brandt  eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.782  {'s': 0.44774422771366795, 'c': 0.12377689434531967}
+Brandt  eta      E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=1.87e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=3.55e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.23e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.69e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.563  {'s': 0.1782501876267491, 'c': 1.738831387769211}
+Brandt  eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.563  {'s': 0.1782501876267491, 'beta': 0.0, 'c': 1.738831387769211}
+Brandt  eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.768  {'s': 0.44774422771366795, 'c': 0.1296192535945935}
+Brandt  eta      E    Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=1.83e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=3.01e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=2.36e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=2.33e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.561  {'s': 0.1782501876267491, 'c': 1.72490696022318}
+Brandt  eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.560  {'s': 0.1888121752571847, 'beta': 0.25, 'c': 2.2709717967400356}
+Brandt  eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.771  {'s': 0.44774422771366795, 'c': 0.12766617263225943}
+Brandt  eta      E    Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=9.27e+00  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=84/256  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.788  {'s': 0.19999999999999998, 'c': 1.970301318144108}
+Brandt  eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.786  {'s': 0.19999999999999998, 'beta': -0.25, 'c': 1.44714394666078}
+Brandt  eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.856  {'s': 0.5321450119597618, 'c': 0.18022083594057287}
+Brandt  eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=2.07e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=1.92e+03  rank=16/81  fit inertia=(12, 0, 3)
+Brandt  eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=2.84e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=2.22e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.644  {'s': 0.20584010543888567, 'c': 0.2426701016831745}
+Brandt  eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.641  {'s': 0.20584010543888567, 'beta': 0.25, 'c': 0.3309611581572682}
+Brandt  eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.803  {'s': 0.44774422771366795, 'c': 0.023770468178622623}
+Brandt  eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=2.32e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=2.11e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.68e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.48e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.651  {'s': 0.20584010543888567, 'c': 0.2454865244823103}
+Brandt  eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.649  {'s': 0.20584010543888567, 'beta': 0.25, 'c': 0.3346191854991614}
+Brandt  eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.791  {'s': 0.44774422771366795, 'c': 0.02487822453086463}
+Brandt  eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=2.26e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=1.75e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=2.64e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=2.55e-15  rank=84/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.653  {'s': 0.20584010543888567, 'c': 0.24280953372235978}
+Brandt  eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.649  {'s': 0.20584010543888567, 'beta': 0.25, 'c': 0.3313957526812778}
+Brandt  eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.795  {'s': 0.44774422771366795, 'c': 0.024458048033260536}
+Brandt  eta      Pen2 Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=1.09e+01  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=84/256  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.822  {'s': 0.22440369086039266, 'c': 0.28320082822326087}
+Brandt  eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.821  {'s': 0.19999999999999998, 'beta': -0.75, 'c': 0.10178590955308484}
+Brandt  eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.875  {'s': 0.5321450119597618, 'c': 0.0340552784707306}
+Brandt  eta_Wodd E    Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=5.60e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=6.42e+03  rank=15/81  fit inertia=(12, 0, 3)
+Brandt  eta_Wodd E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=2.42e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=3.86e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.700  {'s': 0.1782501876267491, 'c': 2.5347085181915157}
+Brandt  eta_Wodd E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.692  {'s': 0.1782501876267491, 'beta': -0.5, 'c': 1.453105293253776}
+Brandt  eta_Wodd E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.793  {'s': 0.44774422771366795, 'c': 0.2347060339831932}
+Brandt  eta_Wodd E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=5.26e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=3.89e+03  rank=15/81  fit inertia=(12, 0, 3)
+Brandt  eta_Wodd E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.72e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=4.27e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd E    Q^(2.5)      F1 2pi g(sH)P                        d=0.705  {'s': 0.1782501876267491, 'c': 2.568219964072125}
+Brandt  eta_Wodd E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.698  {'s': 0.1782501876267491, 'beta': -0.5, 'c': 1.4716191189281842}
+Brandt  eta_Wodd E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.782  {'s': 0.44774422771366795, 'c': 0.24482569081611488}
+Brandt  eta_Wodd E    Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=5.33e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=1.55e+04  rank=15/81  fit inertia=(12, 0, 3)
+Brandt  eta_Wodd E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=2.42e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=4.15e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd E    Q^(3.5)      F1 2pi g(sH)P                        d=0.703  {'s': 0.1782501876267491, 'c': 2.548164620996997}
+Brandt  eta_Wodd E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.698  {'s': 0.1782501876267491, 'beta': -0.5, 'c': 1.4562364425255598}
+Brandt  eta_Wodd E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.783  {'s': 0.44774422771366795, 'c': 0.24183169953243844}
+Brandt  eta_Wodd E    Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=30/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=1.68e+02  rank=15/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd E    Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=30/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=36/256  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd E    Q^(5)        F1 2pi g(sH)P                        d=0.839  {'s': 0.22440369086039266, 'c': 3.1311063416544562}
+Brandt  eta_Wodd E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.837  {'s': 0.22440369086039266, 'beta': -0.25, 'c': 2.2676656848526546}
+Brandt  eta_Wodd E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.866  {'s': 0.5321450119597618, 'c': 0.33095018440836754}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=6.72e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=5.62e+04  rank=15/81  fit inertia=(12, 0, 3)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=2.84e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=2.74e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.773  {'s': 0.19999999999999998, 'c': 0.34025741591208625}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.756  {'s': 0.3262345818455677, 'beta': -1.25, 'c': 0.16878202180295948}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.809  {'s': 0.44774422771366795, 'c': 0.04665731229876871}
+Brandt  eta_Wodd Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=7.26e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=4.01e+04  rank=15/81  fit inertia=(12, 0, 3)
+Brandt  eta_Wodd Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.78e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.72e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.775  {'s': 0.19999999999999998, 'c': 0.3455115987858382}
+Brandt  eta_Wodd Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.765  {'s': 0.2180368984770255, 'beta': 0.75, 'c': 0.9047927990945034}
+Brandt  eta_Wodd Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.799  {'s': 0.44774422771366795, 'c': 0.04876240694877025}
+Brandt  eta_Wodd Pen2 Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=6.83e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=7.96e+04  rank=15/81  fit inertia=(11, 0, 4)
+Brandt  eta_Wodd Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=2.82e-15  rank=30/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=2.64e-15  rank=36/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.774  {'s': 0.19999999999999998, 'c': 0.34292781703194597}
+Brandt  eta_Wodd Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.764  {'s': 0.2180368984770255, 'beta': 0.75, 'c': 0.898324202720311}
+Brandt  eta_Wodd Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.801  {'s': 0.44774422771366795, 'c': 0.04808996902331323}
+Brandt  eta_Wodd Pen2 Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=30/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=5.65e+02  rank=15/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=30/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=36/256  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.858  {'s': 0.22440369086039266, 'c': 0.4221848092492476}
+Brandt  eta_Wodd Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.848  {'s': 0.33576080362451205, 'beta': -2.0, 'c': 0.07478268234682993}
+Brandt  eta_Wodd Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.871  {'s': 0.5970765237835918, 'c': 0.08231597359314106}
+control eta      E    Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=1.97e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=5.89e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=5.17e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=2.95e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.534  {'s': 0.1782501876267491, 'c': 1.735685436165893}
+control eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.534  {'s': 0.1782501876267491, 'beta': 0.0, 'c': 1.735685436165893}
+control eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.802  {'s': 0.4881238136083959, 'c': 0.06950403034376611}
+control eta      E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=2.22e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=7.29e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=5.75e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=3.08e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.534  {'s': 0.1782501876267491, 'c': 1.7706660708465927}
+control eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.534  {'s': 0.1782501876267491, 'beta': 0.0, 'c': 1.7706660708465927}
+control eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.801  {'s': 0.4881238136083959, 'c': 0.07118448442719677}
+control eta      E    Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=2.13e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=8.39e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=5.31e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=3.14e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.533  {'s': 0.1782501876267491, 'c': 1.7557892691273873}
+control eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.533  {'s': 0.1782501876267491, 'beta': 0.0, 'c': 1.7557892691273873}
+control eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.807  {'s': 0.4881238136083959, 'c': 0.06955974154333443}
+control eta      E    Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=9.96e-01  rank=16/81  fit inertia=(14, 0, 1)
+control eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=84/256  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.774  {'s': 0.2377004454874037, 'c': 2.319113229374519}
+control eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.774  {'s': 0.2377004454874037, 'beta': 0.0, 'c': 2.319113229374519}
+control eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.852  {'s': 0.5321450119597618, 'c': 0.10761391584253494}
+control eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.42e-15  d_expl=5.13e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.42e-15  d_expl=1.36e+03  rank=16/81  fit inertia=(13, 0, 2)
+control eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.42e-15  d_expl=2.53e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.42e-15  d_expl=5.18e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=5.40e-01  d_expl=5.40e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=7.81e-01  d_expl=7.81e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.623  {'s': 0.2907568771215324, 'c': 0.5600230678586867}
+control eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.590  {'s': 0.2517850823588334, 'beta': 1.25, 'c': 1.6958316458435425}
+control eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.802  {'s': 0.4226978079673293, 'c': 0.021807907134731686}
+control eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=5.40e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=8.94e+02  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.88e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=5.63e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=5.16e-01  d_expl=5.16e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=7.61e-01  d_expl=7.61e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.640  {'s': 0.2907568771215324, 'c': 0.5609043945329721}
+control eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.603  {'s': 0.2517850823588334, 'beta': 1.25, 'c': 1.7099888397527756}
+control eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.793  {'s': 0.44774422771366795, 'c': 0.02163451295577506}
+control eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.33e-15  d_expl=4.96e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.33e-15  d_expl=1.46e+03  rank=16/81  fit inertia=(13, 0, 2)
+control eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.33e-15  d_expl=2.68e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.33e-15  d_expl=4.97e-15  rank=84/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=5.21e-01  d_expl=5.21e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=7.64e-01  d_expl=7.64e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.641  {'s': 0.2907568771215324, 'c': 0.5549786740441349}
+control eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.601  {'s': 0.2517850823588334, 'beta': 1.25, 'c': 1.696927225422637}
+control eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.797  {'s': 0.44774422771366795, 'c': 0.02124313596230379}
+control eta      Pen2 Q^(5)        real time e^{itH}                    d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        imag time e^{-bH}                    d=3.66e-01  d_expl=1.18e+01  rank=16/81  fit inertia=(13, 0, 2)
+control eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=3.66e-01  d_expl=3.66e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=3.66e-01  d_expl=3.66e-01  rank=84/256  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        primes 2357 window n<N               d=4.86e-01  d_expl=4.86e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=6.14e-01  d_expl=6.14e-01  rank=4/4  fit inertia=(4, 11, 0)
+control eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.803  {'s': 0.3262345818455677, 'c': 0.6445928080574611}
+control eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.783  {'s': 0.2377004454874037, 'beta': 0.75, 'c': 1.0178603330179135}
+control eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.858  {'s': 0.5321450119597618, 'c': 0.030064236200383877}
+
+== p = 5003 (N = 46); targets: {'Q_eta (mp)': (0.084718, 0), 'Q^(2.5)': (2.081339, 0), 'Q^(3.5)': (2.081339, 0), 'Q^(5)': (-1512.581109, 1)}; gate Q_eta float vs mp: 2.999911332300586e-14
+Brandt  eta      E    Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=2.24e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=1.68e+02  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=2.15e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=2.74e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=2.08e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.500  {'s': 0.39905246299377595, 'c': 3.2588560160822166}
+Brandt  eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.471  {'s': 0.39905246299377595, 'beta': 0.25, 'c': 5.636168703391818}
+Brandt  eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.670  {'s': 0.5170469679124381, 'c': 0.0832818025425666}
+Brandt  eta      E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=2.28e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=2.20e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.67e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.68e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=2.21e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.460  {'s': 0.43504080680390445, 'c': 4.1008354219602765}
+Brandt  eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.445  {'s': 0.4226978079673293, 'beta': 0.25, 'c': 6.4773921126997624}
+Brandt  eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.656  {'s': 0.474274741132331, 'c': 0.07268824736370537}
+Brandt  eta      E    Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=2.00e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=2.27e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=2.32e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=2.18e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=2.23e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.460  {'s': 0.43504080680390445, 'c': 4.10083271383501}
+Brandt  eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.445  {'s': 0.4226978079673293, 'beta': 0.25, 'c': 6.477388185503744}
+Brandt  eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.656  {'s': 0.474274741132331, 'c': 0.07268817955888837}
+Brandt  eta      E    Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=34/81  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=6.39e-01  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=256/256  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+Brandt  eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.790  {'s': 10.617688884619765, 'c': 421493.7771488665}
+Brandt  eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.790  {'s': 10.617688884619765, 'beta': 1.5, 'c': 105885555.31277579}
+Brandt  eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 2026.5488186941031}
+Brandt  eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=3.16e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=4.41e+02  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=2.88e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=2.68e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=2.16e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.573  {'s': 0.39905246299377595, 'c': 0.4543232797119612}
+Brandt  eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.548  {'s': 0.39905246299377595, 'beta': 0.25, 'c': 0.8241314735053404}
+Brandt  eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.691  {'s': 0.5636765862528907, 'c': 0.022505226671193625}
+Brandt  eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=3.20e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=8.18e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.89e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.23e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=2.26e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.552  {'s': 0.4226978079673293, 'c': 0.5205803587346852}
+Brandt  eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.523  {'s': 0.4107050052914292, 'beta': 0.5, 'c': 1.486340371645601}
+Brandt  eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.689  {'s': 0.5636765862528907, 'c': 0.02313694796053433}
+Brandt  eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=3.19e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=8.11e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=2.68e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=2.01e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=1.94e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.552  {'s': 0.4226978079673293, 'c': 0.5205799266273423}
+Brandt  eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.523  {'s': 0.4107050052914292, 'beta': 0.5, 'c': 1.4863396604053878}
+Brandt  eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.689  {'s': 0.5636765862528907, 'c': 0.023136929722753413}
+Brandt  eta      Pen2 Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=7.84e-01  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=256/256  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+Brandt  eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.757  {'s': 9.463025179229604, 'c': 1596648.364117933}
+Brandt  eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.751  {'s': 9.463025179229604, 'beta': -1.25, 'c': 19816.725012561255}
+Brandt  eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 506.6372046735244}
+Brandt  eta_Wodd E    Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=4.04e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=1.18e+02  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=4.70e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=2.78e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=2.39e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.531  {'s': 0.4608185952111691, 'c': 8.07858347042085}
+Brandt  eta_Wodd E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.511  {'s': 0.39905246299377595, 'beta': 0.25, 'c': 10.488091349170551}
+Brandt  eta_Wodd E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.661  {'s': 0.5970765237835918, 'c': 0.24693627659823725}
+Brandt  eta_Wodd E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=4.56e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=2.15e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta_Wodd E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=4.86e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.97e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=1.84e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd E    Q^(2.5)      F1 2pi g(sH)P                        d=0.494  {'s': 0.4608185952111691, 'c': 8.508657633772605}
+Brandt  eta_Wodd E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.479  {'s': 0.474274741132331, 'beta': 0.25, 'c': 14.441617446071888}
+Brandt  eta_Wodd E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.657  {'s': 0.5970765237835918, 'c': 0.25458847767835524}
+Brandt  eta_Wodd E    Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=4.02e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=2.30e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=4.24e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=2.57e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=1.95e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd E    Q^(3.5)      F1 2pi g(sH)P                        d=0.494  {'s': 0.4608185952111691, 'c': 8.508654868951526}
+Brandt  eta_Wodd E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.479  {'s': 0.474274741132331, 'beta': 0.25, 'c': 14.441609022164062}
+Brandt  eta_Wodd E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.657  {'s': 0.5970765237835918, 'c': 0.2545882216161202}
+Brandt  eta_Wodd E    Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=5.56e-01  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd E    Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=194/256  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd E    Q^(5)        F1 2pi g(sH)P                        d=0.790  {'s': 10.617688884619765, 'c': 421493.7771488665}
+Brandt  eta_Wodd E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.790  {'s': 10.617688884619765, 'beta': 1.5, 'c': 105885555.31277579}
+Brandt  eta_Wodd E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 4053.0976373882427}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=3.84e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=5.53e+02  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=2.71e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=5.27e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=1.97e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.619  {'s': 0.39905246299377595, 'c': 0.8124255993805061}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.567  {'s': 0.39905246299377595, 'beta': 0.5, 'c': 2.630475348094695}
+Brandt  eta_Wodd Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.697  {'s': 0.6145114730534894, 'c': 0.054326634329793795}
+Brandt  eta_Wodd Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=4.28e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=9.67e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta_Wodd Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.65e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=5.42e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=1.93e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.589  {'s': 0.4608185952111691, 'c': 1.1350927561690587}
+Brandt  eta_Wodd Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.543  {'s': 0.39905246299377595, 'beta': 0.5, 'c': 2.750828598969271}
+Brandt  eta_Wodd Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.697  {'s': 0.6145114730534894, 'c': 0.05578240148612926}
+Brandt  eta_Wodd Pen2 Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=3.59e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=9.96e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta_Wodd Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=2.61e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=5.11e-15  rank=194/256  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=1.88e-15  rank=28/28  fit inertia=(15, 0, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.589  {'s': 0.4608185952111691, 'c': 1.1350923480201474}
+Brandt  eta_Wodd Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.543  {'s': 0.39905246299377595, 'beta': 0.5, 'c': 2.750827985965186}
+Brandt  eta_Wodd Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.697  {'s': 0.6145114730534894, 'c': 0.05578235052386977}
+Brandt  eta_Wodd Pen2 Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=7.80e-01  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta_Wodd Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=194/256  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+Brandt  eta_Wodd Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.790  {'s': 10.617688884619765, 'c': 38802225.482130356}
+Brandt  eta_Wodd Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.790  {'s': 10.617688884619765, 'beta': -0.5, 'c': 6149523.298423002}
+Brandt  eta_Wodd Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 1013.2744093470699}
+control eta      E    Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=3.06e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=5.20e+01  rank=16/81  fit inertia=(14, 0, 1)
+control eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=2.70e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=2.68e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=2.25e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.394  {'s': 0.31697863849222274, 'c': 3.269747693988989}
+control eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.394  {'s': 0.31697863849222274, 'beta': 0.0, 'c': 3.269747693988989}
+control eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.683  {'s': 0.4608185952111691, 'c': 0.03981365511620568}
+control eta      E    Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=3.09e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=1.04e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.44e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=3.09e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=2.72e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.352  {'s': 0.31697863849222274, 'c': 3.4174483746332203}
+control eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.352  {'s': 0.31697863849222274, 'beta': 0.0, 'c': 3.4174483746332203}
+control eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.670  {'s': 0.474274741132331, 'c': 0.041157722119321394}
+control eta      E    Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=2.84e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=1.11e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=2.44e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=2.93e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=2.34e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.352  {'s': 0.31697863849222274, 'c': 3.4174464689903745}
+control eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.352  {'s': 0.31697863849222274, 'beta': 0.0, 'c': 3.4174464689903745}
+control eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.670  {'s': 0.474274741132331, 'c': 0.0411576854688342}
+control eta      E    Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=34/81  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=5.46e-01  rank=16/81  fit inertia=(14, 0, 1)
+control eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=256/256  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+control eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.791  {'s': 9.739350503317263, 'c': 1899663.0931425444}
+control eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.790  {'s': 5.023772863019161, 'beta': -2.0, 'c': 3.6705709130456827}
+control eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 1535.072515761074}
+control eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.54e-15  d_expl=3.65e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.54e-15  d_expl=2.38e+02  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.54e-15  d_expl=2.36e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.54e-15  d_expl=2.49e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=1.54e-15  d_expl=2.54e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=6.23e-01  d_expl=6.23e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.518  {'s': 0.39905246299377595, 'c': 0.566108138190999}
+control eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.511  {'s': 0.39905246299377595, 'beta': 0.25, 'c': 0.9644576153613079}
+control eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.658  {'s': 0.4608185952111691, 'c': 0.011611957289924273}
+control eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.64e-15  d_expl=3.68e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.64e-15  d_expl=5.23e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.64e-15  d_expl=2.58e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.64e-15  d_expl=2.13e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=1.64e-15  d_expl=2.41e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.490  {'s': 0.39905246299377595, 'c': 0.5920806313753351}
+control eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.479  {'s': 0.4107050052914292, 'beta': 0.25, 'c': 1.0427519569915933}
+control eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.648  {'s': 0.474274741132331, 'c': 0.011815207888397303}
+control eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.28e-15  d_expl=3.75e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.28e-15  d_expl=4.88e+03  rank=16/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.28e-15  d_expl=2.56e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.28e-15  d_expl=2.11e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=1.28e-15  d_expl=2.38e-15  rank=28/28  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=6.29e-01  d_expl=6.29e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.490  {'s': 0.39905246299377595, 'c': 0.592080318112123}
+control eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.479  {'s': 0.4107050052914292, 'beta': 0.25, 'c': 1.0427515018640954}
+control eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.648  {'s': 0.474274741132331, 'c': 0.011815196525059449}
+control eta      Pen2 Q^(5)        real time e^{itH}                    d=5.36e-01  d_expl=5.36e-01  rank=34/81  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        imag time e^{-bH}                    d=5.36e-01  d_expl=6.05e-01  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=5.36e-01  d_expl=5.36e-01  rank=33/81  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=5.36e-01  d_expl=5.36e-01  rank=256/256  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        primes 2357 window n<N               d=5.36e-01  d_expl=5.36e-01  rank=28/28  fit inertia=(14, 1, 0)
+control eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.36e-01  d_expl=5.36e-01  rank=6/6  fit inertia=(6, 9, 0)
+control eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.791  {'s': 9.739350503317263, 'c': 18515209.353507932}
+control eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.789  {'s': 5.023772863019161, 'beta': -1.25, 'c': 53.586792414195386}
+control eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.792  {'s': 2.667042864326649, 'c': 502.6446348805731}
+
+== p = 20021 (N = 185); targets: {'Q_eta (mp)': (1e-06, 0), 'Q^(2.5)': (1.764875, 0), 'Q^(3.5)': (1.76487, 0), 'Q^(5)': (1.76487, 0)}; gate Q_eta float vs mp: 3.288832696727887e-14
+Brandt  eta      E    Q_eta (mp)   real time e^{itH}                    d=1.59e-15  d_expl=3.16e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.59e-15  d_expl=2.46e-01  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.59e-15  d_expl=2.65e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.59e-15  d_expl=1.89e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   primes 2357 window n<N               d=1.59e-15  d_expl=2.40e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=3.81e-01  d_expl=3.81e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.539  {'s': 0.474274741132331, 'c': 3.808977262272304}
+Brandt  eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.533  {'s': 0.5801362397386307, 'beta': 0.25, 'c': 9.021014635693286}
+Brandt  eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.713  {'s': 0.7096267784671508, 'c': 0.10308644987718242}
+Brandt  eta      E    Q^(2.5)      real time e^{itH}                    d=1.27e-15  d_expl=2.62e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.27e-15  d_expl=9.39e+02  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.27e-15  d_expl=2.57e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.27e-15  d_expl=1.70e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      primes 2357 window n<N               d=1.27e-15  d_expl=2.48e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.392  {'s': 0.4881238136083959, 'c': 4.159909443693966}
+Brandt  eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.392  {'s': 0.4881238136083959, 'beta': 0.0, 'c': 4.159909443693966}
+Brandt  eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.634  {'s': 0.6699308783156551, 'c': 0.09882031951840274}
+Brandt  eta      E    Q^(3.5)      real time e^{itH}                    d=1.60e-15  d_expl=2.56e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.60e-15  d_expl=5.01e+02  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.60e-15  d_expl=2.37e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.60e-15  d_expl=1.81e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      primes 2357 window n<N               d=1.60e-15  d_expl=2.71e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.392  {'s': 0.4881238136083959, 'c': 4.159902740943333}
+Brandt  eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.392  {'s': 0.4881238136083959, 'beta': 0.0, 'c': 4.159902740943333}
+Brandt  eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.634  {'s': 0.6699308783156551, 'c': 0.0988199350711183}
+Brandt  eta      E    Q^(5)        real time e^{itH}                    d=1.76e-15  d_expl=2.39e-15  rank=34/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(5)        imag time e^{-bH}                    d=1.76e-15  d_expl=1.01e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=1.76e-15  d_expl=2.26e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=1.76e-15  d_expl=2.14e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(5)        primes 2357 window n<N               d=1.76e-15  d_expl=2.73e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.392  {'s': 0.4881238136083959, 'c': 4.159902137002296}
+Brandt  eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.392  {'s': 0.4881238136083959, 'beta': 0.0, 'c': 4.159902137002296}
+Brandt  eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.634  {'s': 0.6699308783156551, 'c': 0.09881990488301647}
+Brandt  eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.59e-15  d_expl=2.14e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.59e-15  d_expl=8.23e-01  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.59e-15  d_expl=2.91e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.59e-15  d_expl=2.03e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=1.59e-15  d_expl=2.35e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=3.81e-01  d_expl=3.81e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.618  {'s': 0.5801362397386307, 'c': 0.6051143335534181}
+Brandt  eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.597  {'s': 0.5970765237835918, 'beta': 0.25, 'c': 1.4116524964635353}
+Brandt  eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.729  {'s': 0.4881238136083959, 'c': 0.0076659034977982175}
+Brandt  eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.27e-15  d_expl=2.29e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.27e-15  d_expl=1.87e+03  rank=16/81  fit inertia=(13, 0, 2)
+Brandt  eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.27e-15  d_expl=2.89e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.27e-15  d_expl=2.11e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=1.27e-15  d_expl=2.22e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.512  {'s': 0.5476839268528724, 'c': 0.6164586149769544}
+Brandt  eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.483  {'s': 0.7303482545096753, 'beta': 0.5, 'c': 4.190048682308827}
+Brandt  eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.663  {'s': 0.6145114730534894, 'c': 0.015057157908955102}
+Brandt  eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.60e-15  d_expl=2.23e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.60e-15  d_expl=1.56e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.60e-15  d_expl=2.93e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.60e-15  d_expl=2.54e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=1.60e-15  d_expl=2.59e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.512  {'s': 0.5476839268528724, 'c': 0.6164574530318551}
+Brandt  eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.483  {'s': 0.7303482545096753, 'beta': 0.5, 'c': 4.190043208584625}
+Brandt  eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.663  {'s': 0.6145114730534894, 'c': 0.015057086548365222}
+Brandt  eta      Pen2 Q^(5)        real time e^{itH}                    d=1.76e-15  d_expl=2.29e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(5)        imag time e^{-bH}                    d=1.76e-15  d_expl=1.70e+03  rank=16/81  fit inertia=(14, 0, 1)
+Brandt  eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=1.76e-15  d_expl=2.84e-15  rank=33/81  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=1.76e-15  d_expl=2.69e-15  rank=256/256  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(5)        primes 2357 window n<N               d=1.76e-15  d_expl=2.41e-15  rank=63/63  fit inertia=(15, 0, 0)
+Brandt  eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+Brandt  eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.512  {'s': 0.5476839268528724, 'c': 0.6164573491287841}
+Brandt  eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.483  {'s': 0.7303482545096753, 'beta': 0.5, 'c': 4.190042714131401}
+Brandt  eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.663  {'s': 0.6145114730534894, 'c': 0.015057081027030794}
+control eta      E    Q_eta (mp)   real time e^{itH}                    d=1.59e-15  d_expl=4.04e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   imag time e^{-bH}                    d=1.59e-15  d_expl=7.28e-01  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.59e-15  d_expl=5.95e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.59e-15  d_expl=2.44e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   primes 2357 window n<N               d=1.59e-15  d_expl=2.52e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      E    Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=3.81e-01  d_expl=3.81e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q_eta (mp)   F1 2pi g(sH)P                        d=0.482  {'s': 0.4226978079673293, 'c': 3.888253299085899}
+control eta      E    Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.482  {'s': 0.4226978079673293, 'beta': 0.0, 'c': 3.888253299085899}
+control eta      E    Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.743  {'s': 0.7516748085768881, 'c': 0.06665327464873362}
+control eta      E    Q^(2.5)      real time e^{itH}                    d=1.27e-15  d_expl=3.69e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      imag time e^{-bH}                    d=1.27e-15  d_expl=5.77e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.27e-15  d_expl=6.26e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.27e-15  d_expl=2.03e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      primes 2357 window n<N               d=1.27e-15  d_expl=2.11e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      E    Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(2.5)      F1 2pi g(sH)P                        d=0.311  {'s': 0.43504080680390445, 'c': 4.142665429581277}
+control eta      E    Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.311  {'s': 0.43504080680390445, 'beta': 0.0, 'c': 4.142665429581277}
+control eta      E    Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.687  {'s': 0.6699308783156551, 'c': 0.052071440974978456}
+control eta      E    Q^(3.5)      real time e^{itH}                    d=1.60e-15  d_expl=3.63e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      imag time e^{-bH}                    d=1.60e-15  d_expl=6.52e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.60e-15  d_expl=6.26e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.60e-15  d_expl=2.34e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      primes 2357 window n<N               d=1.60e-15  d_expl=2.15e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      E    Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(3.5)      F1 2pi g(sH)P                        d=0.311  {'s': 0.43504080680390445, 'c': 4.142657826409648}
+control eta      E    Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.311  {'s': 0.43504080680390445, 'beta': 0.0, 'c': 4.142657826409648}
+control eta      E    Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.687  {'s': 0.6699308783156551, 'c': 0.05207118990230452}
+control eta      E    Q^(5)        real time e^{itH}                    d=1.76e-15  d_expl=3.57e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(5)        imag time e^{-bH}                    d=1.76e-15  d_expl=6.82e+02  rank=16/81  fit inertia=(13, 0, 2)
+control eta      E    Q^(5)        complex time e^{i(t+i.5)H}           d=1.76e-15  d_expl=6.08e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      E    Q^(5)        primes 2357 exps<=3 (no window)      d=1.76e-15  d_expl=2.26e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      E    Q^(5)        primes 2357 window n<N               d=1.76e-15  d_expl=2.24e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      E    Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      E    Q^(5)        F1 2pi g(sH)P                        d=0.311  {'s': 0.43504080680390445, 'c': 4.142657174633463}
+control eta      E    Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.311  {'s': 0.43504080680390445, 'beta': 0.0, 'c': 4.142657174633463}
+control eta      E    Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.687  {'s': 0.6699308783156551, 'c': 0.05207117033272137}
+control eta      Pen2 Q_eta (mp)   real time e^{itH}                    d=1.59e-15  d_expl=3.34e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   imag time e^{-bH}                    d=1.59e-15  d_expl=4.92e-01  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q_eta (mp)   complex time e^{i(t+i.5)H}           d=1.59e-15  d_expl=2.46e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 exps<=3 (no window)      d=1.59e-15  d_expl=2.08e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   primes 2357 window n<N               d=1.59e-15  d_expl=1.95e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      Pen2 Q_eta (mp)   prime 2 window 2^j<N (2026-10-26)    d=3.81e-01  d_expl=3.81e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q_eta (mp)   F1 2pi g(sH)P                        d=0.588  {'s': 0.502377286301916, 'c': 0.6623514375321052}
+control eta      Pen2 Q_eta (mp)   F3 complex/heat g(sH)e^{-bsH}P       d=0.546  {'s': 0.5801362397386307, 'beta': 0.25, 'c': 1.663619859274299}
+control eta      Pen2 Q_eta (mp)   F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.733  {'s': 0.6145114730534894, 'c': 0.010028751970434822}
+control eta      Pen2 Q^(2.5)      real time e^{itH}                    d=1.27e-15  d_expl=2.89e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      imag time e^{-bH}                    d=1.27e-15  d_expl=2.19e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(2.5)      complex time e^{i(t+i.5)H}           d=1.27e-15  d_expl=2.41e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 exps<=3 (no window)      d=1.27e-15  d_expl=2.27e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      primes 2357 window n<N               d=1.27e-15  d_expl=1.95e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(2.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(2.5)      F1 2pi g(sH)P                        d=0.466  {'s': 0.5321450119597618, 'c': 0.7277706454219132}
+control eta      Pen2 Q^(2.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.415  {'s': 0.5970765237835918, 'beta': 0.25, 'c': 1.8325371842645335}
+control eta      Pen2 Q^(2.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.682  {'s': 0.6699308783156551, 'c': 0.013787145222018526}
+control eta      Pen2 Q^(3.5)      real time e^{itH}                    d=1.60e-15  d_expl=3.09e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      imag time e^{-bH}                    d=1.60e-15  d_expl=2.14e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(3.5)      complex time e^{i(t+i.5)H}           d=1.60e-15  d_expl=2.54e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 exps<=3 (no window)      d=1.60e-15  d_expl=2.54e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      primes 2357 window n<N               d=1.60e-15  d_expl=2.06e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(3.5)      prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(3.5)      F1 2pi g(sH)P                        d=0.466  {'s': 0.5321450119597618, 'c': 0.7277690161504711}
+control eta      Pen2 Q^(3.5)      F3 complex/heat g(sH)e^{-bsH}P       d=0.415  {'s': 0.5970765237835918, 'beta': 0.25, 'c': 1.8325345797458121}
+control eta      Pen2 Q^(3.5)      F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.682  {'s': 0.6699308783156551, 'c': 0.013787088074954351}
+control eta      Pen2 Q^(5)        real time e^{itH}                    d=1.76e-15  d_expl=3.05e-15  rank=34/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(5)        imag time e^{-bH}                    d=1.76e-15  d_expl=2.25e+03  rank=16/81  fit inertia=(14, 0, 1)
+control eta      Pen2 Q^(5)        complex time e^{i(t+i.5)H}           d=1.76e-15  d_expl=2.82e-15  rank=33/81  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(5)        primes 2357 exps<=3 (no window)      d=1.76e-15  d_expl=2.38e-15  rank=256/256  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(5)        primes 2357 window n<N               d=1.76e-15  d_expl=2.35e-15  rank=63/63  fit inertia=(15, 0, 0)
+control eta      Pen2 Q^(5)        prime 2 window 2^j<N (2026-10-26)    d=5.20e-01  d_expl=5.20e-01  rank=8/8  fit inertia=(8, 7, 0)
+control eta      Pen2 Q^(5)        F1 2pi g(sH)P                        d=0.466  {'s': 0.5321450119597618, 'c': 0.7277688819281726}
+control eta      Pen2 Q^(5)        F3 complex/heat g(sH)e^{-bsH}P       d=0.415  {'s': 0.5970765237835918, 'beta': 0.25, 'c': 1.8325343271663979}
+control eta      Pen2 Q^(5)        F4 sum_n g(s log n) n^-1/2 T(n)P, n<N d=0.682  {'s': 0.6699308783156551, 'c': 0.013787083802481753}
+seconds 11
