@@ -3394,3 +3394,11 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §8 (branch replan/weil-finite)"
     receipts: []
     blueprint: thm:shot-on-line-of-level-forms
+  - id: RH_Shot_besselKernel_tendsto_Gamma
+    name: RH.Shot.besselKernel_tendsto_Gamma
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}\nu>0$: $(x/2)^\nu k_\nu(x)\to\Gamma(\nu)$ as $x\to0^+$, where $k_\nu(x)=\int_0^\infty e^{-x(t+1/t)/2}t^{\nu-1}\,dt=2K_\nu(x)$ (`besselKernel`). The K-Bessel edge kernel contains the archimedean Gamma factor as its degenerate limit.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §9"
+    receipts: []
+    blueprint: thm:shot-besselkernel-tendsto-gamma
