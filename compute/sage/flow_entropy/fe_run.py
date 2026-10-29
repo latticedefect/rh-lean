@@ -20,7 +20,7 @@ def plan(p):
     elif p == 20021:
         Xs = [2.5 + 0.25 * k for k in range(23)]; sup = ['L2', 'L4']; hs = [0.05]; shuf = False
     elif p == 50021:
-        Xs = [2.5, 3.5, 5.0, 8.0]; sup = ['L2']  # shrunk at run time from 7 X (time cap); hs = [0.05]; shuf = False
+        Xs = [2.5, 3.5, 5.0, 8.0]; sup = ['L2']; hs = [0.05]; shuf = False   # shrunk at run time from 7 X (time cap)
     else:
         raise SystemExit("level not registered")
     return Xs, sup, hs, shuf
