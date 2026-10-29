@@ -49,6 +49,7 @@ import Definitions.Def_RH_PhotonRenorm_Ward
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_PhotonSector_PhotonTower
 import Definitions.Def_RH_ScatteringChannel_Delta
+import Definitions.Def_RH_Shot_TestH
 import Definitions.Def_RH_Shot_Xi
 import Definitions.Def_RH_SymmetricLevels_SymmetricLevelTower
 import Definitions.Def_RH_Target

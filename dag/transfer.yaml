@@ -2185,3 +2185,7 @@ transfers:
     node: def:Def_RH_Shot_Xi
     stage: statement-registered
     note: "ζ's entire completion ξ(s) = s(s−1)Λ₀(s) + 1; no source declaration; written 2026-10-29"
+  - source: (none — NEW definition, dag/plans/2026-10-29_closing_shot.md §11) :: RH.Shot.testH
+    node: def:Def_RH_Shot_TestH
+    stage: statement-registered
+    note: "the polynomial test function H_p(s) = p(s)·p♯(1 − s); no source declaration; written 2026-10-29"
