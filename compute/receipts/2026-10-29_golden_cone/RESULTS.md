@@ -85,4 +85,4 @@ decompositions are exact for w_d, approximate (error ~ 1/d) for w, and share no 
 ## Shrunk / skipped / deviations
 None shrunk. Supports stop at X = 100 (as registered), so the N = 10⁶, 10⁹ ratios are lower bounds where marked. (C3)(c) was computed
 with the unit squares {φ^{±2n}} only. post-hoc: none; the restriction X ≥ 2 in the C3 "constant ρ" test (β = 0 for X < 2, so ρ = 1
-trivially) was added after a first run that counted those windows; both runs are in the commit history (partC.log is the second).
+trivially) was added after a first run that counted those windows; the first run was not committed (partC.log and partC.json are the second).
