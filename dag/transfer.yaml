@@ -1189,3 +1189,983 @@ transfers:
     node: def:Def_RH_WilsonPencil_Pencil
     stage: verified
     note: "unit 7 Def bundle Def_RH_WilsonPencil_Pencil; the source text verbatim (source openai-math@d95f025cd OAI/Bridge/WilsonPencil.lean :: OAI.Bridge.WilsonPencil.M, via the intake mirror intake/processed/openai_bridge/lean/OAI/Bridge/WilsonPencil.lean, byte-identical to the source at that commit; names OAI.Bridge. -> RH.); recorded extra import Mathlib.LinearAlgebra.Matrix.Notation (the !![..] notation); builds at 0df444a; rule J2 does not arise (the body cites no theorem); Gate A: blind read-back dag/readbacks/2026-10-27_unit7_pencil.md, merged main b51770c; used by the unit-7 solutions, which build at 0df444a at the default budget (node/unit7-pencil)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.rows_short_sum_of_sieve
+    node: RH_BrandtProbe_rows_short_sum_of_sieve
+    stage: statement-registered
+    note: "unit 8 node, plan N1 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.row_mellin_eq_completed
+    node: RH_BrandtProbe_row_mellin_eq_completed
+    stage: statement-registered
+    note: "unit 8 node, plan N2 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_self_eq_re
+    node: RH_BrandtTower_ip_self_eq_re
+    stage: statement-registered
+    note: "unit 8 node, plan N3 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_photon
+    node: RH_BrandtTower_ip_mulVec_photon
+    stage: statement-registered
+    note: "unit 8 node, plan N4 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.cusp_bound_all_pos
+    node: RH_BrandtTower_cusp_bound_all_pos
+    stage: statement-registered
+    note: "unit 8 node, plan N5 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/DualConductor.lean :: BrandtBridge.Bridge.CMStrip.gamma_pair_shift
+    node: RH_CMStrip_gamma_pair_shift
+    stage: statement-registered
+    note: "unit 8 node, plan N6 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/DualConductor.lean :: BrandtBridge.Bridge.CMStrip.window_le_N₀
+    node: RH_CMStrip_window_le_N0
+    stage: statement-registered
+    note: "unit 8 node, plan N7 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ForwardZeros.lean :: BrandtBridge.Bridge.CMStrip.strip_limit_of_zeros
+    node: RH_CMStrip_strip_limit_of_zeros
+    stage: statement-registered
+    note: "unit 8 node, plan N8 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ForwardZeros.lean :: BrandtBridge.Bridge.CMStrip.strip_zeroFree_iff
+    node: RH_CMStrip_strip_zeroFree_iff
+    stage: statement-registered
+    note: "unit 8 node, plan N9 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.norm_natCast_add_one
+    node: RH_DigammaSeries_norm_natCast_add_one
+    stage: statement-registered
+    note: "unit 8 node, plan N10 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.sum_inv_natCast_add_one
+    node: RH_DigammaSeries_sum_inv_natCast_add_one
+    stage: statement-registered
+    note: "unit 8 node, plan N11 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.sum_inv_natCast_add_one_real
+    node: RH_DigammaSeries_sum_inv_natCast_add_one_real
+    stage: statement-registered
+    note: "unit 8 node, plan N12 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.inv_add_one_sub_inv_eq
+    node: RH_DigammaSeries_inv_add_one_sub_inv_eq
+    stage: statement-registered
+    note: "unit 8 node, plan N13 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.summable_one_div_natCast_add_one_sq
+    node: RH_DigammaSeries_summable_one_div_natCast_add_one_sq
+    stage: statement-registered
+    note: "unit 8 node, plan N14 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.hasSum_sub_succ_of_tendsto_zero
+    node: RH_DigammaSeries_hasSum_sub_succ_of_tendsto_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N15 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.logGammaSeq_succ_sub
+    node: RH_DigammaSeries_logGammaSeq_succ_sub
+    stage: statement-registered
+    note: "unit 8 node, plan N16 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.exp_logGammaSeq
+    node: RH_DigammaSeries_exp_logGammaSeq
+    stage: statement-registered
+    note: "unit 8 node, plan N17 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.cosTransform_eq_fourier
+    node: RH_FreeItems_cosTransform_eq_fourier
+    stage: statement-registered
+    note: "unit 8 node, plan N18 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.archWeight_eq_digamma
+    node: RH_FreeItems_archWeight_eq_digamma
+    stage: statement-registered
+    note: "unit 8 node, plan N19 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.continuous_archWeight
+    node: RH_FreeItems_continuous_archWeight
+    stage: statement-registered
+    note: "unit 8 node, plan N20 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.integrable_of_bounds
+    node: RH_FreeItems_integrable_of_bounds
+    stage: statement-registered
+    note: "unit 8 node, plan N21 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.completed_ne_zero_of_lt
+    node: RH_CMStrip_StripLevel_completed_ne_zero_of_lt
+    stage: statement-registered
+    note: "unit 8 node, plan N22 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.hurwitz_ne_zero
+    node: RH_Hurwitz_hurwitz_ne_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N23 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.ne_zero_of_locally_zeroFree_limit
+    node: RH_Hurwitz_ne_zero_of_locally_zeroFree_limit
+    stage: statement-registered
+    note: "unit 8 node, plan N24 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.W_sq
+    node: RH_KreinLanger_W_sq
+    stage: statement-registered
+    note: "unit 8 node, plan N25 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.W_ip_isometry
+    node: RH_KreinLanger_W_ip_isometry
+    stage: statement-registered
+    note: "unit 8 node, plan N26 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.ham_comm_T
+    node: RH_KreinLanger_ham_comm_T
+    stage: statement-registered
+    note: "unit 8 node, plan N27 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.ham_comm_W
+    node: RH_KreinLanger_ham_comm_W
+    stage: statement-registered
+    note: "unit 8 node, plan N28 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM_T
+    node: RH_KreinLanger_opM_T
+    stage: statement-registered
+    note: "unit 8 node, plan N29 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM_toE
+    node: RH_KreinLanger_opM_toE
+    stage: statement-registered
+    note: "unit 8 node, plan N30 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.exp_apply_of_ker
+    node: RH_KreinLanger_exp_apply_of_ker
+    stage: statement-registered
+    note: "unit 8 node, plan N31 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LeftEdge.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.Lam_ne_zero_of_small_re
+    node: RH_CMStrip_StripLevel_Lam_ne_zero_of_small_re
+    stage: statement-registered
+    note: "unit 8 node, plan N35 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_simple
+    node: RH_CMStrip_StripLevel_level_explicit_formula_simple
+    stage: statement-registered
+    note: "unit 8 node, plan N36 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicit.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_simple
+    node: RH_CMStrip_StripLevel_level_explicit_formula_edges_simple
+    stage: statement-registered
+    note: "unit 8 node, plan N37 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_right_real
+    node: RH_CMStrip_StripLevel_logDeriv_Lam_right_real
+    stage: statement-registered
+    note: "unit 8 node, plan N38 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.continuousOn_logDeriv_Lam_horizontal
+    node: RH_CMStrip_StripLevel_continuousOn_logDeriv_Lam_horizontal
+    stage: statement-registered
+    note: "unit 8 node, plan N39 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelFull.lean :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_split_of_eigen
+    node: RH_BrandtTower_ip_mulVec_split_of_eigen
+    stage: statement-registered
+    note: "unit 8 node, plan N40 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.pen_photonFree_nonneg
+    node: RH_LocalWeil_pen_photonFree_nonneg
+    stage: statement-registered
+    note: "unit 8 node, plan N41 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.pen_row_nonneg
+    node: RH_LocalWeil_pen_row_nonneg
+    stage: statement-registered
+    note: "unit 8 node, plan N42 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.pen_row_hecke_nonneg
+    node: RH_LocalWeil_pen_row_hecke_nonneg
+    stage: statement-registered
+    note: "unit 8 node, plan N43 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.orbitVec_frickeOdd
+    node: RH_LocalWeil_orbitVec_frickeOdd
+    stage: statement-registered
+    note: "unit 8 node, plan N44 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.exists_vec_ip_self
+    node: RH_PencilGaps_exists_vec_ip_self
+    stage: statement-registered
+    note: "unit 8 node, plan N45 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_of_eichlerGram
+    node: RH_PencilGaps_evenSectorPositive_of_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N46 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_of_eichlerGram
+    node: RH_PencilGaps_oddSectorPositive_of_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N47 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.E_ne_zero
+    node: RH_PhotonRenorm_E_ne_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N48 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.E_zero
+    node: RH_PhotonRenorm_E_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N49 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_differentiable
+    node: RH_PhotonRenorm_heckePoly_differentiable
+    stage: statement-registered
+    note: "unit 8 node, plan N50 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_two
+    node: RH_PhotonRenorm_heckePoly_two
+    stage: statement-registered
+    note: "unit 8 node, plan N51 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_three
+    node: RH_PhotonRenorm_heckePoly_three
+    stage: statement-registered
+    note: "unit 8 node, plan N52 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.ward_one
+    node: RH_PhotonRenorm_ward_one
+    stage: statement-registered
+    note: "unit 8 node, plan N53 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.E_eq_photon_div_ward
+    node: RH_PhotonRenorm_E_eq_photon_div_ward
+    stage: statement-registered
+    note: "unit 8 node, plan N54 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.renormalizedTower_exists
+    node: RH_PhotonRenorm_renormalizedTower_exists
+    stage: dropped
+    note: "unit 8 node, plan N55 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.mainCoeff_eq
+    node: RH_DualCancel_mainCoeff_eq
+    stage: statement-registered
+    note: "unit 8 node, plan N56 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.dualCoeff_eq
+    node: RH_DualCancel_dualCoeff_eq
+    stage: statement-registered
+    note: "unit 8 node, plan N57 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.sum_B_mul_char
+    node: RH_DualCancel_sum_B_mul_char
+    stage: statement-registered
+    note: "unit 8 node, plan N58 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.sum_A_mul_char
+    node: RH_DualCancel_sum_A_mul_char
+    stage: statement-registered
+    note: "unit 8 node, plan N59 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.B_char_eq_zero
+    node: RH_DualCancel_B_char_eq_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N60 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.chiNeg3_two
+    node: RH_PhotonSector_chiNeg3_two
+    stage: statement-registered
+    note: "unit 8 node, plan N61 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.Leta0_ne_zero_of_one_lt_re
+    node: RH_PhotonSector_Leta0_ne_zero_of_one_lt_re
+    stage: statement-registered
+    note: "unit 8 node, plan N62 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.Leta0_differentiableAt
+    node: RH_PhotonSector_Leta0_differentiableAt
+    stage: statement-registered
+    note: "unit 8 node, plan N63 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.regularizedL_eq
+    node: RH_PhotonSector_regularizedL_eq
+    stage: statement-registered
+    note: "unit 8 node, plan N64 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.regularizedL_one
+    node: RH_PhotonSector_regularizedL_one
+    stage: statement-registered
+    note: "unit 8 node, plan N65 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.photon_LSeries
+    node: RH_PhotonSector_photon_LSeries
+    stage: statement-registered
+    note: "unit 8 node, plan N66 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.photonTower_exists
+    node: RH_PhotonSector_photonTower_exists
+    stage: dropped
+    note: "unit 8 node, plan N67 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.Dscat_ge
+    node: RH_ScatteringChannel_Dscat_ge
+    stage: statement-registered
+    note: "unit 8 node, plan N68 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.key_ineq
+    node: RH_ScatteringChannel_key_ineq
+    stage: statement-registered
+    note: "unit 8 node, plan N69 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Spectral.lean :: BrandtBridge.Bridge.BrandtTower.exists_cusp_spectral_data
+    node: RH_BrandtTower_exists_cusp_spectral_data
+    stage: statement-registered
+    note: "unit 8 node, plan N70 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.real_on_line
+    node: RH_SymmetricLevels_SymmetricLevelTower_real_on_line
+    stage: statement-registered
+    note: "unit 8 node, plan N71 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.zero_quadruple
+    node: RH_SymmetricLevels_SymmetricLevelTower_zero_quadruple
+    stage: statement-registered
+    note: "unit 8 node, plan N72 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.locallyZeroFree
+    node: RH_SymmetricLevels_SymmetricLevelTower_locallyZeroFree
+    stage: statement-registered
+    note: "unit 8 node, plan N73 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.symmetricLevelTower_exists
+    node: RH_SymmetricLevels_symmetricLevelTower_exists
+    stage: dropped
+    note: "unit 8 node, plan N74 (level 0); OPEN IN SOURCE (source sorry; no solution planned); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): unconditional RH-strength target (equivalent to RH together with RH for L(chi_-3) on Re s > 1/2; a constant tower satisfies it), open in source"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.Tower.evolution_coe
+    node: RH_HilbertPolya_Tower_evolution_coe
+    stage: statement-registered
+    note: "unit 8 node, plan N75 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.coefficient_bound
+    node: RH_HilbertPolya_coefficient_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N76 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.integral_odd
+    node: RH_WeilParity_integral_odd
+    stage: statement-registered
+    note: "unit 8 node, plan N77 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.poleTerm_comp_neg
+    node: RH_WeilParity_poleTerm_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N78 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.primeTerm_comp_neg
+    node: RH_WeilParity_primeTerm_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N79 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.cosTransform_comp_neg
+    node: RH_WeilParity_cosTransform_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N80 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.poleTerm_neg
+    node: RH_WeilParity_poleTerm_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N81 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.primeTerm_neg
+    node: RH_WeilParity_primeTerm_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N82 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.cosTransform_neg
+    node: RH_WeilParity_cosTransform_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N83 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_eq_convolution
+    node: RH_WeilParity_conv_eq_convolution
+    stage: statement-registered
+    note: "unit 8 node, plan N84 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.hasCompactSupport_comp_neg
+    node: RH_WeilParity_hasCompactSupport_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N85 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_even_odd
+    node: RH_WeilParity_conv_even_odd
+    stage: statement-registered
+    note: "unit 8 node, plan N86 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_odd_even
+    node: RH_WeilParity_conv_odd_even
+    stage: statement-registered
+    note: "unit 8 node, plan N87 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_add_left
+    node: RH_WeilParity_conv_add_left
+    stage: statement-registered
+    note: "unit 8 node, plan N88 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_add_right
+    node: RH_WeilParity_conv_add_right
+    stage: statement-registered
+    note: "unit 8 node, plan N89 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_smul_smul
+    node: RH_WeilParity_conv_smul_smul
+    stage: statement-registered
+    note: "unit 8 node, plan N90 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.ne_zero_of_norm_lt
+    node: RH_WeilParity_ne_zero_of_norm_lt
+    stage: statement-registered
+    note: "unit 8 node, plan N91 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.blaschke_identity
+    node: RH_WeilParity_blaschke_identity
+    stage: statement-registered
+    note: "unit 8 node, plan N92 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_add
+    node: RH_WeilParity_weil_add
+    stage: statement-registered
+    note: "unit 8 node, plan N93 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.primeSummable
+    node: RH_WeilParity_primeSummable
+    stage: statement-registered
+    note: "unit 8 node, plan N94 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.isTest_parts
+    node: RH_WeilParity_isTest_parts
+    stage: statement-registered
+    note: "unit 8 node, plan N95 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.sectors_of_weilPositive
+    node: RH_WeilParity_sectors_of_weilPositive
+    stage: statement-registered
+    note: "unit 8 node, plan N96 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.primeTermOf_window
+    node: RH_WeilWindow_primeTermOf_window
+    stage: statement-registered
+    note: "unit 8 node, plan N97 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.L_ne_zero_of_windows
+    node: RH_WeilWindow_L_ne_zero_of_windows
+    stage: statement-registered
+    note: "unit 8 node, plan N98 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Window.lean :: BrandtBridge.Bridge.BrandtProbe.Window.inverse_window_bound_poly
+    node: RH_BrandtProbe_Window_inverse_window_bound_poly
+    stage: statement-registered
+    note: "unit 8 node, plan N99 (level 0); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_self_re_nonneg
+    node: RH_BrandtTower_ip_self_re_nonneg
+    stage: statement-registered
+    note: "unit 8 node, plan N100 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_self_im
+    node: RH_BrandtTower_ip_self_im
+    stage: statement-registered
+    note: "unit 8 node, plan N101 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_split
+    node: RH_BrandtTower_ip_mulVec_split
+    stage: statement-registered
+    note: "unit 8 node, plan N102 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.cusp_bound_all
+    node: RH_BrandtTower_cusp_bound_all
+    stage: statement-registered
+    note: "unit 8 node, plan N103 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.norm_inv_add_one_sub_inv_le
+    node: RH_DigammaSeries_norm_inv_add_one_sub_inv_le
+    stage: statement-registered
+    note: "unit 8 node, plan N104 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.norm_inv_add_one_sub_inv_le'
+    node: RH_DigammaSeries_norm_inv_add_one_sub_inv_le_linear
+    stage: statement-registered
+    note: "unit 8 node, plan N105 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.tsum_one_div_natCast_add_add_one_sq_le
+    node: RH_DigammaSeries_tsum_one_div_natCast_add_add_one_sq_le
+    stage: statement-registered
+    note: "unit 8 node, plan N106 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.cauchySeq_logGammaSeq
+    node: RH_DigammaSeries_cauchySeq_logGammaSeq
+    stage: statement-registered
+    note: "unit 8 node, plan N107 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.cosTransform_decay
+    node: RH_FreeItems_cosTransform_decay
+    stage: statement-registered
+    note: "unit 8 node, plan N108 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.isTest_conv
+    node: RH_FreeItems_isTest_conv
+    stage: statement-registered
+    note: "unit 8 node, plan N109 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_lt
+    node: RH_CMStrip_StripLevel_F_ne_zero_of_lt
+    stage: statement-registered
+    note: "unit 8 node, plan N110 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.ne_zero_of_zeroFree_limit
+    node: RH_Hurwitz_ne_zero_of_zeroFree_limit
+    stage: statement-registered
+    note: "unit 8 node, plan N111 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.W_pen_isometry
+    node: RH_KreinLanger_W_pen_isometry
+    stage: statement-registered
+    note: "unit 8 node, plan N112 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM_mul
+    node: RH_KreinLanger_opM_mul
+    stage: statement-registered
+    note: "unit 8 node, plan N113 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM_isSymmetric
+    node: RH_KreinLanger_opM_isSymmetric
+    stage: statement-registered
+    note: "unit 8 node, plan N114 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.hEdge_intervalIntegrable
+    node: RH_CMStrip_StripLevel_hEdge_intervalIntegrable
+    stage: statement-registered
+    note: "unit 8 node, plan N118 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelFull.lean :: BrandtBridge.Bridge.BrandtTower.pairing_bound_full
+    node: RH_BrandtTower_pairing_bound_full
+    stage: statement-registered
+    note: "unit 8 node, plan N119 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.oddSectorPositive_windows_of_frickeParityGram
+    node: RH_LocalWeil_oddSectorPositive_windows_of_frickeParityGram
+    stage: statement-registered
+    note: "unit 8 node, plan N120 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_of_eichlerGram_pol
+    node: RH_PencilGaps_evenSectorPositive_of_eichlerGram_pol
+    stage: statement-registered
+    note: "unit 8 node, plan N121 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_of_eichlerGram_pol
+    node: RH_PencilGaps_oddSectorPositive_of_eichlerGram_pol
+    stage: statement-registered
+    note: "unit 8 node, plan N122 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_iff_exists_eichlerGram
+    node: RH_PencilGaps_evenSectorPositive_iff_exists_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N123 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_iff_exists_eichlerGram
+    node: RH_PencilGaps_oddSectorPositive_iff_exists_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N124 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.brandt_coefficient_bound
+    node: RH_PencilGaps_brandt_coefficient_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N125 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.E_differentiable
+    node: RH_PhotonRenorm_E_differentiable
+    stage: statement-registered
+    note: "unit 8 node, plan N126 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.ward_two
+    node: RH_PhotonRenorm_ward_two
+    stage: statement-registered
+    note: "unit 8 node, plan N127 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.ward_three
+    node: RH_PhotonRenorm_ward_three
+    stage: statement-registered
+    note: "unit 8 node, plan N128 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.dualCoeff_eq_zero_of_antisymm
+    node: RH_DualCancel_dualCoeff_eq_zero_of_antisymm
+    stage: statement-registered
+    note: "unit 8 node, plan N130 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.sum_mul_char_eq_zero_of_antisymm
+    node: RH_DualCancel_sum_mul_char_eq_zero_of_antisymm
+    stage: statement-registered
+    note: "unit 8 node, plan N131 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.dualCoeff_char_eq_zero
+    node: RH_DualCancel_dualCoeff_char_eq_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N132 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.mainCoeff_char
+    node: RH_DualCancel_mainCoeff_char
+    stage: statement-registered
+    note: "unit 8 node, plan N133 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.chiNeg3_ne_one
+    node: RH_PhotonSector_chiNeg3_ne_one
+    stage: statement-registered
+    note: "unit 8 node, plan N134 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.riemannHypothesis_of_photonTower
+    node: RH_PhotonSector_riemannHypothesis_of_photonTower
+    stage: statement-registered
+    note: "unit 8 node, plan N135 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.Dscat_pos
+    node: RH_ScatteringChannel_Dscat_pos
+    stage: statement-registered
+    note: "unit 8 node, plan N136 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Spectral.lean :: BrandtBridge.Bridge.BrandtTower.exists_level
+    node: RH_BrandtTower_exists_level
+    stage: statement-registered
+    note: "unit 8 node, plan N137 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.signal_isBigO_of_lemmaA
+    node: RH_HilbertPolya_signal_isBigO_of_lemmaA
+    stage: statement-registered
+    note: "unit 8 node, plan N139 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.archTerm_comp_neg
+    node: RH_WeilParity_archTerm_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N140 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.archTerm_neg
+    node: RH_WeilParity_archTerm_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N141 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_add_odd
+    node: RH_WeilParity_weil_add_odd
+    stage: statement-registered
+    note: "unit 8 node, plan N142 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_continuous
+    node: RH_WeilParity_conv_continuous
+    stage: statement-registered
+    note: "unit 8 node, plan N143 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_hasCompactSupport
+    node: RH_WeilParity_conv_hasCompactSupport
+    stage: statement-registered
+    note: "unit 8 node, plan N144 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv_square_blocks
+    node: RH_WeilParity_conv_square_blocks
+    stage: statement-registered
+    note: "unit 8 node, plan N145 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.nonvanishing_of_ratio_bound
+    node: RH_WeilParity_nonvanishing_of_ratio_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N146 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.blaschke_norm_le
+    node: RH_WeilParity_blaschke_norm_le
+    stage: statement-registered
+    note: "unit 8 node, plan N147 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.brandt_primeTerm_window
+    node: RH_WeilWindow_brandt_primeTerm_window
+    stage: statement-registered
+    note: "unit 8 node, plan N148 (level 1); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.RowFamily.cuspMass_nonneg
+    node: RH_BrandtProbe_RowFamily_cuspMass_nonneg
+    stage: statement-registered
+    note: "unit 8 node, plan N149 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.rows_short_sum_trivial
+    node: RH_BrandtProbe_rows_short_sum_trivial
+    stage: statement-registered
+    note: "unit 8 node, plan N150 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.rows_pairing_total
+    node: RH_BrandtProbe_rows_pairing_total
+    stage: statement-registered
+    note: "unit 8 node, plan N151 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.pairing_bound_prime
+    node: RH_BrandtTower_pairing_bound_prime
+    stage: statement-registered
+    note: "unit 8 node, plan N152 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtTower.lean :: BrandtBridge.Bridge.BrandtTower.pairing_bound
+    node: RH_BrandtTower_pairing_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N153 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.hasSum_digamma_of_re_pos
+    node: RH_DigammaSeries_hasSum_digamma_of_re_pos
+    stage: statement-registered
+    note: "unit 8 node, plan N154 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_HB
+    node: RH_CMStrip_StripLevel_F_ne_zero_of_HB
+    stage: dropped
+    note: "unit 8 node, plan N155 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HBOn
+    node: RH_CMStrip_L_ne_zero_of_HBOn
+    stage: dropped
+    note: "unit 8 node, plan N156 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/Hurwitz.lean :: BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit
+    node: RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
+    stage: statement-registered
+    note: "unit 8 node, plan N157 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM_commute
+    node: RH_KreinLanger_opM_commute
+    stage: statement-registered
+    note: "unit 8 node, plan N158 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LevelExplicitEdges.lean :: BrandtBridge.Bridge.CMStrip.StripLevel.hEdge_integrable_of_boundary_zero_free
+    node: RH_CMStrip_StripLevel_hEdge_integrable_of_boundary_zero_free
+    stage: statement-registered
+    note: "unit 8 node, plan N163 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.windowPositive_of_eichlerGram
+    node: RH_PencilGaps_windowPositive_of_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N164 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized
+    node: RH_PhotonRenorm_riemannHypothesis_of_renormalized
+    stage: statement-registered
+    note: "unit 8 node, plan N165 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.sum_eq_zero_of_antisymm
+    node: RH_DualCancel_sum_eq_zero_of_antisymm
+    stage: statement-registered
+    note: "unit 8 node, plan N166 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.main_weight_real_char_eq_zero
+    node: RH_DualCancel_main_weight_real_char_eq_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N167 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.regularizedL_differentiable
+    node: RH_PhotonSector_regularizedL_differentiable
+    stage: statement-registered
+    note: "unit 8 node, plan N168 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.cm_char_cusp
+    node: RH_PhotonSector_cm_char_cusp
+    stage: statement-registered
+    note: "unit 8 node, plan N169 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_add_eq
+    node: RH_ScatteringChannel_delta_add_eq
+    stage: statement-registered
+    note: "unit 8 node, plan N170 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_sum
+    node: RH_ScatteringChannel_delta_sum
+    stage: statement-registered
+    note: "unit 8 node, plan N171 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_diff
+    node: RH_ScatteringChannel_delta_diff
+    stage: statement-registered
+    note: "unit 8 node, plan N172 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.riemannHypothesis_of_symmetricLevels
+    node: RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels
+    stage: statement-registered
+    note: "unit 8 node, plan N173 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_comp_neg
+    node: RH_WeilParity_weil_comp_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N174 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_neg
+    node: RH_WeilParity_weil_neg
+    stage: statement-registered
+    note: "unit 8 node, plan N175 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_parity_split
+    node: RH_WeilParity_weil_parity_split
+    stage: statement-registered
+    note: "unit 8 node, plan N176 (level 2); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.rows_pairing_bound
+    node: RH_BrandtProbe_rows_pairing_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N177 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.row_pairing_bound_nonprincipal
+    node: RH_BrandtProbe_row_pairing_bound_nonprincipal
+    stage: statement-registered
+    note: "unit 8 node, plan N178 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Ostmann.density_digamma_hasSum
+    node: RH_Ostmann_density_digamma_hasSum
+    stage: statement-registered
+    note: "unit 8 node, plan N179 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.L_ne_zero_of_HB
+    node: RH_CMStrip_L_ne_zero_of_HB
+    stage: dropped
+    note: "unit 8 node, plan N180 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge); DROPPED at Gate A (Tom, 2026-10-29, on the blind read-back dag/readbacks/2026-10-29_unit8_brandt.md §3): hypothesis HBDominant/HBDominantOn unsatisfiable for theta < 1 (real coefficients: equal completed norms on Re s = 1; the source's own Correction note, HermiteBiehler.lean:29)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.windowPositive_of_eichlerGram_pol
+    node: RH_PencilGaps_windowPositive_of_eichlerGram_pol
+    stage: statement-registered
+    note: "unit 8 node, plan N184 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.windowPositive_iff_exists_eichlerGram
+    node: RH_PencilGaps_windowPositive_iff_exists_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N185 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.L_ne_zero_of_windows_of_eichlerGram
+    node: RH_PencilGaps_L_ne_zero_of_windows_of_eichlerGram
+    stage: statement-registered
+    note: "unit 8 node, plan N186 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.cm_dual_cancel_orthogonal_photon
+    node: RH_PhotonSector_cm_dual_cancel_orthogonal_photon
+    stage: statement-registered
+    note: "unit 8 node, plan N187 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_residual_le
+    node: RH_ScatteringChannel_delta_residual_le
+    stage: statement-registered
+    note: "unit 8 node, plan N188 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_sum_residual_le
+    node: RH_ScatteringChannel_delta_sum_residual_le
+    stage: statement-registered
+    note: "unit 8 node, plan N189 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_diff_le
+    node: RH_ScatteringChannel_delta_diff_le
+    stage: statement-registered
+    note: "unit 8 node, plan N190 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_odd
+    node: RH_WeilParity_weil_odd
+    stage: statement-registered
+    note: "unit 8 node, plan N191 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil_lee_yang_partition
+    node: RH_WeilParity_weil_lee_yang_partition
+    stage: statement-registered
+    note: "unit 8 node, plan N192 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weilPositive_of_sectors
+    node: RH_WeilParity_weilPositive_of_sectors
+    stage: statement-registered
+    note: "unit 8 node, plan N193 (level 3); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.row_coeff_bound
+    node: RH_BrandtProbe_row_coeff_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N194 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Ostmann.density_digamma_tail_bound
+    node: RH_Ostmann_density_digamma_tail_bound
+    stage: statement-registered
+    note: "unit 8 node, plan N195 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.windowPositive_of_eichlerRealisation
+    node: RH_KreinLanger_windowPositive_of_eichlerRealisation
+    stage: statement-registered
+    note: "unit 8 node, plan N199 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta_tendsto
+    node: RH_ScatteringChannel_delta_tendsto
+    stage: statement-registered
+    note: "unit 8 node, plan N201 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.parity_oddPart_zero
+    node: RH_WeilParity_parity_oddPart_zero
+    stage: statement-registered
+    note: "unit 8 node, plan N202 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.riemannHypothesis_of_sectors
+    node: RH_WeilParity_riemannHypothesis_of_sectors
+    stage: statement-registered
+    note: "unit 8 node, plan N203 (level 4); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Ostmann.sharp_digamma_strip
+    node: RH_Ostmann_sharp_digamma_strip
+    stage: statement-registered
+    note: "unit 8 node, plan N204 (level 5); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.riemannHypothesis_of_eichlerGram_sectors
+    node: RH_PencilGaps_riemannHypothesis_of_eichlerGram_sectors
+    stage: statement-registered
+    note: "unit 8 node, plan N207 (level 5); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.parity_nonvanishing
+    node: RH_WeilParity_parity_nonvanishing
+    stage: statement-registered
+    note: "unit 8 node, plan N208 (level 5); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.archWeight_abs_le
+    node: RH_FreeItems_archWeight_abs_le
+    stage: statement-registered
+    note: "unit 8 node, plan N209 (level 6); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.archWeight_abs_le_linear
+    node: RH_FreeItems_archWeight_abs_le_linear
+    stage: statement-registered
+    note: "unit 8 node, plan N211 (level 7); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.archIntegrable_of_isTest
+    node: RH_FreeItems_archIntegrable_of_isTest
+    stage: statement-registered
+    note: "unit 8 node, plan N213 (level 8); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Bridge.FreeItems.archIntegrable_conv
+    node: RH_FreeItems_archIntegrable_conv
+    stage: statement-registered
+    note: "unit 8 node, plan N214 (level 9); statement generated on replan/unit8-brandt by scripts/pipeline/gen.py --units unit2,unit3,unit8 --wave 1 --only-new from the brandt_bridge tree @ 406163015 compiled at the pin (plan §1); Gate A pending (blind read-back, Tom's merge)"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.poleTerm
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.primeTerm
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.digammaC
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.cosTransform
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.archWeight
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.archTerm
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.weil
+    node: def:Def_RH_WeilParity_Weil
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.conv
+    node: def:Def_RH_WeilParity_Conv
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.parityZ
+    node: def:Def_RH_WeilParity_ParityZ
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.IsTest
+    node: def:Def_RH_WeilParity_Sectors
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.WeilPositive
+    node: def:Def_RH_WeilParity_Sectors
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.EvenSectorPositive
+    node: def:Def_RH_WeilParity_Sectors
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.OddSectorPositive
+    node: def:Def_RH_WeilParity_Sectors
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.WeilCriterion
+    node: def:Def_RH_WeilParity_WeilCriterion
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilParity.lean :: BrandtBridge.Bridge.WeilParity.ArchIntegrable
+    node: def:Def_RH_WeilParity_ArchIntegrable
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.primeTermOf
+    node: def:Def_RH_WeilWindow_WeilOf
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.archTermOf
+    node: def:Def_RH_WeilWindow_WeilOf
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.weilOf
+    node: def:Def_RH_WeilWindow_WeilOf
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.WeilCriterionOf
+    node: def:Def_RH_WeilWindow_WeilCriterionOf
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.WindowPositive
+    node: def:Def_RH_WeilWindow_WindowPositive
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/WeilWindow.lean :: BrandtBridge.Bridge.WeilWindow.rowCoeff
+    node: def:Def_RH_WeilWindow_RowCoeff
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.DigammaSeries.logGammaSeq
+    node: def:Def_RH_DigammaSeries_LogGammaSeq
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/FreeItems.lean :: BrandtBridge.Ostmann.densityDigammaTerm
+    node: def:Def_RH_Ostmann_DensityDigammaTerm
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.HBDominant
+    node: def:Def_RH_CMStrip_HBDominant
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/HermiteBiehler.lean :: BrandtBridge.Bridge.CMStrip.HBDominantOn
+    node: def:Def_RH_CMStrip_HBDominant
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.RowFamily.shortSum
+    node: def:Def_RH_BrandtProbe_ShortSum
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.RowSieve
+    node: def:Def_RH_BrandtProbe_RowSieve
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/BrandtProbe.lean :: BrandtBridge.Bridge.BrandtProbe.ProbeClauses
+    node: def:Def_RH_BrandtProbe_ProbeClauses
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.Tower
+    node: def:Def_RH_HilbertPolya_Tower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.Tower.evolution
+    node: def:Def_RH_HilbertPolya_Tower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/TowerEvolution.lean :: BrandtBridge.Bridge.HilbertPolya.LemmaA
+    node: def:Def_RH_HilbertPolya_LemmaA
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/KreinLanger.lean :: BrandtBridge.Bridge.KreinLanger.opM
+    node: def:Def_RH_KreinLanger_OpM
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.OddWindowPositive
+    node: def:Def_RH_LocalWeil_OddWindowPositive
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.orbitVec
+    node: def:Def_RH_LocalWeil_FrickeParityGram
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/LocalWeil.lean :: BrandtBridge.Bridge.LocalWeil.FrickeParityGram
+    node: def:Def_RH_LocalWeil_FrickeParityGram
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PencilGaps.lean :: BrandtBridge.Bridge.PencilGaps.brandtTower
+    node: def:Def_RH_PencilGaps_BrandtTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.Dscat
+    node: def:Def_RH_ScatteringChannel_Delta
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/ScatteringChannel.lean :: BrandtBridge.Bridge.ScatteringChannel.delta
+    node: def:Def_RH_ScatteringChannel_Delta
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.chiNeg3
+    node: def:Def_RH_PhotonSector_Leta0
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.Leta0
+    node: def:Def_RH_PhotonSector_Leta0
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.regularizedL
+    node: def:Def_RH_PhotonSector_Leta0
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.mainCoeff
+    node: def:Def_RH_DualCancel_Coeffs
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.dualCoeff
+    node: def:Def_RH_DualCancel_Coeffs
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.A
+    node: def:Def_RH_DualCancel_Coeffs
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.DualCancel.B
+    node: def:Def_RH_DualCancel_Coeffs
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.U
+    node: def:Def_RH_PhotonSector_PhotonTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.PhotonTower
+    node: def:Def_RH_PhotonSector_PhotonTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonSector.lean :: BrandtBridge.Bridge.PhotonSector.PhotonTower.LocallyZeroFree
+    node: def:Def_RH_PhotonSector_PhotonTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.E
+    node: def:Def_RH_PhotonRenorm_E
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.ward
+    node: def:Def_RH_PhotonRenorm_Ward
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.Lstar
+    node: def:Def_RH_PhotonRenorm_Lstar
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.RenormalizedTower
+    node: def:Def_RH_PhotonRenorm_RenormalizedTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/PhotonRenorm.lean :: BrandtBridge.Bridge.PhotonRenorm.RenormalizedTower.LocallyZeroFree
+    node: def:Def_RH_PhotonRenorm_RenormalizedTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: new-physics/brandt_bridge@406163015/BrandtBridge/SymmetricLevels.lean :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower
+    node: def:Def_RH_SymmetricLevels_SymmetricLevelTower
+    stage: statement-registered
+    note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"

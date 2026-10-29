@@ -1819,3 +1819,1298 @@ nodes:
     source: "openai-math/lean/OAI/Bridge/LeeYangPrimes.lean@d95f025cd :: OAI.Bridge.LeeYangPrimes.level_euler_sites_nonzero (intake copy intake/raw/openai_bridge/lean/OAI/Bridge/LeeYangPrimes.lean, byte-identical; proved there with [propext, Classical.choice, Quot.sound], Lean v4.34.1 / Mathlib d13f23b7)"
     receipts: []
     blueprint: thm:leeyangprimes-level-euler-sites-nonzero
+  - id: RH_BrandtProbe_rows_short_sum_of_sieve
+    name: RH.BrandtProbe.rows_short_sum_of_sieve
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O1.3** The sieve bounds the sum of the short sums (Cauchy–Schwarz over the rows)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.rows_short_sum_of_sieve (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-rows-short-sum-of-sieve
+  - id: RH_BrandtProbe_row_mellin_eq_completed
+    name: RH.BrandtProbe.row_mellin_eq_completed
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O4.2** The row's theta has Mellin transform `completed S_r D_r q s` (the split Mellin integral), given the `n^{3/2}` bounds on the row and on its dual."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.row_mellin_eq_completed (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-row-mellin-eq-completed
+  - id: RH_BrandtTower_ip_self_eq_re
+    name: RH.BrandtTower.ip_self_eq_re
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `⟪v, v⟫` is a nonnegative real."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_self_eq_re (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-self-eq-re
+  - id: RH_BrandtTower_ip_mulVec_photon
+    name: RH.BrandtTower.ip_mulVec_photon
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_photon (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-mulvec-photon
+  - id: RH_BrandtTower_cusp_bound_all_pos
+    name: RH.BrandtTower.cusp_bound_all_pos
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The cusp bound for every **positive** index prime to the level, fully proved."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.cusp_bound_all_pos (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-cusp-bound-all-pos
+  - id: RH_CMStrip_gamma_pair_shift
+    name: RH.CMStrip.gamma_pair_shift
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Item 7.** `Γ(2−s) = (1−s) Γ(1−s)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/DualConductor.lean@406163015 :: BrandtBridge.Bridge.CMStrip.gamma_pair_shift (intake/raw/brandt_bridge/BrandtBridge/DualConductor.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-gamma-pair-shift
+  - id: RH_CMStrip_window_le_N0
+    name: RH.CMStrip.window_le_N0
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Item 8.** The first nonzero dual index is at or beyond the window."
+    source: "new-physics/brandt_bridge/BrandtBridge/DualConductor.lean@406163015 :: BrandtBridge.Bridge.CMStrip.window_le_N₀ (intake/raw/brandt_bridge/BrandtBridge/DualConductor.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-window-le-n0
+  - id: RH_CMStrip_strip_limit_of_zeros
+    name: RH.CMStrip.strip_limit_of_zeros
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O5.1** Limits of level zeros are zeros of `T.L`."
+    source: "new-physics/brandt_bridge/BrandtBridge/ForwardZeros.lean@406163015 :: BrandtBridge.Bridge.CMStrip.strip_limit_of_zeros (intake/raw/brandt_bridge/BrandtBridge/ForwardZeros.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-strip-limit-of-zeros
+  - id: RH_CMStrip_strip_zeroFree_iff
+    name: RH.CMStrip.strip_zeroFree_iff
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O5.3** `T.L` is zero-free on `Re s > ½` iff the forward levels are eventually zero-free on every compact of it (with `hL2 : T.L 2 ≠ 0`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ForwardZeros.lean@406163015 :: BrandtBridge.Bridge.CMStrip.strip_zeroFree_iff (intake/raw/brandt_bridge/BrandtBridge/ForwardZeros.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-strip-zerofree-iff
+  - id: RH_DigammaSeries_norm_natCast_add_one
+    name: RH.DigammaSeries.norm_natCast_add_one
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The norm of `(n : ℂ) + 1` is `n + 1`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.norm_natCast_add_one (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-norm-natcast-add-one
+  - id: RH_DigammaSeries_sum_inv_natCast_add_one
+    name: RH.DigammaSeries.sum_inv_natCast_add_one
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The partial sums of the series `∑ 1 / (m + 1)` are the harmonic numbers."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.sum_inv_natCast_add_one (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-sum-inv-natcast-add-one
+  - id: RH_DigammaSeries_sum_inv_natCast_add_one_real
+    name: RH.DigammaSeries.sum_inv_natCast_add_one_real
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The partial sums of the series `∑ 1 / (m + 1)` are the harmonic numbers, real version."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.sum_inv_natCast_add_one_real (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-sum-inv-natcast-add-one-real
+  - id: RH_DigammaSeries_inv_add_one_sub_inv_eq
+    name: RH.DigammaSeries.inv_add_one_sub_inv_eq
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The summand of the digamma series, in closed form."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.inv_add_one_sub_inv_eq (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-inv-add-one-sub-inv-eq
+  - id: RH_DigammaSeries_summable_one_div_natCast_add_one_sq
+    name: RH.DigammaSeries.summable_one_div_natCast_add_one_sq
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Summability of the comparison series `∑ 1 / (m + 1) ^ 2`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.summable_one_div_natCast_add_one_sq (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-summable-one-div-natcast-add-one-sq
+  - id: RH_DigammaSeries_hasSum_sub_succ_of_tendsto_zero
+    name: RH.DigammaSeries.hasSum_sub_succ_of_tendsto_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): A summable telescoping series whose terms tend to zero sums to its first term."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.hasSum_sub_succ_of_tendsto_zero (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-hassum-sub-succ-of-tendsto-zero
+  - id: RH_DigammaSeries_logGammaSeq_succ_sub
+    name: RH.DigammaSeries.logGammaSeq_succ_sub
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The increment of `logGammaSeq` in closed form."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.logGammaSeq_succ_sub (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-loggammaseq-succ-sub
+  - id: RH_DigammaSeries_exp_logGammaSeq
+    name: RH.DigammaSeries.exp_logGammaSeq
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): On the right half-plane, `exp (logGammaSeq z n) = GammaSeq z n` for `n ≠ 0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.exp_logGammaSeq (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-exp-loggammaseq
+  - id: RH_FreeItems_cosTransform_eq_fourier
+    name: RH.FreeItems.cosTransform_eq_fourier
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The cosine transform of a real `g` is the real part of the Fourier transform at `r/2π`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.cosTransform_eq_fourier (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-costransform-eq-fourier
+  - id: RH_FreeItems_archWeight_eq_digamma
+    name: RH.FreeItems.archWeight_eq_digamma
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Weil archimedean weight is Mathlib's digamma at `¼ + ir/2`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archWeight_eq_digamma (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-archweight-eq-digamma
+  - id: RH_FreeItems_continuous_archWeight
+    name: RH.FreeItems.continuous_archWeight
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The archimedean weight is continuous (`Γ` is holomorphic and nonzero on `Re > 0`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.continuous_archWeight (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-continuous-archweight
+  - id: RH_FreeItems_integrable_of_bounds
+    name: RH.FreeItems.integrable_of_bounds
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.integrable_of_bounds (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-integrable-of-bounds
+  - id: RH_CMStrip_StripLevel_completed_ne_zero_of_lt
+    name: RH.CMStrip.StripLevel.completed_ne_zero_of_lt
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/HermiteBiehler.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.completed_ne_zero_of_lt (intake/raw/brandt_bridge/BrandtBridge/HermiteBiehler.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-completed-ne-zero-of-lt
+  - id: RH_Hurwitz_hurwitz_ne_zero
+    name: RH.Hurwitz.hurwitz_ne_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Hurwitz's theorem.** A locally uniform limit of zero-free analytic functions on a connected open set has no zeros there, unless it vanishes identically."
+    source: "new-physics/brandt_bridge/BrandtBridge/Hurwitz.lean@406163015 :: BrandtBridge.Bridge.Hurwitz.hurwitz_ne_zero (intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hurwitz-hurwitz-ne-zero
+  - id: RH_Hurwitz_ne_zero_of_locally_zeroFree_limit
+    name: RH.Hurwitz.ne_zero_of_locally_zeroFree_limit
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The forcing condition, local form.** Levels converging locally uniformly to `L` on `Re s > ½`, with each compact part of the half-plane eventually zero-free, force `L s ≠ 0` on `Re s > ½`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Hurwitz.lean@406163015 :: BrandtBridge.Bridge.Hurwitz.ne_zero_of_locally_zeroFree_limit (intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hurwitz-ne-zero-of-locally-zerofree-limit
+  - id: RH_KreinLanger_W_sq
+    name: RH.KreinLanger.W_sq
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.W_sq (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-w-sq
+  - id: RH_KreinLanger_W_ip_isometry
+    name: RH.KreinLanger.W_ip_isometry
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.W_ip_isometry (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-w-ip-isometry
+  - id: RH_KreinLanger_ham_comm_T
+    name: RH.KreinLanger.ham_comm_T
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Hecke commutation for the Hamiltonian."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.ham_comm_T (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-ham-comm-t
+  - id: RH_KreinLanger_ham_comm_W
+    name: RH.KreinLanger.ham_comm_W
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Fricke involution commutes with the Hamiltonian (at every `ℓ`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.ham_comm_W (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-ham-comm-w
+  - id: RH_KreinLanger_opM_T
+    name: RH.KreinLanger.opM_T
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.opM_T (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-opm-t
+  - id: RH_KreinLanger_opM_toE
+    name: RH.KreinLanger.opM_toE
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.opM_toE (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-opm-toe
+  - id: RH_KreinLanger_exp_apply_of_ker
+    name: RH.KreinLanger.exp_apply_of_ker
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.exp_apply_of_ker (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-exp-apply-of-ker
+  - id: RH_CMStrip_StripLevel_Lam_ne_zero_of_small_re
+    name: RH.CMStrip.StripLevel.Lam_ne_zero_of_small_re
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Item 2.** `∃ A, Λ ≠ 0` on `Re s ≤ A`."
+    source: "new-physics/brandt_bridge/BrandtBridge/LeftEdge.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.Lam_ne_zero_of_small_re (intake/raw/brandt_bridge/BrandtBridge/LeftEdge.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-lam-ne-zero-of-small-re
+  - id: RH_CMStrip_StripLevel_level_explicit_formula_simple
+    name: RH.CMStrip.StripLevel.level_explicit_formula_simple
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Simple zeros.** If all zeros in the rectangle are simple the multiplicities drop out."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_simple (intake/raw/brandt_bridge/BrandtBridge/LevelExplicit.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula-simple
+  - id: RH_CMStrip_StripLevel_level_explicit_formula_edges_simple
+    name: RH.CMStrip.StripLevel.level_explicit_formula_edges_simple
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Simple-zero version of the edge-split formula."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicit.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.level_explicit_formula_edges_simple (intake/raw/brandt_bridge/BrandtBridge/LevelExplicit.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-level-explicit-formula-edges-simple
+  - id: RH_CMStrip_StripLevel_logDeriv_Lam_right_real
+    name: RH.CMStrip.StripLevel.logDeriv_Lam_right_real
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The same with `Real.log`."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.logDeriv_Lam_right_real (intake/raw/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-logderiv-lam-right-real
+  - id: RH_CMStrip_StripLevel_continuousOn_logDeriv_Lam_horizontal
+    name: RH.CMStrip.StripLevel.continuousOn_logDeriv_Lam_horizontal
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `Λ'/Λ` is continuous along a horizontal segment on which `Λ` has no zero."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.continuousOn_logDeriv_Lam_horizontal (intake/raw/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-continuouson-logderiv-lam-horizontal
+  - id: RH_BrandtTower_ip_mulVec_split_of_eigen
+    name: RH.BrandtTower.ip_mulVec_split_of_eigen
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The exact split with an arbitrary real photon eigenvalue `c` in place of `σ₁(n)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelFull.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_split_of_eigen (intake/raw/brandt_bridge/BrandtBridge/LevelFull.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-mulvec-split-of-eigen
+  - id: RH_LocalWeil_pen_photonFree_nonneg
+    name: RH.LocalWeil.pen_photonFree_nonneg
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **κ = 0 on photon-free vectors:** `pen_cusp_nonneg` restated."
+    source: "new-physics/brandt_bridge/BrandtBridge/LocalWeil.lean@406163015 :: BrandtBridge.Bridge.LocalWeil.pen_photonFree_nonneg (intake/raw/brandt_bridge/BrandtBridge/LocalWeil.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:localweil-pen-photonfree-nonneg
+  - id: RH_LocalWeil_pen_row_nonneg
+    name: RH.LocalWeil.pen_row_nonneg
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): A nonprincipal row of a `RowFamily` has `pen ℓ ≥ 0`: κ = 0 on photon-free rows."
+    source: "new-physics/brandt_bridge/BrandtBridge/LocalWeil.lean@406163015 :: BrandtBridge.Bridge.LocalWeil.pen_row_nonneg (intake/raw/brandt_bridge/BrandtBridge/LocalWeil.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:localweil-pen-row-nonneg
+  - id: RH_LocalWeil_pen_row_hecke_nonneg
+    name: RH.LocalWeil.pen_row_hecke_nonneg
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Hecke translates `T n (row)` of a nonprincipal row are photon-free, hence `pen ℓ ≥ 0` on them."
+    source: "new-physics/brandt_bridge/BrandtBridge/LocalWeil.lean@406163015 :: BrandtBridge.Bridge.LocalWeil.pen_row_hecke_nonneg (intake/raw/brandt_bridge/BrandtBridge/LocalWeil.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:localweil-pen-row-hecke-nonneg
+  - id: RH_LocalWeil_orbitVec_frickeOdd
+    name: RH.LocalWeil.orbitVec_frickeOdd
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Hecke orbit of a Fricke-odd vector is Fricke-odd (`T p` commutes with every `T n`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/LocalWeil.lean@406163015 :: BrandtBridge.Bridge.LocalWeil.orbitVec_frickeOdd (intake/raw/brandt_bridge/BrandtBridge/LocalWeil.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:localweil-orbitvec-frickeodd
+  - id: RH_PencilGaps_exists_vec_ip_self
+    name: RH.PencilGaps.exists_vec_ip_self
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): With `0 < H`, every nonnegative real is the Eichler square `⟪w, w⟫` of some vector (a multiple of the first basis vector). This is why the diagonal Gram hypotheses below are equivalent to the positivity they conclude."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.exists_vec_ip_self (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-exists-vec-ip-self
+  - id: RH_PencilGaps_evenSectorPositive_of_eichlerGram
+    name: RH.PencilGaps.evenSectorPositive_of_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`EvenSectorPositive` from an Eichler Gram identity (diagonal).**"
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_of_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-evensectorpositive-of-eichlergram
+  - id: RH_PencilGaps_oddSectorPositive_of_eichlerGram
+    name: RH.PencilGaps.oddSectorPositive_of_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`OddSectorPositive` from an Eichler Gram identity (diagonal).**"
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_of_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-oddsectorpositive-of-eichlergram
+  - id: RH_PhotonRenorm_E_ne_zero
+    name: RH.PhotonRenorm.E_ne_zero
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.E_ne_zero (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-e-ne-zero
+  - id: RH_PhotonRenorm_E_zero
+    name: RH.PhotonRenorm.E_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The photon constant.** `E(0) = 3 · 3 = 9 = S(0)`, the zero Hom counted once per CM pair."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.E_zero (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-e-zero
+  - id: RH_PhotonRenorm_heckePoly_differentiable
+    name: RH.PhotonRenorm.heckePoly_differentiable
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_differentiable (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-heckepoly-differentiable
+  - id: RH_PhotonRenorm_heckePoly_two
+    name: RH.PhotonRenorm.heckePoly_two
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The CM factor at 2 is the photon shifted by the gap 3:** `1 + 2T² = (1 − T)(1 − 2T) + 3T`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_two (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-heckepoly-two
+  - id: RH_PhotonRenorm_heckePoly_three
+    name: RH.PhotonRenorm.heckePoly_three
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The CM factor at 3, with the same gap:** `1 − T + 3T² = (1 − T)(1 − 3T) + 3T`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.heckePoly_three (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-heckepoly-three
+  - id: RH_PhotonRenorm_ward_one
+    name: RH.PhotonRenorm.ward_one
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The photon is massless:** the Ward factor vanishes at `s = 1` at every place."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.ward_one (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-ward-one
+  - id: RH_PhotonRenorm_E_eq_photon_div_ward
+    name: RH.PhotonRenorm.E_eq_photon_div_ward
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The photon target in Ward form:** `E(s) = (photon₂/W₂)(photon₃/W₃)`, so `L_*(s) = L(η₀, s) · ∏_{ℓ = 2, 3} [ζ_ℓ(s) ζ_ℓ(s−1)]^{−1} / W_ℓ(s)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.E_eq_photon_div_ward (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-e-eq-photon-div-ward
+  - id: RH_DualCancel_mainCoeff_eq
+    name: RH.DualCancel.mainCoeff_eq
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.mainCoeff_eq (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-maincoeff-eq
+  - id: RH_DualCancel_dualCoeff_eq
+    name: RH.DualCancel.dualCoeff_eq
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.dualCoeff_eq (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-dualcoeff-eq
+  - id: RH_DualCancel_sum_B_mul_char
+    name: RH.DualCancel.sum_B_mul_char
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For an even (real) character, `Σ_g B(g) χ(g) = |Σ_x c(x) χ(x)|²`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.sum_B_mul_char (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-sum-b-mul-char
+  - id: RH_DualCancel_sum_A_mul_char
+    name: RH.DualCancel.sum_A_mul_char
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For an even character, `Σ_g A(g) χ(g) = |Σ_x c(x) χ(x)|²`: the main coefficient's weight on `χ`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.sum_A_mul_char (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-sum-a-mul-char
+  - id: RH_DualCancel_B_char_eq_zero
+    name: RH.DualCancel.B_char_eq_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For `c = ψ` with `ψ² ≠ 1`, the dual correlation vanishes identically."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.B_char_eq_zero (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-b-char-eq-zero
+  - id: RH_PhotonSector_chiNeg3_two
+    name: RH.PhotonSector.chiNeg3_two
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.chiNeg3_two (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-chineg3-two
+  - id: RH_PhotonSector_Leta0_ne_zero_of_one_lt_re
+    name: RH.PhotonSector.Leta0_ne_zero_of_one_lt_re
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `L(η₀, s) ≠ 0` on `Re s > 1` (Mathlib: `riemannZeta_ne_zero_of_one_lt_re`, `DirichletCharacter.LFunction_ne_zero_of_one_le_re`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.Leta0_ne_zero_of_one_lt_re (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-leta0-ne-zero-of-one-lt-re
+  - id: RH_PhotonSector_Leta0_differentiableAt
+    name: RH.PhotonSector.Leta0_differentiableAt
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.Leta0_differentiableAt (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-leta0-differentiableat
+  - id: RH_PhotonSector_regularizedL_eq
+    name: RH.PhotonSector.regularizedL_eq
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.regularizedL_eq (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-regularizedl-eq
+  - id: RH_PhotonSector_regularizedL_one
+    name: RH.PhotonSector.regularizedL_one
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.regularizedL_one (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-regularizedl-one
+  - id: RH_PhotonSector_photon_LSeries
+    name: RH.PhotonSector.photon_LSeries
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The photon's complex-time evolution is `ζ(s) ζ(s − 1)`.** The photon (the constant vector) has Hecke eigenvalues `σ₁(n)`, and `Σ σ₁(n) n^{−s} = ζ(s) ζ(s−1)` on `Re s > 2`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.photon_LSeries (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-photon-lseries
+  - id: RH_ScatteringChannel_Dscat_ge
+    name: RH.ScatteringChannel.Dscat_ge
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.Dscat_ge (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-dscat-ge
+  - id: RH_ScatteringChannel_key_ineq
+    name: RH.ScatteringChannel.key_ineq
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Elementary key inequality for `p ≥ 4`."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.key_ineq (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-key-ineq
+  - id: RH_BrandtTower_exists_cusp_spectral_data
+    name: RH.BrandtTower.exists_cusp_spectral_data
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O2.1** The joint spectral data of the cusp space, for one cusp vector `P`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Spectral.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.exists_cusp_spectral_data (intake/raw/brandt_bridge/BrandtBridge/Spectral.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-exists-cusp-spectral-data
+  - id: RH_SymmetricLevels_SymmetricLevelTower_real_on_line
+    name: RH.SymmetricLevels.SymmetricLevelTower.real_on_line
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **A symmetric level is real on the critical line.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.real_on_line (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:symmetriclevels-symmetricleveltower-real-on-line
+  - id: RH_SymmetricLevels_SymmetricLevelTower_zero_quadruple
+    name: RH.SymmetricLevels.SymmetricLevelTower.zero_quadruple
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Off-line zeros come in fours.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.zero_quadruple (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:symmetriclevels-symmetricleveltower-zero-quadruple
+  - id: RH_SymmetricLevels_SymmetricLevelTower_locallyZeroFree
+    name: RH.SymmetricLevels.SymmetricLevelTower.locallyZeroFree
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Each compact part of `Re s > ½` is eventually zero-free.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.SymmetricLevelTower.locallyZeroFree (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:symmetriclevels-symmetricleveltower-locallyzerofree
+  - id: RH_HilbertPolya_Tower_evolution_coe
+    name: RH.HilbertPolya.Tower.evolution_coe
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/TowerEvolution.lean@406163015 :: BrandtBridge.Bridge.HilbertPolya.Tower.evolution_coe (intake/raw/brandt_bridge/BrandtBridge/TowerEvolution.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hilbertpolya-tower-evolution-coe
+  - id: RH_HilbertPolya_coefficient_bound
+    name: RH.HilbertPolya.coefficient_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Every tower matrix coefficient is bounded by the vector norms**, at every level and time."
+    source: "new-physics/brandt_bridge/BrandtBridge/TowerEvolution.lean@406163015 :: BrandtBridge.Bridge.HilbertPolya.coefficient_bound (intake/raw/brandt_bridge/BrandtBridge/TowerEvolution.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hilbertpolya-coefficient-bound
+  - id: RH_WeilParity_integral_odd
+    name: RH.WeilParity.integral_odd
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The integral of an odd function vanishes."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.integral_odd (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-integral-odd
+  - id: RH_WeilParity_poleTerm_comp_neg
+    name: RH.WeilParity.poleTerm_comp_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.poleTerm_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-poleterm-comp-neg
+  - id: RH_WeilParity_primeTerm_comp_neg
+    name: RH.WeilParity.primeTerm_comp_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.primeTerm_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-primeterm-comp-neg
+  - id: RH_WeilParity_cosTransform_comp_neg
+    name: RH.WeilParity.cosTransform_comp_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.cosTransform_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-costransform-comp-neg
+  - id: RH_WeilParity_poleTerm_neg
+    name: RH.WeilParity.poleTerm_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.poleTerm_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-poleterm-neg
+  - id: RH_WeilParity_primeTerm_neg
+    name: RH.WeilParity.primeTerm_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.primeTerm_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-primeterm-neg
+  - id: RH_WeilParity_cosTransform_neg
+    name: RH.WeilParity.cosTransform_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.cosTransform_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-costransform-neg
+  - id: RH_WeilParity_conv_eq_convolution
+    name: RH.WeilParity.conv_eq_convolution
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_eq_convolution (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-eq-convolution
+  - id: RH_WeilParity_hasCompactSupport_comp_neg
+    name: RH.WeilParity.hasCompactSupport_comp_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.hasCompactSupport_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-hascompactsupport-comp-neg
+  - id: RH_WeilParity_conv_even_odd
+    name: RH.WeilParity.conv_even_odd
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): even ⋆ odd~ is odd."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_even_odd (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-even-odd
+  - id: RH_WeilParity_conv_odd_even
+    name: RH.WeilParity.conv_odd_even
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): odd ⋆ even~ is odd."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_odd_even (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-odd-even
+  - id: RH_WeilParity_conv_add_left
+    name: RH.WeilParity.conv_add_left
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `conv` is additive in its first argument (continuous compactly supported functions)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_add_left (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-add-left
+  - id: RH_WeilParity_conv_add_right
+    name: RH.WeilParity.conv_add_right
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `conv` is additive in its second argument (continuous compactly supported functions)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_add_right (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-add-right
+  - id: RH_WeilParity_conv_smul_smul
+    name: RH.WeilParity.conv_smul_smul
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `conv (z g) (z g) = z² conv g g`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_smul_smul (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-smul-smul
+  - id: RH_WeilParity_ne_zero_of_norm_lt
+    name: RH.WeilParity.ne_zero_of_norm_lt
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.ne_zero_of_norm_lt (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-ne-zero-of-norm-lt
+  - id: RH_WeilParity_blaschke_identity
+    name: RH.WeilParity.blaschke_identity
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Blaschke identity."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.blaschke_identity (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-blaschke-identity
+  - id: RH_WeilParity_weil_add
+    name: RH.WeilParity.weil_add
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `W` is additive on continuous compactly supported functions with integrable archimedean integrands."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_add (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-add
+  - id: RH_WeilParity_primeSummable
+    name: RH.WeilParity.primeSummable
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For compactly supported `f` the prime sum is finite, hence summable."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.primeSummable (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-primesummable
+  - id: RH_WeilParity_isTest_parts
+    name: RH.WeilParity.isTest_parts
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The even and odd parts of a test function are test functions."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.isTest_parts (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-istest-parts
+  - id: RH_WeilParity_sectors_of_weilPositive
+    name: RH.WeilParity.sectors_of_weilPositive
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Conversely Weil positivity gives both sectors."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.sectors_of_weilPositive (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-sectors-of-weilpositive
+  - id: RH_WeilWindow_primeTermOf_window
+    name: RH.WeilWindow.primeTermOf_window
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The prime comb on a window is local.** For `g` supported in `|u| < log N`, only `n < N` contribute."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilWindow.lean@406163015 :: BrandtBridge.Bridge.WeilWindow.primeTermOf_window (intake/raw/brandt_bridge/BrandtBridge/WeilWindow.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilwindow-primetermof-window
+  - id: RH_WeilWindow_L_ne_zero_of_windows
+    name: RH.WeilWindow.L_ne_zero_of_windows
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Window positivity at every level, through the named criterion, gives the zero-free half-plane.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilWindow.lean@406163015 :: BrandtBridge.Bridge.WeilWindow.L_ne_zero_of_windows (intake/raw/brandt_bridge/BrandtBridge/WeilWindow.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilwindow-l-ne-zero-of-windows
+  - id: RH_BrandtProbe_Window_inverse_window_bound_poly
+    name: RH.BrandtProbe.Window.inverse_window_bound_poly
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O3.2, polynomial form.** There is an exponent `K` (namely `k + 2 + t` with `t : ℕ`, `C / m < 2 ^ t`) and a constant with `‖a' n‖ ≤ C' n ^ K`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Window.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.Window.inverse_window_bound_poly (intake/raw/brandt_bridge/BrandtBridge/Window.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-window-inverse-window-bound-poly
+  - id: RH_BrandtTower_ip_self_re_nonneg
+    name: RH.BrandtTower.ip_self_re_nonneg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_self_re_nonneg (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-self-re-nonneg
+  - id: RH_BrandtTower_ip_self_im
+    name: RH.BrandtTower.ip_self_im
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_self_im (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-self-im
+  - id: RH_BrandtTower_ip_mulVec_split
+    name: RH.BrandtTower.ip_mulVec_split
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The exact split** (the thesis's `trace_mul_eq_photon_add_complement`, on one vector): `⟪v, T n v⟫ = σ₁(n) ‖⟪𝟙, v⟫‖² / ⟪𝟙, 𝟙⟫ + ⟪v^c, T n v^c⟫`."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.ip_mulVec_split (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-ip-mulvec-split
+  - id: RH_BrandtTower_cusp_bound_all
+    name: RH.BrandtTower.cusp_bound_all
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Deligne at every index from Ramanujan at the primes.** On the cusp space, `‖⟪w, T n w⟫‖ ≤ d(n) √n ⟪w, w⟫` for every `n` coprime to `p`. Classical (Hecke), proved here for every `n ≥ 1` (`cusp_bound_all_pos`): in the Euclidean model (`toE`) the cusp space is the orthogonal complement of the photon, `T ℓ` restricts to a symmetric operator on it with numerical radius `≤ 2√ℓ` (the `ramanujan` field), and by `T_rec` the orbit `k ↦ T(ℓ^k) w` is the Chebyshev recursion `ℓ^{k/2} U_k(T ℓ / 2√ℓ) w`; the eigenbasis of the symmetric operator and `|U_k| ≤ k + 1` on `[-1, 1]` give `‖T(ℓ^k) w‖ ≤ (k+1) ℓ^{k/2} ‖w‖` (`prime_pow_norm_bound`), and `T_mul` with the multiplicativity of `d` and `√·` extends it to all `n` (`cusp_norm_bound`). The one case not covered is the degenerate index `n = 0` (only when `p = 1`), which the structure fields do not constrain (`cusp_bound_zero_index`, a named sorry whose statement is false in general: the fix is a hypothesis `0 < n`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.cusp_bound_all (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-cusp-bound-all
+  - id: RH_DigammaSeries_norm_inv_add_one_sub_inv_le
+    name: RH.DigammaSeries.norm_inv_add_one_sub_inv_le
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Weierstrass bound for the digamma series summand on a bounded substrip of the right half-plane."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.norm_inv_add_one_sub_inv_le (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-norm-inv-add-one-sub-inv-le
+  - id: RH_DigammaSeries_norm_inv_add_one_sub_inv_le_linear
+    name: RH.DigammaSeries.norm_inv_add_one_sub_inv_le_linear
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The linear-decay bound for the digamma series summand on a right half-plane, used for the head of the series in the growth estimate."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.norm_inv_add_one_sub_inv_le' (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-norm-inv-add-one-sub-inv-le-linear
+  - id: RH_DigammaSeries_tsum_one_div_natCast_add_add_one_sq_le
+    name: RH.DigammaSeries.tsum_one_div_natCast_add_add_one_sq_le
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The tail of the series `∑ 1 / (m + 1) ^ 2` past `N` is at most `1 / N`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.tsum_one_div_natCast_add_add_one_sq_le (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-tsum-one-div-natcast-add-add-one-sq-le
+  - id: RH_DigammaSeries_cauchySeq_logGammaSeq
+    name: RH.DigammaSeries.cauchySeq_logGammaSeq
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For `0 < z.re`, the sequence `logGammaSeq z` is Cauchy."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.cauchySeq_logGammaSeq (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-cauchyseq-loggammaseq
+  - id: RH_FreeItems_cosTransform_decay
+    name: RH.FreeItems.cosTransform_decay
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Decay of the cosine transform of a test function:** it is continuous and `|ĝ(r)| (1+|r|)³` is bounded (Schwartz decay of the Fourier transform of a smooth compactly supported function)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.cosTransform_decay (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-costransform-decay
+  - id: RH_FreeItems_isTest_conv
+    name: RH.FreeItems.isTest_conv
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The convolution square of a test function is a test function."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.isTest_conv (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-istest-conv
+  - id: RH_CMStrip_StripLevel_F_ne_zero_of_lt
+    name: RH.CMStrip.StripLevel.F_ne_zero_of_lt
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **A dominated level has no zero.** `F = completed S D q s / ((√q/2π)^s Γ(s)) / c`, and every factor is nonzero for `Re s > 0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/HermiteBiehler.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.F_ne_zero_of_lt (intake/raw/brandt_bridge/BrandtBridge/HermiteBiehler.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-f-ne-zero-of-lt
+  - id: RH_Hurwitz_ne_zero_of_zeroFree_limit
+    name: RH.Hurwitz.ne_zero_of_zeroFree_limit
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The forcing condition, for any `L` analytic on `Re s > ½` with `L 2 ≠ 0`.** Zero-free analytic `F_k` on `Re s > ½`, converging locally uniformly there to `L`, force `L s ≠ 0` on `Re s > ½`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Hurwitz.lean@406163015 :: BrandtBridge.Bridge.Hurwitz.ne_zero_of_zeroFree_limit (intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hurwitz-ne-zero-of-zerofree-limit
+  - id: RH_KreinLanger_W_pen_isometry
+    name: RH.KreinLanger.W_pen_isometry
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.W_pen_isometry (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-w-pen-isometry
+  - id: RH_KreinLanger_opM_mul
+    name: RH.KreinLanger.opM_mul
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.opM_mul (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-opm-mul
+  - id: RH_KreinLanger_opM_isSymmetric
+    name: RH.KreinLanger.opM_isSymmetric
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Self-adjointness for `ip` of a matrix gives a symmetric operator in the Euclidean model."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.opM_isSymmetric (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-opm-issymmetric
+  - id: RH_CMStrip_StripLevel_hEdge_intervalIntegrable
+    name: RH.CMStrip.StripLevel.hEdge_intervalIntegrable
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The horizontal edge integrand is interval integrable** when `Λ` has no zero on the segment and `h` is continuous along it."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.hEdge_intervalIntegrable (intake/raw/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-hedge-intervalintegrable
+  - id: RH_BrandtTower_pairing_bound_full
+    name: RH.BrandtTower.pairing_bound_full
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O0.7b** The pairing bound at every `n ≥ 1`: photon term at most `σ₁(n)‖⟪𝟙, v⟫‖²/mass`, plus `d(n)√n` × cusp mass."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelFull.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.pairing_bound_full (intake/raw/brandt_bridge/BrandtBridge/LevelFull.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-pairing-bound-full
+  - id: RH_LocalWeil_oddSectorPositive_windows_of_frickeParityGram
+    name: RH.LocalWeil.oddSectorPositive_windows_of_frickeParityGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The recipe implies odd-sector window positivity** (conditional on `FrickeParityGram`): the odd-sector window form of `L(η)` is `c` times the pencil form of a Fricke-odd vector, which is `≥ 0` since the Fricke-odd sector has no ghost (`pen_frickeOdd_nonneg`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/LocalWeil.lean@406163015 :: BrandtBridge.Bridge.LocalWeil.oddSectorPositive_windows_of_frickeParityGram (intake/raw/brandt_bridge/BrandtBridge/LocalWeil.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:localweil-oddsectorpositive-windows-of-frickeparitygram
+  - id: RH_PencilGaps_evenSectorPositive_of_eichlerGram_pol
+    name: RH.PencilGaps.evenSectorPositive_of_eichlerGram_pol
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Polarized version: the real Weil pairing of two even test functions is `Re ⟪v g, v h⟫`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_of_eichlerGram_pol (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-evensectorpositive-of-eichlergram-pol
+  - id: RH_PencilGaps_oddSectorPositive_of_eichlerGram_pol
+    name: RH.PencilGaps.oddSectorPositive_of_eichlerGram_pol
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Polarized version for odd test functions."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_of_eichlerGram_pol (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-oddsectorpositive-of-eichlergram-pol
+  - id: RH_PencilGaps_evenSectorPositive_iff_exists_eichlerGram
+    name: RH.PencilGaps.evenSectorPositive_iff_exists_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The diagonal Gram hypothesis is vacuous (even sector)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.evenSectorPositive_iff_exists_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-evensectorpositive-iff-exists-eichlergram
+  - id: RH_PencilGaps_oddSectorPositive_iff_exists_eichlerGram
+    name: RH.PencilGaps.oddSectorPositive_iff_exists_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The diagonal Gram hypothesis is vacuous (odd sector)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.oddSectorPositive_iff_exists_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-oddsectorpositive-iff-exists-eichlergram
+  - id: RH_PencilGaps_brandt_coefficient_bound
+    name: RH.PencilGaps.brandt_coefficient_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Every matrix coefficient of the Brandt tower's evolution is bounded by the vector norms: `coefficient_bound` applied to `brandtTower`. This is what Eichler self-adjointness alone gives toward `LemmaA`; the Tendsto-to-`signal` clause of `LemmaA` is not reached (see the module docstring)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.brandt_coefficient_bound (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-brandt-coefficient-bound
+  - id: RH_PhotonRenorm_E_differentiable
+    name: RH.PhotonRenorm.E_differentiable
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.E_differentiable (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-e-differentiable
+  - id: RH_PhotonRenorm_ward_two
+    name: RH.PhotonRenorm.ward_two
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The Ward factor is `1 − 3u`** with `u = ℓ^{−s}/E_ℓ`, at both bad places."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.ward_two (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-ward-two
+  - id: RH_PhotonRenorm_ward_three
+    name: RH.PhotonRenorm.ward_three
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.ward_three (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-ward-three
+  - id: RH_DualCancel_dualCoeff_eq_zero_of_antisymm
+    name: RH.DualCancel.dualCoeff_eq_zero_of_antisymm
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Dual cancellation:** an odd `B` kills the dual for every symmetric kernel `R`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.dualCoeff_eq_zero_of_antisymm (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-dualcoeff-eq-zero-of-antisymm
+  - id: RH_DualCancel_sum_mul_char_eq_zero_of_antisymm
+    name: RH.DualCancel.sum_mul_char_eq_zero_of_antisymm
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The real-character obstruction.** If the dual cancels, the vector has no component on any real character: `Σ_x c(x) χ(x) = 0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.sum_mul_char_eq_zero_of_antisymm (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-sum-mul-char-eq-zero-of-antisymm
+  - id: RH_DualCancel_dualCoeff_char_eq_zero
+    name: RH.DualCancel.dualCoeff_char_eq_zero
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.dualCoeff_char_eq_zero (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-dualcoeff-char-eq-zero
+  - id: RH_DualCancel_mainCoeff_char
+    name: RH.DualCancel.mainCoeff_char
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For `c = ψ`, the main coefficient is `|G| Σ_g ψ(g) R(g)`: the `ψ`-twisted representation numbers, i.e. the coefficient of `L(ψ, s)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.mainCoeff_char (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-maincoeff-char
+  - id: RH_PhotonSector_chiNeg3_ne_one
+    name: RH.PhotonSector.chiNeg3_ne_one
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): `χ₋₃` is nontrivial."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.chiNeg3_ne_one (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-chineg3-ne-one
+  - id: RH_PhotonSector_riemannHypothesis_of_photonTower
+    name: RH.PhotonSector.riemannHypothesis_of_photonTower
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The frame: an eventually zero-free photon tower gives RH.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.riemannHypothesis_of_photonTower (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-riemannhypothesis-of-photontower
+  - id: RH_ScatteringChannel_Dscat_pos
+    name: RH.ScatteringChannel.Dscat_pos
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.Dscat_pos (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-dscat-pos
+  - id: RH_BrandtTower_exists_level
+    name: RH.BrandtTower.exists_level
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O2.2** A `CMWindow.Level` whose coefficients are the pairings of `P`, when the cusp mass is `6`. The eigenvalues at indices not coprime to `p` (and at `0`) may be set to anything satisfying `Level.deligne`, e.g. `0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Spectral.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.exists_level (intake/raw/brandt_bridge/BrandtBridge/Spectral.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-exists-level
+  - id: RH_HilbertPolya_signal_isBigO_of_lemmaA
+    name: RH.HilbertPolya.signal_isBigO_of_lemmaA
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The unitary bound survives the limit.** Lemma A bounds the target's signal by `x^{½+c}`."
+    source: "new-physics/brandt_bridge/BrandtBridge/TowerEvolution.lean@406163015 :: BrandtBridge.Bridge.HilbertPolya.signal_isBigO_of_lemmaA (intake/raw/brandt_bridge/BrandtBridge/TowerEvolution.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hilbertpolya-signal-isbigo-of-lemmaa
+  - id: RH_WeilParity_archTerm_comp_neg
+    name: RH.WeilParity.archTerm_comp_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.archTerm_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-archterm-comp-neg
+  - id: RH_WeilParity_archTerm_neg
+    name: RH.WeilParity.archTerm_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.archTerm_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-archterm-neg
+  - id: RH_WeilParity_weil_add_odd
+    name: RH.WeilParity.weil_add_odd
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Adding an odd function does not change `W`** (for continuous compactly supported functions)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_add_odd (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-add-odd
+  - id: RH_WeilParity_conv_continuous
+    name: RH.WeilParity.conv_continuous
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_continuous (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-continuous
+  - id: RH_WeilParity_conv_hasCompactSupport
+    name: RH.WeilParity.conv_hasCompactSupport
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_hasCompactSupport (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-hascompactsupport
+  - id: RH_WeilParity_conv_square_blocks
+    name: RH.WeilParity.conv_square_blocks
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The four parity blocks of the convolution square."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.conv_square_blocks (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-conv-square-blocks
+  - id: RH_WeilParity_nonvanishing_of_ratio_bound
+    name: RH.WeilParity.nonvanishing_of_ratio_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The ratio engine: `g ≠ 0`, `‖w‖ < 1`, `‖h‖ ≤ ‖g‖` give `g + w·h ≠ 0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.nonvanishing_of_ratio_bound (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-nonvanishing-of-ratio-bound
+  - id: RH_WeilParity_blaschke_norm_le
+    name: RH.WeilParity.blaschke_norm_le
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The Blaschke bound `‖ā + z‖ ≤ ‖1 + a z‖` for `|a|, |z| ≤ 1`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.blaschke_norm_le (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-blaschke-norm-le
+  - id: RH_WeilWindow_brandt_primeTerm_window
+    name: RH.WeilWindow.brandt_primeTerm_window
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The Brandt level supplies the prime side exactly on its window.** For `g` supported in `|u| < log N`, the prime comb of the target equals the one computed from the principal row (with `c = 6`), through `primeTermOf_window`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilWindow.lean@406163015 :: BrandtBridge.Bridge.WeilWindow.brandt_primeTerm_window (intake/raw/brandt_bridge/BrandtBridge/WeilWindow.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilwindow-brandt-primeterm-window
+  - id: RH_BrandtProbe_RowFamily_cuspMass_nonneg
+    name: RH.BrandtProbe.RowFamily.cuspMass_nonneg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.RowFamily.cuspMass_nonneg (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-rowfamily-cuspmass-nonneg
+  - id: RH_BrandtProbe_rows_short_sum_trivial
+    name: RH.BrandtProbe.rows_short_sum_trivial
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The trivial bound** on the short sums (Deligne pointwise, no cancellation): what a sieve has to beat."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.rows_short_sum_trivial (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-rows-short-sum-trivial
+  - id: RH_BrandtProbe_rows_pairing_total
+    name: RH.BrandtProbe.rows_pairing_total
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O1.4** Summed over the rows, the photon enters only through the principal row."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.rows_pairing_total (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-rows-pairing-total
+  - id: RH_BrandtTower_pairing_bound_prime
+    name: RH.BrandtTower.pairing_bound_prime
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Ramanujan at a prime, for every vector:** the cusp part of the pairing is at most `2√ℓ ⟪v^c, v^c⟫`."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.pairing_bound_prime (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-pairing-bound-prime
+  - id: RH_BrandtTower_pairing_bound
+    name: RH.BrandtTower.pairing_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The coefficient bound of a pairing**, as `CMWindow.Level.norm_coeff_le_deligne` states it in spectral form: photon term plus `d(n)√n` times the cusp mass."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtTower.lean@406163015 :: BrandtBridge.Bridge.BrandtTower.pairing_bound (intake/raw/brandt_bridge/BrandtBridge/BrandtTower.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandttower-pairing-bound
+  - id: RH_DigammaSeries_hasSum_digamma_of_re_pos
+    name: RH.DigammaSeries.hasSum_digamma_of_re_pos
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): The digamma series on the right half-plane."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.DigammaSeries.hasSum_digamma_of_re_pos (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:digammaseries-hassum-digamma-of-re-pos
+  - id: RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
+    name: RH.Hurwitz.riemannHypothesis_of_zeroFree_limit
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The forcing condition.** Zero-free analytic `F_k` on `Re s > ½`, converging locally uniformly there to an `L` that is analytic on `Re s > ½`, nonzero at `2`, and vanishes wherever `ζ` does (in the OpenAI tree, `L(η₀, s) = ζ(s)·(…)`), give Mathlib's `RiemannHypothesis`."
+    source: "new-physics/brandt_bridge/BrandtBridge/Hurwitz.lean@406163015 :: BrandtBridge.Bridge.Hurwitz.riemannHypothesis_of_zeroFree_limit (intake/raw/brandt_bridge/BrandtBridge/Hurwitz.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:hurwitz-riemannhypothesis-of-zerofree-limit
+  - id: RH_KreinLanger_opM_commute
+    name: RH.KreinLanger.opM_commute
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.opM_commute (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-opm-commute
+  - id: RH_CMStrip_StripLevel_hEdge_integrable_of_boundary_zero_free
+    name: RH.CMStrip.StripLevel.hEdge_integrable_of_boundary_zero_free
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Well-definedness at a boundary-free height.** If `Λ` has no zero on `Im s = ±T`, `a ≤ Re s ≤ b` (as given by `exists_rect_boundary_zero_free`) and `h` is continuous along the segment `Im s = T'` with `|T'| = T`, the integrand of `hEdge a b T' h` is interval integrable. This covers both horizontal edges `T' = ±T`."
+    source: "new-physics/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean@406163015 :: BrandtBridge.Bridge.CMStrip.StripLevel.hEdge_integrable_of_boundary_zero_free (intake/raw/brandt_bridge/BrandtBridge/LevelExplicitEdges.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:cmstrip-striplevel-hedge-integrable-of-boundary-zero-free
+  - id: RH_PencilGaps_windowPositive_of_eichlerGram
+    name: RH.PencilGaps.windowPositive_of_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`WindowPositive` from an Eichler Gram identity (diagonal).** If on the window class the Weil form of `(a, a', k)` equals the Eichler square `⟪v g, v g⟫` of a Brandt vector, the window form is positive: `⟪w, w⟫` is a nonnegative real (`ip_self_re_nonneg`, `ip_self_im`; equivalently `(⟪w, w⟫).re = ‖toE w‖² ≥ 0`). The hypothesis is on exactly the quantity `WindowPositive` uses, `weilOf a a' k (conv g g)`, for `g` in `WindowPositive`'s class."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.windowPositive_of_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-windowpositive-of-eichlergram
+  - id: RH_PhotonRenorm_riemannHypothesis_of_renormalized
+    name: RH.PhotonRenorm.riemannHypothesis_of_renormalized
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Renormalized photon levels that are eventually zero-free give RH.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonRenorm.lean@406163015 :: BrandtBridge.Bridge.PhotonRenorm.riemannHypothesis_of_renormalized (intake/raw/brandt_bridge/BrandtBridge/PhotonRenorm.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonrenorm-riemannhypothesis-of-renormalized
+  - id: RH_DualCancel_sum_eq_zero_of_antisymm
+    name: RH.DualCancel.sum_eq_zero_of_antisymm
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): In particular the trivial character: a dual-cancelling CM vector has `Σ_x c(x) = 0`, so it carries no `ζ_K` component."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.sum_eq_zero_of_antisymm (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-sum-eq-zero-of-antisymm
+  - id: RH_DualCancel_main_weight_real_char_eq_zero
+    name: RH.DualCancel.main_weight_real_char_eq_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **No weight on real characters.** A dual-cancelling CM vector's main coefficient has zero weight on every real character, including the trivial one."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.DualCancel.main_weight_real_char_eq_zero (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:dualcancel-main-weight-real-char-eq-zero
+  - id: RH_PhotonSector_regularizedL_differentiable
+    name: RH.PhotonSector.regularizedL_differentiable
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`regularizedL` is entire** (Mathlib: `riemannZeta_residue_one`, `differentiableAt_riemannZeta`, `DirichletCharacter.differentiable_LFunction` for `χ₋₃ ≠ 1`, and the removable singularity theorem `Complex.differentiableOn_compl_singleton_and_continuousAt_iff`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.regularizedL_differentiable (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-regularizedl-differentiable
+  - id: RH_PhotonSector_cm_char_cusp
+    name: RH.PhotonSector.cm_char_cusp
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The complex characters are the CM cusp side.** For `c = ψ` with `ψ² ≠ 1`, the dual cancels identically and the main coefficient is `|G|·Σ_g ψ(g) R(g)`, the coefficient of `L(ψ, s)`; and `Σ_x ψ(x) = 0`, orthogonal to the photon."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.cm_char_cusp (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-cm-char-cusp
+  - id: RH_ScatteringChannel_delta_add_eq
+    name: RH.ScatteringChannel.delta_add_eq
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_add_eq (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-add-eq
+  - id: RH_ScatteringChannel_delta_sum
+    name: RH.ScatteringChannel.delta_sum
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Sum channel."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_sum (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-sum
+  - id: RH_ScatteringChannel_delta_diff
+    name: RH.ScatteringChannel.delta_diff
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): Difference channel."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_diff (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-diff
+  - id: RH_SymmetricLevels_riemannHypothesis_of_symmetricLevels
+    name: RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **RH from symmetric photon levels with their visible zeros on the line.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/SymmetricLevels.lean@406163015 :: BrandtBridge.Bridge.SymmetricLevels.riemannHypothesis_of_symmetricLevels (intake/raw/brandt_bridge/BrandtBridge/SymmetricLevels.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:symmetriclevels-riemannhypothesis-of-symmetriclevels
+  - id: RH_WeilParity_weil_comp_neg
+    name: RH.WeilParity.weil_comp_neg
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The Weil distribution is even** (the `s ↦ 1 − s` symmetry)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_comp_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-comp-neg
+  - id: RH_WeilParity_weil_neg
+    name: RH.WeilParity.weil_neg
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_neg (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-neg
+  - id: RH_WeilParity_weil_parity_split
+    name: RH.WeilParity.weil_parity_split
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The cross-parity coupling of the Weil form is zero:** `W(g ⋆ g̃) = W(g_e ⋆ g̃_e + g_o ⋆ g̃_o)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_parity_split (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-parity-split
+  - id: RH_BrandtProbe_rows_pairing_bound
+    name: RH.BrandtProbe.rows_pairing_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Every row's pairing is photon term plus `d(n)√n` times its cusp mass.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.rows_pairing_bound (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-rows-pairing-bound
+  - id: RH_BrandtProbe_row_pairing_bound_nonprincipal
+    name: RH.BrandtProbe.row_pairing_bound_nonprincipal
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): For a nonprincipal row the photon term is zero: the pairing is pure cusp."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.row_pairing_bound_nonprincipal (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-row-pairing-bound-nonprincipal
+  - id: RH_Ostmann_density_digamma_hasSum
+    name: RH.Ostmann.density_digamma_hasSum
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Ostmann.density_digamma_hasSum (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:ostmann-density-digamma-hassum
+  - id: RH_PencilGaps_windowPositive_of_eichlerGram_pol
+    name: RH.PencilGaps.windowPositive_of_eichlerGram_pol
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Polarized Gram hypothesis (the non-vacuous one).** If the sesquilinear Weil window form `weilOf a a' k (conv g h)` of two window test functions equals the Eichler pairing `⟪v g, v h⟫`, then `WindowPositive` holds (take `h = g`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.windowPositive_of_eichlerGram_pol (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-windowpositive-of-eichlergram-pol
+  - id: RH_PencilGaps_windowPositive_iff_exists_eichlerGram
+    name: RH.PencilGaps.windowPositive_iff_exists_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The diagonal Gram hypothesis is vacuous**: with `0 < H`, `WindowPositive` is equivalent to the existence of `v` satisfying it."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.windowPositive_iff_exists_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-windowpositive-iff-exists-eichlergram
+  - id: RH_PencilGaps_L_ne_zero_of_windows_of_eichlerGram
+    name: RH.PencilGaps.L_ne_zero_of_windows_of_eichlerGram
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`L(η) ≠ 0` on `Re s > ½` from window Gram identities at every `N`.** Composition with `L_ne_zero_of_windows`; `WeilCriterionOf` stays a hypothesis. The Brandt level is allowed to depend on `N` (a tower of levels `p N`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.L_ne_zero_of_windows_of_eichlerGram (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-l-ne-zero-of-windows-of-eichlergram
+  - id: RH_PhotonSector_cm_dual_cancel_orthogonal_photon
+    name: RH.PhotonSector.cm_dual_cancel_orthogonal_photon
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Why the photon (`DualCancel`).** On a CM orbit `G`, a vector whose dual cancels (`B` odd) is orthogonal to the photon, the constant vector: `Σ_x c(x) = 0`. Its main coefficient puts zero weight on the trivial character, which carries `ζ`. So the CM cusp towers cannot reach `ζ`; its weight at every level comes from the photon, whose L-function is `ζ(s)ζ(s−1)` (`photon_LSeries`)."
+    source: "new-physics/brandt_bridge/BrandtBridge/PhotonSector.lean@406163015 :: BrandtBridge.Bridge.PhotonSector.cm_dual_cancel_orthogonal_photon (intake/raw/brandt_bridge/BrandtBridge/PhotonSector.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:photonsector-cm-dual-cancel-orthogonal-photon
+  - id: RH_ScatteringChannel_delta_residual_le
+    name: RH.ScatteringChannel.delta_residual_le
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_residual_le (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-residual-le
+  - id: RH_ScatteringChannel_delta_sum_residual_le
+    name: RH.ScatteringChannel.delta_sum_residual_le
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_sum_residual_le (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-sum-residual-le
+  - id: RH_ScatteringChannel_delta_diff_le
+    name: RH.ScatteringChannel.delta_diff_le
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_diff_le (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-diff-le
+  - id: RH_WeilParity_weil_odd
+    name: RH.WeilParity.weil_odd
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`W` vanishes on odd functions.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_odd (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-odd
+  - id: RH_WeilParity_weil_lee_yang_partition
+    name: RH.WeilParity.weil_lee_yang_partition
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The thesis's `weil_is_lee_yang_partition`, as a theorem:** `Z(z) = W(g_e ⋆ g̃_e + z²·g_o ⋆ g̃_o)`, an even function of `z`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weil_lee_yang_partition (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weil-lee-yang-partition
+  - id: RH_WeilParity_weilPositive_of_sectors
+    name: RH.WeilParity.weilPositive_of_sectors
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **Weil positivity is the two sectors' positivity** (given the archimedean integrability of convolution squares of test functions)."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.weilPositive_of_sectors (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-weilpositive-of-sectors
+  - id: RH_BrandtProbe_row_coeff_bound
+    name: RH.BrandtProbe.row_coeff_bound
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **O4.1** The coefficient bound of a nonprincipal row with cusp mass `≤ 6`, for `n ≥ 1` coprime to `p`."
+    source: "new-physics/brandt_bridge/BrandtBridge/BrandtProbe.lean@406163015 :: BrandtBridge.Bridge.BrandtProbe.row_coeff_bound (intake/raw/brandt_bridge/BrandtBridge/BrandtProbe.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:brandtprobe-row-coeff-bound
+  - id: RH_Ostmann_density_digamma_tail_bound
+    name: RH.Ostmann.density_digamma_tail_bound
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Ostmann.density_digamma_tail_bound (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:ostmann-density-digamma-tail-bound
+  - id: RH_KreinLanger_windowPositive_of_eichlerRealisation
+    name: RH.KreinLanger.windowPositive_of_eichlerRealisation
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **An Eichler realisation of the window form forces `WindowPositive`.**"
+    source: "new-physics/brandt_bridge/BrandtBridge/KreinLanger.lean@406163015 :: BrandtBridge.Bridge.KreinLanger.windowPositive_of_eichlerRealisation (intake/raw/brandt_bridge/BrandtBridge/KreinLanger.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:kreinlanger-windowpositive-of-eichlerrealisation
+  - id: RH_ScatteringChannel_delta_tendsto
+    name: RH.ScatteringChannel.delta_tendsto
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/ScatteringChannel.lean@406163015 :: BrandtBridge.Bridge.ScatteringChannel.delta_tendsto (intake/raw/brandt_bridge/BrandtBridge/ScatteringChannel.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:scatteringchannel-delta-tendsto
+  - id: RH_WeilParity_parity_oddPart_zero
+    name: RH.WeilParity.parity_oddPart_zero
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The odd part of the parity partition function is zero:** `Z(z) = Z(−z)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.parity_oddPart_zero (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-parity-oddpart-zero
+  - id: RH_WeilParity_riemannHypothesis_of_sectors
+    name: RH.WeilParity.riemannHypothesis_of_sectors
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **RH from the two sectors**, through Weil's criterion. The inputs are named: `WeilCriterion` (Weil 1952), `ArchIntegrable` of convolution squares (classical), and the two sector positivities, which together are Weil positivity (`sectors_of_weilPositive`), i.e. RH-strength."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.riemannHypothesis_of_sectors (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-riemannhypothesis-of-sectors
+  - id: RH_Ostmann_sharp_digamma_strip
+    name: RH.Ostmann.sharp_digamma_strip
+    tier: Theorem
+    statement: "No source docstring; the Lean statement is the statement (prose for the blind read-back)."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Ostmann.sharp_digamma_strip (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:ostmann-sharp-digamma-strip
+  - id: RH_PencilGaps_riemannHypothesis_of_eichlerGram_sectors
+    name: RH.PencilGaps.riemannHypothesis_of_eichlerGram_sectors
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **RH from Eichler Gram identities on the two sectors**, through Weil's criterion. `WeilCriterion` and `ArchIntegrable` stay hypotheses; the even and odd sectors may use different Brandt levels."
+    source: "new-physics/brandt_bridge/BrandtBridge/PencilGaps.lean@406163015 :: BrandtBridge.Bridge.PencilGaps.riemannHypothesis_of_eichlerGram_sectors (intake/raw/brandt_bridge/BrandtBridge/PencilGaps.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:pencilgaps-riemannhypothesis-of-eichlergram-sectors
+  - id: RH_WeilParity_parity_nonvanishing
+    name: RH.WeilParity.parity_nonvanishing
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The engine on the Weil form:** written `Z = g + w·h` with `g = (Z(1) + Z(−1))/2` and `h = (Z(1) − Z(−1))/2`, the ratio bound `‖h‖ ≤ ‖g‖` holds (`h = 0`), so `g + w·h ≠ 0` for `‖w‖ < 1` whenever `g ≠ 0`."
+    source: "new-physics/brandt_bridge/BrandtBridge/WeilParity.lean@406163015 :: BrandtBridge.Bridge.WeilParity.parity_nonvanishing (intake/raw/brandt_bridge/BrandtBridge/WeilParity.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:weilparity-parity-nonvanishing
+  - id: RH_FreeItems_archWeight_abs_le
+    name: RH.FreeItems.archWeight_abs_le
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The digamma bound** `|Re ψ(¼ + ir/2)| ≤ (59 + |γ|) + log(|r|/2 + 2)`, from the sharp positive-strip estimate `BrandtBridge.Ostmann.sharp_digamma_strip`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archWeight_abs_le (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-archweight-abs-le
+  - id: RH_FreeItems_archWeight_abs_le_linear
+    name: RH.FreeItems.archWeight_abs_le_linear
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The linear envelope** `|Re ψ(¼ + ir/2)| ≤ K (1 + |r|)`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archWeight_abs_le_linear (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-archweight-abs-le-linear
+  - id: RH_FreeItems_archIntegrable_of_isTest
+    name: RH.FreeItems.archIntegrable_of_isTest
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **The archimedean integrand of a test function is integrable.** `IsTest f` gives Schwartz decay of the cosine transform (`cosTransform_decay`, order 3 suffices), and `Re ψ(¼ + ir/2)` grows like `log |r|` (`archWeight_abs_le`, from `BrandtBridge.Ostmann.sharp_digamma_strip`; the linear envelope suffices). No hypothesis on the digamma bound is needed."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archIntegrable_of_isTest (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-archintegrable-of-istest
+  - id: RH_FreeItems_archIntegrable_conv
+    name: RH.FreeItems.archIntegrable_conv
+    tier: Theorem
+    statement: "Source docstring (verbatim, not machine-checked): **`ArchIntegrable` of every convolution square**: the `harch` hypothesis of `weilPositive_of_sectors`."
+    source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archIntegrable_conv (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
+    receipts: []
+    blueprint: thm:freeitems-archintegrable-conv
