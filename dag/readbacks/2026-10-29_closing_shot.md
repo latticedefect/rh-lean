@@ -111,3 +111,110 @@ reformulation of RH, not a reduction of it. Verdicts: 1 OK, 2 OK, 3 OK, 4 FLAG (
 ## 2. Comparison with the intent (orchestrator, 2026-10-29)
 
 The auditor is right and its main flag stands: `hsa` as written (`(s*(1-s)).im = 0` for zeros right of the line) contains no operator; given no real zeros it says "every zero right of the line is real", which is equivalent to the leaf (it proved both directions). The plan says hsa is RH-strength; the docstrings of statements 4 and 5 call it "self-adjointness", which is the motivation (a self-adjoint operator has real eigenvalues), not what the Lean asserts. What the batch proves unconditionally is statement 2 (no real zero of ζ in (0,1)) and the local pencil facts 6–8; statements 4–5 reduce the leaf to "no non-real zero right of the line", a restatement, not a reduction. Follow-up (Tom: "we have so much for HSA"): restate the input with an actual operator — a self-adjoint operator whose eigenvalues include ρ(1 − ρ) for every zero right of the line — so the realness is derived from `IsSelfAdjoint`, matching the repository's `HilbertPolya.Tower` and Brandt operators. No statement changed after the read-back.
+
+
+## 3. Second read-back: the three operator statements (@ 215bf86), the auditor's report verbatim
+
+# Gate A blind read-back: replan/closing-shot @ 215bf86 (three operator statements)
+
+Read: the three `Theorems/Thm_RH_Shot_*.lean` files, `Definitions/Def_RH_HilbertPolya_Tower.lean`, and the open leaf
+`Theorems/Thm_RH_zeta_ne_zero_of_half_lt_re.lean`. Scratch checks were run with lean-lsp `run_code` at the project's pin
+(0df444a). Nothing was written to the repository.
+
+## Statements
+
+### 1. `RH.Shot.eigenvalue_im_eq_zero` (OK)
+- **Mathematics:** E is a complex Hilbert space and A : E → E is a bounded self-adjoint operator. If A v = μ v with
+  v ≠ 0, then Im μ = 0.
+- **True as stated?** Yes. This is the standard fact. A scratch proof compiled: ⟪v,Av⟫ = ⟪Av,v⟫ by the adjoint,
+  which gives μ‖v‖² = conj(μ)‖v‖², and cancelling the nonzero ⟪v,v⟫ gives Im μ = 0.
+- **Hypotheses:** all are needed (hA, hv). Not vacuous.
+- **Docstring vs Lean:** they match.
+
+### 2. `RH.Shot.zeta_ne_zero_of_hilbertPolya` (FLAG)
+- **Mathematics:** A is a bounded self-adjoint operator on a Hilbert space E. Suppose that for every zero s of ζ with
+  Re s > 1/2 there is a nonzero v with A v = s(1−s) v (`hspec`). Then ζ(s) ≠ 0 for all Re s > 1/2.
+- **True as stated?** Yes, and it can be proved without RH, as follows.
+  - By statement 1, s(1−s) is real.
+  - Im(s(1−s)) = Im s · (1 − 2 Re s). This identity was checked in scratch.
+  - With Re s > 1/2, s(1−s) real forces Im s = 0, so s is a real number σ > 1/2.
+  - Real zeros with σ ≥ 1 are excluded by Mathlib (`riemannZeta_ne_zero_of_one_le_re`).
+  - Real zeros with σ ∈ (1/2, 1) need the classical fact that ζ(σ) < 0 there, for example via the η function. I could
+    not find this fact in Mathlib at 0df444a (searched by loogle and leansearch). It is a true lemma, but the proof
+    needs it as an input that does not yet exist.
+- **Hypotheses:** hA is used. It is the only way to exclude non-real eigenvalues.
+- **Is `hspec` satisfiable?**
+  - If RH (the leaf) is true, `hspec` is vacuous. Any (E, A) satisfies it, for example A = 0 on ℂ. Checked in scratch
+    by deriving `hspec` for A = 0 directly from the leaf.
+  - If RH is false, an off-line zero ρ with Re ρ > 1/2 is non-real (a real ρ would have to be a real zero, which is
+    excluded above). So ρ(1−ρ) is non-real, and no self-adjoint A can have it as an eigenvalue. `hspec` is then
+    unsatisfiable for every (E, A).
+- **Relation to the leaf:** "∃ E A, IsSelfAdjoint A ∧ hspec" is **equivalent to the leaf**.
+  - leaf ⇒ the pair: take A = 0.
+  - The pair ⇒ leaf: this is the theorem itself.
+  - For the concrete choice A = 0 on ℂ, `hspec` ⇔ leaf follows directly. Checked in scratch: with A = 0, an
+    eigenvalue s(1−s) = 0 forces s ∈ {0, 1}, and ζ(1) ≠ 0 is in Mathlib.
+  - On the trivial space E = 0, `hspec` says literally "no zeros right of the line", which is the leaf verbatim.
+  - So `hspec` is the leaf rephrased. It is not a weaker, independent input. It quantifies over exactly the set the
+    leaf says is empty.
+- **Other notes:**
+  - A is bounded (`E →L[ℂ] E`), so all its eigenvalues have size at most ‖A‖. A genuine Hilbert–Pólya operator is
+    unbounded. This does not matter here only because `hspec` is vacuous under RH.
+  - The eigenvalue convention is s(1−s), not the classical γ with ρ = 1/2 + iγ. Both are fine as stated.
+- **Docstring vs Lean:** the literal content matches. The title "Hilbert–Pólya" suggests a spectral realisation of all
+  the zeros, but the hypothesis only concerns zeros right of the line, which RH says do not exist.
+- **FLAG:** the statement is true, but closing it does not advance the leaf. Any use of it to discharge the leaf must
+  supply `hspec`, and `hspec` is equivalent to the leaf.
+
+### 3. `RH.Shot.zeta_ne_zero_of_tower` (FLAG)
+- **Definition `RH.HilbertPolya.Tower E`:** any sequence `A : ℕ → (E →L[ℂ] E)` of bounded operators, each self-adjoint.
+  - Nothing in the Lean ties it to Brandt matrices, Eichler, levels, or ζ.
+  - `Tower.evolution` is exp(i t A_k) as a unitary. It is a correct construction but is not used by statement 3.
+- **Mathematics:** the same as statement 2, except each zero s with Re s > 1/2 only needs to be an eigenvalue
+  s(1−s) of *some* level operator A_k.
+- **True as stated?** Yes. The argument is the same: apply statement 1 to `Tw.A k` with `Tw.selfAdjoint k`, then use the
+  same real-zero-free input on (1/2, 1).
+- **Does it really use the tower's self-adjointness?** Yes. `Tw.selfAdjoint k` is the only content of the tower that is
+  used, and it is essential for ruling out non-real eigenvalues. Nothing else about the tower is used: not `evolution`,
+  any arithmetic structure, or any relation between levels.
+- **Is `hspec` satisfiable?**
+  - Under RH: yes, vacuously. The tower of zero operators on ℂ satisfies it; this compiled in scratch against the real
+    `Def_RH_HilbertPolya_Tower`.
+  - If RH is false: no tower satisfies it, for the same reason as statement 2.
+  - So "∃ Tw, hspec" is **equivalent to the leaf**.
+- **Docstring vs Lean:** the docstring says "on the repository's tower", but `Tw` is an arbitrary universally
+  quantified family of self-adjoint operators, not a specific tower. The definition's docstring ("The Brandt tower …
+  (Eichler)") likewise describes nothing that the Lean enforces.
+- **FLAG (a):** this is the same circularity as statement 2. `hspec` is the leaf in disguise.
+- **FLAG (b):** "the repository's tower" overstates the content. No concrete tower is fixed, so this statement is
+  statement 2 for a countable family of operators.
+
+## Flags
+1. **`zeta_ne_zero_of_hilbertPolya`: `hspec` ⇔ leaf.**
+   - Under RH it is vacuous and is satisfied by A = 0. Without RH it is unsatisfiable by any self-adjoint A.
+   - Proving the theorem closes nothing. Discharging the leaf through it requires constructing (E, A, hspec), which
+     is exactly as hard as the leaf.
+   - It is not strictly weaker than the leaf and adds no information.
+2. **`zeta_ne_zero_of_tower`: the same equivalence.** The tower contributes only "each A_k is self-adjoint". This
+   self-adjointness is genuinely used (to make eigenvalues real), but it cannot help, because the eigen-hypothesis is
+   only about zeros the leaf already denies.
+3. **`zeta_ne_zero_of_tower` docstring overclaim.** "The repository's tower" and "Brandt/Eichler" have no Lean content.
+   `Tower` is any ℕ-indexed family of self-adjoint bounded operators.
+4. **A proof dependency for statements 2 and 3 (a note, not a defect of the statement).**
+   - Both proofs must exclude real zeros of ζ on (1/2, 1). Self-adjointness gives no contradiction there, because
+     s(1−s) ∈ (0, 1/4) is real.
+   - I found no such lemma in Mathlib at 0df444a. Only Re ≥ 1 non-vanishing and ζ(1) ≠ 0 are present.
+   - A solution will need it, for example via the η function and an alternating-series bound.
+
+## Summary
+- `eigenvalue_im_eq_zero`: OK. True and standard; a scratch proof compiles.
+- `zeta_ne_zero_of_hilbertPolya`: FLAG. True, but the hypothesis `hspec` is equivalent to the open leaf. It is vacuous
+  under RH (A = 0 works) and unsatisfiable without RH. A "closing shot" through it is circular.
+- `zeta_ne_zero_of_tower`: FLAG. It uses the tower's self-adjointness genuinely but only, with the same circular
+  `hspec`. The docstring's "repository's tower" names nothing specific.
+- Neither closing statement reduces the leaf to anything weaker. Each relocates the leaf into a hypothesis.
+
+
+## 4. Comparison (orchestrator, 2026-10-29)
+
+Right again: `hspec` is the leaf in operator clothing (vacuous under RH, with A = 0; unsatisfiable if RH fails), as any input that implies the leaf and is implied by it must be. What the operator form adds is that self-adjointness is genuinely used; `Tower` is any sequence of self-adjoint operators (the docstring's "the repository's tower" names the structure, not a Brandt construction). The real-zero lemma the auditor could not find in Mathlib is statement 2 of this batch. No statement changed after the read-back.
