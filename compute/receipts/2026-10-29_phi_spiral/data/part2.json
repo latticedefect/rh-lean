@@ -1,0 +1,336 @@
+{
+ "mode": "part2",
+ "results": [
+  {
+   "p": 23,
+   "dim_S2": 2,
+   "dim_w_plus": 0,
+   "dim_w_minus": 2,
+   "orbits": [
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": -1,
+    "a_p": 1,
+    "eps": 1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 0.45037937070981554,
+     "Lprime_at_1": 0.3816269886164245
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 0.551605785582633,
+     "Lprime_at_1": 0.4674007482259436
+    }
+   ],
+   "features": {
+    "mod5": 3,
+    "mod8": 7,
+    "mod12": 11,
+    "mod120": 23,
+    "leg_5_p": -1,
+    "leg_p_5": -1,
+    "pm1_mod5": false
+   },
+   "seconds": 0.53
+  },
+  {
+   "p": 67,
+   "dim_S2": 5,
+   "dim_w_plus": 2,
+   "dim_w_minus": 3,
+   "orbits": [
+    {
+     "deg": 1,
+     "minpoly_a2": "x - 2",
+     "w_p": -1,
+     "a_p": 1
+    },
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + 3*x + 1",
+     "w_p": 1,
+     "a_p": -1
+    },
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": -1,
+    "a_p": 1,
+    "eps": 1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 0.594810786444131,
+     "Lprime_at_1": 0.18602494499864106
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 1.1308471154619324,
+     "Lprime_at_1": 0.35366838875481116
+    }
+   ],
+   "features": {
+    "mod5": 2,
+    "mod8": 3,
+    "mod12": 7,
+    "mod120": 67,
+    "leg_5_p": -1,
+    "leg_p_5": -1,
+    "pm1_mod5": false
+   },
+   "seconds": 0.05
+  },
+  {
+   "p": 107,
+   "dim_S2": 9,
+   "dim_w_plus": 2,
+   "dim_w_minus": 7,
+   "orbits": [
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": 1,
+     "a_p": -1
+    },
+    {
+     "deg": 7,
+     "minpoly_a2": "x^7 + x^6 - 10*x^5 - 7*x^4 + 29*x^3 + 12*x^2 - 20*x - 8",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": 1,
+    "a_p": -1,
+    "eps": -1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 0.633705613296159
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 0.843263306506686
+    }
+   ],
+   "features": {
+    "mod5": 2,
+    "mod8": 3,
+    "mod12": 11,
+    "mod120": 107,
+    "leg_5_p": -1,
+    "leg_p_5": -1,
+    "pm1_mod5": false
+   },
+   "seconds": 0.06
+  },
+  {
+   "p": 167,
+   "dim_S2": 14,
+   "dim_w_plus": 2,
+   "dim_w_minus": 12,
+   "orbits": [
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": 1,
+     "a_p": -1
+    },
+    {
+     "deg": 12,
+     "minpoly_a2": "x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": 1,
+    "a_p": -1,
+    "eps": -1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 0.819642283577305
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 1.1167007730633234
+    }
+   ],
+   "features": {
+    "mod5": 2,
+    "mod8": 7,
+    "mod12": 11,
+    "mod120": 47,
+    "leg_5_p": -1,
+    "leg_p_5": -1,
+    "pm1_mod5": false
+   },
+   "seconds": 0.1
+  },
+  {
+   "p": 191,
+   "dim_S2": 16,
+   "dim_w_plus": 2,
+   "dim_w_minus": 14,
+   "orbits": [
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": 1,
+     "a_p": -1
+    },
+    {
+     "deg": 14,
+     "minpoly_a2": "x^14 - 23*x^12 + x^11 + 205*x^10 - 13*x^9 - 895*x^8 + 35*x^7 + 1993*x^6 + 103*x^5 - 2135*x^4 - 465*x^3 + 853*x^2 + 374*x + 41",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": 1,
+    "a_p": -1,
+    "eps": -1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 0.7815879923083615
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 1,
+     "root_number": -1,
+     "L_at_1": 0.0,
+     "Lprime_at_1": 1.2277333939261965
+    }
+   ],
+   "features": {
+    "mod5": 1,
+    "mod8": 7,
+    "mod12": 11,
+    "mod120": 71,
+    "leg_5_p": 1,
+    "leg_p_5": 1,
+    "pm1_mod5": true
+   },
+   "seconds": 0.12
+  },
+  {
+   "p": 199,
+   "dim_S2": 16,
+   "dim_w_plus": 4,
+   "dim_w_minus": 12,
+   "orbits": [
+    {
+     "deg": 2,
+     "minpoly_a2": "x^2 + x - 1",
+     "w_p": -1,
+     "a_p": 1
+    },
+    {
+     "deg": 4,
+     "minpoly_a2": "x^4 + 3*x^3 - 4*x - 1",
+     "w_p": 1,
+     "a_p": -1
+    },
+    {
+     "deg": 10,
+     "minpoly_a2": "x^10 - 5*x^9 - 4*x^8 + 51*x^7 - 32*x^6 - 154*x^5 + 151*x^4 + 168*x^3 - 168*x^2 - 54*x + 27",
+     "w_p": -1,
+     "a_p": 1
+    }
+   ],
+   "golden_orbit": {
+    "field": "x^2 + x - 1",
+    "deg": 2,
+    "w_p": -1,
+    "a_p": 1,
+    "eps": 1,
+    "a_p_eq_minus_w_p": true
+   },
+   "embeddings": [
+    {
+     "a2": -1.618033988749895,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 1.0802655941864345,
+     "Lprime_at_1": -0.25014595644057713
+    },
+    {
+     "a2": 0.6180339887498949,
+     "order_at_centre": 0,
+     "root_number": 1,
+     "L_at_1": 1.8953258566510407,
+     "Lprime_at_1": -0.43888105085452556
+    }
+   ],
+   "features": {
+    "mod5": 4,
+    "mod8": 7,
+    "mod12": 7,
+    "mod120": 79,
+    "leg_5_p": 1,
+    "leg_p_5": 1,
+    "pm1_mod5": true
+   },
+   "seconds": 0.17
+  }
+ ],
+ "seconds": 1.0
+}
