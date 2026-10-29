@@ -1,0 +1,12 @@
+2026-10-29 golden_cone (exp/golden-cone)
+11:39 start; read CLAUDE.md, brandt_sos receipt + scripts, phi_spiral receipt, H90-H92.
+11:43 proposal.md written (A, B, and C addendum on Tom's "put in 2 please"); commit 67e65d6. No computation before.
+11:43 bs_brandt.py p 100 for p = 23, 67, 107, 167, 191, 199 (concurrent); all convention checks true; <= 78 s each.
+11:47 gc_cone.py: function cache (3 g x 123 supports, 2.4 s), A rows, checks (integrality to l = 97, Newforms, p_l vs M, span), PARI zeros at 23 / 107: pass.
+11:48 commit 2c21abe (scripts core + A).
+11:49 gc_bounds.py: 450 thresholds by scan + bisection, 7 s.
+11:50 commit 5fdd22f (A data + tables); phi_spiral l <= 47 table compared: 89 / 89 equal.
+11:51 commit 27e94b1 (B data + tables; GC_CACHE variable).
+11:52 gc_squares.py run 1 (C3 window from X = 1.2), then run 2 (C3 windows from X >= 2); 2.4 s each. All decompositions verified exactly.
+11:53 commit af23758 (C data + tables).
+11:55 RESULTS.md, RUN.md.
