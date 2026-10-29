@@ -3366,7 +3366,7 @@ nodes:
     name: RH.Shot.transport
     tier: Theorem
     statement: >-
-      A norm limit of bounded self-adjoint operators $A_n\ge1/4$ on a complex Hilbert space is self-adjoint and $\ge1/4$.
+      A norm limit of bounded self-adjoint operators $A_n\ge1/4$ on a complex Hilbert space is self-adjoint and $\ge1/4$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §7 (branch replan/transport)"
     receipts: []
     blueprint: thm:shot-transport
@@ -3374,7 +3374,7 @@ nodes:
     name: RH.Shot.zeta_ne_zero_of_transport
     tier: Theorem
     statement: >-
-      Level operators $A_n$ self-adjoint, $A_n\ge1/4$, $A_n\to A$ in norm; if every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ gives an eigenvalue $\rho(1-\rho)$ of $A$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+      Level operators $A_n$ self-adjoint, $A_n\ge1/4$, $A_n\to A$ in norm; if every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ gives an eigenvalue $\rho(1-\rho)$ of $A$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §7 (branch replan/transport)"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-transport
@@ -3382,7 +3382,7 @@ nodes:
     name: RH.Shot.real_of_pairing_nonneg
     tier: Theorem
     statement: >-
-      For finitely many $\gamma_j$ with an involution $\sigma$, $\gamma_{\sigma j}=\overline{\gamma_j}$: if $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}\ge0$ for all $a$, then every $\gamma_j$ is real.
+      For finitely many $\gamma_j$ with an involution $\sigma$, $\gamma_{\sigma j}=\overline{\gamma_j}$: if $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}\ge0$ for all $a$, then every $\gamma_j$ is real. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §8 (branch replan/weil-finite)"
     receipts: []
     blueprint: thm:shot-real-of-pairing-nonneg
@@ -3390,7 +3390,7 @@ nodes:
     name: RH.Shot.on_line_of_level_forms
     tier: Theorem
     statement: >-
-      With $\gamma,\sigma$ as above: if forms $Q_k\ge0$ converge pointwise to $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}$, then every $\gamma_j$ is real.
+      With $\gamma,\sigma$ as above: if forms $Q_k\ge0$ converge pointwise to $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}$, then every $\gamma_j$ is real. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §8 (branch replan/weil-finite)"
     receipts: []
     blueprint: thm:shot-on-line-of-level-forms
@@ -3398,7 +3398,7 @@ nodes:
     name: RH.Shot.besselKernel_tendsto_Gamma
     tier: Theorem
     statement: >-
-      For $\operatorname{Re}\nu>0$: $(x/2)^\nu k_\nu(x)\to\Gamma(\nu)$ as $x\to0^+$, where $k_\nu(x)=\int_0^\infty e^{-x(t+1/t)/2}t^{\nu-1}\,dt=2K_\nu(x)$ (`besselKernel`). The K-Bessel edge kernel contains the archimedean Gamma factor as its degenerate limit.
+      For $\operatorname{Re}\nu>0$: $(x/2)^\nu k_\nu(x)\to\Gamma(\nu)$ as $x\to0^+$, where $k_\nu(x)=\int_0^\infty e^{-x(t+1/t)/2}t^{\nu-1}\,dt=2K_\nu(x)$ (`besselKernel`). The K-Bessel edge kernel contains the archimedean Gamma factor as its degenerate limit. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §9"
     receipts: []
     blueprint: thm:shot-besselkernel-tendsto-gamma
@@ -3406,7 +3406,7 @@ nodes:
     name: RH.Shot.zeta_explicit_formula_rect
     tier: Theorem
     statement: >-
-      With $\xi(s)=s(s-1)\Lambda_0(s)+1$ ($=s(s-1)\Lambda(s)$, ζ's entire completion): for a rectangle whose boundary avoids the zeros of $\xi$ and $h$ holomorphic on it, $(2\pi i)^{-1}\oint h\,\xi'/\xi=\sum_\rho\operatorname{ord}_\rho(\xi)h(\rho)$. ζ's explicit formula (zero side), from the sealed argument principle.
+      With $\xi(s)=s(s-1)\Lambda_0(s)+1$ ($=s(s-1)\Lambda(s)$, ζ's entire completion): for a rectangle whose boundary avoids the zeros of $\xi$ and $h$ holomorphic on it, $(2\pi i)^{-1}\oint h\,\xi'/\xi=\sum_\rho\operatorname{ord}_\rho(\xi)h(\rho)$. ζ's explicit formula (zero side), from the sealed argument principle. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §10"
     receipts: []
     blueprint: thm:shot-zeta-explicit-formula-rect
@@ -3414,7 +3414,7 @@ nodes:
     name: RH.Shot.weil_rect
     tier: Theorem
     statement: >-
-      Weil's criterion for ζ on a rectangle: if the rectangle is closed under $\rho\mapsto1-\bar\rho$ on the zeros of $\xi$, its boundary avoids them, and $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$ ($H_p(s)=p(s)p^\sharp(1-s)$), then every zero of $\xi$ in it has real part $1/2$.
+      Weil's criterion for ζ on a rectangle: if the rectangle is closed under $\rho\mapsto1-\bar\rho$ on the zeros of $\xi$, its boundary avoids them, and $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$ ($H_p(s)=p(s)p^\sharp(1-s)$), then every zero of $\xi$ in it has real part $1/2$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending). Note (review 2026-10-29): Lemma R is an equivalence (`weil_rect`, `weil_rect_converse`), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §11"
     receipts: []
     blueprint: thm:shot-weil-rect
@@ -3422,7 +3422,7 @@ nodes:
     name: RH.Shot.zeta_ne_zero_of_weil_positivity
     tier: Theorem
     statement: >-
-      If every zero of $\xi$ right of the line lies in a rectangle with zero-free boundary, closed under $\rho\mapsto1-\bar\rho$ on the zeros, on which the explicit-formula pairing is nonnegative for every polynomial test function, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement).
+      If every zero of $\xi$ right of the line lies in a rectangle with zero-free boundary, closed under $\rho\mapsto1-\bar\rho$ on the zeros, on which the explicit-formula pairing is nonnegative for every polynomial test function, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement). Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending). Note (review 2026-10-29): Lemma R is an equivalence (`weil_rect`, `weil_rect_converse`), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §11"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-weil-positivity
@@ -3430,7 +3430,7 @@ nodes:
     name: RH.Shot.weil_rect_converse
     tier: Theorem
     statement: >-
-      If every zero of $\xi$ in a rectangle with zero-free boundary has real part $1/2$, then $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$. With `weil_rect`, Weil's criterion on rectangles is an equivalence.
+      If every zero of $\xi$ in a rectangle with zero-free boundary has real part $1/2$, then $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$. With `weil_rect`, Weil's criterion on rectangles is an equivalence. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §12"
     receipts: []
     blueprint: thm:shot-weil-rect-converse
@@ -3438,7 +3438,7 @@ nodes:
     name: RH.Shot.xi_zero_one_sub_conj
     tier: Theorem
     statement: >-
-      If $\xi(\rho)=0$ then $\xi(1-\bar\rho)=0$ (from $\xi(1-s)=\xi(s)$ and $\xi(\bar s)=\overline{\xi(s)}$).
+      If $\xi(\rho)=0$ then $\xi(1-\bar\rho)=0$ (from $\xi(1-s)=\xi(s)$ and $\xi(\bar s)=\overline{\xi(s)}$). Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §12"
     receipts: []
     blueprint: thm:shot-xi-zero-one-sub-conj
@@ -3446,7 +3446,7 @@ nodes:
     name: RH.Shot.hsym_of_symm
     tier: Theorem
     statement: >-
-      For a rectangle with $z_{re}+w_{re}=1$: every zero $\rho$ of $\xi$ in it has $1-\bar\rho$ in it and $\xi(1-\bar\rho)=0$.
+      For a rectangle with $z_{re}+w_{re}=1$: every zero $\rho$ of $\xi$ in it has $1-\bar\rho$ in it and $\xi(1-\bar\rho)=0$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
     receipts: []
     blueprint: thm:shot-hsym-of-symm
@@ -3454,7 +3454,7 @@ nodes:
     name: RH.Shot.hpos_iff_onLine
     tier: Theorem
     statement: >-
-      For a rectangle symmetric about $\operatorname{Re}s=1/2$ with zero-free boundary: the explicit-formula pairing is $\ge0$ for every polynomial test function iff every zero of $\xi$ in it has real part $1/2$.
+      For a rectangle symmetric about $\operatorname{Re}s=1/2$ with zero-free boundary: the explicit-formula pairing is $\ge0$ for every polynomial test function iff every zero of $\xi$ in it has real part $1/2$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending). Note (review 2026-10-29): Lemma R is an equivalence (`weil_rect`, `weil_rect_converse`), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
     receipts: []
     blueprint: thm:shot-hpos-iff-online
@@ -3462,7 +3462,7 @@ nodes:
     name: RH.Shot.logDeriv_xi_of_one_lt_re
     tier: Theorem
     statement: >-
-      For $\operatorname{Re}s>1$: $\xi'/\xi(s)=1/s+1/(s-1)+\Gamma_{\mathbb R}'/\Gamma_{\mathbb R}(s)-\sum\Lambda(n)n^{-s}$.
+      For $\operatorname{Re}s>1$: $\xi'/\xi(s)=1/s+1/(s-1)+\Gamma_{\mathbb R}'/\Gamma_{\mathbb R}(s)-\sum\Lambda(n)n^{-s}$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
     receipts: []
     blueprint: thm:shot-logderiv-xi-of-one-lt-re
@@ -3470,7 +3470,7 @@ nodes:
     name: RH.Shot.logDeriv_xi_one_sub
     tier: Theorem
     statement: >-
-      $\xi'/\xi(1-s)=-\xi'/\xi(s)$.
+      $\xi'/\xi(1-s)=-\xi'/\xi(s)$. Status: proved in the plan (dag/plans/2026-10-29_closing_shot.md), compiled with standard axioms; not sealed (no Solution yet, Gate B pending).
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
     receipts: []
     blueprint: thm:shot-logderiv-xi-one-sub

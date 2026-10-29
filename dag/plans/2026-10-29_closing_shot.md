@@ -1364,3 +1364,20 @@ end RH.ShotScratch
 #print axioms RH.ShotScratch.logDeriv_xi_of_one_lt_re
 #print axioms RH.ShotScratch.logDeriv_xi_one_sub
 ```
+
+## 14. Review corrections (2026-10-29, review from another session, accepted)
+
+1. **Status.** Every `RH_Shot_*` statement added today is a frozen stub (`by sorry`) whose proof is compiled in this plan
+   (standard axioms), not sealed: no `Solutions/S_RH_Shot_*` exists. Registry entries now say "proved in the plan; not
+   sealed (Gate B pending)". Sealing needs Solutions generated from this plan's code (the sourceless-solution decision).
+2. **Circularity.** Lemma R is an equivalence (`weil_rect` + `weil_rect_converse`, and `hpos_iff_onLine`), so the
+   positivity hypothesis (`hpos`, Lemma L) is RH on each rectangle, and `hW` in `zeta_ne_zero_of_weil_positivity` is
+   equivalent to its conclusion. Recorded in the registry prose of `weil_rect`, `zeta_ne_zero_of_weil_positivity`,
+   `hpos_iff_onLine` (committed docstrings are frozen).
+3. **The horizontal sides.** `logDeriv_xi_of_one_lt_re` and `logDeriv_xi_one_sub` cover the vertical sides only. On the
+   horizontal sides at ±T, ξ'/ξ is zero-dominated (Σ 1/(s − ρ) over zeros near T plus O(log T)) and does not vanish for
+   polynomial H (which grows like T^{2 deg p}). So "Lemma L = positivity of prime side + Γ side" is NOT the rectangle
+   statement; §§11–13's wording that suggested it is withdrawn. The correct prime-side form is Weil's: test functions of
+   compact support (ĝ decaying), T → ∞ removes the horizontal terms, and positivity of the Weil functional on g ∗ g̃
+   for all such g ⟺ RH. Formalising that limit (zero-counting bounds on horizontal lines; the zero sum becomes infinite,
+   so the Lagrange step of `weil_rect` must be replaced) is the next Lean step for Lemma L in its prime-side form.
