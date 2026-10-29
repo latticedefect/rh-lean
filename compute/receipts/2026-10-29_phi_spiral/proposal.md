@@ -45,3 +45,34 @@ association at this sample size.
 
 ## Verdict format
 One of POS / NEG / MIXED per part; RESULTS.md first line `VERDICT: …`.
+
+## Addendum: prior record (2026-10-29, written 11:40 EDT, before any computation of this experiment)
+Coordinator relay of Tom: "I'm pretty sure I've done this in the thesis before." Read (read-only) in
+`intake/raw/thesis_rh/sage/` and `_out/`: 129, 138, 144, 149, 154, 193, 328, 330, 332, 334, 364, 365 (and greps for unit
+censuses). What the thesis already established, and how this receipt changes because of it:
+- **Definition.** The thesis's "golden" level is the strict one: x² + x − 1 | charpoly(B₂(p)) (a₂ ∈ {−φ, 1/φ}; 129, 134b,
+  154). Golden primes ≤ 6000: 37 (193), the first six are 23, 67, 107, 167, 191, 199. The broader "a₂ ∈ ℚ(√5)" sector adds
+  −φ² levels 73, 103, 193 (334, 330). This receipt keeps the proposal's broader K ⊇ ℚ(√5) in Part 3 and reports both lists.
+- **Sign convention.** 144: a_p = −w_p at every orbit (the thesis writes w_p as "eps_p"); 138/149/154/334: the Brandt
+  involution B(p) on the golden block is +1 at 23, 67, 199 and −1 at 107, 167, 191 ("Fricke −1"/"Fricke-odd" = B(p) = −1 =
+  a_p = −1, i.e. w_p = +1, root number ε = −1). 334/332: newform w_p = −1, ε = +1, L(f,1) = 0.450/0.552 (23), 0.595/1.131 (67),
+  1.080/1.895 (199); w_p = +1, ε = −1, L(f,1) = 0, L′(f,1) = 0.634/0.843 (107), 0.820/1.117 (167), 0.782/1.228 (191); zeros on
+  the line to T = 30 by argument principle. So the record's "Fricke-odd at 107, 167, 191" is the Brandt convention (B(p) = −1),
+  and is ε = −1 (odd analytic rank) in L-function terms.
+- **Separation (Part 2's question).** 154 (28 golden primes ≤ 3600) registered P-154b "no class mod 4, 5, 8, 20 (≥ 2
+  members) is sign-pure"; it came out **false**: in its mod tables the class 11 mod 20 has 4 members, all with Brandt sign
+  −1 (ε = −1); every other class mod 4, 5, 8, 20 is mixed. 193's residue_report (37 golden ≤ 6000) records only golden vs all
+  counts per class mod 4, 5, 8, 12, 20, 24 (no sign split). 154 also: sign sum −4 (bias to Brandt −1 persists), Dirichlet
+  probes at s = 1/2, 1 not significant (shuffle percentiles 0.18, 0.32).
+- **Part 1 partly done.** 364/365: on the golden block (kernel of B₂² + B₂ − I, a rational basis, not the ℤ^H-saturated
+  lattice) T_q = a_q I + b_q T₂ with integer a_q, b_q for q ∈ {3, 5, 7, 11} at every 2-dimensional golden level < 1000
+  (23 … 677); the block is Gram-self-adjoint; T_p = ±I; 251 has a 4-dim block whose swap does not extend to the quartic field.
+  328 records a_q for q ≤ 47 at 167 (332's E_ap rows). Not in the thesis (as far as read): the integral lattice L = V ∩ ℤ^H
+  and T_ℓ on it for all ℓ ≤ 47, the multiplier order O(L) and its conductor, an explicit Fibonacci basis for T₂.
+- **Part 3 not found.** No census of the unit-norm sign of the quadratic coefficient fields against w_p / ε (45, 76 and the
+  11_qm 142 script compute the units of ℚ(√5), ℚ(√3) at 167 only).
+Changes to the plan (registered now): Part 1 runs at all six levels (seconds each) and reports the thesis's 364 affine
+coefficients as reproduced or not, with the ℤ-lattice, ℓ ≤ 47, order and Fibonacci basis as the extension. Part 2 reproduces
+w_p, ε, rank and L(f, 1) at the six levels (thesis numbers above are the comparison), reports the registered residue
+features on the six, and extends P-154b's check to the classes mod 12 and mod 120 and to (5/p) on the 28 primes of 154's
+sequence (signs taken from 154's data, not recomputed). Part 3 is new and runs as registered.
