@@ -3274,3 +3274,19 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §5 (branch replan/closing-shot)"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-goldeneulerproduct
+  - id: RH_Shot_re_eq_half_of_eigen_of_ge_quarter
+    name: RH.Shot.re_eq_half_of_eigen_of_ge_quarter
+    tier: Theorem
+    statement: >-
+      For a complex Hilbert space $E$ and a self-adjoint bounded $A$ with $\langle v,Av\rangle\ge\|v\|^2/4$ for all $v$: if $Av=\rho(1-\rho)v$ with $v\ne0$ then $\operatorname{Re}\rho=1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §6 (branch replan/closing-shot)"
+    receipts: []
+    blueprint: thm:shot-re-eq-half-of-eigen-of-ge-quarter
+  - id: RH_Shot_zeta_ne_zero_of_HSP
+    name: RH.Shot.zeta_ne_zero_of_HSP
+    tier: Theorem
+    statement: >-
+      If a self-adjoint bounded $A\ge1/4$ on a complex Hilbert space has, for every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$, an eigenvector with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §6 (branch replan/closing-shot)"
+    receipts: []
+    blueprint: thm:shot-zeta-ne-zero-of-hsp
