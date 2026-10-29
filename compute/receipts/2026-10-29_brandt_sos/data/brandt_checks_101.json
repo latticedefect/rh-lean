@@ -1,0 +1,47 @@
+{
+ "p": 101,
+ "H": 9,
+ "weights": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  1
+ ],
+ "NMAX": 100,
+ "row_sums_sigma": true,
+ "col_sums_sigma": false,
+ "transposed": false,
+ "recursion_equals_direct": {
+  "4": true,
+  "8": true,
+  "9": true,
+  "25": true
+ },
+ "entries_nonneg_integer": true,
+ "row_sums_equal_sigma1": true,
+ "reversibility_max_defect": 0.0,
+ "primitive_counts_nonneg": true,
+ "charpoly_equals_eis_times_cusp": {
+  "2": true,
+  "3": true,
+  "5": true,
+  "7": true,
+  "11": true,
+  "13": true,
+  "17": true,
+  "19": true,
+  "23": true,
+  "29": true,
+  "31": true,
+  "37": true,
+  "41": true,
+  "43": true,
+  "47": true
+ },
+ "seconds": 27.4
+}
