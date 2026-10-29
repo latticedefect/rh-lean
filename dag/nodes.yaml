@@ -3378,3 +3378,19 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §7 (branch replan/transport)"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-transport
+  - id: RH_Shot_real_of_pairing_nonneg
+    name: RH.Shot.real_of_pairing_nonneg
+    tier: Theorem
+    statement: >-
+      For finitely many $\gamma_j$ with an involution $\sigma$, $\gamma_{\sigma j}=\overline{\gamma_j}$: if $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}\ge0$ for all $a$, then every $\gamma_j$ is real.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §8 (branch replan/weil-finite)"
+    receipts: []
+    blueprint: thm:shot-real-of-pairing-nonneg
+  - id: RH_Shot_on_line_of_level_forms
+    name: RH.Shot.on_line_of_level_forms
+    tier: Theorem
+    statement: >-
+      With $\gamma,\sigma$ as above: if forms $Q_k\ge0$ converge pointwise to $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}$, then every $\gamma_j$ is real.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §8 (branch replan/weil-finite)"
+    receipts: []
+    blueprint: thm:shot-on-line-of-level-forms
