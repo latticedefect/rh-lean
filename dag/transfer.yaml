@@ -2181,3 +2181,7 @@ transfers:
     node: def:Def_RH_Golden_Chi5
     stage: statement-registered
     note: "golden-closure Def bundle (no source declaration; written on replan/golden-closure 2026-10-29 on Tom's \"you know what you want to try in lean so do it\"); builds at 0df444a (scratch compile, plan §2); Gate A pending (blind read-back, Tom's merge)"
+  - source: (none — NEW definition, dag/plans/2026-10-29_closing_shot.md §10) :: RH.Shot.xi
+    node: def:Def_RH_Shot_Xi
+    stage: statement-registered
+    note: "ζ's entire completion ξ(s) = s(s−1)Λ₀(s) + 1; no source declaration; written 2026-10-29"

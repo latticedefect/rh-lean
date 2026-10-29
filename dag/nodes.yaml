@@ -3402,3 +3402,11 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §9"
     receipts: []
     blueprint: thm:shot-besselkernel-tendsto-gamma
+  - id: RH_Shot_zeta_explicit_formula_rect
+    name: RH.Shot.zeta_explicit_formula_rect
+    tier: Theorem
+    statement: >-
+      With $\xi(s)=s(s-1)\Lambda_0(s)+1$ ($=s(s-1)\Lambda(s)$, ζ's entire completion): for a rectangle whose boundary avoids the zeros of $\xi$ and $h$ holomorphic on it, $(2\pi i)^{-1}\oint h\,\xi'/\xi=\sum_\rho\operatorname{ord}_\rho(\xi)h(\rho)$. ζ's explicit formula (zero side), from the sealed argument principle.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §10"
+    receipts: []
+    blueprint: thm:shot-zeta-explicit-formula-rect
