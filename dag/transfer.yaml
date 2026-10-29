@@ -2169,3 +2169,15 @@ transfers:
     node: def:Def_RH_SymmetricLevels_SymmetricLevelTower
     stage: statement-registered
     note: "unit 8 Def bundle (per-concept split, plan §3); generated on replan/unit8-brandt; builds at 0df444a; Gate A pending"
+  - source: (none — NEW definition, dag/plans/2026-10-29_golden_closure.md) :: RH.Golden.fact_prime_five
+    node: def:Def_RH_Golden_Chi5
+    stage: statement-registered
+    note: "golden-closure Def bundle (no source declaration; written on replan/golden-closure 2026-10-29 on Tom's \"you know what you want to try in lean so do it\"); builds at 0df444a (scratch compile, plan §2); Gate A pending (blind read-back, Tom's merge)"
+  - source: (none — NEW definition, dag/plans/2026-10-29_golden_closure.md) :: RH.Golden.chi5
+    node: def:Def_RH_Golden_Chi5
+    stage: statement-registered
+    note: "golden-closure Def bundle (no source declaration; written on replan/golden-closure 2026-10-29 on Tom's \"you know what you want to try in lean so do it\"); builds at 0df444a (scratch compile, plan §2); Gate A pending (blind read-back, Tom's merge)"
+  - source: (none — NEW definition, dag/plans/2026-10-29_golden_closure.md) :: RH.Golden.GoldenRH
+    node: def:Def_RH_Golden_Chi5
+    stage: statement-registered
+    note: "golden-closure Def bundle (no source declaration; written on replan/golden-closure 2026-10-29 on Tom's \"you know what you want to try in lean so do it\"); builds at 0df444a (scratch compile, plan §2); Gate A pending (blind read-back, Tom's merge)"

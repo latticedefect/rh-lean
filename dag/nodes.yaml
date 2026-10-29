@@ -3114,3 +3114,51 @@ nodes:
     source: "new-physics/brandt_bridge/BrandtBridge/FreeItems.lean@406163015 :: BrandtBridge.Bridge.FreeItems.archIntegrable_conv (intake/raw/brandt_bridge/BrandtBridge/FreeItems.lean; compiled at the pin with the plan §1 fixes)"
     receipts: []
     blueprint: thm:freeitems-archintegrable-conv
+  - id: RH_Golden_chi5_two
+    name: RH.Golden.chi5_two
+    tier: Theorem
+    statement: >-
+      The quadratic character $\chi_5$ mod 5 (Def `Def_RH_Golden_Chi5`, the Legendre symbol mod 5 with complex values) takes the value $-1$ at 2: 2 is not a square mod 5, so 2 is inert in $\mathbb Q(\sqrt5)$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-chi5-two
+  - id: RH_Golden_chi5_ne_one
+    name: RH.Golden.chi5_ne_one
+    tier: Theorem
+    statement: >-
+      $\chi_5$ is not the trivial Dirichlet character mod 5.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-chi5-ne-one
+  - id: RH_Golden_golden_ne_zero_of_one_le_re
+    name: RH.Golden.golden_ne_zero_of_one_le_re
+    tier: Theorem
+    statement: >-
+      For every complex $s$ with $\operatorname{Re}s\ge1$, $\zeta(s)L(\chi_5,s)\ne0$ (Mathlib's analytically continued `riemannZeta` and `DirichletCharacter.LFunction`; at $s=1$ Mathlib's `riemannZeta 1` is a nonzero constant). The unconditional edge of the golden closure.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-ne-zero-of-one-le-re
+  - id: RH_Golden_zeta_ne_zero_of_goldenRH
+    name: RH.Golden.zeta_ne_zero_of_goldenRH
+    tier: Theorem
+    statement: >-
+      If $\zeta(s)L(\chi_5,s)\ne0$ for all $\operatorname{Re}s>1/2$ (`GoldenRH`), then $\zeta(s)\ne0$ for all $\operatorname{Re}s>1/2$: the statement of the root's open leaf `RH.zeta_ne_zero_of_half_lt_re`. The bridge from the golden closure to the root.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-zeta-ne-zero-of-goldenrh
+  - id: RH_Golden_goldenRH_iff
+    name: RH.Golden.goldenRH_iff
+    tier: Theorem
+    statement: >-
+      `GoldenRH` holds if and only if $\zeta$ has no zero with $\operatorname{Re}s>1/2$ and $L(\chi_5,\cdot)$ has no zero with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-goldenrh-iff
+  - id: RH_Golden_goldenRH
+    name: RH.Golden.goldenRH
+    tier: Conjecture
+    statement: >-
+      The golden target: $\zeta(s)L(\chi_5,s)$, the Dedekind zeta function of $\mathbb Q(\sqrt5)$, has no zero with $\operatorname{Re}s>1/2$. Strictly stronger than the root's leaf (it adds GRH for $\chi_5$); by `goldenRH_iff` it is the leaf plus that. Open.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_golden_closure.md (branch replan/golden-closure); the mathematics is H91 and H92 of dag/plans/2026-10-26_hints_register.md"
+    receipts: []
+    blueprint: thm:golden-goldenrh

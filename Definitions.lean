@@ -29,6 +29,7 @@ import Definitions.Def_RH_CMStrip_ZerosIn
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_DigammaSeries_LogGammaSeq
 import Definitions.Def_RH_DualCancel_Coeffs
+import Definitions.Def_RH_Golden_Chi5
 import Definitions.Def_RH_HilbertPolya_LemmaA
 import Definitions.Def_RH_HilbertPolya_Tower
 import Definitions.Def_RH_KreinLanger_Ham
