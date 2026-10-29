@@ -59,10 +59,16 @@ for k, T in TG.items():
     res['targets'][k] = r
 
 for p in PS:
-    Z = np.load(BR + "rows_%d.npz" % p)
-    S0 = Z["G"][0][0].real.copy(); D0 = Z["D_f%d_r0" % FIXCELL[p]].real.copy()
-    assert np.array_equal(S0, D0)
-    Se = Z["G"][1][1].real.copy(); De = Z["D_f%d_r1" % FIXCELL[p]].real.copy()
+    ETA = p in FIXCELL
+    if ETA:   # cached brandt_rows levels: photon row G[0][0] (= its Fricke dual), eta row G[1][1] and its dual for the control
+        Z = np.load(BR + "rows_%d.npz" % p)
+        S0 = Z["G"][0][0].real.copy(); D0 = Z["D_f%d_r0" % FIXCELL[p]].real.copy()
+        assert np.array_equal(S0, D0)
+        Se = Z["G"][1][1].real.copy(); De = Z["D_f%d_r1" % FIXCELL[p]].real.copy()
+    else:     # class levels: photon row from pl_rows.sage (rows0_<p>.npz in PL_ROWS); the trivial-character row is
+              # Fricke-self-dual by construction (sum over all cell pairs), so D0 = S0; no eta control here
+        S0 = np.load(os.path.join(os.environ["PL_ROWS"], "rows0_%d.npz" % p))["S0"].astype(float)
+        Se = S0.copy(); De = S0.copy()
     S0[0] = 0; Se[0] = 0; De[0] = 0
     NM = len(S0) - 1
     out = dict(NMAX=NM, forms={})
@@ -92,11 +98,13 @@ for p in PS:
                     rel_QK=rd(Q0, T.QK), rel_Qe0=rd(Q0, T.Qe0), rel_QK_nopole=rd(Q0, T.QK_nopole),
                     halfrow=rd(Q0h, Q0), A0coef_of_Q0_minus_Qe0=coef,
                     rel_Q0_minus_logp=rd(Q0 - math.log(p / 108) * T.A0, T.Qe0),
-                    eta_min=float(eig(Qe, T.A0, spn)[0]), eta_rel_Qeta=rd(Qe, Qeta), eta_halfrow=rd(Qeh, Qe),
+                    eta_min=float(eig(Qe, T.A0, spn)[0]) if ETA else None, eta_rel_Qeta=rd(Qe, Qeta) if ETA else None,
+                    eta_halfrow=rd(Qeh, Qe) if ETA else None,
                     cert_ram_vperp=min_vperp(Q0 + cS0, T, spn) - B2 / 2)
                 log("p=%d %s %s X=%.1f: photon Q0 min %.4g (v-perp %.4g, neg %d), rel to Q_K %.3f, to Q_e0 %.3f, A0-coef of Q0-Q_e0 %.3f (log(p/108) = %.3f), half-row %.1e | eta control: min %.4g, rel to Q_eta %.4f, half-row %.1e | Ramanujan cert (S side) %.3g" % (
                     p, k, spn, X, e0[0], row[spn]['min_vperp'], row[spn]['neg'], row[spn]['rel_QK'], row[spn]['rel_Qe0'], coef,
-                    math.log(p / 108), row[spn]['halfrow'], row[spn]['eta_min'], row[spn]['eta_rel_Qeta'], row[spn]['eta_halfrow'], row[spn]['cert_ram_vperp']))
+                    math.log(p / 108), row[spn]['halfrow'], row[spn]['eta_min'] or float('nan'), row[spn]['eta_rel_Qeta'] or float('nan'),
+                    row[spn]['eta_halfrow'] or float('nan'), row[spn]['cert_ram_vperp']))
             fk[str(X)] = row
         out['forms'][k] = fk
     res['levels'][str(p)] = out
