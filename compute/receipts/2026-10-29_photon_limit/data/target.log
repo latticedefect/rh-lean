@@ -1,0 +1,16 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000011264
+[   6.4s] PARI zeros to T = 1000: zeta 649, L(chi_-3) 823; zeta_K to 200: 185 (= 79 + 114: False)
+[   6.4s] mpmath zetazero 1..10 vs PARI: max |diff| = 0.00e+00
+[   7.3s] L/8 cos: Q_K min 0.0567107 (v-perp 1.69685; no-pole min -1.62731, 1 neg); Q_e0 min 3.64023; Q_e0 - Q_K min 3.58; zero sum rel 3.69e-14 (T=500 1.07e-13); local-zeros rel 7.17e-14
+[   7.3s]    diag Q_K formula [0.098436 0.304737 0.845427 1.140978]  zeros [0.098436 0.304737 0.845427 1.140978]
+[   7.3s] L/8 thesis: Q_K min 0.0668359 (v-perp 1.75046; no-pole min -1.56995, 1 neg); Q_e0 min 3.65035; Q_e0 - Q_K min 3.58; zero sum rel 7.66e-13 (T=500 7.04e-13); local-zeros rel 7.16e-14
+[   7.3s]    diag Q_K formula [0.100895 0.056493 0.00059  0.053048]  zeros [0.100895 0.056493 0.00059  0.053048]
+[   8.2s] L/4 cos: Q_K min 2.93852e-06 (v-perp 0.017091; no-pole min -3.76748, 1 neg); Q_e0 min 2.7007; Q_e0 - Q_K min 1.81; zero sum rel 8.63e-14 (T=500 8.53e-14); local-zeros rel 7.28e-14
+[   8.2s]    diag Q_K formula [0.068332 0.091046 0.818916 1.53565 ]  zeros [0.068332 0.091046 0.818916 1.53565 ]
+[   8.2s] L/4 thesis: Q_K min 4.64561e-06 (v-perp 0.0281532; no-pole min -3.69602, 1 neg); Q_e0 min 2.76485; Q_e0 - Q_K min 2; zero sum rel 6.29e-12 (T=500 6.23e-12); local-zeros rel 7.25e-14
+[   8.2s]    diag Q_K formula [0.082682 0.009304 0.012941 0.003388]  zeros [0.082682 0.009304 0.012941 0.003388]
+[   9.1s] L/2 cos: Q_K min -3.81899e-13 (v-perp -9.96843e-14; no-pole min -9.7647, 2 neg); Q_e0 min 0.52832; Q_e0 - Q_K min 0.0107; zero sum rel 1.89e-13 (T=500 1.88e-13); local-zeros rel 7.10e-14
+[   9.1s]    diag Q_K formula [0.181869 0.185344 0.199107 0.238953]  zeros [0.181869 0.185344 0.199107 0.238953]
+[   9.1s] L/2 thesis: Q_K min 2.29959e-09 (v-perp 1.75541e-07; no-pole min -9.6287, 1 neg); Q_e0 min 0.846494; Q_e0 - Q_K min 0.281; zero sum rel 6.83e-12 (T=500 6.80e-12); local-zeros rel 7.12e-14
+[   9.1s]    diag Q_K formula [0.365965 0.012297 0.578591 0.005433]  zeros [0.365965 0.012297 0.578591 0.005433]
+[   9.1s] wrote ../../../compute/receipts/2026-10-29_photon_limit/data/target.json
