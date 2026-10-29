@@ -1,0 +1,64 @@
+{
+ "389": {
+  "fejer": {
+   "empty_prime_sum": 2.0,
+   "free": 10.072085,
+   "cheeger": 10.072085,
+   "deligne": 11.265428,
+   "actual": null,
+   "offdiag_first_neg": null,
+   "rand_first_indef": 19.719201,
+   "cheeger_exact": false,
+   "soundness_violations": 0,
+   "min_minW": 0.008971186789588748
+  },
+  "rcos": {
+   "empty_prime_sum": 2.0,
+   "free": 13.325705,
+   "cheeger": 14.093029,
+   "deligne": 14.904538,
+   "actual": null,
+   "offdiag_first_neg": null,
+   "rand_first_indef": 27.591435,
+   "cheeger_exact": false,
+   "soundness_violations": 0,
+   "min_minW": 0.004919935603412862
+  },
+  "bump": {
+   "empty_prime_sum": 2.0,
+   "free": 10.652058,
+   "cheeger": 10.652058,
+   "deligne": 11.265428,
+   "actual": null,
+   "offdiag_first_neg": null,
+   "rand_first_indef": null,
+   "cheeger_exact": false,
+   "soundness_violations": 0,
+   "min_minW": 0.01985023067118452
+  },
+  "osc": {
+   "empty_prime_sum": 2.0,
+   "free": 2.779033,
+   "cheeger": 2.779033,
+   "deligne": 67.577305,
+   "actual": null,
+   "offdiag_first_neg": 2.779033,
+   "rand_first_indef": null,
+   "cheeger_exact": false,
+   "soundness_violations": 0,
+   "min_minW": 0.3973377105945941
+  },
+  "bad": {
+   "empty_prime_sum": 2.0,
+   "free": 3.888469,
+   "cheeger": 3.888469,
+   "deligne": 4.0,
+   "actual": 4.349176,
+   "offdiag_first_neg": null,
+   "rand_first_indef": null,
+   "cheeger_exact": false,
+   "soundness_violations": 0,
+   "min_minW": -1.3342696720445884
+  }
+ }
+}
