@@ -3442,3 +3442,35 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §12"
     receipts: []
     blueprint: thm:shot-xi-zero-one-sub-conj
+  - id: RH_Shot_hsym_of_symm
+    name: RH.Shot.hsym_of_symm
+    tier: Theorem
+    statement: >-
+      For a rectangle with $z_{re}+w_{re}=1$: every zero $\rho$ of $\xi$ in it has $1-\bar\rho$ in it and $\xi(1-\bar\rho)=0$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
+    receipts: []
+    blueprint: thm:shot-hsym-of-symm
+  - id: RH_Shot_hpos_iff_onLine
+    name: RH.Shot.hpos_iff_onLine
+    tier: Theorem
+    statement: >-
+      For a rectangle symmetric about $\operatorname{Re}s=1/2$ with zero-free boundary: the explicit-formula pairing is $\ge0$ for every polynomial test function iff every zero of $\xi$ in it has real part $1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
+    receipts: []
+    blueprint: thm:shot-hpos-iff-online
+  - id: RH_Shot_logDeriv_xi_of_one_lt_re
+    name: RH.Shot.logDeriv_xi_of_one_lt_re
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>1$: $\xi'/\xi(s)=1/s+1/(s-1)+\Gamma_{\mathbb R}'/\Gamma_{\mathbb R}(s)-\sum\Lambda(n)n^{-s}$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
+    receipts: []
+    blueprint: thm:shot-logderiv-xi-of-one-lt-re
+  - id: RH_Shot_logDeriv_xi_one_sub
+    name: RH.Shot.logDeriv_xi_one_sub
+    tier: Theorem
+    statement: >-
+      $\xi'/\xi(1-s)=-\xi'/\xi(s)$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §13"
+    receipts: []
+    blueprint: thm:shot-logderiv-xi-one-sub
