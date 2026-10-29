@@ -46,7 +46,7 @@ association at this sample size.
 ## Verdict format
 One of POS / NEG / MIXED per part; RESULTS.md first line `VERDICT: …`.
 
-## Addendum: prior record (2026-10-29, written 11:40 EDT, before any computation of this experiment)
+## Addendum: prior record (2026-10-29, written 11:28 EDT, before any computation of this experiment)
 Coordinator relay of Tom: "I'm pretty sure I've done this in the thesis before." Read (read-only) in
 `intake/raw/thesis_rh/sage/` and `_out/`: 129, 138, 144, 149, 154, 193, 328, 330, 332, 334, 364, 365 (and greps for unit
 censuses). What the thesis already established, and how this receipt changes because of it:
