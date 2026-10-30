@@ -1,4 +1,4 @@
-# deep_bridge — proposal (written before any computation of this experiment; 2026-10-30, written 18:10–18:22 EDT)
+# deep_bridge — proposal (written before any computation of this experiment; 2026-10-30, written 18:00–18:09 EDT, committed 18:09)
 
 Tom: "the only way to solve is deep RH and finding that connection between fields of math"; "go deep and do both".
 Question: do partial Euler products on (or just right of) the critical line converge — for ζ (and the targets L(η),
