@@ -1381,3 +1381,30 @@ end RH.ShotScratch
    compact support (ĝ decaying), T → ∞ removes the horizontal terms, and positivity of the Weil functional on g ∗ g̃
    for all such g ⟺ RH. Formalising that limit (zero-counting bounds on horizontal lines; the zero sum becomes infinite,
    so the Lagrange step of `weil_rect` must be replaced) is the next Lean step for Lemma L in its prime-side form.
+
+## 15. The stub's form (added 2026-10-30; Tom: "fix it", at unit-9 Gate B)
+
+The frozen stub `RH_Shot_zeta_explicit_formula_rect` (Gate A) carries the differentiability of ξ and a non-zero value as
+hypotheses `hdiff`, `hne`, which §10's declaration supplied by its own lemmas; with them it is the sealed argument principle
+`RH.ArgumentPrinciple.two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire` applied to `xi`, in one line. The stub's exact
+statement, compiled with `lake env lean` at the pin; `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+
+```lean
+import Definitions.Def_RH_Shot_Xi
+import Theorems.Thm_RH_ArgumentPrinciple_two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire
+
+open Complex RH.ArgumentPrinciple
+
+namespace RH.Shot
+
+theorem zeta_explicit_formula_rect {h : ℂ → ℂ} {z w : ℂ} (hre : z.re ≤ w.re) (him : z.im ≤ w.im)
+    (hbd : ∀ s ∈ bdry z w, xi s ≠ 0) (hh : ∀ x ∈ rect z w, DifferentiableAt ℂ h x)
+    (hdiff : Differentiable ℂ xi) (hne : ∃ s, xi s ≠ 0) :
+    (2 * (Real.pi : ℂ) * I)⁻¹ * rectIntegral (fun s => h s * logDeriv xi s) z w =
+      ∑ ρ ∈ (finite_zeros_rect hdiff hne z w).toFinset, (analyticOrderNatAt xi ρ : ℂ) * h ρ :=
+  two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire hdiff hne hre him hbd hh
+
+end RH.Shot
+
+#print axioms RH.Shot.zeta_explicit_formula_rect
+```
