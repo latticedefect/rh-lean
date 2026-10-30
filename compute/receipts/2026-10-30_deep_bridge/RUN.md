@@ -22,7 +22,7 @@ Files: proposal.md (commit 0761c66; timestamp fix d8ad424), RESULTS.md (VERDICT 
     sage -python compute/sage/deep_bridge/db_rows_posthoc.py $R > $R/rows_B2_posthoc.log      # post hoc
     sage -python compute/sage/deep_bridge/db_tables.py compute/receipts/2026-10-30_deep_bridge
 
-Wall clock: 17:58 – 18:45 EDT (cap 75 min). Brandt spectra ≤ 71 s each (50021); db_zeta 42 s (primes to 1e8: 5 761 455); db_graph 97 s; db_rows 4 s; post hoc < 30 s. Nothing was shrunk.
+Wall clock: 17:58 – 18:31 EDT (cap 75 min). Brandt spectra ≤ 71 s each (50021); db_zeta 42 s (primes to 1e8: 5 761 455); db_graph 97 s; db_rows 4 s; post hoc < 30 s. Nothing was shrunk.
 Smoke test of db_zeta at XMAX = 1e5 (scratchpad) before the full run. First launch of the Brandt loop failed on zsh word splitting (empty json, removed) and was relaunched.
 
 ## Fixes (before results were final; first-pass logs kept in the scratchpad, not in git)
