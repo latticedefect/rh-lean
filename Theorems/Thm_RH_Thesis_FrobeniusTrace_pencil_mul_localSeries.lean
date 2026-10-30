@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_FrobeniusTrace_pencil_mul_localSeries
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Ring.Int.Defs
@@ -22,6 +24,6 @@ variable {H N : ℕ}
 (the recursion has `T_p` on the left, so this is the direct order; `localSeries_mul_pencil` is the other). -/
 @[blueprint "thm:thesis-frobeniustrace-pencil-mul-localseries"]
 theorem pencil_mul_localSeries (S : HeckeTower H N) (p : ℕ) (hp : Nat.Prime p) (hN : ¬ p ∣ N) :
-    pencil S p * localSeries S p = 1 := by sorry
+    pencil S p * localSeries S p = 1 := by p2m_exact_reverting @P2MW.S_RH_Thesis_FrobeniusTrace_pencil_mul_localSeries.solution
 
 end RH.Thesis.FrobeniusTrace

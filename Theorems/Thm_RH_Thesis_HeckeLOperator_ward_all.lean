@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_HeckeLOperator_ward_all
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.Int.Defs
@@ -27,6 +29,6 @@ variable {H N : ℕ}
 `σ₁` (`isMultiplicative_sigma`) over the prime factorisation (`Nat.recOnPosPrimePosCoprime`). -/
 @[blueprint "thm:thesis-heckeloperator-ward-all"]
 theorem ward_all (S : HeckeTower H N) (n : ℕ) (hn : 0 < n) (hcop : Nat.Coprime n N) :
-    S.T n *ᵥ photon H = (sigma 1 n : ℤ) • photon H := by sorry
+    S.T n *ᵥ photon H = (sigma 1 n : ℤ) • photon H := by p2m_exact_reverting @P2MW.S_RH_Thesis_HeckeLOperator_ward_all.solution
 
 end RH.Thesis.HeckeLOperator

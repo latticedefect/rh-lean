@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_FrobeniusTrace_frobTrace_add_two
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Group.Defs
@@ -20,6 +22,6 @@ variable {H N : ℕ}
 /-- The Frobenius power sums obey the Ihara recursion with initial data `(2, T_p)` (Newton). -/
 @[blueprint "thm:thesis-frobeniustrace-frobtrace-add-two"]
 theorem frobTrace_add_two (S : HeckeTower H N) (p k : ℕ) :
-    frobTrace S p (k + 2) = S.T p * frobTrace S p (k + 1) - (p : ℤ) • frobTrace S p k := by sorry
+    frobTrace S p (k + 2) = S.T p * frobTrace S p (k + 1) - (p : ℤ) • frobTrace S p k := by p2m_exact_reverting @P2MW.S_RH_Thesis_FrobeniusTrace_frobTrace_add_two.solution
 
 end RH.Thesis.FrobeniusTrace

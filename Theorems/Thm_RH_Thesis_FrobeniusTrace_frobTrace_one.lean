@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_FrobeniusTrace_frobTrace_one
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Polynomial.Basic
@@ -14,6 +16,6 @@ open Matrix Polynomial RH.Thesis.HeckeLOperator
 variable {H N : ℕ}
 
 @[blueprint "thm:thesis-frobeniustrace-frobtrace-one"]
-theorem frobTrace_one (S : HeckeTower H N) (p : ℕ) : frobTrace S p 1 = S.T p := by sorry
+theorem frobTrace_one (S : HeckeTower H N) (p : ℕ) : frobTrace S p 1 = S.T p := by p2m_exact_reverting @P2MW.S_RH_Thesis_FrobeniusTrace_frobTrace_one.solution
 
 end RH.Thesis.FrobeniusTrace

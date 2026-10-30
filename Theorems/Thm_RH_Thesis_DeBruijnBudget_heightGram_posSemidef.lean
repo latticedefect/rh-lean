@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_DeBruijnBudget_heightGram_posSemidef
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -20,7 +22,7 @@ noncomputable section
 @[blueprint "thm:thesis-debruijnbudget-heightgram-possemidef"]
 theorem heightGram_posSemidef {H N : ℕ} {S : HeckeTower H N} (P : HeckeInnerProduct S) (v : Fin H → ℝ)
     (s : Finset ℕ) (g : ℕ → ℝ) :
-    0 ≤ ∑ m ∈ s, ∑ n ∈ s, g m * g n * heightGram P v m n := by sorry
+    0 ≤ ∑ m ∈ s, ∑ n ∈ s, g m * g n * heightGram P v m n := by p2m_exact_reverting @P2MW.S_RH_Thesis_DeBruijnBudget_heightGram_posSemidef.solution
 
 end
 

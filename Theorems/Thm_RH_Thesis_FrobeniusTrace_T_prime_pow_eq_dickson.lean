@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_FrobeniusTrace_T_prime_pow_eq_dickson
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Algebra.Hom
@@ -28,6 +30,6 @@ variable {H N : ℕ}
 /-- **The tower is the second-kind Dickson polynomial in `T_p`**: `T_{p^k} = dickson 2 p k (T_p)` at good `p`. -/
 @[blueprint "thm:thesis-frobeniustrace-t-prime-pow-eq-dickson"]
 theorem T_prime_pow_eq_dickson (S : HeckeTower H N) (p : ℕ) (hp : Nat.Prime p) (hN : ¬ p ∣ N) :
-    ∀ k, S.T (p ^ k) = aeval (S.T p) (dickson 2 (p : ℤ) k) := by sorry
+    ∀ k, S.T (p ^ k) = aeval (S.T p) (dickson 2 (p : ℤ) k) := by p2m_exact_reverting @P2MW.S_RH_Thesis_FrobeniusTrace_T_prime_pow_eq_dickson.solution
 
 end RH.Thesis.FrobeniusTrace

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_HeckeLOperator_localSeries_mul_pencil
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Ring.Int.Defs
 import Mathlib.Data.Fintype.Basic
@@ -22,6 +24,6 @@ variable {H N : ℕ}
 coefficient; no convergence, no analysis. -/
 @[blueprint "thm:thesis-heckeloperator-localseries-mul-pencil"]
 theorem localSeries_mul_pencil (S : HeckeTower H N) (p : ℕ) (hp : Nat.Prime p) (hN : ¬ p ∣ N) :
-    localSeries S p * pencil S p = 1 := by sorry
+    localSeries S p * pencil S p = 1 := by p2m_exact_reverting @P2MW.S_RH_Thesis_HeckeLOperator_localSeries_mul_pencil.solution
 
 end RH.Thesis.HeckeLOperator

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_DeBruijnBudget_heightGram_eigen_sq
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -36,7 +38,7 @@ theorem heightGram_eigen_sq {H N : ℕ} {S : HeckeTower H N}
     (heigen : ∀ n ∈ s,
       (S.T n).map (Int.cast : ℤ → ℝ) *ᵥ v = lambda n • v) :
     ∑ m ∈ s, ∑ n ∈ s, g m * g n * heightGram P v m n =
-      (∑ n ∈ s, g n * lambda n) ^ 2 * P.ip v v := by sorry
+      (∑ n ∈ s, g n * lambda n) ^ 2 * P.ip v v := by p2m_exact_reverting @P2MW.S_RH_Thesis_DeBruijnBudget_heightGram_eigen_sq.solution
 
 end
 
