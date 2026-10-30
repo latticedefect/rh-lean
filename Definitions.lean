@@ -53,6 +53,10 @@ import Definitions.Def_RH_Shot_TestH
 import Definitions.Def_RH_Shot_Xi
 import Definitions.Def_RH_SymmetricLevels_SymmetricLevelTower
 import Definitions.Def_RH_Target
+import Definitions.Def_RH_Thesis_Brandt167
+import Definitions.Def_RH_Thesis_Frobenius
+import Definitions.Def_RH_Thesis_HeckeTower
+import Definitions.Def_RH_Thesis_HeightGram
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_WeilParity_ArchIntegrable
 import Definitions.Def_RH_WeilParity_Conv
