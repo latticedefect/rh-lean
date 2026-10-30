@@ -1424,9 +1424,32 @@ statement that their hypothesis is "RH-strength (under RH the product converges 
 main term ≈ li(x^{1−s}) in log ∏_{p≤x}(1 − p^{−s})^{−1} even under RH. Deep RH (Conrad) concerns L-functions without a
 pole (L(s, χ), χ ≠ 1), or ζ with the pole's main term removed; a usable door would be a new Gate A statement in that form.
 The other sealed doors (HSP, transport, Weil on rectangles, hpos_iff_onLine) are unaffected: their hypotheses are
-satisfiable (they hold if RH holds). Source of the refutation (as compiled with lean_run_code):
+satisfiable (they hold if RH holds). Outline of the refutation's compiled source (definitions verbatim; the two proofs summarised step by step — the full
+verbatim proof text is in this session's transcript of 2026-10-30 and is to be regenerated into a Solution when the
+refutations are frozen as statements):
 
 ```lean
--- not_deepRHAt, zeta_ne_zero_of_deepRHAt, not_eulerProduct_converges, eulerDoor_hypothesis_false
--- (namespace DeepRHProbe; full source in the agent report of 2026-10-30, reproduced in compute/receipts when filed)
+import Theorems.Thm_RH_Shot_zeta_ne_zero_of_eulerProduct_converges
+import Mathlib.NumberTheory.SumPrimeReciprocals
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.Calculus.MeanValue
+
+open Filter Topology
+
+namespace DeepRHProbe
+
+def DeepRHAt (s₀ : ℂ) : Prop :=
+  ∃ L, Tendsto (fun N : ℕ => ∑ p ∈ N.primesBelow, (p : ℂ) ^ (-s₀)) atTop (𝓝 L)
+
+-- not_deepRHAt (s₀) (hs₀ : s₀.re = 1/2) : ¬ DeepRHAt s₀
+--   Abel summation (Finset.sum_range_by_parts) with weights n^(s₀−1) bounds the partial sums of Σ 1/p,
+--   contradicting not_summable_one_div_on_primes.
+-- not_eulerProduct_converges (g) : ¬ TendstoLocallyUniformlyOn (fun N s => ∏ p ∈ N.primesBelow, (1 - p^(-s))) g atTop {Re s > 1/2}
+--   the limit is holomorphic (TendstoLocallyUniformlyOn.differentiableOn), equals 0 on (1/2, 1] (the product is
+--   ≤ exp(−Σ_{p<N} 1/p) → 0), hence ≡ 0 on the half-plane (eqOn_zero_of_preconnected_of_frequently_eq_zero),
+--   contradicting the limit ζ(2)⁻¹ ≠ 0 at s = 2 (riemannZeta_eulerProduct).
+end DeepRHProbe
 ```
