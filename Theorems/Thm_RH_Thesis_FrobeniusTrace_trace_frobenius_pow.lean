@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_FrobeniusTrace_trace_frobenius_pow
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_HeckeTower
 import Mathlib.Algebra.Group.Defs
@@ -24,6 +26,6 @@ variable {H N : ℕ}
 valued in the Hecke ring, is the `k`-th Frobenius power sum. -/
 @[blueprint "thm:thesis-frobeniustrace-trace-frobenius-pow"]
 theorem trace_frobenius_pow (S : HeckeTower H N) (p : ℕ) (k : ℕ) :
-    (frobenius S p ^ k).trace = frobTrace S p k := by sorry
+    (frobenius S p ^ k).trace = frobTrace S p k := by p2m_exact_reverting @P2MW.S_RH_Thesis_FrobeniusTrace_trace_frobenius_pow.solution
 
 end RH.Thesis.FrobeniusTrace

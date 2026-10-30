@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit10 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`, `RHClose` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_DeBruijnBudget_heightGram_photon_sq
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -29,7 +31,7 @@ indices, `Σ_{m,n ∈ s} g m g n ⟨T_m 𝟙, T_n 𝟙⟩ = (Σ_{m ∈ s} g m σ
 theorem heightGram_photon_sq {H N : ℕ} {S : HeckeTower H N} (P : HeckeInnerProduct S) (s : Finset ℕ) (g : ℕ → ℝ)
     (hs : ∀ m ∈ s, 0 < m ∧ Nat.Coprime m N) :
     ∑ m ∈ s, ∑ n ∈ s, g m * g n * heightGram P (fun _ => (1 : ℝ)) m n
-      = (∑ m ∈ s, g m * (ArithmeticFunction.sigma 1 m : ℝ)) ^ 2 * P.ip (fun _ => 1) (fun _ => 1) := by sorry
+      = (∑ m ∈ s, g m * (ArithmeticFunction.sigma 1 m : ℝ)) ^ 2 * P.ip (fun _ => 1) (fun _ => 1) := by p2m_exact_reverting @P2MW.S_RH_Thesis_DeBruijnBudget_heightGram_photon_sq.solution
 
 end
 
