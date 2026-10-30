@@ -282,3 +282,10 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   "Build completed successfully (4293 jobs)."; `lake build Definitions Theorems Solutions Certificates` "Build completed successfully (4591
   jobs)." (the only unit-9-family `sorry` warning: the open `RH_Golden_goldenRH`); `forbidden-scan: clean`; `lock-check: ok`; roots regenerated;
   receipts index 25 runs; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf). Unit 9 seals 44 nodes.
+- 2026-10-30 · unit 10 Gate A (branch node/unit10-thesis-frobenius; Tom: "lets port that asap", "lets move it in"): from
+  `raw/thesis_rh/lean_rh_final/` — `ClassicalRH/{BrandtData,HeckeComposition,SigmaLocalization}`, `RHClose/{HeckeLiterals167,
+  HeckeLOperator,FrobeniusTrace}`, `RHClose/DeBruijnBudget` lines 522–700 (§3, the height Gram; the file's earlier `sorry` is
+  outside the span). Read in full; laid out at the pin (scripts/pipeline/units/unit10.json) and compiled: six files unchanged,
+  `HeckeLOperator` with 5 recorded source patches (one `tsum_apply` rewrite, four nested-`Fin` `decide`s). 20 statements
+  (`RH.Thesis.*`) and 4 Def bundles cut from the Stage 2 spans by scripts/pipeline/stubs_plan.py; nothing moved to
+  processed/ yet (Gate B).

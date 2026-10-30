@@ -538,6 +538,9 @@ if CFG[LAST].get('source_kind')=='oai':
 # and on qualified reference texts; imports = the rh-lean modules (Definitions/Theorems) of the kept constants + bundles + node
 # stubs + the Mathlib modules of the kept constants (used-modules pass, filtered to the pin) + tactic front doors; never the
 # node's own statement, never `import Mathlib`; `extra_imports`, `mathlib_renames`, `proof_patches` as in the oai block.
+# Unit 10 (a source tree, not a plan): a module may carry `origin`/`origin_commit` (the header cites them instead of the plan),
+# `lines` [a, b] (the copy is that 1-based inclusive span of the intake file) and `source_patches` ([{name, why, old, new}], each
+# applied exactly once to the copy before the preamble is prepended: a recorded drift repair, so Stage 1/2 run on the repaired text).
 if CFG[LAST].get('source_kind')=='plan':
     assert len(UNITS)==1,'a plan unit is generated on its own (--units <unit>)'
     PC=CFG[LAST]; PROOT=SRC if os.path.isabs(SRC) else os.path.join(REPO,SRC)
@@ -545,8 +548,14 @@ if CFG[LAST].get('source_kind')=='plan':
     P_NS=PC.get('namespace_renames',{})
     def pl_jsonl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
     pl_text={}; pl_facts={}; pl_refs={}; pl_rows={}; pl_used={}
+    def pl_source(m):   # unit 10: optional `lines` [a, b] (a 1-based inclusive span of the copy) and `source_patches`
+        c=PMOD[m]; t=open(os.path.join(PROOT,c['file']),'rb').read()   # ([{name, why, old, new}], each must occur exactly once)
+        if 'lines' in c: a,z=c['lines']; t=b''.join(t.splitlines(keepends=True)[a-1:z])
+        for k in c.get('source_patches',[]):
+            assert t.count(k['old'].encode())==1,('source patch does not apply exactly once',m,k['name']); t=t.replace(k['old'].encode(),k['new'].encode())
+        return c['preamble'].encode()+t
     for m in PORDER:
-        b=PMOD[m]['preamble'].encode()+open(os.path.join(PROOT,PMOD[m]['file']),'rb').read()
+        b=pl_source(m)
         lay=os.path.join(S,'..','src',m.replace('.','/')+'.lean')
         if os.path.exists(lay): assert open(lay,'rb').read()==b,('laid-out module differs from preamble + intake copy',m)
         pl_text[m]=b; fs=pl_jsonl(f'{S}/{m}/sketch_info.jsonl')
@@ -702,9 +711,13 @@ if CFG[LAST].get('source_kind')=='plan':
         if ex: rep.append('extra_imports '+str(ex))
         imps=sorted(x for x in repo if x.startswith('Definitions.'))+sorted(x for x in repo if x.startswith('Theorems.'))+sorted(set(ml)|set(P_TACTICS)|set(ex))
         cm=PMOD[M]; hm=[PMOD[mm]['file'] for mm in PORDER if mm in bymod]
-        hdr=(f"-- GENERATED from {cm['plan']}@{cm['plan_commit']} {cm['section']} :: {n}\n"
+        cut=(f" lines {cm['lines'][0]}-{cm['lines'][1]} of" if 'lines' in cm else '')+(f" with source patch(es) {[k['name'] for k in cm['source_patches']]}" if cm.get('source_patches') else '')
+        hdr=((f"-- GENERATED from {cm['origin']}@{cm['origin_commit']} :: {n}\n"
+              f"-- (intake copy {PC['source_root']}/{cm['file']}, byte-identical to the origin at that commit; compiled at the pin as module {M} =\n"
+              f"-- the config preamble +{cut} the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n") if 'origin' in cm else
+             (f"-- GENERATED from {cm['plan']}@{cm['plan_commit']} {cm['section']} :: {n}\n"
              f"-- (intake copy {PC['source_root']}/{cm['file']}: the plan's code block verbatim; compiled at the pin as module {M} = the\n"
-             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"
+             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"))
              f"-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_{nid}.solution`;\n"
              f"-- {len(helpers)} inline helper(s) kept `private` in their source namespaces: {[h.split('.')[-1] for h in helpers]};\n"
              f"-- node dependencies imported as their Theorems/ stubs: {sorted(ndeps)}; bundles: {sorted(bdeps)}."+(f' Recorded repairs: {rep}.' if rep else '')+"\n"

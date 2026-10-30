@@ -2365,3 +2365,135 @@ transfers:
     node: RH_Shot_zeta_explicit_formula_rect
     stage: verified
     note: "unit 9 node (plan Gate B; Tom: \"fix it\"): the frozen stub carries hdiff/hne, which the plan's §10 declaration lacked, so plan §15 states the stub's exact form, proved in one line from the sealed RH.ArgumentPrinciple.two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire; source = the §15 code block verbatim, compiled at 0df444a as Plans.ClosingShot.S15_StubForm (no preamble); solution generated on node/unit9-plan-seal by scripts/pipeline/gen.py --units unit9 --solutions (source_kind plan; the declaration verbatim with its proof, renamed P2MW.S_RH_Shot_zeta_explicit_formula_rect.solution; 0 inline helpers; 0 node dependencies; bundle Def_RH_Shot_Xi; Mathlib imports targeted, no import Mathlib); the other 43 unit-9 outputs regenerate byte-identically; builds at the default budget, no option line, no recorded patch, no extra import; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook (level 0)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.HeckeTower
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.photon
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.localSeries
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.pencil
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.heckeL
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.sigmaRestricted
+    node: def:Def_RH_Thesis_HeckeTower
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobenius
+    node: def:Def_RH_Thesis_Frobenius
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace
+    node: def:Def_RH_Thesis_Frobenius
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobSeries
+    node: def:Def_RH_Thesis_Frobenius
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/BrandtData.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/ClassicalRH/BrandtData.lean) :: ClassicalRH.BrandtData.B167
+    node: def:Def_RH_Thesis_Brandt167
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/HeckeComposition.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/ClassicalRH/HeckeComposition.lean) :: ClassicalRH.HeckeComposition.B4
+    node: def:Def_RH_Thesis_Brandt167
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700) :: RHClose.DeBruijnBudget.HeckeInnerProduct
+    node: def:Def_RH_Thesis_HeightGram
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700) :: RHClose.DeBruijnBudget.heightGram
+    node: def:Def_RH_Thesis_HeightGram
+    stage: statement
+    note: "unit 10 Def bundle, frozen at Gate A (Tom 2026-10-30: \"lets move it in\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespaces ClassicalRH/RHClose -> RH.Thesis); builds at 0df444a"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.ward_all
+    node: RH_Thesis_HeckeLOperator_ward_all
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.localSeries_mul_pencil
+    node: RH_Thesis_HeckeLOperator_localSeries_mul_pencil
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.sigmaRestricted_eq_zeta
+    node: RH_Thesis_HeckeLOperator_sigmaRestricted_eq_zeta
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/HeckeLOperator.lean) :: RHClose.HeckeLOperator.heckeL_photon_zeta
+    node: RH_Thesis_HeckeLOperator_heckeL_photon_zeta
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace_zero
+    node: RH_Thesis_FrobeniusTrace_frobTrace_zero
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace_one
+    node: RH_Thesis_FrobeniusTrace_frobTrace_one
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace_add_two
+    node: RH_Thesis_FrobeniusTrace_frobTrace_add_two
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.T_prime_pow_eq_dickson
+    node: RH_Thesis_FrobeniusTrace_T_prime_pow_eq_dickson
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace_eq_T_sub
+    node: RH_Thesis_FrobeniusTrace_frobTrace_eq_T_sub
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobenius_sq
+    node: RH_Thesis_FrobeniusTrace_frobenius_sq
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.trace_frobenius_pow
+    node: RH_Thesis_FrobeniusTrace_trace_frobenius_pow
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobSeries_mul_pencil
+    node: RH_Thesis_FrobeniusTrace_frobSeries_mul_pencil
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.pencil_mul_localSeries
+    node: RH_Thesis_FrobeniusTrace_pencil_mul_localSeries
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobSeries_eq
+    node: RH_Thesis_FrobeniusTrace_frobSeries_eq
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frobTrace_photon
+    node: RH_Thesis_FrobeniusTrace_frobTrace_photon
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.photon_frobenius_charpoly
+    node: RH_Thesis_FrobeniusTrace_photon_frobenius_charpoly
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/FrobeniusTrace.lean) :: RHClose.FrobeniusTrace.frob2_167
+    node: RH_Thesis_FrobeniusTrace_frob2_167
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700) :: RHClose.DeBruijnBudget.heightGram_posSemidef
+    node: RH_Thesis_DeBruijnBudget_heightGram_posSemidef
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700) :: RHClose.DeBruijnBudget.heightGram_eigen_sq
+    node: RH_Thesis_DeBruijnBudget_heightGram_eigen_sq
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"
+  - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700) :: RHClose.DeBruijnBudget.heightGram_photon_sq
+    node: RH_Thesis_DeBruijnBudget_heightGram_photon_sq
+    stage: statement
+    note: "unit 10 statement, frozen at Gate A; the source declaration verbatim up to := (stubs_plan.py), by sorry; builds at 0df444a; solution pending (gen.py --units unit10 --solutions)"

@@ -1,0 +1,149 @@
+"""Gate A half for a plan-kind unit whose modules have an `origin` (unit 10): the Definitions bundles (`external_bundles`,
+each declaration verbatim with its docstring) and the Theorems/ stubs (each node's declaration verbatim up to `:=`, then
+`by sorry`, `@[blueprint "<label>"]` inserted after its docstring), cut from the Stage 2 spans of the laid-out modules.
+
+Usage: stubs_plan.py <scratch>/run <repo_root> --units unit10 [--labels <json>]
+  <scratch>/run/<Module>/{decl_graph,used_mods,sketch_info}.jsonl as written by the unit's stage script; the laid-out
+  module is <scratch>/src/<Module path>.lean (checked against config preamble + `lines` + `source_patches` + intake copy).
+Rules (each mechanical): namespace/end/open lines and qualified reference texts through `namespace_renames`; a file holds
+the source module's `namespace`, the top-level `open` and `variable` lines that precede the declaration(s), then the
+declaration(s); imports = Architect (stubs) + the bundles whose declarations the text references (Stage 2 refs) + the
+Mathlib modules of the kept constants (used-modules pass: type modules for stubs, type and value modules for bundles,
+filtered to the pin). A stub that references another node theorem is refused (Thm -> Thm not needed here). Existing
+files are never overwritten."""
+import json,os,re,sys
+S,REPO=sys.argv[1:3]
+def opt(n,d=None): return sys.argv[sys.argv.index(n)+1] if n in sys.argv else d
+U=opt('--units'); C=json.load(open(os.path.join(REPO,'scripts/pipeline/units',U+'.json'),encoding='utf-8'))
+PIN=os.path.join(REPO,'.lake/packages/mathlib'); NS=C.get('namespace_renames',{})
+MOD={m['module']:m for m in C['modules']}
+def jl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
+def src(m):
+    c=MOD[m]; t=open(os.path.join(REPO,C['source_root'],c['file']),'rb').read()
+    if 'lines' in c: a,z=c['lines']; t=b''.join(t.splitlines(keepends=True)[a-1:z])
+    for k in c.get('source_patches',[]):
+        assert t.count(k['old'].encode())==1,k['name']; t=t.replace(k['old'].encode(),k['new'].encode())
+    b=c['preamble'].encode()+t
+    assert open(os.path.join(S,'..','src',m.replace('.','/')+'.lean'),'rb').read()==b,('laid-out module differs',m)
+    return b
+TXT={};FACTS={};REFS={};ROWS={};USED={}
+for m in MOD:
+    TXT[m]=src(m); fs=jl(f'{S}/{m}/sketch_info.jsonl')
+    FACTS[m]=[f for f in fs if f['kind']=='decl']; REFS[m]=[f for f in fs if f['kind']=='ref']
+    ROWS[m]={r['userName']:r for r in jl(f'{S}/{m}/decl_graph.jsonl')}; USED[m]={u['name']:u for u in jl(f'{S}/{m}/used_mods.jsonl')}
+def nsren(t):
+    for o,n in NS.items():
+        if t==o or t.startswith(o+'.'): return n+t[len(o):]
+    return t
+def fact(m,n):
+    r=ROWS[m][n]; g=[f for f in FACTS[m] if f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]; assert len(g)==1,(m,n); return g[0]
+def parent(R,x):
+    while x in R and R[x]['startLine']==0 and '.' in x: x=x.rsplit('.',1)[0]
+    return x if x in R and R[x]['startLine']>0 else None
+D2B={}
+for b,v in C['external_bundles'].items():
+    for m,n in v['decls']: D2B[n]=b
+NODES={v['src']:v for v in C['nodes']}
+def text(m,f,end):   # declaration text [declStart, end) with qualified references renamed; returns (text, referenced consts)
+    b=TXT[m]; s=f['declStart']['offset']; seg=b[s:end]; ed={}; cs=set()
+    for r in REFS[m]:
+        a,z=r['start']['offset'],r['end']['offset']
+        if not (s<=a and z<=end): continue
+        c=parent(ROWS[m],r['const'])
+        if c: cs.add(c)
+        t=b[a:z].decode('utf-8'); nt=nsren(t)
+        if nt!=t: ed[(a-s,z-s)]=nt.encode()
+    for (a,z),rp in sorted(ed.items(),reverse=True): seg=seg[:a]+rp+seg[z:]
+    return seg.decode('utf-8'),cs
+def context(m,upto,frm=0):   # the module's namespace line before `upto`; the top-level open/variable lines in [frm, upto)
+    ns=None
+    for ln in TXT[m][:upto].decode('utf-8').split('\n'):
+        mm=re.match(r'^namespace (\S+)\s*$',ln)
+        if mm: ns=nsren(mm.group(1))
+    t=TXT[m][frm:upto].decode('utf-8'); lines=[]
+    for ln in t.split('\n'):
+        if re.match(r'^namespace (\S+)\s*$',ln): continue
+        if ln.startswith('open ') and not ln.rstrip().endswith(' in'): lines.append('open '+' '.join(nsren(x) for x in ln[5:].split()))
+        elif ln.startswith('variable '): lines.append(ln)
+        elif re.match(r'^noncomputable section\s*$',ln): lines.append('noncomputable section') if 'noncomputable section' not in lines else None
+    return ns,lines
+def mathlib(m,names,values):
+    out=set()
+    for n in names:
+        u=USED[m].get(n)
+        if not u: continue
+        for mo in set(u['typeMods'])|(set(u['valueMods']) if values else set()):
+            if mo.startswith('Mathlib.') and not mo.startswith('Mathlib.Tactic') and os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')): out.add(mo)
+    return sorted(out)
+def hdr(kind,m,names):
+    c=MOD[m]
+    return (f"-- GENERATED {kind} from {c['origin']}@{c['origin_commit']} :: {', '.join(names)}\n"
+            f"-- (intake copy {C['source_root']}/{c['file']}; laid out at the pin as module {m} = config preamble +"
+            +(f" lines {c['lines'][0]}-{c['lines'][1]} of" if 'lines' in c else '')+" the copy"+(" with its recorded source patches" if c.get('source_patches') else '')+").\n"
+            f"-- Generator: scripts/pipeline/stubs_plan.py --units {U} (Stage 2 spans; namespaces "+', '.join(f'`{o}` -> `{n}`' for o,n in NS.items())+").\n"
+            "-- Do not edit; frozen at Gate A.\n")
+def write(rel,s):
+    p=os.path.join(REPO,rel)
+    if os.path.exists(p): print('  exists, kept:',rel); return
+    os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(s); print('  +',rel)
+PROJ=tuple(set(NS.values()))
+NS_IMPORT={'Polynomial':'Mathlib.Algebra.Polynomial.Basic','Matrix':'Mathlib.LinearAlgebra.Matrix.Defs','ArithmeticFunction':'Mathlib.NumberTheory.ArithmeticFunction.Defs',
+    'Complex':'Mathlib.Data.Complex.Basic','Real':'Mathlib.Data.Real.Basic','Filter':'Mathlib.Order.Filter.Basic','Topology':'Mathlib.Topology.Defs.Filter',
+    'MeasureTheory':'Mathlib.MeasureTheory.Measure.MeasureSpaceDef','Finset':'Mathlib.Data.Finset.Defs'}
+def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: import its front door
+    out=set()
+    for ln in body.split('\n'):
+        if ln.startswith('open '):
+            for k in ln[5:].split():
+                if k in NS_IMPORT: assert os.path.exists(os.path.join(PIN,NS_IMPORT[k].replace('.','/')+'.lean')),k; out.add(NS_IMPORT[k])
+    return out
+def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports provide (open tokens naming any other are dropped)
+    nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']
+    if avail is not None:
+        out=[]
+        for x in ctx:
+            if x.startswith('open '):
+                toks=[k for k in x[5:].split() if not (k.startswith(PROJ) and k not in avail)]
+                if toks: out.append('open '+' '.join(toks))
+            else: out.append(x)
+        ctx=out
+    inner=(('\n'.join(ctx)+'\n\n') if ctx else '')+(('noncomputable section\n\n'+body.rstrip()+'\n\nend\n') if nc else body.rstrip()+'\n')
+    return f'namespace {ns}\n\n'+inner+f'\nend {ns}\n'
+# --- bundles
+BNS={}
+for b,v in C['external_bundles'].items():
+    bymod={}
+    for m,n in v['decls']: bymod.setdefault(m,[]).append(n)
+    bodies=[]; imps=set(); deps=set()
+    for m,ns_ in bymod.items():
+        fs=sorted({id(fact(m,n)):fact(m,n) for n in ns_}.values(),key=lambda f:f['declStart']['offset']); parts=[]; prev=None
+        for f in fs:
+            t,cs=text(m,f,f['declEnd']['offset'])
+            if prev is not None:
+                extra=[x for x in context(m,f['declStart']['offset'],prev)[1] if x!='noncomputable section']
+                if extra: t='\n'.join(extra)+'\n\n'+t
+            parts.append(t); prev=f['declEnd']['offset']
+            deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
+            assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
+        ns,ctx=context(m,fs[0]['declStart']['offset']); bodies.append(wrap(ns,ctx,'\n\n'.join(parts))); BNS.setdefault(b,set()).add(ns)
+        imps|=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True))
+    body='\n'.join(bodies); imps|=ns_imports(body)
+    write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']])+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
+# --- stubs
+LAB=json.load(open(opt('--labels'))) if opt('--labels') else {}
+for v in C['nodes']:
+    m=v['module']; n=v['src']; f=fact(m,n); nid=v['rh'].replace('.','_')
+    t,cs=text(m,f,f['valStart']['offset'])
+    assert not ({c for c in cs if c in NODES and c!=n}),('stub cites a node theorem',n)
+    lab=LAB.get(v['rh'],'thm:'+re.sub(r'[^a-z0-9]+','-',v['rh'].lower().replace('rh.thesis.','thesis-')).strip('-'))
+    if f['docstring']:
+        k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
+        t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
+    else: t=f'@[blueprint "{lab}"]\n'+t
+    assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
+    t=t.rstrip()+' := by sorry'
+    bs=sorted({D2B[c] for c in cs if c in D2B})
+    ns,ctx=context(m,f['declStart']['offset'])
+    av=set().union(set(),*[BNS[x] for x in bs]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
+    body=wrap(ns,ctx,t,av)
+    write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n])+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(set(mathlib(m,[n],False))|ns_imports(body)))+'\n'+body)

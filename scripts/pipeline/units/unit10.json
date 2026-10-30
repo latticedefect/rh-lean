@@ -1,0 +1,278 @@
+{
+ "unit": "unit10",
+ "source_kind": "plan",
+ "source_root": "intake/raw/thesis_rh/lean_rh_final",
+ "why": "Tom (2026-10-30): \"lets port that asap\", \"lets move it in\": the thesis's Frobenius charpoly (FrobeniusTrace), the Hecke operator on the photon line (HeckeLOperator) and the height Gram (DeBruijnBudget §3), from the intake copy; statements frozen in this unit, solutions generated (plan kind: compiled at the pin, per-module Stage 1/2)",
+ "source_env": "Lean v4.28.0 (the thesis tree); target Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; the copies compiled at the pin with the recorded source patches",
+ "modules": [
+  {
+   "module": "ClassicalRH.BrandtData",
+   "file": "ClassicalRH/BrandtData.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/BrandtData.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "ClassicalRH.HeckeComposition",
+   "file": "ClassicalRH/HeckeComposition.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/HeckeComposition.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "ClassicalRH.SigmaLocalization",
+   "file": "ClassicalRH/SigmaLocalization.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/ClassicalRH/SigmaLocalization.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RHClose.HeckeLiterals167",
+   "file": "RHClose/HeckeLiterals167.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLiterals167.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RHClose.HeckeLOperator",
+   "file": "RHClose/HeckeLOperator.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/HeckeLOperator.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "heckeL_photon_tsum_apply",
+     "why": "at 0df444a `tsum_apply` no longer rewrites a Matrix-valued tsum applied to an index (instance path Matrix vs Pi; the summation-filter generalisation of tsum); the same two lemmas closed by `exact` up to defeq",
+     "old": "    rw [hheckeL, tsum_apply hgsum, tsum_apply (Pi.summable.mp hgsum i)]",
+     "new": "    rw [hheckeL]\n    exact (congrFun (tsum_apply hgsum) j).trans (tsum_apply (Pi.summable.mp hgsum i))"
+    },
+    {
+     "name": "nonneg_167_2_decide",
+     "why": "at the pin `decide` no longer synthesizes `Decidable (∀ i j : Fin 15, 0 ≤ B i j)` (nested Fin forall); the same finite check by `decide` on the Bool form, read back with `of_decide_eq_true`",
+     "old": "theorem nonneg_167_2 : ∀ i j, 0 ≤ B167 i j := by decide",
+     "new": "theorem nonneg_167_2 : ∀ i j, 0 ≤ B167 i j := by\n  have h : ∀ i : Fin 15, ∀ j : Fin 15, decide (0 ≤ B167 i j) = true := by decide\n  intro i j; exact of_decide_eq_true (h i j)"
+    },
+    {
+     "name": "nonneg_167_3_decide",
+     "why": "at the pin `decide` no longer synthesizes `Decidable (∀ i j : Fin 15, 0 ≤ B i j)` (nested Fin forall); the same finite check by `decide` on the Bool form, read back with `of_decide_eq_true`",
+     "old": "theorem nonneg_167_3 : ∀ i j, 0 ≤ B3 i j := by decide",
+     "new": "theorem nonneg_167_3 : ∀ i j, 0 ≤ B3 i j := by\n  have h : ∀ i : Fin 15, ∀ j : Fin 15, decide (0 ≤ B3 i j) = true := by decide\n  intro i j; exact of_decide_eq_true (h i j)"
+    },
+    {
+     "name": "nonneg_167_5_decide",
+     "why": "at the pin `decide` no longer synthesizes `Decidable (∀ i j : Fin 15, 0 ≤ B i j)` (nested Fin forall); the same finite check by `decide` on the Bool form, read back with `of_decide_eq_true`",
+     "old": "theorem nonneg_167_5 : ∀ i j, 0 ≤ B5 i j := by decide",
+     "new": "theorem nonneg_167_5 : ∀ i j, 0 ≤ B5 i j := by\n  have h : ∀ i : Fin 15, ∀ j : Fin 15, decide (0 ≤ B5 i j) = true := by decide\n  intro i j; exact of_decide_eq_true (h i j)"
+    },
+    {
+     "name": "nonneg_167_7_decide",
+     "why": "at the pin `decide` no longer synthesizes `Decidable (∀ i j : Fin 15, 0 ≤ B i j)` (nested Fin forall); the same finite check by `decide` on the Bool form, read back with `of_decide_eq_true`",
+     "old": "theorem nonneg_167_7 : ∀ i j, 0 ≤ B7 i j := by decide",
+     "new": "theorem nonneg_167_7 : ∀ i j, 0 ≤ B7 i j := by\n  have h : ∀ i : Fin 15, ∀ j : Fin 15, decide (0 ≤ B7 i j) = true := by decide\n  intro i j; exact of_decide_eq_true (h i j)"
+    }
+   ]
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "file": "RHClose/FrobeniusTrace.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/FrobeniusTrace.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RHClose.HeightGram",
+   "file": "RHClose/DeBruijnBudget.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean",
+   "origin_commit": "677706748",
+   "preamble": "import RHClose.FrobeniusTrace\n\nnamespace RHClose.DeBruijnBudget\n\nopen Matrix RHClose.HeckeLOperator\n\nnoncomputable section\n\n",
+   "lines": [
+    522,
+    700
+   ]
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH": "RH.Thesis",
+  "RHClose": "RH.Thesis"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_HeckeTower": {
+   "decls": [
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.HeckeTower"
+    ],
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.photon"
+    ],
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.localSeries"
+    ],
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.pencil"
+    ],
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.heckeL"
+    ],
+    [
+     "RHClose.HeckeLOperator",
+     "RHClose.HeckeLOperator.sigmaRestricted"
+    ]
+   ],
+   "why": "the tower and its operator objects (HeckeLOperator §1, §3, §4), frozen with this unit; imported, never regenerated"
+  },
+  "Def_RH_Thesis_Frobenius": {
+   "decls": [
+    [
+     "RHClose.FrobeniusTrace",
+     "RHClose.FrobeniusTrace.frobenius"
+    ],
+    [
+     "RHClose.FrobeniusTrace",
+     "RHClose.FrobeniusTrace.frobTrace"
+    ],
+    [
+     "RHClose.FrobeniusTrace",
+     "RHClose.FrobeniusTrace.frobSeries"
+    ]
+   ],
+   "why": "the Frobenius companion and its power sums (FrobeniusTrace §1, §3)"
+  },
+  "Def_RH_Thesis_Brandt167": {
+   "decls": [
+    [
+     "ClassicalRH.BrandtData",
+     "ClassicalRH.BrandtData.B167"
+    ],
+    [
+     "ClassicalRH.HeckeComposition",
+     "ClassicalRH.HeckeComposition.B4"
+    ]
+   ],
+   "why": "the level-167 literals B(2), B(4) that frob2_167 states"
+  },
+  "Def_RH_Thesis_HeightGram": {
+   "decls": [
+    [
+     "RHClose.HeightGram",
+     "RHClose.DeBruijnBudget.HeckeInnerProduct"
+    ],
+    [
+     "RHClose.HeightGram",
+     "RHClose.DeBruijnBudget.heightGram"
+    ]
+   ],
+   "why": "the Hecke-self-adjoint inner product and the height Gram (DeBruijnBudget §3)"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "RHClose.HeckeLOperator",
+   "src": "RHClose.HeckeLOperator.ward_all",
+   "rh": "RH.Thesis.HeckeLOperator.ward_all"
+  },
+  {
+   "module": "RHClose.HeckeLOperator",
+   "src": "RHClose.HeckeLOperator.localSeries_mul_pencil",
+   "rh": "RH.Thesis.HeckeLOperator.localSeries_mul_pencil"
+  },
+  {
+   "module": "RHClose.HeckeLOperator",
+   "src": "RHClose.HeckeLOperator.sigmaRestricted_eq_zeta",
+   "rh": "RH.Thesis.HeckeLOperator.sigmaRestricted_eq_zeta"
+  },
+  {
+   "module": "RHClose.HeckeLOperator",
+   "src": "RHClose.HeckeLOperator.heckeL_photon_zeta",
+   "rh": "RH.Thesis.HeckeLOperator.heckeL_photon_zeta"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobTrace_zero",
+   "rh": "RH.Thesis.FrobeniusTrace.frobTrace_zero"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobTrace_one",
+   "rh": "RH.Thesis.FrobeniusTrace.frobTrace_one"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobTrace_add_two",
+   "rh": "RH.Thesis.FrobeniusTrace.frobTrace_add_two"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.T_prime_pow_eq_dickson",
+   "rh": "RH.Thesis.FrobeniusTrace.T_prime_pow_eq_dickson"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobTrace_eq_T_sub",
+   "rh": "RH.Thesis.FrobeniusTrace.frobTrace_eq_T_sub"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobenius_sq",
+   "rh": "RH.Thesis.FrobeniusTrace.frobenius_sq"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.trace_frobenius_pow",
+   "rh": "RH.Thesis.FrobeniusTrace.trace_frobenius_pow"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobSeries_mul_pencil",
+   "rh": "RH.Thesis.FrobeniusTrace.frobSeries_mul_pencil"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.pencil_mul_localSeries",
+   "rh": "RH.Thesis.FrobeniusTrace.pencil_mul_localSeries"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobSeries_eq",
+   "rh": "RH.Thesis.FrobeniusTrace.frobSeries_eq"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frobTrace_photon",
+   "rh": "RH.Thesis.FrobeniusTrace.frobTrace_photon"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.photon_frobenius_charpoly",
+   "rh": "RH.Thesis.FrobeniusTrace.photon_frobenius_charpoly"
+  },
+  {
+   "module": "RHClose.FrobeniusTrace",
+   "src": "RHClose.FrobeniusTrace.frob2_167",
+   "rh": "RH.Thesis.FrobeniusTrace.frob2_167"
+  },
+  {
+   "module": "RHClose.HeightGram",
+   "src": "RHClose.DeBruijnBudget.heightGram_posSemidef",
+   "rh": "RH.Thesis.DeBruijnBudget.heightGram_posSemidef"
+  },
+  {
+   "module": "RHClose.HeightGram",
+   "src": "RHClose.DeBruijnBudget.heightGram_eigen_sq",
+   "rh": "RH.Thesis.DeBruijnBudget.heightGram_eigen_sq"
+  },
+  {
+   "module": "RHClose.HeightGram",
+   "src": "RHClose.DeBruijnBudget.heightGram_photon_sq",
+   "rh": "RH.Thesis.DeBruijnBudget.heightGram_photon_sq"
+  }
+ ]
+}
