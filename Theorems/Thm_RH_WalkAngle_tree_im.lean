@@ -2,6 +2,8 @@
 -- (Tom: "add it", the self-adjoint + no-Siegel-zero mechanism); statement only, by sorry.
 -- Not generated: there is no source declaration; the plan holds the scratch proof compiled at 0df444a.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WalkAngle_tree_im
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -15,6 +17,6 @@ namespace RH.WalkAngle
 @[blueprint "thm:walkangle-tree-im"]
 theorem tree_im (q : ℝ) (hq : 0 < q) (s : ℂ) :
     ((q : ℂ) ^ s + (q : ℂ) ^ (1 - s)).im
-      = (q ^ s.re - q ^ (1 - s.re)) * Real.sin (s.im * Real.log q) := by sorry
+      = (q ^ s.re - q ^ (1 - s.re)) * Real.sin (s.im * Real.log q) := by p2m_exact_reverting @P2MW.S_RH_WalkAngle_tree_im.solution
 
 end RH.WalkAngle

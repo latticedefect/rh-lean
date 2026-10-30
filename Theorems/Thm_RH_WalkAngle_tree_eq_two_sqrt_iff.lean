@@ -2,6 +2,8 @@
 -- (Tom: "lean please", on the walk-angle reading of the Ramanujan gap); statement only, by sorry.
 -- Not generated: there is no source declaration; the plan holds the scratch proof compiled at 0df444a.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WalkAngle_tree_eq_two_sqrt_iff
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
@@ -15,6 +17,6 @@ namespace RH.WalkAngle
 symmetric point of `σ ↔ 1 − σ`, where the forward weight `q` and the backward weight `1` balance. -/
 @[blueprint "thm:walkangle-tree-eq-two-sqrt-iff"]
 theorem tree_eq_two_sqrt_iff (q : ℝ) (hq : 1 < q) (σ : ℝ) :
-    q ^ σ + q ^ (1 - σ) = 2 * √q ↔ σ = 1 / 2 := by sorry
+    q ^ σ + q ^ (1 - σ) = 2 * √q ↔ σ = 1 / 2 := by p2m_exact_reverting @P2MW.S_RH_WalkAngle_tree_eq_two_sqrt_iff.solution
 
 end RH.WalkAngle
