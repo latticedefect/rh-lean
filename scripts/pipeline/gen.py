@@ -602,7 +602,7 @@ if CFG[LAST].get('source_kind')=='plan':
         for r in pl_refs[m]:
             a,z=r['start']['offset'],r['end']['offset']
             if not (s<=a and z<=e): continue
-            c=pl_parent(R,r['const'])
+            c=pl_parent(R,unpriv(r['const']))
             if c is None: continue
             t=b[a:z].decode('utf-8')
             if newname and c==newname[0] and a<f['valStart']['offset']: continue
@@ -635,8 +635,10 @@ if CFG[LAST].get('source_kind')=='plan':
             if id(f) in keep: out+=keep[id(f)]
             pos=e
         out+=b[pos:]
+        ot=out.decode('utf-8')
+        if 'origin' in PMOD[m]: ot=re.sub(r'/-!.*?-/','',ot,flags=re.S)   # a source tree's module docstring / section comments dropped
         lines=[]
-        for ln in out.decode('utf-8').split('\n'):
+        for ln in ot.split('\n'):
             if ln.startswith('import ') or ln.startswith('#'): continue
             mm=re.match(r'^(namespace|end) (\S+)\s*$',ln)
             if mm: ln=mm.group(1)+' '+pl_nsren(mm.group(2))
@@ -660,6 +662,12 @@ if CFG[LAST].get('source_kind')=='plan':
         while lines and re.match(r'^(\s*$|open\b)',lines[-1]): lines.pop()   # trailing top-level opens reach nothing
         return re.sub(r'\n{3,}','\n\n','\n'.join(lines)).strip('\n')+'\n'
     if '--solutions' not in sys.argv: raise SystemExit('the plan kind generates solutions only (statements are frozen): pass --solutions')
+    TREE=any('origin' in m for m in PMODS)   # unit 10: a source tree (refinements below; plan units keep their exact output)
+    P_PROJ=tuple(set(P_NS.values()))
+    def unpriv(d):   # Stage 1 spells a private constant `_private.<Module>.0.<name>`, Stage 2 `_private.0.<name>`: both -> <name>
+        mo=re.match(r'^_private\.(?:[^.]+\.)*?0\.(.+)$',d) if TREE else None
+        return mo.group(1) if mo else d
+    if TREE: P_NS_IMPORT.update({'Polynomial':'Mathlib.Algebra.Polynomial.Basic','Matrix':'Mathlib.LinearAlgebra.Matrix.Defs'})
     sol_rep=[]; P_NODES=[v for v in PC['nodes'] if WAVE is None or v.get('wave',1)<=WAVE]
     for v in P_NODES:
         M=v['module']; n=v['src']; nid=v['rh'].replace('.','_'); R=pl_rows[M]; rep=[]
@@ -671,9 +679,13 @@ if CFG[LAST].get('source_kind')=='plan':
             seen.add(x); key=(R[x]['module'],x)
             if x!=n and key in P_NODEKEY: ndeps.add(P_NODEKEY[key]['rh'].replace('.','_')); continue
             if key in P_EXT: bdeps.add(P_EXT[key]); continue
+            if TREE:   # a structure's fields/constructor (own source spans) belong to the bundle that freezes the structure
+                fx=pl_fact(M,x)[1]
+                eb=[b for (bm,bn),b in P_EXT.items() if bm==key[0] and x.startswith(bn+'.') and pl_fact(M,bn)[1] is fx]
+                if eb: bdeps.add(eb[0]); continue
             if x!=n: helpers.append(x)
             mm,f=pl_fact(M,x)
-            nxt=set(R[x]['typeDeps'])|set(R[x]['valueDeps'])|{r['const'] for r in pl_refs[mm] if f['declStart']['offset']<=r['start']['offset'] and r['end']['offset']<=f['declEnd']['offset']}
+            nxt={unpriv(d) for d in set(R[x]['typeDeps'])|set(R[x]['valueDeps'])|{r['const'] for r in pl_refs[mm] if f['declStart']['offset']<=r['start']['offset'] and r['end']['offset']<=f['declEnd']['offset']}}
             work+=[d for d in nxt if d in R]
         assert nid not in ndeps,('a solution importing its own statement',nid)
         helpers.sort(key=lambda x:(PORDER.index(R[x]['module']),R[x]['startLine']))   # source order (deterministic)
@@ -699,6 +711,19 @@ if CFG[LAST].get('source_kind')=='plan':
         repo|={'Definitions.'+x for x in bdeps}|{'Theorems.Thm_'+x for x in ndeps}
         assert 'Theorems.Thm_'+nid not in repo,('a solution importing its own statement',nid)
         for x in repo: assert pl_repo_exists(x),('rh-lean module missing',x)
+        if TREE:   # an `open` token naming a project namespace that neither this file nor its rh-lean imports declare is dropped
+            av=set()
+            for t in [body]+[open(os.path.join(REPO,x.replace('.','/')+'.lean'),encoding='utf-8').read() for x in repo]:
+                for mm in re.finditer(r'^namespace (\S+)\s*$',t,flags=re.M):
+                    q=mm.group(1).split('.'); av|={'.'.join(q[:i]) for i in range(1,len(q)+1)}
+            bl=[]
+            for ln in body.split('\n'):
+                if ln.startswith('open '):
+                    toks=[k for k in ln[5:].split() if not (k.startswith(P_PROJ) and k not in av)]
+                    if not toks: continue
+                    ln='open '+' '.join(toks)
+                bl.append(ln)
+            body='\n'.join(bl)
         ml=sorted(mods)
         if any(mo.startswith('Mathlib.Analysis') for mo in ml):
             ml=[mo for mo in ml if not mo.startswith(('Mathlib.Algebra.Group.','Mathlib.Algebra.Ring.','Mathlib.Order.Defs','Mathlib.Order.Basic','Mathlib.Data.Nat.','Mathlib.Data.Int.','Mathlib.Logic.'))]
@@ -712,19 +737,19 @@ if CFG[LAST].get('source_kind')=='plan':
         imps=sorted(x for x in repo if x.startswith('Definitions.'))+sorted(x for x in repo if x.startswith('Theorems.'))+sorted(set(ml)|set(P_TACTICS)|set(ex))
         cm=PMOD[M]; hm=[PMOD[mm]['file'] for mm in PORDER if mm in bymod]
         cut=(f" lines {cm['lines'][0]}-{cm['lines'][1]} of" if 'lines' in cm else '')+(f" with source patch(es) {[k['name'] for k in cm['source_patches']]}" if cm.get('source_patches') else '')
-        hdr=((f"-- GENERATED from {cm['origin']}@{cm['origin_commit']} :: {n}\n"
+        hdr=(((f"-- GENERATED from {cm['origin']}@{cm['origin_commit']} :: {n}\n"
               f"-- (intake copy {PC['source_root']}/{cm['file']}, byte-identical to the origin at that commit; compiled at the pin as module {M} =\n"
               f"-- the config preamble +{cut} the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n") if 'origin' in cm else
              (f"-- GENERATED from {cm['plan']}@{cm['plan_commit']} {cm['section']} :: {n}\n"
              f"-- (intake copy {PC['source_root']}/{cm['file']}: the plan's code block verbatim; compiled at the pin as module {M} = the\n"
-             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"))
+             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"))+
              f"-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_{nid}.solution`;\n"
              f"-- {len(helpers)} inline helper(s) kept `private` in their source namespaces: {[h.split('.')[-1] for h in helpers]};\n"
              f"-- node dependencies imported as their Theorems/ stubs: {sorted(ndeps)}; bundles: {sorted(bdeps)}."+(f' Recorded repairs: {rep}.' if rep else '')+"\n"
              f"-- Generator: scripts/pipeline/gen.py (source_kind plan); config scripts/pipeline/units/{LAST}.json (gen.py --units {LAST}).\n"
              "-- Renaming: "+(', '.join(f'namespace `{o}` -> `{nw}`' for o,nw in P_NS.items())+'; ' if P_NS else '')+"references to node declarations -> their statement names;\n"
              "-- imports = the rh-lean modules and the Mathlib modules (filtered to 0df444a) of the kept constants + tactic front doors.\n"
-             "-- Each source module in its own section; `#print axioms` lines dropped. Do not edit; regenerate.\n")
+             "-- Each source module in its own section; `#print axioms` lines dropped"+("; module docstrings and `/-! -/` section comments dropped" if 'origin' in cm else '')+". Do not edit; regenerate.\n")
         rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
         os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(hdr+'\n'.join('import '+x for x in imps)+'\n\n'+body)
         sol_rep.append({'id':nid,'src':n,'module':M,'node_deps':sorted(ndeps),'bundles':sorted(bdeps),'helpers':helpers,'report':rep})
