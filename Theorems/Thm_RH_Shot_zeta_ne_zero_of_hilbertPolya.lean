@@ -2,6 +2,8 @@
 -- (Tom: "we have so much for HSA", "put it in lean it will work"); statement only, by sorry.
 -- Not generated: there is no source declaration; the plan holds the scratch proof compiled at 0df444a.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Shot_zeta_ne_zero_of_hilbertPolya
 import Definitions.Def_RH_HilbertPolya_Tower
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -14,6 +16,6 @@ an eigenvector with eigenvalue `ρ(1 − ρ)`, then `riemannZeta s ≠ 0` for `R
 theorem zeta_ne_zero_of_hilbertPolya {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
     (A : E →L[ℂ] E) (hA : IsSelfAdjoint A)
     (hspec : ∀ s : ℂ, riemannZeta s = 0 → 1 / 2 < s.re → ∃ v : E, v ≠ 0 ∧ A v = (s * (1 - s)) • v)
-    (s : ℂ) (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0 := by sorry
+    (s : ℂ) (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Shot_zeta_ne_zero_of_hilbertPolya.solution
 
 end RH.Shot
