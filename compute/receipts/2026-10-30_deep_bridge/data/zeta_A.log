@@ -1,0 +1,22 @@
+[    0.0s] sieve to 100000000
+[    0.2s] primes: 5761455
+[    4.8s] zeta zeros to 1000: 649
+[    4.9s] N x=10000.5 s=(0.75+17j)  lhs=-0.00111-0.00003i zero-sum=-0.00066+0.00022i |diff|=5.09e-04
+[    5.0s] N x=10000.5 s=(0.5+17j)  lhs=-0.01363+0.00412i zero-sum=-0.00917+0.00657i |diff|=5.09e-03
+[    5.1s] N x=100000 s=(0.75+17j)  lhs=-0.00192-0.00146i zero-sum=-0.00195-0.00142i |diff|=4.90e-05
+[    5.2s] N x=100000 s=(0.5+17j)  lhs=-0.03353-0.02406i zero-sum=-0.03405-0.02336i |diff|=8.71e-04
+[    5.3s] N x=1e+06 s=(0.75+17j)  lhs=0.00019+0.00086i zero-sum=0.00007+0.00076i |diff|=1.55e-04
+[    5.4s] N x=1e+06 s=(0.5+17j)  lhs=0.00597+0.03052i zero-sum=0.00236+0.02720i |diff|=4.90e-03
+[    6.8s] A zeta done
+[    8.1s] A zeta done
+[    9.4s] A zeta done
+[   12.7s] A K done
+[   16.0s] A K done
+[   19.2s] A K done
+[   22.1s] A eta done
+[   25.0s] A eta done
+[   27.9s] A eta done
+[   32.7s] control draw 0 done (Cramer primes kept: 665575)
+[   37.5s] control draw 1 done (Cramer primes kept: 664229)
+[   42.2s] control draw 2 done (Cramer primes kept: 664775)
+[   42.2s] wrote compute/receipts/2026-10-30_deep_bridge/data/zeta_A.json

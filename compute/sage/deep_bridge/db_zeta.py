@@ -60,6 +60,7 @@ def partial_logs(s, kind, rng=None, CH=1 << 20):
         elif kind == "K":
             term = np.where((c == 1) | (c == 2), -2 * np.log1p(-z), np.where(c == 3, -np.log1p(-z * z), 0))
             term = np.where(P[a:b] == 3, -np.log1p(-z), term)
+            term = np.where(P[a:b] == 2, -np.log1p(-z * z), term)   # 2 is inert in K (fix: cls 0 had dropped it)
         cs = acc + np.cumsum(term)
         while j < len(CK) and ckidx[j] <= b:
             k = ckidx[j] - a
