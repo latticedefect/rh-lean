@@ -308,4 +308,26 @@ theorem chi5_LFunction_ne_zero_of_deepRH (s₀ : ℂ) (hs₀ : s₀.re = 1/2)
   LFunction_ne_zero_of_deepRH RH.Golden.chi5 RH.Golden.chi5_ne_one s₀ hs₀ h
 ```
 
-## 2. Pole-corrected door for ζ (in progress)
+## 2. Pole-corrected door for ζ (compiled 2026-10-30 with lean_run_code at 0df444a; standard axioms)
+
+`ZetaPoleDoor.zeta_pole_corrected_door`: with C_N(s) = ∏_{p<N}(1 − p^{−s}) · exp(∫_{(1,N]} t^{−s}(1 − 1/t)/log t dt), if C_N → g
+locally uniformly on {Re s > 1/2}, then ζ(s) ≠ 0 for every Re s > 1/2 (the root's leaf). `#print axioms`:
+`[propext, Classical.choice, Quot.sound]`. Mechanism: each correction is a Mellin transform of a bounded kernel (entire
+in s); on Re s > 1, E′(s) = −(1/(s − 1) − 1/s), so F(s) = exp(E(s))(1 − 1/s) is constant c ≠ 0 there (no Frullani
+evaluation needed); hence g·(s − 1)·ζ = c·s on Re s > 1, extended by the identity theorem to the slit half-plane
+(star-convex about 3/4); a zero of ζ there would force c·s = 0.
+**Not vacuous (argued, not formalised):** the kernel differs from 1/log t by pieces converging locally uniformly on
+Re s > 0; under RH, π(x) = li(x) + O(√x log x), so by partial summation Σ_{p<N} p^{−s} − ∫_2^N t^{−s}/log t dt converges
+locally uniformly on Re s > 1/2, and the k ≥ 2 prime-power terms converge there; so RH implies the hypothesis. With the
+door, the hypothesis is therefore equivalent to RH (the RH ⇒ hypothesis direction is classical, not in Lean).
+The full verbatim source is in this session's transcript (2026-10-30, the pole-corrected door agent's report); it is to
+be regenerated into a Solution when frozen. Key statement:
+
+```lean
+theorem zeta_pole_corrected_door (g : ℂ → ℂ)
+    (hg : TendstoLocallyUniformlyOn
+      (fun (N : ℕ) (s : ℂ) => (∏ p ∈ N.primesBelow, (1 - (p : ℂ) ^ (-s))) *
+        Complex.exp (∫ t in Ioc (1 : ℝ) N, (t : ℂ) ^ (-s) * (((1 - t⁻¹) / Real.log t : ℝ) : ℂ)))
+      g atTop {s : ℂ | 1 / 2 < s.re}) :
+    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0
+```
