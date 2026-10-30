@@ -57,6 +57,18 @@ N = {
  'PhotonTower': ("symmetric photon tower:\nexistence fields (PreTower)\nRESTATEMENT", 'R'),
  'PosRemainder': ("remainder positive on every\nwindow, uniform in p\n(= archimedean transfer W1)", 'O'),
  'CollidedPairs': ("collided pairs: an L zero next to\na Ward zero of E, above the front", ''),
+
+ 'ZetaXi': ("zeta's entire completion xi = s(s-1)Lambda0 + 1\n(zero sum on rectangles, sealed)", ''),
+ 'WeilRect': ("Weil's criterion on rectangles\n(pairing >= 0 <=> zeros on the line)", ''),
+ 'HSP': ("self-adjoint A >= 1/4\n(HSP mechanism)", ''),
+ 'Transport': ("positivity transport\n(limits of A >= 1/4 / of positive forms)", ''),
+ 'Walk': ("walk eigenvalue q^s + q^(1-s)\n(band 2 sqrt q <=> Re s = 1/2)", ''),
+ 'EulerDoor': ("partial Euler products of zeta on Re s > 1/2\n(provably cannot converge: the pole)", ''),
+ 'DeepRHchi': ("pole-free Deep RH, L(s,chi), chi != 1\n(prime series converges on the line)", ''),
+ 'DeepRHzeta': ("pole-corrected Deep RH for zeta\n(prod(1-p^-s) exp(int kernel) converges)", ''),
+ 'Edge': ("edge K-Bessel k_nu\n((x/2)^nu k_nu -> Gamma(nu))", ''),
+ 'ZetaLowStrip': ("zeta < 0 on (0,1)\n(no exceptional real zero)", ''),
+ 'Hodge167': ("W-odd part = golden pair at 167\n(twisted form -12 I; index ~ p/24)", ''),
 }
 # rows: n, from, to, type, text(<=12 words), where, edgelabel suffix
 R = [
@@ -123,6 +135,29 @@ R = [
 (46,'DualRemainder','LevelExpl','T',"||R(w)|| < 1 makes Lambda_S nonzero on Re s <= Aleft","LeftEdge.lean"),
 (47,'KappaOne','RH','T',"tower with KappaOne at every level gives RH (47a)","KappaRH.lean"),
 (47,'PhotonTower','RH','T',"PreTower data is the other input to riemannHypothesis_of_kappaOne (47b)","KappaRH.lean"),
+(48,'Walk','PencilPoly','T',"pencil zeros = walk eigenvalue a; on the line when a^2 < 4p","RH_Shot_heckePoly_eq_zero_iff, _zero_re_eq_half (sealed)"),
+(49,'Photon','Walk','T',"photon a = p+1 outside the band: the exceptional real point","RH_Shot_photon_outside_band (sealed)"),
+(50,'ArgPrinciple','ZetaXi','T',"argument principle on xi: zeta's zero sum on rectangles","RH_Shot_zeta_explicit_formula_rect (sealed)"),
+(51,'ZetaXi','WeilRect','T',"pairing >= 0 for all polynomials <=> zeros on the line (Lagrange; converse)","RH_Shot_weil_rect, _weil_rect_converse, _hpos_iff_onLine (sealed)"),
+(52,'WeilRect','RH','T',"Weil positivity on rectangles gives the leaf (hypothesis <=> conclusion)","RH_Shot_zeta_ne_zero_of_weil_positivity (sealed)"),
+(53,'HSP','RH','T',"self-adjoint A >= 1/4 realising the zeros gives the leaf","RH_Shot_zeta_ne_zero_of_HSP (sealed)"),
+(54,'Transport','HSP','T',"norm limits of self-adjoint A_n >= 1/4 stay so","RH_Shot_transport, _zeta_ne_zero_of_transport (sealed)"),
+(55,'Walk','HSP','T',"one mechanism: real eigenvalue + band => the line","RH_WalkAngle_re_eq_half_of_real_of_lt; RH_Shot_re_eq_half_of_eigen_of_ge_quarter (sealed)"),
+(56,'ZetaLowStrip','RH','T',"excludes real zeros in (1/2,1) unconditionally","RH_Shot_riemannZeta_re_neg_im_zero_of_real (sealed)"),
+(57,'EulerDoor','RH','N',"door vacuous: its hypothesis is false (sum 1/p diverges; the pole)","not_eulerProduct_converges; closing_shot section 16"),
+(58,'DeepRHchi','Leta0','T',"pole-free Deep RH => L(s,chi) != 0 on Re s > 1/2 (chi_-3, chi_5)","deeprh_doors section 1 (compiled, not yet frozen)"),
+(59,'DeepRHzeta','RH','T',"pole-corrected Deep RH => the leaf; hypothesis <=> RH (<= classical)","deeprh_doors section 2 (compiled, not yet frozen)"),
+(60,'Edge','ArchWeight','T',"edge K-Bessel carries Gamma(nu) in the degenerate limit","RH_Shot_besselKernel_tendsto_Gamma (sealed)"),
+(61,'Hodge167','Golden','C',"W-odd part = golden kernel at 167, twisted form -12 I (cert); Hodge-index reading withdrawn (index grows)","Cert_hodge167; receipt 2026-10-29_hodge167"),
+(62,'PhotonTower','SumWeil','N',"photon-row level forms do not converge to zeta_K's Weil form (log p term)","receipt 2026-10-29_photon_limit"),
+(63,'Fricke','WindowForm','N',"no fixed-map (flow, heat, complex-time) realisation of the odd window form","receipt 2026-10-29_fricke_parity_v2"),
+(64,'LevelZeros','DeepRHzeta','N',"finite-level Deep-RH convergence comes from finiteness; does not transfer","receipt 2026-10-30_deep_bridge"),
+(65,'PencilPi1','WindowForm','C',"YMClosure Dirichlet-form identity transfers exactly to the level Weil operator (d-reversible, row sum r, off-diagonals >= 0)","receipt 2026-10-29_brandt_sos; ForMathlib BrandtShiftedPosDef"),
+(66,'PencilPi1','PosRemainder','N',"the SOS certificate needs >= 99.5% of the true cusp gap; Cheeger gives 10-24%; never reaches the Deligne range","receipt 2026-10-29_brandt_sos"),
+(67,'Golden','LevelDet','C',"golden lattice at 23,67,107,167,191,199: every T_l (l <= 47) is multiplication by a_l in Z[phi]; -T_2 ~ [[1,1],[1,0]]","receipt 2026-10-29_phi_spiral (Part 1)"),
+(68,'Golden','Fricke','N',"root number eps (-1 at 107,167,191) not separated by residue, unit norm or field","receipt 2026-10-29_phi_spiral (Parts 2-3)"),
+(69,'Golden','WindowForm','C',"golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199","receipt 2026-10-29_golden_cone"),
+(70,'WindowForm','KappaOne','N',"no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle","receipt 2026-10-29_flow_entropy"),
 ]
 OPEN = ('DualRemainder','PosRemainder')
 sty = {'X':('#2b6cb0','dashed','1.6'),'T':('black','solid','1.6'),'C':('gray55','solid','1.6'),'P':('black','dashed','1.4'),
@@ -142,6 +177,7 @@ CL = {
  'photon target (OpenAI) and the pencil polynomial': ['PhotonTarget','Leta0','PencilPoly','LevelDet','EichlerSelberg','LeeYang'],
  'archimedean side': ['ArchWeight','RS','Throat','HeatMellin'],
  'probe, golden, de Bruijn-Newman': ['Golden','Probe','ThetaStar','DBN'],
+ 'zeta itself: Weil, HSP, Deep RH (2026-10-29/30)': ['ZetaXi','WeilRect','HSP','Transport','Walk','EulerDoor','DeepRHchi','DeepRHzeta','Edge','ZetaLowStrip','Hodge167'],
  'to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)': ['Front','WardId','GrossW','Krein7','JointLimit','Six'],
 }
 inCl={k for v in CL.values() for k in v}

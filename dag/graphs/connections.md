@@ -68,21 +68,44 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 | 46 | the level's dual remainder | the level's explicit formula | T | ||R(w)|| < 1 makes Lambda_S nonzero on Re s <= Aleft | LeftEdge.lean |
 | 47a | KappaOne (ghosted form, <= 1 | RH | T | tower with KappaOne at every level gives RH | KappaRH.lean |
 | 47b | symmetric photon tower: | RH | T | PreTower data is the other input to riemannHypothesis_of_kappaOne | KappaRH.lean |
+| 48 | walk eigenvalue q^s + q^(1-s) | pencil polynomial 1 - t x + n x^2 | T | pencil zeros = walk eigenvalue a; on the line when a^2 < 4p | RH_Shot_heckePoly_eq_zero_iff, _zero_re_eq_half (sealed) |
+| 49 | the photon (all-ones vector) | walk eigenvalue q^s + q^(1-s) | T | photon a = p+1 outside the band: the exceptional real point | RH_Shot_photon_outside_band (sealed) |
+| 50 | argument principle on a | zeta's entire completion xi = s(s-1)Lambda0 + 1 | T | argument principle on xi: zeta's zero sum on rectangles | RH_Shot_zeta_explicit_formula_rect (sealed) |
+| 51 | zeta's entire completion xi = s(s-1)Lambda0 + 1 | Weil's criterion on rectangles | T | pairing >= 0 for all polynomials <=> zeros on the line (Lagrange; converse) | RH_Shot_weil_rect, _weil_rect_converse, _hpos_iff_onLine (sealed) |
+| 52 | Weil's criterion on rectangles | RH | T | Weil positivity on rectangles gives the leaf (hypothesis <=> conclusion) | RH_Shot_zeta_ne_zero_of_weil_positivity (sealed) |
+| 53 | self-adjoint A >= 1/4 | RH | T | self-adjoint A >= 1/4 realising the zeros gives the leaf | RH_Shot_zeta_ne_zero_of_HSP (sealed) |
+| 54 | positivity transport | self-adjoint A >= 1/4 | T | norm limits of self-adjoint A_n >= 1/4 stay so | RH_Shot_transport, _zeta_ne_zero_of_transport (sealed) |
+| 55 | walk eigenvalue q^s + q^(1-s) | self-adjoint A >= 1/4 | T | one mechanism: real eigenvalue + band => the line | RH_WalkAngle_re_eq_half_of_real_of_lt; RH_Shot_re_eq_half_of_eigen_of_ge_quarter (sealed) |
+| 56 | zeta < 0 on (0,1) | RH | T | excludes real zeros in (1/2,1) unconditionally | RH_Shot_riemannZeta_re_neg_im_zero_of_real (sealed) |
+| 57 | partial Euler products of zeta on Re s > 1/2 | RH | N | door vacuous: its hypothesis is false (sum 1/p diverges; the pole) | not_eulerProduct_converges; closing_shot section 16 |
+| 58 | pole-free Deep RH, L(s,chi), chi != 1 | L(eta0) (conductor 3) | T | pole-free Deep RH => L(s,chi) != 0 on Re s > 1/2 (chi_-3, chi_5) | deeprh_doors section 1 (compiled, not yet frozen) |
+| 59 | pole-corrected Deep RH for zeta | RH | T | pole-corrected Deep RH => the leaf; hypothesis <=> RH (<= classical) | deeprh_doors section 2 (compiled, not yet frozen) |
+| 60 | edge K-Bessel k_nu | Weil archimedean weight | T | edge K-Bessel carries Gamma(nu) in the degenerate limit | RH_Shot_besselKernel_tendsto_Gamma (sealed) |
+| 61 | W-odd part = golden pair at 167 | golden / pentagonal / quasicrystal | C | W-odd part = golden kernel at 167, twisted form -12 I (cert); Hodge-index reading withdrawn (index grows) | Cert_hodge167; receipt 2026-10-29_hodge167 |
+| 62 | symmetric photon tower: | W_0 + W_eta + W_eta-bar | N | photon-row level forms do not converge to zeta_K's Weil form (log p term) | receipt 2026-10-29_photon_limit |
+| 63 | Fricke / Atkin-Lehner | window form Q = arch - comb | N | no fixed-map (flow, heat, complex-time) realisation of the odd window form | receipt 2026-10-29_fricke_parity_v2 |
+| 64 | zeros of the levels | pole-corrected Deep RH for zeta | N | finite-level Deep-RH convergence comes from finiteness; does not transfer | receipt 2026-10-30_deep_bridge |
+| 65 | pencil Pi_1 space (metric) | window form Q = arch - comb | C | YMClosure Dirichlet-form identity transfers exactly to the level Weil operator (d-reversible, row sum r, off-diagonals >= 0) | receipt 2026-10-29_brandt_sos; ForMathlib BrandtShiftedPosDef |
+| 66 | pencil Pi_1 space (metric) | remainder positive on every | N | the SOS certificate needs >= 99.5% of the true cusp gap; Cheeger gives 10-24%; never reaches the Deligne range | receipt 2026-10-29_brandt_sos |
+| 67 | golden / pentagonal / quasicrystal | level determinant | C | golden lattice at 23,67,107,167,191,199: every T_l (l <= 47) is multiplication by a_l in Z[phi]; -T_2 ~ [[1,1],[1,0]] | receipt 2026-10-29_phi_spiral (Part 1) |
+| 68 | golden / pentagonal / quasicrystal | Fricke / Atkin-Lehner | N | root number eps (-1 at 107,167,191) not separated by residue, unit norm or field | receipt 2026-10-29_phi_spiral (Parts 2-3) |
+| 69 | golden / pentagonal / quasicrystal | window form Q = arch - comb | C | golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199 | receipt 2026-10-29_golden_cone |
+| 70 | window form Q = arch - comb | KappaOne (ghosted form, <= 1 | N | no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle | receipt 2026-10-29_flow_entropy |
 | 6 (open) | the level's dual remainder 1 + R(2-s) | remainder positive on every window, uniform in p (archimedean transfer W1) | OPEN | the connection not established; refuted in dual-remainder form at p = 5003 | LIVE_PROOF.md 7.14 closing paragraph; section 8, 2026-10-25 dual_remainder; compute/receipts/2026-10-25_dual_remainder |
 
 ## Count of edges by type
 
 | type | edges | rows (by the type drawn) |
 |---|---|---|
-| T proved in Lean | 29 | 26 |
-| C Sage measurement, receipt | 10 | 10 |
+| T proved in Lean | 41 | 38 |
+| C Sage measurement, receipt | 14 | 14 |
 | P derivation / prose | 3 | 3 |
-| N tested negative | 8 | 7 |
+| N tested negative | 15 | 14 |
 | S Lean with a sorry | 1 | 1 |
 | OPEN (thick red, not a table row) | 1 | 0 |
-| total | 63 | 58 |
+| total | 86 | 81 |
 
-The 47 table rows draw as 62 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
+The 47 table rows draw as 85 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
 
 ## Nodes marked as restatements (RH-equivalent in disguise)
 

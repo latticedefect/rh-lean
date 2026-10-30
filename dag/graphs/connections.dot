@@ -66,7 +66,20 @@ subgraph cluster_7 { label="probe, golden, de Bruijn-Newman"; fontsize=14; fontc
 "ThetaStar" [label="theta* ~ 0.8749571\n(OpenAI's 7/8)"];
 "DBN" [label="de Bruijn-Newman\nLambda <= 9/128"];
 }
-subgraph cluster_8 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+subgraph cluster_8 { label="zeta itself: Weil, HSP, Deep RH (2026-10-29/30)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
+"ZetaXi" [label="zeta's entire completion xi = s(s-1)Lambda0 + 1\n(zero sum on rectangles, sealed)"];
+"WeilRect" [label="Weil's criterion on rectangles\n(pairing >= 0 <=> zeros on the line)"];
+"HSP" [label="self-adjoint A >= 1/4\n(HSP mechanism)"];
+"Transport" [label="positivity transport\n(limits of A >= 1/4 / of positive forms)"];
+"Walk" [label="walk eigenvalue q^s + q^(1-s)\n(band 2 sqrt q <=> Re s = 1/2)"];
+"EulerDoor" [label="partial Euler products of zeta on Re s > 1/2\n(provably cannot converge: the pole)"];
+"DeepRHchi" [label="pole-free Deep RH, L(s,chi), chi != 1\n(prime series converges on the line)"];
+"DeepRHzeta" [label="pole-corrected Deep RH for zeta\n(prod(1-p^-s) exp(int kernel) converges)"];
+"Edge" [label="edge K-Bessel k_nu\n((x/2)^nu k_nu -> Gamma(nu))"];
+"ZetaLowStrip" [label="zeta < 0 on (0,1)\n(no exceptional real zero)"];
+"Hodge167" [label="W-odd part = golden pair at 167\n(twisted form -12 I; index ~ p/24)"];
+}
+subgraph cluster_9 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
 "Front" [label="the front: height below which the\nlevel's zeros are L(eta)'s (5.2, 10.5, >20)\nlaw in p: NOT WRITTEN"];
 "WardId" [label="the Ward identity: photon-eigenvalue subtraction\n= Grassmann counterterm = level renormalisation\n'same subtraction in three coats, not written'"];
 "GrossW" [label="Gross-Waldspurger: the level weights w_f\n= central values L(f x theta_eta, 1) (up to factors)\nmeasured 10-18, script missing, no Lean"];
@@ -136,6 +149,29 @@ subgraph cluster_8 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; not
 "DualRemainder" -> "LevelExpl" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 46 ", tooltip="||R(w)|| < 1 makes Lambda_S nonzero on Re s <= Aleft"];
 "KappaOne" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 47a ", tooltip="tower with KappaOne at every level gives RH (47a)"];
 "PhotonTower" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 47b ", tooltip="PreTower data is the other input to riemannHypothesis_of_kappaOne (47b)"];
+"Walk" -> "PencilPoly" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 48 ", tooltip="pencil zeros = walk eigenvalue a; on the line when a^2 < 4p"];
+"Photon" -> "Walk" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 49 ", tooltip="photon a = p+1 outside the band: the exceptional real point"];
+"ArgPrinciple" -> "ZetaXi" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 50 ", tooltip="argument principle on xi: zeta's zero sum on rectangles"];
+"ZetaXi" -> "WeilRect" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 51 ", tooltip="pairing >= 0 for all polynomials <=> zeros on the line (Lagrange; converse)"];
+"WeilRect" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 52 ", tooltip="Weil positivity on rectangles gives the leaf (hypothesis <=> conclusion)"];
+"HSP" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 53 ", tooltip="self-adjoint A >= 1/4 realising the zeros gives the leaf"];
+"Transport" -> "HSP" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 54 ", tooltip="norm limits of self-adjoint A_n >= 1/4 stay so"];
+"Walk" -> "HSP" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 55 ", tooltip="one mechanism: real eigenvalue + band => the line"];
+"ZetaLowStrip" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 56 ", tooltip="excludes real zeros in (1/2,1) unconditionally"];
+"EulerDoor" -> "RH" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 57 ", tooltip="door vacuous: its hypothesis is false (sum 1/p diverges; the pole)"];
+"DeepRHchi" -> "Leta0" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 58 ", tooltip="pole-free Deep RH => L(s,chi) != 0 on Re s > 1/2 (chi_-3, chi_5)"];
+"DeepRHzeta" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 59 ", tooltip="pole-corrected Deep RH => the leaf; hypothesis <=> RH (<= classical)"];
+"Edge" -> "ArchWeight" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 60 ", tooltip="edge K-Bessel carries Gamma(nu) in the degenerate limit"];
+"Hodge167" -> "Golden" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 61 ", tooltip="W-odd part = golden kernel at 167, twisted form -12 I (cert); Hodge-index reading withdrawn (index grows)"];
+"PhotonTower" -> "SumWeil" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 62 ", tooltip="photon-row level forms do not converge to zeta_K's Weil form (log p term)"];
+"Fricke" -> "WindowForm" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 63 ", tooltip="no fixed-map (flow, heat, complex-time) realisation of the odd window form"];
+"LevelZeros" -> "DeepRHzeta" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 64 ", tooltip="finite-level Deep-RH convergence comes from finiteness; does not transfer"];
+"PencilPi1" -> "WindowForm" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 65 ", tooltip="YMClosure Dirichlet-form identity transfers exactly to the level Weil operator (d-reversible, row sum r, off-diagonals >= 0)"];
+"PencilPi1" -> "PosRemainder" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 66 ", tooltip="the SOS certificate needs >= 99.5% of the true cusp gap; Cheeger gives 10-24%; never reaches the Deligne range"];
+"Golden" -> "LevelDet" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 67 ", tooltip="golden lattice at 23,67,107,167,191,199: every T_l (l <= 47) is multiplication by a_l in Z[phi]; -T_2 ~ [[1,1],[1,0]]"];
+"Golden" -> "Fricke" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 68 ", tooltip="root number eps (-1 at 107,167,191) not separated by residue, unit norm or field"];
+"Golden" -> "WindowForm" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 69 ", tooltip="golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199"];
+"WindowForm" -> "KappaOne" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 70 ", tooltip="no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle"];
 "PosRemainder" -> "WindowForm" [style=invis];
 "DualRemainder" -> "PosRemainder" [color="red", penwidth=7, arrowsize=1.4, fontcolor="red", fontsize=13, label="6 => (OPEN)\nOPEN: refuted in the dual-remainder form\nat p = 5003 (receipt 2026-10-25);\nstrip-restricted form = the pinning\n(restatement)"];
 Legend [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" BGCOLOR="white">
