@@ -1,0 +1,462 @@
+{
+ "unit": "unit9",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-29",
+ "why": "Tom's 'okay' (2026-10-30): the 2026-10-29 plans' compiled Lean is the generator's source for the RH_Shot_*, RH_WalkAngle_*, RH_Golden_* statements, which have no external source declaration",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin; the plans were compiled there)",
+ "modules": [
+  {
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "file": "closing_shot/S02a_Closing.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§2a",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.ClosingShot.S02b_Pencil",
+   "file": "closing_shot/S02b_Pencil.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§2b",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.ClosingShot.S03_Operator",
+   "file": "closing_shot/S03_Operator.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§3",
+   "preamble": "import Mathlib\nimport Definitions.Def_RH_HilbertPolya_Tower\nimport Plans.ClosingShot.S02a_Closing\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S04_EulerDoor",
+   "file": "closing_shot/S04_EulerDoor.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§4",
+   "preamble": "import Mathlib\nimport Plans.ClosingShot.S02a_Closing\n\nopen Filter Topology\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S05_GoldenDoor",
+   "file": "closing_shot/S05_GoldenDoor.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§5",
+   "preamble": "import Mathlib\nimport Definitions.Def_RH_Golden_Chi5\n\nopen Filter Topology Set\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S06_HSP",
+   "file": "closing_shot/S06_HSP.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§6",
+   "preamble": "import Mathlib\nimport Plans.ClosingShot.S03_Operator\n\nopen scoped InnerProductSpace\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S07_Transport",
+   "file": "closing_shot/S07_Transport.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§7",
+   "preamble": "import Mathlib\nimport Plans.ClosingShot.S06_HSP\n\nopen scoped InnerProductSpace\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S08_WeilForms",
+   "file": "closing_shot/S08_WeilForms.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§8",
+   "preamble": "import Mathlib\n\nopen ComplexConjugate\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S09_EdgeGamma",
+   "file": "closing_shot/S09_EdgeGamma.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§9",
+   "preamble": "import Mathlib\nimport Theorems.Thm_RH_Bessel_ArchBessel_besselKernel_eq_cpow_mul_integral_exp_neg_sub_sq_div\n\nopen MeasureTheory Set Filter Topology\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S10_ZetaExplicit",
+   "file": "closing_shot/S10_ZetaExplicit.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§10",
+   "preamble": "import Mathlib\nimport Theorems.Thm_RH_ArgumentPrinciple_two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire\n\nopen Complex RH.ArgumentPrinciple\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S11_WeilRect",
+   "file": "closing_shot/S11_WeilRect.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§11",
+   "preamble": "import Mathlib\nimport Plans.ClosingShot.S10_ZetaExplicit\n\nopen Complex RH.ArgumentPrinciple\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S12_LemmaR",
+   "file": "closing_shot/S12_LemmaR.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§12",
+   "preamble": "import Mathlib\nimport Definitions.Def_RH_Shot_Xi\nimport Definitions.Def_RH_Shot_TestH\n\nopen Complex RH.ArgumentPrinciple\n\nnamespace RH.Shot\n\n"
+  },
+  {
+   "module": "Plans.ClosingShot.S13_C_iff",
+   "file": "closing_shot/S13_C_iff.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§13 C_iff.lean",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.ClosingShot.S13_D_right",
+   "file": "closing_shot/S13_D_right.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "99066a1",
+   "section": "§13 D_right.lean",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "file": "walk_angle/S2_WalkAngle.lean",
+   "plan": "dag/plans/2026-10-29_walk_angle.md",
+   "plan_commit": "80edec2",
+   "section": "§2",
+   "preamble": "import Mathlib\n\n"
+  },
+  {
+   "module": "Plans.WalkAngle.S3_Mechanism",
+   "file": "walk_angle/S3_Mechanism.lean",
+   "plan": "dag/plans/2026-10-29_walk_angle.md",
+   "plan_commit": "80edec2",
+   "section": "§3",
+   "preamble": "import Mathlib\n\n"
+  },
+  {
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "file": "golden_closure/S2_Golden.lean",
+   "plan": "dag/plans/2026-10-29_golden_closure.md",
+   "plan_commit": "984198a",
+   "section": "§2",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.ShotScratch": "RH.Shot"
+ },
+ "external_bundles": {
+  "Def_RH_Shot_Xi": {
+   "decls": [
+    [
+     "Plans.ClosingShot.S10_ZetaExplicit",
+     "RH.Shot.xi"
+    ]
+   ],
+   "why": "§10 states ξ as a definition; the frozen bundle (plan §10) has the same text; imported, never regenerated"
+  },
+  "Def_RH_Shot_TestH": {
+   "decls": [
+    [
+     "Plans.ClosingShot.S11_WeilRect",
+     "RH.Shot.testH"
+    ]
+   ],
+   "why": "§11 states H_p as a definition; the frozen bundle (plan §11) has the same text; imported, never regenerated"
+  },
+  "Def_RH_Golden_Chi5": {
+   "decls": [
+    [
+     "Plans.GoldenClosure.S2_Golden",
+     "RH.Golden.fact_prime_five"
+    ],
+    [
+     "Plans.GoldenClosure.S2_Golden",
+     "RH.Golden.chi5"
+    ],
+    [
+     "Plans.GoldenClosure.S2_Golden",
+     "RH.Golden.GoldenRH"
+    ]
+   ],
+   "why": "golden_closure §2 states the three definitions; the frozen bundle has the same text (plus docstrings); imported, never regenerated"
+  }
+ },
+ "open_statements": {
+  "RH.Golden.goldenRH": "Conjecture tier, no proof in golden_closure §2 (open by design)"
+ },
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "N": 1,
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "src": "riemannZeta_re_neg_im_zero_of_real",
+   "rh": "RH.Shot.riemannZeta_re_neg_im_zero_of_real"
+  },
+  {
+   "N": 2,
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "src": "riemannZeta_ne_zero_of_real",
+   "rh": "RH.Shot.riemannZeta_ne_zero_of_real"
+  },
+  {
+   "N": 3,
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "src": "RH.Shot.mul_one_sub_im_eq_zero_iff",
+   "rh": "RH.Shot.mul_one_sub_im_eq_zero_iff"
+  },
+  {
+   "N": 4,
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "src": "RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero",
+   "rh": "RH.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero"
+  },
+  {
+   "N": 5,
+   "module": "Plans.ClosingShot.S02a_Closing",
+   "src": "RH.Shot.zeta_ne_zero_of_selfAdjoint",
+   "rh": "RH.Shot.zeta_ne_zero_of_selfAdjoint"
+  },
+  {
+   "N": 6,
+   "module": "Plans.ClosingShot.S02b_Pencil",
+   "src": "RH.Shot.heckePoly_eq_zero_iff",
+   "rh": "RH.Shot.heckePoly_eq_zero_iff"
+  },
+  {
+   "N": 7,
+   "module": "Plans.ClosingShot.S02b_Pencil",
+   "src": "RH.Shot.heckePoly_zero_re_eq_half",
+   "rh": "RH.Shot.heckePoly_zero_re_eq_half"
+  },
+  {
+   "N": 8,
+   "module": "Plans.ClosingShot.S02b_Pencil",
+   "src": "RH.Shot.photon_outside_band",
+   "rh": "RH.Shot.photon_outside_band"
+  },
+  {
+   "N": 9,
+   "module": "Plans.ClosingShot.S03_Operator",
+   "src": "RH.Shot.eigenvalue_im_eq_zero",
+   "rh": "RH.Shot.eigenvalue_im_eq_zero"
+  },
+  {
+   "N": 10,
+   "module": "Plans.ClosingShot.S03_Operator",
+   "src": "RH.Shot.zeta_ne_zero_of_hilbertPolya",
+   "rh": "RH.Shot.zeta_ne_zero_of_hilbertPolya"
+  },
+  {
+   "N": 11,
+   "module": "Plans.ClosingShot.S03_Operator",
+   "src": "RH.Shot.zeta_ne_zero_of_tower",
+   "rh": "RH.Shot.zeta_ne_zero_of_tower"
+  },
+  {
+   "N": 12,
+   "module": "Plans.ClosingShot.S04_EulerDoor",
+   "src": "RH.Shot.zeta_ne_zero_of_eulerProduct_converges",
+   "rh": "RH.Shot.zeta_ne_zero_of_eulerProduct_converges"
+  },
+  {
+   "N": 13,
+   "module": "Plans.ClosingShot.S05_GoldenDoor",
+   "src": "RH.Shot.goldenRH_of_eulerProduct_converges",
+   "rh": "RH.Shot.goldenRH_of_eulerProduct_converges"
+  },
+  {
+   "N": 14,
+   "module": "Plans.ClosingShot.S05_GoldenDoor",
+   "src": "RH.Shot.zeta_ne_zero_of_goldenEulerProduct",
+   "rh": "RH.Shot.zeta_ne_zero_of_goldenEulerProduct"
+  },
+  {
+   "N": 15,
+   "module": "Plans.ClosingShot.S06_HSP",
+   "src": "RH.Shot.re_eq_half_of_eigen_of_ge_quarter",
+   "rh": "RH.Shot.re_eq_half_of_eigen_of_ge_quarter"
+  },
+  {
+   "N": 16,
+   "module": "Plans.ClosingShot.S06_HSP",
+   "src": "RH.Shot.zeta_ne_zero_of_HSP",
+   "rh": "RH.Shot.zeta_ne_zero_of_HSP"
+  },
+  {
+   "N": 17,
+   "module": "Plans.ClosingShot.S07_Transport",
+   "src": "RH.Shot.transport",
+   "rh": "RH.Shot.transport"
+  },
+  {
+   "N": 18,
+   "module": "Plans.ClosingShot.S07_Transport",
+   "src": "RH.Shot.zeta_ne_zero_of_transport",
+   "rh": "RH.Shot.zeta_ne_zero_of_transport"
+  },
+  {
+   "N": 19,
+   "module": "Plans.ClosingShot.S08_WeilForms",
+   "src": "RH.Shot.real_of_pairing_nonneg",
+   "rh": "RH.Shot.real_of_pairing_nonneg"
+  },
+  {
+   "N": 20,
+   "module": "Plans.ClosingShot.S08_WeilForms",
+   "src": "RH.Shot.on_line_of_level_forms",
+   "rh": "RH.Shot.on_line_of_level_forms"
+  },
+  {
+   "N": 21,
+   "module": "Plans.ClosingShot.S09_EdgeGamma",
+   "src": "RH.Shot.besselKernel_tendsto_Gamma",
+   "rh": "RH.Shot.besselKernel_tendsto_Gamma"
+  },
+  {
+   "N": 22,
+   "module": "Plans.ClosingShot.S11_WeilRect",
+   "src": "RH.Shot.weil_rect",
+   "rh": "RH.Shot.weil_rect"
+  },
+  {
+   "N": 23,
+   "module": "Plans.ClosingShot.S11_WeilRect",
+   "src": "RH.Shot.zeta_ne_zero_of_weil_positivity",
+   "rh": "RH.Shot.zeta_ne_zero_of_weil_positivity"
+  },
+  {
+   "N": 24,
+   "module": "Plans.ClosingShot.S12_LemmaR",
+   "src": "RH.Shot.weil_rect_converse",
+   "rh": "RH.Shot.weil_rect_converse"
+  },
+  {
+   "N": 25,
+   "module": "Plans.ClosingShot.S12_LemmaR",
+   "src": "RH.Shot.xi_zero_one_sub_conj",
+   "rh": "RH.Shot.xi_zero_one_sub_conj"
+  },
+  {
+   "N": 26,
+   "module": "Plans.ClosingShot.S13_C_iff",
+   "src": "RH.ShotScratch.hsym_of_symm",
+   "rh": "RH.Shot.hsym_of_symm"
+  },
+  {
+   "N": 27,
+   "module": "Plans.ClosingShot.S13_C_iff",
+   "src": "RH.ShotScratch.hpos_iff_onLine",
+   "rh": "RH.Shot.hpos_iff_onLine"
+  },
+  {
+   "N": 28,
+   "module": "Plans.ClosingShot.S13_D_right",
+   "src": "RH.ShotScratch.logDeriv_xi_of_one_lt_re",
+   "rh": "RH.Shot.logDeriv_xi_of_one_lt_re"
+  },
+  {
+   "N": 29,
+   "module": "Plans.ClosingShot.S13_D_right",
+   "src": "RH.ShotScratch.logDeriv_xi_one_sub",
+   "rh": "RH.Shot.logDeriv_xi_one_sub"
+  },
+  {
+   "N": 30,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.two_sqrt_le_tree",
+   "rh": "RH.WalkAngle.two_sqrt_le_tree"
+  },
+  {
+   "N": 31,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.tree_eq_two_sqrt_iff",
+   "rh": "RH.WalkAngle.tree_eq_two_sqrt_iff"
+  },
+  {
+   "N": 32,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.tree_on_line",
+   "rh": "RH.WalkAngle.tree_on_line"
+  },
+  {
+   "N": 33,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.gap_eq_angle",
+   "rh": "RH.WalkAngle.gap_eq_angle"
+  },
+  {
+   "N": 34,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.gap_three",
+   "rh": "RH.WalkAngle.gap_three"
+  },
+  {
+   "N": 35,
+   "module": "Plans.WalkAngle.S2_WalkAngle",
+   "src": "RH.WalkAngle.magic_angle",
+   "rh": "RH.WalkAngle.magic_angle"
+  },
+  {
+   "N": 36,
+   "module": "Plans.WalkAngle.S3_Mechanism",
+   "src": "RH.WalkAngle.tree_im",
+   "rh": "RH.WalkAngle.tree_im"
+  },
+  {
+   "N": 37,
+   "module": "Plans.WalkAngle.S3_Mechanism",
+   "src": "RH.WalkAngle.tree_real_iff",
+   "rh": "RH.WalkAngle.tree_real_iff"
+  },
+  {
+   "N": 38,
+   "module": "Plans.WalkAngle.S3_Mechanism",
+   "src": "RH.WalkAngle.re_eq_half_of_real_of_lt",
+   "rh": "RH.WalkAngle.re_eq_half_of_real_of_lt"
+  },
+  {
+   "N": 39,
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "src": "RH.Golden.zeta_ne_zero_of_goldenRH",
+   "rh": "RH.Golden.zeta_ne_zero_of_goldenRH"
+  },
+  {
+   "N": 40,
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "src": "RH.Golden.goldenRH_iff",
+   "rh": "RH.Golden.goldenRH_iff"
+  },
+  {
+   "N": 41,
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "src": "RH.Golden.chi5_two",
+   "rh": "RH.Golden.chi5_two"
+  },
+  {
+   "N": 42,
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "src": "RH.Golden.chi5_ne_one",
+   "rh": "RH.Golden.chi5_ne_one"
+  },
+  {
+   "N": 43,
+   "module": "Plans.GoldenClosure.S2_Golden",
+   "src": "RH.Golden.golden_ne_zero_of_one_le_re",
+   "rh": "RH.Golden.golden_ne_zero_of_one_le_re"
+  }
+ ],
+ "not_sealed": {
+  "RH.Shot.zeta_explicit_formula_rect": {
+   "source": {
+    "N": 22,
+    "module": "Plans.ClosingShot.S10_ZetaExplicit",
+    "src": "RH.Shot.zeta_explicit_formula_rect",
+    "rh": "RH.Shot.zeta_explicit_formula_rect"
+   },
+   "why": "the frozen stub (written at Gate A) adds the hypotheses `hdiff : Differentiable ℂ xi` and `hne : ∃ s, xi s ≠ 0` and uses them in `finite_zeros_rect hdiff hne`; the plan's §10 (and §13 C_iff) declaration has neither, so #p2m_type_eq fails (P2M_DUP_TYPE_MISMATCH, generator run 2026-10-30); no plan block proves the stub's form. Not a node here: where the plan's §11 proofs use the §10 theorem, it is an inline helper (the plan's own declaration verbatim)"
+  }
+ }
+}

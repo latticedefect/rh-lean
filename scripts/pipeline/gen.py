@@ -6,6 +6,8 @@ Usage: gen.py <scratch> <source_root> <repo_root> <commit> --units unit2,unit3 [
             config says "source_kind": "p2m": per-declaration Prove2me copies; each header cites the node's submission id)
        gen.py <scratch> intake/raw/openai_bridge/lean <repo_root> <commit> --units unit7 [--only-new] [--solutions]   (a unit whose
             config says "source_kind": "oai": OpenAI's tree layout OAI/<Path>/<M>.lean; see the oai block below)
+       gen.py <scratch>/run intake/raw/plans_<date> <repo_root> plan --units unit9 --solutions   (a unit whose config says
+            "source_kind": "plan": verbatim plan code blocks compiled with a config preamble; see the plan block below)
 
   --units   comma-separated list of scripts/pipeline/units/<unit>.json, merged in order (bundles of a later unit import
             those of an earlier one through the source module import closure; nodes may depend on earlier nodes)
@@ -514,6 +516,215 @@ if CFG[LAST].get('source_kind')=='oai':
         for x in sol_rep: print(' ',x['id'],'| deps',x['node_deps'],'|',x['report'])
     print('unmapped Mathlib modules (dropped):',sorted(o_unmapped))
     json.dump({'unit':LAST,'wave':WAVE,'nodes':O_NODES,'bundles':OC['bundles']},open(S+'/gen_plan.json','w'),indent=1,ensure_ascii=False)
+    sys.exit(0)
+# ---------- Plan-shaped sources (a unit config with "source_kind": "plan"; unit 9). The brandt, p2m and oai paths are untouched.
+# For statements with no external source declaration whose proof is compiled in a dag/plans/ file (Tom's "okay", 2026-10-30):
+# the source root holds each plan code block copied verbatim (intake/raw/plans_<date>/<plan>/<Name>.lean, no header). A block
+# that is a fragment of the plan's scratch file (no imports, or no `namespace` opening) is compiled with the config's
+# per-module `preamble` (imports, `open` lines, `namespace` opening) prepended; the compiled module <Module> = preamble + the
+# copy, byte for byte, laid out in the scratchpad and built at the pin with rh-lean's packages and built modules on the path.
+# Stage 1 (decl graph, prefix `Plans`), the used-modules pass and Stage 2 run once per module in that module's own environment
+# (two blocks may declare the same scratch name): <scratch>/<Module>/{decl_graph,used_mods,sketch_info}.jsonl; every Stage 2
+# offset is an offset into preamble + copy, which this block rebuilds from the config and the intake copy and checks against
+# the laid-out file. Solutions only (the statements are frozen and were written at Gate A). Rules (each mechanical, reported):
+# the node's declaration verbatim with its proof, the declared name (its Stage 2 binder range) -> `_root_.P2MW.S_<id>.solution`;
+# closure over Stage 1 type/value deps + Stage 2 refs inside the declaration (spanless rows -> their parent): a reached node is
+# imported as its Theorems/ stub and every reference to it rewritten to the statement's name (references are ranges, never text
+# search); a reached `external_bundles` declaration (same text as a frozen rh-lean bundle, checked modulo docstrings and
+# whitespace) is dropped and the bundle imported; every other reached declaration is an inline helper, kept `private` in its
+# source namespace, in module order then source order; each contributing module is emitted as its skeleton (imports and
+# unkept declarations removed, `#print` lines dropped, empty namespace/section blocks removed) inside its own
+# `section ... end` (so one module's top-level `open` does not reach the next); `namespace_renames` on namespace/end/open lines
+# and on qualified reference texts; imports = the rh-lean modules (Definitions/Theorems) of the kept constants + bundles + node
+# stubs + the Mathlib modules of the kept constants (used-modules pass, filtered to the pin) + tactic front doors; never the
+# node's own statement, never `import Mathlib`; `extra_imports`, `mathlib_renames`, `proof_patches` as in the oai block.
+if CFG[LAST].get('source_kind')=='plan':
+    assert len(UNITS)==1,'a plan unit is generated on its own (--units <unit>)'
+    PC=CFG[LAST]; PROOT=SRC if os.path.isabs(SRC) else os.path.join(REPO,SRC)
+    PMODS=PC['modules']; PMOD={m['module']:m for m in PMODS}; PORDER=[m['module'] for m in PMODS]
+    P_NS=PC.get('namespace_renames',{})
+    def pl_jsonl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
+    pl_text={}; pl_facts={}; pl_refs={}; pl_rows={}; pl_used={}
+    for m in PORDER:
+        b=PMOD[m]['preamble'].encode()+open(os.path.join(PROOT,PMOD[m]['file']),'rb').read()
+        lay=os.path.join(S,'..','src',m.replace('.','/')+'.lean')
+        if os.path.exists(lay): assert open(lay,'rb').read()==b,('laid-out module differs from preamble + intake copy',m)
+        pl_text[m]=b; fs=pl_jsonl(f'{S}/{m}/sketch_info.jsonl')
+        pl_facts[m]=[f for f in fs if f['kind']=='decl']; pl_refs[m]=[f for f in fs if f['kind']=='ref']
+        pl_rows[m]={r['userName']:r for r in pl_jsonl(f'{S}/{m}/decl_graph.jsonl')}
+        pl_used[m]={u['name']:u for u in pl_jsonl(f'{S}/{m}/used_mods.jsonl')}
+    P_NODEKEY={(v['module'],v['src']):v for v in PC['nodes']}
+    P_EXT={}
+    for b,v in PC.get('external_bundles',{}).items():
+        bt=open(os.path.join(REPO,'Definitions',b+'.lean'),encoding='utf-8').read()
+        norm=lambda t:' '.join(re.sub(r'/--.*?-/','',t,flags=re.S).split())
+        for m,n in v['decls']: P_EXT[(m,n)]=b
+        P_EXT_TEXT=norm(bt)
+        for m,n in v['decls']:
+            f=None; R0=pl_rows[m][n]
+            g=[f for f in pl_facts[m] if f['declStart']['line']<=R0['startLine']<=f['declEnd']['line']]; assert len(g)==1,(m,n)
+            f=g[0]; s=f['docstring']['end']['offset'] if f['docstring'] else f['declStart']['offset']
+            assert norm(pl_text[m][s:f['declEnd']['offset']].decode('utf-8')) in P_EXT_TEXT,('external bundle text differs',b,n)
+    def pl_mexists(m): return os.path.exists(os.path.join(PIN_MATHLIB,m.replace('.','/')+'.lean'))
+    def pl_repo_exists(m): return os.path.exists(os.path.join(REPO,m.replace('.','/')+'.lean'))
+    P_TACTICS=[t for t in ['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring','Mathlib.Tactic.Positivity',
+        'Mathlib.Tactic.LinearCombination','Mathlib.Tactic.FieldSimp','Mathlib.Tactic.FunProp','Mathlib.Tactic.GCongr',
+        'Mathlib.Tactic.Push','Mathlib.Tactic.Set','Mathlib.Tactic.SimpRw','Mathlib.Tactic.Convert','Mathlib.Tactic.ByContra'] if pl_mexists(t)]
+    P_NS_IMPORT={'HurwitzZeta':'Mathlib.NumberTheory.LSeries.HurwitzZeta','MeasureTheory':'Mathlib.MeasureTheory.Measure.MeasureSpaceDef',
+        'Set':'Mathlib.Data.Set.Defs','Real':'Mathlib.Data.Real.Basic','Complex':'Mathlib.Data.Complex.Basic','Filter':'Mathlib.Order.Filter.Basic',
+        'Topology':'Mathlib.Topology.Defs.Filter','InnerProductSpace':'Mathlib.Analysis.InnerProductSpace.Defs','ComplexConjugate':'Mathlib.Algebra.Star.Basic',
+        'ArithmeticFunction':'Mathlib.NumberTheory.ArithmeticFunction.Defs'}
+    def pl_fact(m,n):
+        r=pl_rows[m][n]; mm=r['module']
+        g=[f for f in pl_facts[mm] if f['declStart']['line']<=r['startLine']<=f['declEnd']['line']]
+        assert len(g)==1,(m,n,len(g)); return mm,g[0]
+    def pl_parent(R,x):
+        while x in R and R[x]['startLine']==0 and '.' in x: x=x.rsplit('.',1)[0]
+        return x if x in R and R[x]['startLine']>0 else None
+    def pl_nsren(t):
+        for o,nw in P_NS.items():
+            if t==o or t.startswith(o+'.'): return nw+t[len(o):]
+        return t
+    ML_P=PC.get('mathlib_renames',{})
+    ML_PRE=re.compile(r"(?<![\w.'])("+'|'.join(re.escape(k) for k in sorted(ML_P,key=len,reverse=True))+r")(?![\w'])") if ML_P else None
+    def pl_decl(m,f,R,mode,newname,rep):
+        # mode 'sol': the node (binder renamed); 'helper': `private` inserted before the keyword
+        b=pl_text[m]; s,e=f['declStart']['offset'],f['declEnd']['offset']; seg=b[s:e]; edits={}
+        for r in pl_refs[m]:
+            a,z=r['start']['offset'],r['end']['offset']
+            if not (s<=a and z<=e): continue
+            c=pl_parent(R,r['const'])
+            if c is None: continue
+            t=b[a:z].decode('utf-8')
+            if newname and c==newname[0] and a<f['valStart']['offset']: continue
+            if (R[c]['module'],c) in P_NODEKEY and (newname is None or c!=newname[0]):
+                assert ('.'+c).endswith('.'+t) or t==c,('reference text is not the name',c,t)
+                edits[(a-s,z-s)]=P_NODEKEY[(R[c]['module'],c)]['rh'].encode(); continue
+            nt=pl_nsren(t)
+            if nt!=t: edits[(a-s,z-s)]=nt.encode()
+        if newname:
+            bind=[r for r in pl_refs[m] if r['const']==newname[0] and s<=r['start']['offset']<f['valStart']['offset']]
+            assert len(bind)==1,(newname,len(bind)); edits[(bind[0]['start']['offset']-s,bind[0]['end']['offset']-s)]=newname[1].encode()
+        if mode=='helper' and f['privateTok'] is None:
+            p=(f['docstring']['end']['offset'] if f['docstring'] else s)-s
+            while True:
+                q=p
+                while q<len(seg) and seg[q:q+1] in b' \n\t': q+=1
+                mo=re.match(rb'open [^\n]* in\n',seg[q:])
+                if mo and not f['docstring']: p=q+mo.end(); continue
+                p=q; break
+            assert not seg[p:].startswith(b'@['),('attribute on a helper: not implemented',m,f['nameText'])
+            edits[(p,p)]=b'private '
+        for (a,z),r in sorted(edits.items(),key=lambda x:x[0],reverse=True): seg=seg[:a]+r+seg[z:]
+        return seg
+    def pl_skeleton(m,keep):   # keep: {id(fact): bytes}
+        b=pl_text[m]; t=b.decode('utf-8'); ls=t.split('\n'); k=0
+        pos=0; out=b''
+        for f in sorted(pl_facts[m],key=lambda f:f['declStart']['offset']):
+            s,e=f['declStart']['offset'],f['declEnd']['offset']
+            out+=b[pos:s]
+            if id(f) in keep: out+=keep[id(f)]
+            pos=e
+        out+=b[pos:]
+        lines=[]
+        for ln in out.decode('utf-8').split('\n'):
+            if ln.startswith('import ') or ln.startswith('#'): continue
+            mm=re.match(r'^(namespace|end) (\S+)\s*$',ln)
+            if mm: ln=mm.group(1)+' '+pl_nsren(mm.group(2))
+            if ln.startswith('open '): ln='open '+' '.join(pl_nsren(x) for x in ln[len('open '):].split())
+            lines.append(ln)
+        t='\n'.join(lines); changed=True
+        while changed:
+            changed=False; ls=t.split('\n'); i=0
+            while i<len(ls):
+                if re.match(r'^(namespace|section|noncomputable section)\b',ls[i]):
+                    depth=0; j=None
+                    for k in range(i,len(ls)):
+                        if re.match(r'^(namespace|section|noncomputable section)\b',ls[k]): depth+=1
+                        elif re.match(r'^end\b',ls[k]):
+                            depth-=1
+                            if depth==0: j=k; break
+                    if j is not None and all(re.match(r'^(\s*$|open\b|variable\b)',x) for x in ls[i+1:j]):
+                        del ls[i:j+1]; changed=True; t='\n'.join(ls); break
+                i+=1
+        lines=t.split('\n')
+        while lines and re.match(r'^(\s*$|open\b)',lines[-1]): lines.pop()   # trailing top-level opens reach nothing
+        return re.sub(r'\n{3,}','\n\n','\n'.join(lines)).strip('\n')+'\n'
+    if '--solutions' not in sys.argv: raise SystemExit('the plan kind generates solutions only (statements are frozen): pass --solutions')
+    sol_rep=[]; P_NODES=[v for v in PC['nodes'] if WAVE is None or v.get('wave',1)<=WAVE]
+    for v in P_NODES:
+        M=v['module']; n=v['src']; nid=v['rh'].replace('.','_'); R=pl_rows[M]; rep=[]
+        assert R[n]['module']==M,(n,R[n]['module'],M)
+        seen=set(); work=[n]; ndeps=set(); bdeps=set(); helpers=[]
+        while work:
+            x=pl_parent(R,work.pop())
+            if x is None or x in seen: continue
+            seen.add(x); key=(R[x]['module'],x)
+            if x!=n and key in P_NODEKEY: ndeps.add(P_NODEKEY[key]['rh'].replace('.','_')); continue
+            if key in P_EXT: bdeps.add(P_EXT[key]); continue
+            if x!=n: helpers.append(x)
+            mm,f=pl_fact(M,x)
+            nxt=set(R[x]['typeDeps'])|set(R[x]['valueDeps'])|{r['const'] for r in pl_refs[mm] if f['declStart']['offset']<=r['start']['offset'] and r['end']['offset']<=f['declEnd']['offset']}
+            work+=[d for d in nxt if d in R]
+        assert nid not in ndeps,('a solution importing its own statement',nid)
+        helpers.sort(key=lambda x:(PORDER.index(R[x]['module']),R[x]['startLine']))   # source order (deterministic)
+        kept=[n]+helpers; bymod=collections.defaultdict(dict)
+        for x in kept:
+            mm,f=pl_fact(M,x)
+            bymod[mm][id(f)]=pl_decl(mm,f,R,'sol' if x==n else 'helper',(n,'_root_.P2MW.S_'+nid+'.solution') if x==n else None,rep)
+        body=''.join('section\n\n'+pl_skeleton(mm,bymod[mm])+'\nend\n\n' for mm in PORDER if mm in bymod).rstrip('\n')+'\n'
+        if ML_PRE is not None:
+            hits=ML_PRE.findall(body)
+            if hits: body=ML_PRE.sub(lambda mo:ML_P[mo.group(1)]['to'],body); rep+=[f'rename {h} -> {ML_P[h]["to"]}' for h in sorted(set(hits))]
+        for k in PC.get('proof_patches',{}).get(v['rh'],[]):
+            assert body.count(k['old'])==1,('proof patch does not apply exactly once',v['rh'],k['name']); body=body.replace(k['old'],k['new']); rep.append('proof patch '+k['name'])
+        mods=set(); repo=set()
+        for x in kept:
+            u=pl_used[M].get(x)
+            if not u: continue
+            for mo in set(u['typeMods'])|set(u['valueMods']):
+                if mo.startswith(('Theorems.','Definitions.')): repo.add(mo)
+                elif mo.startswith('Mathlib.') and not mo.startswith('Mathlib.Tactic'):
+                    if pl_mexists(mo): mods.add(mo)
+                    else: rep.append('unmapped Mathlib module dropped: '+mo)
+        repo|={'Definitions.'+x for x in bdeps}|{'Theorems.Thm_'+x for x in ndeps}
+        assert 'Theorems.Thm_'+nid not in repo,('a solution importing its own statement',nid)
+        for x in repo: assert pl_repo_exists(x),('rh-lean module missing',x)
+        ml=sorted(mods)
+        if any(mo.startswith('Mathlib.Analysis') for mo in ml):
+            ml=[mo for mo in ml if not mo.startswith(('Mathlib.Algebra.Group.','Mathlib.Algebra.Ring.','Mathlib.Order.Defs','Mathlib.Order.Basic','Mathlib.Data.Nat.','Mathlib.Data.Int.','Mathlib.Logic.'))]
+        for ln in body.split('\n'):   # a namespace an `open` line names must exist: import its front door
+            if ln.startswith('open '):
+                for tok in ln[len('open '):].split():
+                    if tok in P_NS_IMPORT: assert pl_mexists(P_NS_IMPORT[tok]),tok; ml.append(P_NS_IMPORT[tok])
+        ex=PC.get('extra_imports',{}).get(v['rh'],{}).get('modules',[])
+        for x in ex: assert pl_mexists(x),('extra import missing at the pin',x)
+        if ex: rep.append('extra_imports '+str(ex))
+        imps=sorted(x for x in repo if x.startswith('Definitions.'))+sorted(x for x in repo if x.startswith('Theorems.'))+sorted(set(ml)|set(P_TACTICS)|set(ex))
+        cm=PMOD[M]; hm=[PMOD[mm]['file'] for mm in PORDER if mm in bymod]
+        hdr=(f"-- GENERATED from {cm['plan']}@{cm['plan_commit']} {cm['section']} :: {n}\n"
+             f"-- (intake copy {PC['source_root']}/{cm['file']}: the plan's code block verbatim; compiled at the pin as module {M} = the\n"
+             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"
+             f"-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_{nid}.solution`;\n"
+             f"-- {len(helpers)} inline helper(s) kept `private` in their source namespaces: {[h.split('.')[-1] for h in helpers]};\n"
+             f"-- node dependencies imported as their Theorems/ stubs: {sorted(ndeps)}; bundles: {sorted(bdeps)}."+(f' Recorded repairs: {rep}.' if rep else '')+"\n"
+             f"-- Generator: scripts/pipeline/gen.py (source_kind plan); config scripts/pipeline/units/{LAST}.json (gen.py --units {LAST}).\n"
+             "-- Renaming: "+(', '.join(f'namespace `{o}` -> `{nw}`' for o,nw in P_NS.items())+'; ' if P_NS else '')+"references to node declarations -> their statement names;\n"
+             "-- imports = the rh-lean modules and the Mathlib modules (filtered to 0df444a) of the kept constants + tactic front doors.\n"
+             "-- Each source module in its own section; `#print axioms` lines dropped. Do not edit; regenerate.\n")
+        rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
+        os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(hdr+'\n'.join('import '+x for x in imps)+'\n\n'+body)
+        sol_rep.append({'id':nid,'src':n,'module':M,'node_deps':sorted(ndeps),'bundles':sorted(bdeps),'helpers':helpers,'report':rep})
+    lev={}
+    def level(i):
+        if i not in lev: x=[s for s in sol_rep if s['id']==i]; lev[i]=0 if not x else 1+max([level(d) for d in x[0]['node_deps']],default=-1)
+        return lev[i]
+    for x in sol_rep: x['level']=level(x['id'])
+    json.dump(sol_rep,open(S+'/gen_solutions.json','w'),indent=1,ensure_ascii=False)
+    print(len(sol_rep),'solutions written')
+    for x in sol_rep: print(' ',x['id'],'| level',x['level'],'| deps',x['node_deps'],'| bundles',x['bundles'],'| helpers',len(x['helpers']),'|',x['report'])
+    print('open statements (not generated):',sorted(PC.get('open_statements',{})))
+    print('not sealed (config `not_sealed`, not generated; inlined as a helper where a proof uses it):',sorted(PC.get('not_sealed',{})))
     sys.exit(0)
 BUNDLES=collections.OrderedDict(); BUNIT={}; BWAVE={}
 NODES=[]; NUNIT={}; NWAVE={}
