@@ -3326,7 +3326,7 @@ nodes:
     name: RH.Shot.zeta_ne_zero_of_eulerProduct_converges
     tier: Theorem
     statement: >-
-      If the partial Euler products $\prod_{p<N}(1-p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)\ne0$ for every $\operatorname{Re}s>1/2$. Proof: $g$ is holomorphic there, $g=1/\zeta$ on $\operatorname{Re}s>1$ by Mathlib's Euler product, so $g\zeta=1$ on each half-quadrant by the identity theorem; the real axis is covered by $\zeta<0$ on $(0,1)$.
+      If the partial Euler products $\prod_{p<N}(1-p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)\ne0$ for every $\operatorname{Re}s>1/2$. Proof: $g$ is holomorphic there, $g=1/\zeta$ on $\operatorname{Re}s>1$ by Mathlib's Euler product, so $g\zeta=1$ on each half-quadrant by the identity theorem; the real axis is covered by $\zeta<0$ on $(0,1)$. CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, `not_eulerProduct_converges`: the partial Euler products of ζ cannot converge locally uniformly on Re s > 1/2, since Σ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/ζ(2) ≠ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: ζ's pole leaves a growing main term even under RH.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §4 (branch replan/closing-shot)"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-eulerproduct-converges
@@ -3334,7 +3334,7 @@ nodes:
     name: RH.Shot.goldenRH_of_eulerProduct_converges
     tier: Theorem
     statement: >-
-      If the golden partial Euler products $\prod_{p<N}(1-p^{-s})(1-\chi_5(p)p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)L(\chi_5,s)\ne0$ for all $\operatorname{Re}s>1/2$ (`GoldenRH`).
+      If the golden partial Euler products $\prod_{p<N}(1-p^{-s})(1-\chi_5(p)p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)L(\chi_5,s)\ne0$ for all $\operatorname{Re}s>1/2$ (`GoldenRH`). CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, `not_eulerProduct_converges`: the partial Euler products of ζ cannot converge locally uniformly on Re s > 1/2, since Σ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/ζ(2) ≠ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: ζ's pole leaves a growing main term even under RH.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §5 (branch replan/closing-shot)"
     receipts: []
     blueprint: thm:shot-goldenrh-of-eulerproduct-converges
@@ -3342,7 +3342,7 @@ nodes:
     name: RH.Shot.zeta_ne_zero_of_goldenEulerProduct
     tier: Theorem
     statement: >-
-      Under the same convergence of the golden partial Euler products on $\operatorname{Re}s>1/2$: $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement).
+      Under the same convergence of the golden partial Euler products on $\operatorname{Re}s>1/2$: $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement). CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, `not_eulerProduct_converges`: the partial Euler products of ζ cannot converge locally uniformly on Re s > 1/2, since Σ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/ζ(2) ≠ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: ζ's pole leaves a growing main term even under RH.
     source: "NEW statement, no source declaration: dag/plans/2026-10-29_closing_shot.md §5 (branch replan/closing-shot)"
     receipts: []
     blueprint: thm:shot-zeta-ne-zero-of-goldeneulerproduct

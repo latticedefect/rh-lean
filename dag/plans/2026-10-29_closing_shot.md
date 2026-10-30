@@ -1408,3 +1408,25 @@ end RH.Shot
 
 #print axioms RH.Shot.zeta_explicit_formula_rect
 ```
+
+## 16. CORRECTION: the Euler-product doors are vacuous (2026-10-30)
+
+A Lean agent (Tom: "go deep and do both", the Deep RH ⇒ leaf task) proved, with standard axioms, at 0df444a:
+- `not_eulerProduct_converges`: for every g, ¬ TendstoLocallyUniformlyOn (fun N s => ∏_{p<N} (1 − p^{−s})) g atTop
+  {Re s > 1/2}. Proof: on real σ ∈ (1/2, 1] the product tends to 0 (Σ 1/p diverges); a holomorphic limit vanishing on an
+  interval vanishes identically (identity theorem); but at s = 2 the limit is ζ(2)⁻¹ ≠ 0.
+- `not_deepRHAt`: the prime series Σ_{p<N} p^{−s₀} cannot converge at any s₀ on Re s = 1/2 (Abel summation would make
+  Σ 1/p converge, contradicting `not_summable_one_div_on_primes`).
+Consequences: the sealed `RH_Shot_zeta_ne_zero_of_eulerProduct_converges` (§4) is true but vacuous (its hypothesis is
+false), and so are the golden doors `RH_Shot_goldenRH_of_eulerProduct_converges`, `RH_Shot_zeta_ne_zero_of_goldenEulerProduct`
+(§5; ζ·L(χ₅) has the same pole, the product of the split-prime factors tends to 0 on (1/2, 1] likewise). §§4–5's
+statement that their hypothesis is "RH-strength (under RH the product converges there)" was wrong: ζ's pole leaves a
+main term ≈ li(x^{1−s}) in log ∏_{p≤x}(1 − p^{−s})^{−1} even under RH. Deep RH (Conrad) concerns L-functions without a
+pole (L(s, χ), χ ≠ 1), or ζ with the pole's main term removed; a usable door would be a new Gate A statement in that form.
+The other sealed doors (HSP, transport, Weil on rectangles, hpos_iff_onLine) are unaffected: their hypotheses are
+satisfiable (they hold if RH holds). Source of the refutation (as compiled with lean_run_code):
+
+```lean
+-- not_deepRHAt, zeta_ne_zero_of_deepRHAt, not_eulerProduct_converges, eulerDoor_hypothesis_false
+-- (namespace DeepRHProbe; full source in the agent report of 2026-10-30, reproduced in compute/receipts when filed)
+```
