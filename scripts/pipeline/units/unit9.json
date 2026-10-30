@@ -140,6 +140,14 @@
    "plan_commit": "984198a",
    "section": "§2",
    "preamble": ""
+  },
+  {
+   "module": "Plans.ClosingShot.S15_StubForm",
+   "file": "closing_shot/S15_StubForm.lean",
+   "plan": "dag/plans/2026-10-29_closing_shot.md",
+   "plan_commit": "f733cbc",
+   "section": "§15",
+   "preamble": ""
   }
  ],
  "namespace_renames": {
@@ -446,17 +454,12 @@
    "module": "Plans.GoldenClosure.S2_Golden",
    "src": "RH.Golden.golden_ne_zero_of_one_le_re",
    "rh": "RH.Golden.golden_ne_zero_of_one_le_re"
+  },
+  {
+   "N": 44,
+   "module": "Plans.ClosingShot.S15_StubForm",
+   "src": "RH.Shot.zeta_explicit_formula_rect",
+   "rh": "RH.Shot.zeta_explicit_formula_rect"
   }
- ],
- "not_sealed": {
-  "RH.Shot.zeta_explicit_formula_rect": {
-   "source": {
-    "N": 22,
-    "module": "Plans.ClosingShot.S10_ZetaExplicit",
-    "src": "RH.Shot.zeta_explicit_formula_rect",
-    "rh": "RH.Shot.zeta_explicit_formula_rect"
-   },
-   "why": "the frozen stub (written at Gate A) adds the hypotheses `hdiff : Differentiable ℂ xi` and `hne : ∃ s, xi s ≠ 0` and uses them in `finite_zeros_rect hdiff hne`; the plan's §10 (and §13 C_iff) declaration has neither, so #p2m_type_eq fails (P2M_DUP_TYPE_MISMATCH, generator run 2026-10-30); no plan block proves the stub's form. Not a node here: where the plan's §11 proofs use the §10 theorem, it is an inline helper (the plan's own declaration verbatim)"
-  }
- }
+ ]
 }
