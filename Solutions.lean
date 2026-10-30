@@ -215,6 +215,7 @@ import Solutions.S_RH_Shot_transport
 import Solutions.S_RH_Shot_weil_rect
 import Solutions.S_RH_Shot_weil_rect_converse
 import Solutions.S_RH_Shot_xi_zero_one_sub_conj
+import Solutions.S_RH_Shot_zeta_explicit_formula_rect
 import Solutions.S_RH_Shot_zeta_ne_zero_of_HSP
 import Solutions.S_RH_Shot_zeta_ne_zero_of_eulerProduct_converges
 import Solutions.S_RH_Shot_zeta_ne_zero_of_goldenEulerProduct

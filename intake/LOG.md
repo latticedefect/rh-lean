@@ -270,3 +270,15 @@ ledger rows, branch@commit) · drift repairs · drops with reason.
   node is not sealed) and `S13_D_right.lean` (`hsym_of_symm`, `xi_conj`, `Gammaℝ_conj`, `xi_one_sub_conj`: duplicates of C_iff's, used
   by no sealed node). The generated headers name the copies at their `raw/` paths as of generation; a regeneration needs a source root
   holding both trees' files (the plan block reads every module of the config from one root).
+- 2026-10-30 · **Unit 9 fix: `RH_Shot_zeta_explicit_formula_rect` sealed (Gate B)**, branch `node/unit9-plan-seal` (Tom: "fix it").
+  The frozen stub carries `hdiff`, `hne`; `dag/plans/2026-10-29_closing_shot.md` §15 (@ f733cbc) states the stub's exact form, proved
+  in one line from the sealed `two_pi_I_inv_mul_rectIntegral_mul_logDeriv_entire` (compiled at the pin, standard axioms). Copied verbatim
+  to `raw/plans_2026-10-29/closing_shot/S15_StubForm.lean` (MANIFEST), mapped in `units/unit9.json` (module `Plans.ClosingShot.S15_StubForm`,
+  no preamble; `not_sealed` removed). Stage 1/2 on the new module; regenerated with `gen.py <scratch>/sealing/run <scratch>/sealing/srcroot .
+  plan --units unit9 --solutions` (srcroot = the raw/ and processed/ copies together): the other 43 outputs byte-identical (sha256); the new
+  solution builds, `#p2m_type_eq` holds, axioms standard (solution and statement); closing line through the hook; `statements.lock`
+  regenerated (452); ledger row `verified`. `weil_rect` is unchanged (its §11 proof still inlines the §10 theorem as a private helper).
+  **Moved to `processed/`:** `S10_ZetaExplicit.lean`, `S15_StubForm.lean`. Stays in `raw/`: `S13_D_right.lean` only. Checks: `lake build`
+  "Build completed successfully (4293 jobs)."; `lake build Definitions Theorems Solutions Certificates` "Build completed successfully (4591
+  jobs)." (the only unit-9-family `sorry` warning: the open `RH_Golden_goldenRH`); `forbidden-scan: clean`; `lock-check: ok`; roots regenerated;
+  receipts index 25 runs; blueprint ok; `FinalCheck` unchanged (one `sorryAx`, the open leaf). Unit 9 seals 44 nodes.
