@@ -3634,3 +3634,83 @@ nodes:
     source: "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/DeBruijnBudget.lean :: RHClose.DeBruijnBudget.heightGram_photon_sq @ 677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RHClose/DeBruijnBudget.lean, lines 522-700; unit 10)"
     receipts: []
     blueprint: thm:thesis-debruijnbudget-heightgram-photon-sq
+  - id: RH_Thesis_weil_criterion_windows_proved
+    name: RH.Thesis.weil_criterion_windows_proved
+    tier: Theorem
+    statement: >-
+      The thesis's stability statement implies its RH: if the truncated Weil form $W_x(g)=2M_0(g)^2+\frac1\pi\int_0^\infty \hat g(\tau)^2k(\tau)\,d\tau-2\sum_{n\le x}\Lambda(n)n^{-1/2}A_g(\log n)$ is $\ge 0$ for every level $x>1$ and every window $g$ at level $x$ (an even smooth $g$ supported in $|w|\le(\log x)/2$), then every zero $s$ of $\zeta$ with $0<\operatorname{Re}s<1$ has $\operatorname{Re}s=1/2$.
+    source: "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CriterionClosed.lean :: RiemannHypothesis.weil_criterion_windows_proved @ 677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/CriterionClosed.lean; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-weil-criterion-windows-proved
+  - id: RH_Thesis_TheSwing_stability_of_rh
+    name: RH.Thesis.TheSwing.stability_of_rh
+    tier: Theorem
+    statement: >-
+      The converse direction: the thesis's RH (`RH.Thesis.RiemannHypothesis`: every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$; not Mathlib's `RiemannHypothesis`) implies $W_x(g)\ge 0$ for every level $x>1$ and every window $g$ at level $x$.
+    source: "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean :: RiemannHypothesis.TheSwing.stability_of_rh @ 677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/TheSwing.lean; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-theswing-stability-of-rh
+  - id: RH_Thesis_TheSwing_stability_iff_rh
+    name: RH.Thesis.TheSwing.stability_iff_rh
+    tier: Theorem
+    statement: >-
+      Window positivity is exactly the thesis's RH: $W_x(g)\ge0$ for all $x>1$ and all windows $g$ at level $x$ if and only if every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$ (`RH.Thesis.RiemannHypothesis`).
+    source: "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean :: RiemannHypothesis.TheSwing.stability_iff_rh @ 677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/TheSwing.lean; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-theswing-stability-iff-rh
+  - id: RH_Window_leaf_of_thesisRH
+    name: RH.Window.leaf_of_thesisRH
+    tier: Theorem
+    statement: >-
+      The thesis's RH (every zero of $\zeta$ in the open strip has real part $1/2$) gives the leaf's statement: $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §1 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-leaf-of-thesisrh
+  - id: RH_Window_zeta_ne_zero_of_definite_double
+    name: RH.Window.zeta_ne_zero_of_definite_double
+    tier: Theorem
+    statement: >-
+      Definite double: if there are a real inner-product space $H$ and maps $V_x$ from functions to $H$ with $W_x(g)=\|V_x g\|^2$ for every level $x>1$ and every window $g$ at level $x$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §1 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-zeta-ne-zero-of-definite-double
+  - id: RH_Window_zeta_ne_zero_of_square_plus_nonneg
+    name: RH.Window.zeta_ne_zero_of_square_plus_nonneg
+    tier: Theorem
+    statement: >-
+      Square plus a non-negative remainder: if $W_x(g)=\|V_x g\|^2+R_x(g)$ with $V_x$ into a real inner-product space and $R_x(g)\ge0$, for every level $x>1$ and every window $g$ at level $x$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §1 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-zeta-ne-zero-of-square-plus-nonneg
+  - id: RH_Window_windowPositivity_of_rh
+    name: RH.Window.windowPositivity_of_rh
+    tier: Theorem
+    statement: >-
+      Tightness: the thesis's RH (every zero of $\zeta$ in the open strip has real part $1/2$) implies $W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §1 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-windowpositivity-of-rh
+  - id: RH_Window_zeta_ne_zero_of_krein_double
+    name: RH.Window.zeta_ne_zero_of_krein_double
+    tier: Theorem
+    statement: >-
+      Krein double: if $W_x(g)=\|A_x g\|^2-\|K_x(A_x g)\|^2$ for every level $x>1$ and window $g$, with $A_x$ into a real inner-product space $H_+$ and $K_x:H_+\to H_-$ a contraction ($\|K_x v\|\le\|v\|$ for $x>1$), then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §2 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-zeta-ne-zero-of-krein-double
+  - id: RH_Window_zeta_ne_zero_of_photon_double
+    name: RH.Window.zeta_ne_zero_of_photon_double
+    tier: Theorem
+    statement: >-
+      Photon double (one negative square): if $W_x(g)=\|A_x g\|^2-\langle u_x,A_x g\rangle^2$ for every level $x>1$ and window $g$, with $A_x$ into a real inner-product space and $\|u_x\|\le1$ for $x>1$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §2 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-zeta-ne-zero-of-photon-double
+  - id: RH_Window_zeta_ne_zero_of_golden_fold
+    name: RH.Window.zeta_ne_zero_of_golden_fold
+    tier: Theorem
+    statement: >-
+      Golden fold: if $W_x(g)=\|A_x g\|^2-\|K_x(A_x g)\|^2$ for every level $x>1$ and window $g$, with $\|K_x v\|\le\varphi^{-1}\|v\|$ ($\varphi$ the golden ratio) for $x>1$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §2 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71; unit 11)"
+    receipts: []
+    blueprint: thm:rh-window-zeta-ne-zero-of-golden-fold

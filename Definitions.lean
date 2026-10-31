@@ -57,6 +57,8 @@ import Definitions.Def_RH_Thesis_Brandt167
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
+import Definitions.Def_RH_Thesis_WeilForm
+import Definitions.Def_RH_Thesis_Zeros
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_WeilParity_ArchIntegrable
 import Definitions.Def_RH_WeilParity_Conv
