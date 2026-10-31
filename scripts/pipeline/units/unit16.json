@@ -1,0 +1,485 @@
+{
+ "unit": "unit16",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Coordinator 2026-10-31 (Tom: \"lets start wiring it in please\", \"the connes stuff\", \"okay bring it in if it works\"): the Connes-Consani base case to 17/10 (band/Band.lean, intake 513c7672 after the recorded intake edit bb583e96 renaming its 15 non-ASCII declaration names to plain identifiers; a superset of connes_consani/Main.lean, which is not taken), the prolate layer (connes_consani/Prolate.lean, 1cc09dd0, after the recorded intake edit fec890bf scoping its FourierTransform open to section fourier) and the Theorem 1 skeleton (connes_consani/Skeleton.lean, 1cc09dd0, after the recorded docstring edit ca35340d and the recorded intake edit fec890bf putting `open scoped FourierTransform in` on the two declarations that use 𝓕). connes_consani/Open.lean is skipped (superseded). Nodes: Band = the coordinator's named list (photonFree_le_seventeen_tenths, photonFree_le_eight_fifths, photonFree_le_seven_fifths, photonFree_upto_1_4, exists_Qpre, poleMoment_Q, cosTransform_Q, cumulative_bathtub, step_bathtub, band_core, archKernel_zero_gt2, kappaq_le); Prolate and Skeleton = every theorem; plus, by rule J1 (unit 3: a lemma or theorem reached by two or more node solutions becomes a node, iterated to a fixed point), 23 promotions; every other declaration an inline helper (6 are reached by no node and are not carried: IsWindow.mono, Skel.cosTransform_zero, archKernel_ge_of_le, arch_nonneg_Q_of_band, numeric_cert2, photonFree_le_1_7_of_band). N1 = Skel.sonin_trace_identity (CC Theorem 7) and N2 = Skel.eps_form_bound (CC Theorem 11) are frozen as OPEN statements (wave 2: stubs at Gate A, no solution; gen.py runs with --wave 1); cc_inequality5, cc_theorem1_translated and photonFree_le_two_of_dominates are sealed as reductions whose solutions import the N1/N2 stubs. SoninDominatesEval is a Def (a Prop used as a hypothesis), not an open statement. One Def bundle per namespace (BandHyp is reached by no node and is not carried). The decide +kernel certificates are kept as they are (no native_decide). Statements frozen in their source namespaces (no rename); the frozen repository modules the sources use are imported as they are.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each copy compiles as it is (no source patch)",
+ "modules": [
+  {
+   "module": "Plans.Oct31.Prolate",
+   "file": "connes_consani/Prolate.lean",
+   "plan": "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean",
+   "plan_commit": "fec890b",
+   "section": "(namespace RH.Thesis.CC.Prolate)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "file": "connes_consani/Skeleton.lean",
+   "plan": "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean",
+   "plan_commit": "fec890b",
+   "section": "(namespace RH.Thesis.CC.Skel)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "file": "band/Band.lean",
+   "plan": "intake/raw/plans_2026-10-31/band/Band.lean",
+   "plan_commit": "bb583e9",
+   "section": "(namespaces RH.Thesis.CC and RH.Thesis.CC.Band)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Thesis_CC_Prolate": {
+   "decls": [
+    [
+     "Plans.Oct31.Prolate",
+     "RH.Thesis.CC.Prolate.prolateOp"
+    ],
+    [
+     "Plans.Oct31.Prolate",
+     "RH.Thesis.CC.Prolate.CS"
+    ],
+    [
+     "Plans.Oct31.Prolate",
+     "RH.Thesis.CC.Prolate.CS.mk"
+    ],
+    [
+     "Plans.Oct31.Prolate",
+     "RH.Thesis.CC.Prolate.CS.smooth"
+    ],
+    [
+     "Plans.Oct31.Prolate",
+     "RH.Thesis.CC.Prolate.CS.supp"
+    ]
+   ],
+   "why": "the prolate operator W_l and the structure CS (smooth, compactly supported test functions: its constructor and its two fields are listed so the closure maps them to this bundle) (Prolate.lean, namespace RH.Thesis.CC.Prolate); frozen with this unit"
+  },
+  "Def_RH_Thesis_CC_Skel": {
+   "decls": [
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.theta"
+    ],
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.IsSonin"
+    ],
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.sonTr"
+    ],
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.archPart"
+    ],
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.epsForm"
+    ],
+    [
+     "Plans.Oct31.Skeleton",
+     "RH.Thesis.CC.Skel.SoninDominatesEval"
+    ]
+   ],
+   "why": "the additive-line scaling action theta, Sonin's space IsSonin, the Sonin trace sonTr, the archimedean part archPart, the remainder form epsForm and the Prop SoninDominatesEval (Skeleton.lean, namespace RH.Thesis.CC.Skel); frozen with this unit"
+  },
+  "Def_RH_Thesis_CC": {
+   "decls": [
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.termK"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.t0"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Aint"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Bint"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.hsol"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.kappa"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.phis"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.kappa2"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.phi2"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.theta2"
+    ]
+   ],
+   "why": "the digamma-series term termK, the tail bound t0, the Q-reduction integrals Aint, Bint, hsol, and the certified bathtub nodes kappa, phis, kappa2, phi2, theta2 (Band.lean, namespace RH.Thesis.CC; BandHyp, reached by no node, is not carried); frozen with this unit"
+  },
+  "Def_RH_Thesis_CC_Band": {
+   "decls": [
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.cosPoly"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.gam"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.Dn"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.mom"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.qform"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.Lam"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.bco"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.cT"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.ppoly"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.bq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.cq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.gq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.LamQ"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.thetaq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.theta8"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.kappaq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.thetaq17"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.theta17"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.termKq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.sumKq"
+    ],
+    [
+     "Plans.Oct31.Band",
+     "RH.Thesis.CC.Band.phi17"
+    ]
+   ],
+   "why": "the Hilbert-Schmidt band bound's objects (cosPoly, gam, Dn, mom, qform, Lam, bco, cT, ppoly), their rational forms (bq, cq, gq, LamQ, termKq, sumKq) and the certified band/bathtub constants at levels 8/5 and 17/10 (thetaq, theta8, kappaq, thetaq17, theta17, phi17) (Band.lean, namespace RH.Thesis.CC.Band); frozen with this unit"
+  }
+ },
+ "open_statements": {
+  "RH.Thesis.CC.Skel.sonin_trace_identity": "N1: Connes-Consani's published Theorem 7 (Sonin trace identity, existence form), not yet formalized; frozen open (stub, no solution)",
+  "RH.Thesis.CC.Skel.eps_form_bound": "N2: Connes-Consani's published Theorem 11 (inequality (5), c < 17), not yet formalized; frozen open (stub, no solution)"
+ },
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.prolateOp_expand",
+   "rh": "RH.Thesis.CC.Prolate.prolateOp_expand"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.contDiff_cexp_mul",
+   "rh": "RH.Thesis.CC.Prolate.contDiff_cexp_mul"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.prolateOp_cexp",
+   "rh": "RH.Thesis.CC.Prolate.prolateOp_cexp"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.kernel_miracle",
+   "rh": "RH.Thesis.CC.Prolate.kernel_miracle"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.deriv_smooth",
+   "rh": "RH.Thesis.CC.Prolate.deriv_smooth"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.prolate_lagrange",
+   "rh": "RH.Thesis.CC.Prolate.prolate_lagrange"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.continuous_prolateOp",
+   "rh": "RH.Thesis.CC.Prolate.continuous_prolateOp"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.prolateOp_sym_interval",
+   "rh": "RH.Thesis.CC.Prolate.prolateOp_sym_interval"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.prolateOp_sym",
+   "rh": "RH.Thesis.CC.Prolate.prolateOp_sym"
+  },
+  {
+   "module": "Plans.Oct31.Prolate",
+   "src": "RH.Thesis.CC.Prolate.fourier_prolateOp",
+   "rh": "RH.Thesis.CC.Prolate.fourier_prolateOp"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.sonTr_nonneg",
+   "rh": "RH.Thesis.CC.Skel.sonTr_nonneg"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.isSonin_orth_time",
+   "rh": "RH.Thesis.CC.Skel.isSonin_orth_time"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.isSonin_orth_band",
+   "rh": "RH.Thesis.CC.Skel.isSonin_orth_band"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.sonin_trace_identity",
+   "rh": "RH.Thesis.CC.Skel.sonin_trace_identity",
+   "wave": 2
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.eps_form_bound",
+   "rh": "RH.Thesis.CC.Skel.eps_form_bound",
+   "wave": 2
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.cc_inequality5",
+   "rh": "RH.Thesis.CC.Skel.cc_inequality5"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.cc_theorem1_translated",
+   "rh": "RH.Thesis.CC.Skel.cc_theorem1_translated"
+  },
+  {
+   "module": "Plans.Oct31.Skeleton",
+   "src": "RH.Thesis.CC.Skel.photonFree_le_two_of_dominates",
+   "rh": "RH.Thesis.CC.Skel.photonFree_le_two_of_dominates"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.termK_nonneg",
+   "rh": "RH.Thesis.CC.termK_nonneg"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.re_inv_tail",
+   "rh": "RH.Thesis.CC.re_inv_tail"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.hasSum_arch",
+   "rh": "RH.Thesis.CC.hasSum_arch"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.hasSum_termK",
+   "rh": "RH.Thesis.CC.hasSum_termK"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.archKernel_ge_partial",
+   "rh": "RH.Thesis.CC.archKernel_ge_partial"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.hasSum_t0",
+   "rh": "RH.Thesis.CC.hasSum_t0"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.t0_ge",
+   "rh": "RH.Thesis.CC.t0_ge"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.sum_t0_ge",
+   "rh": "RH.Thesis.CC.sum_t0_ge"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.archKernel_zero_ge",
+   "rh": "RH.Thesis.CC.archKernel_zero_ge"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.step_bathtub",
+   "rh": "RH.Thesis.CC.step_bathtub"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.window_hasCompactSupport",
+   "rh": "RH.Thesis.CC.window_hasCompactSupport"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.integrable_mul_cont",
+   "rh": "RH.Thesis.CC.integrable_mul_cont"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.deriv_contDiff",
+   "rh": "RH.Thesis.CC.deriv_contDiff"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.cosTransform_Q",
+   "rh": "RH.Thesis.CC.cosTransform_Q"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.exists_Qpre",
+   "rh": "RH.Thesis.CC.exists_Qpre"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.poleMoment_Q",
+   "rh": "RH.Thesis.CC.poleMoment_Q"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.integral_sin_window",
+   "rh": "RH.Thesis.CC.integral_sin_window"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.fourier_window",
+   "rh": "RH.Thesis.CC.fourier_window"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.cosTransform_abs",
+   "rh": "RH.Thesis.CC.cosTransform_abs"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.fourier_sq_window",
+   "rh": "RH.Thesis.CC.fourier_sq_window"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.integrable_cosTransform_sq",
+   "rh": "RH.Thesis.CC.integrable_cosTransform_sq"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.plancherel_window",
+   "rh": "RH.Thesis.CC.plancherel_window"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.primeComb_eq_zero_of_lt_two",
+   "rh": "RH.Thesis.CC.primeComb_eq_zero_of_lt_two"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.photonFree_upto_1_4",
+   "rh": "RH.Thesis.CC.photonFree_upto_1_4"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.photonFree_le_seven_fifths",
+   "rh": "RH.Thesis.CC.photonFree_le_seven_fifths"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.archKernel_zero_gt2",
+   "rh": "RH.Thesis.CC.archKernel_zero_gt2"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.cumulative_bathtub",
+   "rh": "RH.Thesis.CC.cumulative_bathtub"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.Band.band_core",
+   "rh": "RH.Thesis.CC.Band.band_core"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.Band.cast_LamQ",
+   "rh": "RH.Thesis.CC.Band.cast_LamQ"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.Band.photonFree_le_eight_fifths",
+   "rh": "RH.Thesis.CC.Band.photonFree_le_eight_fifths"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.Band.kappaq_le",
+   "rh": "RH.Thesis.CC.Band.kappaq_le"
+  },
+  {
+   "module": "Plans.Oct31.Band",
+   "src": "RH.Thesis.CC.Band.photonFree_le_seventeen_tenths",
+   "rh": "RH.Thesis.CC.Band.photonFree_le_seventeen_tenths"
+  }
+ ]
+}

@@ -3005,3 +3005,371 @@ transfers:
     node: RH_Thesis_Base_photonFree_base
     stage: verified
     note: "unit 14 node (Tom 2026-10-31: \"seal it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=; no namespace renames); solution generated on node/unit14-kernel by scripts/pipeline/gen.py --units unit14 --solutions (plan kind on intake/raw/plans_2026-10-31: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_Base_photonFree_base.solution; 0 private inline helper(s); 3 node dependency(ies) imported as stubs; bundles []; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 6"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolateOp
+    node: def:Def_RH_Thesis_CC_Prolate
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.CS
+    node: def:Def_RH_Thesis_CC_Prolate
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.CS.mk
+    node: def:Def_RH_Thesis_CC_Prolate
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.CS.smooth
+    node: def:Def_RH_Thesis_CC_Prolate
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.CS.supp
+    node: def:Def_RH_Thesis_CC_Prolate
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.theta
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.IsSonin
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.sonTr
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.archPart
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.epsForm
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.SoninDominatesEval
+    node: def:Def_RH_Thesis_CC_Skel
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.termK
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.t0
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Aint
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Bint
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.hsol
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.kappa
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.phis
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.kappa2
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.phi2
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.theta2
+    node: def:Def_RH_Thesis_CC
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.cosPoly
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.gam
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.Dn
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.mom
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.qform
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.Lam
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.bco
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.cT
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.ppoly
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.bq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.cq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.gq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.LamQ
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.thetaq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.theta8
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.kappaq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.thetaq17
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.theta17
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.termKq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.sumKq
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.phi17
+    node: def:Def_RH_Thesis_CC_Band
+    stage: statement
+    note: "unit 16 Def bundle, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolateOp_expand
+    node: RH_Thesis_CC_Prolate_prolateOp_expand
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.contDiff_cexp_mul
+    node: RH_Thesis_CC_Prolate_contDiff_cexp_mul
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolateOp_cexp
+    node: RH_Thesis_CC_Prolate_prolateOp_cexp
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.kernel_miracle
+    node: RH_Thesis_CC_Prolate_kernel_miracle
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.deriv_smooth
+    node: RH_Thesis_CC_Prolate_deriv_smooth
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolate_lagrange
+    node: RH_Thesis_CC_Prolate_prolate_lagrange
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.continuous_prolateOp
+    node: RH_Thesis_CC_Prolate_continuous_prolateOp
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolateOp_sym_interval
+    node: RH_Thesis_CC_Prolate_prolateOp_sym_interval
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.prolateOp_sym
+    node: RH_Thesis_CC_Prolate_prolateOp_sym
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Prolate.lean@fec890b (namespace RH.Thesis.CC.Prolate) (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean) :: RH.Thesis.CC.Prolate.fourier_prolateOp
+    node: RH_Thesis_CC_Prolate_fourier_prolateOp
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.sonTr_nonneg
+    node: RH_Thesis_CC_Skel_sonTr_nonneg
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.isSonin_orth_time
+    node: RH_Thesis_CC_Skel_isSonin_orth_time
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.isSonin_orth_band
+    node: RH_Thesis_CC_Skel_isSonin_orth_band
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.sonin_trace_identity
+    node: RH_Thesis_CC_Skel_sonin_trace_identity
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; OPEN statement, no solution: N1: Connes-Consani's published Theorem 7 (Sonin trace identity, existence form), not yet formalized; frozen open (stub, no solution)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.eps_form_bound
+    node: RH_Thesis_CC_Skel_eps_form_bound
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; OPEN statement, no solution: N2: Connes-Consani's published Theorem 11 (inequality (5), c < 17), not yet formalized; frozen open (stub, no solution)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.cc_inequality5
+    node: RH_Thesis_CC_Skel_cc_inequality5
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.cc_theorem1_translated
+    node: RH_Thesis_CC_Skel_cc_theorem1_translated
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean@fec890b (namespace RH.Thesis.CC.Skel) (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean) :: RH.Thesis.CC.Skel.photonFree_le_two_of_dominates
+    node: RH_Thesis_CC_Skel_photonFree_le_two_of_dominates
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.termK_nonneg
+    node: RH_Thesis_CC_termK_nonneg
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.re_inv_tail
+    node: RH_Thesis_CC_re_inv_tail
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.hasSum_arch
+    node: RH_Thesis_CC_hasSum_arch
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.hasSum_termK
+    node: RH_Thesis_CC_hasSum_termK
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.archKernel_ge_partial
+    node: RH_Thesis_CC_archKernel_ge_partial
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.hasSum_t0
+    node: RH_Thesis_CC_hasSum_t0
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.t0_ge
+    node: RH_Thesis_CC_t0_ge
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.sum_t0_ge
+    node: RH_Thesis_CC_sum_t0_ge
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.archKernel_zero_ge
+    node: RH_Thesis_CC_archKernel_zero_ge
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.step_bathtub
+    node: RH_Thesis_CC_step_bathtub
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.window_hasCompactSupport
+    node: RH_Thesis_CC_window_hasCompactSupport
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.integrable_mul_cont
+    node: RH_Thesis_CC_integrable_mul_cont
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.deriv_contDiff
+    node: RH_Thesis_CC_deriv_contDiff
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.cosTransform_Q
+    node: RH_Thesis_CC_cosTransform_Q
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.exists_Qpre
+    node: RH_Thesis_CC_exists_Qpre
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.poleMoment_Q
+    node: RH_Thesis_CC_poleMoment_Q
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.integral_sin_window
+    node: RH_Thesis_CC_integral_sin_window
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.fourier_window
+    node: RH_Thesis_CC_fourier_window
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.cosTransform_abs
+    node: RH_Thesis_CC_cosTransform_abs
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.fourier_sq_window
+    node: RH_Thesis_CC_fourier_sq_window
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.integrable_cosTransform_sq
+    node: RH_Thesis_CC_integrable_cosTransform_sq
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.plancherel_window
+    node: RH_Thesis_CC_plancherel_window
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.primeComb_eq_zero_of_lt_two
+    node: RH_Thesis_CC_primeComb_eq_zero_of_lt_two
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.photonFree_upto_1_4
+    node: RH_Thesis_CC_photonFree_upto_1_4
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.photonFree_le_seven_fifths
+    node: RH_Thesis_CC_photonFree_le_seven_fifths
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.archKernel_zero_gt2
+    node: RH_Thesis_CC_archKernel_zero_gt2
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.cumulative_bathtub
+    node: RH_Thesis_CC_cumulative_bathtub
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.band_core
+    node: RH_Thesis_CC_Band_band_core
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.cast_LamQ
+    node: RH_Thesis_CC_Band_cast_LamQ
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.photonFree_le_eight_fifths
+    node: RH_Thesis_CC_Band_photonFree_le_eight_fifths
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.kappaq_le
+    node: RH_Thesis_CC_Band_kappaq_le
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"
+  - source: intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) (intake copy intake/raw/plans_2026-10-31/band/Band.lean) :: RH.Thesis.CC.Band.photonFree_le_seventeen_tenths
+    node: RH_Thesis_CC_Band_photonFree_le_seventeen_tenths
+    stage: statement
+    note: "unit 16 statement, frozen at Gate A (Tom 2026-10-31: \"lets start wiring it in please\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit16 --solutions --wave 1)"

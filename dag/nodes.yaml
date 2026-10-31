@@ -4346,3 +4346,403 @@ nodes:
     source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.photonFree_base @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
     receipts: []
     blueprint: thm:thesis-base-photonfree-base
+  - id: RH_Thesis_CC_Prolate_prolateOp_expand
+    name: RH.Thesis.CC.Prolate.prolateOp_expand
+    tier: Theorem
+    statement: >-
+      For $f\in C^\infty(\mathbb R,\mathbb C)$ the prolate operator expands as $W_lf(x)=(x^2-l^2)f''(x)+2xf'(x)+(2\pi lx)^2f(x)$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.prolateOp_expand @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-prolateop-expand
+  - id: RH_Thesis_CC_Prolate_contDiff_cexp_mul
+    name: RH.Thesis.CC.Prolate.contDiff_cexp_mul
+    tier: Theorem
+    statement: >-
+      For every $c\in\mathbb C$ the function $t\mapsto e^{ct}$ is $C^\infty$ on $\mathbb R$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.contDiff_cexp_mul @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-contdiff-cexp-mul
+  - id: RH_Thesis_CC_Prolate_prolateOp_cexp
+    name: RH.Thesis.CC.Prolate.prolateOp_cexp
+    tier: Theorem
+    statement: >-
+      On exponentials: $W_l(t\mapsto e^{ct})(x)=\bigl((x^2-l^2)c^2+2xc+(2\pi lx)^2\bigr)e^{cx}$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.prolateOp_cexp @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-prolateop-cexp
+  - id: RH_Thesis_CC_Prolate_kernel_miracle
+    name: RH.Thesis.CC.Prolate.kernel_miracle
+    tier: Theorem
+    statement: >-
+      The prolate operator applied to the Fourier kernel is symmetric in its two variables: $W_l\bigl(t\mapsto e^{-2\pi iyt}\bigr)(x)=W_l\bigl(t\mapsto e^{-2\pi ixt}\bigr)(y)$ for all $l,x,y$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.kernel_miracle @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-kernel-miracle
+  - id: RH_Thesis_CC_Prolate_deriv_smooth
+    name: RH.Thesis.CC.Prolate.deriv_smooth
+    tier: Theorem
+    statement: >-
+      The derivative of a $C^\infty$ function $\mathbb R\to\mathbb C$ is $C^\infty$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.deriv_smooth @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-deriv-smooth
+  - id: RH_Thesis_CC_Prolate_prolate_lagrange
+    name: RH.Thesis.CC.Prolate.prolate_lagrange
+    tier: Theorem
+    statement: >-
+      Lagrange identity: for $C^\infty$ functions $f,g$, the function $t\mapsto(l^2-t^2)\bigl(f'(t)g(t)-f(t)g'(t)\bigr)$ has derivative $-\bigl(W_lf(x)\,g(x)-f(x)\,W_lg(x)\bigr)$ at every $x$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.prolate_lagrange @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-prolate-lagrange
+  - id: RH_Thesis_CC_Prolate_continuous_prolateOp
+    name: RH.Thesis.CC.Prolate.continuous_prolateOp
+    tier: Theorem
+    statement: >-
+      For $C^\infty$ $f$ the function $W_lf$ is continuous.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.continuous_prolateOp @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-continuous-prolateop
+  - id: RH_Thesis_CC_Prolate_prolateOp_sym_interval
+    name: RH.Thesis.CC.Prolate.prolateOp_sym_interval
+    tier: Theorem
+    statement: >-
+      For $C^\infty$ $f,g$: $\int_{-l}^{l}W_lf\cdot g=\int_{-l}^{l}f\cdot W_lg$ (the prolate operator is symmetric on $[-l,l]$).
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.prolateOp_sym_interval @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-prolateop-sym-interval
+  - id: RH_Thesis_CC_Prolate_prolateOp_sym
+    name: RH.Thesis.CC.Prolate.prolateOp_sym
+    tier: Theorem
+    statement: >-
+      For $C^\infty$ $f$ with compact support and $C^\infty$ $g$: $\int_{\mathbb R}W_lf\cdot g=\int_{\mathbb R}f\cdot W_lg$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.prolateOp_sym @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-prolateop-sym
+  - id: RH_Thesis_CC_Prolate_fourier_prolateOp
+    name: RH.Thesis.CC.Prolate.fourier_prolateOp
+    tier: Theorem
+    statement: >-
+      For $f$ smooth with compact support ($\mathrm{CS}\,f$), the Fourier transform commutes with the prolate operator: $\mathcal F(W_lf)(y)=W_l(\mathcal Ff)(y)$ for every $y$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Prolate.lean (namespace RH.Thesis.CC.Prolate) :: RH.Thesis.CC.Prolate.fourier_prolateOp @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Prolate.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-prolate-fourier-prolateop
+  - id: RH_Thesis_CC_Skel_sonTr_nonneg
+    name: RH.Thesis.CC.Skel.sonTr_nonneg
+    tier: Theorem
+    statement: >-
+      The Sonin trace, read as a real number ($\infty\mapsto0$), is non-negative: $0\le\mathrm{sonTr}(g)$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.sonTr_nonneg @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-sontr-nonneg
+  - id: RH_Thesis_CC_Skel_isSonin_orth_time
+    name: RH.Thesis.CC.Skel.isSonin_orth_time
+    tier: Theorem
+    statement: >-
+      A Sonin function $\xi$ at cutoff $l$ is $L^2$-orthogonal to every Schwartz function $\eta$ vanishing outside $[-l,l]$: $\int\langle\eta(x),\xi(x)\rangle\,dx=0$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.isSonin_orth_time @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-issonin-orth-time
+  - id: RH_Thesis_CC_Skel_isSonin_orth_band
+    name: RH.Thesis.CC.Skel.isSonin_orth_band
+    tier: Theorem
+    statement: >-
+      A Sonin function $\xi$ at cutoff $l$ is $L^2$-orthogonal to every Schwartz function $\eta$ whose Fourier transform vanishes outside $[-l,l]$: $\int\langle\eta(x),\xi(x)\rangle\,dx=0$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.isSonin_orth_band @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-issonin-orth-band
+  - id: RH_Thesis_CC_Skel_sonin_trace_identity
+    name: RH.Thesis.CC.Skel.sonin_trace_identity
+    tier: Theorem
+    statement: >-
+      \textbf{Open (N1): Connes--Consani's published Theorem 7, not yet formalized.} There is a continuous even $\varepsilon:\mathbb R\to\mathbb R$ such that for every level $1<x\le2$ and every photon-free window $g$ of level $x$ the Sonin trace is finite and $\mathrm{sonTr}(g)=\mathrm{archPart}(g)+\int A_g\,\varepsilon$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.sonin_trace_identity @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-sonin-trace-identity
+  - id: RH_Thesis_CC_Skel_eps_form_bound
+    name: RH.Thesis.CC.Skel.eps_form_bound
+    tier: Theorem
+    statement: >-
+      \textbf{Open (N2): Connes--Consani's published Theorem 11 (inequality (5)), not yet formalized.} If a continuous even $\varepsilon$ satisfies the identity of N1, then for every level $1<x\le2$ and every photon-free window $g$ of level $x$: $\int A_g\,\varepsilon\le17\bigl(\int g\bigr)^2$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.eps_form_bound @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-eps-form-bound
+  - id: RH_Thesis_CC_Skel_cc_inequality5
+    name: RH.Thesis.CC.Skel.cc_inequality5
+    tier: Theorem
+    statement: >-
+      Connes--Consani inequality (5), translated (a reduction to the open statements N1 and N2): for $1<x\le2$ and every photon-free window $g$ of level $x$, $\mathrm{sonTr}(g)-17\bigl(\int g\bigr)^2\le\mathrm{weilForm}(x,g)$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.cc_inequality5 @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-cc-inequality5
+  - id: RH_Thesis_CC_Skel_cc_theorem1_translated
+    name: RH.Thesis.CC.Skel.cc_theorem1_translated
+    tier: Theorem
+    statement: >-
+      Connes--Consani Theorem 1, translated (a reduction to the open statements N1 and N2, CC's published Theorems 7 and 11): for $1<x\le2$ and every photon-free window $g$ of level $x$ with $\int g=0$ (the hyperplane $\hat g(0)=0$ only), $0\le\mathrm{weilForm}(x,g)$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.cc_theorem1_translated @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-cc-theorem1-translated
+  - id: RH_Thesis_CC_Skel_photonFree_le_two_of_dominates
+    name: RH.Thesis.CC.Skel.photonFree_le_two_of_dominates
+    tier: Theorem
+    statement: >-
+      Under the hypothesis SoninDominatesEval ($17(\int g)^2\le\mathrm{sonTr}(g)$ on photon-free windows of level $\le2$, not known to hold), and through N1 and N2: $0\le\mathrm{weilForm}(x,g)$ for every $1<x\le2$ and every photon-free window $g$ of level $x$.
+    source: "intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean (namespace RH.Thesis.CC.Skel) :: RH.Thesis.CC.Skel.photonFree_le_two_of_dominates @ fec890b (intake copy intake/raw/plans_2026-10-31/connes_consani/Skeleton.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-photonfree-le-two-of-dominates
+  - id: RH_Thesis_CC_termK_nonneg
+    name: RH.Thesis.CC.termK_nonneg
+    tier: Theorem
+    statement: >-
+      Each Lorentzian tail term is non-negative: $0\le\mathrm{termK}(n,\tau)=\frac1{n+1/4}-\frac{n+1/4}{(n+1/4)^2+(\tau/2)^2}$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.termK_nonneg @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-termk-nonneg
+  - id: RH_Thesis_CC_re_inv_tail
+    name: RH.Thesis.CC.re_inv_tail
+    tier: Theorem
+    statement: >-
+      $\operatorname{Re}\bigl(1/4+i\tau/2+n\bigr)^{-1}=\dfrac{n+1/4}{(n+1/4)^2+(\tau/2)^2}$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.re_inv_tail @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-re-inv-tail
+  - id: RH_Thesis_CC_hasSum_arch
+    name: RH.Thesis.CC.hasSum_arch
+    tier: Theorem
+    statement: >-
+      The series $\sum_{n\ge0}\Bigl(\frac1{n+1}-\frac{n+1/4}{(n+1/4)^2+(\tau/2)^2}\Bigr)$ sums to $k(\tau)+\log\pi+\gamma$, where $k$ is the archimedean kernel.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.hasSum_arch @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-hassum-arch
+  - id: RH_Thesis_CC_hasSum_termK
+    name: RH.Thesis.CC.hasSum_termK
+    tier: Theorem
+    statement: >-
+      $\sum_{n\ge0}\mathrm{termK}(n,\tau)=k(\tau)-k(0)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.hasSum_termK @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-hassum-termk
+  - id: RH_Thesis_CC_archKernel_ge_partial
+    name: RH.Thesis.CC.archKernel_ge_partial
+    tier: Theorem
+    statement: >-
+      For every $\tau$ and $N$: $k(0)+\sum_{n<N}\mathrm{termK}(n,\tau)\le k(\tau)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.archKernel_ge_partial @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-archkernel-ge-partial
+  - id: RH_Thesis_CC_hasSum_t0
+    name: RH.Thesis.CC.hasSum_t0
+    tier: Theorem
+    statement: >-
+      $\sum_{n\ge0}t_0(n)=k(0)+\log\pi+\gamma$, where $t_0(n)=\frac1{n+1}-\frac1{n+1/4}$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.hasSum_t0 @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-hassum-t0
+  - id: RH_Thesis_CC_t0_ge
+    name: RH.Thesis.CC.t0_ge
+    tier: Theorem
+    statement: >-
+      For $M\ge1$: $t_0(M)\ge-\frac34\Bigl(\frac1{M-1/8}-\frac1{M+1-1/8}\Bigr)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.t0_ge @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-t0-ge
+  - id: RH_Thesis_CC_sum_t0_ge
+    name: RH.Thesis.CC.sum_t0_ge
+    tier: Theorem
+    statement: >-
+      For $1\le N\le M$: $\sum_{n<N}t_0(n)-\frac34\Bigl(\frac1{N-1/8}-\frac1{M-1/8}\Bigr)\le\sum_{n<M}t_0(n)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.sum_t0_ge @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-sum-t0-ge
+  - id: RH_Thesis_CC_archKernel_zero_ge
+    name: RH.Thesis.CC.archKernel_zero_ge
+    tier: Theorem
+    statement: >-
+      For $N\ge1$: $\sum_{n<N}t_0(n)-\frac{3/4}{N-1/8}\le k(0)+\log\pi+\gamma$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.archKernel_zero_ge @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-archkernel-zero-ge
+  - id: RH_Thesis_CC_step_bathtub
+    name: RH.Thesis.CC.step_bathtub
+    tier: Theorem
+    statement: >-
+      Step-function bathtub inequality: if $0\le e\le E$, $e$ and $We$ are integrable on $(0,\infty)$, $W\ge\varphi_j$ on the cell $(j\delta,(j+1)\delta]$ for $j<J$, $W\ge\varphi_J$ beyond $J\delta$, and $\varphi_j\le\varphi_J$ for $j<J$, then $\varphi_J\int_0^\infty e-E\delta\sum_{j<J}(\varphi_J-\varphi_j)\le\int_0^\infty We$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.step_bathtub @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-step-bathtub
+  - id: RH_Thesis_CC_window_hasCompactSupport
+    name: RH.Thesis.CC.window_hasCompactSupport
+    tier: Theorem
+    statement: >-
+      A window of any level has compact support.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.window_hasCompactSupport @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-window-hascompactsupport
+  - id: RH_Thesis_CC_integrable_mul_cont
+    name: RH.Thesis.CC.integrable_mul_cont
+    tier: Theorem
+    statement: >-
+      If $g$ is a window and $f$ is continuous, then $w\mapsto g(w)f(w)$ is integrable.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.integrable_mul_cont @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-integrable-mul-cont
+  - id: RH_Thesis_CC_deriv_contDiff
+    name: RH.Thesis.CC.deriv_contDiff
+    tier: Theorem
+    statement: >-
+      The derivative of a $C^\infty$ function $\mathbb R\to\mathbb R$ is $C^\infty$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.deriv_contDiff @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-deriv-contdiff
+  - id: RH_Thesis_CC_cosTransform_Q
+    name: RH.Thesis.CC.cosTransform_Q
+    tier: Theorem
+    statement: >-
+      For $h$ smooth with compact support: the cosine transform of $h/4-h''$ is $(\tau^2+1/4)\,\hat h(\tau)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.cosTransform_Q @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-costransform-q
+  - id: RH_Thesis_CC_exists_Qpre
+    name: RH.Thesis.CC.exists_Qpre
+    tier: Theorem
+    statement: >-
+      Connes--Consani $Q$-reduction: for $x>1$, every photon-free window $g$ of level $x$ is $g=h/4-h''$ for some window $h$ of the same level.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.exists_Qpre @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-exists-qpre
+  - id: RH_Thesis_CC_poleMoment_Q
+    name: RH.Thesis.CC.poleMoment_Q
+    tier: Theorem
+    statement: >-
+      For $h$ smooth with compact support, $h/4-h''$ is photon-free: $\int(h/4-h'')(w)e^{-w/2}\,dw=0$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.poleMoment_Q @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-polemoment-q
+  - id: RH_Thesis_CC_integral_sin_window
+    name: RH.Thesis.CC.integral_sin_window
+    tier: Theorem
+    statement: >-
+      For a window $g$ (even) and every $c$: $\int g(w)\sin(cw)\,dw=0$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.integral_sin_window @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-integral-sin-window
+  - id: RH_Thesis_CC_fourier_window
+    name: RH.Thesis.CC.fourier_window
+    tier: Theorem
+    statement: >-
+      For a window $g$: $\mathcal F(g)(\xi)=\hat g(2\pi\xi)$, the cosine transform at $2\pi\xi$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.fourier_window @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-fourier-window
+  - id: RH_Thesis_CC_cosTransform_abs
+    name: RH.Thesis.CC.cosTransform_abs
+    tier: Theorem
+    statement: >-
+      The cosine transform is even: $\hat g(|\tau|)=\hat g(\tau)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.cosTransform_abs @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-costransform-abs
+  - id: RH_Thesis_CC_fourier_sq_window
+    name: RH.Thesis.CC.fourier_sq_window
+    tier: Theorem
+    statement: >-
+      A window $g$ is (the restriction of) a Schwartz function, and $|\mathcal F(g)(\xi)|^2=\hat g(2\pi\xi)^2$ for all $\xi$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.fourier_sq_window @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-fourier-sq-window
+  - id: RH_Thesis_CC_integrable_cosTransform_sq
+    name: RH.Thesis.CC.integrable_cosTransform_sq
+    tier: Theorem
+    statement: >-
+      For a window $g$ the function $\tau\mapsto\hat g(\tau)^2$ is integrable on $\mathbb R$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.integrable_cosTransform_sq @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-integrable-costransform-sq
+  - id: RH_Thesis_CC_plancherel_window
+    name: RH.Thesis.CC.plancherel_window
+    tier: Theorem
+    statement: >-
+      Plancherel for windows: $\int_0^\infty\hat g(\tau)^2\,d\tau=\pi\int g^2$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.plancherel_window @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-plancherel-window
+  - id: RH_Thesis_CC_primeComb_eq_zero_of_lt_two
+    name: RH.Thesis.CC.primeComb_eq_zero_of_lt_two
+    tier: Theorem
+    statement: >-
+      For $1<x<2$ and every $g$, the prime term vanishes: $\mathrm{primeComb}(x,g)=0$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.primeComb_eq_zero_of_lt_two @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-primecomb-eq-zero-of-lt-two
+  - id: RH_Thesis_CC_photonFree_upto_1_4
+    name: RH.Thesis.CC.photonFree_upto_1_4
+    tier: Theorem
+    statement: >-
+      For $x>1$ with $\log x\le0.337$ and every photon-free window $g$ of level $x$: $0\le\mathrm{weilForm}(x,g)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.photonFree_upto_1_4 @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-photonfree-upto-1-4
+  - id: RH_Thesis_CC_photonFree_le_seven_fifths
+    name: RH.Thesis.CC.photonFree_le_seven_fifths
+    tier: Theorem
+    statement: >-
+      Photon-free positivity at every level $1<x\le7/5$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.photonFree_le_seven_fifths @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-photonfree-le-seven-fifths
+  - id: RH_Thesis_CC_archKernel_zero_gt2
+    name: RH.Thesis.CC.archKernel_zero_gt2
+    tier: Theorem
+    statement: >-
+      $k(0)>-5.39$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.archKernel_zero_gt2 @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-archkernel-zero-gt2
+  - id: RH_Thesis_CC_cumulative_bathtub
+    name: RH.Thesis.CC.cumulative_bathtub
+    tier: Theorem
+    statement: >-
+      Cumulative (band-limited) bathtub inequality: if $e\ge0$ with $\int_0^\infty e=T$, $e$ and $We$ integrable on $(0,\infty)$, $W\ge\varphi_j$ on the cell $(j\delta,(j+1)\delta]$ for $j<J$, $W\ge\varphi_J$ beyond $J\delta$, and $\int_{(0,j\delta]}e\le\theta_jT$ for $1\le j\le J$, then $\varphi_JT+\sum_{i<J}\min(0,\varphi_i-\varphi_{i+1})\theta_{i+1}T\le\int_0^\infty We$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.cumulative_bathtub @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-cumulative-bathtub
+  - id: RH_Thesis_CC_Band_band_core
+    name: RH.Thesis.CC.Band.band_core
+    tier: Theorem
+    statement: >-
+      Band concentration via a Hilbert--Schmidt bound with a degree-$2M$ Taylor kernel: if $h$ is continuous and vanishes for $|w|>a\ge0$, $T\ge0$, $aT\le M$, $2(aT)^{2M}/(2M)!\le1$, $\hat h^2$ is integrable on $(0,T]$, and $\Lambda(a,M,c_T)\le s^2$ with $s\ge0$, then $\int_{(0,T]}\hat h^2\le\bigl(\int h^2\bigr)\bigl(s+6aT\cdot2(aT)^{2M}/(2M)!\bigr)$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.band_core @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-band-band-core
+  - id: RH_Thesis_CC_Band_cast_LamQ
+    name: RH.Thesis.CC.Band.cast_LamQ
+    tier: Theorem
+    statement: >-
+      The rational Hilbert--Schmidt quantity casts to the real one: $\mathrm{LamQ}(a,M,T)=\Lambda(a,M,c_T)$ for rational $a,T$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.cast_LamQ @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-band-cast-lamq
+  - id: RH_Thesis_CC_Band_photonFree_le_eight_fifths
+    name: RH.Thesis.CC.Band.photonFree_le_eight_fifths
+    tier: Theorem
+    statement: >-
+      Photon-free positivity at every level $1<x\le8/5$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.photonFree_le_eight_fifths @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-band-photonfree-le-eight-fifths
+  - id: RH_Thesis_CC_Band_kappaq_le
+    name: RH.Thesis.CC.Band.kappaq_le
+    tier: Theorem
+    statement: >-
+      The certified rational nodes bound the archimedean kernel from below: $\kappa_j\le k(j/2)$ for $j\le24$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.kappaq_le @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-band-kappaq-le
+  - id: RH_Thesis_CC_Band_photonFree_le_seventeen_tenths
+    name: RH.Thesis.CC.Band.photonFree_le_seventeen_tenths
+    tier: Theorem
+    statement: >-
+      Photon-free positivity at every level $1<x\le17/10$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+    source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.photonFree_le_seventeen_tenths @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
+    receipts: []
+    blueprint: thm:thesis-cc-band-photonfree-le-seventeen-tenths
