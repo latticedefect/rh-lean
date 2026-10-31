@@ -69,6 +69,11 @@ N = {
  'Edge': ("edge K-Bessel k_nu\n((x/2)^nu k_nu -> Gamma(nu))", ''),
  'ZetaLowStrip': ("zeta < 0 on (0,1)\n(no exceptional real zero)", ''),
  'Hodge167': ("W-odd part = golden pair at 167\n(twisted form -12 I; index ~ p/24)", ''),
+
+ 'Unit10': ("thesis Frobenius charpoly, photon operator,\nheight Gram (unit 10, sealed 2026-10-30)", ''),
+ 'BandBase': ("band base x <= 2.99: hdelta, hS proved;\nhM open (margin 2.5e-8)", ''),
+ 'LowRung': ("prime-free rung x < 2: hM margin\n0.06 at 1.5, 1e-3 at 1.99", ''),
+ 'SharpGap': ("strict Polya gap Var/8 < E on every window\n(thesis: <=> RH)", ''),
 }
 # rows: n, from, to, type, text(<=12 words), where, edgelabel suffix
 R = [
@@ -158,6 +163,13 @@ R = [
 (68,'Golden','Fricke','N',"root number eps (-1 at 107,167,191) not separated by residue, unit norm or field","receipt 2026-10-29_phi_spiral (Parts 2-3)"),
 (69,'Golden','WindowForm','C',"golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199","receipt 2026-10-29_golden_cone"),
 (70,'WindowForm','KappaOne','N',"no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle","receipt 2026-10-29_flow_entropy"),
+(71,'Unit10','PencilPoly','T',"Frobenius companion satisfies the pencil; Tr F^k = Dickson power sums; Newton identity = log-derivative of the Euler factor","RH_Thesis_FrobeniusTrace_* (sealed, unit 10)"),
+(72,'Unit10','Pole','T',"Hecke operator's photon eigenvalue = (1-N^-s)(1-N^1-s) zeta(s) zeta(s-1), Re s > 2","RH_Thesis_HeckeLOperator_heckeL_photon_zeta (sealed, unit 10)"),
+(73,'Unit10','HSP','C',"height Gram <T_m v, T_n v> >= 0, one square on eigenlines (Rosati/Neron-Tate shape); finite level only","RH_Thesis_DeBruijnBudget_heightGram_* (sealed, unit 10)"),
+(74,'SharpGap','RH','T',"strict Polya gap on every window gives RH (octant close); the gap <=> RH","thesis OctantClose, sharpGap_iff_rh (intake, trio)"),
+(75,'WeilRect','SharpGap','C',"the same Weil positivity in Polya coordinates: weilForm(Phi f) = E - Var/8","thesis weilForm_eq_energy_sub_variance (intake)"),
+(76,'BandBase','WeilRect','P',"unconditional Weil positivity up to x = 2.99 needs hM (10-digit certificate); hdelta, hS proved","plan 2026-10-30_band_base; receipt 2026-10-30_band_sweep (MIXED)"),
+(77,'LowRung','WeilRect','P',"prime-free rung: hM margin 0.06 at x0 = 1.5 (Lean-sized), 1e-3 at 1.99; not on the leaf's path","receipt 2026-10-30_rung_x2 (POS)"),
 ]
 OPEN = ('DualRemainder','PosRemainder')
 sty = {'X':('#2b6cb0','dashed','1.6'),'T':('black','solid','1.6'),'C':('gray55','solid','1.6'),'P':('black','dashed','1.4'),
@@ -177,7 +189,7 @@ CL = {
  'photon target (OpenAI) and the pencil polynomial': ['PhotonTarget','Leta0','PencilPoly','LevelDet','EichlerSelberg','LeeYang'],
  'archimedean side': ['ArchWeight','RS','Throat','HeatMellin'],
  'probe, golden, de Bruijn-Newman': ['Golden','Probe','ThetaStar','DBN'],
- 'zeta itself: Weil, HSP, Deep RH (2026-10-29/30)': ['ZetaXi','WeilRect','HSP','Transport','Walk','EulerDoor','DeepRHchi','DeepRHzeta','Edge','ZetaLowStrip','Hodge167'],
+ 'zeta itself: Weil, HSP, Deep RH (2026-10-29/30)': ['ZetaXi','WeilRect','HSP','Transport','Walk','EulerDoor','DeepRHchi','DeepRHzeta','Edge','ZetaLowStrip','Hodge167','Unit10','BandBase','LowRung','SharpGap'],
  'to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)': ['Front','WardId','GrossW','Krein7','JointLimit','Six'],
 }
 inCl={k for v in CL.values() for k in v}

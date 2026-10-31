@@ -91,21 +91,28 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 | 68 | golden / pentagonal / quasicrystal | Fricke / Atkin-Lehner | N | root number eps (-1 at 107,167,191) not separated by residue, unit norm or field | receipt 2026-10-29_phi_spiral (Parts 2-3) |
 | 69 | golden / pentagonal / quasicrystal | window form Q = arch - comb | C | golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199 | receipt 2026-10-29_golden_cone |
 | 70 | window form Q = arch - comb | KappaOne (ghosted form, <= 1 | N | no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle | receipt 2026-10-29_flow_entropy |
+| 71 | thesis Frobenius charpoly, photon operator, | pencil polynomial 1 - t x + n x^2 | T | Frobenius companion satisfies the pencil; Tr F^k = Dickson power sums; Newton identity = log-derivative of the Euler factor | RH_Thesis_FrobeniusTrace_* (sealed, unit 10) |
+| 72 | thesis Frobenius charpoly, photon operator, | the pole of zeta(s)zeta(s-1) | T | Hecke operator's photon eigenvalue = (1-N^-s)(1-N^1-s) zeta(s) zeta(s-1), Re s > 2 | RH_Thesis_HeckeLOperator_heckeL_photon_zeta (sealed, unit 10) |
+| 73 | thesis Frobenius charpoly, photon operator, | self-adjoint A >= 1/4 | C | height Gram <T_m v, T_n v> >= 0, one square on eigenlines (Rosati/Neron-Tate shape); finite level only | RH_Thesis_DeBruijnBudget_heightGram_* (sealed, unit 10) |
+| 74 | strict Polya gap Var/8 < E on every window | RH | T | strict Polya gap on every window gives RH (octant close); the gap <=> RH | thesis OctantClose, sharpGap_iff_rh (intake, trio) |
+| 75 | Weil's criterion on rectangles | strict Polya gap Var/8 < E on every window | C | the same Weil positivity in Polya coordinates: weilForm(Phi f) = E - Var/8 | thesis weilForm_eq_energy_sub_variance (intake) |
+| 76 | band base x <= 2.99: hdelta, hS proved; | Weil's criterion on rectangles | P | unconditional Weil positivity up to x = 2.99 needs hM (10-digit certificate); hdelta, hS proved | plan 2026-10-30_band_base; receipt 2026-10-30_band_sweep (MIXED) |
+| 77 | prime-free rung x < 2: hM margin | Weil's criterion on rectangles | P | prime-free rung: hM margin 0.06 at x0 = 1.5 (Lean-sized), 1e-3 at 1.99; not on the leaf's path | receipt 2026-10-30_rung_x2 (POS) |
 | 6 (open) | the level's dual remainder 1 + R(2-s) | remainder positive on every window, uniform in p (archimedean transfer W1) | OPEN | the connection not established; refuted in dual-remainder form at p = 5003 | LIVE_PROOF.md 7.14 closing paragraph; section 8, 2026-10-25 dual_remainder; compute/receipts/2026-10-25_dual_remainder |
 
 ## Count of edges by type
 
 | type | edges | rows (by the type drawn) |
 |---|---|---|
-| T proved in Lean | 41 | 38 |
-| C Sage measurement, receipt | 14 | 14 |
-| P derivation / prose | 3 | 3 |
+| T proved in Lean | 44 | 41 |
+| C Sage measurement, receipt | 16 | 16 |
+| P derivation / prose | 5 | 5 |
 | N tested negative | 15 | 14 |
 | S Lean with a sorry | 1 | 1 |
 | OPEN (thick red, not a table row) | 1 | 0 |
-| total | 86 | 81 |
+| total | 93 | 88 |
 
-The 47 table rows draw as 85 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
+The 47 table rows draw as 92 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
 
 ## Nodes marked as restatements (RH-equivalent in disguise)
 

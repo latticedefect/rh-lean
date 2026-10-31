@@ -78,6 +78,10 @@ subgraph cluster_8 { label="zeta itself: Weil, HSP, Deep RH (2026-10-29/30)"; fo
 "Edge" [label="edge K-Bessel k_nu\n((x/2)^nu k_nu -> Gamma(nu))"];
 "ZetaLowStrip" [label="zeta < 0 on (0,1)\n(no exceptional real zero)"];
 "Hodge167" [label="W-odd part = golden pair at 167\n(twisted form -12 I; index ~ p/24)"];
+"Unit10" [label="thesis Frobenius charpoly, photon operator,\nheight Gram (unit 10, sealed 2026-10-30)"];
+"BandBase" [label="band base x <= 2.99: hdelta, hS proved;\nhM open (margin 2.5e-8)"];
+"LowRung" [label="prime-free rung x < 2: hM margin\n0.06 at 1.5, 1e-3 at 1.99"];
+"SharpGap" [label="strict Polya gap Var/8 < E on every window\n(thesis: <=> RH)"];
 }
 subgraph cluster_9 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)"; fontsize=14; fontcolor="gray30"; color="gray70"; style="rounded"; margin=14;
 "Front" [label="the front: height below which the\nlevel's zeros are L(eta)'s (5.2, 10.5, >20)\nlaw in p: NOT WRITTEN"];
@@ -172,6 +176,13 @@ subgraph cluster_9 { label="to explore (proposed 2026-10-26, LIVE_PROOF 0.4; not
 "Golden" -> "Fricke" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 68 ", tooltip="root number eps (-1 at 107,167,191) not separated by residue, unit norm or field"];
 "Golden" -> "WindowForm" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 69 ", tooltip="golden Weil element totally positive at every level (X <= 100), a sum of 3 squares in Z[phi]; near the cone boundary at 23,67,199"];
 "WindowForm" -> "KappaOne" [color="red", style=dotted, penwidth=2.0, fontcolor="red", label=" 70 ", tooltip="no flow in X: Q^(X) is a step function (contour shift); no entropy or maximum principle"];
+"Unit10" -> "PencilPoly" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 71 ", tooltip="Frobenius companion satisfies the pencil; Tr F^k = Dickson power sums; Newton identity = log-derivative of the Euler factor"];
+"Unit10" -> "Pole" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 72 ", tooltip="Hecke operator's photon eigenvalue = (1-N^-s)(1-N^1-s) zeta(s) zeta(s-1), Re s > 2"];
+"Unit10" -> "HSP" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 73 ", tooltip="height Gram <T_m v, T_n v> >= 0, one square on eigenlines (Rosati/Neron-Tate shape); finite level only"];
+"SharpGap" -> "RH" [color="black", style=solid, penwidth=1.6, fontcolor="black", label=" 74 ", tooltip="strict Polya gap on every window gives RH (octant close); the gap <=> RH"];
+"WeilRect" -> "SharpGap" [color="gray55", style=solid, penwidth=1.6, fontcolor="gray35", label=" 75 ", tooltip="the same Weil positivity in Polya coordinates: weilForm(Phi f) = E - Var/8"];
+"BandBase" -> "WeilRect" [color="black", style=dashed, penwidth=1.4, fontcolor="black", label=" 76 ", tooltip="unconditional Weil positivity up to x = 2.99 needs hM (10-digit certificate); hdelta, hS proved"];
+"LowRung" -> "WeilRect" [color="black", style=dashed, penwidth=1.4, fontcolor="black", label=" 77 ", tooltip="prime-free rung: hM margin 0.06 at x0 = 1.5 (Lean-sized), 1e-3 at 1.99; not on the leaf's path"];
 "PosRemainder" -> "WindowForm" [style=invis];
 "DualRemainder" -> "PosRemainder" [color="red", penwidth=7, arrowsize=1.4, fontcolor="red", fontsize=13, label="6 => (OPEN)\nOPEN: refuted in the dual-remainder form\nat p = 5003 (receipt 2026-10-25);\nstrip-restricted form = the pinning\n(restatement)"];
 Legend [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="2" CELLPADDING="3" BGCOLOR="white">

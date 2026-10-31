@@ -16,6 +16,44 @@ The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repositor
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A
 (statements, blind read-back, Tom's merge) and Gate B (one generated solution per node, Tom's merge, `sealed/` tag).
 
+### 0.0 Where it stands (2026-10-30, after the review Tom asked for: "step back and reevaluate", "go back through the graph and the proof path")
+
+**The root and its one open input.** `RH.riemann_hypothesis` ← `RH.riemann_hypothesis_of_zeta_ne_zero` (sealed) ←
+`RH.zeta_ne_zero_of_half_lt_re` (OPEN, tier Conjecture). `lake build FinalCheck` prints
+`[propext, sorryAx, Classical.choice, Quot.sound]`; the `sorryAx` is that leaf and nothing else.
+
+**Every route into the leaf is sealed as a door, and every door's hypothesis is RH-strength** (each proves the leaf from
+one hypothesis; none of those hypotheses is proved anywhere in the corpus):
+| door (sealed unless noted) | hypothesis | why it is RH-strength |
+|---|---|---|
+| `RH.Shot.zeta_ne_zero_of_weil_positivity` (unit 9) | Weil positivity on rectangles | `hpos_iff_onLine` (sealed): ⟺ zeros on the line there |
+| `RH.Shot.zeta_ne_zero_of_HSP`, `_of_transport` (unit 9) | a self-adjoint A ≥ 1/4 realising the zeros / a norm limit of such | Hilbert–Pólya |
+| pole-corrected Deep RH door (plan `2026-10-30_deeprh_doors` §2; compiled, not frozen) | `∏(1−p^{−s})·exp(∫ kernel)` converges on Re s > 1/2 | ⟺ π(x) = li(x) + O(x^{1/2+ε}) (von Koch) |
+| the Euler-product doors (unit 9) | the plain partial products converge | **vacuous**: hypothesis false (§8 2026-10-30) |
+| the thesis's octant close (`OctantClose`, intake, trio) | strict Pólya gap `Var/8 < E` on every window | `sharpGap_iff_rh` (thesis) |
+| the thesis's window lift (`rh_of_golden_windowLiftEstimates`, intake) | `energy_tendsto`, `norm_tendsto` | reduces to the same gap |
+| the thesis's band route (`rh_of_band_299_and_step`, intake) | base (`hM`, `hδ`, `hS`) + `StepCondition` at every rung | the step is Weil positivity with all primes |
+
+**The one missing statement, in its plainest forms:** Weil positivity for ζ at every level — equivalently `Var/8 ≤ E` on
+every window (Pólya coordinates), equivalently the √x prime error. The finite levels (Brandt, Ihara, Rosati/height Gram,
+golden ℤ[φ]) are positive at each level and do not carry the positivity to the limit (§8: photon_limit, deep_bridge,
+brandt_sos, flow_entropy).
+
+**What is sealed besides the doors** (472 statements: 278 `sealed/` tags, 193 open; none of the library is on the leaf's
+path): units 1–3, 6, 9 (closing shot, walk angle, golden closure), 10 (the thesis's Frobenius charpoly, ζ(s)ζ(s−1) as the
+Hecke operator's photon eigenvalue, the height Gram; 2026-10-30). Open statements: the leaf, `RH.Golden.goldenRH`, and the
+≈ 190 frozen unit-8 library statements awaiting Gate B (Tom's option choice); unit 7 is at Gate A.
+
+**The unconditional low end (2026-10-30, not on the leaf's path).** Weil positivity for small levels: the thesis has every
+window at `x < 1.19`. Today: `archKernel 45 > √2·log 2 + 1/4` and the band base's `hδ`, `hS` proved (plan
+`2026-10-30_band_base`, pure trio); the base's `hM` is the binding condition — margin `≈ 2.5e−8` at `x₀ = 2.99` (MIXED,
+receipt band_sweep), `0.06` at `x₀ = 1.5`, `1e−3` at `1.99` (POS, receipt rung_x2). A Lean `hM` is realistic at 1.5,
+plausible at 1.99. Past `x = 2` the primes enter, and the width step above any base is RH-strength.
+
+**Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
+specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
+(rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
+
 ### 0.1 What stands (main @ 21c4252 + node/unit2-helpers, 2026-10-25)
 
 Two connected components; picture in `dag/graphs/dag.svg` (regenerated from the Lean by `scripts/dag-dot.py`).
