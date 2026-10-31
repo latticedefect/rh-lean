@@ -39,6 +39,17 @@ The OAI docstring lists "λ < √2: PROVEN [Connes–Consani 2021]" for Lemma L 
 functions on [λ⁻¹, λ]). In this repository's coordinates λ² = x, so λ < √2 is x < 2: it is exactly the interval
 (x₀, 2) that `RH.Thesis.Base.photonFree_base` does not reach (LIVE_PROOF §0.0′). It is the base, not the step.
 
+## Update (2026-10-31, the LSP grind; intake/raw/plans_2026-10-31/sonnet_grind/)
+Proved at the pin, pure trio (checked by the coordinator with lean_verify): `RH.Thesis.SonnetGrind.autocorr_abs_le`
+(the stitch: |A_g(t)| ≤ (∫_{[−a,a−t]} g²)^½ (∫_{[t−a,a]} g²)^½, a = log x / 2) and `autocorr_eq_zero_of_log_lt`;
+`fourth_moment_no_gain` (HeisenbergGate's hole, statement unchanged); `SquareWave.squareWaveConverges`
+(LeibnizChebyshev's axiom `scaffold_squareWaveConverges`, statement unchanged). Constructed: `hurwitzClassNumber`
+(reduced forms; Kronecker–Hurwitz checked n ≤ 12). Judged false: `Certificate.nearBlock_nonneg` (the source's own
+receipt 165), `PaymentFG.sign_ineq` (non-constructive, via Littlewood; no small counterexample, numerically positive
+to L = 17). Reclassification to check: `ExplicitFormula.explicit_formula_windows_weighted` is, per the thesis's
+SORRY_CENSUS_2026-08-31.md, byte-identical to the proved `Assembly.explicit_formula_windows_weighted` (blocked by an
+import cycle), not a literature input (not verified here).
+
 ## Raw list (file:line: kind | declaration head)
 RiemannHypothesis/BrandtTowerWitness.lean:360: AXIOM | axiom scaffold_Tm167 : ∃ Tm : ℕ → Matrix (Fin 15) (Fin 15) ℝ, (∀ m, (Tm m).IsHermitian) ∧ Tm 2 = S2_167 
 RiemannHypothesis/BrandtTowerWitness.lean:395: AXIOM | axiom scaffold_stable_tower_law : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → ∃ bl : ℕ → BrandtLevel,
