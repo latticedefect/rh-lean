@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit11 (Stage 2 spans; namespaces `RiemannHypothesis` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Window_leaf_of_thesisRH
 import Definitions.Def_RH_Thesis_Zeros
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Complex.Basic
@@ -16,6 +18,6 @@ namespace RH.Window
 /-- The thesis's RH gives our leaf exactly (`RH.zeta_ne_zero_of_half_lt_re`'s statement). -/
 @[blueprint "thm:rh-window-leaf-of-thesisrh"]
 theorem leaf_of_thesisRH (h : RH.Thesis.RiemannHypothesis) :
-    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by sorry
+    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Window_leaf_of_thesisRH.solution
 
 end RH.Window

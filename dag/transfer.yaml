@@ -2499,84 +2499,84 @@ transfers:
     note: "unit 10 node (Tom 2026-10-30: \"lets move it in\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=); solution generated on node/unit10-thesis-frobenius by scripts/pipeline/gen.py --units unit10 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_DeBruijnBudget_heightGram_photon_sq.solution; 2 private inline helper(s); 1 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_HeckeTower', 'Def_RH_Thesis_HeightGram']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 1"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Zeros.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/Zeros.lean) :: RiemannHypothesis.IsNontrivialZero
     node: def:Def_RH_Thesis_Zeros
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Zeros.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/Zeros.lean) :: RiemannHypothesis.RiemannHypothesis
     node: def:Def_RH_Thesis_Zeros
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.IsWindow
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.poleMoment
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.cosTransform
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.autocorr
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.archKernel
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.primeComb
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.weilForm
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/WeilForm.lean) :: RiemannHypothesis.StabilityHypothesis
     node: def:Def_RH_Thesis_WeilForm
-    stage: statement
-    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a"
+    stage: verified
+    note: "unit 11 Def bundle, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans, namespace RiemannHypothesis -> RH.Thesis); builds at 0df444a; imported by 12 sealed unit-11 solution(s), which build at 0df444a with axioms [propext, Classical.choice, Quot.sound]"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CriterionClosed.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/CriterionClosed.lean) :: RiemannHypothesis.weil_criterion_windows_proved
     node: RH_Thesis_weil_criterion_windows_proved
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_weil_criterion_windows_proved.solution; 443 private inline helper(s); 0 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_Annihilator', 'Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Xi', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 0"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/TheSwing.lean) :: RiemannHypothesis.TheSwing.stability_of_rh
     node: RH_Thesis_TheSwing_stability_of_rh
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_TheSwing_stability_of_rh.solution; 196 private inline helper(s); 0 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Xi', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 0"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/TheSwing.lean) :: RiemannHypothesis.TheSwing.stability_iff_rh
     node: RH_Thesis_TheSwing_stability_iff_rh
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_TheSwing_stability_iff_rh.solution; 0 private inline helper(s); 2 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 1"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §1 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41) :: RH.Window.leaf_of_thesisRH
     node: RH_Window_leaf_of_thesisRH
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_leaf_of_thesisRH.solution; 0 private inline helper(s); 0 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 0"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §1 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41) :: RH.Window.zeta_ne_zero_of_definite_double
     node: RH_Window_zeta_ne_zero_of_definite_double
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_zeta_ne_zero_of_definite_double.solution; 0 private inline helper(s); 2 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 2"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §1 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41) :: RH.Window.zeta_ne_zero_of_square_plus_nonneg
     node: RH_Window_zeta_ne_zero_of_square_plus_nonneg
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_zeta_ne_zero_of_square_plus_nonneg.solution; 0 private inline helper(s); 2 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 2"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §1 (intake copy intake/raw/plans_2026-10-30/window_doors/Attempt.lean, lines 4-41) :: RH.Window.windowPositivity_of_rh
     node: RH_Window_windowPositivity_of_rh
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_windowPositivity_of_rh.solution; 0 private inline helper(s); 1 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 2"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §2 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71) :: RH.Window.zeta_ne_zero_of_krein_double
     node: RH_Window_zeta_ne_zero_of_krein_double
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_zeta_ne_zero_of_krein_double.solution; 0 private inline helper(s); 2 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 2"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §2 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71) :: RH.Window.zeta_ne_zero_of_photon_double
     node: RH_Window_zeta_ne_zero_of_photon_double
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_zeta_ne_zero_of_photon_double.solution; 0 private inline helper(s); 2 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm', 'Def_RH_Thesis_Zeros']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 2"
   - source: dag/plans/2026-10-30_window_doors.md@efba052 §2 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71) :: RH.Window.zeta_ne_zero_of_golden_fold
     node: RH_Window_zeta_ne_zero_of_golden_fold
-    stage: statement
-    note: "unit 11 statement, frozen at Gate A (Tom 2026-10-30/31: \"seal\", \"fix it\"); the source declaration verbatim up to := (stubs_plan.py, namespace RiemannHypothesis -> RH.Thesis), by sorry; builds at 0df444a; solution pending (gen.py --units unit11 --solutions)"
+    stage: verified
+    note: "unit 11 node (Tom 2026-10-30/31: \"seal\", \"fix it\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=, namespace RiemannHypothesis -> RH.Thesis); solution generated on node/unit11-theswing-port by scripts/pipeline/gen.py --units unit11 --solutions (plan kind on the thesis tree: the declaration verbatim with its proof, renamed P2MW.S_RH_Window_zeta_ne_zero_of_golden_fold.solution; 0 private inline helper(s); 1 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_WeilForm']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 3"
   - source: new-physics/thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean@677706748 (intake copy intake/raw/thesis_rh/lean_rh_final/RiemannHypothesis/Xi.lean) :: RiemannHypothesis.Xi.xi
     node: def:Def_RH_Thesis_Xi
     stage: statement
