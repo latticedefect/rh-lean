@@ -1,0 +1,29 @@
+zeta x=  2.99  lambda_free=1.12e-12  c_req=2.000000  nu=1.000000  lmin(W)=-8.9e-12
+zeta x=  4.48  lambda_free=1.00e-10  c_req=2.000000  nu=1.000000  lmin(W)=3.3e-16
+zeta x=  7.39  lambda_free=-3.84e-16  c_req=2.000000  nu=1.000000  lmin(W)=-1.8e-15
+zeta x= 12.18  lambda_free=-4.69e-15  c_req=2.000000  nu=1.000000  lmin(W)=-6.1e-15
+zeta x= 20.09  lambda_free=-4.48e-15  c_req=2.000000  nu=1.000000  lmin(W)=-6.2e-15
+zeta x= 33.12  lambda_free=-1.04e-14  c_req=2.000000  nu=1.000000  lmin(W)=-1.5e-14
+zeta x= 54.60  lambda_free=-2.23e-14  c_req=2.000000  nu=1.000000  lmin(W)=-3.6e-14
+jb a=1.5 t=0.0  lambda_free=2.66e-09  nu=1.000000  lmin(W)=1.11e-14  ok
+jb a=1.5 t=0.1  lambda_free=2.61e-09  nu=1.000000  lmin(W)=9.25e-15  ok
+jb a=1.5 t=0.2  lambda_free=1.58e-09  nu=1.000000  lmin(W)=-5.25e-15  ok
+jb a=1.5 t=0.3  lambda_free=4.05e-10  nu=1.000000  lmin(W)=-1.33e-14  ok
+jb a=1.5 t=0.4  lambda_free=-1.68e-01  nu=inf  lmin(W)=-1.77e-01  photon-free failure
+jb a=1.5 t=0.5  lambda_free=-8.83e-10  nu=1.000000  lmin(W)=-1.42e-09  payment failure
+jb a=1.5 t=0.6  lambda_free=2.20e-10  nu=1.000000  lmin(W)=-7.38e-15  ok
+jb a=1.5 t=0.7  lambda_free=4.49e-11  nu=1.000000  lmin(W)=5.71e-16  ok
+jb a=1.5 t=0.8  lambda_free=3.30e-11  nu=1.000000  lmin(W)=5.63e-16  ok
+jb a=1.5 t=0.9  lambda_free=-1.74e-12  nu=1.000000  lmin(W)=-2.81e-12  ok
+jb a=1.5 t=1.0  lambda_free=1.16e-12  nu=1.000000  lmin(W)=-2.89e-15  ok
+jb a=2.0 t=0.0  lambda_free=-5.77e-15  nu=1.000000  lmin(W)=-2.29e-14  ok
+jb a=2.0 t=0.1  lambda_free=-4.46e-15  nu=1.000000  lmin(W)=-1.71e-14  ok
+jb a=2.0 t=0.2  lambda_free=-1.99e+00  nu=inf  lmin(W)=-1.99e+00  photon-free failure
+jb a=2.0 t=0.3  lambda_free=-7.43e-01  nu=inf  lmin(W)=-7.46e-01  photon-free failure
+jb a=2.0 t=0.4  lambda_free=-3.90e+00  nu=inf  lmin(W)=-3.92e+00  photon-free failure
+jb a=2.0 t=0.5  lambda_free=-4.89e-01  nu=inf  lmin(W)=-4.90e-01  photon-free failure
+jb a=2.0 t=0.6  lambda_free=-1.80e+00  nu=inf  lmin(W)=-1.80e+00  photon-free failure
+jb a=2.0 t=0.7  lambda_free=-1.40e+00  nu=inf  lmin(W)=-1.40e+00  photon-free failure
+jb a=2.0 t=0.8  lambda_free=-1.58e+00  nu=inf  lmin(W)=-1.58e+00  photon-free failure
+jb a=2.0 t=0.9  lambda_free=-7.78e-01  nu=inf  lmin(W)=-7.85e-01  photon-free failure
+jb a=2.0 t=1.0  lambda_free=-1.33e-14  nu=1.000000  lmin(W)=-2.71e-14  ok
