@@ -97,6 +97,13 @@ at generic angles once the window resolves their off-line zeros (2/19 at a = 1.5
 −11). Post hoc: the band of angles keeping positivity around each arithmetic point shrinks like `e^{−2a}`. The geometric
 twin of `edge_scan`: positivity is a measure-zero condition, met exactly at the arithmetic points.
 
+**The photon norm is never the obstruction (2026-10-30, receipt `photon_norm`, POS).** Splitting `W = F + 2M₀M₀ᵀ` (Tom: "the
+photon norm in lean with jitterbug"): for ζ at x = 2.99 … 54.6 the photon-free part (`M₀(g) = 0`) is at the float floor and the
+payment is exactly ζ's own photon (ν = c_req/2 = 1.000000, saturated, no slack). Along the jitterbug every order-one failure is
+photon-free (λ_free = λ_min(W), ν = ∞): no photon of any norm repairs it. Lean door (pure trio at the pin, intake
+`window_doors/PhotonFree.lean`): `zeta_ne_zero_of_photonFree_and_payment` — photon window with `poleMoment = 1`, `W(e) ≥ 0`,
+Cauchy–Schwarz payment, and photon-free positivity give the leaf. The missing statement is photon-free positivity, uniformly in x.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
