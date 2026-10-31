@@ -38,3 +38,11 @@ P4 (Jacquet–Langlands, control): the cusp characteristic polynomials of B((2))
 ## Time and rules
 Exact arithmetic (Sage over ℚ(√5) or plain integer rank-8 lattices); commit after every step on this branch; cap 2 hours;
 shrink (fewer 𝔭) rather than run long. No Lean edits. Verdict line in RESULTS.md; §8 entry if NEG.
+
+## Run notes (2026-10-30, appended after the run; the registered text above is unchanged)
+- Deviation (π): the selection "π in the hexagonal plane ⟂ [111] for which the j = 0 cell's maximal order embeds" was
+  not reproduced (the other session's embedding test is not in this repository). Taken instead: π = 9 − 7i + j + 6k,
+  integral, pure part ⟂ (1,1,1), nrd π = 167 (the largest real part among the 24 such candidates). Every π ∈ 𝕀 of reduced
+  norm 167 gives an Eichler order of level (167); they form one genus, so the class number, the weights and the Brandt
+  matrices (up to relabelling the classes) do not depend on the choice.
+- Not a deviation: both primes above each split norm 11, 19, 29, 31 were computed (ten B(𝔭) in all); nothing shrunk.
