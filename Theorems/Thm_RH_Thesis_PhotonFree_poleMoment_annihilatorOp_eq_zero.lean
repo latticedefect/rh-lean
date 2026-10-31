@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit11 (Stage 2 spans; namespaces `RiemannHypothesis` -> `RH.Thesis`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_PhotonFree_poleMoment_annihilatorOp_eq_zero
 import Definitions.Def_RH_Thesis_Annihilator
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -20,6 +22,6 @@ open RH.Thesis.Annihilator
 /-- A root `¼ = (0 − ½)²` in the dressing kills the pole moment. -/
 @[blueprint "thm:thesis-photonfree-polemoment-annihilatorop-eq-zero"]
 theorem poleMoment_annihilatorOp_eq_zero {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {rs : List ℂ}
-    (h : (1 / 4 : ℂ) ∈ rs) : poleMoment (annihilatorOp rs g) = 0 := by sorry
+    (h : (1 / 4 : ℂ) ∈ rs) : poleMoment (annihilatorOp rs g) = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_PhotonFree_poleMoment_annihilatorOp_eq_zero.solution
 
 end RH.Thesis.PhotonFree
