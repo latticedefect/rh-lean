@@ -45,3 +45,4 @@
 | 2026-10-30 | rung_x2 | Tom ("go at the x < 2 rung in lean"; "do the quick lean check"): the band theorem's `hM` margin at prime-free | **POS** | none. | [2026-10-30_rung_x2](receipts/2026-10-30_rung_x2/) |
 | 2026-10-31 | golden_cx | Tom's plan: does the golden stretch carry positivity with a constant, W_{x^φ}(h(·/φ)) ≥ c_x · W_x(h), c_x > 0? | **NEG** | none (Lean side: intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean, KernelNotEventually.lean). | [2026-10-31_golden_cx](receipts/2026-10-31_golden_cx/) |
 | 2026-10-31 | kerr_235 | Tom ("2,3,5 is one kerr everthing else transfer orbots pro grade retro"): is the photon-free form of the cell | **NEG** | none (Lean side: `intake/raw/plans_2026-10-31/transfer/Transfer.lean`). | [2026-10-31_kerr_235](receipts/2026-10-31_kerr_235/) |
+| 2026-10-31 | lambda_min_hp |  | **MIXED** |  | [2026-10-31_lambda_min_hp](receipts/2026-10-31_lambda_min_hp/) |
