@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_cumulative_bathtub
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
@@ -48,6 +50,6 @@ theorem cumulative_bathtub {W e : ℝ → ℝ} {δ T : ℝ} (hδ : 0 < δ) (J : 
     (hφJ : ∀ τ, (J : ℝ) * δ < τ → φ J ≤ W τ)
     (hband : ∀ j, 1 ≤ j → j ≤ J → ∫ τ in Ioc 0 ((j : ℝ) * δ), e τ ≤ θ j * T) :
     φ J * T + (∑ i ∈ Finset.range J, min 0 (φ i - φ (i + 1)) * θ (i + 1)) * T
-      ≤ ∫ τ in Ioi 0, W τ * e τ := by sorry
+      ≤ ∫ τ in Ioi 0, W τ * e τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_cumulative_bathtub.solution
 
 end RH.Thesis.CC

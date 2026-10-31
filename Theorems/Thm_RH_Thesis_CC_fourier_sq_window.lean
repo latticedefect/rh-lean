@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_fourier_sq_window
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -39,6 +41,6 @@ open RH.Thesis MeasureTheory Real
 lemma fourier_sq_window {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
     (∃ S : SchwartzMap ℝ ℂ, ⇑S = fun w => (g w : ℂ)) ∧
     (fun ξ : ℝ => ‖FourierTransform.fourier (fun w => (g w : ℂ)) ξ‖ ^ 2)
-      = fun ξ => cosTransform g (2 * π * ξ) ^ 2 := by sorry
+      = fun ξ => cosTransform g (2 * π * ξ) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_fourier_sq_window.solution
 
 end RH.Thesis.CC

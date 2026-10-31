@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_sonTr_nonneg
 import Definitions.Def_RH_Thesis_CC_Skel
 import Mathlib.Data.ENNReal.Basic
 import Mathlib.Data.Real.Basic
@@ -15,6 +17,6 @@ open RH.Thesis MeasureTheory Real Set
 open scoped ArithmeticFunction
 
 @[blueprint "thm:thesis-cc-skel-sontr-nonneg"]
-theorem sonTr_nonneg (g : ℝ → ℝ) : 0 ≤ (sonTr g).toReal := by sorry
+theorem sonTr_nonneg (g : ℝ → ℝ) : 0 ≤ (sonTr g).toReal := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_sonTr_nonneg.solution
 
 end RH.Thesis.CC.Skel

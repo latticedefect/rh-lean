@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_poleMoment_Q
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -37,6 +39,6 @@ variable {x : ℝ}
 /-- Conversely `Q h` is photon-free for every compactly supported smooth `h`. -/
 @[blueprint "thm:thesis-cc-polemoment-q"]
 theorem poleMoment_Q {h : ℝ → ℝ} (hh : ContDiff ℝ (⊤ : ℕ∞) h) (hc : HasCompactSupport h) :
-    poleMoment (fun w => h w / 4 - deriv (deriv h) w) = 0 := by sorry
+    poleMoment (fun w => h w / 4 - deriv (deriv h) w) = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_poleMoment_Q.solution
 
 end RH.Thesis.CC

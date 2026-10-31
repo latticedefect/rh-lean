@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_isSonin_orth_band
 import Definitions.Def_RH_Thesis_CC_Skel
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -37,6 +39,6 @@ open scoped FourierTransform in
 /-- orthogonal to everything band-limited to `[-l, l]` (the range of `P̂_l = 𝔽 P_l 𝔽⁻¹`). -/
 @[blueprint "thm:thesis-cc-skel-issonin-orth-band"]
 theorem isSonin_orth_band {l : ℝ} {ξ : SchwartzMap ℝ ℂ} (hξ : IsSonin l ξ) (η : SchwartzMap ℝ ℂ)
-    (hη : ∀ y, l < |y| → 𝓕 (η : ℝ → ℂ) y = 0) : ∫ x, inner ℂ (η x) (ξ x) = 0 := by sorry
+    (hη : ∀ y, l < |y| → 𝓕 (η : ℝ → ℂ) y = 0) : ∫ x, inner ℂ (η x) (ξ x) = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_isSonin_orth_band.solution
 
 end RH.Thesis.CC.Skel

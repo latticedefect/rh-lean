@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Band_kappaq_le
 import Definitions.Def_RH_Thesis_CC_Band
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -36,6 +38,6 @@ open RH.Thesis
 open RH.Thesis
 
 @[blueprint "thm:thesis-cc-band-kappaq-le"]
-theorem kappaq_le (j : ℕ) (hj : j ≤ 24) : (kappaq j : ℝ) ≤ archKernel ((j : ℝ) / 2) := by sorry
+theorem kappaq_le (j : ℕ) (hj : j ≤ 24) : (kappaq j : ℝ) ≤ archKernel ((j : ℝ) / 2) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Band_kappaq_le.solution
 
 end RH.Thesis.CC.Band

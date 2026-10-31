@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_prolateOp_sym
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Complex.Norm
@@ -32,6 +34,6 @@ open MeasureTheory Real Complex
 @[blueprint "thm:thesis-cc-prolate-prolateop-sym"]
 theorem prolateOp_sym (l : ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hc : HasCompactSupport f)
     (hg : ContDiff ℝ (⊤ : ℕ∞) g) :
-    ∫ x, prolateOp l f x * g x = ∫ x, f x * prolateOp l g x := by sorry
+    ∫ x, prolateOp l f x * g x = ∫ x, f x * prolateOp l g x := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_prolateOp_sym.solution
 
 end RH.Thesis.CC.Prolate

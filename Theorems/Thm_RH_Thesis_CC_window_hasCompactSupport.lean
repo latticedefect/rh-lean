@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_window_hasCompactSupport
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
@@ -17,6 +19,6 @@ open MeasureTheory Set
 open RH.Thesis MeasureTheory Real
 
 @[blueprint "thm:thesis-cc-window-hascompactsupport"]
-lemma window_hasCompactSupport {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : HasCompactSupport g := by sorry
+lemma window_hasCompactSupport {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : HasCompactSupport g := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_window_hasCompactSupport.solution
 
 end RH.Thesis.CC

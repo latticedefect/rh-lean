@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_contDiff_cexp_mul
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.Norm
@@ -24,6 +26,6 @@ namespace RH.Thesis.CC.Prolate
 open MeasureTheory Real Complex
 
 @[blueprint "thm:thesis-cc-prolate-contdiff-cexp-mul"]
-lemma contDiff_cexp_mul (c : ℂ) : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => cexp (c * (t : ℂ))) := by sorry
+lemma contDiff_cexp_mul (c : ℂ) : ContDiff ℝ (⊤ : ℕ∞) (fun t : ℝ => cexp (c * (t : ℂ))) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_contDiff_cexp_mul.solution
 
 end RH.Thesis.CC.Prolate

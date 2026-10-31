@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_continuous_prolateOp
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -29,6 +31,6 @@ namespace RH.Thesis.CC.Prolate
 open MeasureTheory Real Complex
 
 @[blueprint "thm:thesis-cc-prolate-continuous-prolateop"]
-lemma continuous_prolateOp (l : ℝ) {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) : Continuous (prolateOp l f) := by sorry
+lemma continuous_prolateOp (l : ℝ) {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) : Continuous (prolateOp l f) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_continuous_prolateOp.solution
 
 end RH.Thesis.CC.Prolate

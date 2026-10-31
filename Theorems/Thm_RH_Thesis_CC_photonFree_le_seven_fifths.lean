@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_photonFree_le_seven_fifths
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Nat.Cast.Defs
@@ -27,6 +29,6 @@ open scoped ArithmeticFunction
 /-- **Replacement for `photonFree_base`'s `x₀ - 1 < e^{-340}`**: photon-free positivity on all of `(1, 7/5]`. -/
 @[blueprint "thm:thesis-cc-photonfree-le-seven-fifths"]
 theorem photonFree_le_seven_fifths : ∀ x : ℝ, 1 < x → x ≤ 7 / 5 →
-    ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by sorry
+    ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_photonFree_le_seven_fifths.solution
 
 end RH.Thesis.CC

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_hasSum_t0
 import Definitions.Def_RH_Thesis_CC
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -19,6 +21,6 @@ namespace RH.Thesis.CC
 open RH.Thesis
 
 @[blueprint "thm:thesis-cc-hassum-t0"]
-lemma hasSum_t0 : HasSum t0 (archKernel 0 + Real.log Real.pi + Real.eulerMascheroniConstant) := by sorry
+lemma hasSum_t0 : HasSum t0 (archKernel 0 + Real.log Real.pi + Real.eulerMascheroniConstant) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_hasSum_t0.solution
 
 end RH.Thesis.CC

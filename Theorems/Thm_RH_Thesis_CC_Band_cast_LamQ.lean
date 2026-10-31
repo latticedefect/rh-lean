@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Band_cast_LamQ
 import Definitions.Def_RH_Thesis_CC_Band
 import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
@@ -30,6 +32,6 @@ variable {h : ℝ → ℝ} {a : ℝ}
 open RH.Thesis
 
 @[blueprint "thm:thesis-cc-band-cast-lamq"]
-lemma cast_LamQ (a T : ℚ) (M : ℕ) : ((LamQ a M T : ℚ) : ℝ) = Lam (a : ℝ) M (cT (T : ℝ)) := by sorry
+lemma cast_LamQ (a T : ℚ) (M : ℕ) : ((LamQ a M T : ℚ) : ℝ) = Lam (a : ℝ) M (cT (T : ℝ)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Band_cast_LamQ.solution
 
 end RH.Thesis.CC.Band

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_hasSum_arch
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -23,6 +25,6 @@ open RH.Thesis
 @[blueprint "thm:thesis-cc-hassum-arch"]
 lemma hasSum_arch (τ : ℝ) :
     HasSum (fun n : ℕ => (1 / ((n : ℝ) + 1)) - ((n : ℝ) + 1 / 4) / (((n : ℝ) + 1 / 4) ^ 2 + (τ / 2) ^ 2))
-      (archKernel τ + Real.log Real.pi + Real.eulerMascheroniConstant) := by sorry
+      (archKernel τ + Real.log Real.pi + Real.eulerMascheroniConstant) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_hasSum_arch.solution
 
 end RH.Thesis.CC

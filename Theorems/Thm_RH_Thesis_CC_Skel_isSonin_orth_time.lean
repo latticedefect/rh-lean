@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_isSonin_orth_time
 import Definitions.Def_RH_Thesis_CC_Skel
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Analysis.Complex.Basic
@@ -31,6 +33,6 @@ open scoped ArithmeticFunction
 /-- orthogonal to everything supported in `[-l, l]` (the range of the time-limiting projection `P_l`). -/
 @[blueprint "thm:thesis-cc-skel-issonin-orth-time"]
 theorem isSonin_orth_time {l : ℝ} {ξ : SchwartzMap ℝ ℂ} (hξ : IsSonin l ξ) (η : SchwartzMap ℝ ℂ)
-    (hη : ∀ x, l < |x| → η x = 0) : ∫ x, inner ℂ (η x) (ξ x) = 0 := by sorry
+    (hη : ∀ x, l < |x| → η x = 0) : ∫ x, inner ℂ (η x) (ξ x) = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_isSonin_orth_time.solution
 
 end RH.Thesis.CC.Skel

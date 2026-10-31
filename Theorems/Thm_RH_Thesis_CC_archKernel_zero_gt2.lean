@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_archKernel_zero_gt2
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Order.Ring.Unbundled.Rat
 import Mathlib.Data.Real.Basic
@@ -25,6 +27,6 @@ open RH.Thesis
 
 /-- `k(0) > −5.39` (true value `−5.3722`). -/
 @[blueprint "thm:thesis-cc-archkernel-zero-gt2"]
-theorem archKernel_zero_gt2 : (-5.39 : ℝ) < archKernel 0 := by sorry
+theorem archKernel_zero_gt2 : (-5.39 : ℝ) < archKernel 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_archKernel_zero_gt2.solution
 
 end RH.Thesis.CC

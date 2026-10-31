@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_cc_theorem1_translated
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
@@ -27,6 +29,6 @@ Connes–Consani's published Theorems 7 and 11, not yet formalized (open stateme
 hyperplane `∫ g = 0` (that is `ĝ(0) = 0`) of the photon-free windows of level `x ≤ 2`, not every photon-free window. -/
 @[blueprint "thm:thesis-cc-skel-cc-theorem1-translated"]
 theorem cc_theorem1_translated : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g →
-    poleMoment g = 0 → (∫ w, g w) = 0 → 0 ≤ weilForm x g := by sorry
+    poleMoment g = 0 → (∫ w, g w) = 0 → 0 ≤ weilForm x g := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_cc_theorem1_translated.solution
 
 end RH.Thesis.CC.Skel

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_cosTransform_Q
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -37,6 +39,6 @@ variable {x : ℝ}
 /-- **`ĝ = (τ² + ¼) ĥ` for `g = h/4 − h''`.** -/
 @[blueprint "thm:thesis-cc-costransform-q"]
 theorem cosTransform_Q {h : ℝ → ℝ} (hh : ContDiff ℝ (⊤ : ℕ∞) h) (hc : HasCompactSupport h) (τ : ℝ) :
-    cosTransform (fun w => h w / 4 - deriv (deriv h) w) τ = (τ ^ 2 + 1 / 4) * cosTransform h τ := by sorry
+    cosTransform (fun w => h w / 4 - deriv (deriv h) w) τ = (τ ^ 2 + 1 / 4) * cosTransform h τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_cosTransform_Q.solution
 
 end RH.Thesis.CC

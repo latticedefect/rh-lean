@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_exists_Qpre
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -28,6 +30,6 @@ variable {x : ℝ}
 `g = h/4 − h''` with `IsWindow x h` (CC §3 Lemma 3 in our coordinates; `Q = −d²/dw² + ¼`). -/
 @[blueprint "thm:thesis-cc-exists-qpre"]
 theorem exists_Qpre {x : ℝ} {g : ℝ → ℝ} (hx : 1 < x) (hg : IsWindow x g) (hM : poleMoment g = 0) :
-    ∃ h : ℝ → ℝ, IsWindow x h ∧ ∀ w, g w = h w / 4 - deriv (deriv h) w := by sorry
+    ∃ h : ℝ → ℝ, IsWindow x h ∧ ∀ w, g w = h w / 4 - deriv (deriv h) w := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_exists_Qpre.solution
 
 end RH.Thesis.CC

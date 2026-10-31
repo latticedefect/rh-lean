@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_sum_t0_ge
 import Definitions.Def_RH_Thesis_CC
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Group.Defs
@@ -18,6 +20,6 @@ open RH.Thesis
 @[blueprint "thm:thesis-cc-sum-t0-ge"]
 lemma sum_t0_ge (N : ℕ) (hN : 1 ≤ N) (M : ℕ) (hM : N ≤ M) :
     ∑ n ∈ Finset.range N, t0 n - (3 / 4 : ℝ) * (1 / ((N : ℝ) - 1 / 8) - 1 / ((M : ℝ) - 1 / 8))
-      ≤ ∑ n ∈ Finset.range M, t0 n := by sorry
+      ≤ ∑ n ∈ Finset.range M, t0 n := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_sum_t0_ge.solution
 
 end RH.Thesis.CC

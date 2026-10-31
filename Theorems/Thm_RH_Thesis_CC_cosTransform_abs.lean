@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_cosTransform_abs
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Data.Real.Basic
@@ -18,6 +20,6 @@ variable {x : ℝ}
 open RH.Thesis MeasureTheory Real
 
 @[blueprint "thm:thesis-cc-costransform-abs"]
-lemma cosTransform_abs (g : ℝ → ℝ) (τ : ℝ) : cosTransform g |τ| = cosTransform g τ := by sorry
+lemma cosTransform_abs (g : ℝ → ℝ) (τ : ℝ) : cosTransform g |τ| = cosTransform g τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_cosTransform_abs.solution
 
 end RH.Thesis.CC

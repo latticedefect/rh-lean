@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_prolateOp_cexp
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Ring.Defs
@@ -23,6 +25,6 @@ open MeasureTheory Real Complex
 theorem prolateOp_cexp (l : ℝ) (c : ℂ) (x : ℝ) :
     prolateOp l (fun t : ℝ => cexp (c * (t : ℂ))) x
       = ((((x ^ 2 - l ^ 2 : ℝ)) : ℂ) * c ^ 2 + ((2 * x : ℝ) : ℂ) * c + (((2 * π * l * x) ^ 2 : ℝ) : ℂ))
-          * cexp (c * (x : ℂ)) := by sorry
+          * cexp (c * (x : ℂ)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_prolateOp_cexp.solution
 
 end RH.Thesis.CC.Prolate

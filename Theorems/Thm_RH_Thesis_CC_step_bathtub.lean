@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_step_bathtub
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
@@ -38,6 +40,6 @@ theorem step_bathtub {W e : ℝ → ℝ} {E δ : ℝ} (hδ : 0 < δ) (J : ℕ) (
     (hφJ : ∀ τ, (J : ℝ) * δ < τ → φ J ≤ W τ)
     (hmono : ∀ j < J, φ j ≤ φ J) :
     φ J * (∫ τ in Ioi 0, e τ) - E * δ * ∑ j ∈ Finset.range J, (φ J - φ j)
-      ≤ ∫ τ in Ioi 0, W τ * e τ := by sorry
+      ≤ ∫ τ in Ioi 0, W τ * e τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_step_bathtub.solution
 
 end RH.Thesis.CC

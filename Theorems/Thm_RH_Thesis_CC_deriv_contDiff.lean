@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_deriv_contDiff
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Defs
@@ -29,6 +31,6 @@ variable {g : ℝ → ℝ} {a : ℝ}
 variable {x : ℝ}
 
 @[blueprint "thm:thesis-cc-deriv-contdiff"]
-lemma deriv_contDiff {u : ℝ → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) : ContDiff ℝ (⊤ : ℕ∞) (deriv u) := by sorry
+lemma deriv_contDiff {u : ℝ → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) : ContDiff ℝ (⊤ : ℕ∞) (deriv u) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_deriv_contDiff.solution
 
 end RH.Thesis.CC

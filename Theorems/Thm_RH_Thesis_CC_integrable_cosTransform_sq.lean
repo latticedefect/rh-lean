@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_integrable_cosTransform_sq
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.Normed.Group.Continuity
@@ -27,6 +29,6 @@ open RH.Thesis MeasureTheory Real
 /-- `ĝ²` is integrable. -/
 @[blueprint "thm:thesis-cc-integrable-costransform-sq"]
 lemma integrable_cosTransform_sq {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
-    Integrable (fun τ => cosTransform g τ ^ 2) := by sorry
+    Integrable (fun τ => cosTransform g τ ^ 2) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_integrable_cosTransform_sq.solution
 
 end RH.Thesis.CC

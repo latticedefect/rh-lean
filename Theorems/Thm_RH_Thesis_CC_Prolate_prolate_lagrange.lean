@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_prolate_lagrange
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -39,6 +41,6 @@ open MeasureTheory Real Complex
 @[blueprint "thm:thesis-cc-prolate-prolate-lagrange"]
 theorem prolate_lagrange (l : ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hg : ContDiff ℝ (⊤ : ℕ∞) g) (x : ℝ) :
     HasDerivAt (fun t : ℝ => (((l ^ 2 - t ^ 2 : ℝ)) : ℂ) * (deriv f t * g t - f t * deriv g t))
-      (-(prolateOp l f x * g x - f x * prolateOp l g x)) x := by sorry
+      (-(prolateOp l f x * g x - f x * prolateOp l g x)) x := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_prolate_lagrange.solution
 
 end RH.Thesis.CC.Prolate

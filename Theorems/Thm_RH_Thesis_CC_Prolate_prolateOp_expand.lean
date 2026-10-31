@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_prolateOp_expand
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -37,6 +39,6 @@ open MeasureTheory Real Complex
 @[blueprint "thm:thesis-cc-prolate-prolateop-expand"]
 theorem prolateOp_expand (l : ℝ) {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (x : ℝ) :
     prolateOp l f x = (((x ^ 2 - l ^ 2 : ℝ)) : ℂ) * deriv (deriv f) x + ((2 * x : ℝ) : ℂ) * deriv f x
-      + (((2 * π * l * x) ^ 2 : ℝ) : ℂ) * f x := by sorry
+      + (((2 * π * l * x) ^ 2 : ℝ) : ℂ) * f x := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_prolateOp_expand.solution
 
 end RH.Thesis.CC.Prolate

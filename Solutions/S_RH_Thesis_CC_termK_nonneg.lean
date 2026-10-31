@@ -1,0 +1,106 @@
+-- GENERATED from intake/raw/plans_2026-10-31/band/Band.lean@bb583e9 (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.termK_nonneg
+-- (intake copy intake/raw/plans_2026-10-31/band/Band.lean: the plan's code block verbatim; compiled at the pin as module Plans.Oct31.Band = the
+-- config preamble + the copy).
+-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_RH_Thesis_CC_termK_nonneg.solution`;
+-- 0 inline helper(s) kept `private` in their source namespaces: [];
+-- node dependencies imported as their Theorems/ stubs: []; bundles: ['Def_RH_Thesis_CC'].
+-- Generator: scripts/pipeline/gen.py (source_kind plan); config scripts/pipeline/units/unit16.json (gen.py --units unit16).
+-- Renaming: references to node declarations -> their statement names;
+-- imports = the rh-lean modules and the Mathlib modules (filtered to 0df444a) of the kept constants + tactic front doors.
+-- Each source module in its own section; `#print axioms` lines dropped. Do not edit; regenerate.
+import Definitions.Def_RH_Thesis_CC
+import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.GroupWithZero.Basic
+import Mathlib.Algebra.GroupWithZero.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.Order.Floor.Defs
+import Mathlib.Algebra.Order.Group.Unbundled.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Defs
+import Mathlib.Algebra.Order.Monoid.Defs
+import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
+import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
+import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import Mathlib.Algebra.Order.Star.Basic
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Ring.Nat
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Data.Int.Cast.Defs
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Cast.Order.Basic
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Star
+import Mathlib.Data.Set.Defs
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.Order.Defs.LinearOrder
+import Mathlib.Order.Defs.PartialOrder
+import Mathlib.Order.Lattice
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SimpRw
+
+section
+
+/-!
+
+Consolidated scratch file (series for `archKernel`, step-function bathtub, the `Q = -d^2/dw^2 + 1/4` reduction, and a Plancherel excerpt
+from `base/BaseCase.lean`).  Not built; not in the repository's lake roots; checked with the lean-lsp tools only.
+
+Main results (standard kernel foundations only: propext, Classical.choice, Quot.sound):
+* `exists_Qpre`          photon-free window `g` = `h/4 - h''` for a window `h` of the same level (CC section 3, Lemma 3, in our coordinates)
+* `poleMoment_Q`         conversely `Q h` is photon-free
+* `cosTransform_Q`       `ĝ = (τ² + 1/4) ĥ`
+* `archKernel_zero_gt`, `archKernel_ge_partial`   certified lower bounds for `k`
+* `step_bathtub`         the abstract bathtub inequality
+* `photonFree_le_seven_fifths`   photon-free positivity at every level `1 < x ≤ 7/5` (no `ĝ(0) = 0` needed)
+-/
+
+namespace RH.Thesis.CC
+
+section arch
+open RH.Thesis
+
+theorem _root_.P2MW.S_RH_Thesis_CC_termK_nonneg.solution (n : ℕ) (τ : ℝ) : 0 ≤ termK n τ := by
+  unfold termK
+  have hp : (0 : ℝ) < (n : ℝ) + 1 / 4 := by positivity
+  rw [sub_nonneg, div_le_div_iff₀ (by positivity) hp]
+  nlinarith [sq_nonneg (τ / 2)]
+
+end arch
+
+end RH.Thesis.CC
+
+/-! # Hilbert–Schmidt band bounds (new) -/
+
+namespace RH.Thesis.CC.Band
+open MeasureTheory Set Real
+
+/-! ## Level `17/10`: nodes at `j/2`, `j ≤ 24` -/
+
+section level17
+open RH.Thesis
+
+/-! ### Lower bounds for `k(j/2)`, `j ≤ 24`, by kernel computation over `ℚ` -/
+
+end level17
+
+end RH.Thesis.CC.Band
+
+end

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_photonFree_le_two_of_dominates
 import Definitions.Def_RH_Thesis_CC_Skel
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Data.Nat.Cast.Defs
@@ -20,6 +22,6 @@ open scoped ArithmeticFunction
 statements `sonin_trace_identity` (N1) and `eps_form_bound` (N2). -/
 @[blueprint "thm:thesis-cc-skel-photonfree-le-two-of-dominates"]
 theorem photonFree_le_two_of_dominates (h : SoninDominatesEval) :
-    ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by sorry
+    ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_photonFree_le_two_of_dominates.solution
 
 end RH.Thesis.CC.Skel

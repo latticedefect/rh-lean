@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Skel_cc_inequality5
 import Definitions.Def_RH_Thesis_CC_Skel
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -29,6 +31,6 @@ open scoped ArithmeticFunction
 Proved from the two open statements `sonin_trace_identity` (N1) and `eps_form_bound` (N2). -/
 @[blueprint "thm:thesis-cc-skel-cc-inequality5"]
 theorem cc_inequality5 : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
-    (sonTr g).toReal - 17 * (∫ w, g w) ^ 2 ≤ weilForm x g := by sorry
+    (sonTr g).toReal - 17 * (∫ w, g w) ^ 2 ≤ weilForm x g := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Skel_cc_inequality5.solution
 
 end RH.Thesis.CC.Skel

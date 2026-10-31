@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_fourier_prolateOp
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Complex.Norm
@@ -26,6 +28,6 @@ open scoped FourierTransform
 `𝓕 (W f) = W (𝓕 f)`.  (Hence it commutes with `P̂_λ = 𝔽 P_λ 𝔽⁻¹` on these functions, given `prolateOp_sym_interval`.) -/
 @[blueprint "thm:thesis-cc-prolate-fourier-prolateop"]
 theorem fourier_prolateOp (l : ℝ) {f : ℝ → ℂ} (hf : CS f) (y : ℝ) :
-    𝓕 (prolateOp l f) y = prolateOp l (𝓕 f) y := by sorry
+    𝓕 (prolateOp l f) y = prolateOp l (𝓕 f) y := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_fourier_prolateOp.solution
 
 end RH.Thesis.CC.Prolate

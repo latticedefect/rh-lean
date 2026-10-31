@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_t0_ge
 import Definitions.Def_RH_Thesis_CC
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Nat.Cast.Defs
@@ -15,6 +17,6 @@ open RH.Thesis
 
 @[blueprint "thm:thesis-cc-t0-ge"]
 lemma t0_ge (M : ℕ) (hM : 1 ≤ M) :
-    -(3 / 4 : ℝ) * (1 / ((M : ℝ) - 1 / 8) - 1 / ((M : ℝ) + 1 - 1 / 8)) ≤ t0 M := by sorry
+    -(3 / 4 : ℝ) * (1 / ((M : ℝ) - 1 / 8) - 1 / ((M : ℝ) + 1 - 1 / 8)) ≤ t0 M := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_t0_ge.solution
 
 end RH.Thesis.CC

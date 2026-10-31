@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_hasSum_termK
 import Definitions.Def_RH_Thesis_CC
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Data.Real.Basic
@@ -16,6 +18,6 @@ namespace RH.Thesis.CC
 open RH.Thesis
 
 @[blueprint "thm:thesis-cc-hassum-termk"]
-lemma hasSum_termK (τ : ℝ) : HasSum (fun n : ℕ => termK n τ) (archKernel τ - archKernel 0) := by sorry
+lemma hasSum_termK (τ : ℝ) : HasSum (fun n : ℕ => termK n τ) (archKernel τ - archKernel 0) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_hasSum_termK.solution
 
 end RH.Thesis.CC

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_primeComb_eq_zero_of_lt_two
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Data.Nat.Cast.Defs
 import Mathlib.Data.Nat.Init
@@ -24,6 +26,6 @@ open RH.Thesis MeasureTheory Real Set
 open scoped ArithmeticFunction
 
 @[blueprint "thm:thesis-cc-primecomb-eq-zero-of-lt-two"]
-lemma primeComb_eq_zero_of_lt_two {x : ℝ} (hx : 1 < x) (hx2 : x < 2) (g : ℝ → ℝ) : primeComb x g = 0 := by sorry
+lemma primeComb_eq_zero_of_lt_two {x : ℝ} (hx : 1 < x) (hx2 : x < 2) (g : ℝ → ℝ) : primeComb x g = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_primeComb_eq_zero_of_lt_two.solution
 
 end RH.Thesis.CC

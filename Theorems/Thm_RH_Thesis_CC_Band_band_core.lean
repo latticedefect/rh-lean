@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Band_band_core
 import Definitions.Def_RH_Thesis_CC_Band
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -56,6 +58,6 @@ theorem band_core {T : ℝ} (ha : 0 ≤ a) (hT : 0 ≤ T) (hc : Continuous h) (h
     (hint : IntegrableOn (fun τ => cosTransform h τ ^ 2) (Ioc 0 T)) {s : ℝ} (hs0 : 0 ≤ s)
     (hLam : Lam a M (cT T) ≤ s ^ 2) :
     ∫ τ in Ioc 0 T, cosTransform h τ ^ 2
-      ≤ (∫ w, h w ^ 2) * (s + 6 * a * T * (2 * ((a * T) ^ (2 * M) / ((2 * M).factorial : ℝ)))) := by sorry
+      ≤ (∫ w, h w ^ 2) * (s + 6 * a * T * (2 * ((a * T) ^ (2 * M) / ((2 * M).factorial : ℝ)))) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Band_band_core.solution
 
 end RH.Thesis.CC.Band

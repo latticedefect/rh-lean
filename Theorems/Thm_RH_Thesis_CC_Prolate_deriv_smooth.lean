@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit16 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_CC_Prolate_deriv_smooth
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -29,6 +31,6 @@ namespace RH.Thesis.CC.Prolate
 open MeasureTheory Real Complex
 
 @[blueprint "thm:thesis-cc-prolate-deriv-smooth"]
-lemma deriv_smooth {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) : ContDiff ℝ (⊤ : ℕ∞) (deriv f) := by sorry
+lemma deriv_smooth {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) : ContDiff ℝ (⊤ : ℕ∞) (deriv f) := by p2m_exact_reverting @P2MW.S_RH_Thesis_CC_Prolate_deriv_smooth.solution
 
 end RH.Thesis.CC.Prolate
