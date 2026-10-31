@@ -710,6 +710,26 @@ if CFG[LAST].get('source_kind')=='plan':
     if '--solutions' not in sys.argv: raise SystemExit('the plan kind generates solutions only (statements are frozen): pass --solutions')
     TREE=any('origin' in m for m in PMODS)   # unit 10: a source tree (refinements below; plan units keep their exact output)
     P_PROJ=tuple(set(P_NS.values()))
+    def pl_ns_of(t):   # unit 12: the namespaces a Lean text declares, nesting-aware (each `namespace` line's own name too), with prefixes
+        out=set(); st=[]
+        for ln in t.split('\n'):
+            mm=re.match(r'^namespace (\S+)\s*$',ln)
+            if mm:
+                st.append(mm.group(1))
+                for full in (mm.group(1),'.'.join(x for x in st if x)):
+                    q=full.split('.'); out|={'.'.join(q[:i]) for i in range(1,len(q)+1)}
+            elif re.match(r'^(noncomputable )?section\b',ln): st.append(None)
+            elif re.match(r'^end\b',ln) and st: st.pop()
+        return out
+    def pl_repo_ns(mods):   # unit 12: the namespaces declared by rh-lean modules and their rh-lean import closure
+        out=set(); seen=set(); work=list(mods)
+        while work:
+            mo=work.pop()
+            if mo in seen or not mo.startswith(('Definitions.','Theorems.','Solutions.','P2M.')) or not pl_repo_exists(mo): continue
+            seen.add(mo); t=open(os.path.join(REPO,mo.replace('.','/')+'.lean'),encoding='utf-8').read()
+            out|=pl_ns_of(t); work+=re.findall(r'^import (\S+)\s*$',t,flags=re.M)
+        return out
+    P_RNS={x for x in pl_repo_ns([d+'.'+f[:-5] for d in ('Definitions','Theorems') for f in sorted(os.listdir(os.path.join(REPO,d))) if f.endswith('.lean')]) if x=='RH' or x.startswith('RH.')}   # unit 12: the repository's RH namespaces
     def unpriv(d):   # Stage 1 spells a private constant `_private.<Module>.0.<name>`, Stage 2 `_private.0.<name>`: both -> <name>
         mo=re.match(r'^_private\.(?:[^.]+\.)*?0\.(.+)$',d) if TREE else None
         return mo.group(1) if mo else d
@@ -771,6 +791,16 @@ if CFG[LAST].get('source_kind')=='plan':
                     ln='open '+' '.join(toks)
                 bl.append(ln)
             body='\n'.join(bl)
+        # unit 12 (every plan unit; the rule stubs_plan.py applies to stubs and bundles): an `open` token naming a project or
+        # repository RH namespace that neither this file nor its rh-lean import closure declares is dropped
+        av=pl_ns_of(body)|pl_repo_ns(repo); bl=[]
+        for ln in body.split('\n'):
+            if ln.startswith('open '):
+                toks=[k for k in ln[5:].split() if not ((k.startswith(P_PROJ) or k in P_RNS) and k not in av)]
+                if not toks: continue
+                ln='open '+' '.join(toks)
+            bl.append(ln)
+        body='\n'.join(bl)
         ml=sorted(mods)
         if any(mo.startswith('Mathlib.Analysis') for mo in ml):
             ml=[mo for mo in ml if not mo.startswith(('Mathlib.Algebra.Group.','Mathlib.Algebra.Ring.','Mathlib.Order.Defs','Mathlib.Order.Basic','Mathlib.Data.Nat.','Mathlib.Data.Int.','Mathlib.Logic.'))]
