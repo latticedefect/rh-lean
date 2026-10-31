@@ -134,13 +134,17 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
             for k in ln[5:].split():
                 if k in NS_IMPORT: assert os.path.exists(os.path.join(PIN,NS_IMPORT[k].replace('.','/')+'.lean')),k; out.add(NS_IMPORT[k])
     return out
+PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
+def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its parents' .k, and k itself
+    q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]
+def projns(ns,k): return k.startswith(PROJ) or any(c in PNS for c in cands(ns,k))   # unit 11: relative names of project namespaces too
 def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports provide (open tokens naming any other are dropped)
     nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']
     if avail is not None:
         out=[]
         for x in ctx:
             if x.startswith('open '):
-                toks=[k for k in x[5:].split() if not (k.startswith(PROJ) and k not in avail)]
+                toks=[k for k in x[5:].split() if not (projns(ns,k) and not any(c in avail for c in cands(ns,k)))]
                 if toks: out.append('open '+' '.join(toks))
             else: out.append(x)
         ctx=out
@@ -162,7 +166,9 @@ for b,v in C['external_bundles'].items():
             parts.append(t); prev=f['declEnd']['offset']
             deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
             assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
-        ns,ctx=context(m,fs[0]['declStart']['offset']); bodies.append(wrap(ns,ctx,'\n\n'.join(parts))); BNS.setdefault(b,set()).add(ns)
+        ns,ctx=context(m,fs[0]['declStart']['offset'])
+        av={ns}|BNS.get(b,set()); av=av.union(*[BNS[d] for d in deps]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}   # unit 11: a bundle's open tokens filtered like a stub's (the body's namespaces so far + imported bundles')
+        bodies.append(wrap(ns,ctx,'\n\n'.join(parts),av)); BNS.setdefault(b,set()).add(ns)
         imps|=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True))
     body,nd='\n'.join(bodies),0; imps|=ns_imports(body); body,nd=scrub(body)
     write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']],nd)+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
