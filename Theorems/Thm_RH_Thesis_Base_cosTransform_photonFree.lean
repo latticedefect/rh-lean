@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_cosTransform_photonFree
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.Complex.Trigonometric
@@ -24,6 +26,6 @@ open RH.Thesis MeasureTheory Real
 
 @[blueprint "thm:thesis-base-costransform-photonfree"]
 theorem cosTransform_photonFree {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0) (τ : ℝ) :
-    cosTransform g τ = ∫ w, g w * (Real.cos (τ * w) - Real.cosh (w / 2)) := by sorry
+    cosTransform g τ = ∫ w, g w * (Real.cos (τ * w) - Real.cosh (w / 2)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_cosTransform_photonFree.solution
 
 end RH.Thesis.Base

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenHighFreq_no_positive_floor
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Data.Finset.Defs
@@ -17,6 +19,6 @@ open MeasureTheory
 /-- **No positive floor at high frequency.** -/
 @[blueprint "thm:thesis-goldenhighfreq-no-positive-floor"]
 theorem no_positive_floor (s : Finset ℕ) (c a : ℕ → ℝ) (ha : ∀ n ∈ s, 0 < a n) {τ₁ ε : ℝ} (hε : 0 < ε) :
-    ¬ ∀ τ, τ₁ ≤ τ → ε ≤ ∑ n ∈ s, c n * Real.cos (τ * a n) := by sorry
+    ¬ ∀ τ, τ₁ ≤ τ → ε ≤ ∑ n ∈ s, c n * Real.cos (τ * a n) := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenHighFreq_no_positive_floor.solution
 
 end RH.Thesis.GoldenHighFreq

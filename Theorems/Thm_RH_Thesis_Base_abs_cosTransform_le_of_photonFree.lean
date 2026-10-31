@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_abs_cosTransform_le_of_photonFree
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
@@ -27,6 +29,6 @@ open RH.Thesis MeasureTheory Real
 @[blueprint "thm:thesis-base-abs-costransform-le-of-photonfree"]
 theorem abs_cosTransform_le_of_photonFree {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hM : poleMoment g = 0)
     (τ B : ℝ) (hB : ∀ w, |w| ≤ Real.log x / 2 → |Real.cos (τ * w) - Real.cosh (w / 2)| ≤ B) :
-    |cosTransform g τ| ≤ B * ∫ w, |g w| := by sorry
+    |cosTransform g τ| ≤ B * ∫ w, |g w| := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_abs_cosTransform_le_of_photonFree.solution
 
 end RH.Thesis.Base

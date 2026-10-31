@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenNotEventually_kernel_ineq_not_eventually
 import Definitions.Def_RH_Thesis_GoldenNotEventually
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -21,6 +23,6 @@ open MeasureTheory RH.Thesis
 @[blueprint "thm:thesis-goldennoteventually-kernel-ineq-not-eventually"]
 theorem kernel_ineq_not_eventually {x : ℝ} (hx : 2 ≤ x ^ Real.goldenRatio) :
     ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (archKernel τ - archKernel (τ / Real.goldenRatio)) / 2
-      ≤ primeCos 1 x τ - primeCos Real.goldenRatio (x ^ Real.goldenRatio) τ := by sorry
+      ≤ primeCos 1 x τ - primeCos Real.goldenRatio (x ^ Real.goldenRatio) τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenNotEventually_kernel_ineq_not_eventually.solution
 
 end RH.Thesis.GoldenNotEventually

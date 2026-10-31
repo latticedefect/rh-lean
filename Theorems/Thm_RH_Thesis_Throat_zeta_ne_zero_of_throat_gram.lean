@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Throat_zeta_ne_zero_of_throat_gram
 import Definitions.Def_RH_Thesis_Throat
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -44,6 +46,6 @@ theorem zeta_ne_zero_of_throat_gram (H : Type*) [NormedAddCommGroup H] [InnerPro
     (hneg : ∀ x, 1 < x → ∀ g, IsWindow x g →
       (1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * kNeg τ) + 2 * primeComb x g
         ≤ (inner ℝ (u x) (A x g)) ^ 2) :
-    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by sorry
+    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Throat_zeta_ne_zero_of_throat_gram.solution
 
 end RH.Thesis.Throat

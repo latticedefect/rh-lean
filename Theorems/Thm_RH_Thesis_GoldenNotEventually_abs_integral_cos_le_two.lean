@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenNotEventually_abs_integral_cos_le_two
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Analysis.Complex.Trigonometric
@@ -24,6 +26,6 @@ open MeasureTheory
 
 @[blueprint "thm:thesis-goldennoteventually-abs-integral-cos-le-two"]
 theorem abs_integral_cos_le_two {b : ℝ} (hb : b ≠ 0) (α β : ℝ) :
-    |∫ τ in α..β, Real.cos (τ * b)| ≤ 2 / |b| := by sorry
+    |∫ τ in α..β, Real.cos (τ * b)| ≤ 2 / |b| := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenNotEventually_abs_integral_cos_le_two.solution
 
 end RH.Thesis.GoldenNotEventually

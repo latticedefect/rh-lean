@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_integral_sin_window
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -21,6 +23,6 @@ open RH.Thesis MeasureTheory Real
 
 @[blueprint "thm:thesis-base-integral-sin-window"]
 lemma integral_sin_window {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (c : ℝ) :
-    ∫ w, g w * Real.sin (c * w) = 0 := by sorry
+    ∫ w, g w * Real.sin (c * w) = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_integral_sin_window.solution
 
 end RH.Thesis.Base

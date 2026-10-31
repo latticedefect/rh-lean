@@ -3,11 +3,13 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hub_leaf_iff_selfAdjoint
 import Definitions.Def_RH_Hub
 
 namespace RH.Hub
 
 @[blueprint "thm:rh-hub-leaf-iff-selfadjoint"]
-theorem leaf_iff_selfAdjoint : Leaf ↔ SelfAdjointFace := by sorry
+theorem leaf_iff_selfAdjoint : Leaf ↔ SelfAdjointFace := by p2m_exact_reverting @P2MW.S_RH_Hub_leaf_iff_selfAdjoint.solution
 
 end RH.Hub

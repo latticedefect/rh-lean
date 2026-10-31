@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Throat_negBand_le
 import Definitions.Def_RH_Thesis_Throat
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -32,6 +34,6 @@ theorem negBand_le (g : ℝ → ℝ) {τ₁ : ℝ} (h0 : 0 ≤ τ₁) (hk : 0 �
     (hN : IntegrableOn (fun τ => cosTransform g τ ^ 2 * kNeg τ) (Set.Ioi 0))
     (hL : IntegrableOn (fun τ => cosTransform g τ ^ 2) (Set.Ioo 0 τ₁)) :
     (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * kNeg τ)
-      ≤ max (-archKernel 0) 0 * ∫ τ in Set.Ioo (0 : ℝ) τ₁, cosTransform g τ ^ 2 := by sorry
+      ≤ max (-archKernel 0) 0 * ∫ τ in Set.Ioo (0 : ℝ) τ₁, cosTransform g τ ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Throat_negBand_le.solution
 
 end RH.Thesis.Throat

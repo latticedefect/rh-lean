@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hub_hub
 import Definitions.Def_RH_Hub
 import Definitions.Def_RH_Thesis_PhotonFree
 import Definitions.Def_RH_Thesis_WeilForm
@@ -15,6 +17,6 @@ namespace RH.Hub
 /-- **The hub.** -/
 @[blueprint "thm:rh-hub-hub"]
 theorem hub : List.TFAE [Leaf, RiemannHypothesis, RH.Thesis.RiemannHypothesis, RH.Thesis.StabilityHypothesis,
-    RH.Thesis.PhotonFree.PhotonFreePositivity, SelfAdjointFace] := by sorry
+    RH.Thesis.PhotonFree.PhotonFreePositivity, SelfAdjointFace] := by p2m_exact_reverting @P2MW.S_RH_Hub_hub.solution
 
 end RH.Hub

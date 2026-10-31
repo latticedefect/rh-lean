@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_fourier_window
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Complex.Norm
@@ -26,6 +28,6 @@ open RH.Thesis MeasureTheory Real
 
 @[blueprint "thm:thesis-base-fourier-window"]
 lemma fourier_window {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ξ : ℝ) :
-    FourierTransform.fourier (fun w => (g w : ℂ)) ξ = ((cosTransform g (2 * π * ξ) : ℝ) : ℂ) := by sorry
+    FourierTransform.fourier (fun w => (g w : ℂ)) ξ = ((cosTransform g (2 * π * ξ) : ℝ) : ℂ) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_fourier_window.solution
 
 end RH.Thesis.Base

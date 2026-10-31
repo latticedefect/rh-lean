@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenKernel_comb_energy_of_kernel
 import Definitions.Def_RH_Thesis_GoldenKernel
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -47,6 +49,6 @@ theorem comb_energy_of_kernel (g : ℝ → ℝ) (x : ℝ)
         ≤ primeCos 1 x τ - primeCos Real.goldenRatio (x ^ Real.goldenRatio) τ) :
     (1 / (2 * Real.pi)) * ((∫ u in Set.Ioi (0 : ℝ), cosTransform g u ^ 2 * archKernel u)
         - ∫ u in Set.Ioi (0 : ℝ), cosTransform g u ^ 2 * archKernel (u / Real.goldenRatio))
-      ≤ combAt 1 x g - combAt Real.goldenRatio (x ^ Real.goldenRatio) g := by sorry
+      ≤ combAt 1 x g - combAt Real.goldenRatio (x ^ Real.goldenRatio) g := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenKernel_comb_energy_of_kernel.solution
 
 end RH.Thesis.GoldenKernel

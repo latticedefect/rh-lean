@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenHighFreq_abs_integral_cos_le
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Analysis.Complex.Trigonometric
@@ -22,6 +24,6 @@ open MeasureTheory
 
 @[blueprint "thm:thesis-goldenhighfreq-abs-integral-cos-le"]
 theorem abs_integral_cos_le {a : ℝ} (ha : 0 < a) (T : ℝ) :
-    |∫ τ in (0 : ℝ)..T, Real.cos (τ * a)| ≤ 1 / a := by sorry
+    |∫ τ in (0 : ℝ)..T, Real.cos (τ * a)| ≤ 1 / a := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenHighFreq_abs_integral_cos_le.solution
 
 end RH.Thesis.GoldenHighFreq

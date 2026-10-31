@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_plancherel_window
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -25,6 +27,6 @@ open RH.Thesis MeasureTheory Real
 /-- **Plancherel in the window normalisation**: `∫₀^∞ ĝ(τ)² dτ = π ∫ g²`. -/
 @[blueprint "thm:thesis-base-plancherel-window"]
 theorem plancherel_window {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
-    ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 = π * ∫ w, g w ^ 2 := by sorry
+    ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 = π * ∫ w, g w ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_plancherel_window.solution
 
 end RH.Thesis.Base

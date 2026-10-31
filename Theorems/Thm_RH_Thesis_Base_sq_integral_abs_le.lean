@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Base_sq_integral_abs_le
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
@@ -24,6 +26,6 @@ open RH.Thesis MeasureTheory Real
 /-- Cauchy–Schwarz on the support: `(∫|g|)² ≤ log x · ∫ g²`. -/
 @[blueprint "thm:thesis-base-sq-integral-abs-le"]
 lemma sq_integral_abs_le {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hx : 1 < x) :
-    (∫ w, |g w|) ^ 2 ≤ Real.log x * ∫ w, g w ^ 2 := by sorry
+    (∫ w, |g w|) ^ 2 ≤ Real.log x * ∫ w, g w ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Base_sq_integral_abs_le.solution
 
 end RH.Thesis.Base

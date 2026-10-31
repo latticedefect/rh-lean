@@ -3,12 +3,14 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hub_leaf_iff_thesisRH
 import Definitions.Def_RH_Hub
 import Definitions.Def_RH_Thesis_Zeros
 
 namespace RH.Hub
 
 @[blueprint "thm:rh-hub-leaf-iff-thesisrh"]
-theorem leaf_iff_thesisRH : Leaf ↔ RH.Thesis.RiemannHypothesis := by sorry
+theorem leaf_iff_thesisRH : Leaf ↔ RH.Thesis.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Hub_leaf_iff_thesisRH.solution
 
 end RH.Hub

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit14 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenKernel_combAt_eq_integral
 import Definitions.Def_RH_Thesis_GoldenKernel
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -34,6 +36,6 @@ open RH.Thesis MeasureTheory
 theorem combAt_eq_integral (g : ℝ → ℝ) (lam y : ℝ)
     (hinv : ∀ t, autocorr g t = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * Real.cos (τ * t))
     (hint : ∀ t, IntegrableOn (fun τ => cosTransform g τ ^ 2 * Real.cos (τ * t)) (Set.Ioi 0)) :
-    combAt lam y g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * primeCos lam y τ := by sorry
+    combAt lam y g = (1 / Real.pi) * ∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * primeCos lam y τ := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenKernel_combAt_eq_integral.solution
 
 end RH.Thesis.GoldenKernel
