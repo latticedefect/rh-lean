@@ -39,16 +39,16 @@ namespace BrandtTower
 
 variable {p : ℕ} (B : BrandtTower p)
 
-private theorem ip_photon_level_mulVec (w : Fin B.H → ℂ) (hw : B.ip (photon B.H) w = 0) :
+theorem ip_photon_level_mulVec (w : Fin B.H → ℂ) (hw : B.ip (photon B.H) w = 0) :
     B.ip (photon B.H) (B.T p *ᵥ w) = 0 := by
   rw [← ip_mulVec_left, B.photon_level, hw]
 
-private lemma level_pow_photon (k : ℕ) : B.T p ^ k *ᵥ photon B.H = photon B.H := by
+lemma level_pow_photon (k : ℕ) : B.T p ^ k *ᵥ photon B.H = photon B.H := by
   induction k with
   | zero => simp
   | succ k ih => rw [pow_succ', ← Matrix.mulVec_mulVec, ih, B.photon_level]
 
-private theorem photon_eigen_full (n : ℕ) (hn0 : 0 < n) :
+theorem photon_eigen_full (n : ℕ) (hn0 : 0 < n) :
     ∃ c : ℝ, 0 ≤ c ∧ c ≤ sigma n ∧ B.T n *ᵥ photon B.H = ((c : ℝ) : ℂ) • photon B.H := by
   obtain ⟨k, m, hm0, hmp, rfl⟩ := exists_level_decomp B.level_prime n hn0
   have hdvd : m ∣ p ^ k * m := dvd_mul_left m _
@@ -60,13 +60,13 @@ private theorem photon_eigen_full (n : ℕ) (hn0 : 0 < n) :
       B.level_pow_photon]
     rfl
 
-private lemma Op_level_mul (m : ℕ) (x : EuclideanSpace ℂ (Fin B.H)) :
+lemma Op_level_mul (m : ℕ) (x : EuclideanSpace ℂ (Fin B.H)) :
     B.Op (p * m) x = B.Op p (B.Op m x) := by
   have e : B.Op m x = B.toE (B.T m *ᵥ B.fromE x) := rfl
   have e2 : B.Op (p * m) x = B.toE (B.T (p * m) *ᵥ B.fromE x) := rfl
   rw [e, Op_toE, e2, B.T_level_mul, Matrix.mulVec_mulVec]
 
-private lemma Op_mapsTo_K_prime {ℓ : ℕ} (hℓ : ℓ.Prime) : Set.MapsTo (B.Op ℓ) B.K B.K := by
+lemma Op_mapsTo_K_prime {ℓ : ℕ} (hℓ : ℓ.Prime) : Set.MapsTo (B.Op ℓ) B.K B.K := by
   by_cases h : ℓ = p
   · intro x hx
     rw [SetLike.mem_coe, mem_K] at hx ⊢
@@ -75,14 +75,14 @@ private lemma Op_mapsTo_K_prime {ℓ : ℕ} (hℓ : ℓ.Prime) : Set.MapsTo (B.O
     exact B.ip_photon_level_mulVec _ hx
   · exact B.Op_mapsTo_K ℓ ((Nat.coprime_primes hℓ B.level_prime).2 h)
 
-private lemma Op_mapsTo_K_pos (n : ℕ) (hn0 : 0 < n) : Set.MapsTo (B.Op n) B.K B.K := by
+lemma Op_mapsTo_K_pos (n : ℕ) (hn0 : 0 < n) : Set.MapsTo (B.Op n) B.K B.K := by
   obtain ⟨c, -, -, hc⟩ := B.photon_eigen_full n hn0
   intro x hx
   rw [SetLike.mem_coe, mem_K] at hx ⊢
   have : B.Op n x = B.toE (B.T n *ᵥ B.fromE x) := rfl
   rw [this, fromE_toE, ← ip_mulVec_left, hc, ip_smul_left, hx, mul_zero]
 
-private lemma eigen_all_full (x : EuclideanSpace ℂ (Fin B.H))
+lemma eigen_all_full (x : EuclideanSpace ℂ (Fin B.H))
     (hx : ∀ ℓ, ℓ.Prime → ∃ c : ℂ, B.Op ℓ x = c • x) :
     ∀ n, 0 < n → ∃ c : ℂ, B.Op n x = c • x := by
   intro n hn0
@@ -99,7 +99,7 @@ private lemma eigen_all_full (x : EuclideanSpace ℂ (Fin B.H))
     rw [this, Op_level_mul, h0, map_smul, hcp, smul_smul, mul_comm]
 
 /-- `Op p ∘ Op p = id` (`T p · T p = 1`). -/
-private lemma Op_level_level (x : EuclideanSpace ℂ (Fin B.H)) : B.Op p (B.Op p x) = x := by
+lemma Op_level_level (x : EuclideanSpace ℂ (Fin B.H)) : B.Op p (B.Op p x) = x := by
   rw [← Op_level_mul]
   have e : B.Op (p * p) x = B.toE (B.T (p * p) *ᵥ B.fromE x) := rfl
   rw [e, B.T_level_mul, B.T_level_sq, Matrix.one_mulVec, toE_fromE]
