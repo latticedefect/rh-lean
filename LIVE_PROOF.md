@@ -56,6 +56,13 @@ not certified); the crude trace bathtub stops at x ≈ 1.504. Connes–Consani's
 in addition (a codimension-one subspace, not all photon-free windows) and their Sonin/prolate trace identity, not
 formalized (`connes_consani/DICTIONARY.md`, `Open.lean`).
 
+**The base case to 17/10 (2026-10-31, later; intake `band/Band.lean`, pure trio, LSP-clean at the pin).**
+`RH.Thesis.CC.Band.photonFree_le_seventeen_tenths : ∀ x, 1 < x → x ≤ 17/10 → ∀ g, IsWindow x g → poleMoment g = 0 →
+0 ≤ weilForm x g` (and `photonFree_le_eight_fifths`). The band concentration is proved by a Hilbert–Schmidt bound with a
+degree-14 Taylor kernel (Cauchy–Schwarz twice; constants certified as exact rationals by `decide +kernel`), fed to the
+cumulative bathtub with certified digamma node bounds (margins +406 at 8/5, +152 at 17/10). Numerically the method
+reaches ≈ 1.75 (fails at 1.8); x → 2 needs Connes–Consani's N1/N2 (`connes_consani/Skeleton.lean`).
+
 **Closed today (negatives).** The golden ladder cannot carry positivity: `kernel_ineq_not_eventually` (Lean, sealed),
 `hcomp_iff_monotone` (`golden_step_of_comb` asks for a false monotonicity), receipt `golden_cx` NEG (`c_x → 0` at `x = e`).
 Receipt `lambda_min_hp` MIXED: 100 digits = 50 digits at N = 20 with the same deviation `2.57e−38`, so the floor of the
