@@ -9,8 +9,10 @@ Rules (each mechanical): namespace/end/open lines and qualified reference texts 
 the source module's `namespace`, the top-level `open` and `variable` lines that precede the declaration(s), then the
 declaration(s); imports = Architect (stubs) + the bundles whose declarations the text references (Stage 2 refs) + the
 Mathlib modules of the kept constants (used-modules pass: type modules for stubs, type and value modules for bundles,
-filtered to the pin). A stub that references another node theorem is refused (Thm -> Thm not needed here). Existing
-files are never overwritten."""
+filtered to the pin) + (unit 12) the rh-lean modules (`Definitions.*`, `Theorems.*`) the same pass records, the rule gen.py's
+plan kind applies to solutions: a source compiled against the frozen repository imports its bundles and sealed statements
+as they are, never a copy (each must exist; a `Theorems.` module a bundle imports must be sealed, rule J2). A stub that
+references another node theorem is refused (Thm -> Thm not needed here). Existing files are never overwritten."""
 import json,os,re,sys
 S,REPO=sys.argv[1:3]
 def opt(n,d=None): return sys.argv[sys.argv.index(n)+1] if n in sys.argv else d
@@ -81,6 +83,10 @@ def mathlib(m,names,values):
         if not u: continue
         for mo in set(u['typeMods'])|(set(u['valueMods']) if values else set()):
             if mo.startswith('Mathlib.') and not mo.startswith('Mathlib.Tactic') and os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')): out.add(mo)
+            elif mo.startswith(('Definitions.','Theorems.')):   # unit 12: the rh-lean modules of the kept constants (as gen.py's plan kind)
+                p=os.path.join(REPO,mo.replace('.','/')+'.lean'); assert os.path.exists(p),('rh-lean module missing',mo)
+                if values and mo.startswith('Theorems.'): assert not re.search(r'by\s+sorry\s*$',open(p,encoding='utf-8').read(),re.M),('J2: a bundle imports an open statement',mo)
+                out.add(mo)
     return sorted(out)
 SCAN=re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|maxHeartbeats|maxRecDepth|\bsorry\b')
 def comments(t):   # comment spans of t: `--` to end of line, `/- -/` nested (doc comments too); string literals skipped
@@ -137,7 +143,7 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
 def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its parents' .k, and k itself
     q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]
-def projns(ns,k): return k.startswith(PROJ) or any(c in PNS for c in cands(ns,k))   # unit 11: relative names of project namespaces too
+def projns(ns,k): return k.startswith(PROJ) or any(c in PNS or c in RNS for c in cands(ns,k))   # unit 11: relative names of project namespaces too; unit 12: and the repository's RH namespaces
 def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports provide (open tokens naming any other are dropped)
     nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']
     if avail is not None:
@@ -150,8 +156,22 @@ def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports prov
         ctx=out
     inner=(('\n'.join(ctx)+'\n\n') if ctx else '')+(('noncomputable section\n\n'+body.rstrip()+'\n\nend\n') if nc else body.rstrip()+'\n')
     return f'namespace {ns}\n\n'+inner+f'\nend {ns}\n'
+def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules declare (nesting-aware; with their prefixes)
+    out=set()
+    for mo in mods:
+        if not mo.startswith(('Definitions.','Theorems.')): continue
+        st=[]
+        for ln in open(os.path.join(REPO,mo.replace('.','/')+'.lean'),encoding='utf-8').read().split('\n'):
+            mm=re.match(r'^namespace (\S+)\s*$',ln)
+            if mm: st.append(mm.group(1)); q='.'.join(x for x in st if x).split('.'); out|={'.'.join(q[:i]) for i in range(1,len(q)+1)}
+            elif re.match(r'^(noncomputable )?section\b',ln): st.append(None)
+            elif re.match(r'^end\b',ln) and st: st.pop()
+    return out
+# unit 12: the RH namespaces the repository's Definitions/ and Theorems/ declare: an `open` of one is kept only if the file's
+# imports declare it (as for a project namespace); Mathlib namespaces are never in this set
+RNS={x for x in repo_ns([d+'.'+f[:-5] for d in ('Definitions','Theorems') for f in sorted(os.listdir(os.path.join(REPO,d))) if f.endswith('.lean')]) if x=='RH' or x.startswith('RH.')}
 # --- bundles
-BNS={}
+BNS={}; BREPO={}
 for b,v in C['external_bundles'].items():
     bymod={}
     for m,n in v['decls']: bymod.setdefault(m,[]).append(n)
@@ -167,9 +187,11 @@ for b,v in C['external_bundles'].items():
             deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
             assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
         ns,ctx=context(m,fs[0]['declStart']['offset'])
+        ml=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True)); imps|=ml
+        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.')))
         av={ns}|BNS.get(b,set()); av=av.union(*[BNS[d] for d in deps]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}   # unit 11: a bundle's open tokens filtered like a stub's (the body's namespaces so far + imported bundles')
+        av|=repo_ns(BREPO[b].union(*[BREPO.get(d,set()) for d in deps]))   # unit 12: + the namespaces of the imported rh-lean modules
         bodies.append(wrap(ns,ctx,'\n\n'.join(parts),av)); BNS.setdefault(b,set()).add(ns)
-        imps|=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True))
     body,nd='\n'.join(bodies),0; imps|=ns_imports(body); body,nd=scrub(body)
     write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']],nd)+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
 # --- stubs
@@ -188,5 +210,6 @@ for v in C['nodes']:
     bs=sorted({D2B[c] for c in cs if c in D2B})
     ns,ctx=context(m,f['declStart']['offset'])
     av=set().union(set(),*[BNS[x] for x in bs]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
+    ml=set(mathlib(m,[n],False)); av|=repo_ns(ml.union(*[BREPO.get(x,set()) for x in bs]))   # unit 12: + the namespaces of the imported rh-lean modules
     body=wrap(ns,ctx,t,av)
-    write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n],nd)+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(set(mathlib(m,[n],False))|ns_imports(body)))+'\n'+body)
+    write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n],nd)+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(ml|ns_imports(body)))+'\n'+body)
