@@ -2,7 +2,7 @@
  "unit": "unit11",
  "source_kind": "plan",
  "source_root": "intake/raw/thesis_rh/lean_rh_final",
- "why": "Tom (2026-10-30): seal, against the repository's leaf, \"Weil window positivity at every level ⟹ RH\" and the window-form doors: the thesis's weil_criterion_windows_proved / stability_of_rh / stability_iff_rh from the intake copy (the 50-module closure of RiemannHypothesis.TheSwing, 13 of them with their recorded drift repairs), and the doors of dag/plans/2026-10-30_window_doors.md §1-§2; statements frozen in this unit, solutions generated (plan kind: compiled at the pin, per-module Stage 1/2)",
+ "why": "Tom (2026-10-30): seal, against the repository's leaf, \"Weil window positivity at every level ⟹ RH\" and the window-form doors: the thesis's weil_criterion_windows_proved / stability_of_rh / stability_iff_rh from the intake copy (the 50-module closure of RiemannHypothesis.TheSwing, 13 of them with their recorded drift repairs), and the doors of dag/plans/2026-10-30_window_doors.md §1-§2; statements frozen in this unit under namespace `RiemannHypothesis` -> `RH.Thesis` (Tom 2026-10-31: the unit-10 convention; Mathlib's `_root_.RiemannHypothesis` untouched; the doors stay in `RH.Window`), solutions generated (plan kind: compiled at the pin, per-module Stage 1/2)",
  "source_env": "Lean v4.28.0 (the thesis tree); target Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; the copies compiled at the pin with the recorded source patches (intake/raw/plans_2026-10-30/window_doors/theswing_source_patches.json)",
  "modules": [
   {
@@ -768,9 +768,11 @@
    ]
   }
  ],
- "namespace_renames": {},
+ "namespace_renames": {
+  "RiemannHypothesis": "RH.Thesis"
+ },
  "external_bundles": {
-  "Def_RiemannHypothesis_Zeros": {
+  "Def_RH_Thesis_Zeros": {
    "decls": [
     [
      "RiemannHypothesis.Zeros",
@@ -783,7 +785,7 @@
    ],
    "why": "the thesis's nontrivial-zero predicate and its RH (Zeros.lean), stated against Mathlib's riemannZeta; frozen with this unit"
   },
-  "Def_RiemannHypothesis_WeilForm": {
+  "Def_RH_Thesis_WeilForm": {
    "decls": [
     [
      "RiemannHypothesis.WeilForm",
@@ -829,17 +831,17 @@
   {
    "module": "RiemannHypothesis.CriterionClosed",
    "src": "RiemannHypothesis.weil_criterion_windows_proved",
-   "rh": "RiemannHypothesis.weil_criterion_windows_proved"
+   "rh": "RH.Thesis.weil_criterion_windows_proved"
   },
   {
    "module": "RiemannHypothesis.TheSwing",
    "src": "RiemannHypothesis.TheSwing.stability_of_rh",
-   "rh": "RiemannHypothesis.TheSwing.stability_of_rh"
+   "rh": "RH.Thesis.TheSwing.stability_of_rh"
   },
   {
    "module": "RiemannHypothesis.TheSwing",
    "src": "RiemannHypothesis.TheSwing.stability_iff_rh",
-   "rh": "RiemannHypothesis.TheSwing.stability_iff_rh"
+   "rh": "RH.Thesis.TheSwing.stability_iff_rh"
   },
   {
    "module": "RHWindow.Attempt",
