@@ -55,3 +55,13 @@ Expectation stated before running: NEG. Reasons: `E_prol` is a sum over the few 
 rank-one pole term; and [CC20] Cor. 2 already shows the Sonin trace needs an extra `c|ĝ(0)|²` beyond the zeros.
 If POS: a Lean statement (not proof) of `W_x(g) = ‖V_x g‖²` is written for `zeta_ne_zero_of_definite_double`.
 Cap 90 min; verdict in RESULTS.md (first line `VERDICT: …`); LIVE_PROOF §8 if NEG.
+
+## Amendment (2026-10-30 23:0x, after V0/V1 and a basis test, before any level run; predictions unchanged)
+The even-Legendre basis on `[0, Λ]` is exact for `S = {∞}` (V0 diff 3.8e−7; V1 Sonin density `σ ≥ −1e−8`), but for
+`S ∋ 2` it gave `σ(t) = Θ_S' − 2log Λ + h < 0` (impossible for the diagonal of a projection): the semilocal
+eigenfunctions are log-periodic down to `u ~ Λe^{−25}` (overlap region depth `2 log Λ − Θ_S'(0)`, `Θ_S'(0) = −24.3` for
+`p < 20`), which polynomials do not resolve. Levels therefore use a hat basis in `r = log(Λ/u)` (half-density
+`u^{−1/2}h_j(r)`; exact Fourier transforms; spacing 0.0125 on `[0, R1]`, `R1 = 2 + 2·max log Λ − min Θ_S'`, then graded
+to 0.25 up to `r = 32`; Galerkin `C c = μ O c`), `t`-quadrature 48 nodes per unit to `T = 1200`, and no state dropped
+(all `|μ_n| > 1e−9`). Added check V2: hat vs Legendre at `S = {∞}` (must agree). Internal checks unchanged:
+`σ(t) ≥ 0`, `G_cand ⪰ 0`.
