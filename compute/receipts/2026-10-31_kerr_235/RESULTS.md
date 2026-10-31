@@ -34,3 +34,10 @@ Bold: the complete set (ζ). Every non-bold entry is below −1e−6.
   to that level at once. This is the window-side form of edge_scan's measure-zero condition (λ = 1 ± 1e−10).
 - Not tested: a specific orbit / prograde–retrograde rule other than the cosine pair (no formula given); a cell other than
   {2, 3, 5}.
+
+## Scope (added 2026-10-31, after Tom: "one kerr holds all the primes together you barely read the previous work")
+This run tests the prime-by-prime (incoherent) reading of the message, which the thesis itself already excludes
+(`intake/raw/thesis_rh/GOLDEN_KERR_PACKING_INTERFERENCE_2026-09-12.md`: "not the diagonal profile or one-scalar-per-level
+ansatz"). It does not test the Kerr packing wave: one coherent wave over every tooth `n < P`, summed before squaring, in two
+orientations with shares `P/(P+n)` and `n/(P+n)` (`GOLDEN_HORIZON_MIRROR_BOOST_2026-09-12.md`). The all-or-nothing finding is
+consistent with that picture. The verdict stands for the reading tested.
