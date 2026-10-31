@@ -1,0 +1,319 @@
+{
+ "unit": "unit14",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Coordinator 2026-10-31 (Tom: \"seal it\"): the golden step in kernel form (GoldenKernel), no positive floor at high frequency (GoldenHighFreq), the golden kernel inequality never eventually true (KernelNotEventually; abs_integral_cos_le' renamed abs_integral_cos_le_two, intake 860845a), hcomp is monotonicity (HcompIff; hcomp_iff renamed hcomp_iff_monotone, intake 9f5eb57), the throat Gram (ThroatGram; the K3 sentence added to its module docstring, intake 9f5eb57), the hub (Hub) and the base case (BaseCase, intake 71ec505). Every theorem a node, the coordinator's named BaseCase nodes, diff_eq_sum (named), and by rule J1 (unit 3: a lemma reached by two or more node solutions becomes a node, iterated) the lemmas window_hasCompactSupport, integrable_mul_cont, integral_sin_window, fourier_window, fourier_sq_window; the other lemmas are inline helpers. One Def bundle per namespace. ArchWeld's archKernel_eq_two_re_logDeriv_Gammaℝ is NOT promoted (coordinator: option (c); it stays inline in the sealed unit-11 solutions). Statements frozen in their source namespaces (no rename); the frozen repository modules the sources use are imported as they are.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each copy compiles as it is (no source patch)",
+ "modules": [
+  {
+   "module": "Plans.Oct31.GoldenKernel",
+   "file": "golden_kernel/GoldenKernel.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean",
+   "plan_commit": "aed017b",
+   "section": "(namespace RH.Thesis.GoldenKernel)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.GoldenHighFreq",
+   "file": "golden_kernel/GoldenHighFreq.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean",
+   "plan_commit": "aed017b",
+   "section": "(namespace RH.Thesis.GoldenHighFreq)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.KernelNotEventually",
+   "file": "golden_kernel/KernelNotEventually.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean",
+   "plan_commit": "860845a",
+   "section": "(namespace RH.Thesis.GoldenNotEventually)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.HcompIff",
+   "file": "golden_kernel/HcompIff.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean",
+   "plan_commit": "9f5eb57",
+   "section": "(namespace RH.Thesis.Fib)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "file": "throat/ThroatGram.lean",
+   "plan": "intake/raw/plans_2026-10-31/throat/ThroatGram.lean",
+   "plan_commit": "9f5eb57",
+   "section": "(namespace RH.Thesis.Throat)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "file": "hub/Hub.lean",
+   "plan": "intake/raw/plans_2026-10-31/hub/Hub.lean",
+   "plan_commit": "dbc2b90",
+   "section": "(namespace RH.Hub)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "file": "base/BaseCase.lean",
+   "plan": "intake/raw/plans_2026-10-31/base/BaseCase.lean",
+   "plan_commit": "71ec505",
+   "section": "(namespace RH.Thesis.Base)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Thesis_GoldenKernel": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenKernel",
+     "RH.Thesis.GoldenKernel.combAt"
+    ],
+    [
+     "Plans.Oct31.GoldenKernel",
+     "RH.Thesis.GoldenKernel.primeCos"
+    ]
+   ],
+   "why": "the comb at log n / λ and the prime cosine sum P_{λ,y}(τ) (GoldenKernel.lean, namespace RH.Thesis.GoldenKernel); combAt has the same body as unit 13's RH.Thesis.Fib.combAt, kept in its own namespace (one bundle per namespace); frozen with this unit"
+  },
+  "Def_RH_Thesis_GoldenNotEventually": {
+   "decls": [
+    [
+     "Plans.Oct31.KernelNotEventually",
+     "RH.Thesis.GoldenNotEventually.primeCos"
+    ],
+    [
+     "Plans.Oct31.KernelNotEventually",
+     "RH.Thesis.GoldenNotEventually.cc"
+    ],
+    [
+     "Plans.Oct31.KernelNotEventually",
+     "RH.Thesis.GoldenNotEventually.aa"
+    ],
+    [
+     "Plans.Oct31.KernelNotEventually",
+     "RH.Thesis.GoldenNotEventually.idx"
+    ]
+   ],
+   "why": "the prime cosine sum and the index set / coefficients / frequencies of P_{1,x} − P_{λ,y} as one cosine sum (KernelNotEventually.lean, namespace RH.Thesis.GoldenNotEventually); primeCos has the same body as RH.Thesis.GoldenKernel.primeCos, kept in its own namespace; frozen with this unit"
+  },
+  "Def_RH_Thesis_Throat": {
+   "decls": [
+    [
+     "Plans.Oct31.ThroatGram",
+     "RH.Thesis.Throat.kPos"
+    ],
+    [
+     "Plans.Oct31.ThroatGram",
+     "RH.Thesis.Throat.kNeg"
+    ]
+   ],
+   "why": "the positive and negative parts of the archimedean kernel (ThroatGram.lean, namespace RH.Thesis.Throat); frozen with this unit"
+  },
+  "Def_RH_Hub": {
+   "decls": [
+    [
+     "Plans.Oct31.Hub",
+     "RH.Hub.Leaf"
+    ],
+    [
+     "Plans.Oct31.Hub",
+     "RH.Hub.SelfAdjointFace"
+    ]
+   ],
+   "why": "the leaf ∀ s, 1/2 < Re s → ζ s ≠ 0 and the self-adjoint face (Hub.lean, namespace RH.Hub); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.GoldenKernel",
+   "src": "RH.Thesis.GoldenKernel.combAt_eq_integral",
+   "rh": "RH.Thesis.GoldenKernel.combAt_eq_integral"
+  },
+  {
+   "module": "Plans.Oct31.GoldenKernel",
+   "src": "RH.Thesis.GoldenKernel.primeCos_zero_le",
+   "rh": "RH.Thesis.GoldenKernel.primeCos_zero_le"
+  },
+  {
+   "module": "Plans.Oct31.GoldenKernel",
+   "src": "RH.Thesis.GoldenKernel.comb_energy_of_kernel",
+   "rh": "RH.Thesis.GoldenKernel.comb_energy_of_kernel"
+  },
+  {
+   "module": "Plans.Oct31.GoldenHighFreq",
+   "src": "RH.Thesis.GoldenHighFreq.abs_integral_cos_le",
+   "rh": "RH.Thesis.GoldenHighFreq.abs_integral_cos_le"
+  },
+  {
+   "module": "Plans.Oct31.GoldenHighFreq",
+   "src": "RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le",
+   "rh": "RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le"
+  },
+  {
+   "module": "Plans.Oct31.GoldenHighFreq",
+   "src": "RH.Thesis.GoldenHighFreq.no_positive_floor",
+   "rh": "RH.Thesis.GoldenHighFreq.no_positive_floor"
+  },
+  {
+   "module": "Plans.Oct31.KernelNotEventually",
+   "src": "RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two",
+   "rh": "RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two"
+  },
+  {
+   "module": "Plans.Oct31.KernelNotEventually",
+   "src": "RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail",
+   "rh": "RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail"
+  },
+  {
+   "module": "Plans.Oct31.KernelNotEventually",
+   "src": "RH.Thesis.GoldenNotEventually.diff_eq_sum",
+   "rh": "RH.Thesis.GoldenNotEventually.diff_eq_sum"
+  },
+  {
+   "module": "Plans.Oct31.KernelNotEventually",
+   "src": "RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually",
+   "rh": "RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually"
+  },
+  {
+   "module": "Plans.Oct31.HcompIff",
+   "src": "RH.Thesis.Fib.hcomp_iff_monotone",
+   "rh": "RH.Thesis.Fib.hcomp_iff_monotone"
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "src": "RH.Thesis.Throat.arch_split",
+   "rh": "RH.Thesis.Throat.arch_split"
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "src": "RH.Thesis.Throat.kNeg_eq_zero_of_ge",
+   "rh": "RH.Thesis.Throat.kNeg_eq_zero_of_ge"
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "src": "RH.Thesis.Throat.kNeg_le",
+   "rh": "RH.Thesis.Throat.kNeg_le"
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "src": "RH.Thesis.Throat.negBand_le",
+   "rh": "RH.Thesis.Throat.negBand_le"
+  },
+  {
+   "module": "Plans.Oct31.ThroatGram",
+   "src": "RH.Thesis.Throat.zeta_ne_zero_of_throat_gram",
+   "rh": "RH.Thesis.Throat.zeta_ne_zero_of_throat_gram"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.leaf_iff_mathlibRH",
+   "rh": "RH.Hub.leaf_iff_mathlibRH"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.mathlibRH_imp_thesisRH",
+   "rh": "RH.Hub.mathlibRH_imp_thesisRH"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.leaf_iff_thesisRH",
+   "rh": "RH.Hub.leaf_iff_thesisRH"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.leaf_iff_stability",
+   "rh": "RH.Hub.leaf_iff_stability"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.leaf_iff_photonFree",
+   "rh": "RH.Hub.leaf_iff_photonFree"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.leaf_iff_selfAdjoint",
+   "rh": "RH.Hub.leaf_iff_selfAdjoint"
+  },
+  {
+   "module": "Plans.Oct31.Hub",
+   "src": "RH.Hub.hub",
+   "rh": "RH.Hub.hub"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.window_hasCompactSupport",
+   "rh": "RH.Thesis.Base.window_hasCompactSupport"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.integrable_mul_cont",
+   "rh": "RH.Thesis.Base.integrable_mul_cont"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.cosTransform_photonFree",
+   "rh": "RH.Thesis.Base.cosTransform_photonFree"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.abs_cosTransform_le_of_photonFree",
+   "rh": "RH.Thesis.Base.abs_cosTransform_le_of_photonFree"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.integral_sin_window",
+   "rh": "RH.Thesis.Base.integral_sin_window"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.fourier_window",
+   "rh": "RH.Thesis.Base.fourier_window"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.fourier_sq_window",
+   "rh": "RH.Thesis.Base.fourier_sq_window"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.plancherel_window",
+   "rh": "RH.Thesis.Base.plancherel_window"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.sq_integral_abs_le",
+   "rh": "RH.Thesis.Base.sq_integral_abs_le"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.cos_sub_cosh_le",
+   "rh": "RH.Thesis.Base.cos_sub_cosh_le"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.exists_archKernel_pos",
+   "rh": "RH.Thesis.Base.exists_archKernel_pos"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.arch_nonneg_of_small",
+   "rh": "RH.Thesis.Base.arch_nonneg_of_small"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.primeComb_eq_zero_of_lt_two",
+   "rh": "RH.Thesis.Base.primeComb_eq_zero_of_lt_two"
+  },
+  {
+   "module": "Plans.Oct31.BaseCase",
+   "src": "RH.Thesis.Base.photonFree_base",
+   "rh": "RH.Thesis.Base.photonFree_base"
+  }
+ ]
+}

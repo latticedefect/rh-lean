@@ -4050,3 +4050,299 @@ nodes:
     source: "intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean (namespace RH.Shot) :: RH.Shot.rh_of_selfAdjoint @ bed3ee4 (intake copy intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean; unit 13)"
     receipts: []
     blueprint: thm:rh-shot-rh-of-selfadjoint
+  - id: RH_Thesis_GoldenKernel_combAt_eq_integral
+    name: RH.Thesis.GoldenKernel.combAt_eq_integral
+    tier: Theorem
+    statement: >-
+      If the autocorrelation of $g$ has the cosine representation $A_g(t)=\frac1\pi\int_0^\infty\hat g(\tau)^2\cos(\tau t)\,d\tau$ (with each integrand integrable on $(0,\infty)$), then $\mathrm{combAt}(\lambda,y,g)=\frac1\pi\int_0^\infty\hat g(\tau)^2P_{\lambda,y}(\tau)\,d\tau$, where $P_{\lambda,y}(\tau)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)n^{-1/2}\cos(\tau\log n/\lambda)$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean (namespace RH.Thesis.GoldenKernel) :: RH.Thesis.GoldenKernel.combAt_eq_integral @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenkernel-combat-eq-integral
+  - id: RH_Thesis_GoldenKernel_primeCos_zero_le
+    name: RH.Thesis.GoldenKernel.primeCos_zero_le
+    tier: Theorem
+    statement: >-
+      For $x>1$ the prime cosine sums at $\tau=0$ compare the wrong way for the golden step: $P_{1,x}(0)\le P_{\varphi,x^{\varphi}}(0)$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean (namespace RH.Thesis.GoldenKernel) :: RH.Thesis.GoldenKernel.primeCos_zero_le @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenkernel-primecos-zero-le
+  - id: RH_Thesis_GoldenKernel_comb_energy_of_kernel
+    name: RH.Thesis.GoldenKernel.comb_energy_of_kernel
+    tier: Theorem
+    statement: >-
+      Under the cosine representation of $A_g$ and the integrability of the six integrands, the pointwise kernel inequality $\frac{k(\tau)-k(\tau/\varphi)}2\le P_{1,x}(\tau)-P_{\varphi,x^{\varphi}}(\tau)$ for all $\tau>0$ implies $\frac1{2\pi}\bigl(\int_0^\infty\hat g^2k-\int_0^\infty\hat g^2k(\cdot/\varphi)\bigr)\le\mathrm{combAt}(1,x,g)-\mathrm{combAt}(\varphi,x^{\varphi},g)$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean (namespace RH.Thesis.GoldenKernel) :: RH.Thesis.GoldenKernel.comb_energy_of_kernel @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenkernel-comb-energy-of-kernel
+  - id: RH_Thesis_GoldenHighFreq_abs_integral_cos_le
+    name: RH.Thesis.GoldenHighFreq.abs_integral_cos_le
+    tier: Theorem
+    statement: >-
+      For $a>0$ and every $T$: $\bigl|\int_0^T\cos(\tau a)\,d\tau\bigr|\le1/a$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean (namespace RH.Thesis.GoldenHighFreq) :: RH.Thesis.GoldenHighFreq.abs_integral_cos_le @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenhighfreq-abs-integral-cos-le
+  - id: RH_Thesis_GoldenHighFreq_abs_integral_cosSum_le
+    name: RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le
+    tier: Theorem
+    statement: >-
+      For a finite set $s$ of indices with positive frequencies $a_n$ and any coefficients $c_n$: $\bigl|\int_0^T\sum_{n\in s}c_n\cos(\tau a_n)\,d\tau\bigr|\le\sum_{n\in s}|c_n|/a_n$ for every $T$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean (namespace RH.Thesis.GoldenHighFreq) :: RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenhighfreq-abs-integral-cossum-le
+  - id: RH_Thesis_GoldenHighFreq_no_positive_floor
+    name: RH.Thesis.GoldenHighFreq.no_positive_floor
+    tier: Theorem
+    statement: >-
+      A finite cosine sum with positive frequencies has no positive floor on a half-line: for $\varepsilon>0$ it is not the case that $\sum_{n\in s}c_n\cos(\tau a_n)\ge\varepsilon$ for all $\tau\ge\tau_1$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean (namespace RH.Thesis.GoldenHighFreq) :: RH.Thesis.GoldenHighFreq.no_positive_floor @ aed017b (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldenhighfreq-no-positive-floor
+  - id: RH_Thesis_GoldenNotEventually_abs_integral_cos_le_two
+    name: RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two
+    tier: Theorem
+    statement: >-
+      For $b\ne0$ and all $\alpha,\beta$: $\bigl|\int_\alpha^\beta\cos(\tau b)\,d\tau\bigr|\le2/|b|$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean (namespace RH.Thesis.GoldenNotEventually) :: RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two @ 860845a (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldennoteventually-abs-integral-cos-le-two
+  - id: RH_Thesis_GoldenNotEventually_coeff_zero_of_nonneg_tail
+    name: RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail
+    tier: Theorem
+    statement: >-
+      If a finite cosine sum $\sum_{j\in s}c_j\cos(\tau a_j)$ with positive frequencies is $\ge0$ for all $\tau\ge\tau_1$, then the coefficient $c_{j_0}$ of every frequency $a_{j_0}$ that no other index shares is $0$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean (namespace RH.Thesis.GoldenNotEventually) :: RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail @ 860845a (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldennoteventually-coeff-zero-of-nonneg-tail
+  - id: RH_Thesis_GoldenNotEventually_diff_eq_sum
+    name: RH.Thesis.GoldenNotEventually.diff_eq_sum
+    tier: Theorem
+    statement: >-
+      The difference of prime cosine sums is one cosine sum: $P_{1,x}(\tau)-P_{\lambda,y}(\tau)=\sum_{j\in\mathrm{idx}(\lfloor x\rfloor,\lfloor y\rfloor)}c_j\cos(\tau a_{\lambda,j})$, with the index set $\mathrm{idx}$, coefficients $c_j$ and frequencies $a_{\lambda,j}$ of the bundle (even $j=2n$: $\Lambda(n)/\sqrt n$ at $\log n$; odd $j=2m+1$: $-\Lambda(m)/\sqrt m$ at $\log m/\lambda$).
+    source: "intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean (namespace RH.Thesis.GoldenNotEventually) :: RH.Thesis.GoldenNotEventually.diff_eq_sum @ 860845a (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldennoteventually-diff-eq-sum
+  - id: RH_Thesis_GoldenNotEventually_kernel_ineq_not_eventually
+    name: RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually
+    tier: Theorem
+    statement: >-
+      For $x^{\varphi}\ge2$ the golden kernel inequality is never eventually true: there is no $\tau_1$ with $\frac{k(\tau)-k(\tau/\varphi)}2\le P_{1,x}(\tau)-P_{\varphi,x^{\varphi}}(\tau)$ for all $\tau\ge\tau_1$.
+    source: "intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean (namespace RH.Thesis.GoldenNotEventually) :: RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually @ 860845a (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-goldennoteventually-kernel-ineq-not-eventually
+  - id: RH_Thesis_Fib_hcomp_iff_monotone
+    name: RH.Thesis.Fib.hcomp_iff_monotone
+    tier: Theorem
+    statement: >-
+      The comb comparison of the golden step, $M_1(h)^2-\varphi M_\varphi(h)^2+\frac1{2\pi}\bigl(\int_0^\infty\hat h^2k-\int_0^\infty\hat h^2k(\cdot/\varphi)\bigr)\le\mathrm{combAt}(1,x,h)-\mathrm{combAt}(\varphi,x^{\varphi},h)$, holds if and only if $W_x(h)\le W_{x^{\varphi}}(h(\cdot/\varphi))/\varphi$ (monotonicity of the Weil form under the golden stretch).
+    source: "intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.hcomp_iff_monotone @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-fib-hcomp-iff-monotone
+  - id: RH_Thesis_Throat_arch_split
+    name: RH.Thesis.Throat.arch_split
+    tier: Theorem
+    statement: >-
+      If $\hat g^2k_+$ and $\hat g^2k_-$ are integrable on $(0,\infty)$ ($k_\pm$ the positive and negative parts of the archimedean kernel $k$), then $\int_0^\infty\hat g^2k=\int_0^\infty\hat g^2k_+-\int_0^\infty\hat g^2k_-$.
+    source: "intake/raw/plans_2026-10-31/throat/ThroatGram.lean (namespace RH.Thesis.Throat) :: RH.Thesis.Throat.arch_split @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-throat-arch-split
+  - id: RH_Thesis_Throat_kNeg_eq_zero_of_ge
+    name: RH.Thesis.Throat.kNeg_eq_zero_of_ge
+    tier: Theorem
+    statement: >-
+      If $0\le\tau_1$ and $k(\tau_1)\ge0$, then $k_-(\tau)=0$ for every $\tau\ge\tau_1$.
+    source: "intake/raw/plans_2026-10-31/throat/ThroatGram.lean (namespace RH.Thesis.Throat) :: RH.Thesis.Throat.kNeg_eq_zero_of_ge @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-throat-kneg-eq-zero-of-ge
+  - id: RH_Thesis_Throat_kNeg_le
+    name: RH.Thesis.Throat.kNeg_le
+    tier: Theorem
+    statement: >-
+      For $\tau\ge0$: $0\le k_-(\tau)\le\max(-k(0),0)$.
+    source: "intake/raw/plans_2026-10-31/throat/ThroatGram.lean (namespace RH.Thesis.Throat) :: RH.Thesis.Throat.kNeg_le @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-throat-kneg-le
+  - id: RH_Thesis_Throat_negBand_le
+    name: RH.Thesis.Throat.negBand_le
+    tier: Theorem
+    statement: >-
+      If $0\le\tau_1$, $k(\tau_1)\ge0$, $\hat g^2k_-$ is integrable on $(0,\infty)$ and $\hat g^2$ on $(0,\tau_1)$, then $\int_0^\infty\hat g^2k_-\le\max(-k(0),0)\int_0^{\tau_1}\hat g^2$.
+    source: "intake/raw/plans_2026-10-31/throat/ThroatGram.lean (namespace RH.Thesis.Throat) :: RH.Thesis.Throat.negBand_le @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-throat-negband-le
+  - id: RH_Thesis_Throat_zeta_ne_zero_of_throat_gram
+    name: RH.Thesis.Throat.zeta_ne_zero_of_throat_gram
+    tier: Theorem
+    statement: >-
+      The throat Gram door: let $H$ be a real inner product space, $A(x,g)\in H$ and unit-bounded $u(x)\in H$ ($\|u(x)\|\le1$) for $x>1$. If, for every level $x>1$ and window $g$ at level $x$, $\hat g^2k_\pm$ are integrable, $2\,\mathrm{poleMoment}(g)^2+\frac1\pi\int_0^\infty\hat g^2k_+=\|A(x,g)\|^2$ and $\frac1\pi\int_0^\infty\hat g^2k_-+2\,\mathrm{primeComb}_x(g)\le\langle u(x),A(x,g)\rangle^2$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/throat/ThroatGram.lean (namespace RH.Thesis.Throat) :: RH.Thesis.Throat.zeta_ne_zero_of_throat_gram @ 9f5eb57 (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-throat-zeta-ne-zero-of-throat-gram
+  - id: RH_Hub_leaf_iff_mathlibRH
+    name: RH.Hub.leaf_iff_mathlibRH
+    tier: Theorem
+    statement: >-
+      The leaf ($\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$) is equivalent to Mathlib's RiemannHypothesis.
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.leaf_iff_mathlibRH @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-leaf-iff-mathlibrh
+  - id: RH_Hub_mathlibRH_imp_thesisRH
+    name: RH.Hub.mathlibRH_imp_thesisRH
+    tier: Theorem
+    statement: >-
+      Mathlib's RiemannHypothesis implies the thesis's RH (every nontrivial zero of $\zeta$ in the open strip has real part $1/2$).
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.mathlibRH_imp_thesisRH @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-mathlibrh-imp-thesisrh
+  - id: RH_Hub_leaf_iff_thesisRH
+    name: RH.Hub.leaf_iff_thesisRH
+    tier: Theorem
+    statement: >-
+      The leaf is equivalent to the thesis's RH.
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.leaf_iff_thesisRH @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-leaf-iff-thesisrh
+  - id: RH_Hub_leaf_iff_stability
+    name: RH.Hub.leaf_iff_stability
+    tier: Theorem
+    statement: >-
+      The leaf is equivalent to the thesis's StabilityHypothesis (Weil stability on windows).
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.leaf_iff_stability @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-leaf-iff-stability
+  - id: RH_Hub_leaf_iff_photonFree
+    name: RH.Hub.leaf_iff_photonFree
+    tier: Theorem
+    statement: >-
+      The leaf is equivalent to photon-free positivity (PhotonFreePositivity).
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.leaf_iff_photonFree @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-leaf-iff-photonfree
+  - id: RH_Hub_leaf_iff_selfAdjoint
+    name: RH.Hub.leaf_iff_selfAdjoint
+    tier: Theorem
+    statement: >-
+      The leaf is equivalent to the self-adjoint face: every zero $s$ of $\zeta$ with $\operatorname{Re}s>1/2$ has $\operatorname{Im}(s(1-s))=0$.
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.leaf_iff_selfAdjoint @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-leaf-iff-selfadjoint
+  - id: RH_Hub_hub
+    name: RH.Hub.hub
+    tier: Theorem
+    statement: >-
+      The hub: the six statements leaf, Mathlib's RiemannHypothesis, the thesis's RH, the StabilityHypothesis, PhotonFreePositivity and the self-adjoint face are all equivalent (a List.TFAE).
+    source: "intake/raw/plans_2026-10-31/hub/Hub.lean (namespace RH.Hub) :: RH.Hub.hub @ dbc2b90 (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean; unit 14)"
+    receipts: []
+    blueprint: thm:rh-hub-hub
+  - id: RH_Thesis_Base_window_hasCompactSupport
+    name: RH.Thesis.Base.window_hasCompactSupport
+    tier: Theorem
+    statement: >-
+      A window $g$ at level $x$ has compact support.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.window_hasCompactSupport @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-window-hascompactsupport
+  - id: RH_Thesis_Base_integrable_mul_cont
+    name: RH.Thesis.Base.integrable_mul_cont
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x$ and continuous $f$, $w\mapsto g(w)f(w)$ is integrable.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.integrable_mul_cont @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-integrable-mul-cont
+  - id: RH_Thesis_Base_cosTransform_photonFree
+    name: RH.Thesis.Base.cosTransform_photonFree
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x$ with zero pole moment and every $\tau$: $\hat g(\tau)=\int g(w)\bigl(\cos(\tau w)-\cosh(w/2)\bigr)\,dw$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.cosTransform_photonFree @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-costransform-photonfree
+  - id: RH_Thesis_Base_abs_cosTransform_le_of_photonFree
+    name: RH.Thesis.Base.abs_cosTransform_le_of_photonFree
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x$ with zero pole moment, if $|\cos(\tau w)-\cosh(w/2)|\le B$ whenever $|w|\le\frac12\log x$, then $|\hat g(\tau)|\le B\int|g|$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.abs_cosTransform_le_of_photonFree @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-abs-costransform-le-of-photonfree
+  - id: RH_Thesis_Base_integral_sin_window
+    name: RH.Thesis.Base.integral_sin_window
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x$ and every $c$: $\int g(w)\sin(cw)\,dw=0$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.integral_sin_window @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-integral-sin-window
+  - id: RH_Thesis_Base_fourier_window
+    name: RH.Thesis.Base.fourier_window
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x$, its Fourier transform (as a complex function) at $\xi$ is the real number $\hat g(2\pi\xi)$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.fourier_window @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-fourier-window
+  - id: RH_Thesis_Base_fourier_sq_window
+    name: RH.Thesis.Base.fourier_sq_window
+    tier: Theorem
+    statement: >-
+      A window $g$ at level $x$ is (as a complex function) a Schwartz function, and the square of the norm of its Fourier transform at $\xi$ is $\hat g(2\pi\xi)^2$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.fourier_sq_window @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-fourier-sq-window
+  - id: RH_Thesis_Base_plancherel_window
+    name: RH.Thesis.Base.plancherel_window
+    tier: Theorem
+    statement: >-
+      Plancherel in the window normalisation: for a window $g$ at level $x$, $\int_0^\infty\hat g(\tau)^2\,d\tau=\pi\int g^2$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.plancherel_window @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-plancherel-window
+  - id: RH_Thesis_Base_sq_integral_abs_le
+    name: RH.Thesis.Base.sq_integral_abs_le
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x>1$: $\bigl(\int|g|\bigr)^2\le\log x\int g^2$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.sq_integral_abs_le @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-sq-integral-abs-le
+  - id: RH_Thesis_Base_cos_sub_cosh_le
+    name: RH.Thesis.Base.cos_sub_cosh_le
+    tier: Theorem
+    statement: >-
+      If $a\le1$, $0\le\tau\le T$ and $|w|\le a$, then $|\cos(\tau w)-\cosh(w/2)|\le(T^2/2+1/4)a^2$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.cos_sub_cosh_le @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-cos-sub-cosh-le
+  - id: RH_Thesis_Base_exists_archKernel_pos
+    name: RH.Thesis.Base.exists_archKernel_pos
+    tier: Theorem
+    statement: >-
+      The archimedean kernel is positive somewhere on $(0,\infty)$: there is $T>0$ with $k(T)>0$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.exists_archKernel_pos @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-exists-archkernel-pos
+  - id: RH_Thesis_Base_arch_nonneg_of_small
+    name: RH.Thesis.Base.arch_nonneg_of_small
+    tier: Theorem
+    statement: >-
+      For a window $g$ at level $x>1$ with zero pole moment, $T>0$ with $k(T)>0$, $\frac12\log x\le1$ and $(k(T)-k(0))\,T\,\bigl((T^2/2+1/4)(\frac12\log x)^2\bigr)^2\log x\le k(T)\pi$: the archimedean term $\int_0^\infty\hat g^2k$ is $\ge0$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.arch_nonneg_of_small @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-arch-nonneg-of-small
+  - id: RH_Thesis_Base_primeComb_eq_zero_of_lt_two
+    name: RH.Thesis.Base.primeComb_eq_zero_of_lt_two
+    tier: Theorem
+    statement: >-
+      For $1<x<2$ the prime comb is empty: $\mathrm{primeComb}_x(g)=0$ for every $g$.
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.primeComb_eq_zero_of_lt_two @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-primecomb-eq-zero-of-lt-two
+  - id: RH_Thesis_Base_photonFree_base
+    name: RH.Thesis.Base.photonFree_base
+    tier: Theorem
+    statement: >-
+      The base case: there is $x_0>1$ such that photon-free positivity holds at every level $1<x\le x_0$ (every window $g$ at level $x$ with zero pole moment has $W_x(g)\ge0$).
+    source: "intake/raw/plans_2026-10-31/base/BaseCase.lean (namespace RH.Thesis.Base) :: RH.Thesis.Base.photonFree_base @ 71ec505 (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean; unit 14)"
+    receipts: []
+    blueprint: thm:thesis-base-photonfree-base

@@ -34,6 +34,7 @@ import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_Golden_Chi5
 import Definitions.Def_RH_HilbertPolya_LemmaA
 import Definitions.Def_RH_HilbertPolya_Tower
+import Definitions.Def_RH_Hub
 import Definitions.Def_RH_KreinLanger_Ham
 import Definitions.Def_RH_KreinLanger_Kernel
 import Definitions.Def_RH_KreinLanger_OpM
@@ -63,10 +64,13 @@ import Definitions.Def_RH_Thesis_Fib_Moment
 import Definitions.Def_RH_Thesis_Fib_PFLevel
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_Golden
+import Definitions.Def_RH_Thesis_GoldenKernel
+import Definitions.Def_RH_Thesis_GoldenNotEventually
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Definitions.Def_RH_Thesis_Kerr
 import Definitions.Def_RH_Thesis_PhotonFree
+import Definitions.Def_RH_Thesis_Throat
 import Definitions.Def_RH_Thesis_Transfer
 import Definitions.Def_RH_Thesis_WeilForm
 import Definitions.Def_RH_Thesis_Xi

@@ -2817,3 +2817,191 @@ transfers:
     node: RH_Shot_rh_of_selfAdjoint
     stage: verified
     note: "unit 13 node (coordinator 2026-10-31: \"New job, unit 13\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to := / where; no namespace renames); solution generated on node/unit13-golden by scripts/pipeline/gen.py --units unit13 --solutions (plan kind on intake/raw/plans_2026-10-31: the declaration verbatim with its proof, renamed P2MW.S_RH_Shot_rh_of_selfAdjoint.solution; 0 private inline helper(s); 0 node dependency(ies) imported as stubs; bundles []; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 0"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean@aed017b (namespace RH.Thesis.GoldenKernel) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean) :: RH.Thesis.GoldenKernel.combAt
+    node: def:Def_RH_Thesis_GoldenKernel
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean@aed017b (namespace RH.Thesis.GoldenKernel) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean) :: RH.Thesis.GoldenKernel.primeCos
+    node: def:Def_RH_Thesis_GoldenKernel
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.primeCos
+    node: def:Def_RH_Thesis_GoldenNotEventually
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.cc
+    node: def:Def_RH_Thesis_GoldenNotEventually
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.aa
+    node: def:Def_RH_Thesis_GoldenNotEventually
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.idx
+    node: def:Def_RH_Thesis_GoldenNotEventually
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.kPos
+    node: def:Def_RH_Thesis_Throat
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.kNeg
+    node: def:Def_RH_Thesis_Throat
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.Leaf
+    node: def:Def_RH_Hub
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.SelfAdjointFace
+    node: def:Def_RH_Hub
+    stage: statement
+    note: "unit 14 Def bundle, frozen at Gate A (Tom 2026-10-31: \"seal it\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean@aed017b (namespace RH.Thesis.GoldenKernel) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean) :: RH.Thesis.GoldenKernel.combAt_eq_integral
+    node: RH_Thesis_GoldenKernel_combAt_eq_integral
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean@aed017b (namespace RH.Thesis.GoldenKernel) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean) :: RH.Thesis.GoldenKernel.primeCos_zero_le
+    node: RH_Thesis_GoldenKernel_primeCos_zero_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean@aed017b (namespace RH.Thesis.GoldenKernel) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenKernel.lean) :: RH.Thesis.GoldenKernel.comb_energy_of_kernel
+    node: RH_Thesis_GoldenKernel_comb_energy_of_kernel
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean@aed017b (namespace RH.Thesis.GoldenHighFreq) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean) :: RH.Thesis.GoldenHighFreq.abs_integral_cos_le
+    node: RH_Thesis_GoldenHighFreq_abs_integral_cos_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean@aed017b (namespace RH.Thesis.GoldenHighFreq) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean) :: RH.Thesis.GoldenHighFreq.abs_integral_cosSum_le
+    node: RH_Thesis_GoldenHighFreq_abs_integral_cosSum_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean@aed017b (namespace RH.Thesis.GoldenHighFreq) (intake copy intake/raw/plans_2026-10-31/golden_kernel/GoldenHighFreq.lean) :: RH.Thesis.GoldenHighFreq.no_positive_floor
+    node: RH_Thesis_GoldenHighFreq_no_positive_floor
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.abs_integral_cos_le_two
+    node: RH_Thesis_GoldenNotEventually_abs_integral_cos_le_two
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.coeff_zero_of_nonneg_tail
+    node: RH_Thesis_GoldenNotEventually_coeff_zero_of_nonneg_tail
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.diff_eq_sum
+    node: RH_Thesis_GoldenNotEventually_diff_eq_sum
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean@860845a (namespace RH.Thesis.GoldenNotEventually) (intake copy intake/raw/plans_2026-10-31/golden_kernel/KernelNotEventually.lean) :: RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually
+    node: RH_Thesis_GoldenNotEventually_kernel_ineq_not_eventually
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean@9f5eb57 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_kernel/HcompIff.lean) :: RH.Thesis.Fib.hcomp_iff_monotone
+    node: RH_Thesis_Fib_hcomp_iff_monotone
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.arch_split
+    node: RH_Thesis_Throat_arch_split
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.kNeg_eq_zero_of_ge
+    node: RH_Thesis_Throat_kNeg_eq_zero_of_ge
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.kNeg_le
+    node: RH_Thesis_Throat_kNeg_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.negBand_le
+    node: RH_Thesis_Throat_negBand_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/throat/ThroatGram.lean@9f5eb57 (namespace RH.Thesis.Throat) (intake copy intake/raw/plans_2026-10-31/throat/ThroatGram.lean) :: RH.Thesis.Throat.zeta_ne_zero_of_throat_gram
+    node: RH_Thesis_Throat_zeta_ne_zero_of_throat_gram
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.leaf_iff_mathlibRH
+    node: RH_Hub_leaf_iff_mathlibRH
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.mathlibRH_imp_thesisRH
+    node: RH_Hub_mathlibRH_imp_thesisRH
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.leaf_iff_thesisRH
+    node: RH_Hub_leaf_iff_thesisRH
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.leaf_iff_stability
+    node: RH_Hub_leaf_iff_stability
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.leaf_iff_photonFree
+    node: RH_Hub_leaf_iff_photonFree
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.leaf_iff_selfAdjoint
+    node: RH_Hub_leaf_iff_selfAdjoint
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/hub/Hub.lean@dbc2b90 (namespace RH.Hub) (intake copy intake/raw/plans_2026-10-31/hub/Hub.lean) :: RH.Hub.hub
+    node: RH_Hub_hub
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.window_hasCompactSupport
+    node: RH_Thesis_Base_window_hasCompactSupport
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.integrable_mul_cont
+    node: RH_Thesis_Base_integrable_mul_cont
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.cosTransform_photonFree
+    node: RH_Thesis_Base_cosTransform_photonFree
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.abs_cosTransform_le_of_photonFree
+    node: RH_Thesis_Base_abs_cosTransform_le_of_photonFree
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.integral_sin_window
+    node: RH_Thesis_Base_integral_sin_window
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.fourier_window
+    node: RH_Thesis_Base_fourier_window
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.fourier_sq_window
+    node: RH_Thesis_Base_fourier_sq_window
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.plancherel_window
+    node: RH_Thesis_Base_plancherel_window
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.sq_integral_abs_le
+    node: RH_Thesis_Base_sq_integral_abs_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.cos_sub_cosh_le
+    node: RH_Thesis_Base_cos_sub_cosh_le
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.exists_archKernel_pos
+    node: RH_Thesis_Base_exists_archKernel_pos
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.arch_nonneg_of_small
+    node: RH_Thesis_Base_arch_nonneg_of_small
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.primeComb_eq_zero_of_lt_two
+    node: RH_Thesis_Base_primeComb_eq_zero_of_lt_two
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
+  - source: intake/raw/plans_2026-10-31/base/BaseCase.lean@71ec505 (namespace RH.Thesis.Base) (intake copy intake/raw/plans_2026-10-31/base/BaseCase.lean) :: RH.Thesis.Base.photonFree_base
+    node: RH_Thesis_Base_photonFree_base
+    stage: statement
+    note: "unit 14 statement, frozen at Gate A (Tom 2026-10-31: \"seal it\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit14 --solutions)"
