@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hurwitz_riemannHypothesis_of_zeroFree_limit
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Analysis.Analytic.Basic
@@ -43,7 +45,7 @@ theorem riemannHypothesis_of_zeroFree_limit (L : ℂ → ℂ) (_hL : AnalyticOnN
     (hF : ∀ k, DifferentiableOn ℂ (F k) {s : ℂ | 1 / 2 < s.re})
     (hFne : ∀ k, ∀ s : ℂ, 1 / 2 < s.re → F k s ≠ 0)
     (hconv : TendstoLocallyUniformlyOn F L atTop {s : ℂ | 1 / 2 < s.re}) :
-    RiemannHypothesis := by sorry
+    RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Hurwitz_riemannHypothesis_of_zeroFree_limit.solution
 
 end Hurwitz
 

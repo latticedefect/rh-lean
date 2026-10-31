@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hurwitz_ne_zero_of_locally_zeroFree_limit
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Analysis.Analytic.Basic
@@ -40,7 +42,7 @@ theorem ne_zero_of_locally_zeroFree_limit (L : ℂ → ℂ) (_hL : AnalyticOnNhd
     (hF : ∀ k, DifferentiableOn ℂ (F k) {s : ℂ | 1 / 2 < s.re})
     (hFne : ∀ K ⊆ {s : ℂ | 1 / 2 < s.re}, IsCompact K → ∀ᶠ k in atTop, ∀ z ∈ K, F k z ≠ 0)
     (hconv : TendstoLocallyUniformlyOn F L atTop {s : ℂ | 1 / 2 < s.re})
-    (s : ℂ) (hs : 1 / 2 < s.re) : L s ≠ 0 := by sorry
+    (s : ℂ) (hs : 1 / 2 < s.re) : L s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Hurwitz_ne_zero_of_locally_zeroFree_limit.solution
 
 end Hurwitz
 

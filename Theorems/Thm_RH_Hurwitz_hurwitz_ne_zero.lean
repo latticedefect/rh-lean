@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Hurwitz_hurwitz_ne_zero
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Analysis.CStarAlgebra.Classes
@@ -38,7 +40,7 @@ theorem hurwitz_ne_zero {U : Set ℂ} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hF : ∀ k, DifferentiableOn ℂ (F k) U) (hFne : ∀ k, ∀ z ∈ U, F k z ≠ 0)
     (hconv : TendstoLocallyUniformlyOn F f atTop U)
     {z₁ : ℂ} (hz₁ : z₁ ∈ U) (hf₁ : f z₁ ≠ 0) :
-    ∀ z ∈ U, f z ≠ 0 := by sorry
+    ∀ z ∈ U, f z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_Hurwitz_hurwitz_ne_zero.solution
 
 end Hurwitz
 
