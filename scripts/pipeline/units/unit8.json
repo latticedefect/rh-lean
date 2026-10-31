@@ -1982,7 +1982,12 @@
   "BrandtBridge.Bridge.CMStrip.window_le_N₀": "RH.CMStrip.window_le_N0",
   "BrandtBridge.DigammaSeries.norm_inv_add_one_sub_inv_le'": "RH.DigammaSeries.norm_inv_add_one_sub_inv_le_linear"
  },
- "patches": {},
+ "patches": {
+  "BrandtBridge.Bridge.BrandtTower.cusp_bound_all": {
+   "why": "the source docstring spells the forbidden-scan word `sorry` (its note on the old named placeholder `cusp_bound_zero_index`), so the generated solution fails scripts/forbidden-scan.sh (`\\bsorry\\b` in Solutions/); the declaration as generated, with that one docstring word reworded to `placeholder`; signature and proof unchanged (Tom 2026-10-31: \"seal the brandt six, option a\")",
+   "text": "/-- **Deligne at every index from Ramanujan at the primes.** On the cusp space,\n`‖⟪w, T n w⟫‖ ≤ d(n) √n ⟪w, w⟫` for every `n` coprime to `p`. Classical (Hecke), proved here for every `n ≥ 1`\n(`cusp_bound_all_pos`): in the Euclidean model (`toE`) the cusp space is the orthogonal complement of the photon,\n`T ℓ` restricts to a symmetric operator on it with numerical radius `≤ 2√ℓ` (the `ramanujan` field), and by `T_rec`\nthe orbit `k ↦ T(ℓ^k) w` is the Chebyshev recursion `ℓ^{k/2} U_k(T ℓ / 2√ℓ) w`; the eigenbasis of the symmetric\noperator and `|U_k| ≤ k + 1` on `[-1, 1]` give `‖T(ℓ^k) w‖ ≤ (k+1) ℓ^{k/2} ‖w‖` (`prime_pow_norm_bound`), and\n`T_mul` with the multiplicativity of `d` and `√·` extends it to all `n` (`cusp_norm_bound`). The one case not covered\nis the degenerate index `n = 0` (only when `p = 1`), which the structure fields do not constrain\n(`cusp_bound_zero_index`, a named placeholder whose statement is false in general: the fix is a hypothesis `0 < n`). -/\ntheorem _root_.P2MW.S_RH_BrandtTower_cusp_bound_all.solution (n : ℕ) (hn0 : 0 < n) (hn : Nat.Coprime n p) (w : Fin B.H → ℂ)\n    (hw : B.ip (photon B.H) w = 0) :\n    ‖B.ip w (B.T n *ᵥ w)‖ ≤ (n.divisors.card : ℝ) * Real.sqrt n * (B.ip w w).re :=\n  B.cusp_bound_all_pos n hn0 hn w hw"
+  }
+ },
  "mathlib_renames": {},
  "proof_patches": {
   "BrandtBridge.Bridge.BrandtTower.exists_level": [

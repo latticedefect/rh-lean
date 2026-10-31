@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_rows_short_sum_trivial
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_BrandtTower_Tower
@@ -47,7 +49,7 @@ variable {B : BrandtTower p} {T : Target} (F : RowFamily B T)
 @[blueprint "thm:brandtprobe-rows-short-sum-trivial"]
 theorem rows_short_sum_trivial (hH : 0 < B.H) (K : ℕ) (hp : ∀ n, 0 < n → n < K → Nat.Coprime n p) (a : ℕ → ℂ) :
     ∑ r, ‖F.shortSum r a K‖ ≤
-      (∑ n ∈ Finset.Ico 1 K, ‖a n‖ * (n.divisors.card : ℝ) * Real.sqrt n) * ∑ r, F.cuspMass r := by sorry
+      (∑ n ∈ Finset.Ico 1 K, ‖a n‖ * (n.divisors.card : ℝ) * Real.sqrt n) * ∑ r, F.cuspMass r := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_rows_short_sum_trivial.solution
 
 /-! ### Named inputs -/
 

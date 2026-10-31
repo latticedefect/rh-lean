@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_rows_pairing_bound
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_BrandtTower_Tower
@@ -48,7 +50,7 @@ variable {B : BrandtTower p} {T : Target} (F : RowFamily B T)
 theorem rows_pairing_bound (hH : 0 < B.H) (n : ℕ) (hn0 : 0 < n) (hn : Nat.Coprime n p) :
     ∑ r, ‖B.ip (F.rowVec r) (B.T n *ᵥ F.rowVec r)‖ ≤
       ∑ r, (sigma n * ‖B.ip (photon B.H) (F.rowVec r)‖ ^ 2 / B.mass
-        + (n.divisors.card : ℝ) * Real.sqrt n * F.cuspMass r) := by sorry
+        + (n.divisors.card : ℝ) * Real.sqrt n * F.cuspMass r) := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_rows_pairing_bound.solution
 
 /-! ### Named inputs -/
 

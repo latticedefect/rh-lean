@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_cusp_bound_all
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -51,7 +53,7 @@ is the degenerate index `n = 0` (only when `p = 1`), which the structure fields 
 @[blueprint "thm:brandttower-cusp-bound-all"]
 theorem cusp_bound_all (n : ℕ) (hn0 : 0 < n) (hn : Nat.Coprime n p) (w : Fin B.H → ℂ)
     (hw : B.ip (photon B.H) w = 0) :
-    ‖B.ip w (B.T n *ᵥ w)‖ ≤ (n.divisors.card : ℝ) * Real.sqrt n * (B.ip w w).re := by sorry
+    ‖B.ip w (B.T n *ᵥ w)‖ ≤ (n.divisors.card : ℝ) * Real.sqrt n * (B.ip w w).re := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_cusp_bound_all.solution
 
 end BrandtTower
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_row_coeff_bound
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_BrandtTower_Tower
@@ -47,7 +49,7 @@ variable {B : BrandtTower p} {T : Target} (F : RowFamily B T)
 @[blueprint "thm:brandtprobe-row-coeff-bound"]
 theorem row_coeff_bound (F : RowFamily B T) (hH : 0 < B.H) (r : F.R) (hr : r ≠ F.principal)
     (hmass : F.cuspMass r ≤ 6) (n : ℕ) (hn0 : 0 < n) (hn : Nat.Coprime n p) :
-    ‖F.coeff r n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by sorry
+    ‖F.coeff r n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2) := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_row_coeff_bound.solution
 
 end BrandtProbe
 
