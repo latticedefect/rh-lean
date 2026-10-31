@@ -16,6 +16,44 @@ The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repositor
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A
 (statements, blind read-back, Tom's merge) and Gate B (one generated solution per node, Tom's merge, `sealed/` tag).
 
+### 0.0′ Where it stands (2026-10-31, after units 14 and 15)
+
+**Counts.** 561 frozen statements; 557 sealed (557 `sealed/` tags); **4 open**, all RH-strength:
+`RH.zeta_ne_zero_of_half_lt_re` (the leaf), `RH.Golden.goldenRH`, `RH.PhotonRenorm.riemannHypothesis_of_renormalized`,
+`RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels`. `lake build FinalCheck` prints
+`'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`; the `sorryAx` is the leaf.
+
+**Sealed today.**
+- Unit 12 (18), unit 13 (20): Kerr Γ-factor polar form, transfer, Euler refutation, Lee–Yang into the Hurwitz door, the
+  Deep RH door with its prime-sum leaf (`zeta_ne_zero_of_primeSum`), the golden (Fibonacci) ladder, `rh_of_selfAdjoint`.
+- Unit 14 (37; `156409a` Gate A, `a40e9a4` read-back, `7906cf0` Gate B): the golden kernel (`kernel_ineq_not_eventually`,
+  `hcomp_iff_monotone`, `no_positive_floor`), the throat Gram door (`zeta_ne_zero_of_throat_gram`, with the K3 note),
+  **the hub** (`RH.Hub.hub : List.TFAE [leaf, Mathlib RH, thesis RH, StabilityHypothesis, PhotonFreePositivity,
+  SelfAdjointFace]`), and **the base case** (`RH.Thesis.Base.photonFree_base`, below).
+- Unit 15 (6; `297a083`): the six non-RH open nodes of 2026-10-26 — `Mellin.inv_eq`, `Mellin.im_eq_zero_of_inv_fixed`,
+  `CMPoints.fricke_pairing_eq_zero`, `CMPoints.fricke_mass_eq_half`, `CMStrip.StripLevel.Lam_re_im_on_line`,
+  `BrandtTower.exists_cusp_spectral_data_signed` (`ε_f = λ_f(p) = ±1` from `T p² = 1`; `D(n) = ⟨P, T(pn)P⟩`).
+
+**The base case, and what it does not reach.** `photonFree_base : ∃ x₀ > 1, ∀ x ∈ (1, x₀], photon-free positivity at x`
+(Plancherel `∫₀^∞ ĝ² = π∫g²` from Mathlib's `toSchwartzMap` + `integral_norm_sq_fourier`; the photon-free squeeze;
+Cauchy–Schwarz on the support; `archKernel_mono`; `k(T) > 0` at `T = 2e⁷⁰` from `sharp_digamma_strip`). The `x₀` it
+produces is `exp(2a₀)` with `a₀ ≤ k(T)π / (2(k(T) − k(0) + 1)·T·(T²/2 + ¼)²)`, so `x₀ − 1 < e⁻³⁴⁰`. The interval up to
+`x = 2` (no primes yet) is **not** proved: at `a = log 2 / 2 ≈ 0.35` the squeeze bound `|cos τw − cosh(w/2)|` is of order 1
+on the band where `k < 0`, and a window of that width puts most of its Fourier mass there, so the two-band split fails.
+This gap is the band base's `hM` (§0.0 below: margins 0.06 at 1.5, 1e−3 at 1.99, receipt `rung_x2`); closing it needs a
+concentration bound (photon-free windows on `[−a, a]` carry at most a fraction `θ(a) < 1` of their mass where `k < 0`).
+The first prime (`2 ≤ x ≤ x₁`) then needs, in addition, the strip Cauchy–Schwarz for `A_g(log 2)` and a log-uncertainty
+bound (edge mass in width `δ` costs `≳ log(1/δ)` of archimedean energy), paid from a positive margin at `x = 2`.
+
+**Closed today (negatives).** The golden ladder cannot carry positivity: `kernel_ineq_not_eventually` (Lean, sealed),
+`hcomp_iff_monotone` (`golden_step_of_comb` asks for a false monotonicity), receipt `golden_cx` NEG (`c_x → 0` at `x = e`).
+Receipt `lambda_min_hp` MIXED: 100 digits = 50 digits at N = 20 with the same deviation `2.57e−38`, so the floor of the
+`pontryagin_index` eigenvalues is the quadrature, not the precision; no resolved eigenvalue is negative.
+
+**Next.** (i) The concentration bound and `photonFree_base` extended to every `x < 2` (the band base's `hM` in Lean).
+(ii) The strip Cauchy–Schwarz and the first prime. SpherePacking (`intake/raw/thesis_rh/lean_rh_final/SpherePacking`,
+Mathlib v4.28) is ported slice by slice, not vendored; the base case needed none of it (Mathlib has `toSchwartzMap`).
+
 ### 0.0 Where it stands (2026-10-30, after the review Tom asked for: "step back and reevaluate", "go back through the graph and the proof path")
 
 **The root and its one open input.** `RH.riemann_hypothesis` ← `RH.riemann_hypothesis_of_zeta_ne_zero` (sealed) ←
