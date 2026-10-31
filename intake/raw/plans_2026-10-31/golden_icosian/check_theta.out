@@ -1,0 +1,19 @@
+rank 8 index in Z^8 = 16
+mod-2 image size 14 (a [8,4] code has 16)
+n=1: #L vectors with E8 norm^2 = 2 : 240 ; 240*sigma_3(n) = 240
+   nu=(1, 0)  r(nu)=120  120*sigma_K(nu)=120
+   nu=(1, 1)  r(nu)=120  120*sigma_K(nu)=120
+n=2: #L vectors with E8 norm^2 = 4 : 2160 ; 240*sigma_3(n) = 2160
+   nu=(2, -1)  r(nu)=120  120*sigma_K(nu)=120
+   nu=(2, 0)  r(nu)=600  120*sigma_K(nu)=600
+   nu=(2, 1)  r(nu)=720  120*sigma_K(nu)=720
+   nu=(2, 2)  r(nu)=600  120*sigma_K(nu)=600
+   nu=(2, 3)  r(nu)=120  120*sigma_K(nu)=120
+n=3: #L vectors with E8 norm^2 = 6 : 6720 ; 240*sigma_3(n) = 6720
+   nu=(3, -1)  r(nu)=720  120*sigma_K(nu)=720
+   nu=(3, 0)  r(nu)=1200  120*sigma_K(nu)=1200
+   nu=(3, 1)  r(nu)=1440  120*sigma_K(nu)=1440
+   nu=(3, 2)  r(nu)=1440  120*sigma_K(nu)=1440
+   nu=(3, 3)  r(nu)=1200  120*sigma_K(nu)=1200
+   nu=(3, 4)  r(nu)=720  120*sigma_K(nu)=720
+identity  sum_nu 120*sigma_K(nu) = 240*sigma_3(n)  for n=1..40: True
