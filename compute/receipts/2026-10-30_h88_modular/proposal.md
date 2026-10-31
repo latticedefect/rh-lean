@@ -1,0 +1,32 @@
+# h88_modular (H88′) — proposal (registered 2026-10-30, before any data of the level-(167) icosian order exists)
+
+Tom (pasted, 2026-10-30): "Weil positivity holds exactly when the Weil distribution is ⟨ξ, e^{iwK}ξ⟩ for some unitary flow
+(Hilbert–Pólya again). What's new is where to look: a von Neumann algebra on the two sheets, with W as its modular
+conjugation and the scaling flow as its modular group. The finite object: the level-(167) Eichler order over ℚ(√5),
+𝕀 ∩ π𝕀π⁻¹ (bit 11, registered on exp/icosian-167). The test, H88′: does that order's Brandt module carry a Tomita
+structure, with J = W and Δ from its metric, whose modular correlator reproduces the level's window form?" — "take shots".
+
+## Data (from exp/icosian-167 when its run lands)
+Classes `I_1 … I_n` of `O = 𝕀 ∩ π𝕀π⁻¹`, unit-group orders `e_i = |O_i^×/ℤ[φ]^×|`, Brandt matrices `B(𝔭)`, the Eichler metric
+`G = diag(1/e_i)`, and `W` = the Atkin–Lehner involution at (167) (classes `I ↦ Iπ`, computed here if the build does not save it).
+
+## Registered pre-analysis (written before the data; to be confirmed or refuted)
+(a) With the Hecke algebra (commutative, G-self-adjoint) and a cyclic vector, Tomita's `S: aξ ↦ a*ξ` is the identity, so
+`Δ = 1`, `J = id`: no modular flow. A non-trivial `Δ` needs a non-commutative algebra on the two sheets.
+(b) The full matrix algebra `M_n` with the state `ω_ρ`, `ρ ∝ diag(1/e_i)` (the Eichler mass measure): `Δ^{it} x = ρ^{it} x ρ^{−it}`,
+frequencies `log(e_j/e_i)` — logs of ratios of unit-group orders, so only {2, 3, 5}-smooth ratios. A window form at level
+`x` needs the frequencies `log n`, `n ≤ x`. Prediction: this naive structure cannot reproduce the window form beyond
+`x < 7`.
+
+## Tests (when the data land)
+T1: compute `W`; check `W² = 1`, `GW` symmetric, `W` commuting with every `B(𝔭)`, `𝔭 ∤ 167`.
+T2: the naive modular structure of (b): list its frequencies; compare its correlator `F(t) = ω_ρ(σ_t(W)·W)` (and with the
+photon vector) with the level's prime-side kernel `Σ_{N𝔞 ≤ x} Λ(𝔞) N𝔞^{−1/2} cos(t log N𝔞)` read off the Brandt traces.
+T3 (the real test): search for a G-self-adjoint `K` with `WKW = −K` (so `J = W` implements `JΔJ = Δ^{−1}`, `Δ = e^{−K}`) whose
+spectral measure in the photon-orthogonal vector reproduces the level's window form on windows `|w| ≤ a`
+(least squares on the form's matrix in the band pencil's even-Legendre basis, `a ∈ {0.5, 1}`), and report the residual.
+## Registered predictions
+P1: T1 holds (W is an Eichler-self-adjoint involution commuting with the Hecke operators) — a construction check.
+P2: T2 NEG (the naive structure's frequencies are {2,3,5}-smooth; no reproduction beyond x < 7).
+P3 (POS/NEG for H88′): a K as in T3 reproduces the level's window form to relative residual < 1e−3 on both supports (POS);
+NEG if the best residual exceeds 1e−1; MIXED otherwise. Cap 2 hours after the data land; verdict in RESULTS.md; §8 if NEG.
