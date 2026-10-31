@@ -45,6 +45,17 @@ concentration bound (photon-free windows on `[−a, a]` carry at most a fraction
 The first prime (`2 ≤ x ≤ x₁`) then needs, in addition, the strip Cauchy–Schwarz for `A_g(log 2)` and a log-uncertainty
 bound (edge mass in width `δ` costs `≳ log(1/δ)` of archimedean energy), paid from a positive margin at `x = 2`.
 
+**The base case to 7/5 (2026-10-31, later; intake `connes_consani/Main.lean`, pure trio, LSP-clean at the pin).**
+`RH.Thesis.CC.photonFree_le_seven_fifths : ∀ x, 1 < x → x ≤ 7/5 → ∀ g, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g`,
+on the frozen definitions. Route: Connes–Consani's §3 reduction in our coordinates (a photon-free window is
+`g = h/4 − h''` with `h` a window of the same level, `exists_Qpre`; `ĝ = (τ² + ¼)ĥ`, `cosTransform_Q`), then a bathtub
+on the Fourier side with certified digamma lower bounds (series for `archKernel`, `k(0) > −5.39`, rational node bounds).
+Replaces the `x₀ − 1 < e⁻³⁴⁰` range of `photonFree_base`. Beyond: `photonFree_le_1_7_of_band` gives (1, 17/10] from an open
+band-concentration hypothesis (top prolate/sinc eigenvalue bounds at 12 values of c; the θ_j used are floating-point,
+not certified); the crude trace bathtub stops at x ≈ 1.504. Connes–Consani's Theorem 1 itself (x < 2) needs ĝ(0) = 0
+in addition (a codimension-one subspace, not all photon-free windows) and their Sonin/prolate trace identity, not
+formalized (`connes_consani/DICTIONARY.md`, `Open.lean`).
+
 **Closed today (negatives).** The golden ladder cannot carry positivity: `kernel_ineq_not_eventually` (Lean, sealed),
 `hcomp_iff_monotone` (`golden_step_of_comb` asks for a false monotonicity), receipt `golden_cx` NEG (`c_x → 0` at `x = e`).
 Receipt `lambda_min_hp` MIXED: 100 digits = 50 digits at N = 20 with the same deviation `2.57e−38`, so the floor of the
