@@ -90,6 +90,13 @@ all other angles real. Controls: L(χ₋₄) (no pole) index 0; Davenport–Heil
 prime weights off by 1e−6 add negative directions (2, or the whole pocket, 16). Matches the compiled Lean door
 `zeta_ne_zero_of_photon_double`; consequence of RH, measured, not proved.
 
+**Positivity only at the arithmetic lattice angles (2026-10-30, receipt `jitterbug`, POS).** Sweeping the lattice angle
+from 90° (square, `4ζ·L(χ₋₄)`) to 60° (hexagonal, `6ζ·L(χ₋₃)`) along `x² + t·xy + y²` (Tom: "dynamic geometric like the
+jitterbug"): the Epstein window form stays at the float floor at the class-number-one (arithmetic) angles and goes negative
+at generic angles once the window resolves their off-line zeros (2/19 at a = 1.5, 16/19 at a = 2, 19/19 at a = 2.5, down to
+−11). Post hoc: the band of angles keeping positivity around each arithmetic point shrinks like `e^{−2a}`. The geometric
+twin of `edge_scan`: positivity is a measure-zero condition, met exactly at the arithmetic points.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
