@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_autocorr_dilate
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Real.Basic
@@ -16,6 +18,6 @@ open RH.Thesis MeasureTheory Filter
 /-- **Stretching a window stretches its autocorrelation.** -/
 @[blueprint "thm:thesis-fib-autocorr-dilate"]
 theorem autocorr_dilate (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) (t : ℝ) :
-    autocorr (fun w => h (w / lam)) t = lam * autocorr h (t / lam) := by sorry
+    autocorr (fun w => h (w / lam)) t = lam * autocorr h (t / lam) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_autocorr_dilate.solution
 
 end RH.Thesis.Fib

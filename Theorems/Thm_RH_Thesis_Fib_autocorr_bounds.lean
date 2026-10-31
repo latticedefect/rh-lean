@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_autocorr_bounds
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
@@ -23,6 +25,6 @@ open RH.Thesis MeasureTheory Filter
 @[blueprint "thm:thesis-fib-autocorr-bounds"]
 theorem autocorr_bounds {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpos : ∀ w, 0 ≤ g w)
     {M : ℝ} (hM : ∀ w, g w ≤ M) (t : ℝ) :
-    0 ≤ autocorr g t ∧ autocorr g t ≤ M * ∫ w, g w := by sorry
+    0 ≤ autocorr g t ∧ autocorr g t ≤ M * ∫ w, g w := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_autocorr_bounds.solution
 
 end RH.Thesis.Fib

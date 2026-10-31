@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_photonFree_of_golden_induction
 import Definitions.Def_RH_Thesis_Fib_PFLevel
 import Definitions.Def_RH_Thesis_PhotonFree
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -19,6 +21,6 @@ open RH.Thesis RH.Thesis.PhotonFree MeasureTheory Filter
 @[blueprint "thm:thesis-fib-photonfree-of-golden-induction"]
 theorem photonFree_of_golden_induction {x₀ : ℝ} (hx₀ : 1 < x₀) (hbase : PFLevel x₀)
     (hstep : ∀ x : ℝ, x₀ ≤ x → PFLevel x → PFLevel (x ^ Real.goldenRatio)) :
-    PhotonFreePositivity := by sorry
+    PhotonFreePositivity := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_photonFree_of_golden_induction.solution
 
 end RH.Thesis.Fib

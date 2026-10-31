@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_photon_term_le
 import Definitions.Def_RH_Thesis_Fib_Moment
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -30,6 +32,6 @@ open RH.Thesis MeasureTheory Filter
 @[blueprint "thm:thesis-fib-photon-term-le"]
 theorem photon_term_le {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpos : ∀ w, 0 ≤ g w) :
     moment 1 g ^ 2 - Real.goldenRatio * moment Real.goldenRatio g ^ 2
-      ≤ (Real.cosh (Real.log x / 2 / 2) ^ 2 - Real.goldenRatio) * (∫ w, g w) ^ 2 := by sorry
+      ≤ (Real.cosh (Real.log x / 2 / 2) ^ 2 - Real.goldenRatio) * (∫ w, g w) ^ 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_photon_term_le.solution
 
 end RH.Thesis.Fib

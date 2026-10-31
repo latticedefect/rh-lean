@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_combAt_bounds
 import Definitions.Def_RH_Thesis_Fib_Comb
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -24,6 +26,6 @@ open RH.Thesis MeasureTheory Filter
 @[blueprint "thm:thesis-fib-combat-bounds"]
 theorem combAt_bounds {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpos : ∀ w, 0 ≤ g w)
     {M : ℝ} (hM : ∀ w, g w ≤ M) (lam y : ℝ) :
-    0 ≤ combAt lam y g ∧ combAt lam y g ≤ M * (∫ w, g w) * combWeight y := by sorry
+    0 ≤ combAt lam y g ∧ combAt lam y g ≤ M * (∫ w, g w) * combWeight y := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_combAt_bounds.solution
 
 end RH.Thesis.Fib

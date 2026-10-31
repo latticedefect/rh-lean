@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_isWindow_shrink
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Real.Basic
@@ -17,6 +19,6 @@ open RH.Thesis MeasureTheory Filter
 /-- Shrinking a level-`x^φ` window by `φ` gives a level-`x` window. -/
 @[blueprint "thm:thesis-fib-iswindow-shrink"]
 lemma isWindow_shrink {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : IsWindow (x ^ Real.goldenRatio) g) :
-    IsWindow x (fun w => g (Real.goldenRatio * w)) := by sorry
+    IsWindow x (fun w => g (Real.goldenRatio * w)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_isWindow_shrink.solution
 
 end RH.Thesis.Fib

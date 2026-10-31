@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_pfLevel_mono
 import Definitions.Def_RH_Thesis_Fib_PFLevel
 import Mathlib.Data.Real.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
@@ -13,6 +15,6 @@ namespace RH.Thesis.Fib
 open RH.Thesis MeasureTheory Filter
 
 @[blueprint "thm:thesis-fib-pflevel-mono"]
-lemma pfLevel_mono {x y : ℝ} (hy : 1 < y) (hyx : y ≤ x) (h : PFLevel x) : PFLevel y := by sorry
+lemma pfLevel_mono {x y : ℝ} (hy : 1 < y) (hyx : y ≤ x) (h : PFLevel x) : PFLevel y := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_pfLevel_mono.solution
 
 end RH.Thesis.Fib

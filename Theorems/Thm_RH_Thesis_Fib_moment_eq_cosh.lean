@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_moment_eq_cosh
 import Definitions.Def_RH_Thesis_Fib_Moment
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -27,6 +29,6 @@ open RH.Thesis MeasureTheory Filter
 /-- **Every photon moment of an even window is a cosh-average.** -/
 @[blueprint "thm:thesis-fib-moment-eq-cosh"]
 theorem moment_eq_cosh {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (c : ℝ) :
-    moment c g = ∫ w, g w * Real.cosh (c * w / 2) := by sorry
+    moment c g = ∫ w, g w * Real.cosh (c * w / 2) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_moment_eq_cosh.solution
 
 end RH.Thesis.Fib

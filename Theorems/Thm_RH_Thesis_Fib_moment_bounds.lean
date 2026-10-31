@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_moment_bounds
 import Definitions.Def_RH_Thesis_Fib_Moment
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -28,6 +30,6 @@ open RH.Thesis MeasureTheory Filter
 /-- **Moment bounds for nonnegative windows.** -/
 @[blueprint "thm:thesis-fib-moment-bounds"]
 theorem moment_bounds {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hpos : ∀ w, 0 ≤ g w) {c : ℝ} (hc : 0 ≤ c) :
-    (∫ w, g w) ≤ moment c g ∧ moment c g ≤ Real.cosh (c * (Real.log x / 2) / 2) * ∫ w, g w := by sorry
+    (∫ w, g w) ≤ moment c g ∧ moment c g ≤ Real.cosh (c * (Real.log x / 2) / 2) * ∫ w, g w := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_moment_bounds.solution
 
 end RH.Thesis.Fib

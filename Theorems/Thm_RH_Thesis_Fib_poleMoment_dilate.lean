@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_poleMoment_dilate
 import Definitions.Def_RH_Thesis_Fib_Moment
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -17,6 +19,6 @@ open RH.Thesis MeasureTheory Filter
 /-- **The photon of a stretched window.** -/
 @[blueprint "thm:thesis-fib-polemoment-dilate"]
 theorem poleMoment_dilate (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) :
-    poleMoment (fun w => h (w / lam)) = lam * moment lam h := by sorry
+    poleMoment (fun w => h (w / lam)) = lam * moment lam h := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_poleMoment_dilate.solution
 
 end RH.Thesis.Fib

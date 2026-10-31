@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Fib_primeComb_dilate
 import Definitions.Def_RH_Thesis_Fib_Comb
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -17,6 +19,6 @@ open RH.Thesis MeasureTheory Filter
 /-- **The comb of a stretched window** puts the primes at `log n / λ`. -/
 @[blueprint "thm:thesis-fib-primecomb-dilate"]
 theorem primeComb_dilate (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) (y : ℝ) :
-    primeComb y (fun w => h (w / lam)) = lam * combAt lam y h := by sorry
+    primeComb y (fun w => h (w / lam)) = lam * combAt lam y h := by p2m_exact_reverting @P2MW.S_RH_Thesis_Fib_primeComb_dilate.solution
 
 end RH.Thesis.Fib
