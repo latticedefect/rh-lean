@@ -11,7 +11,7 @@ import Mathlib.NumberTheory.Real.GoldenRatio
 /-!
 # `hcomp` is monotonicity, and monotonicity is false (2026-10-31; Tom's plan)
 
-`hcomp_iff`: the comb comparison `golden_step_of_comb` asks for is exactly `W_x(h) ≤ W_{x^φ}(h(·/φ)) / φ`, monotonicity of
+`hcomp_iff_monotone`: the comb comparison `golden_step_of_comb` asks for is exactly `W_x(h) ≤ W_{x^φ}(h(·/φ)) / φ`, monotonicity of
 the Weil form under the golden stretch. Monotonicity is false: in kernel form it would need
 `(k(τ) − k(τ/φ))/2 ≤ P_{1,x}(τ) − P_{φ,x^φ}(τ)`, which fails at low frequency (`primeCos_zero_le`) and is never eventually
 true at high frequency (`RH.Thesis.GoldenNotEventually.kernel_ineq_not_eventually`); windows modulated to a failing
@@ -23,7 +23,7 @@ open RH.Thesis RH.Thesis.Fib MeasureTheory
 
 namespace RH.Thesis.Fib
 
-theorem hcomp_iff (x : ℝ) (h : ℝ → ℝ) :
+theorem hcomp_iff_monotone (x : ℝ) (h : ℝ → ℝ) :
     (moment 1 h ^ 2 - Real.goldenRatio * moment Real.goldenRatio h ^ 2
         + (1 / (2 * Real.pi)) * ((∫ u in Set.Ioi (0 : ℝ), cosTransform h u ^ 2 * archKernel u)
           - ∫ u in Set.Ioi (0 : ℝ), cosTransform h u ^ 2 * archKernel (u / Real.goldenRatio))

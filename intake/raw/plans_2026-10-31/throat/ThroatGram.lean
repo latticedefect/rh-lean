@@ -12,6 +12,8 @@ The archimedean form split into a positive throat square and a negative band (`a
 to low frequency (`kNeg_eq_zero_of_ge`) and bounded by the zero-frequency depth (`kNeg_le`, `negBand_le`); and the door:
 positive side a squared norm, negative side (negative band + prime comb) at most the photon's square ⇒ the leaf
 (`zeta_ne_zero_of_throat_gram`). LSP-checked at the pin, pure trio. Intake (not built).
+
+K3 (the window form as a Gram matrix of level vectors with a throat component) is as hard as RH itself: the level sees ζ only through its Eisenstein (photon) vector, whose data are special values of ζ, never its zeros, so an identity built from level data alone that carried level positivity onto ζ's window form would prove RH from theorems already proved; the new input must come on the throat side or in the prime comb.
 -/
 
 open RH.Thesis MeasureTheory
