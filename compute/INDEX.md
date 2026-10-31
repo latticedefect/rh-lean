@@ -32,5 +32,6 @@
 | 2026-10-30 | edge_scan | Tom ("why are we not solving RH"): does ζ sit at the edge of positivity of the window form at every level? | **POS** | none. | [2026-10-30_edge_scan](receipts/2026-10-30_edge_scan/) |
 | 2026-10-30 | ground_state | Tom ("be creative and look for the hidden connections and the proof path"): does the band pencil's ground | **POS** | RH_Shot_zeta_ne_zero_of_HSP (the door whose operator this family would approach; no statement edited). | [2026-10-30_ground_state](receipts/2026-10-30_ground_state/) |
 | 2026-10-30 | icosian_167 |  | **?** |  | [2026-10-30_icosian_167](receipts/2026-10-30_icosian_167/) |
+| 2026-10-30 | icosian_e8 | Tom ("can you use it to prove we have this mapped to e8"; "add the coverage check and commit it"): certify in | **POS** | none (a certificate; `Certificates/Cert_icosianE8.lean`). | [2026-10-30_icosian_e8](receipts/2026-10-30_icosian_e8/) |
 | 2026-10-30 | prime_weight | Tom ("did you write it down and then try the next test"): how close is ζ's prime coefficient to the edge of | **POS** | none. | [2026-10-30_prime_weight](receipts/2026-10-30_prime_weight/) |
 | 2026-10-30 | rung_x2 | Tom ("go at the x < 2 rung in lean"; "do the quick lean check"): the band theorem's `hM` margin at prime-free | **POS** | none. | [2026-10-30_rung_x2](receipts/2026-10-30_rung_x2/) |
