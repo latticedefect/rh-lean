@@ -74,6 +74,7 @@ N = {
  'BandBase': ("band base x <= 2.99: hdelta, hS proved;\nhM open (margin 2.5e-8)", ''),
  'LowRung': ("prime-free rung x < 2: hM margin\n0.06 at 1.5, 1e-3 at 1.99", ''),
  'SharpGap': ("strict Polya gap Var/8 < E on every window\n(thesis: <=> RH)", ''),
+ 'GroundState': ("ground state of the window form:\nits transform vanishes at gamma_1 (2e-5), gamma_2, gamma_3", ''),
 }
 # rows: n, from, to, type, text(<=12 words), where, edgelabel suffix
 R = [
@@ -170,6 +171,8 @@ R = [
 (75,'WeilRect','SharpGap','C',"the same Weil positivity in Polya coordinates: weilForm(Phi f) = E - Var/8","thesis weilForm_eq_energy_sub_variance (intake)"),
 (76,'BandBase','WeilRect','P',"unconditional Weil positivity up to x = 2.99 needs hM (10-digit certificate); hdelta, hS proved","plan 2026-10-30_band_base; receipt 2026-10-30_band_sweep (MIXED)"),
 (77,'LowRung','WeilRect','P',"prime-free rung: hM margin 0.06 at x0 = 1.5 (Lean-sized), 1e-3 at 1.99; not on the leaf's path","receipt 2026-10-30_rung_x2 (POS)"),
+(78,'BandBase','GroundState','C',"the pencil's near-null vector (lambda_min 2.5e-8 at 2.99) has Fourier zeros at the zeta zeros (Connes-Consani-Moscovici)","receipt 2026-10-30_ground_state (POS)"),
+(79,'GroundState','HSP','P',"window forms = positive operator family whose ground states locate the zeros; RH <=> lambda_min(x) >= 0 for all x","LIVE_PROOF 0.0 (2026-10-30)"),
 ]
 OPEN = ('DualRemainder','PosRemainder')
 sty = {'X':('#2b6cb0','dashed','1.6'),'T':('black','solid','1.6'),'C':('gray55','solid','1.6'),'P':('black','dashed','1.4'),
@@ -189,7 +192,7 @@ CL = {
  'photon target (OpenAI) and the pencil polynomial': ['PhotonTarget','Leta0','PencilPoly','LevelDet','EichlerSelberg','LeeYang'],
  'archimedean side': ['ArchWeight','RS','Throat','HeatMellin'],
  'probe, golden, de Bruijn-Newman': ['Golden','Probe','ThetaStar','DBN'],
- 'zeta itself: Weil, HSP, Deep RH (2026-10-29/30)': ['ZetaXi','WeilRect','HSP','Transport','Walk','EulerDoor','DeepRHchi','DeepRHzeta','Edge','ZetaLowStrip','Hodge167','Unit10','BandBase','LowRung','SharpGap'],
+ 'zeta itself: Weil, HSP, Deep RH (2026-10-29/30)': ['ZetaXi','WeilRect','HSP','Transport','Walk','EulerDoor','DeepRHchi','DeepRHzeta','Edge','ZetaLowStrip','Hodge167','Unit10','BandBase','LowRung','SharpGap','GroundState'],
  'to explore (proposed 2026-10-26, LIVE_PROOF 0.4; nothing here is tested or written yet)': ['Front','WardId','GrossW','Krein7','JointLimit','Six'],
 }
 inCl={k for v in CL.values() for k in v}

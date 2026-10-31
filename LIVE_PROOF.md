@@ -50,6 +50,18 @@ window at `x < 1.19`. Today: `archKernel 45 > √2·log 2 + 1/4` and the band ba
 receipt band_sweep), `0.06` at `x₀ = 1.5`, `1e−3` at `1.99` (POS, receipt rung_x2). A Lean `hM` is realistic at 1.5,
 plausible at 1.99. Past `x = 2` the primes enter, and the width step above any base is RH-strength.
 
+**The ground-state connection (2026-10-30, receipt `ground_state`, POS — the strongest hidden connection found).** The band
+pencil (Weil's form on even windows `|w| ≤ log(x)/2`, computed from ψ and the primes only, no zeros used) has a ground
+state whose Fourier transform vanishes at the zeros of ζ: at `x₀ = 2.99`, `14.134747` vs `γ₁ = 14.134725` (2.2e−5),
+`21.0243` vs `γ₂` (2.3e−3), `25.032` vs `γ₃`; improving `3.9 → 0.17 → 2.2e−5` from `x₀ = 1.5, 1.99, 2.99`; the second
+eigenvector is 500× worse (control). Mechanism: the explicit formula `W(g) = Σ_ρ ĝ(γ_ρ)·conj ĝ(γ_{1−ρ̄})`; minimising `W`
+forces `ĝ ≈ 0` at the resolved zeros (Connes–Consani–Moscovici's prolate observation, reproduced in the thesis's band
+machinery). Consequences for the path: (i) the window forms are a concrete positive operator family whose ground states
+locate the zeros — the object the sealed HSP door (`RH.Shot.zeta_ne_zero_of_HSP`) asks for, approached from below;
+(ii) the wall becomes one number per level: RH ⟺ `λ_min(x) ≥ 0` for every `x`; (iii) the open mechanism is now sharp:
+what in the primes' coefficients (the Euler product) keeps `λ_min(x)` from crossing zero. Tested next: deforming the
+prime coefficient, and the Davenport–Heilbronn control (no Euler product, zeros off the line).
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.

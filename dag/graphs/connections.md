@@ -98,6 +98,8 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 | 75 | Weil's criterion on rectangles | strict Polya gap Var/8 < E on every window | C | the same Weil positivity in Polya coordinates: weilForm(Phi f) = E - Var/8 | thesis weilForm_eq_energy_sub_variance (intake) |
 | 76 | band base x <= 2.99: hdelta, hS proved; | Weil's criterion on rectangles | P | unconditional Weil positivity up to x = 2.99 needs hM (10-digit certificate); hdelta, hS proved | plan 2026-10-30_band_base; receipt 2026-10-30_band_sweep (MIXED) |
 | 77 | prime-free rung x < 2: hM margin | Weil's criterion on rectangles | P | prime-free rung: hM margin 0.06 at x0 = 1.5 (Lean-sized), 1e-3 at 1.99; not on the leaf's path | receipt 2026-10-30_rung_x2 (POS) |
+| 78 | band base x <= 2.99: hdelta, hS proved; | ground state of the window form: | C | the pencil's near-null vector (lambda_min 2.5e-8 at 2.99) has Fourier zeros at the zeta zeros (Connes-Consani-Moscovici) | receipt 2026-10-30_ground_state (POS) |
+| 79 | ground state of the window form: | self-adjoint A >= 1/4 | P | window forms = positive operator family whose ground states locate the zeros; RH <=> lambda_min(x) >= 0 for all x | LIVE_PROOF 0.0 (2026-10-30) |
 | 6 (open) | the level's dual remainder 1 + R(2-s) | remainder positive on every window, uniform in p (archimedean transfer W1) | OPEN | the connection not established; refuted in dual-remainder form at p = 5003 | LIVE_PROOF.md 7.14 closing paragraph; section 8, 2026-10-25 dual_remainder; compute/receipts/2026-10-25_dual_remainder |
 
 ## Count of edges by type
@@ -105,14 +107,14 @@ Where a row lists several statuses, the type shown is the one the drawn edge car
 | type | edges | rows (by the type drawn) |
 |---|---|---|
 | T proved in Lean | 44 | 41 |
-| C Sage measurement, receipt | 16 | 16 |
-| P derivation / prose | 5 | 5 |
+| C Sage measurement, receipt | 17 | 17 |
+| P derivation / prose | 6 | 6 |
 | N tested negative | 15 | 14 |
 | S Lean with a sorry | 1 | 1 |
 | OPEN (thick red, not a table row) | 1 | 0 |
-| total | 93 | 88 |
+| total | 95 | 90 |
 
-The 47 table rows draw as 92 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
+The 47 table rows draw as 94 edges (rows 28, 32, 43, 47 are each two edges) plus the one open edge.
 
 ## Nodes marked as restatements (RH-equivalent in disguise)
 
