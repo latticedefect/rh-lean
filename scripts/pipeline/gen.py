@@ -626,6 +626,7 @@ if CFG[LAST].get('source_kind')=='plan':
         return t,k
     ML_P=PC.get('mathlib_renames',{})
     ML_PRE=re.compile(r"(?<![\w.'])("+'|'.join(re.escape(k) for k in sorted(ML_P,key=len,reverse=True))+r")(?![\w'])") if ML_P else None
+    P_ATTR_OK={'simp','coe','norm_cast','push_cast','fun_prop','continuity','measurability','reducible','irreducible','inline'}   # unit 11: attributes a private helper keeps as is
     def pl_decl(m,f,R,mode,newname,rep):
         # mode 'sol': the node (binder renamed); 'helper': `private` inserted before the keyword
         b=pl_text[m]; s,e=f['declStart']['offset'],f['declEnd']['offset']; seg=b[s:e]; edits={}
@@ -639,6 +640,7 @@ if CFG[LAST].get('source_kind')=='plan':
             if (R[c]['module'],c) in P_NODEKEY and (newname is None or c!=newname[0]):
                 assert ('.'+c).endswith('.'+t) or t==c,('reference text is not the name',c,t)
                 edits[(a-s,z-s)]=P_NODEKEY[(R[c]['module'],c)]['rh'].encode(); continue
+            if t in P_NS: continue   # unit 11: a reference spelled exactly as a renamed namespace is a constant of that name, not a qualifier: kept
             nt=pl_nsren(t)
             if nt!=t: edits[(a-s,z-s)]=nt.encode()
         if newname:
@@ -652,7 +654,21 @@ if CFG[LAST].get('source_kind')=='plan':
                 mo=re.match(rb'open [^\n]* in\n',seg[q:])
                 if mo and not f['docstring']: p=q+mo.end(); continue
                 p=q; break
-            assert not seg[p:].startswith(b'@['),('attribute on a helper: not implemented',m,f['nameText'])
+            if seg[p:].startswith(b'@['):   # unit 11: the helper's attribute list is carried and `private` goes after it
+                d=0; q=p
+                while q<len(seg):
+                    ch=seg[q:q+1]; q+=1
+                    if ch==b'[': d+=1
+                    elif ch==b']':
+                        d-=1
+                        if d==0: break
+                assert d==0,('unterminated attribute list on a helper',m,f['nameText'])
+                attrs=[x.split()[0] if x.split() else '' for x in seg[p+2:q-1].decode('utf-8').split(',')]
+                bad=[x for x in attrs if x not in P_ATTR_OK]
+                assert not bad,('attribute on a helper that cannot be carried',m,f['nameText'],bad)
+                p=q
+                while p<len(seg) and seg[p:p+1] in b' \n\t': p+=1
+                assert not seg[p:].startswith(b'@['),('a second attribute list on a helper: not implemented',m,f['nameText'])
             edits[(p,p)]=b'private '
         for (a,z),r in sorted(edits.items(),key=lambda x:x[0],reverse=True): seg=seg[:a]+r+seg[z:]
         return seg

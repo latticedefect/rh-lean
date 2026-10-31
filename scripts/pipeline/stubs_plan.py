@@ -51,17 +51,24 @@ def text(m,f,end):   # declaration text [declStart, end) with qualified referenc
         if not (s<=a and z<=end): continue
         c=parent(ROWS[m],r['const'])
         if c: cs.add(c)
-        t=b[a:z].decode('utf-8'); nt=nsren(t)
+        t=b[a:z].decode('utf-8'); nt=t if t in NS else nsren(t)   # unit 11: a reference spelled exactly as a renamed namespace is a constant: kept
         if nt!=t: ed[(a-s,z-s)]=nt.encode()
     for (a,z),rp in sorted(ed.items(),reverse=True): seg=seg[:a]+rp+seg[z:]
     return seg.decode('utf-8'),cs
 def context(m,upto,frm=0):   # the module's namespace line before `upto`; the top-level open/variable lines in [frm, upto)
+    full=TXT[m][:upto].decode('utf-8'); cs=comments(full)   # unit 11: a line that starts inside a comment or docstring is not a command
+    def code(lo):
+        pos=lo; out=[]
+        for ln in full[lo:].split('\n'):
+            if not any(a<=pos<z for a,z in cs): out.append(ln)
+            pos+=len(ln)+1
+        return out
     ns=None
-    for ln in TXT[m][:upto].decode('utf-8').split('\n'):
+    for ln in code(0):
         mm=re.match(r'^namespace (\S+)\s*$',ln)
         if mm: ns=nsren(mm.group(1))
-    t=TXT[m][frm:upto].decode('utf-8'); lines=[]
-    for ln in t.split('\n'):
+    f0=len(TXT[m][:frm].decode('utf-8')); lines=[]
+    for ln in code(f0):
         if re.match(r'^namespace (\S+)\s*$',ln): continue
         if ln.startswith('open ') and not ln.rstrip().endswith(' in'): lines.append('open '+' '.join(nsren(x) for x in ln[5:].split()))
         elif ln.startswith('variable '): lines.append(ln)
