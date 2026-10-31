@@ -18,7 +18,11 @@ sketch of that DAG: what stands, and what is planned below it, unit by unit. Eve
 
 ### 0.0′ Where it stands (2026-10-31, after units 14 and 15)
 
-**Counts.** 561 frozen statements; 557 sealed (557 `sealed/` tags); **4 open**, all RH-strength:
+**Counts (updated after unit 16).** 611 frozen statements; 605 sealed (605 `sealed/` tags); **6 open**: the four
+RH-strength ones below, plus Connes–Consani's published Theorems 7 and 11 (`RH.Thesis.CC.Skel.sonin_trace_identity` N1,
+`eps_form_bound` N2), frozen open by unit 16 (`cc1570ef`), on which `cc_theorem1_translated` now seals as a reduction.
+Unit 16 also seals the base case to 17/10 (`RH.Thesis.CC.Band.photonFree_le_seventeen_tenths`, pure trio) and the
+prolate layer. Before unit 16: 561 statements; 557 sealed; **4 open**, all RH-strength:
 `RH.zeta_ne_zero_of_half_lt_re` (the leaf), `RH.Golden.goldenRH`, `RH.PhotonRenorm.riemannHypothesis_of_renormalized`,
 `RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels`. `lake build FinalCheck` prints
 `'RH.riemann_hypothesis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]`; the `sorryAx` is the leaf.
