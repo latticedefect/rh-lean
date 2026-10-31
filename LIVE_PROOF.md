@@ -83,6 +83,13 @@ at the arithmetic prime weights: scaling all `Λ(n)` by `λ`, the positivity set
 is a measure-zero condition on the prime coefficients, met exactly by the arithmetic ones; RH says they meet it at every
 level.
 
+**The photon pays for exactly one negative direction (2026-10-30, receipt `photon_index`, POS).** ζ's window form minus the
+pole square has exactly one negative direction at every level x = 2.99 … 54.6 (−2.2 → −11.2), and with the pole square the
+form is PSD: a Pontryagin Π₁ form plus the photon square — the photon (pole, γ = ±i/2) is the single Wick-rotated angle,
+all other angles real. Controls: L(χ₋₄) (no pole) index 0; Davenport–Heilbronn index 1 at a = 2 with no photon to pay;
+prime weights off by 1e−6 add negative directions (2, or the whole pocket, 16). Matches the compiled Lean door
+`zeta_ne_zero_of_photon_double`; consequence of RH, measured, not proved.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
