@@ -76,6 +76,13 @@ floor. Together with `ground_state` and `prime_weight`: `λ_min(x) ≥ 0 ∀x` i
 the Euler product is what holds it. The open statement is unchanged in strength; it is now localised to one eigenvalue
 per window and to the arithmetic of the prime coefficients.
 
+**The edge at every level (2026-10-30, receipt `edge_scan`, POS).** From `x ≈ 4.5` on, ζ's window form is positive only
+at the arithmetic prime weights: scaling all `Λ(n)` by `λ`, the positivity set is `λ = 1 ± 1e−10` (float floor) at
+`x = 7.4 … 55`; at 2.99 it was `(0.9985, 1 + 1e−6)`. This is the explicit formula in the eigenvalues — a near-null subspace
+(windows whose transforms vanish at the zeros) on which the prime part is indefinite — not an extra mechanism: positivity
+is a measure-zero condition on the prime coefficients, met exactly by the arithmetic ones; RH says they meet it at every
+level.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
