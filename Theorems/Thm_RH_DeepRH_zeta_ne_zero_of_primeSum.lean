@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DeepRH_zeta_ne_zero_of_primeSum
 import Definitions.Def_RH_DeepRH_PoleCorrection
 import Definitions.Def_RH_DeepRH_PrimeSum
 import Mathlib.Algebra.Group.Defs
@@ -34,6 +36,6 @@ open Complex Filter Topology
 theorem zeta_ne_zero_of_primeSum (D : ℂ → ℂ)
     (hD : TendstoLocallyUniformlyOn (fun N s => primeSum N s - RH.DeepRH.EN N s) D atTop
       {s : ℂ | 1 / 2 < s.re}) :
-    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by sorry
+    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_DeepRH_zeta_ne_zero_of_primeSum.solution
 
 end RH.DeepRH

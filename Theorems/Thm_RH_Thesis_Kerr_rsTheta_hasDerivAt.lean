@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Kerr_rsTheta_hasDerivAt
 import Definitions.Def_RH_Thesis_Kerr
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Field.Defs
@@ -32,6 +34,6 @@ open Complex
 /-- **The Weil archimedean kernel is twice the Riemann–Siegel phase velocity**: `θ' = archKernel / 2`. -/
 @[blueprint "thm:thesis-kerr-rstheta-hasderivat"]
 theorem rsTheta_hasDerivAt {t : ℝ} (hs : gammaFactor t ∈ slitPlane) :
-    HasDerivAt rsTheta (archKernel t / 2) t := by sorry
+    HasDerivAt rsTheta (archKernel t / 2) t := by p2m_exact_reverting @P2MW.S_RH_Thesis_Kerr_rsTheta_hasDerivAt.solution
 
 end RH.Thesis.Kerr

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Kerr_gammaFactor_polar
 import Definitions.Def_RH_Thesis_Kerr
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.Complex.Exponential
@@ -22,6 +24,6 @@ open Complex
 @[blueprint "thm:thesis-kerr-gammafactor-polar"]
 theorem gammaFactor_polar (t : ℝ) :
     gammaFactor t = (Real.sqrt (throat t) : ℂ) *
-      Complex.exp (((rsTheta t + t / 2 * Real.log Real.pi : ℝ) : ℂ) * I) := by sorry
+      Complex.exp (((rsTheta t + t / 2 * Real.log Real.pi : ℝ) : ℂ) * I) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Kerr_gammaFactor_polar.solution
 
 end RH.Thesis.Kerr

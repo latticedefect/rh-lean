@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Golden_golden_two_sided
 import Definitions.Def_RH_Thesis_Golden
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -30,6 +32,6 @@ theorem golden_two_sided (g : ℝ → ℝ)
     (hIs : IntegrableOn (fun u => cosTransform g u ^ 2 * archKernel (u / Real.goldenRatio)) (Set.Ioi 0))
     (hIc : IntegrableOn (fun u => cosTransform g u ^ 2 * archKernel (u / Real.goldenRatio⁻¹)) (Set.Ioi 0)) :
     archEnergy (fun w => g (w / Real.goldenRatio)) ≤ Real.goldenRatio * archEnergy g ∧
-      Real.goldenRatio⁻¹ * archEnergy g ≤ archEnergy (fun w => g (w / Real.goldenRatio⁻¹)) := by sorry
+      Real.goldenRatio⁻¹ * archEnergy g ≤ archEnergy (fun w => g (w / Real.goldenRatio⁻¹)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Golden_golden_two_sided.solution
 
 end RH.Thesis.Golden

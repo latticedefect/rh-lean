@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Euler_not_eulerProduct_converges
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Ring.Defs
@@ -31,6 +33,6 @@ open Filter Topology
 @[blueprint "thm:rh-euler-not-eulerproduct-converges"]
 theorem not_eulerProduct_converges (g : ℂ → ℂ) :
     ¬ TendstoLocallyUniformlyOn (fun (N : ℕ) (s : ℂ) => ∏ p ∈ N.primesBelow, (1 - (p : ℂ) ^ (-s)))
-      g atTop {s : ℂ | 1 / 2 < s.re} := by sorry
+      g atTop {s : ℂ | 1 / 2 < s.re} := by p2m_exact_reverting @P2MW.S_RH_Euler_not_eulerProduct_converges.solution
 
 end RH.Euler

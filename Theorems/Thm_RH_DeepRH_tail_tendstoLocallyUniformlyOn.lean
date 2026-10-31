@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DeepRH_tail_tendstoLocallyUniformlyOn
 import Definitions.Def_RH_DeepRH_PrimeSum
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.Group.Defs
@@ -34,6 +36,6 @@ open Complex Filter Topology
 @[blueprint "thm:rh-deeprh-tail-tendstolocallyuniformlyon"]
 theorem tail_tendstoLocallyUniformlyOn :
     TendstoLocallyUniformlyOn (fun N s => ∑ n ∈ Finset.range N, tailTerm n s)
-      (fun s => ∑' n, tailTerm n s) atTop {s : ℂ | 1 / 2 < s.re} := by sorry
+      (fun s => ∑' n, tailTerm n s) atTop {s : ℂ | 1 / 2 < s.re} := by p2m_exact_reverting @P2MW.S_RH_DeepRH_tail_tendstoLocallyUniformlyOn.solution
 
 end RH.DeepRH

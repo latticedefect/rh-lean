@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LeeYangHurwitz_riemannHypothesis_of_leeYang_stages
 import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Analysis.Analytic.Basic
@@ -35,6 +37,6 @@ theorem riemannHypothesis_of_leeYang_stages (a : ℕ → ℝ) (ha : ∀ p, p.Pri
     (L : ℂ → ℂ) (hL : AnalyticOnNhd ℂ L {s : ℂ | 1 / 2 < s.re}) (hL2 : L 2 ≠ 0)
     (hLζ : ∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → riemannZeta s = 0 → L s = 0)
     (hconv : TendstoLocallyUniformlyOn (stage a) L atTop {s : ℂ | 1 / 2 < s.re}) :
-    RiemannHypothesis := by sorry
+    RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_LeeYangHurwitz_riemannHypothesis_of_leeYang_stages.solution
 
 end RH.LeeYangHurwitz

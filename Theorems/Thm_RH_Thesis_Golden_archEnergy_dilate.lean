@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Golden_archEnergy_dilate
 import Definitions.Def_RH_Thesis_Golden
 import Definitions.Def_RH_Thesis_WeilForm
 import Mathlib.Algebra.Group.Defs
@@ -26,6 +28,6 @@ open Complex MeasureTheory RH.Thesis
 /-- **The archimedean energy of a stretched window.** -/
 @[blueprint "thm:thesis-golden-archenergy-dilate"]
 theorem archEnergy_dilate (g : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) :
-    archEnergy (fun w => g (w / lam)) = lam * ∫ u in Set.Ioi (0 : ℝ), cosTransform g u ^ 2 * archKernel (u / lam) := by sorry
+    archEnergy (fun w => g (w / lam)) = lam * ∫ u in Set.Ioi (0 : ℝ), cosTransform g u ^ 2 * archKernel (u / lam) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Golden_archEnergy_dilate.solution
 
 end RH.Thesis.Golden

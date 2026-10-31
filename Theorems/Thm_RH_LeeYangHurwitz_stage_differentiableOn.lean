@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LeeYangHurwitz_stage_differentiableOn
 import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -28,6 +30,6 @@ open Filter RH.PhotonRenorm
 
 @[blueprint "thm:rh-leeyanghurwitz-stage-differentiableon"]
 theorem stage_differentiableOn (a : ℕ → ℝ) (ha : ∀ p, p.Prime → a p ^ 2 ≤ 4 * p) (N : ℕ) :
-    DifferentiableOn ℂ (stage a N) {s : ℂ | 1 / 2 < s.re} := by sorry
+    DifferentiableOn ℂ (stage a N) {s : ℂ | 1 / 2 < s.re} := by p2m_exact_reverting @P2MW.S_RH_LeeYangHurwitz_stage_differentiableOn.solution
 
 end RH.LeeYangHurwitz
