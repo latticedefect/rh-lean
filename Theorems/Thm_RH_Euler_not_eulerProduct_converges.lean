@@ -1,0 +1,36 @@
+-- GENERATED statement from intake/raw/plans_2026-10-31/euler/EulerRefutation.lean@f93f170 (namespace EulerProbe, renamed RH.Euler) :: EulerProbe.not_eulerProduct_converges
+-- (intake copy intake/raw/plans_2026-10-31/euler/EulerRefutation.lean; laid out at the pin as module Plans.Oct31.EulerRefutation = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit12 (Stage 2 spans; namespaces `EulerProbe` -> `RH.Euler`, `ZetaPoleDoor` -> `RH.DeepRH`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Normed.Ring.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Nat.Basic
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Set.Defs
+import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.Order.Filter.AtTopBot.Defs
+import Mathlib.Order.Filter.Basic
+import Mathlib.Topology.Defs.Filter
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Topology.UniformSpace.Defs
+import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+
+namespace RH.Euler
+
+open Filter Topology
+
+/-- **The plain Lee–Yang stages cannot feed the Hurwitz door.** -/
+@[blueprint "thm:rh-euler-not-eulerproduct-converges"]
+theorem not_eulerProduct_converges (g : ℂ → ℂ) :
+    ¬ TendstoLocallyUniformlyOn (fun (N : ℕ) (s : ℂ) => ∏ p ∈ N.primesBelow, (1 - (p : ℂ) ^ (-s)))
+      g atTop {s : ℂ | 1 / 2 < s.re} := by sorry
+
+end RH.Euler

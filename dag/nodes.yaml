@@ -3746,3 +3746,147 @@ nodes:
     source: "NEW statement, no source declaration: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean (namespace RiemannHypothesis.PhotonFree, lines 129-218) @ cc91f7e (intake copy intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean, lines 129-218; unit 11)"
     receipts: []
     blueprint: thm:thesis-photonfree-zeta-ne-zero-of-photonfree
+  - id: RH_Thesis_Kerr_gammaFactor_polar
+    name: RH.Thesis.Kerr.gammaFactor_polar
+    tier: Theorem
+    statement: >-
+      For every real $t$, $\Gamma(\tfrac14+\tfrac{it}2)=\sqrt{\mathrm{throat}(t)}\,e^{i(\theta(t)+\frac t2\log\pi)}$, where $\mathrm{throat}(t)=|\Gamma(\tfrac14+\tfrac{it}2)|^2$ and $\theta(t)=\arg\Gamma(\tfrac14+\tfrac{it}2)-\tfrac t2\log\pi$ is the Riemann--Siegel phase: the modulus of the archimedean $\Gamma$-factor is the square root of the throat measure and its phase is $\theta$ shifted by $\tfrac t2\log\pi$.
+    source: "intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean (namespace RH.Thesis.Kerr) :: RH.Thesis.Kerr.gammaFactor_polar @ fbd7fb5 (intake copy intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-kerr-gammafactor-polar
+  - id: RH_Thesis_Kerr_rsTheta_hasDerivAt
+    name: RH.Thesis.Kerr.rsTheta_hasDerivAt
+    tier: Theorem
+    statement: >-
+      If $\Gamma(\tfrac14+\tfrac{it}2)$ lies in the slit plane (off the branch cut $(-\infty,0]$ of $\arg$), the Riemann--Siegel phase $\theta$ is differentiable at $t$ with $\theta'(t)=k(t)/2$, where $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is the thesis's archimedean kernel (archKernel).
+    source: "intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean (namespace RH.Thesis.Kerr) :: RH.Thesis.Kerr.rsTheta_hasDerivAt @ fbd7fb5 (intake copy intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-kerr-rstheta-hasderivat
+  - id: RH_Thesis_Transfer_photonFree_of_base_and_transfer
+    name: RH.Thesis.Transfer.photonFree_of_base_and_transfer
+    tier: Theorem
+    statement: >-
+      Base plus upward transfer gives photon-free positivity at every level: if positivity at level $x$ (every window $g$ at level $x$ with zero pole moment $\int g(w)e^{-w/2}\,dw=0$ has $W_x(g)\ge0$) holds for every $x\in(1,2]$, and for every $x\ge2$ positivity at level $x$ gives positivity at every level $y\in[x,x+1]$, then positivity holds at every level $x>1$ (the thesis's PhotonFreePositivity).
+    source: "intake/raw/plans_2026-10-31/transfer/Transfer.lean (namespace RH.Thesis.Transfer) :: RH.Thesis.Transfer.photonFree_of_base_and_transfer @ 3803807 (intake copy intake/raw/plans_2026-10-31/transfer/Transfer.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-transfer-photonfree-of-base-and-transfer
+  - id: RH_Thesis_Transfer_zeta_ne_zero_of_base_and_transfer
+    name: RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer
+    tier: Theorem
+    statement: >-
+      Under the same two hypotheses (photon-free positivity at every level in $(1,2]$, and the upward transfer from level $x\ge2$ to every level in $[x,x+1]$), $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/transfer/Transfer.lean (namespace RH.Thesis.Transfer) :: RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer @ 3803807 (intake copy intake/raw/plans_2026-10-31/transfer/Transfer.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-transfer-zeta-ne-zero-of-base-and-transfer
+  - id: RH_Thesis_Transfer_weilForm_eq_of_le
+    name: RH.Thesis.Transfer.weilForm_eq_of_le
+    tier: Theorem
+    statement: >-
+      A window of level $y$ sees no prime above $y$: for $1<y\le x$ and every window $g$ at level $y$ (smooth, even, supported in $|w|\le\tfrac12\log y$), the truncated Weil forms agree, $W_x(g)=W_y(g)$.
+    source: "intake/raw/plans_2026-10-31/transfer/Transfer.lean (namespace RH.Thesis.Transfer) :: RH.Thesis.Transfer.weilForm_eq_of_le @ 3803807 (intake copy intake/raw/plans_2026-10-31/transfer/Transfer.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-transfer-weilform-eq-of-le
+  - id: RH_Thesis_Transfer_pfLevel_mono
+    name: RH.Thesis.Transfer.pfLevel_mono
+    tier: Theorem
+    statement: >-
+      Downward transfer is free: for $1<y\le x$, photon-free positivity at level $x$ implies photon-free positivity at level $y$.
+    source: "intake/raw/plans_2026-10-31/transfer/Transfer.lean (namespace RH.Thesis.Transfer) :: RH.Thesis.Transfer.pfLevel_mono @ 3803807 (intake copy intake/raw/plans_2026-10-31/transfer/Transfer.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-transfer-pflevel-mono
+  - id: RH_Euler_not_eulerProduct_converges
+    name: RH.Euler.not_eulerProduct_converges
+    tier: Theorem
+    statement: >-
+      For no function $g:\mathbb C\to\mathbb C$ do the partial Euler products $\prod_{p<N,\ p\text{ prime}}(1-p^{-s})$ converge locally uniformly to $g$ on the half-plane $\operatorname{Re}s>1/2$ as $N\to\infty$.
+    source: "intake/raw/plans_2026-10-31/euler/EulerRefutation.lean (namespace EulerProbe, renamed RH.Euler) :: EulerProbe.not_eulerProduct_converges @ f93f170 (intake copy intake/raw/plans_2026-10-31/euler/EulerRefutation.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-euler-not-eulerproduct-converges
+  - id: RH_Thesis_Golden_archKernel_mono
+    name: RH.Thesis.Golden.archKernel_mono
+    tier: Theorem
+    statement: >-
+      The archimedean kernel $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is increasing on $\tau\ge0$: $0\le a\le b$ implies $k(a)\le k(b)$.
+    source: "intake/raw/plans_2026-10-31/golden/GoldenDilation.lean (namespace RH.Thesis.Golden) :: RH.Thesis.Golden.archKernel_mono @ f93f170 (intake copy intake/raw/plans_2026-10-31/golden/GoldenDilation.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-golden-archkernel-mono
+  - id: RH_Thesis_Golden_cosTransform_dilate
+    name: RH.Thesis.Golden.cosTransform_dilate
+    tier: Theorem
+    statement: >-
+      Stretching a function rescales its cosine transform: for $\lambda>0$ and every real $\tau$, the cosine transform of $w\mapsto g(w/\lambda)$ at $\tau$ equals $\lambda\,\hat g(\lambda\tau)$, where $\hat g(\tau)=\int g(w)\cos(\tau w)\,dw$.
+    source: "intake/raw/plans_2026-10-31/golden/GoldenDilation.lean (namespace RH.Thesis.Golden) :: RH.Thesis.Golden.cosTransform_dilate @ f93f170 (intake copy intake/raw/plans_2026-10-31/golden/GoldenDilation.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-golden-costransform-dilate
+  - id: RH_Thesis_Golden_archEnergy_dilate
+    name: RH.Thesis.Golden.archEnergy_dilate
+    tier: Theorem
+    statement: >-
+      For $\lambda>0$ the archimedean energy $E(g)=\int_0^\infty\hat g(\tau)^2k(\tau)\,d\tau$ of the stretched function $w\mapsto g(w/\lambda)$ is $\lambda\int_0^\infty\hat g(u)^2k(u/\lambda)\,du$.
+    source: "intake/raw/plans_2026-10-31/golden/GoldenDilation.lean (namespace RH.Thesis.Golden) :: RH.Thesis.Golden.archEnergy_dilate @ f93f170 (intake copy intake/raw/plans_2026-10-31/golden/GoldenDilation.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-golden-archenergy-dilate
+  - id: RH_Thesis_Golden_golden_two_sided
+    name: RH.Thesis.Golden.golden_two_sided
+    tier: Theorem
+    statement: >-
+      The golden pair: with $\varphi$ the golden ratio, if $u\mapsto\hat g(u)^2k(u)$, $u\mapsto\hat g(u)^2k(u/\varphi)$ and $u\mapsto\hat g(u)^2k(u/\varphi^{-1})$ are integrable on $(0,\infty)$, then stretching by $\varphi$ gives $E(g(\cdot/\varphi))\le\varphi\,E(g)$ and shrinking by $1/\varphi$ gives $\varphi^{-1}E(g)\le E(g(\cdot/\varphi^{-1}))$.
+    source: "intake/raw/plans_2026-10-31/golden/GoldenDilation.lean (namespace RH.Thesis.Golden) :: RH.Thesis.Golden.golden_two_sided @ f93f170 (intake copy intake/raw/plans_2026-10-31/golden/GoldenDilation.lean; unit 12)"
+    receipts: []
+    blueprint: thm:thesis-golden-golden-two-sided
+  - id: RH_LeeYangHurwitz_riemannHypothesis_of_leeYang_stages
+    name: RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages
+    tier: Theorem
+    statement: >-
+      The Hurwitz door fed with the Lee--Yang stages: let $a:\mathbb N\to\mathbb R$ with $a_p^2\le4p$ for every prime $p$, and let $L$ be analytic on $\operatorname{Re}s>1/2$ with $L(2)\ne0$ and $L(s)=0$ whenever $\operatorname{Re}s>1/2$, $s\ne1$ and $\zeta(s)=0$. If the stages $\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ converge locally uniformly to $L$ on $\operatorname{Re}s>1/2$, then Mathlib's RiemannHypothesis holds.
+    source: "intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean (namespace RH.LeeYangHurwitz) :: RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages @ be2d7c2 (intake copy intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-leeyanghurwitz-riemannhypothesis-of-leeyang-stages
+  - id: RH_LeeYangHurwitz_stage_ne_zero
+    name: RH.LeeYangHurwitz.stage_ne_zero
+    tier: Theorem
+    statement: >-
+      If $a_p^2\le4p$ for every prime $p$, then for every $N$ and every $s$ with $\operatorname{Re}s>1/2$ the stage $\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ is nonzero.
+    source: "intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean (namespace RH.LeeYangHurwitz) :: RH.LeeYangHurwitz.stage_ne_zero @ be2d7c2 (intake copy intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-leeyanghurwitz-stage-ne-zero
+  - id: RH_LeeYangHurwitz_stage_differentiableOn
+    name: RH.LeeYangHurwitz.stage_differentiableOn
+    tier: Theorem
+    statement: >-
+      If $a_p^2\le4p$ for every prime $p$, then for every $N$ the stage $s\mapsto\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ is complex-differentiable on $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean (namespace RH.LeeYangHurwitz) :: RH.LeeYangHurwitz.stage_differentiableOn @ be2d7c2 (intake copy intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-leeyanghurwitz-stage-differentiableon
+  - id: RH_DeepRH_zeta_pole_corrected_door
+    name: RH.DeepRH.zeta_pole_corrected_door
+    tier: Theorem
+    statement: >-
+      The pole-corrected Deep RH door: if the corrected partial Euler products $\prod_{p<N}(1-p^{-s})\cdot\exp\bigl(\int_{(1,N]}t^{-s}\,\frac{1-1/t}{\log t}\,dt\bigr)$ converge locally uniformly on $\operatorname{Re}s>1/2$ to some $g$ as $N\to\infty$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean (namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH) :: ZetaPoleDoor.zeta_pole_corrected_door @ 138fc3b (intake copy intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-deeprh-zeta-pole-corrected-door
+  - id: RH_DeepRH_tail_tendstoLocallyUniformlyOn
+    name: RH.DeepRH.tail_tendstoLocallyUniformlyOn
+    tier: Theorem
+    statement: >-
+      The prime-power tail converges locally uniformly on $\operatorname{Re}s>1/2$ (unconditionally): the partial sums $\sum_{n<N}t_n(s)$, with $t_n(s)=\log(1-n^{-s})+n^{-s}$ for $n$ prime and $0$ otherwise, converge locally uniformly on $\operatorname{Re}s>1/2$ to $\sum_{n}t_n(s)$.
+    source: "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean (namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH) :: RH.DeepRH.tail_tendstoLocallyUniformlyOn @ 138fc3b (intake copy intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-deeprh-tail-tendstolocallyuniformlyon
+  - id: RH_DeepRH_stages_tendsto_of_primeSum
+    name: RH.DeepRH.stages_tendsto_of_primeSum
+    tier: Theorem
+    statement: >-
+      Let $E_N$ be continuous on $\operatorname{Re}s>1/2$ for every $N$. If $\sum_{p<N}p^{-s}-E_N(s)$ converges locally uniformly there to $D$, and the tail sums $\sum_{n<N}t_n(s)$ converge locally uniformly there to $T$, then the stages $\prod_{p<N}(1-p^{-s})\cdot e^{E_N(s)}$ converge locally uniformly on $\operatorname{Re}s>1/2$ to $e^{T(s)-D(s)}$.
+    source: "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean (namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH) :: RH.DeepRH.stages_tendsto_of_primeSum @ 138fc3b (intake copy intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-deeprh-stages-tendsto-of-primesum
+  - id: RH_DeepRH_zeta_ne_zero_of_primeSum
+    name: RH.DeepRH.zeta_ne_zero_of_primeSum
+    tier: Theorem
+    statement: >-
+      The leaf from the prime sum: if $\sum_{p<N}p^{-s}-E_N(s)$, with $E_N(s)=\int_{(1,N]}t^{-s}\frac{1-1/t}{\log t}\,dt$ the pole correction, converges locally uniformly on $\operatorname{Re}s>1/2$ to some $D$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean (namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH) :: RH.DeepRH.zeta_ne_zero_of_primeSum @ 138fc3b (intake copy intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean; unit 12)"
+    receipts: []
+    blueprint: thm:rh-deeprh-zeta-ne-zero-of-primesum

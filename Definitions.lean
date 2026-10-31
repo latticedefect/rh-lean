@@ -27,6 +27,8 @@ import Definitions.Def_RH_CMStrip_StripTendsto
 import Definitions.Def_RH_CMStrip_Window
 import Definitions.Def_RH_CMStrip_ZerosIn
 import Definitions.Def_RH_CMWindow_Level
+import Definitions.Def_RH_DeepRH_PoleCorrection
+import Definitions.Def_RH_DeepRH_PrimeSum
 import Definitions.Def_RH_DigammaSeries_LogGammaSeq
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_Golden_Chi5
@@ -36,6 +38,7 @@ import Definitions.Def_RH_KreinLanger_Ham
 import Definitions.Def_RH_KreinLanger_Kernel
 import Definitions.Def_RH_KreinLanger_OpM
 import Definitions.Def_RH_KreinLanger_Realisation
+import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Definitions.Def_RH_LeeYangPrimes_Sites
 import Definitions.Def_RH_LocalWeil_FrickeParityGram
 import Definitions.Def_RH_LocalWeil_OddWindowPositive
@@ -56,9 +59,12 @@ import Definitions.Def_RH_Target
 import Definitions.Def_RH_Thesis_Annihilator
 import Definitions.Def_RH_Thesis_Brandt167
 import Definitions.Def_RH_Thesis_Frobenius
+import Definitions.Def_RH_Thesis_Golden
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
+import Definitions.Def_RH_Thesis_Kerr
 import Definitions.Def_RH_Thesis_PhotonFree
+import Definitions.Def_RH_Thesis_Transfer
 import Definitions.Def_RH_Thesis_WeilForm
 import Definitions.Def_RH_Thesis_Xi
 import Definitions.Def_RH_Thesis_Zeros

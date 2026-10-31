@@ -1,0 +1,229 @@
+{
+ "unit": "unit12",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Tom (2026-10-31): \"its in intake why is it not being wired into the main\". Today's six intake files, each LSP-checked at the pin on the frozen repository and committed to intake/raw/plans_2026-10-31/, wired into the DAG: the archimedean Γ-factor (KerrThroat), the transfer shot (Transfer), the Euler-product refutation (EulerRefutation), the golden dilation pair (GoldenDilation), the Lee–Yang stages through the Hurwitz door (LeeYangHurwitz), and the pole-corrected Deep RH door with its prime-sum leaf (DeepRHPrime: ZetaPoleDoor plus namespace RH.DeepRH; coordinator 2026-10-31: \"Add a sixth source to unit 12\", then \"Replace the Deep RH source for unit 12 with the extended file\"; its source says `import Mathlib`: the stubs, bundles and solutions get the targeted Mathlib imports of the used-modules pass). Statements frozen in their source namespaces (all under RH.*; namespaces EulerProbe -> RH.Euler, ZetaPoleDoor -> RH.DeepRH); the frozen Def_RH_Thesis_WeilForm / Def_RH_Thesis_PhotonFree / Def_RH_PhotonRenorm_HeckePoly and sealed Theorems/ stubs are imported as they are, never redefined. EXCLUDED: RH.Thesis.Transfer.transfer_attempt (its proof has a `sorry`, the open upward step): no stub, no node; nothing in the unit uses it.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each copy compiles as it is (no source patch)",
+ "modules": [
+  {
+   "module": "Plans.Oct31.KerrThroat",
+   "file": "kerr_throat/KerrThroat.lean",
+   "plan": "intake/raw/plans_2026-10-31/kerr_throat/KerrThroat.lean",
+   "plan_commit": "fbd7fb5",
+   "section": "(namespace RH.Thesis.Kerr)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.Transfer",
+   "file": "transfer/Transfer.lean",
+   "plan": "intake/raw/plans_2026-10-31/transfer/Transfer.lean",
+   "plan_commit": "3803807",
+   "section": "(namespace RH.Thesis.Transfer)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.EulerRefutation",
+   "file": "euler/EulerRefutation.lean",
+   "plan": "intake/raw/plans_2026-10-31/euler/EulerRefutation.lean",
+   "plan_commit": "f93f170",
+   "section": "(namespace EulerProbe, renamed RH.Euler)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.GoldenDilation",
+   "file": "golden/GoldenDilation.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden/GoldenDilation.lean",
+   "plan_commit": "f93f170",
+   "section": "(namespace RH.Thesis.Golden)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.LeeYangHurwitz",
+   "file": "leeyang_hurwitz/LeeYangHurwitz.lean",
+   "plan": "intake/raw/plans_2026-10-31/leeyang_hurwitz/LeeYangHurwitz.lean",
+   "plan_commit": "be2d7c2",
+   "section": "(namespace RH.LeeYangHurwitz)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.DeepRHPrime",
+   "file": "deeprh/DeepRHPrime.lean",
+   "plan": "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean",
+   "plan_commit": "138fc3b",
+   "section": "(namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "EulerProbe": "RH.Euler",
+  "ZetaPoleDoor": "RH.DeepRH"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_Kerr": {
+   "decls": [
+    [
+     "Plans.Oct31.KerrThroat",
+     "RH.Thesis.Kerr.gammaFactor"
+    ],
+    [
+     "Plans.Oct31.KerrThroat",
+     "RH.Thesis.Kerr.throat"
+    ],
+    [
+     "Plans.Oct31.KerrThroat",
+     "RH.Thesis.Kerr.rsTheta"
+    ]
+   ],
+   "why": "the archimedean Γ-factor Γ(¼ + iτ/2), the throat measure |Γ(¼ + iτ/2)|² and the Riemann–Siegel phase (KerrThroat.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_Transfer": {
+   "decls": [
+    [
+     "Plans.Oct31.Transfer",
+     "RH.Thesis.Transfer.PFLevel"
+    ]
+   ],
+   "why": "photon-free positivity at one level x (Transfer.lean), stated on the frozen Def_RH_Thesis_WeilForm; frozen with this unit"
+  },
+  "Def_RH_Thesis_Golden": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenDilation",
+     "RH.Thesis.Golden.archEnergy"
+    ]
+   ],
+   "why": "the archimedean energy ∫₀^∞ ĝ² k (GoldenDilation.lean), on the frozen cosTransform / archKernel of Def_RH_Thesis_WeilForm; frozen with this unit"
+  },
+  "Def_RH_LeeYangHurwitz_Stage": {
+   "decls": [
+    [
+     "Plans.Oct31.LeeYangHurwitz",
+     "RH.LeeYangHurwitz.stage"
+    ]
+   ],
+   "why": "the Lee–Yang stages ∏_{p<N} heckePoly(a_p, p, s)⁻¹ (LeeYangHurwitz.lean), on the frozen Def_RH_PhotonRenorm_HeckePoly; frozen with this unit"
+  },
+  "Def_RH_DeepRH_PoleCorrection": {
+   "decls": [
+    [
+     "Plans.Oct31.DeepRHPrime",
+     "ZetaPoleDoor.kern"
+    ],
+    [
+     "Plans.Oct31.DeepRHPrime",
+     "ZetaPoleDoor.EN"
+    ]
+   ],
+   "why": "the pole-correction kernel (1 − 1/t)/log t and its truncated Mellin integral E_N(s) = ∫_(1,N] t^(-s) k(t) dt (DeepRHPrime.lean, namespace ZetaPoleDoor -> RH.DeepRH); frozen with this unit"
+  },
+  "Def_RH_DeepRH_PrimeSum": {
+   "decls": [
+    [
+     "Plans.Oct31.DeepRHPrime",
+     "RH.DeepRH.tailTerm"
+    ],
+    [
+     "Plans.Oct31.DeepRHPrime",
+     "RH.DeepRH.primeSum"
+    ]
+   ],
+   "why": "the prime-power tail term log(1 − p^(-s)) + p^(-s) and the prime sum Σ_{p<N} p^(-s) (DeepRHPrime.lean, namespace RH.DeepRH); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.KerrThroat",
+   "src": "RH.Thesis.Kerr.gammaFactor_polar",
+   "rh": "RH.Thesis.Kerr.gammaFactor_polar"
+  },
+  {
+   "module": "Plans.Oct31.KerrThroat",
+   "src": "RH.Thesis.Kerr.rsTheta_hasDerivAt",
+   "rh": "RH.Thesis.Kerr.rsTheta_hasDerivAt"
+  },
+  {
+   "module": "Plans.Oct31.Transfer",
+   "src": "RH.Thesis.Transfer.photonFree_of_base_and_transfer",
+   "rh": "RH.Thesis.Transfer.photonFree_of_base_and_transfer"
+  },
+  {
+   "module": "Plans.Oct31.Transfer",
+   "src": "RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer",
+   "rh": "RH.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer"
+  },
+  {
+   "module": "Plans.Oct31.Transfer",
+   "src": "RH.Thesis.Transfer.weilForm_eq_of_le",
+   "rh": "RH.Thesis.Transfer.weilForm_eq_of_le"
+  },
+  {
+   "module": "Plans.Oct31.Transfer",
+   "src": "RH.Thesis.Transfer.pfLevel_mono",
+   "rh": "RH.Thesis.Transfer.pfLevel_mono"
+  },
+  {
+   "module": "Plans.Oct31.EulerRefutation",
+   "src": "EulerProbe.not_eulerProduct_converges",
+   "rh": "RH.Euler.not_eulerProduct_converges"
+  },
+  {
+   "module": "Plans.Oct31.GoldenDilation",
+   "src": "RH.Thesis.Golden.archKernel_mono",
+   "rh": "RH.Thesis.Golden.archKernel_mono"
+  },
+  {
+   "module": "Plans.Oct31.GoldenDilation",
+   "src": "RH.Thesis.Golden.cosTransform_dilate",
+   "rh": "RH.Thesis.Golden.cosTransform_dilate"
+  },
+  {
+   "module": "Plans.Oct31.GoldenDilation",
+   "src": "RH.Thesis.Golden.archEnergy_dilate",
+   "rh": "RH.Thesis.Golden.archEnergy_dilate"
+  },
+  {
+   "module": "Plans.Oct31.GoldenDilation",
+   "src": "RH.Thesis.Golden.golden_two_sided",
+   "rh": "RH.Thesis.Golden.golden_two_sided"
+  },
+  {
+   "module": "Plans.Oct31.LeeYangHurwitz",
+   "src": "RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages",
+   "rh": "RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages"
+  },
+  {
+   "module": "Plans.Oct31.LeeYangHurwitz",
+   "src": "RH.LeeYangHurwitz.stage_ne_zero",
+   "rh": "RH.LeeYangHurwitz.stage_ne_zero"
+  },
+  {
+   "module": "Plans.Oct31.LeeYangHurwitz",
+   "src": "RH.LeeYangHurwitz.stage_differentiableOn",
+   "rh": "RH.LeeYangHurwitz.stage_differentiableOn"
+  },
+  {
+   "module": "Plans.Oct31.DeepRHPrime",
+   "src": "ZetaPoleDoor.zeta_pole_corrected_door",
+   "rh": "RH.DeepRH.zeta_pole_corrected_door"
+  },
+  {
+   "module": "Plans.Oct31.DeepRHPrime",
+   "src": "RH.DeepRH.tail_tendstoLocallyUniformlyOn",
+   "rh": "RH.DeepRH.tail_tendstoLocallyUniformlyOn"
+  },
+  {
+   "module": "Plans.Oct31.DeepRHPrime",
+   "src": "RH.DeepRH.stages_tendsto_of_primeSum",
+   "rh": "RH.DeepRH.stages_tendsto_of_primeSum"
+  },
+  {
+   "module": "Plans.Oct31.DeepRHPrime",
+   "src": "RH.DeepRH.zeta_ne_zero_of_primeSum",
+   "rh": "RH.DeepRH.zeta_ne_zero_of_primeSum"
+  }
+ ]
+}
