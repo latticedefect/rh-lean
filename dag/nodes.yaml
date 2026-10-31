@@ -3714,3 +3714,35 @@ nodes:
     source: "NEW statement, no source declaration: dag/plans/2026-10-30_window_doors.md §2 @ efba052 (intake copy intake/raw/plans_2026-10-30/window_doors/Krein.lean, lines 6-71; unit 11)"
     receipts: []
     blueprint: thm:rh-window-zeta-ne-zero-of-golden-fold
+  - id: RH_Thesis_PhotonFree_poleMoment_annihilatorOp_eq_zero
+    name: RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero
+    tier: Theorem
+    statement: >-
+      If $g$ is a window at level $x$ and the root list $r_s$ contains $1/4=(0-\tfrac12)^2$, the annihilator-dressed window $\mathcal A_{r_s}g$ (the thesis's `annihilatorOp`) has zero pole moment: $\int(\mathcal A_{r_s}g)(w)\,e^{-w/2}\,dw=0$.
+    source: "NEW statement, no source declaration: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean (namespace RiemannHypothesis.PhotonFree, lines 129-218) @ cc91f7e (intake copy intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean, lines 129-218; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-photonfree-polemoment-annihilatorop-eq-zero
+  - id: RH_Thesis_PhotonFree_exists_photonFree_window_neg
+    name: RH.Thesis.PhotonFree.exists_photonFree_window_neg
+    tier: Theorem
+    statement: >-
+      An off-line zero buys a negative photon-free window: if $\xi(\rho_0)=0$ for the thesis's entire $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$, with $\operatorname{Re}\rho_0\ne1/2$ and $\operatorname{Im}\rho_0\ne0$, then there are a level $x>1$ and a window $G$ at level $x$ with $\int G(w)e^{-w/2}\,dw=0$ and $W_x(G)<0$.
+    source: "NEW statement, no source declaration: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean (namespace RiemannHypothesis.PhotonFree, lines 129-218) @ cc91f7e (intake copy intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean, lines 129-218; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-photonfree-exists-photonfree-window-neg
+  - id: RH_Thesis_PhotonFree_photonFree_iff_rh
+    name: RH.Thesis.PhotonFree.photonFree_iff_rh
+    tier: Theorem
+    statement: >-
+      Photon-free positivity is exactly the thesis's RH: $W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$ with zero pole moment $\int g(w)e^{-w/2}\,dw=0$ if and only if every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$ (`RH.Thesis.RiemannHypothesis`).
+    source: "NEW statement, no source declaration: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean (namespace RiemannHypothesis.PhotonFree, lines 129-218) @ cc91f7e (intake copy intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean, lines 129-218; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-photonfree-photonfree-iff-rh
+  - id: RH_Thesis_PhotonFree_zeta_ne_zero_of_photonFree
+    name: RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree
+    tier: Theorem
+    statement: >-
+      Photon-free positivity ($W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$ with zero pole moment) implies $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "NEW statement, no source declaration: intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean (namespace RiemannHypothesis.PhotonFree, lines 129-218) @ cc91f7e (intake copy intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean, lines 129-218; unit 11)"
+    receipts: []
+    blueprint: thm:thesis-photonfree-zeta-ne-zero-of-photonfree

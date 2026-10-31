@@ -662,7 +662,15 @@
    "file": "RiemannHypothesis/ZoneTwoTaper.lean",
    "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ZoneTwoTaper.lean",
    "origin_commit": "677706748",
-   "preamble": ""
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "add_dressed_taper",
+     "why": "Tom 2026-10-31 (photon-free batch): `exists_window_weilForm_neg_taper_dressed`, the photon-free criterion's copy of `exists_window_weilForm_neg_taper` with the dressed window exposed (conclusion `weilForm x (annihilatorOp rs g) < 0`, witness `g, hgwin`; 3 lines differ, checked), verbatim from intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean lines 14-125 @ cc91f7e, added after the original, which is unchanged",
+     "old": "\n\n/-! ## Axiom audit (project convention: printed in-file) -/\n",
+     "new": "\n\n/-- `exists_window_weilForm_neg_taper` with the dressed window exposed: the negative window is `annihilatorOp rs g`. -/\ntheorem exists_window_weilForm_neg_taper_dressed\n    (ρ₀ : ℂ) (hξ : xi ρ₀ = 0) (hσ : ρ₀.re ≠ 1 / 2) (hγ : ρ₀.im ≠ 0)\n    (rs : List ℂ)\n    (hreal : (annihilatorPoly rs ρ₀).im = 0)\n    (hne : annihilatorPoly rs ρ₀ ≠ 0)\n    (hann : ∀ ρ' : XiZeros, ρ' ∉ orbitSet (⟨ρ₀, hξ⟩ : XiZeros) →\n        (|ρ'.val.im - ρ₀.im| ≤ 1 ∨ |ρ'.val.im + ρ₀.im| ≤ 1) → ((ρ'.val - 1 / 2) ^ 2) ∈ rs) :\n    ∃ x : ℝ, 1 < x ∧ ∃ g : ℝ → ℝ, IsWindow x g ∧ weilForm x (annihilatorOp rs g) < 0 := by\n  classical\n  set ρ₀' : XiZeros := ⟨ρ₀, hξ⟩ with hρ₀'def\n  have hσ0 : ρ₀.re - 1 / 2 ≠ 0 := sub_ne_zero.mpr hσ\n  have hstrip : |ρ₀.re - 1 / 2| ≤ 1 / 2 := xiZero_abs_shift_le ρ₀'\n  obtain ⟨Mt, hMt0, hMt⟩ := TaperDrift.taper_iteratedDeriv_uniform_bound\n  set M : ℝ := |ρ₀.im| + 1 with hMdef\n  have hM : 0 ≤ M := by rw [hMdef]; have := abs_nonneg ρ₀.im; linarith\n  set A₀ : ℝ := (annihilatorPoly rs ρ₀).re ^ 2 with hA₀def\n  have hA₀pos : 0 < A₀ := by\n    rw [hA₀def]\n    have : (annihilatorPoly rs ρ₀).re ≠ 0 := by\n      intro h0\n      exact hne (Complex.ext h0 hreal)\n    positivity\n  set S : ℝ := ∑' ρ : XiZeros, zeroWeight ρ with hSdef\n  have hS0 : 0 ≤ S := tsum_nonneg zeroWeight_nonneg\n  -- the eventual conditions\n  have hdel : (0:ℝ) < |ρ₀.re - 1 / 2| / (8 * Real.pi) := by\n    have hπ := Real.pi_pos\n    have : (0:ℝ) < |ρ₀.re - 1 / 2| := abs_pos.mpr hσ0\n    positivity\n  have hfarsmall : ∀ᶠ a : ℝ in nhdsWithin 0 (Set.Ioi 0), farConst a M Mt rs * S < A₀ := by\n    have hbase := (tendsto_farConst M hM Mt hMt0 rs).mul_const S\n    rw [zero_mul] at hbase\n    exact hbase.eventually_lt_const hA₀pos\n  have hall := (eventually_taper_margin ρ₀ hσ hγ hstrip).and\n    ((eventually_le_const hdel).and (eventually_pos_le_one.and hfarsmall))\n  obtain ⟨a, hmarg, hadel, ⟨h0, h1⟩, hfs⟩ := hall.exists\n  -- the window\n  set μ : ℝ := resFreq ρ₀ a with hμdef\n  set x : ℝ := windowLevelAt (1 / a) with hxdef\n  have hx1 : 1 < x := one_lt_windowLevelAt_inv a h0\n  set g : ℝ → ℝ := taperWindow a μ x hx1 with hgdef\n  have hgwin : IsWindow x g := isWindow_taperWindow _ _ _ _\n  set G : ℝ → ℝ := annihilatorOp rs g with hGdef\n  have hGwin : IsWindow x G := isWindow_annihilatorOp hgwin rs\n  -- the detuning is small\n  have hdetabs : |detuning ρ₀ a| ≤ 1 / 8 := by\n    have hπ := Real.pi_pos\n    have hdd : detuning ρ₀ a = Real.pi * a / (ρ₀.re - 1 / 2) := rfl\n    rw [hdd, abs_div, abs_of_pos (by positivity : (0:ℝ) < Real.pi * a)]\n    rw [div_le_iff₀ (abs_pos.mpr hσ0)]\n    have hle : a ≤ |ρ₀.re - 1 / 2| / (8 * Real.pi) := hadel\n    rw [le_div_iff₀ (by positivity)] at hle\n    linarith [hle]\n  have hμabs : |μ| ≤ M := by\n    rw [hμdef, hMdef]\n    have hres : resFreq ρ₀ a = ρ₀.im - detuning ρ₀ a := rfl\n    rw [hres]\n    calc |ρ₀.im - detuning ρ₀ a| ≤ |ρ₀.im| + |detuning ρ₀ a| := by\n          simpa using abs_sub _ _\n      _ ≤ |ρ₀.im| + 1 := by linarith [hdetabs]\n  -- the margin at ρ₀, dressed\n  have hzt_neg : (zeroTransform G ρ₀).re < 0 := by\n    rw [hGdef, re_zeroTransform_annihilatorOp_of_real hgwin rs ρ₀ hreal, ← hA₀def]\n    have hgneg : (zeroTransform g ρ₀).re ≤ -1 := hmarg hx1\n    nlinarith [hA₀pos, hgneg]\n  -- the far tail\n  refine ⟨x, hx1, g, hgwin, ?_⟩\n  refine weilForm_neg_of_annihilated_near_of_dominated_far x hx1 G hGwin ρ₀'\n    {ρ' : XiZeros | |ρ'.val.im - ρ₀.im| ≤ 1 ∨ |ρ'.val.im + ρ₀.im| ≤ 1}\n    hzt_neg ?_ (farConst a M Mt rs) (farConst_nonneg a M hM Mt hMt0 rs h0) ?_ ?_\n  · -- annihilated on the near set\n    intro ρ' hnear horb\n    exact mellinWindow_annihilatorOp_eq_zero hgwin (hann ρ' horb hnear)\n  · -- dominated off the near set\n    intro ρ' hnear\n    have hnot : ¬(|ρ'.val.im - ρ₀.im| ≤ 1 ∨ |ρ'.val.im + ρ₀.im| ≤ 1) := hnear\n    push_neg at hnot\n    obtain ⟨hn1, hn2⟩ := hnot\n    have hres : μ = ρ₀.im - detuning ρ₀ a := rfl\n    have hfar1 : 7 / 8 ≤ |ρ'.val.im + μ| := by\n      have hrw : ρ'.val.im + μ = (ρ'.val.im + ρ₀.im) - detuning ρ₀ a := by rw [hres]; ring\n      rw [hrw]\n      have := abs_sub_abs_le_abs_sub (ρ'.val.im + ρ₀.im) (detuning ρ₀ a)\n      have h2 : |(ρ'.val.im + ρ₀.im) - detuning ρ₀ a|\n          ≥ |ρ'.val.im + ρ₀.im| - |detuning ρ₀ a| := by\n        linarith [abs_sub_abs_le_abs_sub (ρ'.val.im + ρ₀.im) (detuning ρ₀ a)]\n      linarith [hn2, hdetabs, h2]\n    have hfar2 : 7 / 8 ≤ |ρ'.val.im - μ| := by\n      have hrw : ρ'.val.im - μ = (ρ'.val.im - ρ₀.im) + detuning ρ₀ a := by rw [hres]; ring\n      rw [hrw]\n      have h2 : |(ρ'.val.im - ρ₀.im) + detuning ρ₀ a|\n          ≥ |ρ'.val.im - ρ₀.im| - |detuning ρ₀ a| := by\n        have := abs_sub_abs_le_abs_sub (ρ'.val.im - ρ₀.im) (-(detuning ρ₀ a))\n        rw [abs_neg] at this\n        have heq : (ρ'.val.im - ρ₀.im) - (-(detuning ρ₀ a))\n            = (ρ'.val.im - ρ₀.im) + detuning ρ₀ a := by ring\n        rw [heq] at this\n        linarith [this]\n      linarith [hn1, hdetabs, h2]\n    exact far_term_le a h0 h1 μ M hM hμabs Mt hMt0 hMt rs ρ' hfar1 hfar2\n  · -- the domination inequality\n    have hdressed : (xiDivisor ρ₀'.val : ℝ) * (zeroTransform G ρ₀'.val).re\n        ≤ -A₀ := by\n      have hdiv : (1:ℝ) ≤ (xiDivisor ρ₀'.val : ℝ) := by\n        exact_mod_cast xiDivisor_pos_of_zero ρ₀'.property\n      have hre : (zeroTransform G ρ₀'.val).re = A₀ * (zeroTransform g ρ₀).re := by\n        rw [hGdef, re_zeroTransform_annihilatorOp_of_real hgwin rs ρ₀ hreal, ← hA₀def]\n      have hgneg : (zeroTransform g ρ₀).re ≤ -1 := hmarg hx1\n      rw [hre]\n      nlinarith [hdiv, hA₀pos, hgneg]\n    linarith [hfs, hdressed]\n\n\n/-! ## Axiom audit (project convention: printed in-file) -/\n"
+    }
+   ]
   },
   {
    "module": "RiemannHypothesis.AnnihilatorAssembly",
@@ -766,6 +774,19 @@
      "new": "#print axioms zeta_ne_zero_of_golden_fold\n\nend RH.Window\n"
     }
    ]
+  },
+  {
+   "module": "RHWindow.PhotonFree",
+   "root": "intake/raw/plans_2026-10-30/window_doors",
+   "file": "PhotonFreeCriterion.lean",
+   "plan": "intake/raw/plans_2026-10-30/window_doors/PhotonFreeCriterion.lean",
+   "plan_commit": "cc91f7e",
+   "section": "(namespace RiemannHypothesis.PhotonFree, lines 129-218)",
+   "preamble": "import RiemannHypothesis.AnnihilatorAssembly\nimport RiemannHypothesis.TheSwing\nimport Mathlib.NumberTheory.LSeries.Nonvanishing\n\n",
+   "lines": [
+    129,
+    218
+   ]
   }
  ],
  "namespace_renames": {
@@ -821,6 +842,37 @@
     ]
    ],
    "why": "the window class, the Weil-form ingredients, the truncated Weil form and the Stability statement (WeilForm.lean); NOT the module's cited Weil-1952 constant, which never enters the repository"
+  },
+  "Def_RH_Thesis_Xi": {
+   "decls": [
+    [
+     "RiemannHypothesis.Xi",
+     "RiemannHypothesis.Xi.xi"
+    ]
+   ],
+   "why": "the thesis's entire ξ (Xi.lean), stated with Mathlib's completedRiemannZeta₀; frozen with the photon-free batch"
+  },
+  "Def_RH_Thesis_Annihilator": {
+   "decls": [
+    [
+     "RiemannHypothesis.Annihilator",
+     "RiemannHypothesis.Annihilator.quarticFactor"
+    ],
+    [
+     "RiemannHypothesis.Annihilator",
+     "RiemannHypothesis.Annihilator.annihilatorOp"
+    ]
+   ],
+   "why": "the quartic factor and the annihilator operator on windows (Annihilator.lean); frozen with the photon-free batch"
+  },
+  "Def_RH_Thesis_PhotonFree": {
+   "decls": [
+    [
+     "RHWindow.PhotonFree",
+     "RiemannHypothesis.PhotonFree.PhotonFreePositivity"
+    ]
+   ],
+   "why": "photon-free positivity: W_x >= 0 on every window with zero pole moment (PhotonFreeCriterion.lean); frozen with the photon-free batch"
   }
  },
  "open_statements": {},
@@ -877,6 +929,26 @@
    "module": "RHWindow.Krein",
    "src": "RH.Window.zeta_ne_zero_of_golden_fold",
    "rh": "RH.Window.zeta_ne_zero_of_golden_fold"
+  },
+  {
+   "module": "RHWindow.PhotonFree",
+   "src": "RiemannHypothesis.PhotonFree.poleMoment_annihilatorOp_eq_zero",
+   "rh": "RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero"
+  },
+  {
+   "module": "RHWindow.PhotonFree",
+   "src": "RiemannHypothesis.PhotonFree.exists_photonFree_window_neg",
+   "rh": "RH.Thesis.PhotonFree.exists_photonFree_window_neg"
+  },
+  {
+   "module": "RHWindow.PhotonFree",
+   "src": "RiemannHypothesis.PhotonFree.photonFree_iff_rh",
+   "rh": "RH.Thesis.PhotonFree.photonFree_iff_rh"
+  },
+  {
+   "module": "RHWindow.PhotonFree",
+   "src": "RiemannHypothesis.PhotonFree.zeta_ne_zero_of_photonFree",
+   "rh": "RH.Thesis.PhotonFree.zeta_ne_zero_of_photonFree"
   }
  ]
 }
