@@ -113,6 +113,20 @@ negative window for an off-line zero as `annihilatorOp rs g` for any admissible 
 exposed conclusion (3 lines). The photon is never needed: the open statement can be stated on `M₀ = 0` windows, where
 `W = E + k(0)‖g‖² − 2·primeComb` (Lévy form) and the pole square is gone.
 
+**Every door is Connes–Consani's semilocal Weil positivity (2026-10-31, dictionary; literature `connes2020weilpositivity`,
+arXiv 2006.13771, Thm 1; no new computation).** Their theorem: for `g` supported in `[2^{−1/2}, 2^{1/2}]` with
+`ĝ(i/2) = ĝ(0) = 0`, `W_∞(g∗g*) ≥ Tr(ϑ(g) S ϑ(g)*)` (S the Sonin projection; a sharper form allows `−c|ĝ(0)|²`,
+`13 < c < 17`); in the semilocal case S = {∞} ∪ {p ≤ P} with support in `(P^{−1}, P)` they state Weil positivity implies RH.
+Term by term with ours: `poleMoment g = 0` (photon-free) is `ĝ(i/2) = 0`; our level `x` (window `|w| ≤ ½ log x`,
+autocorrelation `|t| ≤ log x`) is their `P`; at `x = 2` the `n = 2` comb term is `A_g(log 2) = 0` (edge of support), their
+"no rational primes"; our `k(0) ≈ −5.37 < 0` is their `ĝ(0)` correction; the definite-double / square-plus / Krein /
+photon doors are the shape of their `‖V g‖² = Tr(ϑ(g)Sϑ(g)*)` lower bound; `photonFree_iff_rh` is their semilocal ⇒ RH.
+Normalization already matched numerically: `cand_connes` V1 (S = {∞}, Λ = 1) gives `R ≤ 0` on `{M₀ = 0, ĝ(0) = 0}`
+(λ_max 2e−18), their Thm 1 in our harness. What this does **not** add: the semilocal Sonin double was already tested
+(`cand_connes`, MIXED, §8): it is positive but not `W_x`, and RH sits in the bracket
+`2M₀M₀ᵀ − (1/π)∫ĝĝ(σ − Θ_S')`; the base `x ≤ 2` is the band base's `hM` (open; margin `1e−3` at `1.99`). So the
+doors converge because each is this one inequality; the missing mechanism is the sign of that bracket for `|S| ≥ 2`.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
