@@ -1,0 +1,21 @@
+-- GENERATED statement from intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.autocorr_dilate
+-- (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; laid out at the pin as module Plans.Oct31.GoldenLadder = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
+-- Do not edit; frozen at Gate A.
+import Architect
+import Definitions.Def_RH_Thesis_WeilForm
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.Order.Filter.Basic
+
+namespace RH.Thesis.Fib
+
+open RH.Thesis MeasureTheory Filter
+
+/-- **Stretching a window stretches its autocorrelation.** -/
+@[blueprint "thm:thesis-fib-autocorr-dilate"]
+theorem autocorr_dilate (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) (t : ℝ) :
+    autocorr (fun w => h (w / lam)) t = lam * autocorr h (t / lam) := by sorry
+
+end RH.Thesis.Fib

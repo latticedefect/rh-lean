@@ -2721,3 +2721,99 @@ transfers:
     node: RH_DeepRH_zeta_ne_zero_of_primeSum
     stage: verified
     note: "unit 12 node (Tom 2026-10-31: \"its in intake why is it not being wired into the main\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=; namespaces EulerProbe -> RH.Euler, ZetaPoleDoor -> RH.DeepRH); solution generated on node/unit12-oct31 by scripts/pipeline/gen.py --units unit12 --solutions (plan kind on intake/raw/plans_2026-10-31: the declaration verbatim with its proof, renamed P2MW.S_RH_DeepRH_zeta_ne_zero_of_primeSum.solution; 7 private inline helper(s); 3 node dependency(ies) imported as stubs; bundles ['Def_RH_DeepRH_PoleCorrection', 'Def_RH_DeepRH_PrimeSum']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 1"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.PFLevel
+    node: def:Def_RH_Thesis_Fib_PFLevel
+    stage: statement
+    note: "unit 13 Def bundle, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.moment
+    node: def:Def_RH_Thesis_Fib_Moment
+    stage: statement
+    note: "unit 13 Def bundle, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.combAt
+    node: def:Def_RH_Thesis_Fib_Comb
+    stage: statement
+    note: "unit 13 Def bundle, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.combWeight
+    node: def:Def_RH_Thesis_Fib_Comb
+    stage: statement
+    note: "unit 13 Def bundle, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; no namespace renames); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.photonFree_of_golden_induction
+    node: RH_Thesis_Fib_photonFree_of_golden_induction
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.zeta_ne_zero_of_golden_induction
+    node: RH_Thesis_Fib_zeta_ne_zero_of_golden_induction
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.isWindow_shrink
+    node: RH_Thesis_Fib_isWindow_shrink
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.moment_shrink
+    node: RH_Thesis_Fib_moment_shrink
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.doubly_golden_not_closed
+    node: RH_Thesis_Fib_doubly_golden_not_closed
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.golden_orbit_of_closed
+    node: RH_Thesis_Fib_golden_orbit_of_closed
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.autocorr_dilate
+    node: RH_Thesis_Fib_autocorr_dilate
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.primeComb_dilate
+    node: RH_Thesis_Fib_primeComb_dilate
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.primeComb_eq_combAt_one
+    node: RH_Thesis_Fib_primeComb_eq_combAt_one
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.poleMoment_dilate
+    node: RH_Thesis_Fib_poleMoment_dilate
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.poleMoment_eq_moment_one
+    node: RH_Thesis_Fib_poleMoment_eq_moment_one
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.golden_step_of_comb
+    node: RH_Thesis_Fib_golden_step_of_comb
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.moment_eq_cosh
+    node: RH_Thesis_Fib_moment_eq_cosh
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.moment_bounds
+    node: RH_Thesis_Fib_moment_bounds
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.photon_term_le
+    node: RH_Thesis_Fib_photon_term_le
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.autocorr_bounds
+    node: RH_Thesis_Fib_autocorr_bounds
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.combAt_bounds
+    node: RH_Thesis_Fib_combAt_bounds
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.pfLevel_mono
+    node: RH_Thesis_Fib_pfLevel_mono
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean) :: RH.Thesis.Fib.weilForm_eq_of_le
+    node: RH_Thesis_Fib_weilForm_eq_of_le
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"
+  - source: intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean@bed3ee4 (namespace RH.Shot) (intake copy intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean) :: RH.Shot.rh_of_selfAdjoint
+    node: RH_Shot_rh_of_selfAdjoint
+    stage: statement
+    note: "unit 13 statement, frozen at Gate A (coordinator 2026-10-31: \"New job, unit 13\"); the source declaration verbatim up to := (stubs_plan.py; no namespace renames), by sorry; builds at 0df444a; solution pending (gen.py --units unit13 --solutions)"

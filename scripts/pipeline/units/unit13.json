@@ -1,0 +1,165 @@
+{
+ "unit": "unit13",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Coordinator 2026-10-31 (\"New job, unit 13. Use the same procedure as unit 12\"): the golden (Fibonacci) ladder (GoldenLadder.lean, intake f404361; every theorem a node, the defs PFLevel / moment / combAt / combWeight in bundles; its lemmas autocorr_eq_zero, window_hasCompactSupport, integrable_mul_cont become inline helpers) and the self-adjoint door with its real-axis hypothesis discharged (RhOfSelfAdjoint.lean, the coordinator's text verbatim, intake bed3ee4). Statements frozen in their source namespaces RH.Thesis.Fib and RH.Shot (no rename); the frozen Def_RH_Thesis_WeilForm / Def_RH_Thesis_PhotonFree / Def_RH_Thesis_Golden and the sealed Theorems/ stubs the sources use are imported as they are. Duplication recorded: RH.Thesis.Fib.PFLevel / pfLevel_mono / weilForm_eq_of_le have the same bodies as unit 12's RH.Thesis.Transfer ones; the generator cannot point the Fib statements at the Transfer constants without editing the source, so the Fib copies are kept under their own namespace.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each copy compiles as it is (no source patch)",
+ "modules": [
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "file": "golden_ladder/GoldenLadder.lean",
+   "plan": "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean",
+   "plan_commit": "f404361",
+   "section": "(namespace RH.Thesis.Fib)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.RhOfSelfAdjoint",
+   "file": "selfadjoint/RhOfSelfAdjoint.lean",
+   "plan": "intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean",
+   "plan_commit": "bed3ee4",
+   "section": "(namespace RH.Shot)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_Thesis_Fib_PFLevel": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenLadder",
+     "RH.Thesis.Fib.PFLevel"
+    ]
+   ],
+   "why": "photon-free positivity at one level x (GoldenLadder.lean), on the frozen Def_RH_Thesis_WeilForm. Same body as the frozen Def_RH_Thesis_Transfer.PFLevel (unit 12); kept as its own constant RH.Thesis.Fib.PFLevel because the source's statements name it inside namespace RH.Thesis.Fib and the generator has no way to point them at RH.Thesis.Transfer.PFLevel without editing the source (duplication recorded in dag/plans/2026-10-31_unit13_golden.md); frozen with this unit"
+  },
+  "Def_RH_Thesis_Fib_Moment": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenLadder",
+     "RH.Thesis.Fib.moment"
+    ]
+   ],
+   "why": "the moment at rate c, M_c(g) = ∫ g(w) e^{−cw/2} (GoldenLadder.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_Fib_Comb": {
+   "decls": [
+    [
+     "Plans.Oct31.GoldenLadder",
+     "RH.Thesis.Fib.combAt"
+    ],
+    [
+     "Plans.Oct31.GoldenLadder",
+     "RH.Thesis.Fib.combWeight"
+    ]
+   ],
+   "why": "the comb with the primes at log n / λ, Σ_{n≤y} Λ(n)/√n · A_h(log n / λ), and the comb weight S(y) = Σ_{n≤y} Λ(n)/√n (GoldenLadder.lean), on the frozen autocorr; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.photonFree_of_golden_induction",
+   "rh": "RH.Thesis.Fib.photonFree_of_golden_induction"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.zeta_ne_zero_of_golden_induction",
+   "rh": "RH.Thesis.Fib.zeta_ne_zero_of_golden_induction"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.isWindow_shrink",
+   "rh": "RH.Thesis.Fib.isWindow_shrink"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.moment_shrink",
+   "rh": "RH.Thesis.Fib.moment_shrink"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.doubly_golden_not_closed",
+   "rh": "RH.Thesis.Fib.doubly_golden_not_closed"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.golden_orbit_of_closed",
+   "rh": "RH.Thesis.Fib.golden_orbit_of_closed"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.autocorr_dilate",
+   "rh": "RH.Thesis.Fib.autocorr_dilate"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.primeComb_dilate",
+   "rh": "RH.Thesis.Fib.primeComb_dilate"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.primeComb_eq_combAt_one",
+   "rh": "RH.Thesis.Fib.primeComb_eq_combAt_one"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.poleMoment_dilate",
+   "rh": "RH.Thesis.Fib.poleMoment_dilate"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.poleMoment_eq_moment_one",
+   "rh": "RH.Thesis.Fib.poleMoment_eq_moment_one"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.golden_step_of_comb",
+   "rh": "RH.Thesis.Fib.golden_step_of_comb"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.moment_eq_cosh",
+   "rh": "RH.Thesis.Fib.moment_eq_cosh"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.moment_bounds",
+   "rh": "RH.Thesis.Fib.moment_bounds"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.photon_term_le",
+   "rh": "RH.Thesis.Fib.photon_term_le"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.autocorr_bounds",
+   "rh": "RH.Thesis.Fib.autocorr_bounds"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.combAt_bounds",
+   "rh": "RH.Thesis.Fib.combAt_bounds"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.pfLevel_mono",
+   "rh": "RH.Thesis.Fib.pfLevel_mono"
+  },
+  {
+   "module": "Plans.Oct31.GoldenLadder",
+   "src": "RH.Thesis.Fib.weilForm_eq_of_le",
+   "rh": "RH.Thesis.Fib.weilForm_eq_of_le"
+  },
+  {
+   "module": "Plans.Oct31.RhOfSelfAdjoint",
+   "src": "RH.Shot.rh_of_selfAdjoint",
+   "rh": "RH.Shot.rh_of_selfAdjoint"
+  }
+ ]
+}

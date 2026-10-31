@@ -1,0 +1,32 @@
+-- GENERATED statement from intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean@f404361 (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.moment_eq_cosh
+-- (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; laid out at the pin as module Plans.Oct31.GoldenLadder = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit13 (Stage 2 spans; no namespace renames).
+-- Do not edit; frozen at Gate A.
+import Architect
+import Definitions.Def_RH_Thesis_Fib_Moment
+import Definitions.Def_RH_Thesis_WeilForm
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.Nat.Init
+import Mathlib.Data.Real.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+import Mathlib.Order.Filter.Basic
+
+namespace RH.Thesis.Fib
+
+open RH.Thesis MeasureTheory Filter
+
+/-- **Every photon moment of an even window is a cosh-average.** -/
+@[blueprint "thm:thesis-fib-moment-eq-cosh"]
+theorem moment_eq_cosh {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (c : ℝ) :
+    moment c g = ∫ w, g w * Real.cosh (c * w / 2) := by sorry
+
+end RH.Thesis.Fib

@@ -58,6 +58,9 @@ import Definitions.Def_RH_SymmetricLevels_SymmetricLevelTower
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Thesis_Annihilator
 import Definitions.Def_RH_Thesis_Brandt167
+import Definitions.Def_RH_Thesis_Fib_Comb
+import Definitions.Def_RH_Thesis_Fib_Moment
+import Definitions.Def_RH_Thesis_Fib_PFLevel
 import Definitions.Def_RH_Thesis_Frobenius
 import Definitions.Def_RH_Thesis_Golden
 import Definitions.Def_RH_Thesis_HeckeTower

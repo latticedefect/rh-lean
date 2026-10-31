@@ -3890,3 +3890,163 @@ nodes:
     source: "intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean (namespace ZetaPoleDoor, renamed RH.DeepRH, and namespace RH.DeepRH) :: RH.DeepRH.zeta_ne_zero_of_primeSum @ 138fc3b (intake copy intake/raw/plans_2026-10-31/deeprh/DeepRHPrime.lean; unit 12)"
     receipts: []
     blueprint: thm:rh-deeprh-zeta-ne-zero-of-primesum
+  - id: RH_Thesis_Fib_photonFree_of_golden_induction
+    name: RH.Thesis.Fib.photonFree_of_golden_induction
+    tier: Theorem
+    statement: >-
+      The golden induction: if $x_0>1$, photon-free positivity holds at level $x_0$ (every window $g$ at level $x_0$ with zero pole moment has $W_{x_0}(g)\ge0$), and for every $x\ge x_0$ positivity at level $x$ implies positivity at level $x^{\varphi}$ ($\varphi$ the golden ratio), then photon-free positivity holds at every level $x>1$ (PhotonFreePositivity).
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.photonFree_of_golden_induction @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-photonfree-of-golden-induction
+  - id: RH_Thesis_Fib_zeta_ne_zero_of_golden_induction
+    name: RH.Thesis.Fib.zeta_ne_zero_of_golden_induction
+    tier: Theorem
+    statement: >-
+      Under the same hypotheses (positivity at a base level $x_0>1$ and the golden step from level $x\ge x_0$ to level $x^{\varphi}$), $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.zeta_ne_zero_of_golden_induction @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-zeta-ne-zero-of-golden-induction
+  - id: RH_Thesis_Fib_isWindow_shrink
+    name: RH.Thesis.Fib.isWindow_shrink
+    tier: Theorem
+    statement: >-
+      For $x>1$, if $g$ is a window at level $x^{\varphi}$, then $w\mapsto g(\varphi w)$ is a window at level $x$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.isWindow_shrink @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-iswindow-shrink
+  - id: RH_Thesis_Fib_moment_shrink
+    name: RH.Thesis.Fib.moment_shrink
+    tier: Theorem
+    statement: >-
+      The golden shrink moves every moment by $1/\varphi$: for every $c$ and $g$, $M_c(w\mapsto g(\varphi w))=\varphi^{-1}M_{c/\varphi}(g)$, where $M_c(g)=\int g(w)e^{-cw/2}\,dw$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.moment_shrink @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-moment-shrink
+  - id: RH_Thesis_Fib_doubly_golden_not_closed
+    name: RH.Thesis.Fib.doubly_golden_not_closed
+    tier: Theorem
+    statement: >-
+      The doubly golden rate set is not closed under the step: $(1/\varphi)/\varphi\notin\{1,1/\varphi\}$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.doubly_golden_not_closed @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-doubly-golden-not-closed
+  - id: RH_Thesis_Fib_golden_orbit_of_closed
+    name: RH.Thesis.Fib.golden_orbit_of_closed
+    tier: Theorem
+    statement: >-
+      If a set $S\subseteq\mathbb R$ contains $1$ and is closed under $c\mapsto c/\varphi$, then $\varphi^{-k}\in S$ for every natural number $k$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.golden_orbit_of_closed @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-golden-orbit-of-closed
+  - id: RH_Thesis_Fib_autocorr_dilate
+    name: RH.Thesis.Fib.autocorr_dilate
+    tier: Theorem
+    statement: >-
+      Stretching stretches the autocorrelation: for $\lambda>0$ and every $t$, $A_{h(\cdot/\lambda)}(t)=\lambda A_h(t/\lambda)$, where $A_h(t)=\int h(w)h(w+t)\,dw$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.autocorr_dilate @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-autocorr-dilate
+  - id: RH_Thesis_Fib_primeComb_dilate
+    name: RH.Thesis.Fib.primeComb_dilate
+    tier: Theorem
+    statement: >-
+      For $\lambda>0$ the prime comb of the stretched function puts the primes at $\log n/\lambda$: $\mathrm{primeComb}_y(h(\cdot/\lambda))=\lambda\,\mathrm{combAt}(\lambda,y,h)$, where $\mathrm{combAt}(\lambda,y,h)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)n^{-1/2}A_h(\log n/\lambda)$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.primeComb_dilate @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-primecomb-dilate
+  - id: RH_Thesis_Fib_primeComb_eq_combAt_one
+    name: RH.Thesis.Fib.primeComb_eq_combAt_one
+    tier: Theorem
+    statement: >-
+      The prime comb is the comb at $\lambda=1$: $\mathrm{primeComb}_y(h)=\mathrm{combAt}(1,y,h)$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.primeComb_eq_combAt_one @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-primecomb-eq-combat-one
+  - id: RH_Thesis_Fib_poleMoment_dilate
+    name: RH.Thesis.Fib.poleMoment_dilate
+    tier: Theorem
+    statement: >-
+      For $\lambda>0$, the pole moment of the stretched function $w\mapsto h(w/\lambda)$ is $\lambda M_\lambda(h)$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.poleMoment_dilate @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-polemoment-dilate
+  - id: RH_Thesis_Fib_poleMoment_eq_moment_one
+    name: RH.Thesis.Fib.poleMoment_eq_moment_one
+    tier: Theorem
+    statement: >-
+      The pole moment is the moment at rate $1$: $\int h(w)e^{-w/2}\,dw=M_1(h)$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.poleMoment_eq_moment_one @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-polemoment-eq-moment-one
+  - id: RH_Thesis_Fib_golden_step_of_comb
+    name: RH.Thesis.Fib.golden_step_of_comb
+    tier: Theorem
+    statement: >-
+      The golden step from the comb comparison: if $W_x(h)\ge0$ and $M_1(h)^2-\varphi M_\varphi(h)^2+\frac1{2\pi}\bigl(\int_0^\infty\hat h(u)^2k(u)\,du-\int_0^\infty\hat h(u)^2k(u/\varphi)\,du\bigr)\le\mathrm{combAt}(1,x,h)-\mathrm{combAt}(\varphi,x^{\varphi},h)$, then $W_{x^{\varphi}}(w\mapsto h(w/\varphi))\ge0$ ($k$ the archimedean kernel, $\hat h$ the cosine transform).
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.golden_step_of_comb @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-golden-step-of-comb
+  - id: RH_Thesis_Fib_moment_eq_cosh
+    name: RH.Thesis.Fib.moment_eq_cosh
+    tier: Theorem
+    statement: >-
+      Every moment of an even window is a cosh-average: for $g$ a window at level $x$ and every $c$, $M_c(g)=\int g(w)\cosh(cw/2)\,dw$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.moment_eq_cosh @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-moment-eq-cosh
+  - id: RH_Thesis_Fib_moment_bounds
+    name: RH.Thesis.Fib.moment_bounds
+    tier: Theorem
+    statement: >-
+      For $g$ a nonnegative window at level $x$ and $c\ge0$: $\int g\le M_c(g)\le\cosh\bigl(c\cdot\tfrac{\log x}2/2\bigr)\int g$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.moment_bounds @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-moment-bounds
+  - id: RH_Thesis_Fib_photon_term_le
+    name: RH.Thesis.Fib.photon_term_le
+    tier: Theorem
+    statement: >-
+      For $g$ a nonnegative window at level $x$: $M_1(g)^2-\varphi M_\varphi(g)^2\le\bigl(\cosh(\tfrac{\log x}4)^2-\varphi\bigr)\bigl(\int g\bigr)^2$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.photon_term_le @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-photon-term-le
+  - id: RH_Thesis_Fib_autocorr_bounds
+    name: RH.Thesis.Fib.autocorr_bounds
+    tier: Theorem
+    statement: >-
+      For $g$ a nonnegative window at level $x$ with $g\le M$ everywhere, and every $t$: $0\le A_g(t)\le M\int g$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.autocorr_bounds @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-autocorr-bounds
+  - id: RH_Thesis_Fib_combAt_bounds
+    name: RH.Thesis.Fib.combAt_bounds
+    tier: Theorem
+    statement: >-
+      For $g$ a nonnegative window at level $x$ with $g\le M$ everywhere, and all $\lambda,y$: $0\le\mathrm{combAt}(\lambda,y,g)\le M\bigl(\int g\bigr)S(y)$, where $S(y)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)/\sqrt n$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.combAt_bounds @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-combat-bounds
+  - id: RH_Thesis_Fib_pfLevel_mono
+    name: RH.Thesis.Fib.pfLevel_mono
+    tier: Theorem
+    statement: >-
+      Downward transfer is free (the golden ladder's own copy of unit 12's statement): for $1<y\le x$, photon-free positivity at level $x$ implies photon-free positivity at level $y$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.pfLevel_mono @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-pflevel-mono
+  - id: RH_Thesis_Fib_weilForm_eq_of_le
+    name: RH.Thesis.Fib.weilForm_eq_of_le
+    tier: Theorem
+    statement: >-
+      A window of level $y$ sees no prime above $y$ (the golden ladder's own copy of unit 12's statement): for $1<y\le x$ and every window $g$ at level $y$, $W_x(g)=W_y(g)$.
+    source: "intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean (namespace RH.Thesis.Fib) :: RH.Thesis.Fib.weilForm_eq_of_le @ f404361 (intake copy intake/raw/plans_2026-10-31/golden_ladder/GoldenLadder.lean; unit 13)"
+    receipts: []
+    blueprint: thm:thesis-fib-weilform-eq-of-le
+  - id: RH_Shot_rh_of_selfAdjoint
+    name: RH.Shot.rh_of_selfAdjoint
+    tier: Theorem
+    statement: >-
+      The self-adjoint door with its real-axis hypothesis discharged: if every zero $s$ of $\zeta$ with $\operatorname{Re}s>1/2$ has $\operatorname{Im}\bigl(s(1-s)\bigr)=0$, then Mathlib's RiemannHypothesis holds.
+    source: "intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean (namespace RH.Shot) :: RH.Shot.rh_of_selfAdjoint @ bed3ee4 (intake copy intake/raw/plans_2026-10-31/selfadjoint/RhOfSelfAdjoint.lean; unit 13)"
+    receipts: []
+    blueprint: thm:rh-shot-rh-of-selfadjoint
