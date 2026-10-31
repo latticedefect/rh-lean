@@ -1,17 +1,19 @@
 """band_sweep (registered: compute/receipts/2026-10-30_band_sweep/proposal.md).
 The band base's hM pencil in the even-Legendre basis, lambda_min(T, J) and the hdelta/hS requirement lam_need(T, J).
-Usage: sage -python band_sweep.py <out.json> [deg] [T list comma-separated]"""
+Usage: sage -python band_sweep.py <out.json> [deg] [T list] [x0 as p/q, default 299/100] [Jmax]"""
 import sys, json, time
 import mpmath as mp
 mp.mp.dps = 40
 OUT = sys.argv[1]; DEG = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 TS = [int(t) for t in sys.argv[3].split(',')] if len(sys.argv) > 3 else [18, 20, 22, 25, 30, 35, 45]
-JMAX = 45
-x0 = mp.mpf(299) / 100
+X0S = sys.argv[4] if len(sys.argv) > 4 else '299/100'
+JMAX = int(sys.argv[5]) if len(sys.argv) > 5 else 45
+x0 = mp.mpf(X0S.split('/')[0]) / mp.mpf(X0S.split('/')[1])
 a = mp.log(x0) / 2
 LOG2 = mp.log(2)
 def k(t): return mp.re(mp.digamma(mp.mpf(1) / 4 + 1j * mp.mpf(t) / 2)) - mp.log(mp.pi)
-def m(t): return k(t) - 2 * LOG2 / mp.sqrt(2) * mp.cos(t * LOG2)   # archKernel - 2 D_x, floor(2.99) = 2
+PRIME2 = x0 >= 2   # D_x has the single term n = 2 for 2 <= x < 3
+def m(t): return k(t) - (2 * LOG2 / mp.sqrt(2) * mp.cos(t * LOG2) if PRIME2 else 0)
 def sj(n, x): return mp.sqrt(mp.pi / (2 * x)) * mp.besselj(n + mp.mpf(1) / 2, x)
 def si(n, x): return mp.sqrt(mp.pi / (2 * x)) * mp.besseli(n + mp.mpf(1) / 2, x)
 def chat(i, t): return 2 * a * (-1) ** i * sj(2 * i, a * t)
@@ -42,8 +44,8 @@ def gl_nodes(n):
         out.append((x, 2 / ((1 - x ** 2) * dp ** 2)))
     return out
 GL = gl_nodes(DEG)
-k0 = k(0); combMass = LOG2 / mp.sqrt(2)
-res = {'deg': DEG, 'dps': mp.mp.dps, 'a': float(a), 'k0': float(k0), 'closed_form_check': chk, 'rows': []}
+k0 = k(0); combMass = LOG2 / mp.sqrt(2) if PRIME2 else mp.mpf(0)
+res = {'x0': X0S, 'deg': DEG, 'dps': mp.mp.dps, 'a': float(a), 'k0': float(k0), 'closed_form_check': chk, 'rows': []}
 t_start = time.time()
 for T in TS:
     nodes = []
