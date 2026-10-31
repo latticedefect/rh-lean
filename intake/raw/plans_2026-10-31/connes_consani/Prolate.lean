@@ -20,7 +20,6 @@ Proved here (direct computation, no spectral theory):
 -/
 
 open MeasureTheory Real Complex
-open scoped FourierTransform
 
 namespace RH.Thesis.CC.Prolate
 
@@ -169,6 +168,8 @@ theorem prolateOp_sym (l : ℝ) {f g : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : �
 
 
 section fourier
+
+open scoped FourierTransform
 
 lemma fourier_eq_int (φ : ℝ → ℂ) (y : ℝ) :
     𝓕 φ y = ∫ x : ℝ, cexp ((-(2 * π * I * y)) * (x : ℂ)) * φ x := by

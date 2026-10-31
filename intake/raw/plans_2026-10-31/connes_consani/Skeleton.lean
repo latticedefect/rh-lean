@@ -25,7 +25,7 @@ Because the target inequality is `sonTr ≤ weilForm`, the formal theorem is at 
 -/
 
 open RH.Thesis MeasureTheory Real Set
-open scoped FourierTransform ArithmeticFunction
+open scoped ArithmeticFunction
 
 namespace RH.Thesis.CC.Skel
 
@@ -34,6 +34,7 @@ namespace RH.Thesis.CC.Skel
 noncomputable def theta (g : ℝ → ℝ) (ξ : ℝ → ℂ) (x : ℝ) : ℂ :=
   ∫ w, ((g w * Real.exp (-w / 2) : ℝ) : ℂ) * ξ (x * Real.exp (-w))
 
+open scoped FourierTransform in
 /-- **Sonin's space at cutoff `l`** (Schwartz members): even, vanishing on `[-l, l]`, with Fourier transform
 vanishing on `[-l, l]`.  CC use `l = 1`. -/
 def IsSonin (l : ℝ) (ξ : SchwartzMap ℝ ℂ) : Prop :=
@@ -69,6 +70,7 @@ theorem isSonin_orth_time {l : ℝ} {ξ : SchwartzMap ℝ ℂ} (hξ : IsSonin l 
     · rw [hη x (not_le.mp hx)]; simp
   rw [this]; simp
 
+open scoped FourierTransform in
 /-- orthogonal to everything band-limited to `[-l, l]` (the range of `P̂_l = 𝔽 P_l 𝔽⁻¹`). -/
 theorem isSonin_orth_band {l : ℝ} {ξ : SchwartzMap ℝ ℂ} (hξ : IsSonin l ξ) (η : SchwartzMap ℝ ℂ)
     (hη : ∀ y, l < |y| → 𝓕 (η : ℝ → ℂ) y = 0) : ∫ x, inner ℂ (η x) (ξ x) = 0 := by
