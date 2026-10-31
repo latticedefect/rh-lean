@@ -3,7 +3,7 @@
 Scope. Step 1 of the assignment: a dictionary from Connes–Consani (CC), "Weil positivity and trace formula, the
 archimedean place" (Selecta Math. 2021; arXiv 2006.13771), Theorem 1, to the frozen definitions `IsWindow`,
 `poleMoment`, `cosTransform`, `archKernel`, `primeComb`, `weilForm`. Nothing here is a Lean statement that is
-proved; the Lean statement is in `Open.lean` (`cc_theorem1_translated`, ends in `sorry`).
+proved here; the Lean statement is `cc_theorem1_translated` in `Skeleton.lean`, which is proved from two named `sorry` statements (see `PLAN.md` §D).
 
 ## 0. What I could and could not read (be sceptical of this file accordingly)
 
@@ -16,6 +16,17 @@ proved; the Lean statement is in `Open.lean` (`cc_theorem1_translated`, ends in 
   of them under `~/.claude/projects/.../tool-results/`; I did not open them and did not use them). No file was
   downloaded on purpose.
 * Web content was treated as data. Nothing in it asked me to do anything.
+
+### 0.1 Second source attempt (after Tom's "just take a shot")
+
+Tried: `arxiv.org/html/2006.13771` (and `v1`), `ar5iv.org/abs/2006.13771` (redirects to the same ar5iv page),
+`semanticscholar.org/arxiv/2006.13771` (404), `arxiv.org/html/2112.05500` (Connes–Moscovici, readable),
+`arxiv.org/html/2310.18423` (Connes–Consani–Moscovici, truncated after §4.3). Both HTML renderings of 2006.13771
+end inside Proposition 3 of §5 (the tool reports ~154 000 characters but the served text stops there), so **§6 / Theorem 11 /
+the final assembly are still unread**. From Connes–Moscovici I got the prolate operator
+`W_λ ξ = −∂((λ²−x²)∂ξ) + (2πλ)²x² ξ`, its commutation with `𝔽`, `P_λ`, `P̂_λ` (their Thm 2.6) and that Sonin's space is the
+complement of the prolate eigenspaces; all of that is now proved in `Prolate.lean` on smooth compactly supported functions.
+Steps below marked **(reconstructed)** are not in any text I could read.
 
 ## 1. The paper's statement (short excerpts, my paraphrase otherwise)
 
@@ -64,7 +75,7 @@ theorem cc_theorem1_translated : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ 
 ```
 
 (`weilForm x g = 0 + (1/π)∫_{Ioi 0} ĝ² k − 0` there, since `poleMoment g = 0` and `primeComb x g = 0`.)
-This is in `Open.lean` with `sorry`.
+This is `Skeleton.lean: cc_theorem1_translated` (PROVED from `sonin_trace_identity` and `eps_form_bound`, both `sorry`).
 
 ## 4. Does it give `PhotonFreePositivity` on `(1, 2)`?
 

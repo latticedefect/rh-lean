@@ -13,14 +13,8 @@ open RH.Thesis MeasureTheory Real Set
 
 namespace RH.Thesis.CC.Open
 
-/-- **Connes–Consani, Theorem 1, translated** (see `DICTIONARY.md`).  Their `W_∞(g*g*) ≥ Tr(ϑ(g) S ϑ(g)*) ≥ 0`
-for `g` supported in `[2^{-1/2}, 2^{1/2}]` with `ĝ(i/2) = ĝ(0) = 0` is, on our definitions, positivity of
-`weilForm` at levels `x ≤ 2` on the codimension-one subspace `∫ g = 0` of the photon-free windows.
-BLOCKED: needs the whole of CC sections 4-6 (Sonin trace identity, prolate expansion of `ε`, and the
-numerical Toeplitz spectral estimate of `K`); the HTML copy of the paper I could read stops inside section 5. -/
-theorem cc_theorem1_translated : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g →
-    poleMoment g = 0 → (∫ w, g w) = 0 → 0 ≤ weilForm x g := by
-  sorry
+/- CC Theorem 1 translated is now in `Skeleton.lean` (`cc_theorem1_translated`), proved there from the two named
+   statements `sonin_trace_identity` (CC Thm 7) and `eps_form_bound` (CC Thm 11); those two are the open items. -/
 
 /-- **The missing interval**: photon-free positivity at every level `1 < x < 2` (no `∫ g = 0`).
 Proved for `x ≤ 7/5` in `Main.lean` (`photonFree_le_seven_fifths`); open above. -/

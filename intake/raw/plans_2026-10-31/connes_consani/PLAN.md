@@ -88,10 +88,80 @@ Candidate ways to bound `λ₀(c)` from above rigorously (none tried in Lean):
 2. Gershgorin / Schur test on a Legendre-Galerkin discretisation with an a-posteriori tail bound;
 3. CC's own §4 route (Slepian–Pollak commuting operator), which also gives `λ(n)` decay (their eq. 71).
 
-## D. Honest status relative to the assignment
+## D. Second pass (Tom: "attack Theorem 1 directly"): the Lean skeleton
 
-* The CC theorem itself (route A) is not proved and I did not find a way to prove it in this session. Its
-  statement on our definitions is in `Open.lean` (`cc_theorem1_translated`, `sorry`). Its blocking pieces are C6–C9.
-* Even if proved it would cover only `∫ g = 0`.
-* The interval `(x₀, 7/5]` with `x₀ − 1 < e^{−340}` is now covered **without** the `ĝ(0)` restriction by `photonFree_le_seven_fifths`.
+Files: `Skeleton.lean` (compiles; exactly two `sorry`), `Prolate.lean` (compiles; no `sorry`), `Main.lean`, `Open.lean`.
+
+### D1. The reduction, as compiled
+
+```
+cc_theorem1_translated                               PROVED from
+  cc_inequality5 : sonTr g - 17 (∫g)^2 ≤ weilForm x g       PROVED from
+      sonin_trace_identity   (CC Thm 7, existence form)           SORRY  [N1]
+      eps_form_bound         (CC Thm 11 / ineq. (5), c<17)        SORRY  [N2]
+      weilForm_eq_archPart   (photon-free, x ≤ 2)                 PROVED (needs primeComb_eq_zero, incl. the edge x = 2)
+  sonTr_nonneg                                                    PROVED (it is an ENNReal sup)
+```
+Objects are concrete (no abstract placeholders): `theta g ξ x = ∫ g(w) e^{-w/2} ξ(x e^{-w}) dw` (the scaling action),
+`IsSonin l ξ` (Schwartz, even, `ξ = 0` and `𝓕ξ = 0` on `[-l, l]`), `sonTr g` (sup over finite orthonormal families of Schwartz Sonin
+functions of `Σ ‖ϑ(g)ξ_i‖²`, valued in `[0, ∞]`), `archPart g`, `epsForm ε g = ∫ autocorr g(t) ε(t) dt`.
+Two caveats, both flagged in the file header: (i) the sup over **Schwartz** Sonin functions equals CC's `Tr(ϑ(g) S ϑ(g)*)` only if
+Schwartz Sonin functions are dense in Sonin's space, so the formal theorem is weaker than CC's by exactly that density;
+(ii) `sonin_trace_identity` is stated on photon-free windows only (CC state it for all test functions).
+
+### D2. What N1 and N2 contain (the "gap", with what is read and what is reconstructed)
+
+N1, `sonin_trace_identity` — CC Theorem 7 (READ, statement and the first lines of the proof): with `P_1`, `P̂_1` the
+cutoffs at `Λ = 1`, Sonin's space is the orthogonal complement of the range of `P_1 ∨ P̂_1` (my `isSonin_orth_time/_band` prove the
+"orthogonal to both ranges" half on Schwartz functions); the pair `(P̂_1, P_1)` decomposes into a trivial part (Sonin) and 2-dim
+blocks labelled by prolate eigenvalues `λ(n)` (`λ(0) ≈ 0.999971, λ(1) ≈ −0.979485, λ(2) ≈ 0.524086`, `|λ(n)|` super-exponentially small,
+bound (71)); `δ(ρ) = Tr(ϑ_m(ρ^{-1})(1−P̂)(1−P)) = Σ λ(n)²⟨ζ_n|ϑ(ρ^{-1})ζ_n⟩ + ε(ρ)` for `ρ ≥ 1`, `ε(ρ) = Σ τ(n)⟨ξ_n|ϑ(ρ^{-1})ζ_n⟩`,
+`τ(n) = λ(n)/√(1−λ(n)²)`, `ζ_n` orthonormal; with Corollary 3 (`L = D + W_∞` positive; **numerical** in the paper) and
+Proposition 2 (`δ(ρ) = 4ρ^{1/2}∫_Δ cos(2πρxy)cos(2πxy)`) giving `Tr(ϑ(f)S) = W_∞(f) + ∫ f(ρ^{-1})ε(ρ)d*ρ`.
+Sub-lemmas needed to prove N1 (none proved; statements not yet written because the exact definitions of `ψ_n`, `ζ_n` are ambiguous
+in my notes): N1a spectral theorem for `P P̂ P` (compact self-adjoint on `L²(ℝ)_ev`) with eigenpairs `(λ(n), ξ_n)`; N1b the angle-operator
+decomposition of `(P, P̂)`; N1c the trace formula for `δ`; N1d `D + W_∞ ≥ 0` (Corollary 3, numerical in the paper).
+Tools now available for N1a/b: `prolateOp`, `fourier_prolateOp` (it commutes with `P̂`), `prolateOp_sym_interval` (with `P`), so the
+prolate functions are joint eigenfunctions of `P P̂ P` and `W` (Slepian) once W's spectrum is shown simple.
+
+N2, `eps_form_bound` — CC Theorem 11 (statement from the intro only; proof §6 NOT READ). **Reconstructed** from the intro's six-step
+list and the read part of §5: (1) by the Q-reduction `g = Q h` (proved in `Main.lean`) and CC §3 Lemma 3 / Prop. 5, positivity of
+`E` on `ĝ(i/2)=0` windows is equivalent to that of `E∘Q` on all test functions of `I = [1/2, 2]`; (2) §5: `Qε` has a derivative jump
+at `ρ = 1` (`ε'(1⁺) ≈ 22.9965`) so `E∘Q(ξ*ξ*) = ⟨ξ| −2ε'(1⁺)(Id − K) |ξ⟩` with `K` a compact Hilbert–Schmidt operator on
+`L²(√I, d*ρ)`; (3) §6: discretise by `q^ℤ`, Toeplitz matrices, guess a `q`-independent formula for `K`, build a finite-rank `T`, compute
+its spectrum: exactly one eigenvalue of `K` exceeds 1 (so `Id − K` fails positivity on one direction) and `‖K|_{⊥}‖ < 1`;
+(4) the one bad direction is evaluation at 0, which gives `c|ĝ(0)|²` with `13 < c < 17` (Thm 11), and `ĝ(0) = 0` removes it
+(Theorem 1). None of (2)-(4) is in Lean: they need the kernel of `K` (not read), a rigorous (interval-arithmetic) spectral bound for a
+non-explicit kernel, and a certified control of the series in Appendix F.
+
+### D3. `Prolate.lean` (all PROVED, standard axioms)
+
+| lemma | statement |
+|---|---|
+| `prolateOp_expand` | `W f = (x²−λ²) f'' + 2x f' + (2πλx)² f` for `C^∞` `f : ℝ → ℂ` |
+| `kernel_miracle` | `W_x e^{−2πixy} = W_y e^{−2πixy}` (all `λ, x, y`) |
+| `prolate_lagrange`, `prolateOp_sym_interval` | `∫_{−λ}^{λ}(Wf)g = ∫_{−λ}^{λ} f(Wg)` for all `C^∞` `f, g` (commutes with time-limiting `P_λ`; the weight `λ²−x²` kills boundary terms) |
+| `prolateOp_sym` | `∫(Wf)g = ∫ f(Wg)` for `f` `C^∞` with compact support, `g` `C^∞` |
+| `fourier_prolateOp` | `𝓕(Wf)(y) = W(𝓕 f)(y)` for `f` `C^∞` with compact support (commutes with `𝔽`, hence with `P̂_λ`) |
+
+Not done: the same for the Schwartz class (needed to say "`W` preserves `IsSonin`"; Sonin members are never compactly supported),
+and self-adjointness / domain questions (deficiency indices `(4,4)` in Connes–Moscovici) — irrelevant to the skeleton so far.
+
+### D4. Removing `ĝ(0) = 0` (Tom's item 4)
+
+`cc_inequality5` (proved from N1, N2) is `weilForm x g ≥ sonTr g − 17 (∫g)²` on photon-free windows, `x ≤ 2`. To conclude `0 ≤ weilForm`
+for all photon-free `g` one needs exactly
+`SoninDominatesEval : 17 (∫ g)² ≤ sonTr g` on photon-free windows (stated in `Skeleton.lean`; `photonFree_le_two_of_dominates` is proved from it).
+Nothing else remains. The pole term `2·poleMoment²` cannot be used: inequality (5) requires `ĝ(i/2) = 0`, where that term is `0`; for
+`poleMoment g ≠ 0` there is no available inequality at all. `SoninDominatesEval` is not implied by anything read, and I have no evidence for
+it (it says the Sonin spectral density bounds the evaluation functional at `τ = 0` for every window of level `≤ 2`; for sign-changing `g`
+with `ĝ(0)` large and little mass elsewhere this is a genuine Schur-complement condition). So: the `ĝ(0)` hypothesis is removed only
+conditionally, and the condition is a new inequality.
+
+## E. Honest status relative to the assignment
+
+* The CC theorem (`cc_theorem1_translated`) is **proved from two named statements**, N1 (Thm 7) and N2 (Thm 11); both are `sorry`.
+* N2 depends on a numerical spectral estimate that I did not read and cannot reproduce rigorously here.
+* Even if proved it would cover only `∫ g = 0`; see D4.
+* The interval `(x₀, 7/5]` with `x₀ − 1 < e^{−340}` is covered **without** the `ĝ(0)` restriction by `photonFree_le_seven_fifths` (`Main.lean`).
 * `(7/5, 17/10]` follows from the single open lemma `band_concentration` (`photonFree_le_1_7_of_band` is proved).
