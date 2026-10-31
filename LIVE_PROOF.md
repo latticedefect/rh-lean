@@ -104,6 +104,15 @@ photon-free (λ_free = λ_min(W), ν = ∞): no photon of any norm repairs it. L
 `window_doors/PhotonFree.lean`): `zeta_ne_zero_of_photonFree_and_payment` — photon window with `poleMoment = 1`, `W(e) ≥ 0`,
 Cauchy–Schwarz payment, and photon-free positivity give the leaf. The missing statement is photon-free positivity, uniformly in x.
 
+**Photon-free positivity is exactly RH, with no payment (2026-10-30, Lean, pure trio at the pin; intake
+`window_doors/PhotonFreeCriterion.lean`).** The thesis knife (`ZoneTwoTaper.exists_window_weilForm_neg_taper`) builds the
+negative window for an off-line zero as `annihilatorOp rs g` for any admissible root list `rs`; adding the pole point
+`¼ = (0 − ½)²` to `rs` makes `poleMoment = 0` (`mellinWindow_annihilatorOp_eq_zero` at ρ = 0). Hence
+`exists_photonFree_window_neg`, `photonFree_iff_rh : PhotonFreePositivity ↔ RiemannHypothesis` and
+`zeta_ne_zero_of_photonFree` (the leaf from photon-free positivity alone). The only change to the thesis proof is the
+exposed conclusion (3 lines). The photon is never needed: the open statement can be stated on `M₀ = 0` windows, where
+`W = E + k(0)‖g‖² − 2·primeComb` (Lévy form) and the pole square is gone.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
