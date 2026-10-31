@@ -68,6 +68,14 @@ below the upper edge, and only there does the ground state null γ₁ (2.2e−5;
 product's role is now a measured statement: the true coefficients hold `λ_min(x)` on the positive side of an edge they
 sit on. Next: the same scan at other levels `x` (is `λ = 1` at the edge every time?), and Davenport–Heilbronn.
 
+**The window form sees a zero off the line (2026-10-30, receipt `dh_window`, MIXED by the rule, detection unambiguous).**
+Davenport–Heilbronn (no Euler product, zero at `0.8085 + 85.699i`): `λ_min = −0.70` at the window `a = 2` (`x ≈ 55`)
+that resolves height 85.7, growing to `−24` at `a = 5`; its ground state has a Fourier zero at 85.708. At `a = 2`,
+`L(s, χ₋₄)` and ζ sit at the float floor (`10⁻¹⁴ – 10⁻¹¹`); beyond, float64 drift (to `−1.5e−3`) breaks the registered
+floor. Together with `ground_state` and `prime_weight`: `λ_min(x) ≥ 0 ∀x` is a working, falsifiable form of RH here, and
+the Euler product is what holds it. The open statement is unchanged in strength; it is now localised to one eigenvalue
+per window and to the arithmetic of the prime coefficients.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
