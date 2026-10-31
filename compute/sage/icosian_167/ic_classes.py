@@ -81,7 +81,8 @@ def run_classes(D):
     json.dump(res, open(os.path.join(D, 'classes_summary.json'), 'w'), indent=1)
     json.dump({'classes': [ideal_to_json(I) for I in idf.classes], 'e': e,
                'invariants': [[[list(k), c] for k, c in v] for v in idf.invs]}, open(os.path.join(D, 'classes.json'), 'w'))
-    json.dump({'prime': '2', 'norm': 4, 'B': B}, open(os.path.join(D, 'B_2.json'), 'w'))
+    json.dump({'prime': '2', 'pi': ['2', '0'], 'norm': 4, 'h': h,
+               'B_sparse_rows': [[[j, v] for j, v in enumerate(r) if v] for r in B]}, open(os.path.join(D, 'B_2.json'), 'w'))
     print(json.dumps({k: v for k, v in res.items() if k not in ('e', 'unit_group_orders_Ol1')}, indent=1))
 
 
@@ -103,8 +104,8 @@ def run_brandt(D, name, x, y, ell, inert):
             c, inv = idf.find(J)
             assert c is not None, 'neighbour outside the closed class set'
             row[c] += 1
-        B.append(row)
-    json.dump({'prime': name, 'pi': [str(x), str(y)], 'norm': Pd.norm, 'B': B, 'exact_tests': idf.ntests,
+        B.append([[j, v] for j, v in enumerate(row) if v])
+    json.dump({'prime': name, 'pi': [str(x), str(y)], 'norm': Pd.norm, 'h': h, 'B_sparse_rows': B, 'exact_tests': idf.ntests,
                'secs': round(time.time() - t0, 1)}, open(os.path.join(D, f'B_{name}.json'), 'w'))
     print(name, 'norm', Pd.norm, 'h', h, 'tests', idf.ntests, f'{time.time() - t0:.1f}s', flush=True)
 
