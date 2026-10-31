@@ -28,3 +28,11 @@ a control goes clearly negative (method error). MIXED otherwise.
 P2: the first `a` at which DH goes negative is the first at which the window resolves height 85.7 (DH's ground state then
 has its Fourier zeros near DH's on-line zeros below 85 and a non-real pair near `85.699 ± 0.31i`; reported, not scored).
 Cap 45 min; verdict in RESULTS.md; §8 entry if NEG.
+
+## Repair before the registered run (2026-10-30 21:2x)
+The timing probe (ζ at `a = log(2.99)/2`, `J = 30`) gave a Gram condition number `9e15` with `(1 − u²)⁴P_{2j}(u)` and a
+spurious `λ_min = −0.062` (the next eigenvalue, `4.9e−8`, matched the band pencil's ground state). The basis is replaced by
+`(1 − u²)⁴ P^{(8,8)}_{2j}(u)` (Jacobi polynomials orthogonal for the weight `(1 − u²)⁸`): the same function space, a diagonal
+Gram. The ζ sanity check is re-run before the registered runs and must give `λ_min ≥ −1e−8` with ground-state zeros near γ₁.
+Second repair (same probe, `J = 40`: `λ_min = −1.6e−8`, quadrature error): `T = 300`, τ-degree 60 per unit interval,
+2400 `w`-nodes. The noise floor for the verdict is set by the ζ check at the run's largest `J` (reported).

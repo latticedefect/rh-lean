@@ -3,10 +3,10 @@ Ground-state eigenvalue of the window form for Davenport-Heilbronn (DH), L(s, ch
 Usage: sage -python dh_window.py <func DH|L4|Z> <a> <J> <out.json>"""
 import sys, json, math, time
 import numpy as np
-from scipy.special import psi, eval_legendre
+from scipy.special import psi, eval_jacobi
 from scipy.linalg import eigh
 FUNC, A, J, OUT = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
-T = 200.0
+T = 300.0
 t0 = time.time()
 KAPPA = (math.sqrt(10 - 2 * math.sqrt(5)) - 2) / (math.sqrt(5) - 1)
 def b(n):
@@ -21,12 +21,15 @@ for d in range(1, NMAX + 1):
 for n in range(2, NMAX + 1):
     Lam[n] = b(n) * math.log(n) - sum(Lam[d] * b(n // d) for d in divs[n])
 # quadrature
-xw, ww = np.polynomial.legendre.leggauss(1600)
+xw, ww = np.polynomial.legendre.leggauss(2400)
 w = (xw + 1) / 2 * A; wts_w = ww / 2 * A                       # nodes on [0, a]
-xt, wt = np.polynomial.legendre.leggauss(30)
+xt, wt = np.polynomial.legendre.leggauss(60)
 tau = np.concatenate([u + (xt + 1) / 2 for u in range(int(T))]); wts_t = np.tile(wt / 2, int(T))
 u = w / A
-Phi = np.array([(1 - u ** 2) ** 4 * eval_legendre(2 * j, u) for j in range(J)])          # J x Nw
+# repair (before the registered run, after the timing probe: Gram cond 9e15 with P_{2j}): Jacobi P^{(8,8)}_{2j} are orthogonal
+# for the weight (1-u^2)^8, so phi_j = (1-u^2)^4 P^{(8,8)}_{2j}(u) span the same space with a diagonal Gram
+Phi = np.array([(1 - u ** 2) ** 4 * eval_jacobi(2 * j, 8, 8, u) for j in range(J)])     # J x Nw
+Phi = Phi / np.sqrt(2 * (Phi ** 2) @ wts_w)[:, None]                                       # unit L2 norm
 Gram = 2 * (Phi * wts_w) @ Phi.T                                                        # even: ∫_{-a}^{a} = 2∫_0^a
 Ghat = 2 * (Phi * wts_w) @ np.cos(np.outer(w, tau))                                      # J x Nt
 if FUNC == 'Z':
