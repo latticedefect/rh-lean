@@ -62,6 +62,12 @@ locate the zeros — the object the sealed HSP door (`RH.Shot.zeta_ne_zero_of_HS
 what in the primes' coefficients (the Euler product) keeps `λ_min(x)` from crossing zero. Tested next: deforming the
 prime coefficient, and the Davenport–Heilbronn control (no Euler product, zeros off the line).
 
+**The prime weight sits at the edge (2026-10-30, receipt `prime_weight`, POS).** Scaling the prime-2 coefficient by `λ` in
+the window form at `x = 2.99`: positive only for `λ ∈ (0.99856, ≈ 1.0000013)`; ζ's arithmetic value `λ = 1` lies `1.3e−6`
+below the upper edge, and only there does the ground state null γ₁ (2.2e−5; 0.011 at 0.99, 0.0067 at 1.01). The Euler
+product's role is now a measured statement: the true coefficients hold `λ_min(x)` on the positive side of an edge they
+sit on. Next: the same scan at other levels `x` (is `λ = 1` at the edge every time?), and Davenport–Heilbronn.
+
 **Rule for what comes next** (Tom, 2026-10-30, "scattered … step back"): a direction is pursued only if it brings a
 specific new mechanism for the missing statement (positivity for ζ uniform in the level); finishing pieces below the wall
 (rungs, bases, certificates, ports) is recorded as such and is not progress on the leaf.
