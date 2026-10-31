@@ -793,10 +793,20 @@ if CFG[LAST].get('source_kind')=='plan':
             body='\n'.join(bl)
         # unit 12 (every plan unit; the rule stubs_plan.py applies to stubs and bundles): an `open` token naming a project or
         # repository RH namespace that neither this file nor its rh-lean import closure declares is dropped
-        av=pl_ns_of(body)|pl_repo_ns(repo); bl=[]
+        # unit 13: position-aware: a namespace the file itself declares counts only for the `open` lines after its `namespace`
+        # line (a top-level `open RH.Thesis` before `namespace RH.Thesis.Fib` names a namespace that does not exist yet);
+        # the import closure's namespaces count everywhere
+        av=pl_repo_ns(repo); seen=set(); st=[]; bl=[]
         for ln in body.split('\n'):
+            mm=re.match(r'^namespace (\S+)\s*$',ln)
+            if mm:
+                st.append(mm.group(1))
+                for full in (mm.group(1),'.'.join(x for x in st if x)):
+                    q=full.split('.'); seen|={'.'.join(q[:i]) for i in range(1,len(q)+1)}
+            elif re.match(r'^(noncomputable )?section\b',ln): st.append(None)
+            elif re.match(r'^end\b',ln) and st: st.pop()
             if ln.startswith('open '):
-                toks=[k for k in ln[5:].split() if not ((k.startswith(P_PROJ) or k in P_RNS) and k not in av)]
+                toks=[k for k in ln[5:].split() if not ((k.startswith(P_PROJ) or k in P_RNS) and k not in av and k not in seen)]
                 if not toks: continue
                 ln='open '+' '.join(toks)
             bl.append(ln)
