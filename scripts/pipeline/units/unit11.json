@@ -1,0 +1,880 @@
+{
+ "unit": "unit11",
+ "source_kind": "plan",
+ "source_root": "intake/raw/thesis_rh/lean_rh_final",
+ "why": "Tom (2026-10-30): seal, against the repository's leaf, \"Weil window positivity at every level ⟹ RH\" and the window-form doors: the thesis's weil_criterion_windows_proved / stability_of_rh / stability_iff_rh from the intake copy (the 50-module closure of RiemannHypothesis.TheSwing, 13 of them with their recorded drift repairs), and the doors of dag/plans/2026-10-30_window_doors.md §1-§2; statements frozen in this unit, solutions generated (plan kind: compiled at the pin, per-module Stage 1/2)",
+ "source_env": "Lean v4.28.0 (the thesis tree); target Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474; the copies compiled at the pin with the recorded source patches (intake/raw/plans_2026-10-30/window_doors/theswing_source_patches.json)",
+ "modules": [
+  {
+   "module": "RiemannHypothesis.Zeros",
+   "file": "RiemannHypothesis/Zeros.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Zeros.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.WeilForm",
+   "file": "RiemannHypothesis/WeilForm.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/WeilForm.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TowerLimit",
+   "file": "RiemannHypothesis/TowerLimit.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TowerLimit.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.Xi",
+   "file": "RiemannHypothesis/Xi.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "Xi_L239",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "  -- Step 2: the Mellin representation of Λ₀ at s/2 — identity and integrability in one.\n  have hmell : HasMellin P.f_modif (s / 2) (P.Λ₀ (s / 2)) := P.toStrongFEPair.hasMellin (s / 2)\n  have hval : completedRiemannZeta₀ s = P.Λ₀ (s / 2) / 2 := by rw [hPdef]; rfl",
+     "new": "  -- Step 2: the Mellin representation of Λ₀ at s/2 — identity and integrability in one.\n  have hmell : HasMellin P.f_modif (s / 2) (P.Λ₀ (s / 2)) := ⟨(P.isStrongFEPair_toStrongFEPair.hasMellin (s / 2)).1, rfl⟩\n  have hval : completedRiemannZeta₀ s = P.Λ₀ (s / 2) / 2 := by rw [hPdef]; rfl"
+    },
+    {
+     "name": "Xi_L112_default_budget",
+     "why": "a heartbeat raise on a declaration the unit's solutions inline (CLAUDE.md: never in a Solution; the forbidden scan reads it): removed, the declaration builds at the default budget at the pin (checked: the module compiled without it)",
+     "old": "set_option maxHeartbeats 4000000 in\n/-- **The strip bound",
+     "new": "/-- **The strip bound"
+    },
+    {
+     "name": "Xi_L362_default_budget",
+     "why": "a heartbeat raise on a declaration the unit's solutions inline (CLAUDE.md: never in a Solution; the forbidden scan reads it): removed, the declaration builds at the default budget at the pin (checked: the module compiled without it)",
+     "old": "  set_option maxHeartbeats 4000000 in by\n  -- n! ≤ n^n",
+     "new": "  by\n  -- n! ≤ n^n"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.Domination",
+   "file": "RiemannHypothesis/Domination.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Domination.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.FourLegs",
+   "file": "RiemannHypothesis/FourLegs.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/FourLegs.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.PairGram",
+   "file": "RiemannHypothesis/PairGram.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PairGram.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.Target",
+   "file": "RiemannHypothesis/Target.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Target.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperCore",
+   "file": "RiemannHypothesis/TaperCore.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperCore.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.Payment",
+   "file": "RiemannHypothesis/Payment.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Payment.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.ArchKernel",
+   "file": "RiemannHypothesis/ArchKernel.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ArchKernel.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "ArchKernel_L162",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have h3 : HasDerivAt (F i) (((z + (i : ℂ)) ^ 2)⁻¹) z := by\n      rw [hF]; convert h2 using 1; rw [neg_div, div_eq_mul_inv, one_mul]; ring\n    exact h3.deriv",
+     "new": "    have h3 : HasDerivAt (F i) (((z + (i : ℂ)) ^ 2)⁻¹) z := by\n      rw [hF]; exact h2.congr_deriv (by ring)\n    exact h3.deriv"
+    },
+    {
+     "name": "ArchKernel_L562",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have hlin : HasDerivAt (fun z : ℂ => -z / ((n : ℂ) + 1)) (-((n : ℂ) + 1)⁻¹) w := by\n      simpa [one_div, neg_div] using\n        (((hasDerivAt_id w).div_const ((n : ℂ) + 1)).neg)\n    have hd := hlin.cexp",
+     "new": "    have hlin : HasDerivAt (fun z : ℂ => -z / ((n : ℂ) + 1)) (-((n : ℂ) + 1)⁻¹) w := by\n      simpa [one_div, neg_div] using ((hasDerivAt_neg w).div_const ((n : ℂ) + 1))\n    have hd := hlin.cexp"
+    },
+    {
+     "name": "ArchKernel_L951",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have := ((hofReal.div_const 2).mul_const I).const_add (1 / 4 : ℂ)\n    convert this using 1; ring\n  have hd : HasDerivAt Complex.digamma S z := hasDerivAt_digamma hzre",
+     "new": "    have := ((hofReal.div_const 2).mul_const I).const_add (1 / 4 : ℂ)\n    exact this.congr_deriv (by ring)\n  have hd : HasDerivAt Complex.digamma S z := hasDerivAt_digamma hzre"
+    },
+    {
+     "name": "ArchKernel_L960",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have h := hre.sub_const (Real.log Real.pi)\n    convert h using 1\n    rw [Complex.reCLM_apply, smul_eq_mul, show (I / 2 * S) = (S * I) / 2 by ring,",
+     "new": "    have h := hre.sub_const (Real.log Real.pi)\n    refine h.congr_deriv ?_\n    rw [Complex.reCLM_apply, smul_eq_mul, show (I / 2 * S) = (S * I) / 2 by ring,"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.ArchIntegrability",
+   "file": "RiemannHypothesis/ArchIntegrability.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ArchIntegrability.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "ArchIntegrability_L140",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have h := hsin.div_const τ\n    convert h using 1\n    field_simp",
+     "new": "    have h := hsin.div_const τ\n    refine h.congr_deriv ?_\n    field_simp"
+    },
+    {
+     "name": "ArchIntegrability_L152",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (u' := deriv g) (v' := fun w => Real.cos (τ * w))\n    (fun w => (hdiff w).hasDerivAt) hv1 hint1 hint1'\n    (htend g _ hzero).1 (htend g _ hzero).2",
+     "new": "    (u' := deriv g) (v' := fun w => Real.cos (τ * w))\n    (fun w _ => (hdiff w).hasDerivAt) (fun w _ => hv1 w) hint1 hint1'\n    (htend g _ hzero).1 (htend g _ hzero).2"
+    },
+    {
+     "name": "ArchIntegrability_L161",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have h := hcos.neg.div_const τ\n    convert h using 1\n    field_simp",
+     "new": "    have h := hcos.neg.div_const τ\n    refine h.congr_deriv ?_\n    field_simp"
+    },
+    {
+     "name": "ArchIntegrability_L174",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (u' := deriv (deriv g)) (v' := fun w => Real.sin (τ * w))\n    (fun w => (hdiff' w).hasDerivAt) hv2 hint2 hint2'\n    (htend (deriv g) _ hzero').1 (htend (deriv g) _ hzero').2",
+     "new": "    (u' := deriv (deriv g)) (v' := fun w => Real.sin (τ * w))\n    (fun w _ => (hdiff' w).hasDerivAt) (fun w _ => hv2 w) hint2 hint2'\n    (htend (deriv g) _ hzero').1 (htend (deriv g) _ hzero').2"
+    },
+    {
+     "name": "ArchIntegrability_L265",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      have := ((hofReal.div_const 2).mul_const Complex.I).const_add (1 / 4 : ℂ)\n      convert this using 1; ring\n    have hd : HasDerivAt Complex.digamma S z := ArchKernel.hasDerivAt_digamma hzre",
+     "new": "      have := ((hofReal.div_const 2).mul_const Complex.I).const_add (1 / 4 : ℂ)\n      refine this.congr_deriv ?_; ring\n    have hd : HasDerivAt Complex.digamma S z := ArchKernel.hasDerivAt_digamma hzre"
+    },
+    {
+     "name": "ArchIntegrability_L276",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      have h := hre.sub_const (Real.log Real.pi)\n      convert h using 1\n      rw [Complex.reCLM_apply, smul_eq_mul,",
+     "new": "      have h := hre.sub_const (Real.log Real.pi)\n      refine h.congr_deriv ?_\n      rw [Complex.reCLM_apply, smul_eq_mul,"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.PairGramExpansion",
+   "file": "RiemannHypothesis/PairGramExpansion.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PairGramExpansion.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.ExplicitFormulaWindows",
+   "file": "RiemannHypothesis/ExplicitFormulaWindows.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ExplicitFormulaWindows.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "ExplicitFormulaWindows_L115",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      (fun w : ℝ => g w * Real.exp (b * w)) MeasureTheory.volume\n    simp only at h\n    rw [← h]",
+     "new": "      (fun w : ℝ => g w * Real.exp (b * w)) MeasureTheory.volume\n    rw [← h]"
+    },
+    {
+     "name": "ExplicitFormulaWindows_L220",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "              (fun w : ℝ => (g w : ℂ) * Complex.exp (c * ((w : ℂ) - (t : ℂ)))) t\n            simp only at key\n            have keyed : (∫ w : ℝ, (g (t + w) : ℂ) * Complex.exp (c * w)) =",
+     "new": "              (fun w : ℝ => (g w : ℂ) * Complex.exp (c * ((w : ℂ) - (t : ℂ)))) t\n            have keyed : (∫ w : ℝ, (g (t + w) : ℂ) * Complex.exp (c * w)) ="
+    },
+    {
+     "name": "ExplicitFormulaWindows_L257",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      (fun w : ℝ => (g w : ℂ) * Complex.exp (c * w)) MeasureTheory.volume\n    simp only at h\n    rw [← h]",
+     "new": "      (fun w : ℝ => (g w : ℂ) * Complex.exp (c * w)) MeasureTheory.volume\n    rw [← h]"
+    },
+    {
+     "name": "ExplicitFormulaWindows_L273",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        (fun w : ℝ => g w * Real.sin (τ * w)) MeasureTheory.volume\n      simp only at h\n      have heq : (fun w : ℝ => g (-w) * Real.sin (τ * (-w))) =",
+     "new": "        (fun w : ℝ => g w * Real.sin (τ * w)) MeasureTheory.volume\n      have heq : (fun w : ℝ => g (-w) * Real.sin (τ * (-w))) ="
+    },
+    {
+     "name": "ExplicitFormulaWindows_L407",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "            (fun w : ℝ => (g w : ℂ) * Complex.exp (c * ((w : ℂ) - (t : ℂ)))) t\n          simp only at key\n          have keyed : (∫ w : ℝ, (g (t + w) : ℂ) * Complex.exp (c * w)) =",
+     "new": "            (fun w : ℝ => (g w : ℂ) * Complex.exp (c * ((w : ℂ) - (t : ℂ)))) t\n          have keyed : (∫ w : ℝ, (g (t + w) : ℂ) * Complex.exp (c * w)) ="
+    },
+    {
+     "name": "ExplicitFormulaWindows_L447",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (fun w : ℝ => (g w : ℂ) * Complex.exp (c * w)) MeasureTheory.volume\n  simp only at h\n  rw [← h]",
+     "new": "    (fun w : ℝ => (g w : ℂ) * Complex.exp (c * w)) MeasureTheory.volume\n  rw [← h]"
+    },
+    {
+     "name": "ExplicitFormulaWindows_L462",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (fun w : ℝ => g w * Real.exp (b * w)) MeasureTheory.volume\n  simp only at h\n  rw [← h]",
+     "new": "    (fun w : ℝ => g w * Real.exp (b * w)) MeasureTheory.volume\n  rw [← h]"
+    },
+    {
+     "name": "ExplicitFormulaWindows_L493",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      (fun w : ℝ => g w * Real.sin (τ * w)) MeasureTheory.volume\n    simp only at h\n    have heq : (fun w : ℝ => g (-w) * Real.sin (τ * (-w))) =",
+     "new": "      (fun w : ℝ => g w * Real.sin (τ * w)) MeasureTheory.volume\n    have heq : (fun w : ℝ => g (-w) * Real.sin (τ * (-w))) ="
+    },
+    {
+     "name": "ExplicitFormulaWindows_L627",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have := he.mul_const A0\n    convert this using 1\n    ring\n  -- The reflection kernel `K_σ(u) = (e^{−σu} + e^{−(1−σ)u})/2` and its derivative at 0.",
+     "new": "    have := he.mul_const A0\n    exact this.congr_deriv (by ring)\n  -- The reflection kernel `K_σ(u) = (e^{−σu} + e^{−(1−σ)u})/2` and its derivative at 0."
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.Annihilator",
+   "file": "RiemannHypothesis/Annihilator.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Annihilator.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "Annihilator_L92",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        (Complex.exp (c * (w : ℂ)) * c) (w : ℂ) := by\n      simpa using (Complex.hasDerivAt_exp (c * (w : ℂ))).comp (w : ℂ)\n        ((hasDerivAt_id (w : ℂ)).const_mul c)\n    simpa [mul_comm] using hz.comp_ofReal",
+     "new": "        (Complex.exp (c * (w : ℂ)) * c) (w : ℂ) := by\n      exact ((Complex.hasDerivAt_exp (c * (w : ℂ))).comp (w : ℂ)\n        ((hasDerivAt_id (w : ℂ)).const_mul c)).congr_deriv (by simp)\n    simpa [mul_comm] using hz.comp_ofReal"
+    },
+    {
+     "name": "Annihilator_L159",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    MeasureTheory.integral_mul_deriv_eq_deriv_mul_of_integrable\n      hu hv hint1 hint2 hint3\n  calc (∫ w : ℝ, ((deriv g w : ℝ) : ℂ) * Complex.exp (c * w))",
+     "new": "    MeasureTheory.integral_mul_deriv_eq_deriv_mul_of_integrable\n      (fun w _ => hu w) (fun w _ => hv w) hint1 hint2 hint3\n  calc (∫ w : ℝ, ((deriv g w : ℝ) : ℂ) * Complex.exp (c * w))"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.Hadamard",
+   "file": "RiemannHypothesis/Hadamard.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "Hadamard_L322",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        = (((F.filter fun u => σf u = n).image Subtype.val).card : ℝ) := by\n      rw [Finset.card_image_of_injective _ Subtype.val_injective]\n    rw [hcard]",
+     "new": "        = (((F.filter fun u => σf u = n).image Subtype.val).card : ℝ) := by\n      exact congrArg Nat.cast (Finset.card_image_of_injective _ Subtype.val_injective).symm\n    rw [hcard]"
+    },
+    {
+     "name": "Hadamard_L459",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "  -- the bucket MASS bound at R = 2^(n+1)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      rw [Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)]\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  calc ∑ u ∈ F, (xiDivisor u.val : ℝ) / ‖u.val‖ ^ 2",
+     "new": "  -- the bucket MASS bound at R = 2^(n+1)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      refine Eq.trans ?_ (Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)).symm\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  calc ∑ u ∈ F, (xiDivisor u.val : ℝ) / ‖u.val‖ ^ 2"
+    },
+    {
+     "name": "Hadamard_L846",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        (Complex.exp (s / u.val) * (1 / u.val)) s := by\n      simpa using (Complex.hasDerivAt_exp (s / u.val)).comp s\n        ((hasDerivAt_id s).div_const (u.val : ℂ))\n    have := h1.mul h2\n    convert this using 1\n    field_simp",
+     "new": "        (Complex.exp (s / u.val) * (1 / u.val)) s := by\n      exact ((Complex.hasDerivAt_exp (s / u.val)).comp s\n        ((hasDerivAt_id s).div_const (u.val : ℂ))).congr_deriv (by simp)\n    have := h1.mul h2\n    refine this.congr_deriv ?_\n    field_simp"
+    },
+    {
+     "name": "Hadamard_L879",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    field_simp\n    linear_combination ((m : ℂ) * s) * mul_inv_cancel₀ hx\n",
+     "new": "    field_simp\n    ring\n"
+    },
+    {
+     "name": "Hadamard_L1709",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        linarith\n      have hBC := borelCaratheodory hMpos hgd hReg h5Rpos hzmem\n      rw [hg0] at hBC",
+     "new": "        linarith\n      have hBC := borelCaratheodory hMpos hgd (hReg.mono_right fun w (hw : w.re < M) => hw.le) h5Rpos hzmem\n      rw [hg0] at hBC"
+    },
+    {
+     "name": "Hadamard_L2007",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "  -- the mass bound per bucket (mirror of the summability proof)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      rw [Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)]\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  -- N: the top occupied bucket",
+     "new": "  -- the mass bound per bucket (mirror of the summability proof)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      refine Eq.trans ?_ (Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)).symm\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  -- N: the top occupied bucket"
+    },
+    {
+     "name": "Hadamard_L2292",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "  -- the mass bound per bucket (verbatim from the summability proof, weight-independent)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      rw [Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)]\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  -- occupied buckets sit in range (M+1) with M = ⌊8 log r⌋₊",
+     "new": "  -- the mass bound per bucket (verbatim from the summability proof, weight-independent)\n  have hmass : ∀ n : ℕ,\n      (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n    intro n\n    have hR2 : (2 : ℝ) ≤ (2 : ℝ) ^ (n + 1) := by\n      calc (2 : ℝ) = 2 ^ 1 := (pow_one 2).symm\n        _ ≤ 2 ^ (n + 1) := pow_le_pow_right₀ (by norm_num) (by omega)\n    have hnorm_mem : ∀ u ∈ F.filter (fun u => σf u = n), ‖u.val‖ ≤ (2 : ℝ) ^ (n + 1) := by\n      intro u hu\n      have hb := hbucket u\n      rw [(Finset.mem_filter.mp hu).2] at hb\n      exact hb\n    have himg : (∑ u ∈ F.filter (fun u => σf u = n), (xiDivisor u.val : ℝ))\n        = ∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      refine Eq.trans ?_ (Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)).symm\n      refine Finset.sum_congr rfl fun u hu => ?_\n      rw [xiDivisor_eq_ball_divisor (hnorm_mem u hu)]\n    rw [himg]\n    calc (∑ z ∈ (F.filter (fun u => σf u = n)).image Subtype.val,\n            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ))\n        ≤ C * (2 : ℝ) ^ (n + 1) * Real.log ((2 : ℝ) ^ (n + 1)) := by\n          apply divisorSum_le_of_zeros_in_ball hCount hR2\n          · intro z hz\n            obtain ⟨u, _, rfl⟩ := Finset.mem_image.mp hz\n            exact u.property\n          · intro z hz\n            obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hz\n            exact hnorm_mem u hu\n      _ = C * (2 : ℝ) ^ (n + 1) * ((n : ℝ) + 1) * Real.log 2 := by\n          rw [Real.log_pow]; push_cast; ring\n  -- occupied buckets sit in range (M+1) with M = ⌊8 log r⌋₊"
+    },
+    {
+     "name": "Hadamard_L2422",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    intro z hz\n    rw [Finset.mem_image] at hz\n    obtain ⟨v, _, rfl⟩ := hz\n    exact v.property",
+     "new": "    intro z hz\n    obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hz\n    exact v.property"
+    },
+    {
+     "name": "Hadamard_L2427",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    intro z hz\n    rw [Finset.mem_image] at hz\n    obtain ⟨v, hv, rfl⟩ := hz\n    exact hZ v hv\n  have hG := card_le_of_zeros_in_ball hCount hR (Z.image Subtype.val) hGz hGR\n  rwa [Finset.card_image_of_injective _ Subtype.val_injective] at hG\n",
+     "new": "    intro z hz\n    obtain ⟨v, hv, rfl⟩ := Finset.mem_image.mp hz\n    exact hZ v hv\n  have hG := card_le_of_zeros_in_ball hCount hR (Z.image Subtype.val) hGz hGR\n  exact (congrArg Nat.cast (Finset.card_image_of_injective Z Subtype.val_injective).symm).trans_le hG\n"
+    },
+    {
+     "name": "Hadamard_L2657",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "            ((MeromorphicOn.divisor xi (Metric.closedBall 0 (6*r))) z : ℝ) := by\n      rw [Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)]\n      refine Finset.sum_congr rfl fun v hv => ?_",
+     "new": "            ((MeromorphicOn.divisor xi (Metric.closedBall 0 (6*r))) z : ℝ) := by\n      refine Eq.trans ?_ (Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)).symm\n      refine Finset.sum_congr rfl fun v hv => ?_"
+    },
+    {
+     "name": "Hadamard_L3001",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "        linarith\n      have hBC := borelCaratheodory hMpos hgd hReg hRpos hzmem\n      rw [hg0] at hBC",
+     "new": "        linarith\n      have hBC := borelCaratheodory hMpos hgd (hReg.mono_right fun w (hw : w.re < M) => hw.le) hRpos hzmem\n      rw [hg0] at hBC"
+    },
+    {
+     "name": "Hadamard_L949_default_budget",
+     "why": "a heartbeat raise on a declaration the unit's solutions inline (CLAUDE.md: never in a Solution; the forbidden scan reads it): removed, the declaration builds at the default budget at the pin (checked: the module compiled without it)",
+     "old": "set_option maxHeartbeats 800000 in\n/-- The product splits off any single factor. -/",
+     "new": "/-- The product splits off any single factor. -/"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.ExplicitFormula",
+   "file": "RiemannHypothesis/ExplicitFormula.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ExplicitFormula.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "ExplicitFormula_L127",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have hcomp : HasDerivAt (fun z : ℂ => (1 : ℂ) - z) (-1) s := by\n      simpa using (hasDerivAt_const s (1 : ℂ)).sub (hasDerivAt_id s)\n    have h2 : HasDerivAt (fun z : ℂ => xi (1 - z)) (deriv xi (1 - s) * (-1)) s :=",
+     "new": "    have hcomp : HasDerivAt (fun z : ℂ => (1 : ℂ) - z) (-1) s := by\n      exact ((hasDerivAt_const s (1 : ℂ)).sub (hasDerivAt_id s)).congr_deriv (by simp)\n    have h2 : HasDerivAt (fun z : ℂ => xi (1 - z)) (deriv xi (1 - s) * (-1)) s :="
+    },
+    {
+     "name": "ExplicitFormula_L145",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (fun w : ℝ => (g w : ℂ) * Complex.exp ((ρ - 1 / 2) * (w : ℂ))) MeasureTheory.volume\n  simp only at h\n  rw [← h]",
+     "new": "    (fun w : ℝ => (g w : ℂ) * Complex.exp ((ρ - 1 / 2) * (w : ℂ))) MeasureTheory.volume\n  rw [← h]"
+    },
+    {
+     "name": "ExplicitFormula_L162",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    (fun τ : ℝ => H ((σ : ℂ) + (τ : ℂ) * Complex.I)) MeasureTheory.volume\n  simp only at h\n  rw [← h]",
+     "new": "    (fun τ : ℝ => H ((σ : ℂ) + (τ : ℂ) * Complex.I)) MeasureTheory.volume\n  rw [← h]"
+    },
+    {
+     "name": "ExplicitFormula_L184",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      * logDeriv xi ((σ : ℂ) + (τ : ℂ) * Complex.I)) MeasureTheory.volume\n  simp only at h\n  rw [← h, ← MeasureTheory.integral_neg]",
+     "new": "      * logDeriv xi ((σ : ℂ) + (τ : ℂ) * Complex.I)) MeasureTheory.volume\n  rw [← h, ← MeasureTheory.integral_neg]"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.ArchWeld",
+   "file": "RiemannHypothesis/ArchWeld.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ArchWeld.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.GuinandWeil",
+   "file": "RiemannHypothesis/GuinandWeil.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/GuinandWeil.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "GuinandWeil_L53",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "            (F' w * Complex.exp ((τ : ℂ) * (w : ℂ) * Complex.I)) := by\n      funext w; simp only [hvdef]; ring\n    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable hF hv int1 int2 int3, key]\n  ring\n\n/-- Product rule for `P(w)·e^{cw}`: the derivative is `(P'(w) + c·P(w))·e^{cw}`.",
+     "new": "            (F' w * Complex.exp ((τ : ℂ) * (w : ℂ) * Complex.I)) := by\n      funext w; simp only [hvdef]; ring\n    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable (fun x _ => hF x) (fun x _ => hv x) int1 int2 int3, key]\n  ring\n\n/-- Product rule for `P(w)·e^{cw}`: the derivative is `(P'(w) + c·P(w))·e^{cw}`."
+    },
+    {
+     "name": "GuinandWeil_L276",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "            (F' w * Complex.exp ((τ : ℂ) * (w : ℂ) * Complex.I)) := by\n      funext w; simp only [hvdef]; ring\n    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable hF hv int1 int2 int3, key]\n  ring\n\n/-- Abstract `C²` decay: for `F` with continuous compactly supported derivative",
+     "new": "            (F' w * Complex.exp ((τ : ℂ) * (w : ℂ) * Complex.I)) := by\n      funext w; simp only [hvdef]; ring\n    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable (fun x _ => hF x) (fun x _ => hv x) int1 int2 int3, key]\n  ring\n\n/-- Abstract `C²` decay: for `F` with continuous compactly supported derivative"
+    },
+    {
+     "name": "GuinandWeil_L733",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    rw [hFdef, hF'def]\n    convert h3 using 1\n    ring\n  have hd : Metric.ball s₀ (1 : ℝ) ∈ nhds s₀ := Metric.ball_mem_nhds s₀ one_pos",
+     "new": "    rw [hFdef, hF'def]\n    exact h3.congr_deriv (by ring)\n  have hd : Metric.ball s₀ (1 : ℝ) ∈ nhds s₀ := Metric.ball_mem_nhds s₀ one_pos"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.MellinAtom",
+   "file": "RiemannHypothesis/MellinAtom.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/MellinAtom.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.ZeroSideSwap",
+   "file": "RiemannHypothesis/ZeroSideSwap.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ZeroSideSwap.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "ZeroSideSwap_L245",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      rw [Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)]\n      refine Finset.sum_congr rfl fun u hu => ?_",
+     "new": "            ((MeromorphicOn.divisor xi (Metric.closedBall 0 ((2 : ℝ) ^ (n + 1)))) z : ℝ) := by\n      refine Eq.trans ?_ (Finset.sum_image (fun a _ b _ h => Subtype.val_injective h)).symm\n      refine Finset.sum_congr rfl fun u hu => ?_"
+    },
+    {
+     "name": "ZeroSideSwap_L473",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "          have h2 : HasDerivAt Real.log (1 + τ)⁻¹ (1 + τ) := Real.hasDerivAt_log hpos.ne'\n          simpa using h2.comp τ h1\n        have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont1.intervalIntegrable",
+     "new": "          have h2 : HasDerivAt Real.log (1 + τ)⁻¹ (1 + τ) := Real.hasDerivAt_log hpos.ne'\n          exact (h2.comp τ h1).congr_deriv (by simp)\n        have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont1.intervalIntegrable"
+    },
+    {
+     "name": "ZeroSideSwap_L486",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "          have h3 := (h2.comp τ h1).neg\n          convert h3 using 1\n          ring\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont2.intervalIntegrable",
+     "new": "          have h3 := (h2.comp τ h1).neg\n          exact h3.congr_deriv (by ring)\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont2.intervalIntegrable"
+    },
+    {
+     "name": "ZeroSideSwap_L525",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "          have h3 := (h2.comp τ h1).neg\n          convert h3 using 1\n          ring\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont1.intervalIntegrable",
+     "new": "          have h3 := (h2.comp τ h1).neg\n          exact h3.congr_deriv (by ring)\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont1.intervalIntegrable"
+    },
+    {
+     "name": "ZeroSideSwap_L539",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "          have h2 : HasDerivAt Real.log (a + τ - γ)⁻¹ (a + τ - γ) := Real.hasDerivAt_log hpos.ne'\n          simpa using h2.comp τ h1\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont2.intervalIntegrable",
+     "new": "          have h2 : HasDerivAt Real.log (a + τ - γ)⁻¹ (a + τ - γ) := Real.hasDerivAt_log hpos.ne'\n          refine (h2.comp τ h1).congr_deriv ?_\n          simp\n        have heval := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hcont2.intervalIntegrable"
+    },
+    {
+     "name": "ZeroSideSwap_L623",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    have h4 := h3.neg\n    convert h4 using 1\n    ring\n  have htendsto : Filter.Tendsto (fun x : ℝ => -(x - c)⁻¹) Filter.atTop (nhds 0) := by",
+     "new": "    have h4 := h3.neg\n    exact h4.congr_deriv (by ring)\n  have htendsto : Filter.Tendsto (fun x : ℝ => -(x - c)⁻¹) Filter.atTop (nhds 0) := by"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.RightLineComb",
+   "file": "RiemannHypothesis/RightLineComb.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RightLineComb.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.PoleTerms",
+   "file": "RiemannHypothesis/PoleTerms.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/PoleTerms.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "PoleTerms_L40",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      have h2 := h1.div_const 2\n      convert h2 using 1\n      ring\n    rw [hd.deriv]",
+     "new": "      have h2 := h1.div_const 2\n      exact h2.congr_deriv (by ring)\n    rw [hd.deriv]"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.ArchWeldForm",
+   "file": "RiemannHypothesis/ArchWeldForm.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ArchWeldForm.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.LineShift",
+   "file": "RiemannHypothesis/LineShift.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/LineShift.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.Assembly",
+   "file": "RiemannHypothesis/Assembly.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Assembly.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "Assembly_L958",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "      have h : HasDerivAt (fun z : ℂ => (1:ℂ) - z) (-1) ρ := by\n        simpa using (hasDerivAt_const ρ (1:ℂ)).sub (hasDerivAt_id ρ)\n      rw [h.deriv]",
+     "new": "      have h : HasDerivAt (fun z : ℂ => (1:ℂ) - z) (-1) ρ := by\n        exact ((hasDerivAt_const ρ (1:ℂ)).sub (hasDerivAt_id ρ)).congr_deriv (by simp)\n      rw [h.deriv]"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.KnifeConstruction",
+   "file": "RiemannHypothesis/KnifeConstruction.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeConstruction.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.AnnihilatorLine",
+   "file": "RiemannHypothesis/AnnihilatorLine.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/AnnihilatorLine.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT2",
+   "file": "RiemannHypothesis/KnifeT2.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT2.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "KnifeT2_L657",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable hF hv int1 int2 int3, key]\n  ring",
+     "new": "    rw [hpt, MeasureTheory.integral_const_mul]\n  rw [integral_mul_deriv_eq_deriv_mul_of_integrable (fun x _ => hF x) (fun x _ => hv x) int1 int2 int3, key]\n  ring"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT7Tail",
+   "file": "RiemannHypothesis/KnifeT7Tail.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT7Tail.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.XiConj",
+   "file": "RiemannHypothesis/XiConj.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.RealZeros",
+   "file": "RiemannHypothesis/RealZeros.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RealZeros.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT34",
+   "file": "RiemannHypothesis/KnifeT34.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT34.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "KnifeT34_L449",
+     "why": "drift repair at the pin (proof-only)",
+     "old": "  · intro h; apply hσ\n    have := congrArg (Complex.re ∘ Subtype.val) h\n    simp only [Function.comp_apply, hOPre] at this; linarith\n  · intro h; apply hγ\n    have := congrArg (Complex.im ∘ Subtype.val) h\n    simp only [Function.comp_apply, hCim] at this; linarith\n  · intro h; apply hσ\n    have := congrArg (Complex.re ∘ Subtype.val) h\n    simp only [Function.comp_apply, hORre] at this; linarith\n  · intro h; apply hσ\n    have := congrArg (Complex.re ∘ Subtype.val) h\n    simp only [Function.comp_apply, hOPre, hCre] at this; linarith\n  · intro h; apply hγ\n    have := congrArg (Complex.im ∘ Subtype.val) h\n    simp only [Function.comp_apply, hOPim, hORim] at this; linarith\n  · intro h; apply hσ\n    have := congrArg (Complex.re ∘ Subtype.val) h\n    simp only [Function.comp_apply, hCre, hORre] at this; linarith\n",
+     "new": "  · intro h; apply hσ\n    have := congrArg (fun z : XiZeros => (z.val).re) h\n    linarith [this, hOPre]\n  · intro h; apply hγ\n    have := congrArg (fun z : XiZeros => (z.val).im) h\n    linarith [this, hCim]\n  · intro h; apply hσ\n    have := congrArg (fun z : XiZeros => (z.val).re) h\n    linarith [this, hORre]\n  · intro h; apply hσ\n    have := congrArg (fun z : XiZeros => (z.val).re) h\n    linarith [this, hOPre, hCre]\n  · intro h; apply hγ\n    have := congrArg (fun z : XiZeros => (z.val).im) h\n    linarith [this, hOPim, hORim]\n  · intro h; apply hσ\n    have := congrArg (fun z : XiZeros => (z.val).re) h\n    linarith [this, hCre, hORre]\n"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT2Pow",
+   "file": "RiemannHypothesis/KnifeT2Pow.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT2Pow.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.AnnihilatorTail",
+   "file": "RiemannHypothesis/AnnihilatorTail.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/AnnihilatorTail.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperWindow",
+   "file": "RiemannHypothesis/TaperWindow.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperWindow.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.CosGaussLadder",
+   "file": "RiemannHypothesis/CosGaussLadder.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CosGaussLadder.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperAnnulus",
+   "file": "RiemannHypothesis/TaperAnnulus.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperAnnulus.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperDriftBound",
+   "file": "RiemannHypothesis/TaperDriftBound.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperDriftBound.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT7Margin",
+   "file": "RiemannHypothesis/KnifeT7Margin.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT7Margin.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT7MarginRadius",
+   "file": "RiemannHypothesis/KnifeT7MarginRadius.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT7MarginRadius.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.KnifeT7MarginTaper",
+   "file": "RiemannHypothesis/KnifeT7MarginTaper.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/KnifeT7MarginTaper.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperMarginRadius",
+   "file": "RiemannHypothesis/TaperMarginRadius.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperMarginRadius.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TaperAssembly",
+   "file": "RiemannHypothesis/TaperAssembly.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TaperAssembly.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.ZoneTwoTaper",
+   "file": "RiemannHypothesis/ZoneTwoTaper.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/ZoneTwoTaper.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.AnnihilatorAssembly",
+   "file": "RiemannHypothesis/AnnihilatorAssembly.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/AnnihilatorAssembly.lean",
+   "origin_commit": "677706748",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "AnnihilatorAssembly_L824_default_budget",
+     "why": "a heartbeat raise on a declaration the unit's solutions inline (CLAUDE.md: never in a Solution; the forbidden scan reads it): removed, the declaration builds at the default budget at the pin (checked: the module compiled without it)",
+     "old": "set_option maxHeartbeats 1000000 in\n/-- **THE TARGET (H3, 2026-07-11 dispatch).**",
+     "new": "/-- **THE TARGET (H3, 2026-07-11 dispatch).**"
+    }
+   ]
+  },
+  {
+   "module": "RiemannHypothesis.CriterionClosed",
+   "file": "RiemannHypothesis/CriterionClosed.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CriterionClosed.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TowerLimitClosed",
+   "file": "RiemannHypothesis/TowerLimitClosed.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TowerLimitClosed.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.CombFloor",
+   "file": "RiemannHypothesis/CombFloor.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/CombFloor.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RiemannHypothesis.TheSwing",
+   "file": "RiemannHypothesis/TheSwing.lean",
+   "origin": "new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/TheSwing.lean",
+   "origin_commit": "677706748",
+   "preamble": ""
+  },
+  {
+   "module": "RHWindow.Attempt",
+   "root": "intake/raw/plans_2026-10-30/window_doors",
+   "file": "Attempt.lean",
+   "plan": "dag/plans/2026-10-30_window_doors.md",
+   "plan_commit": "efba052",
+   "section": "§1",
+   "preamble": "import RiemannHypothesis.TheSwing\nimport Mathlib.NumberTheory.LSeries.Nonvanishing\n\nnamespace RH.Window\n\n",
+   "lines": [
+    4,
+    41
+   ],
+   "source_patches": [
+    {
+     "name": "close_namespace",
+     "why": "the doors are wrapped in `namespace RH.Window` (preamble) and closed here (the copy has no namespace; the skeleton needs a closed block)",
+     "old": "#print axioms windowPositivity_of_rh\n",
+     "new": "#print axioms windowPositivity_of_rh\n\nend RH.Window\n"
+    }
+   ]
+  },
+  {
+   "module": "RHWindow.Krein",
+   "root": "intake/raw/plans_2026-10-30/window_doors",
+   "file": "Krein.lean",
+   "plan": "dag/plans/2026-10-30_window_doors.md",
+   "plan_commit": "efba052",
+   "section": "§2",
+   "preamble": "import RiemannHypothesis.TheSwing\nimport RHWindow.Attempt\nimport Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.NumberTheory.Real.GoldenRatio\n\nnamespace RH.Window\n\n",
+   "lines": [
+    6,
+    71
+   ],
+   "source_patches": [
+    {
+     "name": "drop_duplicate_leaf",
+     "why": "§2 repeats §1's leaf_of_thesisRH as leaf_of_thesisRH' (same statement, same proof); one is kept: this module imports §1 (preamble) and the duplicate is removed",
+     "old": "/-- The thesis's RH gives our leaf exactly. -/\ntheorem leaf_of_thesisRH' (h : RiemannHypothesis.RiemannHypothesis) :\n    ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s ≠ 0 := by\n  intro s hs hz\n  rcases lt_or_ge s.re 1 with h1 | h1\n  · have := h s ⟨hz, by linarith, h1⟩; linarith\n  · exact riemannZeta_ne_zero_of_one_le_re h1 hz\n\n",
+     "new": ""
+    },
+    {
+     "name": "krein_cites_leaf",
+     "why": "the use of the removed duplicate in zeta_ne_zero_of_krein_double cites §1's leaf_of_thesisRH",
+     "old": "  leaf_of_thesisRH' (TheSwing.stability_iff_rh.mp fun x hx g hg => by\n    rw [hW x hx g hg]\n    have h1 :=",
+     "new": "  leaf_of_thesisRH (TheSwing.stability_iff_rh.mp fun x hx g hg => by\n    rw [hW x hx g hg]\n    have h1 :="
+    },
+    {
+     "name": "photon_cites_leaf",
+     "why": "the use of the removed duplicate in zeta_ne_zero_of_photon_double cites §1's leaf_of_thesisRH",
+     "old": "  leaf_of_thesisRH' (TheSwing.stability_iff_rh.mp fun x hx g hg => by\n    rw [hW x hx g hg]\n    have hcs :",
+     "new": "  leaf_of_thesisRH (TheSwing.stability_iff_rh.mp fun x hx g hg => by\n    rw [hW x hx g hg]\n    have hcs :"
+    },
+    {
+     "name": "close_namespace",
+     "why": "the doors are wrapped in `namespace RH.Window` (preamble) and closed here (the copy has no namespace; the skeleton needs a closed block)",
+     "old": "#print axioms zeta_ne_zero_of_golden_fold\n",
+     "new": "#print axioms zeta_ne_zero_of_golden_fold\n\nend RH.Window\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RiemannHypothesis_Zeros": {
+   "decls": [
+    [
+     "RiemannHypothesis.Zeros",
+     "RiemannHypothesis.IsNontrivialZero"
+    ],
+    [
+     "RiemannHypothesis.Zeros",
+     "RiemannHypothesis.RiemannHypothesis"
+    ]
+   ],
+   "why": "the thesis's nontrivial-zero predicate and its RH (Zeros.lean), stated against Mathlib's riemannZeta; frozen with this unit"
+  },
+  "Def_RiemannHypothesis_WeilForm": {
+   "decls": [
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.IsWindow"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.poleMoment"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.cosTransform"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.autocorr"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.archKernel"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.primeComb"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.weilForm"
+    ],
+    [
+     "RiemannHypothesis.WeilForm",
+     "RiemannHypothesis.StabilityHypothesis"
+    ]
+   ],
+   "why": "the window class, the Weil-form ingredients, the truncated Weil form and the Stability statement (WeilForm.lean); NOT the module's cited Weil-1952 constant, which never enters the repository"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "RiemannHypothesis.CriterionClosed",
+   "src": "RiemannHypothesis.weil_criterion_windows_proved",
+   "rh": "RiemannHypothesis.weil_criterion_windows_proved"
+  },
+  {
+   "module": "RiemannHypothesis.TheSwing",
+   "src": "RiemannHypothesis.TheSwing.stability_of_rh",
+   "rh": "RiemannHypothesis.TheSwing.stability_of_rh"
+  },
+  {
+   "module": "RiemannHypothesis.TheSwing",
+   "src": "RiemannHypothesis.TheSwing.stability_iff_rh",
+   "rh": "RiemannHypothesis.TheSwing.stability_iff_rh"
+  },
+  {
+   "module": "RHWindow.Attempt",
+   "src": "RH.Window.leaf_of_thesisRH",
+   "rh": "RH.Window.leaf_of_thesisRH"
+  },
+  {
+   "module": "RHWindow.Attempt",
+   "src": "RH.Window.zeta_ne_zero_of_definite_double",
+   "rh": "RH.Window.zeta_ne_zero_of_definite_double"
+  },
+  {
+   "module": "RHWindow.Attempt",
+   "src": "RH.Window.zeta_ne_zero_of_square_plus_nonneg",
+   "rh": "RH.Window.zeta_ne_zero_of_square_plus_nonneg"
+  },
+  {
+   "module": "RHWindow.Attempt",
+   "src": "RH.Window.windowPositivity_of_rh",
+   "rh": "RH.Window.windowPositivity_of_rh"
+  },
+  {
+   "module": "RHWindow.Krein",
+   "src": "RH.Window.zeta_ne_zero_of_krein_double",
+   "rh": "RH.Window.zeta_ne_zero_of_krein_double"
+  },
+  {
+   "module": "RHWindow.Krein",
+   "src": "RH.Window.zeta_ne_zero_of_photon_double",
+   "rh": "RH.Window.zeta_ne_zero_of_photon_double"
+  },
+  {
+   "module": "RHWindow.Krein",
+   "src": "RH.Window.zeta_ne_zero_of_golden_fold",
+   "rh": "RH.Window.zeta_ne_zero_of_golden_fold"
+  }
+ ]
+}

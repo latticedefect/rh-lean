@@ -548,8 +548,9 @@ if CFG[LAST].get('source_kind')=='plan':
     P_NS=PC.get('namespace_renames',{})
     def pl_jsonl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
     pl_text={}; pl_facts={}; pl_refs={}; pl_rows={}; pl_used={}
+    def pl_root(c): return c.get('root',PC['source_root'])   # unit 11: a module's own intake root (repo-relative), default the unit's
     def pl_source(m):   # unit 10: optional `lines` [a, b] (a 1-based inclusive span of the copy) and `source_patches`
-        c=PMOD[m]; t=open(os.path.join(PROOT,c['file']),'rb').read()   # ([{name, why, old, new}], each must occur exactly once)
+        c=PMOD[m]; t=open(os.path.join(os.path.join(REPO,c['root']) if 'root' in c else PROOT,c['file']),'rb').read()   # ([{name, why, old, new}], each must occur exactly once)
         if 'lines' in c: a,z=c['lines']; t=b''.join(t.splitlines(keepends=True)[a-1:z])
         for k in c.get('source_patches',[]):
             assert t.count(k['old'].encode())==1,('source patch does not apply exactly once',m,k['name']); t=t.replace(k['old'].encode(),k['new'].encode())
@@ -594,6 +595,35 @@ if CFG[LAST].get('source_kind')=='plan':
         for o,nw in P_NS.items():
             if t==o or t.startswith(o+'.'): return nw+t[len(o):]
         return t
+    P_SCAN=re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|maxHeartbeats|maxRecDepth|\bsorry\b')
+    def pl_comments(t):   # comment spans of t: `--` to end of line, `/- -/` nested (doc comments too); string literals skipped
+        out=[]; i=0; n=len(t)
+        while i<n:
+            if t[i]=='"':
+                i+=1
+                while i<n and t[i]!='"': i+=2 if t[i]=='\\' else 1
+                i+=1
+            elif t.startswith('--',i): j=t.find('\n',i); j=n if j==-1 else j; out.append((i,j)); i=j
+            elif t.startswith('/-',i):
+                d=0; j=i
+                while j<n:
+                    if t.startswith('/-',j): d+=1; j+=2
+                    elif t.startswith('-/',j):
+                        d-=1; j+=2
+                        if d==0: break
+                    else: j+=1
+                out.append((i,j)); i=j
+            else: i+=1
+        return out
+    def pl_scrub(t):   # unit 11: a comment or docstring that spells a word the forbidden scan reads is dropped (its line too, if alone)
+        k=0
+        for a,z in reversed(pl_comments(t)):
+            if not P_SCAN.search(t[a:z]): continue
+            k+=1; ls=t.rfind('\n',0,a)+1
+            while a>ls and t[a-1] in ' \t': a-=1
+            if a==ls and (z==len(t) or t[z]=='\n'): z=min(z+1,len(t))
+            t=t[:a]+t[z:]
+        return t,k
     ML_P=PC.get('mathlib_renames',{})
     ML_PRE=re.compile(r"(?<![\w.'])("+'|'.join(re.escape(k) for k in sorted(ML_P,key=len,reverse=True))+r")(?![\w'])") if ML_P else None
     def pl_decl(m,f,R,mode,newname,rep):
@@ -694,6 +724,7 @@ if CFG[LAST].get('source_kind')=='plan':
             mm,f=pl_fact(M,x)
             bymod[mm][id(f)]=pl_decl(mm,f,R,'sol' if x==n else 'helper',(n,'_root_.P2MW.S_'+nid+'.solution') if x==n else None,rep)
         body=''.join('section\n\n'+pl_skeleton(mm,bymod[mm])+'\nend\n\n' for mm in PORDER if mm in bymod).rstrip('\n')+'\n'
+        body,ncom=pl_scrub(body); body=re.sub(r'\n{3,}','\n\n',body) if ncom else body
         if ML_PRE is not None:
             hits=ML_PRE.findall(body)
             if hits: body=ML_PRE.sub(lambda mo:ML_P[mo.group(1)]['to'],body); rep+=[f'rename {h} -> {ML_P[h]["to"]}' for h in sorted(set(hits))]
@@ -738,18 +769,19 @@ if CFG[LAST].get('source_kind')=='plan':
         cm=PMOD[M]; hm=[PMOD[mm]['file'] for mm in PORDER if mm in bymod]
         cut=(f" lines {cm['lines'][0]}-{cm['lines'][1]} of" if 'lines' in cm else '')+(f" with source patch(es) {[k['name'] for k in cm['source_patches']]}" if cm.get('source_patches') else '')
         hdr=(((f"-- GENERATED from {cm['origin']}@{cm['origin_commit']} :: {n}\n"
-              f"-- (intake copy {PC['source_root']}/{cm['file']}, byte-identical to the origin at that commit; compiled at the pin as module {M} =\n"
+              f"-- (intake copy {pl_root(cm)}/{cm['file']}, byte-identical to the origin at that commit; compiled at the pin as module {M} =\n"
               f"-- the config preamble +{cut} the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n") if 'origin' in cm else
              (f"-- GENERATED from {cm['plan']}@{cm['plan_commit']} {cm['section']} :: {n}\n"
-             f"-- (intake copy {PC['source_root']}/{cm['file']}: the plan's code block verbatim; compiled at the pin as module {M} = the\n"
-             f"-- config preamble + the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"))+
+             f"-- (intake copy {pl_root(cm)}/{cm['file']}: the plan's code block verbatim; compiled at the pin as module {M} = the\n"
+             f"-- config preamble +{cut} the copy){' with helpers from '+', '.join(h for h in hm if h!=cm['file']) if len(hm)>1 else ''}.\n"))+
              f"-- by skeleton subtraction (Stage 1/2 spans): the node's declaration verbatim with its proof, renamed `_root_.P2MW.S_{nid}.solution`;\n"
              f"-- {len(helpers)} inline helper(s) kept `private` in their source namespaces: {[h.split('.')[-1] for h in helpers]};\n"
              f"-- node dependencies imported as their Theorems/ stubs: {sorted(ndeps)}; bundles: {sorted(bdeps)}."+(f' Recorded repairs: {rep}.' if rep else '')+"\n"
              f"-- Generator: scripts/pipeline/gen.py (source_kind plan); config scripts/pipeline/units/{LAST}.json (gen.py --units {LAST}).\n"
              "-- Renaming: "+(', '.join(f'namespace `{o}` -> `{nw}`' for o,nw in P_NS.items())+'; ' if P_NS else '')+"references to node declarations -> their statement names;\n"
              "-- imports = the rh-lean modules and the Mathlib modules (filtered to 0df444a) of the kept constants + tactic front doors.\n"
-             "-- Each source module in its own section; `#print axioms` lines dropped"+("; module docstrings and `/-! -/` section comments dropped" if 'origin' in cm else '')+". Do not edit; regenerate.\n")
+             "-- Each source module in its own section; `#print axioms` lines dropped"+("; module docstrings and `/-! -/` section comments dropped" if 'origin' in cm else '')+
+             (f"; {ncom} comment(s)/docstring(s) dropped (they spell a word the forbidden scan reads)" if ncom else '')+". Do not edit; regenerate.\n")
         rel=f'Solutions/S_{nid}.lean'; p=os.path.join(REPO,rel)
         os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',encoding='utf-8').write(hdr+'\n'.join('import '+x for x in imps)+'\n\n'+body)
         sol_rep.append({'id':nid,'src':n,'module':M,'node_deps':sorted(ndeps),'bundles':sorted(bdeps),'helpers':helpers,'report':rep})

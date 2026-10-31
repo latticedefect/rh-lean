@@ -19,7 +19,7 @@ PIN=os.path.join(REPO,'.lake/packages/mathlib'); NS=C.get('namespace_renames',{}
 MOD={m['module']:m for m in C['modules']}
 def jl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
 def src(m):
-    c=MOD[m]; t=open(os.path.join(REPO,C['source_root'],c['file']),'rb').read()
+    c=MOD[m]; t=open(os.path.join(REPO,c.get('root',C['source_root']),c['file']),'rb').read()
     if 'lines' in c: a,z=c['lines']; t=b''.join(t.splitlines(keepends=True)[a-1:z])
     for k in c.get('source_patches',[]):
         assert t.count(k['old'].encode())==1,k['name']; t=t.replace(k['old'].encode(),k['new'].encode())
@@ -75,12 +75,42 @@ def mathlib(m,names,values):
         for mo in set(u['typeMods'])|(set(u['valueMods']) if values else set()):
             if mo.startswith('Mathlib.') and not mo.startswith('Mathlib.Tactic') and os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')): out.add(mo)
     return sorted(out)
-def hdr(kind,m,names):
+SCAN=re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|maxHeartbeats|maxRecDepth|\bsorry\b')
+def comments(t):   # comment spans of t: `--` to end of line, `/- -/` nested (doc comments too); string literals skipped
+    out=[]; i=0; n=len(t)
+    while i<n:
+        if t[i]=='"':
+            i+=1
+            while i<n and t[i]!='"': i+=2 if t[i]=='\\' else 1
+            i+=1
+        elif t.startswith('--',i): j=t.find('\n',i); j=n if j==-1 else j; out.append((i,j)); i=j
+        elif t.startswith('/-',i):
+            d=0; j=i
+            while j<n:
+                if t.startswith('/-',j): d+=1; j+=2
+                elif t.startswith('-/',j):
+                    d-=1; j+=2
+                    if d==0: break
+                else: j+=1
+            out.append((i,j)); i=j
+        else: i+=1
+    return out
+def scrub(t):   # unit 11: a comment or docstring that spells a word the forbidden scan reads is dropped (its line too, if it stood alone)
+    k=0
+    for a,z in reversed(comments(t)):
+        if not SCAN.search(t[a:z]): continue
+        k+=1; ls=t.rfind('\n',0,a)+1
+        while a>ls and t[a-1] in ' \t': a-=1
+        if a==ls and (z==len(t) or t[z]=='\n'): z=min(z+1,len(t))
+        t=t[:a]+t[z:]
+    return t,k
+def hdr(kind,m,names,dropped=0):   # unit 11: a module without `origin` is a plan code block (cites plan@plan_commit section); `root` per module
     c=MOD[m]
-    return (f"-- GENERATED {kind} from {c['origin']}@{c['origin_commit']} :: {', '.join(names)}\n"
-            f"-- (intake copy {C['source_root']}/{c['file']}; laid out at the pin as module {m} = config preamble +"
+    return (f"-- GENERATED {kind} from "+(f"{c['origin']}@{c['origin_commit']}" if 'origin' in c else f"{c['plan']}@{c['plan_commit']} {c['section']}")+f" :: {', '.join(names)}\n"
+            f"-- (intake copy {c.get('root',C['source_root'])}/{c['file']}; laid out at the pin as module {m} = config preamble +"
             +(f" lines {c['lines'][0]}-{c['lines'][1]} of" if 'lines' in c else '')+" the copy"+(" with its recorded source patches" if c.get('source_patches') else '')+").\n"
-            f"-- Generator: scripts/pipeline/stubs_plan.py --units {U} (Stage 2 spans; namespaces "+', '.join(f'`{o}` -> `{n}`' for o,n in NS.items())+").\n"
+            f"-- Generator: scripts/pipeline/stubs_plan.py --units {U} (Stage 2 spans; "+('namespaces '+', '.join(f'`{o}` -> `{n}`' for o,n in NS.items()) if NS else 'no namespace renames')+").\n"
+            +(f"-- {dropped} comment(s)/docstring(s) of the source dropped: they spell a word the forbidden scan reads.\n" if dropped else '')+
             "-- Do not edit; frozen at Gate A.\n")
 def write(rel,s):
     p=os.path.join(REPO,rel)
@@ -127,8 +157,8 @@ for b,v in C['external_bundles'].items():
             assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
         ns,ctx=context(m,fs[0]['declStart']['offset']); bodies.append(wrap(ns,ctx,'\n\n'.join(parts))); BNS.setdefault(b,set()).add(ns)
         imps|=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in ns_)],True))
-    body='\n'.join(bodies); imps|=ns_imports(body)
-    write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']])+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
+    body,nd='\n'.join(bodies),0; imps|=ns_imports(body); body,nd=scrub(body)
+    write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']],nd)+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
 # --- stubs
 LAB=json.load(open(opt('--labels'))) if opt('--labels') else {}
 for v in C['nodes']:
@@ -141,9 +171,9 @@ for v in C['nodes']:
         t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
     else: t=f'@[blueprint "{lab}"]\n'+t
     assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
-    t=t.rstrip()+' := by sorry'
+    t,nd=scrub(t); t=t.rstrip()+' := by sorry'
     bs=sorted({D2B[c] for c in cs if c in D2B})
     ns,ctx=context(m,f['declStart']['offset'])
     av=set().union(set(),*[BNS[x] for x in bs]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
     body=wrap(ns,ctx,t,av)
-    write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n])+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(set(mathlib(m,[n],False))|ns_imports(body)))+'\n'+body)
+    write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n],nd)+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(set(mathlib(m,[n],False))|ns_imports(body)))+'\n'+body)
