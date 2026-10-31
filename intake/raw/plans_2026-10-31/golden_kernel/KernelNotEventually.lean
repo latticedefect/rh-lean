@@ -17,7 +17,7 @@ open MeasureTheory RH.Thesis
 
 namespace RH.Thesis.GoldenNotEventually
 
-theorem abs_integral_cos_le' {b : ℝ} (hb : b ≠ 0) (α β : ℝ) :
+theorem abs_integral_cos_le_two {b : ℝ} (hb : b ≠ 0) (α β : ℝ) :
     |∫ τ in α..β, Real.cos (τ * b)| ≤ 2 / |b| := by
   have h : ∫ τ in α..β, Real.cos (τ * b) = (Real.sin (β * b) - Real.sin (α * b)) / b := by
     rw [intervalIntegral.integral_comp_mul_right (fun u => Real.cos u) hb, integral_cos, smul_eq_mul]
@@ -48,8 +48,8 @@ lemma cross_le {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : a ≠ b) (α β : �
     congr 1; funext τ
     rw [show τ * (a - b) = τ * a - τ * b by ring, show τ * (a + b) = τ * a + τ * b by ring,
       Real.cos_sub, Real.cos_add]; ring
-  have h1 := abs_integral_cos_le' (sub_ne_zero.mpr hab) α β
-  have h2 := abs_integral_cos_le' (show a + b ≠ 0 by linarith) α β
+  have h1 := abs_integral_cos_le_two (sub_ne_zero.mpr hab) α β
+  have h2 := abs_integral_cos_le_two (show a + b ≠ 0 by linarith) α β
   rw [abs_of_pos (by linarith : 0 < a + b)] at h2
   rw [hsplit]
   calc |(∫ τ in α..β, Real.cos (τ * (a - b))) / 2 + (∫ τ in α..β, Real.cos (τ * (a + b))) / 2|
@@ -68,7 +68,7 @@ lemma diag_ge {a : ℝ} (ha : 0 < a) (α β : ℝ) :
     rw [this, intervalIntegral.integral_add intervalIntegrable_const ((cont_cos _).intervalIntegrable _ _ |>.div_const _),
       intervalIntegral.integral_const, intervalIntegral.integral_div, smul_eq_mul]
     ring
-  have h2 := abs_integral_cos_le' (show 2 * a ≠ 0 by linarith) α β
+  have h2 := abs_integral_cos_le_two (show 2 * a ≠ 0 by linarith) α β
   rw [abs_of_pos (by linarith : 0 < 2 * a)] at h2
   rw [hsplit]
   have := (abs_le.mp h2).1
@@ -88,7 +88,7 @@ theorem coeff_zero_of_nonneg_tail (s : Finset ℕ) (c a : ℕ → ℝ) (ha : ∀
     rw [intervalIntegral.integral_finsetSum (fun j _ => ii_term (c j) (a j) α β)]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum fun j hj => ?_)
     rw [intervalIntegral.integral_const_mul, abs_mul]
-    have := abs_integral_cos_le' (ha j hj).ne' α β
+    have := abs_integral_cos_le_two (ha j hj).ne' α β
     rw [abs_of_pos (ha j hj)] at this
     exact mul_le_mul_of_nonneg_left this (abs_nonneg _)
   set K := ∑ j ∈ s.erase j0, |c j| * (1 / |a j - a j0| + 1 / (a j + a j0)) with hK
