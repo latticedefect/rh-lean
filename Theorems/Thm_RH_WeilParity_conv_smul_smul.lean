@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_conv_smul_smul
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -35,7 +37,7 @@ namespace WeilParity
 /-- `conv (z g) (z g) = z² conv g g`. -/
 @[blueprint "thm:weilparity-conv-smul-smul"]
 theorem conv_smul_smul (g : ℝ → ℝ) (z u : ℝ) :
-    conv (fun y => z * g y) (fun y => z * g y) u = z ^ 2 * conv g g u := by sorry
+    conv (fun y => z * g y) (fun y => z * g y) u = z ^ 2 * conv g g u := by p2m_exact_reverting @P2MW.S_RH_WeilParity_conv_smul_smul.solution
 
 /-! ## The thesis's Lee–Yang engine, re-proved, on the parity partition function -/
 

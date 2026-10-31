@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_SymmetricLevels_SymmetricLevelTower_real_on_line
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -36,7 +38,7 @@ variable (T : SymmetricLevelTower)
 
 /-- **A symmetric level is real on the critical line.** -/
 @[blueprint "thm:symmetriclevels-symmetricleveltower-real-on-line"]
-theorem real_on_line (k : ℕ) (t : ℝ) : (T.Ξ k (1 / 2 + t * I)).im = 0 := by sorry
+theorem real_on_line (k : ℕ) (t : ℝ) : (T.Ξ k (1 / 2 + t * I)).im = 0 := by p2m_exact_reverting @P2MW.S_RH_SymmetricLevels_SymmetricLevelTower_real_on_line.solution
 
 end SymmetricLevelTower
 

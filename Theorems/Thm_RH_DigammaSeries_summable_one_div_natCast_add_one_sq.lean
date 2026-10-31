@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_summable_one_div_natCast_add_one_sq
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -40,7 +42,7 @@ open Filter Topology Finset Nat Complex
 /-- Summability of the comparison series `∑ 1 / (m + 1) ^ 2`. -/
 @[blueprint "thm:digammaseries-summable-one-div-natcast-add-one-sq"]
 lemma summable_one_div_natCast_add_one_sq :
-    Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ 2) := by sorry
+    Summable (fun m : ℕ => 1 / ((m : ℝ) + 1) ^ 2) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_summable_one_div_natCast_add_one_sq.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

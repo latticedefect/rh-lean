@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_parity_oddPart_zero
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -43,7 +45,7 @@ namespace WeilParity
 theorem parity_oddPart_zero {ge go : ℝ → ℝ} (he : Continuous ge) (hec : HasCompactSupport ge)
     (heven : ∀ u, ge (-u) = ge u) (ho : Continuous go) (hoc : HasCompactSupport go)
     (hodd : ∀ u, go (-u) = -go u) (z : ℝ) :
-    (parityZ ge go z - parityZ ge go (-z)) / 2 = 0 := by sorry
+    (parityZ ge go z - parityZ ge go (-z)) / 2 = 0 := by p2m_exact_reverting @P2MW.S_RH_WeilParity_parity_oddPart_zero.solution
 
 /-! ## The thesis's Lee–Yang engine, re-proved, on the parity partition function -/
 

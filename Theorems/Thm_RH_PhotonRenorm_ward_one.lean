@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonRenorm_ward_one
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -37,7 +39,7 @@ polynomial `(1 − ℓ^{−s})(1 − ℓ^{1−s}) = 1 − (ℓ+1)T + ℓT²`, th
 
 /-- **The photon is massless:** the Ward factor vanishes at `s = 1` at every place. -/
 @[blueprint "thm:photonrenorm-ward-one"]
-theorem ward_one (a : ℝ) {p : ℕ} (hp : p ≠ 0) : ward a p 1 = 0 := by sorry
+theorem ward_one (a : ℝ) {p : ℕ} (hp : p ≠ 0) : ward a p 1 = 0 := by p2m_exact_reverting @P2MW.S_RH_PhotonRenorm_ward_one.solution
 
 end PhotonRenorm
 

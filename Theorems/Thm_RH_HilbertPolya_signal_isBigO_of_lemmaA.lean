@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_HilbertPolya_signal_isBigO_of_lemmaA
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_HilbertPolya_Tower
 import Definitions.Def_RH_HilbertPolya_LemmaA
@@ -37,7 +39,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteS
 /-- **The unitary bound survives the limit.** Lemma A bounds the target's signal by `x^{½+c}`. -/
 @[blueprint "thm:hilbertpolya-signal-isbigo-of-lemmaa"]
 theorem signal_isBigO_of_lemmaA {Tw : Tower E} {T : Target} {c : ℝ} (h : LemmaA Tw T c) :
-    T.signal c =O[atTop] (fun x : ℝ => x ^ (1 / 2 + c)) := by sorry
+    T.signal c =O[atTop] (fun x : ℝ => x ^ (1 / 2 + c)) := by p2m_exact_reverting @P2MW.S_RH_HilbertPolya_signal_isBigO_of_lemmaA.solution
 
 end HilbertPolya
 

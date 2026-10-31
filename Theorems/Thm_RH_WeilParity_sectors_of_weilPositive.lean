@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_sectors_of_weilPositive
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -36,7 +38,7 @@ namespace WeilParity
 
 /-- Conversely Weil positivity gives both sectors. -/
 @[blueprint "thm:weilparity-sectors-of-weilpositive"]
-theorem sectors_of_weilPositive (h : WeilPositive) : EvenSectorPositive ∧ OddSectorPositive := by sorry
+theorem sectors_of_weilPositive (h : WeilPositive) : EvenSectorPositive ∧ OddSectorPositive := by p2m_exact_reverting @P2MW.S_RH_WeilParity_sectors_of_weilPositive.solution
 
 end WeilParity
 

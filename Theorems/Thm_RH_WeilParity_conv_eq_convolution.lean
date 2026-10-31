@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_conv_eq_convolution
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -45,7 +47,7 @@ namespace WeilParity
 
 @[blueprint "thm:weilparity-conv-eq-convolution"]
 theorem conv_eq_convolution (g k : ℝ → ℝ) :
-    conv g k = convolution g (fun t => k (-t)) (ContinuousLinearMap.lsmul ℝ ℝ) volume := by sorry
+    conv g k = convolution g (fun t => k (-t)) (ContinuousLinearMap.lsmul ℝ ℝ) volume := by p2m_exact_reverting @P2MW.S_RH_WeilParity_conv_eq_convolution.solution
 
 /-! ## The parity partition function `Z = g + z·h` has `h = 0` -/
 

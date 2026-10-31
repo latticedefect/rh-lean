@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_row_mellin_eq_completed
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_BrandtTower_Tower
@@ -52,7 +54,7 @@ theorem row_mellin_eq_completed (F : RowFamily B T) (Dl : DualRow F) (r : F.R)
     (hS : ∀ n : ℕ, ‖F.coeff r n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2))
     (hD : ∀ n : ℕ, ‖Dl.D r n‖ ≤ 6 * (n : ℝ) ^ ((3 : ℝ) / 2)) (s : ℂ) :
     MellinConvergent (Theta.theta (F.coeff r) Dl.q) s ∧
-      mellin (Theta.theta (F.coeff r) Dl.q) s = Theta.completed (F.coeff r) (Dl.D r) Dl.q s := by sorry
+      mellin (Theta.theta (F.coeff r) Dl.q) s = Theta.completed (F.coeff r) (Dl.D r) Dl.q s := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_row_mellin_eq_completed.solution
 
 end BrandtProbe
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_weil_add
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -52,7 +54,7 @@ theorem weil_add {f k : ℝ → ℝ} (hf : Continuous f) (hfc : HasCompactSuppor
     (hkc : HasCompactSupport k) (haf : ArchIntegrable f) (hak : ArchIntegrable k)
     (hsum : Summable fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n * (f (Real.log n) + f (-Real.log n)))
     (hsumk : Summable fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n * (k (Real.log n) + k (-Real.log n))) :
-    weil (fun u => f u + k u) = weil f + weil k := by sorry
+    weil (fun u => f u + k u) = weil f + weil k := by p2m_exact_reverting @P2MW.S_RH_WeilParity_weil_add.solution
 
 end WeilParity
 

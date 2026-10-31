@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_riemannHypothesis_of_sectors
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -42,7 +44,7 @@ positivity (`sectors_of_weilPositive`), i.e. RH-strength. -/
 @[blueprint "thm:weilparity-riemannhypothesis-of-sectors"]
 theorem riemannHypothesis_of_sectors (hW : WeilCriterion)
     (harch : ∀ g : ℝ → ℝ, IsTest g → ArchIntegrable (conv g g))
-    (heven : EvenSectorPositive) (hodd : OddSectorPositive) : RiemannHypothesis := by sorry
+    (heven : EvenSectorPositive) (hodd : OddSectorPositive) : RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_WeilParity_riemannHypothesis_of_sectors.solution
 
 end WeilParity
 

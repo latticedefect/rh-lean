@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_window_le_N0
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -30,7 +32,7 @@ variable {T : StripTarget}
 
 /-- **Item 8.** The first nonzero dual index is at or beyond the window. -/
 @[blueprint "thm:cmstrip-window-le-n0"]
-theorem window_le_N0 (L : StripLevel T) (N₀ : ℕ) (hN₀ : L.D N₀ ≠ 0) : L.N ≤ N₀ := by sorry
+theorem window_le_N0 (L : StripLevel T) (N₀ : ℕ) (hN₀ : L.D N₀ ≠ 0) : L.N ≤ N₀ := by p2m_exact_reverting @P2MW.S_RH_CMStrip_window_le_N0.solution
 
 end CMStrip
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_F_ne_zero_of_lt
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -53,7 +55,7 @@ variable {T : StripTarget}
 for `Re s > 0`. -/
 @[blueprint "thm:cmstrip-striplevel-f-ne-zero-of-lt"]
 theorem StripLevel.F_ne_zero_of_lt (L : StripLevel T) {s : ℂ} (hs : 0 < s.re)
-    (h : ‖completed L.D L.coeff L.q s‖ < ‖completed L.coeff L.D L.q s‖) : L.F s ≠ 0 := by sorry
+    (h : ‖completed L.D L.coeff L.q s‖ < ‖completed L.coeff L.D L.q s‖) : L.F s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_F_ne_zero_of_lt.solution
 
 end CMStrip
 

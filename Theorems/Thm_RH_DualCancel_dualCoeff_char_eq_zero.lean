@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DualCancel_dualCoeff_char_eq_zero
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -50,7 +52,7 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 
 @[blueprint "thm:dualcancel-dualcoeff-char-eq-zero"]
 theorem dualCoeff_char_eq_zero (ψ : AddChar G ℂ) (hψ : ψ * ψ ≠ 1) (R : G → ℂ) :
-    dualCoeff (fun x => ψ x) R = 0 := by sorry
+    dualCoeff (fun x => ψ x) R = 0 := by p2m_exact_reverting @P2MW.S_RH_DualCancel_dualCoeff_char_eq_zero.solution
 
 end RH.DualCancel
 

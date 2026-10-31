@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_FreeItems_archIntegrable_of_isTest
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -61,7 +63,7 @@ transform (`cosTransform_decay`, order 3 suffices), and `Re ψ(¼ + ir/2)` grows
 (`archWeight_abs_le`, from `BrandtBridge.Ostmann.sharp_digamma_strip`; the linear envelope suffices). No hypothesis on the
 digamma bound is needed. -/
 @[blueprint "thm:freeitems-archintegrable-of-istest"]
-theorem archIntegrable_of_isTest (f : ℝ → ℝ) (hf : IsTest f) : ArchIntegrable f := by sorry
+theorem archIntegrable_of_isTest (f : ℝ → ℝ) (hf : IsTest f) : ArchIntegrable f := by p2m_exact_reverting @P2MW.S_RH_FreeItems_archIntegrable_of_isTest.solution
 
 end Arch
 

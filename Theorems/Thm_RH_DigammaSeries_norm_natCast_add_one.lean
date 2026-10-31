@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_norm_natCast_add_one
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -36,7 +38,7 @@ open Filter Topology Finset Nat Complex
 
 /-- The norm of `(n : ℂ) + 1` is `n + 1`. -/
 @[blueprint "thm:digammaseries-norm-natcast-add-one"]
-lemma norm_natCast_add_one (n : ℕ) : ‖((n : ℂ) + 1)‖ = (n : ℝ) + 1 := by sorry
+lemma norm_natCast_add_one (n : ℕ) : ‖((n : ℂ) + 1)‖ = (n : ℝ) + 1 := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_norm_natCast_add_one.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

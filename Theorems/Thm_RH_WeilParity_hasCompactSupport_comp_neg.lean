@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_hasCompactSupport_comp_neg
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -34,7 +36,7 @@ namespace WeilParity
 
 @[blueprint "thm:weilparity-hascompactsupport-comp-neg"]
 theorem hasCompactSupport_comp_neg {k : ℝ → ℝ} (hkc : HasCompactSupport k) :
-    HasCompactSupport (fun t => k (-t)) := by sorry
+    HasCompactSupport (fun t => k (-t)) := by p2m_exact_reverting @P2MW.S_RH_WeilParity_hasCompactSupport_comp_neg.solution
 
 /-! ## The parity partition function `Z = g + z·h` has `h = 0` -/
 

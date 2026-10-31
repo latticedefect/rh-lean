@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_hasSum_sub_succ_of_tendsto_zero
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -46,7 +48,7 @@ open Filter Topology Finset Nat Complex
 lemma hasSum_sub_succ_of_tendsto_zero {E : Type*} [AddCommGroup E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [T2Space E] {a : ℕ → E} (h0 : Tendsto a atTop (𝓝 0))
     (hs : Summable fun n => a n - a (n + 1)) :
-    HasSum (fun n => a n - a (n + 1)) (a 0) := by sorry
+    HasSum (fun n => a n - a (n + 1)) (a 0) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_hasSum_sub_succ_of_tendsto_zero.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

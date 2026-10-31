@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_tsum_one_div_natCast_add_add_one_sq_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -40,7 +42,7 @@ open Filter Topology Finset Nat Complex
 /-- The tail of the series `∑ 1 / (m + 1) ^ 2` past `N` is at most `1 / N`. -/
 @[blueprint "thm:digammaseries-tsum-one-div-natcast-add-add-one-sq-le"]
 lemma tsum_one_div_natCast_add_add_one_sq_le {N : ℕ} (hN : 1 ≤ N) :
-    ∑' i : ℕ, 1 / (((i + N : ℕ) : ℝ) + 1) ^ 2 ≤ (N : ℝ)⁻¹ := by sorry
+    ∑' i : ℕ, 1 / (((i + N : ℕ) : ℝ) + 1) ^ 2 ≤ (N : ℝ)⁻¹ := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_tsum_one_div_natCast_add_add_one_sq_le.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

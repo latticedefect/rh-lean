@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_exists_cusp_spectral_data
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
@@ -39,7 +41,7 @@ theorem exists_cusp_spectral_data (hH : 0 < B.H) (P : Fin B.H → ℂ) (hP : B.i
       (∑ f, w f = (B.ip P P).re) ∧
       (∀ f, lam f 1 = 1) ∧
       (∀ f n, 0 < n → Nat.Coprime n p → |lam f n| ≤ (n.divisors.card : ℝ) * Real.sqrt n) ∧
-      (∀ n, 0 < n → Nat.Coprime n p → B.ip P (B.T n *ᵥ P) = ((∑ f, w f * lam f n : ℝ) : ℂ)) := by sorry
+      (∀ n, 0 < n → Nat.Coprime n p → B.ip P (B.T n *ᵥ P) = ((∑ f, w f * lam f n : ℝ) : ℂ)) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_exists_cusp_spectral_data.solution
 
 end BrandtTower
 

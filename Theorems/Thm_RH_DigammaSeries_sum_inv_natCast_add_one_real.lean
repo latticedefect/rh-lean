@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_sum_inv_natCast_add_one_real
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -38,7 +40,7 @@ open Filter Topology Finset Nat Complex
 /-- The partial sums of the series `∑ 1 / (m + 1)` are the harmonic numbers, real version. -/
 @[blueprint "thm:digammaseries-sum-inv-natcast-add-one-real"]
 lemma sum_inv_natCast_add_one_real (n : ℕ) :
-    ∑ m ∈ Finset.range n, ((m : ℝ) + 1)⁻¹ = ((harmonic n : ℚ) : ℝ) := by sorry
+    ∑ m ∈ Finset.range n, ((m : ℝ) + 1)⁻¹ = ((harmonic n : ℚ) : ℝ) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_sum_inv_natCast_add_one_real.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

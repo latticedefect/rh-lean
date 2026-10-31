@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_norm_inv_add_one_sub_inv_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -39,7 +41,7 @@ right half-plane. -/
 @[blueprint "thm:digammaseries-norm-inv-add-one-sub-inv-le"]
 lemma norm_inv_add_one_sub_inv_le {a R : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) {z : ℂ}
     (hza : a ≤ z.re) (hzR : ‖z‖ ≤ R) (m : ℕ) :
-    ‖((m : ℂ) + 1)⁻¹ - (z + m)⁻¹‖ ≤ (R + 1) / (a * ((m : ℝ) + 1) ^ 2) := by sorry
+    ‖((m : ℂ) + 1)⁻¹ - (z + m)⁻¹‖ ≤ (R + 1) / (a * ((m : ℝ) + 1) ^ 2) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_norm_inv_add_one_sub_inv_le.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

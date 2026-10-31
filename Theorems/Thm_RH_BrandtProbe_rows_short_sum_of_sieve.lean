@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_rows_short_sum_of_sieve
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_BrandtTower_Tower
@@ -52,7 +54,7 @@ variable {B : BrandtTower p} {T : Target} (F : RowFamily B T)
 theorem rows_short_sum_of_sieve (F : RowFamily B T) {C ε : ℝ} (hs : RowSieve F C ε) (K : ℕ) (a : ℕ → ℂ) :
     ∑ r, ‖F.shortSum r a K‖ ≤
       Real.sqrt ((Fintype.card F.R : ℝ) *
-        (C * ((p : ℝ) + K) ^ (1 + ε) * (∑ n ∈ Finset.Ico 1 K, ‖a n‖ ^ 2) * ∑ r, F.cuspMass r ^ 2)) := by sorry
+        (C * ((p : ℝ) + K) ^ (1 + ε) * (∑ n ∈ Finset.Ico 1 K, ‖a n‖ ^ 2) * ∑ r, F.cuspMass r ^ 2)) := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_rows_short_sum_of_sieve.solution
 
 /-! ### Work package O4 (O4.1, O4.2) -/
 

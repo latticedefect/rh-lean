@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DualCancel_B_char_eq_zero
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -50,7 +52,7 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 
 /-- For `c = ψ` with `ψ² ≠ 1`, the dual correlation vanishes identically. -/
 @[blueprint "thm:dualcancel-b-char-eq-zero"]
-theorem B_char_eq_zero (ψ : AddChar G ℂ) (hψ : ψ * ψ ≠ 1) (g : G) : B (fun x => ψ x) g = 0 := by sorry
+theorem B_char_eq_zero (ψ : AddChar G ℂ) (hψ : ψ * ψ ≠ 1) (g : G) : B (fun x => ψ x) g = 0 := by p2m_exact_reverting @P2MW.S_RH_DualCancel_B_char_eq_zero.solution
 
 end RH.DualCancel
 

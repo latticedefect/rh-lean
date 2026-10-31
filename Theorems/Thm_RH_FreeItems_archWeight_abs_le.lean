@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_FreeItems_archWeight_abs_le
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -63,7 +65,7 @@ open WeilParity
 `BrandtBridge.Ostmann.sharp_digamma_strip`. -/
 @[blueprint "thm:freeitems-archweight-abs-le"]
 theorem archWeight_abs_le (r : ℝ) :
-    |archWeight r| ≤ (59 + |Real.eulerMascheroniConstant|) + Real.log (|r| / 2 + 2) := by sorry
+    |archWeight r| ≤ (59 + |Real.eulerMascheroniConstant|) + Real.log (|r| / 2 + 2) := by p2m_exact_reverting @P2MW.S_RH_FreeItems_archWeight_abs_le.solution
 
 end Arch
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ScatteringChannel_Dscat_ge
 import Definitions.Def_RH_ScatteringChannel_Delta
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Real.Basic
@@ -16,6 +18,6 @@ open Real Filter Topology
 namespace RH.ScatteringChannel
 
 @[blueprint "thm:scatteringchannel-dscat-ge"]
-theorem Dscat_ge (p r : ℝ) (hp : 1 ≤ p) : (p-1)^2 ≤ Dscat p r := by sorry
+theorem Dscat_ge (p r : ℝ) (hp : 1 ≤ p) : (p-1)^2 ≤ Dscat p r := by p2m_exact_reverting @P2MW.S_RH_ScatteringChannel_Dscat_ge.solution
 
 end RH.ScatteringChannel

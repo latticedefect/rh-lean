@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_ip_mulVec_split
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -38,7 +40,7 @@ variable {p : ℕ} (B : BrandtTower p)
 theorem ip_mulVec_split (hH : 0 < B.H) (n : ℕ) (hn : Nat.Coprime n p) (v : Fin B.H → ℂ) :
     B.ip v (B.T n *ᵥ v) =
       ((sigma n * ‖B.ip (photon B.H) v‖ ^ 2 / B.mass : ℝ) : ℂ) +
-        B.ip (B.cusp v) (B.T n *ᵥ B.cusp v) := by sorry
+        B.ip (B.cusp v) (B.T n *ᵥ B.cusp v) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_ip_mulVec_split.solution
 
 /-! ### The Chebyshev bound for a symmetric operator (real-variable and spectral parts) -/
 

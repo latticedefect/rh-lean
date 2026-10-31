@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_SymmetricLevels_SymmetricLevelTower_locallyZeroFree
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -39,7 +41,7 @@ variable (T : SymmetricLevelTower)
 
 /-- **Each compact part of `Re s > ½` is eventually zero-free.** -/
 @[blueprint "thm:symmetriclevels-symmetricleveltower-locallyzerofree"]
-theorem locallyZeroFree : ∀ K ⊆ U, IsCompact K → ∀ᶠ k in atTop, ∀ z ∈ K, T.Ξ k z ≠ 0 := by sorry
+theorem locallyZeroFree : ∀ K ⊆ U, IsCompact K → ∀ᶠ k in atTop, ∀ z ∈ K, T.Ξ k z ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_SymmetricLevels_SymmetricLevelTower_locallyZeroFree.solution
 
 end SymmetricLevelTower
 

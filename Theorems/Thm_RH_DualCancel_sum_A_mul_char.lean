@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DualCancel_sum_A_mul_char
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -53,7 +55,7 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 /-- For an even character, `Σ_g A(g) χ(g) = |Σ_x c(x) χ(x)|²`: the main coefficient's weight on `χ`. -/
 @[blueprint "thm:dualcancel-sum-a-mul-char"]
 theorem sum_A_mul_char (c : G → ℂ) (χ : AddChar G ℂ) (hχ : ∀ g, χ (-g) = χ g) :
-    ∑ g, A c g * χ g = conj (∑ x, c x * χ x) * ∑ y, c y * χ y := by sorry
+    ∑ g, A c g * χ g = conj (∑ x, c x * χ x) * ∑ y, c y * χ y := by p2m_exact_reverting @P2MW.S_RH_DualCancel_sum_A_mul_char.solution
 
 /-! ## The complex characters cancel -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_FreeItems_archWeight_eq_digamma
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -60,7 +62,7 @@ open WeilParity
 /-- The Weil archimedean weight is Mathlib's digamma at `¼ + ir/2`. -/
 @[blueprint "thm:freeitems-archweight-eq-digamma"]
 lemma archWeight_eq_digamma (r : ℝ) :
-    archWeight r = (Complex.digamma (1 / 4 + ((r / 2 : ℝ) : ℂ) * I)).re := by sorry
+    archWeight r = (Complex.digamma (1 / 4 + ((r / 2 : ℝ) : ℂ) * I)).re := by p2m_exact_reverting @P2MW.S_RH_FreeItems_archWeight_eq_digamma.solution
 
 end Arch
 

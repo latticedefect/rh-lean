@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_weil_add_odd
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -35,7 +37,7 @@ namespace WeilParity
 @[blueprint "thm:weilparity-weil-add-odd"]
 theorem weil_add_odd {f k : ℝ → ℝ} (hf : Continuous f) (hfc : HasCompactSupport f)
     (hk : Continuous k) (hkc : HasCompactSupport k) (hodd : ∀ u, k (-u) = -k u) :
-    weil (fun u => f u + k u) = weil f := by sorry
+    weil (fun u => f u + k u) = weil f := by p2m_exact_reverting @P2MW.S_RH_WeilParity_weil_add_odd.solution
 
 /-! ## Convolution squares and their parity -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_Leta0_ne_zero_of_one_lt_re
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -58,7 +60,7 @@ namespace PhotonSector
 /-- `L(η₀, s) ≠ 0` on `Re s > 1` (Mathlib: `riemannZeta_ne_zero_of_one_lt_re`,
 `DirichletCharacter.LFunction_ne_zero_of_one_le_re`). -/
 @[blueprint "thm:photonsector-leta0-ne-zero-of-one-lt-re"]
-theorem Leta0_ne_zero_of_one_lt_re {s : ℂ} (hs : 1 < s.re) : Leta0 s ≠ 0 := by sorry
+theorem Leta0_ne_zero_of_one_lt_re {s : ℂ} (hs : 1 < s.re) : Leta0 s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_Leta0_ne_zero_of_one_lt_re.solution
 
 end PhotonSector
 

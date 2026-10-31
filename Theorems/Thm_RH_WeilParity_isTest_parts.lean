@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_isTest_parts
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -41,7 +43,7 @@ namespace WeilParity
 /-- The even and odd parts of a test function are test functions. -/
 @[blueprint "thm:weilparity-istest-parts"]
 theorem isTest_parts {g : ℝ → ℝ} (hg : IsTest g) :
-    IsTest (fun u => (g u + g (-u)) / 2) ∧ IsTest (fun u => (g u - g (-u)) / 2) := by sorry
+    IsTest (fun u => (g u + g (-u)) / 2) ∧ IsTest (fun u => (g u - g (-u)) / 2) := by p2m_exact_reverting @P2MW.S_RH_WeilParity_isTest_parts.solution
 
 end WeilParity
 

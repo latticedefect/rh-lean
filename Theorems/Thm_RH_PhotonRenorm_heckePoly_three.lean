@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonRenorm_heckePoly_three
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -38,7 +40,7 @@ polynomial `(1 − ℓ^{−s})(1 − ℓ^{1−s}) = 1 − (ℓ+1)T + ℓT²`, th
 
 /-- **The CM factor at 3, with the same gap:** `1 − T + 3T² = (1 − T)(1 − 3T) + 3T`. -/
 @[blueprint "thm:photonrenorm-heckepoly-three"]
-theorem heckePoly_three (s : ℂ) : heckePoly 1 3 s = photonPoly 3 s + 3 * (3 : ℂ) ^ (-s) := by sorry
+theorem heckePoly_three (s : ℂ) : heckePoly 1 3 s = photonPoly 3 s + 3 * (3 : ℂ) ^ (-s) := by p2m_exact_reverting @P2MW.S_RH_PhotonRenorm_heckePoly_three.solution
 
 end PhotonRenorm
 

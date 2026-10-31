@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PencilGaps_windowPositive_iff_exists_eichlerGram
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -68,7 +70,7 @@ satisfying it. -/
 theorem windowPositive_iff_exists_eichlerGram (hH : 0 < B.H) (a a' : ArithmeticFunction ℂ) (k : ℝ → ℝ) (N : ℕ) :
     WindowPositive a a' k N ↔ ∃ v : (ℝ → ℝ) → (Fin B.H → ℂ),
       ∀ g : ℝ → ℝ, IsTest g → (∀ u, Real.log N / 2 ≤ |u| → g u = 0) →
-        weilOf a a' k (conv g g) = B.ip (v g) (v g) := by sorry
+        weilOf a a' k (conv g g) = B.ip (v g) (v g) := by p2m_exact_reverting @P2MW.S_RH_PencilGaps_windowPositive_iff_exists_eichlerGram.solution
 
 end Window
 

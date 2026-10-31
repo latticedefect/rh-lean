@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_hEdge_integrable_of_boundary_zero_free
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -87,7 +89,7 @@ theorem hEdge_integrable_of_boundary_zero_free {a b T T' : ℝ} (hab : a ≤ b) 
     (hh : ContinuousOn (fun x : ℝ => h ((x : ℂ) + T' * Complex.I)) (Set.uIcc a b)) :
     IntervalIntegrable
       (fun x : ℝ => h ((x : ℂ) + T' * Complex.I) * logDeriv L.Lam ((x : ℂ) + T' * Complex.I))
-      MeasureTheory.volume a b := by sorry
+      MeasureTheory.volume a b := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_hEdge_integrable_of_boundary_zero_free.solution
 
 end StripLevel
 

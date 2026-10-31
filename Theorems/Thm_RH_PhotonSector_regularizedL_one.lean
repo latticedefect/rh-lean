@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_regularizedL_one
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -56,7 +58,7 @@ namespace PhotonSector
 /-! ## The target `L(η₀, s) = ζ(s)·L(χ₋₃, s)`, from Mathlib -/
 
 @[blueprint "thm:photonsector-regularizedl-one"]
-theorem regularizedL_one : regularizedL 1 = DirichletCharacter.LFunction chiNeg3 1 := by sorry
+theorem regularizedL_one : regularizedL 1 = DirichletCharacter.LFunction chiNeg3 1 := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_regularizedL_one.solution
 
 end PhotonSector
 

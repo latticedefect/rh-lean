@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_HilbertPolya_coefficient_bound
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_HilbertPolya_Tower
 import Definitions.Def_RH_HilbertPolya_LemmaA
@@ -48,7 +50,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteS
 /-- **Every tower matrix coefficient is bounded by the vector norms**, at every level and time. -/
 @[blueprint "thm:hilbertpolya-coefficient-bound"]
 theorem coefficient_bound (T : Tower E) (k : ℕ) (t : ℝ) (u v : E) :
-    ‖⟪u, (T.evolution k t : E →L[ℂ] E) v⟫_ℂ‖ ≤ ‖u‖ * ‖v‖ := by sorry
+    ‖⟪u, (T.evolution k t : E →L[ℂ] E) v⟫_ℂ‖ ≤ ‖u‖ * ‖v‖ := by p2m_exact_reverting @P2MW.S_RH_HilbertPolya_coefficient_bound.solution
 
 end HilbertPolya
 

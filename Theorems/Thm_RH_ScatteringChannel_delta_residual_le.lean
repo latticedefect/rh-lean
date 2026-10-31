@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ScatteringChannel_delta_residual_le
 import Definitions.Def_RH_ScatteringChannel_Delta
 import Mathlib.Algebra.Order.Group.Unbundled.Abs
 import Mathlib.Analysis.Real.Sqrt
@@ -20,6 +22,6 @@ namespace RH.ScatteringChannel
 
 @[blueprint "thm:scatteringchannel-delta-residual-le"]
 theorem delta_residual_le (p r sgn : ℝ) (hp : 4 ≤ p) (hsgn : |sgn| = 1) :
-    |delta p r sgn + Real.log p / π| ≤ 3 * Real.log p / (π * Real.sqrt p) := by sorry
+    |delta p r sgn + Real.log p / π| ≤ 3 * Real.log p / (π * Real.sqrt p) := by p2m_exact_reverting @P2MW.S_RH_ScatteringChannel_delta_residual_le.solution
 
 end RH.ScatteringChannel

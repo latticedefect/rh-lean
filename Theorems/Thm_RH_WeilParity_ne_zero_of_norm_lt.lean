@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_ne_zero_of_norm_lt
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -36,7 +38,7 @@ namespace WeilParity
 /-! ## The thesis's Lee–Yang engine, re-proved, on the parity partition function -/
 
 @[blueprint "thm:weilparity-ne-zero-of-norm-lt"]
-theorem ne_zero_of_norm_lt {a b : ℂ} (h : ‖a‖ < ‖b‖) : b + a ≠ 0 := by sorry
+theorem ne_zero_of_norm_lt {a b : ℂ} (h : ‖a‖ < ‖b‖) : b + a ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_WeilParity_ne_zero_of_norm_lt.solution
 
 /-! ## What is left: the two sectors -/
 

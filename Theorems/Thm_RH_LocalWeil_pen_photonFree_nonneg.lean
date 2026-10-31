@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_pen_photonFree_nonneg
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -66,7 +68,7 @@ variable {p : ℕ} (B : BrandtTower p)
 /-- **κ = 0 on photon-free vectors:** `pen_cusp_nonneg` restated. -/
 @[blueprint "thm:localweil-pen-photonfree-nonneg"]
 theorem pen_photonFree_nonneg (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p) (u : Fin B.H → ℂ)
-    (hu : B.ip (photon B.H) u = 0) : 0 ≤ (B.pen ℓ u u).re := by sorry
+    (hu : B.ip (photon B.H) u = 0) : 0 ≤ (B.pen ℓ u u).re := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_pen_photonFree_nonneg.solution
 
 /-! ### 3. The Hecke relation at a prime `ℓ ∤ p` -/
 

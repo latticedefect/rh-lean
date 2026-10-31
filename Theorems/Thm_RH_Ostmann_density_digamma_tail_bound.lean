@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Ostmann_density_digamma_tail_bound
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -58,7 +60,7 @@ open scoped BigOperators
  @[blueprint "thm:ostmann-density-digamma-tail-bound"]
 theorem density_digamma_tail_bound (z : ℂ) (hz : 1 / 8 ≤ z.re) (N : ℕ) (hN : 1 ≤ N) :
     ‖∑' i : ℕ, densityDigammaTerm z (i + N)‖ ≤
-      8 * (‖z‖ + 1) / N := by sorry
+      8 * (‖z‖ + 1) / N := by p2m_exact_reverting @P2MW.S_RH_Ostmann_density_digamma_tail_bound.solution
 
  
 

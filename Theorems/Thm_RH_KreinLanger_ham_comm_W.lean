@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_ham_comm_W
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -69,7 +71,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 /-- The Fricke involution commutes with the Hamiltonian (at every `ℓ`). -/
 @[blueprint "thm:kreinlanger-ham-comm-w"]
-theorem ham_comm_W (ℓ : ℕ) : Commute (ham B ℓ) (B.T p) := by sorry
+theorem ham_comm_W (ℓ : ℕ) : Commute (ham B ℓ) (B.T p) := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_ham_comm_W.solution
 
 /-! ### 2b. The flow -/
 

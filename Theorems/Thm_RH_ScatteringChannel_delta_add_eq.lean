@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_ScatteringChannel_delta_add_eq
 import Definitions.Def_RH_ScatteringChannel_Delta
 import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Real.Sqrt
@@ -23,6 +25,6 @@ theorem delta_add_eq (p r sgn : ℝ) (hp : 1 < p) :
     delta p r sgn + Real.log p / π =
       Real.log p / (2*π*Dscat p r) *
         (sgn*2*Real.sqrt p*(p-1)*Real.cos (r*Real.log p)
-          - 2*p*Real.cos (2*(r*Real.log p)) + 2) := by sorry
+          - 2*p*Real.cos (2*(r*Real.log p)) + 2) := by p2m_exact_reverting @P2MW.S_RH_ScatteringChannel_delta_add_eq.solution
 
 end RH.ScatteringChannel

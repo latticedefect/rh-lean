@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_cm_dual_cancel_orthogonal_photon
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -65,7 +67,7 @@ L-function is `ζ(s)ζ(s−1)` (`photon_LSeries`). -/
 @[blueprint "thm:photonsector-cm-dual-cancel-orthogonal-photon"]
 theorem cm_dual_cancel_orthogonal_photon {G : Type*} [AddCommGroup G] [Fintype G] (c : G → ℂ)
     (hB : ∀ g, DualCancel.B c (-g) = -DualCancel.B c g) :
-    ∑ x, c x = 0 ∧ ∑ g, DualCancel.A c g = 0 := by sorry
+    ∑ x, c x = 0 ∧ ∑ g, DualCancel.A c g = 0 := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_cm_dual_cancel_orthogonal_photon.solution
 
 end PhotonSector
 

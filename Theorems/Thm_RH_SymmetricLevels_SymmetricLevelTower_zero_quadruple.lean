@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_SymmetricLevels_SymmetricLevelTower_zero_quadruple
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -37,7 +39,7 @@ variable (T : SymmetricLevelTower)
 /-- **Off-line zeros come in fours.** -/
 @[blueprint "thm:symmetriclevels-symmetricleveltower-zero-quadruple"]
 theorem zero_quadruple (k : ℕ) {s : ℂ} (hs : T.Ξ k s = 0) :
-    T.Ξ k (1 - s) = 0 ∧ T.Ξ k (starRingEnd ℂ s) = 0 ∧ T.Ξ k (1 - starRingEnd ℂ s) = 0 := by sorry
+    T.Ξ k (1 - s) = 0 ∧ T.Ξ k (starRingEnd ℂ s) = 0 ∧ T.Ξ k (1 - starRingEnd ℂ s) = 0 := by p2m_exact_reverting @P2MW.S_RH_SymmetricLevels_SymmetricLevelTower_zero_quadruple.solution
 
 end SymmetricLevelTower
 

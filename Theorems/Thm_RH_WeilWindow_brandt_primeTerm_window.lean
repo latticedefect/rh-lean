@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilWindow_brandt_primeTerm_window
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -56,7 +58,7 @@ comb of the target equals the one computed from the principal row (with `c = 6`)
 theorem brandt_primeTerm_window (F : RowFamily B T.toTarget) (hN : 0 < F.N) (hc : F.c = 6)
     {a' r' : ArithmeticFunction ℂ} (ha : etaCoeff T * a' = 1) (hr : rowCoeff F hN * r' = 1)
     (g : ℝ → ℝ) (hg : ∀ u, Real.log F.N ≤ |u| → g u = 0) :
-    primeTermOf (etaCoeff T) a' g = primeTermOf (rowCoeff F hN) r' g := by sorry
+    primeTermOf (etaCoeff T) a' g = primeTermOf (rowCoeff F hN) r' g := by p2m_exact_reverting @P2MW.S_RH_WeilWindow_brandt_primeTerm_window.solution
 
 end WeilWindow
 

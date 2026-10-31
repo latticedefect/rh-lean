@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PencilGaps_exists_vec_ip_self
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -61,7 +63,7 @@ variable {p : ℕ} (B : BrandtTower p)
 vector). This is why the diagonal Gram hypotheses below are equivalent to the positivity they conclude. -/
 @[blueprint "thm:pencilgaps-exists-vec-ip-self"]
 lemma exists_vec_ip_self (hH : 0 < B.H) {x : ℝ} (hx : 0 ≤ x) :
-    ∃ w : Fin B.H → ℂ, B.ip w w = (x : ℂ) := by sorry
+    ∃ w : Fin B.H → ℂ, B.ip w w = (x : ℂ) := by p2m_exact_reverting @P2MW.S_RH_PencilGaps_exists_vec_ip_self.solution
 
 end Vec
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_KreinLanger_opM_toE
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -77,7 +79,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 @[blueprint "thm:kreinlanger-opm-toe"]
 lemma opM_toE (M : Matrix (Fin B.H) (Fin B.H) ℂ) (v : Fin B.H → ℂ) :
-    opM B M (B.toE v) = B.toE (M *ᵥ v) := by sorry
+    opM B M (B.toE v) = B.toE (M *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_KreinLanger_opM_toE.solution
 
 /-! ### 2c. The flow on the Brandt module -/
 

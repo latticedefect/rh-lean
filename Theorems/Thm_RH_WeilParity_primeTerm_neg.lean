@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_primeTerm_neg
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -28,7 +30,7 @@ namespace WeilParity
 /-! ## The Weil distribution is even -/
 
 @[blueprint "thm:weilparity-primeterm-neg"]
-theorem primeTerm_neg (g : ℝ → ℝ) : primeTerm (fun u => -g u) = -primeTerm g := by sorry
+theorem primeTerm_neg (g : ℝ → ℝ) : primeTerm (fun u => -g u) = -primeTerm g := by p2m_exact_reverting @P2MW.S_RH_WeilParity_primeTerm_neg.solution
 
 /-! ## Convolution squares and their parity -/
 

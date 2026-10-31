@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_strip_limit_of_zeros
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -41,7 +43,7 @@ theorem strip_limit_of_zeros (levels : ℕ → StripLevel T) (hc : ∀ k, (level
       atTop atTop)
     {φ : ℕ → ℕ} (hφ : Tendsto φ atTop atTop) {z : ℕ → ℂ} {ρ : ℂ} (hρ : 1 / 2 < ρ.re)
     (hz : Tendsto z atTop (𝓝 ρ)) (hzero : ∀ᶠ n in atTop, (levels (φ n)).F (z n) = 0) :
-    T.L ρ = 0 := by sorry
+    T.L ρ = 0 := by p2m_exact_reverting @P2MW.S_RH_CMStrip_strip_limit_of_zeros.solution
 
 end CMStrip
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_logGammaSeq_succ_sub
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -40,7 +42,7 @@ open Filter Topology Finset Nat Complex
 @[blueprint "thm:digammaseries-loggammaseq-succ-sub"]
 lemma logGammaSeq_succ_sub {z : ℂ} (hz : 0 < z.re) (n : ℕ) :
     logGammaSeq z (n + 1) - logGammaSeq z n
-      = z * ((Real.log ((n : ℝ) + 1) - Real.log n : ℝ) : ℂ) - log (1 + z / ((n : ℂ) + 1)) := by sorry
+      = z * ((Real.log ((n : ℝ) + 1) - Real.log n : ℝ) : ℂ) - log (1 + z / ((n : ℂ) + 1)) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_logGammaSeq_succ_sub.solution
 
 /-! ## The series on the right half-plane -/
 

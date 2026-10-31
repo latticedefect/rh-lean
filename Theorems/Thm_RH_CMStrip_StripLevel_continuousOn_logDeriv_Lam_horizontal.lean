@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_continuousOn_logDeriv_Lam_horizontal
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -76,7 +78,7 @@ variable (L : StripLevel Tg)
 @[blueprint "thm:cmstrip-striplevel-continuouson-logderiv-lam-horizontal"]
 theorem continuousOn_logDeriv_Lam_horizontal (a b T : ℝ)
     (hz : ∀ x ∈ Set.uIcc a b, L.Lam ((x : ℂ) + T * Complex.I) ≠ 0) :
-    ContinuousOn (fun x : ℝ => logDeriv L.Lam ((x : ℂ) + T * Complex.I)) (Set.uIcc a b) := by sorry
+    ContinuousOn (fun x : ℝ => logDeriv L.Lam ((x : ℂ) + T * Complex.I)) (Set.uIcc a b) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_continuousOn_logDeriv_Lam_horizontal.solution
 
 end StripLevel
 

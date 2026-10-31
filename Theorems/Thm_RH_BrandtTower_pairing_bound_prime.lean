@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_pairing_bound_prime
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Euclid
@@ -38,7 +40,7 @@ variable {p : ℕ} (B : BrandtTower p)
 theorem pairing_bound_prime (hH : 0 < B.H) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p)
     (v : Fin B.H → ℂ) :
     ‖B.ip v (B.T ℓ *ᵥ v) - ((sigma ℓ * ‖B.ip (photon B.H) v‖ ^ 2 / B.mass : ℝ) : ℂ)‖ ≤
-      2 * Real.sqrt ℓ * (B.ip (B.cusp v) (B.cusp v)).re := by sorry
+      2 * Real.sqrt ℓ * (B.ip (B.cusp v) (B.cusp v)).re := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_pairing_bound_prime.solution
 
 /-! ### The Chebyshev bound for a symmetric operator (real-variable and spectral parts) -/
 

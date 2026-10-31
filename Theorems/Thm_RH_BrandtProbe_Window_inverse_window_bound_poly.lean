@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtProbe_Window_inverse_window_bound_poly
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Normed.Group.Defs
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -22,6 +24,6 @@ constant with `‖a' n‖ ≤ C' n ^ K`. -/
 @[blueprint "thm:brandtprobe-window-inverse-window-bound-poly"]
 theorem inverse_window_bound_poly {a a' : ArithmeticFunction ℂ} (ha : a * a' = 1) {C k : ℝ}
     (hC : 0 ≤ C) (hbound : ∀ n, ‖a n‖ ≤ C * (n : ℝ) ^ k) {m : ℝ} (hm : 0 < m) (h1 : m ≤ ‖a 1‖) :
-    ∃ (K C' : ℝ), 0 ≤ C' ∧ ∀ n, ‖a' n‖ ≤ C' * (n : ℝ) ^ K := by sorry
+    ∃ (K C' : ℝ), 0 ≤ C' ∧ ∀ n, ‖a' n‖ ≤ C' * (n : ℝ) ^ K := by p2m_exact_reverting @P2MW.S_RH_BrandtProbe_Window_inverse_window_bound_poly.solution
 
 end RH.BrandtProbe.Window

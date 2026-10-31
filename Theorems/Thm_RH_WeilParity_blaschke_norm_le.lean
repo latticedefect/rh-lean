@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_blaschke_norm_le
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -41,7 +43,7 @@ namespace WeilParity
 /-- The Blaschke bound `‖ā + z‖ ≤ ‖1 + a z‖` for `|a|, |z| ≤ 1`. -/
 @[blueprint "thm:weilparity-blaschke-norm-le"]
 theorem blaschke_norm_le {a z : ℂ} (ha : Complex.normSq a ≤ 1) (hz : Complex.normSq z ≤ 1) :
-    ‖starRingEnd ℂ a + z‖ ≤ ‖1 + a * z‖ := by sorry
+    ‖starRingEnd ℂ a + z‖ ≤ ‖1 + a * z‖ := by p2m_exact_reverting @P2MW.S_RH_WeilParity_blaschke_norm_le.solution
 
 /-! ## What is left: the two sectors -/
 

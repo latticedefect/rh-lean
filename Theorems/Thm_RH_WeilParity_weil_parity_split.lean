@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_weil_parity_split
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -39,7 +41,7 @@ theorem weil_parity_split {ge go : ℝ → ℝ} (he : Continuous ge) (hec : HasC
     (heven : ∀ u, ge (-u) = ge u) (ho : Continuous go) (hoc : HasCompactSupport go)
     (hodd : ∀ u, go (-u) = -go u) :
     weil (conv (fun y => ge y + go y) (fun y => ge y + go y)) =
-      weil (fun u => conv ge ge u + conv go go u) := by sorry
+      weil (fun u => conv ge ge u + conv go go u) := by p2m_exact_reverting @P2MW.S_RH_WeilParity_weil_parity_split.solution
 
 /-! ## The parity partition function `Z = g + z·h` has `h = 0` -/
 

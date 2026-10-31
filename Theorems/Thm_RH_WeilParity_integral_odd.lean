@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_integral_odd
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -36,7 +38,7 @@ namespace WeilParity
 
 /-- The integral of an odd function vanishes. -/
 @[blueprint "thm:weilparity-integral-odd"]
-theorem integral_odd {F : ℝ → ℝ} (hF : ∀ u, F (-u) = -F u) : ∫ u, F u = 0 := by sorry
+theorem integral_odd {F : ℝ → ℝ} (hF : ∀ u, F (-u) = -F u) : ∫ u, F u = 0 := by p2m_exact_reverting @P2MW.S_RH_WeilParity_integral_odd.solution
 
 /-! ## Convolution squares and their parity -/
 

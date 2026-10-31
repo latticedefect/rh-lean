@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DualCancel_dualCoeff_eq
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -45,7 +47,7 @@ open scoped ComplexConjugate
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 
 @[blueprint "thm:dualcancel-dualcoeff-eq"]
-theorem dualCoeff_eq (c R : G → ℂ) : dualCoeff c R = ∑ g, B c g * R g := by sorry
+theorem dualCoeff_eq (c R : G → ℂ) : dualCoeff c R = ∑ g, B c g * R g := by p2m_exact_reverting @P2MW.S_RH_DualCancel_dualCoeff_eq.solution
 
 /-! ## The complex characters cancel -/
 

@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilWindow_L_ne_zero_of_windows
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -55,7 +57,7 @@ variable {p : ℕ} {B : BrandtTower p} {T : StripTarget}
 @[blueprint "thm:weilwindow-l-ne-zero-of-windows"]
 theorem L_ne_zero_of_windows (T : StripTarget) (a' : ArithmeticFunction ℂ) (k : ℝ → ℝ)
     (hW : WeilCriterionOf T a' k) (hpos : ∀ N : ℕ, WindowPositive (etaCoeff T) a' k N)
-    (s : ℂ) (hs : 1 / 2 < s.re) : T.L s ≠ 0 := by sorry
+    (s : ℂ) (hs : 1 / 2 < s.re) : T.L s ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_WeilWindow_L_ne_zero_of_windows.solution
 
 end WeilWindow
 

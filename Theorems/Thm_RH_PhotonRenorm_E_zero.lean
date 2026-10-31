@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonRenorm_E_zero
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -29,7 +31,7 @@ open PhotonSector
 
 /-- **The photon constant.** `E(0) = 3 · 3 = 9 = S(0)`, the zero Hom counted once per CM pair. -/
 @[blueprint "thm:photonrenorm-e-zero"]
-theorem E_zero : E 0 = 9 := by sorry
+theorem E_zero : E 0 = 9 := by p2m_exact_reverting @P2MW.S_RH_PhotonRenorm_E_zero.solution
 
 /-! ### The Ward factor: the two photon flavours at the bad places
 

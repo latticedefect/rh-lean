@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_HilbertPolya_Tower_evolution_coe
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_HilbertPolya_Tower
 import Definitions.Def_RH_HilbertPolya_LemmaA
@@ -50,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteS
 
 @[blueprint "thm:hilbertpolya-tower-evolution-coe"]
 theorem Tower.evolution_coe (T : Tower E) (k : ℕ) (t : ℝ) :
-    (T.evolution k t : E →L[ℂ] E) = NormedSpace.exp (Complex.I • ((t : ℂ) • T.A k)) := by sorry
+    (T.evolution k t : E →L[ℂ] E) = NormedSpace.exp (Complex.I • ((t : ℂ) • T.A k)) := by p2m_exact_reverting @P2MW.S_RH_HilbertPolya_Tower_evolution_coe.solution
 
 end HilbertPolya
 

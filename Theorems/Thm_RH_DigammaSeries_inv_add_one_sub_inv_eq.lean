@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_inv_add_one_sub_inv_eq
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -34,7 +36,7 @@ open Filter Topology Finset Nat Complex
 /-- The summand of the digamma series, in closed form. -/
 @[blueprint "thm:digammaseries-inv-add-one-sub-inv-eq"]
 lemma inv_add_one_sub_inv_eq {z : ℂ} {m : ℕ} (hzm : z + m ≠ 0) :
-    ((m : ℂ) + 1)⁻¹ - (z + m)⁻¹ = (z - 1) * (((m : ℂ) + 1) * (z + m))⁻¹ := by sorry
+    ((m : ℂ) + 1)⁻¹ - (z + m)⁻¹ = (z - 1) * (((m : ℂ) + 1) * (z + m))⁻¹ := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_inv_add_one_sub_inv_eq.solution
 
 /-! ## The complex logarithmic Gamma sequence -/
 

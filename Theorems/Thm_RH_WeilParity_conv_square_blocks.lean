@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_conv_square_blocks
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -38,7 +40,7 @@ namespace WeilParity
 theorem conv_square_blocks {ge go : ℝ → ℝ} (he : Continuous ge) (hec : HasCompactSupport ge)
     (ho : Continuous go) (hoc : HasCompactSupport go) (u : ℝ) :
     conv (fun y => ge y + go y) (fun y => ge y + go y) u =
-      (conv ge ge u + conv go go u) + (conv ge go u + conv go ge u) := by sorry
+      (conv ge ge u + conv go go u) + (conv ge go u + conv go ge u) := by p2m_exact_reverting @P2MW.S_RH_WeilParity_conv_square_blocks.solution
 
 /-! ## The parity partition function `Z = g + z·h` has `h = 0` -/
 

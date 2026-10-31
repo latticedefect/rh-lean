@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DualCancel_sum_mul_char_eq_zero_of_antisymm
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -52,7 +54,7 @@ variable {G : Type*} [AddCommGroup G] [Fintype G]
 character: `Σ_x c(x) χ(x) = 0`. -/
 @[blueprint "thm:dualcancel-sum-mul-char-eq-zero-of-antisymm"]
 theorem sum_mul_char_eq_zero_of_antisymm (c : G → ℂ) (hB : ∀ g, B c (-g) = -B c g)
-    (χ : AddChar G ℂ) (hχ : ∀ g, χ (-g) = χ g) : ∑ x, c x * χ x = 0 := by sorry
+    (χ : AddChar G ℂ) (hχ : ∀ g, χ (-g) = χ g) : ∑ x, c x * χ x = 0 := by p2m_exact_reverting @P2MW.S_RH_DualCancel_sum_mul_char_eq_zero_of_antisymm.solution
 
 /-! ## The complex characters cancel -/
 

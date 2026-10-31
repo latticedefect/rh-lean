@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_DigammaSeries_cauchySeq_logGammaSeq
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -40,7 +42,7 @@ open Filter Topology Finset Nat Complex
 
 /-- For `0 < z.re`, the sequence `logGammaSeq z` is Cauchy. -/
 @[blueprint "thm:digammaseries-cauchyseq-loggammaseq"]
-lemma cauchySeq_logGammaSeq {z : ℂ} (hz : 0 < z.re) : CauchySeq (logGammaSeq z) := by sorry
+lemma cauchySeq_logGammaSeq {z : ℂ} (hz : 0 < z.re) : CauchySeq (logGammaSeq z) := by p2m_exact_reverting @P2MW.S_RH_DigammaSeries_cauchySeq_logGammaSeq.solution
 
 /-! ## The series on the right half-plane -/
 

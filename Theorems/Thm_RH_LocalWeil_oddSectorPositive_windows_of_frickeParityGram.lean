@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_LocalWeil_oddSectorPositive_windows_of_frickeParityGram
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -81,7 +83,7 @@ of `L(η)` is `c` times the pencil form of a Fricke-odd vector, which is `≥ 0`
 @[blueprint "thm:localweil-oddsectorpositive-windows-of-frickeparitygram"]
 theorem oddSectorPositive_windows_of_frickeParityGram {T : StripTarget} (a' : ArithmeticFunction ℂ) (k : ℝ → ℝ)
     (F : RowFamily B T.toTarget) (ℓ N : ℕ) (hℓ : ℓ.Prime) (hℓp : Nat.Coprime ℓ p)
-    (h : FrickeParityGram B a' k F ℓ N) : OddWindowPositive (etaCoeff T) a' k N := by sorry
+    (h : FrickeParityGram B a' k F ℓ N) : OddWindowPositive (etaCoeff T) a' k N := by p2m_exact_reverting @P2MW.S_RH_LocalWeil_oddSectorPositive_windows_of_frickeParityGram.solution
 
 end Orbit
 

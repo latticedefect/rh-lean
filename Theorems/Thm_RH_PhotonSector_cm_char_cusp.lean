@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_cm_char_cusp
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -68,7 +70,7 @@ theorem cm_char_cusp {G : Type*} [AddCommGroup G] [Fintype G] (ψ : AddChar G �
     (R : G → ℂ) :
     DualCancel.dualCoeff (fun x => ψ x) R = 0 ∧
       DualCancel.mainCoeff (fun x => ψ x) R = (Fintype.card G : ℂ) * ∑ g, ψ g * R g ∧
-      ∑ x, ψ x = 0 := by sorry
+      ∑ x, ψ x = 0 := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_cm_char_cusp.solution
 
 end PhotonSector
 

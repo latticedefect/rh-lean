@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_parity_nonvanishing
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -47,7 +49,7 @@ theorem parity_nonvanishing {ge go : ℝ → ℝ} (he : Continuous ge) (hec : Ha
     (hodd : ∀ u, go (-u) = -go u) {w : ℂ} (hw : ‖w‖ < 1)
     (hg : (((parityZ ge go 1 + parityZ ge go (-1)) / 2 : ℝ) : ℂ) ≠ 0) :
     (((parityZ ge go 1 + parityZ ge go (-1)) / 2 : ℝ) : ℂ) +
-      w * (((parityZ ge go 1 - parityZ ge go (-1)) / 2 : ℝ) : ℂ) ≠ 0 := by sorry
+      w * (((parityZ ge go 1 - parityZ ge go (-1)) / 2 : ℝ) : ℂ) ≠ 0 := by p2m_exact_reverting @P2MW.S_RH_WeilParity_parity_nonvanishing.solution
 
 /-! ## What is left: the two sectors -/
 

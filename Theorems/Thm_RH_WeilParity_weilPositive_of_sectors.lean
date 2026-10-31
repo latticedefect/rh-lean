@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_weilPositive_of_sectors
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -39,7 +41,7 @@ namespace WeilParity
 test functions). -/
 @[blueprint "thm:weilparity-weilpositive-of-sectors"]
 theorem weilPositive_of_sectors (harch : ∀ g : ℝ → ℝ, IsTest g → ArchIntegrable (conv g g))
-    (heven : EvenSectorPositive) (hodd : OddSectorPositive) : WeilPositive := by sorry
+    (heven : EvenSectorPositive) (hodd : OddSectorPositive) : WeilPositive := by p2m_exact_reverting @P2MW.S_RH_WeilParity_weilPositive_of_sectors.solution
 
 end WeilParity
 

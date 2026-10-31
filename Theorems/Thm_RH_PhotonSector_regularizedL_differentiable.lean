@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_regularizedL_differentiable
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -67,7 +69,7 @@ namespace PhotonSector
 `DirichletCharacter.differentiable_LFunction` for `χ₋₃ ≠ 1`, and the removable singularity theorem
 `Complex.differentiableOn_compl_singleton_and_continuousAt_iff`). -/
 @[blueprint "thm:photonsector-regularizedl-differentiable"]
-theorem regularizedL_differentiable : Differentiable ℂ regularizedL := by sorry
+theorem regularizedL_differentiable : Differentiable ℂ regularizedL := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_regularizedL_differentiable.solution
 
 end PhotonSector
 

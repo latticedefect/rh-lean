@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_WeilParity_primeSummable
 import Definitions.Def_RH_WeilParity_Weil
 import Definitions.Def_RH_WeilParity_Conv
 import Definitions.Def_RH_WeilParity_ParityZ
@@ -48,7 +50,7 @@ namespace WeilParity
 /-- For compactly supported `f` the prime sum is finite, hence summable. -/
 @[blueprint "thm:weilparity-primesummable"]
 theorem primeSummable {f : ℝ → ℝ} (hfc : HasCompactSupport f) :
-    Summable fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n * (f (Real.log n) + f (-Real.log n)) := by sorry
+    Summable fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n * (f (Real.log n) + f (-Real.log n)) := by p2m_exact_reverting @P2MW.S_RH_WeilParity_primeSummable.solution
 
 end WeilParity
 

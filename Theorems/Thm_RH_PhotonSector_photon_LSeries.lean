@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonSector_photon_LSeries
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -68,7 +70,7 @@ namespace PhotonSector
 Hecke eigenvalues `σ₁(n)`, and `Σ σ₁(n) n^{−s} = ζ(s) ζ(s−1)` on `Re s > 2`. -/
 @[blueprint "thm:photonsector-photon-lseries"]
 theorem photon_LSeries {s : ℂ} (hs : 2 < s.re) :
-    LSeries (fun n => ((sigma 1 n : ℕ) : ℂ)) s = riemannZeta s * riemannZeta (s - 1) := by sorry
+    LSeries (fun n => ((sigma 1 n : ℕ) : ℂ)) s = riemannZeta s * riemannZeta (s - 1) := by p2m_exact_reverting @P2MW.S_RH_PhotonSector_photon_LSeries.solution
 
 end PhotonSector
 

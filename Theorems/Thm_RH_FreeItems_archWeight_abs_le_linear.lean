@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_FreeItems_archWeight_abs_le_linear
 import Definitions.Def_RH_Target
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMWindow_Level
@@ -63,7 +65,7 @@ open WeilParity
 /-- **The linear envelope** `|Re ψ(¼ + ir/2)| ≤ K (1 + |r|)`. -/
 @[blueprint "thm:freeitems-archweight-abs-le-linear"]
 lemma archWeight_abs_le_linear (r : ℝ) :
-    |archWeight r| ≤ (60 + |Real.eulerMascheroniConstant|) * (1 + |r|) := by sorry
+    |archWeight r| ≤ (60 + |Real.eulerMascheroniConstant|) * (1 + |r|) := by p2m_exact_reverting @P2MW.S_RH_FreeItems_archWeight_abs_le_linear.solution
 
 end Arch
 

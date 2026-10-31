@@ -5,6 +5,8 @@
 -- `import Mathlib` becomes the Mathlib modules the kept declarations' constants live in (filtered to 0df444a).
 -- Module docstring and `#print axioms` lines dropped. Do not edit; regenerate.
 import Architect
+import P2M.Util
+import Solutions.S_RH_PhotonRenorm_E_eq_photon_div_ward
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_PhotonSector_PhotonTower
@@ -42,7 +44,7 @@ polynomial `(1 − ℓ^{−s})(1 − ℓ^{1−s}) = 1 − (ℓ+1)T + ℓT²`, th
 `L_*(s) = L(η₀, s) · ∏_{ℓ = 2, 3} [ζ_ℓ(s) ζ_ℓ(s−1)]^{−1} / W_ℓ(s)`. -/
 @[blueprint "thm:photonrenorm-e-eq-photon-div-ward"]
 theorem E_eq_photon_div_ward {s : ℂ} (hs : 1 / 2 < s.re) (h2 : ward 0 2 s ≠ 0) (h3 : ward 1 3 s ≠ 0) :
-    E s = photonPoly 2 s / ward 0 2 s * (photonPoly 3 s / ward 1 3 s) := by sorry
+    E s = photonPoly 2 s / ward 0 2 s * (photonPoly 3 s / ward 1 3 s) := by p2m_exact_reverting @P2MW.S_RH_PhotonRenorm_E_eq_photon_div_ward.solution
 
 end PhotonRenorm
 
