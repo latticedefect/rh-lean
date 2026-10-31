@@ -618,7 +618,8 @@ semidefinite matrix `Q_n` of the form of Prop. 4.2 on `{-N_n,…,N_n}` with one-
 (i.e. `ξ_n` is the simple even ground state of the finite truncation after the shift by `λ_n`).
 If `ĝ` is not identically zero on either open half-plane, then every zero of `ĝ` is real.
 The hypothesis "`∃` such `Q_n, ξ_n` with `ξ_n → g`" is exactly what the paper's min-max argument
-(§6 of the paper, Steps 1-7) produces from the simple isolated ground state; see `approx_step`. -/
+(§6 of the paper, Steps 1-7) produces from the simple isolated ground state; the coefficient-picture
+version of that step is `approx_step` below (L¹ version kept here for the function picture). -/
 theorem theorem_6_1_of_approx (N : ℕ → ℕ) (Q : ∀ n, Matrix (Idx (N n)) (Idx (N n)) ℝ)
     (a b : ∀ n, Idx (N n) → ℝ) (hform : ∀ n, IsTrigForm (N n) (Q n) (a n) (b n))
     (hQ : ∀ n, (Q n).PosSemidef) (ξ : ∀ n, Idx (N n) → ℝ) (hξ : ∀ n, Q n *ᵥ ξ n = 0)
@@ -672,60 +673,586 @@ theorem limit_critical_line (N : ℕ → ℕ) (ξ : ∀ n, Idx (N n) → ℝ)
       linarith)
     hconv s hs
 
-/-! ## Theorem 6.1, reduced to one named lemma (`approx_step`) -/
+/-! ## Finite Rayleigh--Ritz (steps 4-6 of the proof of Theorem 6.1) -/
 
-/-- The quadratic form of a bi-infinite matrix `q` on finitely supported sequences. -/
-def qform (q : ℤ → ℤ → ℝ) (u : ℤ →₀ ℝ) : ℝ := u.sum fun m a => u.sum fun n b => a * q m n * b
+/-- Spectral coordinates: a real-orthonormal eigenbasis as plain functions. -/
+theorem spec_coords (A : Matrix ι ι ℝ) (hH : A.IsHermitian) :
+    ∃ (e : ι → ι → ℝ) (μ : ι → ℝ),
+      (∀ i j, e i ⬝ᵥ e j = if i = j then 1 else 0) ∧
+      (∀ i, A *ᵥ e i = μ i • e i) ∧
+      (∀ v : ι → ℝ, v = ∑ i, (e i ⬝ᵥ v) • e i) := by
+  refine ⟨fun i => (hH.eigenvectorBasis i).ofLp, hH.eigenvalues, ?_, ?_, ?_⟩
+  · intro i j
+    have h := (hH.eigenvectorBasis.orthonormal).2
+    have := orthonormal_iff_ite.mp hH.eigenvectorBasis.orthonormal i j
+    rw [EuclideanSpace.inner_eq_star_dotProduct] at this
+    simpa [dotProduct_comm] using this
+  · intro i
+    exact hH.mulVec_eigenvectorBasis i
+  · intro v
+    have h := hH.eigenvectorBasis.sum_repr' (WithLp.toLp 2 v)
+    funext j
+    have h2 := congrArg (fun w : EuclideanSpace ℝ ι => w.ofLp j) h
+    simp only [PiLp.add_apply, WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply,
+      Pi.smul_apply, smul_eq_mul, EuclideanSpace.inner_eq_star_dotProduct] at h2
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    rw [← h2]
+    simp [dotProduct_comm]
 
-/-- `‖u‖²` on finitely supported sequences. -/
-def nsq (u : ℤ →₀ ℝ) : ℝ := u.sum fun _ a => a ^ 2
+section coords
+variable (A : Matrix ι ι ℝ) (e : ι → ι → ℝ) (μ : ι → ℝ)
+  (horth : ∀ i j, e i ⬝ᵥ e j = if i = j then 1 else 0)
+  (heig : ∀ i, A *ᵥ e i = μ i • e i)
+  (hcomp : ∀ v : ι → ℝ, v = ∑ i, (e i ⬝ᵥ v) • e i)
+include hcomp
+
+theorem dot_expand (v w : ι → ℝ) : v ⬝ᵥ w = ∑ i, (e i ⬝ᵥ v) * (e i ⬝ᵥ w) := by
+  conv_lhs => rw [hcomp v]
+  rw [sum_dotProduct]
+  simp only [smul_dotProduct, smul_eq_mul]
+
+include horth heig
+
+theorem coord_Av (v : ι → ℝ) (j : ι) : e j ⬝ᵥ A *ᵥ v = μ j * (e j ⬝ᵥ v) := by
+  have h1 : A *ᵥ v = ∑ i, ((e i ⬝ᵥ v) * μ i) • e i := by
+    conv_lhs => rw [hcomp v]
+    rw [Matrix.mulVec_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Matrix.mulVec_smul, heig i, smul_smul]
+  rw [h1, dotProduct_sum]
+  simp only [dotProduct_smul, smul_eq_mul, horth]
+  simp [Finset.sum_ite_eq']
+  ring
+
+theorem quad_expand (v : ι → ℝ) : v ⬝ᵥ A *ᵥ v = ∑ i, μ i * (e i ⬝ᵥ v) ^ 2 := by
+  rw [dot_expand e hcomp]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [coord_Av A e μ horth heig hcomp]; ring
+
+end coords
+
+/-- **Finite Rayleigh--Ritz / min-max step** (paper §6, Steps 4-6).  If `A ≥ lam`, `A ≥ lam + δ` on the
+hyperplane `w^⊥`, and a unit trial vector `u` has `u·Au < lam + ε ≤ lam + δ`, then the lowest eigenvalue
+`lam'` of `A` is simple, lies in `[lam, lam+ε)`, and its unit eigenvector `f` (sign chosen with `u·f ≥ 0`)
+satisfies `δ (1 - (u·f)²) < ε`. -/
+theorem rayleigh_ritz (A : Matrix ι ι ℝ) (hH : A.IsHermitian) (lam δ ε : ℝ) (hε : 0 < ε)
+    (hεδ : ε ≤ δ) (w : ι → ℝ)
+    (ha : ∀ v : ι → ℝ, lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v)
+    (hb : ∀ v : ι → ℝ, v ⬝ᵥ w = 0 → (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v)
+    (u : ι → ℝ) (hu1 : u ⬝ᵥ u = 1) (huA : u ⬝ᵥ A *ᵥ u < lam + ε) :
+    ∃ (lam' : ℝ) (f : ι → ℝ), f ⬝ᵥ f = 1 ∧ A *ᵥ f = lam' • f ∧ lam ≤ lam' ∧ lam' < lam + ε ∧
+      (∀ v : ι → ℝ, lam' * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v) ∧
+      (∀ v : ι → ℝ, A *ᵥ v = lam' • v → ∃ c : ℝ, v = c • f) ∧
+      0 ≤ u ⬝ᵥ f ∧ (u ⬝ᵥ f) ^ 2 ≤ 1 ∧ δ * (1 - (u ⬝ᵥ f) ^ 2) < ε := by
+  obtain ⟨e, μ, horth, heig, hcomp⟩ := spec_coords A hH
+  haveI : Nonempty ι := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    simp at hu1
+  obtain ⟨i0, -, hi0⟩ := Finset.exists_min_image (Finset.univ : Finset ι) μ Finset.univ_nonempty
+  have hee : ∀ i, e i ⬝ᵥ e i = 1 := fun i => by simp [horth]
+  have hμ : ∀ v : ι → ℝ, μ i0 * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v := fun v => by
+    rw [quad_expand A e μ horth heig hcomp, dot_expand e hcomp, Finset.mul_sum]
+    exact Finset.sum_le_sum fun j _ => by
+      have := hi0 j (Finset.mem_univ j)
+      nlinarith [sq_nonneg (e j ⬝ᵥ v)]
+  have hEe : e i0 ⬝ᵥ A *ᵥ e i0 = μ i0 := by rw [heig, dotProduct_smul, hee]; simp
+  have hlam1 : lam ≤ μ i0 := by
+    have := ha (e i0)
+    rw [hEe, hee] at this; linarith
+  have hu2 : μ i0 ≤ u ⬝ᵥ A *ᵥ u := by
+    have := hμ u; rwa [hu1, mul_one] at this
+  have hlam2 : μ i0 < lam + ε := lt_of_le_of_lt hu2 huA
+  have hgap : ∀ i, i ≠ i0 → lam + δ ≤ μ i := by
+    intro i hne
+    by_contra hlt
+    push_neg at hlt
+    have hi0lt : μ i0 < lam + δ := by linarith
+    by_cases hp : e i0 ⬝ᵥ w = 0
+    · have := hb (e i0) hp
+      rw [hEe, hee] at this; linarith
+    · set p := e i0 ⬝ᵥ w with hpdef
+      set q := e i ⬝ᵥ w with hqdef
+      set y : ι → ℝ := q • e i0 - p • e i with hy
+      have hyw : y ⬝ᵥ w = 0 := by
+        simp only [hy, sub_dotProduct, smul_dotProduct, smul_eq_mul]; ring
+      have hne' : i0 ≠ i := fun h => hne h.symm
+      have hyy : y ⬝ᵥ y = q ^ 2 + p ^ 2 := by
+        simp only [hy, dotProduct_sub, sub_dotProduct, dotProduct_smul, smul_dotProduct, horth, hne, hne',
+          if_true, if_false, smul_eq_mul]
+        simp [hee]; ring
+      have hyA : y ⬝ᵥ A *ᵥ y = q ^ 2 * μ i0 + p ^ 2 * μ i := by
+        simp only [hy, Matrix.mulVec_sub, Matrix.mulVec_smul, heig, dotProduct_sub, sub_dotProduct,
+          dotProduct_smul, smul_dotProduct, horth, hne, hne', if_true, if_false, smul_eq_mul]
+        simp [hee]; ring
+      have := hb y hyw
+      rw [hyy, hyA] at this
+      have hp2 : 0 < p ^ 2 := by positivity
+      nlinarith [sq_nonneg q]
+  -- simplicity
+  have hsimple : ∀ v : ι → ℝ, A *ᵥ v = μ i0 • v → ∃ c : ℝ, v = c • e i0 := by
+    intro v hv
+    refine ⟨e i0 ⬝ᵥ v, ?_⟩
+    have hz : ∀ j, j ≠ i0 → e j ⬝ᵥ v = 0 := by
+      intro j hj
+      have h1 := coord_Av A e μ horth heig hcomp v j
+      rw [hv, dotProduct_smul, smul_eq_mul] at h1
+      have h2 := hgap j hj
+      have : (μ j - μ i0) * (e j ⬝ᵥ v) = 0 := by linarith
+      rcases mul_eq_zero.mp this with h | h
+      · linarith
+      · exact h
+    conv_lhs => rw [hcomp v]
+    rw [Finset.sum_eq_single i0 (fun j _ hj => by rw [hz j hj, zero_smul]) (by simp)]
+  -- coordinate estimates
+  have hsum : ∑ j, (e j ⬝ᵥ u) ^ 2 = 1 := by
+    have := dot_expand e hcomp u u
+    rw [hu1] at this
+    simpa [sq] using this.symm
+  have hc2 : (e i0 ⬝ᵥ u) ^ 2 ≤ 1 := by
+    rw [← hsum]
+    exact Finset.single_le_sum (f := fun j => (e j ⬝ᵥ u) ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i0)
+  have hbeta : δ * (1 - (e i0 ⬝ᵥ u) ^ 2) < ε := by
+    have hq := quad_expand A e μ horth heig hcomp u
+    have hle : ∑ j, ((lam + δ) * (e j ⬝ᵥ u) ^ 2 - δ * (if j = i0 then (e j ⬝ᵥ u) ^ 2 else 0))
+        ≤ ∑ j, μ j * (e j ⬝ᵥ u) ^ 2 := by
+      refine Finset.sum_le_sum fun j _ => ?_
+      by_cases hj : j = i0
+      · subst hj; simp only [if_true]; nlinarith [sq_nonneg (e j ⬝ᵥ u)]
+      · simp only [hj, if_false, mul_zero, sub_zero]
+        nlinarith [hgap j hj, sq_nonneg (e j ⬝ᵥ u)]
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hsum] at hle
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at hle
+    rw [← hq] at hle
+    nlinarith
+  -- sign choice
+  obtain ⟨σ, hσ, hσ2⟩ : ∃ σ : ℝ, σ * σ = 1 ∧ 0 ≤ σ * (u ⬝ᵥ e i0) := by
+    by_cases h : 0 ≤ u ⬝ᵥ e i0
+    · exact ⟨1, by norm_num, by simpa using h⟩
+    · exact ⟨-1, by norm_num, by push_neg at h; nlinarith⟩
+  have hcu : u ⬝ᵥ e i0 = e i0 ⬝ᵥ u := dotProduct_comm _ _
+  refine ⟨μ i0, σ • e i0, ?_, ?_, hlam1, hlam2, hμ, ?_, ?_, ?_, ?_⟩
+  · simp only [smul_dotProduct, dotProduct_smul, hee, smul_eq_mul]; nlinarith
+  · rw [Matrix.mulVec_smul, heig, smul_comm]
+  · intro v hv
+    obtain ⟨c, hc⟩ := hsimple v hv
+    refine ⟨σ * c, ?_⟩
+    rw [hc, smul_smul]
+    congr 1
+    linear_combination (-c) * hσ
+  · simpa [dotProduct_smul] using hσ2
+  · have : (u ⬝ᵥ σ • e i0) ^ 2 = (e i0 ⬝ᵥ u) ^ 2 := by
+      rw [dotProduct_smul, smul_eq_mul, hcu]; nlinarith [sq_nonneg (e i0 ⬝ᵥ u)]
+    rw [this]; exact hc2
+  · have : (u ⬝ᵥ σ • e i0) ^ 2 = (e i0 ⬝ᵥ u) ^ 2 := by
+      rw [dotProduct_smul, smul_eq_mul, hcu]; nlinarith [sq_nonneg (e i0 ⬝ᵥ u)]
+    rw [this]; exact hbeta
+
+
+
+/-! ## Series form of the transform; ℓ² convergence -/
+
+/-- The kernel `h_z(k) = (e^{-iz} - 1)/(i(2πk - z))`, i.e. `∫₀¹ e^{2πikt} e^{-izt} dt`. -/
+noncomputable def hk (z : ℂ) (k : ℤ) : ℂ :=
+  (Complex.exp (-(Complex.I * z)) - 1) / (Complex.I * (2 * Real.pi * (k : ℂ) - z))
+
+/-- The Fourier transform on `[0,1]` of the `L²` function with coefficient sequence `ξ ∈ ℓ²(ℤ)`. -/
+noncomputable def ftl2 (ξ : ℤ → ℝ) (z : ℂ) : ℂ := ∑' k : ℤ, (ξ k : ℂ) * hk z k
+
+theorem summable_inv_one_add_sq : Summable (fun k : ℤ => 1 / (1 + (k : ℝ) ^ 2)) := by
+  have h := (Real.summable_one_div_int_pow (p := 2)).mpr (by norm_num)
+  refine Summable.of_norm_bounded_eventually h ?_
+  have : ∀ᶠ k : ℤ in cofinite, k ≠ 0 := by
+    simpa using (Set.finite_singleton (0:ℤ)).compl_mem_cofinite
+  filter_upwards [this] with k hk
+  have hk2 : (0:ℝ) < (k:ℝ) ^ 2 := by positivity
+  rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  exact one_div_le_one_div_of_le hk2 (by linarith)
+
+theorem hk_sq_bound (y₀ R : ℝ) (hy : 0 < y₀) (z : ℂ) (hz1 : y₀ ≤ |z.im|) (hz2 : ‖z‖ ≤ R) (k : ℤ) :
+    ‖hk z k‖ ^ 2 ≤ ((Real.exp R + 1) ^ 2 * (1 / y₀ ^ 2 + 1 / (2 * Real.pi ^ 2) +
+        R ^ 2 / (2 * Real.pi ^ 2 * y₀ ^ 2))) * (1 / (1 + (k : ℝ) ^ 2)) := by
+  set D : ℝ := ‖Complex.I * (2 * Real.pi * (k : ℂ) - z)‖ ^ 2 with hD
+  have hDeq : D = (2 * Real.pi * k - z.re) ^ 2 + z.im ^ 2 := by
+    rw [hD, norm_mul, Complex.norm_I, one_mul, Complex.sq_norm, Complex.normSq_apply]
+    simp; ring
+  have hDy : y₀ ^ 2 ≤ D := by
+    rw [hDeq]
+    have : y₀ ^ 2 ≤ z.im ^ 2 := by
+      rw [← sq_abs z.im]; exact pow_le_pow_left₀ hy.le hz1 2
+    nlinarith [sq_nonneg (2 * Real.pi * k - z.re)]
+  have hDpos : 0 < D := lt_of_lt_of_le (by positivity) hDy
+  have hE : ‖Complex.exp (-(Complex.I * z)) - 1‖ ≤ Real.exp R + 1 := by
+    refine (norm_sub_le _ _).trans ?_
+    rw [Complex.norm_exp, norm_one]
+    have h1 : (-(Complex.I * z)).re = z.im := by simp
+    rw [h1]
+    have : z.im ≤ R := (le_abs_self _).trans ((Complex.abs_im_le_norm z).trans hz2)
+    linarith [Real.exp_le_exp.mpr this]
+  have hk1 : ‖hk z k‖ ^ 2 = ‖Complex.exp (-(Complex.I * z)) - 1‖ ^ 2 / D := by
+    unfold hk; rw [norm_div, div_pow]
+  -- 1 + k² ≤ C * D
+  have hx2 : z.re ^ 2 ≤ R ^ 2 := by
+    have : |z.re| ≤ R := (Complex.abs_re_le_norm z).trans hz2
+    nlinarith [sq_abs z.re, abs_nonneg z.re]
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have hk2 : (k : ℝ) ^ 2 ≤ D / (2 * Real.pi ^ 2) + R ^ 2 / (2 * Real.pi ^ 2) := by
+    rw [hDeq]
+    have : (2 * Real.pi * k) ^ 2 ≤ 2 * ((2 * Real.pi * k - z.re) ^ 2 + z.im ^ 2) + 2 * R ^ 2 := by
+      nlinarith [sq_nonneg (2 * Real.pi * k - 2 * z.re), sq_nonneg z.im]
+    have h2 : (2 * Real.pi * k) ^ 2 = 4 * Real.pi ^ 2 * (k:ℝ) ^ 2 := by ring
+    rw [h2] at this
+    rw [← add_div, le_div_iff₀ (by positivity)]
+    nlinarith
+  set C : ℝ := 1 / y₀ ^ 2 + 1 / (2 * Real.pi ^ 2) + R ^ 2 / (2 * Real.pi ^ 2 * y₀ ^ 2) with hC
+  have hkD : 1 + (k : ℝ) ^ 2 ≤ C * D := by
+    have h1 : 1 ≤ D / y₀ ^ 2 := by rw [le_div_iff₀ (by positivity)]; linarith
+    have h3 : R ^ 2 / (2 * Real.pi ^ 2) ≤ R ^ 2 / (2 * Real.pi ^ 2 * y₀ ^ 2) * D := by
+      rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
+      nlinarith [sq_nonneg R, mul_nonneg (sq_nonneg R) (sub_nonneg.mpr hDy), sq_nonneg Real.pi]
+    have h4 : C * D = D / y₀ ^ 2 + D / (2 * Real.pi ^ 2) + R ^ 2 / (2 * Real.pi ^ 2 * y₀ ^ 2) * D := by
+      rw [hC]; ring
+    rw [h4]; linarith
+  rw [hk1]
+  have hCpos : 0 < C := by rw [hC]; positivity
+  calc ‖Complex.exp (-(Complex.I * z)) - 1‖ ^ 2 / D
+      ≤ (Real.exp R + 1) ^ 2 / D := by
+        gcongr
+    _ ≤ (Real.exp R + 1) ^ 2 * (C * (1 / (1 + (k : ℝ) ^ 2))) := by
+        rw [div_eq_mul_one_div]
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        have h0 : 0 < 1 + (k : ℝ) ^ 2 := by positivity
+        rw [div_le_iff₀ hDpos, show C * (1 / (1 + (k : ℝ) ^ 2)) * D = (C * D) / (1 + (k : ℝ) ^ 2) by ring,
+          le_div_iff₀ h0]
+        linarith
+    _ = _ := by ring
+
+theorem summable_mul_bound (d : ℤ → ℝ) (h : ℤ → ℂ) (B : ℝ)
+    (hh : ∀ k, ‖h k‖ ^ 2 ≤ B * (1 / (1 + (k : ℝ) ^ 2))) (hd : Summable fun k => d k ^ 2)
+    (t : ℝ) (ht : 0 < t) :
+    Summable (fun k => ‖(d k : ℂ) * h k‖) ∧
+    ‖∑' k, (d k : ℂ) * h k‖ ≤
+      t / 2 * ∑' k, d k ^ 2 + B * (∑' k : ℤ, 1 / (1 + (k : ℝ) ^ 2)) / (2 * t) := by
+  have hS := summable_inv_one_add_sq
+  have hg : Summable fun k : ℤ => t / 2 * d k ^ 2 + (B * (1 / (1 + (k : ℝ) ^ 2))) / (2 * t) :=
+    (hd.mul_left _).add ((hS.mul_left B).div_const _)
+  have hpt : ∀ k, ‖(d k : ℂ) * h k‖ ≤ t / 2 * d k ^ 2 + (B * (1 / (1 + (k : ℝ) ^ 2))) / (2 * t) := by
+    intro k
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
+    have h1 := hh k
+    have h2 : |d k| * ‖h k‖ ≤ t / 2 * d k ^ 2 + ‖h k‖ ^ 2 / (2 * t) := by
+      have e : t / 2 * |d k| ^ 2 + ‖h k‖ ^ 2 / (2 * t) - |d k| * ‖h k‖
+          = (t * |d k| - ‖h k‖) ^ 2 / (2 * t) := by field_simp; ring
+      have : 0 ≤ (t * |d k| - ‖h k‖) ^ 2 / (2 * t) := by positivity
+      rw [sq_abs] at e
+      linarith
+    calc |d k| * ‖h k‖ ≤ t / 2 * d k ^ 2 + ‖h k‖ ^ 2 / (2 * t) := h2
+      _ ≤ _ := by gcongr
+  have hsum : Summable (fun k => ‖(d k : ℂ) * h k‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hpt hg
+  refine ⟨hsum, ?_⟩
+  calc ‖∑' k, (d k : ℂ) * h k‖ ≤ ∑' k, ‖(d k : ℂ) * h k‖ := norm_tsum_le_tsum_norm hsum
+    _ ≤ ∑' k : ℤ, (t / 2 * d k ^ 2 + (B * (1 / (1 + (k : ℝ) ^ 2))) / (2 * t)) :=
+        Summable.tsum_le_tsum hpt hsum hg
+    _ = _ := by
+        rw [Summable.tsum_add (hd.mul_left _) ((hS.mul_left B).div_const _), tsum_mul_left,
+          tsum_div_const, tsum_mul_left]
+
+/-- **ℓ² convergence of coefficients gives locally uniform convergence of the transforms**
+on the (open) set `{Im z ≠ 0}`. -/
+theorem tendstoLocallyUniformlyOn_ftl2 (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (x : ℕ → ℤ → ℝ) (hx : ∀ n, Summable fun k => x n k ^ 2)
+    (hlim : Tendsto (fun n => ∑' k, (x n k - ξ k) ^ 2) atTop (𝓝 0)) :
+    TendstoLocallyUniformlyOn (fun n z => ∑' k, (x n k : ℂ) * hk z k) (ftl2 ξ) atTop
+      {z : ℂ | z.im ≠ 0} := by
+  have hopen : IsOpen {z : ℂ | z.im ≠ 0} := isOpen_ne_fun Complex.continuous_im continuous_const
+  rw [tendstoLocallyUniformlyOn_iff_forall_isCompact hopen]
+  intro K hKS hK
+  rw [Metric.tendstoUniformlyOn_iff]
+  intro ε hε
+  rcases K.eq_empty_or_nonempty with rfl | hne
+  · exact Eventually.of_forall fun n z hz => absurd hz (Set.notMem_empty z)
+  obtain ⟨z0, hz0K, hz0min⟩ := hK.exists_isMinOn hne (continuous_abs.comp Complex.continuous_im).continuousOn
+  have hy0 : 0 < |z0.im| := abs_pos.mpr (hKS hz0K)
+  obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
+  set B : ℝ := (Real.exp R + 1) ^ 2 * (1 / |z0.im| ^ 2 + 1 / (2 * Real.pi ^ 2) +
+        R ^ 2 / (2 * Real.pi ^ 2 * |z0.im| ^ 2)) with hB
+  set S0 : ℝ := ∑' k : ℤ, 1 / (1 + (k : ℝ) ^ 2) with hS0
+  have hBpos : 0 < B := by rw [hB]; positivity
+  have hS0pos : 0 < S0 := by
+    rw [hS0]
+    exact summable_inv_one_add_sq.tsum_pos (fun k => by positivity) 0 (by positivity)
+  have hbd : ∀ z ∈ K, ∀ k, ‖hk z k‖ ^ 2 ≤ B * (1 / (1 + (k : ℝ) ^ 2)) := fun z hz k =>
+    hk_sq_bound |z0.im| R hy0 z (hz0min hz) (hR z hz) k
+  -- choose t
+  set t : ℝ := B * S0 / ε with ht
+  have htpos : 0 < t := by positivity
+  have hsmall := (Metric.tendsto_nhds.mp hlim) (ε / t) (by positivity)
+  filter_upwards [hsmall] with n hn z hz
+  have hd1 : Summable fun k => (x n k - ξ k) ^ 2 := by
+    refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_)
+      (((hx n).mul_left 2).add (hξ.mul_left 2))
+    nlinarith [sq_nonneg (x n k + ξ k)]
+  have h1 := summable_mul_bound (fun k => x n k - ξ k) (hk z) B (hbd z hz) hd1 t htpos
+  have h2 := summable_mul_bound (x n) (hk z) B (hbd z hz) (hx n) t htpos
+  have h3 := summable_mul_bound ξ (hk z) B (hbd z hz) hξ t htpos
+  have hdiff : (∑' k, (x n k : ℂ) * hk z k) - ftl2 ξ z = ∑' k, ((x n k - ξ k : ℝ) : ℂ) * hk z k := by
+    unfold ftl2
+    rw [← Summable.tsum_sub h2.1.of_norm h3.1.of_norm]
+    exact tsum_congr fun k => by push_cast; ring
+  rw [dist_comm, dist_eq_norm, hdiff]
+  refine lt_of_le_of_lt h1.2 ?_
+  have hDn : ∑' k, (x n k - ξ k) ^ 2 < ε / t := by
+    rwa [Real.dist_eq, sub_zero, abs_of_nonneg (tsum_nonneg fun _ => sq_nonneg _)] at hn
+  have : t / 2 * ∑' k, (x n k - ξ k) ^ 2 < ε / 2 := by
+    calc t / 2 * ∑' k, (x n k - ξ k) ^ 2 < t / 2 * (ε / t) := by gcongr
+      _ = ε / 2 := by field_simp
+  have h4 : B * S0 / (2 * t) = ε / 2 := by rw [ht]; field_simp
+  rw [← hS0, h4]; linarith
+
+
+/-! ## Parity of the transform of an even coefficient sequence -/
+
+theorem hk_neg (z : ℂ) (hz : z.im ≠ 0) (k : ℤ) :
+    hk (-z) k = Complex.exp (Complex.I * z) * hk z (-k) := by
+  have ha : (2 * Real.pi * (k : ℂ) + z) ≠ 0 := fun h => by
+    have := congrArg Complex.im h
+    simp at this
+    exact hz this
+  have hIa : Complex.I * (2 * Real.pi * (k : ℂ) + z) ≠ 0 := mul_ne_zero Complex.I_ne_zero ha
+  have d1 : Complex.I * (2 * Real.pi * (k : ℂ) - -z) = Complex.I * (2 * Real.pi * (k : ℂ) + z) := by ring
+  have d2 : Complex.I * (2 * Real.pi * ((-k : ℤ) : ℂ) - z) = -(Complex.I * (2 * Real.pi * (k : ℂ) + z)) := by
+    push_cast; ring
+  have e : Complex.exp (Complex.I * z) * Complex.exp (-(Complex.I * z)) = 1 := by
+    rw [← Complex.exp_add]; simp
+  have e2 : Complex.exp (-(Complex.I * -z)) = Complex.exp (Complex.I * z) := by
+    congr 1; ring
+  unfold hk
+  rw [e2, d1, d2]
+  field_simp
+  linear_combination (1 : ℂ) * e
+
+theorem ftl2_neg (ξ : ℤ → ℝ) (hev : ∀ k, ξ (-k) = ξ k) (z : ℂ) (hz : z.im ≠ 0) :
+    ftl2 ξ (-z) = Complex.exp (Complex.I * z) * ftl2 ξ z := by
+  unfold ftl2
+  rw [← tsum_mul_left]
+  have h1 : ∀ k : ℤ, (ξ k : ℂ) * hk (-z) k = Complex.exp (Complex.I * z) * ((ξ (-k) : ℂ) * hk z (-k)) := by
+    intro k
+    rw [hk_neg z hz k, hev k]; ring
+  simp only [h1]
+  rw [tsum_mul_left, tsum_mul_left]
+  congr 1
+  exact (Equiv.neg ℤ).tsum_eq (fun j => (ξ j : ℂ) * hk z j)
+
+
+/-! ## Abstract finite-dimensional lemmas -/
+
+theorem psd_sub_of_lower (A : Matrix ι ι ℝ) (hH : A.IsHermitian) (lam : ℝ)
+    (h : ∀ v : ι → ℝ, lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ A *ᵥ v) :
+    (A - lam • (1 : Matrix ι ι ℝ)).PosSemidef := by
+  rw [Matrix.posSemidef_iff_dotProduct_mulVec]
+  refine ⟨?_, ?_⟩
+  · unfold Matrix.IsHermitian
+    rw [Matrix.conjTranspose_sub, Matrix.conjTranspose_smul, Matrix.conjTranspose_one, hH.eq]
+    simp
+  · intro v
+    have := h v
+    simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, dotProduct_sub,
+      dotProduct_smul, smul_eq_mul, star_trivial]
+    linarith
+
+theorem mulVec_comp_involutive (A : Matrix ι ι ℝ) (σ : ι → ι) (hσ : Function.Involutive σ)
+    (hA : ∀ i j, A (σ i) (σ j) = A i j) (v : ι → ℝ) :
+    A *ᵥ (v ∘ σ) = (A *ᵥ v) ∘ σ := by
+  funext i
+  simp only [Function.comp, mulVec, dotProduct]
+  have h := Equiv.sum_comp hσ.toPerm (fun j => A (σ i) j * v j)
+  simp only [Function.Involutive.coe_toPerm] at h
+  rw [← h]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← hA i j]
+
+theorem sum_comp_invol (σ : ι → ι) (hσ : Function.Involutive σ) (g : ι → ℝ) :
+    ∑ i, g (σ i) = ∑ i, g i := by
+  have h := Equiv.sum_comp hσ.toPerm g
+  simpa using h
+
+theorem even_of_simple (A : Matrix ι ι ℝ) (σ : ι → ι) (hσ : Function.Involutive σ)
+    (hA : ∀ i j, A (σ i) (σ j) = A i j) (lam' : ℝ) (f : ι → ℝ) (hf1 : f ⬝ᵥ f = 1)
+    (hfe : A *ᵥ f = lam' • f) (hsimple : ∀ v : ι → ℝ, A *ᵥ v = lam' • v → ∃ c : ℝ, v = c • f)
+    (u : ι → ℝ) (hu : ∀ i, u (σ i) = u i) (δ ε c0 : ℝ) (hδ : 0 < δ) (hεδ : ε ≤ δ)
+    (hlt : δ * (1 - c0 ^ 2) < ε) (hc0 : u ⬝ᵥ f = c0) : ∀ i, f (σ i) = f i := by
+  have hfe' : A *ᵥ (f ∘ σ) = lam' • (f ∘ σ) := by
+    rw [mulVec_comp_involutive A σ hσ hA, hfe]; rfl
+  obtain ⟨c, hc⟩ := hsimple _ hfe'
+  have hc' : ∀ i, f (σ i) = c * f i := fun i => by
+    have := congrFun hc i
+    simpa using this
+  have hff : (f ∘ σ) ⬝ᵥ (f ∘ σ) = 1 := by
+    simp only [dotProduct, Function.comp]
+    rw [sum_comp_invol σ hσ (fun i => f i * f i)]
+    exact hf1
+  have hc2 : c ^ 2 = 1 := by
+    rw [hc, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, hf1] at hff
+    nlinarith
+  have huf : u ⬝ᵥ (f ∘ σ) = u ⬝ᵥ f := by
+    simp only [dotProduct, Function.comp]
+    rw [← sum_comp_invol σ hσ (fun i => u i * f (σ i))]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hu, hσ i]
+  have hcc : c = 1 ∨ c = -1 := by
+    have : (c - 1) * (c + 1) = 0 := by nlinarith
+    rcases mul_eq_zero.mp this with h | h
+    · left; linarith
+    · right; linarith
+  rcases hcc with h | h
+  · intro i; rw [hc' i, h, one_mul]
+  · exfalso
+    rw [hc, h, dotProduct_smul, smul_eq_mul] at huf
+    have : c0 = 0 := by rw [← hc0]; linarith
+    rw [this] at hlt
+    linarith
+
+
+/-! ## Truncations of the bi-infinite form and the approximation step -/
+
+/-- The matrix of a bi-infinite form `q` has the special form of Prop. 4.1/4.2. -/
+structure SpecialQ (q : ℤ → ℤ → ℝ) (a b : ℤ → ℝ) : Prop where
+  diag : ∀ n, q n n = a n
+  off : ∀ m n, m ≠ n → q m n = (b m - b n) / ((m : ℝ) - (n : ℝ))
+  a_even : ∀ n, a (-n) = a n
+  b_odd : ∀ n, b (-n) = - b n
+
+theorem SpecialQ.symm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (m n : ℤ) :
+    q m n = q n m := by
+  by_cases h : m = n
+  · subst h; rfl
+  · rw [hq.off m n h, hq.off n m (Ne.symm h)]
+    have h1 : (m : ℝ) - n ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast h)
+    have h2 : (n : ℝ) - m ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast Ne.symm h)
+    field_simp
+    ring
+
+theorem SpecialQ.neg {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (m n : ℤ) :
+    q (-m) (-n) = q m n := by
+  by_cases h : m = n
+  · subst h; rw [hq.diag, hq.diag, hq.a_even]
+  · have h' : -m ≠ -n := fun h2 => h (neg_injective h2)
+    rw [hq.off _ _ h', hq.off m n h, hq.b_odd, hq.b_odd]
+    have h1 : (m : ℝ) - n ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast h)
+    push_cast
+    have h3 : -(m : ℝ) - -(n : ℝ) = -((m : ℝ) - n) := by ring
+    rw [h3]
+    field_simp
+    ring
 
 /-- The truncation `Q_N` of `q` to `{-N,…,N}` (the matrix of the restriction of the form to `E_N`). -/
 def trunc (q : ℤ → ℤ → ℝ) (N : ℕ) : Matrix (Idx N) (Idx N) ℝ := fun i j => q i.1 j.1
 
-theorem trunc_sub_isTrigForm (q : ℤ → ℤ → ℝ) (a b : ℤ → ℝ) (hdiag : ∀ n, q n n = a n)
-    (hoff : ∀ m n, m ≠ n → q m n = (b m - b n) / ((m : ℝ) - (n : ℝ)))
-    (ha : ∀ n, a (-n) = a n) (hb : ∀ n, b (-n) = - b n) (N : ℕ) (lam : ℝ) :
+theorem trunc_herm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) :
+    (trunc q N).IsHermitian := by
+  unfold Matrix.IsHermitian
+  ext i j
+  simp [Matrix.conjTranspose_apply, trunc, hq.symm]
+
+theorem trunc_neg {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) (i j : Idx N) :
+    trunc q N i.neg j.neg = trunc q N i j := by
+  simp only [trunc, Idx.neg]
+  exact hq.neg i.1 j.1
+
+theorem trunc_sub_isTrigForm {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (N : ℕ) (lam : ℝ) :
     IsTrigForm N (trunc q N - lam • (1 : Matrix (Idx N) (Idx N) ℝ))
       (fun i => a i.1 - lam) (fun i => b i.1) :=
-  { diag := fun i => by simp [trunc, hdiag]
+  { diag := fun i => by simp [trunc, hq.diag]
     off := fun i j hij => by
       have : i.1 ≠ j.1 := fun h => hij (Subtype.ext h)
-      simp [trunc, hoff _ _ this, Matrix.one_apply_ne hij]
-    a_even := fun i => by simp [Idx.neg, ha]
-    b_odd := fun i => by simp [Idx.neg, hb] }
+      simp [trunc, hq.off _ _ this, Matrix.one_apply_ne hij]
+    a_even := fun i => by simp [Idx.neg, hq.a_even]
+    b_odd := fun i => by simp [Idx.neg, hq.b_odd] }
 
-open MeasureTheory in
-/-- **The approximation step of the proof of Theorem 6.1 (paper §6, Steps 1-7).**  SORRY.
+/-- Extension by zero of a vector on `{-N,…,N}` to a sequence on `ℤ`. -/
+noncomputable def extZ {N : ℕ} (v : Idx N → ℝ) : ℤ → ℝ :=
+  fun k => if h : k ∈ Finset.Icc (-(N : ℤ)) N then v ⟨k, h⟩ else 0
 
-Data: a bi-infinite real matrix `q` of the form of Prop. 4.1/4.2 (`a` even, `b` odd), a unit vector
-`g ∈ L²[0,1]` with real even Fourier coefficients `ξ`, a number `lam` and a gap `δ > 0` such that
-* (H1) `𝔮 ≥ lam` on finitely supported sequences (lower bounded);
-* (H2) `𝔮 ≥ lam + δ` on the finitely supported sequences orthogonal to `ξ` (isolated + simple);
-* (H3) there are even finitely supported unit `u` with `‖u - ξ‖ < ε`, `𝔮(u) < lam + ε`
-  (trigonometric polynomials form a core, `ξ` is in the form domain).
-Conclusion: there are truncation sizes `N_n`, shifts `lam_n` and even vectors `ξ_n` such that
-`Q_{N_n} - lam_n` is positive semidefinite with one-dimensional kernel `ℝ ξ_n`, and the Fourier
-transforms of the trigonometric polynomials `ξ_n` converge locally uniformly to `ĝ`.
+theorem extZ_apply {N : ℕ} (v : Idx N → ℝ) (i : Idx N) : extZ v i.1 = v i := by
+  unfold extZ; rw [dif_pos i.2]
 
-Planned proof (not done): Courant--Fischer for the second eigenvalue of `Q_N` on `E_N` (using H2 on the
-codimension-one subspace `E_N ∩ ξ^⊥`), the convex-combination estimate `‖β‖² ≤ ε/δ`, uniqueness of the
-even ground state, then `ℓ²` convergence `⟹` `L¹` convergence of the polynomials (Parseval +
-Cauchy--Schwarz) `⟹` `tendstoLocallyUniformly_of_L1`. -/
-theorem approx_step (q : ℤ → ℤ → ℝ) (a b : ℤ → ℝ) (hdiag : ∀ n, q n n = a n)
-    (hoff : ∀ m n, m ≠ n → q m n = (b m - b n) / ((m : ℝ) - (n : ℝ)))
-    (ha : ∀ n, a (-n) = a n) (hb : ∀ n, b (-n) = - b n)
-    (lam δ : ℝ) (hδ : 0 < δ)
-    (g : ℝ → ℂ) (hg2 : MemLp g 2 (volume.restrict (Set.Icc (0:ℝ) 1)))
-    (hg1 : ∫ t in (0:ℝ)..1, ‖g t‖ ^ 2 = 1)
-    (ξ : ℤ → ℝ) (hξ : ∀ k : ℤ, ∫ t in (0:ℝ)..1, g t * Complex.exp (-(2 * Real.pi * Complex.I * (k : ℂ) * (t : ℂ)))
-        = (ξ k : ℂ))
-    (hev : ∀ k, ξ (-k) = ξ k)
-    (H1 : ∀ u : ℤ →₀ ℝ, lam * nsq u ≤ qform q u)
-    (H2 : ∀ u : ℤ →₀ ℝ, (u.sum fun k c => c * ξ k) = 0 → (lam + δ) * nsq u ≤ qform q u)
-    (H3 : ∀ ε : ℝ, 0 < ε → ∃ u : ℤ →₀ ℝ, (∀ k, u (-k) = u k) ∧ nsq u = 1 ∧
-      (u.sum fun k c => (c - ξ k) ^ 2) + (∑' k : ℤ, if k ∈ u.support then 0 else ξ k ^ 2) < ε ^ 2 ∧
-      qform q u < lam + ε) :
+theorem extZ_zero {N : ℕ} (v : Idx N → ℝ) (k : ℤ) (hk : k ∉ Finset.Icc (-(N : ℤ)) N) :
+    extZ v k = 0 := by
+  unfold extZ; rw [dif_neg hk]
+
+theorem tsum_extZ {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [T2Space M] (N : ℕ)
+    (φ : ℤ → M) (hφ : ∀ k ∉ Finset.Icc (-(N : ℤ)) N, φ k = 0) :
+    ∑' k, φ k = ∑ i : Idx N, φ i.1 := by
+  rw [tsum_eq_sum hφ]
+  exact (Finset.sum_coe_sort (Finset.Icc (-(N : ℤ)) N) φ).symm
+
+theorem summable_extZ_sq {N : ℕ} (v : Idx N → ℝ) : Summable fun k => (extZ v k) ^ 2 :=
+  summable_of_ne_finset_zero (s := Finset.Icc (-(N : ℤ)) N)
+    (fun k hk => by rw [extZ_zero v k hk]; simp)
+
+theorem summable_extZ_sub_sq {N : ℕ} (v w : Idx N → ℝ) :
+    Summable fun k => (extZ v k - extZ w k) ^ 2 :=
+  summable_of_ne_finset_zero (s := Finset.Icc (-(N : ℤ)) N)
+    (fun k hk => by rw [extZ_zero v k hk, extZ_zero w k hk]; simp)
+
+theorem tsum_extZ_sub_sq {N : ℕ} (f g : Idx N → ℝ) :
+    ∑' k, (extZ f k - extZ g k) ^ 2 = (f - g) ⬝ᵥ (f - g) := by
+  rw [tsum_extZ N _ (fun k hk => by simp [extZ_zero _ k hk])]
+  simp [extZ_apply, dotProduct, sq]
+
+theorem trigFT_extZ {N : ℕ} (f : Idx N → ℝ) (z : ℂ) (hz : z.im ≠ 0) :
+    trigFT (fun i : Idx N => i.1) f z = ∑' k, (extZ f k : ℂ) * hk z k := by
+  rw [trigFT_eq _ f z hz, tsum_extZ N _ (fun k hk' => by simp [extZ_zero f k hk'])]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp [extZ_apply, hk]
+
+/-- One step of the min-max argument: a trial vector produces the simple even ground state of `Q_N`. -/
+theorem ground_state_step {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ)
+    (hδ : 0 < δ) (ξ : ℤ → ℝ)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (N : ℕ) (ε : ℝ) (hε : 0 < ε) (hεδ : ε ≤ δ) (u : Idx N → ℝ) (hue : ∀ i, u i.neg = u i)
+    (hu1 : u ⬝ᵥ u = 1) (huA : u ⬝ᵥ trunc q N *ᵥ u < lam + ε) :
+    ∃ (lam' : ℝ) (f : Idx N → ℝ),
+      (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)).PosSemidef ∧
+      (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)) *ᵥ f = 0 ∧
+      (∀ v : Idx N → ℝ, (trunc q N - lam' • (1 : Matrix (Idx N) (Idx N) ℝ)) *ᵥ v = 0 →
+        ∃ c : ℝ, v = c • f) ∧
+      f ≠ 0 ∧ (∀ i, f i.neg = f i) ∧ (f - u) ⬝ᵥ (f - u) < 2 * ε / δ := by
+  obtain ⟨lam', f, hf1, hfe, -, -, hmin, hsimple, hc0, hc1, hbeta⟩ :=
+    rayleigh_ritz (trunc q N) (trunc_herm hq N) lam δ ε hε hεδ (fun i => ξ i.1) (H1 N)
+      (fun v hv => H2 N v hv) u hu1 huA
+  have hs1 : ∀ v : Idx N → ℝ, (lam' • (1 : Matrix (Idx N) (Idx N) ℝ)) *ᵥ v = lam' • v := fun v => by
+    rw [Matrix.smul_mulVec, Matrix.one_mulVec]
+  refine ⟨lam', f, psd_sub_of_lower _ (trunc_herm hq N) lam' hmin, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [Matrix.sub_mulVec, hs1, hfe]; simp
+  · intro v hv
+    apply hsimple
+    rw [Matrix.sub_mulVec, hs1] at hv
+    exact sub_eq_zero.mp hv
+  · intro h; rw [h] at hf1; simp at hf1
+  · exact even_of_simple (trunc q N) Idx.neg (fun i => Idx.neg_neg i) (trunc_neg hq N) lam' f hf1 hfe
+      hsimple u hue δ ε (u ⬝ᵥ f) hδ hεδ hbeta rfl
+  · have hexp : (f - u) ⬝ᵥ (f - u) = 2 - 2 * (u ⬝ᵥ f) := by
+      simp only [dotProduct_sub, sub_dotProduct, hf1, hu1, dotProduct_comm f u]; ring
+    have hle : u ⬝ᵥ f ≤ 1 := by nlinarith
+    have hlt : 1 - (u ⬝ᵥ f) ^ 2 < ε / δ := by rw [lt_div_iff₀ hδ]; linarith
+    rw [hexp, mul_div_assoc]
+    nlinarith
+
+/-- **The approximation step of Theorem 6.1** (paper §6, Steps 1-8), in coefficient language.
+The three hypotheses are (H1) `𝔮 ≥ lam` on every `E_N`, (H2) the gap `𝔮 ≥ lam + δ` on `E_N ∩ ξ^⊥`,
+(H3) even unit trial vectors `u` in `E_N` with `‖u - ξ‖₂ < ε` and `𝔮(u) < lam + ε`.
+Conclusion: finite even simple ground states of `Q_N - lam_N` whose transforms converge to `ftl2 ξ`. -/
+theorem approx_step {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ) (hδ : 0 < δ)
+    (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (extZ u k - ξ k) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc q N *ᵥ u < lam + ε) :
     ∃ (N : ℕ → ℕ) (lamN : ℕ → ℝ) (ξN : ∀ n, Idx (N n) → ℝ),
       (∀ n, (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)).PosSemidef) ∧
       (∀ n, (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)) *ᵥ ξN n = 0) ∧
@@ -733,35 +1260,88 @@ theorem approx_step (q : ℤ → ℤ → ℝ) (a b : ℤ → ℝ) (hdiag : ∀ n
         (trunc q (N n) - lamN n • (1 : Matrix (Idx (N n)) (Idx (N n)) ℝ)) *ᵥ v = 0 →
           ∃ c : ℝ, v = c • ξN n) ∧
       (∀ n, ξN n ≠ 0) ∧ (∀ n i, ξN n i.neg = ξN n i) ∧
-      TendstoLocallyUniformlyOn (fun n => trigFT (fun i : Idx (N n) => i.1) (ξN n)) (ftOn01 g)
-        atTop Set.univ := by
-  sorry
+      TendstoLocallyUniformlyOn (fun n => trigFT (fun i : Idx (N n) => i.1) (ξN n)) (ftl2 ξ)
+        atTop {z : ℂ | z.im ≠ 0} := by
+  set ε : ℕ → ℝ := fun n => δ / ((n : ℝ) + 1) with hεdef
+  have hεpos : ∀ n, 0 < ε n := fun n => by simp only [hεdef]; positivity
+  have hεδ : ∀ n, ε n ≤ δ := fun n => by
+    simp only [hεdef]
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith [(Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+  have hH3 := fun n => H3 (ε n) (hεpos n)
+  choose N0 u0 hue hu1 hdist huA using hH3
+  have hex := fun n => ground_state_step hq lam δ hδ ξ H1 H2 (N0 n) (ε n) (hεpos n) (hεδ n) (u0 n)
+    (hue n) (hu1 n) (huA n)
+  choose lamN fN hP hK0 hK hne hev hd using hex
+  refine ⟨N0, lamN, fN, hP, hK0, hK, hne, hev, ?_⟩
+  have hx : ∀ n, Summable fun k => (extZ (fN n) k) ^ 2 := fun n => summable_extZ_sq _
+  -- ℓ² estimate
+  have hbound : ∀ n, ∑' k, (extZ (fN n) k - ξ k) ^ 2 ≤ (4 + 2 * δ ^ 2) * (1 / ((n : ℝ) + 1)) := by
+    intro n
+    have hs1 := summable_extZ_sub_sq (fN n) (u0 n)
+    have hs2 : Summable fun k => (extZ (u0 n) k - ξ k) ^ 2 := by
+      refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_)
+        (((summable_extZ_sq (u0 n)).mul_left 2).add (hξ.mul_left 2))
+      nlinarith [sq_nonneg (extZ (u0 n) k + ξ k)]
+    have hs0 : Summable fun k => (extZ (fN n) k - ξ k) ^ 2 := by
+      refine Summable.of_nonneg_of_le (fun _ => sq_nonneg _) (fun k => ?_)
+        (((summable_extZ_sq (fN n)).mul_left 2).add (hξ.mul_left 2))
+      nlinarith [sq_nonneg (extZ (fN n) k + ξ k)]
+    have hpt : ∀ k, (extZ (fN n) k - ξ k) ^ 2 ≤
+        2 * (extZ (fN n) k - extZ (u0 n) k) ^ 2 + 2 * (extZ (u0 n) k - ξ k) ^ 2 := fun k => by
+      nlinarith [sq_nonneg (extZ (fN n) k - extZ (u0 n) k - (extZ (u0 n) k - ξ k))]
+    have h1 : ∑' k, (extZ (fN n) k - ξ k) ^ 2 ≤
+        2 * ∑' k, (extZ (fN n) k - extZ (u0 n) k) ^ 2 + 2 * ∑' k, (extZ (u0 n) k - ξ k) ^ 2 := by
+      rw [← tsum_mul_left, ← tsum_mul_left, ← Summable.tsum_add (hs1.mul_left 2) (hs2.mul_left 2)]
+      exact Summable.tsum_le_tsum hpt hs0 ((hs1.mul_left 2).add (hs2.mul_left 2))
+    rw [tsum_extZ_sub_sq] at h1
+    have h2 := hd n
+    have h3 := hdist n
+    have hε' : ε n = δ / ((n : ℝ) + 1) := rfl
+    have hn1 : (0:ℝ) < (n : ℝ) + 1 := by positivity
+    have h4 : 2 * ε n / δ = 2 / ((n : ℝ) + 1) := by rw [hε']; field_simp
+    have h5 : ε n ^ 2 ≤ δ ^ 2 * (1 / ((n : ℝ) + 1)) := by
+      rw [hε', div_pow, ← div_eq_mul_one_div]
+      have : (1:ℝ) ≤ ((n : ℝ) + 1) := by linarith [(Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+      exact div_le_div_of_nonneg_left (sq_nonneg δ) hn1 (by nlinarith)
+    rw [h4] at h2
+    calc _ ≤ _ := h1
+      _ ≤ 2 * (2 / ((n : ℝ) + 1)) + 2 * ε n ^ 2 := by linarith
+      _ ≤ (4 + 2 * δ ^ 2) * (1 / ((n : ℝ) + 1)) := by
+        have : 2 * ε n ^ 2 ≤ 2 * δ ^ 2 * (1 / ((n : ℝ) + 1)) := by nlinarith
+        have e : 2 * (2 / ((n : ℝ) + 1)) = 4 * (1 / ((n : ℝ) + 1)) := by ring
+        nlinarith
+  have hlim : Tendsto (fun n => ∑' k, (extZ (fN n) k - ξ k) ^ 2) atTop (𝓝 0) := by
+    have hlimc : Tendsto (fun n : ℕ => (4 + 2 * δ ^ 2) * (1 / ((n : ℝ) + 1))) atTop (𝓝 0) := by
+      simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (4 + 2 * δ ^ 2)
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlimc
+      (fun n => tsum_nonneg fun _ => sq_nonneg _) hbound
+  have := tendstoLocallyUniformlyOn_ftl2 ξ hξ (fun n => extZ (fN n)) hx hlim
+  refine this.congr (fun n z hz => ?_)
+  exact (trigFT_extZ (fN n) z hz).symm
 
-open MeasureTheory in
-/-- **Theorem 6.1 of Connes--van Suijlekom, reduced to `approx_step`** (the only `sorry`).
-Conclusion: every zero of `ĝ(z) = ∫₀¹ g(t) e^{-izt} dt` is real (provided `ĝ ≢ 0` on each half-plane,
-which for `g ≠ 0` holds by analyticity and Fourier uniqueness; kept as hypotheses `hU`, `hL`). -/
-theorem theorem_6_1 (q : ℤ → ℤ → ℝ) (a b : ℤ → ℝ) (hdiag : ∀ n, q n n = a n)
-    (hoff : ∀ m n, m ≠ n → q m n = (b m - b n) / ((m : ℝ) - (n : ℝ)))
-    (ha : ∀ n, a (-n) = a n) (hb : ∀ n, b (-n) = - b n)
-    (lam δ : ℝ) (hδ : 0 < δ)
-    (g : ℝ → ℂ) (hg2 : MemLp g 2 (volume.restrict (Set.Icc (0:ℝ) 1)))
-    (hg1 : ∫ t in (0:ℝ)..1, ‖g t‖ ^ 2 = 1)
-    (ξ : ℤ → ℝ) (hξ : ∀ k : ℤ, ∫ t in (0:ℝ)..1, g t * Complex.exp (-(2 * Real.pi * Complex.I * (k : ℂ) * (t : ℂ)))
-        = (ξ k : ℂ))
-    (hev : ∀ k, ξ (-k) = ξ k)
-    (H1 : ∀ u : ℤ →₀ ℝ, lam * nsq u ≤ qform q u)
-    (H2 : ∀ u : ℤ →₀ ℝ, (u.sum fun k c => c * ξ k) = 0 → (lam + δ) * nsq u ≤ qform q u)
-    (H3 : ∀ ε : ℝ, 0 < ε → ∃ u : ℤ →₀ ℝ, (∀ k, u (-k) = u k) ∧ nsq u = 1 ∧
-      (u.sum fun k c => (c - ξ k) ^ 2) + (∑' k : ℤ, if k ∈ u.support then 0 else ξ k ^ 2) < ε ^ 2 ∧
-      qform q u < lam + ε)
-    (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ ftOn01 g z₁ ≠ 0) (hL : ∃ z₁ : ℂ, z₁.im < 0 ∧ ftOn01 g z₁ ≠ 0) :
-    ∀ z : ℂ, ftOn01 g z = 0 → z.im = 0 := by
-  obtain ⟨N, lamN, ξN, hpsd, hker0, hker, hne, hev', hconv⟩ :=
-    approx_step q a b hdiag hoff ha hb lam δ hδ g hg2 hg1 ξ hξ hev H1 H2 H3
-  refine limit_real_zeros N ξN (fun n z hz => ?_) (ftOn01 g) (hconv.mono (Set.subset_univ _))
-    (hconv.mono (Set.subset_univ _)) hU hL
-  exact (theorem_5_6 (N n) _ _ _ (trunc_sub_isTrigForm q a b hdiag hoff ha hb (N n) (lamN n))
-    (hpsd n) (ξN n) (hker0 n) (hker n) (hne n) (hev' n)).2 z hz
+/-- **Theorem 6.1 of Connes--van Suijlekom** (Hilbert-space-free form): in the coefficient picture, with
+`ξ ∈ ℓ²(ℤ)` the Fourier coefficients of the even ground state, every zero of its Fourier transform
+`ftl2 ξ(z) = ∫₀¹ ξ(t) e^{-izt} dt` is real, provided it is not identically zero on the upper half-plane (`hU`; automatic for `ξ ≠ 0`, not formalized). -/
+theorem theorem_6_1 {q : ℤ → ℤ → ℝ} {a b : ℤ → ℝ} (hq : SpecialQ q a b) (lam δ : ℝ) (hδ : 0 < δ)
+    (ξ : ℤ → ℝ) (hξ : Summable fun k => ξ k ^ 2)
+    (H1 : ∀ (N : ℕ) (v : Idx N → ℝ), lam * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H2 : ∀ (N : ℕ) (v : Idx N → ℝ), (∑ i, v i * ξ i.1) = 0 →
+      (lam + δ) * (v ⬝ᵥ v) ≤ v ⬝ᵥ trunc q N *ᵥ v)
+    (H3 : ∀ ε : ℝ, 0 < ε → ∃ (N : ℕ) (u : Idx N → ℝ), (∀ i, u i.neg = u i) ∧ u ⬝ᵥ u = 1 ∧
+      ∑' k, (extZ u k - ξ k) ^ 2 < ε ^ 2 ∧ u ⬝ᵥ trunc q N *ᵥ u < lam + ε)
+    (hev : ∀ k, ξ (-k) = ξ k) (hU : ∃ z₁ : ℂ, 0 < z₁.im ∧ ftl2 ξ z₁ ≠ 0) :
+    ∀ z : ℂ, ftl2 ξ z = 0 → z.im = 0 := by
+  have hL : ∃ z₁ : ℂ, z₁.im < 0 ∧ ftl2 ξ z₁ ≠ 0 := by
+    obtain ⟨z₁, h1, h2⟩ := hU
+    refine ⟨-z₁, by simpa using h1, ?_⟩
+    rw [ftl2_neg ξ hev z₁ h1.ne']
+    exact mul_ne_zero (Complex.exp_ne_zero _) h2
+  obtain ⟨N, lamN, ξN, hpsd, hker0, hker, hne, hev, hconv⟩ :=
+    approx_step hq lam δ hδ ξ hξ H1 H2 H3
+  refine limit_real_zeros N ξN (fun n z hz => ?_) (ftl2 ξ)
+    (hconv.mono fun z hz => ne_of_gt hz) (hconv.mono fun z hz => ne_of_lt hz) hU hL
+  exact (theorem_5_6 (N n) _ _ _ (trunc_sub_isTrigForm hq (N n) (lamN n))
+    (hpsd n) (ξN n) (hker0 n) (hker n) (hne n) (hev n)).2 z hz
 
 end ConnesVS

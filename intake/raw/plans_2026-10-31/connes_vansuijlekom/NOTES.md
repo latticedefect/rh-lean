@@ -56,22 +56,28 @@ global on each half-plane). The three Re `s` > ½ lemmas (`ne_zero_of_locally_ze
 needs the link `ζ(s) = 0 ⟹ L(s) = 0` for the limit `L`; for the Connes route `L(s) = ĝ(i(s − ½))` with `ĝ` the transform of
 `k = E(h)`, i.e. `Ξ`; that identification (Connes §6.4–6.5) is the open convergence `θ_x → k`, not part of 6.1.
 
-## 3. Status (details in the table of the report)
+## 3. Status (second pass: `approx_step` is proved; `theorem_6_1` is sorry-free)
 
-PROVED (axioms `propext, Classical.choice, Quot.sound`): the whole finite theorem (`theorem_5_6`, `theorem_5_6_eig`
-including the bridge from `Matrix.IsHermitian.eigenvalues` via the spectral theorem), the Hurwitz transfer
-(`limit_real_zeros`, `limit_critical_line`), the `L¹ ⟹` locally uniform convergence of transforms
-(`tendstoLocallyUniformly_of_L1`), and `theorem_6_1_of_approx` (Theorem 6.1 given an `L¹`-approximating family of finite
-ground states).
+PROVED (axioms `propext, Classical.choice, Quot.sound`, `lean_verify`): the finite theorem (`theorem_5_6`, `theorem_5_6_eig`);
+the Hurwitz transfer (`limit_real_zeros`, `limit_critical_line`); and now the whole approximation step in the coefficient picture:
+* `rayleigh_ritz` (finite min-max via `Matrix.IsHermitian.eigenvectorBasis`: lowest eigenvalue simple, in `[lam, lam+ε)`,
+  `δ(1-(u·f)²) < ε`; the gap `λ_i ≥ lam+δ` comes from the 2-plane `span{e_{i₀}, e_i}` meeting `w^⊥`);
+* `even_of_simple` (γ-symmetry + simplicity + closeness to an even trial vector forces `γf = f`), `psd_sub_of_lower`, `ground_state_step`;
+* `hk_sq_bound`, `summable_mul_bound`, `tendstoLocallyUniformlyOn_ftl2` (ℓ² convergence of coefficients gives locally uniform convergence
+  of `Σ ξ_k (e^{-iz}-1)/(i(2πk-z))` on `{Im z ≠ 0}`; the uniform kernel bound is `‖h_z(k)‖² ≤ B/(1+k²)` on compacts);
+* `approx_step` (H1 form bound, H2 gap on `ξ^⊥`, H3 even trial vectors, all stated for the truncations `Q_N`), `ftl2_neg` (even `ξ` gives
+  `ξ̂(-z) = e^{iz} ξ̂(z)`), and
+* `theorem_6_1`: every zero of `ftl2 ξ(z) = Σ ξ_k (e^{-iz}-1)/(i(2πk-z))` is real. The only side hypothesis besides H1-H3, `ξ` even and
+  `ξ ∈ ℓ²` is `hU`: `ftl2 ξ` is not identically zero on the upper half-plane.
 
-SORRY (one): `approx_step`, the paper's min-max/approximation argument (Steps 1–7 above) in terms of (H1) form
-bounded below, (H2) gap on `ξ^⊥`, (H3) core. `theorem_6_1` is `theorem_6_1_of_approx` + `approx_step` and carries `sorryAx` only through it.
-Last status: not attempted beyond the statement. Plan: (a) finite Rayleigh–Ritz lemma via
-`Matrix.IsHermitian.eigenvectorBasis` (`v·Av = Σ λ_i⟨e_i,v⟩²`; for `i ≠ i₀` the 2-plane `span{e_{i₀}, e_i}` meets `w^⊥` nontrivially, so
-`λ_i ≥ λ+δ`; hence the lowest eigenvalue is simple and `‖u − ⟨u,e⟩e‖² ≤ ε/δ`); (b) evenness of `e_{i₀}` from `γQ_Nγ = Q_N`
-and `⟨e,ξ⟩ ≠ 0`; (c) ℓ² ⟹ `L¹` on `[0,1]` (Parseval + Cauchy–Schwarz on the probability space `[0,1]`).
-Also open, as hypotheses `hU`, `hL` of `theorem_6_1`: `ĝ ≢ 0` on each half-plane (true for `g ≠ 0` by analyticity and Fourier injectivity,
-not formalized here).
+NOT formalized (honest list; none is a `sorry` in `Full.lean`):
+1. `hU` from `ξ ≠ 0`. Elementary: if `ftl2 ξ = 0` on `Im z > 0` then `Σ_k ξ_k y/(y²+4π²(k-m)²) = 0` at `z = 2πm + iy`; multiplying by `y` and
+   letting `y → 0` (dominated convergence, dominating sequence `|ξ_k| min(1, 1/(4π²(k-m)²))`) gives `ξ_m = 0`.
+2. The identification `ftl2 ξ(z) = ∫₀¹ g(t) e^{-izt} dt` for `g ∈ L²[0,1]` with Fourier coefficients `ξ` (L² Fourier series: `hasSum_fourier_series_L2` plus
+   the interval-to-`AddCircle` transfer). `theorem_6_1` is stated for the series transform; the earlier function-picture statement is
+   `theorem_6_1_of_approx` (L¹ convergence of the polynomials to `g`).
+3. That the infinite matrix `q` of the Weil-type form satisfies `SpecialQ`, H1, H2, H3 (Prop. 4.1 for a distribution `D`; core and
+   isolated-simple ground state). These are the hypotheses of Theorem 6.1 itself, not consequences.
 
 Sanity example by hand (not in Lean): `N = 1`, order `(-1,0,1)`, `Q = [[3,1,1],[1,½,1],[1,1,3]]` is of the form (`b_1 = 1`),
 PSD, `ker Q = ℝ(1,-4,1)`; `P(s) = 4 − 2s²`, roots `±√2`.
