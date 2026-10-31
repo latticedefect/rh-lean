@@ -2,6 +2,8 @@
 -- mathematics fixed by compute/receipts/2026-10-26_front_law/RESULTS.md (addendum) and THESIS_READ.md §5(b).4;
 -- statement only, by sorry. Not generated: there is no source declaration; a solution will need one.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Mellin_inv_eq
 import Mathlib.Analysis.MellinTransform
 
 open Complex
@@ -15,6 +17,6 @@ variables `u ↦ 1/u` (Mathlib's `mellin_comp_inv`, `mellin_cpow_smul`), and are
 The value of `ι g` at `u ≤ 0` does not enter `mellin`. -/
 @[blueprint "thm:mellin-inv-eq"]
 theorem inv_eq (g : ℝ → ℂ) (s : ℂ) :
-    mellin (fun u : ℝ => (u : ℂ)⁻¹ ^ 2 * g u⁻¹) s = mellin g (2 - s) := by sorry
+    mellin (fun u : ℝ => (u : ℂ)⁻¹ ^ 2 * g u⁻¹) s = mellin g (2 - s) := by p2m_exact_reverting @P2MW.S_RH_Mellin_inv_eq.solution
 
 end RH.Mellin

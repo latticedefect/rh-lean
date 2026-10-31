@@ -1,0 +1,79 @@
+{
+ "unit": "unit15",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Coordinator 2026-10-31 (Tom: \"seal it\"): Gate B only, no new statements: solutions for six already-frozen open statements (hand-written at Gate A on replan/shell-swap, 2026-10-26, \"a solution needs a source to be generated from\") from their sources in intake/raw/plans_2026-10-31/six/ (0d333c7), each stating the theorem verbatim as in its Theorems/ stub, in the stub's namespace. SpectralSigned.lean's eight `private` keywords dropped (recorded intake edit 3833caa) so the generator inlines them as helpers. CMPoints.lean and SpectralSigned.lean say `import Mathlib`: their solutions get the targeted Mathlib imports of the used-modules pass. The four RH-strength open nodes are not touched.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each copy compiles as it is (SpectralSigned after its recorded edit)",
+ "modules": [
+  {
+   "module": "Plans.Oct31.Mellin",
+   "file": "six/Mellin.lean",
+   "plan": "intake/raw/plans_2026-10-31/six/Mellin.lean",
+   "plan_commit": "0d333c7",
+   "section": "(namespace RH.Mellin)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.CMPoints",
+   "file": "six/CMPoints.lean",
+   "plan": "intake/raw/plans_2026-10-31/six/CMPoints.lean",
+   "plan_commit": "0d333c7",
+   "section": "(namespace RH.CMPoints)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.StripLine",
+   "file": "six/StripLine.lean",
+   "plan": "intake/raw/plans_2026-10-31/six/StripLine.lean",
+   "plan_commit": "0d333c7",
+   "section": "(namespace RH.CMStrip.StripLevel)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.SpectralSigned",
+   "file": "six/SpectralSigned.lean",
+   "plan": "intake/raw/plans_2026-10-31/six/SpectralSigned.lean",
+   "plan_commit": "3833caa",
+   "section": "(namespace RH.BrandtTower)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.Mellin",
+   "src": "RH.Mellin.inv_eq",
+   "rh": "RH.Mellin.inv_eq"
+  },
+  {
+   "module": "Plans.Oct31.Mellin",
+   "src": "RH.Mellin.im_eq_zero_of_inv_fixed",
+   "rh": "RH.Mellin.im_eq_zero_of_inv_fixed"
+  },
+  {
+   "module": "Plans.Oct31.CMPoints",
+   "src": "RH.CMPoints.fricke_pairing_eq_zero",
+   "rh": "RH.CMPoints.fricke_pairing_eq_zero"
+  },
+  {
+   "module": "Plans.Oct31.CMPoints",
+   "src": "RH.CMPoints.fricke_mass_eq_half",
+   "rh": "RH.CMPoints.fricke_mass_eq_half"
+  },
+  {
+   "module": "Plans.Oct31.StripLine",
+   "src": "RH.CMStrip.StripLevel.Lam_re_im_on_line",
+   "rh": "RH.CMStrip.StripLevel.Lam_re_im_on_line"
+  },
+  {
+   "module": "Plans.Oct31.SpectralSigned",
+   "src": "RH.BrandtTower.exists_cusp_spectral_data_signed",
+   "rh": "RH.BrandtTower.exists_cusp_spectral_data_signed"
+  }
+ ]
+}

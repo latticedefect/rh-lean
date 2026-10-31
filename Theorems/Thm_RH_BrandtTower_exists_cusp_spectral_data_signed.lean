@@ -6,6 +6,8 @@
 -- Binders, hypotheses and the first five conclusions copied from the sealed
 -- Theorems/Thm_RH_BrandtTower_exists_cusp_spectral_data_full.lean; added: `ε` and the last three conclusions.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_exists_cusp_spectral_data_signed
 import Definitions.Def_RH_BrandtTower_Tower
 import Definitions.Def_RH_BrandtTower_Metric
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
@@ -47,7 +49,7 @@ theorem exists_cusp_spectral_data_signed (hH : 0 < B.H) (P : Fin B.H → ℂ)
       (∀ n, 0 < n → B.ip P (B.T n *ᵥ P) = ((∑ f, w f * lam f n : ℝ) : ℂ)) ∧
       (∀ f, ε f = 1 ∨ ε f = -1) ∧
       (∀ f, lam f p = ε f) ∧
-      (∀ n, 0 < n → B.ip P (B.T n *ᵥ (B.T p *ᵥ P)) = ((∑ f, w f * ε f * lam f n : ℝ) : ℂ)) := by sorry
+      (∀ n, 0 < n → B.ip P (B.T n *ᵥ (B.T p *ᵥ P)) = ((∑ f, w f * ε f * lam f n : ℝ) : ℂ)) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_exists_cusp_spectral_data_signed.solution
 
 end BrandtTower
 

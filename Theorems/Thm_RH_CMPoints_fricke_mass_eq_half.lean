@@ -3,6 +3,8 @@
 -- compute/receipts/2026-10-26_sector_split/RESULTS.md (D(1) = 0, masses 3 / 3); statement only, by sorry.
 -- Not generated: there is no source declaration; a solution will need one.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMPoints_fricke_mass_eq_half
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.ZMod.Defs
 import Mathlib.GroupTheory.Perm.Support
@@ -20,6 +22,6 @@ to `fricke_pairing_eq_zero` given `|η k| = 1`: the masses are `(‖P_η‖² ±
 @[blueprint "thm:cmpoints-fricke-mass-eq-half"]
 theorem fricke_mass_eq_half {ω : ℂ} (hω : IsPrimitiveRoot ω 3) {σ : Equiv.Perm (ZMod 3)} (hσ : σ.IsSwap) :
     ∑ k : ZMod 3, ‖(ω ^ k.val + ω ^ (σ k).val) / 2‖ ^ 2 = 3 / 2 ∧
-      ∑ k : ZMod 3, ‖(ω ^ k.val - ω ^ (σ k).val) / 2‖ ^ 2 = 3 / 2 := by sorry
+      ∑ k : ZMod 3, ‖(ω ^ k.val - ω ^ (σ k).val) / 2‖ ^ 2 = 3 / 2 := by p2m_exact_reverting @P2MW.S_RH_CMPoints_fricke_mass_eq_half.solution
 
 end RH.CMPoints

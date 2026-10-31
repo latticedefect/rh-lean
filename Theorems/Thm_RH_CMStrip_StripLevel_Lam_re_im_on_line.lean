@@ -3,6 +3,8 @@
 -- the sign convention D_Lean = −D_Sage); statement only, by sorry. Not generated: there is no source declaration;
 -- a solution will need one.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMStrip_StripLevel_Lam_re_im_on_line
 import Definitions.Def_RH_Theta
 import Definitions.Def_RH_CMStrip_StripLevel
 import Definitions.Def_RH_CMStrip_Lam
@@ -36,7 +38,7 @@ so `Λ_S(s̄) = conj Λ_S(s)`, and `2 − s = s̄` on `Re s = 1`. -/
 theorem Lam_re_im_on_line (t : ℝ) :
     (L.Lam (1 + t * I) - completed L.D L.coeff L.q (1 + t * I)) / 2 = ((L.Lam (1 + t * I)).re : ℂ) ∧
       (L.Lam (1 + t * I) + completed L.D L.coeff L.q (1 + t * I)) / 2 =
-        I * ((L.Lam (1 + t * I)).im : ℂ) := by sorry
+        I * ((L.Lam (1 + t * I)).im : ℂ) := by p2m_exact_reverting @P2MW.S_RH_CMStrip_StripLevel_Lam_re_im_on_line.solution
 
 end StripLevel
 

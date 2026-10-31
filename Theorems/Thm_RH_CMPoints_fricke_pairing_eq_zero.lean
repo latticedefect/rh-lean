@@ -3,6 +3,8 @@
 -- compute/receipts/2026-10-26_sector_split/RESULTS.md (D(1) = 0, masses 3 / 3); statement only, by sorry.
 -- Not generated: there is no source declaration; a solution will need one.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CMPoints_fricke_pairing_eq_zero
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.ZMod.Defs
 import Mathlib.GroupTheory.Perm.Support
@@ -19,6 +21,6 @@ orthogonality, `1 + ω + ω² = 0`, not Gross's theorem. Stated on `ZMod 3` beca
 CM points or a Fricke operator on them. -/
 @[blueprint "thm:cmpoints-fricke-pairing-eq-zero"]
 theorem fricke_pairing_eq_zero {ω : ℂ} (hω : IsPrimitiveRoot ω 3) {σ : Equiv.Perm (ZMod 3)} (hσ : σ.IsSwap) :
-    ∑ k : ZMod 3, (starRingEnd ℂ) (ω ^ k.val) * ω ^ (σ k).val = 0 := by sorry
+    ∑ k : ZMod 3, (starRingEnd ℂ) (ω ^ k.val) * ω ^ (σ k).val = 0 := by p2m_exact_reverting @P2MW.S_RH_CMPoints_fricke_pairing_eq_zero.solution
 
 end RH.CMPoints
