@@ -778,41 +778,41 @@ section nodes
 open RH.Thesis
 
 /-- Rounded-down lower bounds for `k(j/2)`, `j = 0..18`. -/
-noncomputable def κ : ℕ → ℝ
+noncomputable def kappa : ℕ → ℝ
   | 0 => -5.49 | 1 => -3.45 | 2 => -2.144 | 3 => -1.6 | 4 => -1.28 | 5 => -1.049
   | 6 => -0.864 | 7 => -0.709 | 8 => -0.575 | 9 => -0.457 | 10 => -0.352 | 11 => -0.257
   | 12 => -0.171 | 13 => -0.091 | 14 => -0.018 | 15 => 0.05 | 16 => 0.114 | 17 => 0.173
   | 18 => 0.229
   | _ => 0
 
-/-- `κ j ≤ k(j/2)` for `j ≤ 18` (head of the series, 30 terms, plus `k(0) > −5.49`). -/
-theorem κ_le (j : ℕ) (hj : j ≤ 18) : κ j ≤ archKernel ((j : ℝ) / 2) := by
+/-- `kappa j ≤ k(j/2)` for `j ≤ 18` (head of the series, 30 terms, plus `k(0) > −5.49`). -/
+theorem kappa_le (j : ℕ) (hj : j ≤ 18) : kappa j ≤ archKernel ((j : ℝ) / 2) := by
   have h0 := archKernel_zero_gt
   have h1 := archKernel_ge_partial ((j : ℝ) / 2) 30
-  have key : κ j ≤ -5.49 + ∑ n ∈ Finset.range 30, termK n ((j : ℝ) / 2) := by
+  have key : kappa j ≤ -5.49 + ∑ n ∈ Finset.range 30, termK n ((j : ℝ) / 2) := by
     interval_cases j <;>
-      (simp only [κ, Finset.sum_range_succ, Finset.sum_range_zero, termK]; norm_num)
+      (simp only [kappa, Finset.sum_range_succ, Finset.sum_range_zero, termK]; norm_num)
   linarith
 
 /-- The step values. -/
-noncomputable def φs (j : ℕ) : ℝ :=
-  if κ j < 0 then ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * κ j
-  else (((j : ℝ) / 2) ^ 2 + 1 / 4) ^ 2 * κ j
+noncomputable def phis (j : ℕ) : ℝ :=
+  if kappa j < 0 then ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * kappa j
+  else (((j : ℝ) / 2) ^ 2 + 1 / 4) ^ 2 * kappa j
 
-/-- `φs j` bounds `(τ² + ¼)² k(τ)` from below on the cell `[j/2, (j+1)/2]`. -/
+/-- `phis j` bounds `(τ² + ¼)² k(τ)` from below on the cell `[j/2, (j+1)/2]`. -/
 theorem cell_lower {j : ℕ} (hj : j ≤ 18) {τ : ℝ} (h1 : (j : ℝ) / 2 ≤ τ) (h2 : τ ≤ ((j : ℝ) + 1) / 2) :
-    φs j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
+    phis j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
   have ht : (0 : ℝ) ≤ (j : ℝ) / 2 := by positivity
-  have hk : κ j ≤ archKernel τ :=
-    (κ_le j hj).trans (RH.Thesis.Golden.archKernel_mono ht h1)
+  have hk : kappa j ≤ archKernel τ :=
+    (kappa_le j hj).trans (RH.Thesis.Golden.archKernel_mono ht h1)
   have hτ0 : 0 ≤ τ := le_trans ht h1
-  unfold φs
+  unfold phis
   split_ifs with hneg
   · have hP : (τ ^ 2 + 1 / 4) ^ 2 ≤ ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 := by
       have : τ ^ 2 ≤ (((j : ℝ) + 1) / 2) ^ 2 := pow_le_pow_left₀ hτ0 h2 2
       have h3 : τ ^ 2 + 1 / 4 ≤ (((j : ℝ) + 1) / 2) ^ 2 + 1 / 4 := by linarith
       exact pow_le_pow_left₀ (by positivity) h3 2
-    calc ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * κ j ≤ (τ ^ 2 + 1 / 4) ^ 2 * κ j := by nlinarith
+    calc ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * kappa j ≤ (τ ^ 2 + 1 / 4) ^ 2 * kappa j := by nlinarith
       _ ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := mul_le_mul_of_nonneg_left hk (by positivity)
   · have hP : (((j : ℝ) / 2) ^ 2 + 1 / 4) ^ 2 ≤ (τ ^ 2 + 1 / 4) ^ 2 := by
       have : ((j : ℝ) / 2) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ ht h1 2
@@ -820,29 +820,29 @@ theorem cell_lower {j : ℕ} (hj : j ≤ 18) {τ : ℝ} (h1 : (j : ℝ) / 2 ≤ 
       exact pow_le_pow_left₀ (by positivity) h3 2
     exact mul_le_mul hP hk (not_lt.mp hneg) (by positivity)
 
-/-- Beyond `τ = 9` the integrand weight is at least `φs 18`. -/
-theorem tail_lower {τ : ℝ} (h : (9 : ℝ) < τ) : φs 18 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
-  have hk : κ 18 ≤ archKernel τ := by
-    have := κ_le 18 le_rfl
+/-- Beyond `τ = 9` the integrand weight is at least `phis 18`. -/
+theorem tail_lower {τ : ℝ} (h : (9 : ℝ) < τ) : phis 18 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
+  have hk : kappa 18 ≤ archKernel τ := by
+    have := kappa_le 18 le_rfl
     refine this.trans (RH.Thesis.Golden.archKernel_mono (by norm_num) ?_)
     norm_num; linarith
-  have hκ : (0 : ℝ) ≤ κ 18 := by simp only [κ]; norm_num
+  have hκ : (0 : ℝ) ≤ kappa 18 := by simp only [kappa]; norm_num
   have hP : (((18 : ℕ) : ℝ) / 2) ^ 2 + 1 / 4 ≤ τ ^ 2 + 1 / 4 := by
     have : (((18 : ℕ) : ℝ) / 2) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ (by norm_num) (by norm_num; linarith) 2
     linarith
-  have hneg : ¬ κ 18 < 0 := not_lt.mpr hκ
-  unfold φs
+  have hneg : ¬ kappa 18 < 0 := not_lt.mpr hκ
+  unfold phis
   rw [if_neg hneg]
   exact mul_le_mul (pow_le_pow_left₀ (by positivity) hP 2) hk hκ (by positivity)
 
-/-- The numerical certificate: `φs 18 · π ≥ 0.337 · ½ · Σ_{j<18} (φs 18 − φs j)` with `π ≥ 3.14`. -/
-theorem numeric_cert : (0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (φs 18 - φs j) ≤ φs 18 * 3.14 := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, φs, κ]
+/-- The numerical certificate: `phis 18 · π ≥ 0.337 · ½ · Σ_{j<18} (phis 18 − phis j)` with `π ≥ 3.14`. -/
+theorem numeric_cert : (0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (phis 18 - phis j) ≤ phis 18 * 3.14 := by
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, phis, kappa]
   norm_num
 
-theorem φs_le : ∀ j < 18, φs j ≤ φs 18 := by
+theorem phis_le : ∀ j < 18, phis j ≤ phis 18 := by
   intro j hj
-  interval_cases j <;> (simp only [φs, κ]; norm_num)
+  interval_cases j <;> (simp only [phis, kappa]; norm_num)
 
 end nodes
 
@@ -884,7 +884,7 @@ theorem arch_nonneg_Q {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hx : 1 < 
       _ ≤ Real.log x * M := h2
       _ ≤ 0.337 * M := mul_le_mul_of_nonneg_right hlog hM0
   have hbath := step_bathtub (W := fun τ => (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ)
-    (e := fun τ => cosTransform h τ ^ 2) (E := 0.337 * M) (δ := 1 / 2) (by norm_num) 18 φs
+    (e := fun τ => cosTransform h τ ^ 2) (E := 0.337 * M) (δ := 1 / 2) (by norm_num) 18 phis
     (fun τ => sq_nonneg _) heE hsq.integrableOn
     (by
       refine hI.congr_fun (fun τ _ => ?_) measurableSet_Ioi
@@ -898,20 +898,20 @@ theorem arch_nonneg_Q {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hx : 1 < 
       intro τ hτ
       apply tail_lower
       push_cast at hτ; linarith)
-    φs_le
+    phis_le
   rw [plancherel_window hh] at hbath
   have hcert := numeric_cert
-  have hφ18 : 0 ≤ φs 18 := by simp only [φs, κ]; norm_num
+  have hφ18 : 0 ≤ phis 18 := by simp only [phis, kappa]; norm_num
   have hπ : (3.14 : ℝ) ≤ π := Real.pi_gt_d2.le
   have e1 : ∫ τ in Ioi (0 : ℝ), ((τ ^ 2 + 1 / 4) * cosTransform h τ) ^ 2 * archKernel τ
       = ∫ τ in Ioi (0 : ℝ), (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ * cosTransform h τ ^ 2 := by
     congr 1; funext τ; ring
   rw [e1]
   refine le_trans ?_ hbath
-  have : 0.337 * M * (1 / 2) * ∑ j ∈ Finset.range 18, (φs 18 - φs j)
-      = M * ((0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (φs 18 - φs j)) := by ring
+  have : 0.337 * M * (1 / 2) * ∑ j ∈ Finset.range 18, (phis 18 - phis j)
+      = M * ((0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (phis 18 - phis j)) := by ring
   rw [this]
-  have h4 : M * ((0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (φs 18 - φs j)) ≤ M * (φs 18 * 3.14) :=
+  have h4 : M * ((0.337 : ℝ) * (1 / 2) * ∑ j ∈ Finset.range 18, (phis 18 - phis j)) ≤ M * (phis 18 * 3.14) :=
     mul_le_mul_of_nonneg_left hcert hM0
   nlinarith [mul_le_mul_of_nonneg_left hπ (mul_nonneg hφ18 hM0)]
 
@@ -1131,36 +1131,36 @@ open RH.Thesis MeasureTheory Real Set
 open scoped ArithmeticFunction
 
 /-- Rounded-down lower bounds for `k(j)`, `j = 0..12` (from `k(0) > −5.39` and 100 terms of the series). -/
-noncomputable def κ2 : ℕ → ℝ
+noncomputable def kappa2 : ℕ → ℝ
   | 0 => -5.39 | 1 => -2.043 | 2 => -1.18 | 3 => -0.763 | 4 => -0.473 | 5 => -0.249
   | 6 => -0.066 | 7 => 0.088 | 8 => 0.222 | 9 => 0.339 | 10 => 0.445 | 11 => 0.54
   | 12 => 0.627
   | _ => 0
 
-theorem κ2_le (j : ℕ) (hj : j ≤ 12) : κ2 j ≤ archKernel (j : ℝ) := by
+theorem kappa2_le (j : ℕ) (hj : j ≤ 12) : kappa2 j ≤ archKernel (j : ℝ) := by
   have h0 := archKernel_zero_gt2
   have h1 := archKernel_ge_partial (j : ℝ) 100
-  have key : κ2 j ≤ -5.39 + ∑ n ∈ Finset.range 100, termK n (j : ℝ) := by
+  have key : kappa2 j ≤ -5.39 + ∑ n ∈ Finset.range 100, termK n (j : ℝ) := by
     interval_cases j <;>
-      (simp only [κ2, Finset.sum_range_succ, Finset.sum_range_zero, termK]; norm_num)
+      (simp only [kappa2, Finset.sum_range_succ, Finset.sum_range_zero, termK]; norm_num)
   linarith
 
-noncomputable def φ2 (j : ℕ) : ℝ :=
-  if κ2 j < 0 then ((((j : ℝ) + 1)) ^ 2 + 1 / 4) ^ 2 * κ2 j
-  else (((j : ℝ)) ^ 2 + 1 / 4) ^ 2 * κ2 j
+noncomputable def phi2 (j : ℕ) : ℝ :=
+  if kappa2 j < 0 then ((((j : ℝ) + 1)) ^ 2 + 1 / 4) ^ 2 * kappa2 j
+  else (((j : ℝ)) ^ 2 + 1 / 4) ^ 2 * kappa2 j
 
 theorem cell_lower2 {j : ℕ} (hj : j ≤ 12) {τ : ℝ} (h1 : (j : ℝ) ≤ τ) (h2 : τ ≤ (j : ℝ) + 1) :
-    φ2 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
+    phi2 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
   have ht : (0 : ℝ) ≤ (j : ℝ) := by positivity
-  have hk : κ2 j ≤ archKernel τ := (κ2_le j hj).trans (RH.Thesis.Golden.archKernel_mono ht h1)
+  have hk : kappa2 j ≤ archKernel τ := (kappa2_le j hj).trans (RH.Thesis.Golden.archKernel_mono ht h1)
   have hτ0 : 0 ≤ τ := le_trans ht h1
-  unfold φ2
+  unfold phi2
   split_ifs with hneg
   · have hP : (τ ^ 2 + 1 / 4) ^ 2 ≤ ((((j : ℝ) + 1)) ^ 2 + 1 / 4) ^ 2 := by
       have : τ ^ 2 ≤ ((j : ℝ) + 1) ^ 2 := pow_le_pow_left₀ hτ0 h2 2
       have h3 : τ ^ 2 + 1 / 4 ≤ ((j : ℝ) + 1) ^ 2 + 1 / 4 := by linarith
       exact pow_le_pow_left₀ (by positivity) h3 2
-    calc (((j : ℝ) + 1) ^ 2 + 1 / 4) ^ 2 * κ2 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * κ2 j := by nlinarith
+    calc (((j : ℝ) + 1) ^ 2 + 1 / 4) ^ 2 * kappa2 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * kappa2 j := by nlinarith
       _ ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := mul_le_mul_of_nonneg_left hk (by positivity)
   · have hP : ((j : ℝ) ^ 2 + 1 / 4) ^ 2 ≤ (τ ^ 2 + 1 / 4) ^ 2 := by
       have : (j : ℝ) ^ 2 ≤ τ ^ 2 := pow_le_pow_left₀ ht h1 2
@@ -1168,36 +1168,36 @@ theorem cell_lower2 {j : ℕ} (hj : j ≤ 12) {τ : ℝ} (h1 : (j : ℝ) ≤ τ)
       exact pow_le_pow_left₀ (by positivity) h3 2
     exact mul_le_mul hP hk (not_lt.mp hneg) (by positivity)
 
-theorem tail_lower2 {τ : ℝ} (h : (12 : ℝ) < τ) : φ2 12 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
-  have hk : κ2 12 ≤ archKernel τ := by
-    have := κ2_le 12 le_rfl
+theorem tail_lower2 {τ : ℝ} (h : (12 : ℝ) < τ) : phi2 12 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
+  have hk : kappa2 12 ≤ archKernel τ := by
+    have := kappa2_le 12 le_rfl
     refine this.trans (RH.Thesis.Golden.archKernel_mono (by norm_num) ?_)
     norm_num; linarith
-  have hκ : (0 : ℝ) ≤ κ2 12 := by simp only [κ2]; norm_num
+  have hκ : (0 : ℝ) ≤ kappa2 12 := by simp only [kappa2]; norm_num
   have hP : (((12 : ℕ) : ℝ)) ^ 2 + 1 / 4 ≤ τ ^ 2 + 1 / 4 := by
     have h12 : ((12 : ℕ) : ℝ) = 12 := by norm_num
     rw [h12]; nlinarith
-  have hneg : ¬ κ2 12 < 0 := not_lt.mpr hκ
-  unfold φ2
+  have hneg : ¬ kappa2 12 < 0 := not_lt.mpr hκ
+  unfold phi2
   rw [if_neg hneg]
   exact mul_le_mul (pow_le_pow_left₀ (by positivity) hP 2) hk hκ (by positivity)
 
 /-- The band-concentration constants (rounded-up top prolate eigenvalues `λ₀(½ log(17/10) · j)` plus `10⁻³`). -/
-noncomputable def θ2 : ℕ → ℝ
+noncomputable def theta2 : ℕ → ℝ
   | 1 => 0.169 | 2 => 0.329 | 3 => 0.475 | 4 => 0.602 | 5 => 0.707 | 6 => 0.791
   | 7 => 0.855 | 8 => 0.902 | 9 => 0.935 | 10 => 0.958 | 11 => 0.974 | 12 => 0.984
   | _ => 1
 
 theorem numeric_cert2 :
-    0 ≤ φ2 12 + ∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ2 (i + 1) := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, φ2, κ2, θ2]
+    0 ≤ phi2 12 + ∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta2 (i + 1) := by
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, phi2, kappa2, theta2]
   norm_num [min_def]
 
 /-- **The one analytic input for `(7/5, 17/10]`**: band concentration of level-`17/10` windows
 (top prolate eigenvalue of the time-band limiting operator).  NOT PROVED. -/
 def BandHyp : Prop :=
   ∀ h : ℝ → ℝ, IsWindow (17 / 10) h → ∀ j : ℕ, 1 ≤ j → j ≤ 12 →
-    ∫ τ in Ioc (0 : ℝ) (j : ℝ), cosTransform h τ ^ 2 ≤ θ2 j * (π * ∫ w, h w ^ 2)
+    ∫ τ in Ioc (0 : ℝ) (j : ℝ), cosTransform h τ ^ 2 ≤ theta2 j * (π * ∫ w, h w ^ 2)
 
 lemma IsWindow.mono {x y : ℝ} (hx : 1 < x) (hxy : x ≤ y) {g : ℝ → ℝ} (hg : IsWindow x g) : IsWindow y g :=
   ⟨hg.smooth, hg.even, fun w hw => hg.support w (by
@@ -1214,7 +1214,7 @@ theorem arch_nonneg_Q_of_band (hband : BandHyp) {x : ℝ} {h : ℝ → ℝ} (hh 
   have hh' : IsWindow (17 / 10) h := IsWindow.mono hx hx' hh
   have hsq := integrable_cosTransform_sq hh
   have hcb := cumulative_bathtub (W := fun τ => (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ)
-    (e := fun τ => cosTransform h τ ^ 2) (δ := 1) (T := π * ∫ w, h w ^ 2) (by norm_num) 12 φ2 θ2
+    (e := fun τ => cosTransform h τ ^ 2) (δ := 1) (T := π * ∫ w, h w ^ 2) (by norm_num) 12 phi2 theta2
     (fun τ => sq_nonneg _) hsq.integrableOn
     (by
       refine hI.congr_fun (fun τ _ => ?_) measurableSet_Ioi
@@ -1240,9 +1240,9 @@ theorem arch_nonneg_Q_of_band (hband : BandHyp) {x : ℝ} {h : ℝ → ℝ} (hh 
     congr 1; funext τ; ring
   rw [e1]
   refine le_trans ?_ hcb
-  have : φ2 12 * (π * ∫ w, h w ^ 2)
-      + (∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ2 (i + 1)) * (π * ∫ w, h w ^ 2)
-      = (φ2 12 + ∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ2 (i + 1)) * (π * ∫ w, h w ^ 2) := by
+  have : phi2 12 * (π * ∫ w, h w ^ 2)
+      + (∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta2 (i + 1)) * (π * ∫ w, h w ^ 2)
+      = (phi2 12 + ∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta2 (i + 1)) * (π * ∫ w, h w ^ 2) := by
     ring
   rw [this]
   exact mul_nonneg hcert hT0
@@ -1741,7 +1741,7 @@ theorem band_gen {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.4702) (hh 
 
 
 /-- Rounded-up band constants for level `8/5` (rational). -/
-def θq : ℕ → ℚ
+def thetaq : ℕ → ℚ
   | 1 => 149 / 1000
   | 2 => 293 / 1000
   | 3 => 426 / 1000
@@ -1756,43 +1756,43 @@ def θq : ℕ → ℚ
   | 12 => 981 / 1000
   | _ => 1
 
-noncomputable def θ8 (j : ℕ) : ℝ := (θq j : ℝ)
+noncomputable def theta8 (j : ℕ) : ℝ := (thetaq j : ℝ)
 
 /-- **Band concentration for windows of level `x` with `log x ≤ 0.4702` (so `x ≤ 8/5`)**, proved through the
-Hilbert–Schmidt bound on the truncated Taylor kernel: `∫_{(0,j]} ĥ² ≤ θ8 j · π ∫h²`, `j = 1..12`. -/
+Hilbert–Schmidt bound on the truncated Taylor kernel: `∫_{(0,j]} ĥ² ≤ theta8 j · π ∫h²`, `j = 1..12`. -/
 theorem band8 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.4702) (hh : IsWindow x h) (j : ℕ)
     (h1 : 1 ≤ j) (h2 : j ≤ 12) :
-    ∫ τ in Ioc 0 (j : ℝ), cosTransform h τ ^ 2 ≤ θ8 j * (π * ∫ w, h w ^ 2) := by
+    ∫ τ in Ioc 0 (j : ℝ), cosTransform h τ ^ 2 ≤ theta8 j * (π * ∫ w, h w ^ 2) := by
   interval_cases j
-  · exact band_gen hlog hh 1 (468 / 1000) (θq 1) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 2 (918 / 1000) (θq 2) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 3 (1337 / 1000) (θq 3) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 4 (1712 / 1000) (θq 4) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 5 (2036 / 1000) (θq 5) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 6 (2307 / 1000) (θq 6) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 7 (2526 / 1000) (θq 7) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 8 (2698 / 1000) (θq 8) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 9 (2830 / 1000) (θq 9) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 10 (2931 / 1000) (θq 10) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 11 (3012 / 1000) (θq 11) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
-  · exact band_gen hlog hh 12 (3081 / 1000) (θq 12) (by norm_num) (by norm_num)
-      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq, Nat.factorial])
+  · exact band_gen hlog hh 1 (468 / 1000) (thetaq 1) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 2 (918 / 1000) (thetaq 2) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 3 (1337 / 1000) (thetaq 3) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 4 (1712 / 1000) (thetaq 4) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 5 (2036 / 1000) (thetaq 5) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 6 (2307 / 1000) (thetaq 6) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 7 (2526 / 1000) (thetaq 7) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 8 (2698 / 1000) (thetaq 8) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 9 (2830 / 1000) (thetaq 9) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 10 (2931 / 1000) (thetaq 10) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 11 (3012 / 1000) (thetaq 11) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
+  · exact band_gen hlog hh 12 (3081 / 1000) (thetaq 12) (by norm_num) (by norm_num)
+      (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq, Nat.factorial])
 
 
 theorem numeric_cert8 :
-    0 ≤ φ2 12 + ∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ8 (i + 1) := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, φ2, κ2, θ8, θq]
+    0 ≤ phi2 12 + ∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta8 (i + 1) := by
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, phi2, kappa2, theta8, thetaq]
   norm_num [min_def]
 
 /-- The archimedean positivity at levels `1 < x`, `log x ≤ 0.4702`, from the proved band bound. -/
@@ -1803,7 +1803,7 @@ theorem arch_nonneg_Q_8 {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hlog : 
   · rw [integral_undef hI]
   have hsq := integrable_cosTransform_sq hh
   have hcb := cumulative_bathtub (W := fun τ => (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ)
-    (e := fun τ => cosTransform h τ ^ 2) (δ := 1) (T := π * ∫ w, h w ^ 2) (by norm_num) 12 φ2 θ8
+    (e := fun τ => cosTransform h τ ^ 2) (δ := 1) (T := π * ∫ w, h w ^ 2) (by norm_num) 12 phi2 theta8
     (fun τ => sq_nonneg _) hsq.integrableOn
     (by
       refine hI.congr_fun (fun τ _ => ?_) measurableSet_Ioi
@@ -1829,9 +1829,9 @@ theorem arch_nonneg_Q_8 {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hlog : 
     congr 1; funext τ; ring
   rw [e1]
   refine le_trans ?_ hcb
-  have : φ2 12 * (π * ∫ w, h w ^ 2)
-      + (∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ8 (i + 1)) * (π * ∫ w, h w ^ 2)
-      = (φ2 12 + ∑ i ∈ Finset.range 12, min 0 (φ2 i - φ2 (i + 1)) * θ8 (i + 1)) * (π * ∫ w, h w ^ 2) := by
+  have : phi2 12 * (π * ∫ w, h w ^ 2)
+      + (∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta8 (i + 1)) * (π * ∫ w, h w ^ 2)
+      = (phi2 12 + ∑ i ∈ Finset.range 12, min 0 (phi2 i - phi2 (i + 1)) * theta8 (i + 1)) * (π * ∫ w, h w ^ 2) := by
     ring
   rw [this]
   exact mul_nonneg hcert hT0
@@ -1918,7 +1918,7 @@ theorem band_node {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh
         exact mul_le_mul_of_nonneg_left hπ hθ0
     _ = (θ : ℝ) * (π * ∫ w, h w ^ 2) := by ring
 
-def κq : ℕ → ℚ
+def kappaq : ℕ → ℚ
   | 0 => (-5390 : ℚ) / 1000
   | 1 => (-3350 : ℚ) / 1000
   | 2 => (-2043 : ℚ) / 1000
@@ -1946,7 +1946,7 @@ def κq : ℕ → ℚ
   | 24 => (627 : ℚ) / 1000
   | _ => 0
 
-def θq17 : ℕ → ℚ
+def thetaq17 : ℕ → ℚ
   | 1 => 85 / 1000
   | 2 => 168 / 1000
   | 3 => 250 / 1000
@@ -1973,121 +1973,121 @@ def θq17 : ℕ → ℚ
   | 24 => 1000 / 1000
   | _ => 1
 
-noncomputable def θ17 (j : ℕ) : ℝ := (θq17 j : ℝ)
+noncomputable def theta17 (j : ℕ) : ℝ := (thetaq17 j : ℝ)
 
 theorem band17_1 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((1 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 1 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 1 (265 / 1000) (θq17 1) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((1 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 1 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 1 (265 / 1000) (thetaq17 1) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_2 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((2 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 2 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 2 (527 / 1000) (θq17 2) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((2 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 2 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 2 (527 / 1000) (thetaq17 2) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_3 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((3 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 3 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 3 (783 / 1000) (θq17 3) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((3 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 3 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 3 (783 / 1000) (thetaq17 3) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_4 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((4 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 4 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 4 (1030 / 1000) (θq17 4) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((4 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 4 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 4 (1030 / 1000) (thetaq17 4) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_5 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((5 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 5 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 5 (1265 / 1000) (θq17 5) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((5 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 5 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 5 (1265 / 1000) (thetaq17 5) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_6 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((6 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 6 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 6 (1488 / 1000) (θq17 6) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((6 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 6 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 6 (1488 / 1000) (thetaq17 6) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_7 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((7 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 7 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 7 (1695 / 1000) (θq17 7) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((7 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 7 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 7 (1695 / 1000) (thetaq17 7) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_8 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((8 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 8 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 8 (1886 / 1000) (θq17 8) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((8 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 8 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 8 (1886 / 1000) (thetaq17 8) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_9 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((9 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 9 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 9 (2060 / 1000) (θq17 9) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((9 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 9 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 9 (2060 / 1000) (thetaq17 9) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_10 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((10 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 10 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 10 (2217 / 1000) (θq17 10) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((10 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 10 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 10 (2217 / 1000) (thetaq17 10) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_11 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((11 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 11 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 11 (2357 / 1000) (θq17 11) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((11 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 11 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 11 (2357 / 1000) (thetaq17 11) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_12 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((12 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 12 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 12 (2481 / 1000) (θq17 12) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((12 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 12 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 12 (2481 / 1000) (thetaq17 12) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_13 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((13 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 13 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 13 (2589 / 1000) (θq17 13) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((13 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 13 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 13 (2589 / 1000) (thetaq17 13) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_14 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((14 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 14 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 14 (2683 / 1000) (θq17 14) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((14 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 14 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 14 (2683 / 1000) (thetaq17 14) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_15 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((15 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 15 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 15 (2764 / 1000) (θq17 15) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((15 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 15 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 15 (2764 / 1000) (thetaq17 15) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_16 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((16 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 16 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 16 (2833 / 1000) (θq17 16) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((16 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 16 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 16 (2833 / 1000) (thetaq17 16) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_17 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((17 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 17 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 17 (2893 / 1000) (θq17 17) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((17 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 17 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 17 (2893 / 1000) (thetaq17 17) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_18 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((18 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 18 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 18 (2945 / 1000) (θq17 18) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((18 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 18 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 18 (2945 / 1000) (thetaq17 18) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_19 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((19 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 19 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 19 (2991 / 1000) (θq17 19) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((19 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 19 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 19 (2991 / 1000) (thetaq17 19) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_20 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((20 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 20 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 20 (3032 / 1000) (θq17 20) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((20 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 20 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 20 (3032 / 1000) (thetaq17 20) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_21 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((21 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 21 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 21 (3071 / 1000) (θq17 21) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((21 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 21 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 21 (3071 / 1000) (thetaq17 21) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17_22 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) :
-    ∫ τ in Ioc 0 ((22 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ θ17 22 * (π * ∫ w, h w ^ 2) :=
-  band_node hlog hh 22 (3110 / 1000) (θq17 22) (by norm_num) (by norm_num)
-    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [θq17, Nat.factorial])
+    ∫ τ in Ioc 0 ((22 : ℕ) * (1 / 2 : ℝ)), cosTransform h τ ^ 2 ≤ theta17 22 * (π * ∫ w, h w ^ 2) :=
+  band_node hlog hh 22 (3110 / 1000) (thetaq17 22) (by norm_num) (by norm_num)
+    (by norm_num [Nat.factorial]) (by decide +kernel) (by norm_num [thetaq17, Nat.factorial])
 
 theorem band17 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : IsWindow x h) (j : ℕ)
     (h1 : 1 ≤ j) (h2 : j ≤ 24) :
-    ∫ τ in Ioc 0 ((j : ℝ) * (1 / 2)), cosTransform h τ ^ 2 ≤ θ17 j * (π * ∫ w, h w ^ 2) := by
+    ∫ τ in Ioc 0 ((j : ℝ) * (1 / 2)), cosTransform h τ ^ 2 ≤ theta17 j * (π * ∫ w, h w ^ 2) := by
   interval_cases j
   · exact band17_1 hlog hh
   · exact band17_2 hlog hh
@@ -2112,9 +2112,9 @@ theorem band17 {x : ℝ} {h : ℝ → ℝ} (hlog : Real.log x ≤ 0.5308) (hh : 
   · exact band17_21 hlog hh
   · exact band17_22 hlog hh
   · have := band_one hh (T := (23 : ℝ) * (1 / 2)) (by norm_num)
-    simpa [θ17, θq17] using this
+    simpa [theta17, thetaq17] using this
   · have := band_one hh (T := (24 : ℝ) * (1 / 2)) (by norm_num)
-    simpa [θ17, θq17] using this
+    simpa [theta17, thetaq17] using this
 
 
 /-! ### Lower bounds for `k(j/2)`, `j ≤ 24`, by kernel computation over `ℚ` -/
@@ -2129,12 +2129,12 @@ lemma cast_sumKq (N : ℕ) (τ : ℚ) : ((sumKq N τ : ℚ) : ℝ) = ∑ n ∈ F
   push_cast
   rfl
 
-theorem κq_le (j : ℕ) (hj : j ≤ 24) : (κq j : ℝ) ≤ archKernel ((j : ℝ) / 2) := by
+theorem kappaq_le (j : ℕ) (hj : j ≤ 24) : (kappaq j : ℝ) ≤ archKernel ((j : ℝ) / 2) := by
   have h0 := archKernel_zero_gt2
   have h1 := archKernel_ge_partial ((j : ℝ) / 2) 100
-  have key : κq j ≤ -539 / 100 + sumKq 100 ((j : ℚ) / 2) := by
+  have key : kappaq j ≤ -539 / 100 + sumKq 100 ((j : ℚ) / 2) := by
     interval_cases j <;> decide +kernel
-  have key2 : ((κq j : ℚ) : ℝ) ≤ ((-539 / 100 + sumKq 100 ((j : ℚ) / 2) : ℚ) : ℝ) := by
+  have key2 : ((kappaq j : ℚ) : ℝ) ≤ ((-539 / 100 + sumKq 100 ((j : ℚ) / 2) : ℚ) : ℝ) := by
     exact_mod_cast key
   have e := cast_sumKq 100 ((j : ℚ) / 2)
   push_cast at key2 e
@@ -2160,26 +2160,26 @@ lemma cell_gen {κ t u τ : ℝ} (ht : 0 ≤ t) (hk : κ ≤ archKernel t) (h1 :
       exact pow_le_pow_left₀ (by positivity) h3 2
     exact mul_le_mul hP hk' (not_lt.mp hneg) (by positivity)
 
-noncomputable def φ17 (j : ℕ) : ℝ :=
-  if (κq j : ℝ) < 0 then ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * κq j
-  else (((j : ℝ) / 2) ^ 2 + 1 / 4) ^ 2 * κq j
+noncomputable def phi17 (j : ℕ) : ℝ :=
+  if (kappaq j : ℝ) < 0 then ((((j : ℝ) + 1) / 2) ^ 2 + 1 / 4) ^ 2 * kappaq j
+  else (((j : ℝ) / 2) ^ 2 + 1 / 4) ^ 2 * kappaq j
 
 theorem cell17 {j : ℕ} (hj : j ≤ 24) {τ : ℝ} (h1 : (j : ℝ) / 2 ≤ τ) (h2 : τ ≤ ((j : ℝ) + 1) / 2) :
-    φ17 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ :=
-  cell_gen (by positivity) (κq_le j hj) h1 h2
+    phi17 j ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ :=
+  cell_gen (by positivity) (kappaq_le j hj) h1 h2
 
-theorem tail17 {τ : ℝ} (h : (12 : ℝ) < τ) : φ17 24 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
-  have hneg : ¬ ((κq 24 : ℚ) : ℝ) < 0 := by norm_num [κq]
-  have := cell_gen (κ := (κq 24 : ℝ)) (t := ((24 : ℕ) : ℝ) / 2) (u := τ) (τ := τ) (by positivity)
-    (κq_le 24 le_rfl) (by norm_num; linarith) le_rfl
+theorem tail17 {τ : ℝ} (h : (12 : ℝ) < τ) : phi17 24 ≤ (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ := by
+  have hneg : ¬ ((kappaq 24 : ℚ) : ℝ) < 0 := by norm_num [kappaq]
+  have := cell_gen (κ := (kappaq 24 : ℝ)) (t := ((24 : ℕ) : ℝ) / 2) (u := τ) (τ := τ) (by positivity)
+    (kappaq_le 24 le_rfl) (by norm_num; linarith) le_rfl
   rw [if_neg hneg] at this
-  unfold φ17
+  unfold phi17
   rw [if_neg hneg]
   exact this
 
 theorem numeric_cert17 :
-    0 ≤ φ17 24 + ∑ i ∈ Finset.range 24, min 0 (φ17 i - φ17 (i + 1)) * θ17 (i + 1) := by
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, φ17, κq, θ17, θq17]
+    0 ≤ phi17 24 + ∑ i ∈ Finset.range 24, min 0 (phi17 i - phi17 (i + 1)) * theta17 (i + 1) := by
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, phi17, kappaq, theta17, thetaq17]
   norm_num [min_def]
 
 
@@ -2191,7 +2191,7 @@ theorem arch_nonneg_Q_17 {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hlog :
   · rw [integral_undef hI]
   have hsq := integrable_cosTransform_sq hh
   have hcb := cumulative_bathtub (W := fun τ => (τ ^ 2 + 1 / 4) ^ 2 * archKernel τ)
-    (e := fun τ => cosTransform h τ ^ 2) (δ := 1 / 2) (T := π * ∫ w, h w ^ 2) (by norm_num) 24 φ17 θ17
+    (e := fun τ => cosTransform h τ ^ 2) (δ := 1 / 2) (T := π * ∫ w, h w ^ 2) (by norm_num) 24 phi17 theta17
     (fun τ => sq_nonneg _) hsq.integrableOn
     (by
       refine hI.congr_fun (fun τ _ => ?_) measurableSet_Ioi
@@ -2217,9 +2217,9 @@ theorem arch_nonneg_Q_17 {x : ℝ} {h : ℝ → ℝ} (hh : IsWindow x h) (hlog :
     congr 1; funext τ; ring
   rw [e1]
   refine le_trans ?_ hcb
-  have : φ17 24 * (π * ∫ w, h w ^ 2)
-      + (∑ i ∈ Finset.range 24, min 0 (φ17 i - φ17 (i + 1)) * θ17 (i + 1)) * (π * ∫ w, h w ^ 2)
-      = (φ17 24 + ∑ i ∈ Finset.range 24, min 0 (φ17 i - φ17 (i + 1)) * θ17 (i + 1)) * (π * ∫ w, h w ^ 2) := by
+  have : phi17 24 * (π * ∫ w, h w ^ 2)
+      + (∑ i ∈ Finset.range 24, min 0 (phi17 i - phi17 (i + 1)) * theta17 (i + 1)) * (π * ∫ w, h w ^ 2)
+      = (phi17 24 + ∑ i ∈ Finset.range 24, min 0 (phi17 i - phi17 (i + 1)) * theta17 (i + 1)) * (π * ∫ w, h w ^ 2) := by
     ring
   rw [this]
   exact mul_nonneg hcert hT0
