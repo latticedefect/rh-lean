@@ -145,7 +145,8 @@ lemma cosTransform_zero (g : ℝ → ℝ) : cosTransform g 0 = ∫ w, g w := by
 from the prolate expansion, with a kink at `ρ = 1`, `ε'(1⁺) ≈ 22.9965`) such that on photon-free windows of level `≤ 2`
 the Sonin trace is finite and equals the archimedean form plus `∫ f ε`.
 (Read in §4 of the HTML for `ρ ≥ 1`; its proof uses the pair of projections `(P, P̂)`, the angle operator and the prolate
-decomposition `Σ λ(n)²|ζ_n⟩⟨ζ_n| ≤ P P̂ P`.)  NOT PROVED. -/
+decomposition `Σ λ(n)²|ζ_n⟩⟨ζ_n| ≤ P P̂ P`.)  NOT PROVED: this is Connes–Consani's published Theorem 7, not yet
+formalized; it is frozen here as an open statement (N1). -/
 theorem sonin_trace_identity :
     ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧
       ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
@@ -154,7 +155,8 @@ theorem sonin_trace_identity :
 
 /-- **CC Theorem 11 / inequality (5)** in the form used: the remainder `E(g) = ∫ f ε` of Theorem 7 is bounded by
 `c |ĝ(0)|²`, `c < 17` (CC: `13 < c < 17`).  Their proof is the Toeplitz/finite-rank spectral estimate of §6
-(numerical; NOT READ).  In particular `E(g) ≤ 0` when `ĝ(0) = ∫ g = 0`.  NOT PROVED. -/
+(numerical; NOT READ).  In particular `E(g) ≤ 0` when `ĝ(0) = ∫ g = 0`.  NOT PROVED: this is Connes–Consani's
+published Theorem 11, not yet formalized; it is frozen here as an open statement (N2). -/
 theorem eps_form_bound (ε : ℝ → ℝ) (hε : Continuous ε) (hε' : ∀ t, ε (-t) = ε t)
     (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
         sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g) :
@@ -164,7 +166,8 @@ theorem eps_form_bound (ε : ℝ → ℝ) (hε : Continuous ε) (hε' : ∀ t, �
 
 /-! ### CC Theorem 1 (translated), proved from the named statements -/
 
-/-- **CC inequality (5), translated**: `weilForm x g ≥ Tr(ϑ(g) S ϑ(g)*) − 17 ĝ(0)²` on photon-free windows, `x ≤ 2`. -/
+/-- **CC inequality (5), translated**: `weilForm x g ≥ Tr(ϑ(g) S ϑ(g)*) − 17 ĝ(0)²` on photon-free windows, `x ≤ 2`.
+Proved from the two open statements `sonin_trace_identity` (N1) and `eps_form_bound` (N2). -/
 theorem cc_inequality5 : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
     (sonTr g).toReal - 17 * (∫ w, g w) ^ 2 ≤ weilForm x g := by
   obtain ⟨ε, hε, hε', hid⟩ := sonin_trace_identity
@@ -174,7 +177,9 @@ theorem cc_inequality5 : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ,
   rw [weilForm_eq_archPart hx hx2 hg hM]
   linarith
 
-/-- **Connes–Consani, Theorem 1, translated.**  PROVED from `sonin_trace_identity` and `eps_form_bound`. -/
+/-- **Connes–Consani, Theorem 1, translated.**  PROVED from `sonin_trace_identity` and `eps_form_bound`, which are
+Connes–Consani's published Theorems 7 and 11, not yet formalized (open statements N1 and N2).  It covers only the
+hyperplane `∫ g = 0` (that is `ĝ(0) = 0`) of the photon-free windows of level `x ≤ 2`, not every photon-free window. -/
 theorem cc_theorem1_translated : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g →
     poleMoment g = 0 → (∫ w, g w) = 0 → 0 ≤ weilForm x g := by
   intro x hx hx2 g hg hM h0
@@ -190,7 +195,8 @@ def SoninDominatesEval : Prop :=
   ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
     17 * (∫ w, g w) ^ 2 ≤ (sonTr g).toReal
 
-/-- Photon-free positivity on `(1, 2]` without `ĝ(0) = 0`, conditional on `SoninDominatesEval`. -/
+/-- Photon-free positivity on `(1, 2]` without `ĝ(0) = 0`, conditional on `SoninDominatesEval`; proved from the open
+statements `sonin_trace_identity` (N1) and `eps_form_bound` (N2). -/
 theorem photonFree_le_two_of_dominates (h : SoninDominatesEval) :
     ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g := by
   intro x hx hx2 g hg hM
