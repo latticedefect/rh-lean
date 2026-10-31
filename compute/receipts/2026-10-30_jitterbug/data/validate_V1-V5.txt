@@ -1,0 +1,52 @@
+== V1: Lambda_Q (general-value code) vs integer divisor recursion and Lambda(n)(1+chi_D(n)); a = 2.5
+  D= -4  |U|=60  max|U-int|=0.0e+00  max|LamG-LamI|=1.78e-15  max|LamG-Lam(1+chi)|=3.55e-15  max|b-sum chi|=0.0e+00  r_min=4
+  D= -3  |U|=50  max|U-int|=0.0e+00  max|LamG-LamI|=1.78e-15  max|LamG-Lam(1+chi)|=8.88e-16  max|b-sum chi|=0.0e+00  r_min=6
+  D= -8  |U|=69  max|U-int|=0.0e+00  max|LamG-LamI|=3.55e-15  max|LamG-Lam(1+chi)|=3.55e-15  max|b-sum chi|=0.0e+00  r_min=2
+  D= -7  |U|=55  max|U-int|=0.0e+00  max|LamG-LamI|=7.11e-15  max|LamG-Lam(1+chi)|=1.09e-14  max|b-sum chi|=0.0e+00  r_min=2
+== V2: W_Z (general code) vs W_zeta + W_L(chi_D); a = 1.5, J = 40
+  D= -4  max|W_Z-W_zeta-W_L|=6.22e-15  (max|W_Z|=6.96e+00)  max|k_Z-k_zeta-k_L|=5.3e-15
+  D= -3  max|W_Z-W_zeta-W_L|=4.44e-15  (max|W_Z|=6.85e+00)  max|k_Z-k_zeta-k_L|=5.3e-15
+  D= -8  max|W_Z-W_zeta-W_L|=7.55e-15  (max|W_Z|=8.00e+00)  max|k_Z-k_zeta-k_L|=5.3e-15
+  D= -7  max|W_Z-W_zeta-W_L|=5.63e-15  (max|W_Z|=7.73e+00)  max|k_Z-k_zeta-k_L|=5.3e-15
+== V3: normalisation of A and the functional equation at generic t (path A t=0.3, path B t=0.55)
+  c=1 t=0.3: Theta(1/y)=y Theta(y) check at y=0.7: -2.22e-16
+    s=2+3i: A^s Gamma(s) Z_direct = 0.0120834920-0.0436005327j   theta-integral = 0.0120834920-0.0436005327j   rel diff 5.7e-10
+    Lambda(s)-Lambda(1-s) at s=0.3+1.7i: 2.8e-17  (|Lambda|=2.319e-01)
+  c=2 t=0.55: Theta(1/y)=y Theta(y) check at y=0.7: -2.22e-16
+    s=2+3i: A^s Gamma(s) Z_direct = 0.0319990500-0.0134534901j   theta-integral = 0.0319990500-0.0134534901j   rel diff 1.6e-10
+    Lambda(s)-Lambda(1-s) at s=0.3+1.7i: 0.0e+00  (|Lambda|=1.802e-01)
+== V4: explicit formula at generic t: W[j,j] (general code) against 2 sum_{gamma>0, real zeros} ghat_j(gamma)^2
+   (theta-integral loses all digits above tau ~ 19, Lambda ~ e^{-pi tau/2}: the zero list is complete only up to tc; expected missing weight
+    = 2 int_{tc}^{T} ghat_j^2 rho dtau with rho = (1/pi) log(tau sqrt|D|/(2 pi)))
+  c=1 t=0.0: real sign changes on (0,100]: 6; first zeros [6.0209, 10.2438, 12.9881, 14.1346, 16.344, 18.2714]; list complete up to tc = 18.271
+    a=1.5 j=0: W[j,j] = 4.1681023579e-04   2*sum ghat^2 = 4.1680700300e-04   diff 3.23e-09   expected missing-tail 6.47e-09
+    a=1.5 j=1: W[j,j] = 1.7179008824e-01   2*sum ghat^2 = 1.7178907242e-01   diff 1.02e-06   expected missing-tail 1.35e-06
+    a=1.5 j=2: W[j,j] = 2.4340572279e+00   2*sum ghat^2 = 2.4340070322e+00   diff 5.02e-05   expected missing-tail 5.76e-05
+    a=1.5 j=3: W[j,j] = 3.7638458818e-02   2*sum ghat^2 = 3.6835935851e-02   diff 8.03e-04   expected missing-tail 1.04e-03
+    a=2.5 j=0: W[j,j] = 3.0318285660e-08   2*sum ghat^2 = 3.0291085906e-08   diff 2.72e-11   expected missing-tail 7.15e-11
+    a=2.5 j=1: W[j,j] = 7.6052877924e-04   2*sum ghat^2 = 7.6052455925e-04   diff 4.22e-09   expected missing-tail 1.31e-08
+    a=2.5 j=2: W[j,j] = 5.9843634970e-02   2*sum ghat^2 = 5.9843486903e-02   diff 1.48e-07   expected missing-tail 4.85e-07
+    a=2.5 j=3: W[j,j] = 1.0867992702e-01   2*sum ghat^2 = 1.0867671631e-01   diff 3.21e-06   expected missing-tail 8.71e-06
+  c=1 t=0.3: real sign changes on (0,100]: 6; first zeros [6.3774, 10.1636, 12.3166, 15.1512, 16.6682, 18.8471]; list complete up to tc = 18.847
+    a=1.5 j=0: W[j,j] = 4.5096396042e-04   2*sum ghat^2 = 4.5095290891e-04   diff 1.11e-08   expected missing-tail 6.20e-09
+    a=1.5 j=1: W[j,j] = 5.3662233608e-02   2*sum ghat^2 = 5.3660057572e-02   diff 2.18e-06   expected missing-tail 1.25e-06
+    a=1.5 j=2: W[j,j] = 2.2949924836e+00   2*sum ghat^2 = 2.2949376513e+00   diff 5.48e-05   expected missing-tail 4.56e-05
+    a=1.5 j=3: W[j,j] = 1.5047480464e-01   2*sum ghat^2 = 1.5030390367e-01   diff 1.71e-04   expected missing-tail 6.70e-04
+    a=2.5 j=0: W[j,j] = 2.8197524271e-06   2*sum ghat^2 = 2.8196486503e-06   diff 1.04e-10   expected missing-tail 5.93e-11
+    a=2.5 j=1: W[j,j] = 9.4577065002e-04   2*sum ghat^2 = 9.4575080387e-04   diff 1.98e-08   expected missing-tail 1.16e-08
+    a=2.5 j=2: W[j,j] = 1.5817345714e-02   2*sum ghat^2 = 1.5816696347e-02   diff 6.49e-07   expected missing-tail 4.45e-07
+    a=2.5 j=3: W[j,j] = 4.8850754844e-02   2*sum ghat^2 = 4.8843173497e-02   diff 7.58e-06   expected missing-tail 7.77e-06
+  c=2 t=0.55: real sign changes on (0,100]: 8; first zeros [3.805, 7.1346, 10.4733, 11.9996, 13.3565, 15.5091]; list complete up to tc = 18.013
+    a=1.5 j=0: W[j,j] = 1.0655123908e-01   2*sum ghat^2 = 1.0655123497e-01   diff 4.11e-09   expected missing-tail 8.56e-09
+    a=1.5 j=1: W[j,j] = 2.3043134709e+00   2*sum ghat^2 = 2.3043126962e+00   diff 7.75e-07   expected missing-tail 1.63e-06
+    a=1.5 j=2: W[j,j] = 1.2549416627e+00   2*sum ghat^2 = 1.2549070499e+00   diff 3.46e-05   expected missing-tail 6.84e-05
+    a=1.5 j=3: W[j,j] = 1.3514768007e+00   2*sum ghat^2 = 1.3507663167e+00   diff 7.10e-04   expected missing-tail 1.35e-03
+    a=2.5 j=0: W[j,j] = 7.6519743447e-04   2*sum ghat^2 = 7.6519736679e-04   diff 6.77e-11   expected missing-tail 1.07e-10
+    a=2.5 j=1: W[j,j] = 1.0168023669e-01   2*sum ghat^2 = 1.0168022316e-01   diff 1.35e-08   expected missing-tail 1.94e-08
+    a=2.5 j=2: W[j,j] = 3.8226670035e+00   2*sum ghat^2 = 3.8226665028e+00   diff 5.01e-07   expected missing-tail 6.90e-07
+    a=2.5 j=3: W[j,j] = 2.6503147829e-01   2*sum ghat^2 = 2.6502353324e-01   diff 7.95e-06   expected missing-tail 1.14e-05
+== V5: Lambda_Q from the recursion vs from the log-series  sum_k (-1)^(k+1)/k [P^k](mu) log mu   (independent route)
+  c=1 t=0.3 a=2.5: |U|=489 series points=489 (k up to 10); max|Lam_rec - Lam_series| = 1.78e-15; unmatched series |Lam| max 0.0e+00, unmatched U |Lam| max 0.0e+00
+  c=1 t=0.05 a=2.5: |U|=461 series points=461 (k up to 8); max|Lam_rec - Lam_series| = 9.16e-16; unmatched series |Lam| max 0.0e+00, unmatched U |Lam| max 0.0e+00
+  c=2 t=0.55 a=2.5: |U|=313 series points=313 (k up to 8); max|Lam_rec - Lam_series| = 2.08e-14; unmatched series |Lam| max 0.0e+00, unmatched U |Lam| max 0.0e+00
+  c=1 t=0.0 a=2.5: |U|=60 series points=60 (k up to 8); max|Lam_rec - Lam_series| = 1.07e-14; unmatched series |Lam| max 0.0e+00, unmatched U |Lam| max 0.0e+00
