@@ -30,3 +30,15 @@ P1: T1 holds (W is an Eichler-self-adjoint involution commuting with the Hecke o
 P2: T2 NEG (the naive structure's frequencies are {2,3,5}-smooth; no reproduction beyond x < 7).
 P3 (POS/NEG for H88′): a K as in T3 reproduces the level's window form to relative residual < 1e−3 on both supports (POS);
 NEG if the best residual exceeds 1e−1; MIXED otherwise. Cap 2 hours after the data land; verdict in RESULTS.md; §8 if NEG.
+
+## Refinement (registered 2026-10-30, still before any data; Tom: "that is perfect it should only give 2,3,5")
+Reading: the unit groups `O_i^×/ℤ[φ]^×` lie in the binary icosahedral group (order 120 = 2³·3·5), so the naive modular flow's
+frequencies are exactly the E8 / McKay primes (E8 = T_{2,3,5}; the (2,3,5) triangle group). Split hypothesis H88″:
+the modular flow (Δ from the Eichler metric, J = W) carries the archimedean part and the local factors at 2, 3, 5; the Hecke
+operators B(𝔭) carry every other prime; the level's window form is reproduced by their combination.
+T4: write the level's window form matrix `Q` (even-Legendre basis, supports `a ∈ {0.5, 1}`) as
+`Q = Q_mod + Q_Hecke`, where `Q_mod` is the naive modular correlator's form (frequencies `log(e_j/e_i)` with the
+Eichler-weight state, plus the archimedean kernel) and `Q_Hecke = −2 Σ_{𝔭 ∤ 30·167, N𝔭^k ≤ x} (log N𝔭) N𝔭^{−k/2} c_𝔭,k(w)` with
+`c_𝔭,k` read from the photon-orthogonal traces of `B(𝔭^k)`. Prediction P4: the residual `Q − Q_mod − Q_Hecke` is below `1e−3`
+(relative, Frobenius) on both supports iff the 2,3,5 part of the window form's prime side equals the modular correlator's
+(POS); NEG if the 2,3,5 part does not match the modular frequencies (residual > 1e−1 after the Hecke part is removed).
