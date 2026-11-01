@@ -1,0 +1,438 @@
+{
+ "unit": "unit23",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"wire everything into Lean and the DAG, on main\", \"just jam it in there\", \"why the fucking readback\", \"we are wasting time and tokens\", \"okay we have a lot of original work and established work to connect\"): today's proved intake, sealed in one pass by the vendored path (no blind read-back, no Gate A stop for proved work). Fifteen modules: Plans.Nov01.GoldenFive = golden5/GoldenFive.lean @12f9622 whole (order five ties Dickson's A5, the E8 Coxeter element and the golden pair of B2(167)); Plans.Nov01.BanachWiden = banach/BanachWiden.lean @161d30e whole (the Banach route into unit 22's widen_core hole; imports Vendor.Nov01.WidenCore as it is); Plans.Nov01.Ramanujan167 = ramanujan167/Ramanujan167.lean @c713dab whole (Ramanujan and Ihara-RH for the 2-isogeny graph mod 167, exact LDL^T certificate in the kernel); hasse/*.lean @8cebe31 (the thesis's Stepanov proof of the Hasse-Weil-type bound for y^2 = f(x)): the eight RHCurves modules HasseDerivatives ... RiemannHypothesisHEC (root declarations opened in namespace RH.Thesis.RHCurves by one recorded naming patch each; RiemannHypothesisHEC lines 1-638, its #print line left out) and RamanujanBound, IharaZeros, WardIdentity, SigmaLocalization (namespace ClassicalRH -> RH.Thesis). 37 nodes: every theorem of GoldenFive (8) and BanachWiden (11); Ramanujan167's mass167_sum, brandt167_selfAdjoint, brandt167_row_sum, brandt167_ramanujan, ihara_root_on_circle, brandt167_ihara_rh, frob167_comm, cunningham_chain (8; the general LDL lemmas and the certificate N167_ldl/D167_nonneg stay in the vendored module); riemann_hypothesis_hec; ihara_discriminant_nonpos; IharaZeros' four theorems; Ward's row_sum_eigenvector, brandt_row_sum; SigmaLocalization's LSeries_id_eq_riemannZeta_sub_one, sigma_localization (10). Two bundles: Def_RH_Thesis_GoldenFive (coxE8, goldE8, brandt167, gold1, gold2) and Def_RH_Thesis_Ramanujan167 (brandt167, mass167, frob167): brandt167 is two constants in two namespaces, as in the sources, each frozen once in its own bundle. flt167/ is not in this unit (wave 2, later).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "file": "golden5/GoldenFive.lean",
+   "plan": "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean",
+   "plan_commit": "12f9622",
+   "section": "(whole file; namespace RH.Thesis.GoldenFive)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "file": "banach/BanachWiden.lean",
+   "plan": "intake/raw/plans_2026-11-01/banach/BanachWiden.lean",
+   "plan_commit": "161d30e",
+   "section": "(whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "file": "ramanujan167/Ramanujan167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean",
+   "plan_commit": "c713dab",
+   "section": "(whole file; namespace RH.Thesis.Ramanujan167)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.HasseDerivatives",
+   "file": "hasse/HasseDerivatives.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/HasseDerivatives.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "HasseDerivatives_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\n",
+     "new": "import Mathlib\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovAuxiliary",
+   "file": "hasse/StepanovAuxiliary.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovAuxiliary.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovAuxiliary_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.HasseDerivatives\n",
+     "new": "import Mathlib\nimport Plans.Nov01.HasseDerivatives\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovNonSquare",
+   "file": "hasse/StepanovNonSquare.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovNonSquare.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovNonSquare_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovAuxiliary\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovAuxiliary\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovDegreeBounds",
+   "file": "hasse/StepanovDegreeBounds.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovDegreeBounds.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovDegreeBounds_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovNonSquare\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovNonSquare\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovVanishing",
+   "file": "hasse/StepanovVanishing.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovVanishing.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovVanishing_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovDegreeBounds\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovDegreeBounds\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovSystem",
+   "file": "hasse/StepanovSystem.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovSystem.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovSystem_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovVanishing\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovVanishing\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.StepanovPolynomial",
+   "file": "hasse/StepanovPolynomial.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/StepanovPolynomial.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "source_patches": [
+    {
+     "name": "StepanovPolynomial_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovSystem\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovSystem\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RiemannHypothesisHEC",
+   "file": "hasse/RiemannHypothesisHEC.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/RiemannHypothesisHEC.lean",
+   "plan_commit": "8cebe31",
+   "section": "(lines 1-638: the closing #print line left out; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch)",
+   "spans": [
+    [
+     1,
+     638
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "RiemannHypothesisHEC_namespace",
+     "why": "naming only (no statement or proof text changes): the thesis's ClassicalRH/RHCurves files declare at the root namespace; every rh-lean statement is a fully dotted name under RH. (docs/ARCHITECTURE.md), so the module's declarations are opened in namespace RH.Thesis.RHCurves (the thesis path ClassicalRH/RHCurves under the unit's rename ClassicalRH -> RH.Thesis), left open to the end of the file (Lean closes it); all eight RHCurves modules share it, so their cross-module references resolve unchanged; the module imports only Mathlib and the previous RHCurves module, so no other RH.* name is in scope",
+     "old": "import Mathlib\nimport Plans.Nov01.StepanovPolynomial\n",
+     "new": "import Mathlib\nimport Plans.Nov01.StepanovPolynomial\n\nnamespace RH.Thesis.RHCurves\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RamanujanBound",
+   "file": "hasse/RamanujanBound.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/RamanujanBound.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; namespace ClassicalRH.Ramanujan)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.IharaZeros",
+   "file": "hasse/IharaZeros.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/IharaZeros.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; namespace ClassicalRH.Ihara)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.WardIdentity",
+   "file": "hasse/WardIdentity.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/WardIdentity.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; namespace ClassicalRH.Ward)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.SigmaLocalization",
+   "file": "hasse/SigmaLocalization.lean",
+   "plan": "intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean",
+   "plan_commit": "8cebe31",
+   "section": "(whole file; namespace ClassicalRH.SigmaLocalization)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH": "RH.Thesis"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_GoldenFive": {
+   "decls": [
+    [
+     "Plans.Nov01.GoldenFive",
+     "RH.Thesis.GoldenFive.coxE8"
+    ],
+    [
+     "Plans.Nov01.GoldenFive",
+     "RH.Thesis.GoldenFive.goldE8"
+    ],
+    [
+     "Plans.Nov01.GoldenFive",
+     "RH.Thesis.GoldenFive.brandt167"
+    ],
+    [
+     "Plans.Nov01.GoldenFive",
+     "RH.Thesis.GoldenFive.gold1"
+    ],
+    [
+     "Plans.Nov01.GoldenFive",
+     "RH.Thesis.GoldenFive.gold2"
+    ]
+   ],
+   "why": "the E8 Coxeter element coxE8, the golden operator goldE8 = C^6 + C^24, the Brandt matrix brandt167 = B2(167) and the golden vectors gold1 = e4 - e6, gold2 = e7 - e8 (golden5/GoldenFive.lean, namespace RH.Thesis.GoldenFive); frozen with this unit"
+  },
+  "Def_RH_Thesis_Ramanujan167": {
+   "decls": [
+    [
+     "Plans.Nov01.Ramanujan167",
+     "RH.Thesis.Ramanujan167.brandt167"
+    ],
+    [
+     "Plans.Nov01.Ramanujan167",
+     "RH.Thesis.Ramanujan167.mass167"
+    ],
+    [
+     "Plans.Nov01.Ramanujan167",
+     "RH.Thesis.Ramanujan167.frob167"
+    ]
+   ],
+   "why": "the Brandt matrix brandt167 = B2(167) (the same matrix as GoldenFive's, its own constant in namespace RH.Thesis.Ramanujan167, as in the source), the Eichler weights mass167 and the pair swap frob167 = (4 6)(7 8) (ramanujan167/Ramanujan167.lean); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.golden_trace_of_order_five",
+   "rh": "RH.Thesis.GoldenFive.golden_trace_of_order_five"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.coxE8_pow_thirty",
+   "rh": "RH.Thesis.GoldenFive.coxE8_pow_thirty"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.goldE8_eq",
+   "rh": "RH.Thesis.GoldenFive.goldE8_eq"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.goldE8_golden",
+   "rh": "RH.Thesis.GoldenFive.goldE8_golden"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.brandt167_gold1",
+   "rh": "RH.Thesis.GoldenFive.brandt167_gold1"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.brandt167_gold2",
+   "rh": "RH.Thesis.GoldenFive.brandt167_gold2"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.brandt167_row_sum",
+   "rh": "RH.Thesis.GoldenFive.brandt167_row_sum"
+  },
+  {
+   "module": "Plans.Nov01.GoldenFive",
+   "src": "RH.Thesis.GoldenFive.order_five_golden",
+   "rh": "RH.Thesis.GoldenFive.order_five_golden"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.tendsto_zero_of_uniform_contraction",
+   "rh": "RH.Thesis.BanachWiden.tendsto_zero_of_uniform_contraction"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.nonneg_of_banach_approx",
+   "rh": "RH.Thesis.BanachWiden.nonneg_of_banach_approx"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.contraction_of_ricciScaling",
+   "rh": "RH.Thesis.BanachWiden.contraction_of_ricciScaling"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.contraction_of_fixedPoint",
+   "rh": "RH.Thesis.BanachWiden.contraction_of_fixedPoint"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.widen_core_of_banach_approx",
+   "rh": "RH.Thesis.BanachWiden.widen_core_of_banach_approx"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx",
+   "rh": "RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx",
+   "rh": "RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx",
+   "rh": "RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.inert167_gauss",
+   "rh": "RH.Thesis.BanachWiden.inert167_gauss"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.inert167_eisenstein",
+   "rh": "RH.Thesis.BanachWiden.inert167_eisenstein"
+  },
+  {
+   "module": "Plans.Nov01.BanachWiden",
+   "src": "RH.Thesis.BanachWiden.inert167_seven",
+   "rh": "RH.Thesis.BanachWiden.inert167_seven"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.mass167_sum",
+   "rh": "RH.Thesis.Ramanujan167.mass167_sum"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.brandt167_selfAdjoint",
+   "rh": "RH.Thesis.Ramanujan167.brandt167_selfAdjoint"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.brandt167_row_sum",
+   "rh": "RH.Thesis.Ramanujan167.brandt167_row_sum"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.brandt167_ramanujan",
+   "rh": "RH.Thesis.Ramanujan167.brandt167_ramanujan"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.ihara_root_on_circle",
+   "rh": "RH.Thesis.Ramanujan167.ihara_root_on_circle"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.brandt167_ihara_rh",
+   "rh": "RH.Thesis.Ramanujan167.brandt167_ihara_rh"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.frob167_comm",
+   "rh": "RH.Thesis.Ramanujan167.frob167_comm"
+  },
+  {
+   "module": "Plans.Nov01.Ramanujan167",
+   "src": "RH.Thesis.Ramanujan167.cunningham_chain",
+   "rh": "RH.Thesis.Ramanujan167.cunningham_chain"
+  },
+  {
+   "module": "Plans.Nov01.RiemannHypothesisHEC",
+   "src": "RH.Thesis.RHCurves.riemann_hypothesis_hec",
+   "rh": "RH.Thesis.RHCurves.riemann_hypothesis_hec"
+  },
+  {
+   "module": "Plans.Nov01.RamanujanBound",
+   "src": "ClassicalRH.Ramanujan.ihara_discriminant_nonpos",
+   "rh": "RH.Thesis.Ramanujan.ihara_discriminant_nonpos"
+  },
+  {
+   "module": "Plans.Nov01.IharaZeros",
+   "src": "ClassicalRH.Ihara.ihara_substitution",
+   "rh": "RH.Thesis.Ihara.ihara_substitution"
+  },
+  {
+   "module": "Plans.Nov01.IharaZeros",
+   "src": "ClassicalRH.Ihara.vieta_product_of_roots",
+   "rh": "RH.Thesis.Ihara.vieta_product_of_roots"
+  },
+  {
+   "module": "Plans.Nov01.IharaZeros",
+   "src": "ClassicalRH.Ihara.cuspidal_on_critical_circle",
+   "rh": "RH.Thesis.Ihara.cuspidal_on_critical_circle"
+  },
+  {
+   "module": "Plans.Nov01.IharaZeros",
+   "src": "ClassicalRH.Ihara.cuspidal_nonvanishing_inside",
+   "rh": "RH.Thesis.Ihara.cuspidal_nonvanishing_inside"
+  },
+  {
+   "module": "Plans.Nov01.WardIdentity",
+   "src": "ClassicalRH.Ward.row_sum_eigenvector",
+   "rh": "RH.Thesis.Ward.row_sum_eigenvector"
+  },
+  {
+   "module": "Plans.Nov01.WardIdentity",
+   "src": "ClassicalRH.Ward.brandt_row_sum",
+   "rh": "RH.Thesis.Ward.brandt_row_sum"
+  },
+  {
+   "module": "Plans.Nov01.SigmaLocalization",
+   "src": "ClassicalRH.SigmaLocalization.LSeries_id_eq_riemannZeta_sub_one",
+   "rh": "RH.Thesis.SigmaLocalization.LSeries_id_eq_riemannZeta_sub_one"
+  },
+  {
+   "module": "Plans.Nov01.SigmaLocalization",
+   "src": "ClassicalRH.SigmaLocalization.sigma_localization",
+   "rh": "RH.Thesis.SigmaLocalization.sigma_localization"
+  }
+ ]
+}

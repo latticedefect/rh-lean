@@ -173,7 +173,14 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
         if ln.startswith('open '):
             for k in ln[5:].split():
                 if k in NS_IMPORT: assert os.path.exists(os.path.join(PIN,NS_IMPORT[k].replace('.','/')+'.lean')),k; out.add(NS_IMPORT[k])
+    if SCOPED:   # unit 23: a notation is syntax, not a constant, so the used-modules pass never records its module: `!![` (Matrix.of
+        # rows) needs its front door. No earlier scoped-context file spells it, so earlier units regenerate unchanged.
+        code=body
+        for a,z in reversed(comments(body)): code=code[:a]+code[z:]
+        for tok,mo in NOTATION_IMPORT.items():
+            if tok in code: assert os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')),mo; out.add(mo)
     return out
+NOTATION_IMPORT={'!![':'Mathlib.LinearAlgebra.Matrix.Notation'}
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
 def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its parents' .k, and k itself
     q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]

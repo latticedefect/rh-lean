@@ -1,0 +1,26 @@
+-- GENERATED statement from intake/raw/plans_2026-11-01/golden5/GoldenFive.lean@12f9622 (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.goldE8_eq
+-- (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; laid out at the pin as module Plans.Nov01.GoldenFive = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit23 (Stage 2 spans; namespaces `ClassicalRH` -> `RH.Thesis`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_GoldenFive_goldE8_eq
+import Definitions.Def_RH_Thesis_GoldenFive
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Algebra.Ring.Int.Defs
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Defs
+
+namespace RH.Thesis.GoldenFive
+
+section
+open Matrix
+
+@[blueprint "thm:thesis-goldenfive-golde8-eq"]
+theorem goldE8_eq : goldE8 = coxE8 ^ 6 + coxE8 ^ 24 := by p2m_exact_reverting @P2MW.S_RH_Thesis_GoldenFive_goldE8_eq.solution
+
+end
+
+end RH.Thesis.GoldenFive

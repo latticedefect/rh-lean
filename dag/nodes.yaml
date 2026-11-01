@@ -5666,3 +5666,299 @@ nodes:
     source: "intake/raw/plans_2026-11-01/stitch/WidenCore.lean (whole file; namespaces RH.Stitch.TransferStep, RH.Stitch) :: RH.Stitch.riemannHypothesis_of_widen_core @ 17f6482 (intake copy intake/raw/plans_2026-11-01/stitch/WidenCore.lean; unit 22)"
     receipts: []
     blueprint: thm:rh-stitch-riemannhypothesis-of-widen-core
+  - id: RH_Thesis_GoldenFive_golden_trace_of_order_five
+    name: RH.Thesis.GoldenFive.golden_trace_of_order_five
+    tier: Theorem
+    statement: >-
+      For a field $K$ and $A\in M_2(K)$ with $\det A=1$, $A^5=1$ and $A\ne 1$: $t^2+t-1=0$ for $t=\operatorname{tr}A$ (the golden pair $\{1/\varphi,-\varphi\}$ are the traces of order-5 elements of $SL_2$).
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.golden_trace_of_order_five @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-golden-trace-of-order-five
+  - id: RH_Thesis_GoldenFive_coxE8_pow_thirty
+    name: RH.Thesis.GoldenFive.coxE8_pow_thirty
+    tier: Theorem
+    statement: >-
+      The E$_8$ Coxeter element `coxE8` (an explicit $8\times 8$ integer matrix in the simple-root basis) satisfies $C^{30}=1$.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.coxE8_pow_thirty @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-coxe8-pow-thirty
+  - id: RH_Thesis_GoldenFive_goldE8_eq
+    name: RH.Thesis.GoldenFive.goldE8_eq
+    tier: Theorem
+    statement: >-
+      The golden operator `goldE8` (an explicit $8\times 8$ integer matrix) equals $C^6+C^{24}$ for $C=$ `coxE8`.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.goldE8_eq @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-golde8-eq
+  - id: RH_Thesis_GoldenFive_goldE8_golden
+    name: RH.Thesis.GoldenFive.goldE8_golden
+    tier: Theorem
+    statement: >-
+      `goldE8` satisfies $M^2+M-1=0$.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.goldE8_golden @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-golde8-golden
+  - id: RH_Thesis_GoldenFive_brandt167_gold1
+    name: RH.Thesis.GoldenFive.brandt167_gold1
+    tier: Theorem
+    statement: >-
+      For the Brandt matrix $B=B_2(167)$ (`brandt167`, $15\times 15$ over $\mathbb Z$, from Sage): $(B^2+B-1)\,(e_4-e_6)=0$.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.brandt167_gold1 @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-brandt167-gold1
+  - id: RH_Thesis_GoldenFive_brandt167_gold2
+    name: RH.Thesis.GoldenFive.brandt167_gold2
+    tier: Theorem
+    statement: >-
+      For $B=B_2(167)$ (`brandt167`): $(B^2+B-1)\,(e_7-e_8)=0$.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.brandt167_gold2 @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-brandt167-gold2
+  - id: RH_Thesis_GoldenFive_brandt167_row_sum
+    name: RH.Thesis.GoldenFive.brandt167_row_sum
+    tier: Theorem
+    statement: >-
+      $B_2(167)$ (`RH.Thesis.GoldenFive.brandt167`) has all row sums $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.brandt167_row_sum @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-brandt167-row-sum
+  - id: RH_Thesis_GoldenFive_order_five_golden
+    name: RH.Thesis.GoldenFive.order_five_golden
+    tier: Theorem
+    statement: >-
+      The conjunction: every $A\in M_2(K)$ over a field with $\det A=1$, $A^5=1$, $A\ne1$ has $\operatorname{tr}(A)^2+\operatorname{tr}(A)-1=0$; `goldE8`$^2+$`goldE8`$-1=0$; and $B^2+B-1$ kills `gold1` $=e_4-e_6$ and `gold2` $=e_7-e_8$ for $B=$ `brandt167`.
+    source: "intake/raw/plans_2026-11-01/golden5/GoldenFive.lean (whole file; namespace RH.Thesis.GoldenFive) :: RH.Thesis.GoldenFive.order_five_golden @ 12f9622 (intake copy intake/raw/plans_2026-11-01/golden5/GoldenFive.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-goldenfive-order-five-golden
+  - id: RH_Thesis_BanachWiden_tendsto_zero_of_uniform_contraction
+    name: RH.Thesis.BanachWiden.tendsto_zero_of_uniform_contraction
+    tier: Theorem
+    statement: >-
+      A real sequence $d$ with $|d_{k+1}|\le\kappa|d_k|$ for all $k$, $0\le\kappa<1$, tends to $0$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.tendsto_zero_of_uniform_contraction @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-tendsto-zero-of-uniform-contraction
+  - id: RH_Thesis_BanachWiden_nonneg_of_banach_approx
+    name: RH.Thesis.BanachWiden.nonneg_of_banach_approx
+    tier: Theorem
+    statement: >-
+      For $W\in\mathbb R$ and $q:\mathbb N\to\mathbb R$ with $q_k\ge 0$ and $|q_{k+1}-W|\le\kappa|q_k-W|$, $0\le\kappa<1$: $0\le W$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.nonneg_of_banach_approx @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-nonneg-of-banach-approx
+  - id: RH_Thesis_BanachWiden_contraction_of_ricciScaling
+    name: RH.Thesis.BanachWiden.contraction_of_ricciScaling
+    tier: Theorem
+    statement: >-
+      If $d_{k+1}=e^{-\Delta_k}d_k$ and $\delta\le\Delta_k$ for all $k$, then $|d_{k+1}|\le e^{-\delta}|d_k|$ for all $k$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.contraction_of_ricciScaling @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-contraction-of-ricciscaling
+  - id: RH_Thesis_BanachWiden_contraction_of_fixedPoint
+    name: RH.Thesis.BanachWiden.contraction_of_fixedPoint
+    tier: Theorem
+    statement: >-
+      If $T:\mathbb R\to\mathbb R$ is `ContractingWith K`, $T(0)=0$ and $d_{k+1}=T(d_k)$, then $|d_{k+1}|\le K|d_k|$ for all $k$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.contraction_of_fixedPoint @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-contraction-of-fixedpoint
+  - id: RH_Thesis_BanachWiden_widen_core_of_banach_approx
+    name: RH.Thesis.BanachWiden.widen_core_of_banach_approx
+    tier: Theorem
+    statement: >-
+      Given $Q:\mathbb N\to\mathbb N\to(\mathbb R\to\mathbb R)\to\mathbb R$ such that, for every integer $n\ge2$ and every window $g$ of level $n+1$ with `poleMoment g = 0`, (i) `PFLevel n` gives $Q_{n,k}(g)\ge 0$ for all $k$, and (ii) there is $0\le\kappa<1$ with $|Q_{n,k+1}(g)-\mathrm{weilForm}_n(g)|\le\kappa|Q_{n,k}(g)-\mathrm{weilForm}_n(g)|$ for all $k$: the widening core holds ($n\ge2$, `PFLevel n`, $g$ as above $\Rightarrow 0\le\mathrm{weilForm}_n(g)$).
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.widen_core_of_banach_approx @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-widen-core-of-banach-approx
+  - id: RH_Thesis_BanachWiden_riemannHypothesis_of_banach_approx
+    name: RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx
+    tier: Theorem
+    statement: >-
+      Under the two hypotheses of `widen_core_of_banach_approx` (nonnegative approximants, uniformly contracting discrepancy from `weilForm n`): Mathlib's `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.riemannHypothesis_of_banach_approx @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-riemannhypothesis-of-banach-approx
+  - id: RH_Thesis_BanachWiden_riemannHypothesis_of_ricciScaling_approx
+    name: RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx
+    tier: Theorem
+    statement: >-
+      Nonnegative approximants as above whose discrepancy satisfies $Q_{n,k+1}(g)-\mathrm{weilForm}_n(g)=e^{-\Delta_k}(Q_{n,k}(g)-\mathrm{weilForm}_n(g))$ with $\Delta_k\ge\delta>0$ give `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.riemannHypothesis_of_ricciScaling_approx @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-riemannhypothesis-of-ricciscaling-approx
+  - id: RH_Thesis_BanachWiden_riemannHypothesis_of_fixedPoint_approx
+    name: RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx
+    tier: Theorem
+    statement: >-
+      Nonnegative approximants as above whose discrepancies are iterates of one map $T$ with `ContractingWith K T` and $T(0)=0$ give `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.riemannHypothesis_of_fixedPoint_approx @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-riemannhypothesis-of-fixedpoint-approx
+  - id: RH_Thesis_BanachWiden_inert167_gauss
+    name: RH.Thesis.BanachWiden.inert167_gauss
+    tier: Theorem
+    statement: >-
+      For every $x\in\mathbb Z/167$: $x^2+1\ne0$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.inert167_gauss @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-inert167-gauss
+  - id: RH_Thesis_BanachWiden_inert167_eisenstein
+    name: RH.Thesis.BanachWiden.inert167_eisenstein
+    tier: Theorem
+    statement: >-
+      For every $x\in\mathbb Z/167$: $x^2+x+1\ne0$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.inert167_eisenstein @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-inert167-eisenstein
+  - id: RH_Thesis_BanachWiden_inert167_seven
+    name: RH.Thesis.BanachWiden.inert167_seven
+    tier: Theorem
+    statement: >-
+      For every $x\in\mathbb Z/167$: $x^2+x+2\ne0$.
+    source: "intake/raw/plans_2026-11-01/banach/BanachWiden.lean (whole file; namespace RH.Thesis.BanachWiden; imports the vendored unit-22 module Vendor.Nov01.WidenCore) :: RH.Thesis.BanachWiden.inert167_seven @ 161d30e (intake copy intake/raw/plans_2026-11-01/banach/BanachWiden.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-banachwiden-inert167-seven
+  - id: RH_Thesis_Ramanujan167_mass167_sum
+    name: RH.Thesis.Ramanujan167.mass167_sum
+    tier: Theorem
+    statement: >-
+      The Eichler weights `mass167` $=(3,6,\dots,6,2,6,6,6)$ on the 15 classes mod 167 sum to $83$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.mass167_sum @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-mass167-sum
+  - id: RH_Thesis_Ramanujan167_brandt167_selfAdjoint
+    name: RH.Thesis.Ramanujan167.brandt167_selfAdjoint
+    tier: Theorem
+    statement: >-
+      $MB$ is symmetric for $B=$ `brandt167` $=B_2(167)$ and $M=\operatorname{diag}($`mass167`$)$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.brandt167_selfAdjoint @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-brandt167-selfadjoint
+  - id: RH_Thesis_Ramanujan167_brandt167_row_sum
+    name: RH.Thesis.Ramanujan167.brandt167_row_sum
+    tier: Theorem
+    statement: >-
+      $B_2(167)$ (`RH.Thesis.Ramanujan167.brandt167`) has all row sums $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.brandt167_row_sum @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-brandt167-row-sum
+  - id: RH_Thesis_Ramanujan167_brandt167_ramanujan
+    name: RH.Thesis.Ramanujan167.brandt167_ramanujan
+    tier: Theorem
+    statement: >-
+      If $v\in\mathbb R^{15}$, $v\ne0$, is an eigenvector of $B_2(167)$ (cast to $\mathbb R$) with eigenvalue $\lambda$ and $\sum_i m_iv_i=0$ for $m=$ `mass167`, then $\lambda^2\le 8$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.brandt167_ramanujan @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-brandt167-ramanujan
+  - id: RH_Thesis_Ramanujan167_ihara_root_on_circle
+    name: RH.Thesis.Ramanujan167.ihara_root_on_circle
+    tier: Theorem
+    statement: >-
+      If $\lambda\in\mathbb R$, $\lambda^2\le8$ and $u\in\mathbb C$ satisfies $2u^2-\lambda u+1=0$, then $|u|^2=1/2$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.ihara_root_on_circle @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-ihara-root-on-circle
+  - id: RH_Thesis_Ramanujan167_brandt167_ihara_rh
+    name: RH.Thesis.Ramanujan167.brandt167_ihara_rh
+    tier: Theorem
+    statement: >-
+      For $v,\lambda$ as in `brandt167_ramanujan` (a nonzero real eigenvector of $B_2(167)$, mass-orthogonal to $\mathbf 1$) and $u\in\mathbb C$ with $2u^2-\lambda u+1=0$: $|u|^2=1/2$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.brandt167_ihara_rh @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-brandt167-ihara-rh
+  - id: RH_Thesis_Ramanujan167_frob167_comm
+    name: RH.Thesis.Ramanujan167.frob167_comm
+    tier: Theorem
+    statement: >-
+      The permutation `frob167` $=(4\,6)(7\,8)$ of the 15 classes commutes with $B_2(167)$: `brandt167.submatrix frob167 frob167 = brandt167`.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.frob167_comm @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-frob167-comm
+  - id: RH_Thesis_Ramanujan167_cunningham_chain
+    name: RH.Thesis.Ramanujan167.cunningham_chain
+    tier: Theorem
+    statement: >-
+      $41$, $83$, $167$ are prime, $83=2\cdot41+1$, $167=2\cdot83+1$, and $\sum_i$ `mass167` $i=(167-1)/2$.
+    source: "intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean (whole file; namespace RH.Thesis.Ramanujan167) :: RH.Thesis.Ramanujan167.cunningham_chain @ c713dab (intake copy intake/raw/plans_2026-11-01/ramanujan167/Ramanujan167.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan167-cunningham-chain
+  - id: RH_Thesis_RHCurves_riemann_hypothesis_hec
+    name: RH.Thesis.RHCurves.riemann_hypothesis_hec
+    tier: Theorem
+    statement: >-
+      For a finite field $F$ with $q=|F|$ and $f\in F[X]$ with $\deg f\ge3$, $f$ not a square in $\overline F[X]$, and $q>6\deg f$: $\bigl|q-\#\{(x,y)\in F^2: y^2=f(x)\}\bigr|<5\,\deg f\,\sqrt q$.
+    source: "intake/raw/plans_2026-11-01/hasse/RiemannHypothesisHEC.lean (lines 1-638: the closing #print line left out; root declarations opened in namespace RH.Thesis.RHCurves by the recorded source patch) :: RH.Thesis.RHCurves.riemann_hypothesis_hec @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/RiemannHypothesisHEC.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-rhcurves-riemann-hypothesis-hec
+  - id: RH_Thesis_Ramanujan_ihara_discriminant_nonpos
+    name: RH.Thesis.Ramanujan.ihara_discriminant_nonpos
+    tier: Theorem
+    statement: >-
+      If $|\lambda|\le2\sqrt2$ then $\lambda^2-4\cdot2\le0$.
+    source: "intake/raw/plans_2026-11-01/hasse/RamanujanBound.lean (whole file; namespace ClassicalRH.Ramanujan) :: ClassicalRH.Ramanujan.ihara_discriminant_nonpos @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/RamanujanBound.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ramanujan-ihara-discriminant-nonpos
+  - id: RH_Thesis_Ihara_ihara_substitution
+    name: RH.Thesis.Ihara.ihara_substitution
+    tier: Theorem
+    statement: >-
+      For $q>1$ and $s\in\mathbb R$: $q^{-s}=q^{-1/2}\iff s=1/2$.
+    source: "intake/raw/plans_2026-11-01/hasse/IharaZeros.lean (whole file; namespace ClassicalRH.Ihara) :: ClassicalRH.Ihara.ihara_substitution @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/IharaZeros.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ihara-ihara-substitution
+  - id: RH_Thesis_Ihara_vieta_product_of_roots
+    name: RH.Thesis.Ihara.vieta_product_of_roots
+    tier: Theorem
+    statement: >-
+      For $q>0$, $\lambda\in\mathbb R$ (with a hypothesis $\lambda^2-4q\le0$ that is not used) and distinct roots $u_1,u_2\in\mathbb C$ of $qu^2-\lambda u+1$: $u_1u_2=1/q$.
+    source: "intake/raw/plans_2026-11-01/hasse/IharaZeros.lean (whole file; namespace ClassicalRH.Ihara) :: ClassicalRH.Ihara.vieta_product_of_roots @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/IharaZeros.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ihara-vieta-product-of-roots
+  - id: RH_Thesis_Ihara_cuspidal_on_critical_circle
+    name: RH.Thesis.Ihara.cuspidal_on_critical_circle
+    tier: Theorem
+    statement: >-
+      For $q>0$ and $\lambda^2-4q\le0$: every root $u\in\mathbb C$ of $qu^2-\lambda u+1$ has $\|u\|=1/\sqrt q$.
+    source: "intake/raw/plans_2026-11-01/hasse/IharaZeros.lean (whole file; namespace ClassicalRH.Ihara) :: ClassicalRH.Ihara.cuspidal_on_critical_circle @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/IharaZeros.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ihara-cuspidal-on-critical-circle
+  - id: RH_Thesis_Ihara_cuspidal_nonvanishing_inside
+    name: RH.Thesis.Ihara.cuspidal_nonvanishing_inside
+    tier: Theorem
+    statement: >-
+      For $q>0$, $\lambda^2-4q\le0$ and $u\in\mathbb C$ with $\|u\|<1/\sqrt q$: $qu^2-\lambda u+1\ne0$.
+    source: "intake/raw/plans_2026-11-01/hasse/IharaZeros.lean (whole file; namespace ClassicalRH.Ihara) :: ClassicalRH.Ihara.cuspidal_nonvanishing_inside @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/IharaZeros.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ihara-cuspidal-nonvanishing-inside
+  - id: RH_Thesis_Ward_row_sum_eigenvector
+    name: RH.Thesis.Ward.row_sum_eigenvector
+    tier: Theorem
+    statement: >-
+      For $n\ne0$ and a real $n\times n$ matrix $B$ with every row sum equal to $r$: $B\mathbf 1=r\mathbf 1$.
+    source: "intake/raw/plans_2026-11-01/hasse/WardIdentity.lean (whole file; namespace ClassicalRH.Ward) :: ClassicalRH.Ward.row_sum_eigenvector @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/WardIdentity.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ward-row-sum-eigenvector
+  - id: RH_Thesis_Ward_brandt_row_sum
+    name: RH.Thesis.Ward.brandt_row_sum
+    tier: Theorem
+    statement: >-
+      For $n\ne0$ and a real $n\times n$ matrix $B$ with every row sum equal to $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+    source: "intake/raw/plans_2026-11-01/hasse/WardIdentity.lean (whole file; namespace ClassicalRH.Ward) :: ClassicalRH.Ward.brandt_row_sum @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/WardIdentity.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-ward-brandt-row-sum
+  - id: RH_Thesis_SigmaLocalization_LSeries_id_eq_riemannZeta_sub_one
+    name: RH.Thesis.SigmaLocalization.LSeries_id_eq_riemannZeta_sub_one
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>2$: $L(n\mapsto n,s)=\zeta(s-1)$.
+    source: "intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean (whole file; namespace ClassicalRH.SigmaLocalization) :: ClassicalRH.SigmaLocalization.LSeries_id_eq_riemannZeta_sub_one @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-sigmalocalization-lseries-id-eq-riemannzeta-sub-one
+  - id: RH_Thesis_SigmaLocalization_sigma_localization
+    name: RH.Thesis.SigmaLocalization.sigma_localization
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>2$: $L(\sigma_1,s)=\zeta(s)\,\zeta(s-1)$.
+    source: "intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean (whole file; namespace ClassicalRH.SigmaLocalization) :: ClassicalRH.SigmaLocalization.sigma_localization @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean; unit 23)"
+    receipts: []
+    blueprint: thm:thesis-sigmalocalization-sigma-localization
