@@ -116,6 +116,8 @@ def mathlib(m,names,values):
                 p=os.path.join(REPO,mo.replace('.','/')+'.lean'); assert os.path.exists(p),('rh-lean module missing',mo)
                 if values and mo.startswith('Theorems.'): assert not re.search(r'by\s+sorry\s*$',open(p,encoding='utf-8').read(),re.M),('J2: a bundle imports an open statement',mo)
                 out.add(mo)
+            elif mo.startswith('Vendor.FLT.Definitions.'):   # unit 18: a statement over Anthropic FLT's vendored definitions (library code under Vendor/FLT) imports them as they are
+                assert os.path.exists(os.path.join(REPO,mo.replace('.','/')+'.lean')),('vendored FLT module missing',mo); out.add(mo)
     return sorted(out)
 SCAN=re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|maxHeartbeats|maxRecDepth|\bsorry\b')
 def comments(t):   # comment spans of t: `--` to end of line, `/- -/` nested (doc comments too); string literals skipped

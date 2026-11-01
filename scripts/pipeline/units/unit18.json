@@ -1,0 +1,32 @@
+{
+ "unit": "unit18",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Coordinator 2026-11-01 (Tom: \"go\"): the CM classes of the two explicit orders are Frobenius-fixed in Anthropic FLT's supersingular setting. One module Plans.Nov01.CMFrobFixed = cmfrob/CMFrobFixed.lean whole (no preamble), importing the sealed unit-17 statements jAUnit_hecke, jBUnit_hecke and the vendored FLT theorems IsEichlerOrder.exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt and ssFrobMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_forall_toValuationSubring_eq_comap_moduliPlace. Six nodes: the four headline theorems (the ([1],[1]) entry of the p-Hecke matrix on the class set of Lam0/Lam1 is 1; Frobenius fixes e [1] for an FLT datum whose Eichler order is Lam0/Lam1) and two J1 promotions (the generic class-set lemma, reached by both Hecke nodes; the generic Frobenius lemma, reached by both Frobenius nodes). No new definitions. Sealed in one pass (Tom's standing words for statements proved verbatim from compiled sources: \"just jam it in there\", \"why the fucking readback\"): no blind read-back, no stop between Gate A and Gate B.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.CMFrobFixed",
+   "file": "cmfrob/CMFrobFixed.lean",
+   "plan": "intake/raw/plans_2026-11-01/cmfrob/CMFrobFixed.lean",
+   "plan_commit": "536248b",
+   "section": "(whole file; namespace RH.Thesis.Ricci.CMFrob)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_eq_one", "rh": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_eq_one"},
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0", "rh": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam0"},
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam1", "rh": "RH.Thesis.Ricci.CMFrob.classSetHeckeMatrix_primeHeckeSet_one_one_Lam1"},
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_eq_of_classSetHeckeMatrix_ne_zero", "rh": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_eq_of_classSetHeckeMatrix_ne_zero"},
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam0", "rh": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam0"},
+  {"module": "Plans.Nov01.CMFrobFixed", "src": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam1", "rh": "RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam1"}
+ ]
+}
