@@ -173,6 +173,7 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
         if ln.startswith('open '):
             for k in ln[5:].split():
                 if k in NS_IMPORT: assert os.path.exists(os.path.join(PIN,NS_IMPORT[k].replace('.','/')+'.lean')),k; out.add(NS_IMPORT[k])
+                elif SCOPED and k in VENDOR_NS_IMPORT: assert os.path.exists(os.path.join(REPO,VENDOR_NS_IMPORT[k].replace('.','/')+'.lean')),k; out.add(VENDOR_NS_IMPORT[k])
     if SCOPED:   # unit 23: a notation is syntax, not a constant, so the used-modules pass never records its module: `!![` (Matrix.of
         # rows) needs its front door. No earlier scoped-context file spells it, so earlier units regenerate unchanged.
         code=body
@@ -181,6 +182,8 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
             if tok in code: assert os.path.exists(os.path.join(PIN,mo.replace('.','/')+'.lean')),mo; out.add(mo)
     return out
 NOTATION_IMPORT={'!![':'Mathlib.LinearAlgebra.Matrix.Notation'}
+if SCOPED: NS_IMPORT.update({'SchwartzMap':'Mathlib.Analysis.Distribution.SchwartzSpace.Basic','FourierTransform':'Mathlib.Analysis.Fourier.Notation'})   # unit 23 wave 2
+VENDOR_NS_IMPORT={'ModularCurve':'Vendor.FLT.Definitions.Def_ModularCurve_ClassicalModularPolynomials'}   # unit 23 wave 2: a namespace only Anthropic FLT's vendored definitions declare (library code under Vendor/FLT)
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
 def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its parents' .k, and k itself
     q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]
@@ -285,6 +288,8 @@ for v in C['nodes']:
     else: t=f'@[blueprint "{lab}"]\n'+t
     if SCOPED: t=re.sub(r'@\[blueprint ("[^"]*")\]\s*@\[',r'@[blueprint \1, ',t,count=1)
     assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
+    if SCOPED:   # unit 23 wave 2: a leading `open X in` names a namespace, not a constant, so Stage 2 records no reference for it: rename its tokens too
+        t=re.sub(r'^open ([^\n]*) in$',lambda mm:'open '+' '.join(nsren(x) for x in mm.group(1).split())+' in',t,flags=re.M)
     t,nd=scrub(t); t=t.rstrip()+' := by sorry'
     bs=sorted({D2B[c] for c in cs if c in D2B}|({D2B[c] for c in (parent(ROWS[m],d) for d in ROWS[m][n]['typeDeps']) if c in D2B} if SCOPED else set()))   # unit 17: + Stage 1 type deps (instances)
     ns,ctx=context(m,f['declStart']['offset'])

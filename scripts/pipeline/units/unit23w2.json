@@ -1,0 +1,756 @@
+{
+ "unit": "unit23w2",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"wire everything into Lean and the DAG\", \"just jam it in there\", \"I don't want to bloat it all up without having proof path\", \"I asked if it was useful and dags\"): unit 23 wave 2, the connection files that touch main's objects, sealed in one pass by the vendored path (no blind read-back), headline theorems only. Laid out as its own config (not unit23.json --wave 2): its namespace renames (RHClose, RiemannHypothesis, Framework, RicciBrandt167) would rewrite unit 23's sealed vendored modules (BanachWiden states a bare RiemannHypothesis), and no bundle here imports a sealed statement (rule J2), so no declaration needs a wave file. 22 modules: flt167/Brandt167Isogeny.lean @864e3fa and connect_flt/Connect167.lean @ccc75e8 (lines 32-38, 199-534; its lines 1-198 are Brandt167Isogeny verbatim, imported as a module), Bridge167, Cert83, Cert41 @ccc75e8; connect_weil/ConnectWeil.lean @864e3fa; ricci_brandt/ @ccc75e8 (14 modules as Plans.Nov01.RicciBrandt.<X>, their own import names); connect_leeyang/WeilBridge.lean, NoGoXi.lean @ccc75e8. The copies of brandt167 / frob167 in Brandt167Isogeny, Connect167 and Bridge167 are replaced by an open of the frozen RH.Thesis.Ramanujan167 (recorded source patches); ricci_brandt's ClassicalRH.BrandtData.B167 is unit 10's frozen RH.Thesis.BrandtData.B167 (bundle reused). 37 nodes; veluQuotient2_j_count_CM is not one (its statement cites the proof `witness`).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Brandt167Isogeny",
+   "file": "flt167/Brandt167Isogeny.lean",
+   "plan": "intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean",
+   "plan_commit": "864e3fa",
+   "section": "(whole file; namespace RH.Thesis.FLT167; brandt167 = the frozen RH.Thesis.Ramanujan167.brandt167 by the recorded source patches)",
+   "source_patches": [
+    {
+     "name": "Brandt167Isogeny_import_frozen",
+     "why": "imports the frozen bundle Def_RH_Thesis_Ramanujan167 (for brandt167_open_frozen)",
+     "old": "import Mathlib\n",
+     "new": "import Mathlib\nimport Definitions.Def_RH_Thesis_Ramanujan167\n"
+    },
+    {
+     "name": "Brandt167Isogeny_brandt167_open_frozen",
+     "why": "frozen object reused (Tom 2026-11-01, relayed: reuse the frozen Definitions bundles instead of refreezing brandt167): the source's own copy of brandt167 (lines 40-48) (character for character the literal of the frozen RH.Thesis.Ramanujan167 bundle, checked by the kernel in the source) is replaced by one line opening the frozen namespace; every reference keeps its spelling and now names the frozen constant; no statement or proof text changes",
+     "old": "/-- `B₂(167)`, the literal of `RH.Thesis.Ramanujan167.brandt167`. -/\ndef brandt167 : Matrix (Fin 15) (Fin 15) ℤ := !![1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0; 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0;\n  0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0;\n  0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0; 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0;\n  0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1; 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0; 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1;\n  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1]\n",
+     "new": "open RH.Thesis.Ramanujan167\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "file": "connect_flt/Connect167.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted)",
+   "preamble": "import Plans.Nov01.Brandt167Isogeny\n\n",
+   "spans": [
+    [
+     32,
+     38
+    ],
+    [
+     199,
+     534
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "Connect167_open_frozen",
+     "why": "frozen object reused (Tom 2026-11-01, relayed: reuse the frozen Definitions bundles instead of refreezing brandt167): the source's own copy of brandt167 (it reached Parts A and B through the pasted lines 40-48, now the imported module, whose open is file-local) (character for character the literal of the frozen RH.Thesis.Ramanujan167 bundle, checked by the kernel in the source) is replaced by one line opening the frozen namespace; every reference keeps its spelling and now names the frozen constant; no statement or proof text changes",
+     "old": "open Polynomial ModularCurve Finset\n",
+     "new": "open Polynomial ModularCurve Finset\nopen RH.Thesis.Ramanujan167\n"
+    },
+    {
+     "name": "Connect167_frob167_frozen",
+     "why": "frozen object reused (Tom 2026-11-01, relayed: reuse the frozen Definitions bundles instead of refreezing brandt167): the source's own copy of frob167 (lines 387-388, \"copied from Ramanujan167.lean\"; the frozen RH.Thesis.Ramanujan167.frob167 is opened by Connect167_open_frozen) (character for character the literal of the frozen RH.Thesis.Ramanujan167 bundle, checked by the kernel in the source) is replaced by one line opening the frozen namespace; every reference keeps its spelling and now names the frozen constant; no statement or proof text changes",
+     "old": "/-- The involution exchanging the two non-`𝔽₁₆₇` supersingular pairs (copied from `Ramanujan167.lean`). -/\ndef frob167 : Equiv.Perm (Fin 15) := Equiv.swap 4 6 * Equiv.swap 7 8\n\n",
+     "new": ""
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov01.Bridge167",
+   "file": "connect_flt/Bridge167.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file; namespace RH.Thesis.Bridge167; brandt167, frob167 = the frozen RH.Thesis.Ramanujan167 ones by the recorded source patches)",
+   "source_patches": [
+    {
+     "name": "Bridge167_import_frozen",
+     "why": "imports the frozen bundle Def_RH_Thesis_Ramanujan167 (for Bridge167_open_frozen)",
+     "old": "import Mathlib\n",
+     "new": "import Mathlib\nimport Definitions.Def_RH_Thesis_Ramanujan167\n"
+    },
+    {
+     "name": "Bridge167_open_frozen",
+     "why": "frozen object reused (Tom 2026-11-01, relayed: reuse the frozen Definitions bundles instead of refreezing brandt167): the source's own copy of brandt167 (lines 39-47) and of frob167 (lines 49-50, \"copied from Ramanujan167.lean\") (character for character the literal of the frozen RH.Thesis.Ramanujan167 bundle, checked by the kernel in the source) is replaced by one line opening the frozen namespace; every reference keeps its spelling and now names the frozen constant; no statement or proof text changes",
+     "old": "/-- `B₂(167)`, the literal of `RH.Thesis.Ramanujan167.brandt167`. -/\ndef brandt167 : Matrix (Fin 15) (Fin 15) ℤ := !![1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0; 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0; 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0;\n  0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0;\n  0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0; 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0;\n  0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1; 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0;\n  0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2, 0, 0; 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1;\n  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1]\n\n/-- The involution exchanging the two non-`𝔽₁₆₇` supersingular pairs (copied from `Ramanujan167.lean`). -/\ndef frob167 : Equiv.Perm (Fin 15) := Equiv.swap 4 6 * Equiv.swap 7 8\n",
+     "new": "open RH.Thesis.Ramanujan167\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Cert83",
+   "file": "connect_flt/Cert83.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_flt/Cert83.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file; namespace RH.Thesis.Cert83)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Cert41",
+   "file": "connect_flt/Cert41.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_flt/Cert41.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file; namespace RH.Thesis.Cert41)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "file": "connect_weil/ConnectWeil.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean",
+   "plan_commit": "864e3fa",
+   "section": "(whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.GoldenIrrationality",
+   "file": "ricci_brandt/GoldenIrrationality.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/GoldenIrrationality.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.RicciFlow",
+   "file": "ricci_brandt/RicciFlow.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/RicciFlow.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.BrandtData",
+   "file": "ricci_brandt/BrandtData.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/BrandtData.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.DelignePSD167",
+   "file": "ricci_brandt/DelignePSD167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/DelignePSD167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.DelignePSD167Kernel",
+   "file": "ricci_brandt/DelignePSD167Kernel.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/DelignePSD167Kernel.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.SpectralSlice",
+   "file": "ricci_brandt/SpectralSlice.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/SpectralSlice.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.RicciClip",
+   "file": "ricci_brandt/RicciClip.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/RicciClip.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.IharaRicciOperator",
+   "file": "ricci_brandt/IharaRicciOperator.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/IharaRicciOperator.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.RicciPhotonProjection",
+   "file": "ricci_brandt/RicciPhotonProjection.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/RicciPhotonProjection.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.QuadBound",
+   "file": "ricci_brandt/QuadBound.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/QuadBound.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.BrandtMatrix167",
+   "file": "ricci_brandt/BrandtMatrix167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/BrandtMatrix167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.RicciFlowMassGap",
+   "file": "ricci_brandt/RicciFlowMassGap.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/RicciFlowMassGap.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, lines reordered 6, 1-5, 7-157: the import line first, then the copyright comment, so the vendored module starts with its import)",
+   "spans": [
+    [
+     6,
+     6
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     7,
+     157
+    ]
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.ConcreteRamanujan167",
+   "file": "ricci_brandt/ConcreteRamanujan167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/ConcreteRamanujan167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, as ported to the pin in ricci_brandt/NOTES.md)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "file": "ricci_brandt/Ricci167.lean",
+   "plan": "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.WeilBridge",
+   "file": "connect_leeyang/WeilBridge.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file, lines reordered 20-44, 1-19, 45-342: the import block first, then the header comment, so the vendored module starts with its imports; namespace RH.ConnectLeeYang)",
+   "spans": [
+    [
+     20,
+     44
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     45,
+     342
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "WeilBridge_arch_variables",
+     "why": "the pin builds with autoImplicit false (lakefile.lean); section Arch (lines 176-268) uses x and g without declaring them, which the authors' plain `lean` run auto-bound; the two auto-bound names are declared as the section variables, with the types auto-binding inferred (section Basics and Bridge declare the same line); no statement or proof text changes",
+     "old": "section Arch\n",
+     "new": "section Arch\n\nvariable {x : ℝ} {g : ℝ → ℝ}\n"
+    }
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.NoGoXi",
+   "file": "connect_leeyang/NoGoXi.lean",
+   "plan": "intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean",
+   "plan_commit": "ccc75e8",
+   "section": "(whole file; namespace RH.ConnectLeeYang)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH": "RH.Thesis",
+  "RHClose": "RH.Thesis",
+  "RiemannHypothesis": "RH.Thesis",
+  "Framework": "RH.Thesis.Framework",
+  "RicciBrandt167": "RH.Thesis.RicciBrandt167"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_FLT167": {
+   "decls": [
+    [
+     "Plans.Nov01.Brandt167Isogeny",
+     "RH.Thesis.FLT167.instFactPrimeOfNatNat_plans"
+    ],
+    [
+     "Plans.Nov01.Brandt167Isogeny",
+     "RH.Thesis.FLT167.instFactForallNeZModOfNatNatHPowHAddNegHMul_plans"
+    ],
+    [
+     "Plans.Nov01.Brandt167Isogeny",
+     "RH.Thesis.FLT167.F167"
+    ],
+    [
+     "Plans.Nov01.Brandt167Isogeny",
+     "RH.Thesis.FLT167.ssJ"
+    ],
+    [
+     "Plans.Nov01.Brandt167Isogeny",
+     "RH.Thesis.FLT167.isoNbr"
+    ]
+   ],
+   "why": "the field F167 = F_167[i] (QuadraticAlgebra (ZMod 167) (-1) 0) with its two Fact instances (167 prime; -1 not a square mod 167), the 15 supersingular j-invariants ssJ (Sage data) and the Phi2-neighbour lists isoNbr (flt167/Brandt167Isogeny.lean, namespace RH.Thesis.FLT167); frozen with this unit"
+  },
+  "Def_RH_Thesis_Bridge167": {
+   "decls": [
+    [
+     "Plans.Nov01.Bridge167",
+     "RH.Thesis.Bridge167.Bridge167"
+    ],
+    [
+     "Plans.Nov01.Bridge167",
+     "RH.Thesis.Bridge167.levelMat"
+    ],
+    [
+     "Plans.Nov01.Bridge167",
+     "RH.Thesis.Bridge167.twoMat"
+    ]
+   ],
+   "why": "the open bridge as a structure Bridge167 (FLT class set of a maximal order ramified at 167 labelled by the 15 rows, FLT 2-Hecke matrix = the frozen brandt167) and FLT's level / 2-Hecke matrices levelMat, twoMat (connect_flt/Bridge167.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_Cert83": {
+   "decls": [
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.brandt"
+    ],
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.mass"
+    ],
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.instFactPrimeOfNatNat_plans"
+    ],
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.instFactForallNeZModOfNatNatHPowHAddNegHMul_plans"
+    ],
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.FP"
+    ],
+    [
+     "Plans.Nov01.Cert83",
+     "RH.Thesis.Cert83.ssJ"
+    ]
+   ],
+   "why": "B2(83), the Eichler weights mass, the field FP = F_83[i] with its two Fact instances and the 8 supersingular j mod 83 (connect_flt/Cert83.lean, Sage data); frozen with this unit"
+  },
+  "Def_RH_Thesis_Cert41": {
+   "decls": [
+    [
+     "Plans.Nov01.Cert41",
+     "RH.Thesis.Cert41.brandt"
+    ],
+    [
+     "Plans.Nov01.Cert41",
+     "RH.Thesis.Cert41.mass"
+    ],
+    [
+     "Plans.Nov01.Cert41",
+     "RH.Thesis.Cert41.instFactPrimeOfNatNat_plans"
+    ],
+    [
+     "Plans.Nov01.Cert41",
+     "RH.Thesis.Cert41.FP"
+    ],
+    [
+     "Plans.Nov01.Cert41",
+     "RH.Thesis.Cert41.ssJ"
+    ]
+   ],
+   "why": "B2(41), the Eichler weights mass, FP = ZMod 41 with Fact (Nat.Prime 41) and the 4 supersingular j mod 41 (connect_flt/Cert41.lean, Sage data); frozen with this unit"
+  },
+  "Def_RH_ConnectWeil": {
+   "decls": [
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.crossAutocorr"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.primeBilin"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.archBilin"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.weilBilin"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.combo"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.ArchInt"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.gram"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.poleVec"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.PFSpan"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.PosSpan"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.PFMat"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.ArchWin"
+    ],
+    [
+     "Plans.Nov01.ConnectWeil",
+     "RH.ConnectWeil.WidenCore"
+    ]
+   ],
+   "why": "the bilinear Weil form weilBilin (pole, arch, prime parts), finite window combinations combo, the Gram matrix gram and pole vector poleVec, and the span / matrix positivity predicates PFSpan, PosSpan, PFMat, ArchInt, ArchWin, WidenCore (connect_weil/ConnectWeil.lean, over the frozen weilForm objects); frozen with this unit"
+  },
+  "Def_RH_Thesis_Brandt167": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.BrandtData",
+     "ClassicalRH.BrandtData.B167"
+    ]
+   ],
+   "why": "REUSED, not refrozen: unit 10's frozen RH.Thesis.BrandtData.B167 is ricci_brandt/BrandtData.lean's ClassicalRH.BrandtData.B167 verbatim (the same thesis file, byte-identical per ricci_brandt/NOTES.md) under the rename ClassicalRH -> RH.Thesis; vendor.py cuts the copy and imports this bundle (config reuse)",
+   "reuse": true
+  },
+  "Def_RH_Thesis_BrandtData_Eichler": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.BrandtData",
+     "ClassicalRH.BrandtData.eichlerWeights"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.BrandtData",
+     "ClassicalRH.BrandtData.D167"
+    ]
+   ],
+   "why": "the thesis Eichler weights eichlerWeights = |Aut|/2 at level 167 and D167 = diag(eichlerWeights) (ricci_brandt/BrandtData.lean, namespace ClassicalRH.BrandtData -> RH.Thesis.BrandtData); frozen with this unit"
+  },
+  "Def_RH_Thesis_Framework_Brandt": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.BrandtMatrix167",
+     "Framework.Brandt.B167"
+    ]
+   ],
+   "why": "the thesis Framework's own literal of B2(167) (ricci_brandt/BrandtMatrix167.lean, namespace Framework.Brandt -> RH.Thesis.Framework.Brandt): a third spelling of the matrix, kept as its own constant because the node brandt167_eq_framework is exactly the statement that it equals the frozen brandt167; frozen with this unit"
+  },
+  "Def_RH_Thesis_DelignePSD167": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.DelignePSD167",
+     "ClassicalRH.DelignePSD167.B167R"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.DelignePSD167",
+     "ClassicalRH.DelignePSD167.D167R"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.DelignePSD167",
+     "ClassicalRH.DelignePSD167.M167R"
+    ]
+   ],
+   "why": "B167R, D167R (the frozen B167 and D167 cast to R) and the Eichler-symmetrized RicciClip operator M167R = 3 D167R - B167R D167R (ricci_brandt/DelignePSD167.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_SpectralBridge": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.SpectralSlice",
+     "RiemannHypothesis.SpectralBridge.Vec"
+    ]
+   ],
+   "why": "Vec n = EuclideanSpace R (Fin n) (ricci_brandt/SpectralSlice.lean, the thesis SpectralBridge slice, namespace -> RH.Thesis.SpectralBridge); frozen with this unit"
+  },
+  "Def_RH_Thesis_RicciClip": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.RicciClip",
+     "RiemannHypothesis.RicciClip.flowMap"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciClip",
+     "RiemannHypothesis.RicciClip.flowIter"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciClip",
+     "RiemannHypothesis.RicciClip.photonVec"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciClip",
+     "RiemannHypothesis.RicciClip.H167"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciClip",
+     "RiemannHypothesis.RicciClip.photonEuclid"
+    ]
+   ],
+   "why": "the discrete Ricci flow flowMap / flowIter, the photon photonVec = 1/w and its EuclideanSpace image photonEuclid, and H167 = toEuclideanLin M167R (ricci_brandt/RicciClip.lean, namespace -> RH.Thesis.RicciClip); frozen with this unit"
+  },
+  "Def_RH_Thesis_RicciPhotonProjection": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.RicciPhotonProjection",
+     "RHClose.RicciPhotonProjection.photonProjector"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciPhotonProjection",
+     "RHClose.RicciPhotonProjection.unitPhoton"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.RicciPhotonProjection",
+     "RHClose.RicciPhotonProjection.normalizedLaplacian"
+    ]
+   ],
+   "why": "the rank-one projector photonProjector, the unit photon unitPhoton and the normalized Laplacian normalizedLaplacian A q = (q+1) - A (ricci_brandt/RicciPhotonProjection.lean, tower-free port, namespace -> RH.Thesis.RicciPhotonProjection); frozen with this unit"
+  },
+  "Def_RH_Thesis_RicciBrandt167": {
+   "decls": [
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.Bℝ"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.Q12Mat"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.massR"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.sqm"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.A167"
+    ],
+    [
+     "Plans.Nov01.RicciBrandt.Ricci167",
+     "RicciBrandt167.m167"
+    ]
+   ],
+   "why": "Bℝ = the frozen brandt167 over R, Q12Mat (the degree-12 factor at a matrix), the frozen masses over R massR, sqm = sqrt mass, the Eichler-symmetrized A167 = N B N^-1 and its photon m167 = N 1 (ricci_brandt/Ricci167.lean, namespace RicciBrandt167 -> RH.Thesis.RicciBrandt167); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.Brandt167Isogeny",
+   "src": "RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ",
+   "rh": "RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ"
+  },
+  {
+   "module": "Plans.Nov01.Brandt167Isogeny",
+   "src": "RH.Thesis.FLT167.veluQuotient2_j_count",
+   "rh": "RH.Thesis.FLT167.veluQuotient2_j_count"
+  },
+  {
+   "module": "Plans.Nov01.Brandt167Isogeny",
+   "src": "RH.Thesis.FLT167.brandt167_eq_card_isoNbr",
+   "rh": "RH.Thesis.FLT167.brandt167_eq_card_isoNbr"
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "src": "RH.Thesis.FLT167.veluQuotient2_j_count_unconditional",
+   "rh": "RH.Thesis.FLT167.veluQuotient2_j_count_unconditional"
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "src": "RH.Thesis.FLT167.pow_167_eq_star",
+   "rh": "RH.Thesis.FLT167.pow_167_eq_star"
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "src": "RH.Thesis.FLT167.ssJ_frob167",
+   "rh": "RH.Thesis.FLT167.ssJ_frob167"
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "src": "RH.Thesis.FLT167.frob167_fixed_iff",
+   "rh": "RH.Thesis.FLT167.frob167_fixed_iff"
+  },
+  {
+   "module": "Plans.Nov01.Connect167",
+   "src": "RH.Thesis.FLT167.brandt167_frob_invariant",
+   "rh": "RH.Thesis.FLT167.brandt167_frob_invariant"
+  },
+  {
+   "module": "Plans.Nov01.Bridge167",
+   "src": "RH.Thesis.Bridge167.aut_brandt167",
+   "rh": "RH.Thesis.Bridge167.aut_brandt167"
+  },
+  {
+   "module": "Plans.Nov01.Bridge167",
+   "src": "RH.Thesis.Bridge167.Bridge167.level_eq_frob167",
+   "rh": "RH.Thesis.Bridge167.Bridge167.level_eq_frob167"
+  },
+  {
+   "module": "Plans.Nov01.Cert83",
+   "src": "RH.Thesis.Cert83.brandt_ramanujan",
+   "rh": "RH.Thesis.Cert83.brandt_ramanujan"
+  },
+  {
+   "module": "Plans.Nov01.Cert83",
+   "src": "RH.Thesis.Cert83.brandt_ihara_rh",
+   "rh": "RH.Thesis.Cert83.brandt_ihara_rh"
+  },
+  {
+   "module": "Plans.Nov01.Cert83",
+   "src": "RH.Thesis.Cert83.fibrePoly_phiTwo_ssJ",
+   "rh": "RH.Thesis.Cert83.fibrePoly_phiTwo_ssJ"
+  },
+  {
+   "module": "Plans.Nov01.Cert41",
+   "src": "RH.Thesis.Cert41.brandt_ramanujan",
+   "rh": "RH.Thesis.Cert41.brandt_ramanujan"
+  },
+  {
+   "module": "Plans.Nov01.Cert41",
+   "src": "RH.Thesis.Cert41.brandt_ihara_rh",
+   "rh": "RH.Thesis.Cert41.brandt_ihara_rh"
+  },
+  {
+   "module": "Plans.Nov01.Cert41",
+   "src": "RH.Thesis.Cert41.fibrePoly_phiTwo_ssJ",
+   "rh": "RH.Thesis.Cert41.fibrePoly_phiTwo_ssJ"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.weilForm_eq_weilBilin",
+   "rh": "RH.ConnectWeil.weilForm_eq_weilBilin"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.archWin_all",
+   "rh": "RH.ConnectWeil.archWin_all"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.weilForm_combo_all",
+   "rh": "RH.ConnectWeil.weilForm_combo_all"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.gram_succ",
+   "rh": "RH.ConnectWeil.gram_succ"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.pfSpan_iff_pfMat",
+   "rh": "RH.ConnectWeil.pfSpan_iff_pfMat"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.posSpan_iff_pfMat_of_R_eq_all",
+   "rh": "RH.ConnectWeil.posSpan_iff_pfMat_of_R_eq_all"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.pfSpan_iff_index_le_one",
+   "rh": "RH.ConnectWeil.pfSpan_iff_index_le_one"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.widenCore_iff_allSpans_all",
+   "rh": "RH.ConnectWeil.widenCore_iff_allSpans_all"
+  },
+  {
+   "module": "Plans.Nov01.ConnectWeil",
+   "src": "RH.ConnectWeil.riemannHypothesis_of_matrices",
+   "rh": "RH.ConnectWeil.riemannHypothesis_of_matrices"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.ricci_fixed_space_167",
+   "rh": "RH.Thesis.RicciBrandt167.ricci_fixed_space_167"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.ricci_gap_eigen",
+   "rh": "RH.Thesis.RicciBrandt167.ricci_gap_eigen"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.M167R_quad_lower",
+   "rh": "RH.Thesis.RicciBrandt167.M167R_quad_lower"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.ricci_flow_gap_167",
+   "rh": "RH.Thesis.RicciBrandt167.ricci_flow_gap_167"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.ricci_flow_tendsto_167",
+   "rh": "RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.brandt167_eq_framework",
+   "rh": "RH.Thesis.RicciBrandt167.brandt167_eq_framework"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.brandt167_annihilated",
+   "rh": "RH.Thesis.RicciBrandt167.brandt167_annihilated"
+  },
+  {
+   "module": "Plans.Nov01.RicciBrandt.Ricci167",
+   "src": "RicciBrandt167.concrete_ramanujan_eigen",
+   "rh": "RH.Thesis.RicciBrandt167.concrete_ramanujan_eigen"
+  },
+  {
+   "module": "Plans.Nov01.WeilBridge",
+   "src": "RH.ConnectLeeYang.weil_conv_eq_weilForm",
+   "rh": "RH.ConnectLeeYang.weil_conv_eq_weilForm"
+  },
+  {
+   "module": "Plans.Nov01.WeilBridge",
+   "src": "RH.ConnectLeeYang.riemannHypothesis_of_evenSector'",
+   "rh": "RH.ConnectLeeYang.riemannHypothesis_of_evenSector'"
+  },
+  {
+   "module": "Plans.Nov01.WeilBridge",
+   "src": "RH.ConnectLeeYang.photonFreePositivity_of_evenSector",
+   "rh": "RH.ConnectLeeYang.photonFreePositivity_of_evenSector"
+  },
+  {
+   "module": "Plans.Nov01.NoGoXi",
+   "src": "RH.ConnectLeeYang.stages_not_tendsto_xi",
+   "rh": "RH.ConnectLeeYang.stages_not_tendsto_xi"
+  }
+ ]
+}

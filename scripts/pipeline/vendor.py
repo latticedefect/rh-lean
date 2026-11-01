@@ -105,6 +105,14 @@ for fn in sorted(os.listdir(os.path.join(REPO, 'Definitions'))):
     if m.group(1) not in {c['module'] for c in MODS}: continue
     names = [n.strip() for n in head[0].split(' :: ', 1)[1].split(',')]
     bundles.setdefault(m.group(1), {}).setdefault(fn[:-5], set()).update(names)
+# unit 23 wave 2 (config `reuse: true` on an external bundle): a bundle frozen by an EARLIER unit, whose declarations a source
+# module of this unit carries verbatim under the same name after the namespace renames (ricci_brandt/BrandtData.lean's B167 is
+# unit 10's frozen RH.Thesis.BrandtData.B167): those declarations are cut like this unit's own bundles' and the frozen bundle is
+# imported. `decls` gives the source names in the module that carries them. The bundle file itself is never rewritten.
+for b, v in CFG.get('external_bundles', {}).items():
+    if not v.get('reuse'): continue
+    assert os.path.exists(os.path.join(REPO, 'Definitions', b + '.lean')), ('reused bundle missing', b)
+    for m_, n_ in v['decls']: bundles.setdefault(m_, {}).setdefault(b, set()).add(n_)
 
 def nsren_text(t):
     for o, n in NSREN.items():
@@ -141,7 +149,8 @@ def vendor_names(t): return TOK.sub(lambda m: m.group(1) + '_vendored', t)
 written = []; MOVED_TO = {}   # (module, source name) -> vendored module of a later wave
 for c in MODS:
     M = c['module']; X, short = M.split('.')[1], M.split('.')[-1]
-    vmod = f'Vendor.{X}.{short}'
+    sub = M.split('.')[1:-1]   # unit 23 wave 2: a module Plans.<X>.<D>.<M> (its imports name it so) goes to Vendor/<X>/<D>/<M>.lean; for Plans.<X>.<M> this is Vendor/<X>/<M>.lean as before
+    vmod = 'Vendor.' + '.'.join(sub + [short])
     t = laid_out(c)
     ref = os.path.join(STAGE, 'src', M.replace('.', '/') + '.lean')
     assert open(ref, 'rb').read() == t, ('laid-out text differs from Gate A', M)
@@ -209,7 +218,7 @@ for c in MODS:
            + (f'-- Laid-out lines {", ".join(f"{a}-{z}" for a, z in vd["spans"])} dropped and imported instead from {vd["imports"]}: {vd["why"]}\n' if vd else '') +
            f'-- Generator: scripts/pipeline/vendor.py {UNIT}. Do not edit; regenerate.\n')
     out = hdr + '\n'.join(dict.fromkeys(imps)) + '\n\n' + body.rstrip() + '\n'
-    p = os.path.join(REPO, 'Vendor', X, short + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
+    p = os.path.join(REPO, 'Vendor', *sub, short + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(out); written.append((M, vmod, len(cut)))
     for w, segs in sorted(mv.items()):
         blocks = []
@@ -224,7 +233,7 @@ for c in MODS:
                 f'-- wave-{w} bundles {wb} (moved out of {vmod}, which may not import them: rule J2), each with its scoped context;\n'
                 f'-- namespaces {NSREN} applied, node theorems renamed `_vendored`. Generator: scripts/pipeline/vendor.py {UNIT}. Do not edit; regenerate.\n')
         wout = whdr + f'import {vmod}\n' + ''.join(f'import Definitions.{b}\n' for b in wb) + '\n' + wbody.rstrip() + '\n'
-        wp = os.path.join(REPO, 'Vendor', X, f'{short}_wave{w}.lean'); open(wp, 'w', encoding='utf-8').write(wout)
+        wp = os.path.join(REPO, 'Vendor', *sub, f'{short}_wave{w}.lean'); open(wp, 'w', encoding='utf-8').write(wout)
         written.append((M + f'@wave{w}', f'{vmod}_wave{w}', len(segs)))
 
 vm = {M: v for M, v, _ in written}

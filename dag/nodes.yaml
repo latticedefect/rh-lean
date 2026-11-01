@@ -5962,3 +5962,299 @@ nodes:
     source: "intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean (whole file; namespace ClassicalRH.SigmaLocalization) :: ClassicalRH.SigmaLocalization.sigma_localization @ 8cebe31 (intake copy intake/raw/plans_2026-11-01/hasse/SigmaLocalization.lean; unit 23)"
     receipts: []
     blueprint: thm:thesis-sigmalocalization-sigma-localization
+  - id: RH_Thesis_FLT167_fibrePoly_phiTwo_ssJ
+    name: RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ
+    tier: Theorem
+    statement: >-
+      Over $\mathbb F_{167}[i]$, FLT's `fibrePoly phiTwo (ssJ i)` $=\prod_j (X-\mathrm{ssJ}_j)^{B_{ij}}$ with $B=$ the frozen `brandt167`: row $i$ of $B_2(167)$ is the root multiset of $\Phi_2(j_i,Y)$.
+    source: "intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean (whole file; namespace RH.Thesis.FLT167; brandt167 = the frozen RH.Thesis.Ramanujan167.brandt167 by the recorded source patches) :: RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ @ 864e3fa (intake copy intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-fibrepoly-phitwo-ssj
+  - id: RH_Thesis_FLT167_veluQuotient2_j_count
+    name: RH.Thesis.FLT167.veluQuotient2_j_count
+    tier: Theorem
+    statement: >-
+      For an elliptic $W$ over $\mathbb F_{167}[i]$ with $j(W)=\mathrm{ssJ}_i$ and its three distinct 2-torsion points $P_l$ (FLT's hypotheses), the number of Vélu quotients $W/\langle P_l\rangle$ with $j=\mathrm{ssJ}_j$ is `brandt167` $i\,j$.
+    source: "intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean (whole file; namespace RH.Thesis.FLT167; brandt167 = the frozen RH.Thesis.Ramanujan167.brandt167 by the recorded source patches) :: RH.Thesis.FLT167.veluQuotient2_j_count @ 864e3fa (intake copy intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-veluquotient2-j-count
+  - id: RH_Thesis_FLT167_brandt167_eq_card_isoNbr
+    name: RH.Thesis.FLT167.brandt167_eq_card_isoNbr
+    tier: Theorem
+    statement: >-
+      `brandt167` $i\,j=\#\{l\mid \mathrm{isoNbr}_i(l)=j\}$: each row of the frozen $B_2(167)$ counts the listed $\Phi_2$-neighbours.
+    source: "intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean (whole file; namespace RH.Thesis.FLT167; brandt167 = the frozen RH.Thesis.Ramanujan167.brandt167 by the recorded source patches) :: RH.Thesis.FLT167.brandt167_eq_card_isoNbr @ 864e3fa (intake copy intake/raw/plans_2026-11-01/flt167/Brandt167Isogeny.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-brandt167-eq-card-isonbr
+  - id: RH_Thesis_FLT167_veluQuotient2_j_count_unconditional
+    name: RH.Thesis.FLT167.veluQuotient2_j_count_unconditional
+    tier: Theorem
+    statement: >-
+      For all $i,j$ there are an elliptic $W$ over $\mathbb F_{167}[i]$ with $j(W)=\mathrm{ssJ}_i$ and three injective 2-torsion points satisfying every hypothesis of FLT's Vélu theorem, and $\#\{l\mid j(W/\langle P_l\rangle)=\mathrm{ssJ}_j\}=$ `brandt167` $i\,j$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean (lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted) :: RH.Thesis.FLT167.veluQuotient2_j_count_unconditional @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Connect167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-veluquotient2-j-count-unconditional
+  - id: RH_Thesis_FLT167_pow_167_eq_star
+    name: RH.Thesis.FLT167.pow_167_eq_star
+    tier: Theorem
+    statement: >-
+      On $\mathbb F_{167}[i]$, $x^{167}=\bar x$ (Frobenius is $i\mapsto -i$).
+    source: "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean (lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted) :: RH.Thesis.FLT167.pow_167_eq_star @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Connect167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-pow-167-eq-star
+  - id: RH_Thesis_FLT167_ssJ_frob167
+    name: RH.Thesis.FLT167.ssJ_frob167
+    tier: Theorem
+    statement: >-
+      $\mathrm{ssJ}(\mathrm{frob167}\,r)=\overline{\mathrm{ssJ}\,r}$, with `frob167` the frozen swap $(4\,6)(7\,8)$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean (lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted) :: RH.Thesis.FLT167.ssJ_frob167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Connect167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-ssj-frob167
+  - id: RH_Thesis_FLT167_frob167_fixed_iff
+    name: RH.Thesis.FLT167.frob167_fixed_iff
+    tier: Theorem
+    statement: >-
+      `frob167` $r=r$ iff $\mathrm{ssJ}_r\in\mathbb F_{167}$ (zero $i$-part).
+    source: "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean (lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted) :: RH.Thesis.FLT167.frob167_fixed_iff @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Connect167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-frob167-fixed-iff
+  - id: RH_Thesis_FLT167_brandt167_frob_invariant
+    name: RH.Thesis.FLT167.brandt167_frob_invariant
+    tier: Theorem
+    statement: >-
+      `brandt167 (frob167 i) (frob167 j) = brandt167 i j`, proved from the Galois equivariance of FLT's $\Phi_2$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Connect167.lean (lines 32-38 and 199-534: Parts A and B; lines 1-198 are flt167/Brandt167Isogeny.lean verbatim, imported as the module Plans.Nov01.Brandt167Isogeny instead of pasted) :: RH.Thesis.FLT167.brandt167_frob_invariant @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Connect167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-flt167-brandt167-frob-invariant
+  - id: RH_Thesis_Bridge167_aut_brandt167
+    name: RH.Thesis.Bridge167.aut_brandt167
+    tier: Theorem
+    statement: >-
+      A permutation whose permutation matrix commutes with the frozen `brandt167` is $1$ or `frob167`.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean (whole file; namespace RH.Thesis.Bridge167; brandt167, frob167 = the frozen RH.Thesis.Ramanujan167 ones by the recorded source patches) :: RH.Thesis.Bridge167.aut_brandt167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-bridge167-aut-brandt167
+  - id: RH_Thesis_Bridge167_Bridge167_level_eq_frob167
+    name: RH.Thesis.Bridge167.Bridge167.level_eq_frob167
+    tier: Theorem
+    statement: >-
+      Given a `Bridge167` (FLT's class set at 167 labelled by the 15 rows with FLT's 2-Hecke matrix equal to `brandt167`), if FLT's level-167 Hecke matrix commutes with the 2-Hecke matrix and is not $1$, it is the permutation matrix of `frob167` on the rows.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean (whole file; namespace RH.Thesis.Bridge167; brandt167, frob167 = the frozen RH.Thesis.Ramanujan167 ones by the recorded source patches) :: RH.Thesis.Bridge167.Bridge167.level_eq_frob167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Bridge167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-bridge167-bridge167-level-eq-frob167
+  - id: RH_Thesis_Cert83_brandt_ramanujan
+    name: RH.Thesis.Cert83.brandt_ramanujan
+    tier: Theorem
+    statement: >-
+      A real eigenvector of $B_2(83)$ mass-orthogonal to the photon has $\lambda^2\le 8$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert83.lean (whole file; namespace RH.Thesis.Cert83) :: RH.Thesis.Cert83.brandt_ramanujan @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert83.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert83-brandt-ramanujan
+  - id: RH_Thesis_Cert83_brandt_ihara_rh
+    name: RH.Thesis.Cert83.brandt_ihara_rh
+    tier: Theorem
+    statement: >-
+      Every root $u$ of $2u^2-\lambda u+1$ for such an eigenvalue of $B_2(83)$ has $|u|^2=1/2$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert83.lean (whole file; namespace RH.Thesis.Cert83) :: RH.Thesis.Cert83.brandt_ihara_rh @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert83.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert83-brandt-ihara-rh
+  - id: RH_Thesis_Cert83_fibrePoly_phiTwo_ssJ
+    name: RH.Thesis.Cert83.fibrePoly_phiTwo_ssJ
+    tier: Theorem
+    statement: >-
+      Over $\mathbb F_{83}[i]$, FLT's `fibrePoly phiTwo (ssJ i)` $=\prod_j (X-\mathrm{ssJ}_j)^{B_2(83)_{ij}}$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert83.lean (whole file; namespace RH.Thesis.Cert83) :: RH.Thesis.Cert83.fibrePoly_phiTwo_ssJ @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert83.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert83-fibrepoly-phitwo-ssj
+  - id: RH_Thesis_Cert41_brandt_ramanujan
+    name: RH.Thesis.Cert41.brandt_ramanujan
+    tier: Theorem
+    statement: >-
+      A real eigenvector of $B_2(41)$ mass-orthogonal to the photon has $\lambda^2\le 8$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert41.lean (whole file; namespace RH.Thesis.Cert41) :: RH.Thesis.Cert41.brandt_ramanujan @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert41.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert41-brandt-ramanujan
+  - id: RH_Thesis_Cert41_brandt_ihara_rh
+    name: RH.Thesis.Cert41.brandt_ihara_rh
+    tier: Theorem
+    statement: >-
+      Every root $u$ of $2u^2-\lambda u+1$ for such an eigenvalue of $B_2(41)$ has $|u|^2=1/2$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert41.lean (whole file; namespace RH.Thesis.Cert41) :: RH.Thesis.Cert41.brandt_ihara_rh @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert41.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert41-brandt-ihara-rh
+  - id: RH_Thesis_Cert41_fibrePoly_phiTwo_ssJ
+    name: RH.Thesis.Cert41.fibrePoly_phiTwo_ssJ
+    tier: Theorem
+    statement: >-
+      Over $\mathbb F_{41}$, FLT's `fibrePoly phiTwo (ssJ i)` $=\prod_j (X-\mathrm{ssJ}_j)^{B_2(41)_{ij}}$.
+    source: "intake/raw/plans_2026-11-01/connect_flt/Cert41.lean (whole file; namespace RH.Thesis.Cert41) :: RH.Thesis.Cert41.fibrePoly_phiTwo_ssJ @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_flt/Cert41.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-cert41-fibrepoly-phitwo-ssj
+  - id: RH_ConnectWeil_weilForm_eq_weilBilin
+    name: RH.ConnectWeil.weilForm_eq_weilBilin
+    tier: Theorem
+    statement: >-
+      `weilForm x g = weilBilin x g g`: the frozen Weil form is the diagonal of the bilinear form.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.weilForm_eq_weilBilin @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-weilform-eq-weilbilin
+  - id: RH_ConnectWeil_archWin_all
+    name: RH.ConnectWeil.archWin_all
+    tier: Theorem
+    statement: >-
+      For every level $y$ and window $g$, $\hat g(\tau)^2 k(\tau)$ is integrable on $(0,\infty)$.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.archWin_all @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-archwin-all
+  - id: RH_ConnectWeil_weilForm_combo_all
+    name: RH.ConnectWeil.weilForm_combo_all
+    tier: Theorem
+    statement: >-
+      For a finite family of level-$y$ windows, $W_x(\sum v_i\varphi_i)=v^TA_0v+2(c\cdot v)^2$ with $A_0=$ `gram x φ`, $c=$ `poleVec φ`.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.weilForm_combo_all @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-weilform-combo-all
+  - id: RH_ConnectWeil_gram_succ
+    name: RH.ConnectWeil.gram_succ
+    tier: Theorem
+    statement: >-
+      For level-$(n+1)$ windows ($n\ge1$) the Gram matrix at $x=n+1$ equals that at $x=n$.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.gram_succ @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-gram-succ
+  - id: RH_ConnectWeil_pfSpan_iff_pfMat
+    name: RH.ConnectWeil.pfSpan_iff_pfMat
+    tier: Theorem
+    statement: >-
+      Given `ArchInt φ`, photon-free positivity of $W_x$ on the span of $\varphi$ is equivalent to $A_0\ge0$ on $c^\perp$.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.pfSpan_iff_pfMat @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-pfspan-iff-pfmat
+  - id: RH_ConnectWeil_posSpan_iff_pfMat_of_R_eq_all
+    name: RH.ConnectWeil.posSpan_iff_pfMat_of_R_eq_all
+    tier: Theorem
+    statement: >-
+      If $A_0x_0=c$ with $c\cdot x_0=-1/2$, positivity of $W_x$ on the span is exactly $A_0\ge0$ on $c^\perp$.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.posSpan_iff_pfMat_of_R_eq_all @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-posspan-iff-pfmat-of-r-eq-all
+  - id: RH_ConnectWeil_pfSpan_iff_index_le_one
+    name: RH.ConnectWeil.pfSpan_iff_index_le_one
+    tier: Theorem
+    statement: >-
+      If $A_0x_0=c$ with $c\cdot x_0<0$, photon-free positivity on the span is equivalent to $A_0$ having no two-dimensional negative subspace.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.pfSpan_iff_index_le_one @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-pfspan-iff-index-le-one
+  - id: RH_ConnectWeil_widenCore_iff_allSpans_all
+    name: RH.ConnectWeil.widenCore_iff_allSpans_all
+    tier: Theorem
+    statement: >-
+      `WidenCore n` iff for every finite family of level-$(n+1)$ windows, $A_0\ge0$ on $c^\perp$ at $x=n$.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.widenCore_iff_allSpans_all @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-widencore-iff-allspans-all
+  - id: RH_ConnectWeil_riemannHypothesis_of_matrices
+    name: RH.ConnectWeil.riemannHypothesis_of_matrices
+    tier: Theorem
+    statement: >-
+      If for every $n\ge2$ and every finite family of level-$(n+1)$ windows $A_0\ge 0$ on $c^\perp$ at $x=n$, then `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean (whole file; namespace RH.ConnectWeil; imports the sealed unit-20/22 vendored modules PhotonSplit, EvenGround, WidenCore as they are) :: RH.ConnectWeil.riemannHypothesis_of_matrices @ 864e3fa (intake copy intake/raw/plans_2026-11-01/connect_weil/ConnectWeil.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectweil-riemannhypothesis-of-matrices
+  - id: RH_Thesis_RicciBrandt167_ricci_fixed_space_167
+    name: RH.Thesis.RicciBrandt167.ricci_fixed_space_167
+    tier: Theorem
+    statement: >-
+      $(3-A_{167})w=0$ iff $w$ is fixed by the projector onto the unit photon, $A_{167}=NB_2(167)N^{-1}$, $N=\mathrm{diag}\sqrt{\mathrm{mass167}}$.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.ricci_fixed_space_167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-ricci-fixed-space-167
+  - id: RH_Thesis_RicciBrandt167_ricci_gap_eigen
+    name: RH.Thesis.RicciBrandt167.ricci_gap_eigen
+    tier: Theorem
+    statement: >-
+      A photon-free real eigenvector of $B_2(167)$ has $3-\lambda\ge3-2\sqrt2>0$ and $|\lambda|\le2\sqrt2$.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.ricci_gap_eigen @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-ricci-gap-eigen
+  - id: RH_Thesis_RicciBrandt167_M167R_quad_lower
+    name: RH.Thesis.RicciBrandt167.M167R_quad_lower
+    tier: Theorem
+    statement: >-
+      For $\sum\mathrm{mass}_ix_i=0$, $(3-2\sqrt2)\,x\cdot x\le x\cdot M_{167}x$ with $M_{167}=3D-BD$ the RicciClip operator.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.M167R_quad_lower @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-m167r-quad-lower
+  - id: RH_Thesis_RicciBrandt167_ricci_flow_gap_167
+    name: RH.Thesis.RicciBrandt167.ricci_flow_gap_167
+    tier: Theorem
+    statement: >-
+      For $0\le dt\le1/18$ and every $x$ there is $c$ with $\|x_N-c\,\mathrm{photon}\|\le(1-dt(3-2\sqrt2))^N\|x\|$ for the RicciClip flow of $H_{167}$.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.ricci_flow_gap_167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-ricci-flow-gap-167
+  - id: RH_Thesis_RicciBrandt167_ricci_flow_tendsto_167
+    name: RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167
+    tier: Theorem
+    statement: >-
+      For $0<dt\le1/18$ the RicciClip flow iterates converge to a point of the photon line.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.ricci_flow_tendsto_167 @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-ricci-flow-tendsto-167
+  - id: RH_Thesis_RicciBrandt167_brandt167_eq_framework
+    name: RH.Thesis.RicciBrandt167.brandt167_eq_framework
+    tier: Theorem
+    statement: >-
+      The frozen `brandt167` equals the thesis Framework's literal `B167`.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.brandt167_eq_framework @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-brandt167-eq-framework
+  - id: RH_Thesis_RicciBrandt167_brandt167_annihilated
+    name: RH.Thesis.RicciBrandt167.brandt167_annihilated
+    tier: Theorem
+    statement: >-
+      $(B-3)(B^2+B-1)Q_{12}(B)=0$ over $\mathbb Z$ for $B=$ `brandt167`.
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.brandt167_annihilated @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-brandt167-annihilated
+  - id: RH_Thesis_RicciBrandt167_concrete_ramanujan_eigen
+    name: RH.Thesis.RicciBrandt167.concrete_ramanujan_eigen
+    tier: Theorem
+    statement: >-
+      A real eigenvector of `brandt167` with eigenvalue $\lambda\ne3$ has $|\lambda|\le2\sqrt2$ (via $Q_{12}$ positivity certificates).
+    source: "intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean (whole file; imports the sealed unit-23 vendored module Vendor.Nov01.Ramanujan167 as it is) :: RicciBrandt167.concrete_ramanujan_eigen @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/ricci_brandt/Ricci167.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:thesis-riccibrandt167-concrete-ramanujan-eigen
+  - id: RH_ConnectLeeYang_weil_conv_eq_weilForm
+    name: RH.ConnectLeeYang.weil_conv_eq_weilForm
+    tier: Theorem
+    statement: >-
+      For $x>1$, a window $g$ at level $x$ and `ArchIntegrable (conv g g)`, `weil (conv g g) = weilForm x g`.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean (whole file, lines reordered 20-44, 1-19, 45-342: the import block first, then the header comment, so the vendored module starts with its imports; namespace RH.ConnectLeeYang) :: RH.ConnectLeeYang.weil_conv_eq_weilForm @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-weil-conv-eq-weilform
+  - id: RH_ConnectLeeYang_riemannHypothesis_of_evenSector'
+    name: RH.ConnectLeeYang.riemannHypothesis_of_evenSector'
+    tier: Theorem
+    statement: >-
+      `EvenSectorPositive` implies `RiemannHypothesis`.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean (whole file, lines reordered 20-44, 1-19, 45-342: the import block first, then the header comment, so the vendored module starts with its imports; namespace RH.ConnectLeeYang) :: RH.ConnectLeeYang.riemannHypothesis_of_evenSector' @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-riemannhypothesis-of-evensector
+  - id: RH_ConnectLeeYang_photonFreePositivity_of_evenSector
+    name: RH.ConnectLeeYang.photonFreePositivity_of_evenSector
+    tier: Theorem
+    statement: >-
+      Arch integrability of convolution squares and nonnegativity of `weil (conv g g)` on even pole-free tests give `PhotonFreePositivity`.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean (whole file, lines reordered 20-44, 1-19, 45-342: the import block first, then the header comment, so the vendored module starts with its imports; namespace RH.ConnectLeeYang) :: RH.ConnectLeeYang.photonFreePositivity_of_evenSector @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/WeilBridge.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-photonfreepositivity-of-evensector
+  - id: RH_ConnectLeeYang_stages_not_tendsto_xi
+    name: RH.ConnectLeeYang.stages_not_tendsto_xi
+    tier: Theorem
+    statement: >-
+      For $a$ with $a_p^2\le4p$, the Lee--Yang stages $\prod_{p<N}\mathrm{heckePoly}(a_p,p)^{-1}$ do not converge locally uniformly to $\xi$ on $\mathrm{Re}\,s>1/2$.
+    source: "intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean (whole file; namespace RH.ConnectLeeYang) :: RH.ConnectLeeYang.stages_not_tendsto_xi @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean; unit 23 wave 2)"
+    receipts: []
+    blueprint: thm:rh-connectleeyang-stages-not-tendsto-xi
