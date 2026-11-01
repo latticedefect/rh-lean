@@ -1,12 +1,17 @@
 # jensen/: the Jensen-polynomial / Turán route at the 1D level (2026-11-01)
 
-Tom: "it can go to 1d", "okay so launch that then".
+Tom: "it can go to 1d", "okay so launch that then". For `phi_logConcave`: "how do we fix phi log concave, log log
+somewhere", "go do it".
 
-`Jensen.lean` (927 lines, namespace `RH.Jensen`) compiles at the pin with `lake env lean` (about 5 s): 0 errors, and the
-only warnings are 4 × `declaration uses sorry`, all in the marked skeleton §8. It contains no `axiom`, `native_decide`,
-`#eval`, `unsafe`, `extern`, `implemented_by` or `partial def`. It imports `Mathlib`, `Vendor.Nov01.Polya`, and the
-sealed `Theorems` `iteratedDeriv_xiLine_even`, `iteratedDeriv_xiLine_odd` and `HZero.polya_even`. It is intake only:
-not a module, not sealed, not in the ledger, and nothing is committed.
+`Jensen.lean` (2537 lines, namespace `RH.Jensen`) compiles at the pin with `lake env lean` (about 12 s). It has 0 errors,
+and the only warnings are 3 × `declaration uses sorry`, all in the marked skeleton §8.
+
+`LogConcave.lean` (1628 lines, namespace `RH.Jensen.LC`) compiles on its own (about 9 s) with no warnings. Intake files
+cannot import each other, so `Jensen.lean` §7½ is a verbatim copy of its body, kept in sync by `certgen/plug.py`.
+
+Neither file contains `axiom`, `native_decide`, `#eval`, `unsafe`, `extern`, `implemented_by` or `partial def`. They
+import `Mathlib`, `Vendor.Nov01.Polya`, and the sealed `Theorems` `iteratedDeriv_xiLine_even`, `iteratedDeriv_xiLine_odd`
+and `HZero.polya_even`. Intake only: not a module, not sealed, not in the ledger, and nothing is committed.
 
 ## Sources
 * G. Pólya, *Über die algebraisch-funktionentheoretischen Untersuchungen von J. L. W. V. Jensen*, Kgl. Danske Vid. Sel.
@@ -85,16 +90,55 @@ not a module, not sealed, not in the ledger, and nothing is committed.
 - **`turan_of_phiLogConcave : PhiLogConcave → ∀ n, (2n+1) b(n) b(n+2) ≤ (2n+3) b(n+1)²`** and
   **`jensen_two_hyperbolic_of_phiLogConcave : PhiLogConcave → ∀ n, Hyperbolic (jensenPoly 2 n)`**.
 
+**§7½ `PhiLogConcave`, proved (the body of `LogConcave.lean`, 2026-11-01)**
+- **`phi_logConcave : PhiLogConcave`** is `LC.phi_logConcave_of Phi_pos (deriv_Phi_neg_of_ge ·)`. So **`turan`** and the
+  new **`jensen_two_hyperbolic : ∀ n, Hyperbolic (jensenPoly 2 n)`** are unconditional.
+- Reduction (§E). `q = −Φ′/(tΦ)` has `q′ = −D/(tΦ)²` with `D = tΦΦ″ − tΦ′² − ΦΦ′`, so `D ≤ 0` on `t > 0` suffices.
+- Derivatives (§A–§D).
+  - The derivatives of Φ are the series `S k = Σ π n² e^{5u/2} p_k(π n² e^{2u}) e^{−π n² e^{2u}}`, with `p₀ = 2y − 3`
+    and `p_{k+1} = (5/2)p_k + 2y(p_k′ − p_k)`.
+  - They are differentiated termwise on `u > −1/4` (`hasDerivAt_gS`), for `k ≤ 6`.
+  - The first terms are split off with an explicit geometric tail bound (`gS_split`).
+- **Cut `u₁ = 4/25`.**
+- **`t ≥ 4/25`, analytic (`D_nonpos_large`).** This is Tom's log-log picture.
+  - `log Φ ≈ −πe^{2t}`, so in `y = πe^{2t}` the `n = 1` term dominates.
+  - Write `S_k = K(p_k(y) + ρ_k)`, where the `n ≥ 2` tail satisfies `|ρ_k| ≤ (4000/999)|p_k|(4y)e^{−3y}`.
+  - `tanh t ≤ t`, in the form `(y − π)/(y + π) ≤ t`, turns `D ≤ 0` into `G = (y−π)(σ₁² − σ₀σ₂) + (y+π)σ₀σ₁ ≥ 0`.
+  - With `e^{−3y} ≤ 1/T₁₂(3y)` (Taylor) and `e^{−3y} ≤ 2.310611·10⁻⁶`, this becomes one polynomial inequality in `y`.
+  - After `y = 4.326 + s`, every coefficient is positive (`Rf_nonneg`: `ring_nf; positivity`). Also `πe^{0.32} ≥ 4.326`.
+- **`0 < t ≤ 4/25`, certificate (`D_nonpos_small`).**
+  - `D = t³(Φβ − α²)`, where `α = Φ′/t` and `β = (tΦ″ − Φ′)/t³`.
+  - Φ is even (the sealed `polya_even`, pushed through derivatives by `parity_deriv`). So `Φ′(0) = Φ‴(0) = Φ⁽⁵⁾(0) = 0`.
+  - Together with `Φ⁽⁶⁾ ≤ 0` on `[0, 4/25]` this gives, on that interval:
+    - `Φ⁽⁵⁾ ≤ 0`;
+    - `Φ⁽⁴⁾` decreasing and positive;
+    - `Φ‴ ≥ 0` and `Φ″ < 0`;
+    - `Φ′ ≤ 0`, so Φ is decreasing.
+  - Hence:
+    - `α` increases, since `tΦ″ − Φ′ ≥ 0`;
+    - `β` decreases, since `t²Φ‴ − 3tΦ″ + 3Φ′ ≤ 0` (via `tΦ⁽⁴⁾ − Φ‴ ≤ 0`);
+    - `β ≤ Φ⁽⁴⁾(0)/3`.
+  - On each grid cell `[a, b]`, `Φ(a)β(a) ≤ α(b)²` closes `D ≤ 0`.
+  - On the first cell `(0, 17/200]` the condition is `Φ(0)Φ⁽⁴⁾(0)/3 ≤ α(17/200)²`, at 60.47 ≤ 62.21. Near 0 this is the
+    Taylor-coefficient Turán inequality the earlier notes predicted.
+  - Grid: `0, 17/200, 1/10, 3/25, 7/50, 4/25`. The certified ratios `Φ(a)β(a)/α(b)²` are 0.972, 0.908, 0.934, 0.950
+    and 0.966.
+- **Certificate method.**
+  - π comes from `Real.pi_gt_d6`/`Real.pi_lt_d6`, as a rational interval.
+  - `exp` of a rational in `[0,1]` comes from its Taylor polynomial (`Real.sum_le_exp_of_nonneg`, `Real.exp_bound′`),
+    using `e^y = (e^{y/8})⁸`.
+  - At a grid point, the `n = 1, 2` terms of `S k` get a Lipschitz enclosure on a `y`-interval of width about `10⁻⁶`.
+    The `n ≥ 3` tail is at most `18|p|(9y)e^{−8y}`.
+  - `Φ⁽⁶⁾ ≤ 0` on `[0, 4/25]` uses three `y`-cells in `[3.14, 4.33]`, each with shifted-Horner upper bounds (`plUp`).
+  - The numbers are generated by `certgen/emit.py`, with `gen_points.py` and `gen_s6.py`, in exact `fractions` under
+    plain `/usr/bin/python3`. `certgen/splice.py` puts them in the file.
+  - Every number is re-checked in Lean by `norm_num`. No `decide +kernel` was needed.
+- `#print axioms`, from scratch copies: `phi_logConcave`, `turan`, `jensen_two_hyperbolic`, `LC.phi_logConcave_of`,
+  `LC.D_nonpos_small`, `LC.D_nonpos_large` and `LC.S6_nonpos` all print `[propext, Classical.choice, Quot.sound]`.
+
 ## The exact remaining sorries (all in §8, each a literature statement, none RH-strength except as noted)
-1. `phi_logConcave : PhiLogConcave`. This is the CNV key analytic input; my recollection is that CNV's proof rests on
-   the log-concavity of Φ(√t), so check the exact formulation against the paper before citing it. It is a property of
-   the explicit kernel and is **not** RH-strength. Numerically q rises monotonically: 18.727 at t = 0.001, 18.79 at
-   0.05, 19.66 at 0.2, 24.3 at 0.5, 41.8 at 1 (`phi_numerics.py`, floating point, not a receipt).
-   Why it is not done: it needs `Φ″` termwise, plus a uniform inequality `tΦΦ″ − tΦ′² − ΦΦ′ ≤ 0` on all of (0,∞). Near
-   t = 0 that expression is `(Φ₀Φ₄/3 − Φ₂²) t³ + O(t⁵)`, with Φ_k the Taylor coefficients at 0. So the small-t case is
-   itself a Turán-type inequality for Φ's own Taylor coefficients, and it needs rigorous evaluation of three theta-type
-   sums at u = 0 to a few digits (numerically the coefficient is ≈ −9.4). For large t the n = 1 term dominates and a
-   tail bound should work. Both pieces are formalizable in principle, but they are a separate numeric-analysis project.
+1. ~~`phi_logConcave`~~ is **proved** (§7½ above). For the record, the numbers that guided it: q rises from 18.727 at
+   t = 0.001, to 19.66 at 0.2 and 41.8 at 1 (`phi_numerics.py`, floating point, not a receipt).
 2. `deriv_Phi_neg_of_lt : 0 < u < 1/100 → Φ′(u) < 0` (Pólya). Termwise fails here: the n = 1 term of Φ′ is positive for
    `πe^{2u} < (15+√105)/8 ≈ 3.156`, i.e. u < 0.0023, and at u = 0 the terms cancel exactly (Φ′(0) = 0). So this needs
    `Φ″(0) < 0` plus a second-order estimate, or Pólya's theta-functional-equation argument. Only `deriv_Phi_neg` uses it,
@@ -105,15 +149,23 @@ not a module, not sealed, not in the ledger, and nothing is committed.
    `rh_iff_jensen_hyperbolic` uses it only for `→`.
 4. `gorz : ∀ d, ∃ N, ∀ n ≥ N, Hyperbolic (jensenPoly d n)` (GORZ Theorem 1).
 
-Downstream of a sorry: `turan` (from 1), `deriv_Phi_neg` (from 2) and `rh_iff_jensen_hyperbolic` (from 3) all print
-`sorryAx`. `rh_of_jensen_hyperbolic`, `turan_of_phiLogConcave` and `jensen_two_hyperbolic_of_phiLogConcave` do **not**.
+Downstream of a sorry: `deriv_Phi_neg` (from 2) and `rh_iff_jensen_hyperbolic` (from 3) print `sorryAx`. `turan`,
+`jensen_two_hyperbolic`, `rh_of_jensen_hyperbolic`, `turan_of_phiLogConcave` and `jensen_two_hyperbolic_of_phiLogConcave`
+do **not**.
+
+Sorry 2 now has a short route, which was not taken in this pass. For `0 < t ≤ 17/200`, `Φ′(t)/t ≤ α(17/200) < 0`, from
+`LC.alpha_mono`, `LC.S1_a1` and `LC.chain_of`.
 
 ## Did the Turán inequalities get proved?
-**Conditionally, yes; unconditionally, no.** The whole chain is kernel-checked:
-`PhiLogConcave ⟹ (2n+1) b(n) b(n+2) ≤ (2n+3) b(n+1)² ∀ n ⟺ J^{2,n} hyperbolic ∀ n`. What remains is one explicit
-property of the explicit function Φ (sorry 1).
+**Yes, unconditionally, in the non-strict form (2026-11-01).**
+- `turan n : (2n+1) b(n) b(n+2) ≤ (2n+3) b(n+1)²` holds for every `n`, and `jensen_two_hyperbolic n` says `J^{2,n}` is
+  hyperbolic.
+- The chain `phi_logConcave` (§7½) ⟹ `turan_of_phiLogConcave` ⟹ `hyperbolic_two_iff_turan` is kernel-checked. Its
+  axioms are `[propext, Classical.choice, Quot.sound]`.
 - This is the **non-strict** form. CNV's inequality is strict. Strictness would follow from strict monotonicity of q and
   a positive-measure argument, which is not done here. Non-strict is exactly degree-2 hyperbolicity (discriminant ≥ 0).
+- None of this is RH-strength. Degree 2 at every shift is one column of Pólya's criterion, and RH needs every degree
+  (`rh_of_jensen_hyperbolic`).
 - The m = 1 case by explicit integral bounds was assessed and not attempted. The slack is small: `b₁²/(b₀b₂) ≈ 0.3583`
   against `1/3`, about 7.5% (`phi_numerics.py`). Bounding it rigorously needs certified quadrature of the theta series,
   which costs more than the general route.
@@ -134,11 +186,14 @@ needs all (d, n) and GORZ gives each d only for n ≥ N(d), so GORZ is not RH-st
 - New and real, all sorry-free, at the pin: Φ > 0; b(m) > 0; the Taylor expansion of Ξ in the moments; the
   normalisation γ; degree-2 Jensen hyperbolicity ⟺ CNV Turán (exact); **Pólya's direction `(∀ d, J^{d,0} hyperbolic) → RH`**,
   end to end into Mathlib's `RiemannHypothesis`; a general Turán theorem from log-concavity of `f(√s)`; Φ differentiable
-  with an explicit, bounded Φ′; Φ′ < 0 on u ≥ 1/100; Turán for Φ conditional on one explicit kernel property.
+  with an explicit, bounded Φ′; Φ′ < 0 on u ≥ 1/100; **`log Φ(√s)` concave and Turán for Φ, unconditional** (§7½).
 - What this does and does not move: the route reduces RH to "every `J^{d,0}` is hyperbolic", which is RH-strength
-  (proved here as the `←` direction). The proved *partial* results in the literature (degree 2 here modulo one kernel
-  lemma; degree 3, Dimitrov–Lucas 2011; all d for n ≥ N(d), GORZ) are not RH-strength. None of them, nor all of them
-  together, closes RH. The gap is uniformity in n at every degree d.
-- Best next step if this route continues: prove `phi_logConcave` (sorry 1). It is a finite, explicit, non-RH analytic
-  statement whose t³ coefficient near 0 is a numeric inequality between three convergent theta-type sums. Proving it
-  would make the Turán inequalities for Ξ, and degree-2 hyperbolicity at every shift, unconditional.
+  (proved here as the `←` direction). The proved *partial* results are not RH-strength: degree 2 (now proved here,
+  unconditionally); degree 3, Dimitrov–Lucas 2011; all d for n ≥ N(d), GORZ. None of them, nor all of them together,
+  closes RH. The gap is uniformity in n at every degree d.
+- `phi_logConcave` is proved, so the Turán inequalities for Ξ and degree-2 hyperbolicity at every shift are
+  unconditional. If this route continues, the next pieces are:
+  - degree 3 (Dimitrov–Lucas), which has the same shape: an explicit kernel inequality plus certificates;
+  - all degrees for large shifts (GORZ).
+
+  Neither of them is RH-strength.
