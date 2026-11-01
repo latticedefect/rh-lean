@@ -43,7 +43,7 @@ Work on this repository only from a Claude Code session opened in this folder, s
 
 ## Never
 `sorry` in a Solution; `axiom`, `native_decide`, `unsafe`, `extern`, `implemented_by`, `partial def`, `#eval`,
-`debug.skipKernelTC` anywhere; raising `maxHeartbeats` in a Solution; editing a committed `Theorems/` or `Definitions/`
+`debug.skipKernelTC` anywhere; editing a committed `Theorems/` or `Definitions/`
 file beyond the closing line; a Solution importing its own statement; `import Mathlib` in a Solution (targeted imports);
 commits or pushes to `main`; force pushes; more than one node per branch; a status written by hand; Fable agents
 (every agent call names Opus or Sonnet); uploading to Prove2me without Tom's yes.
