@@ -1256,6 +1256,7 @@ import Vendor.Nov01.StepanovPolynomial
 import Vendor.Nov01.StepanovSystem
 import Vendor.Nov01.StepanovVanishing
 import Vendor.Nov01.Stitch
+import Vendor.Nov01.Throat
 import Vendor.Nov01.WardIdentity
 import Vendor.Nov01.WeilBridge
 import Vendor.Nov01.WidenCore

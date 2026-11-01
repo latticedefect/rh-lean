@@ -6258,3 +6258,83 @@ nodes:
     source: "intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean (whole file; namespace RH.ConnectLeeYang) :: RH.ConnectLeeYang.stages_not_tendsto_xi @ ccc75e8 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean; unit 23 wave 2)"
     receipts: []
     blueprint: thm:rh-connectleeyang-stages-not-tendsto-xi
+  - id: RH_Thesis_Throat_throat_pair
+    name: RH.Thesis.Throat.throat_pair
+    tier: Theorem
+    statement: >-
+      For all real $a,b$, $\int_{\mathbb R} (U_a\xi)(u)\,(U_b\xi)(u)\,du=1/\sqrt{\cosh(a-b)}$, where $\xi(u)=2^{1/4}e^{-\pi u^2}$ is the Gaussian state and $(U_xf)(u)=e^{x/2}f(e^xu)$ the dilation flow.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throat_pair @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throat-pair
+  - id: RH_Thesis_Throat_throat
+    name: RH.Thesis.Throat.throat
+    tier: Theorem
+    statement: >-
+      The throat identity: for every real $x$, $\langle\xi,U_x\xi\rangle=\int_{\mathbb R}\xi(u)\,(U_x\xi)(u)\,du=1/\sqrt{\cosh x}$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throat @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throat
+  - id: RH_Thesis_Throat_xi_normalized
+    name: RH.Thesis.Throat.xi_normalized
+    tier: Theorem
+    statement: >-
+      The Gaussian state is a unit vector: $\int_{\mathbb R}\xi(u)^2\,du=1$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.xi_normalized @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-xi-normalized
+  - id: RH_Thesis_Throat_dilate_pairing
+    name: RH.Thesis.Throat.dilate_pairing
+    tier: Theorem
+    statement: >-
+      The dilation $U_x$ preserves the real $L^2$ pairing: $\int (U_xf)(u)(U_xg)(u)\,du=\int f(u)g(u)\,du$ for all $f,g:\mathbb R\to\mathbb R$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.dilate_pairing @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-dilate-pairing
+  - id: RH_Thesis_Throat_dilate_add
+    name: RH.Thesis.Throat.dilate_add
+    tier: Theorem
+    statement: >-
+      The dilation flow is a one-parameter group: $U_x(U_yf)=U_{x+y}f$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.dilate_add @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-dilate-add
+  - id: RH_Thesis_Throat_throat_posDef
+    name: RH.Thesis.Throat.throat_posDef
+    tier: Theorem
+    statement: >-
+      Lemma A: $x\mapsto 1/\sqrt{\cosh x}$ is positive-definite, $\sum_{i,j}c_ic_j/\sqrt{\cosh(x_i-x_j)}\ge0$ for all finite real families $c,x$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throat_posDef @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throat-posdef
+  - id: RH_Thesis_Throat_throatN_pair
+    name: RH.Thesis.Throat.throatN_pair
+    tier: Theorem
+    statement: >-
+      The $n$-dimensional throat: with $U_a\xi_n(u)=\prod_i (U_a\xi)(u_i)$ on $\mathbb R^n$ (`dilateN`), $\int_{\mathbb R^n}(U_a\xi_n)(U_b\xi_n)=(1/\sqrt{\cosh(a-b)})^n$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throatN_pair @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throatn-pair
+  - id: RH_Thesis_Throat_throatN
+    name: RH.Thesis.Throat.throatN
+    tier: Theorem
+    statement: >-
+      $\langle\xi_n,U_x\xi_n\rangle=\int_{\mathbb R^n}(U_0\xi_n)(U_x\xi_n)=(1/\sqrt{\cosh x})^n=\mathrm{sech}(x)^{n/2}$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throatN @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throatn
+  - id: RH_Thesis_Throat_dilateN_eq
+    name: RH.Thesis.Throat.dilateN_eq
+    tier: Theorem
+    statement: >-
+      The product state is the $n$-dimensional dilation of the $n$-dimensional Gaussian: `dilateN n x u` $=e^{nx/2}\prod_i\xi(e^xu_i)$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.dilateN_eq @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-dilaten-eq
+  - id: RH_Thesis_Throat_throatN_posDef
+    name: RH.Thesis.Throat.throatN_posDef
+    tier: Theorem
+    statement: >-
+      Lemma A in dimension $n$: $x\mapsto(1/\sqrt{\cosh x})^n$ is positive-definite, $\sum_{i,j}c_ic_j(1/\sqrt{\cosh(x_i-x_j)})^n\ge0$.
+    source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throatN_posDef @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
+    receipts: []
+    blueprint: thm:thesis-throat-throatn-posdef

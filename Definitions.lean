@@ -99,6 +99,7 @@ import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Definitions.Def_RH_Thesis_Ricci_FLTAtkinLehner
 import Definitions.Def_RH_Thesis_SpectralBridge
 import Definitions.Def_RH_Thesis_Throat
+import Definitions.Def_RH_Thesis_Throat_Dilate
 import Definitions.Def_RH_Thesis_Transfer
 import Definitions.Def_RH_Thesis_WeilForm
 import Definitions.Def_RH_Thesis_Xi

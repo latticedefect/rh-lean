@@ -1,0 +1,96 @@
+{
+ "unit": "unit25",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"yeah you need to move that from unit 24\", \"now make the blackhole myers perry higher dimensions\", \"yeah prove that now\"): unit 25, the archimedean throat, sealed in one pass by the vendored path of units 18-23 (no blind read-back), as unit 23 wave 2. One module: throat/Throat.lean @ad51a8f, the one-dimensional throat taken out of the held node/unit24-xi-casimir (that branch is not merged and nothing else is taken from it) plus the n-dimensional (Myers-Perry) section dilateN, dilateN_eq, integrable_dilateN_mul, throatN_pair, throatN, throatN_posDef. Namespace OAI.Bridge.Throat -> RH.Thesis.Throat, which unit 14 already uses (kPos, kNeg, arch_split, ...); no name is shared. 10 nodes; one new bundle Def_RH_Thesis_Throat_Dilate (xi, dilate, dilateN); main freezes no Gaussian state or dilation flow to reuse.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin); the laid-out module imports Mathlib only and compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Throat",
+   "file": "throat/Throat.lean",
+   "plan": "intake/raw/plans_2026-11-01/throat/Throat.lean",
+   "plan_commit": "ad51a8f",
+   "section": "(whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "OAI.Bridge.Throat": "RH.Thesis.Throat"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_Throat_Dilate": {
+   "decls": [
+    [
+     "Plans.Nov01.Throat",
+     "OAI.Bridge.Throat.xi"
+    ],
+    [
+     "Plans.Nov01.Throat",
+     "OAI.Bridge.Throat.dilate"
+    ],
+    [
+     "Plans.Nov01.Throat",
+     "OAI.Bridge.Throat.dilateN"
+    ]
+   ],
+   "why": "the Gaussian state xi u = 2^{1/4} e^{-pi u^2}, the dilation flow dilate x f u = e^{x/2} f(e^x u) and the n-dimensional dilated product state dilateN n x u = prod_i dilate x xi (u i) (throat/Throat.lean, namespace OAI.Bridge.Throat -> RH.Thesis.Throat); frozen with this unit. Its own bundle name: Def_RH_Thesis_Throat is unit 14's frozen kPos / kNeg (ThroatGram), other objects in the same namespace, not reused"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throat_pair",
+   "rh": "RH.Thesis.Throat.throat_pair"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throat",
+   "rh": "RH.Thesis.Throat.throat"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.xi_normalized",
+   "rh": "RH.Thesis.Throat.xi_normalized"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.dilate_pairing",
+   "rh": "RH.Thesis.Throat.dilate_pairing"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.dilate_add",
+   "rh": "RH.Thesis.Throat.dilate_add"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throat_posDef",
+   "rh": "RH.Thesis.Throat.throat_posDef"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throatN_pair",
+   "rh": "RH.Thesis.Throat.throatN_pair"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throatN",
+   "rh": "RH.Thesis.Throat.throatN"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.dilateN_eq",
+   "rh": "RH.Thesis.Throat.dilateN_eq"
+  },
+  {
+   "module": "Plans.Nov01.Throat",
+   "src": "OAI.Bridge.Throat.throatN_posDef",
+   "rh": "RH.Thesis.Throat.throatN_posDef"
+  }
+ ]
+}
