@@ -1,0 +1,548 @@
+{
+ "Definitions/Def_AlgebraicCurve_RatFuncPlaces.lean": [
+  [
+   "      rw [IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue]\n",
+   "      erw [IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue] -- PORT: rw motive no longer type-correct at implicit transparency (Place vs comap subring)\n"
+  ]
+ ],
+ "Definitions/Def_DedekindDomain_AdicValuation_InlineSpecific.lean": [
+  [
+   "  rw [← hk, Int.neg_neg]\n  rfl\n",
+   "  rw [← hk]; exact congrArg _ (neg_neg (Multiplicative.toAdd x)) -- PORT: Int.neg_neg pattern no longer matches through Multiplicative; trailing rfl removed\n"
+  ],
+  [
+   "  exact inv_mabs_le y\n",
+   "  exact (congrArg (fun z : ℤ => Multiplicative.ofAdd (-z)) (Int.natCast_natAbs y)).le.trans (inv_mabs_le y) -- PORT: bridge ofAdd (-natAbs) to |y|ₘ⁻¹\n"
+  ],
+  [
+   "      rw [Algebra.smul_def, Algebra.smul_def]\n",
+   "      erw [Algebra.smul_def, Algebra.smul_def] -- PORT: codomain is now IsLocalRing.ResidueField, rw pattern needs erw\n"
+  ],
+  [
+   "  rw [mul_inv_cancel₀ (zpow_ne_zero _ <| (by simp [uniformizer_ne_zero hπ])), one_mul]\n",
+   "  erw [IsUnit.unit_spec]; rw [← mul_assoc, mul_inv_cancel₀ (zpow_ne_zero _ <| (by simp [uniformizer_ne_zero hπ])), one_mul] -- PORT: simp no longer unfolds IsUnit.unit_spec / reassociates\n"
+  ]
+ ],
+ "Definitions/Def_EllipticCurve_FunctionFieldPullback.lean": [
+  [
+   "  haveI : (W⁄(W⁄K).FunctionField).IsElliptic := by\n    dsimp only [Affine.baseChange, WeierstrassCurve.baseChange]; infer_instance\n  exact (equation_iff_nonsingular (W := W⁄(W⁄K).FunctionField)).mp (generic_equation W K)\n",
+   "  haveI : (W⁄(W⁄K).FunctionField).IsElliptic := by\n    exact inferInstanceAs (W.map (algebraMap R _)).IsElliptic -- PORT: instance search no longer sees through FunctionField after dsimp\n  exact (equation_iff_nonsingular (W := W⁄(W⁄K).FunctionField)).mp (generic_equation W K)\n"
+  ],
+  [
+   "  · rw [pointHom_mk_C_X, IsScalarTower.coe_toAlgHom', genericPoint, Point.xc_some]; rfl\n  · rw [pointHom_mk_Y, IsScalarTower.coe_toAlgHom', genericPoint, Point.yc_some]; rfl\n",
+   "  · erw [pointHom_mk_C_X, IsScalarTower.coe_toAlgHom', genericPoint, Point.xc_some]; rfl -- PORT: rw motive ill-typed at implicit transparency (genericPoint vs Point.some)\n  · erw [pointHom_mk_Y, IsScalarTower.coe_toAlgHom', genericPoint, Point.yc_some]; rfl -- PORT: rw motive ill-typed at implicit transparency (genericPoint vs Point.some)\n"
+  ]
+ ],
+ "Definitions/Def_ModularCurve_CharLDegeneracyHecke.lean": [
+  [
+   "  rw [heckeFamilyFibreOf_of_eq K N data hKr Tne rfl,\n",
+   "  erw [heckeFamilyFibreOf_of_eq K N data hKr Tne rfl, -- PORT: Nat.Primes is a plain def now; motive not type-correct at reducible\n"
+  ]
+ ],
+ "Definitions/Def_ModularCurve_ModuliPlace.lean": [
+  [
+   "  rw [ModuliPoint.j_map, ModuliPoint.j_mk, WeierstrassCurve.map_j] at h\n",
+   "  erw [ModuliPoint.j_map, ModuliPoint.j_mk, WeierstrassCurve.map_j] at h -- PORT: rw pattern no longer matches syntactically at Mathlib 0df444a, erw matches up to defeq\n"
+  ]
+ ],
+ "Definitions/Def_QuaternionAlgebra_BaseChange.lean": [
+  [
+   "  rw [baseChangeHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, mapOfAlgebraMapEq_apply,\n    ← Algebra.smul_def]\n",
+   "  rw [baseChangeHom]; erw [Algebra.TensorProduct.lift_tmul] -- PORT: lift's commute proof no longer syntactically matches; erw\n  rw [Algebra.ofId_apply, mapOfAlgebraMapEq_apply, ← Algebra.smul_def] -- PORT: split from the rw above\n"
+  ]
+ ],
+ "Definitions/Def_TateCurve_DefectLines.lean": [
+  [
+   "    simp [boundaryTerm, h1, h2]\n",
+   "    simp [boundaryTerm, h1, h2, b] -- PORT: simp no longer reduces `b 0` on its own\n"
+  ]
+ ],
+ "Definitions/Def_TateCurve_QShift.lean": [
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos ⟨hg, by omega⟩] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n"
+  ],
+  [
+   "        _ = ‖q‖ ^ p.1 * (‖q‖ * ‖u‖) ^ p.2 := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = ‖q‖ ^ p.1 * (‖q‖ * ‖u‖) ^ p.2 := by ring\n    · erw [if_neg fun hcon => hg hcon.1, norm_zero] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      positivity\n"
+  ],
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos ⟨hg, by omega⟩] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n"
+  ],
+  [
+   "        _ = ‖q‖ ^ p.1 * ‖u⁻¹‖ ^ p.2 := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = ‖q‖ ^ p.1 * ‖u⁻¹‖ ^ p.2 := by ring\n    · erw [if_neg fun hcon => hg hcon.1, norm_zero] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      positivity\n"
+  ],
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow]\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos ⟨hg, by omega⟩] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      rw [norm_mul, norm_mul, norm_pow]\n"
+  ],
+  [
+   "        _ = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 := by rw [one_mul, one_mul, ← pow_add]\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = ‖q‖ ^ p.1 * ‖q‖ ^ p.2 := by rw [one_mul, one_mul, ← pow_add]\n    · erw [if_neg fun hcon => hg hcon.1, norm_zero] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n      positivity\n"
+  ],
+  [
+   "  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]\n",
+   "  · erw [if_pos ⟨hk, by omega⟩, if_pos hk] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n"
+  ],
+  [
+   "  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]\n",
+   "  · erw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul] -- PORT: ite Decidable instance still mentions shiftPair; rw motive check needs erw\n"
+  ]
+ ],
+ "P2M/Sol/S_AlgebraicCurve_Place_inertiaDegAlong_comp.lean": [
+  [
+   "    rw [Place.restrictResidueMap_residue, Place.restrictResidueMap_residue,\n",
+   "    erw [Place.restrictResidueMap_residue, Place.restrictResidueMap_residue, -- PORT: rw needs defeq Place.restrict F W vs (W.restrict F').restrict F\n"
+  ],
+  [
+   "    exact congrArg _ (Subtype.ext rfl)\n",
+   "    -- exact congrArg _ (Subtype.ext rfl) -- PORT: erw above already closes the goal by rfl\n"
+  ]
+ ],
+ "P2M/Sol/S_CerednikDrinfeld_exists_injective_mem_rationalHomSet_kernelIdealSet_eq_nrd_dvd.lean": [
+  [
+   "    rw [hβπ, ← hNn]\n",
+   "    erw [hβπ, ← hNn] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h0, AddMonoidHom.zero_apply, zero_sub, neg_eq_zero] at h1\n",
+   "    erw [h0, AddMonoidHom.zero_apply, zero_sub, neg_eq_zero] at h1 -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "      rw [Subring.coe_intCast, AddMonoid.End.intCast_apply]\n",
+   "      erw [Subring.coe_intCast, AddMonoid.End.intCast_apply] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h1, AddMonoidHom.zsmul_apply, hVP, smul_smul, mul_comm, ← hc]\n",
+   "    erw [h1, AddMonoidHom.zsmul_apply, hVP, smul_smul, mul_comm, ← hc] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h1, Function.comp_apply]\n",
+   "    erw [h1, Function.comp_apply] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [hVP, map_zsmul]\n",
+   "    erw [hVP, map_zsmul] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ]
+ ],
+ "P2M/Sol/S_CerednikDrinfeld_forall_exists_natCard_eq_image_setOf_comp_eq_star_smul_ofFiniteIdele_mul_of_mem_primeHeckeSet.lean": [
+  [
+   "    rw [mem_homsInto_iff]\n",
+   "    refine (mem_homsInto_iff (X₀ := X₀) (W := W) J ρ).mpr ?_ -- PORT: ρ's type is the baseChange spelling; rw motive check fails\n"
+  ],
+  [
+   "      Subtype.ext (by rw [coe_compEnd]; ext P; rfl)\n",
+   "      Subtype.ext (by ext P; rfl) -- PORT: coe_compEnd is rfl; rw fails on the baseChange spelling of 0\n"
+  ],
+  [
+   "    have he : compEnd hχ' hrρ = r • compEnd hχ' hρ := by\n      apply Subtype.ext\n      rw [coe_compEnd, AddSubmonoidClass.coe_nsmul, coe_compEnd]\n      ext P\n      rfl\n",
+   "    have he : compEnd hχ' hrρ = r • compEnd hχ' hρ := by\n      apply Subtype.ext\n      rw [AddSubmonoidClass.coe_nsmul] -- PORT: coe_compEnd (rfl) rw fails on the baseChange spelling of χ'\n      ext P\n      rfl\n"
+  ],
+  [
+   "    have he : compEnd hχ' hσ = r • compEnd hχ' hβ := by\n      apply Subtype.ext\n      rw [coe_compEnd, AddSubmonoidClass.coe_nsmul, coe_compEnd]\n      ext P\n      show σ (χ' P) = _\n",
+   "    have he : compEnd hχ' hσ = r • compEnd hχ' hβ := by\n      apply Subtype.ext\n      rw [AddSubmonoidClass.coe_nsmul] -- PORT: coe_compEnd (rfl) rw fails on the baseChange spelling of χ'\n      ext P\n      show σ (χ' P) = _\n"
+  ]
+ ],
+ "P2M/Sol/S_CerednikDrinfeld_image_kernelIdealSet_ratPointHom_frobenius_comp_eq_star_smul_ofFiniteIdele_mul.lean": [
+  [
+   "      by rw [hk', AddMonoidHom.comp_assoc]; rfl⟩\n",
+   "      by rw [hk']; rfl⟩ -- PORT: comp_assoc rw fails (X₀⁄k vs X₀.toAffine points); holds by rfl\n"
+  ],
+  [
+   "    calc γ (frobPt q' X₁ (ρ' (frobPt q' W P)))\n        = (μ.comp ((frobPt q' (frobTwist q' W)).comp (frobPt q' W))) P := h1\n      _ = μ ((frobPt q' (frobTwist q' W)) ((frobPt q' W) P)) := rfl\n      _ = μ (ε' (((q' : ℕ) • AddMonoidHom.id W.toAffine.Point) P)) := congrArg μ h2\n      _ = (μ.comp ε') (q' • P) := rfl\n",
+   "    exact h1.trans ((rfl : (μ.comp ((frobPt q' (frobTwist q' W)).comp (frobPt q' W))) P = -- PORT: calc Trans failure -> Eq.trans chain\n      μ ((frobPt q' (frobTwist q' W)) ((frobPt q' W) P))).trans ((congrArg μ h2).trans rfl)) -- PORT: calc Trans failure -> Eq.trans chain\n"
+  ],
+  [
+   "      rw [AddMonoid.End.natCast_apply, ← map_nsmul]\n",
+   "      erw [AddMonoid.End.natCast_apply, ← map_nsmul] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "        · rw [Subring.coe_add, hk₁ρ, hk₂ρ, AddMonoidHom.add_comp]; rfl\n",
+   "        · rw [Subring.coe_add, hk₁ρ, hk₂ρ]; rfl -- PORT: add_comp rw fails (X₀⁄k vs X₀.toAffine points); holds by rfl\n"
+  ]
+ ],
+ "P2M/Sol/S_CerednikDrinfeld_image_kernelIdealSet_ratPointHom_frobenius_eq_setOf_padicValRat_nrd.lean": [
+  [
+   "    rw [hβπ, ← hNn]\n",
+   "    erw [hβπ, ← hNn] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h0, AddMonoidHom.zero_apply, zero_sub, neg_eq_zero] at h1\n",
+   "    erw [h0, AddMonoidHom.zero_apply, zero_sub, neg_eq_zero] at h1 -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "      rw [Subring.coe_intCast, AddMonoid.End.intCast_apply]\n",
+   "      erw [Subring.coe_intCast, AddMonoid.End.intCast_apply] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h1, AddMonoidHom.zsmul_apply, hVP, smul_smul, mul_comm, ← hc]\n",
+   "    erw [h1, AddMonoidHom.zsmul_apply, hVP, smul_smul, mul_comm, ← hc] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [h1, Function.comp_apply]\n",
+   "    erw [h1, Function.comp_apply] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ],
+  [
+   "    rw [hVP, map_zsmul]\n",
+   "    erw [hVP, map_zsmul] -- PORT: rw motive fails (X₀⁄k vs X₀.toAffine points)\n"
+  ]
+ ],
+ "P2M/Sol/S_CerednikDrinfeld_ssFrobMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_forall_toValuationSubring_eq_comap_moduliPlace.lean": [
+  [
+   "    rw [natCast_zsmul]\n",
+   "    erw [natCast_zsmul] -- PORT: point types agree only by unfolding (baseChange); rw motive not type-correct\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_IsModuliPlaceOf_mem_nonunits_iff_of_isIntegral_jModElt.lean": [
+  [
+   "      rw [castHom_some]\n",
+   "      erw [castHom_some] -- PORT: point types agree only by unfolding; rw motive not type-correct\n"
+  ],
+  [
+   "    rw [← hxD, hres_comp, ModuliPoint.map_comp, ModuliPoint.map_mk]\n",
+   "    rw [← hxD, hres_comp]; erw [ModuliPoint.map_comp]; rw [ModuliPoint.map_mk ak] -- PORT: residue fields agree only by unfolding; rw motive not type-correct; map_mk pinned to the inner map\n"
+  ],
+  [
+   "    rw [← stepC, ← ModuliPoint.map_mk, ← ModuliPoint.map_comp, he_comp, ModuliPoint.map_mk]\n",
+   "    rw [← stepC, ← ModuliPoint.map_mk]; erw [← ModuliPoint.map_comp]; rw [he_comp, ModuliPoint.map_mk] -- PORT: ModuliPoint.map over residue fields equal only by unfolding; rw motive not type-correct\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_veluQuotient_j_of_transcendental_of_isAlgClosed.lean": [
+  [
+   "  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis ℚ L\n  obtain ⟨t, ht⟩ := exists_isTranscendenceBasis ℚ (HahnSeries ℚ (AlgebraicClosure ℚ))\n",
+   "  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis ℚ L\n  haveI : @FaithfulSMul ℚ (HahnSeries ℚ (AlgebraicClosure ℚ)) Algebra.toSMul := (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap ℚ _).injective -- PORT: FaithfulSMul search times out; supply it for the algebra SMul\n  obtain ⟨t, ht⟩ := exists_isTranscendenceBasis ℚ (HahnSeries ℚ (AlgebraicClosure ℚ))\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_ModularPolynomialData_forall_isRoot_cosetConj_jqModC_of_complex.lean": [
+  [
+   "    | simp [minpoly.equivAdjoin, hz]\n",
+   "    | simp [minpoly.coe_equivAdjoin, hz] -- PORT: equivAdjoin no longer unfolds usefully; use its coe simp lemma\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero.lean": [
+  [
+   "    rw [phi0, RatFunc.liftAlgHom_apply]\n",
+   "    rw [phi0]; erw [RatFunc.liftAlgHom_apply] -- PORT: liftAlgHom hφ now stated as ≤ comap; rw motive not type-correct\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_cosetPoly_smul.lean": [
+  [
+   "    linear_combination hdet + (g 1 0) * he\n  · ext i j\n    fin_cases i <;> fin_cases j <;>\n",
+   "    linear_combination hdet + (g 1 0) * he\n  · ext i j; simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]; erw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] -- PORT: SL is no longer reducible to its Subtype, so simp cannot unfold mapGL of the anonymous SL witness\n    fin_cases i <;> fin_cases j <;>\n"
+  ],
+  [
+   "    linear_combination hdet - (g 1 1) * he\n  · ext i j\n    fin_cases i <;> fin_cases j <;>\n",
+   "    linear_combination hdet - (g 1 1) * he\n  · ext i j; simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]; erw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] -- PORT: SL is no longer reducible to its Subtype, so simp cannot unfold mapGL of the anonymous SL witness\n    fin_cases i <;> fin_cases j <;>\n"
+  ],
+  [
+   "    linear_combination hdet - (g 0 0) * he\n  · ext i j\n    fin_cases i <;> fin_cases j <;>\n",
+   "    linear_combination hdet - (g 0 0) * he\n  · ext i j; simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]; erw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] -- PORT: SL is no longer reducible to its Subtype, so simp cannot unfold mapGL of the anonymous SL witness\n    fin_cases i <;> fin_cases j <;>\n"
+  ],
+  [
+   "    linear_combination hdet + (g 0 1) * he\n  · ext i j\n    fin_cases i <;> fin_cases j <;>\n",
+   "    linear_combination hdet + (g 0 1) * he\n  · ext i j; simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]; erw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] -- PORT: SL is no longer reducible to its Subtype, so simp cannot unfold mapGL of the anonymous SL witness\n    fin_cases i <;> fin_cases j <;>\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean": [
+  [
+   "  have hcard : Nat.card (E →ₐ[ℚ⟮jq⟯] LaurentSeries K) = dedekindPsi N := by\n    rw [AlgHom.natCard_of_splits ℚ⟮jq⟯ E (LaurentSeries K) hsplit, hfin]\n",
+   "  have hcard : Nat.card (E →ₐ[ℚ⟮jq⟯] LaurentSeries K) = dedekindPsi N := by\n    haveI : Algebra.IsIntegral ℚ⟮jq⟯ E := Algebra.IsIntegral.of_finite _ _ -- PORT: instance search times out\n    haveI : Algebra.IsSeparable ℚ⟮jq⟯ E := Algebra.IsSeparable.of_integral _ _ -- PORT: instance search times out\n    rw [AlgHom.natCard_of_splits ℚ⟮jq⟯ E (LaurentSeries K) hsplit, hfin]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_isModuliPlaceOf_map_frobenius_smul.lean": [
+  [
+   "    rw [ModuliPoint.map_comp]\n",
+   "    erw [ModuliPoint.map_comp] -- PORT: twPlace residue field equal to D.W's only by unfolding\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_jqNModC_prime_not_mem_fullC.lean": [
+  [
+   "\n      have htow := Module.finrank_mul_finrank K⟮jqModC K⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯\n",
+   "\n      haveI : Module.Free K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯⟮jqNModC K M⟯ := -- PORT: instance search times out\n        Module.Free.of_divisionRing _ _ -- PORT: instance search times out\n      have htow := Module.finrank_mul_finrank K⟮jqModC K⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_minpoly_jqNModC_map_eq_prod_slots.lean": [
+  [
+   "\n      have htow := Module.finrank_mul_finrank K⟮jqModC K⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯\n",
+   "\n      haveI : Module.Free K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯⟮jqNModC K M⟯ := -- PORT: instance search times out\n        Module.Free.of_divisionRing _ _ -- PORT: instance search times out\n      have htow := Module.finrank_mul_finrank K⟮jqModC K⟯ K⟮jqModC K⟯⟮jqNModC K (a * d'')⟯\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularForm_exists_degeneracy_Gamma0.lean": [
+  [
+   "    simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, val_heckeDiagMatrix hd]\n",
+   "    simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, val_heckeDiagMatrix hd, Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply] -- PORT: unfold SL map coe (simp no longer does it after ext)\n"
+  ]
+ ],
+ "P2M/Sol/S_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two.lean": [
+  [
+   "  · simp only [PadicInt.norm_def]\n",
+   "  · show ‖z / c‖ = 1 ∨ ‖x / c‖ = 1 ∨ ‖y / c‖ = 1 -- PORT: PadicInt.norm_def no longer fires on anonymous-constructor subtype terms\n"
+  ],
+  [
+   "      simp only [PadicInt.coe_sub, PadicInt.coe_pow, PadicInt.coe_mul, PadicInt.coe_zero, hA, hB]\n",
+   "      simp only [PadicInt.coe_sub, PadicInt.coe_pow, PadicInt.coe_mul, PadicInt.coe_zero] -- PORT: rewriting hA, hB first blocked coe_mul\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_IsEichlerOrder_exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt.lean": [
+  [
+   "  simp [place]\n",
+   "  exact Equiv.apply_symm_apply _ _ -- PORT: Nat.Primes is a def; simp lemma no longer fires\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_IsMaximalOrder_exists_mem_padicValRat_nrd_eq_one_of_isDefiniteRamifiedExactlyAt.lean": [
+  [
+   "  simp [place]\n",
+   "  exact Equiv.apply_symm_apply _ _ -- PORT: Nat.Primes is a def; simp lemma no longer fires\n"
+  ],
+  [
+   "    simpa [A, B] using this\n",
+   "    push_cast [A, B] at this; exact this -- PORT: simp no longer pushes the ℤ_[q] coercion\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_IsMaximalOrder_mem_ofFiniteIdele_iff_and_ofFiniteIdele_mul_mul_eq_of_mem_primeHeckeSet_of_finiteAdeleEvalAt_eq_one.lean": [
+  [
+   "  simp [place]\n",
+   "  exact Equiv.apply_symm_apply _ _ -- PORT: Nat.Primes is a plain def; simp no longer closes it\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_IsMaximalOrder_ofFiniteIdele_mul_eq_mul_and_mem_ofFiniteIdele_mul_mul_iff_of_isDefiniteRamifiedExactlyAt.lean": [
+  [
+   "  simp [place]\n",
+   "  exact Equiv.apply_symm_apply _ _ -- PORT: Nat.Primes is a plain def; simp no longer closes it\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_exists_primeHeckeSet_list_prod_mul_eq_of_mem_finiteAdeleBox_of_relIndex_inf_conjByFiniteIdele_eq.lean": [
+  [
+   "    rw [placeOf, dif_pos hℓ, Equiv.apply_symm_apply]\n",
+   "    rw [placeOf, dif_pos hℓ]; erw [Equiv.apply_symm_apply] -- PORT: Nat.Primes is a def; motive check needs erw\n"
+  ]
+ ],
+ "P2M/Sol/S_QuaternionAlgebra_norm_trd_le_one_of_forall_isUnit_of_norm_nrd_le_one.lean": [
+  [
+   "      simpa [hεdef] using this\n",
+   "      rw [PadicInt.coe_add, PadicInt.coe_sub, PadicInt.coe_pow, hεdef, PadicInt.coe_zero] at this; simpa using this -- PORT: simp now strips the ℤ_[p] coercion by injectivity; push casts first\n"
+  ]
+ ],
+ "P2M/Sol/S_Submodule_finiteAdeleBox_conjByFiniteIdele.lean": [
+  [
+   "  rw [← hk, Int.neg_neg]\n  rfl\n",
+   "  rw [← hk] -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n  exact congrArg _ (neg_neg (Multiplicative.toAdd x)) -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n"
+  ],
+  [
+   "  exact inv_mabs_le y\n",
+   "  exact (le_of_eq (congrArg (fun n : ℤ => Multiplicative.ofAdd (-n)) (Int.natCast_natAbs (Multiplicative.toAdd y)))).trans (inv_mabs_le y) -- PORT: |y|ₘ no longer defeq to ofAdd natAbs\n"
+  ]
+ ],
+ "P2M/Sol/S_Submodule_finiteAdeleBox_ofFiniteIdele.lean": [
+  [
+   "  rw [← hk, Int.neg_neg]\n  rfl\n",
+   "  rw [← hk] -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n  exact congrArg _ (neg_neg (Multiplicative.toAdd x)) -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n"
+  ],
+  [
+   "  exact inv_mabs_le y\n",
+   "  exact (le_of_eq (congrArg (fun n : ℤ => Multiplicative.ofAdd (-n)) (Int.natCast_natAbs (Multiplicative.toAdd y)))).trans (inv_mabs_le y) -- PORT: |y|ₘ no longer defeq to ofAdd natAbs\n"
+  ]
+ ],
+ "P2M/Sol/S_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff.lean": [
+  [
+   "  rw [← hk, Int.neg_neg]\n  rfl\n",
+   "  rw [← hk] -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n  exact congrArg _ (neg_neg (Multiplicative.toAdd x)) -- PORT: Int.neg_neg no longer matches through Multiplicative ℤ\n"
+  ],
+  [
+   "  exact inv_mabs_le y\n",
+   "  exact (le_of_eq (congrArg (fun n : ℤ => Multiplicative.ofAdd (-n)) (Int.natCast_natAbs (Multiplicative.toAdd y)))).trans (inv_mabs_le y) -- PORT: |y|ₘ no longer defeq to ofAdd natAbs\n"
+  ]
+ ],
+ "P2M/Sol/S_TateCurve_ks17_A_exports.lean": [
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n"
+  ],
+  [
+   "        _ = B * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = B * (‖q‖ ^ p.1 * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      positivity\n"
+  ],
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n"
+  ],
+  [
+   "        _ = B * (‖q‖ ^ p.1 * ‖w⁻¹‖ ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = B * (‖q‖ ^ p.1 * ‖w⁻¹‖ ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      positivity\n"
+  ],
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow]\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      rw [norm_mul, norm_mul, norm_pow]\n"
+  ],
+  [
+   "        _ = B * (‖q‖ ^ p.1 * ‖q‖ ^ p.2) := by rw [one_mul, ← pow_add]\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "        _ = B * (‖q‖ ^ p.1 * ‖q‖ ^ p.2) := by rw [one_mul, ← pow_add]\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n      positivity\n"
+  ],
+  [
+   "  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]\n",
+   "  · erw [if_pos (show 1 ≤ k ∧ k ≤ M + k from ⟨hk, by omega⟩), if_pos hk]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n"
+  ],
+  [
+   "  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]\n",
+   "  · erw [if_neg (show ¬(1 ≤ k ∧ k ≤ M + k) from fun hcon => hk hcon.1), if_neg hk, zero_mul]  -- PORT: ite Decidable instance still mentions shiftPair_ES; rw motive not type-correct\n"
+  ]
+ ],
+ "P2M/Sol/S_TateCurve_ks17_C1_exports.lean": [
+  [
+   "    simp only [alphaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n      have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=\n",
+   "    simp only [alphaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n      have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=\n"
+  ],
+  [
+   "            refine mul_le_mul h1 ?_ (by positivity) (by positivity)\n            refine mul_le_mul_of_nonneg_left h3 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n\nset_option maxHeartbeats 4000000 in\nprivate lemma summable_betaOddE_C1EnvelopeEngine (hB : 0 ≤ B)\n",
+   "            refine mul_le_mul h1 ?_ (by positivity) (by positivity)\n            refine mul_le_mul_of_nonneg_left h3 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      positivity\n\nset_option maxHeartbeats 4000000 in\nprivate lemma summable_betaOddE_C1EnvelopeEngine (hB : 0 ≤ B)\n"
+  ],
+  [
+   "    simp only [betaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n      rw [h0, norm_neg, norm_mul, norm_mul, norm_pow, norm_pow]\n",
+   "    simp only [betaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n      rw [h0, norm_neg, norm_mul, norm_mul, norm_pow, norm_pow]\n"
+  ],
+  [
+   "            exact mul_le_mul_of_nonneg_right h1 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n\nprivate lemma summable_hubOddE_C1EnvelopeEngine (hB : 0 ≤ B)\n",
+   "            exact mul_le_mul_of_nonneg_right h1 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      positivity\n\nprivate lemma summable_hubOddE_C1EnvelopeEngine (hB : 0 ≤ B)\n"
+  ],
+  [
+   "  simp only [betaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n  by_cases hk : 1 ≤ k\n  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]\n    have h0 : M + k - k = M := by omega\n    rw [h0]\n",
+   "  simp only [betaOddE_C1EnvelopeEngine, shiftPairE_C1EnvelopeEngine]\n  by_cases hk : 1 ≤ k\n  · erw [if_pos (show 1 ≤ k ∧ k ≤ M + k from ⟨hk, by omega⟩), if_pos hk]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n    have h0 : M + k - k = M := by omega\n    rw [h0]\n"
+  ],
+  [
+   "  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul, neg_zero]\n",
+   "  · erw [if_neg (show ¬(1 ≤ k ∧ k ≤ M + k) from fun hcon => hk hcon.1), if_neg hk, zero_mul, neg_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n"
+  ],
+  [
+   "    simp only [alphaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n      have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=\n",
+   "    simp only [alphaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      rw [norm_mul, norm_mul, norm_pow, norm_pow]\n      have h1 : ‖c (p.1 + p.2) p.2‖ ≤ B * (((p.1 : ℝ) + 1) ^ d * ((p.2 : ℝ) + 1) ^ d) :=\n"
+  ],
+  [
+   "            refine mul_le_mul h1 ?_ (by positivity) (by positivity)\n            refine mul_le_mul_of_nonneg_left h3 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n\nset_option maxHeartbeats 4000000 in\nprivate lemma summable_betaTEv_C1EnvelopeEngineEven (hB : 0 ≤ B)\n",
+   "            refine mul_le_mul h1 ?_ (by positivity) (by positivity)\n            refine mul_le_mul_of_nonneg_left h3 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * (‖q‖ * ‖w‖) ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      positivity\n\nset_option maxHeartbeats 4000000 in\nprivate lemma summable_betaTEv_C1EnvelopeEngineEven (hB : 0 ≤ B)\n"
+  ],
+  [
+   "    simp only [betaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n      rw [h0, norm_mul, norm_mul, norm_pow, norm_pow]\n",
+   "    simp only [betaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      have h0 : p.1 + p.2 - p.2 = p.1 := by omega\n      rw [h0, norm_mul, norm_mul, norm_pow, norm_pow]\n"
+  ],
+  [
+   "            exact mul_le_mul_of_nonneg_right h1 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n\nset_option maxHeartbeats 4000000 in\n",
+   "            exact mul_le_mul_of_nonneg_right h1 (by positivity)\n        _ = (B * ((p.1 : ℝ) + 1) ^ d * ‖q‖ ^ p.1)\n              * (((p.2 : ℝ) + 1) ^ d * ‖w⁻¹‖ ^ p.2) := by ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      positivity\n\nset_option maxHeartbeats 4000000 in\n"
+  ],
+  [
+   "    by_cases hg : 1 ≤ p.2\n    · rw [if_pos ⟨hg, by omega⟩]\n      rw [norm_mul, norm_mul, norm_pow]\n",
+   "    by_cases hg : 1 ≤ p.2\n    · erw [if_pos (show 1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2 from ⟨hg, by omega⟩)]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      rw [norm_mul, norm_mul, norm_pow]\n"
+  ],
+  [
+   "              * (((p.2 : ℝ) + 1) ^ d * ‖q‖ ^ p.2) := by rw [h2]; ring\n    · rw [if_neg fun hcon => hg hcon.1, norm_zero]\n      positivity\n",
+   "              * (((p.2 : ℝ) + 1) ^ d * ‖q‖ ^ p.2) := by rw [h2]; ring\n    · erw [if_neg (show ¬(1 ≤ p.2 ∧ p.2 ≤ p.1 + p.2) from fun hcon => hg hcon.1), norm_zero]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n      positivity\n"
+  ],
+  [
+   "  simp only [betaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n  by_cases hk : 1 ≤ k\n  · rw [if_pos ⟨hk, by omega⟩, if_pos hk]\n    have h0 : M + k - k = M := by omega\n    rw [h0]\n",
+   "  simp only [betaTEv_C1EnvelopeEngineEven, shiftPairEv_C1EnvelopeEngineEven]\n  by_cases hk : 1 ≤ k\n  · erw [if_pos (show 1 ≤ k ∧ k ≤ M + k from ⟨hk, by omega⟩), if_pos hk]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n    have h0 : M + k - k = M := by omega\n    rw [h0]\n"
+  ],
+  [
+   "  · rw [if_neg fun hcon => hk hcon.1, if_neg hk, zero_mul]\n",
+   "  · erw [if_neg (show ¬(1 ≤ k ∧ k ≤ M + k) from fun hcon => hk hcon.1), if_neg hk, zero_mul]  -- PORT: ite Decidable instance still mentions shiftPair; rw motive not type-correct\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_pointEnd_eq_of_mem_isogenyEndSubring.lean": [
+  [
+   "    rw [restrictResidueMapAlong, restrictResidueMapAlong, restrictResidueMapAlong,\n",
+   "    erw [restrictResidueMapAlong, restrictResidueMapAlong, restrictResidueMapAlong, -- PORT: rw motive needs defeq restrictAlong (χ.comp φ) vs restrictAlong φ (restrictAlong χ)\n"
+  ],
+  [
+   "    exact congrArg _ (Subtype.ext rfl)\n",
+   "    -- exact congrArg _ (Subtype.ext rfl) -- PORT: erw above already closes the goal by rfl\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_Affine_exists_intermediateField_countable_map_eq_of_isAddCyclic_ker_pointMapOfPushforward.lean": [
+  [
+   "            = (kw_functionFieldMapAlongGeneralNoAC E₀ (AlgebraicClosure (↥K₀)) K) (ι₀ ((kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) (AlgebraicClosure (↥K₀))) (polyToFunctionField (E₀'⁄(↥K₀)) X))) := by\n          rw [hD3, hχΦE, hχΦE']; exact hcompat _\n        rw [kw_functionFieldMapAlongGeneralNoAC_polyToFunctionField_X] at key\n",
+   "            = (kw_functionFieldMapAlongGeneralNoAC E₀ (AlgebraicClosure (↥K₀)) K) (ι₀ ((kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) (AlgebraicClosure (↥K₀))) (polyToFunctionField (E₀'⁄(↥K₀)) X))) := by\n          rw [hD3, hχΦE] -- PORT: hχΦE' rw motive needs defeq E₀'⁄K vs E₀'.map; erw is too slow\n          exact (congrArg ι (hχΦE' (polyToFunctionField (E₀'⁄(↥K₀)) X))).trans (hcompat (polyToFunctionField (E₀'⁄(↥K₀)) X)) -- PORT: explicit Eq.trans in place of rw [hχΦE']\n        rw [kw_functionFieldMapAlongGeneralNoAC_polyToFunctionField_X] at key\n"
+  ],
+  [
+   "            = (kw_functionFieldMapAlongGeneralNoAC E₀ (AlgebraicClosure (↥K₀)) K) (ι₀ ((kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) (AlgebraicClosure (↥K₀))) (yGen (E₀'⁄(↥K₀))))) := by\n          rw [hD3, hχΦE, hχΦE']; exact hcompat _\n        rw [kw_functionFieldMapAlongGeneralNoAC_yGen] at key\n",
+   "            = (kw_functionFieldMapAlongGeneralNoAC E₀ (AlgebraicClosure (↥K₀)) K) (ι₀ ((kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) (AlgebraicClosure (↥K₀))) (yGen (E₀'⁄(↥K₀))))) := by\n          rw [hD3, hχΦE] -- PORT: hχΦE' rw motive needs defeq E₀'⁄K vs E₀'.map; erw is too slow\n          exact (congrArg ι (hχΦE' (yGen (E₀'⁄(↥K₀))))).trans (hcompat (yGen (E₀'⁄(↥K₀)))) -- PORT: explicit Eq.trans in place of rw [hχΦE']\n        rw [kw_functionFieldMapAlongGeneralNoAC_yGen] at key\n"
+  ],
+  [
+   "            (kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) K (polyToFunctionField (E₀'⁄(↥K₀)).toAffine X)) := by\n      rw [kw_surgehgf4_hfgkd_bcIota₁NoAC_compat, kw_surgehgf4_cfe_chi_eq_phi_apply E₀,\n        kw_surgehgf4_cfe_chi_eq_phi_apply E₀']\n      exact kw_surgehgf4_hSD_phiCompat_apply E₀ E₀' ι hcoeffs _\n    rw [kw_functionFieldMapAlongGeneralNoAC_polyToFunctionField_X] at key\n",
+   "            (kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) K (polyToFunctionField (E₀'⁄(↥K₀)).toAffine X)) := by\n      erw [kw_surgehgf4_hfgkd_bcIota₁NoAC_compat] -- PORT: rw motive needs defeq E₀'⁄K vs E₀'.map function field\n      have h1 := kw_surgehgf4_cfe_chi_eq_phi_apply E₀' (polyToFunctionField (E₀'⁄(↥K₀)).toAffine X) -- PORT: rw/erw fail or time out (E₀'⁄K vs E₀'.map); explicit Eq.trans chain\n      have h2 := kw_surgehgf4_cfe_chi_eq_phi_apply E₀ (ι' (polyToFunctionField (E₀'⁄(↥K₀)).toAffine X)) -- PORT: explicit Eq.trans chain\n      have h3 := kw_surgehgf4_hSD_phiCompat_apply E₀ E₀' ι hcoeffs (polyToFunctionField (E₀'⁄(↥K₀)).toAffine X) -- PORT: explicit Eq.trans chain\n      exact (congrArg ι h1).trans (h3.trans h2.symm) -- PORT: explicit Eq.trans chain\n    rw [kw_functionFieldMapAlongGeneralNoAC_polyToFunctionField_X] at key\n"
+  ],
+  [
+   "            (kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) K (yGen (E₀'⁄(↥K₀)).toAffine)) := by\n      rw [kw_surgehgf4_hfgkd_bcIota₁NoAC_compat, kw_surgehgf4_cfe_chi_eq_phi_apply E₀,\n        kw_surgehgf4_cfe_chi_eq_phi_apply E₀']\n      exact kw_surgehgf4_hSD_phiCompat_apply E₀ E₀' ι hcoeffs _\n    rw [kw_functionFieldMapAlongGeneralNoAC_yGen] at key\n",
+   "            (kw_functionFieldMapAlongGeneralNoAC E₀' (↥K₀) K (yGen (E₀'⁄(↥K₀)).toAffine)) := by\n      erw [kw_surgehgf4_hfgkd_bcIota₁NoAC_compat] -- PORT: rw motive needs defeq E₀'⁄K vs E₀'.map function field\n      have h1 := kw_surgehgf4_cfe_chi_eq_phi_apply E₀' (yGen (E₀'⁄(↥K₀)).toAffine) -- PORT: rw/erw fail or time out (E₀'⁄K vs E₀'.map); explicit Eq.trans chain\n      have h2 := kw_surgehgf4_cfe_chi_eq_phi_apply E₀ (ι' (yGen (E₀'⁄(↥K₀)).toAffine)) -- PORT: explicit Eq.trans chain\n      have h3 := kw_surgehgf4_hSD_phiCompat_apply E₀ E₀' ι hcoeffs (yGen (E₀'⁄(↥K₀)).toAffine) -- PORT: explicit Eq.trans chain\n      exact (congrArg ι h1).trans (h3.trans h2.symm) -- PORT: explicit Eq.trans chain\n    rw [kw_functionFieldMapAlongGeneralNoAC_yGen] at key\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_algEquiv_conj.lean": [
+  [
+   "    rw [restrictResidueMapAlong, restrictResidueMapAlong, restrictResidueMapAlong,\n",
+   "    erw [restrictResidueMapAlong, restrictResidueMapAlong, restrictResidueMapAlong, -- PORT: rw motive needs defeq restrictAlong (χ.comp φ) vs restrictAlong φ (restrictAlong χ)\n"
+  ],
+  [
+   "    exact congrArg _ (Subtype.ext rfl)\n",
+   "    -- exact congrArg _ (Subtype.ext rfl) -- PORT: erw above already closes the goal by rfl\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.lean": [
+  [
+   "  rw [φA, AdjoinRoot.lift_mk]; rfl\n",
+   "  exact AdjoinRoot.lift_mk _ _ -- PORT: rw pattern fails after unfolding φA (proof-term type mismatch at instance transparency)\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_dualIsogenyExistence_rationalEndSubring.lean": [
+  [
+   "  simp [d, deg_zero_fun]\n",
+   "  simp [d, deg_zero_fun (W' := W.baseChange k) (fun _ => AddMonoid.End.zero_apply _)] -- PORT: simp no longer discharges deg_zero_fun's hypothesis\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_exists_intermediateField_countable_map_eq_and_finrankAlong_eq.lean": [
+  [
+   "    rw [hκ (ι₀ a), hκ a,\n",
+   "    erw [hκ (ι₀ a), hκ a, -- PORT: rw motive ill-typed at implicit transparency (E₀.toAffine vs E₀⁄K₀)\n"
+  ],
+  [
+   "      calc D₀' (polyToFunctionField (E₀⁄K) X)\n          = D₀' (Φ (polyToFunctionField E₀.toAffine X)) :=\n            congrArg D₀' (kw_iPF_phi_X E₀).symm\n        _ = Φ (ι₀ (polyToFunctionField E₀.toAffine X)) := hD₀'_gen _\n        _ = Φ (kw_iP_xP E₀ D hcoeffs) := congrArg Φ (kw_iP_ι₀_X E₀ D hcoeffs)\n        _ = D.ι (polyToFunctionField (E).toAffine X) := kw_iP_xP_spec E₀ D hcoeffs\n",
+   "      exact ((congrArg D₀' (kw_iPF_phi_X E₀).symm).trans (hD₀'_gen _)).trans ((congrArg Φ (kw_iP_ι₀_X E₀ D hcoeffs)).trans (kw_iP_xP_spec E₀ D hcoeffs)) -- PORT: calc lost Trans Eq Eq (WeierstrassCurve.baseChange no longer reducible); same steps as Eq.trans chain\n"
+  ],
+  [
+   "      calc D₀' (yGen (E₀⁄K))\n          = D₀' (Φ (yGen E₀.toAffine)) := congrArg D₀' (kw_iPF_phi_yGen E₀).symm\n        _ = Φ (ι₀ (yGen E₀.toAffine)) := hD₀'_gen _\n        _ = Φ (kw_iP_yP E₀ D hcoeffs) := congrArg Φ (kw_iP_ι₀_yGen E₀ D hcoeffs)\n        _ = D.ι (yGen (E).toAffine) := kw_iP_yP_spec E₀ D hcoeffs\n",
+   "      exact ((congrArg D₀' (kw_iPF_phi_yGen E₀).symm).trans (hD₀'_gen _)).trans ((congrArg Φ (kw_iP_ι₀_yGen E₀ D hcoeffs)).trans (kw_iP_yP_spec E₀ D hcoeffs)) -- PORT: calc lost Trans Eq Eq (WeierstrassCurve.baseChange no longer reducible); same steps as Eq.trans chain\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_isDualPair_and_add_eq_smul_id.lean": [
+  [
+   "    rw [AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply, AddMonoidHom.id_apply]\n",
+   "    -- rw [AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply, AddMonoidHom.id_apply] -- PORT: sum now in AddMonoid.End; goal closes by exact defeq\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_ker_eq_and_forall_comp_and_kernelIdealSet_eq.lean": [
+  [
+   "        rw [AddMonoidHom.mem_ker]\n",
+   "        show ((a : AddMonoid.End (X₀.baseChange κ).toAffine.Point) : (X₀.baseChange κ).toAffine.Point →+ (X₀.baseChange κ).toAffine.Point) P = 0 -- PORT: rw motive fails (AddMonoid.End vs →+); mem_ker is defeq\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd.lean": [
+  [
+   "    have h2 : ((p : ℤ) • γ) P = (p : ℤ) • γ P := by simp\n",
+   "    have h2 : ((p : ℤ) • γ) P = (p : ℤ) • γ P := by rfl -- PORT: simp fails (W⁄k vs W.toAffine point types); holds by rfl\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_exists_ratPointHom_frobenius_comp_ratPointHom_frobenius_eq_comp_nsmul_of_forall_nsmul_eq_zero.lean": [
+  [
+   "    calc (ε.comp ε') (MP P) = ε ((ε'.comp MP) P) := rfl\n      _ = ε (FF P) := congrArg ε (DFunLike.congr_fun hFFε' P).symm\n      _ = (ε.comp FF) P := rfl\n      _ = MP P := (DFunLike.congr_fun hMPε P).symm\n",
+   "    exact (congrArg ε (DFunLike.congr_fun hFFε' P).symm).trans (DFunLike.congr_fun hMPε P).symm -- PORT: calc lost Trans Eq Eq (point types no longer reducibly equal); same steps as Eq.trans chain, rfl steps by defeq\n"
+  ],
+  [
+   "    calc (ε'.comp ε) (FF P) = ε' ((ε.comp FF) P) := rfl\n      _ = ε' (MP P) := congrArg ε' (DFunLike.congr_fun hMPε P).symm\n      _ = (ε'.comp MP) P := rfl\n      _ = FF P := (DFunLike.congr_fun hFFε' P).symm\n",
+   "    exact (congrArg ε' (DFunLike.congr_fun hMPε P).symm).trans (DFunLike.congr_fun hFFε' P).symm -- PORT: calc lost Trans Eq Eq (point types no longer reducibly equal); same steps as Eq.trans chain, rfl steps by defeq\n"
+  ]
+ ],
+ "P2M/Sol/S_WeierstrassCurve_finite_torsionBy_of_natCast_ne_zero.lean": [
+  [
+   "    rw [← map_zsmul φ]\n",
+   "    erw [← map_zsmul φ] -- PORT: W⁄k point type no longer syntactically W.toAffine.Point\n"
+  ]
+ ]
+}

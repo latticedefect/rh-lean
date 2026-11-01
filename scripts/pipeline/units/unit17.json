@@ -194,7 +194,23 @@
      20034,
      20172
     ]
-   ]
+   ],
+   "vendor_drop": {
+    "spans": [
+     [
+      42,
+      3622
+     ],
+     [
+      3628,
+      3632
+     ]
+    ],
+    "imports": [
+     "Vendor.FLT.Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed"
+    ],
+    "why": "the module's paste of four Anthropic FLT files (Def_Compat_Mathlib430, Def_WeierstrassCurve_EDSEngine, P2M/Sol/S_WeierstrassCurve_card_torsion_of_isAlgClosed and the statement of Thm_WeierstrassCurve_card_torsion_of_isAlgClosed; its Def_FLTPrelim_GaloisRep paste is the frozen bundle) collides by name with Vendor/FLT (Tom 2026-11-01, relayed: \"download and fix this\"); FLT's own copies are imported, finrank_torsionBy_eq_two_FLT and the RH.Wiring section are kept verbatim"
+   }
   }
  ],
  "namespace_renames": {

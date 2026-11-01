@@ -25,6 +25,11 @@
 # the module that depends on them (transitively, Stage 1 type/value deps) moves, with its scoped context (the namespaces and
 # sections open at it and their open / variable / universe lines), to Vendor/<X>/<M>_wave<k>.lean, which imports
 # Vendor/<X>/<M> and the bundles of waves <= k. A wave-1 node never moves (asserted).
+#
+# Recorded span-drops (module config `vendor_drop`: {spans: [[a, z], ...] 1-based inclusive lines of the laid-out module,
+# imports: [...], why}): a module that pasted files vendored elsewhere (unit 17's GaloisDickson carried four Anthropic FLT
+# files, now under Vendor/FLT) drops those lines and imports the vendored copies instead. Bundle cuts inside a dropped span
+# are subsumed; a node declaration inside one is refused.
 import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -175,6 +180,18 @@ for c in MODS:
         assert len(g) == 1, (M, n); f = g[0]; s = (f['docstring'] or {}).get('start', f['declStart'])['offset']
         mv.setdefault(w, set()).add((s, f['declEnd']['offset'], f['declStart']['offset'])); cut.add((s, f['declEnd']['offset']))
         MOVED_TO[(M, n)] = f'{vmod}_wave{w}'
+    vd = c.get('vendor_drop')
+    if vd:
+        L = t.splitlines(keepends=True); off = [0]
+        for x in L: off.append(off[-1] + len(x))
+        drops = [(off[a - 1], off[z]) for a, z in vd['spans']]
+        for s, e in list(cut):
+            ins = [d for d in drops if d[0] <= s and e <= d[1]]
+            assert ins or all(e <= d[0] or d[1] <= s for d in drops), ('a cut straddles a dropped span', M, s, e)
+            if ins: cut.discard((s, e))
+        for n in [x['src'] for x in CFG['nodes'] if x.get('module') == M]:
+            r = rows.get(n); assert r is None or not any(off[a - 1] <= sum(len(x) for x in L[:r['startLine'] - 1]) < off[z] for a, z in vd['spans']), ('node in a dropped span', n)
+        cut |= set(drops)
     orig = t
     for s, e in sorted(cut, reverse=True):
         t = t[:s] + b'\n' + t[e:]
@@ -186,8 +203,10 @@ for c in MODS:
     body = scrub_comments(vendor_names(nsren_text('\n'.join(lines[i:]))))
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]
     imps += [f'import Definitions.{b}' for b in sorted(used_bundles)]
+    imps += [f'import {m}' for m in (vd or {}).get('imports', [])]
     hdr = (f'-- VENDORED from {c["plan"]}@{c["plan_commit"]} {c["section"]}: the module laid out at Gate A as {M}, minus the\n'
            f'-- declarations frozen in {sorted(bundles.get(M, {}).keys())}, namespaces {NSREN} applied, node theorems renamed `_vendored`.\n'
+           + (f'-- Laid-out lines {", ".join(f"{a}-{z}" for a, z in vd["spans"])} dropped and imported instead from {vd["imports"]}: {vd["why"]}\n' if vd else '') +
            f'-- Generator: scripts/pipeline/vendor.py {UNIT}. Do not edit; regenerate.\n')
     out = hdr + '\n'.join(dict.fromkeys(imps)) + '\n\n' + body.rstrip() + '\n'
     p = os.path.join(REPO, 'Vendor', X, short + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
