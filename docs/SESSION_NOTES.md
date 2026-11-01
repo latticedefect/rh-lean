@@ -7,6 +7,12 @@
   - Then make the Lean connection: state the construction as a structure, wire it through the sealed hub (`RH.Hub.leaf_iff_photonFree`, `RH.Hub.leaf_iff_mathlibRH`), and prove the conditional pieces.
   - That is how the 2026-10-31 Ricci / involution work moved: `ricci_flip` 46/46 POS, `ricci/BrandtFixedOdd.lean`, `ricci/CMOrders.lean`, `ricci/BornHeight.lean`.
 - **Check the workspace before saying something does not exist.** Look in this repo's `intake/`, the thesis (`new-physics/thesis_final`, read-only), the OpenAI bridge, and the sources below.
+- **Never kill a running agent to change its scope.** Send the change with SendMessage (it lands at the agent's next tool
+  round) and let it continue. Stop an agent only if Tom asks, or if it is exhausting memory. Killing throws away the work
+  and tokens already spent (Tom, 2026-11-01: "wasted my fucking tokens, you make that mistake a lot").
+- **One `lake build` at a time; two or three Lean-compiling agents at most.** On 2026-11-01 parallel builds ran the Mac out of
+  memory and crashed the session. Sealing jobs run alone. Each lean-lsp file worker holds 3–6 GB: clear stale ones
+  (finished agents, old elapsed time) when free memory drops below about 8 GB.
 - **Brief porting agents with the lean-lsp workflow by name:** `lean_diagnostic_messages`, `lean_goal`, `lean_local_search`, `lean_leansearch`/`lean_loogle`/`lean_leanfinder`, `lean_multi_attempt`, `lean_code_actions`.
 
 ## External Lean sources
