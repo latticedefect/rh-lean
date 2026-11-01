@@ -1,0 +1,21 @@
+-- GENERATED statement from intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean@591b577 (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.golden_pair_roots
+-- (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean; laid out at the pin as module Plans.Oct31.RemainderSplit = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.NumberTheory.Real.GoldenRatio
+
+namespace RH.Thesis.Ricci
+
+section
+open Real
+
+@[blueprint "thm:thesis-ricci-golden-pair-roots"]
+theorem golden_pair_roots : (-goldenRatio) ^ 2 + (-goldenRatio) - 1 = 0 ∧
+    (-goldenConj) ^ 2 + (-goldenConj) - 1 = 0 := by sorry
+
+end
+
+end RH.Thesis.Ricci

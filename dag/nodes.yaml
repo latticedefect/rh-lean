@@ -4746,3 +4746,643 @@ nodes:
     source: "intake/raw/plans_2026-10-31/band/Band.lean (namespaces RH.Thesis.CC and RH.Thesis.CC.Band) :: RH.Thesis.CC.Band.photonFree_le_seventeen_tenths @ bb583e9 (intake copy intake/raw/plans_2026-10-31/band/Band.lean; unit 16)"
     receipts: []
     blueprint: thm:thesis-cc-band-photonfree-le-seventeen-tenths
+  - id: RH_Thesis_Ricci_inner_fixed_odd
+    name: RH.Thesis.Ricci.inner_fixed_odd
+    tier: Theorem
+    statement: >-
+      For a $\Bbbk$-linear map $W$ of an inner product space over $\Bbbk\in\{\mathbb R,\mathbb C\}$ with $\langle Wx,y\rangle=\langle x,Wy\rangle$ for all $x,y$: if $Wx=x$ and $Wu=-u$ then $\langle x,u\rangle=0$.
+    source: "intake/raw/plans_2026-10-31/ricci/FixedOdd.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.inner_fixed_odd @ 23140b4 (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-inner-fixed-odd
+  - id: RH_Thesis_Ricci_born_fixed_odd
+    name: RH.Thesis.Ricci.born_fixed_odd
+    tier: Theorem
+    statement: >-
+      Same hypotheses ($W$ self-adjoint, $Wx=x$, $Wu=-u$): $\|\langle x,u\rangle\|^2=0$.
+    source: "intake/raw/plans_2026-10-31/ricci/FixedOdd.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.born_fixed_odd @ 23140b4 (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-born-fixed-odd
+  - id: RH_Thesis_Ricci_odd_preserved
+    name: RH.Thesis.Ricci.odd_preserved
+    tier: Theorem
+    statement: >-
+      If linear maps $W,U$ commute ($W\circ U=U\circ W$) and $Wu=-u$, then $W(Uu)=-Uu$.
+    source: "intake/raw/plans_2026-10-31/ricci/FixedOdd.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.odd_preserved @ 23140b4 (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-odd-preserved
+  - id: RH_BrandtTower_ip_fixed_odd
+    name: RH.BrandtTower.ip_fixed_odd
+    tier: Theorem
+    statement: >-
+      On a Brandt tower $B$ at level $p$: if $T_p x=x$ and $T_p u=-u$ (matrix action on $\mathrm{Fin}\,H\to\mathbb C$) then the Eichler inner product $\mathrm{ip}(x,u)=0$.
+    source: "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean (namespace RH.BrandtTower) :: RH.BrandtTower.ip_fixed_odd @ 3fae58e (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-brandttower-ip-fixed-odd
+  - id: RH_BrandtTower_odd_vanishes_at_fixed
+    name: RH.BrandtTower.odd_vanishes_at_fixed
+    tier: Theorem
+    statement: >-
+      If the class indicator $e_v$ is fixed by $T_p$ ($T_p e_v=e_v$) and $T_p u=-u$, then $u(v)=0$.
+    source: "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean (namespace RH.BrandtTower) :: RH.BrandtTower.odd_vanishes_at_fixed @ 3fae58e (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-brandttower-odd-vanishes-at-fixed
+  - id: RH_BrandtTower_photon_ip_odd
+    name: RH.BrandtTower.photon_ip_odd
+    tier: Theorem
+    statement: >-
+      If $T_p u=-u$ then $\mathrm{ip}(\mathbb 1,u)=0$, where $\mathbb 1$ is the photon (constant) vector.
+    source: "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean (namespace RH.BrandtTower) :: RH.BrandtTower.photon_ip_odd @ 3fae58e (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-brandttower-photon-ip-odd
+  - id: RH_BrandtTower_ip_odd_fixed
+    name: RH.BrandtTower.ip_odd_fixed
+    tier: Theorem
+    statement: >-
+      If $T_p x=-x$ and $T_p u=u$ then $\mathrm{ip}(x,u)=0$.
+    source: "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean (namespace RH.BrandtTower) :: RH.BrandtTower.ip_odd_fixed @ 3fae58e (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-brandttower-ip-odd-fixed
+  - id: RH_BrandtTower_amplitude_split
+    name: RH.BrandtTower.amplitude_split
+    tier: Theorem
+    statement: >-
+      If $T_pP_e=P_e$ and $T_pP_o=-P_o$, then for every $f$: $T_pf=f$ implies $\mathrm{ip}(P_e+P_o,f)=\mathrm{ip}(P_e,f)$, and $T_pf=-f$ implies $\mathrm{ip}(P_e+P_o,f)=\mathrm{ip}(P_o,f)$.
+    source: "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean (namespace RH.BrandtTower) :: RH.BrandtTower.amplitude_split @ 3fae58e (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-brandttower-amplitude-split
+  - id: RH_Thesis_Ricci_golden_resolvent_share
+    name: RH.Thesis.Ricci.golden_resolvent_share
+    tier: Theorem
+    statement: >-
+      For real $\beta$ with $\beta^2+\beta-1\ne0$: $\frac{-\varphi}{\beta+\varphi}+\frac{-\psi}{\beta+\psi}=\frac{2-\beta}{\beta^2+\beta-1}$, where $\varphi,\psi$ are the golden ratio and its conjugate.
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.golden_resolvent_share @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-golden-resolvent-share
+  - id: RH_Thesis_Ricci_golden_pair_roots
+    name: RH.Thesis.Ricci.golden_pair_roots
+    tier: Theorem
+    statement: >-
+      $-\varphi$ and $-\psi$ are roots of $x^2+x-1$.
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.golden_pair_roots @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-golden-pair-roots
+  - id: RH_Thesis_Ricci_golden_resolvent_share_neg
+    name: RH.Thesis.Ricci.golden_resolvent_share_neg
+    tier: Theorem
+    statement: >-
+      For real $\beta>2$: $\frac{2-\beta}{\beta^2+\beta-1}<0$.
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.golden_resolvent_share_neg @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-golden-resolvent-share-neg
+  - id: RH_Thesis_Remainder_remainder_eq
+    name: RH.Thesis.Remainder.remainder_eq
+    tier: Theorem
+    statement: >-
+      For a finite multiset $s$ in a field $K$, $P=\prod_{a\in s}(X-a)$ and $\beta\in K$ with $\beta\ne a$ for all $a\in s$ and $P(\beta)\ne0$: $\beta P'(\beta)/P(\beta)-|s|=\sum_{a\in s}\frac{a}{\beta-a}=\mathrm{rem}(s,\beta)$.
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean (namespace RH.Thesis.Remainder) :: RH.Thesis.Remainder.remainder_eq @ affcf1d (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-remainder-remainder-eq
+  - id: RH_Thesis_Remainder_rem_add
+    name: RH.Thesis.Remainder.rem_add
+    tier: Theorem
+    statement: >-
+      $\mathrm{rem}(s+t,\beta)=\mathrm{rem}(s,\beta)+\mathrm{rem}(t,\beta)$ for multisets $s,t$ (no hypothesis on $\beta$; division by zero is $0$).
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean (namespace RH.Thesis.Remainder) :: RH.Thesis.Remainder.rem_add @ affcf1d (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-remainder-rem-add
+  - id: RH_Thesis_Remainder_atkinLehner_logRatio
+    name: RH.Thesis.Remainder.atkinLehner_logRatio
+    tier: Theorem
+    statement: >-
+      For multisets $s_+,s_-$ with $\beta$ distinct from all their elements and both profiles nonzero at $\beta$: $\beta Q'(\beta)/Q(\beta)-\beta P'(\beta)/P(\beta)=(|s_+|-|s_-|)+(\mathrm{rem}(s_+,\beta)-\mathrm{rem}(s_-,\beta))$, where $Q,P$ are the profiles of $s_+,s_-$.
+    source: "intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean (namespace RH.Thesis.Remainder) :: RH.Thesis.Remainder.atkinLehner_logRatio @ affcf1d (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-remainder-atkinlehner-logratio
+  - id: RH_Thesis_Ricci_loop_disc
+    name: RH.Thesis.Ricci.loop_disc
+    tier: Theorem
+    statement: >-
+      For an integer $t$ with $t^2<8$: $t^2-8\in\{-8,-7,-4\}$.
+    source: "intake/raw/plans_2026-10-31/ricci/PendantDisc.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.loop_disc @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-loop-disc
+  - id: RH_Thesis_Ricci_deg4_disc
+    name: RH.Thesis.Ricci.deg4_disc
+    tier: Theorem
+    statement: >-
+      For an integer $t$ with $t^2<16$: $t^2-16\in\{-16,-15,-12,-7\}$.
+    source: "intake/raw/plans_2026-10-31/ricci/PendantDisc.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.deg4_disc @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-deg4-disc
+  - id: RH_Thesis_Ricci_disc_conductors
+    name: RH.Thesis.Ricci.disc_conductors
+    tier: Theorem
+    statement: >-
+      $-12=2^2\cdot(-3)$, $-16=2^2\cdot(-4)$, and no integer $f$ with $f^2>1$ has $f^2\mid15$.
+    source: "intake/raw/plans_2026-10-31/ricci/PendantDisc.lean (namespace RH.Thesis.Ricci) :: RH.Thesis.Ricci.disc_conductors @ 591b577 (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-disc-conductors
+  - id: RH_Thesis_Ricci_CMOrders_memO0_zero
+    name: RH.Thesis.Ricci.CMOrders.memO0_zero
+    tier: Theorem
+    statement: >-
+      $0\in O_0$ (the $\mathbb Z$-span of $e_0,\dots,e_3$ in $B_A(m)=(-3,-(3m+2))_{\mathbb Q}$).
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_zero @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-zero
+  - id: RH_Thesis_Ricci_CMOrders_memO0_add
+    name: RH.Thesis.Ricci.CMOrders.memO0_add
+    tier: Theorem
+    statement: >-
+      $O_0$ is closed under addition.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_add @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-add
+  - id: RH_Thesis_Ricci_CMOrders_memO0_e0
+    name: RH.Thesis.Ricci.CMOrders.memO0_e0
+    tier: Theorem
+    statement: >-
+      $e_0\in O_0$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_e0 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-e0
+  - id: RH_Thesis_Ricci_CMOrders_memO0_e1
+    name: RH.Thesis.Ricci.CMOrders.memO0_e1
+    tier: Theorem
+    statement: >-
+      $e_1\in O_0$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_e1 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-e1
+  - id: RH_Thesis_Ricci_CMOrders_memO0_e2
+    name: RH.Thesis.Ricci.CMOrders.memO0_e2
+    tier: Theorem
+    statement: >-
+      $e_2\in O_0$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_e2 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-e2
+  - id: RH_Thesis_Ricci_CMOrders_memO0_e3
+    name: RH.Thesis.Ricci.CMOrders.memO0_e3
+    tier: Theorem
+    statement: >-
+      $e_3\in O_0$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO0_e3 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo0-e3
+  - id: RH_Thesis_Ricci_CMOrders_mem_Lam0
+    name: RH.Thesis.Ricci.CMOrders.mem_Lam0
+    tier: Theorem
+    statement: >-
+      $x\in\Lambda_0(m)$ (the submodule $\mathrm{span}_{\mathbb Z}\{e_0,e_1,e_2,e_3\}$) iff $x$ is an integer combination of $e_0,\dots,e_3$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.mem_Lam0 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-mem-lam0
+  - id: RH_Thesis_Ricci_CMOrders_isOrder_Lam0
+    name: RH.Thesis.Ricci.CMOrders.isOrder_Lam0
+    tier: Theorem
+    statement: >-
+      $\Lambda_0(m)$ is an order of $B_A(m)$ in FLT's sense (contains $1$, closed under multiplication, spans over $\mathbb Q$, finitely generated), for every $m\in\mathbb Z$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.isOrder_Lam0 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-isorder-lam0
+  - id: RH_Thesis_Ricci_CMOrders_jA_eq
+    name: RH.Thesis.Ricci.CMOrders.jA_eq
+    tier: Theorem
+    statement: >-
+      $j_A=-e_0+2e_1+2e_2-3e_3$ in $B_A(m)$, where $j_A=j$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jA_eq @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-ja-eq
+  - id: RH_Thesis_Ricci_CMOrders_jA_mem
+    name: RH.Thesis.Ricci.CMOrders.jA_mem
+    tier: Theorem
+    statement: >-
+      $j_A$ is an integer combination of $e_0,\dots,e_3$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jA_mem @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-ja-mem
+  - id: RH_Thesis_Ricci_CMOrders_jA_mem_Lam0
+    name: RH.Thesis.Ricci.CMOrders.jA_mem_Lam0
+    tier: Theorem
+    statement: >-
+      $j_A\in\Lambda_0(m)$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jA_mem_Lam0 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-ja-mem-lam0
+  - id: RH_Thesis_Ricci_CMOrders_memO1_zero
+    name: RH.Thesis.Ricci.CMOrders.memO1_zero
+    tier: Theorem
+    statement: >-
+      $0\in O_1$ (the $\mathbb Z$-span of $f_0,\dots,f_3$ in $B_B(m)=(-1,-(4m+3))_{\mathbb Q}$).
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_zero @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-zero
+  - id: RH_Thesis_Ricci_CMOrders_memO1_add
+    name: RH.Thesis.Ricci.CMOrders.memO1_add
+    tier: Theorem
+    statement: >-
+      $O_1$ is closed under addition.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_add @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-add
+  - id: RH_Thesis_Ricci_CMOrders_memO1_f0
+    name: RH.Thesis.Ricci.CMOrders.memO1_f0
+    tier: Theorem
+    statement: >-
+      $f_0\in O_1$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_f0 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-f0
+  - id: RH_Thesis_Ricci_CMOrders_memO1_f1
+    name: RH.Thesis.Ricci.CMOrders.memO1_f1
+    tier: Theorem
+    statement: >-
+      $f_1\in O_1$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_f1 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-f1
+  - id: RH_Thesis_Ricci_CMOrders_memO1_f2
+    name: RH.Thesis.Ricci.CMOrders.memO1_f2
+    tier: Theorem
+    statement: >-
+      $f_2\in O_1$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_f2 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-f2
+  - id: RH_Thesis_Ricci_CMOrders_memO1_f3
+    name: RH.Thesis.Ricci.CMOrders.memO1_f3
+    tier: Theorem
+    statement: >-
+      $f_3\in O_1$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.memO1_f3 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-memo1-f3
+  - id: RH_Thesis_Ricci_CMOrders_mem_Lam1
+    name: RH.Thesis.Ricci.CMOrders.mem_Lam1
+    tier: Theorem
+    statement: >-
+      $x\in\Lambda_1(m)=\mathrm{span}_{\mathbb Z}\{f_0,\dots,f_3\}$ iff $x$ is an integer combination of $f_0,\dots,f_3$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.mem_Lam1 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-mem-lam1
+  - id: RH_Thesis_Ricci_CMOrders_isOrder_Lam1
+    name: RH.Thesis.Ricci.CMOrders.isOrder_Lam1
+    tier: Theorem
+    statement: >-
+      $\Lambda_1(m)$ is an order of $B_B(m)$ in FLT's sense, for every $m\in\mathbb Z$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.isOrder_Lam1 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-isorder-lam1
+  - id: RH_Thesis_Ricci_CMOrders_jB_mem
+    name: RH.Thesis.Ricci.CMOrders.jB_mem
+    tier: Theorem
+    statement: >-
+      $j_B=j$ is an integer combination of $f_0,\dots,f_3$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jB_mem @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-jb-mem
+  - id: RH_Thesis_Ricci_CMOrders_jB_mem_Lam1
+    name: RH.Thesis.Ricci.CMOrders.jB_mem_Lam1
+    tier: Theorem
+    statement: >-
+      $j_B\in\Lambda_1(m)$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jB_mem_Lam1 @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-jb-mem-lam1
+  - id: RH_Thesis_Ricci_CMOrders_jA_normalizes
+    name: RH.Thesis.Ricci.CMOrders.jA_normalizes
+    tier: Theorem
+    statement: >-
+      $j_A$ normalises $O_0$: for every $x\in O_0$ there is $y\in O_0$ with $j_Ax=yj_A$, and there is $y\in O_0$ with $xj_A=j_Ay$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jA_normalizes @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-ja-normalizes
+  - id: RH_Thesis_Ricci_CMOrders_jB_normalizes
+    name: RH.Thesis.Ricci.CMOrders.jB_normalizes
+    tier: Theorem
+    statement: >-
+      $j_B$ normalises $O_1$: for every $x\in O_1$ there are $y,y'\in O_1$ with $j_Bx=yj_B$ and $xj_B=j_By'$.
+    source: "intake/raw/plans_2026-10-31/ricci/CMOrders.lean (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) :: RH.Thesis.Ricci.CMOrders.jB_normalizes @ 39fc6d6 (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-cmorders-jb-normalizes
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_mem_leftIdeal
+    name: RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal
+    tier: Theorem
+    statement: >-
+      For $\Lambda\subseteq(a,b)_{\mathbb Q}$ and $j$: $w\in j\Lambda$ iff $w=jx$ for some $x\in\Lambda$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-mem-leftideal
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_leftIdeal_le_normIdeal
+    name: RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal
+    tier: Theorem
+    statement: >-
+      If $\Lambda$ is an order, $j\in\Lambda$ and $\mathrm{nrd}(j)=p$, then $j\Lambda\subseteq\mathrm{normIdeal}(\Lambda,p)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-leftideal-le-normideal
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_le_leftIdeal
+    name: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal
+    tier: Theorem
+    statement: >-
+      If $\Lambda$ is an order, $j$ normalises $\Lambda$, and every $y\in\Lambda$ with $\mathrm{nrd}(y)\in p\mathbb Z$ lies in $j\Lambda$, then $\mathrm{normIdeal}(\Lambda,p)\subseteq j\Lambda$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-normideal-le-leftideal
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_eq_leftIdeal
+    name: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal
+    tier: Theorem
+    statement: >-
+      Under the hypotheses of both inclusions ($\Lambda$ an order, $j\in\Lambda$ normalising it, $\mathrm{nrd}(j)=p$, norm-divisible elements in $j\Lambda$): $\mathrm{normIdeal}(\Lambda,p)=j\Lambda$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-normideal-eq-leftideal
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam0
+    name: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0
+    tier: Theorem
+    statement: >-
+      For $m\in\mathbb Z$ and a prime $p\ne2$ with $p=3m+2$: FLT's $\mathrm{normIdeal}(\Lambda_0(m),p)=j_A\Lambda_0(m)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0 @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-normideal-lam0
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam1
+    name: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1
+    tier: Theorem
+    statement: >-
+      For $m\in\mathbb Z$ and a prime $p=4m+3$: $\mathrm{normIdeal}(\Lambda_1(m),p)=j_B\Lambda_1(m)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1 @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-normideal-lam1
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_exists_coordinates
+    name: RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates
+    tier: Theorem
+    statement: >-
+      For a $\mathbb Q$-vector space $D$ and a finitely generated $\mathbb Z$-submodule $\Lambda$ spanning $D$ over $\mathbb Q$, there are finitely many $\mathbb Q$-linear functionals $\varphi_i$ with $z\in\Lambda\iff\varphi_i(z)\in\mathbb Z$ for all $i$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-exists-coordinates
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_exists_int_of_forall_mem_adicCompletionIntegers
+    name: RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers
+    tier: Theorem
+    statement: >-
+      A rational $q$ whose image in the finite adeles of $\mathbb Q$ is integral at every finite place is an integer.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-exists-int-of-forall-mem-adiccompletionintegers
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_coord_mem_integers_of_mem_finiteAdeleBox
+    name: RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox
+    tier: Theorem
+    statement: >-
+      If a $\mathbb Q$-functional $\varphi$ on $D$ takes integer values on $\Lambda$ and $w\in\mathrm{finiteAdeleBox}(\Lambda)$, then the $v$-component of $(\varphi\otimes1)(w)$ is $v$-integral for every finite place $v$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-coord-mem-integers-of-mem-finiteadelebox
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox
+    name: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox
+    tier: Theorem
+    statement: >-
+      If $z\in\Lambda$ then $z\otimes1\in\mathrm{finiteAdeleBox}(\Lambda)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-tmul-one-mem-finiteadelebox
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox_iff
+    name: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff
+    tier: Theorem
+    statement: >-
+      For an order $\Lambda$ of $(a,b)_{\mathbb Q}$: $z\otimes1\in\mathrm{finiteAdeleBox}(\Lambda)$ iff $z\in\Lambda$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-tmul-one-mem-finiteadelebox-iff
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_finiteIdeleDiagonal_mem_primeHeckeSet
+    name: RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet
+    tier: Theorem
+    statement: >-
+      For an order $\Lambda$, $p\in\mathbb N$ and a unit $u$ with $u\in\Lambda$, $pu^{-1}\in\Lambda$, $u^{-1}\notin\Lambda$, $p^{-1}u\notin\Lambda$: the diagonal finite idele of $u$ lies in FLT's $\mathrm{primeHeckeSet}(\Lambda,p)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-finiteidelediagonal-mem-primeheckeset
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_nonempty_heckeIncidence_of_mem
+    name: RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem
+    tier: Theorem
+    statement: >-
+      Under the same hypotheses on $u$: $\mathrm{HeckeIncidence}(\mathrm{Stab}(\Lambda),\mathrm{primeHeckeSet}(\Lambda,p),1,[1])$ is nonempty.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-nonempty-heckeincidence-of-mem
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_prime_dvd_two_of_half_eq
+    name: RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq
+    tier: Theorem
+    statement: >-
+      If $p$ is prime, $c\in\mathbb Z$, $\varepsilon=\pm1$ and $c/2=\varepsilon/p$ in $\mathbb Q$, then $p=2$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-prime-dvd-two-of-half-eq
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_jAUnit_hecke
+    name: RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke
+    tier: Theorem
+    statement: >-
+      For a prime $p\ne2$ with $p=3m+2$: $3m+2\ne0$, the diagonal idele of the unit $j_A$ lies in $\mathrm{primeHeckeSet}(\Lambda_0(m),p)$, and $\mathrm{HeckeIncidence}(\mathrm{Stab}(\Lambda_0),\mathrm{primeHeckeSet}(\Lambda_0,p),1,[1])$ is nonempty.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-jaunit-hecke
+  - id: RH_Thesis_Ricci_FLTAtkinLehner_jBUnit_hecke
+    name: RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke
+    tier: Theorem
+    statement: >-
+      For a prime $p=4m+3$: the same for $j_B$ and $\Lambda_1(m)$.
+    source: "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) :: RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke @ 6299256 (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-ricci-fltatkinlehner-jbunit-hecke
+  - id: RH_Thesis_BornHeight_riemannHypothesis_of_construction
+    name: RH.Thesis.BornHeight.riemannHypothesis_of_construction
+    tier: Theorem
+    statement: >-
+      A Born--height construction (a real inner product space and vector map $\mathrm{bornVec}$, a positive semidefinite bilinear height pairing with vector map $\mathrm{heightVec}$, and $\mathrm{weilForm}(x,g)=\|\mathrm{bornVec}\,x\,g\|^2+h(\mathrm{heightVec}\,x\,g,\mathrm{heightVec}\,x\,g)$ for every photon-free window $g$ of level $x>1$) implies Mathlib's \texttt{RiemannHypothesis}.
+    source: "intake/raw/plans_2026-10-31/ricci/BornHeight.lean (namespace RH.Thesis.BornHeight) :: RH.Thesis.BornHeight.riemannHypothesis_of_construction @ 641222f (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-bornheight-riemannhypothesis-of-construction
+  - id: RH_Thesis_BornHeight_nonempty_construction_iff
+    name: RH.Thesis.BornHeight.nonempty_construction_iff
+    tier: Theorem
+    statement: >-
+      A Born--height construction exists iff Mathlib's \texttt{RiemannHypothesis} holds.
+    source: "intake/raw/plans_2026-10-31/ricci/BornHeight.lean (namespace RH.Thesis.BornHeight) :: RH.Thesis.BornHeight.nonempty_construction_iff @ 641222f (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean; unit 17)"
+    receipts: []
+    blueprint: thm:thesis-bornheight-nonempty-construction-iff
+  - id: RH_CFSG_S3_nonempty_mulEquiv_perm_three_of_card_six
+    name: RH.CFSG.S3.nonempty_mulEquiv_perm_three_of_card_six
+    tier: Theorem
+    statement: >-
+      A finite group of order $6$ with two non-commuting elements is isomorphic to $S_3$.
+    source: "intake/raw/plans_2026-10-31/cfsg/S3.lean (namespace RH.CFSG.S3) :: RH.CFSG.S3.nonempty_mulEquiv_perm_three_of_card_six @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/S3.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-s3-nonempty-mulequiv-perm-three-of-card-six
+  - id: RH_CFSG_S3_nonempty_gl2_mulEquiv_perm3
+    name: RH.CFSG.S3.nonempty_gl2_mulEquiv_perm3
+    tier: Theorem
+    statement: >-
+      $\mathrm{GL}_2(\mathbb F_2)\cong S_3$.
+    source: "intake/raw/plans_2026-10-31/cfsg/S3.lean (namespace RH.CFSG.S3) :: RH.CFSG.S3.nonempty_gl2_mulEquiv_perm3 @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/S3.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-s3-nonempty-gl2-mulequiv-perm3
+  - id: RH_CFSG_PSL2Line_permHom_apply
+    name: RH.CFSG.PSL2Line.permHom_apply
+    tier: Theorem
+    statement: >-
+      For a bijection $E:\mathrm{Fin}\,N\simeq\mathbb P^1(F)$ and $g\in\mathrm{PSL}_2(F)$: $E(\mathrm{permHom}_E(g)(i))=g\cdot E(i)$.
+    source: "intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean (namespace RH.CFSG.PSL2Line) :: RH.CFSG.PSL2Line.permHom_apply @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-psl2line-permhom-apply
+  - id: RH_CFSG_PSL2Line_permHom_injective
+    name: RH.CFSG.PSL2Line.permHom_injective
+    tier: Theorem
+    statement: >-
+      $\mathrm{permHom}_E:\mathrm{PSL}_2(F)\to S_N$ is injective (the action on the projective line is faithful).
+    source: "intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean (namespace RH.CFSG.PSL2Line) :: RH.CFSG.PSL2Line.permHom_injective @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-psl2line-permhom-injective
+  - id: RH_CFSG_PSL2Line_psl2_equiv_closure
+    name: RH.CFSG.PSL2Line.psl2_equiv_closure
+    tier: Theorem
+    statement: >-
+      For finite $F$, $E:\mathrm{Fin}\,N\simeq\mathbb P^1(F)$, $a,b\in\mathrm{SL}_2(F)$ realised by permutations $p_a,p_b$ through $E$: if $P=\langle p_a,p_b\rangle$ has $|P|=|\mathrm{PSL}_2(F)|$ then $\mathrm{PSL}_2(F)\cong P$.
+    source: "intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean (namespace RH.CFSG.PSL2Line) :: RH.CFSG.PSL2Line.psl2_equiv_closure @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-psl2line-psl2-equiv-closure
+  - id: RH_CFSG_Glauberman_Dickson_huppert_II_8_17_b_order_twelve_four_sylow_three
+    name: RH.CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three
+    tier: Theorem
+    statement: >-
+      A finite group of order $12$ with four Sylow $3$-subgroups is isomorphic to $A_4$ (Huppert II.8.17(b)).
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-glauberman-dickson-huppert-ii-8-17-b-order-twelve-four-sylow-three
+  - id: RH_CFSG_Glauberman_Dickson_huppert_II_8_17_c_order_twenty_four_four_sylow_three
+    name: RH.CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three
+    tier: Theorem
+    statement: >-
+      A finite group of order $24$ with four Sylow $3$-subgroups and trivial centre is isomorphic to $S_4$ (Huppert II.8.17(c)).
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-glauberman-dickson-huppert-ii-8-17-c-order-twenty-four-four-sylow-three
+  - id: RH_CFSG_Glauberman_Dickson_huppert_II_4_7_primitive_degree_six_order_sixty
+    name: RH.CFSG.Glauberman.Dickson.huppert_II_4_7_primitive_degree_six_order_sixty
+    tier: Theorem
+    statement: >-
+      A finite group of order $60$ acting faithfully and primitively on a set of $6$ points is isomorphic to $A_5$ (Huppert II.4.7, degree-six case).
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Glauberman.Dickson.huppert_II_4_7_primitive_degree_six_order_sixty @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-glauberman-dickson-huppert-ii-4-7-primitive-degree-six-order-sixty
+  - id: RH_CFSG_Glauberman_Dickson_huppert_II_8_25_transitive_degree_six_order_sixty
+    name: RH.CFSG.Glauberman.Dickson.huppert_II_8_25_transitive_degree_six_order_sixty
+    tier: Theorem
+    statement: >-
+      A finite group of order $60$ acting faithfully and transitively on a set of $6$ points is isomorphic to $A_5$ (Huppert II.8.25).
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Glauberman.Dickson.huppert_II_8_25_transitive_degree_six_order_sixty @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-glauberman-dickson-huppert-ii-8-25-transitive-degree-six-order-sixty
+  - id: RH_CFSG_Glauberman_Dickson_huppert_II_8_27_dickson_psl2_subgroup_classification
+    name: RH.CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification
+    tier: Theorem
+    statement: >-
+      Dickson (Huppert II.8.27): for a finite field $F$ with $|F|=p^f$, $p$ prime, every subgroup $H\le\mathrm{PSL}_2(F)$ is elementary abelian $p$; or cyclic of order $z$ dividing $(q\mp1)/\gcd(q-1,2)$; or dihedral of order $2z$ with such $z$; or $\cong A_4$ (if $p\ne2$ or $f$ even); or $\cong S_4$ (if $16\mid p^{2f}-1$); or $\cong A_5$ (if $p=5$ or $5\mid p^{2f}-1$); or a semidirect product $N\rtimes C$ with $N$ normal elementary abelian of order $p^m$ and $C$ cyclic of order $t\mid\gcd(p^m-1,(p^f-1)/\gcd(p^f-1,2))$; or $\cong\mathrm{PSL}_2(\mathbb F_{p^m})$ with $m\mid f$; or $\cong\mathrm{PGL}_2(\mathbb F_{p^m})$ with $2m\mid f$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-glauberman-dickson-huppert-ii-8-27-dickson-psl2-subgroup-classification
+  - id: RH_CFSG_GorensteinWalter_sl2_card_formula
+    name: RH.CFSG.GorensteinWalter.sl2_card_formula
+    tier: Theorem
+    statement: >-
+      For a finite field $K$ with $q$ elements: $|\mathrm{SL}_2(K)|=q(q^2-1)$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.GorensteinWalter.sl2_card_formula @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-gorensteinwalter-sl2-card-formula
+  - id: RH_CFSG_GorensteinWalter_rootsOfUnity_two_of_char_ne_two
+    name: RH.CFSG.GorensteinWalter.rootsOfUnity_two_of_char_ne_two
+    tier: Theorem
+    statement: >-
+      For a finite field $K$ with $2\ne0$: the group of square roots of unity has $2$ elements.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.GorensteinWalter.rootsOfUnity_two_of_char_ne_two @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-gorensteinwalter-rootsofunity-two-of-char-ne-two
+  - id: RH_CFSG_GorensteinWalter_psl2_card_formula
+    name: RH.CFSG.GorensteinWalter.psl2_card_formula
+    tier: Theorem
+    statement: >-
+      For a finite field $K$ whose order $q$ is a positive power of an odd prime: $|\mathrm{PSL}_2(K)|=q(q^2-1)/2$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.GorensteinWalter.psl2_card_formula @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-gorensteinwalter-psl2-card-formula
+  - id: RH_CFSG_Quasithin_Dickson_dickson_prime_cases
+    name: RH.CFSG.Quasithin.Dickson.dickson_prime_cases
+    tier: Theorem
+    statement: >-
+      For an odd prime $p$, every subgroup $L\le\mathrm{PSL}_2(\mathbb F_p)$ is solvable, or all of $\mathrm{PSL}_2(\mathbb F_p)$, or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Quasithin.Dickson.dickson_prime_cases @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-quasithin-dickson-dickson-prime-cases
+  - id: RH_CFSG_Quasithin_Dickson_perfect_subgroup_psl2_prime
+    name: RH.CFSG.Quasithin.Dickson.perfect_subgroup_psl2_prime
+    tier: Theorem
+    statement: >-
+      For an odd prime $p$, a nontrivial perfect subgroup $L\le\mathrm{PSL}_2(\mathbb F_p)$ ($[L,L]=L$) is all of $\mathrm{PSL}_2(\mathbb F_p)$ or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Quasithin.Dickson.perfect_subgroup_psl2_prime @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-quasithin-dickson-perfect-subgroup-psl2-prime
+  - id: RH_CFSG_Quasithin_Dickson_overgroup_alternating_five_psl2_prime
+    name: RH.CFSG.Quasithin.Dickson.overgroup_alternating_five_psl2_prime
+    tier: Theorem
+    statement: >-
+      For an odd prime $p$ and subgroups $M\le L\le\mathrm{PSL}_2(\mathbb F_p)$ with $M\cong A_5$: $L=\mathrm{PSL}_2(\mathbb F_p)$ or $|L|=60$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: CFSG.Quasithin.Dickson.overgroup_alternating_five_psl2_prime @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-quasithin-dickson-overgroup-alternating-five-psl2-prime
+  - id: RH_Wiring_specialProjImage_cases
+    name: RH.Wiring.specialProjImage_cases
+    tier: Theorem
+    statement: >-
+      For an odd prime $p$ and a homomorphism $\rho:G\to\mathrm{GL}_2(\mathbb F_p)$, the special projective image ($\rho(G)\cap\mathrm{SL}_2$ pushed to $\mathrm{PSL}_2$) is solvable, or all of $\mathrm{PSL}_2(\mathbb F_p)$, or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/Dickson.lean (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) :: RH.Wiring.specialProjImage_cases @ 505ddc6 (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-wiring-specialprojimage-cases
+  - id: RH_CFSG_A5_nonempty_mulEquiv_alternatingGroup_five
+    name: RH.CFSG.A5.nonempty_mulEquiv_alternatingGroup_five
+    tier: Theorem
+    statement: >-
+      A finite simple group of order $60$ is isomorphic to $A_5$.
+    source: "intake/raw/plans_2026-10-31/cfsg/A5.lean (namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out) :: RH.CFSG.A5.nonempty_mulEquiv_alternatingGroup_five @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/A5.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-a5-nonempty-mulequiv-alternatinggroup-five
+  - id: RH_CFSG_A5_nonempty_psl2_five_equiv_alt
+    name: RH.CFSG.A5.nonempty_psl2_five_equiv_alt
+    tier: Theorem
+    statement: >-
+      $\mathrm{PSL}_2(\mathbb F_5)\cong A_5$.
+    source: "intake/raw/plans_2026-10-31/cfsg/A5.lean (namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out) :: RH.CFSG.A5.nonempty_psl2_five_equiv_alt @ 4cc612c (intake copy intake/raw/plans_2026-10-31/cfsg/A5.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-cfsg-a5-nonempty-psl2-five-equiv-alt
+  - id: RH_Wiring_torsionGaloisRep_mulVec
+    name: RH.Wiring.torsionGaloisRep_mulVec
+    tier: Theorem
+    statement: >-
+      For a Weierstrass curve $W$ over $F$, $K\supseteq F$ a field, and an $\mathbb F_\ell$-basis $b$ of $E[\ell](K)$: the matrix $\rho_b(\sigma)$ applied to the coordinates of $x$ gives the coordinates of $\sigma\cdot x$, for every $\sigma\in\mathrm{Aut}(K/F)$.
+    source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.torsionGaloisRep_mulVec @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-wiring-torsiongaloisrep-mulvec
+  - id: RH_Wiring_finrank_torsion_eq_two
+    name: RH.Wiring.finrank_torsion_eq_two
+    tier: Theorem
+    statement: >-
+      For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed and $\ell$ prime with $\ell\ne0$ in $K$: $\dim_{\mathbb F_\ell}E[\ell](K)=2$.
+    source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.finrank_torsion_eq_two @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-wiring-finrank-torsion-eq-two
+  - id: RH_Wiring_galoisImage_cases_of_basis
+    name: RH.Wiring.galoisImage_cases_of_basis
+    tier: Theorem
+    statement: >-
+      For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed, $\ell$ an odd prime and an $\mathbb F_\ell$-basis $b$ of $E[\ell](K)$: the special projective image of $\rho_b:\mathrm{Aut}(K/F)\to\mathrm{GL}_2(\mathbb F_\ell)$ is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.galoisImage_cases_of_basis @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17)"
+    receipts: []
+    blueprint: thm:rh-wiring-galoisimage-cases-of-basis

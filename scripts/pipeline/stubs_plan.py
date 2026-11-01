@@ -23,6 +23,7 @@ def jl(p): return [json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]
 def src(m):
     c=MOD[m]; t=open(os.path.join(REPO,c.get('root',C['source_root']),c['file']),'rb').read()
     if 'lines' in c: a,z=c['lines']; t=b''.join(t.splitlines(keepends=True)[a-1:z])
+    if 'spans' in c: L=t.splitlines(keepends=True); t=b''.join(b''.join(L[a-1:z]) for a,z in c['spans'])   # unit 17: several 1-based inclusive spans of the copy, in order (a pasted duplicate left out)
     for k in c.get('source_patches',[]):
         assert t.count(k['old'].encode())==1,k['name']; t=t.replace(k['old'].encode(),k['new'].encode())
     b=c['preamble'].encode()+t
@@ -57,7 +58,35 @@ def text(m,f,end):   # declaration text [declStart, end) with qualified referenc
         if nt!=t: ed[(a-s,z-s)]=nt.encode()
     for (a,z),rp in sorted(ed.items(),reverse=True): seg=seg[:a]+rp+seg[z:]
     return seg.decode('utf-8'),cs
+SCOPED=bool(C.get('scoped_context'))   # unit 17 (config `scoped_context`): sources with nested namespaces and many closed sections
+def scoped_context(m,upto):   # unit 17: the namespaces and sections still open at `upto` (nesting-aware), and the open / variable
+    # (with its indented continuation lines) / universe lines of those open scopes only, in order; `... in` prefixes skipped
+    full=TXT[m][:upto].decode('utf-8'); cs=comments(full); pos=0; root=[]; st=[]; cont=False
+    for ln in full.split('\n'):
+        inc=any(a<=pos<z for a,z in cs); pos+=len(ln)+1
+        if inc: cont=False; continue
+        tgt=st[-1][2] if st else root
+        if cont and ln[:1] in (' ','\t') and ln.strip(): tgt[-1]+='\n'+ln; continue
+        cont=False
+        mm=re.match(r'^namespace (\S+)\s*$',ln); ms=re.match(r'^(noncomputable )?section\b',ln)
+        if mm: st.append(('ns',mm.group(1),[]))
+        elif ms: st.append(('sec',None,['noncomputable section'] if ms.group(1) else []))
+        elif re.match(r'^end\b',ln):
+            me=re.match(r'^end\s+(\S+)',ln); k=len(me.group(1).split('.')) if me else 1   # `end A.B` closes two namespaces
+            for _ in range(k):
+                if st: st.pop()
+        elif ln.rstrip().endswith(' in'): continue
+        elif ln.startswith('open '): tgt.append('open '+' '.join(nsren(x) for x in ln[5:].split()))
+        elif ln.startswith('variable '): tgt.append(ln.rstrip()); cont=True
+        elif ln.startswith('universe '): tgt.append(ln.rstrip())
+    ns=nsren('.'.join(x[1] for x in st if x[0]=='ns')) if any(x[0]=='ns' for x in st) else ''
+    lines=[]
+    for x in root+[y for e in st for y in e[2]]:
+        if x=='noncomputable section' and x in lines: continue
+        lines.append(x)
+    return ns,lines
 def context(m,upto,frm=0):   # the module's namespace line before `upto`; the top-level open/variable lines in [frm, upto)
+    if SCOPED: return scoped_context(m,upto)
     full=TXT[m][:upto].decode('utf-8'); cs=comments(full)   # unit 11: a line that starts inside a comment or docstring is not a command
     def code(lo):
         pos=lo; out=[]
@@ -121,7 +150,7 @@ def hdr(kind,m,names,dropped=0):   # unit 11: a module without `origin` is a pla
     c=MOD[m]
     return (f"-- GENERATED {kind} from "+(f"{c['origin']}@{c['origin_commit']}" if 'origin' in c else f"{c['plan']}@{c['plan_commit']} {c['section']}")+f" :: {', '.join(names)}\n"
             f"-- (intake copy {c.get('root',C['source_root'])}/{c['file']}; laid out at the pin as module {m} = config preamble +"
-            +(f" lines {c['lines'][0]}-{c['lines'][1]} of" if 'lines' in c else '')+" the copy"+(" with its recorded source patches" if c.get('source_patches') else '')+").\n"
+            +(f" lines {c['lines'][0]}-{c['lines'][1]} of" if 'lines' in c else '')+(f" lines {', '.join(f'{a}-{z}' for a,z in c['spans'])} of" if 'spans' in c else '')+" the copy"+(" with its recorded source patches" if c.get('source_patches') else '')+").\n"
             f"-- Generator: scripts/pipeline/stubs_plan.py --units {U} (Stage 2 spans; "+('namespaces '+', '.join(f'`{o}` -> `{n}`' for o,n in NS.items()) if NS else 'no namespace renames')+").\n"
             +(f"-- {dropped} comment(s)/docstring(s) of the source dropped: they spell a word the forbidden scan reads.\n" if dropped else '')+
             "-- Do not edit; frozen at Gate A.\n")
@@ -133,6 +162,9 @@ PROJ=tuple(set(NS.values()))
 NS_IMPORT={'Polynomial':'Mathlib.Algebra.Polynomial.Basic','Matrix':'Mathlib.LinearAlgebra.Matrix.Defs','ArithmeticFunction':'Mathlib.NumberTheory.ArithmeticFunction.Defs',
     'Complex':'Mathlib.Data.Complex.Basic','Real':'Mathlib.Data.Real.Basic','Filter':'Mathlib.Order.Filter.Basic','Topology':'Mathlib.Topology.Defs.Filter',
     'MeasureTheory':'Mathlib.MeasureTheory.Measure.MeasureSpaceDef','Finset':'Mathlib.Data.Finset.Defs'}
+if SCOPED: NS_IMPORT.update({'LinearAlgebra.Projectivization':'Mathlib.LinearAlgebra.Projectivization.Basic','MatrixGroups':'Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup',
+    'IsDedekindDomain':'Mathlib.RingTheory.DedekindDomain.AdicValuation','NumberField':'Mathlib.NumberTheory.NumberField.Basic','TensorProduct':'Mathlib.LinearAlgebra.TensorProduct.Basic',
+    'Quaternion':'Mathlib.Algebra.Quaternion','Pointwise':'Mathlib.Algebra.Group.Pointwise.Set.Basic','WeierstrassCurve.Affine':'Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point','Subgroup':'Mathlib.Algebra.Group.Subgroup.Defs'})   # unit 17
 def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: import its front door
     out=set()
     for ln in body.split('\n'):
@@ -143,7 +175,9 @@ def ns_imports(body):   # a Mathlib namespace an `open` line names must exist: i
 PNS={'.'.join(q[:i]) for m in ROWS for u in ROWS[m] for q in [nsren(u).split('.')] for i in range(1,len(q))}   # unit 11: every project namespace (prefixes of the Stage 1 names)
 def cands(ns,k):   # what `open k` inside `namespace ns` can name: ns.k, its parents' .k, and k itself
     q=ns.split('.'); return [('.'.join(q[:i])+'.'+k) for i in range(len(q),0,-1)]+[k]
-def projns(ns,k): return k.startswith(PROJ) or any(c in PNS or c in RNS for c in cands(ns,k))   # unit 11: relative names of project namespaces too; unit 12: and the repository's RH namespaces
+def projns(ns,k): return k.startswith(PROJ) or any(c in PNS or c in RNS for c in cands(ns,k))
+if SCOPED:   # unit 17: a namespace the project shares with Mathlib (Matrix, QuaternionAlgebra, WeierstrassCurve, ...) always exists: only RH.* names count as project namespaces
+    def projns(ns,k): return any((c in PNS or c in RNS) and (c=='RH' or c.startswith('RH.')) for c in cands(ns,k))   # unit 11: relative names of project namespaces too; unit 12: and the repository's RH namespaces
 def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports provide (open tokens naming any other are dropped)
     nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']
     if avail is not None:
@@ -156,6 +190,15 @@ def wrap(ns,ctx,body,avail=None):   # avail: project namespaces the imports prov
         ctx=out
     inner=(('\n'.join(ctx)+'\n\n') if ctx else '')+(('noncomputable section\n\n'+body.rstrip()+'\n\nend\n') if nc else body.rstrip()+'\n')
     return f'namespace {ns}\n\n'+inner+f'\nend {ns}\n'
+def wrap_scoped(ns,ctx,body,avail):   # unit 17: one declaration in its own `section ... end` (its scoped context only), inside its namespace if any
+    nc='noncomputable section' in ctx; ctx=[x for x in ctx if x!='noncomputable section']; out=[]
+    for x in ctx:
+        if x.startswith('open '):
+            toks=[k for k in x[5:].split() if not (projns(ns,k) and not any(c in avail for c in cands(ns,k)))]
+            if toks and toks!=['scoped']: out.append('open '+' '.join(toks))
+        else: out.append(x)
+    inner=('noncomputable section\n' if nc else 'section\n')+(('\n'.join(out)+'\n') if out else '')+'\n'+body.rstrip()+'\n\nend\n'
+    return (f'namespace {ns}\n\n'+inner+f'\nend {ns}\n') if ns else inner
 def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules declare (nesting-aware; with their prefixes)
     out=set()
     for mo in mods:
@@ -172,7 +215,28 @@ def repo_ns(mods):   # unit 12: the namespaces the imported rh-lean modules decl
 RNS={x for x in repo_ns([d+'.'+f[:-5] for d in ('Definitions','Theorems') for f in sorted(os.listdir(os.path.join(REPO,d))) if f.endswith('.lean')]) if x=='RH' or x.startswith('RH.')}
 # --- bundles
 BNS={}; BREPO={}
-for b,v in C['external_bundles'].items():
+MORD={c['module']:i for i,c in enumerate(C['modules'])}
+TACTICS=['Mathlib.Tactic.Linarith','Mathlib.Tactic.NormNum','Mathlib.Tactic.Ring','Mathlib.Tactic.Positivity','Mathlib.Tactic.LinearCombination','Mathlib.Tactic.FieldSimp',
+    'Mathlib.Tactic.FunProp','Mathlib.Tactic.GCongr','Mathlib.Tactic.Push','Mathlib.Tactic.Set','Mathlib.Tactic.SimpRw','Mathlib.Tactic.Convert','Mathlib.Tactic.ByContra']
+for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each declaration with its own scoped context, in module then source order
+    fs=sorted({(m,fact(m,n)['declStart']['offset']):(m,fact(m,n)) for m,n in v['decls']}.items(),key=lambda kv:(MORD[kv[0][0]],kv[0][1])); imps=set(); deps=set(); blocks=[]
+    for (m,_),(m,f) in fs:
+        t,cs=text(m,f,f['declEnd']['offset'])
+        deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
+        assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
+        ns,ctx=context(m,f['declStart']['offset']); blocks.append((ns,ctx,t))
+        nm=[n for mm,n in v['decls'] if mm==m and fact(mm,n) is f]
+        sd={parent(ROWS[m],d) for n in nm for d in ROWS[m][n]['typeDeps']+ROWS[m][n]['valueDeps']}   # unit 17: instances are cited by no source text: Stage 1 deps too
+        deps|={D2B[c] for c in sd if c in D2B and D2B[c]!=b}
+        ml=set(mathlib(m,[r for r in ROWS[m] if any(r==n or r.startswith(n+'.') for n in nm)],True)); imps|=ml
+        BREPO.setdefault(b,set()).update(x for x in ml if x.startswith(('Definitions.','Theorems.')))
+    BNS[b]={ns for ns,_,_ in blocks if ns}
+    av=set(BNS[b]).union(*[BNS[d] for d in deps]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
+    av|=repo_ns(BREPO[b].union(*[BREPO.get(d,set()) for d in deps]))
+    body='\n'.join(wrap_scoped(ns,ctx,t,av) for ns,ctx,t in blocks); imps|=ns_imports(body); body,nd=scrub(body)
+    imps|={x for x in TACTICS if os.path.exists(os.path.join(PIN,x.replace('.','/')+'.lean'))}   # unit 17: a bundle with tactic proofs (unit fields, instance fields) gets gen.py's tactic front doors
+    write(f'Definitions/{b}.lean',hdr('definitions',v['decls'][0][0],[n for _,n in v['decls']],nd)+''.join(f'import Definitions.{d}\n' for d in sorted(deps))+''.join(f'import {x}\n' for x in sorted(imps))+'\n'+body)
+for b,v in ([] if SCOPED else C['external_bundles'].items()):
     bymod={}
     for m,n in v['decls']: bymod.setdefault(m,[]).append(n)
     bodies=[]; imps=set(); deps=set()
@@ -204,12 +268,15 @@ for v in C['nodes']:
     if f['docstring']:
         k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
         t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
+    elif SCOPED:   # unit 17: after any leading `open ... in` / `set_option ... in` lines; merged into an existing attribute list
+        pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'@[blueprint "{lab}"]\n'+t[len(pre):]
     else: t=f'@[blueprint "{lab}"]\n'+t
+    if SCOPED: t=re.sub(r'@\[blueprint ("[^"]*")\]\s*@\[',r'@[blueprint \1, ',t,count=1)
     assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
     t,nd=scrub(t); t=t.rstrip()+' := by sorry'
-    bs=sorted({D2B[c] for c in cs if c in D2B})
+    bs=sorted({D2B[c] for c in cs if c in D2B}|({D2B[c] for c in (parent(ROWS[m],d) for d in ROWS[m][n]['typeDeps']) if c in D2B} if SCOPED else set()))   # unit 17: + Stage 1 type deps (instances)
     ns,ctx=context(m,f['declStart']['offset'])
     av=set().union(set(),*[BNS[x] for x in bs]); av|={'.'.join(a.split('.')[:i]) for a in av for i in range(1,len(a.split('.'))+1)}
     ml=set(mathlib(m,[n],False)); av|=repo_ns(ml.union(*[BREPO.get(x,set()) for x in bs]))   # unit 12: + the namespaces of the imported rh-lean modules
-    body=wrap(ns,ctx,t,av)
+    body=wrap_scoped(ns,ctx,t,av) if SCOPED else wrap(ns,ctx,t,av)
     write(f'Theorems/Thm_{nid}.lean',hdr('statement',m,[n],nd)+'import Architect\n'+''.join(f'import Definitions.{x}\n' for x in bs)+''.join(f'import {x}\n' for x in sorted(ml|ns_imports(body)))+'\n'+body)

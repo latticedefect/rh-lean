@@ -3373,3 +3373,899 @@ transfers:
     node: RH_Thesis_CC_Band_photonFree_le_seventeen_tenths
     stage: verified
     note: "unit 16 node (Tom 2026-10-31: \"lets start wiring it in please\"); statement frozen at Gate A (stubs_plan.py, the source declaration verbatim up to :=; no namespace renames); solution generated on node/unit16-connes by scripts/pipeline/gen.py --units unit16 --solutions --wave 1 (plan kind on intake/raw/plans_2026-10-31: the declaration verbatim with its proof, renamed P2MW.S_RH_Thesis_CC_Band_photonFree_le_seventeen_tenths.solution; 31 private inline helper(s); 10 node dependency(ies) imported as stubs; bundles ['Def_RH_Thesis_CC_Band']; Mathlib imports targeted, no import Mathlib); builds at the default budget, no option line, no proof patch; #p2m_type_eq against the frozen stub ok; axioms [propext, Classical.choice, Quot.sound] (solution and statement); closing line written through the hook at level 6"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.trd
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_mk
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.trd_mk
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_zero
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_one
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_neg
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_star
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.nrd_coe
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.mul_star_eq_coe_nrd
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.star_mul_eq_coe_nrd
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.add_star_eq_coe_trd
+    node: def:Def_QuaternionAlgebra_ReducedNorm
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.recOn
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.casesOn
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.one_mem
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.spanTop
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.rec
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.mk
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.fg
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.mul_mem
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsUnitOf
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsQuadraticDatum
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.EmbeddingDatum
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOptimalDatum
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.UnitConj
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.HasEmbeddingConductor
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.EmbeddingDatum.HasConductor
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.EmbeddingClassSet
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.condEmbeddingCount
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.isQuadraticDatum_iff
+    node: def:Def_QuaternionAlgebra_Order
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.finiteAdeleBox
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.ofFiniteIdele
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.finiteIdeleStabilizer
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.conjByFiniteIdele
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.finiteIdeleDiagonal
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.val_finiteIdeleDiagonal_apply
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.mem_ofFiniteIdele_iff
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.mem_conjByFiniteIdele_iff
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: Submodule.mem_finiteIdeleStabilizer_iff
+    node: def:Def_Submodule_FiniteAdeleBox
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.mk
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.mk_surjective
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.map
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.map_mk
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.map_surjective
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.mk_mul_of_mem
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.ClassSet.mk_diagonal_mul
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.HeckeIncidence
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.heckeKernel
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.heckeIncidenceEquiv
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.heckeKernel_mk
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.primeHeckeSet
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.mem_primeHeckeSet_iff
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.levelHeckeSet
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.mem_levelHeckeSet_iff
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.congruenceLevel
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.mem_congruenceLevel_iff
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.congruenceLevel_le
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.normIdeal
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.mul_mul_mem_normIdeal
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.normIdeal_le
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.mul_mem_normIdeal
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.mul_mem_normIdeal_right
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.natCast_mem
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.natCast_mul_mem_normIdeal
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: QuaternionAlgebra.IsOrder.natCast_smul_mem_normIdeal
+    node: def:Def_QuaternionAlgebra_ClassSetHecke
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean@affcf1d (namespace RH.Thesis.Remainder) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean) :: RH.Thesis.Remainder.profile
+    node: def:Def_RH_Thesis_Remainder
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean@affcf1d (namespace RH.Thesis.Remainder) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean) :: RH.Thesis.Remainder.rem
+    node: def:Def_RH_Thesis_Remainder
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.BA
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.e0
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.e1
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.e2
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.e3
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.Lam0
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jA
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.BB
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.f0
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.f1
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.f2
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.f3
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.Lam1
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jB
+    node: def:Def_RH_Thesis_Ricci_CMOrders
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.rightIdeal
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.casesOn
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.left
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.recOn
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.rec
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.right
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises.mk
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.Normalises
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jA_mul_jA_mul
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jAUnit
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jB_mul_jB_mul
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jBUnit
+    node: def:Def_RH_Thesis_Ricci_FLTAtkinLehner
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.ips
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.heightForm
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.split
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.noConfusion
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.nacg
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.casesOn
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.E
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.ipsF
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.mk
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.bornVec
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.F
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.recOn
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.nacgF
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.heightVec
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.mk.noConfusion
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.height_psd
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.Construction.rec
+    node: def:Def_RH_Thesis_BornHeight
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean@4cc612c (namespace RH.CFSG.PSL2Line) (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean) :: RH.CFSG.PSL2Line.permHom
+    node: def:Def_RH_CFSG_PSL2Line
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.BenderSuzuki.MatrixGroups.PSL2MatrixGroup
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.mk
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.exponent_dvd_p
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.casesOn
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.rec
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.recOn
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.IsElementaryAbelian.toIsMulCommutative
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.GorensteinWalter.PSL2
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.GorensteinWalter.IsOddPrimePower
+    node: def:Def_RH_CFSG_Dickson
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: RH.Wiring.specialProjImage
+    node: def:Def_RH_Wiring
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.instSMulAlgEquiv
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.algEquiv_smul_def
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.algEquiv_smul_zsmul
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.smul_mem_torsionBy
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.instSMulTorsionBy
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.instModuleZModTorsionBy
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.IsGaloisStable
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: WeierstrassCurve.Affine.Point.GaloisRepIsIrreducible
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: instDecEqAlgebraicClosureRat
+    node: def:Def_FLTPrelim_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.EllTors
+    node: def:Def_RH_Wiring_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.galoisLin
+    node: def:Def_RH_Wiring_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.galoisLin_apply
+    node: def:Def_RH_Wiring_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.galoisEnd
+    node: def:Def_RH_Wiring_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.torsionGaloisRep
+    node: def:Def_RH_Wiring_GaloisRep
+    stage: statement
+    note: "unit 17 Def bundle, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py (Stage 2 spans; namespaces CFSG -> RH.CFSG); imports the frozen rh-lean modules its body uses as they are; builds at 0df444a"
+  - source: intake/raw/plans_2026-10-31/ricci/FixedOdd.lean@23140b4 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean) :: RH.Thesis.Ricci.inner_fixed_odd
+    node: RH_Thesis_Ricci_inner_fixed_odd
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FixedOdd.lean@23140b4 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean) :: RH.Thesis.Ricci.born_fixed_odd
+    node: RH_Thesis_Ricci_born_fixed_odd
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FixedOdd.lean@23140b4 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/FixedOdd.lean) :: RH.Thesis.Ricci.odd_preserved
+    node: RH_Thesis_Ricci_odd_preserved
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean@3fae58e (namespace RH.BrandtTower) (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean) :: RH.BrandtTower.ip_fixed_odd
+    node: RH_BrandtTower_ip_fixed_odd
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean@3fae58e (namespace RH.BrandtTower) (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean) :: RH.BrandtTower.odd_vanishes_at_fixed
+    node: RH_BrandtTower_odd_vanishes_at_fixed
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean@3fae58e (namespace RH.BrandtTower) (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean) :: RH.BrandtTower.photon_ip_odd
+    node: RH_BrandtTower_photon_ip_odd
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean@3fae58e (namespace RH.BrandtTower) (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean) :: RH.BrandtTower.ip_odd_fixed
+    node: RH_BrandtTower_ip_odd_fixed
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean@3fae58e (namespace RH.BrandtTower) (intake copy intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean) :: RH.BrandtTower.amplitude_split
+    node: RH_BrandtTower_amplitude_split
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean) :: RH.Thesis.Ricci.golden_resolvent_share
+    node: RH_Thesis_Ricci_golden_resolvent_share
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean) :: RH.Thesis.Ricci.golden_pair_roots
+    node: RH_Thesis_Ricci_golden_pair_roots
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean) :: RH.Thesis.Ricci.golden_resolvent_share_neg
+    node: RH_Thesis_Ricci_golden_resolvent_share_neg
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean@affcf1d (namespace RH.Thesis.Remainder) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean) :: RH.Thesis.Remainder.remainder_eq
+    node: RH_Thesis_Remainder_remainder_eq
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean@affcf1d (namespace RH.Thesis.Remainder) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean) :: RH.Thesis.Remainder.rem_add
+    node: RH_Thesis_Remainder_rem_add
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean@affcf1d (namespace RH.Thesis.Remainder) (intake copy intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean) :: RH.Thesis.Remainder.atkinLehner_logRatio
+    node: RH_Thesis_Remainder_atkinLehner_logRatio
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/PendantDisc.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean) :: RH.Thesis.Ricci.loop_disc
+    node: RH_Thesis_Ricci_loop_disc
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/PendantDisc.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean) :: RH.Thesis.Ricci.deg4_disc
+    node: RH_Thesis_Ricci_deg4_disc
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/PendantDisc.lean@591b577 (namespace RH.Thesis.Ricci) (intake copy intake/raw/plans_2026-10-31/ricci/PendantDisc.lean) :: RH.Thesis.Ricci.disc_conductors
+    node: RH_Thesis_Ricci_disc_conductors
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_zero
+    node: RH_Thesis_Ricci_CMOrders_memO0_zero
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_add
+    node: RH_Thesis_Ricci_CMOrders_memO0_add
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_e0
+    node: RH_Thesis_Ricci_CMOrders_memO0_e0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_e1
+    node: RH_Thesis_Ricci_CMOrders_memO0_e1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_e2
+    node: RH_Thesis_Ricci_CMOrders_memO0_e2
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO0_e3
+    node: RH_Thesis_Ricci_CMOrders_memO0_e3
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.mem_Lam0
+    node: RH_Thesis_Ricci_CMOrders_mem_Lam0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.isOrder_Lam0
+    node: RH_Thesis_Ricci_CMOrders_isOrder_Lam0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jA_eq
+    node: RH_Thesis_Ricci_CMOrders_jA_eq
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jA_mem
+    node: RH_Thesis_Ricci_CMOrders_jA_mem
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jA_mem_Lam0
+    node: RH_Thesis_Ricci_CMOrders_jA_mem_Lam0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_zero
+    node: RH_Thesis_Ricci_CMOrders_memO1_zero
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_add
+    node: RH_Thesis_Ricci_CMOrders_memO1_add
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_f0
+    node: RH_Thesis_Ricci_CMOrders_memO1_f0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_f1
+    node: RH_Thesis_Ricci_CMOrders_memO1_f1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_f2
+    node: RH_Thesis_Ricci_CMOrders_memO1_f2
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.memO1_f3
+    node: RH_Thesis_Ricci_CMOrders_memO1_f3
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.mem_Lam1
+    node: RH_Thesis_Ricci_CMOrders_mem_Lam1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.isOrder_Lam1
+    node: RH_Thesis_Ricci_CMOrders_isOrder_Lam1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jB_mem
+    node: RH_Thesis_Ricci_CMOrders_jB_mem
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jB_mem_Lam1
+    node: RH_Thesis_Ricci_CMOrders_jB_mem_Lam1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jA_normalizes
+    node: RH_Thesis_Ricci_CMOrders_jA_normalizes
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/CMOrders.lean@39fc6d6 (namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out) (intake copy intake/raw/plans_2026-10-31/ricci/CMOrders.lean) :: RH.Thesis.Ricci.CMOrders.jB_normalizes
+    node: RH_Thesis_Ricci_CMOrders_jB_normalizes
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal
+    node: RH_Thesis_Ricci_FLTAtkinLehner_mem_leftIdeal
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal
+    node: RH_Thesis_Ricci_FLTAtkinLehner_leftIdeal_le_normIdeal
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal
+    node: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_le_leftIdeal
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal
+    node: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_eq_leftIdeal
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0
+    node: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam0
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1
+    node: RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam1
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates
+    node: RH_Thesis_Ricci_FLTAtkinLehner_exists_coordinates
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers
+    node: RH_Thesis_Ricci_FLTAtkinLehner_exists_int_of_forall_mem_adicCompletionIntegers
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox
+    node: RH_Thesis_Ricci_FLTAtkinLehner_coord_mem_integers_of_mem_finiteAdeleBox
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox
+    node: RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff
+    node: RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox_iff
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet
+    node: RH_Thesis_Ricci_FLTAtkinLehner_finiteIdeleDiagonal_mem_primeHeckeSet
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem
+    node: RH_Thesis_Ricci_FLTAtkinLehner_nonempty_heckeIncidence_of_mem
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq
+    node: RH_Thesis_Ricci_FLTAtkinLehner_prime_dvd_two_of_half_eq
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke
+    node: RH_Thesis_Ricci_FLTAtkinLehner_jAUnit_hecke
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean@6299256 (namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out) (intake copy intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean) :: RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke
+    node: RH_Thesis_Ricci_FLTAtkinLehner_jBUnit_hecke
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.riemannHypothesis_of_construction
+    node: RH_Thesis_BornHeight_riemannHypothesis_of_construction
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/ricci/BornHeight.lean@641222f (namespace RH.Thesis.BornHeight) (intake copy intake/raw/plans_2026-10-31/ricci/BornHeight.lean) :: RH.Thesis.BornHeight.nonempty_construction_iff
+    node: RH_Thesis_BornHeight_nonempty_construction_iff
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/S3.lean@4cc612c (namespace RH.CFSG.S3) (intake copy intake/raw/plans_2026-10-31/cfsg/S3.lean) :: RH.CFSG.S3.nonempty_mulEquiv_perm_three_of_card_six
+    node: RH_CFSG_S3_nonempty_mulEquiv_perm_three_of_card_six
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/S3.lean@4cc612c (namespace RH.CFSG.S3) (intake copy intake/raw/plans_2026-10-31/cfsg/S3.lean) :: RH.CFSG.S3.nonempty_gl2_mulEquiv_perm3
+    node: RH_CFSG_S3_nonempty_gl2_mulEquiv_perm3
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean@4cc612c (namespace RH.CFSG.PSL2Line) (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean) :: RH.CFSG.PSL2Line.permHom_apply
+    node: RH_CFSG_PSL2Line_permHom_apply
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean@4cc612c (namespace RH.CFSG.PSL2Line) (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean) :: RH.CFSG.PSL2Line.permHom_injective
+    node: RH_CFSG_PSL2Line_permHom_injective
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean@4cc612c (namespace RH.CFSG.PSL2Line) (intake copy intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean) :: RH.CFSG.PSL2Line.psl2_equiv_closure
+    node: RH_CFSG_PSL2Line_psl2_equiv_closure
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three
+    node: RH_CFSG_Glauberman_Dickson_huppert_II_8_17_b_order_twelve_four_sylow_three
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three
+    node: RH_CFSG_Glauberman_Dickson_huppert_II_8_17_c_order_twenty_four_four_sylow_three
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Glauberman.Dickson.huppert_II_4_7_primitive_degree_six_order_sixty
+    node: RH_CFSG_Glauberman_Dickson_huppert_II_4_7_primitive_degree_six_order_sixty
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Glauberman.Dickson.huppert_II_8_25_transitive_degree_six_order_sixty
+    node: RH_CFSG_Glauberman_Dickson_huppert_II_8_25_transitive_degree_six_order_sixty
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification
+    node: RH_CFSG_Glauberman_Dickson_huppert_II_8_27_dickson_psl2_subgroup_classification
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.GorensteinWalter.sl2_card_formula
+    node: RH_CFSG_GorensteinWalter_sl2_card_formula
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.GorensteinWalter.rootsOfUnity_two_of_char_ne_two
+    node: RH_CFSG_GorensteinWalter_rootsOfUnity_two_of_char_ne_two
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.GorensteinWalter.psl2_card_formula
+    node: RH_CFSG_GorensteinWalter_psl2_card_formula
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Quasithin.Dickson.dickson_prime_cases
+    node: RH_CFSG_Quasithin_Dickson_dickson_prime_cases
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Quasithin.Dickson.perfect_subgroup_psl2_prime
+    node: RH_CFSG_Quasithin_Dickson_perfect_subgroup_psl2_prime
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: CFSG.Quasithin.Dickson.overgroup_alternating_five_psl2_prime
+    node: RH_CFSG_Quasithin_Dickson_overgroup_alternating_five_psl2_prime
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/Dickson.lean@505ddc6 (namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring) (intake copy intake/raw/plans_2026-10-31/cfsg/Dickson.lean) :: RH.Wiring.specialProjImage_cases
+    node: RH_Wiring_specialProjImage_cases
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/A5.lean@4cc612c (namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out) (intake copy intake/raw/plans_2026-10-31/cfsg/A5.lean) :: RH.CFSG.A5.nonempty_mulEquiv_alternatingGroup_five
+    node: RH_CFSG_A5_nonempty_mulEquiv_alternatingGroup_five
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/A5.lean@4cc612c (namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out) (intake copy intake/raw/plans_2026-10-31/cfsg/A5.lean) :: RH.CFSG.A5.nonempty_psl2_five_equiv_alt
+    node: RH_CFSG_A5_nonempty_psl2_five_equiv_alt
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.torsionGaloisRep_mulVec
+    node: RH_Wiring_torsionGaloisRep_mulVec
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.finrank_torsion_eq_two
+    node: RH_Wiring_finrank_torsion_eq_two
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"
+  - source: intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean) :: RH.Wiring.galoisImage_cases_of_basis
+    node: RH_Wiring_galoisImage_cases_of_basis
+    stage: statement
+    note: "unit 17 statement, frozen at Gate A (Tom 2026-11-01: \"tying a lot of this together on main\"); the source declaration verbatim up to := (stubs_plan.py; namespaces CFSG -> RH.CFSG), by sorry; builds at 0df444a; solution pending (gen.py --units unit17 --solutions)"

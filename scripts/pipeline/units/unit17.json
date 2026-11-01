@@ -1,0 +1,1252 @@
+{
+ "unit": "unit17",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-10-31",
+ "why": "Coordinator 2026-11-01 (Tom: \"tying a lot of this together on main\"; for RemainderProfile: \"is it good to integration\", yes): the 2026-10-31 Ricci / involution work and the CFSG / FLT ports, laid out deduplicated as 14 Plans.Oct31.* modules (each declaration in exactly one module; later modules import earlier ones): ricci/FixedOdd, BrandtFixedOdd, RemainderSplit, RemainderProfile, PendantDisc, BornHeight whole; FLTQuat = ricci/FLTAtkinLehner.lean lines 1-473 (FLT's four Definitions files, verbatim); CMOrders = ricci/CMOrders.lean lines 136-569 importing FLTQuat (its private FLTPortCopy of the FLT definitions left out; source patch cmorders_open_fltquat); FLTAtkinLehner = ricci/FLTAtkinLehner.lean lines 914-1668 importing CMOrders (its copies of the FLT files and of CMOrders.lean left out; source patch fltal_open_cmorders); cfsg/S3, PSL2Line, Dickson whole; A5 = cfsg/A5.lean lines 1-11, 42-47, 457-501, 688-703, 708 importing Dickson (its copies of seven Dickson declarations and card_alt_five left out; source patch a5_open_dickson); cfsg/A4S4.lean not taken (byte-identical to Dickson.lean lines 8104-8369 = A4S4.lean lines 30-296; only the namespace differs); GaloisDickson = cfsg/GaloisDickson.lean lines 46-82, 16391-20003, 20034-20172 importing Dickson (its copy of Dickson.lean, lines 82-16390 and 20004-20033, left out). Nodes: the coordinator's list and the headline theorems of each file as seeds, plus rule J1 (unit 3: a theorem reached by two or more node solutions becomes a node, iterated to a fixed point; private declarations, instances, structure fields, primed names and names outside RH./CFSG. are never promoted); FLT's Definitions files (Def_QuaternionAlgebra_ReducedNorm, _Order, Def_Submodule_FiniteAdeleBox, Def_QuaternionAlgebra_ClassSetHecke, Def_FLTPrelim_GaloisRep) are Def bundles verbatim with FLT's names (FLT's own placement). Namespace CFSG renamed RH.CFSG (node ids under RH.). Deferred to a wave-2 Gate A (rule J2: their statements need definitions whose values cite the theorem finrank_torsion_eq_two, not sealed yet): RH.Wiring.galoisImage_cases, galoisImage_cases_Q (with torsionBasis, galoisRep, galoisRepQ). Config scoped_context: stubs and bundles carry only the namespaces, sections, open / variable / universe lines in scope at each declaration (stubs_plan.py, unit 17).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Oct31.FixedOdd",
+   "file": "ricci/FixedOdd.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/FixedOdd.lean",
+   "plan_commit": "23140b4",
+   "section": "(namespace RH.Thesis.Ricci)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "file": "ricci/BrandtFixedOdd.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/BrandtFixedOdd.lean",
+   "plan_commit": "3fae58e",
+   "section": "(namespace RH.BrandtTower)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.RemainderSplit",
+   "file": "ricci/RemainderSplit.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/RemainderSplit.lean",
+   "plan_commit": "591b577",
+   "section": "(namespace RH.Thesis.Ricci)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.RemainderProfile",
+   "file": "ricci/RemainderProfile.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/RemainderProfile.lean",
+   "plan_commit": "affcf1d",
+   "section": "(namespace RH.Thesis.Remainder)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.PendantDisc",
+   "file": "ricci/PendantDisc.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/PendantDisc.lean",
+   "plan_commit": "591b577",
+   "section": "(namespace RH.Thesis.Ricci)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.FLTQuat",
+   "file": "ricci/FLTAtkinLehner.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean",
+   "plan_commit": "6299256",
+   "section": "(lines 1-473: the four Anthropic FLT files pasted verbatim, namespaces QuaternionAlgebra and Submodule)",
+   "preamble": "",
+   "spans": [
+    [
+     1,
+     473
+    ]
+   ]
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "file": "ricci/CMOrders.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/CMOrders.lean",
+   "plan_commit": "39fc6d6",
+   "section": "(namespace RH.Thesis.Ricci.CMOrders; lines 136-569, its private FLTPortCopy copy of the FLT definitions left out)",
+   "preamble": "import Plans.Oct31.FLTQuat\n\n",
+   "spans": [
+    [
+     136,
+     569
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "cmorders_open_fltquat",
+     "why": "unit 17 dedup: CMOrders.lean opened its private copy RH.Thesis.Ricci.FLTPortCopy.QuaternionAlgebra (lines 25-134, left out); the real FLT definitions (module Plans.Oct31.FLTQuat, namespace QuaternionAlgebra) are used instead, exactly as FLTAtkinLehner.lean lines 481-482 do for its copy of this text",
+     "old": "open _root_.QuaternionAlgebra RH.Thesis.Ricci.FLTPortCopy.QuaternionAlgebra\n",
+     "new": "open scoped Quaternion\nopen _root_.QuaternionAlgebra\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "file": "ricci/FLTAtkinLehner.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/FLTAtkinLehner.lean",
+   "plan_commit": "6299256",
+   "section": "(namespace RH.Thesis.Ricci.FLTAtkinLehner; lines 914-1668, Part II; its copies of the FLT files and of CMOrders.lean left out)",
+   "preamble": "import Plans.Oct31.CMOrders\n\nset_option autoImplicit false\n",
+   "spans": [
+    [
+     914,
+     1668
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "fltal_open_cmorders",
+     "why": "unit 17 dedup: FLTAtkinLehner.lean carried a copy of CMOrders.lean renamed to RH.Thesis.Ricci.FLTAtkinLehner.CMOrders (lines 475-913, left out; byte-identical to CMOrders.lean lines 136-569 apart from the namespace and the open line); Part II opens the one copy, RH.Thesis.Ricci.CMOrders (module Plans.Oct31.CMOrders)",
+     "old": "open _root_.QuaternionAlgebra RH.Thesis.Ricci.FLTAtkinLehner.CMOrders\n",
+     "new": "open _root_.QuaternionAlgebra RH.Thesis.Ricci.CMOrders\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Oct31.BornHeight",
+   "file": "ricci/BornHeight.lean",
+   "plan": "intake/raw/plans_2026-10-31/ricci/BornHeight.lean",
+   "plan_commit": "641222f",
+   "section": "(namespace RH.Thesis.BornHeight)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.S3",
+   "file": "cfsg/S3.lean",
+   "plan": "intake/raw/plans_2026-10-31/cfsg/S3.lean",
+   "plan_commit": "4cc612c",
+   "section": "(namespace RH.CFSG.S3)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.PSL2Line",
+   "file": "cfsg/PSL2Line.lean",
+   "plan": "intake/raw/plans_2026-10-31/cfsg/PSL2Line.lean",
+   "plan_commit": "4cc612c",
+   "section": "(namespace RH.CFSG.PSL2Line)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "file": "cfsg/Dickson.lean",
+   "plan": "intake/raw/plans_2026-10-31/cfsg/Dickson.lean",
+   "plan_commit": "505ddc6",
+   "section": "(namespaces CFSG.* -> RH.CFSG.*, and RH.Wiring)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.A5",
+   "file": "cfsg/A5.lean",
+   "plan": "intake/raw/plans_2026-10-31/cfsg/A5.lean",
+   "plan_commit": "4cc612c",
+   "section": "(namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out)",
+   "preamble": "import Plans.Oct31.Dickson\n",
+   "spans": [
+    [
+     1,
+     11
+    ],
+    [
+     42,
+     47
+    ],
+    [
+     457,
+     501
+    ],
+    [
+     688,
+     703
+    ],
+    [
+     708,
+     708
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "a5_open_dickson",
+     "why": "unit 17 dedup: A5.lean carried copies of seven Dickson.lean declarations (huppert_II_4_7_primitive_degree_six_order_sixty, huppert_II_8_25_transitive_degree_six_order_sixty, IsOddPrimePower, specialLinearGroup_fin_two_card_eq_det_ker, sl2_card_formula, rootsOfUnity_two_of_char_ne_two, psl2_card_formula; lines 48-456, 502-687) and of card_alt_five (lines 704-707), left out; the three remaining theorems name the Dickson copies (namespaces CFSG.Glauberman.Dickson, CFSG.GorensteinWalter) through this open",
+     "old": "open Matrix\n",
+     "new": "open Matrix\nopen CFSG.Glauberman.Dickson CFSG.GorensteinWalter\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "file": "cfsg/GaloisDickson.lean",
+   "plan": "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean",
+   "plan_commit": "95ba21d",
+   "section": "(namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out)",
+   "preamble": "import Plans.Oct31.Dickson\n",
+   "spans": [
+    [
+     46,
+     82
+    ],
+    [
+     16391,
+     20003
+    ],
+    [
+     20034,
+     20172
+    ]
+   ]
+  }
+ ],
+ "namespace_renames": {
+  "CFSG": "RH.CFSG"
+ },
+ "external_bundles": {
+  "Def_QuaternionAlgebra_ReducedNorm": {
+   "decls": [
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.trd"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.trd_mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_zero"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_one"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_neg"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_star"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.nrd_coe"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.mul_star_eq_coe_nrd"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.star_mul_eq_coe_nrd"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.add_star_eq_coe_trd"
+    ]
+   ],
+   "why": "Anthropic FLT's Definitions/Def_QuaternionAlgebra_ReducedNorm.lean (6e837e753555, Apache-2.0) verbatim, FLT's own names and placement: reduced norm nrd and trace trd on QuaternionAlgebra (ricci/FLTAtkinLehner.lean lines 37-80; the copy CMOrders.lean carried, lines 38-76, is left out); frozen with this unit"
+  },
+  "Def_QuaternionAlgebra_Order": {
+   "decls": [
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.recOn"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.casesOn"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.one_mem"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.spanTop"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.rec"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.fg"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.mul_mem"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsUnitOf"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsQuadraticDatum"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.EmbeddingDatum"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOptimalDatum"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.UnitConj"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.HasEmbeddingConductor"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.EmbeddingDatum.HasConductor"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.EmbeddingClassSet"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.condEmbeddingCount"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.isQuadraticDatum_iff"
+    ]
+   ],
+   "why": "Anthropic FLT's Definitions/Def_QuaternionAlgebra_Order.lean verbatim: IsOrder, IsUnitOf, IsQuadraticDatum, EmbeddingDatum and the embedding counts (ricci/FLTAtkinLehner.lean lines 85-144; CMOrders.lean's copy, lines 78-132, left out); frozen with this unit"
+  },
+  "Def_Submodule_FiniteAdeleBox": {
+   "decls": [
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.finiteAdeleBox"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.ofFiniteIdele"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.finiteIdeleStabilizer"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.conjByFiniteIdele"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.finiteIdeleDiagonal"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.val_finiteIdeleDiagonal_apply"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.mem_ofFiniteIdele_iff"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.mem_conjByFiniteIdele_iff"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "Submodule.mem_finiteIdeleStabilizer_iff"
+    ]
+   ],
+   "why": "Anthropic FLT's Definitions/Def_Submodule_FiniteAdeleBox.lean verbatim: finiteAdeleBox, ofFiniteIdele, finiteIdeleStabilizer, conjByFiniteIdele, finiteIdeleDiagonal (ricci/FLTAtkinLehner.lean lines 149-227); frozen with this unit"
+  },
+  "Def_QuaternionAlgebra_ClassSetHecke": {
+   "decls": [
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.mk_surjective"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.map"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.map_mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.map_surjective"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.mk_mul_of_mem"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.ClassSet.mk_diagonal_mul"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.HeckeIncidence"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.heckeKernel"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.heckeIncidenceEquiv"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.heckeKernel_mk"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.primeHeckeSet"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.mem_primeHeckeSet_iff"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.levelHeckeSet"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.mem_levelHeckeSet_iff"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.congruenceLevel"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.mem_congruenceLevel_iff"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.congruenceLevel_le"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.normIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.mul_mul_mem_normIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.normIdeal_le"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.mul_mem_normIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.mul_mem_normIdeal_right"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.natCast_mem"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.natCast_mul_mem_normIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTQuat",
+     "QuaternionAlgebra.IsOrder.natCast_smul_mem_normIdeal"
+    ]
+   ],
+   "why": "Anthropic FLT's Definitions/Def_QuaternionAlgebra_ClassSetHecke.lean verbatim: ClassSet, HeckeIncidence, heckeKernel, primeHeckeSet, levelHeckeSet, congruenceLevel, normIdeal (ricci/FLTAtkinLehner.lean lines 232-473); frozen with this unit"
+  },
+  "Def_RH_Thesis_Remainder": {
+   "decls": [
+    [
+     "Plans.Oct31.RemainderProfile",
+     "RH.Thesis.Remainder.profile"
+    ],
+    [
+     "Plans.Oct31.RemainderProfile",
+     "RH.Thesis.Remainder.rem"
+    ]
+   ],
+   "why": "the profile polynomial profile s = prod (X - C a) over a root multiset s and the remainder rem s beta = sum a/(beta - a) (ricci/RemainderProfile.lean, namespace RH.Thesis.Remainder); frozen with this unit"
+  },
+  "Def_RH_Thesis_Ricci_CMOrders": {
+   "decls": [
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.BA"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.e0"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.e1"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.e2"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.e3"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.memO0"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.Lam0"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.jA"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.BB"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.f0"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.f1"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.f2"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.f3"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.memO1"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.Lam1"
+    ],
+    [
+     "Plans.Oct31.CMOrders",
+     "RH.Thesis.Ricci.CMOrders.jB"
+    ]
+   ],
+   "why": "the two CM maximal orders: the algebras BA m = (-3,-(3m+2)) and BB m = (-1,-(4m+3)), their Z-bases e0..e3 and f0..f3, membership memO0/memO1, the orders Lam0/Lam1 and the flip elements jA/jB (ricci/CMOrders.lean, namespace RH.Thesis.Ricci.CMOrders); frozen with this unit"
+  },
+  "Def_RH_Thesis_Ricci_FLTAtkinLehner": {
+   "decls": [
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.rightIdeal"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.casesOn"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.left"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.recOn"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.rec"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.right"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises.mk"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.Normalises"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.jA_mul_jA_mul"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.jAUnit"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.jB_mul_jB_mul"
+    ],
+    [
+     "Plans.Oct31.FLTAtkinLehner",
+     "RH.Thesis.Ricci.FLTAtkinLehner.jBUnit"
+    ]
+   ],
+   "why": "the one-sided ideals leftIdeal/rightIdeal, the Prop structure Normalises, and the flip elements as units jAUnit/jBUnit; the two one-line identities jA_mul_jA_mul / jB_mul_jB_mul (ext <;> simp) are carried because the unit fields cite them (ricci/FLTAtkinLehner.lean Part II, namespace RH.Thesis.Ricci.FLTAtkinLehner); frozen with this unit"
+  },
+  "Def_RH_Thesis_BornHeight": {
+   "decls": [
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.ips"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.heightForm"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.split"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.noConfusion"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.nacg"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.casesOn"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.E"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.ipsF"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.mk"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.bornVec"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.F"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.recOn"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.nacgF"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.heightVec"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.mk.noConfusion"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.height_psd"
+    ],
+    [
+     "Plans.Oct31.BornHeight",
+     "RH.Thesis.BornHeight.Construction.rec"
+    ]
+   ],
+   "why": "the structure Construction (coherent Born part and incoherent positive semidefinite height part glued into the photon-free Weil form) with its constructor and fields (ricci/BornHeight.lean); frozen with this unit"
+  },
+  "Def_RH_CFSG_PSL2Line": {
+   "decls": [
+    [
+     "Plans.Oct31.PSL2Line",
+     "RH.CFSG.PSL2Line.permHom"
+    ]
+   ],
+   "why": "permHom: the action of PSL(2,F) on the q+1 points of the projective line as permutations of Fin N through a chosen bijection (cfsg/PSL2Line.lean); frozen with this unit"
+  },
+  "Def_RH_CFSG_Dickson": {
+   "decls": [
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.BenderSuzuki.MatrixGroups.PSL2MatrixGroup"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.mk"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.exponent_dvd_p"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.casesOn"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.rec"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.recOn"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.IsElementaryAbelian.toIsMulCommutative"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.GorensteinWalter.PSL2"
+    ],
+    [
+     "Plans.Oct31.Dickson",
+     "CFSG.GorensteinWalter.IsOddPrimePower"
+    ]
+   ],
+   "why": "the abbreviations PSL2MatrixGroup F and PSL2 K (both Matrix.ProjectiveSpecialLinearGroup (Fin 2) _), the class IsElementaryAbelian p G and the predicate IsOddPrimePower q, the CFSG objects in the frozen Dickson / PSL2-cardinality statements (cfsg/Dickson.lean, namespaces CFSG -> RH.CFSG); frozen with this unit"
+  },
+  "Def_RH_Wiring": {
+   "decls": [
+    [
+     "Plans.Oct31.Dickson",
+     "RH.Wiring.specialProjImage"
+    ]
+   ],
+   "why": "specialProjImage: the image of a representation G ->* GL2(Z/p), intersected with SL2 and pushed to PSL2 (cfsg/Dickson.lean, namespace RH.Wiring); frozen with this unit"
+  },
+  "Def_FLTPrelim_GaloisRep": {
+   "decls": [
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.instSMulAlgEquiv"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.algEquiv_smul_def"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.algEquiv_smul_zsmul"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.smul_mem_torsionBy"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.instSMulTorsionBy"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.instModuleZModTorsionBy"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.IsGaloisStable"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "WeierstrassCurve.Affine.Point.GaloisRepIsIrreducible"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "instDecEqAlgebraicClosureRat"
+    ]
+   ],
+   "why": "Anthropic FLT's Definitions/Def_FLTPrelim_GaloisRep.lean (6e837e753555, Apache-2.0) verbatim, FLT's own names: the action of K ≃ₐ[S] K on the points and on the n-torsion of a Weierstrass curve, and the ZMod n-module structure on the n-torsion (cfsg/GaloisDickson.lean lines 18575-18655); frozen with this unit"
+  },
+  "Def_RH_Wiring_GaloisRep": {
+   "decls": [
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.EllTors"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.galoisLin"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.galoisLin_apply"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.galoisEnd"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.torsionGaloisRep"
+    ]
+   ],
+   "why": "the l-torsion EllTors W K l, the Galois action as ZMod l-linear maps galoisLin / galoisEnd (with the rfl simp lemma galoisLin_apply its proofs use), and the representation torsionGaloisRep in a chosen basis (cfsg/GaloisDickson.lean, namespace RH.Wiring); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Oct31.FixedOdd",
+   "src": "RH.Thesis.Ricci.inner_fixed_odd",
+   "rh": "RH.Thesis.Ricci.inner_fixed_odd"
+  },
+  {
+   "module": "Plans.Oct31.FixedOdd",
+   "src": "RH.Thesis.Ricci.born_fixed_odd",
+   "rh": "RH.Thesis.Ricci.born_fixed_odd"
+  },
+  {
+   "module": "Plans.Oct31.FixedOdd",
+   "src": "RH.Thesis.Ricci.odd_preserved",
+   "rh": "RH.Thesis.Ricci.odd_preserved"
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "src": "RH.BrandtTower.ip_fixed_odd",
+   "rh": "RH.BrandtTower.ip_fixed_odd"
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "src": "RH.BrandtTower.odd_vanishes_at_fixed",
+   "rh": "RH.BrandtTower.odd_vanishes_at_fixed"
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "src": "RH.BrandtTower.photon_ip_odd",
+   "rh": "RH.BrandtTower.photon_ip_odd"
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "src": "RH.BrandtTower.ip_odd_fixed",
+   "rh": "RH.BrandtTower.ip_odd_fixed"
+  },
+  {
+   "module": "Plans.Oct31.BrandtFixedOdd",
+   "src": "RH.BrandtTower.amplitude_split",
+   "rh": "RH.BrandtTower.amplitude_split"
+  },
+  {
+   "module": "Plans.Oct31.RemainderSplit",
+   "src": "RH.Thesis.Ricci.golden_resolvent_share",
+   "rh": "RH.Thesis.Ricci.golden_resolvent_share"
+  },
+  {
+   "module": "Plans.Oct31.RemainderSplit",
+   "src": "RH.Thesis.Ricci.golden_pair_roots",
+   "rh": "RH.Thesis.Ricci.golden_pair_roots"
+  },
+  {
+   "module": "Plans.Oct31.RemainderSplit",
+   "src": "RH.Thesis.Ricci.golden_resolvent_share_neg",
+   "rh": "RH.Thesis.Ricci.golden_resolvent_share_neg"
+  },
+  {
+   "module": "Plans.Oct31.RemainderProfile",
+   "src": "RH.Thesis.Remainder.remainder_eq",
+   "rh": "RH.Thesis.Remainder.remainder_eq"
+  },
+  {
+   "module": "Plans.Oct31.RemainderProfile",
+   "src": "RH.Thesis.Remainder.rem_add",
+   "rh": "RH.Thesis.Remainder.rem_add"
+  },
+  {
+   "module": "Plans.Oct31.RemainderProfile",
+   "src": "RH.Thesis.Remainder.atkinLehner_logRatio",
+   "rh": "RH.Thesis.Remainder.atkinLehner_logRatio"
+  },
+  {
+   "module": "Plans.Oct31.PendantDisc",
+   "src": "RH.Thesis.Ricci.loop_disc",
+   "rh": "RH.Thesis.Ricci.loop_disc"
+  },
+  {
+   "module": "Plans.Oct31.PendantDisc",
+   "src": "RH.Thesis.Ricci.deg4_disc",
+   "rh": "RH.Thesis.Ricci.deg4_disc"
+  },
+  {
+   "module": "Plans.Oct31.PendantDisc",
+   "src": "RH.Thesis.Ricci.disc_conductors",
+   "rh": "RH.Thesis.Ricci.disc_conductors"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_zero",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_zero"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_add",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_add"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_e0",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_e0"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_e1",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_e1"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_e2",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_e2"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO0_e3",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO0_e3"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.mem_Lam0",
+   "rh": "RH.Thesis.Ricci.CMOrders.mem_Lam0"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.isOrder_Lam0",
+   "rh": "RH.Thesis.Ricci.CMOrders.isOrder_Lam0"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jA_eq",
+   "rh": "RH.Thesis.Ricci.CMOrders.jA_eq"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jA_mem",
+   "rh": "RH.Thesis.Ricci.CMOrders.jA_mem"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jA_mem_Lam0",
+   "rh": "RH.Thesis.Ricci.CMOrders.jA_mem_Lam0"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_zero",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_zero"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_add",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_add"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_f0",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_f0"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_f1",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_f1"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_f2",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_f2"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.memO1_f3",
+   "rh": "RH.Thesis.Ricci.CMOrders.memO1_f3"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.mem_Lam1",
+   "rh": "RH.Thesis.Ricci.CMOrders.mem_Lam1"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.isOrder_Lam1",
+   "rh": "RH.Thesis.Ricci.CMOrders.isOrder_Lam1"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jB_mem",
+   "rh": "RH.Thesis.Ricci.CMOrders.jB_mem"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jB_mem_Lam1",
+   "rh": "RH.Thesis.Ricci.CMOrders.jB_mem_Lam1"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jA_normalizes",
+   "rh": "RH.Thesis.Ricci.CMOrders.jA_normalizes"
+  },
+  {
+   "module": "Plans.Oct31.CMOrders",
+   "src": "RH.Thesis.Ricci.CMOrders.jB_normalizes",
+   "rh": "RH.Thesis.Ricci.CMOrders.jB_normalizes"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.mem_leftIdeal"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.leftIdeal_le_normIdeal"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_le_leftIdeal"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_eq_leftIdeal"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam0"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.normIdeal_Lam1"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.exists_coordinates"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.exists_int_of_forall_mem_adicCompletionIntegers"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.coord_mem_integers_of_mem_finiteAdeleBox"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.finiteIdeleDiagonal_mem_primeHeckeSet"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.nonempty_heckeIncidence_of_mem"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.prime_dvd_two_of_half_eq"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.jAUnit_hecke"
+  },
+  {
+   "module": "Plans.Oct31.FLTAtkinLehner",
+   "src": "RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke",
+   "rh": "RH.Thesis.Ricci.FLTAtkinLehner.jBUnit_hecke"
+  },
+  {
+   "module": "Plans.Oct31.BornHeight",
+   "src": "RH.Thesis.BornHeight.riemannHypothesis_of_construction",
+   "rh": "RH.Thesis.BornHeight.riemannHypothesis_of_construction"
+  },
+  {
+   "module": "Plans.Oct31.BornHeight",
+   "src": "RH.Thesis.BornHeight.nonempty_construction_iff",
+   "rh": "RH.Thesis.BornHeight.nonempty_construction_iff"
+  },
+  {
+   "module": "Plans.Oct31.S3",
+   "src": "RH.CFSG.S3.nonempty_mulEquiv_perm_three_of_card_six",
+   "rh": "RH.CFSG.S3.nonempty_mulEquiv_perm_three_of_card_six"
+  },
+  {
+   "module": "Plans.Oct31.S3",
+   "src": "RH.CFSG.S3.nonempty_gl2_mulEquiv_perm3",
+   "rh": "RH.CFSG.S3.nonempty_gl2_mulEquiv_perm3"
+  },
+  {
+   "module": "Plans.Oct31.PSL2Line",
+   "src": "RH.CFSG.PSL2Line.permHom_apply",
+   "rh": "RH.CFSG.PSL2Line.permHom_apply"
+  },
+  {
+   "module": "Plans.Oct31.PSL2Line",
+   "src": "RH.CFSG.PSL2Line.permHom_injective",
+   "rh": "RH.CFSG.PSL2Line.permHom_injective"
+  },
+  {
+   "module": "Plans.Oct31.PSL2Line",
+   "src": "RH.CFSG.PSL2Line.psl2_equiv_closure",
+   "rh": "RH.CFSG.PSL2Line.psl2_equiv_closure"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three",
+   "rh": "RH.CFSG.Glauberman.Dickson.huppert_II_8_17_b_order_twelve_four_sylow_three"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three",
+   "rh": "RH.CFSG.Glauberman.Dickson.huppert_II_8_17_c_order_twenty_four_four_sylow_three"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Glauberman.Dickson.huppert_II_4_7_primitive_degree_six_order_sixty",
+   "rh": "RH.CFSG.Glauberman.Dickson.huppert_II_4_7_primitive_degree_six_order_sixty"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Glauberman.Dickson.huppert_II_8_25_transitive_degree_six_order_sixty",
+   "rh": "RH.CFSG.Glauberman.Dickson.huppert_II_8_25_transitive_degree_six_order_sixty"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification",
+   "rh": "RH.CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.GorensteinWalter.sl2_card_formula",
+   "rh": "RH.CFSG.GorensteinWalter.sl2_card_formula"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.GorensteinWalter.rootsOfUnity_two_of_char_ne_two",
+   "rh": "RH.CFSG.GorensteinWalter.rootsOfUnity_two_of_char_ne_two"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.GorensteinWalter.psl2_card_formula",
+   "rh": "RH.CFSG.GorensteinWalter.psl2_card_formula"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Quasithin.Dickson.dickson_prime_cases",
+   "rh": "RH.CFSG.Quasithin.Dickson.dickson_prime_cases"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Quasithin.Dickson.perfect_subgroup_psl2_prime",
+   "rh": "RH.CFSG.Quasithin.Dickson.perfect_subgroup_psl2_prime"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "CFSG.Quasithin.Dickson.overgroup_alternating_five_psl2_prime",
+   "rh": "RH.CFSG.Quasithin.Dickson.overgroup_alternating_five_psl2_prime"
+  },
+  {
+   "module": "Plans.Oct31.Dickson",
+   "src": "RH.Wiring.specialProjImage_cases",
+   "rh": "RH.Wiring.specialProjImage_cases"
+  },
+  {
+   "module": "Plans.Oct31.A5",
+   "src": "RH.CFSG.A5.nonempty_mulEquiv_alternatingGroup_five",
+   "rh": "RH.CFSG.A5.nonempty_mulEquiv_alternatingGroup_five"
+  },
+  {
+   "module": "Plans.Oct31.A5",
+   "src": "RH.CFSG.A5.nonempty_psl2_five_equiv_alt",
+   "rh": "RH.CFSG.A5.nonempty_psl2_five_equiv_alt"
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "src": "RH.Wiring.torsionGaloisRep_mulVec",
+   "rh": "RH.Wiring.torsionGaloisRep_mulVec"
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "src": "RH.Wiring.finrank_torsion_eq_two",
+   "rh": "RH.Wiring.finrank_torsion_eq_two"
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "src": "RH.Wiring.galoisImage_cases_of_basis",
+   "rh": "RH.Wiring.galoisImage_cases_of_basis"
+  }
+ ]
+}
