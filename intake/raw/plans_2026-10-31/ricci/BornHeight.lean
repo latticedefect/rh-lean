@@ -8,9 +8,15 @@ The involution sorts two positivities (receipts `ricci_sign`, `ricci_flip`, `fli
 * even flip sector — the Born part: at the CM fixed points the Hecke–Gram `‖Σ c_n B(n) P‖² ≥ 0`, with `S(n)` equal on the
   window to `ζ_K`'s coefficients (Deuring lifting; `CMWindow.Level`); multiplicative, hence local positivity, with no
   archimedean term;
-* odd flip sector — the height part: its Born weight at a fixed point is 0 (`odd_vanishes_at_fixed`, `L(f,1) = 0`), its
-  information sits in `L'(f,1)·L(f⊗χ_D,1) ∝ ĥ(Heegner point)` (Gross–Zagier), positive by the arithmetic Hodge index
-  theorem (Faltings–Hriljac), and the archimedean local height carries the archimedean place.
+* height part — CORRECTED 2026-10-31 (worked through after the first draft): at the supersingular CM points `p` is inert
+  in `K = ℚ(√D)`, so `ε(f ⊗ χ_D) = ε_f·χ_D(−1)·χ_D(p) = ε_f` for `D = −3, −4`; an odd form has `L(f,1) = L(f⊗χ_D,1) = 0`
+  (order-2 vanishing, `L'(f,1)·L'(f⊗χ_D,1)`), not a Gross–Zagier height. Gross–Zagier heights (positive by the arithmetic
+  Hodge index theorem, with the archimedean local height) belong to `p` SPLIT in `K` (Heegner points on `X₀(p)`). The
+  two positivities separate by the splitting of `p` in `K` — coherent (values, definite, Siegel–Weil) against incoherent
+  (derivatives, arithmetic heights, Kudla; Kudla–Rapoport–Yang; the thesis's Gross–Keating / YZZ 2023 file) — not by the
+  flip sector at one level. Also: the Born-weighted explicit formula `c·W_K = Σ w_f W_f + c·(arch_K − arch_f) + …` is
+  exact, and its archimedean deficit `≈ −log(p/|D|)` is cancelled by the forms' own conductor-`p` zero density, so it
+  is a consistency identity, not a positivity source.
 A `Construction` glues them across the involution: on every window the photon-free Weil form is a squared norm plus a
 positive semidefinite height. It gives Mathlib's `RiemannHypothesis` through the sealed hub; conversely RH gives a
 degenerate one (height 0), so a construction is exactly as strong as RH and the content is in building one from the CM
