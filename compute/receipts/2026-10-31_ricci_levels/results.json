@@ -1,0 +1,28 @@
+{
+ "verdict": "negative",
+ "results": {
+  "P1 (golden pair on core, golden levels with surgery)": "NEG",
+  "P2 (CM vertices shed)": "MIXED",
+  "golden levels with surgery": [
+   23,
+   107,
+   167,
+   191,
+   199
+  ],
+  "golden levels without surgery": [
+   67
+  ],
+  "levels run / dropped": "51 / []",
+  "levels with surgery (all)": "37 of 51",
+  "CM vertices shed / CM vertices (levels with surgery)": "40 / 42 = 0.9523809523809523",
+  "all vertices shed / all vertices (same levels)": "92 / 636 = 0.14465408805031446",
+  "shed vertices that are pendants / CM / total": "59 / 40 / 92",
+  "core sizes equal to 12": [
+   167,
+   151,
+   157
+  ],
+  "Schur fixed point max |z - 3| (control identity)": 9.769962616701378e-15
+ }
+}
