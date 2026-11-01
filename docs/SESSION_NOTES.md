@@ -10,6 +10,8 @@
 - **Never kill a running agent to change its scope.** Send the change with SendMessage (it lands at the agent's next tool
   round) and let it continue. Stop an agent only if Tom asks, or if it is exhausting memory. Killing throws away the work
   and tokens already spent (Tom, 2026-11-01: "wasted my fucking tokens, you make that mistake a lot").
+- **Every agent brief must say "do not spawn sub-agents".** An unrestricted brief ("walk the whole bridge") made one
+  Sonnet fan out into 7 slice agents and burn Tom's tokens (2026-11-01: "this is insane bad instructions").
 - **One `lake build` at a time; two or three Lean-compiling agents at most.** On 2026-11-01 parallel builds ran the Mac out of
   memory and crashed the session. Sealing jobs run alone. Each lean-lsp file worker holds 3–6 GB: clear stale ones
   (finished agents, old elapsed time) when free memory drops below about 8 GB.
