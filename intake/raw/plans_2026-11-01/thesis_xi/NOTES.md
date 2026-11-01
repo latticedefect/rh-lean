@@ -116,3 +116,11 @@ of the three. They are left for Tom's decision.
   reads "de Bruijn 1950 for ζ, in the tree's normalisation".
 * It is not a new result. Polymath's `Λ ≤ 0.22` would read `≤ 0.055` in this normalization. Since NewmanGeneral is not ported,
   nothing about it is sealed.
+
+## Addendum (unit 24 seal)
+* **Printed axioms for the Λ audit.** These come from the thesis's own built v4.28 tree, read only (a scratch file using
+  `lean_rh_final/.lake/build` and its packages). They are not from rh-lean's pin: NewmanGeneral is not ported.
+  `lambdaDN_Phi`, `lambdaDN_Phi_le_eighth`, `LambdaClass.lambda'_le_eighth`, `DeBruijnStrip.realRootedApprox_H_eighth` and
+  `rh_iff_lambdaDN_Phi_nonpos` each print `[propext, Classical.choice, Quot.sound]`.
+* `Throat.lean` here is not sealed by unit 24. The throat is unit 25's (`RH.Thesis.Throat`, `Vendor/Nov01/Throat.lean`, bundle
+  `Def_RH_Thesis_Throat_Dilate`, from `../throat/Throat.lean`), and no other file here imports it.

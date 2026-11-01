@@ -1,0 +1,534 @@
+{
+ "unit": "unit24",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"you're missing all my work with lee yang, xi and a ton of work\", \"we have a lot of original work and established work to connect\", \"copy and paste and see what needs fixing\", \"just jam it in there\", \"so not what was copied, what is in the thesis\"): the thesis's xi layer and its RHClose consumers, ported to the pin at intake/raw/plans_2026-11-01/thesis_xi @01dd1d1 (NOTES.md: sources, 20 drift fixes), sealed in one pass by the vendored path (no blind read-back, no Gate A stop for proved work). Eleven modules: Zeros (frozen whole: vendor_drop), Xi, RealZeros, XiConj, Hadamard (namespace RiemannHypothesis -> RH.Thesis, unit 11's rename; the thesis xi, IsNontrivialZero, RiemannHypothesis are the frozen Def_RH_Thesis_Xi / Def_RH_Thesis_Zeros, listed here as external bundles and removed from the vendored modules), Reflection, GraphCasimir, CasimirMomentPair, Andreief, CasimirMoments, MoebiusDoor (RHClose -> RH.Thesis, unit 10's rename). List 1b (NewmanGeneral, PolyaTransform, LeeYangBridge) is not in this unit (NOTES.md: their closures carry axioms). thesis_xi/Throat.lean is not laid out: the throat is sealed by unit 25 (RH.Thesis.Throat, Vendor/Nov01/Throat.lean, Def_RH_Thesis_Throat_Dilate), and no unit-24 module imports it.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Zeros",
+   "file": "thesis_xi/Zeros.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/Zeros.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Zeros.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": "",
+   "vendor_drop": {
+    "spans": [
+     [
+      26,
+      40
+     ]
+    ],
+    "imports": [
+     "Definitions.Def_RH_Thesis_Zeros"
+    ],
+    "why": "both declarations of the module (IsNontrivialZero, RiemannHypothesis) are frozen in Definitions/Def_RH_Thesis_Zeros (unit 11, from this same thesis file under the same rename RiemannHypothesis -> RH.Thesis); the namespace block holding them, with its `set_option linter.dupNamespace false in` line, is dropped and the frozen bundle imported"
+   }
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "file": "thesis_xi/Xi.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.RealZeros",
+   "file": "thesis_xi/RealZeros.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RealZeros.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.XiConj",
+   "file": "thesis_xi/XiConj.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "file": "thesis_xi/Hadamard.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "file": "thesis_xi/Reflection.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "Reflection_imports_first",
+     "why": "layout only (no statement or proof text changes): the thesis file opens with its copyright comment and then its import lines; vendor.py reads a module's imports from the top of the file (import and blank lines), so the import block is moved above the copyright comment, which stays verbatim",
+     "old": "/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\nimport Plans.Nov01.Xi\nimport Plans.Nov01.XiConj\n",
+     "new": "import Plans.Nov01.Xi\nimport Plans.Nov01.XiConj\n/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "file": "thesis_xi/GraphCasimir.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "GraphCasimir_imports_first",
+     "why": "layout only (no statement or proof text changes): the thesis file opens with its copyright comment and then its import lines; vendor.py reads a module's imports from the top of the file (import and blank lines), so the import block is moved above the copyright comment, which stays verbatim",
+     "old": "/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Tactic\nimport Plans.Nov01.RealZeros\n",
+     "new": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Tactic\nimport Plans.Nov01.RealZeros\n/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov01.CasimirMomentPair",
+   "file": "thesis_xi/CasimirMomentPair.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file, lines 1-87: the closing #print axioms lines left out; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMomentPair.lean @ new-physics d2df593fa; namespaces renamed)",
+   "spans": [
+    [
+     1,
+     87
+    ]
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.Andreief",
+   "file": "thesis_xi/Andreief.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file, lines 1-201: the closing #print axioms lines left out; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Andreief.lean @ new-physics d2df593fa; namespaces renamed)",
+   "spans": [
+    [
+     1,
+     201
+    ]
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "file": "thesis_xi/CasimirMoments.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file, lines 1-254: the closing #print axioms lines left out; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa; namespaces renamed)",
+   "spans": [
+    [
+     1,
+     254
+    ]
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "file": "thesis_xi/MoebiusDoor.lean",
+   "plan": "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean",
+   "plan_commit": "01dd1d1",
+   "section": "(whole file; from new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa; namespaces renamed)",
+   "preamble": "",
+   "source_patches": [
+    {
+     "name": "MoebiusDoor_imports_first",
+     "why": "layout only (no statement or proof text changes): the thesis file opens with its copyright comment and then its import lines; vendor.py reads a module's imports from the top of the file (import and blank lines), so the import block is moved above the copyright comment, which stays verbatim",
+     "old": "/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\nimport Plans.Nov01.Xi\nimport Plans.Nov01.XiConj\nimport Mathlib.NumberTheory.LSeries.Dirichlet\nimport Mathlib.NumberTheory.LSeries.Deriv\nimport Mathlib.NumberTheory.LSeries.RiemannZeta\nimport Mathlib.NumberTheory.AbelSummation\nimport Mathlib.Analysis.MellinTransform\nimport Mathlib.Analysis.Analytic.Uniqueness\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Analysis.Convex.Basic\n",
+     "new": "import Plans.Nov01.Xi\nimport Plans.Nov01.XiConj\nimport Mathlib.NumberTheory.LSeries.Dirichlet\nimport Mathlib.NumberTheory.LSeries.Deriv\nimport Mathlib.NumberTheory.LSeries.RiemannZeta\nimport Mathlib.NumberTheory.AbelSummation\nimport Mathlib.Analysis.MellinTransform\nimport Mathlib.Analysis.Analytic.Uniqueness\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Analysis.Convex.Basic\n/-\nCopyright (c) 2026 the Brandt-FCC-Kerr framework authors.\nReleased under Apache 2.0 license.\n-/\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {
+  "RiemannHypothesis": "RH.Thesis",
+  "RHClose": "RH.Thesis"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_Zeros": {
+   "decls": [
+    [
+     "Plans.Nov01.Zeros",
+     "RiemannHypothesis.IsNontrivialZero"
+    ],
+    [
+     "Plans.Nov01.Zeros",
+     "RiemannHypothesis.RiemannHypothesis"
+    ]
+   ],
+   "why": "frozen in unit 11 (Definitions/Def_RH_Thesis_Zeros.lean, from this same thesis file, namespace RiemannHypothesis -> RH.Thesis); kept as it is, reused (`reuse: true`, unit 23 wave 2): the stubs import it, vendor.py removes the declarations and imports it",
+   "reuse": true
+  },
+  "Def_RH_Thesis_Xi": {
+   "decls": [
+    [
+     "Plans.Nov01.Xi",
+     "RiemannHypothesis.Xi.xi"
+    ]
+   ],
+   "why": "frozen in unit 11 (Definitions/Def_RH_Thesis_Xi.lean, the thesis xi, namespace RiemannHypothesis.Xi -> RH.Thesis.Xi); kept as it is, reused (`reuse: true`, unit 23 wave 2): the stubs import it, vendor.py removes the declaration and imports it",
+   "reuse": true
+  },
+  "Def_RH_Thesis_Hadamard": {
+   "decls": [
+    [
+     "Plans.Nov01.Hadamard",
+     "RiemannHypothesis.Xi.xiDivisor"
+    ],
+    [
+     "Plans.Nov01.Hadamard",
+     "RiemannHypothesis.Xi.XiZeros"
+    ],
+    [
+     "Plans.Nov01.Hadamard",
+     "RiemannHypothesis.Xi.xiFactor"
+    ],
+    [
+     "Plans.Nov01.Hadamard",
+     "RiemannHypothesis.Xi.xiProduct"
+    ]
+   ],
+   "why": "the divisor of xi, its zero set as a type, the genus-1 factor raised to the multiplicity and the Hadamard product over the zeros (thesis RiemannHypothesis/Hadamard.lean, namespace RH.Thesis.Xi); frozen with this unit"
+  },
+  "Def_RH_Thesis_Reflection": {
+   "decls": [
+    [
+     "Plans.Nov01.Reflection",
+     "RHClose.Reflection.reflect"
+    ]
+   ],
+   "why": "the reflection s -> 1 - conj s in the critical line (thesis RHClose/Reflection.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_GraphCasimir": {
+   "decls": [
+    [
+     "Plans.Nov01.GraphCasimir",
+     "RHClose.GraphCasimir.iharaEig"
+    ],
+    [
+     "Plans.Nov01.GraphCasimir",
+     "RHClose.GraphCasimir.casimir"
+    ]
+   ],
+   "why": "the Ihara substitution lambda(s) = 2 sqrt q cosh((s - 1/2) log q) and the Casimir C(s) = s(1 - s) (thesis RHClose/GraphCasimir.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_CasimirMomentPair": {
+   "decls": [
+    [
+     "Plans.Nov01.CasimirMomentPair",
+     "RHClose.CasimirMomentPair.pairMoment"
+    ],
+    [
+     "Plans.Nov01.CasimirMomentPair",
+     "RHClose.CasimirMomentPair.pairGram"
+    ],
+    [
+     "Plans.Nov01.CasimirMomentPair",
+     "RHClose.CasimirMomentPair.casimirPole"
+    ]
+   ],
+   "why": "the conjugate-pair moments 2 Re r^(k+1), their 2x2 Hankel matrix and the resolvent pole 1/(C(s) + 20) (thesis RHClose/CasimirMomentPair.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_CasimirMoments": {
+   "decls": [
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.atom"
+    ],
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.momentTerm"
+    ],
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.moment"
+    ],
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.finiteMoment"
+    ],
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.hankel"
+    ],
+    [
+     "Plans.Nov01.CasimirMoments",
+     "RHClose.CasimirMoments.cone"
+    ]
+   ],
+   "why": "the Casimir resolvent atom 1/(C(rho) - C0) of a zero, the moment terms and moments 1/2 sum m_rho r_rho^(k+1), their finite truncations, the Hankel matrix and the cone of nonnegative reals (thesis RHClose/CasimirMoments.lean); frozen with this unit"
+  },
+  "Def_RH_Thesis_MoebiusDoor": {
+   "decls": [
+    [
+     "Plans.Nov01.MoebiusDoor",
+     "RHClose.MoebiusDoor.mertens"
+    ],
+    [
+     "Plans.Nov01.MoebiusDoor",
+     "RHClose.MoebiusDoor.MertensSqrt"
+    ],
+    [
+     "Plans.Nov01.MoebiusDoor",
+     "RHClose.MoebiusDoor.moebiusIntegral"
+    ]
+   ],
+   "why": "the Mertens function, the square-root cancellation hypothesis MertensSqrt and the continuation candidate s * int_1^oo M(t) t^(-s-1) dt (thesis RHClose/MoebiusDoor.lean); frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_differentiable",
+   "rh": "RH.Thesis.Xi.xi_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_eq_completed",
+   "rh": "RH.Thesis.Xi.xi_eq_completed"
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_zero_iff",
+   "rh": "RH.Thesis.Xi.xi_zero_iff"
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_growth",
+   "rh": "RH.Thesis.Xi.xi_growth"
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_zeroCount_of_growth",
+   "rh": "RH.Thesis.Xi.xi_zeroCount_of_growth"
+  },
+  {
+   "module": "Plans.Nov01.Xi",
+   "src": "RiemannHypothesis.Xi.xi_zeroCount",
+   "rh": "RH.Thesis.Xi.xi_zeroCount"
+  },
+  {
+   "module": "Plans.Nov01.RealZeros",
+   "src": "RiemannHypothesis.exists_tendsto_alternating_harmonic_pos",
+   "rh": "RH.Thesis.exists_tendsto_alternating_harmonic_pos"
+  },
+  {
+   "module": "Plans.Nov01.RealZeros",
+   "src": "RiemannHypothesis.riemannZeta_ne_zero_of_mem_Ioo",
+   "rh": "RH.Thesis.riemannZeta_ne_zero_of_mem_Ioo"
+  },
+  {
+   "module": "Plans.Nov01.RealZeros",
+   "src": "RiemannHypothesis.xiZero_im_ne_zero",
+   "rh": "RH.Thesis.xiZero_im_ne_zero"
+  },
+  {
+   "module": "Plans.Nov01.XiConj",
+   "src": "RiemannHypothesis.Xi.completedRiemannZeta_conj",
+   "rh": "RH.Thesis.Xi.completedRiemannZeta_conj"
+  },
+  {
+   "module": "Plans.Nov01.XiConj",
+   "src": "RiemannHypothesis.Xi.riemannZeta_conj",
+   "rh": "RH.Thesis.Xi.riemannZeta_conj"
+  },
+  {
+   "module": "Plans.Nov01.XiConj",
+   "src": "RiemannHypothesis.Xi.xi_conj",
+   "rh": "RH.Thesis.Xi.xi_conj"
+  },
+  {
+   "module": "Plans.Nov01.XiConj",
+   "src": "RiemannHypothesis.Xi.xi_zero_conj",
+   "rh": "RH.Thesis.Xi.xi_zero_conj"
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "src": "RiemannHypothesis.Xi.xiZeros_summable_inv_sq",
+   "rh": "RH.Thesis.Xi.xiZeros_summable_inv_sq"
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "src": "RiemannHypothesis.Xi.xiZeros_summable_divisor_inv_sq",
+   "rh": "RH.Thesis.Xi.xiZeros_summable_divisor_inv_sq"
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "src": "RiemannHypothesis.Xi.xiFactor_multipliableLocallyUniformlyOn",
+   "rh": "RH.Thesis.Xi.xiFactor_multipliableLocallyUniformlyOn"
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "src": "RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct",
+   "rh": "RH.Thesis.Xi.xi_eq_exp_mul_xiProduct"
+  },
+  {
+   "module": "Plans.Nov01.Hadamard",
+   "src": "RiemannHypothesis.Xi.logDeriv_xi_eq_add_tsum",
+   "rh": "RH.Thesis.Xi.logDeriv_xi_eq_add_tsum"
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "src": "RHClose.Reflection.reflect_involutive",
+   "rh": "RH.Thesis.Reflection.reflect_involutive"
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "src": "RHClose.Reflection.reflect_fixed_iff",
+   "rh": "RH.Thesis.Reflection.reflect_fixed_iff"
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "src": "RHClose.Reflection.xi_one_sub",
+   "rh": "RH.Thesis.Reflection.xi_one_sub"
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "src": "RHClose.Reflection.isNontrivialZero_reflect",
+   "rh": "RH.Thesis.Reflection.isNontrivialZero_reflect"
+  },
+  {
+   "module": "Plans.Nov01.Reflection",
+   "src": "RHClose.Reflection.rh_iff_reflect_fixed",
+   "rh": "RH.Thesis.Reflection.rh_iff_reflect_fixed"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.cosh_half_log",
+   "rh": "RH.Thesis.GraphCasimir.cosh_half_log"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.photon_eigenvalue",
+   "rh": "RH.Thesis.GraphCasimir.photon_eigenvalue"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.photon_casimir_zero",
+   "rh": "RH.Thesis.GraphCasimir.photon_casimir_zero"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.casimir_critical_line_ge_quarter",
+   "rh": "RH.Thesis.GraphCasimir.casimir_critical_line_ge_quarter"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.casimir_im_eq_zero_iff",
+   "rh": "RH.Thesis.GraphCasimir.casimir_im_eq_zero_iff"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.rh_iff_casimir_real",
+   "rh": "RH.Thesis.GraphCasimir.rh_iff_casimir_real"
+  },
+  {
+   "module": "Plans.Nov01.GraphCasimir",
+   "src": "RHClose.GraphCasimir.rh_iff_casimir_ge_quarter",
+   "rh": "RH.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMomentPair",
+   "src": "RHClose.CasimirMomentPair.pairGram_det",
+   "rh": "RH.Thesis.CasimirMomentPair.pairGram_det"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMomentPair",
+   "src": "RHClose.CasimirMomentPair.off_line_zero_pair_det_neg",
+   "rh": "RH.Thesis.CasimirMomentPair.off_line_zero_pair_det_neg"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMomentPair",
+   "src": "RHClose.CasimirMomentPair.off_line_zero_pair_not_posSemidef",
+   "rh": "RH.Thesis.CasimirMomentPair.off_line_zero_pair_not_posSemidef"
+  },
+  {
+   "module": "Plans.Nov01.Andreief",
+   "src": "RHClose.Andreief.andreief",
+   "rh": "RH.Thesis.Andreief.andreief"
+  },
+  {
+   "module": "Plans.Nov01.Andreief",
+   "src": "RHClose.Andreief.andreief_finite",
+   "rh": "RH.Thesis.Andreief.andreief_finite"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "src": "RHClose.CasimirMoments.norm_casimir_sub_ge",
+   "rh": "RH.Thesis.CasimirMoments.norm_casimir_sub_ge"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "src": "RHClose.CasimirMoments.summable_momentTerm",
+   "rh": "RH.Thesis.CasimirMoments.summable_momentTerm"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "src": "RHClose.CasimirMoments.factorial_mul_det_finiteHankel",
+   "rh": "RH.Thesis.CasimirMoments.factorial_mul_det_finiteHankel"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "src": "RHClose.CasimirMoments.tendsto_det_finiteHankel",
+   "rh": "RH.Thesis.CasimirMoments.tendsto_det_finiteHankel"
+  },
+  {
+   "module": "Plans.Nov01.CasimirMoments",
+   "src": "RHClose.CasimirMoments.det_hankel_mem_cone_of_rh",
+   "rh": "RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.mertens_abs_le",
+   "rh": "RH.Thesis.MoebiusDoor.mertens_abs_le"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.abel_moebius",
+   "rh": "RH.Thesis.MoebiusDoor.abel_moebius"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.moebiusIntegral_eq_LSeries",
+   "rh": "RH.Thesis.MoebiusDoor.moebiusIntegral_eq_LSeries"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.moebiusIntegral_differentiableOn",
+   "rh": "RH.Thesis.MoebiusDoor.moebiusIntegral_differentiableOn"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.zeta_mul_moebiusIntegral_eq_one",
+   "rh": "RH.Thesis.MoebiusDoor.zeta_mul_moebiusIntegral_eq_one"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re",
+   "rh": "RH.Thesis.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.nontrivialZero_one_sub",
+   "rh": "RH.Thesis.MoebiusDoor.nontrivialZero_one_sub"
+  },
+  {
+   "module": "Plans.Nov01.MoebiusDoor",
+   "src": "RHClose.MoebiusDoor.rh_of_mertensSqrt",
+   "rh": "RH.Thesis.MoebiusDoor.rh_of_mertensSqrt"
+  }
+ ]
+}

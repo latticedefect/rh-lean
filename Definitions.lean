@@ -73,6 +73,8 @@ import Definitions.Def_RH_Thesis_CC
 import Definitions.Def_RH_Thesis_CC_Band
 import Definitions.Def_RH_Thesis_CC_Prolate
 import Definitions.Def_RH_Thesis_CC_Skel
+import Definitions.Def_RH_Thesis_CasimirMomentPair
+import Definitions.Def_RH_Thesis_CasimirMoments
 import Definitions.Def_RH_Thesis_Cert41
 import Definitions.Def_RH_Thesis_Cert83
 import Definitions.Def_RH_Thesis_DelignePSD167
@@ -86,11 +88,15 @@ import Definitions.Def_RH_Thesis_Golden
 import Definitions.Def_RH_Thesis_GoldenFive
 import Definitions.Def_RH_Thesis_GoldenKernel
 import Definitions.Def_RH_Thesis_GoldenNotEventually
+import Definitions.Def_RH_Thesis_GraphCasimir
+import Definitions.Def_RH_Thesis_Hadamard
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Definitions.Def_RH_Thesis_Kerr
+import Definitions.Def_RH_Thesis_MoebiusDoor
 import Definitions.Def_RH_Thesis_PhotonFree
 import Definitions.Def_RH_Thesis_Ramanujan167
+import Definitions.Def_RH_Thesis_Reflection
 import Definitions.Def_RH_Thesis_Remainder
 import Definitions.Def_RH_Thesis_RicciBrandt167
 import Definitions.Def_RH_Thesis_RicciClip

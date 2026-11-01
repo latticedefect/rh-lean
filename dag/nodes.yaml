@@ -6338,3 +6338,387 @@ nodes:
     source: "intake/raw/plans_2026-11-01/throat/Throat.lean (whole file; namespace OAI.Bridge.Throat -> RH.Thesis.Throat; the one-dimensional throat of node/unit24-xi-casimir:intake/raw/plans_2026-11-01/thesis_xi/Throat.lean, origin new-physics/openai-math/lean/OAI/Bridge/Throat.lean, plus its n-dimensional section) :: OAI.Bridge.Throat.throatN_posDef @ ad51a8f (intake copy intake/raw/plans_2026-11-01/throat/Throat.lean; unit 25)"
     receipts: []
     blueprint: thm:thesis-throat-throatn-posdef
+  - id: RH_Thesis_Xi_xi_differentiable
+    name: RH.Thesis.Xi.xi_differentiable
+    tier: Theorem
+    statement: >-
+      $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$ is entire.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_differentiable @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-differentiable
+  - id: RH_Thesis_Xi_xi_eq_completed
+    name: RH.Thesis.Xi.xi_eq_completed
+    tier: Theorem
+    statement: >-
+      For $s\ne0,1$: $\xi(s)=\tfrac{s(s-1)}2\,\Lambda(s)$, $\Lambda$ the completed zeta function.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_eq_completed @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-eq-completed
+  - id: RH_Thesis_Xi_xi_zero_iff
+    name: RH.Thesis.Xi.xi_zero_iff
+    tier: Theorem
+    statement: >-
+      $\xi(\rho)=0$ if and only if $\rho$ is a nontrivial zero of $\zeta$ ($\zeta(\rho)=0$, $0<\operatorname{Re}\rho<1$).
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_zero_iff @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-zero-iff
+  - id: RH_Thesis_Xi_xi_growth
+    name: RH.Thesis.Xi.xi_growth
+    tier: Theorem
+    statement: >-
+      There is $C>0$ with $|\xi(s)|\le\exp(C|s|\log|s|)$ for $|s|\ge2$ (order one).
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_growth @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-growth
+  - id: RH_Thesis_Xi_xi_zeroCount_of_growth
+    name: RH.Thesis.Xi.xi_zeroCount_of_growth
+    tier: Theorem
+    statement: >-
+      If $|\xi(s)|\le\exp(C_0|s|\log|s|)$ for $|s|\ge2$, then there is $C>0$ such that the divisor of $\xi$ on the closed ball of radius $R$ sums to at most $C R\log R$ for every $R\ge2$ (Jensen).
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_zeroCount_of_growth @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-zerocount-of-growth
+  - id: RH_Thesis_Xi_xi_zeroCount
+    name: RH.Thesis.Xi.xi_zeroCount
+    tier: Theorem
+    statement: >-
+      There is $C>0$ such that the divisor of $\xi$ on the closed ball of radius $R$ sums to at most $C R\log R$ for every $R\ge2$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Xi.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Xi.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_zeroCount @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Xi.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-zerocount
+  - id: RH_Thesis_exists_tendsto_alternating_harmonic_pos
+    name: RH.Thesis.exists_tendsto_alternating_harmonic_pos
+    tier: Theorem
+    statement: >-
+      For $\sigma>0$ the alternating series $\sum_{i\ge0}(-1)^i(i+1)^{-\sigma}$ converges to a limit $l>0$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean (whole file; namespace RiemannHypothesis -> RH.Thesis; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RealZeros.lean @ new-physics d2df593fa) :: RiemannHypothesis.exists_tendsto_alternating_harmonic_pos @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-exists-tendsto-alternating-harmonic-pos
+  - id: RH_Thesis_riemannZeta_ne_zero_of_mem_Ioo
+    name: RH.Thesis.riemannZeta_ne_zero_of_mem_Ioo
+    tier: Theorem
+    statement: >-
+      For $0<\sigma<1$: $\zeta(\sigma)\ne0$ (no real zeros in the critical strip).
+    source: "intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean (whole file; namespace RiemannHypothesis -> RH.Thesis; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RealZeros.lean @ new-physics d2df593fa) :: RiemannHypothesis.riemannZeta_ne_zero_of_mem_Ioo @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-riemannzeta-ne-zero-of-mem-ioo
+  - id: RH_Thesis_xiZero_im_ne_zero
+    name: RH.Thesis.xiZero_im_ne_zero
+    tier: Theorem
+    statement: >-
+      If $\xi(\rho)=0$ then $\operatorname{Im}\rho\ne0$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean (whole file; namespace RiemannHypothesis -> RH.Thesis; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/RealZeros.lean @ new-physics d2df593fa) :: RiemannHypothesis.xiZero_im_ne_zero @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/RealZeros.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xizero-im-ne-zero
+  - id: RH_Thesis_Xi_completedRiemannZeta_conj
+    name: RH.Thesis.Xi.completedRiemannZeta_conj
+    tier: Theorem
+    statement: >-
+      $\Lambda(\bar s)=\overline{\Lambda(s)}$ for every $s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.completedRiemannZeta_conj @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-completedriemannzeta-conj
+  - id: RH_Thesis_Xi_riemannZeta_conj
+    name: RH.Thesis.Xi.riemannZeta_conj
+    tier: Theorem
+    statement: >-
+      $\zeta(\bar s)=\overline{\zeta(s)}$ for every $s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.riemannZeta_conj @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-riemannzeta-conj
+  - id: RH_Thesis_Xi_xi_conj
+    name: RH.Thesis.Xi.xi_conj
+    tier: Theorem
+    statement: >-
+      $\xi(\bar s)=\overline{\xi(s)}$ for every $s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_conj @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-conj
+  - id: RH_Thesis_Xi_xi_zero_conj
+    name: RH.Thesis.Xi.xi_zero_conj
+    tier: Theorem
+    statement: >-
+      If $\xi(\rho)=0$ then $\xi(\bar\rho)=0$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/XiConj.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_zero_conj @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/XiConj.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-zero-conj
+  - id: RH_Thesis_Xi_xiZeros_summable_inv_sq
+    name: RH.Thesis.Xi.xiZeros_summable_inv_sq
+    tier: Theorem
+    statement: >-
+      $\sum_\rho 1/|\rho|^2<\infty$ over the zeros $\rho$ of $\xi$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xiZeros_summable_inv_sq @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xizeros-summable-inv-sq
+  - id: RH_Thesis_Xi_xiZeros_summable_divisor_inv_sq
+    name: RH.Thesis.Xi.xiZeros_summable_divisor_inv_sq
+    tier: Theorem
+    statement: >-
+      $\sum_\rho m_\rho/|\rho|^2<\infty$ over the zeros of $\xi$, $m_\rho$ the multiplicity.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xiZeros_summable_divisor_inv_sq @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xizeros-summable-divisor-inv-sq
+  - id: RH_Thesis_Xi_xiFactor_multipliableLocallyUniformlyOn
+    name: RH.Thesis.Xi.xiFactor_multipliableLocallyUniformlyOn
+    tier: Theorem
+    statement: >-
+      The product $\prod_\rho\big((1-s/\rho)e^{s/\rho}\big)^{m_\rho}$ over the zeros of $\xi$ converges locally uniformly on $\mathbb C$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xiFactor_multipliableLocallyUniformlyOn @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xifactor-multipliablelocallyuniformlyon
+  - id: RH_Thesis_Xi_xi_eq_exp_mul_xiProduct
+    name: RH.Thesis.Xi.xi_eq_exp_mul_xiProduct
+    tier: Theorem
+    statement: >-
+      There are $A,B\in\mathbb C$ with $\xi(s)=e^{A+Bs}\prod_\rho\big((1-s/\rho)e^{s/\rho}\big)^{m_\rho}$ for every $s$ (Hadamard).
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.xi_eq_exp_mul_xiProduct @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-xi-eq-exp-mul-xiproduct
+  - id: RH_Thesis_Xi_logDeriv_xi_eq_add_tsum
+    name: RH.Thesis.Xi.logDeriv_xi_eq_add_tsum
+    tier: Theorem
+    statement: >-
+      There is $B$ with $\xi'(s)/\xi(s)=B+\sum_\rho m_\rho\big(\tfrac1{s-\rho}+\tfrac1\rho\big)$ for every $s$ with $\xi(s)\ne0$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean (whole file; namespace RiemannHypothesis.Xi -> RH.Thesis.Xi; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RiemannHypothesis/Hadamard.lean @ new-physics d2df593fa) :: RiemannHypothesis.Xi.logDeriv_xi_eq_add_tsum @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Hadamard.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-xi-logderiv-xi-eq-add-tsum
+  - id: RH_Thesis_Reflection_reflect_involutive
+    name: RH.Thesis.Reflection.reflect_involutive
+    tier: Theorem
+    statement: >-
+      $r(s)=1-\bar s$ is an involution: $r(r(s))=s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean (whole file; namespace RHClose.Reflection -> RH.Thesis.Reflection; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa) :: RHClose.Reflection.reflect_involutive @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-reflection-reflect-involutive
+  - id: RH_Thesis_Reflection_reflect_fixed_iff
+    name: RH.Thesis.Reflection.reflect_fixed_iff
+    tier: Theorem
+    statement: >-
+      $1-\bar s=s$ if and only if $\operatorname{Re}s=\tfrac12$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean (whole file; namespace RHClose.Reflection -> RH.Thesis.Reflection; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa) :: RHClose.Reflection.reflect_fixed_iff @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-reflection-reflect-fixed-iff
+  - id: RH_Thesis_Reflection_xi_one_sub
+    name: RH.Thesis.Reflection.xi_one_sub
+    tier: Theorem
+    statement: >-
+      $\xi(1-s)=\xi(s)$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean (whole file; namespace RHClose.Reflection -> RH.Thesis.Reflection; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa) :: RHClose.Reflection.xi_one_sub @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-reflection-xi-one-sub
+  - id: RH_Thesis_Reflection_isNontrivialZero_reflect
+    name: RH.Thesis.Reflection.isNontrivialZero_reflect
+    tier: Theorem
+    statement: >-
+      If $s$ is a nontrivial zero of $\zeta$, so is $1-\bar s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean (whole file; namespace RHClose.Reflection -> RH.Thesis.Reflection; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa) :: RHClose.Reflection.isNontrivialZero_reflect @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-reflection-isnontrivialzero-reflect
+  - id: RH_Thesis_Reflection_rh_iff_reflect_fixed
+    name: RH.Thesis.Reflection.rh_iff_reflect_fixed
+    tier: Theorem
+    statement: >-
+      The thesis RH holds if and only if every nontrivial zero $s$ satisfies $1-\bar s=s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean (whole file; namespace RHClose.Reflection -> RH.Thesis.Reflection; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Reflection.lean @ new-physics d2df593fa) :: RHClose.Reflection.rh_iff_reflect_fixed @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Reflection.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-reflection-rh-iff-reflect-fixed
+  - id: RH_Thesis_GraphCasimir_cosh_half_log
+    name: RH.Thesis.GraphCasimir.cosh_half_log
+    tier: Theorem
+    statement: >-
+      For $q>0$: $\cosh(\tfrac12\log q)=\frac{q+1}{2\sqrt q}$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.cosh_half_log @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-cosh-half-log
+  - id: RH_Thesis_GraphCasimir_photon_eigenvalue
+    name: RH.Thesis.GraphCasimir.photon_eigenvalue
+    tier: Theorem
+    statement: >-
+      For $q>0$: $2\sqrt q\cosh\big((0-\tfrac12)\log q\big)=q+1$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.photon_eigenvalue @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-photon-eigenvalue
+  - id: RH_Thesis_GraphCasimir_photon_casimir_zero
+    name: RH.Thesis.GraphCasimir.photon_casimir_zero
+    tier: Theorem
+    statement: >-
+      $C(0)=C(1)=0$ for the Casimir $C(s)=s(1-s)$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.photon_casimir_zero @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-photon-casimir-zero
+  - id: RH_Thesis_GraphCasimir_casimir_critical_line_ge_quarter
+    name: RH.Thesis.GraphCasimir.casimir_critical_line_ge_quarter
+    tier: Theorem
+    statement: >-
+      On $s=\tfrac12+i\tau$: $\operatorname{Im}C(s)=0$ and $\operatorname{Re}C(s)\ge\tfrac14$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.casimir_critical_line_ge_quarter @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-casimir-critical-line-ge-quarter
+  - id: RH_Thesis_GraphCasimir_casimir_im_eq_zero_iff
+    name: RH.Thesis.GraphCasimir.casimir_im_eq_zero_iff
+    tier: Theorem
+    statement: >-
+      For a nontrivial zero $s$: $\operatorname{Im}\,s(1-s)=0$ if and only if $\operatorname{Re}s=\tfrac12$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.casimir_im_eq_zero_iff @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-casimir-im-eq-zero-iff
+  - id: RH_Thesis_GraphCasimir_rh_iff_casimir_real
+    name: RH.Thesis.GraphCasimir.rh_iff_casimir_real
+    tier: Theorem
+    statement: >-
+      The thesis RH holds if and only if $s(1-s)$ is real for every nontrivial zero $s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.rh_iff_casimir_real @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-rh-iff-casimir-real
+  - id: RH_Thesis_GraphCasimir_rh_iff_casimir_ge_quarter
+    name: RH.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter
+    tier: Theorem
+    statement: >-
+      The thesis RH holds if and only if, for every nontrivial zero $s$, $s(1-s)$ is real and $\operatorname{Re}s(1-s)\ge\tfrac14$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean (whole file; namespace RHClose.GraphCasimir -> RH.Thesis.GraphCasimir; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/GraphCasimir.lean @ new-physics d2df593fa) :: RHClose.GraphCasimir.rh_iff_casimir_ge_quarter @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/GraphCasimir.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-graphcasimir-rh-iff-casimir-ge-quarter
+  - id: RH_Thesis_CasimirMomentPair_pairGram_det
+    name: RH.Thesis.CasimirMomentPair.pairGram_det
+    tier: Theorem
+    statement: >-
+      For $r\in\mathbb C$, with $m_k=2\operatorname{Re}r^{k+1}$: $\det\begin{pmatrix}m_0&m_1\\m_1&m_2\end{pmatrix}=-4(\operatorname{Im}r)^2|r|^2$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean (whole file, lines 1-87; namespace RHClose.CasimirMomentPair -> RH.Thesis.CasimirMomentPair; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMomentPair.lean @ new-physics d2df593fa) :: RHClose.CasimirMomentPair.pairGram_det @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmomentpair-pairgram-det
+  - id: RH_Thesis_CasimirMomentPair_off_line_zero_pair_det_neg
+    name: RH.Thesis.CasimirMomentPair.off_line_zero_pair_det_neg
+    tier: Theorem
+    statement: >-
+      If $s$ is a nontrivial zero with $\operatorname{Re}s\ne\tfrac12$ and $r=1/(s(1-s)+20)$, the $2\times2$ pair Hankel determinant of $r$ is negative.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean (whole file, lines 1-87; namespace RHClose.CasimirMomentPair -> RH.Thesis.CasimirMomentPair; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMomentPair.lean @ new-physics d2df593fa) :: RHClose.CasimirMomentPair.off_line_zero_pair_det_neg @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmomentpair-off-line-zero-pair-det-neg
+  - id: RH_Thesis_CasimirMomentPair_off_line_zero_pair_not_posSemidef
+    name: RH.Thesis.CasimirMomentPair.off_line_zero_pair_not_posSemidef
+    tier: Theorem
+    statement: >-
+      If $s$ is a nontrivial zero with $\operatorname{Re}s\ne\tfrac12$ and $r=1/(s(1-s)+20)$, the $2\times2$ pair Hankel matrix of $r$ is not positive semidefinite.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean (whole file, lines 1-87; namespace RHClose.CasimirMomentPair -> RH.Thesis.CasimirMomentPair; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMomentPair.lean @ new-physics d2df593fa) :: RHClose.CasimirMomentPair.off_line_zero_pair_not_posSemidef @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMomentPair.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmomentpair-off-line-zero-pair-not-possemidef
+  - id: RH_Thesis_Andreief_andreief
+    name: RH.Thesis.Andreief.andreief
+    tier: Theorem
+    statement: >-
+      Andréief: for a $\sigma$-finite $\mu$ and $f_ig_j$ integrable, $\det\big(\int f_ig_j\,d\mu\big)=\frac1{n!}\int\det(f_i(x_j))\det(g_i(x_j))\,d\mu^n$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean (whole file, lines 1-201; namespace RHClose.Andreief -> RH.Thesis.Andreief; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Andreief.lean @ new-physics d2df593fa) :: RHClose.Andreief.andreief @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-andreief-andreief
+  - id: RH_Thesis_Andreief_andreief_finite
+    name: RH.Thesis.Andreief.andreief_finite
+    tier: Theorem
+    statement: >-
+      Over a commutative ring and a finite type $\kappa$: $n!\det\big(\sum_kc_kf_i(k)g_j(k)\big)=\sum_{x:\mathrm{Fin}\,n\to\kappa}\prod_ic_{x_i}\det(f_i(x_j))\det(g_i(x_j))$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean (whole file, lines 1-201; namespace RHClose.Andreief -> RH.Thesis.Andreief; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/Andreief.lean @ new-physics d2df593fa) :: RHClose.Andreief.andreief_finite @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/Andreief.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-andreief-andreief-finite
+  - id: RH_Thesis_CasimirMoments_norm_casimir_sub_ge
+    name: RH.Thesis.CasimirMoments.norm_casimir_sub_ge
+    tier: Theorem
+    statement: >-
+      If $\xi(u)=0$ and $C_0<0$: $\min(1,-C_0)|u|^2\le|u(1-u)-C_0|$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean (whole file, lines 1-254; namespace RHClose.CasimirMoments -> RH.Thesis.CasimirMoments; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa) :: RHClose.CasimirMoments.norm_casimir_sub_ge @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmoments-norm-casimir-sub-ge
+  - id: RH_Thesis_CasimirMoments_summable_momentTerm
+    name: RH.Thesis.CasimirMoments.summable_momentTerm
+    tier: Theorem
+    statement: >-
+      For $C_0<0$ and every $k$: $\sum_\rho m_\rho\,(\rho(1-\rho)-C_0)^{-(k+1)}$ converges absolutely.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean (whole file, lines 1-254; namespace RHClose.CasimirMoments -> RH.Thesis.CasimirMoments; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa) :: RHClose.CasimirMoments.summable_momentTerm @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmoments-summable-momentterm
+  - id: RH_Thesis_CasimirMoments_factorial_mul_det_finiteHankel
+    name: RH.Thesis.CasimirMoments.factorial_mul_det_finiteHankel
+    tier: Theorem
+    statement: >-
+      For a finite set $S$ of zeros, $h!$ times the $h\times h$ Hankel determinant of the truncated Casimir moments equals $\sum_{x:\mathrm{Fin}\,h\to S}\prod_i\tfrac12m_{x_i}r_{x_i}\cdot\big(\prod_{i<j}(r_{x_j}-r_{x_i})\big)^2$, $r_\rho=(\rho(1-\rho)-C_0)^{-1}$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean (whole file, lines 1-254; namespace RHClose.CasimirMoments -> RH.Thesis.CasimirMoments; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa) :: RHClose.CasimirMoments.factorial_mul_det_finiteHankel @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmoments-factorial-mul-det-finitehankel
+  - id: RH_Thesis_CasimirMoments_tendsto_det_finiteHankel
+    name: RH.Thesis.CasimirMoments.tendsto_det_finiteHankel
+    tier: Theorem
+    statement: >-
+      For $C_0<0$ the Hankel determinants of the truncated Casimir moments converge, along finite sets of zeros, to that of the full moments.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean (whole file, lines 1-254; namespace RHClose.CasimirMoments -> RH.Thesis.CasimirMoments; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa) :: RHClose.CasimirMoments.tendsto_det_finiteHankel @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmoments-tendsto-det-finitehankel
+  - id: RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh
+    name: RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh
+    tier: Theorem
+    statement: >-
+      Under the thesis RH, for $C_0<0$ every Hankel determinant of the Casimir resolvent moments is a nonnegative real.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean (whole file, lines 1-254; namespace RHClose.CasimirMoments -> RH.Thesis.CasimirMoments; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/CasimirMoments.lean @ new-physics d2df593fa) :: RHClose.CasimirMoments.det_hankel_mem_cone_of_rh @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/CasimirMoments.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-casimirmoments-det-hankel-mem-cone-of-rh
+  - id: RH_Thesis_MoebiusDoor_mertens_abs_le
+    name: RH.Thesis.MoebiusDoor.mertens_abs_le
+    tier: Theorem
+    statement: >-
+      For $x\ge1$: $|M(x)|\le x$, $M(x)=\sum_{n\le x}\mu(n)$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.mertens_abs_le @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-mertens-abs-le
+  - id: RH_Thesis_MoebiusDoor_abel_moebius
+    name: RH.Thesis.MoebiusDoor.abel_moebius
+    tier: Theorem
+    statement: >-
+      For $s\ne0$, $x\ge1$: $\sum_{n\le x}\mu(n)n^{-s}=M(x)x^{-s}+s\int_1^xM(t)t^{-s-1}\,dt$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.abel_moebius @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-abel-moebius
+  - id: RH_Thesis_MoebiusDoor_moebiusIntegral_eq_LSeries
+    name: RH.Thesis.MoebiusDoor.moebiusIntegral_eq_LSeries
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>1$: $s\int_1^\infty M(t)t^{-s-1}\,dt=L(\mu,s)$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.moebiusIntegral_eq_LSeries @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-moebiusintegral-eq-lseries
+  - id: RH_Thesis_MoebiusDoor_moebiusIntegral_differentiableOn
+    name: RH.Thesis.MoebiusDoor.moebiusIntegral_differentiableOn
+    tier: Theorem
+    statement: >-
+      If $|M(x)|\le C_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$, then $s\int_1^\infty M(t)t^{-s-1}\,dt$ is holomorphic on $\operatorname{Re}s>\tfrac12$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.moebiusIntegral_differentiableOn @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-moebiusintegral-differentiableon
+  - id: RH_Thesis_MoebiusDoor_zeta_mul_moebiusIntegral_eq_one
+    name: RH.Thesis.MoebiusDoor.zeta_mul_moebiusIntegral_eq_one
+    tier: Theorem
+    statement: >-
+      Under the same square-root bound on $M$: $\zeta(s)\,s\int_1^\infty M(t)t^{-s-1}\,dt=1$ for $\operatorname{Re}s>\tfrac12$, $s\ne1$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.zeta_mul_moebiusIntegral_eq_one @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-zeta-mul-moebiusintegral-eq-one
+  - id: RH_Thesis_MoebiusDoor_riemannZeta_ne_zero_of_half_lt_re
+    name: RH.Thesis.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re
+    tier: Theorem
+    statement: >-
+      Under the same square-root bound on $M$: $\zeta(s)\ne0$ for $\tfrac12<\operatorname{Re}s<1$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.riemannZeta_ne_zero_of_half_lt_re @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-riemannzeta-ne-zero-of-half-lt-re
+  - id: RH_Thesis_MoebiusDoor_nontrivialZero_one_sub
+    name: RH.Thesis.MoebiusDoor.nontrivialZero_one_sub
+    tier: Theorem
+    statement: >-
+      If $s$ is a nontrivial zero of $\zeta$, so is $1-s$.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.nontrivialZero_one_sub @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-nontrivialzero-one-sub
+  - id: RH_Thesis_MoebiusDoor_rh_of_mertensSqrt
+    name: RH.Thesis.MoebiusDoor.rh_of_mertensSqrt
+    tier: Theorem
+    statement: >-
+      If $|M(x)|\le C_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$ and $x\ge1$, then the thesis RH holds.
+    source: "intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean (whole file; namespace RHClose.MoebiusDoor -> RH.Thesis.MoebiusDoor; thesis new-physics thesis_final/16_riemann_hypothesis/lean_rh_final/RHClose/MoebiusDoor.lean @ new-physics d2df593fa) :: RHClose.MoebiusDoor.rh_of_mertensSqrt @ 01dd1d1 (intake copy intake/raw/plans_2026-11-01/thesis_xi/MoebiusDoor.lean; unit 24)"
+    receipts: []
+    blueprint: thm:thesis-moebiusdoor-rh-of-mertenssqrt
