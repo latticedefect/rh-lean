@@ -48,3 +48,27 @@ Only one proof needed editing for the older Mathlib: `S3.lean` (`Nat.card_perm` 
   CFSG infrastructure (nine-plus CFSG-internal imports each).
 - Note: the saved `cfsg_tree.txt` is truncated (no `ThirdParty/`, no `LocalAnalysis/ComponentInitial/`); the
   `ThirdParty` files were located through the GitHub contents API and code search instead.
+
+## Dickson (added: `Dickson.lean`, one file, 16,324 lines)
+Tom: "pull dickson with copy and paste and see what needs fixing". Source: same CFSG commit `69cb972f`. The whole CFSG-internal
+import closure of `Glauberman/DicksonClassification.lean` (19 files, 15,933 lines, listed in the file header) plus the
+`DicksonPerfectBasic` / `DicksonPerfectPSL2` corollary files (163 lines) and `PSL2Cardinality` (199) are concatenated in dependency
+order, each as a `section` block; wrappers (`module`, `public`, `@[expose]`) and CFSG imports dropped. Compiles clean with
+`lake env lean` (about 2.5 min) and with lean-lsp; `#print axioms` of `huppert_II_8_27_dickson_psl2_subgroup_classification`,
+`..._with_subfield`, `dickson_prime_cases`, `perfect_subgroup_psl2_prime`, `overgroup_alternating_five_psl2_prime`:
+`[propext, Classical.choice, Quot.sound]`. Statements verbatim. The stated theorem is over `PSL2MatrixGroup F` (an abbrev for
+Mathlib's `Matrix.ProjectiveSpecialLinearGroup (Fin 2) F`), for a finite field `F` with `Nat.card F = p ^ f`.
+Cost: 13 `-- PORT:` sites, all small. Imports 2 (one nonexistent Mathlib file dropped, `Alternating.Simple` added); changed
+Mathlib signatures 4 (`isMulCommutative_closure` x2, `Subgroup.card_dvd_of_surjective` x2) plus 1 elaboration fix
+(`IsSimpleGroup.comm_iff_isSolvable`); renames 2 (`isSolvable_of_subgroup_quotient` -> `isSolvable_iff_subgroup_quotient`);
+backfills 2 (commutative implies solvable instance; `Perm (Fin 4)` solvable by a derived-series chain checked with
+`decide +kernel`, replacing `alternatingGroup.isSolvable` / `Perm.isSolvable`) and their 2 use sites; 1 shim (`PSL2`,
+`IsOddPrimePower`, to avoid `GorensteinWalter.Classification`'s 59-file closure). The 19-file Dickson core itself needed 4 edits (the Mathlib signature changes); everything else is in the corollary blocks.
+Upstream raises `maxHeartbeats` in seven places and sets `backward.isDefEq.respectTransparency false` in nine; kept verbatim
+(intake is not scanned; a Solution could not keep them).
+
+Not ported: `perfect_subgroup_sl2_prime` (`Quasithin/Background/DicksonPerfectSL2.lean`). It needs `exists_lift`
+(`LieType/CentralExt/SL2Lift.lean`), which needs `ker_eq_bot_of_mulEquiv_specialLinearGroup`, which needs
+`CharacterTheory/Semidihedral/OddFieldSL2.lean` (Sylow 2-subgroups of SL(2,q) are generalized quaternion): 95 CFSG-internal
+files, about 21,600 lines. Not a copy-and-paste job; a separate decision. (The easy support lemmas it also uses are available:
+`sl2_isPerfect` follows from Mathlib's `Matrix.SL2.commutator_eq_top` with a = 2.)
