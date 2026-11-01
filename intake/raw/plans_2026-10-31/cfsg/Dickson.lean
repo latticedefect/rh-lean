@@ -16323,3 +16323,38 @@ theorem overgroup_alternating_five_psl2_prime
 end CFSG.Quasithin.Dickson
 
 end
+
+/-! ## Wiring (2026-10-31): Galois images → Dickson's list
+Any 2-dimensional mod-`ℓ` representation `ρ : G →* GL₂(𝔽_ℓ)` (e.g. Galois acting on `E[ℓ]` once a basis is fixed —
+Anthropic FLT `Def_FLTPrelim_GaloisRep`, which compiles verbatim at this pin) has a special projective image
+`PSL₂`-subgroup, and Dickson's classification places it in the Platonic ladder: elementary abelian, cyclic, dihedral,
+`A₄`, `S₄`, `A₅`, Borel-type, or a subfield `PSL₂`/`PGL₂`. -/
+
+namespace RH.Wiring
+open Matrix
+
+/-- The special projective image of `ρ`: the image of `ρ`, intersected with `SL₂`, pushed to `PSL₂`. -/
+def specialProjImage {G : Type*} [Group G] {p : ℕ} (ρ : G →* GL (Fin 2) (ZMod p)) :
+    Subgroup (ProjectiveSpecialLinearGroup (Fin 2) (ZMod p)) :=
+  (ρ.range.comap (Matrix.SpecialLinearGroup.toGL)).map (QuotientGroup.mk' _)
+
+/-- **Dickson for Galois images (odd `ℓ`).** The special projective image of a 2-dimensional mod-`ℓ` representation is
+solvable, all of `PSL₂(𝔽_ℓ)`, or `A₅` (the icosahedral rung, possible only when `ℓ = 5` or `5 ∣ ℓ² − 1`). -/
+theorem specialProjImage_cases {G : Type*} [Group G] {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
+    (ρ : G →* GL (Fin 2) (ZMod p)) :
+    Group.IsSolvable (specialProjImage ρ) ∨ specialProjImage ρ = ⊤ ∨
+      (Nonempty (specialProjImage ρ ≃* alternatingGroup (Fin 5)) ∧ (p = 5 ∨ 5 ∣ p ^ 2 - 1)) :=
+  CFSG.Quasithin.Dickson.dickson_prime_cases hp2 _
+
+/-- The full ladder: the special projective image of `ρ` is one of Dickson's nine types (the proof term; its type is the verbatim Dickson disjunction at `F = 𝔽_ℓ`, `f = 1`). -/
+def specialProjImage_dickson {G : Type*} [Group G] {p : ℕ} [Fact p.Prime]
+    (ρ : G →* GL (Fin 2) (ZMod p)) :=
+  CFSG.Glauberman.Dickson.huppert_II_8_27_dickson_psl2_subgroup_classification
+    (F := ZMod p) (p := p) (f := 1) (by rw [Nat.card_zmod, pow_one]) (specialProjImage ρ)
+
+end RH.Wiring
+
+/-
+#print axioms RH.Wiring.specialProjImage_cases   -- [propext, Classical.choice, Quot.sound]
+#print axioms RH.Wiring.specialProjImage_dickson -- [propext, Classical.choice, Quot.sound] (checked 2026-10-31)
+-/
