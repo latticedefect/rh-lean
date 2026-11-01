@@ -65,3 +65,15 @@ eigenpairs A₀φₖ = μₖGφₖ, φₖᵀGφₖ = 1; c = the cosh(w/2) moment
 - (d) secular functions F₊(λ) = 1 + 2 Σ (cᵀφₖ)²/(μₖ − λ), F₋(λ) = 1 − 2 Σ (sᵀφₖ)²/(μₖ − λ) (odd φₖ); first zeros by
   bisection (F₊ on (μ₀, μ₁), F₋ below μ₀), compared with even₀(A), odd₀(A).
 Results in RESULTS.md as their own table; same convergence bookkeeping (J 30 → 40, dps 100 → 150).
+
+## Addendum P5 (registered 2026-11-01 ~08:45 EST, before computing any P4 data or any plain-Legendre number)
+Coordinator (relayed; "Tom doesn't want stops for it"): rerun the whole grid with the **plain Legendre basis Pₙ(w/a)**
+(no edge factor), same code, same exact w-space archimedean term, same convergence criterion (J = 30 vs 40 at dps 150 and
+dps 100 vs 150 at J = 40; 3 significant digits on every tracked quantity; ordering decisions at 10× the largest
+disagreement), same grid, J ∈ {20, 30, 40}, dps ∈ {100, 150}, N = 200. P1–P3 are tested on it as registered above, and
+its verdict line follows the same rule. The P4 quantities are computed on both bases, extended by:
+- A₀'s inertia: number of negative μₖ(A₀) in each sector; 1 + 2R₊ (and 1 − 2R₋);
+- determinant lemma: det(A) = det(A₀)(1 + 2R₊), so when A₀'s even block has exactly one negative eigenvalue,
+  even-sector positivity (even₀(A) ≥ 0) ⟺ 1 + 2R₊ ≤ 0; checked against the computed even₀(A).
+Disclosure: before this addendum, the P4 code was smoke-tested at J = 10, dps 40 on x = 1.5 and 4.5 (edge basis) only.
+The plain-Legendre polynomials are a new `polys ... legendre` cache; nothing else changes in the computation.
