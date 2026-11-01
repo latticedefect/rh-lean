@@ -1,0 +1,105 @@
+{
+ "unit": "unit26",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"seal it and bridge it\", \"h_zero feel like a big deal\"): unit 26, Polya's identity H 0 = Xi/4 and the de Bruijn-Newman heat flow, sealed in one pass by the vendored path of units 18-25 (no blind read-back). One module: polya/Polya.lean @1b5a8db, assembled from doors/door3/Door3.lean (sections A-B, verbatim, without its open H_zero, realRooted_near_zero, door3_deBruijnNewman and sections C-D) and doors/hzero/HZero.lean (sections 1-3 and H_zero, verbatim; its section-0 duplicate of Door3 dropped), plus the new bridges xiLine_eq_xi, xiLine_eq_completed, xiLine_neg, iteratedDeriv_xiLine_even / _odd (the moment identity) and rh_of_realRooted_near_zero. Namespace RH.Door3 -> RH.Thesis.Polya (HZero's helpers in RH.Thesis.Polya.HZero). 11 nodes; one new bundle Def_RH_Thesis_Polya (xiLine, Phi, H, RealRooted); the thesis xi is unit 11's frozen Def_RH_Thesis_Xi, imported through the sealed statements, not redefined.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems) on the path; the laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Polya",
+   "file": "polya/Polya.lean",
+   "plan": "intake/raw/plans_2026-11-01/polya/Polya.lean",
+   "plan_commit": "1b5a8db",
+   "section": "(whole file; namespace RH.Door3 -> RH.Thesis.Polya; assembled from doors/door3/Door3.lean sections A-B and doors/hzero/HZero.lean sections 1-3 @eb68545, plus the unit-26 bridges)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Door3": "RH.Thesis.Polya"
+ },
+ "external_bundles": {
+  "Def_RH_Thesis_Polya": {
+   "decls": [
+    [
+     "Plans.Nov01.Polya",
+     "RH.Door3.xiLine"
+    ],
+    [
+     "Plans.Nov01.Polya",
+     "RH.Door3.Phi"
+    ],
+    [
+     "Plans.Nov01.Polya",
+     "RH.Door3.H"
+    ],
+    [
+     "Plans.Nov01.Polya",
+     "RH.Door3.RealRooted"
+    ]
+   ],
+   "why": "Polya's Xi(t) = xi(1/2 + i t) on the frozen thesis xi (xiLine), Polya's kernel Phi(u) = sum_n (2 pi^2 n^4 e^{9u/2} - 3 pi n^2 e^{5u/2}) e^{-pi n^2 e^{2u}} in the thesis normalisation, the de Bruijn-Newman flow H t z = int_{u>0} e^{t u^2} Phi(u) cos(z u) du and RealRooted t (every zero of H t is real) (polya/Polya.lean, namespace RH.Door3 -> RH.Thesis.Polya); frozen with this unit; main freezes no Polya kernel or heat flow to reuse"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.H_zero",
+   "rh": "RH.Thesis.Polya.H_zero"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.xiLine_eq_xi",
+   "rh": "RH.Thesis.Polya.xiLine_eq_xi"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.xiLine_eq_completed",
+   "rh": "RH.Thesis.Polya.xiLine_eq_completed"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.xiLine_neg",
+   "rh": "RH.Thesis.Polya.xiLine_neg"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.iteratedDeriv_xiLine_even",
+   "rh": "RH.Thesis.Polya.iteratedDeriv_xiLine_even"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.iteratedDeriv_xiLine_odd",
+   "rh": "RH.Thesis.Polya.iteratedDeriv_xiLine_odd"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.H_differentiable",
+   "rh": "RH.Thesis.Polya.H_differentiable"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.H_jointContinuous",
+   "rh": "RH.Thesis.Polya.H_jointContinuous"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.tendstoLocallyUniformly_H",
+   "rh": "RH.Thesis.Polya.tendstoLocallyUniformly_H"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.rh_of_realRooted_near_zero",
+   "rh": "RH.Thesis.Polya.rh_of_realRooted_near_zero"
+  },
+  {
+   "module": "Plans.Nov01.Polya",
+   "src": "RH.Door3.HZero.polya_even",
+   "rh": "RH.Thesis.Polya.HZero.polya_even"
+  }
+ ]
+}

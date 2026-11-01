@@ -95,6 +95,7 @@ import Definitions.Def_RH_Thesis_HeightGram
 import Definitions.Def_RH_Thesis_Kerr
 import Definitions.Def_RH_Thesis_MoebiusDoor
 import Definitions.Def_RH_Thesis_PhotonFree
+import Definitions.Def_RH_Thesis_Polya
 import Definitions.Def_RH_Thesis_Ramanujan167
 import Definitions.Def_RH_Thesis_Reflection
 import Definitions.Def_RH_Thesis_Remainder

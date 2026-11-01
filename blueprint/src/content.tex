@@ -1515,3 +1515,29 @@ From intake/raw/plans\_2026-11-01/thesis\_xi, ported from the thesis tree thesis
 \inputleannode{thm:thesis-moebiusdoor-nontrivialzero-one-sub}
 
 \inputleannode{thm:thesis-moebiusdoor-rh-of-mertenssqrt}
+
+\chapter{P\'olya's identity $H(0,\cdot)=\Xi/4$, the heat flow and its bridges (2026-11-01)}
+
+From intake/raw/plans\_2026-11-01/polya (unit 26; Tom: ``seal it and bridge it'', ``h\_zero feel like a big deal''), assembled from doors/door3 and doors/hzero. One Gaussian $e^{-\pi x^2}$ summed over $\mathbb Z$ is the theta function $\theta(t)=\sum_n e^{-\pi n^2t}$; under the dilation flow $x\mapsto e^ux$ ($t=e^{2u}$, the throat's flow, whose Mellin side is the archimedean Gamma factor $\pi^{-s/2}\Gamma(s/2)$) the twice-differentiated theta function is P\'olya's kernel $\Phi(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$, even by $\theta(1/t)=\sqrt t\,\theta(t)$, and its cosine transform is Riemann's $\Xi(z)=\xi(\tfrac12+iz)$: $\int_0^\infty\Phi(u)\cos(zu)\,du=\tfrac14\Xi(z)$. With the de Bruijn--Newman flow $H(t,z)=\int_0^\infty e^{tu^2}\Phi(u)\cos(zu)\,du$ entire and jointly continuous, real-rooted times accumulating at $0$ give Mathlib's Riemann Hypothesis; the Taylor coefficients of $\Xi$ at $0$ are the moments of $\Phi$. Not done here: the real-rootedness itself ($\Lambda\le0$, which is RH-strength).
+
+\inputleannode{thm:thesis-polya-h-zero}
+
+\inputleannode{thm:thesis-polya-xiline-eq-xi}
+
+\inputleannode{thm:thesis-polya-xiline-eq-completed}
+
+\inputleannode{thm:thesis-polya-xiline-neg}
+
+\inputleannode{thm:thesis-polya-iteratedderiv-xiline-even}
+
+\inputleannode{thm:thesis-polya-iteratedderiv-xiline-odd}
+
+\inputleannode{thm:thesis-polya-h-differentiable}
+
+\inputleannode{thm:thesis-polya-h-jointcontinuous}
+
+\inputleannode{thm:thesis-polya-tendstolocallyuniformly-h}
+
+\inputleannode{thm:thesis-polya-rh-of-realrooted-near-zero}
+
+\inputleannode{thm:thesis-polya-hzero-polya-even}
