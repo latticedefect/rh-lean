@@ -105,4 +105,5 @@ import Definitions.Def_RH_WeilWindow_WindowPositive
 import Definitions.Def_RH_WilsonPencil_Pencil
 import Definitions.Def_RH_Wiring
 import Definitions.Def_RH_Wiring_GaloisRep
+import Definitions.Def_RH_Wiring_TorsionBasis
 import Definitions.Def_Submodule_FiniteAdeleBox

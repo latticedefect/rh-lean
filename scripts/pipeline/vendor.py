@@ -18,16 +18,68 @@
 # For each node of the unit it writes Solutions/S_<id>.lean: `theorem solution : type_of% @V := @V` with V = <name>_vendored
 # theorem, in `namespace P2MW.S_<id>`, and gives the frozen statement its closing line and its two imports.
 # Every proof is still checked by the kernel, once, in the vendored module.
+#
+# Later waves (unit 17 wave 2; `--wave N` writes the solutions of wave N only, default 1): a bundle of wave k > 1 may import a
+# sealed statement (rule J2), whose solution imports the vendored module, so the vendored module must not import that bundle
+# nor define its names. Its declarations are removed from Vendor/<X>/<M>.lean like every bundle's, and every declaration of
+# the module that depends on them (transitively, Stage 1 type/value deps) moves, with its scoped context (the namespaces and
+# sections open at it and their open / variable / universe lines), to Vendor/<X>/<M>_wave<k>.lean, which imports
+# Vendor/<X>/<M> and the bundles of waves <= k. A wave-1 node never moves (asserted).
 import json, os, re, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UNIT, STAGE = sys.argv[1], sys.argv[2]
+WAVE = int(sys.argv[sys.argv.index('--wave') + 1]) if '--wave' in sys.argv else 1
 CFG = json.load(open(os.path.join(REPO, 'scripts/pipeline/units', UNIT + '.json'), encoding='utf-8'))
 assert CFG['source_kind'] == 'plan'
 NSREN = CFG.get('namespace_renames', {})
 MODS = CFG['modules']
 
 def jsonl(p): return [json.loads(l) for l in open(p, encoding='utf-8') if l.strip()]
+BWAVE = {b: v.get('wave', 1) for b, v in CFG.get('external_bundles', {}).items()}
+
+def comment_spans(t):   # `--` to end of line, nested `/- -/` (doc comments too); string literals skipped
+    out = []; i = 0; n = len(t)
+    while i < n:
+        if t[i] == '"':
+            i += 1
+            while i < n and t[i] != '"': i += 2 if t[i] == '\\' else 1
+            i += 1
+        elif t.startswith('--', i): j = t.find('\n', i); j = n if j == -1 else j; out.append((i, j)); i = j
+        elif t.startswith('/-', i):
+            d = 0; j = i
+            while j < n:
+                if t.startswith('/-', j): d += 1; j += 2
+                elif t.startswith('-/', j):
+                    d -= 1; j += 2
+                    if d == 0: break
+                else: j += 1
+            out.append((i, j)); i = j
+        else: i += 1
+    return out
+
+def scoped_context(full):   # the rule of stubs_plan.py's scoped_context: (namespace, [section openers with their open/variable/universe lines])
+    cs = comment_spans(full); pos = 0; root = []; st = []; cont = False
+    for ln in full.split('\n'):
+        inc = any(a <= pos < z for a, z in cs); pos += len(ln) + 1
+        if inc: cont = False; continue
+        tgt = st[-1][2] if st else root
+        if cont and ln[:1] in (' ', '\t') and ln.strip(): tgt[-1] += '\n' + ln; continue
+        cont = False
+        mm = re.match(r'^namespace (\S+)\s*$', ln); ms = re.match(r'^(noncomputable )?section\b', ln)
+        if mm: st.append(('ns', mm.group(1), []))
+        elif ms: st.append(('sec', None, ['noncomputable section'] if ms.group(1) else []))
+        elif re.match(r'^end\b', ln):
+            me = re.match(r'^end\s+(\S+)', ln); k = len(me.group(1).split('.')) if me else 1
+            for _ in range(k):
+                if st: st.pop()
+        elif ln.rstrip().endswith(' in'): continue
+        elif ln.startswith(('open ', 'universe ')): tgt.append(ln.rstrip())
+        elif ln.startswith('variable '): tgt.append(ln.rstrip()); cont = True
+    ns = '.'.join(x[1] for x in st if x[0] == 'ns')
+    nc = any('noncomputable section' in e[2] for e in st)
+    lines = [x for x in root + [y for e in st for y in e[2]] if x != 'noncomputable section']
+    return ns, nc, list(dict.fromkeys(lines))
 
 def laid_out(c):
     root = os.path.join(REPO, c['root']) if 'root' in c else os.path.join(REPO, CFG['source_root'])
@@ -81,7 +133,7 @@ def scrub_comments(t):
 
 def vendor_names(t): return TOK.sub(lambda m: m.group(1) + '_vendored', t)
 
-written = []
+written = []; MOVED_TO = {}   # (module, source name) -> vendored module of a later wave
 for c in MODS:
     M = c['module']; X, short = M.split('.')[1], M.split('.')[-1]
     vmod = f'Vendor.{X}.{short}'
@@ -90,18 +142,40 @@ for c in MODS:
     assert open(ref, 'rb').read() == t, ('laid-out text differs from Gate A', M)
     facts = [f for f in jsonl(os.path.join(STAGE, 'run', M, 'sketch_info.jsonl')) if f['kind'] == 'decl']
     rows = {r['userName']: r for r in jsonl(os.path.join(STAGE, 'run', M, 'decl_graph.jsonl'))}
-    cut = set(); used_bundles = set()
+    cut = set(); used_bundles = set(); later = {}   # later: name -> wave of a later-wave bundle declaration of this module
     for b, names in bundles.get(M, {}).items():
+        if BWAVE.get(b, 1) > 1: later.update({n: BWAVE[b] for n in names})
         for n in names:
             r = rows.get(n)
             if r is None or r['startLine'] <= 0: continue
             g = [f for f in facts if f['declStart']['line'] <= r['startLine'] <= f['declEnd']['line']]
             if len(g) != 1: continue
             f = g[0]; s = (f['docstring'] or {}).get('start', f['declStart'])['offset']
-            cut.add((s, f['declEnd']['offset'])); used_bundles.add(b)
+            cut.add((s, f['declEnd']['offset']))
+            if BWAVE.get(b, 1) == 1: used_bundles.add(b)
     # bundles of modules this one imports (their removed names are referenced here too)
     for d in re.findall(rb'^import (Plans\.[\w.]+)', t, flags=re.M):
-        used_bundles.update(bundles.get(d.decode(), {}).keys())
+        used_bundles.update(x for x in bundles.get(d.decode(), {}).keys() if BWAVE.get(x, 1) == 1)
+    # later waves: the declarations depending on a later-wave bundle declaration move to <M>_wave<k>
+    def par(x):
+        while x in rows and rows[x]['startLine'] <= 0 and '.' in x: x = x.rsplit('.', 1)[0]
+        return x if x in rows and rows[x]['startLine'] > 0 else None
+    moved = {}; ch = True
+    while ch:
+        ch = False
+        for n, r in rows.items():
+            if r['startLine'] <= 0 or n in later or n in moved: continue
+            w = [later.get(d) or moved.get(d) for d in map(par, r['typeDeps'] + r['valueDeps']) if d in later or d in moved]
+            if w: moved[n] = max(w); ch = True
+    nodes_w1 = {x['src'] for x in CFG['nodes'] if x.get('module') == M and x.get('wave', 1) == 1}
+    assert not (set(moved) & nodes_w1), ('a wave-1 node depends on a later-wave bundle', M, set(moved) & nodes_w1)
+    mv = {}   # wave -> [(start, end, name)]
+    for n, w in moved.items():
+        g = [f for f in facts if f['declStart']['line'] <= rows[n]['startLine'] <= f['declEnd']['line']]
+        assert len(g) == 1, (M, n); f = g[0]; s = (f['docstring'] or {}).get('start', f['declStart'])['offset']
+        mv.setdefault(w, set()).add((s, f['declEnd']['offset'], f['declStart']['offset'])); cut.add((s, f['declEnd']['offset']))
+        MOVED_TO[(M, n)] = f'{vmod}_wave{w}'
+    orig = t
     for s, e in sorted(cut, reverse=True):
         t = t[:s] + b'\n' + t[e:]
     txt = t.decode('utf-8')
@@ -118,18 +192,34 @@ for c in MODS:
     out = hdr + '\n'.join(dict.fromkeys(imps)) + '\n\n' + body.rstrip() + '\n'
     p = os.path.join(REPO, 'Vendor', X, short + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(out); written.append((M, vmod, len(cut)))
+    for w, segs in sorted(mv.items()):
+        blocks = []
+        for s, e, ds in sorted(segs):
+            ns, nc, ctx = scoped_context(orig[:ds].decode('utf-8'))
+            body = orig[s:e].decode('utf-8').rstrip()
+            inner = ('noncomputable section\n' if nc else 'section\n') + ''.join(x + '\n' for x in ctx) + '\n' + body + '\n\nend\n'
+            blocks.append((f'namespace {ns}\n\n' + inner + f'\nend {ns}\n') if ns else inner)
+        wb = sorted(b for b in bundles.get(M, {}) if 1 < BWAVE.get(b, 1) <= w)
+        wbody = scrub_comments(vendor_names(nsren_text('\n'.join(blocks))))
+        whdr = (f'-- VENDORED from {c["plan"]}@{c["plan_commit"]} {c["section"]}: the declarations of module {M} that depend on the\n'
+                f'-- wave-{w} bundles {wb} (moved out of {vmod}, which may not import them: rule J2), each with its scoped context;\n'
+                f'-- namespaces {NSREN} applied, node theorems renamed `_vendored`. Generator: scripts/pipeline/vendor.py {UNIT}. Do not edit; regenerate.\n')
+        wout = whdr + f'import {vmod}\n' + ''.join(f'import Definitions.{b}\n' for b in wb) + '\n' + wbody.rstrip() + '\n'
+        wp = os.path.join(REPO, 'Vendor', X, f'{short}_wave{w}.lean'); open(wp, 'w', encoding='utf-8').write(wout)
+        written.append((M + f'@wave{w}', f'{vmod}_wave{w}', len(segs)))
 
 vm = {M: v for M, v, _ in written}
 sols = []
 for n in CFG['nodes']:
-    if n.get('wave', 1) != 1 or n.get('open'): continue
+    if n.get('wave', 1) != WAVE or n.get('open'): continue
     rh = n['rh']; nid = rh.replace('.', '_'); V = rh + '_vendored'
     assert nsren_text(n['src']) == rh, ('renamed source name differs from the statement name', n)
     c = next(x for x in MODS if x['module'] == n['module'])
+    vmn = MOVED_TO.get((n['module'], n['src']), vm[n['module']])
     s = (f'-- GENERATED from {c["plan"]}@{c["plan_commit"]} :: {rh}\n'
-         f'-- (vendored: the proof is the theorem {V}, compiled once in module {vm[n["module"]]}).\n'
-         f'-- Generator: scripts/pipeline/vendor.py {UNIT}. Do not edit; regenerate.\n'
-         f'import {vm[n["module"]]}\n\nnamespace P2MW.S_{nid}\n\n'
+         f'-- (vendored: the proof is the theorem {V}, compiled once in module {vmn}).\n'
+         f'-- Generator: scripts/pipeline/vendor.py {UNIT}' + (f' --wave {WAVE}' if WAVE != 1 else '') + '. Do not edit; regenerate.\n'
+         f'import {vmn}\n\nnamespace P2MW.S_{nid}\n\n'
          f'theorem solution : type_of% @{V} := @{V}\n\nend P2MW.S_{nid}\n')
     open(os.path.join(REPO, 'Solutions', f'S_{nid}.lean'), 'w', encoding='utf-8').write(s)
     th = os.path.join(REPO, 'Theorems', f'Thm_{nid}.lean'); tt = open(th, encoding='utf-8').read()
@@ -139,5 +229,5 @@ for n in CFG['nodes']:
         tt = tt.replace('import Architect\n', f'import Architect\nimport P2M.Util\nimport Solutions.S_{nid}\n', 1)
         open(th, 'w', encoding='utf-8').write(tt)
     sols.append(nid)
-for M, v, k in written: print(f'{v}: {k} frozen declaration(s) removed')
+for M, v, k in written: print(f'{v}: {k} ' + ('declaration(s) moved here' if '@wave' in M else 'frozen declaration(s) removed'))
 print(f'{len(sols)} solutions written')

@@ -8,6 +8,7 @@ import Vendor.Oct31.FLTAtkinLehner
 import Vendor.Oct31.FLTQuat
 import Vendor.Oct31.FixedOdd
 import Vendor.Oct31.GaloisDickson
+import Vendor.Oct31.GaloisDickson_wave2
 import Vendor.Oct31.PSL2Line
 import Vendor.Oct31.PendantDisc
 import Vendor.Oct31.RemainderProfile

@@ -5386,3 +5386,19 @@ nodes:
     source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.galoisImage_cases_of_basis @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17)"
     receipts: []
     blueprint: thm:rh-wiring-galoisimage-cases-of-basis
+  - id: RH_Wiring_galoisImage_cases
+    name: RH.Wiring.galoisImage_cases
+    tier: Theorem
+    statement: >-
+      For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed, $\ell$ an odd prime with $\ell\ne0$ in $K$: the special projective image of the mod-$\ell$ representation $\rho=\texttt{galoisRep}:\mathrm{Aut}(K/F)\to\mathrm{GL}_2(\mathbb F_\ell)$ (in the chosen basis \texttt{torsionBasis} of $E[\ell](K)$) is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.galoisImage_cases @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17 wave 2)"
+    receipts: []
+    blueprint: thm:rh-wiring-galoisimage-cases
+  - id: RH_Wiring_galoisImage_cases_Q
+    name: RH.Wiring.galoisImage_cases_Q
+    tier: Theorem
+    statement: >-
+      For an elliptic curve $E$ over $\mathbb Q$ and an odd prime $\ell$: the special projective image of the mod-$\ell$ representation $\texttt{galoisRepQ}:\mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)\to\mathrm{GL}_2(\mathbb F_\ell)$ (chosen basis of $E[\ell](\overline{\mathbb Q})$) is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+    source: "intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out) :: RH.Wiring.galoisImage_cases_Q @ 95ba21d (intake copy intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean; unit 17 wave 2)"
+    receipts: []
+    blueprint: thm:rh-wiring-galoisimage-cases-q

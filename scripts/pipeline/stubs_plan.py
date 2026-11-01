@@ -223,7 +223,10 @@ for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each 
     for (m,_),(m,f) in fs:
         t,cs=text(m,f,f['declEnd']['offset'])
         deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
-        assert not ({c for c in cs if c in NODES}),('bundle cites a node',b)
+        for c in {c for c in cs if c in NODES}:   # rule J2 (unit 17 wave 2): a bundle may cite a node theorem only once it is sealed; it imports the sealed statement
+            th=f"Theorems/Thm_{NODES[c]['rh'].replace('.','_')}"; p=os.path.join(REPO,th+'.lean')
+            assert NODES[c].get('wave',1)<v.get('wave',1) and os.path.exists(p) and 'p2m_exact_reverting' in open(p,encoding='utf-8').read(),('J2: bundle cites an unsealed node',b,c)
+            imps.add(th.replace('/','.')); BREPO.setdefault(b,set()).add(th.replace('/','.'))
         ns,ctx=context(m,f['declStart']['offset']); blocks.append((ns,ctx,t))
         nm=[n for mm,n in v['decls'] if mm==m and fact(mm,n) is f]
         sd={parent(ROWS[m],d) for n in nm for d in ROWS[m][n]['typeDeps']+ROWS[m][n]['valueDeps']}   # unit 17: instances are cited by no source text: Stage 1 deps too

@@ -1,5 +1,5 @@
 -- VENDORED from intake/raw/plans_2026-10-31/cfsg/GaloisDickson.lean@95ba21d (namespace RH.Wiring and the Anthropic FLT closure; lines 46-82, 16391-20003, 20034-20172: its copy of Dickson.lean left out): the module laid out at Gate A as Plans.Oct31.GaloisDickson, minus the
--- declarations frozen in ['Def_FLTPrelim_GaloisRep', 'Def_RH_Wiring_GaloisRep'], namespaces {'CFSG': 'RH.CFSG'} applied, node theorems renamed `_vendored`.
+-- declarations frozen in ['Def_FLTPrelim_GaloisRep', 'Def_RH_Wiring_GaloisRep', 'Def_RH_Wiring_TorsionBasis'], namespaces {'CFSG': 'RH.CFSG'} applied, node theorems renamed `_vendored`.
 -- Generator: scripts/pipeline/vendor.py unit17. Do not edit; regenerate.
 import Vendor.Oct31.Dickson
 import Mathlib.RepresentationTheory.Rep.Basic
@@ -3687,16 +3687,11 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] [IsAlgC
 theorem finrank_torsion_eq_two_vendored (hℓ : (ℓ : K) ≠ 0) : Module.finrank (ZMod ℓ) (EllTors W K ℓ) = 2 :=
   WeierstrassCurve.finrank_torsionBy_eq_two_FLT W hℓ
 
-/-- A chosen `𝔽_ℓ`-basis of `E[ℓ]`. -/
-noncomputable def torsionBasis (hℓ : (ℓ : K) ≠ 0) : Module.Basis (Fin 2) (ZMod ℓ) (EllTors W K ℓ) :=
-  haveI : Module.Finite (ZMod ℓ) (EllTors W K ℓ) :=
-    Module.finite_of_finrank_pos (by rw [finrank_torsion_eq_two_vendored W ℓ hℓ]; norm_num)
-  Module.finBasisOfFinrankEq (ZMod ℓ) (EllTors W K ℓ) (finrank_torsion_eq_two_vendored W ℓ hℓ)
 
-/-- **The mod-`ℓ` Galois representation** `Aut(K/F) →* GL₂(𝔽_ℓ)` of an elliptic curve `W` over `F`, `K ⊇ F`
-algebraically closed with `ℓ ≠ 0` in `K`. -/
-noncomputable def galoisRep (hℓ : (ℓ : K) ≠ 0) : (K ≃ₐ[F] K) →* GL (Fin 2) (ZMod ℓ) :=
-  torsionGaloisRep W ℓ (torsionBasis W ℓ hℓ)
+
+
+
+
 
 end Rank2
 
@@ -3706,12 +3701,8 @@ section Over
 variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] [IsAlgClosed K]
   (W : WeierstrassCurve F) [W.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime]
 
-/-- **Dickson for Galois images (odd `ℓ`), for a chosen basis.** The special projective image of the mod-`ℓ`
-representation on `E[ℓ]` is solvable, all of `PSL₂(𝔽_ℓ)`, or `A₅` (only if `ℓ = 5` or `5 ∣ ℓ² − 1`). -/
-theorem galoisImage_cases (hℓ2 : ℓ ≠ 2) (hℓ : (ℓ : K) ≠ 0) :
-    Group.IsSolvable (specialProjImage (galoisRep W ℓ hℓ)) ∨ specialProjImage (galoisRep W ℓ hℓ) = ⊤ ∨
-      (Nonempty (specialProjImage (galoisRep W ℓ hℓ) ≃* alternatingGroup (Fin 5)) ∧ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)) :=
-  specialProjImage_cases_vendored hℓ2 (galoisRep W ℓ hℓ)
+
+
 
 /-- The same for any `𝔽_ℓ`-basis `b` of `E[ℓ]` (no algebraic-closure or characteristic hypothesis needed:
 the basis is the hypothesis). -/
@@ -3721,24 +3712,18 @@ theorem galoisImage_cases_of_basis_vendored (hℓ2 : ℓ ≠ 2) (b : Module.Basi
         (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)) :=
   specialProjImage_cases_vendored hℓ2 (torsionGaloisRep W ℓ b)
 
-/-- The full nine-type Dickson ladder for the Galois image (the proof term; its type is the verbatim Dickson
-disjunction at `F = 𝔽_ℓ`, `f = 1`). -/
-noncomputable def galoisImage_dickson (hℓ : (ℓ : K) ≠ 0) := specialProjImage_dickson (galoisRep W ℓ hℓ)
+
+
 
 end Over
 
 section OverQ
 
-/-- The mod-`ℓ` Galois representation `Gal(ℚ̄/ℚ) →* GL₂(𝔽_ℓ)` of an elliptic curve over `ℚ` (basis chosen). -/
-noncomputable def galoisRepQ (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime] :
-    (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* GL (Fin 2) (ZMod ℓ) :=
-  galoisRep (K := AlgebraicClosure ℚ) E ℓ (Nat.cast_ne_zero.2 (Fact.out : ℓ.Prime).ne_zero)
 
-/-- **Dickson for `Gal(ℚ̄/ℚ)` acting on `E[ℓ]`, `ℓ` odd.** -/
-theorem galoisImage_cases_Q (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) :
-    Group.IsSolvable (specialProjImage (galoisRepQ E ℓ)) ∨ specialProjImage (galoisRepQ E ℓ) = ⊤ ∨
-      (Nonempty (specialProjImage (galoisRepQ E ℓ) ≃* alternatingGroup (Fin 5)) ∧ (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)) :=
-  specialProjImage_cases_vendored hℓ2 (galoisRepQ E ℓ)
+
+
+
+
 
 end OverQ
 
@@ -3757,9 +3742,9 @@ Axiom lines (checked 2026-10-31 with `timeout 1800 lake env lean` on this file, 
 #print axioms RH.Wiring.galoisRep                                -- [propext, Classical.choice, Quot.sound]
 #print axioms RH.Wiring.specialProjImage_cases_vendored                   -- [propext, Classical.choice, Quot.sound]
 #print axioms RH.Wiring.specialProjImage_dickson                 -- [propext, Classical.choice, Quot.sound]
-#print axioms RH.Wiring.galoisImage_cases                        -- [propext, Classical.choice, Quot.sound]
+#print axioms RH.Wiring.galoisImage_cases_vendored                        -- [propext, Classical.choice, Quot.sound]
 #print axioms RH.Wiring.galoisImage_cases_of_basis_vendored               -- [propext, Classical.choice, Quot.sound]
 #print axioms RH.Wiring.galoisImage_dickson                      -- [propext, Classical.choice, Quot.sound]
 #print axioms RH.Wiring.galoisRepQ                               -- [propext, Classical.choice, Quot.sound]
-#print axioms RH.Wiring.galoisImage_cases_Q                      -- [propext, Classical.choice, Quot.sound]
+#print axioms RH.Wiring.galoisImage_cases_Q_vendored                      -- [propext, Classical.choice, Quot.sound]
 -/

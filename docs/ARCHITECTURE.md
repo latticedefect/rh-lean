@@ -24,7 +24,7 @@ disciplines are this project's own.
 |---|---|
 | `Theorems/Thm_<id>.lean` | one statement each, fully-dotted name under `RH.`, ASCII identifier; open ⇒ ends `by sorry`; proved ⇒ ends `p2m_exact_reverting @P2MW.S_<id>.solution` |
 | `Solutions/S_<id>.lean` | `theorem solution` in `namespace P2MW.S_<id>`; imports exactly the `Theorems.Thm_*` it cites plus Mathlib; a solution importing an open statement is a reduction |
-| `Vendor/<X>/<M>.lean` | a plan module laid out at Gate A, compiled once (`scripts/pipeline/vendor.py`, Tom 2026-11-01: "yeah please here"): minus the declarations frozen in `Definitions/`, node theorems renamed `<name>_vendored`; a vendored solution is `theorem solution : type_of% @<name>_vendored := @<name>_vendored`; scanned like `Solutions/`; every proof still kernel-checked, once |
+| `Vendor/<X>/<M>.lean` | a plan module laid out at Gate A, compiled once (`scripts/pipeline/vendor.py`, Tom 2026-11-01: "yeah please here"): minus the declarations frozen in `Definitions/`, node theorems renamed `<name>_vendored`; a vendored solution is `theorem solution : type_of% @<name>_vendored := @<name>_vendored`; scanned like `Solutions/`; every proof still kernel-checked, once; a later-wave bundle that imports a sealed statement (rule J2) cannot be imported by its own source module, so the declarations depending on it move to `Vendor/<X>/<M>_wave<k>.lean` (`vendor.py <unit> <stage> --wave k`) |
 | `Definitions/Def_<name>.lean` | defs, structures, instances, trivial simp lemmas; frozen once a statement uses them |
 | `Certificates/Cert_<name>.lean` | data from `compute/`, checked by `decide`/`rfl`; never `native_decide` |
 | `Refutations/` | `theorem <id>.refutation : ¬ <statement>`; a disproof is a first-class outcome |

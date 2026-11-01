@@ -2,7 +2,7 @@
  "unit": "unit17",
  "source_kind": "plan",
  "source_root": "intake/raw/plans_2026-10-31",
- "why": "Coordinator 2026-11-01 (Tom: \"tying a lot of this together on main\"; for RemainderProfile: \"is it good to integration\", yes): the 2026-10-31 Ricci / involution work and the CFSG / FLT ports, laid out deduplicated as 14 Plans.Oct31.* modules (each declaration in exactly one module; later modules import earlier ones): ricci/FixedOdd, BrandtFixedOdd, RemainderSplit, RemainderProfile, PendantDisc, BornHeight whole; FLTQuat = ricci/FLTAtkinLehner.lean lines 1-473 (FLT's four Definitions files, verbatim); CMOrders = ricci/CMOrders.lean lines 136-569 importing FLTQuat (its private FLTPortCopy of the FLT definitions left out; source patch cmorders_open_fltquat); FLTAtkinLehner = ricci/FLTAtkinLehner.lean lines 914-1668 importing CMOrders (its copies of the FLT files and of CMOrders.lean left out; source patch fltal_open_cmorders); cfsg/S3, PSL2Line, Dickson whole; A5 = cfsg/A5.lean lines 1-11, 42-47, 457-501, 688-703, 708 importing Dickson (its copies of seven Dickson declarations and card_alt_five left out; source patch a5_open_dickson); cfsg/A4S4.lean not taken (byte-identical to Dickson.lean lines 8104-8369 = A4S4.lean lines 30-296; only the namespace differs); GaloisDickson = cfsg/GaloisDickson.lean lines 46-82, 16391-20003, 20034-20172 importing Dickson (its copy of Dickson.lean, lines 82-16390 and 20004-20033, left out). Nodes: the coordinator's list and the headline theorems of each file as seeds, plus rule J1 (unit 3: a theorem reached by two or more node solutions becomes a node, iterated to a fixed point; private declarations, instances, structure fields, primed names and names outside RH./CFSG. are never promoted); FLT's Definitions files (Def_QuaternionAlgebra_ReducedNorm, _Order, Def_Submodule_FiniteAdeleBox, Def_QuaternionAlgebra_ClassSetHecke, Def_FLTPrelim_GaloisRep) are Def bundles verbatim with FLT's names (FLT's own placement). Namespace CFSG renamed RH.CFSG (node ids under RH.). Deferred to a wave-2 Gate A (rule J2: their statements need definitions whose values cite the theorem finrank_torsion_eq_two, not sealed yet): RH.Wiring.galoisImage_cases, galoisImage_cases_Q (with torsionBasis, galoisRep, galoisRepQ). Config scoped_context: stubs and bundles carry only the namespaces, sections, open / variable / universe lines in scope at each declaration (stubs_plan.py, unit 17).",
+ "why": "Coordinator 2026-11-01 (Tom: \"tying a lot of this together on main\"; for RemainderProfile: \"is it good to integration\", yes): the 2026-10-31 Ricci / involution work and the CFSG / FLT ports, laid out deduplicated as 14 Plans.Oct31.* modules (each declaration in exactly one module; later modules import earlier ones): ricci/FixedOdd, BrandtFixedOdd, RemainderSplit, RemainderProfile, PendantDisc, BornHeight whole; FLTQuat = ricci/FLTAtkinLehner.lean lines 1-473 (FLT's four Definitions files, verbatim); CMOrders = ricci/CMOrders.lean lines 136-569 importing FLTQuat (its private FLTPortCopy of the FLT definitions left out; source patch cmorders_open_fltquat); FLTAtkinLehner = ricci/FLTAtkinLehner.lean lines 914-1668 importing CMOrders (its copies of the FLT files and of CMOrders.lean left out; source patch fltal_open_cmorders); cfsg/S3, PSL2Line, Dickson whole; A5 = cfsg/A5.lean lines 1-11, 42-47, 457-501, 688-703, 708 importing Dickson (its copies of seven Dickson declarations and card_alt_five left out; source patch a5_open_dickson); cfsg/A4S4.lean not taken (byte-identical to Dickson.lean lines 8104-8369 = A4S4.lean lines 30-296; only the namespace differs); GaloisDickson = cfsg/GaloisDickson.lean lines 46-82, 16391-20003, 20034-20172 importing Dickson (its copy of Dickson.lean, lines 82-16390 and 20004-20033, left out). Nodes: the coordinator's list and the headline theorems of each file as seeds, plus rule J1 (unit 3: a theorem reached by two or more node solutions becomes a node, iterated to a fixed point; private declarations, instances, structure fields, primed names and names outside RH./CFSG. are never promoted); FLT's Definitions files (Def_QuaternionAlgebra_ReducedNorm, _Order, Def_Submodule_FiniteAdeleBox, Def_QuaternionAlgebra_ClassSetHecke, Def_FLTPrelim_GaloisRep) are Def bundles verbatim with FLT's names (FLT's own placement). Namespace CFSG renamed RH.CFSG (node ids under RH.). Deferred to a wave-2 Gate A (rule J2: their statements need definitions whose values cite the theorem finrank_torsion_eq_two, not sealed yet): RH.Wiring.galoisImage_cases, galoisImage_cases_Q (with torsionBasis, galoisRep, galoisRepQ). Config scoped_context: stubs and bundles carry only the namespaces, sections, open / variable / universe lines in scope at each declaration (stubs_plan.py, unit 17). Wave 2 (2026-11-01, after Gate B sealed RH.Wiring.finrank_torsion_eq_two, tag sealed/RH_Wiring_finrank_torsion_eq_two; Tom's Gate A yes relayed by the coordinator: \"just jam it in there\"): the bundle Def_RH_Wiring_TorsionBasis (torsionBasis, galoisRep, galoisRepQ; it imports the sealed statement Theorems.Thm_RH_Wiring_finrank_torsion_eq_two, rule J2) and the nodes RH.Wiring.galoisImage_cases, RH.Wiring.galoisImage_cases_Q.",
  "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
  "scoped_context": true,
  "modules": [
@@ -841,6 +841,24 @@
     ]
    ],
    "why": "the l-torsion EllTors W K l, the Galois action as ZMod l-linear maps galoisLin / galoisEnd (with the rfl simp lemma galoisLin_apply its proofs use), and the representation torsionGaloisRep in a chosen basis (cfsg/GaloisDickson.lean, namespace RH.Wiring); frozen with this unit"
+  },
+  "Def_RH_Wiring_TorsionBasis": {
+   "decls": [
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.torsionBasis"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.galoisRep"
+    ],
+    [
+     "Plans.Oct31.GaloisDickson",
+     "RH.Wiring.galoisRepQ"
+    ]
+   ],
+   "wave": 2,
+   "why": "wave 2: a chosen ZMod l-basis torsionBasis of E[l] (its value cites the sealed theorem finrank_torsion_eq_two, rule J2), the mod-l Galois representation galoisRep = torsionGaloisRep in that basis, and galoisRepQ, the one for Gal(Qbar/Q) (AlgebraicClosure Q, decidable equality through the global classical instance instDecEqAlgebraicClosureRat of Def_FLTPrelim_GaloisRep) (cfsg/GaloisDickson.lean, namespace RH.Wiring); frozen with wave 2 of this unit"
   }
  },
  "open_statements": {},
@@ -1247,6 +1265,18 @@
    "module": "Plans.Oct31.GaloisDickson",
    "src": "RH.Wiring.galoisImage_cases_of_basis",
    "rh": "RH.Wiring.galoisImage_cases_of_basis"
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "src": "RH.Wiring.galoisImage_cases",
+   "rh": "RH.Wiring.galoisImage_cases",
+   "wave": 2
+  },
+  {
+   "module": "Plans.Oct31.GaloisDickson",
+   "src": "RH.Wiring.galoisImage_cases_Q",
+   "rh": "RH.Wiring.galoisImage_cases_Q",
+   "wave": 2
   }
  ]
 }
