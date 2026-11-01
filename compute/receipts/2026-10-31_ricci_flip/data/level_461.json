@@ -1,0 +1,36 @@
+{
+ "p": 461,
+ "n": 39,
+ "iso_to_brandt": true,
+ "n_fixed": 15,
+ "dead": 3,
+ "comp_sizes": [
+  37,
+  1,
+  1
+ ],
+ "surgery": true,
+ "shed": [
+  {
+   "v": 22,
+   "j": "0",
+   "type": "j=0 (111) hexagonal",
+   "pendant": true,
+   "golden_mass": 0.0
+  },
+  {
+   "v": 36,
+   "j": "313",
+   "type": "other j in F_p",
+   "pendant": true,
+   "golden_mass": 0.0
+  }
+ ],
+ "shed_fixed": 2,
+ "dead_flip_invariant": true,
+ "shed_flip_invariant": true,
+ "golden_dim": 2,
+ "golden_core": 0.9999999999999998,
+ "golden_on_fixed": 2.21239299107713e-34,
+ "seconds": 1.7
+}

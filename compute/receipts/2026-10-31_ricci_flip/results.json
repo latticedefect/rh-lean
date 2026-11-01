@@ -1,0 +1,21 @@
+{
+ "verdict": "positive",
+ "results": {
+  "gate (iso to Brandt and = ricci_sign surgery)": "28 / 28 levels pass; failing []",
+  "C0 dead and shed sets flip-invariant (control)": true,
+  "levels with surgery": 24,
+  "shed vertices that are flip-fixed / shed": "46 / 46",
+  "all vertices flip-fixed / all (same levels)": "460 / 2946 = 0.1561439239646979",
+  "shed by type": {
+   "other j in F_p": 17,
+   "j=1728 (100) square": 13,
+   "j=0 (111) hexagonal": 16
+  },
+  "golden mass on shed vertices by type (summed over levels)": {
+   "j=1728 (100) square": 0.230878,
+   "j=0 (111) hexagonal": 0.599484,
+   "other j in F_p": 0.007515
+  },
+  "golden mass on the fixed locus, eps=-1 levels (max)": 5.90399644629017e-32
+ }
+}
