@@ -1,0 +1,13 @@
+Sun Nov  1 08:29:20 EST 2026
+polys 40
+polys 0/1640 7s
+polys 200/1640 20s
+polys 400/1640 27s
+polys 600/1640 32s
+polys 800/1640 34s
+polys 1000/1640 36s
+polys 1200/1640 37s
+polys 1400/1640 37s
+polys 1600/1640 37s
+polys done: 1640 pairs, 38s
+/usr/local/bin/sage -python compute/sage/parity_gap/parity_gap.py polys 40   502.19s user 6.08s system 1341% cpu 37.880 total
