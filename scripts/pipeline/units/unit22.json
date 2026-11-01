@@ -1,0 +1,54 @@
+{
+ "unit": "unit22",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"stitch to close Riemann with sorry and let a sonnet find it\"): the stitched argument for RH. Base case now x <= 2 (RH.Stitch.B2.photonFree_le_two, photon-free positivity for 1 < x <= 2: the band method with the Taylor kernel's top eigenvalue, an exact rational LDL^T certificate recomputed in the kernel by decide +kernel, grid T = j/4, j <= 64, bathtub margin +10.22); the single remaining hole is RH.Stitch.TransferStep.widen_core (RH-strength: equivalent to PFLevel (n+1), widen_core_iff). Two modules: Plans.Nov01.Stitch = stitch/Stitch.lean @9c842bf, spans 1-1127 and 1163-1199 (the hole widen_core, its users step_succ and transfer_step_of_core, the RH.Stitch block base / transfer_step / riemann_hypothesis_stitched and the #print lines left out: nothing that depends on a sorry is laid out); Plans.Nov01.WidenCore = stitch/WidenCore.lean @17f6482 whole (the recorded addition: step_succ_of_widen_core, transfer_step_of_widen_core, riemannHypothesis_of_widen_core, the stitched proof with its hole as a hypothesis; imports only Plans.Nov01.Stitch). Ten nodes: seeds photonFree_le_two, the endpoint lemmas autocorr_endpoint_zero and primeComb_eq_zero_of_le_two, the transfer reduction weilForm_succ_eq, weilForm_succ_eq_of_vonMangoldt_zero, widen_core_of_step, widen_core_iff, step_succ_of_widen_core, transfer_step_of_widen_core, and riemannHypothesis_of_widen_core; rule J1 on the Stage 1 graph promotes nothing further (every other Stitch lemma is reached by photonFree_le_two alone). No new definitions. Sealed in one pass (Tom's standing instructions: no read-back, no Gate A stop).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.Stitch",
+   "file": "stitch/Stitch.lean",
+   "plan": "intake/raw/plans_2026-11-01/stitch/Stitch.lean",
+   "plan_commit": "9c842bf",
+   "section": "(lines 1-1127 and 1163-1199: namespaces RH.Stitch.B2 and RH.Stitch.TransferStep without the hole widen_core and its users step_succ, transfer_step_of_core, RH.Stitch.base/transfer_step/riemann_hypothesis_stitched and the #print lines)",
+   "spans": [
+    [
+     1,
+     1127
+    ],
+    [
+     1163,
+     1199
+    ]
+   ],
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.WidenCore",
+   "file": "stitch/WidenCore.lean",
+   "plan": "intake/raw/plans_2026-11-01/stitch/WidenCore.lean",
+   "plan_commit": "17f6482",
+   "section": "(whole file; namespaces RH.Stitch.TransferStep and RH.Stitch)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.B2.autocorr_endpoint_zero", "rh": "RH.Stitch.B2.autocorr_endpoint_zero"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.B2.primeComb_eq_zero_of_le_two", "rh": "RH.Stitch.B2.primeComb_eq_zero_of_le_two"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.B2.photonFree_le_two", "rh": "RH.Stitch.B2.photonFree_le_two"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.TransferStep.weilForm_succ_eq", "rh": "RH.Stitch.TransferStep.weilForm_succ_eq"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.TransferStep.widen_core_of_step", "rh": "RH.Stitch.TransferStep.widen_core_of_step"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.TransferStep.weilForm_succ_eq_of_vonMangoldt_zero", "rh": "RH.Stitch.TransferStep.weilForm_succ_eq_of_vonMangoldt_zero"},
+  {"module": "Plans.Nov01.Stitch", "src": "RH.Stitch.TransferStep.widen_core_iff", "rh": "RH.Stitch.TransferStep.widen_core_iff"},
+  {"module": "Plans.Nov01.WidenCore", "src": "RH.Stitch.TransferStep.step_succ_of_widen_core", "rh": "RH.Stitch.TransferStep.step_succ_of_widen_core"},
+  {"module": "Plans.Nov01.WidenCore", "src": "RH.Stitch.TransferStep.transfer_step_of_widen_core", "rh": "RH.Stitch.TransferStep.transfer_step_of_widen_core"},
+  {"module": "Plans.Nov01.WidenCore", "src": "RH.Stitch.riemannHypothesis_of_widen_core", "rh": "RH.Stitch.riemannHypothesis_of_widen_core"}
+ ]
+}

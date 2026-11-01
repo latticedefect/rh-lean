@@ -5586,3 +5586,83 @@ nodes:
     source: "intake/raw/plans_2026-11-01/evenground/PhotonSplit.lean (whole file; namespace RH.Thesis.PhotonSplit) :: RH.Thesis.PhotonSplit.nonneg_iff_photonFree_and_resolvent @ 5ee6789 (intake copy intake/raw/plans_2026-11-01/evenground/PhotonSplit.lean; unit 20)"
     receipts: []
     blueprint: thm:thesis-photonsplit-nonneg-iff-photonfree-and-resolvent
+  - id: RH_Stitch_B2_autocorr_endpoint_zero
+    name: RH.Stitch.B2.autocorr_endpoint_zero
+    tier: Theorem
+    statement: >-
+      For $y>1$ and a window $g$ of level $y$ (`IsWindow y g`): the autocorrelation of $g$ vanishes at the endpoint, $A_g(\log y)=0$.
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.B2.autocorr_endpoint_zero @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-b2-autocorr-endpoint-zero
+  - id: RH_Stitch_B2_primeComb_eq_zero_of_le_two
+    name: RH.Stitch.B2.primeComb_eq_zero_of_le_two
+    tier: Theorem
+    statement: >-
+      For $1<x\le 2$ and a window $g$ of level $x$: the prime comb vanishes, `primeComb x g = 0` (the term $n=2$ is $\Lambda(2)A_g(\log 2)$ and $A_g(\log 2)=0$ at $x=2$).
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.B2.primeComb_eq_zero_of_le_two @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-b2-primecomb-eq-zero-of-le-two
+  - id: RH_Stitch_B2_photonFree_le_two
+    name: RH.Stitch.B2.photonFree_le_two
+    tier: Theorem
+    statement: >-
+      Photon-free positivity on $(1,2]$: for every $1<x\le 2$ and every window $g$ of level $x$ with `poleMoment g = 0`, $0\le$ `weilForm x g`.
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.B2.photonFree_le_two @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-b2-photonfree-le-two
+  - id: RH_Stitch_TransferStep_weilForm_succ_eq
+    name: RH.Stitch.TransferStep.weilForm_succ_eq
+    tier: Theorem
+    statement: >-
+      For an integer $n\ge 2$ and a window $g$ of level $n+1$: `weilForm (n+1) g = weilForm n g` (the added prime-comb term $n+1$ is $\Lambda(n+1)A_g(\log(n+1))=0$).
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.TransferStep.weilForm_succ_eq @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-weilform-succ-eq
+  - id: RH_Stitch_TransferStep_widen_core_of_step
+    name: RH.Stitch.TransferStep.widen_core_of_step
+    tier: Theorem
+    statement: >-
+      If the transfer step holds ($\forall x\ge 2$, `PFLevel x` $\Rightarrow$ `PFLevel y` for all $y\in[x,x+1]$), then for every integer $n\ge 2$ with `PFLevel n`: $0\le$ `weilForm n g` for every window $g$ of level $n+1$ with `poleMoment g = 0` (the widening core).
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.TransferStep.widen_core_of_step @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-widen-core-of-step
+  - id: RH_Stitch_TransferStep_weilForm_succ_eq_of_vonMangoldt_zero
+    name: RH.Stitch.TransferStep.weilForm_succ_eq_of_vonMangoldt_zero
+    tier: Theorem
+    statement: >-
+      If $\Lambda(n+1)=0$ then `weilForm (n+1) g = weilForm n g` for every $g$.
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.TransferStep.weilForm_succ_eq_of_vonMangoldt_zero @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-weilform-succ-eq-of-vonmangoldt-zero
+  - id: RH_Stitch_TransferStep_widen_core_iff
+    name: RH.Stitch.TransferStep.widen_core_iff
+    tier: Theorem
+    statement: >-
+      For an integer $n\ge 2$: ($0\le$ `weilForm n g` for every window $g$ of level $n+1$ with `poleMoment g = 0`) $\iff$ `PFLevel (n+1)`. The widening core at $n$ is photon-free positivity at level $n+1$.
+    source: "intake/raw/plans_2026-11-01/stitch/Stitch.lean (lines 1-1127, 1163-1199; namespaces RH.Stitch.B2, RH.Stitch.TransferStep) :: RH.Stitch.TransferStep.widen_core_iff @ 9c842bf (intake copy intake/raw/plans_2026-11-01/stitch/Stitch.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-widen-core-iff
+  - id: RH_Stitch_TransferStep_step_succ_of_widen_core
+    name: RH.Stitch.TransferStep.step_succ_of_widen_core
+    tier: Theorem
+    statement: >-
+      Assume the widening core: for every integer $n\ge 2$, `PFLevel n` gives $0\le$ `weilForm n g` on every window $g$ of level $n+1$ with `poleMoment g = 0`. Then for every integer $n\ge 2$, `PFLevel n` implies `PFLevel (n+1)`.
+    source: "intake/raw/plans_2026-11-01/stitch/WidenCore.lean (whole file; namespaces RH.Stitch.TransferStep, RH.Stitch) :: RH.Stitch.TransferStep.step_succ_of_widen_core @ 17f6482 (intake copy intake/raw/plans_2026-11-01/stitch/WidenCore.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-step-succ-of-widen-core
+  - id: RH_Stitch_TransferStep_transfer_step_of_widen_core
+    name: RH.Stitch.TransferStep.transfer_step_of_widen_core
+    tier: Theorem
+    statement: >-
+      Assume the widening core (as in `step_succ_of_widen_core`). Then the transfer step holds: for every real $x\ge 2$ with `PFLevel x` and every $y$ with $x\le y\le x+1$, `PFLevel y`.
+    source: "intake/raw/plans_2026-11-01/stitch/WidenCore.lean (whole file; namespaces RH.Stitch.TransferStep, RH.Stitch) :: RH.Stitch.TransferStep.transfer_step_of_widen_core @ 17f6482 (intake copy intake/raw/plans_2026-11-01/stitch/WidenCore.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-transfer-step-of-widen-core
+  - id: RH_Stitch_riemannHypothesis_of_widen_core
+    name: RH.Stitch.riemannHypothesis_of_widen_core
+    tier: Theorem
+    statement: >-
+      Assume the widening core: for every integer $n\ge 2$, `PFLevel n` gives $0\le$ `weilForm n g` on every window $g$ of level $n+1$ with `poleMoment g = 0`. Then Mathlib's `RiemannHypothesis` holds. (The base case $1<x\le 2$ is `photonFree_le_two`; the hypothesis is RH-strength, `widen_core_iff`.)
+    source: "intake/raw/plans_2026-11-01/stitch/WidenCore.lean (whole file; namespaces RH.Stitch.TransferStep, RH.Stitch) :: RH.Stitch.riemannHypothesis_of_widen_core @ 17f6482 (intake copy intake/raw/plans_2026-11-01/stitch/WidenCore.lean; unit 22)"
+    receipts: []
+    blueprint: thm:rh-stitch-riemannhypothesis-of-widen-core

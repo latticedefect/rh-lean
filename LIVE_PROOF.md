@@ -16,7 +16,27 @@ The target is Mathlib's `RiemannHypothesis` (docs/PROBLEM.md §1). The repositor
 sketch of that DAG: what stands, and what is planned below it, unit by unit. Every unit enters through Gate A
 (statements, blind read-back, Tom's merge) and Gate B (one generated solution per node, Tom's merge, `sealed/` tag).
 
-### 0.0′ Where it stands (2026-10-31, after units 14 and 15)
+### 0.0′ Where it stands (2026-10-31, after units 14 and 15; base case and stitch updated 2026-11-01, unit 22)
+
+**The base case is now `1 < x ≤ 2`, and RH ⟸ the integer widening step (unit 22, `node/unit22-stitch`, all pure trio).**
+Tom: "stitch to close Riemann with sorry and let a sonnet find it". Source: `intake/raw/plans_2026-11-01/stitch/`
+(`Stitch.lean` @ 9c842bf, `WidenCore.lean` @ 17f6482); plan `dag/plans/2026-11-01_unit22_stitch.md`.
+- **Base case to 2:** `RH.Stitch.B2.photonFree_le_two : ∀ x, 1 < x → x ≤ 2 → ∀ g, IsWindow x g → poleMoment g = 0 →
+  0 ≤ weilForm x g`. This replaces the 17/10 of unit 16 below. Method: the band method, with the Fourier mass in `(0, T]`
+  bounded by the top eigenvalue of the degree-2M Taylor kernel instead of its Hilbert–Schmidt norm. The bound is an exact
+  rational `LDLᵀ` certificate, recomputed in the kernel by `decide +kernel`. Grid `T = j/4`, `j ≤ 64`; final bathtub margin
+  `+10.22`. The endpoint lemmas `autocorr_endpoint_zero` and `primeComb_eq_zero_of_le_two` are sealed with it.
+- **RH-strength reductions sealed:**
+  - `RH.Stitch.riemannHypothesis_of_widen_core`, the sharpest: `(∀ n ≥ 2, PFLevel n → ∀ g, IsWindow (n+1) g →
+    poleMoment g = 0 → 0 ≤ weilForm n g) → RiemannHypothesis`. This is the stitched proof (`photonFree_le_two` +
+    `zeta_ne_zero_of_base_and_transfer` + `riemann_hypothesis_of_zeta_ne_zero`) with its one hole as a hypothesis.
+  - `TransferStep.widen_core_iff`: the core at `n` ⟺ `PFLevel (n+1)`, so the hypothesis is RH-strength and nothing weaker.
+  - `widen_core_of_step`: the real transfer step ⟹ the core.
+  - `step_succ_of_widen_core` and `transfer_step_of_widen_core`: the core ⟹ the transfer step.
+  - `weilForm_succ_eq` and `weilForm_succ_eq_of_vonMangoldt_zero`: the term `n + 1` vanishes on a level-`(n+1)` window, or
+    when `Λ(n+1) = 0`.
+- **The one hole:** `RH.Stitch.TransferStep.widen_core` (intake only, not frozen). For each integer `n ≥ 2`, photon-free
+  positivity at level `n` must give `weilForm n ≥ 0` on the wider level-`(n+1)` photon-free windows.
 
 **Counts (updated after unit 16).** 611 frozen statements; 605 sealed (605 `sealed/` tags); **6 open**: the four
 RH-strength ones below, plus Connes–Consani's published Theorems 7 and 11 (`RH.Thesis.CC.Skel.sonin_trace_identity` N1,
@@ -72,7 +92,9 @@ reaches ≈ 1.75 (fails at 1.8); x → 2 needs Connes–Consani's N1/N2 (`connes
 Receipt `lambda_min_hp` MIXED: 100 digits = 50 digits at N = 20 with the same deviation `2.57e−38`, so the floor of the
 `pontryagin_index` eigenvalues is the quadrature, not the precision; no resolved eigenvalue is negative.
 
-**Next.** (i) The concentration bound and `photonFree_base` extended to every `x < 2` (the band base's `hM` in Lean).
+**Next.** (i) Done 2026-11-01 (unit 22): `photonFree_le_two` covers all of `1 < x ≤ 2`. What remains is the integer widening
+core `widen_core`, which is RH-strength (see the top of this section). Original item: the concentration bound and
+`photonFree_base` extended to every `x < 2` (the band base's `hM` in Lean).
 (ii) The strip Cauchy–Schwarz and the first prime. SpherePacking (`intake/raw/thesis_rh/lean_rh_final/SpherePacking`,
 Mathlib v4.28) is ported slice by slice, not vendored; the base case needed none of it (Mathlib has `toSchwartzMap`).
 

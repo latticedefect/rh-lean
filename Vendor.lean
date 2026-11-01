@@ -1220,6 +1220,8 @@ import Vendor.Nov01.CMFrobFixed
 import Vendor.Nov01.EvenGround
 import Vendor.Nov01.LevelInvolution
 import Vendor.Nov01.PhotonSplit
+import Vendor.Nov01.Stitch
+import Vendor.Nov01.WidenCore
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd
