@@ -358,8 +358,9 @@ def stage_report(out, ctrl, md):
     for n in ns:
         trend.append(f"| {n} | " + " | ".join(f(F(get(rows, n, J, dhi), 'lam_m')) if get(rows, n, J, dhi) else "—" for J in Js) + " |")
     checks = []
-    for r in rows:
-        checks.append(max(abs(mp.mpf(r["E_lit"])), abs(mp.mpf(r["split_resid"])), abs(mp.mpf(r["identity_resid"])),
+    for r in rows:   # E_lit is nan when n+1 is not a prime power (log Lambda = log 0; the term is 0 by Lambda = 0)
+        lit = mp.mpf(r["E_lit"]); lit = mp.mpf(0) if mp.isnan(lit) else abs(lit)
+        checks.append(max(lit, abs(mp.mpf(r["split_resid"])), abs(mp.mpf(r["identity_resid"])),
                           abs(mp.mpf(r["g0_pole"])), abs(mp.mpf(r["h_pole"])), abs(mp.mpf(r["g0_norm"]) - 1)))
     chk = [f"Controls in every zeta row ({len(rows)} rows): max over rows of |E_lit|, split and identity residuals, "
            f"pole moments of g0 and h, |‖g0‖² − 1| = {mp.nstr(max(checks), 3)}."]
