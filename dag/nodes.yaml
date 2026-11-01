@@ -5450,3 +5450,51 @@ nodes:
     source: "intake/raw/plans_2026-11-01/cmfrob/CMFrobFixed.lean (whole file; namespace RH.Thesis.Ricci.CMFrob) :: RH.Thesis.Ricci.CMFrob.frobOnPlacesGeomLevel_fixed_Lam1 @ 536248b (intake copy intake/raw/plans_2026-11-01/cmfrob/CMFrobFixed.lean; unit 18)"
     receipts: []
     blueprint: thm:thesis-ricci-cmfrob-frobonplacesgeomlevel-fixed-lam1
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_isPerm
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_isPerm
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set: there are $\pi\in\mathrm{primeHeckeSet}(S,q')$ and a permutation $\sigma$ of the class set with $\sigma[x]=[x\pi]$ for every finite idele $x$, $\sigma^2=1$, and $M$ the permutation matrix of $\sigma$ over $\mathbb Z$.
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_isPerm @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-isperm
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_sq
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_sq
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): $M\cdot M=1$ over $\mathbb Z$ (the field T\_level\_sq of RH.BrandtTower, for the actual object).
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_sq @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-sq
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_mulVec_one
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): $M$ fixes the all-ones vector over $\mathbb Z$ (the field photon\_level of RH.BrandtTower, for the actual object).
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-mulvec-one
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_transpose
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_transpose
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set: $M^{\mathsf T}=M$.
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_transpose @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-transpose
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_sq_complex
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_sq_complex
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): the $\mathbb C$-cast of $M$ squares to $1$ (T\_level\_sq).
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_sq_complex @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-sq-complex
+  - id: RH_Thesis_Ricci_LevelInv_levelHecke_mulVec_one_complex
+    name: RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one_complex
+    tier: Theorem
+    statement: >-
+      For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): the $\mathbb C$-cast of $M$ fixes the all-ones vector (photon\_level).
+    source: "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean (whole file; namespace RH.Thesis.Ricci.LevelInv) :: RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one_complex @ 6f42937 (intake copy intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean; unit 19)"
+    receipts: []
+    blueprint: thm:thesis-ricci-levelinv-levelhecke-mulvec-one-complex

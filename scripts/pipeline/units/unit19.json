@@ -1,0 +1,32 @@
+{
+ "unit": "unit19",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Coordinator 2026-11-01 (Tom, relayed: \"lets do it up\"): the level-involution facts for Anthropic FLT's quaternion class sets, the actual-object versions of RH.BrandtTower's fields T_level_sq and photon_level. One module Plans.Nov01.LevelInvolution = levelinv/LevelInvolution.lean whole (no preamble), importing only the vendored FLT theorem IsEichlerOrder.exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt. Six nodes: at the ramified prime q' of a definite algebra, for an Eichler order S, classSetHeckeMatrix (finiteIdeleStabilizer S) (primeHeckeSet S q') is the permutation matrix of the involution [x] -> [x pi] (levelHecke_isPerm), squares to 1 (levelHecke_sq), fixes the all-ones vector (levelHecke_mulVec_one), is symmetric (levelHecke_transpose), and the C-cast versions of the square and the photon (levelHecke_sq_complex, levelHecke_mulVec_one_complex); Fintype/DecidableEq of the class set are hypotheses where matrix products need them. No J1 promotions (the three lemmas classSetShift_mk_of_normalizes, mul_finiteIdeleDiagonal_natCast_comm, classSetShift_involutive_of_sq are reached only by levelHecke_isPerm). No new definitions. Sealed in one pass (Tom's standing words for statements proved verbatim from compiled sources: \"just jam it in there\", \"why the fucking readback\"): no blind read-back, no stop between Gate A and Gate B.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.LevelInvolution",
+   "file": "levelinv/LevelInvolution.lean",
+   "plan": "intake/raw/plans_2026-11-01/levelinv/LevelInvolution.lean",
+   "plan_commit": "6f42937",
+   "section": "(whole file; namespace RH.Thesis.Ricci.LevelInv)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_isPerm", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_isPerm"},
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_sq", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_sq"},
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one"},
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_transpose", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_transpose"},
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_sq_complex", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_sq_complex"},
+  {"module": "Plans.Nov01.LevelInvolution", "src": "RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one_complex", "rh": "RH.Thesis.Ricci.LevelInv.levelHecke_mulVec_one_complex"}
+ ]
+}
