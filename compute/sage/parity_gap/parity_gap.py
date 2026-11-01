@@ -9,7 +9,8 @@ primes: -2 sum_{n<=x} Lambda(n) n^{-1/2} f(log n).  In u = w/a, v = y/a: f_ij(av
   F_ij(v) = int_{-1}^{1-v} p_i(u) p_j(u+v) du  (exact over QQ; F_ij(v) = F_ij(0) + v q_ij(v), q stored centred in s = v-1).
 
 Usage (from the repository root, `sage -python`):
-  parity_gap.py polys <JMAX> <cache.json>                     exact autocorrelation polynomials (Sage, parallel)
+  parity_gap.py polys <JMAX> <cache.json> [edge2|legendre]    exact autocorrelation polynomials (Sage, parallel)
+  parity_gap.py extras <cache.json> <out.jsonl> <J,..> <dps,..> <N> [x,..]  addendum P4/P5 quantities
   parity_gap.py run <cache.json> <out.jsonl> <J,..> <dps,..> <N> [x,..]   high-precision eigen-data (mpmath, parallel)
   parity_gap.py report <out.jsonl> <RESULTS_tables.md>       tables + registered verdict rule
 """
@@ -23,19 +24,20 @@ NPROC = 14
 
 # ---------------------------------------------------------------- stage 1: exact polynomials (Sage)
 _SAGE = {}
-def _sage_init(jmax):
+def _sage_init(jmax, basis="edge2"):
     from sage.all import QQ, PolynomialRing
     R = PolynomialRing(QQ, 'u'); u = R.gen()
     B = PolynomialRing(QQ, ['U', 'V']); U, V = B.gens()
     T = PolynomialRing(QQ, 's'); s = T.gen()
     P = [R(1), u]
     for n in range(2, 2 * jmax + 2): P.append(((2 * n - 1) * u * P[-1] - (n - 1) * P[-2]) / n)
-    p = [(1 - u ** 2) ** 2 * P[n] for n in range(2 * jmax + 2)]
+    edge = (1 - u ** 2) ** 2 if basis == "edge2" else R(1)   # addendum P5: basis "legendre" = plain P_n(w/a)
+    p = [edge * P[n] for n in range(2 * jmax + 2)]
     _SAGE.update(U=U, V=V, T=T, s=s, p=p)
 
 def _pair(task):
-    jmax, n_i, n_j = task
-    if not _SAGE: _sage_init(jmax)
+    jmax, n_i, n_j, basis = task
+    if not _SAGE: _sage_init(jmax, basis)
     U, V, T, s, p = _SAGE['U'], _SAGE['V'], _SAGE['T'], _SAGE['s'], _SAGE['p']
     h = p[n_i](U) * p[n_j](U + V)
     H = h.integral(U)
@@ -47,8 +49,8 @@ def _pair(task):
     qc = q(s + 1)                                            # centred: q as a polynomial in s = v - 1
     return (n_i, n_j, str(f0), [str(c) for c in qc.list()])
 
-def stage_polys(jmax, cache):
-    tasks = [(jmax, 2 * i + par, 2 * j + par) for par in (0, 1) for i in range(jmax) for j in range(i, jmax)]
+def stage_polys(jmax, cache, basis="edge2"):
+    tasks = [(jmax, 2 * i + par, 2 * j + par, basis) for par in (0, 1) for i in range(jmax) for j in range(i, jmax)]
     tasks.sort(key=lambda t: -(t[1] + t[2]))
     out = {}
     t0 = time.time()
@@ -56,7 +58,7 @@ def stage_polys(jmax, cache):
         for k, (ni, nj, f0, qc) in enumerate(pool.imap_unordered(_pair, tasks, chunksize=2)):
             out[f"{ni},{nj}"] = [f0, qc]
             if k % 200 == 0: print(f"polys {k}/{len(tasks)} {time.time() - t0:.0f}s", flush=True)
-    json.dump({"jmax": jmax, "pairs": out}, open(cache, "w"))
+    json.dump({"jmax": jmax, "basis": basis, "pairs": out}, open(cache, "w"))
     print(f"polys done: {len(out)} pairs, {time.time() - t0:.0f}s", flush=True)
 
 # ---------------------------------------------------------------- stage 2: eigen-data (mpmath)
@@ -64,6 +66,7 @@ _CACHE = {}
 def _load(cache):
     if 'pairs' not in _CACHE:
         d = json.load(open(cache))
+        _CACHE['basis'] = d.get('basis', 'edge2')
         _CACHE['pairs'] = {k: (Fraction(v[0]), [Fraction(c) for c in v[1]]) for k, v in d['pairs'].items()}
     return _CACHE['pairs']
 
@@ -100,7 +103,8 @@ def frac(mp, q): return mp.mpf(q.numerator) / q.denominator
 def _point(task):
     import mpmath
     mp = mpmath
-    cache, xs, J, dps, N = task
+    cache, xs, J, dps, N = task[:5]
+    extras = len(task) > 5          # addendum P4 (proposal.md): extra recorded quantities, no sign tests
     pairs = _load(cache)
     mp.mp.dps = dps
     t0 = time.time()
@@ -141,7 +145,7 @@ def _point(task):
         # pole moments: a * int_{-1}^{1} p_n(u) cosh/sinh(a u / 2) du
         mom = [mp.mpf(0)] * J
         for u, w in nodes:
-            P = legendre_vals(mp, u, ns[-1]); e = (1 - u ** 2) ** 2
+            P = legendre_vals(mp, u, ns[-1]); e = (1 - u ** 2) ** 2 if _CACHE['basis'] == "edge2" else 1
             h = mp.cosh(a * u / 2) if par == 0 else mp.sinh(a * u / 2)
             for i in range(J): mom[i] += w * e * P[ns[i]] * h
         mom = [a * t for t in mom]
@@ -164,11 +168,61 @@ def _point(task):
         res[tag] = [mp.nstr(t, 30) for t in EA[:4]]
         res[tag + "_A0"] = [mp.nstr(t, 30) for t in E0[:4]]
         res[tag + "_rank1_norm"] = mp.nstr(rk, 30)
-        if par == 0:
+        if extras:
+            res.update(p4(mp, A0, mom, Li, par, EA))
+        elif par == 0:
             res["sign_A0_even0"] = sign_test(mp, c0, ns)
             res["sign_A_even0"] = sign_test(mp, cA, ns)
     res["wall_s"] = round(time.time() - t0, 1)
     return res
+
+def p4(mp, A0, mom, Li, par, EA):
+    """Addendum P4: A0 spectra, photon resolvent, overlap, Weinstein-Aronszajn check (even), secular-function zeros."""
+    J = A0.rows
+    B0 = Li * A0 * Li.T; B0 = (B0 + B0.T) / 2
+    E, Q = mp.eigsy(B0)
+    order = sorted(range(J), key=lambda k: E[k])
+    mu = [E[k] for k in order]
+    b = Li * mp.matrix(mom)                                   # photon vector in G-orthonormal coordinates
+    ov = [mp.fsum(Q[i, k] * b[i] for i in range(J)) for k in order]   # c^T phi_k (G-normalised phi_k)
+    w = [o ** 2 for o in ov]
+    nb2 = mp.fsum(b[i] ** 2 for i in range(J))                # c^T G^-1 c
+    nneg = sum(1 for m in mu if m < 0)
+    R = mp.fsum(wk / mk for wk, mk in zip(w, mu))
+    sg = 1 if par == 0 else -1
+    F = lambda lam: 1 + sg * 2 * mp.fsum(wk / (mk - lam) for wk, mk in zip(w, mu))
+    if par == 0: lo, hi = mu[0], mu[1]                        # F+ increases from -inf to +inf on (mu0, mu1)
+    else: lo, hi = mu[0] - 2 * nb2 - 1, mu[0]                 # F- decreases from >0 to -inf on (.., mu0)
+    for _ in range(4 * mp.mp.prec):
+        mid = (lo + hi) / 2
+        if mid == lo or mid == hi: break
+        if (F(mid) < 0) == (par == 0): lo = mid
+        else: hi = mid
+    z = (lo + hi) / 2
+    t = "even" if par == 0 else "odd"
+    out = {f"p4_{t}_mu": [mp.nstr(m, 30) for m in mu[:3]], f"p4_{t}_R": mp.nstr(R, 30),
+           f"p4_{t}_overlap": mp.nstr(abs(ov[0]), 30), f"p4_{t}_overlap_cos": mp.nstr(abs(ov[0]) / mp.sqrt(nb2), 30),
+           f"p4_{t}_secular_zero": mp.nstr(z, 30), f"p4_{t}_secular_vs_eig_rel": mp.nstr(abs(z - EA[0]) / abs(EA[0]), 5),
+           f"p4_{t}_F_at_eig": mp.nstr(F(EA[0]), 5), f"p4_{t}_nneg_A0": nneg,
+           f"p4_{t}_one_plus_2R": mp.nstr(1 + sg * 2 * R, 30)}
+    if par == 0:
+        # direct minimum of A0 on {x : c^T x = 0}: Householder basis of b-perp in orthonormal coordinates
+        v = b.copy(); v[0] += mp.sign(b[0]) * mp.sqrt(nb2)
+        vv = mp.fsum(v[i] ** 2 for i in range(J))
+        H = mp.eye(J) - 2 * (v * v.T) / vv
+        C = H * B0 * H
+        Csub = mp.matrix(J - 1, J - 1)
+        for i in range(1, J):
+            for j in range(1, J): Csub[i - 1, j - 1] = C[i, j]
+        Csub = (Csub + Csub.T) / 2
+        cmin = min(mp.eigsy(Csub, eigvals_only=True))
+        pred = mu[1] >= 0 and (mu[0] >= 0 or R <= 0)
+        out.update({"p4_constrained_min": mp.nstr(cmin, 30), "p4_wa_predicts_nonneg": bool(pred),
+                    "p4_direct_nonneg": bool(cmin >= 0), "p4_wa_agrees": bool(pred == (cmin >= 0)),
+                    # determinant lemma: det(A) = det(A0)(1 + 2R+); with exactly one negative mu, A >= 0 <=> 1 + 2R+ <= 0
+                    "p4_detlemma_applies": nneg == 1,
+                    "p4_detlemma_agrees": bool((EA[0] >= 0) == (1 + 2 * R <= 0)) if nneg == 1 else None})
+    return out
 
 def sign_test(mp, c, ns, npts=4001):
     """g(w)/(1-u^2)^2 = sum c_i P_{n_i}(u) on a 4001-point grid of [-1,1]: sign changes and min/max ratio."""
@@ -195,6 +249,18 @@ def stage_run(cache, out, Js, dpss, N, xs):
                   f"even {float(r['even'][0]):+.4e} {float(r['even'][1]):+.4e} | odd {float(r['odd'][0]):+.4e} "
                   f"{float(r['odd'][1]):+.4e} | A0 e {float(r['even_A0'][0]):+.4e} o {float(r['odd_A0'][0]):+.4e} "
                   f"| signA0 {r['sign_A0_even0']['sign_changes']} ({r['wall_s']}s)", flush=True)
+
+def stage_extras(cache, out, Js, dpss, N, xs):
+    tasks = [(cache, x, J, d, N, "p4") for d in dpss for J in Js for x in xs]
+    tasks.sort(key=lambda t: -(t[2] ** 2 * t[3]))
+    t0 = time.time()
+    with get_context('spawn').Pool(NPROC) as pool, open(out, "a") as f:
+        for r in pool.imap_unordered(_point, tasks):
+            f.write(json.dumps(r) + "\n"); f.flush()
+            print(f"[{time.time() - t0:6.0f}s] x={r['x']:>5} J={r['J']} dps={r['dps']} mu0 {float(r['p4_even_mu'][0]):+.4e} "
+                  f"mu1 {float(r['p4_even_mu'][1]):+.4e} R+ {float(r['p4_even_R']):+.4e} R- {float(r['p4_odd_R']):+.4e} "
+                  f"cmin {float(r['p4_constrained_min']):+.4e} WA {r['p4_wa_agrees']} sec {r['p4_even_secular_vs_eig_rel']} "
+                  f"{r['p4_odd_secular_vs_eig_rel']} ({r['wall_s']}s)", flush=True)
 
 # ---------------------------------------------------------------- stage 3: report
 def stage_report(out, md):
@@ -272,11 +338,48 @@ def stage_report(out, md):
     open(md, "w").write("\n".join(head + lines) + "\n")
     print("\n".join(head + lines))
 
+def stage_p4report(p4file, mainfile, md):
+    """Addendum P4/P5 table: J = 40, dps 150 values; J 30 -> 40 changes; checks over every (J, dps) run."""
+    import mpmath as mp
+    mp.mp.dps = 60
+    rows = [json.loads(l) for l in open(p4file)]; main = [json.loads(l) for l in open(mainfile)]
+    key = lambda r: (r["x"], r["J"], r["dps"])
+    M = {key(r): r for r in main}
+    mism = [key(r) for r in rows if any(r[k] != M[key(r)][k] for k in ("even", "odd", "even_A0", "odd_A0"))]
+    g = lambda x, J, d: [r for r in rows if key(r) == (x, J, d)][0]
+    rel = lambda u, v: abs(mp.mpf(u) - mp.mpf(v)) / abs(mp.mpf(u))
+    out = [f"Main eigenvalues recomputed in the extras stage differ from {os.path.basename(mainfile)} in "
+           f"{len(mism)} of {len(rows)} rows (digit-for-digit comparison).", "",
+           "| x | A₀ even μ₀ | A₀ even μ₁ | A₀ odd μ₀ | #neg (e, o) | R₊ | 1 + 2R₊ | R₋ | 1 − 2R₋ | ⟨φ₀,c⟩ | cos(φ₀,c) | "
+           "min A₀ on c⊥ | WA pred / direct | det-lemma | F₊ zero vs even₀ | F₋ zero vs odd₀ | rel ΔJ R₊ | rel ΔJ min c⊥ | "
+           "WA, det-lemma agree (runs) |", "|" + "---|" * 19]
+    for x in XGRID:
+        try: H = g(x, 40, 150); L = g(x, 30, 150)
+        except IndexError: continue
+        runs = [r for r in rows if r["x"] == x]
+        wa = sum(r["p4_wa_agrees"] for r in runs); dl = sum(1 for r in runs if r["p4_detlemma_agrees"] is True)
+        dla = sum(1 for r in runs if r["p4_detlemma_applies"])
+        n = lambda v, k=4: mp.nstr(mp.mpf(v), k)
+        out.append(f"| {x} | {n(H['p4_even_mu'][0])} | {n(H['p4_even_mu'][1])} | {n(H['p4_odd_mu'][0])} | "
+                   f"{H['p4_even_nneg_A0']}, {H['p4_odd_nneg_A0']} | {n(H['p4_even_R'])} | {n(H['p4_even_one_plus_2R'])} | "
+                   f"{n(H['p4_odd_R'])} | {n(H['p4_odd_one_plus_2R'])} | {n(H['p4_even_overlap'])} | "
+                   f"{n(H['p4_even_overlap_cos'], 6)} | {n(H['p4_constrained_min'])} | "
+                   f"{'≥0' if H['p4_wa_predicts_nonneg'] else '<0'} / {'≥0' if H['p4_direct_nonneg'] else '<0'} | "
+                   f"{H['p4_detlemma_agrees']} | {n(H['p4_even_secular_vs_eig_rel'], 2)} | "
+                   f"{n(H['p4_odd_secular_vs_eig_rel'], 2)} | {n(rel(H['p4_even_R'], L['p4_even_R']), 2)} | "
+                   f"{n(rel(H['p4_constrained_min'], L['p4_constrained_min']), 2)} | {wa}/{len(runs)}, {dl}/{dla} |")
+    open(md, "w").write("\n".join(out) + "\n"); print("\n".join(out))
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "polys": stage_polys(int(sys.argv[2]), sys.argv[3])
+    if cmd == "polys": stage_polys(int(sys.argv[2]), sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "edge2")
     elif cmd == "run":
         xs = sys.argv[7].split(",") if len(sys.argv) > 7 else XGRID
         stage_run(sys.argv[2], sys.argv[3], [int(t) for t in sys.argv[4].split(",")],
                   [int(t) for t in sys.argv[5].split(",")], int(sys.argv[6]), xs)
     elif cmd == "report": stage_report(sys.argv[2], sys.argv[3])
+    elif cmd == "p4report": stage_p4report(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif cmd == "extras":   # addendum P4: parity_gap.py extras <cache.json> <out.jsonl> <J,..> <dps,..> <N> [x,..]
+        xs = sys.argv[7].split(",") if len(sys.argv) > 7 else XGRID
+        stage_extras(sys.argv[2], sys.argv[3], [int(t) for t in sys.argv[4].split(",")],
+                     [int(t) for t in sys.argv[5].split(",")], int(sys.argv[6]), xs)

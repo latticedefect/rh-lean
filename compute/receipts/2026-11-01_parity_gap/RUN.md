@@ -38,3 +38,23 @@ Before the main run, a probe at dps 100, J = 20/30/40, x = 3.5, 4.5, 6, 8, 10 (s
 
 Wall clock: proposal 08:30; main run 08:32:06 – 08:33:38 EST (92 s); quadrature check 08:34:21 – 08:34:31. Cap 2 h.
 Nothing was shrunk. Log: `log.txt`.
+
+## Addenda P4 / P5 (same day)
+Registered: P4 in commit 6cb9223d (08:38), P5 in commit c7e75967 (08:40; its text says "~08:45", the commit time is 08:40).
+Script changes after the main run, computation path for the main quantities untouched: a `basis` switch (edge2 |
+legendre, carried in the cache file), the `extras` stage (`p4()`), and the `p4report` stage. The extras stage recomputes
+the main eigenvalues; they equal `parity_gap.jsonl` / `parity_gap_legendre.jsonl` digit for digit in all 372 rows.
+Script sha256 at the addendum runs `96b63812…2ded09`; at this commit `92efb83c…e232faa` (only `p4report` added after).
+
+    sage -python compute/sage/parity_gap/parity_gap.py polys 40 <scratch>/cacheL40.json legendre                    # 32 s
+    sage -python compute/sage/parity_gap/parity_gap.py extras <scratch>/cache40.json  compute/receipts/2026-11-01_parity_gap/data/p4_edge2.jsonl 20,30,40 100,150 200
+    sage -python compute/sage/parity_gap/parity_gap.py run    <scratch>/cacheL40.json compute/receipts/2026-11-01_parity_gap/data/parity_gap_legendre.jsonl 20,30,40 100,150 200
+    sage -python compute/sage/parity_gap/parity_gap.py extras <scratch>/cacheL40.json compute/receipts/2026-11-01_parity_gap/data/p4_legendre.jsonl 20,30,40 100,150 200
+    sage -python compute/sage/parity_gap/parity_gap.py run    <scratch>/cacheL40.json compute/receipts/2026-11-01_parity_gap/data/quadcheck_legendre_N300.jsonl 40 150 300 1.05,3,5,8,10
+    sage -python compute/sage/parity_gap/parity_gap.py report   .../data/parity_gap_legendre.jsonl .../data/tables_legendre.md
+    sage -python compute/sage/parity_gap/parity_gap.py p4report .../data/p4_edge2.jsonl .../data/parity_gap.jsonl .../data/tables_p4_edge2.md
+    sage -python compute/sage/parity_gap/parity_gap.py p4report .../data/p4_legendre.jsonl .../data/parity_gap_legendre.jsonl .../data/tables_p4_legendre.md
+
+Wall clock 08:40:53 – 08:45:36 EST (all five, appended to `log.txt`). Before P5, the P4 code was smoke-tested at J = 10,
+dps 40, x = 1.5, 4.5 (scratch, disclosed in the addendum). N = 300 equals N = 200 on the plain basis too (5 x, 30 digits).
+Not in git: `cacheL40.json` (9.6 MB) sha256 `dc5cccce1fe8f8fcdc0bc731bfe682743d5f42d7bf5946ed490d0f509e232faa`.
