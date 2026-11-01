@@ -82,9 +82,9 @@ def flow_on(Tn):
 
 
 def run_level(p):
-    from sage.all import SupersingularModule, BrandtModule, DiGraph, Matrix, QQ
+    from sage.all import SupersingularModule, BrandtModule, DiGraph, Matrix, QQ, Integer
     tl = time.time()
-    S = SupersingularModule(p)
+    S = SupersingularModule(Integer(p))
     T = S.hecke_matrix(2)
     n = T.nrows()
     sp = S.supersingular_points()
