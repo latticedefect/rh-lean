@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_A5_nonempty_mulEquiv_alternatingGroup_five
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -24,7 +26,7 @@ open Matrix
 
 @[blueprint "thm:rh-cfsg-a5-nonempty-mulequiv-alternatinggroup-five"]
 theorem nonempty_mulEquiv_alternatingGroup_five {G : Type*} [Group G] [Finite G]
-    [IsSimpleGroup G] (hG : Nat.card G = 60) : Nonempty (G ≃* alternatingGroup (Fin 5)) := by sorry
+    [IsSimpleGroup G] (hG : Nat.card G = 60) : Nonempty (G ≃* alternatingGroup (Fin 5)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_A5_nonempty_mulEquiv_alternatingGroup_five.solution
 
 end
 

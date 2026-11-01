@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_PSL2Line_permHom_apply
 import Definitions.Def_RH_CFSG_PSL2Line
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Action.Defs
@@ -35,7 +37,7 @@ variable {N : ℕ}
 @[blueprint "thm:rh-cfsg-psl2line-permhom-apply"]
 theorem permHom_apply (E : Fin N ≃ Projectivization F (Fin 2 → F))
     (g : Matrix.ProjectiveSpecialLinearGroup (Fin 2) F) (i : Fin N) :
-    E (permHom E g i) = g • E i := by sorry
+    E (permHom E g i) = g • E i := by p2m_exact_reverting @P2MW.S_RH_CFSG_PSL2Line_permHom_apply.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_PSL2Line_psl2_equiv_closure
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Action.Defs
 import Mathlib.Algebra.Group.Defs
@@ -43,7 +45,7 @@ theorem psl2_equiv_closure [Finite F] (E : Fin N ≃ Projectivization F (Fin 2 �
     (ha : ∀ i, E (pa i) = a • E i) (hb : ∀ i, E (pb i) = b • E i)
     (P : Subgroup (Equiv.Perm (Fin N))) (hP : P = Subgroup.closure {pa, pb})
     (hcard : Nat.card P = Nat.card (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F)) :
-    Nonempty (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F ≃* P) := by sorry
+    Nonempty (Matrix.ProjectiveSpecialLinearGroup (Fin 2) F ≃* P) := by p2m_exact_reverting @P2MW.S_RH_CFSG_PSL2Line_psl2_equiv_closure.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Wiring_finrank_torsion_eq_two
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_RH_Wiring_GaloisRep
 import Mathlib.Algebra.Algebra.Defs
@@ -37,7 +39,7 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] [IsAlgC
 
 /-- **`E[ℓ] ≅ 𝔽_ℓ²`** over an algebraically closed `K` in which `ℓ ≠ 0` (FLT's `card E[ℓ] = ℓ²`, as a rank). -/
 @[blueprint "thm:rh-wiring-finrank-torsion-eq-two"]
-theorem finrank_torsion_eq_two (hℓ : (ℓ : K) ≠ 0) : Module.finrank (ZMod ℓ) (EllTors W K ℓ) = 2 := by sorry
+theorem finrank_torsion_eq_two (hℓ : (ℓ : K) ≠ 0) : Module.finrank (ZMod ℓ) (EllTors W K ℓ) = 2 := by p2m_exact_reverting @P2MW.S_RH_Wiring_finrank_torsion_eq_two.solution
 
 end
 

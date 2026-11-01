@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_CMOrders_jA_eq
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Quaternion
@@ -18,7 +20,7 @@ open _root_.QuaternionAlgebra
 
 /-- `j = −e₀ + 2 e₁ + 2 e₂ − 3 e₃`. -/
 @[blueprint "thm:thesis-ricci-cmorders-ja-eq"]
-theorem jA_eq (m : ℤ) : jA m = (-1 : ℤ) • e0 m + (2 : ℤ) • e1 m + (2 : ℤ) • e2 m + (-3 : ℤ) • e3 m := by sorry
+theorem jA_eq (m : ℤ) : jA m = (-1 : ℤ) • e0 m + (2 : ℤ) • e1 m + (2 : ℤ) • e2 m + (-3 : ℤ) • e3 m := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_CMOrders_jA_eq.solution
 
 end
 

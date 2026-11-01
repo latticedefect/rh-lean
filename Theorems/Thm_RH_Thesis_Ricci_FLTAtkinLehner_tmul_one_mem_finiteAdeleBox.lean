@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Field.Rat
@@ -35,7 +37,7 @@ open scoped TensorProduct
 open IsDedekindDomain NumberField in
 @[blueprint "thm:thesis-ricci-fltatkinlehner-tmul-one-mem-finiteadelebox"]
 theorem tmul_one_mem_finiteAdeleBox {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ := by sorry
+    z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_tmul_one_mem_finiteAdeleBox.solution
 
 end
 

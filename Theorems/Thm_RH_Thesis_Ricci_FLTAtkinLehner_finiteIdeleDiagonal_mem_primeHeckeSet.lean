@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_finiteIdeleDiagonal_mem_primeHeckeSet
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_Submodule_FiniteAdeleBox
@@ -46,7 +48,7 @@ hold in `B`:  `u ∈ Λ`, `p u⁻¹ ∈ Λ`, `u⁻¹ ∉ Λ`, `p⁻¹ u ∉ Λ` 
 theorem finiteIdeleDiagonal_mem_primeHeckeSet {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (p : ℕ)
     (u : (ℍ[ℚ, a, b])ˣ) (h1 : (u : ℍ[ℚ, a, b]) ∈ Λ) (h2 : (p : ℚ) • ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∈ Λ)
     (h3 : ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∉ Λ) (h4 : (p : ℚ)⁻¹ • (u : ℍ[ℚ, a, b]) ∉ Λ) :
-    Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] u ∈ primeHeckeSet Λ p := by sorry
+    Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] u ∈ primeHeckeSet Λ p := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_finiteIdeleDiagonal_mem_primeHeckeSet.solution
 
 end
 

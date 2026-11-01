@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_Glauberman_Dickson_huppert_II_8_17_b_order_twelve_four_sylow_three
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -25,7 +27,7 @@ universe u
 theorem huppert_II_8_17_b_order_twelve_four_sylow_three
     {G : Type u} [Group G] [Finite G]
     (hGcard : Nat.card G = 12) (hSylow : Nat.card (Sylow 3 G) = 4) :
-    Nonempty (G ≃* alternatingGroup (Fin 4)) := by sorry
+    Nonempty (G ≃* alternatingGroup (Fin 4)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_Glauberman_Dickson_huppert_II_8_17_b_order_twelve_four_sylow_three.solution
 
 end
 

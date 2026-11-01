@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Wiring_torsionGaloisRep_mulVec
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_RH_Wiring_GaloisRep
 import Mathlib.Algebra.Algebra.Defs
@@ -53,7 +55,7 @@ variable (W : WeierstrassCurve F) (ℓ : ℕ)
 theorem torsionGaloisRep_mulVec (b : Module.Basis (Fin 2) (ZMod ℓ) (EllTors W K ℓ)) (σ : K ≃ₐ[F] K)
     (x : EllTors W K ℓ) :
     ((torsionGaloisRep W ℓ b σ : GL (Fin 2) (ZMod ℓ)) : Matrix (Fin 2) (Fin 2) (ZMod ℓ)).mulVec (b.repr x) =
-      b.repr (σ • x) := by sorry
+      b.repr (σ • x) := by p2m_exact_reverting @P2MW.S_RH_Wiring_torsionGaloisRep_mulVec.solution
 
 end
 

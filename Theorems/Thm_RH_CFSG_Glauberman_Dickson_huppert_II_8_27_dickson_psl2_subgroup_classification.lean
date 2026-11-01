@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_Glauberman_Dickson_huppert_II_8_27_dickson_psl2_subgroup_classification
 import Definitions.Def_RH_CFSG_Dickson
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -73,7 +75,7 @@ theorem huppert_II_8_27_dickson_psl2_subgroup_classification
       (∃ m : ℕ, m ≠ 0 ∧ m ∣ f ∧
         Nonempty (H ≃* PSL2MatrixGroup (GaloisField p m))) ∨
       (∃ m : ℕ, m ≠ 0 ∧ 2 * m ∣ f ∧
-        Nonempty (H ≃* Matrix.ProjGenLinGroup (Fin 2) (GaloisField p m))) := by sorry
+        Nonempty (H ≃* Matrix.ProjGenLinGroup (Fin 2) (GaloisField p m))) := by p2m_exact_reverting @P2MW.S_RH_CFSG_Glauberman_Dickson_huppert_II_8_27_dickson_psl2_subgroup_classification.solution
 
 end
 

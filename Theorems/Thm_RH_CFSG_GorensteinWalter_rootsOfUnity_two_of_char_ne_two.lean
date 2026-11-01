@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_GorensteinWalter_rootsOfUnity_two_of_char_ne_two
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.Subgroup.Defs
@@ -30,7 +32,7 @@ of one are exactly `1` and `-1`. -/
 @[blueprint "thm:rh-cfsg-gorensteinwalter-rootsofunity-two-of-char-ne-two"]
 theorem rootsOfUnity_two_of_char_ne_two
     (K : Type*) [Field K] [Finite K] (hchar : (2 : K) ≠ 0) :
-    Nat.card (rootsOfUnity 2 K) = 2 := by sorry
+    Nat.card (rootsOfUnity 2 K) = 2 := by p2m_exact_reverting @P2MW.S_RH_CFSG_GorensteinWalter_rootsOfUnity_two_of_char_ne_two.solution
 
 end
 

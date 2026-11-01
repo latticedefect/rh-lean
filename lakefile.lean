@@ -28,6 +28,12 @@ lean_lib «P2M» where
 lean_lib «Certificates» where
   globs := #[.andSubmodules `Certificates]
 
+/-- Vendored source modules (Tom 2026-11-01: "yeah please here"): each plan module laid out at Gate A, compiled once,
+minus the declarations frozen in Definitions/; a Solution may import it and point at the compiled theorem
+(scripts/pipeline/vendor.py). -/
+lean_lib «Vendor» where
+  globs := #[.andSubmodules `Vendor]
+
 lean_lib «Definitions» where
   globs := #[.andSubmodules `Definitions]
 

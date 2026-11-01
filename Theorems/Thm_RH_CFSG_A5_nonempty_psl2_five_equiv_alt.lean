@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_A5_nonempty_psl2_five_equiv_alt
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -27,7 +29,7 @@ open Matrix
 @[blueprint "thm:rh-cfsg-a5-nonempty-psl2-five-equiv-alt"]
 theorem nonempty_psl2_five_equiv_alt :
     Nonempty (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 5) ≃*
-      alternatingGroup (Fin 5)) := by sorry
+      alternatingGroup (Fin 5)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_A5_nonempty_psl2_five_equiv_alt.solution
 
 end
 

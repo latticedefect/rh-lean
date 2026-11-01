@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_CMOrders_jA_mem
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Mathlib.Algebra.Quaternion
 
@@ -13,7 +15,7 @@ open scoped Quaternion
 open _root_.QuaternionAlgebra
 
 @[blueprint "thm:thesis-ricci-cmorders-ja-mem"]
-theorem jA_mem (m : ℤ) : memO0 (jA m) := by sorry
+theorem jA_mem (m : ℤ) : memO0 (jA m) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_CMOrders_jA_mem.solution
 
 end
 

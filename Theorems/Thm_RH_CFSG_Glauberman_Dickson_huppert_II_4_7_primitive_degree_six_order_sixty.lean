@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_Glauberman_Dickson_huppert_II_4_7_primitive_degree_six_order_sixty
 import Mathlib.Algebra.Group.Action.Defs
 import Mathlib.Algebra.Group.Action.Faithful
 import Mathlib.Algebra.Group.Defs
@@ -34,7 +36,7 @@ theorem huppert_II_4_7_primitive_degree_six_order_sixty
     [FaithfulSMul G Ω]
     (hprimitive : MulAction.IsPreprimitive G Ω)
     (hΩcard : Nat.card Ω = 6) (hGcard : Nat.card G = 60) :
-    Nonempty (G ≃* alternatingGroup (Fin 5)) := by sorry
+    Nonempty (G ≃* alternatingGroup (Fin 5)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_Glauberman_Dickson_huppert_II_4_7_primitive_degree_six_order_sixty.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_inner_fixed_odd
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Group.Defs
@@ -24,7 +26,7 @@ section
 @[blueprint "thm:thesis-ricci-inner-fixed-odd"]
 theorem inner_fixed_odd {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     (W : E →ₗ[𝕜] E) (hW : ∀ x y, inner 𝕜 (W x) y = inner 𝕜 x (W y)) {x u : E} (hx : W x = x) (hu : W u = -u) :
-    inner 𝕜 x u = (0 : 𝕜) := by sorry
+    inner 𝕜 x u = (0 : 𝕜) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_inner_fixed_odd.solution
 
 end
 

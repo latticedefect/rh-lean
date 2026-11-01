@@ -1,0 +1,87 @@
+-- VENDORED from intake/raw/plans_2026-10-31/cfsg/A5.lean@4cc612c (namespace RH.CFSG.A5; lines 1-11, 42-47, 457-501, 688-703, 708: the copies of Dickson.lean declarations left out): the module laid out at Gate A as Plans.Oct31.A5, minus the
+-- declarations frozen in [], namespaces {'CFSG': 'RH.CFSG'} applied, node theorems renamed `_vendored`.
+-- Generator: scripts/pipeline/vendor.py unit17. Do not edit; regenerate.
+import Vendor.Oct31.Dickson
+import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Algebra.CharP.CharAndCard
+import Mathlib.GroupTheory.Sylow
+import Mathlib.GroupTheory.Transfer
+import Mathlib.GroupTheory.GroupAction.Primitive
+import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+import Mathlib.LinearAlgebra.Projectivization.PSL.PSL2
+import Definitions.Def_RH_CFSG_Dickson
+import Definitions.Def_RH_Wiring
+
+namespace RH.CFSG.A5
+
+universe u
+
+open Matrix
+open RH.CFSG.Glauberman.Dickson RH.CFSG.GorensteinWalter
+
+theorem nonempty_mulEquiv_alternatingGroup_five_vendored {G : Type*} [Group G] [Finite G]
+    [IsSimpleGroup G] (hG : Nat.card G = 60) : Nonempty (G ≃* alternatingGroup (Fin 5)) := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  obtain ⟨P⟩ : Nonempty (Sylow 5 G) := inferInstance
+  have hP : Nat.card P = 5 := by
+    rw [Sylow.card_eq_multiplicity, hG, show (60 : ℕ) = 5 * 12 by rfl,
+      Nat.factorization_mul (by norm_num) (by norm_num), Finsupp.add_apply,
+      Nat.Prime.factorization_self (by norm_num),
+      Nat.factorization_eq_zero_of_not_dvd (by norm_num)]
+    norm_num
+  have hnot_normal : ¬ (P : Subgroup G).Normal := fun hN => by
+    rcases hN.eq_bot_or_eq_top with h | h
+    · rw [h, Subgroup.card_bot] at hP
+      omega
+    · rw [h, Subgroup.card_top, hG] at hP
+      omega
+  have hcard : Nat.card (Sylow 5 G) = 6 := by
+    have hmod := card_sylow_modEq_one 5 G
+    have hdvd : Nat.card (Sylow 5 G) ∣ 12 := by
+      have h := P.card_dvd_index
+      rwa [(P : Subgroup G).index_eq_card, show Nat.card (G ⧸ (P : Subgroup G)) = 12 by
+        have := (P : Subgroup G).card_mul_index
+        rw [hP, hG, (P : Subgroup G).index_eq_card] at this
+        omega] at h
+    have hpos : 0 < Nat.card (Sylow 5 G) := Nat.card_pos
+    have hle := Nat.le_of_dvd (by norm_num) hdvd
+    have hne1 : Nat.card (Sylow 5 G) ≠ 1 := fun h1 => by
+      have : Subsingleton (Sylow 5 G) := (Nat.card_eq_one_iff_unique.mp h1).1
+      exact hnot_normal (Sylow.normal_of_subsingleton P)
+    unfold Nat.ModEq at hmod
+    interval_cases h : Nat.card (Sylow 5 G) <;> simp_all
+  have hfaithful : FaithfulSMul G (Sylow 5 G) := by
+    let φ := MulAction.toPermHom G (Sylow 5 G)
+    rcases (MonoidHom.normal_ker φ).eq_bot_or_eq_top with hk | hk
+    · refine ⟨fun {g h} hgh => ?_⟩
+      have : φ g = φ h := Equiv.ext hgh
+      exact (MonoidHom.ker_eq_bot_iff φ).mp hk this
+    · refine absurd ?_ hnot_normal
+      rw [← Subgroup.normalizer_eq_top_iff, eq_top_iff]
+      intro g _
+      have hg : g ∈ φ.ker := hk ▸ Subgroup.mem_top g
+      exact Sylow.smul_eq_iff_mem_normalizer.mp (congrArg (fun σ : Equiv.Perm (Sylow 5 G) => σ P) hg)
+  exact huppert_II_8_25_transitive_degree_six_order_sixty_vendored
+    (Ω := Sylow 5 G) inferInstance hcard hG
+
+theorem card_psl2_five :
+    Nat.card (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 5)) = 60 := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have hF : Nat.card (ZMod 5) = 5 ^ 1 := by rw [Nat.card_zmod, pow_one]
+  rw [psl2_card_formula_vendored (ZMod 5) ⟨5, 1, by norm_num, by decide, le_rfl, hF⟩,
+    Nat.card_zmod]
+  norm_num
+
+theorem nonempty_psl2_five_equiv_alt_vendored :
+    Nonempty (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 5) ≃*
+      alternatingGroup (Fin 5)) := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have hsimple : IsSimpleGroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod 5)) :=
+    Matrix.ProjectiveSpecialLinearGroup.rank_two_simple (by rw [Nat.card_zmod]; norm_num)
+  exact nonempty_mulEquiv_alternatingGroup_five_vendored card_psl2_five
+
+end RH.CFSG.A5

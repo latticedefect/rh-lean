@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_BornHeight_nonempty_construction_iff
 import Definitions.Def_RH_Thesis_BornHeight
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
@@ -13,7 +15,7 @@ open RH.Thesis
 
 /-- **The construction is the hub's photon-free positivity, exactly.** -/
 @[blueprint "thm:thesis-bornheight-nonempty-construction-iff"]
-theorem nonempty_construction_iff : Nonempty Construction ↔ _root_.RiemannHypothesis := by sorry
+theorem nonempty_construction_iff : Nonempty Construction ↔ _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Thesis_BornHeight_nonempty_construction_iff.solution
 
 end
 

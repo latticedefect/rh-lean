@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_CMOrders_jA_normalizes
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.Rat
@@ -18,7 +20,7 @@ open _root_.QuaternionAlgebra
 @[blueprint "thm:thesis-ricci-cmorders-ja-normalizes"]
 theorem jA_normalizes (m : ℤ) :
     (∀ x : BA m, memO0 x → ∃ y, memO0 y ∧ jA m * x = y * jA m) ∧
-    (∀ x : BA m, memO0 x → ∃ y, memO0 y ∧ x * jA m = jA m * y) := by sorry
+    (∀ x : BA m, memO0 x → ∃ y, memO0 y ∧ x * jA m = jA m * y) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_CMOrders_jA_normalizes.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_mem_leftIdeal
 import Definitions.Def_RH_Thesis_Ricci_FLTAtkinLehner
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.Rat
@@ -23,7 +25,7 @@ open _root_.QuaternionAlgebra
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
 
 @[blueprint "thm:thesis-ricci-fltatkinlehner-mem-leftideal"]
-theorem mem_leftIdeal {j w : ℍ[ℚ, a, b]} : w ∈ leftIdeal Λ j ↔ ∃ x ∈ Λ, j * x = w := by sorry
+theorem mem_leftIdeal {j w : ℍ[ℚ, a, b]} : w ∈ leftIdeal Λ j ↔ ∃ x ∈ Λ, j * x = w := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_mem_leftIdeal.solution
 
 end
 

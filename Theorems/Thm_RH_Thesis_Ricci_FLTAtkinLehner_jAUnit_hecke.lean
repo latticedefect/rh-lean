@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_jAUnit_hecke
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Definitions.Def_RH_Thesis_Ricci_FLTAtkinLehner
@@ -40,7 +42,7 @@ theorem jAUnit_hecke (m : ℤ) (p : ℕ) (hp : (p : ℤ) = 3 * m + 2) (hpp : p.P
     ∃ (hP : 3 * (m : ℚ) + 2 ≠ 0),
       Submodule.finiteIdeleDiagonal (BA m) (jAUnit m hP) ∈ primeHeckeSet (Lam0 m) p ∧
       Nonempty (HeckeIncidence (Submodule.finiteIdeleStabilizer (Lam0 m)) (primeHeckeSet (Lam0 m) p) 1
-        (ClassSet.mk (Submodule.finiteIdeleStabilizer (Lam0 m)) 1)) := by sorry
+        (ClassSet.mk (Submodule.finiteIdeleStabilizer (Lam0 m)) 1)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_jAUnit_hecke.solution
 
 end
 

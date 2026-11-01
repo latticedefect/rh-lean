@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_leftIdeal_le_normIdeal
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
@@ -27,7 +29,7 @@ variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
 /-- `jΛ ≤ normIdeal Λ p` when `nrd j = p`. -/
 @[blueprint "thm:thesis-ricci-fltatkinlehner-leftideal-le-normideal"]
 theorem leftIdeal_le_normIdeal {j : ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (hj : j ∈ Λ) (p : ℕ)
-    (hn : nrd j = (p : ℚ)) : leftIdeal Λ j ≤ normIdeal Λ p := by sorry
+    (hn : nrd j = (p : ℚ)) : leftIdeal Λ j ≤ normIdeal Λ p := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_leftIdeal_le_normIdeal.solution
 
 end
 

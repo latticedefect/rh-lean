@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam1
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Definitions.Def_RH_Thesis_Ricci_FLTAtkinLehner
@@ -24,7 +26,7 @@ open _root_.QuaternionAlgebra RH.Thesis.Ricci.CMOrders
 /-- **FLT's `normIdeal Λ₁ p` is the principal ideal `jΛ₁`** (`p = 4m+3` prime). -/
 @[blueprint "thm:thesis-ricci-fltatkinlehner-normideal-lam1"]
 theorem normIdeal_Lam1 (m : ℤ) (p : ℕ) (hp : (p : ℤ) = 4 * m + 3) (hpp : p.Prime) :
-    normIdeal (Lam1 m) p = leftIdeal (Lam1 m) (jB m) := by sorry
+    normIdeal (Lam1 m) p = leftIdeal (Lam1 m) (jB m) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_normIdeal_Lam1.solution
 
 end
 

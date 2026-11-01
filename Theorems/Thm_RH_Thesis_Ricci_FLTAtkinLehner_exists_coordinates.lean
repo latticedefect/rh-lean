@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_exists_coordinates
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Module.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
@@ -32,7 +34,7 @@ open _root_.QuaternionAlgebra
 @[blueprint "thm:thesis-ricci-fltatkinlehner-exists-coordinates"]
 theorem exists_coordinates {D : Type} [AddCommGroup D] [Module ℚ D] (Λ : Submodule ℤ D) (hfg : Λ.FG)
     (hspan : Submodule.span ℚ (Λ : Set D) = ⊤) :
-    ∃ (ι : Type) (_ : Fintype ι) (φ : ι → D →ₗ[ℚ] ℚ), ∀ z : D, z ∈ Λ ↔ ∀ i, ∃ n : ℤ, φ i z = n := by sorry
+    ∃ (ι : Type) (_ : Fintype ι) (φ : ι → D →ₗ[ℚ] ℚ), ∀ z : D, z ∈ Λ ↔ ∀ i, ∃ n : ℤ, φ i z = n := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_exists_coordinates.solution
 
 end
 

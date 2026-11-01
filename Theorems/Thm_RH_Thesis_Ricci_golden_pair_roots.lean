@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_golden_pair_roots
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.NumberTheory.Real.GoldenRatio
@@ -14,7 +16,7 @@ open Real
 
 @[blueprint "thm:thesis-ricci-golden-pair-roots"]
 theorem golden_pair_roots : (-goldenRatio) ^ 2 + (-goldenRatio) - 1 = 0 ∧
-    (-goldenConj) ^ 2 + (-goldenConj) - 1 = 0 := by sorry
+    (-goldenConj) ^ 2 + (-goldenConj) - 1 = 0 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_golden_pair_roots.solution
 
 end
 

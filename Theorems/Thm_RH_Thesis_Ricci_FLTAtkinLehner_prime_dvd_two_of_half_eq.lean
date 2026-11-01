@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_prime_dvd_two_of_half_eq
 import Mathlib.Algebra.Quaternion
 import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.LinearAlgebra.TensorProduct.Basic
@@ -20,7 +22,7 @@ open IsDedekindDomain NumberField
 /-- `c / 2 = ± 1 / p` with `c` an integer forces `p ∣ 2`. -/
 @[blueprint "thm:thesis-ricci-fltatkinlehner-prime-dvd-two-of-half-eq"]
 theorem prime_dvd_two_of_half_eq (p : ℕ) (hpp : p.Prime) (c : ℤ) (ε : ℚ) (hε : ε = 1 ∨ ε = -1)
-    (h : (c : ℚ) / 2 = ε * (p : ℚ)⁻¹) : p = 2 := by sorry
+    (h : (c : ℚ) / 2 = ε * (p : ℚ)⁻¹) : p = 2 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_prime_dvd_two_of_half_eq.solution
 
 end
 

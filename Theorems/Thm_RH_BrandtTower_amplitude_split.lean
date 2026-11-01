@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_amplitude_split
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Tower
 import Mathlib.Algebra.Notation.Pi.Defs
@@ -25,7 +27,7 @@ of the same parity: ε = +1 forms see only `Pe`, ε = −1 forms only `Po`. -/
 @[blueprint "thm:rh-brandttower-amplitude-split"]
 theorem amplitude_split {Pe Po f : Fin B.H → ℂ} (he : B.T p *ᵥ Pe = Pe) (ho : B.T p *ᵥ Po = -Po) :
     (B.T p *ᵥ f = f → B.ip (Pe + Po) f = B.ip Pe f) ∧
-    (B.T p *ᵥ f = -f → B.ip (Pe + Po) f = B.ip Po f) := by sorry
+    (B.T p *ᵥ f = -f → B.ip (Pe + Po) f = B.ip Po f) := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_amplitude_split.solution
 
 end
 

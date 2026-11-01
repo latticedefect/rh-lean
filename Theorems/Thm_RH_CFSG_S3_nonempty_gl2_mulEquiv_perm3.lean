@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_S3_nonempty_gl2_mulEquiv_perm3
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Group.End
@@ -24,7 +26,7 @@ section
 open Subgroup Matrix
 
 @[blueprint "thm:rh-cfsg-s3-nonempty-gl2-mulequiv-perm3"]
-theorem nonempty_gl2_mulEquiv_perm3 : Nonempty (GL (Fin 2) (ZMod 2) ≃* Equiv.Perm (Fin 3)) := by sorry
+theorem nonempty_gl2_mulEquiv_perm3 : Nonempty (GL (Fin 2) (ZMod 2) ≃* Equiv.Perm (Fin 3)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_S3_nonempty_gl2_mulEquiv_perm3.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Remainder_remainder_eq
 import Definitions.Def_RH_Thesis_Remainder
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -28,7 +30,7 @@ variable {K : Type*} [Field K]
 /-- **The remainder is a log-derivative.** -/
 @[blueprint "thm:thesis-remainder-remainder-eq"]
 theorem remainder_eq (s : Multiset K) (β : K) (hs : ∀ a ∈ s, β - a ≠ 0) (hP : (profile s).eval β ≠ 0) :
-    β * (derivative (profile s)).eval β / (profile s).eval β - (Multiset.card s : K) = rem s β := by sorry
+    β * (derivative (profile s)).eval β / (profile s).eval β - (Multiset.card s : K) = rem s β := by p2m_exact_reverting @P2MW.S_RH_Thesis_Remainder_remainder_eq.solution
 
 end
 

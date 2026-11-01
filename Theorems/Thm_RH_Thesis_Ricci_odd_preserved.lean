@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_odd_preserved
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Group.Defs
@@ -23,7 +25,7 @@ section
 
 @[blueprint "thm:thesis-ricci-odd-preserved"]
 theorem odd_preserved {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
-    (W U : E →ₗ[𝕜] E) (hc : W ∘ₗ U = U ∘ₗ W) {u : E} (hu : W u = -u) : W (U u) = -(U u) := by sorry
+    (W U : E →ₗ[𝕜] E) (hc : W ∘ₗ U = U ∘ₗ W) {u : E} (hu : W u = -u) : W (U u) = -(U u) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_odd_preserved.solution
 
 end
 

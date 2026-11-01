@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_Quasithin_Dickson_perfect_subgroup_psl2_prime
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -34,7 +36,7 @@ theorem perfect_subgroup_psl2_prime
     {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2)
     (L : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod p)))
     (hperf : ⁅L, L⁆ = L) (hne : L ≠ ⊥) :
-    L = ⊤ ∨ (Nonempty (L ≃* alternatingGroup (Fin 5)) ∧ (p = 5 ∨ 5 ∣ p ^ 2 - 1)) := by sorry
+    L = ⊤ ∨ (Nonempty (L ≃* alternatingGroup (Fin 5)) ∧ (p = 5 ∨ 5 ∣ p ^ 2 - 1)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_Quasithin_Dickson_perfect_subgroup_psl2_prime.solution
 
 end
 

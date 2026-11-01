@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_CMOrders_memO1_zero
 import Definitions.Def_RH_Thesis_Ricci_CMOrders
 import Mathlib.Algebra.GroupWithZero.Defs
 import Mathlib.Algebra.Quaternion
@@ -16,7 +18,7 @@ open scoped Quaternion
 open _root_.QuaternionAlgebra
 
 @[blueprint "thm:thesis-ricci-cmorders-memo1-zero"]
-theorem memO1_zero (m : ℤ) : memO1 (0 : BB m) := by sorry
+theorem memO1_zero (m : ℤ) : memO1 (0 : BB m) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_CMOrders_memO1_zero.solution
 
 end
 

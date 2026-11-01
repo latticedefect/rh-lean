@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_nonempty_heckeIncidence_of_mem
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_Submodule_FiniteAdeleBox
@@ -42,7 +44,7 @@ theorem nonempty_heckeIncidence_of_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ 
     (u : (ℍ[ℚ, a, b])ˣ) (h1 : (u : ℍ[ℚ, a, b]) ∈ Λ) (h2 : (p : ℚ) • ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∈ Λ)
     (h3 : ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∉ Λ) (h4 : (p : ℚ)⁻¹ • (u : ℍ[ℚ, a, b]) ∉ Λ) :
     Nonempty (HeckeIncidence (Submodule.finiteIdeleStabilizer Λ) (primeHeckeSet Λ p) 1
-      (ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) 1)) := by sorry
+      (ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) 1)) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_nonempty_heckeIncidence_of_mem.solution
 
 end
 

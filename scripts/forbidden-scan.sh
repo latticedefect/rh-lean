@@ -9,7 +9,7 @@ set -e
 cd "$(dirname "$0")/.."
 BASE='\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC'
 fail=0
-if grep -rnE "$BASE|\bsorry\b" Solutions Definitions P2M --include='*.lean' | grep -v 'Solutions/SmokeTest.lean' ; then fail=1; fi
+if grep -rnE "$BASE|\bsorry\b" Solutions Definitions P2M Vendor --include='*.lean' | grep -v 'Solutions/SmokeTest.lean' ; then fail=1; fi
 if grep -rnE "$BASE" Theorems --include='*.lean' ; then fail=1; fi
 if [ $fail -ne 0 ]; then echo "forbidden construct found" >&2; exit 1; fi
 echo "forbidden-scan: clean"

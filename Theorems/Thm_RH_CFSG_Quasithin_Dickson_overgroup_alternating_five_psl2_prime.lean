@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_Quasithin_Dickson_overgroup_alternating_five_psl2_prime
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
 import Mathlib.Algebra.Group.Subgroup.Defs
@@ -31,7 +33,7 @@ open scoped commutatorElement
 theorem overgroup_alternating_five_psl2_prime
     {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2)
     {M L : Subgroup (Matrix.ProjectiveSpecialLinearGroup (Fin 2) (ZMod p))} (hML : M ≤ L)
-    (hM : Nonempty (M ≃* alternatingGroup (Fin 5))) : L = ⊤ ∨ Nat.card L = 60 := by sorry
+    (hM : Nonempty (M ≃* alternatingGroup (Fin 5))) : L = ⊤ ∨ Nat.card L = 60 := by p2m_exact_reverting @P2MW.S_RH_CFSG_Quasithin_Dickson_overgroup_alternating_five_psl2_prime.solution
 
 end
 

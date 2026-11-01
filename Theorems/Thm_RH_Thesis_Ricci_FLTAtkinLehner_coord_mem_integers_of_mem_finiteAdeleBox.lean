@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_coord_mem_integers_of_mem_finiteAdeleBox
 import Definitions.Def_Submodule_FiniteAdeleBox
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Field.Rat
@@ -50,7 +52,7 @@ theorem coord_mem_integers_of_mem_finiteAdeleBox {D : Type} [Ring D] [Algebra �
     (w : D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) (hw : w ∈ Submodule.finiteAdeleBox Λ)
     (v : HeightOneSpectrum (𝓞 ℚ)) :
     (TensorProduct.lid ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) (φ.rTensor (FiniteAdeleRing (𝓞 ℚ) ℚ) w)) v
-      ∈ v.adicCompletionIntegers ℚ := by sorry
+      ∈ v.adicCompletionIntegers ℚ := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_coord_mem_integers_of_mem_finiteAdeleBox.solution
 
 end
 

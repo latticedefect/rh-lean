@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_BornHeight_riemannHypothesis_of_construction
 import Definitions.Def_RH_Thesis_BornHeight
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
@@ -13,7 +15,7 @@ open RH.Thesis
 
 /-- **Mathlib's `RiemannHypothesis` from a Born–height construction**, through the sealed hub. -/
 @[blueprint "thm:thesis-bornheight-riemannhypothesis-of-construction"]
-theorem riemannHypothesis_of_construction (C : Construction) : _root_.RiemannHypothesis := by sorry
+theorem riemannHypothesis_of_construction (C : Construction) : _root_.RiemannHypothesis := by p2m_exact_reverting @P2MW.S_RH_Thesis_BornHeight_riemannHypothesis_of_construction.solution
 
 end
 

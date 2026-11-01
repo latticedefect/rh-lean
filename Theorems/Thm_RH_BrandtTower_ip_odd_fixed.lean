@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_BrandtTower_ip_odd_fixed
 import Definitions.Def_RH_BrandtTower_Metric
 import Definitions.Def_RH_BrandtTower_Tower
 import Mathlib.Algebra.Notation.Pi.Defs
@@ -20,7 +22,7 @@ variable {p : ℕ} (B : BrandtTower p)
 
 /-- Odd ⟂ fixed, the other order. -/
 @[blueprint "thm:rh-brandttower-ip-odd-fixed"]
-theorem ip_odd_fixed {x u : Fin B.H → ℂ} (hx : B.T p *ᵥ x = -x) (hu : B.T p *ᵥ u = u) : B.ip x u = 0 := by sorry
+theorem ip_odd_fixed {x u : Fin B.H → ℂ} (hx : B.T p *ᵥ x = -x) (hu : B.T p *ᵥ u = u) : B.ip x u = 0 := by p2m_exact_reverting @P2MW.S_RH_BrandtTower_ip_odd_fixed.solution
 
 end
 

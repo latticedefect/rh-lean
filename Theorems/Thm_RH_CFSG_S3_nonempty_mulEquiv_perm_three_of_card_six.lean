@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_CFSG_S3_nonempty_mulEquiv_perm_three_of_card_six
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.End
 import Mathlib.Algebra.Group.Equiv.Defs
@@ -20,7 +22,7 @@ open Subgroup Matrix
 @[blueprint "thm:rh-cfsg-s3-nonempty-mulequiv-perm-three-of-card-six"]
 theorem nonempty_mulEquiv_perm_three_of_card_six {K : Type*} [Group K] [Finite K]
     (hK : Nat.card K = 6) (a b : K) (hab : a * b ≠ b * a) :
-    Nonempty (K ≃* Equiv.Perm (Fin 3)) := by sorry
+    Nonempty (K ≃* Equiv.Perm (Fin 3)) := by p2m_exact_reverting @P2MW.S_RH_CFSG_S3_nonempty_mulEquiv_perm_three_of_card_six.solution
 
 end
 

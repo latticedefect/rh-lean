@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Remainder_atkinLehner_logRatio
 import Definitions.Def_RH_Thesis_Remainder
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Group.Defs
@@ -31,7 +33,7 @@ theorem atkinLehner_logRatio (sp sm : Multiset K) (β : K) (hp : ∀ a ∈ sp, �
     (hQ : (profile sp).eval β ≠ 0) (hPm : (profile sm).eval β ≠ 0) :
     β * (derivative (profile sp)).eval β / (profile sp).eval β
       - β * (derivative (profile sm)).eval β / (profile sm).eval β
-      = ((Multiset.card sp : K) - Multiset.card sm) + (rem sp β - rem sm β) := by sorry
+      = ((Multiset.card sp : K) - Multiset.card sm) + (rem sp β - rem sm β) := by p2m_exact_reverting @P2MW.S_RH_Thesis_Remainder_atkinLehner_logRatio.solution
 
 end
 

@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_disc_conductors
 import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Group.Int.Defs
 
@@ -14,7 +16,7 @@ section
 field `ℚ(√-15)` has class number 2 (its ring class field contains `√5`). -/
 @[blueprint "thm:thesis-ricci-disc-conductors"]
 theorem disc_conductors : (-12 : ℤ) = 2 ^ 2 * (-3) ∧ (-16 : ℤ) = 2 ^ 2 * (-4) ∧
-    ¬ ∃ f : ℤ, 1 < f ^ 2 ∧ f ^ 2 ∣ 15 := by sorry
+    ¬ ∃ f : ℤ, 1 < f ^ 2 ∧ f ^ 2 ∣ 15 := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_disc_conductors.solution
 
 end
 

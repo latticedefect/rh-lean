@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Wiring_specialProjImage_cases
 import Definitions.Def_RH_Wiring
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.ZMod
@@ -43,7 +45,7 @@ solvable, all of `PSL₂(𝔽_ℓ)`, or `A₅` (the icosahedral rung, possible o
 theorem specialProjImage_cases {G : Type*} [Group G] {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2)
     (ρ : G →* GL (Fin 2) (ZMod p)) :
     Group.IsSolvable (specialProjImage ρ) ∨ specialProjImage ρ = ⊤ ∨
-      (Nonempty (specialProjImage ρ ≃* alternatingGroup (Fin 5)) ∧ (p = 5 ∨ 5 ∣ p ^ 2 - 1)) := by sorry
+      (Nonempty (specialProjImage ρ ≃* alternatingGroup (Fin 5)) ∧ (p = 5 ∨ 5 ∣ p ^ 2 - 1)) := by p2m_exact_reverting @P2MW.S_RH_Wiring_specialProjImage_cases.solution
 
 end
 

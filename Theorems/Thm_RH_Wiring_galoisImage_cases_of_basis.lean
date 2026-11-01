@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Wiring_galoisImage_cases_of_basis
 import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_RH_Wiring
 import Definitions.Def_RH_Wiring_GaloisRep
@@ -54,7 +56,7 @@ the basis is the hypothesis). -/
 theorem galoisImage_cases_of_basis (hℓ2 : ℓ ≠ 2) (b : Module.Basis (Fin 2) (ZMod ℓ) (EllTors W K ℓ)) :
     Group.IsSolvable (specialProjImage (torsionGaloisRep W ℓ b)) ∨ specialProjImage (torsionGaloisRep W ℓ b) = ⊤ ∨
       (Nonempty (specialProjImage (torsionGaloisRep W ℓ b) ≃* alternatingGroup (Fin 5)) ∧
-        (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)) := by sorry
+        (ℓ = 5 ∨ 5 ∣ ℓ ^ 2 - 1)) := by p2m_exact_reverting @P2MW.S_RH_Wiring_galoisImage_cases_of_basis.solution
 
 end
 

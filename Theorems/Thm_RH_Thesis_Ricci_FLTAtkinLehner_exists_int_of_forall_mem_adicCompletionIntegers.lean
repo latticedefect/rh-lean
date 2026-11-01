@@ -3,6 +3,8 @@
 -- Generator: scripts/pipeline/stubs_plan.py --units unit17 (Stage 2 spans; namespaces `CFSG` -> `RH.CFSG`).
 -- Do not edit; frozen at Gate A.
 import Architect
+import P2M.Util
+import Solutions.S_RH_Thesis_Ricci_FLTAtkinLehner_exists_int_of_forall_mem_adicCompletionIntegers
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.Rat
@@ -30,7 +32,7 @@ open IsDedekindDomain NumberField in
 @[blueprint "thm:thesis-ricci-fltatkinlehner-exists-int-of-forall-mem-adiccompletionintegers"]
 theorem exists_int_of_forall_mem_adicCompletionIntegers (q : ℚ)
     (h : ∀ v : HeightOneSpectrum (𝓞 ℚ), ((algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) q) v) ∈ v.adicCompletionIntegers ℚ) :
-    ∃ n : ℤ, q = n := by sorry
+    ∃ n : ℤ, q = n := by p2m_exact_reverting @P2MW.S_RH_Thesis_Ricci_FLTAtkinLehner_exists_int_of_forall_mem_adicCompletionIntegers.solution
 
 end
 
