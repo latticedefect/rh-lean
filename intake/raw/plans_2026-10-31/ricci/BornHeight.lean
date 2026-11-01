@@ -2,25 +2,24 @@ import Theorems.Thm_RH_Hub_leaf_iff_photonFree
 import Theorems.Thm_RH_Hub_leaf_iff_mathlibRH
 
 /-!
-# The Born–height construction of Weil positivity (2026-10-31)
-Tom: "it's not just a restatement, a construction of deep RH", "make the lean connection".
-The involution sorts two positivities (receipts `ricci_sign`, `ricci_flip`, `flip_pendants`; `BrandtFixedOdd.lean`):
-* even flip sector — the Born part: at the CM fixed points the Hecke–Gram `‖Σ c_n B(n) P‖² ≥ 0`, with `S(n)` equal on the
-  window to `ζ_K`'s coefficients (Deuring lifting; `CMWindow.Level`); multiplicative, hence local positivity, with no
-  archimedean term;
-* height part — CORRECTED 2026-10-31 (worked through after the first draft): at the supersingular CM points `p` is inert
-  in `K = ℚ(√D)`, so `ε(f ⊗ χ_D) = ε_f·χ_D(−1)·χ_D(p) = ε_f` for `D = −3, −4`; an odd form has `L(f,1) = L(f⊗χ_D,1) = 0`
-  (order-2 vanishing, `L'(f,1)·L'(f⊗χ_D,1)`), not a Gross–Zagier height. Gross–Zagier heights (positive by the arithmetic
-  Hodge index theorem, with the archimedean local height) belong to `p` SPLIT in `K` (Heegner points on `X₀(p)`). The
-  two positivities separate by the splitting of `p` in `K` — coherent (values, definite, Siegel–Weil) against incoherent
-  (derivatives, arithmetic heights, Kudla; Kudla–Rapoport–Yang; the thesis's Gross–Keating / YZZ 2023 file) — not by the
-  flip sector at one level. Also: the Born-weighted explicit formula `c·W_K = Σ w_f W_f + c·(arch_K − arch_f) + …` is
-  exact, and its archimedean deficit `≈ −log(p/|D|)` is cancelled by the forms' own conductor-`p` zero density, so it
-  is a consistency identity, not a positivity source.
-A `Construction` glues them across the involution: on every window the photon-free Weil form is a squared norm plus a
-positive semidefinite height. It gives Mathlib's `RiemannHypothesis` through the sealed hub; conversely RH gives a
-degenerate one (height 0), so a construction is exactly as strong as RH and the content is in building one from the CM
-Born Gram and the Gross–Zagier heights. LSP- and `lake env lean`-checked at the pin, pure trio. Intake (not built).
+# The Born–height (coherent / incoherent) construction of Weil positivity (2026-10-31, corrected)
+Tom: "it's not just a restatement, a construction of deep RH", "make the lean connection", "fix it and do it right".
+
+The two positivities, placed correctly (worked through 2026-10-31; LIVE_PROOF §8 FIX):
+* **Born part, coherent / definite.** `p` inert in `K = ℚ(√D)`: the CM points are supersingular (the flip-fixed classes
+  the Ricci-flow surgery sheds, receipts `ricci_flip`, `flip_pendants`; orders and flip elements in `CMOrders.lean`).
+  Gross / Waldspurger: `L(f,1)·L(f⊗χ_D,1) ∝ |⟨c_D, f⟩|²/‖f‖²`, a squared amplitude (`CMWindow.Level`, `amplitude_split`).
+  Siegel–Weil: values of a coherent Eisenstein series. Positivity: squares.
+* **Height part, incoherent / indefinite.** `p` split in `K`: Heegner points on `X₀(p)`. Gross–Zagier:
+  `L'(f,1)·L(f⊗χ_D,1) ∝ ĥ(y_D)`; Kudla (Kudla–Rapoport–Yang): derivatives of incoherent Eisenstein series are generating
+  series of arithmetic heights (the thesis's Gross–Keating / YZZ 2023 file). Positivity: the arithmetic Hodge index theorem
+  (Faltings–Hriljac); the archimedean local height carries the archimedean place.
+  (At the supersingular points themselves `ε(f⊗χ_D) = ε_f` for `D = −3, −4`, so the odd sector vanishes to order 2 there;
+  heights are not in the flip-odd sector at one level, they are across the splitting of `p`.)
+A `Construction` glues a coherent squared norm and an incoherent positive semidefinite height into the photon-free Weil
+form on every window. It gives Mathlib's `RiemannHypothesis` through the sealed hub, and RH gives a degenerate one, so it
+is exactly RH-strength (`nonempty_construction_iff`); the content is in building it from the two Siegel–Weil sides.
+LSP- and `lake env lean`-checked at the pin, pure trio. Intake (not built).
 -/
 
 open RH.Thesis
@@ -29,19 +28,19 @@ namespace RH.Thesis.BornHeight
 
 /-- **The Born–height construction.** -/
 structure Construction where
-  /-- the Born space and vector (even sector) -/
+  /-- the coherent (Born, definite, `p` inert) space and vector -/
   E : Type
   [nacg : NormedAddCommGroup E]
   [ips : InnerProductSpace ℝ E]
   bornVec : ℝ → (ℝ → ℝ) → E
-  /-- the height space, a positive semidefinite height pairing, and the height vector (odd sector) -/
+  /-- the incoherent (height, indefinite, `p` split) space, its positive semidefinite height pairing, and vector -/
   F : Type
   [nacgF : NormedAddCommGroup F]
   [ipsF : InnerProductSpace ℝ F]
   heightForm : F →ₗ[ℝ] F →ₗ[ℝ] ℝ
   height_psd : ∀ y, 0 ≤ heightForm y y
   heightVec : ℝ → (ℝ → ℝ) → F
-  /-- the gluing across the involution, on every window -/
+  /-- the gluing of the two Siegel–Weil sides, on every window -/
   split : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 →
     weilForm x g = ‖bornVec x g‖ ^ 2 + heightForm (heightVec x g) (heightVec x g)
 
