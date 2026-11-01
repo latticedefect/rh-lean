@@ -1217,7 +1217,9 @@ import Vendor.FLT.Theorems.Thm_WeierstrassCurve_zmultiples_eq_of_veluQuotient_j_
 import Vendor.FLT.Theorems.Thm_WittVector_exists_valuationSubring_lift_with_transcendental
 import Vendor.FLT.Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi
 import Vendor.Nov01.CMFrobFixed
+import Vendor.Nov01.EvenGround
 import Vendor.Nov01.LevelInvolution
+import Vendor.Nov01.PhotonSplit
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd

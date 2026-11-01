@@ -1,0 +1,45 @@
+{
+ "unit": "unit20",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "why": "Tom 2026-11-01 (\"attack it\", \"push the math further there are more hidden connections here\", \"lets stay focused on the integration\"): the finite Perron-Frobenius half of Connes's condition and the photon split, read with receipt compute/receipts/2026-11-01_parity_gap/. Two modules: Plans.Nov01.EvenGround = evenground/EvenGround.lean whole and Plans.Nov01.PhotonSplit = evenground/PhotonSplit.lean whole (no preamble, Mathlib only). Eleven nodes, every theorem of both files: EvenGround's quadForm_abs_le, quadForm_reflect, minimiser_orth, minimiser_eigen, abs_minimiser, exists_even_nonneg_ground, ground_pos, ground_simple, simple_even_ground (a symmetric real matrix with non-positive off-diagonal entries, invariant under an involution sigma of the index set, with irreducible off-diagonal graph, has a strictly positive, sigma-even ground state unique up to scale) and PhotonSplit's photon_split, nonneg_iff_photonFree_and_resolvent (for x0 = A0^-1 c and R = <c, x0>: Q_t(alpha x0 + w) = alpha^2 R(1 + tR) + <w, A0 w> for w perpendicular to c, so Q_t >= 0 iff photon-free positivity and R(1 + tR) >= 0). No new definitions. Sealed in one pass (Tom's standing words for statements proved verbatim from compiled sources: \"just jam it in there\", \"why the fucking readback\"): no blind read-back, no stop between Gate A and Gate B.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov01.EvenGround",
+   "file": "evenground/EvenGround.lean",
+   "plan": "intake/raw/plans_2026-11-01/evenground/EvenGround.lean",
+   "plan_commit": "5ee6789",
+   "section": "(whole file; namespace RH.Thesis.EvenGround)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.PhotonSplit",
+   "file": "evenground/PhotonSplit.lean",
+   "plan": "intake/raw/plans_2026-11-01/evenground/PhotonSplit.lean",
+   "plan_commit": "5ee6789",
+   "section": "(whole file; namespace RH.Thesis.PhotonSplit)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {},
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.quadForm_abs_le", "rh": "RH.Thesis.EvenGround.quadForm_abs_le"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.quadForm_reflect", "rh": "RH.Thesis.EvenGround.quadForm_reflect"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.minimiser_orth", "rh": "RH.Thesis.EvenGround.minimiser_orth"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.minimiser_eigen", "rh": "RH.Thesis.EvenGround.minimiser_eigen"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.abs_minimiser", "rh": "RH.Thesis.EvenGround.abs_minimiser"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.exists_even_nonneg_ground", "rh": "RH.Thesis.EvenGround.exists_even_nonneg_ground"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.ground_pos", "rh": "RH.Thesis.EvenGround.ground_pos"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.ground_simple", "rh": "RH.Thesis.EvenGround.ground_simple"},
+  {"module": "Plans.Nov01.EvenGround", "src": "RH.Thesis.EvenGround.simple_even_ground", "rh": "RH.Thesis.EvenGround.simple_even_ground"},
+  {"module": "Plans.Nov01.PhotonSplit", "src": "RH.Thesis.PhotonSplit.photon_split", "rh": "RH.Thesis.PhotonSplit.photon_split"},
+  {"module": "Plans.Nov01.PhotonSplit", "src": "RH.Thesis.PhotonSplit.nonneg_iff_photonFree_and_resolvent", "rh": "RH.Thesis.PhotonSplit.nonneg_iff_photonFree_and_resolvent"}
+ ]
+}
