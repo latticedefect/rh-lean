@@ -231,7 +231,7 @@ with open(os.path.join(OUT, "RUN.md"), "w") as f:
     f.write(f"# {NAME} — {DATE}\n\n## Proposal\n- QUESTION: {QUESTION}\n- HYPOTHESIS: {HYPOTHESIS}\n- REFUTES: {REFUTES}\n"
             f"- NODES: (none)\n- registered in proposal.md (commit dc529e24) before any computation\n\n## Run\n"
             f"- command: `sage compute/sage/ricci_levels.sage`\n- sage: {version()}\n- machine: {platform.platform()}\n"
-            f"- repo commit: {commit}\n- parameters: `{json.dumps(params)}`\n- dropped levels (timeout): {dropped}\n"
+            f"- repo commit: {commit}\n- parameters: `{json.dumps(params, default=str)}`\n- dropped levels (timeout): {dropped}\n"
             f"- wall time: {time.time()-t0:.1f} s\n- log: log.txt; per-level data: data/levels.json\n")
 with open(os.path.join(OUT, "results.json"), "w") as f:
     json.dump({"verdict": VERDICT, "results": results}, f, indent=1, default=str)
