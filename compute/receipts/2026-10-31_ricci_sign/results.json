@@ -1,0 +1,23 @@
+{
+ "verdict": "mixed",
+ "results": {
+  "reproduction (7 source levels)": "ok",
+  "test levels run / missing": "21 / []",
+  "test levels without surgery (excluded)": [
+   2293,
+   3049,
+   3229
+  ],
+  "table eps=-1: on core / trapped": "10 / 0",
+  "table eps=+1: on core / trapped": "5 / 3",
+  "matches / mismatches": "13 / 5",
+  "Fisher one-sided p": 0.06862745098039216,
+  "mismatched levels": [
+   2617,
+   2861,
+   3089,
+   3463,
+   3583
+  ]
+ }
+}

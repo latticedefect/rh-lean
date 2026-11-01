@@ -1,0 +1,52 @@
+{
+ "p": 677,
+ "n": 57,
+ "edges": 83,
+ "steps": 2000,
+ "converged": false,
+ "max_rel": 7.491448737134649,
+ "dead": [
+  [
+   17,
+   39
+  ],
+  [
+   31,
+   38
+  ],
+  [
+   52,
+   53
+  ]
+ ],
+ "max_dead_w": 3.752716598112528e-05,
+ "min_live_w": 0.00011180852987573077,
+ "surgery": true,
+ "comp_sizes": [
+  55,
+  1,
+  1
+ ],
+ "shed": [
+  39,
+  53
+ ],
+ "golden_dim": 2,
+ "golden_core": 1.0,
+ "trapped": 0.0,
+ "trapped_on": {},
+ "trapped_on_cm": {},
+ "trapped_on_pendant": [],
+ "cm": [
+  53
+ ],
+ "shed_cm": [
+  53
+ ],
+ "shed_pendant": [
+  39,
+  53
+ ],
+ "eisenstein_core": 0.9649122807017544,
+ "seconds": 3.6
+}
