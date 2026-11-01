@@ -52,3 +52,16 @@ precision against those numbers happens before the high-precision runs and is no
 x ∈ {1.05, 1.5, 1.99, 2, 2.01, 2.5, 2.99, 3, 3.01, 3.5, 3.99, 4, 4.01, 4.5, 4.99, 5, 5.01, 6, 6.99, 7, 7.01, 7.5, 7.99,
 8, 8.01, 8.5, 8.99, 9, 9.01, 9.5, 10} (both sides of 2, 3, 4, 5, 7, 8, 9). `sage -python`, mpmath. Cap ≈ 2 h wall.
 NODES: none edited (bears on the Weil-positivity / HSP door as context only).
+
+## Addendum P4 (registered 2026-11-01, after the main run and its commit 7e358a84, before computing any of P4)
+Coordinator's request (relayed during the run): extra recorded quantities, **not new predictions**. Computed from the same
+matrices (same script, a separate `extras` stage; the main eigenvalues are recomputed there and must match
+`data/parity_gap.jsonl` exactly), for every x, J ∈ {20, 30, 40}, dps ∈ {100, 150}. In the G-metric: generalised
+eigenpairs A₀φₖ = μₖGφₖ, φₖᵀGφₖ = 1; c = the cosh(w/2) moment vector (cᵢ = ∫ basisᵢ · cosh(w/2)), s = the sinh one.
+- (a) even μ₀(A₀), μ₁(A₀) with signs; odd μ₀(A₀).
+- (b) R₊ = cᵀA₀⁻¹c = Σ (cᵀφₖ)²/μₖ (even), R₋ = sᵀA₀⁻¹s (odd); overlap cᵀφ₀ and its cosine cᵀφ₀ / √(cᵀG⁻¹c).
+- (c) Weinstein–Aronszajn: predicted [min of A₀ on {x : cᵀx = 0} ≥ 0] ⟺ [μ₁ ≥ 0 and (μ₀ ≥ 0 or R₊ ≤ 0)], compared with the
+  directly computed constrained minimum (generalised eigenproblem on a basis of the hyperplane cᵀx = 0).
+- (d) secular functions F₊(λ) = 1 + 2 Σ (cᵀφₖ)²/(μₖ − λ), F₋(λ) = 1 − 2 Σ (sᵀφₖ)²/(μₖ − λ) (odd φₖ); first zeros by
+  bisection (F₊ on (μ₀, μ₁), F₋ below μ₀), compared with even₀(A), odd₀(A).
+Results in RESULTS.md as their own table; same convergence bookkeeping (J 30 → 40, dps 100 → 150).
