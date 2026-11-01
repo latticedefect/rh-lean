@@ -522,6 +522,50 @@ theorem integral_f2 (m : ℤ) : ∃ t n : ℤ, trd (f2 m) = t ∧ nrd (f2 m) = n
 theorem integral_f3 (m : ℤ) : ∃ t n : ℤ, trd (f3 m) = t ∧ nrd (f3 m) = n :=
   ⟨0, m + 1, by simp [trd, f3], by simp [nrd, f3]; ring⟩
 
+
+/-! ## The flip element normalises the order (the class is fixed by the level involution)
+`j` has reduced norm `p` and `j Λ = Λ j`: the two-sided ideal `P = Λ j` of norm `p` (the level's Atkin–Lehner ideal)
+sends the order's own class to itself, `Λ · P = j Λ`, a principal ideal. Conjugation by `j` acts on the basis as an
+explicit integral involution `σ`. -/
+
+/-- `σ` on `Λ₀`: conjugation by `j` (`e₁ ↦ e₀ − e₁`, `e₂ ↦ −e₀ + 2e₁ + e₂ − 3e₃`, `e₃ ↦ −e₃`). -/
+def sigma0 (m : ℤ) (a b c d : ℤ) : BA m :=
+  (a + b - c : ℤ) • e0 m + (-b + 2 * c : ℤ) • e1 m + (c : ℤ) • e2 m + (-3 * c - d : ℤ) • e3 m
+
+theorem jA_mul_comb (m a b c d : ℤ) :
+    jA m * ((a : ℤ) • e0 m + (b : ℤ) • e1 m + (c : ℤ) • e2 m + (d : ℤ) • e3 m) = sigma0 m a b c d * jA m := by
+  ext <;> simp [jA, sigma0, e0, e1, e2, e3] <;> ring
+
+theorem comb_mul_jA (m a b c d : ℤ) :
+    ((a : ℤ) • e0 m + (b : ℤ) • e1 m + (c : ℤ) • e2 m + (d : ℤ) • e3 m) * jA m = jA m * sigma0 m a b c d := by
+  ext <;> simp [jA, sigma0, e0, e1, e2, e3] <;> ring
+
+/-- **`j Λ₀ ⊆ Λ₀ j` and `Λ₀ j ⊆ j Λ₀`**: the flip element normalises the hexagonal order. -/
+theorem jA_normalizes (m : ℤ) :
+    (∀ x : BA m, memO0 x → ∃ y, memO0 y ∧ jA m * x = y * jA m) ∧
+    (∀ x : BA m, memO0 x → ∃ y, memO0 y ∧ x * jA m = jA m * y) := by
+  refine ⟨fun x ⟨a, b, c, d, hx⟩ => ⟨sigma0 m a b c d, ⟨_, _, _, _, rfl⟩, by rw [hx, jA_mul_comb]⟩,
+    fun x ⟨a, b, c, d, hx⟩ => ⟨sigma0 m a b c d, ⟨_, _, _, _, rfl⟩, by rw [hx, comb_mul_jA]⟩⟩
+
+/-- `σ` on `Λ₁`: conjugation by `j` (`f₁ ↦ −f₁`, `f₂ ↦ f₂`, `f₃ ↦ −f₃`). -/
+def sigma1 (m : ℤ) (a b c d : ℤ) : BB m :=
+  (a : ℤ) • f0 m + (-b : ℤ) • f1 m + (c : ℤ) • f2 m + (-d : ℤ) • f3 m
+
+theorem jB_mul_comb (m a b c d : ℤ) :
+    jB m * ((a : ℤ) • f0 m + (b : ℤ) • f1 m + (c : ℤ) • f2 m + (d : ℤ) • f3 m) = sigma1 m a b c d * jB m := by
+  ext <;> simp [jB, sigma1, f0, f1, f2, f3] <;> ring
+
+theorem comb_mul_jB (m a b c d : ℤ) :
+    ((a : ℤ) • f0 m + (b : ℤ) • f1 m + (c : ℤ) • f2 m + (d : ℤ) • f3 m) * jB m = jB m * sigma1 m a b c d := by
+  ext <;> simp [jB, sigma1, f0, f1, f2, f3] <;> ring
+
+/-- **The flip element normalises the square order.** -/
+theorem jB_normalizes (m : ℤ) :
+    (∀ x : BB m, memO1 x → ∃ y, memO1 y ∧ jB m * x = y * jB m) ∧
+    (∀ x : BB m, memO1 x → ∃ y, memO1 y ∧ x * jB m = jB m * y) := by
+  refine ⟨fun x ⟨a, b, c, d, hx⟩ => ⟨sigma1 m a b c d, ⟨_, _, _, _, rfl⟩, by rw [hx, jB_mul_comb]⟩,
+    fun x ⟨a, b, c, d, hx⟩ => ⟨sigma1 m a b c d, ⟨_, _, _, _, rfl⟩, by rw [hx, comb_mul_jB]⟩⟩
+
 end RH.Thesis.Ricci.CMOrders
 
 /-
@@ -616,4 +660,6 @@ Axiom check, run with the lines below uncommented (each prints [propext, Classic
 #print axioms RH.Thesis.Ricci.FLTPortCopy.QuaternionAlgebra.isQuadraticDatum_iff
 #print axioms RH.Thesis.Ricci.CMOrders.jA_conj'
 #print axioms RH.Thesis.Ricci.CMOrders.jB_conj'
+#print axioms RH.Thesis.Ricci.CMOrders.jA_normalizes  -- [propext, Classical.choice, Quot.sound]
+#print axioms RH.Thesis.Ricci.CMOrders.jB_normalizes  -- [propext, Classical.choice, Quot.sound]
 -/
