@@ -7114,3 +7114,147 @@ nodes:
     source: "intake/raw/plans_2026-11-02/digamma_fix/BalanceResidue.lean (whole file; digamma_fix, commit 6b0a461e) :: RH.Plans.DigammaFix.BalanceResidue.balance_residue_pos @ 6b0a461e (intake copy intake/raw/plans_2026-11-02/digamma_fix/BalanceResidue.lean; unit 27)"
     receipts: []
     blueprint: thm:rh-plans-digammafix-balanceresidue-balance-residue-pos
+  - id: RH_BandHM_hM_of_minorant
+    name: RH.BandHM.hM_of_minorant
+    tier: Theorem
+    statement: >-
+      Let $k$ be the archimedean kernel, assumed continuous (the hypothesis \texttt{hk}), $x_0=\tfrac{299}{100}$, $a_0=\tfrac12\log x_0$, $T_0=45$, $\lambda=\tfrac{2437}{10^{11}}$, $\mu=k(T_0)-2\,\mathrm{combMass}(x_0)$ and $m=k-2D_{x_0}$. If $\ell$ is continuous on $[0,45]$ with $\ell\le m-\mu$ on $(0,45]$, and the pencil built with $\ell$ in place of $m-\mu$ satisfies $\lambda\,c^{\top}Gc\le c^{\top}M_\ell c$ for every $c\in\mathbb R^{45}$, then the band base's matrix inequality \texttt{HM} holds: $\lambda\,c^{\top}Gc\le c^{\top}Mc$ for every $c\in\mathbb R^{45}$, with $M_{jk}=2M_{0,j}M_{0,k}+\mu G_{jk}+\frac1\pi\int_{(0,T_0]}\hat c_j\hat c_k(m-\mu)\,d\tau$.
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.hM_of_minorant @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: [compute/receipts/2026-11-02_band_hM/]
+    blueprint: thm:rh-bandhm-hm-of-minorant
+  - id: RH_BandHM_sum_blockF_eq
+    name: RH.BandHM.sum_blockF_eq
+    tier: Theorem
+    statement: >-
+      For $f$ continuous on $[0,T]$ and the even polynomial $p(w)=\sum_jc_jw^{2j}$, the pencil with multiplier $f$ is a quadratic form on $p$: $\sum_{j,k}c_jc_k\,\mathrm{blockF}_{jk}=2\bigl(\int_{-a}^ap(w)\cosh\tfrac w2\,dw\bigr)^2+\mu\int_{-a}^ap(w)^2\,dw+\frac1\pi\int_{(0,T]}\hat p(\tau)^2f(\tau)\,d\tau$, where $\hat p(\tau)=\int_{-a}^ap(w)\cos(\tau w)\,dw$.
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.sum_blockF_eq @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-bandhm-sum-blockf-eq
+  - id: RH_BandHM_sum_blockF_mono
+    name: RH.BandHM.sum_blockF_mono
+    tier: Theorem
+    statement: >-
+      If $f$ and $\ell$ are continuous on $[0,T]$ and $\ell\le f$ on $(0,T]$, then for every $c$ the quadratic form of the pencil with $\ell$ is at most that with $f$: $\sum_{j,k}c_jc_k\,\mathrm{blockF}^{\ell}_{jk}\le\sum_{j,k}c_jc_k\,\mathrm{blockF}^{f}_{jk}$.
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.sum_blockF_mono @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-bandhm-sum-blockf-mono
+  - id: RH_BandHM_ldl_psd
+    name: RH.BandHM.ldl_psd
+    tier: Theorem
+    statement: >-
+      For reals $D_k\ge0$ and any array $L$, $\sum_{i,j}c_ic_j\sum_kD_kL_{ik}L_{jk}\ge0$ for every $c$ (a matrix $LDL^{\top}$ with $D\ge0$ is positive semidefinite).
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.ldl_psd @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-bandhm-ldl-psd
+  - id: RH_BandHM_combMass_x0
+    name: RH.BandHM.combMass_x0
+    tier: Theorem
+    statement: >-
+      At $x_0=\tfrac{299}{100}$ the comb is the single prime $2$: $\mathrm{combMass}(x_0)=\log2/\sqrt2$.
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.combMass_x0 @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-bandhm-combmass-x0
+  - id: RH_BandHM_dirichletKernel_x0
+    name: RH.BandHM.dirichletKernel_x0
+    tier: Theorem
+    statement: >-
+      At $x_0=\tfrac{299}{100}$, $D_{x_0}(\tau)=\frac{\log2}{\sqrt2}\cos(\tau\log2)$ for every real $\tau$.
+    source: "intake/raw/plans_2026-11-02/band_hM/BandHM.lean (whole file; commit 7231fb1f, the band base hM reduction) :: RH.BandHM.dirichletKernel_x0 @ 7231fb1f (intake copy intake/raw/plans_2026-11-02/band_hM/BandHM.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-bandhm-dirichletkernel-x0
+  - id: RH_ArchEnclosure_continuous_archKernel
+    name: RH.ArchEnclosure.continuous_archKernel
+    tier: Theorem
+    statement: >-
+      The archimedean kernel $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is continuous on $\mathbb R$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.continuous_archKernel @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-continuous-archkernel
+  - id: RH_ArchEnclosure_tail_enclosure
+    name: RH.ArchEnclosure.tail_enclosure
+    tier: Theorem
+    statement: >-
+      For $N\ge5$ and $0\le v\le u$, the tail $\sum_{i\ge0}e_{i+N}(u,v)$ of $e_n(u,v)=\frac{A_n}{A_n^2+v}-\frac{A_n}{A_n^2+u}$, $A_n=n+\tfrac14$, is summable and lies in $[\mathrm{tailLo},\mathrm{tailHi}]$, two explicit polynomials in $v$ of degree $4$ whose coefficients are rational numbers built from $Q_1,\dots,Q_4$ at $s_0=N-\tfrac{19}4$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.tail_enclosure @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-tail-enclosure
+  - id: RH_ArchEnclosure_archKernel_enclosure_aux
+    name: RH.ArchEnclosure.archKernel_enclosure_aux
+    tier: Theorem
+    statement: >-
+      For every cut $N\ge5$ and $0\le\tau\le45$, with $u=(45/2)^2$, $v=(\tau/2)^2$ and the exact head $\mathrm{head}_N(\tau)=\sum_{n<N}e_n$: $\mathrm{head}_N(\tau)+\mathrm{tailLo}\le k(45)-k(\tau)\le\mathrm{head}_N(\tau)+\mathrm{tailHi}$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.archKernel_enclosure_aux @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-archkernel-enclosure-aux
+  - id: RH_ArchEnclosure_archKernel_enclosure
+    name: RH.ArchEnclosure.archKernel_enclosure
+    tier: Theorem
+    statement: >-
+      For $0\le\tau\le45$, $\mathrm{lowerK}(\tau)\le k(\tau)-k(45)\le\mathrm{upperK}(\tau)$ and $\mathrm{upperK}(\tau)-\mathrm{lowerK}(\tau)\le2.5\cdot10^{-13}$ (the cut is $N=1000$; the numerical worst case, at $\tau=0$, is $2.23\cdot10^{-13}$).
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.archKernel_enclosure @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: [compute/receipts/2026-11-02_arch_enclosure/]
+    blueprint: thm:rh-archenclosure-archkernel-enclosure
+  - id: RH_ArchEnclosure_continuous_lowerK
+    name: RH.ArchEnclosure.continuous_lowerK
+    tier: Theorem
+    statement: >-
+      The lower bound $\mathrm{lowerK}$ of $k(\tau)-k(45)$ is continuous on $\mathbb R$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.continuous_lowerK @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-continuous-lowerk
+  - id: RH_ArchEnclosure_continuous_upperK
+    name: RH.ArchEnclosure.continuous_upperK
+    tier: Theorem
+    statement: >-
+      The upper bound $\mathrm{upperK}$ of $k(\tau)-k(45)$ is continuous on $\mathbb R$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.continuous_upperK @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-continuous-upperk
+  - id: RH_ArchEnclosure_archKernel_mono
+    name: RH.ArchEnclosure.archKernel_mono
+    tier: Theorem
+    statement: >-
+      The archimedean kernel is increasing on $[0,\infty)$: $0\le\sigma\le\tau\Rightarrow k(\sigma)\le k(\tau)$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.archKernel_mono @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-archkernel-mono
+  - id: RH_ArchEnclosure_Band_ell_enclosure
+    name: RH.ArchEnclosure.Band.ell_enclosure
+    tier: Theorem
+    statement: >-
+      With $\ell=\mathrm{lowerK}+2S\bigl(1-\cos(\tau\log2)\bigr)$, $\ell_{\uparrow}=\mathrm{upperK}+2S\bigl(1-\cos(\tau\log2)\bigr)$ and $S=\log2/\sqrt2$: for $0\le\tau\le45$, $\ell(\tau)\le m(\tau)-\mu\le\ell_{\uparrow}(\tau)\le\ell(\tau)+2.5\cdot10^{-13}$, where $m-\mu$ is \texttt{collapsedMultiplier} $x_0\,\tau-\mathrm{farFloor}\,x_0\,T_0$ of the band base.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.Band.ell_enclosure @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: [compute/receipts/2026-11-02_arch_enclosure/]
+    blueprint: thm:rh-archenclosure-band-ell-enclosure
+  - id: RH_ArchEnclosure_Band_hle_band
+    name: RH.ArchEnclosure.Band.hle_band
+    tier: Theorem
+    statement: >-
+      The pointwise hypothesis \texttt{hle} of \texttt{hM\_of\_minorant}: $\ell(\tau)\le m(\tau)-\mu$ for every $\tau\in(0,T_0]$, $T_0=45$.
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.Band.hle_band @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-band-hle-band
+  - id: RH_ArchEnclosure_Band_continuous_ell
+    name: RH.ArchEnclosure.Band.continuous_ell
+    tier: Theorem
+    statement: >-
+      The band minorant $\ell=\mathrm{lowerK}+2S(1-\cos(\tau\log2))$ is continuous on $\mathbb R$ (so continuous on $[0,45]$: the hypothesis \texttt{h$\ell$} of \texttt{hM\_of\_minorant}).
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.Band.continuous_ell @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: []
+    blueprint: thm:rh-archenclosure-band-continuous-ell
+  - id: RH_ArchEnclosure_Exact_table_check
+    name: RH.ArchEnclosure.Exact.table_check
+    tier: Theorem
+    statement: >-
+      The 12-decimal table $\mathrm{loTab},\mathrm{hiTab}$ encloses the exact rational enclosure at the nodes $\tau=0,1,\dots,45$: for $i<46$, $\mathrm{loTab}_i\le\mathrm{lowerQ}(i)$ and $\mathrm{upperQ}(i)\le\mathrm{hiTab}_i$ (46 sums of 1000 rational terms each, checked by \texttt{decide +kernel}).
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.Exact.table_check @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: [compute/receipts/2026-11-02_arch_enclosure/]
+    blueprint: thm:rh-archenclosure-exact-table-check
+  - id: RH_ArchEnclosure_step_enclosure
+    name: RH.ArchEnclosure.step_enclosure
+    tier: Theorem
+    statement: >-
+      The unit-mesh step enclosure: for $i<45$ and $i\le\tau\le i+1$, $\mathrm{loTab}_i\le k(\tau)-k(45)\le\mathrm{hiTab}_{i+1}$ (rational endpoints with $12$ decimals; $k$ is increasing, so the end values enclose $k$ on the piece).
+    source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.step_enclosure @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
+    receipts: [compute/receipts/2026-11-02_arch_enclosure/]
+    blueprint: thm:rh-archenclosure-step-enclosure

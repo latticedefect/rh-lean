@@ -1272,8 +1272,10 @@ import Vendor.Nov01.WidenCore
 import Vendor.Nov01.Xi
 import Vendor.Nov01.XiConj
 import Vendor.Nov01.Zeros
+import Vendor.Nov02.ArchEnclosure
 import Vendor.Nov02.ArchLogSharp
 import Vendor.Nov02.BalanceResidue
+import Vendor.Nov02.BandHM
 import Vendor.Nov02.DigammaQuarter
 import Vendor.Nov02.GhostDigamma
 import Vendor.Nov02.LevyEnergy

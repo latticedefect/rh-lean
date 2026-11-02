@@ -1,0 +1,329 @@
+{
+ "unit": "unit28",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-02",
+ "why": "Tom 2026-11-02 (\"I think we should move to importing and sealing\"): unit 28, the band base hM reduction and the certified archimedean-kernel enclosure, sealed in one pass by the vendored path of units 18-27 (no blind read-back). Two modules: band_hM/BandHM.lean @7231fb1f (hM stated exactly as HM; the pencil is the quadratic form of the even polynomial p = sum c_j w^{2j}; any continuous pointwise minorant of m - mu suffices; the comb at x0 = 2.99 is the single prime 2; the LDL^T positive-semidefinite step) and arch_enclosure/ArchEnclosure.lean @63c5216e (a certified function enclosure of k(tau) = Re psi(1/4 + i tau/2) - log pi on [0,45] of width <= 2.5e-13, the minorant ell of m - mu it gives for BandHM.hM_of_minorant, k increasing, and the same enclosure in exact rational arithmetic checked in the kernel). BandHM keeps its namespace RH.BandHM; ArchEnclosure keeps RH.ArchEnclosure (sub-namespaces Band, Exact). ArchEnclosure pasted nine declarations of BandHM verbatim into its Band namespace (x0, T0, dirichletKernel, collapsedMultiplier, combMass, farFloor, floor_x0, combMass_x0, dirichletKernel_x0: lines 642-685 of the copy, byte-identical to BandHM up to docstrings); those lines are left out (spans, as unit 17 leaves out a pasted duplicate) and the module imports Plans.Nov02.BandHM and opens RH.BandHM in its namespace Band (one source patch), so the pencil and the enclosure share ONE frozen copy of x0, T0, dirichletKernel, collapsedMultiplier, combMass, farFloor. The frozen archKernel, termK, t0, IsWindow, weilForm are reused through the sealed statements and frozen Definitions bundles, never redefined; new definitions needed by node statements go into new Def_ bundles.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov02.BandHM",
+   "file": "band_hM/BandHM.lean",
+   "plan": "intake/raw/plans_2026-11-02/band_hM/BandHM.lean",
+   "plan_commit": "7231fb1f",
+   "section": "(whole file; commit 7231fb1f, the band base hM reduction)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "file": "arch_enclosure/ArchEnclosure.lean",
+   "plan": "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean",
+   "plan_commit": "63c5216e",
+   "section": "(whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure)",
+   "preamble": "import Plans.Nov02.BandHM\n",
+   "spans": [
+    [
+     1,
+     641
+    ],
+    [
+     686,
+     854
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_BandHM",
+     "old": "namespace Band\n\nopen ArithmeticFunction\n",
+     "new": "namespace Band\n\nopen ArithmeticFunction RH.BandHM\n"
+    }
+   ]
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_BandHM": {
+   "decls": [
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.x₀"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.a₀"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.T₀"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.lam"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.dirichletKernel"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.collapsedMultiplier"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.combMass"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.farFloor"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.gramE"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.monoCosh"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.monoCos"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.blockF"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.blockE"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.HM"
+    ],
+    [
+     "Plans.Nov02.BandHM",
+     "RH.BandHM.pol"
+    ]
+   ],
+   "why": "the band base's hM, stated exactly: the level x0 = 299/100 (so floor x0 = 2), half-width a0 = log x0 / 2, cutoff T0 = 45, floor lam = 2437/10^11; the thesis Collapse.dirichletKernel, collapsedMultiplier m = k - 2 D_x, StabilityBand.combMass and farFloor mu = k(T) - 2 combMass x (verbatim, over the frozen archKernel); the pencil entries gramE a j k = int_{[-a,a]} w^{2j} w^{2k}, monoCosh, monoCos, blockF mu f T a j k (the entry with an arbitrary multiplier f in place of m - mu), blockE x T a j k = blockF (farFloor x T) (m - farFloor) T a j k (MatrixBlock.blockMat_eq), HM (the 45 x 45 matrix inequality lam G <= M) and pol c w = sum c_j w^{2j} (band_hM/BandHM.lean); main freezes no band-base object to reuse (the frozen RH.Thesis.LevyEnergy.combMass is a different definition over Finset.Icc 1 floor x in another namespace; both are the comb mass, not identified here); the copy ArchEnclosure pasted into its namespace Band is left out of the laid-out ArchEnclosure and this one is used; frozen with this unit"
+  },
+  "Def_RH_ArchEnclosure": {
+   "decls": [
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Q1"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Q2"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Q3"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Q4"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.eTerm"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.tailLo"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.tailHi"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.uTop"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.vOf"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.headE"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.N0"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.lowerK"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.upperK"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Band.ell"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Band.ellUp"
+    ]
+   ],
+   "why": "the certified enclosure of the archimedean kernel on [0,45]: the Gosper-telescoped tail numerators Q1..Q4, the term e_n = A/(A^2+v) - A/(A^2+u), the tail bounds tailLo / tailHi (explicit rational polynomials in v), u = (45/2)^2, v(tau) = (tau/2)^2, the exact head headE N tau = sum_{n<N} e_n, the cut N0 = 1000, the continuous bounds lowerK / upperK of k(tau) - k(45), and the band minorant ell = lowerK + 2S(1 - cos(tau log 2)) with its majorant ellUp (arch_enclosure/ArchEnclosure.lean); main freezes no such enclosure to reuse; frozen with this unit"
+  },
+  "Def_RH_ArchEnclosure_Exact": {
+   "decls": [
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.uQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.eTermQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.headQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.Q1q"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.Q2q"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.Q3q"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.Q4q"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.tailLoQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.tailHiQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.lowerQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.upperQ"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.loTab"
+    ],
+    [
+     "Plans.Nov02.ArchEnclosure",
+     "RH.ArchEnclosure.Exact.hiTab"
+    ]
+   ],
+   "why": "the same enclosure in exact rational arithmetic, evaluable by the kernel: uQ, eTermQ, headQ, Q1q..Q4q, tailLoQ, tailHiQ, lowerQ, upperQ (rational copies of the real definitions, with cast lemmas in the vendored module) and the 12-decimal unit-mesh tables loTab, hiTab at tau = 0, 1, ..., 45 (generated by gen_table.py, receipt compute/receipts/2026-11-02_arch_enclosure) that Exact.table_check verifies by decide +kernel (arch_enclosure/ArchEnclosure.lean); main freezes no such table to reuse; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.hM_of_minorant",
+   "rh": "RH.BandHM.hM_of_minorant"
+  },
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.sum_blockF_eq",
+   "rh": "RH.BandHM.sum_blockF_eq"
+  },
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.sum_blockF_mono",
+   "rh": "RH.BandHM.sum_blockF_mono"
+  },
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.ldl_psd",
+   "rh": "RH.BandHM.ldl_psd"
+  },
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.combMass_x0",
+   "rh": "RH.BandHM.combMass_x0"
+  },
+  {
+   "module": "Plans.Nov02.BandHM",
+   "src": "RH.BandHM.dirichletKernel_x0",
+   "rh": "RH.BandHM.dirichletKernel_x0"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.continuous_archKernel",
+   "rh": "RH.ArchEnclosure.continuous_archKernel"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.tail_enclosure",
+   "rh": "RH.ArchEnclosure.tail_enclosure"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.archKernel_enclosure_aux",
+   "rh": "RH.ArchEnclosure.archKernel_enclosure_aux"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.archKernel_enclosure",
+   "rh": "RH.ArchEnclosure.archKernel_enclosure"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.continuous_lowerK",
+   "rh": "RH.ArchEnclosure.continuous_lowerK"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.continuous_upperK",
+   "rh": "RH.ArchEnclosure.continuous_upperK"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.archKernel_mono",
+   "rh": "RH.ArchEnclosure.archKernel_mono"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.Band.ell_enclosure",
+   "rh": "RH.ArchEnclosure.Band.ell_enclosure"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.Band.hle_band",
+   "rh": "RH.ArchEnclosure.Band.hle_band"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.Band.continuous_ell",
+   "rh": "RH.ArchEnclosure.Band.continuous_ell"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.Exact.table_check",
+   "rh": "RH.ArchEnclosure.Exact.table_check"
+  },
+  {
+   "module": "Plans.Nov02.ArchEnclosure",
+   "src": "RH.ArchEnclosure.step_enclosure",
+   "rh": "RH.ArchEnclosure.step_enclosure"
+  }
+ ]
+}

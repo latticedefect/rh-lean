@@ -3,7 +3,10 @@ import Definitions.Def_FLTPrelim_GaloisRep
 import Definitions.Def_QuaternionAlgebra_ClassSetHecke
 import Definitions.Def_QuaternionAlgebra_Order
 import Definitions.Def_QuaternionAlgebra_ReducedNorm
+import Definitions.Def_RH_ArchEnclosure
+import Definitions.Def_RH_ArchEnclosure_Exact
 import Definitions.Def_RH_ArgumentPrinciple_Rect
+import Definitions.Def_RH_BandHM
 import Definitions.Def_RH_Bessel
 import Definitions.Def_RH_BrandtProbe_DualRow
 import Definitions.Def_RH_BrandtProbe_ProbeClauses

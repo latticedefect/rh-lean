@@ -1,0 +1,116 @@
+\chapter{Unit 28: the band base $h_M$ reduction and the certified archimedean-kernel enclosure (2026-11-02)}
+From intake/raw/plans\_2026-11-02/band\_hM and arch\_enclosure (unit 28; Tom: ``I think we should move to importing and sealing''). Two modules, 18 proved nodes, all with only the three standard axioms. They do not close the root and they do not close $h_M$: they prove the reduction of $h_M$ to a pointwise minorant of $m-\mu$ and a certified enclosure of $k$ that supplies the minorant's continuity and one-sided bound. The two modules share one frozen copy of $x_0,T_0,\mathrm{dirichletKernel},\mathrm{collapsedMultiplier},\mathrm{combMass},\mathrm{farFloor}$ (\texttt{Def\_RH\_BandHM}).
+
+\section*{The band base $h_M$: the reduction}
+$h_M$ is the $45\times45$ matrix inequality $\lambda\,G\le M$ at $x_0=2.99$, $T_0=45$, $\lambda=2.437\cdot10^{-8}$. The pencil is the quadratic form of the even polynomial $p=\sum c_jw^{2j}$; any continuous pointwise minorant $\ell\le m-\mu$ of the multiplier suffices, so the digamma enters through one-sided function bounds only. At $x_0=2.99$ the comb is the single prime $2$. $h_M$ itself is \emph{not} proved here: it needs the piecewise-polynomial minorant, about $1035$ exact pencil entries and the $45\times45$ rational $LDL^\top$ (the receipt \texttt{compute/receipts/2026-11-02\_band\_hM} gives the margin $\lambda_{\min}=2.486863\cdot10^{-8}$ against $\lambda=2.437\cdot10^{-8}$, slack $4.99\cdot10^{-10}$, double precision).
+
+\inputleannode{thm:rh-bandhm-hm-of-minorant}
+\begin{quote}
+\textbf{In words.} Let $k$ be the archimedean kernel, assumed continuous (the hypothesis \texttt{hk}), $x_0=\tfrac{299}{100}$, $a_0=\tfrac12\log x_0$, $T_0=45$, $\lambda=\tfrac{2437}{10^{11}}$, $\mu=k(T_0)-2\,\mathrm{combMass}(x_0)$ and $m=k-2D_{x_0}$. If $\ell$ is continuous on $[0,45]$ with $\ell\le m-\mu$ on $(0,45]$, and the pencil built with $\ell$ in place of $m-\mu$ satisfies $\lambda\,c^{\top}Gc\le c^{\top}M_\ell c$ for every $c\in\mathbb R^{45}$, then the band base's matrix inequality \texttt{HM} holds: $\lambda\,c^{\top}Gc\le c^{\top}Mc$ for every $c\in\mathbb R^{45}$, with $M_{jk}=2M_{0,j}M_{0,k}+\mu G_{jk}+\frac1\pi\int_{(0,T_0]}\hat c_j\hat c_k(m-\mu)\,d\tau$.
+\par \textbf{Sketch.} Unfold \texttt{HM}; the continuity of $m-\mu=k-2D_{x_0}-\mu$ follows from $D_{x_0}=\frac{\log2}{\sqrt2}\cos(\tau\log2)$ (\texttt{dirichletKernel\_x0}) and the assumed continuity of $k$. Then \texttt{sum\_blockF\_mono} gives $c^\top M_\ell c\le c^\top Mc$, and the hypothesis supplies $\lambda\,c^\top Gc\le c^\top M_\ell c$. The continuity of $k$ is a \emph{hypothesis} of the statement (it is supplied by \texttt{continuous\_archKernel}, unit 28, but not wired into this node); the digamma enters only through the pointwise bound $\ell\le m-\mu$, never through an integral of $k$.
+\end{quote}
+
+\inputleannode{thm:rh-bandhm-sum-blockf-eq}
+\begin{quote}
+\textbf{In words.} For $f$ continuous on $[0,T]$ and the even polynomial $p(w)=\sum_jc_jw^{2j}$, the pencil with multiplier $f$ is a quadratic form on $p$: $\sum_{j,k}c_jc_k\,\mathrm{blockF}_{jk}=2\bigl(\int_{-a}^ap(w)\cosh\tfrac w2\,dw\bigr)^2+\mu\int_{-a}^ap(w)^2\,dw+\frac1\pi\int_{(0,T]}\hat p(\tau)^2f(\tau)\,d\tau$, where $\hat p(\tau)=\int_{-a}^ap(w)\cos(\tau w)\,dw$.
+\par \textbf{Sketch.} Expand $\sum_{j,k}c_jc_k\,\mathrm{blockF}_{jk}$ into its three summands; $\sum_jc_jM_{0,j}=\int p\cosh\frac w2$, $\sum_{j,k}c_jc_kG_{jk}=\int p^2$ and $\sum_jc_j\hat c_j(\tau)=\hat p(\tau)$ by linearity of the integral, and the double sum against $f$ collapses to $\int\hat p^2f$ (all integrands are continuous, so integrable on the compact sets).
+\end{quote}
+
+\inputleannode{thm:rh-bandhm-sum-blockf-mono}
+\begin{quote}
+\textbf{In words.} If $f$ and $\ell$ are continuous on $[0,T]$ and $\ell\le f$ on $(0,T]$, then for every $c$ the quadratic form of the pencil with $\ell$ is at most that with $f$: $\sum_{j,k}c_jc_k\,\mathrm{blockF}^{\ell}_{jk}\le\sum_{j,k}c_jc_k\,\mathrm{blockF}^{f}_{jk}$.
+\par \textbf{Sketch.} By \texttt{sum\_blockF\_eq} the two forms differ only in $\frac1\pi\int_{(0,T]}\hat p(\tau)^2\,(\cdot)\,d\tau$, and $\hat p^2\ge0$ with $\ell\le f$ pointwise.
+\end{quote}
+
+\inputleannode{thm:rh-bandhm-ldl-psd}
+\begin{quote}
+\textbf{In words.} For reals $D_k\ge0$ and any array $L$, $\sum_{i,j}c_ic_j\sum_kD_kL_{ik}L_{jk}\ge0$ for every $c$ (a matrix $LDL^{\top}$ with $D\ge0$ is positive semidefinite).
+\par \textbf{Sketch.} Swap the order of summation: $\sum_{i,j}c_ic_j\sum_kD_kL_{ik}L_{jk}=\sum_kD_k\bigl(\sum_ic_iL_{ik}\bigr)^2\ge0$.
+\end{quote}
+
+\inputleannode{thm:rh-bandhm-combmass-x0}
+\begin{quote}
+\textbf{In words.} At $x_0=\tfrac{299}{100}$ the comb is the single prime $2$: $\mathrm{combMass}(x_0)=\log2/\sqrt2$.
+\par \textbf{Sketch.} $\lfloor2.99\rfloor=2$, so the sum runs over $n\in\{0,1,2\}$ and only $n=2$ has $2\le n$; $\Lambda(2)=\log2$ and $2^{-1/2}=1/\sqrt2$.
+\end{quote}
+
+\inputleannode{thm:rh-bandhm-dirichletkernel-x0}
+\begin{quote}
+\textbf{In words.} At $x_0=\tfrac{299}{100}$, $D_{x_0}(\tau)=\frac{\log2}{\sqrt2}\cos(\tau\log2)$ for every real $\tau$.
+\par \textbf{Sketch.} The same: only $n=2$ contributes, $\Lambda(2)\,2^{-1/2}\cos(\tau\log2)$.
+\end{quote}
+
+\section*{The certified enclosure of the archimedean kernel}
+$k(\tau)-k(45)$ on $[0,45]$ is enclosed by two explicit continuous functions of width at most $2.5\cdot10^{-13}$ (the numerical worst case, at $\tau=0$, is $2.23\cdot10^{-13}$; receipt \texttt{compute/receipts/2026-11-02\_arch\_enclosure}), which gives the continuous minorant $\ell$ and the hypotheses \texttt{h$\ell$}, \texttt{hle} of \texttt{BandHM.hM\_of\_minorant}; $k$ is increasing, and the same enclosure in exact rational arithmetic is checked at the 46 integer nodes in the kernel. The minorant $\ell$ contains a $1000$-term sum of Lorentzians; it is not a piecewise polynomial and the pencil entries $\frac1\pi\int\hat c_j\hat c_k\ell$ are not computed.
+
+\inputleannode{thm:rh-archenclosure-continuous-archkernel}
+\begin{quote}
+\textbf{In words.} The archimedean kernel $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is continuous on $\mathbb R$.
+\par \textbf{Sketch.} Mathlib's digamma is continuous on $\operatorname{Re}z>0$; restrict to the line $\operatorname{Re}z=\tfrac14$, take the real part and subtract the constant $\log\pi$. Copied from the intake \texttt{Counting.lean}; the thesis name is \texttt{archKernel\_continuous}.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-tail-enclosure}
+\begin{quote}
+\textbf{In words.} For $N\ge5$ and $0\le v\le u$, the tail $\sum_{i\ge0}e_{i+N}(u,v)$ of $e_n(u,v)=\frac{A_n}{A_n^2+v}-\frac{A_n}{A_n^2+u}$, $A_n=n+\tfrac14$, is summable and lies in $[\mathrm{tailLo},\mathrm{tailHi}]$, two explicit polynomials in $v$ of degree $4$ whose coefficients are rational numbers built from $Q_1,\dots,Q_4$ at $s_0=N-\tfrac{19}4$.
+\par \textbf{Sketch.} Termwise, $1-x+x^2-x^3\le\frac1{1+x}\le1-x+x^2-x^3+x^4$ ($x=v/A^2$ resp.\ $u/A^2$) bounds $e_n$ by $(u-v)A^{-3}-(u^2-v^2)A^{-5}+(u^3-v^3)A^{-7}\pm\{v^4,u^4\}A^{-9}$. The sums $\sum_{n\ge N}A_n^{-k}$ are enclosed by the exactly telescoping Gosper family $\rho_m(A)=1/((A-m)\cdots(A+m))$, $2m\rho_m(5+s)=Q_m(s)-Q_m(s+1)$, via seven rational inequalities, each closed by \texttt{field\_simp; ring\_nf; positivity} on non-negative shifted numerators.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-archkernel-enclosure-aux}
+\begin{quote}
+\textbf{In words.} For every cut $N\ge5$ and $0\le\tau\le45$, with $u=(45/2)^2$, $v=(\tau/2)^2$ and the exact head $\mathrm{head}_N(\tau)=\sum_{n<N}e_n$: $\mathrm{head}_N(\tau)+\mathrm{tailLo}\le k(45)-k(\tau)\le\mathrm{head}_N(\tau)+\mathrm{tailHi}$.
+\par \textbf{Sketch.} The sealed series \texttt{hasSum\_termK} gives $k(45)-k(\tau)=\sum_ne_n(\tau)$; split at $N$ into the exact head and the tail, and apply \texttt{tail\_enclosure} with $u=(45/2)^2$, $v=(\tau/2)^2$.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-archkernel-enclosure}
+\begin{quote}
+\textbf{In words.} For $0\le\tau\le45$, $\mathrm{lowerK}(\tau)\le k(\tau)-k(45)\le\mathrm{upperK}(\tau)$ and $\mathrm{upperK}(\tau)-\mathrm{lowerK}(\tau)\le2.5\cdot10^{-13}$ (the cut is $N=1000$; the numerical worst case, at $\tau=0$, is $2.23\cdot10^{-13}$).
+\par \textbf{Sketch.} The cut $N=1000$ of \texttt{archKernel\_enclosure\_aux}; the width is bounded by $\frac{5Q_3}6(u+u^2)+\frac{14Q_4}8u^3+\frac{Q_4}4u^4\le2.5\cdot10^{-13}$ at $s_0=1000-\tfrac{19}4$ (evaluated by \texttt{norm\_num}).
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-continuous-lowerk}
+\begin{quote}
+\textbf{In words.} The lower bound $\mathrm{lowerK}$ of $k(\tau)-k(45)$ is continuous on $\mathbb R$.
+\par \textbf{Sketch.} Finite sum of continuous terms (the head) minus a polynomial in $v=(\tau/2)^2$.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-continuous-upperk}
+\begin{quote}
+\textbf{In words.} The upper bound $\mathrm{upperK}$ of $k(\tau)-k(45)$ is continuous on $\mathbb R$.
+\par \textbf{Sketch.} As \texttt{continuous\_lowerK}, with \texttt{tailLo} in place of \texttt{tailHi}.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-archkernel-mono}
+\begin{quote}
+\textbf{In words.} The archimedean kernel is increasing on $[0,\infty)$: $0\le\sigma\le\tau\Rightarrow k(\sigma)\le k(\tau)$.
+\par \textbf{Sketch.} Each Lorentzian term $A/(A^2+(\tau/2)^2)$ of $k(\tau)-k(0)=\sum_n\mathrm{termK}_n$ is increasing in $\tau\ge0$ (\texttt{termK\_mono}); sum with the sealed \texttt{hasSum\_termK} and compare.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-band-ell-enclosure}
+\begin{quote}
+\textbf{In words.} With $\ell=\mathrm{lowerK}+2S\bigl(1-\cos(\tau\log2)\bigr)$, $\ell_{\uparrow}=\mathrm{upperK}+2S\bigl(1-\cos(\tau\log2)\bigr)$ and $S=\log2/\sqrt2$: for $0\le\tau\le45$, $\ell(\tau)\le m(\tau)-\mu\le\ell_{\uparrow}(\tau)\le\ell(\tau)+2.5\cdot10^{-13}$, where $m-\mu$ is \texttt{collapsedMultiplier} $x_0\,\tau-\mathrm{farFloor}\,x_0\,T_0$ of the band base.
+\par \textbf{Sketch.} $m-\mu=(k(\tau)-k(45))+2S(1-\cos(\tau\log2))$ (\texttt{mMinusMu\_eq}, from \texttt{combMass\_x0} and \texttt{dirichletKernel\_x0}); add the enclosure \texttt{archKernel\_enclosure} to the cosine term.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-band-hle-band}
+\begin{quote}
+\textbf{In words.} The pointwise hypothesis \texttt{hle} of \texttt{hM\_of\_minorant}: $\ell(\tau)\le m(\tau)-\mu$ for every $\tau\in(0,T_0]$, $T_0=45$.
+\par \textbf{Sketch.} The first inequality of \texttt{ell\_enclosure} on $(0,45]\subset[0,45]$.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-band-continuous-ell}
+\begin{quote}
+\textbf{In words.} The band minorant $\ell=\mathrm{lowerK}+2S(1-\cos(\tau\log2))$ is continuous on $\mathbb R$ (so continuous on $[0,45]$: the hypothesis \texttt{h$\ell$} of \texttt{hM\_of\_minorant}).
+\par \textbf{Sketch.} $\ell$ is \texttt{lowerK} plus a continuous function of $\tau$.
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-exact-table-check}
+\begin{quote}
+\textbf{In words.} The 12-decimal table $\mathrm{loTab},\mathrm{hiTab}$ encloses the exact rational enclosure at the nodes $\tau=0,1,\dots,45$: for $i<46$, $\mathrm{loTab}_i\le\mathrm{lowerQ}(i)$ and $\mathrm{upperQ}(i)\le\mathrm{hiTab}_i$ (46 sums of 1000 rational terms each, checked by \texttt{decide +kernel}).
+\par \textbf{Sketch.} A computation: by \texttt{decide +kernel} the kernel evaluates $\mathrm{lowerQ}(i)$, $\mathrm{upperQ}(i)$ (rational sums of 1000 terms) at $i=0,\dots,45$ and compares them with the table. Not \texttt{native\_decide}; the table is data produced by \texttt{gen\_table.py} (receipt \texttt{compute/receipts/2026-11-02\_arch\_enclosure}).
+\end{quote}
+
+\inputleannode{thm:rh-archenclosure-step-enclosure}
+\begin{quote}
+\textbf{In words.} The unit-mesh step enclosure: for $i<45$ and $i\le\tau\le i+1$, $\mathrm{loTab}_i\le k(\tau)-k(45)\le\mathrm{hiTab}_{i+1}$ (rational endpoints with $12$ decimals; $k$ is increasing, so the end values enclose $k$ on the piece).
+\par \textbf{Sketch.} The rational \texttt{lowerQ}, \texttt{upperQ} equal \texttt{lowerK}, \texttt{upperK} at integer arguments (cast lemmas); \texttt{table\_check} compares them with the table; $k$ is increasing (\texttt{archKernel\_mono}) so the values at $i$ and $i+1$ enclose $k$ on $[i,i+1]$.
+\end{quote}
