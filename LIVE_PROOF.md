@@ -3739,3 +3739,55 @@ Re s = 3/2, not the strip (`bostconnes/`).
 throat) and test it against `SpecZCohomology`. (2) Port the thesis's `LambdaWeld` to prove `DeBruijnTransfer`. (3) Higher-order
 Turán (degree 3). (4) Blueprint chapters with the actual certificates and receipts. (5) Restate `riemannHypothesis_of_kappaOne`
 over Mathlib's Dirichlet / Dedekind L-functions.
+
+### 2026-11-02 — session note (Tom: "update the live proof with today's work")
+
+**Where the core stands.** Unchanged, and now cornered from three sides in Lean (all intake, `intake/raw/plans_2026-11-02/`,
+pure trio). (i) Operator route: Berry–Keating `H = ½(xp+px)` generates the throat flow, its Mellin spectrum is real exactly on
+`Re s = ½`, the zeros in the strip are where the regularised Mellin spectrum of the ℤ-periodized ground state vanishes, and any
+self-adjoint operator with the zeros as eigenvalues gives RH (`BKOperator`, unbounded `LinearPMap`) — but `H` swaps the Fricke
+sectors and the half-line operator has deficiency (1,0), so the only operator left is a positive one (`T*T`): the norm route.
+(ii) Hodge route: Weil's curve proof runs from `HodgeHyp` alone (`weil_cs/`), E8 is the finite model (`e8_hodge/E8Hodge`), and
+`rh_iff_nonempty_hodgeRealisation` makes "a Hodge realisation of the Weil form" exactly RH, with a rank obstruction (finite rank
+`n` caps a Weil-positive photon-free family at `n − 1`; U ⊕ E8(−1) ⇒ ≤ 9). (iii) The form itself:
+`W = 2M₀² + E + C_x + (k(0) − 2S_x)‖g‖²` with the tower energy `E ≥ 0` (`digamma_fix/LevyEnergy`). One statement under three
+names: the even-sector Weil form is a norm (thesis digest "THE WALL") = `HodgeHyp` for the Weil form = `h¹` a dimension.
+
+**The physical reading, now theorems.** The archimedean kernel is Heisenberg's logarithmic uncertainty: the log-derivative of
+Tate's local factor `Γℝ(s)/Γℝ(1−s)` on the critical line is exactly `archKernel t` (`BKHeisenberg` `logDeriv_tate_critical`);
+`∫ln|u|ξ² + ∫ln|w|ξ̂² = (1/π)∫archKernel·|𝓜ξ(½+it)|²` for the throat ground state and its dilates (`heis_xi`); the form commutes
+with the BK flow (`specQuad_dilate`); floor `k(0) = ψ(¼) − log π = −γ − π/2 − 3log2 − log π` (`DigammaQuarter`). Semiclassically
+`archKernel τ − log(τ/2π) → 0` with rate `17/τ` (`BKDensity`, `ArchLogSharp`): the kernel is `log(E/h)` in Planck cells, the
+Berry–Keating density. The Turok/Matsubara tower (digest L3344) is in the DAG's terms (`LevyEnergy` `arch_eq_levy`); the Fricke
+method of images is proved (`BKBoundary`: odd ⇒ Dirichlet `f(1) = 0`, even ⇒ Neumann `(Af)(1) = 0`). RH = uncertainty plus the
+tower never lose to the primes on any window.
+
+**Proved today (not RH-strength; commits on main).** Berry–Keating: `BerryKeating` (a5dbafdd: generator, `bk_skew`,
+`mellin_dilate`, `eigen_unitary_iff`, `mellin_xi`, ℤ-periodization = Λ for Re s > 1, `bk_count`), `BKOperator` (24718412),
+`BKTheta` (72a9cb8d: `riemannZeta_eq_zero_iff_mellin_periodizedReg` in the strip), `BKPlancherel` (ae5c0c8c: throat spectral side
+`1/√cosh x = (1/π)∫‖𝓜ξ(½+it)‖² cos xt`), `BKDensity` (0226a145), `BKBoundary` (989381c4), `BKHeisenberg` (59d54587). Digamma
+(Mathlib has `Complex.digamma`; the DAG's sealed series did the rest — the earlier "not in Mathlib" was wrong): the ghost door's
+open sorry closed (`ghost_digamma/` 7bd1141c, `negExists_level`, `archKernel_le_quad`), `digamma_fix/` (6b0a461e: Lévy tower,
+sharp log with Bet's cut `2π·exp(1+2S)` = Tom's `e^{4√x}`, Gauss ψ(¼), `balance_residue_pos`). Hodge: `weil_cs/CastelnuovoSeveri`
+(f01645e2), `e8_hodge/E8Hodge` (c26d2a88: E8 PD, unimodular, even, 240 roots by `decide +kernel`, U ⊕ E8(−1) signature (1,9),
+abstract Shioda), `HodgeRealisation` (640650dc). Band base `hM` reduced (`band_hM/` 7231fb1f: `hM_of_minorant`; margin 2%, needs
+a certified `archKernel` enclosure to ~1e-11). Blueprint: natural-language chapters (8743f04c) and all 869 live nodes on the
+graph (6934a9e5, 11f82139). Maps: `digamma_harmonics/MAP.md` (7b7c9df4), `e8_hodge/MINE.md` (454f2539),
+`kerr_chern_percolation/MINE.md` (52a9af12).
+
+**Negatives / limits recorded.** The half-line BK operator has no self-adjoint form under any boundary condition (deficiency
+(1,0); von Neumann cited, not formalised); the full line restores self-adjointness with continuous spectrum ℝ (no zeros). E8
+realises only finite truncations (`rank_obstruction_lattice`). "E8 Hodge connects the two sides" is not written in the thesis;
+nearest is `proof_classical_rh.md` §5 with the missing "Identification I". Chern–Ricci on elliptic curves is analogy only (the
+thesis downgrades it itself); "modular percolation" does not occur in the corpus (nearest: the width-ladder "percolation shape",
+`proof.md:27143`, slack absent). Hartnoll–Yang's zeros-as-absorption-spectrum on the modular domain is `BKTheta` in its simplest
+form. Kerr-MOG ISCO (arXiv 1704.02740) is numerics in a modified gravity; no formal content.
+
+**Running at the time of writing.** Certified `archKernel` enclosure on [0, 45] (for `hM`); `BKModular` (S = Fricke on the
+imaginary axis, dilation = geodesic flow, θ(i/y) = √y θ(iy) as Fricke evenness); tools survey incl. OpenAI's unimodular
+percolation (`tools_survey/SURVEY.md`).
+
+**Next.** (1) Finish the enclosure, then the 45×45 rational LDLᵀ for `hM` (extends proved positivity to x ≤ 2.99).
+(2) A natural `HodgeRealisation`: scaling flow + Fricke flip + Hecke compatibility as fields, tested against the throat and the
+Brandt tower. (3) Tate's local FE beyond Gaussians (general even Schwartz `g`), making "arch term = ⟨g,(ln|x|+ln|p|)g⟩" general.
+(4) Gate A for today's intake (Tom's call).
