@@ -1,0 +1,245 @@
+\chapter{Unit 27: the digamma work --- the ghost door, the L\'evy tower, the sharp log, Gauss $\psi(\tfrac14)$, the $\gamma$-margin (2026-11-02)}
+From intake/raw/plans\_2026-11-02/ghost\_digamma and digamma\_fix (unit 27; Tom: ``seems like we forgot alot of stuff'', ``yeah you got to add it all if it can help''). Five modules, 38 proved nodes, all with only the three standard axioms. None of them closes the root: they sharpen the archimedean kernel $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ and give the ghost door its negative vector.
+
+\section*{The ghost door}
+The digamma estimate behind \texttt{negExists\_level} (intake/raw/plans\_2026-11-02/ghost\_digamma, \texttt{GhostDigamma.lean}): a smooth even bump window $u(w)=S(4(\tfrac12-w))S(4(\tfrac12+w))$, the sharpened upper bound $k(\tau)\le-0.62+0.0182\tau^2$, $k(0)\le-5.3175$ and the second Plancherel moment together give $A_q(x,u)\le-0.0575$ at every cut. This is the non-circular half of \texttt{ghost\_approx}; the circular half is untouched.
+
+\inputleannode{thm:rh-ghostdigamma-negexists-level}
+\begin{quote}
+\textbf{In words.} For every integer $n\ge2$ there is a window $g$ of level $n+1$ with $A_q(n,g)<0$, where $A_q(x,g)=\frac1\pi\int_0^\infty\hat g^2k\,d\tau-2\sum_{m\le x}\Lambda(m)m^{-1/2}A_g(\log m)$ (the non-circular half of the ghost approximation).
+\par \textbf{Sketch.} The bump $u$ is a window of every level $\ge3$ (support $[-\tfrac12,\tfrac12]\subset[-\tfrac{\log y}2,\tfrac{\log y}2]$ since $\log3>1$), so \texttt{Aq\_bump\_le} gives $A_q(n,u)\le-0.0575<0$ for $n\ge2$. Only the non-circular half of \texttt{ghost\_approx}: the circular half $\mathrm{PF}_q=\mathrm{WidenCore}$ is untouched.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-aq-bump-le}
+\begin{quote}
+\textbf{In words.} For the smooth even bump window $u(w)=S(4(\tfrac12-w))\,S(4(\tfrac12+w))$ ($S$ the smooth transition, support $[-\tfrac12,\tfrac12]$) and every cut $x$, $A_q(x,u)\le-0.0575$.
+\par \textbf{Sketch.} The prime term is $\ge0$ because $u\ge0$, so only the arch term is bounded: \texttt{archBilin\_bump\_le} with $\int u^2\ge\tfrac9{16}$ and $\int u'^2\le16$ gives $-0.62\cdot\tfrac9{16}+0.0182\cdot16=-0.05755<0$. The estimate holds at every cut $x$, with little slack (the true value is about $-0.15$).
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-archkernel-le-quad}
+\begin{quote}
+\textbf{In words.} For every real $\tau$, the archimedean kernel satisfies $k(\tau)\le-0.62+0.0182\,\tau^2$.
+\par \textbf{Sketch.} A Jensen-type bound: $k(\tau)=k(0)+\sum_n\mathrm{termK}_n(\tau)$ is concave in $s=(\tau/2)^2$; each Lorentzian term lies below its tangent at $s_0=7$, the first eight terms are kept exactly, the tail is telescoped, and $k(0)\le-5.3175$ closes it. It replaces the sealed bound $k\le k(0)+\tfrac{2\pi^2}3|\tau|$, which was too weak.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-archkernel-zero-le}
+\begin{quote}
+\textbf{In words.} $k(0)\le-5.3175$ (the true value is $-5.3722\ldots$).
+\par \textbf{Sketch.} By the sealed series $k(0)+\log\pi+\gamma=\sum_nt_0(n)$ with every $t_0(n)\le0$, cut at 31 terms; Mathlib's $\gamma>H_{31}-\log32$, $\log\pi>1.13$ and $\log2<0.6931471808$.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-moment2-window}
+\begin{quote}
+\textbf{In words.} For every window $g$, $\tau\mapsto\tau^2\hat g(\tau)^2$ is integrable and $\int_0^\infty\tau^2\hat g(\tau)^2\,d\tau=\pi\int g'(w)^2\,dw$.
+\par \textbf{Sketch.} Plancherel for the derivative: $\tau\hat g(\tau)$ is, up to normalisation, the Fourier transform of $g'$ (Mathlib's \texttt{Real.fourier\_deriv} and the Schwartz-space Plancherel). The sealed \texttt{plancherel\_window} is the $\tau^0$ case.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-nine-sixteenths-le-integral-bump-sq}
+\begin{quote}
+\textbf{In words.} The bump window has $\int u(w)^2\,dw\ge\tfrac9{16}$.
+\par \textbf{Sketch.} $u^2\ge1$ on $[-\tfrac14,\tfrac14]$ (width $\tfrac12$) and $u^2\ge\tfrac14$ on $[-\tfrac38,\tfrac38]$ (width $\tfrac34$), so $\int u^2\ge\tfrac14\cdot\tfrac34+\tfrac34\cdot\tfrac12=\tfrac9{16}$.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-integral-bump-deriv-sq-le}
+\begin{quote}
+\textbf{In words.} The bump window has $\int u'(w)^2\,dw\le16$.
+\par \textbf{Sketch.} On $w>0$, $-8\le u'\le0$, so $u'^2\le-8u'$; $\int_{(0,\infty)}u'=-1$ (as $u(0)=1$ and $u=0$ beyond $\tfrac12$), so the half-line integral is $\le8$, and evenness doubles it to $16$.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-deriv-smoothtransition-le-two}
+\begin{quote}
+\textbf{In words.} The smooth transition $S$ has $S'(x)\le2$ for every real $x$.
+\par \textbf{Sketch.} From the explicit derivative: $S'\le1/(1-2x(1-x))\le2$, using $\cosh d\ge1+d^2/2$.
+\end{quote}
+
+\inputleannode{thm:rh-ghostdigamma-archbilin-bump-le}
+\begin{quote}
+\textbf{In words.} For the bump window, $\int_0^\infty\hat u^2k\,d\tau\le\pi\bigl(-0.62\int u^2+0.0182\int u'^2\bigr)$.
+\par \textbf{Sketch.} The sealed Plancherel and integrability facts, the second moment (\texttt{moment2\_window}) and the quadratic bound \texttt{archKernel\_le\_quad}, integrated against $\hat u^2\ge0$ on $(0,\infty)$.
+\end{quote}
+
+\section*{The L\'evy tower}
+The archimedean term is a L\'evy jump energy (digamma\_fix/\texttt{LevyEnergy.lean}, the port of the thesis file): $\frac1\pi\int_0^\infty\hat g^2k\,d\tau=k(0)\|g\|^2+E(g)$, every term $\ge0$, and the Weil form takes the ground-state form $W_x(g)=2M_0^2+E(g)+C_x(g)+(k(0)-2S_x)\|g\|^2$.
+
+\inputleannode{thm:thesis-levyenergy-autocorr-eq-spectral-real}
+\begin{quote}
+\textbf{In words.} Wiener--Khinchin at a real shift: for a window $g$ and real $u$, $A_g(u)=\frac1\pi\int_0^\infty\hat g(\tau)^2\cos(\tau u)\,d\tau$.
+\par \textbf{Sketch.} Mathlib's Schwartz Plancherel $\langle\hat f,\hat h\rangle=\langle f,h\rangle$ applied to $g$ and its translate $g(\cdot+u)$, with the sealed \texttt{fourier\_window}.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-sq-sub-autocorr-nonneg}
+\begin{quote}
+\textbf{In words.} For a window $g$ and real $u$, $\|g\|^2-A_g(u)\ge0$.
+\par \textbf{Sketch.} $\|g\|^2-A_g(u)=\tfrac12\|g(\cdot+u)-g\|^2\ge0$.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-termk-eq-integral}
+\begin{quote}
+\textbf{In words.} The Lorentzian tail is a Laplace transform: $\mathrm{termK}_n(\tau)=\int_0^\infty2e^{-(2n+\frac12)u}\bigl(1-\cos(\tau u)\bigr)\,du$.
+\par \textbf{Sketch.} $\int_0^\infty e^{-bu}\,du=1/b$ and $\int_0^\infty e^{-bu}\cos(\tau u)\,du=b/(b^2+\tau^2)$ with $b=2n+\tfrac12$.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-pairing-term}
+\begin{quote}
+\textbf{In words.} For a window $g$, $\frac1\pi\int_0^\infty\hat g(\tau)^2\,\mathrm{termK}_n(\tau)\,d\tau=\int_0^\infty2e^{-(2n+\frac12)u}\bigl(\|g\|^2-A_g(u)\bigr)\,du$.
+\par \textbf{Sketch.} Insert \texttt{termK\_eq\_integral}, swap the two integrals (Fubini, using the sealed integrability of $\hat g^2$), and use Wiener--Khinchin at the shift $u$.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-arch-eq-levy}
+\begin{quote}
+\textbf{In words.} The archimedean term is $k(0)\|g\|^2$ plus a Levy jump energy: $\frac1\pi\int_0^\infty\hat g^2k\,d\tau=k(0)\|g\|^2+E(g)$, with $E(g)=\sum_n\int_0^\infty2e^{-(2n+\frac12)u}(\|g\|^2-A_g(u))\,du$.
+\par \textbf{Sketch.} The sealed series $k(\tau)=k(0)+\sum_n\mathrm{termK}_n(\tau)$ is summed against $\hat g^2$ term by term; each pairing is a Levy term (\texttt{pairing\_term}) and Plancherel gives the $k(0)\|g\|^2$ part. Every Levy term is $\ge0$.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-arch-ge-k0}
+\begin{quote}
+\textbf{In words.} For a window $g$, $k(0)\|g\|^2\le\frac1\pi\int_0^\infty\hat g^2k\,d\tau$.
+\par \textbf{Sketch.} The jump energy $E(g)=\sum_n\mathrm{levyTerm}_n(g)$ is a sum of nonnegative terms.
+\end{quote}
+
+\inputleannode{thm:thesis-levyenergy-weilform-eq-ground-state}
+\begin{quote}
+\textbf{In words.} The ground-state form of the Weil form: $W_x(g)=2M_0(g)^2+E(g)+C_x(g)+\bigl(k(0)-2S_x\bigr)\|g\|^2$, with $C_x$ the prime jump energy and $S_x=\sum_{n\le x}\Lambda(n)n^{-1/2}$.
+\par \textbf{Sketch.} Unfold \texttt{weilForm}, replace the arch term by \texttt{arch\_eq\_levy}, and rewrite the prime comb as $2S_x\|g\|^2-C_x(g)$ (pure algebra).
+\end{quote}
+
+\section*{The sharp logarithm}
+The archimedean kernel grows with coefficient $1$ and an explicit rate, $|k(\tau)-\log\frac\tau{2\pi}|\le17/\tau$ for $\tau\ge3$ (digamma\_fix/\texttt{ArchLogSharp.lean}); the sharp UV-dominance cut is $2\pi e^{1+2S}$ in place of $2e^{10.78+4S}$.
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-tailb-le}
+\begin{quote}
+\textbf{In words.} For $y\ge1$, the series tail $\sum_{m\ge0}\frac2{(m-\frac14)^2+y^2}\le\frac4{y-\frac34}$.
+\par \textbf{Sketch.} $\frac2{(m-\frac14)^2+y^2}\le4\bigl(\frac1{m+y-\frac34}-\frac1{m+y+\frac14}\bigr)$ because $(a+y)^2\le2(a^2+y^2)$; the right side telescopes.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-abs-archkernel-sub-log-le}
+\begin{quote}
+\textbf{In words.} For $\tau\ge3$, $\bigl|k(\tau)-\log\frac\tau{2\pi}\bigr|\le\frac{17}\tau$.
+\par \textbf{Sketch.} Stirling comparison of $\operatorname{Re}\psi(\tfrac14+iy)$ with $\log y$ through the series for $\operatorname{Re}\psi$, with the tail rate \texttt{tailB\_le}, at $y=\tau/2$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-archkernel-ge-log-sharp}
+\begin{quote}
+\textbf{In words.} For $\tau\ge3$, $\log\frac\tau{2\pi}-\frac{17}\tau\le k(\tau)$ (coefficient $1$ in front of the logarithm).
+\par \textbf{Sketch.} The lower half of \texttt{abs\_archKernel\_sub\_log\_le}. It replaces the old bound $-5.39+\tfrac12\log(\tau/2)$, which lost a factor $2$ in the exponent, for $\tau\ge3$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-archkernel-le-log-sharp}
+\begin{quote}
+\textbf{In words.} For $\tau\ge3$, $k(\tau)\le\log\frac\tau{2\pi}+\frac{17}\tau$.
+\par \textbf{Sketch.} The upper half of \texttt{abs\_archKernel\_sub\_log\_le}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-uv-dominance-sharp}
+\begin{quote}
+\textbf{In words.} If $S\ge0$, $|P|\le S$ and $\tau\ge2\pi e^{1+2S}$, then $2P\le k(\tau)$.
+\par \textbf{Sketch.} $\tau\ge2\pi e^{1+2S}\ge17$ gives $\log\frac\tau{2\pi}\ge1+2S$ and $17/\tau\le1$, so \texttt{archKernel\_ge\_log\_sharp} yields $k(\tau)\ge2S\ge2P$. The old cut was $2e^{10.78+4S}$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-archlogsharp-archkernel-nonneg-of-ge}
+\begin{quote}
+\textbf{In words.} For $\tau\ge2\pi e$, $k(\tau)\ge0$.
+\par \textbf{Sketch.} The case $S=P=0$ of \texttt{uv\_dominance\_sharp}.
+\end{quote}
+
+\section*{Gauss $\psi(\tfrac14)$}
+$\psi(\tfrac14)=-\gamma-\frac\pi2-3\log2$, hence $k(0)=-\gamma-\frac\pi2-3\log2-\log\pi\approx-5.3722$ exactly, and the series $\sum t_0(n)=-\frac\pi2-3\log2$.
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-digamma-one-quarter}
+\begin{quote}
+\textbf{In words.} Gauss's digamma theorem at $\frac14$: $\psi(\tfrac14)=-\gamma-\frac\pi2-3\log2$ in $\mathbb C$.
+\par \textbf{Sketch.} Take $\operatorname{logDeriv}$ of the duplication formula $\Gamma(s)\Gamma(s+\tfrac12)=\Gamma(2s)2^{1-2s}\sqrt\pi$ and of the reflection formula $\Gamma(z)\Gamma(1-z)=\pi/\sin\pi z$, both at $\tfrac14$, and use Mathlib's $\psi(\tfrac12)$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-digamma-one-quarter-re}
+\begin{quote}
+\textbf{In words.} $\operatorname{Re}\psi(\tfrac14)=-\gamma-\frac\pi2-3\log2$.
+\par \textbf{Sketch.} The real part of \texttt{digamma\_one\_quarter}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-digamma-one-quarter-sub-three-quarters}
+\begin{quote}
+\textbf{In words.} The reflection step: $\psi(\tfrac14)-\psi(\tfrac34)=-\pi$.
+\par \textbf{Sketch.} The reflection step: $\psi(1-z)-\psi(z)=\pi\cot\pi z$ at $z=\tfrac14$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-digamma-one-quarter-add-three-quarters}
+\begin{quote}
+\textbf{In words.} The duplication step: $\psi(\tfrac14)+\psi(\tfrac34)=2\psi(\tfrac12)-2\log2$.
+\par \textbf{Sketch.} The duplication step at $s=\tfrac14$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-archkernel-zero-closed}
+\begin{quote}
+\textbf{In words.} The archimedean kernel at $0$ in closed form: $k(0)=-\gamma-\frac\pi2-3\log2-\log\pi$.
+\par \textbf{Sketch.} $k(0)=\operatorname{Re}\psi(\tfrac14)-\log\pi$ and \texttt{digamma\_one\_quarter\_re}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-archkernel-zero-add-gamma}
+\begin{quote}
+\textbf{In words.} The $\gamma$-free form: $k(0)+\log\pi+\gamma=-\frac\pi2-3\log2$.
+\par \textbf{Sketch.} Rearrange \texttt{archKernel\_zero\_closed}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-hassum-t0-closed}
+\begin{quote}
+\textbf{In words.} The series $\sum_n\bigl(\frac1{n+1}-\frac1{n+\frac14}\bigr)$ has sum $-\frac\pi2-3\log2$.
+\par \textbf{Sketch.} The sealed \texttt{hasSum\_t0} says the series sums to $k(0)+\log\pi+\gamma$; rewrite with \texttt{archKernel\_zero\_add\_gamma}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-tsum-t0}
+\begin{quote}
+\textbf{In words.} $\sum_{n\ge0}\bigl(\frac1{n+1}-\frac1{n+\frac14}\bigr)=-\frac\pi2-3\log2$.
+\par \textbf{Sketch.} The sum of the \texttt{HasSum} of \texttt{hasSum\_t0\_closed}.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-archkernel-zero-gt-sharp}
+\begin{quote}
+\textbf{In words.} $-5.381<k(0)$ (the earlier sealed bound was $-5.39$).
+\par \textbf{Sketch.} The closed form with $\gamma<0.5851$ (from $H_{64}-\log64$), $\log\pi<1.1448$, $\log2<0.6931471808$, $\pi<3.1416$. The gain over $-5.39$ is only $0.009$: Mathlib's constants, not the digamma, limit it.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-digammaquarter-archkernel-zero-lt-sharp}
+\begin{quote}
+\textbf{In words.} $k(0)<-5.356$.
+\par \textbf{Sketch.} The closed form with $\gamma>0.5615$, $\log\pi>1.13$, $\log2>0.6931471803$, $\pi>3.1415$.
+\end{quote}
+
+\section*{The $\gamma$-margin}
+RH is ``barely true'': $2+\gamma$ and $\log4\pi$ agree to $0.046$, and the margin $2+\gamma-\log4\pi>0$ is a harmonic-number inequality ($\gamma>H_{31}-\log32$).
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-euler-gt-harmonic-31}
+\begin{quote}
+\textbf{In words.} $H_{31}-5\log2<\gamma$, with $H_{31}$ the 31st harmonic number.
+\par \textbf{Sketch.} Mathlib's increasing sequence $H_n-\log(n+1)<\gamma$ at $n=31$, with $32=2^5$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-euler-gt}
+\begin{quote}
+\textbf{In words.} Euler--Mascheroni: $0.5615<\gamma$.
+\par \textbf{Sketch.} \texttt{euler\_gt\_harmonic\_31} with $H_{31}=290774257297357/72201776446800$ evaluated by \texttt{norm\_num} and $\log2<0.6931471808$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-log-pi-lt}
+\begin{quote}
+\textbf{In words.} $\log\pi<1.1448$.
+\par \textbf{Sketch.} $\pi<e^{1.1448}$ from $e>2.7182818283$ and the order-4 Taylor bound on $e^{0.1448}$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-balance-constant}
+\begin{quote}
+\textbf{In words.} For all real $L,g$: $2L-(2L-2g-2)+(-g-\log\pi)+(-2\log2)=2+g-\log(4\pi)$.
+\par \textbf{Sketch.} Pure algebra with $\log(4\pi)=2\log2+\log\pi$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-balance-residue-gt}
+\begin{quote}
+\textbf{In words.} The quantitative margin: $0.03<2+\gamma-\log(4\pi)$.
+\par \textbf{Sketch.} $\gamma>0.5615$ and $\log\pi<1.1448$ give $2+\gamma-2\log2-\log\pi>0.03$.
+\end{quote}
+
+\inputleannode{thm:rh-plans-digammafix-balanceresidue-balance-residue-pos}
+\begin{quote}
+\textbf{In words.} The residue is positive: $0<2+\gamma-\log(4\pi)$.
+\par \textbf{Sketch.} Weakening of \texttt{balance\_residue\_gt}. The margin is a harmonic-number fact: Mathlib's $\gamma>\tfrac12$ is too weak (the gap is $\log4\pi-2\approx0.53$ against $\gamma\approx0.5772$).
+\end{quote}

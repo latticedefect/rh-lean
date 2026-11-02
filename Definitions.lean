@@ -38,6 +38,7 @@ import Definitions.Def_RH_DeepRH_PoleCorrection
 import Definitions.Def_RH_DeepRH_PrimeSum
 import Definitions.Def_RH_DigammaSeries_LogGammaSeq
 import Definitions.Def_RH_DualCancel_Coeffs
+import Definitions.Def_RH_GhostDigamma
 import Definitions.Def_RH_Golden_Chi5
 import Definitions.Def_RH_HilbertPolya_LemmaA
 import Definitions.Def_RH_HilbertPolya_Tower
@@ -59,6 +60,7 @@ import Definitions.Def_RH_PhotonRenorm_RenormalizedTower
 import Definitions.Def_RH_PhotonRenorm_Ward
 import Definitions.Def_RH_PhotonSector_Leta0
 import Definitions.Def_RH_PhotonSector_PhotonTower
+import Definitions.Def_RH_Plans_DigammaFix_ArchLogSharp
 import Definitions.Def_RH_ScatteringChannel_Delta
 import Definitions.Def_RH_Shot_TestH
 import Definitions.Def_RH_Shot_Xi
@@ -93,6 +95,7 @@ import Definitions.Def_RH_Thesis_Hadamard
 import Definitions.Def_RH_Thesis_HeckeTower
 import Definitions.Def_RH_Thesis_HeightGram
 import Definitions.Def_RH_Thesis_Kerr
+import Definitions.Def_RH_Thesis_LevyEnergy
 import Definitions.Def_RH_Thesis_MoebiusDoor
 import Definitions.Def_RH_Thesis_PhotonFree
 import Definitions.Def_RH_Thesis_Polya

@@ -1,0 +1,300 @@
+{
+ "unit": "unit27",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-02",
+ "why": "Tom 2026-11-02 (\"seems like we forgot alot of stuff\", \"yeah you got to add it all if it can help\", \"you would deploy a sonnet to do it\"): unit 27, the digamma work, sealed in one pass by the vendored path of units 18-26 (no blind read-back). Five modules, each whole: ghost_digamma/GhostDigamma.lean @7bd1141c (the digamma estimate behind negExists_level: bump window, k <= -0.62 + 0.0182 tau^2, k(0) <= -5.3175, second Plancherel moment) and digamma_fix/{LevyEnergy, ArchLogSharp, DigammaQuarter, BalanceResidue}.lean @6b0a461e (the archimedean term as a Levy jump energy; the coefficient-1 growth of the archimedean kernel with rate 17/tau; Gauss psi(1/4) and the exact k(0); the gamma-margin 2 + gamma - log 4 pi > 0). Each module keeps its own namespace (none collides with main). The frozen archKernel, termK, t0, IsWindow, cosTransform, autocorr, weilForm, archBilin, primeBilin and crossAutocorr are reused through the sealed statements and frozen Definitions bundles, never redefined; new definitions needed by node statements go into new Def_ bundles.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "file": "ghost_digamma/GhostDigamma.lean",
+   "plan": "intake/raw/plans_2026-11-02/ghost_digamma/GhostDigamma.lean",
+   "plan_commit": "7bd1141c",
+   "section": "(whole file; commit 7bd1141c, ghost chase closed)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "file": "digamma_fix/LevyEnergy.lean",
+   "plan": "intake/raw/plans_2026-11-02/digamma_fix/LevyEnergy.lean",
+   "plan_commit": "6b0a461e",
+   "section": "(whole file; digamma_fix, commit 6b0a461e)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "file": "digamma_fix/ArchLogSharp.lean",
+   "plan": "intake/raw/plans_2026-11-02/digamma_fix/ArchLogSharp.lean",
+   "plan_commit": "6b0a461e",
+   "section": "(whole file; digamma_fix, commit 6b0a461e)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "file": "digamma_fix/DigammaQuarter.lean",
+   "plan": "intake/raw/plans_2026-11-02/digamma_fix/DigammaQuarter.lean",
+   "plan_commit": "6b0a461e",
+   "section": "(whole file; digamma_fix, commit 6b0a461e)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "file": "digamma_fix/BalanceResidue.lean",
+   "plan": "intake/raw/plans_2026-11-02/digamma_fix/BalanceResidue.lean",
+   "plan_commit": "6b0a461e",
+   "section": "(whole file; digamma_fix, commit 6b0a461e)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {},
+ "external_bundles": {
+  "Def_RH_GhostDigamma": {
+   "decls": [
+    [
+     "Plans.Nov02.GhostDigamma",
+     "RH.GhostDigamma.bump"
+    ],
+    [
+     "Plans.Nov02.GhostDigamma",
+     "RH.GhostDigamma.Bq"
+    ],
+    [
+     "Plans.Nov02.GhostDigamma",
+     "RH.GhostDigamma.Aq"
+    ],
+    [
+     "Plans.Nov02.GhostDigamma",
+     "RH.GhostDigamma.NegExists"
+    ]
+   ],
+   "why": "the ghost chase's smooth even bump window bump(w) = S(4(1/2 - w)) S(4(1/2 + w)) (S = Real.smoothTransition, support [-1/2, 1/2]), Door 1's Gram entry Bq x g h = (1/pi) archBilin g h - 2 primeBilin x g h on the frozen RH.ConnectWeil archBilin / primeBilin, Aq x g = Bq x g g and NegExists x y (some level-y window has Aq x g < 0) (ghost_digamma/GhostDigamma.lean, copied verbatim there from doors/ghost/Ghost.lean); main freezes no Door 1 Gram entry or bump window to reuse (no RH.Ghost); frozen with this unit"
+  },
+  "Def_RH_Thesis_LevyEnergy": {
+   "decls": [
+    [
+     "Plans.Nov02.LevyEnergy",
+     "RH.Thesis.LevyEnergy.levyTerm"
+    ],
+    [
+     "Plans.Nov02.LevyEnergy",
+     "RH.Thesis.LevyEnergy.levyEnergy"
+    ],
+    [
+     "Plans.Nov02.LevyEnergy",
+     "RH.Thesis.LevyEnergy.combEnergy"
+    ],
+    [
+     "Plans.Nov02.LevyEnergy",
+     "RH.Thesis.LevyEnergy.combMass"
+    ]
+   ],
+   "why": "the Levy jump energy of the archimedean term: levyTerm g n = int_0^inf 2 e^{-(2n+1/2)u} (||g||^2 - A_g(u)) du, levyEnergy g = sum_n levyTerm g n, the prime jump energy combEnergy x g = sum_{n<=x} 2 Lambda(n) n^{-1/2} (||g||^2 - A_g(log n)) and the comb mass combMass x = sum_{n<=x} Lambda(n) n^{-1/2}, over the frozen autocorr (digamma_fix/LevyEnergy.lean, the port of the thesis LevyEnergy.lean); main freezes no Levy energy to reuse; frozen with this unit"
+  },
+  "Def_RH_Plans_DigammaFix_ArchLogSharp": {
+   "decls": [
+    [
+     "Plans.Nov02.ArchLogSharp",
+     "RH.Plans.DigammaFix.ArchLogSharp.tailB"
+    ]
+   ],
+   "why": "the digamma series tail tailB y = sum_m 2/((m - 1/4)^2 + y^2) whose rate tailB y <= 4/(y - 3/4) gives the explicit 17/tau error of archKernel against log(tau/2pi) (digamma_fix/ArchLogSharp.lean); main freezes no such tail to reuse; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.negExists_level",
+   "rh": "RH.GhostDigamma.negExists_level"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.Aq_bump_le",
+   "rh": "RH.GhostDigamma.Aq_bump_le"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.archKernel_le_quad",
+   "rh": "RH.GhostDigamma.archKernel_le_quad"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.archKernel_zero_le",
+   "rh": "RH.GhostDigamma.archKernel_zero_le"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.moment2_window",
+   "rh": "RH.GhostDigamma.moment2_window"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.nine_sixteenths_le_integral_bump_sq",
+   "rh": "RH.GhostDigamma.nine_sixteenths_le_integral_bump_sq"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.integral_bump_deriv_sq_le",
+   "rh": "RH.GhostDigamma.integral_bump_deriv_sq_le"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.deriv_smoothTransition_le_two",
+   "rh": "RH.GhostDigamma.deriv_smoothTransition_le_two"
+  },
+  {
+   "module": "Plans.Nov02.GhostDigamma",
+   "src": "RH.GhostDigamma.archBilin_bump_le",
+   "rh": "RH.GhostDigamma.archBilin_bump_le"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.autocorr_eq_spectral_real",
+   "rh": "RH.Thesis.LevyEnergy.autocorr_eq_spectral_real"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.sq_sub_autocorr_nonneg",
+   "rh": "RH.Thesis.LevyEnergy.sq_sub_autocorr_nonneg"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.termK_eq_integral",
+   "rh": "RH.Thesis.LevyEnergy.termK_eq_integral"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.pairing_term",
+   "rh": "RH.Thesis.LevyEnergy.pairing_term"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.arch_eq_levy",
+   "rh": "RH.Thesis.LevyEnergy.arch_eq_levy"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.arch_ge_k0",
+   "rh": "RH.Thesis.LevyEnergy.arch_ge_k0"
+  },
+  {
+   "module": "Plans.Nov02.LevyEnergy",
+   "src": "RH.Thesis.LevyEnergy.weilForm_eq_ground_state",
+   "rh": "RH.Thesis.LevyEnergy.weilForm_eq_ground_state"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.tailB_le",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.tailB_le"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.abs_archKernel_sub_log_le",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.abs_archKernel_sub_log_le"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_ge_log_sharp",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_ge_log_sharp"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_le_log_sharp",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_le_log_sharp"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.uv_dominance_sharp",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.uv_dominance_sharp"
+  },
+  {
+   "module": "Plans.Nov02.ArchLogSharp",
+   "src": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_nonneg_of_ge",
+   "rh": "RH.Plans.DigammaFix.ArchLogSharp.archKernel_nonneg_of_ge"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_re",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_re"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_sub_three_quarters",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_sub_three_quarters"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_add_three_quarters",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.digamma_one_quarter_add_three_quarters"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_closed",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_closed"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_add_gamma",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_add_gamma"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.hasSum_t0_closed",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.hasSum_t0_closed"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.tsum_t0",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.tsum_t0"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_gt_sharp",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_gt_sharp"
+  },
+  {
+   "module": "Plans.Nov02.DigammaQuarter",
+   "src": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_lt_sharp",
+   "rh": "RH.Plans.DigammaFix.DigammaQuarter.archKernel_zero_lt_sharp"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.euler_gt_harmonic_31",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.euler_gt_harmonic_31"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.euler_gt",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.euler_gt"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.log_pi_lt",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.log_pi_lt"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.balance_constant",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.balance_constant"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.balance_residue_gt",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.balance_residue_gt"
+  },
+  {
+   "module": "Plans.Nov02.BalanceResidue",
+   "src": "RH.Plans.DigammaFix.BalanceResidue.balance_residue_pos",
+   "rh": "RH.Plans.DigammaFix.BalanceResidue.balance_residue_pos"
+  }
+ ]
+}
