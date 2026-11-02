@@ -1542,4 +1542,70 @@ theorem Z2_inversion {t : ℝ} (ht : 0 < t) : evenKernel 0 (1 / t) ^ 2 = t * eve
 
 end ZPowers
 
+section E8Lines
+
+/-! ## The critical line in E8 coordinates (Tom: "is the D 8 and then quasi at 1/8 7/8", "okay")
+
+In the normalized variable `u = s/8` of the E8 absorption strip `0 < Re s < 8`, a zero `ρ` of `ζ` appears at `u = ρ/4` and at
+`u = (ρ + 3)/4`. Under RH these are the two lines `Re u = 1/8` and `Re u = 7/8`.
+* `e8_lines_of_rh`: RH ⇒ every zero of the E8 absorption spectrum in the strip (`s ≠ 2`) has `Re s = 1` or `Re s = 7`.
+* `rh_strip_of_e8_lines`: conversely, if every such zero has `Re s ∈ {1, 7}`, then every zero of `ζ` in the critical strip
+  `0 < Re ρ < 1` is on `Re ρ = ½`.
+Straight: this is RH rescaled by the lattice, not a weaker statement; OpenAI's quasi-RH "no zeros with `Re s > 7/8`" for `ζ`
+itself is a different (and unproved) statement that happens to share the number at `D = 8`. -/
+
+open Complex
+
+/-- **RH puts the E8 absorption spectrum on `Re(s/8) ∈ {1/8, 7/8}`.** -/
+theorem e8_lines_of_rh (hRH : RiemannHypothesis) {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 8) (h2 : s ≠ 2)
+    (hz : mellin (fun u => ((P8reg u : ℝ) : ℂ)) s = 0) : s.re = 1 ∨ s.re = 7 := by
+  rcases (mellin_P8reg_eq_zero_iff_zeta h0 h1 h2).mp hz with h | h
+  · left
+    have hre := hRH (s / 2) h (by
+        rintro ⟨n, hn⟩
+        have := congrArg Complex.re hn
+        simp at this
+        have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+        linarith) (by
+        intro h1'
+        rw [h1'] at h
+        exact riemannZeta_one_ne_zero h)
+    have : (s / 2).re = s.re / 2 := by simp
+    linarith
+  · right
+    have hre := hRH (s / 2 - 3) h (by
+        rintro ⟨n, hn⟩
+        have hr := congrArg Complex.re hn
+        have hi := congrArg Complex.im hn
+        simp at hr hi
+        rcases n with _ | n
+        · apply h2
+          apply Complex.ext <;> simp <;> linarith
+        · have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+          push_cast at hr
+          linarith) (by
+        intro h1'
+        rw [h1'] at h
+        exact riemannZeta_one_ne_zero h)
+    have : (s / 2 - 3).re = s.re / 2 - 3 := by simp
+    linarith
+
+/-- **Conversely**, the E8 lines force every zero of `ζ` in the critical strip onto `Re ρ = ½`. -/
+theorem rh_strip_of_e8_lines
+    (hlines : ∀ s : ℂ, 0 < s.re → s.re < 8 → s ≠ 2 →
+      mellin (fun u => ((P8reg u : ℝ) : ℂ)) s = 0 → s.re = 1 ∨ s.re = 7)
+    {ρ : ℂ} (hρ : riemannZeta ρ = 0) (h0 : 0 < ρ.re) (h1 : ρ.re < 1) : ρ.re = 1 / 2 := by
+  have hs0 : 0 < (2 * ρ).re := by simp; linarith
+  have hs1 : (2 * ρ).re < 8 := by simp; linarith
+  have hs2 : 2 * ρ ≠ 2 := by
+    intro h
+    have := congrArg Complex.re h
+    simp at this
+    linarith
+  have hz : mellin (fun u => ((P8reg u : ℝ) : ℂ)) (2 * ρ) = 0 :=
+    (mellin_P8reg_eq_zero_iff_zeta hs0 hs1 hs2).mpr (Or.inl (by simpa using hρ))
+  rcases hlines _ hs0 hs1 hs2 hz with h | h <;> simp at h <;> linarith
+
+end E8Lines
+
 end RH.Plans.DLadder
