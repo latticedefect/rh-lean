@@ -3711,3 +3711,31 @@ it does: `PHOTON_RESULTS.md` l.111–119, entered under Oct 20 below.)
 
 ### 2026-11-01 (this repository; Lean, unit 23 wave 2)
 - NEG (2026-11-01, Lean, `intake/raw/plans_2026-11-01/connect_leeyang/NoGoXi.lean` @ ccc75e8, sealed as `RH.ConnectLeeYang.stages_not_tendsto_xi` on `node/unit23-wave2`, axioms the trio; Tom: "wire everything into Lean and the DAG"): the Lee–Yang stage door cannot take L = ξ. For every `a : ℕ → ℝ` with the Ramanujan–Hasse bound `a p ^ 2 ≤ 4 p` at every prime, the stages `RH.LeeYangHurwitz.stage a N = ∏_{p<N} (heckePoly (a p) p)⁻¹` do **not** converge locally uniformly to `RH.Thesis.Xi.xi` on Re s > 1/2. Reason: on the real ray σ ≥ 4 every stage is bounded by `exp (∑' 4 / n³)` (each factor `|heckePoly a p σ|⁻¹ ≤ 1 + 4/p³`), while ξ is unbounded along the even integers (`‖ξ(2(n+1))‖ ≥ (n+1)!/π^{n+1} → ∞`). So no choice of Hecke data under the Ramanujan bound turns the stage door into a door to ξ; the door's limit, if any, is a bounded function on that ray. Not affected: the stage door with another target L, and the other Lee–Yang routes of `connect_leeyang/CONNECTIONS.md` (not sealed here).
+
+### 2026-11-01 — session note (Tom: "make a note in the live proof")
+
+**Where the core stands.** Every route tried today lands on one statement, now an exact Lean equivalence in several forms
+(intake, pure trio): RH ⟺ photon-free Weil positivity at every support ⟺ the Weil form is Lorentzian / Hodge index with the
+photon as ample class (`paths/WeilHodge.lean` `rh_iff_weilHodgeIndex`; `hodge/Hodge.lean` `pfSpan_iff_hodgeHyp`) ⟺ Krein index
+one (`paths/KreinGuptaBleuler.lean`) ⟺ "h¹ ≥ 0" for Spec ℤ in the Riemann–Roch dictionary (`riemannroch/`, `h1_nonneg_iff_rh`)
+⟺ the photon-free determinant never vanishes along the dilation path (`flips/`, `pdOn_path_iff`) ⟺ Λ = 0 (unit 26 heat flow,
+`debruijn/realRooted_zero_iff_rh`). Bost–Connes splits the form as `W = D + R` with `D ≥ 0` the prime-translation Dirichlet
+energy and `R ≈ −D` numerically (`bostconnes/BCSpec.lean`): RH is "R never beats D". The object that would make it free is
+specified in `paths/SpecZCohomology.lean` (`weilForm = ‖U g‖²` on pole-free windows ⟹ RH).
+
+**Proved today (not RH-strength).** The Turán inequalities for ζ, unconditional (`jensen/LogConcave.lean` `phi_logConcave`,
+`jensen/Jensen.lean` `turan`, `jensen_two_hyperbolic`); Pólya's identity H_zero with the moment bridge (unit 26, sealed);
+Ramanujan / Ihara / Casimir floor at 41, 83, 167 on FLT's Φ₂ curves (units 23, 23w2, sealed); the throat in every dimension
+(unit 25); Riemann–Roch for Spec ℤ from the theta law (`riemannroch/` `arakelov_rr`); Tom's bridge visible-zeros chain
+(`bridge_port/`: `offline_pair_negPlane`, `visible_on_line_of_noNegPlane`, `visible_on_line_of_κf`, `pfSpan_of_noNegPlaneG`).
+
+**Negatives (all in Lean unless noted).** Frequency (UV/IR) split cannot reduce widening (`bet/` `bet_S2_fails`); every
+Hecke/Brandt span carries the prime side but not the sign (`span/` `free_scale_match_iff`); no scalar-gauge primon gas
+(`doors/door3` `no_scalar_gauge`); pointwise kernel domination fails (`doors/door2` `not_kernelNonneg`); the ghost split is
+circular (`doors/ghost` `ghost_iff`); AHK flip non-degeneracy is RH-equivalent (`flips/`); the Bost–Connes β = 1 wall sits at
+Re s = 3/2, not the strip (`bostconnes/`).
+
+**Next.** (1) Write D + R as one Dirichlet energy on the Connes–Marcolli dual system (prime translations + continuous dilation /
+throat) and test it against `SpecZCohomology`. (2) Port the thesis's `LambdaWeld` to prove `DeBruijnTransfer`. (3) Higher-order
+Turán (degree 3). (4) Blueprint chapters with the actual certificates and receipts. (5) Restate `riemannHypothesis_of_kappaOne`
+over Mathlib's Dirichlet / Dedekind L-functions.
