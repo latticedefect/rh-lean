@@ -164,7 +164,7 @@ for c in MODS:
             if r is None or r['startLine'] <= 0: continue
             g = [f for f in facts if f['declStart']['line'] <= r['startLine'] <= f['declEnd']['line']]
             if len(g) != 1: continue
-            f = g[0]; s = (f['docstring'] or {}).get('start', f['declStart'])['offset']
+            f = g[0]; s = min((f['docstring'] or {}).get('start', f['declStart'])['offset'], f['declStart']['offset'])   # unit 29: a leading `open X in` / `set_option .. in` belongs to the cut declaration
             cut.add((s, f['declEnd']['offset']))
             if BWAVE.get(b, 1) == 1: used_bundles.add(b)
     # bundles of modules this one imports (their removed names are referenced here too)

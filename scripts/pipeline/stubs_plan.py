@@ -79,6 +79,7 @@ def scoped_context(m,upto):   # unit 17: the namespaces and sections still open 
         elif ln.startswith('open '): tgt.append('open '+' '.join(nsren(x) for x in ln[5:].split()))
         elif ln.startswith('variable '): tgt.append(ln.rstrip()); cont=True
         elif ln.startswith('universe '): tgt.append(ln.rstrip())
+        elif ln.startswith(('include ','omit ')) and not ln.rstrip().endswith(' in'): tgt.append(ln.rstrip())   # unit 29: a scope-level `include n` keeps a variable in the statements below it
     ns=nsren('.'.join(x[1] for x in st if x[0]=='ns')) if any(x[0]=='ns' for x in st) else ''
     lines=[]
     for x in root+[y for e in st for y in e[2]]:
@@ -234,6 +235,15 @@ for b,v in (C['external_bundles'].items() if SCOPED else []):   # unit 17: each 
     fs=sorted({(m,fact(m,n)['declStart']['offset']):(m,fact(m,n)) for m,n in v['decls']}.items(),key=lambda kv:(MORD[kv[0][0]],kv[0][1])); imps=set(); deps=set(); blocks=[]
     for (m,_),(m,f) in fs:
         t,cs=text(m,f,f['declEnd']['offset'])
+        # unit 29: the `attribute [instance] S.f ...` line(s) right after a structure S (fields declared `[f : C]`) belong with it:
+        # without them a statement over S cannot synthesize the field instances. Only lines whose targets all start with `S.`.
+        nm0=[n for mm,n in v['decls'] if mm==m and fact(mm,n) is f and ROWS[m][n]['kind']=='inductive']
+        if nm0:
+            am=re.match(r'(?:[ \t]*\n)*((?:attribute \[instance\][^\n]*\n)+)',TXT[m][f['declEnd']['offset']:f['declEnd']['offset']+800].decode('utf-8','ignore'))
+            if am:
+                sh=nm0[0].rsplit('.',1)[-1]
+                al=[ln for ln in am.group(1).rstrip('\n').split('\n') if all(x.startswith(sh+'.') for x in ln[len('attribute [instance]'):].split())]
+                if al: t=t.rstrip()+'\n\n'+'\n'.join(al)
         deps|={D2B[c] for c in cs if c in D2B and D2B[c]!=b}
         for c in {c for c in cs if c in NODES}:   # rule J2 (unit 17 wave 2): a bundle may cite a node theorem only once it is sealed; it imports the sealed statement
             th=f"Theorems/Thm_{NODES[c]['rh'].replace('.','_')}"; p=os.path.join(REPO,th+'.lean')

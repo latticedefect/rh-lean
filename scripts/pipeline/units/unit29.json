@@ -1,0 +1,3300 @@
+{
+ "unit": "unit29",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-02",
+ "why": "Tom 2026-11-02 (\"okay but there is so much more stuff\"; relayed): unit 29 seals the rest of plans_2026-11-02 in one pass by the vendored path of units 18-28 (no blind read-back): ten whole intake files. weil_cs/CastelnuovoSeveri.lean @f01645e2 (Castelnuovo-Severi and the Weil bound from the Hodge hypothesis alone; the one owner of HodgeHyp), e8_hodge/E8Hodge.lean @c26d2a88 (the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots), HodgeRealisation.lean @640650dc (the Hodge realisation, its converse, the rank obstruction), NaturalHodge.lean @8931fbe1 (the natural realisation and the level-167 finite model), E8Absorption.lean @8931fbe1 (the E8 absorption spectrum; owner of the weight-generic theta/Mellin machinery), DLadder.lean @eb441684 (Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3), the E8 lines), DLadderLow.lean @c1198115 (D = 2), DLadderFour.lean @bd7a14c3 (Jacobi four squares, D = 4), CascadeBridge.lean @ba066e64 (Tom's cascade bridge and the D = 16 rung), hum167/Hum167.lean @33a9031b (167 and the cubic/sextic cancellation). Pasted duplicates are left out and the module imports the owner (config spans + one patch opening the owner namespaces, unit 28's device): HodgeHyp (owner CastelnuovoSeveri) from E8Hodge, HodgeRealisation, NaturalHodge, CascadeBridge; the E8Absorption block from DLadder, DLadderLow, DLadderFour and CascadeBridge; the L167 level-167 model of NaturalHodge and the DLadder theta block from CascadeBridge. Copies that differ (the weight-generic ThetaData/thetaFE/Mellin machinery of DLadderLow, DLadderFour and CascadeBridge's D16Rung, NaturalHodge's HodgeRealisation extending HodgeCore) are kept separate in their own namespaces. The namespaces RH.Plans.X become RH.X (namespace_renames). The frozen weilForm, IsWindow, poleMoment, combo, the sealed hub and Brandt/level-167 data are reused through the sealed statements and frozen Definitions, never redefined; new definitions needed by node statements go into new Def_ bundles.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out modules compile as they are",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov02.CastelnuovoSeveri",
+   "file": "weil_cs/CastelnuovoSeveri.lean",
+   "plan": "intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean",
+   "plan_commit": "f01645e2",
+   "section": "(whole file; commit f01645e2, Castelnuovo-Severi and the Weil bound from the Hodge hypothesis alone; the one owner of HodgeHyp)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "file": "e8_hodge/E8Hodge.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean",
+   "plan_commit": "c26d2a88",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots)",
+   "preamble": "import Plans.Nov02.CastelnuovoSeveri\n",
+   "spans": [
+    [
+     1,
+     159
+    ],
+    [
+     163,
+     759
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.E8Hodge\n",
+     "new": "namespace RH.Plans.E8Hodge\nopen RH.Plans.WeilCS\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "file": "e8_hodge/HodgeRealisation.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean",
+   "plan_commit": "640650dc",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse)",
+   "preamble": "import Plans.Nov02.CastelnuovoSeveri\n",
+   "spans": [
+    [
+     1,
+     64
+    ],
+    [
+     68,
+     549
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.HodgeRealisation\n",
+     "new": "namespace RH.Plans.HodgeRealisation\nopen RH.Plans.WeilCS\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "file": "e8_hodge/NaturalHodge.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean",
+   "plan_commit": "8931fbe1",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model)",
+   "preamble": "import Plans.Nov02.CastelnuovoSeveri\n",
+   "spans": [
+    [
+     1,
+     257
+    ],
+    [
+     261,
+     907
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.NaturalHodge\n",
+     "new": "namespace RH.Plans.NaturalHodge\nopen RH.Plans.WeilCS\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.E8Absorption",
+   "file": "e8_hodge/E8Absorption.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean",
+   "plan_commit": "8931fbe1",
+   "section": "(whole file; commit 8931fbe1, the E8 absorption spectrum; the one owner of the weight-generic theta/Mellin machinery)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "file": "e8_hodge/DLadder.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean",
+   "plan_commit": "eb441684",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines)",
+   "preamble": "import Plans.Nov02.E8Absorption\n",
+   "spans": [
+    [
+     1,
+     63
+    ],
+    [
+     94,
+     94
+    ],
+    [
+     100,
+     100
+    ],
+    [
+     118,
+     118
+    ],
+    [
+     135,
+     135
+    ],
+    [
+     164,
+     168
+    ],
+    [
+     192,
+     198
+    ],
+    [
+     201,
+     201
+    ],
+    [
+     209,
+     209
+    ],
+    [
+     214,
+     214
+    ],
+    [
+     227,
+     227
+    ],
+    [
+     254,
+     254
+    ],
+    [
+     260,
+     260
+    ],
+    [
+     268,
+     268
+    ],
+    [
+     272,
+     272
+    ],
+    [
+     286,
+     292
+    ],
+    [
+     297,
+     297
+    ],
+    [
+     299,
+     299
+    ],
+    [
+     302,
+     302
+    ],
+    [
+     305,
+     305
+    ],
+    [
+     308,
+     308
+    ],
+    [
+     315,
+     315
+    ],
+    [
+     324,
+     324
+    ],
+    [
+     330,
+     330
+    ],
+    [
+     339,
+     339
+    ],
+    [
+     348,
+     348
+    ],
+    [
+     351,
+     351
+    ],
+    [
+     355,
+     355
+    ],
+    [
+     359,
+     359
+    ],
+    [
+     364,
+     364
+    ],
+    [
+     368,
+     368
+    ],
+    [
+     373,
+     373
+    ],
+    [
+     376,
+     376
+    ],
+    [
+     380,
+     380
+    ],
+    [
+     384,
+     384
+    ],
+    [
+     401,
+     401
+    ],
+    [
+     424,
+     424
+    ],
+    [
+     448,
+     448
+    ],
+    [
+     458,
+     464
+    ],
+    [
+     472,
+     472
+    ],
+    [
+     479,
+     479
+    ],
+    [
+     484,
+     484
+    ],
+    [
+     488,
+     488
+    ],
+    [
+     495,
+     495
+    ],
+    [
+     500,
+     506
+    ],
+    [
+     509,
+     509
+    ],
+    [
+     517,
+     519
+    ],
+    [
+     521,
+     521
+    ],
+    [
+     533,
+     533
+    ],
+    [
+     544,
+     544
+    ],
+    [
+     557,
+     557
+    ],
+    [
+     591,
+     591
+    ],
+    [
+     598,
+     598
+    ],
+    [
+     613,
+     613
+    ],
+    [
+     645,
+     645
+    ],
+    [
+     649,
+     649
+    ],
+    [
+     668,
+     668
+    ],
+    [
+     675,
+     675
+    ],
+    [
+     680,
+     680
+    ],
+    [
+     685,
+     685
+    ],
+    [
+     695,
+     695
+    ],
+    [
+     698,
+     698
+    ],
+    [
+     701,
+     701
+    ],
+    [
+     709,
+     709
+    ],
+    [
+     715,
+     715
+    ],
+    [
+     729,
+     729
+    ],
+    [
+     740,
+     740
+    ],
+    [
+     745,
+     745
+    ],
+    [
+     755,
+     759
+    ],
+    [
+     762,
+     762
+    ],
+    [
+     785,
+     785
+    ],
+    [
+     791,
+     791
+    ],
+    [
+     795,
+     795
+    ],
+    [
+     810,
+     810
+    ],
+    [
+     821,
+     827
+    ],
+    [
+     830,
+     830
+    ],
+    [
+     833,
+     833
+    ],
+    [
+     835,
+     835
+    ],
+    [
+     837,
+     837
+    ],
+    [
+     847,
+     847
+    ],
+    [
+     852,
+     852
+    ],
+    [
+     859,
+     859
+    ],
+    [
+     866,
+     866
+    ],
+    [
+     873,
+     873
+    ],
+    [
+     876,
+     876
+    ],
+    [
+     879,
+     879
+    ],
+    [
+     882,
+     882
+    ],
+    [
+     886,
+     886
+    ],
+    [
+     889,
+     889
+    ],
+    [
+     892,
+     892
+    ],
+    [
+     902,
+     902
+    ],
+    [
+     907,
+     907
+    ],
+    [
+     912,
+     912
+    ],
+    [
+     917,
+     917
+    ],
+    [
+     922,
+     922
+    ],
+    [
+     930,
+     930
+    ],
+    [
+     933,
+     933
+    ],
+    [
+     941,
+     941
+    ],
+    [
+     947,
+     947
+    ],
+    [
+     954,
+     1612
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.DLadder\n",
+     "new": "namespace RH.Plans.DLadder\nopen RH.Plans.E8Absorption\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "file": "e8_hodge/DLadderLow.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean",
+   "plan_commit": "c1198115",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung)",
+   "preamble": "import Plans.Nov02.E8Absorption\n",
+   "spans": [
+    [
+     1,
+     618
+    ],
+    [
+     649,
+     649
+    ],
+    [
+     655,
+     655
+    ],
+    [
+     673,
+     673
+    ],
+    [
+     690,
+     690
+    ],
+    [
+     719,
+     725
+    ],
+    [
+     728,
+     738
+    ],
+    [
+     740,
+     864
+    ],
+    [
+     868,
+     894
+    ],
+    [
+     899,
+     899
+    ],
+    [
+     904,
+     904
+    ],
+    [
+     914,
+     914
+    ],
+    [
+     917,
+     967
+    ],
+    [
+     975,
+     975
+    ],
+    [
+     978,
+     978
+    ],
+    [
+     984,
+     1405
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.DLadder.Low\n",
+     "new": "namespace RH.Plans.DLadder.Low\nopen RH.Plans.E8Absorption\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "file": "e8_hodge/DLadderFour.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean",
+   "plan_commit": "bd7a14c3",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung)",
+   "preamble": "import Plans.Nov02.E8Absorption\n",
+   "spans": [
+    [
+     1,
+     1587
+    ],
+    [
+     1618,
+     1618
+    ],
+    [
+     1624,
+     1624
+    ],
+    [
+     1642,
+     1642
+    ],
+    [
+     1659,
+     1659
+    ],
+    [
+     1688,
+     1694
+    ],
+    [
+     1697,
+     1707
+    ],
+    [
+     1709,
+     1779
+    ],
+    [
+     1786,
+     1833
+    ],
+    [
+     1837,
+     1863
+    ],
+    [
+     1868,
+     1868
+    ],
+    [
+     1873,
+     1873
+    ],
+    [
+     1883,
+     1883
+    ],
+    [
+     1886,
+     1949
+    ],
+    [
+     1957,
+     1962
+    ],
+    [
+     1968,
+     2491
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.DLadder.Four\n",
+     "new": "namespace RH.Plans.DLadder.Four\nopen RH.Plans.E8Absorption\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "file": "e8_hodge/CascadeBridge.lean",
+   "plan": "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean",
+   "plan_commit": "ba066e64",
+   "section": "(whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung)",
+   "preamble": "import Plans.Nov02.CastelnuovoSeveri\nimport Plans.Nov02.NaturalHodge\nimport Plans.Nov02.E8Absorption\nimport Plans.Nov02.DLadder\n",
+   "spans": [
+    [
+     1,
+     400
+    ],
+    [
+     404,
+     408
+    ],
+    [
+     412,
+     412
+    ],
+    [
+     415,
+     415
+    ],
+    [
+     418,
+     418
+    ],
+    [
+     435,
+     435
+    ],
+    [
+     443,
+     443
+    ],
+    [
+     446,
+     446
+    ],
+    [
+     453,
+     453
+    ],
+    [
+     464,
+     464
+    ],
+    [
+     472,
+     472
+    ],
+    [
+     477,
+     477
+    ],
+    [
+     482,
+     482
+    ],
+    [
+     488,
+     488
+    ],
+    [
+     492,
+     492
+    ],
+    [
+     495,
+     495
+    ],
+    [
+     498,
+     498
+    ],
+    [
+     503,
+     503
+    ],
+    [
+     508,
+     508
+    ],
+    [
+     513,
+     513
+    ],
+    [
+     520,
+     520
+    ],
+    [
+     531,
+     531
+    ],
+    [
+     535,
+     535
+    ],
+    [
+     538,
+     538
+    ],
+    [
+     544,
+     544
+    ],
+    [
+     547,
+     547
+    ],
+    [
+     550,
+     550
+    ],
+    [
+     552,
+     552
+    ],
+    [
+     554,
+     554
+    ],
+    [
+     557,
+     557
+    ],
+    [
+     562,
+     562
+    ],
+    [
+     568,
+     568
+    ],
+    [
+     572,
+     572
+    ],
+    [
+     602,
+     602
+    ],
+    [
+     611,
+     611
+    ],
+    [
+     614,
+     614
+    ],
+    [
+     619,
+     619
+    ],
+    [
+     622,
+     622
+    ],
+    [
+     626,
+     626
+    ],
+    [
+     629,
+     629
+    ],
+    [
+     632,
+     816
+    ],
+    [
+     820,
+     929
+    ],
+    [
+     953,
+     959
+    ],
+    [
+     962,
+     962
+    ],
+    [
+     970,
+     970
+    ],
+    [
+     975,
+     975
+    ],
+    [
+     988,
+     988
+    ],
+    [
+     1015,
+     1015
+    ],
+    [
+     1021,
+     1021
+    ],
+    [
+     1029,
+     1029
+    ],
+    [
+     1033,
+     1033
+    ],
+    [
+     1047,
+     1053
+    ],
+    [
+     1058,
+     1060
+    ],
+    [
+     1063,
+     1063
+    ],
+    [
+     1066,
+     1066
+    ],
+    [
+     1069,
+     1069
+    ],
+    [
+     1076,
+     1076
+    ],
+    [
+     1085,
+     1085
+    ],
+    [
+     1091,
+     1091
+    ],
+    [
+     1100,
+     1100
+    ],
+    [
+     1109,
+     1109
+    ],
+    [
+     1112,
+     1112
+    ],
+    [
+     1116,
+     1116
+    ],
+    [
+     1120,
+     1120
+    ],
+    [
+     1125,
+     1125
+    ],
+    [
+     1129,
+     1129
+    ],
+    [
+     1134,
+     1134
+    ],
+    [
+     1137,
+     1137
+    ],
+    [
+     1141,
+     1141
+    ],
+    [
+     1145,
+     1145
+    ],
+    [
+     1162,
+     1162
+    ],
+    [
+     1185,
+     1185
+    ],
+    [
+     1209,
+     1209
+    ],
+    [
+     1219,
+     1225
+    ],
+    [
+     1233,
+     1233
+    ],
+    [
+     1240,
+     1240
+    ],
+    [
+     1245,
+     1245
+    ],
+    [
+     1249,
+     1249
+    ],
+    [
+     1256,
+     1256
+    ],
+    [
+     1261,
+     1272
+    ],
+    [
+     1275,
+     1275
+    ],
+    [
+     1298,
+     1298
+    ],
+    [
+     1304,
+     1304
+    ],
+    [
+     1308,
+     1308
+    ],
+    [
+     1323,
+     1330
+    ],
+    [
+     1333,
+     1333
+    ],
+    [
+     1336,
+     1336
+    ],
+    [
+     1338,
+     1338
+    ],
+    [
+     1340,
+     1340
+    ],
+    [
+     1350,
+     1350
+    ],
+    [
+     1355,
+     1356
+    ],
+    [
+     1363,
+     1363
+    ],
+    [
+     1370,
+     1394
+    ],
+    [
+     1397,
+     1397
+    ],
+    [
+     1402,
+     1402
+    ],
+    [
+     1409,
+     1409
+    ],
+    [
+     1411,
+     1424
+    ],
+    [
+     1428,
+     1428
+    ],
+    [
+     1434,
+     1455
+    ],
+    [
+     1458,
+     1470
+    ],
+    [
+     1481,
+     1485
+    ],
+    [
+     1491,
+     1552
+    ],
+    [
+     1562,
+     1562
+    ],
+    [
+     1565,
+     1565
+    ],
+    [
+     1573,
+     1625
+    ],
+    [
+     1628,
+     1628
+    ],
+    [
+     1631,
+     1631
+    ],
+    [
+     1637,
+     1637
+    ],
+    [
+     1643,
+     1643
+    ],
+    [
+     1651,
+     1651
+    ],
+    [
+     1663,
+     1855
+    ],
+    [
+     1886,
+     1886
+    ],
+    [
+     1892,
+     1892
+    ],
+    [
+     1910,
+     1910
+    ],
+    [
+     1927,
+     1927
+    ],
+    [
+     1956,
+     2044
+    ],
+    [
+     2051,
+     2098
+    ],
+    [
+     2102,
+     2128
+    ],
+    [
+     2133,
+     2133
+    ],
+    [
+     2138,
+     2138
+    ],
+    [
+     2148,
+     2524
+    ]
+   ],
+   "source_patches": [
+    {
+     "name": "open_owners",
+     "old": "namespace RH.Plans.CascadeBridge\n",
+     "new": "namespace RH.Plans.CascadeBridge\nopen RH.Plans.WeilCS RH.Plans.NaturalHodge RH.Plans.NaturalHodge.L167 RH.Plans.E8Absorption RH.Plans.DLadder\n"
+    }
+   ]
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "file": "hum167/Hum167.lean",
+   "plan": "intake/raw/plans_2026-11-02/hum167/Hum167.lean",
+   "plan_commit": "33a9031b",
+   "section": "(whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.WeilCS": "RH.WeilCS",
+  "RH.Plans.E8Hodge": "RH.E8Hodge",
+  "RH.Plans.HodgeRealisation": "RH.HodgeRealisation",
+  "RH.Plans.NaturalHodge": "RH.NaturalHodge",
+  "RH.Plans.E8Absorption": "RH.E8Absorption",
+  "RH.Plans.DLadder": "RH.DLadder",
+  "RH.Plans.CascadeBridge": "RH.CascadeBridge",
+  "RH.Plans.Hum167": "RH.Hum167"
+ },
+ "external_bundles": {
+  "Def_RH_WeilCS": {
+   "decls": [
+    [
+     "Plans.Nov02.CastelnuovoSeveri",
+     "RH.Plans.WeilCS.HodgeHyp"
+    ]
+   ],
+   "why": "the Hodge hypothesis HodgeHyp B H (no class orthogonal to H has positive square), the ONE copy: E8Hodge, HodgeRealisation, NaturalHodge and CascadeBridge each pasted it and now import this one (the source file weil_cs/CastelnuovoSeveri.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_E8Hodge": {
+   "decls": [
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.C8"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.negForm"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.perp"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.Idx"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.U2"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.A0"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.latB"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.Hcls"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.ι8"
+    ],
+    [
+     "Plans.Nov02.E8Hodge",
+     "RH.Plans.E8Hodge.Tu"
+    ]
+   ],
+   "why": "the rank-10 lattice U + E8(-1) of the E8 Hodge model: the real Cartan matrix C8, negForm, perp, the index type Idx = Fin 2 + Fin 8, the matrices U2 and A0 (the Weil-side matrix with one negative direction), latB = negForm A0, the class Hcls = e + f, the embedding iota8 of the E8 summand and the trivial lattice Tu (the source file e8_hodge/E8Hodge.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_HodgeRealisation": {
+   "decls": [
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.N"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.acg"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.mod"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.B"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.H"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.U"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.symm"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.pos"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.hodge"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.orth"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.HodgeRealisation.weil_eq"
+    ],
+    [
+     "Plans.Nov02.HodgeRealisation",
+     "RH.Plans.HodgeRealisation.weilGram"
+    ]
+   ],
+   "why": "the Hodge realisation structure (a space N x with form B x, class H x, linear map U x, the Hodge hypothesis and the Weil equation on photon-orthogonal windows; with its two field instances) and the polarised Weil Gram matrix weilGram (the source file e8_hodge/HodgeRealisation.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_NaturalHodge": {
+   "decls": [
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.frickeW"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.heckeW"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.N"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.acg"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.mod"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.B"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.U"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.pos"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.orth"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeCore.weil_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeRealisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeRealisation.toHodgeCore"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.HodgeRealisation.hodge"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.F_invol"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.F_isom"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.F_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.F_U"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.T"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.T_selfAdj"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.T_F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.T_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.T_U"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_id"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_comp"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_B"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_U"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NatData.ι_T"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NaturalHodgeRealisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NaturalHodgeRealisation.toHodgeRealisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.NaturalHodgeRealisation.nat"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.EvenNaturalRealisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.EvenNaturalRealisation.toHodgeCore"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.EvenNaturalRealisation.nat"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.EvenNaturalRealisation.hodgeEven"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.oddTests"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.N"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.acg"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.mod"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.B"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.neg"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.U"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddLinearRealisation.weil_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.OddPolarisation"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Mz"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Jz"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kz"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.massZ"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Mz_symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kz_symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.B_K_comm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Mz_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Bt_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.frob_invol"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.mass_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.mass_sum"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kz_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Bt_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kz_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kz_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.φ"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kr"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Br"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.massR"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.cast_mulVec"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.M167R_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kr_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kr_symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.M167R_symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.M167R_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kr_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Brt_eq"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Br_Kr_comm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Brt_mass"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Kr_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.Brt_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.mulVec_frob"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_apply"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_apply'"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.F167"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.T167"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.F167_apply"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.T167_apply"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.sum_massR"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_pos"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_mass_right"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.M_psd"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.BH_hodge"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.F167_invol"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.F167_isom"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.F167_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.T167_selfAdj"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.T167_F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.L167.T167_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.mk"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.B"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.T"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.symm"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.pos"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.hodge"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.F_invol"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.F_isom"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.F_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.T_selfAdj"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.T_F"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.FiniteNaturalModel.T_H"
+    ],
+    [
+     "Plans.Nov02.NaturalHodge",
+     "RH.Plans.NaturalHodge.finite167"
+    ]
+   ],
+   "why": "the natural Hodge realisation: the log-chart Fricke and Hecke maps on windows, HodgeCore, NatData (Fricke F, Hecke T, scaling maps), the HodgeRealisation extending HodgeCore of this file, NaturalHodgeRealisation, EvenNaturalRealisation, the odd half (oddTests, OddLinearRealisation, OddPolarisation) and the level-167 finite model (the 15 x 15 matrices, BH, F167, T167, FiniteNaturalModel, finite167) with the helper theorems the finite model uses (the source file e8_hodge/NaturalHodge.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_E8Absorption": {
+   "decls": [
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_pi_prod"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.half"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_th3"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_th2"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_th4"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_th2_alt"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.even_fe"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.cos_fe"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaE8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaE8_inversion"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.IsE8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.instDecidablePredForallFinOfNatNatIntIsE8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.nrm"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Qe"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.gau"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.prod_negOne_zpow"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.negOne_zpow_eq"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.exp_sum_form"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.gau_even"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.gau_odd"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.sum_even"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.sum_odd"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.summ3"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.summ4"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.summ2"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.summ2'"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.E8ind"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Ev"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Od"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.E8ind_eq"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_Ev"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_Od"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_E8ind"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Φ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Ψ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Φ_isE8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Ψ_Φ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Φ_Ψ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.nrm_Φ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaP"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData.mk"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData.one_le"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData.summable"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData.feq"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaP_nonneg"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaP_le"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaP_isBigO"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.continuousOn_thetaP"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.thetaFE"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.epstein"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.periodized"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.periodizedReg"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ThetaData.comp_equiv"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.E8Nz"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.four_le_nrm"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.one_le_Qe"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.E8ind_zero"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.hasSum_E8Nz"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.e8_thetaData"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ZNz"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Qz"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Φ_zero"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Ψ_zero"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.eZ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Qe_eZ"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.e8Z_thetaData"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Qz_even"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.two_le_Qz"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.E8FE"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.ZE8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.P8"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.P8reg"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.theta_E8_eq_jacobi"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.theta_E8_inversion"
+    ],
+    [
+     "Plans.Nov02.E8Absorption",
+     "RH.Plans.E8Absorption.Λ8"
+    ]
+   ],
+   "why": "the weight-generic theta/Mellin machinery and its E8 instance: the half-sum, the E8 and Z^8 theta series, ThetaData, thetaFE, the Epstein and periodised series, Z_E8, the absorption state P8, its regularisation P8reg and the completed function Lambda8, with the helper theorems the definitions use (the source file e8_hodge/E8Absorption.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_DLadder": {
+   "decls": [
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Qi"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Qi_even"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Qi_nonneg"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Qz_eq_Qi"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.summable_Qi"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaE8c"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.norm_theta_term"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.differentiableOn_ThetaE8c"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.thetaR"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.thetaR_eq"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaE8c_imag"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.thetaR_inv"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.neg_inv_im_pos"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaE8c_S_imag"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaE8c_S"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaE8c_add_one"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaH"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaH_T"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaH_S"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.norm_ThetaE8c_le"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ThetaH_bdd"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.thetaE8MF"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.rE8"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Qh"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.ZE8cont"
+    ],
+    [
+     "Plans.Nov02.DLadder",
+     "RH.Plans.DLadder.Zfun"
+    ]
+   ],
+   "why": "the modular side of Theta_E8 = E4 and the E8 zeta continuation: Qi, ThetaE8c, ThetaH, thetaE8MF, the coefficients rE8, Qh, ZE8cont, Zfun, with the helper theorems the definitions use (the source file e8_hodge/DLadder.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_DLadderLow": {
+   "decls": [
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ThetaData"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ThetaData.mk"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ThetaData.one_le"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ThetaData.summable"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ThetaData.feq"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.thetaP_le"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.thetaP_isBigO"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.continuousOn_thetaP"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.thetaFE"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.periodizedReg"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.Z2_inversion"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.N2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.hasSum_Z2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.Z2Nz"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.Q2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.hasSum_Z2Nz"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.one_le_N2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.z2_thetaData"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.Z2FE"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.ZZ2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.P2reg"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.Λ2"
+    ],
+    [
+     "Plans.Nov02.DLadderLow",
+     "RH.Plans.DLadder.Low.chiC"
+    ]
+   ],
+   "why": "the D = 2 rung: its own ThetaData, thetaFE, N2, Z2Nz, Q2, Z2FE, ZZ2, P2reg, Lambda2 and the character chiC of conductor 4, with the helper theorems the definitions use (the source file e8_hodge/DLadderLow.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_DLadderFour": {
+   "decls": [
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_re"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_imI"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_imJ"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_imK"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_mul"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_add"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hq_neg"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Hur"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ℌ"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.exists_crd"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.crd"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.crd_spec"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ofC"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ofC_val"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.eq_ofC"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hnorm"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hnorm_nonneg"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.normSq_hq"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.nrm"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.nrm_cast"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.nrm_ofC"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.nrm_crd"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.crd_injective"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.abs_le_of_sq_le"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.crd_mem_box"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.S_finite"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.S"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.V4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.sq4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Fo"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ThetaData"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ThetaData.mk"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ThetaData.one_le"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ThetaData.summable"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ThetaData.feq"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.thetaP_le"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.thetaP_isBigO"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.continuousOn_thetaP"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.thetaFE"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.periodizedReg"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Z4_inversion"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.N4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hasSum_mul_pair"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hasSum_Z4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Z4Nz"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Q4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.hasSum_Z4Nz"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.one_le_N4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.z4_thetaData"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Z4FE"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.ZZ4"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.P4reg"
+    ],
+    [
+     "Plans.Nov02.DLadderFour",
+     "RH.Plans.DLadder.Four.Λ4"
+    ]
+   ],
+   "why": "the D = 4 rung: the Hurwitz order (hq, Hur, the type of Hurwitz quaternions, left Euclidean division), the shell S n of norm n, the Z^4 theta series, its own ThetaData, thetaFE, ZZ4, P4reg, Lambda4, with the helper theorems the definitions use (the source file e8_hodge/DLadderFour.lean); main freezes no such object to reuse; frozen with this unit"
+  },
+  "Def_RH_CascadeBridge": {
+   "decls": [
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.awayId"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.sigmaAway"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.mk"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.V"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.acg"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.mod"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.B"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.H"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.F"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.T"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.level"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.level_prime"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.primes"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.primes_prime"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.symm"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.pos"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.hodge"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.F_invol"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.F_isom"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.F_H"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.T_selfAdj"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.T_F"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeLevel.T_H"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.level167"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.ι"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.pre"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.dir"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.L"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_id"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_comp"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_B"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_H"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_F"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.e_T"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.first"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.first_le"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.first_eq"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.vis"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.vis_window"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.vis_mono"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.vis_exhaust"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U_orth"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U_weil"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U_F"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U_T"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.CascadeBridge.U_compat"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.thetaP"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.theta_E8_eq_jacobi"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.theta_E8_inversion"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.summable_Qi"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.differentiableOn_ThetaE8c"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.thetaR_eq"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.thetaR_inv"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.ThetaE8c_S_imag"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.ThetaE8c_S"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.ThetaH_S"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.norm_ThetaE8c_le"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.ThetaH_bdd"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.thetaE8MF"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.E8mf"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.Pair"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.Qhp"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.rPair"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.thetaPairMF"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.periodized"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.periodizedReg"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.PairNz"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.Qpr"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.ZPair"
+    ],
+    [
+     "Plans.Nov02.CascadeBridge",
+     "RH.Plans.CascadeBridge.D16Rung.P16reg"
+    ]
+   ],
+   "why": "Tom's cascade bridge: the sigma-away functions (sigma_1 with the factor at q removed), CascadeLevel (a finite place: space, form, photon, Fricke, Hecke), the level-167 instance level167, CascadeBridge (a directed tower of levels with windows mapped in) and the D = 16 rung (Pair, rPair, thetaPairMF, ZPair, P16reg and its theta machinery) (the source file e8_hodge/CascadeBridge.lean); main freezes no such object to reuse; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov02.CastelnuovoSeveri",
+   "src": "RH.Plans.WeilCS.castelnuovo_severi",
+   "rh": "RH.WeilCS.castelnuovo_severi"
+  },
+  {
+   "module": "Plans.Nov02.CastelnuovoSeveri",
+   "src": "RH.Plans.WeilCS.weil_bound",
+   "rh": "RH.WeilCS.weil_bound"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.e8_posDef",
+   "rh": "RH.E8Hodge.e8_posDef"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.e8_unimodular",
+   "rh": "RH.E8Hodge.e8_unimodular"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.e8_even",
+   "rh": "RH.E8Hodge.e8_even"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.e8_roots_card",
+   "rh": "RH.E8Hodge.e8_roots_card"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.e8_height_two_card",
+   "rh": "RH.E8Hodge.e8_height_two_card"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.hodge_index_abstract",
+   "rh": "RH.E8Hodge.hodge_index_abstract"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.photonFree_iff_hodgeHyp",
+   "rh": "RH.E8Hodge.photonFree_iff_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.hodge_perp_negSemidef",
+   "rh": "RH.E8Hodge.hodge_perp_negSemidef"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.hodge_perp_negDef",
+   "rh": "RH.E8Hodge.hodge_perp_negDef"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.lattice_hodgeHyp",
+   "rh": "RH.E8Hodge.lattice_hodgeHyp"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.lattice_hodge_index",
+   "rh": "RH.E8Hodge.lattice_hodge_index"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.lattice_signature_1_9",
+   "rh": "RH.E8Hodge.lattice_signature_1_9"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.lattice_photonFree",
+   "rh": "RH.E8Hodge.lattice_photonFree"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.shioda_e8",
+   "rh": "RH.E8Hodge.shioda_e8"
+  },
+  {
+   "module": "Plans.Nov02.E8Hodge",
+   "src": "RH.Plans.E8Hodge.height_int",
+   "rh": "RH.E8Hodge.height_int"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.rh_of_hodgeRealisation",
+   "rh": "RH.HodgeRealisation.rh_of_hodgeRealisation"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.rh_iff_nonempty_hodgeRealisation",
+   "rh": "RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.rank_obstruction",
+   "rh": "RH.HodgeRealisation.rank_obstruction"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.rank_obstruction_gram",
+   "rh": "RH.HodgeRealisation.rank_obstruction_gram"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.rank_obstruction_lattice",
+   "rh": "RH.HodgeRealisation.rank_obstruction_lattice"
+  },
+  {
+   "module": "Plans.Nov02.HodgeRealisation",
+   "src": "RH.Plans.HodgeRealisation.weilForm_combo_eq_weilGram",
+   "rh": "RH.HodgeRealisation.weilForm_combo_eq_weilGram"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.frickeW_eq_of_isWindow",
+   "rh": "RH.NaturalHodge.frickeW_eq_of_isWindow"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.isWindow_heckeW",
+   "rh": "RH.NaturalHodge.isWindow_heckeW"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.poleMoment_heckeW",
+   "rh": "RH.NaturalHodge.poleMoment_heckeW"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.rh_of_natural",
+   "rh": "RH.NaturalHodge.rh_of_natural"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.rh_of_natural_even",
+   "rh": "RH.NaturalHodge.rh_of_natural_even"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.natural_iff_even_odd",
+   "rh": "RH.NaturalHodge.natural_iff_even_odd"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.NatData.hodgeHyp_iff_split",
+   "rh": "RH.NaturalHodge.NatData.hodgeHyp_iff_split"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.NatData.weilForm_level",
+   "rh": "RH.NaturalHodge.NatData.weilForm_level"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.NatData.hodge_descends",
+   "rh": "RH.NaturalHodge.NatData.hodge_descends"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.NatData.B_U_heckeW",
+   "rh": "RH.NaturalHodge.NatData.B_U_heckeW"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.oddLinear_iff",
+   "rh": "RH.NaturalHodge.oddLinear_iff"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.oddDiag_iff",
+   "rh": "RH.NaturalHodge.oddDiag_iff"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.finite167_photon_eigenvalue",
+   "rh": "RH.NaturalHodge.finite167_photon_eigenvalue"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.finite167_even_hodge",
+   "rh": "RH.NaturalHodge.finite167_even_hodge"
+  },
+  {
+   "module": "Plans.Nov02.NaturalHodge",
+   "src": "RH.Plans.NaturalHodge.finite167_odd_neg",
+   "rh": "RH.NaturalHodge.finite167_odd_neg"
+  },
+  {
+   "module": "Plans.Nov02.E8Absorption",
+   "src": "RH.Plans.E8Absorption.hasMellin_P8_epstein",
+   "rh": "RH.E8Absorption.hasMellin_P8_epstein"
+  },
+  {
+   "module": "Plans.Nov02.E8Absorption",
+   "src": "RH.Plans.E8Absorption.hasMellin_P8reg",
+   "rh": "RH.E8Absorption.hasMellin_P8reg"
+  },
+  {
+   "module": "Plans.Nov02.E8Absorption",
+   "src": "RH.Plans.E8Absorption.mellin_P8reg_eq_zero_iff",
+   "rh": "RH.E8Absorption.mellin_P8reg_eq_zero_iff"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.thetaE8MF_eq_E4",
+   "rh": "RH.DLadder.thetaE8MF_eq_E4"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.rE8_eq",
+   "rh": "RH.DLadder.rE8_eq"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.LSeriesHasSum_sigma3",
+   "rh": "RH.DLadder.LSeriesHasSum_sigma3"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.ZE8_eq_zeta",
+   "rh": "RH.DLadder.ZE8_eq_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.ZE8cont_eq_Zfun",
+   "rh": "RH.DLadder.ZE8cont_eq_Zfun"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.mellin_P8reg_eq_zero_iff_zeta",
+   "rh": "RH.DLadder.mellin_P8reg_eq_zero_iff_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.Z4_inversion",
+   "rh": "RH.DLadder.Z4_inversion"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.Z2_inversion",
+   "rh": "RH.DLadder.Z2_inversion"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.e8_lines_of_rh",
+   "rh": "RH.DLadder.e8_lines_of_rh"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.rh_strip_of_e8_lines",
+   "rh": "RH.DLadder.rh_strip_of_e8_lines"
+  },
+  {
+   "module": "Plans.Nov02.DLadder",
+   "src": "RH.Plans.DLadder.hasSum_theta_q",
+   "rh": "RH.DLadder.hasSum_theta_q"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.two_squares_count",
+   "rh": "RH.DLadder.Low.two_squares_count"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.ZZ2_eq_zeta",
+   "rh": "RH.DLadder.Low.ZZ2_eq_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.hasMellin_P2reg",
+   "rh": "RH.DLadder.Low.hasMellin_P2reg"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta",
+   "rh": "RH.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.d2_lines_of_grh",
+   "rh": "RH.DLadder.Low.d2_lines_of_grh"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.d2_lines_of_rh",
+   "rh": "RH.DLadder.Low.d2_lines_of_rh"
+  },
+  {
+   "module": "Plans.Nov02.DLadderLow",
+   "src": "RH.Plans.DLadder.Low.grh_strip_of_d2_lines",
+   "rh": "RH.DLadder.Low.grh_strip_of_d2_lines"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.jacobi_four_squares",
+   "rh": "RH.DLadder.Four.jacobi_four_squares"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.card_S_prime",
+   "rh": "RH.DLadder.Four.card_S_prime"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.card_S_eq",
+   "rh": "RH.DLadder.Four.card_S_eq"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.ZZ4_eq_zeta",
+   "rh": "RH.DLadder.Four.ZZ4_eq_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.hasMellin_P4reg",
+   "rh": "RH.DLadder.Four.hasMellin_P4reg"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta",
+   "rh": "RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.d4_lines_of_rh",
+   "rh": "RH.DLadder.Four.d4_lines_of_rh"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.re_eq_two_of_four_cpow",
+   "rh": "RH.DLadder.Four.re_eq_two_of_four_cpow"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.d4_zeros_of_rh",
+   "rh": "RH.DLadder.Four.d4_zeros_of_rh"
+  },
+  {
+   "module": "Plans.Nov02.DLadderFour",
+   "src": "RH.Plans.DLadder.Four.rh_strip_of_d4_lines",
+   "rh": "RH.DLadder.Four.rh_strip_of_d4_lines"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.LSeries_sigmaAway",
+   "rh": "RH.CascadeBridge.LSeries_sigmaAway"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.photon_carries_zeta",
+   "rh": "RH.CascadeBridge.photon_carries_zeta"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.brandtTower_photon_all",
+   "rh": "RH.CascadeBridge.brandtTower_photon_all"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.level167_photon_carries_sigma",
+   "rh": "RH.CascadeBridge.level167_photon_carries_sigma"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.rank_bound",
+   "rh": "RH.CascadeBridge.rank_bound"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.window_rank_bound",
+   "rh": "RH.CascadeBridge.window_rank_bound"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.level167_window_rank_le_14",
+   "rh": "RH.CascadeBridge.level167_window_rank_le_14"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.rh_of_cascadeBridge",
+   "rh": "RH.CascadeBridge.rh_of_cascadeBridge"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.CascadeBridge.level_rank_bound",
+   "rh": "RH.CascadeBridge.CascadeBridge.level_rank_bound"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.CascadeBridge.dimension_unbounded",
+   "rh": "RH.CascadeBridge.CascadeBridge.dimension_unbounded"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.level167_not_whole_bridge",
+   "rh": "RH.CascadeBridge.level167_not_whole_bridge"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.D16Rung.thetaPairMF_eq",
+   "rh": "RH.CascadeBridge.D16Rung.thetaPairMF_eq"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.D16Rung.rPair_eq",
+   "rh": "RH.CascadeBridge.D16Rung.rPair_eq"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.D16Rung.ZPair_eq_zeta",
+   "rh": "RH.CascadeBridge.D16Rung.ZPair_eq_zeta"
+  },
+  {
+   "module": "Plans.Nov02.CascadeBridge",
+   "src": "RH.Plans.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta",
+   "rh": "RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.cube_bijective_167",
+   "rh": "RH.Hum167.cube_bijective_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.no_order_three_167",
+   "rh": "RH.Hum167.no_order_three_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.inert_omega_167",
+   "rh": "RH.Hum167.inert_omega_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.inert_i_167",
+   "rh": "RH.Hum167.inert_i_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.inert_sqrt5_167",
+   "rh": "RH.Hum167.inert_sqrt5_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.mod_classes_167",
+   "rh": "RH.Hum167.mod_classes_167"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.rational_cubic_residue_at_inert",
+   "rh": "RH.Hum167.rational_cubic_residue_at_inert"
+  },
+  {
+   "module": "Plans.Nov02.Hum167",
+   "src": "RH.Plans.Hum167.rational_cubic_residue_167",
+   "rh": "RH.Hum167.rational_cubic_residue_167"
+  }
+ ]
+}

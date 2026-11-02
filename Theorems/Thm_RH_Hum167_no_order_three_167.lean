@@ -1,0 +1,24 @@
+-- GENERATED statement from intake/raw/plans_2026-11-02/hum167/Hum167.lean@33a9031b (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.no_order_three_167
+-- (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; laid out at the pin as module Plans.Nov02.Hum167 = config preamble + the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit29 (Stage 2 spans; namespaces `RH.Plans.WeilCS` -> `RH.WeilCS`, `RH.Plans.E8Hodge` -> `RH.E8Hodge`, `RH.Plans.HodgeRealisation` -> `RH.HodgeRealisation`, `RH.Plans.NaturalHodge` -> `RH.NaturalHodge`, `RH.Plans.E8Absorption` -> `RH.E8Absorption`, `RH.Plans.DLadder` -> `RH.DLadder`, `RH.Plans.CascadeBridge` -> `RH.CascadeBridge`, `RH.Plans.Hum167` -> `RH.Hum167`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_Hum167_no_order_three_167
+import Mathlib.Algebra.Group.Defs
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Int.Cast.Defs
+import Mathlib.Data.Nat.Cast.Defs
+import Mathlib.Data.ZMod.Defs
+
+namespace RH.Hum167
+
+section
+
+/-- No unit of `ZMod 167` has order 3. -/
+@[blueprint "thm:rh-hum167-no-order-three-167"]
+theorem no_order_three_167 : ∀ x : ZMod 167, x ^ 3 = 1 → x = 1 := by p2m_exact_reverting @P2MW.S_RH_Hum167_no_order_three_167.solution
+
+end
+
+end RH.Hum167

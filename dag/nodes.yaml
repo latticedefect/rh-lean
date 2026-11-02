@@ -7258,3 +7258,739 @@ nodes:
     source: "intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean (whole file except lines 642-685, the Band namespace's pasted copy of BandHM's definitions; commit 63c5216e, the certified archimedean-kernel enclosure) :: RH.ArchEnclosure.step_enclosure @ 63c5216e (intake copy intake/raw/plans_2026-11-02/arch_enclosure/ArchEnclosure.lean; unit 28)"
     receipts: [compute/receipts/2026-11-02_arch_enclosure/]
     blueprint: thm:rh-archenclosure-step-enclosure
+  - id: RH_WeilCS_castelnuovo_severi
+    name: RH.WeilCS.castelnuovo_severi
+    tier: Theorem
+    statement: >-
+      Let $B$ be a symmetric bilinear form on a real vector space $V$, $f_1,f_2$ isotropic ($B(f_i,f_i)=0$) with $B(f_1,f_2)=1$, and suppose the Hodge hypothesis holds for $(B,f_1+f_2)$ (every $D$ with $B(D,f_1+f_2)=0$ has $B(D,D)\le0$). Then $B(D,D)\le 2\,B(D,f_1)\,B(D,f_2)$ for every $D$.
+    source: "intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean (whole file; commit f01645e2, Castelnuovo-Severi and the Weil bound from the Hodge hypothesis alone; the one owner of HodgeHyp) :: RH.Plans.WeilCS.castelnuovo_severi @ f01645e2 (intake copy intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-weilcs-castelnuovo-severi
+  - id: RH_WeilCS_weil_bound
+    name: RH.WeilCS.weil_bound
+    tier: Theorem
+    statement: >-
+      For $B$ symmetric with the Hodge hypothesis for the ample class $f_1+f_2$ ($f_i$ isotropic, $B(f_1,f_2)=1$), a diagonal $\Delta$ and a Frobenius graph $\Gamma$ with $B(\Delta,f_i)=1$, $B(\Delta,\Delta)=2-2g$, $B(\Gamma,f_1)=1$, $B(\Gamma,f_2)=q$, $B(\Gamma,\Gamma)=q(2-2g)$, $B(\Gamma,\Delta)=N$ and $g>0$: $(N-q-1)^2\le4g^2q$. This is Weil's bound $|N-q-1|\le2g\sqrt q$, abstractly.
+    source: "intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean (whole file; commit f01645e2, Castelnuovo-Severi and the Weil bound from the Hodge hypothesis alone; the one owner of HodgeHyp) :: RH.Plans.WeilCS.weil_bound @ f01645e2 (intake copy intake/raw/plans_2026-11-02/weil_cs/CastelnuovoSeveri.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-weilcs-weil-bound
+  - id: RH_E8Hodge_e8_posDef
+    name: RH.E8Hodge.e8_posDef
+    tier: Theorem
+    statement: >-
+      The real Cartan matrix $C_8$ of $E_8$ (the cast of Mathlib's \texttt{CartanMatrix.E\_8}) is positive definite.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.e8_posDef @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-e8-posdef
+  - id: RH_E8Hodge_e8_unimodular
+    name: RH.E8Hodge.e8_unimodular
+    tier: Theorem
+    statement: >-
+      $\det E_8=1$, over $\mathbb Z$ and over $\mathbb R$ (for the real cast $C_8$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.e8_unimodular @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-e8-unimodular
+  - id: RH_E8Hodge_e8_even
+    name: RH.E8Hodge.e8_even
+    tier: Theorem
+    statement: >-
+      The Cartan matrix $E_8$ has every diagonal entry $2$, and $v^{\top}E_8v$ is even for every integer vector $v\in\mathbb Z^8$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.e8_even @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-e8-even
+  - id: RH_E8Hodge_e8_roots_card
+    name: RH.E8Hodge.e8_roots_card
+    tier: Theorem
+    statement: >-
+      The set $\{v\in\mathbb Z^8: v^{\top}E_8v=2\}$ is finite with exactly $240$ elements (the minimal vectors of the $E_8$ lattice in Cartan coordinates).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.e8_roots_card @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-e8-roots-card
+  - id: RH_E8Hodge_e8_height_two_card
+    name: RH.E8Hodge.e8_height_two_card
+    tier: Theorem
+    statement: >-
+      In the rank-10 model $U\oplus E_8(-1)$ the integer classes $v\in\mathbb Z^8$ of $T^{\perp}=E_8(-1)$ with Shioda height $-B(\iota v,\iota v)=2$ number exactly $240$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.e8_height_two_card @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-e8-height-two-card
+  - id: RH_E8Hodge_hodge_index_abstract
+    name: RH.E8Hodge.hodge_index_abstract
+    tier: Theorem
+    statement: >-
+      For a finite-dimensional real space $V$, symmetric $B$ and $H$ with $B(H,H)>0$ and no $D$ with $B(D,H)=0$, $B(D,D)>0$: $B$ is negative semidefinite on $H^{\perp}$, the Hodge inequality $B(D,D)B(H,H)\le B(D,H)^2$ holds, every subspace on which $B$ is positive definite has dimension $\le1$, and one of dimension exactly $1$ exists.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.hodge_index_abstract @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-hodge-index-abstract
+  - id: RH_E8Hodge_photonFree_iff_hodgeHyp
+    name: RH.E8Hodge.photonFree_iff_hodgeHyp
+    tier: Theorem
+    statement: >-
+      For a real matrix $A_0$, $c=A_0x_0$: photon-free positivity ($c\cdot w=0\Rightarrow w^{\top}A_0w\ge0$ for all $w$) holds if and only if the Hodge hypothesis holds for the form $-A_0$ and the class $x_0$. No symmetry of $A_0$ is needed.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.photonFree_iff_hodgeHyp @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-photonfree-iff-hodgehyp
+  - id: RH_E8Hodge_hodge_perp_negSemidef
+    name: RH.E8Hodge.hodge_perp_negSemidef
+    tier: Theorem
+    statement: >-
+      If the Hodge hypothesis holds for $(B,H)$ and $T$ is a subspace containing $H$, then $B(D,D)\le0$ for every $D$ in the $B$-orthogonal complement of $T$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.hodge_perp_negSemidef @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-hodge-perp-negsemidef
+  - id: RH_E8Hodge_hodge_perp_negDef
+    name: RH.E8Hodge.hodge_perp_negDef
+    tier: Theorem
+    statement: >-
+      Shioda's shape, abstractly: let $B$ be symmetric with the Hodge hypothesis for $H$, $T\ni H$ a subspace, and $B$ nondegenerate on $T^{\perp}$. Then $-B$ is positive definite on $T^{\perp}$: $0<-B(D,D)$ for every nonzero $D\in T^{\perp}$ (the positivity of the Mordell--Weil height).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.hodge_perp_negDef @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-hodge-perp-negdef
+  - id: RH_E8Hodge_lattice_hodgeHyp
+    name: RH.E8Hodge.lattice_hodgeHyp
+    tier: Theorem
+    statement: >-
+      The rank-10 lattice $U\oplus E_8(-1)$ on $\mathbb R^{\mathrm{Fin}\,2\oplus\mathrm{Fin}\,8}$ with $H=e+f$ ($B(H,H)=2$) satisfies the Hodge hypothesis: $B(D,H)=0\Rightarrow B(D,D)\le0$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.lattice_hodgeHyp @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-lattice-hodgehyp
+  - id: RH_E8Hodge_lattice_hodge_index
+    name: RH.E8Hodge.lattice_hodge_index
+    tier: Theorem
+    statement: >-
+      The Hodge index theorem for the rank-10 model: $B$ is negative semidefinite on $H^{\perp}$, satisfies $B(D,D)B(H,H)\le B(D,H)^2$, every subspace on which $B$ is positive definite has dimension $\le1$, and one of dimension $1$ exists.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.lattice_hodge_index @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-lattice-hodge-index
+  - id: RH_E8Hodge_lattice_signature_1_9
+    name: RH.E8Hodge.lattice_signature_1_9
+    tier: Theorem
+    statement: >-
+      The model has dimension $10$ and signature $(1,9)$: there is a $9$-dimensional subspace on which $B$ is negative definite, no subspace of dimension $>1$ is positive definite, and one of dimension $1$ is.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.lattice_signature_1_9 @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-lattice-signature-1-9
+  - id: RH_E8Hodge_lattice_photonFree
+    name: RH.E8Hodge.lattice_photonFree
+    tier: Theorem
+    statement: >-
+      The Weil-side matrix $A_0=(-U)\oplus E_8$ has $\langle A_0H,H\rangle=-2<0$ (one negative direction, the photon) and photon-free positivity: $\langle A_0H,w\rangle=0\Rightarrow w^{\top}A_0w\ge0$. This is the exact shape of the Weil-form hypothesis.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.lattice_photonFree @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-lattice-photonfree
+  - id: RH_E8Hodge_shioda_e8
+    name: RH.E8Hodge.shioda_e8
+    tier: Theorem
+    statement: >-
+      With the trivial lattice $T=U$: every class of $T^{\perp}$ is $\iota(w)$ for a unique $w\in\mathbb R^8$; the height is the Cartan form, $-B(\iota w,\iota w)=w^{\top}C_8w$; and it is positive definite ($0<-B(\iota w,\iota w)$ for $w\ne0$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.shioda_e8 @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-shioda-e8
+  - id: RH_E8Hodge_height_int
+    name: RH.E8Hodge.height_int
+    tier: Theorem
+    statement: >-
+      On integer points the height is the integer $v^{\top}E_8v$: $-B(\iota v,\iota v)=\bigl((v^{\top}E_8v:\mathbb Z):\mathbb R\bigr)$ for $v\in\mathbb Z^8$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit c26d2a88, the rank-10 lattice U + E8(-1): Hodge index, Shioda, the 240 roots) :: RH.Plans.E8Hodge.height_int @ c26d2a88 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Hodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8hodge-height-int
+  - id: RH_HodgeRealisation_rh_of_hodgeRealisation
+    name: RH.HodgeRealisation.rh_of_hodgeRealisation
+    tier: Theorem
+    statement: >-
+      A Hodge realisation (for each $x>1$: a real space $N_x$ with symmetric form $B_x$, a class $H_x$ with $B_x(H_x,H_x)>0$ and the Hodge hypothesis, and a linear map $U_x$ from test functions with $B_x(U_xg,H_x)=0$ and $\mathrm{weilForm}_x(g)=-B_x(U_xg,U_xg)$ on every photon-orthogonal window $g$ of level $x$) gives Mathlib's \texttt{RiemannHypothesis}.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.rh_of_hodgeRealisation @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-rh-of-hodgerealisation
+  - id: RH_HodgeRealisation_rh_iff_nonempty_hodgeRealisation
+    name: RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation
+    tier: Theorem
+    statement: >-
+      Mathlib's Riemann hypothesis holds if and only if a Hodge realisation exists. The converse is RH restated: under RH a realisation is built from the polarised Weil form on the photon-free windows.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.rh_iff_nonempty_hodgeRealisation @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-rh-iff-nonempty-hodgerealisation
+  - id: RH_HodgeRealisation_rank_obstruction
+    name: RH.HodgeRealisation.rank_obstruction
+    tier: Theorem
+    statement: >-
+      Let $R$ be a Hodge realisation, $x>1$ with $N_x$ finite-dimensional, and $g_1,\dots,g_m$ photon-orthogonal windows of level $x$ with $\mathrm{weilForm}_x(\sum v_ig_i)>0$ for every nonzero $v\in\mathbb R^m$. Then $m+1\le\dim N_x$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.rank_obstruction @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-rank-obstruction
+  - id: RH_HodgeRealisation_rank_obstruction_gram
+    name: RH.HodgeRealisation.rank_obstruction_gram
+    tier: Theorem
+    statement: >-
+      The matrix form: if the polarised Weil Gram matrix \texttt{weilGram}$_x(g)$ of $m$ photon-orthogonal windows of level $x$ is positive definite and $N_x$ is finite-dimensional, then $m+1\le\dim N_x$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.rank_obstruction_gram @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-rank-obstruction-gram
+  - id: RH_HodgeRealisation_rank_obstruction_lattice
+    name: RH.HodgeRealisation.rank_obstruction_lattice
+    tier: Theorem
+    statement: >-
+      If $N_x\simeq(\mathrm{Fin}\,2\oplus\mathrm{Fin}\,8)\to\mathbb R$ (the underlying space of the rank-10 lattice) then no more than $9$ photon-orthogonal windows of one level have a positive-definite polarised Weil Gram matrix: $m\le9$. Only the dimension $10$ is used, not the $E_8$ Gram form.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.rank_obstruction_lattice @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-rank-obstruction-lattice
+  - id: RH_HodgeRealisation_weilForm_combo_eq_weilGram
+    name: RH.HodgeRealisation.weilForm_combo_eq_weilGram
+    tier: Theorem
+    statement: >-
+      On photon-orthogonal windows $g_1,\dots,g_m$ of level $x$: $\mathrm{weilForm}_x(\sum v_ig_i)=v^{\top}Gv$ for the polarised Weil Gram matrix $G_{ij}=\tfrac12\bigl(W(g_i+g_j)-W(g_i)-W(g_j)\bigr)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean (whole file except the chunks of the pasted duplicates (config spans); commit 640650dc, the Hodge realisation, its rank obstruction and converse) :: RH.Plans.HodgeRealisation.weilForm_combo_eq_weilGram @ 640650dc (intake copy intake/raw/plans_2026-11-02/e8_hodge/HodgeRealisation.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hodgerealisation-weilform-combo-eq-weilgram
+  - id: RH_NaturalHodge_frickeW_eq_of_isWindow
+    name: RH.NaturalHodge.frickeW_eq_of_isWindow
+    tier: Theorem
+    statement: >-
+      A window is an even function, so the Fricke map $g\mapsto g(-\cdot)$ fixes it: every window lies in the $+1$ (Neumann) sector.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.frickeW_eq_of_isWindow @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-frickew-eq-of-iswindow
+  - id: RH_NaturalHodge_isWindow_heckeW
+    name: RH.NaturalHodge.isWindow_heckeW
+    tier: Theorem
+    statement: >-
+      The Hecke map $\mathrm{heckeW}_p\,g=\sqrt p\,(g(w+\log p)+g(w-\log p))$ takes windows of level $x$ to windows of every level $y$ with $\tfrac12\log x+\log p\le\tfrac12\log y$ (the support grows by $\log p$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.isWindow_heckeW @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-iswindow-heckew
+  - id: RH_NaturalHodge_poleMoment_heckeW
+    name: RH.NaturalHodge.poleMoment_heckeW
+    tier: Theorem
+    statement: >-
+      For a window $g$ of level $x$ and $p>0$, the pole moment is multiplied by $p+1$: $M_0(\mathrm{heckeW}_p\,g)=(p+1)M_0(g)$ (the photon eigenvalue $p+1=\sigma_1(p)$). In particular \texttt{heckeW} preserves photon-free windows.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.poleMoment_heckeW @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-polemoment-heckew
+  - id: RH_NaturalHodge_rh_of_natural
+    name: RH.NaturalHodge.rh_of_natural
+    tier: Theorem
+    statement: >-
+      A natural Hodge realisation (a Hodge realisation with Fricke involution, Hecke operators and scaling maps compatible with $B$, $H$ and $U$) gives Mathlib's \texttt{RiemannHypothesis}.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.rh_of_natural @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-rh-of-natural
+  - id: RH_NaturalHodge_rh_of_natural_even
+    name: RH.NaturalHodge.rh_of_natural_even
+    tier: Theorem
+    statement: >-
+      An even natural Hodge realisation (the same data with the Hodge hypothesis only on the $F$-fixed sector) gives Mathlib's \texttt{RiemannHypothesis}: the odd (Dirichlet) half is not used.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.rh_of_natural_even @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-rh-of-natural-even
+  - id: RH_NaturalHodge_natural_iff_even_odd
+    name: RH.NaturalHodge.natural_iff_even_odd
+    tier: Theorem
+    statement: >-
+      For a natural Hodge realisation $R$ and $x>1$: the Hodge hypothesis for $(B_x,H_x)$ holds iff it holds on the Fricke-even part ($F D=D$, $B(D,H)=0\Rightarrow B(D,D)\le0$) and $B(D,D)\le0$ whenever $F D=-D$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.natural_iff_even_odd @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-natural-iff-even-odd
+  - id: RH_NaturalHodge_NatData_hodgeHyp_iff_split
+    name: RH.NaturalHodge.NatData.hodgeHyp_iff_split
+    tier: Theorem
+    statement: >-
+      For natural data $n$ on a Hodge core $C$ and $x>1$: $\mathrm{HodgeHyp}(B_x,H_x)$ iff it holds on the even eigenspace of the Fricke involution $F_x$ and $B$ is negative semidefinite on the odd eigenspace.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.NatData.hodgeHyp_iff_split @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-natdata-hodgehyp-iff-split
+  - id: RH_NaturalHodge_NatData_weilForm_level
+    name: RH.NaturalHodge.NatData.weilForm_level
+    tier: Theorem
+    statement: >-
+      The Weil form of a photon-free window is the same at every level: for $1<x\le y$ and a window $g$ of level $x$ with $M_0(g)=0$, $\mathrm{weilForm}_y(g)=\mathrm{weilForm}_x(g)$. This is forced by the scaling maps, which are $B$-isometries compatible with $U$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.NatData.weilForm_level @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-natdata-weilform-level
+  - id: RH_NaturalHodge_NatData_hodge_descends
+    name: RH.NaturalHodge.NatData.hodge_descends
+    tier: Theorem
+    statement: >-
+      The Hodge hypothesis passes down along the scaling maps: for $1<x\le y$, $\mathrm{HodgeHyp}(B_y,H_y)\Rightarrow\mathrm{HodgeHyp}(B_x,H_x)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.NatData.hodge_descends @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-natdata-hodge-descends
+  - id: RH_NaturalHodge_NatData_B_U_heckeW
+    name: RH.NaturalHodge.NatData.B_U_heckeW
+    tier: Theorem
+    statement: >-
+      The Hecke operator is Weil-self-adjoint on windows: for photon-free windows $g,h$ of level $x$ whose Hecke images are again windows of level $x$ and a prime $p$, $B(U(\mathrm{heckeW}_p\,g),U\,h)=B(U\,g,U(\mathrm{heckeW}_p\,h))$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.NatData.B_U_heckeW @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-natdata-b-u-heckew
+  - id: RH_NaturalHodge_oddLinear_iff
+    name: RH.NaturalHodge.oddLinear_iff
+    tier: Theorem
+    statement: >-
+      A linear odd realisation exists if and only if the odd sector is Weil-positive (\texttt{OddSectorPositive}, which is RH-strength) and the odd Weil form is polarisable (\texttt{OddPolarisation}).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.oddLinear_iff @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-oddlinear-iff
+  - id: RH_NaturalHodge_oddDiag_iff
+    name: RH.NaturalHodge.oddDiag_iff
+    tier: Theorem
+    statement: >-
+      The diagonal (non-linear) odd realisation is vacuous: \texttt{OddSectorPositive} holds iff there are a form $B$ on $\mathbb R$ and a map $U$ with $B(v,v)\le0$ and $W(g*g)=-B(Ug,Ug)$ on odd tests. It carries no content beyond the positivity itself.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.oddDiag_iff @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-odddiag-iff
+  - id: RH_NaturalHodge_finite167_photon_eigenvalue
+    name: RH.NaturalHodge.finite167_photon_eigenvalue
+    tier: Theorem
+    statement: >-
+      In the level-167 finite natural model ($V=\mathbb R^{15}$, photon the Eichler mass vector, Hecke operator $T=B_2^{\top}$) the photon eigenvalue is $p+1=3$ for $p=2$: $T\,H=(2+1)\,H$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.finite167_photon_eigenvalue @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-finite167-photon-eigenvalue
+  - id: RH_NaturalHodge_finite167_even_hodge
+    name: RH.NaturalHodge.finite167_even_hodge
+    tier: Theorem
+    statement: >-
+      Level 167, even sector: the photon is $F$-fixed with $B(H,H)>0$, and every $F$-fixed class orthogonal to it has $B(D,D)\le0$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.finite167_even_hodge @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-finite167-even-hodge
+  - id: RH_NaturalHodge_finite167_odd_neg
+    name: RH.NaturalHodge.finite167_odd_neg
+    tier: Theorem
+    statement: >-
+      Level 167, odd sector: every class $D\in\mathbb R^{15}$ with $F D=-D$ has $B(D,D)\le0$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean (whole file except the chunks of the pasted duplicates (config spans); commit 8931fbe1, the natural Hodge realisation and the level-167 finite model) :: RH.Plans.NaturalHodge.finite167_odd_neg @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/NaturalHodge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-naturalhodge-finite167-odd-neg
+  - id: RH_E8Absorption_hasMellin_P8_epstein
+    name: RH.E8Absorption.hasMellin_P8_epstein
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>8$ the Mellin transform of the $E_8$ absorption state $P_8$ converges and equals $\tfrac12\pi^{-s/2}\Gamma(s/2)Z_{E_8}(s/2)$, where $Z_{E_8}(w)=\sum_{v\ne0}Q(v)^{-w}$ is the Epstein zeta function of $E_8$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean (whole file; commit 8931fbe1, the E8 absorption spectrum; the one owner of the weight-generic theta/Mellin machinery) :: RH.Plans.E8Absorption.hasMellin_P8_epstein @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8absorption-hasmellin-p8-epstein
+  - id: RH_E8Absorption_hasMellin_P8reg
+    name: RH.E8Absorption.hasMellin_P8reg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<8$ the regularised state $P_8(u)-u^{-8}$ has a convergent Mellin transform equal to $\Lambda_8(s)=\tfrac12\Lambda_{E_8}(s/2)$, the continuation of the Epstein--Mellin expression across the strip.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean (whole file; commit 8931fbe1, the E8 absorption spectrum; the one owner of the weight-generic theta/Mellin machinery) :: RH.Plans.E8Absorption.hasMellin_P8reg @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8absorption-hasmellin-p8reg
+  - id: RH_E8Absorption_mellin_P8reg_eq_zero_iff
+    name: RH.E8Absorption.mellin_P8reg_eq_zero_iff
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<8$, the regularised Mellin spectrum of $P_8$ vanishes at $s$ exactly when the continued Epstein--theta transform $\Lambda_{E_8}(s/2)$ does.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean (whole file; commit 8931fbe1, the E8 absorption spectrum; the one owner of the weight-generic theta/Mellin machinery) :: RH.Plans.E8Absorption.mellin_P8reg_eq_zero_iff @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/e8_hodge/E8Absorption.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-e8absorption-mellin-p8reg-eq-zero-iff
+  - id: RH_DLadder_thetaE8MF_eq_E4
+    name: RH.DLadder.thetaE8MF_eq_E4
+    tier: Theorem
+    statement: >-
+      The lattice theta function of $E_8$, a weight-$4$ modular form for $SL_2(\mathbb Z)$, equals the normalised Eisenstein series $E_4$ of Mathlib: $\Theta_{E_8}=E_4$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.thetaE8MF_eq_E4 @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-thetae8mf-eq-e4
+  - id: RH_DLadder_rE8_eq
+    name: RH.DLadder.rE8_eq
+    tier: Theorem
+    statement: >-
+      For $n\ge1$ the number of vectors $v\in\mathbb Z^8$ with $v^{\top}E_8v=2n$ is $240\,\sigma_3(n)$ ($240$ roots at $n=1$, $2160$ at $n=2$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.rE8_eq @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-re8-eq
+  - id: RH_DLadder_LSeriesHasSum_sigma3
+    name: RH.DLadder.LSeriesHasSum_sigma3
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>4$, the Dirichlet series $\sum\sigma_3(n)n^{-s}$ converges to $\zeta(s)\zeta(s-3)$ (as an \texttt{LSeriesHasSum}).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.LSeriesHasSum_sigma3 @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-lserieshassum-sigma3
+  - id: RH_DLadder_ZE8_eq_zeta
+    name: RH.DLadder.ZE8_eq_zeta
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>4$ the Epstein zeta function of $E_8$ is $Z_{E_8}(s)=240\cdot2^{-s}\,\zeta(s)\,\zeta(s-3)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.ZE8_eq_zeta @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-ze8-eq-zeta
+  - id: RH_DLadder_ZE8cont_eq_Zfun
+    name: RH.DLadder.ZE8cont_eq_Zfun
+    tier: Theorem
+    statement: >-
+      For $w\notin\{0,1,4\}$: $\pi^{w}\Lambda_{E_8}(w)/\Gamma(w)=240\cdot2^{-w}\zeta(w)\zeta(w-3)$. This is the analytic continuation of the $E_8$ Epstein zeta function.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.ZE8cont_eq_Zfun @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-ze8cont-eq-zfun
+  - id: RH_DLadder_mellin_P8reg_eq_zero_iff_zeta
+    name: RH.DLadder.mellin_P8reg_eq_zero_iff_zeta
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<8$, $s\ne2$, the regularised Mellin spectrum of the $E_8$ absorption state $P_8(u)-u^{-8}$ vanishes iff $\zeta(s/2)=0$ or $\zeta(s/2-3)=0$. Under RH these are the lines $\operatorname{Re}(s/2)=\tfrac12$ and $\tfrac72$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.mellin_P8reg_eq_zero_iff_zeta @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-mellin-p8reg-eq-zero-iff-zeta
+  - id: RH_DLadder_Z4_inversion
+    name: RH.DLadder.Z4_inversion
+    tier: Theorem
+    statement: >-
+      For $t>0$: $\vartheta(1/t)^4=t^{2}\,\vartheta(t)^4$ where $\vartheta=\mathtt{evenKernel}\ 0$ is the Jacobi theta function: $\Theta_{\mathbb Z^4}(1/t)=t^2\Theta_{\mathbb Z^4}(t)$, weight $2$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.Z4_inversion @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-z4-inversion
+  - id: RH_DLadder_Z2_inversion
+    name: RH.DLadder.Z2_inversion
+    tier: Theorem
+    statement: >-
+      For $t>0$: $\vartheta(1/t)^2=t\,\vartheta(t)^2$: $\Theta_{\mathbb Z^2}(1/t)=t\,\Theta_{\mathbb Z^2}(t)$, weight $1$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.Z2_inversion @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-z2-inversion
+  - id: RH_DLadder_e8_lines_of_rh
+    name: RH.DLadder.e8_lines_of_rh
+    tier: Theorem
+    statement: >-
+      Assume Mathlib's \texttt{RiemannHypothesis}. If $0<\operatorname{Re}s<8$, $s\ne2$ and the regularised Mellin transform of $P_8$ vanishes at $s$, then $\operatorname{Re}s=1$ or $\operatorname{Re}s=7$ (the lines $\operatorname{Re}(s/8)=\tfrac18,\tfrac78$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.e8_lines_of_rh @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-e8-lines-of-rh
+  - id: RH_DLadder_rh_strip_of_e8_lines
+    name: RH.DLadder.rh_strip_of_e8_lines
+    tier: Theorem
+    statement: >-
+      Conversely, if every zero of the $E_8$ spectrum in the strip $0<\operatorname{Re}s<8$, $s\ne2$, has $\operatorname{Re}s\in\{1,7\}$, then every zero $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ has $\operatorname{Re}\rho=\tfrac12$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.rh_strip_of_e8_lines @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-rh-strip-of-e8-lines
+  - id: RH_DLadder_hasSum_theta_q
+    name: RH.DLadder.hasSum_theta_q
+    tier: Theorem
+    statement: >-
+      For $\tau$ in the upper half-plane, $\Theta_{E_8}(\tau)=\sum_{m\ge0}r_{E_8}(m)\,q^m$ with $q=e^{2\pi i\tau}$ (a \texttt{HasSum}), $r_{E_8}(m)=\#\{v\in\mathbb Z^8:v^{\top}E_8v=2m\}$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean (whole file except the chunks of the pasted duplicates (config spans); commit eb441684, Theta_E8 = E4, Z_E8 = 240 2^-s zeta(s) zeta(s-3) and the E8 lines) :: RH.Plans.DLadder.hasSum_theta_q @ eb441684 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadder.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-hassum-theta-q
+  - id: RH_DLadder_Low_two_squares_count
+    name: RH.DLadder.Low.two_squares_count
+    tier: Theorem
+    statement: >-
+      For $n\ge1$: $\#\{(a,b)\in\mathbb Z^2:a^2+b^2=n\}=4\sum_{d\mid n}\chi_{-4}(d)$, with $\chi_{-4}$ the nontrivial character mod $4$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.two_squares_count @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-two-squares-count
+  - id: RH_DLadder_Low_ZZ2_eq_zeta
+    name: RH.DLadder.Low.ZZ2_eq_zeta
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>1$ the Epstein zeta function of $\mathbb Z^2$ is $Z_{\mathbb Z^2}(s)=\sum_{(a,b)\ne0}(a^2+b^2)^{-s}=4\,\zeta(s)\,L(\chi_{-4},s)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.ZZ2_eq_zeta @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-zz2-eq-zeta
+  - id: RH_DLadder_Low_hasMellin_P2reg
+    name: RH.DLadder.Low.hasMellin_P2reg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<2$ the regularised absorption state $P_2(u)-u^{-2}$ of $\mathbb Z^2$ has a convergent Mellin transform equal to $\Lambda_2(s)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.hasMellin_P2reg @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-hasmellin-p2reg
+  - id: RH_DLadder_Low_mellin_P2reg_eq_zero_iff_zeta
+    name: RH.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<2$ the regularised Mellin spectrum of $P_2$ vanishes iff $\zeta(s/2)=0$ or $L(\chi_{-4},s/2)=0$. The line $\operatorname{Re}(s/2)=\tfrac12$ is $\operatorname{Re}s=1$, the centre of the strip.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.mellin_P2reg_eq_zero_iff_zeta @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-mellin-p2reg-eq-zero-iff-zeta
+  - id: RH_DLadder_Low_d2_lines_of_grh
+    name: RH.DLadder.Low.d2_lines_of_grh
+    tier: Theorem
+    statement: >-
+      If every zero of $\zeta$ and of $L(\chi_{-4},\cdot)$ with $0<\operatorname{Re}\rho<1$ has $\operatorname{Re}\rho=\tfrac12$, then every zero $s$ of the $D=2$ regularised spectrum with $0<\operatorname{Re}s<2$ has $\operatorname{Re}s=1$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.d2_lines_of_grh @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-d2-lines-of-grh
+  - id: RH_DLadder_Low_d2_lines_of_rh
+    name: RH.DLadder.Low.d2_lines_of_rh
+    tier: Theorem
+    statement: >-
+      Assume Mathlib's \texttt{RiemannHypothesis} and the Riemann hypothesis for $L(\chi_{-4},\cdot)$ in the strip. Then every zero of the $D=2$ spectrum with $0<\operatorname{Re}s<2$ has $\operatorname{Re}s=1$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.d2_lines_of_rh @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-d2-lines-of-rh
+  - id: RH_DLadder_Low_grh_strip_of_d2_lines
+    name: RH.DLadder.Low.grh_strip_of_d2_lines
+    tier: Theorem
+    statement: >-
+      Conversely, if every zero of the $D=2$ spectrum with $0<\operatorname{Re}s<2$ has $\operatorname{Re}s=1$, then every zero of $\zeta$ and of $L(\chi_{-4},\cdot)$ with $0<\operatorname{Re}\rho<1$ has $\operatorname{Re}\rho=\tfrac12$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean (whole file except the chunks of the pasted duplicates (config spans); commit c1198115, the D = 2 rung) :: RH.Plans.DLadder.Low.grh_strip_of_d2_lines @ c1198115 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderLow.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-low-grh-strip-of-d2-lines
+  - id: RH_DLadder_Four_jacobi_four_squares
+    name: RH.DLadder.Four.jacobi_four_squares
+    tier: Theorem
+    statement: >-
+      Jacobi's four-square theorem: for $n\ge1$, $\#\{(a,b,c,d)\in\mathbb Z^4:a^2+b^2+c^2+d^2=n\}=8\sum_{d\mid n,\,4\nmid d}d$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.jacobi_four_squares @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-jacobi-four-squares
+  - id: RH_DLadder_Four_card_S_prime
+    name: RH.DLadder.Four.card_S_prime
+    tier: Theorem
+    statement: >-
+      For an odd prime $p$ the set $S(p)$ of Hurwitz quaternions of norm $p$ has $24(p+1)$ elements: the $p+1$ points of $\mathbb P^1(\mathbb F_p)$ index the left ideals of norm $p$, each with $24$ generators.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.card_S_prime @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-card-s-prime
+  - id: RH_DLadder_Four_card_S_eq
+    name: RH.DLadder.Four.card_S_eq
+    tier: Theorem
+    statement: >-
+      For $n\ge1$ the number of Hurwitz quaternions of norm $n$ is $24\sum_{d\mid n,\ d\text{ odd}}d$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.card_S_eq @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-card-s-eq
+  - id: RH_DLadder_Four_ZZ4_eq_zeta
+    name: RH.DLadder.Four.ZZ4_eq_zeta
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>2$: $Z_{\mathbb Z^4}(s)=\sum_{v\ne0}|v|^{-2s}=8\,(1-4^{1-s})\,\zeta(s)\,\zeta(s-1)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.ZZ4_eq_zeta @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-zz4-eq-zeta
+  - id: RH_DLadder_Four_hasMellin_P4reg
+    name: RH.DLadder.Four.hasMellin_P4reg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<4$ the regularised state $P_4(u)-u^{-4}$ of $\mathbb Z^4$ has a convergent Mellin transform equal to $\Lambda_4(s)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.hasMellin_P4reg @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-hasmellin-p4reg
+  - id: RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta
+    name: RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<4$, $s\ne2$: the regularised Mellin spectrum of $P_4$ vanishes iff $\zeta(s/2)=0$, or $\zeta(s/2-1)=0$, or $4^{1-s/2}=1$ (the last family lies on $\operatorname{Re}s=2$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-mellin-p4reg-eq-zero-iff-zeta
+  - id: RH_DLadder_Four_d4_lines_of_rh
+    name: RH.DLadder.Four.d4_lines_of_rh
+    tier: Theorem
+    statement: >-
+      Assume Mathlib's \texttt{RiemannHypothesis}. If $0<\operatorname{Re}s<4$, $s\ne2$, $4^{1-s/2}\ne1$ and the regularised $D=4$ spectrum vanishes at $s$, then $\operatorname{Re}s\in\{1,3\}$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.d4_lines_of_rh @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-d4-lines-of-rh
+  - id: RH_DLadder_Four_re_eq_two_of_four_cpow
+    name: RH.DLadder.Four.re_eq_two_of_four_cpow
+    tier: Theorem
+    statement: >-
+      If $4^{1-s/2}=1$ (complex power) then $\operatorname{Re}s=2$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.re_eq_two_of_four_cpow @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-re-eq-two-of-four-cpow
+  - id: RH_DLadder_Four_d4_zeros_of_rh
+    name: RH.DLadder.Four.d4_zeros_of_rh
+    tier: Theorem
+    statement: >-
+      Assume Mathlib's \texttt{RiemannHypothesis}. Every zero $s$ of the $D=4$ regularised spectrum with $0<\operatorname{Re}s<4$, $s\ne2$ has $\operatorname{Re}s\in\{1,3\}$, or $\operatorname{Re}s=2$ with $4^{1-s/2}=1$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.d4_zeros_of_rh @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-d4-zeros-of-rh
+  - id: RH_DLadder_Four_rh_strip_of_d4_lines
+    name: RH.DLadder.Four.rh_strip_of_d4_lines
+    tier: Theorem
+    statement: >-
+      Conversely, if every zero of the $D=4$ spectrum in the strip off the family $4^{1-s/2}=1$ has $\operatorname{Re}s\in\{1,3\}$, then every zero $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ has $\operatorname{Re}\rho=\tfrac12$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean (whole file except the chunks of the pasted duplicates (config spans); commit bd7a14c3, Jacobi four squares and the D = 4 rung) :: RH.Plans.DLadder.Four.rh_strip_of_d4_lines @ bd7a14c3 (intake copy intake/raw/plans_2026-11-02/e8_hodge/DLadderFour.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-dladder-four-rh-strip-of-d4-lines
+  - id: RH_CascadeBridge_LSeries_sigmaAway
+    name: RH.CascadeBridge.LSeries_sigmaAway
+    tier: Theorem
+    statement: >-
+      For a prime $q$ and $\operatorname{Re}s>2$: $\sum_n\sigma_1^{(q)}(n)n^{-s}=\zeta(s)\zeta(s-1)(1-q^{1-s})$, where $\sigma_1^{(q)}(n)=\sum_{d\mid n,\,q\nmid d}d$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.LSeries_sigmaAway @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-lseries-sigmaaway
+  - id: RH_CascadeBridge_photon_carries_zeta
+    name: RH.CascadeBridge.photon_carries_zeta
+    tier: Theorem
+    statement: >-
+      THE PHOTON CARRIES $\zeta$. Let $T:\mathbb N\to\mathrm{End}_{\mathbb R}M$ be multiplicative on coprime arguments with the Hecke recursion away from the prime $q$ and $T_{q^k}=T_q^k$, and $v\ne0$ with $T_pv=(p+1)v$ for $p\ne q$ and $T_qv=v$. If $T_nv=c(n)v$ for all $n\ge1$ then $c(n)=\sigma_1^{(q)}(n)$ and, for $\operatorname{Re}s>2$, $\sum c(n)n^{-s}=\zeta(s)\zeta(s-1)(1-q^{1-s})$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.photon_carries_zeta @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-photon-carries-zeta
+  - id: RH_CascadeBridge_brandtTower_photon_all
+    name: RH.CascadeBridge.brandtTower_photon_all
+    tier: Theorem
+    statement: >-
+      For the sealed Brandt tower $B$ at the prime level $p$, $B.T_n\,\mathrm{photon}=\sigma_1^{(p)}(n)\,\mathrm{photon}$ for every $n\ge1$ (the sealed photon law only covered $n$ prime to $p$).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.brandtTower_photon_all @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-brandttower-photon-all
+  - id: RH_CascadeBridge_level167_photon_carries_sigma
+    name: RH.CascadeBridge.level167_photon_carries_sigma
+    tier: Theorem
+    statement: >-
+      The level-167 cascade level carries $\sigma_1^{(167)}$ on its photon at the two Hecke operators the DAG has: $T_2H=\sigma_1^{(167)}(2)H$ ($=3H$) and $F H=\sigma_1^{(167)}(167)H$ ($=H$), $F=\mathrm{frob}_{167}$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.level167_photon_carries_sigma @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-level167-photon-carries-sigma
+  - id: RH_CascadeBridge_rank_bound
+    name: RH.CascadeBridge.rank_bound
+    tier: Theorem
+    statement: >-
+      If $T:\mathbb R^m\to V$ is linear into a finite-dimensional space, $B(Tv,Tv)<0$ for $v\ne0$ and $B(H,H)>0$, then $m+1\le\dim V$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.rank_bound @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-rank-bound
+  - id: RH_CascadeBridge_window_rank_bound
+    name: RH.CascadeBridge.window_rank_bound
+    tier: Theorem
+    statement: >-
+      The rank caveat for windows: let $U:S\to V$ be linear on a space $S$ of test functions with $\mathrm{weilForm}_x(g)=-B(Ug,Ug)$ on $S$, $V$ finite-dimensional, $B(H,H)>0$. If $g_1,\dots,g_m\in S$ have positive Weil form on every nonzero combination, then $m+1\le\dim V$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.window_rank_bound @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-window-rank-bound
+  - id: RH_CascadeBridge_level167_window_rank_le_14
+    name: RH.CascadeBridge.level167_window_rank_le_14
+    tier: Theorem
+    statement: >-
+      Level 167 carries at most $14$ Weil-positive photon-free windows: for any linear $U$ from a space of test functions into the level-167 model ($\mathbb R^{15}$, form \texttt{L167.BH}, photon \texttt{L167.massR}) with $\mathrm{weilForm}_x(g)=-B(Ug,Ug)$ and $m$ functions with positive Weil form on every nonzero combination, $m\le14$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.level167_window_rank_le_14 @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-level167-window-rank-le-14
+  - id: RH_CascadeBridge_rh_of_cascadeBridge
+    name: RH.CascadeBridge.rh_of_cascadeBridge
+    tier: Theorem
+    statement: >-
+      THE THEORY AS ONE THEOREM. A cascade bridge (a directed tower of finite natural Hodge levels with isometric transition maps, first level the level-167 Brandt model, and for each support $x>1$ an exhausting family of spaces of photon-free windows with linear maps $U_i$ into the levels such that $\mathrm{weilForm}_x(g)=-B_i(U_ig,U_ig)$ and $B_i(U_ig,H_i)=0$) proves Mathlib's \texttt{RiemannHypothesis}. The bridge maps are a hypothesis of the structure.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.rh_of_cascadeBridge @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-rh-of-cascadebridge
+  - id: RH_CascadeBridge_CascadeBridge_level_rank_bound
+    name: RH.CascadeBridge.CascadeBridge.level_rank_bound
+    tier: Theorem
+    statement: >-
+      Any single finite level $i$ of a cascade bridge, of dimension $n$, sees at most $n-1$ independent Weil-positive photon-free windows at a support $x>1$: if $g_1,\dots,g_m$ are in the visible space and have positive Weil form on every nonzero combination then $m+1\le\dim(C.L_i).V$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.CascadeBridge.level_rank_bound @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-cascadebridge-level-rank-bound
+  - id: RH_CascadeBridge_CascadeBridge_dimension_unbounded
+    name: RH.CascadeBridge.CascadeBridge.dimension_unbounded
+    tier: Theorem
+    statement: >-
+      If the levels of a cascade bridge are finite-dimensional and the Weil form has infinite rank on photon-free windows at a support $x>1$ (windows $g_0,g_1,\dots$ with positive Weil form on every nonzero finite combination), then the dimensions of the levels are unbounded: for every $m$ some level has $m+1\le\dim V_i$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.CascadeBridge.dimension_unbounded @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-cascadebridge-dimension-unbounded
+  - id: RH_CascadeBridge_level167_not_whole_bridge
+    name: RH.CascadeBridge.level167_not_whole_bridge
+    tier: Theorem
+    statement: >-
+      Level 167 alone is not the bridge: if the Weil form has infinite rank on photon-free windows at some support, no linear map $U:S\to$ level-167 model with $\mathrm{weilForm}_x=-B(U\cdot,U\cdot)$ on a space $S$ containing the whole family exists. (The family would have at most $14$ members.)
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.level167_not_whole_bridge @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-level167-not-whole-bridge
+  - id: RH_CascadeBridge_D16Rung_thetaPairMF_eq
+    name: RH.CascadeBridge.D16Rung.thetaPairMF_eq
+    tier: Theorem
+    statement: >-
+      $\Theta_{E_8\oplus E_8}=\Theta_{E_8}^2=E_8$: the theta function of the pair, as a weight-$8$ level-one modular form, equals Mathlib's Eisenstein series $E_8$ (normalised).
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.D16Rung.thetaPairMF_eq @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-d16rung-thetapairmf-eq
+  - id: RH_CascadeBridge_D16Rung_rPair_eq
+    name: RH.CascadeBridge.D16Rung.rPair_eq
+    tier: Theorem
+    statement: >-
+      For $n\ge1$ the number of pairs $(v,w)\in\mathbb Z^8\times\mathbb Z^8$ with $Q(v)+Q(w)=2n$ (the vectors of $E_8\oplus E_8$, equivalently of $D_{16}^{+}$, of norm $2n$) is $480\,\sigma_7(n)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.D16Rung.rPair_eq @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-d16rung-rpair-eq
+  - id: RH_CascadeBridge_D16Rung_ZPair_eq_zeta
+    name: RH.CascadeBridge.D16Rung.ZPair_eq_zeta
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>8$ the Epstein zeta function of $E_8\oplus E_8$ is $480\cdot2^{-s}\,\zeta(s)\,\zeta(s-7)$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.D16Rung.ZPair_eq_zeta @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-d16rung-zpair-eq-zeta
+  - id: RH_CascadeBridge_D16Rung_mellin_P16reg_eq_zero_iff_zeta
+    name: RH.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<16$, $s\ne2$: the regularised Mellin spectrum of the $E_8\oplus E_8$ (equivalently $D_{16}^+$) absorption state $P_{16}(u)-u^{-16}$ vanishes iff $\zeta(s/2)=0$ or $\zeta(s/2-7)=0$; under RH the lines $\operatorname{Re}(s/2)=\tfrac12$ and $\tfrac{15}2$. The exclusion $s=2$ is genuine: there the pole of $\zeta$ cancels the trivial zero $\zeta(-6)=0$.
+    source: "intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean (whole file except the chunks of the pasted duplicates (config spans); commit ba066e64, the cascade bridge and the D = 16 rung) :: RH.Plans.CascadeBridge.D16Rung.mellin_P16reg_eq_zero_iff_zeta @ ba066e64 (intake copy intake/raw/plans_2026-11-02/e8_hodge/CascadeBridge.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-cascadebridge-d16rung-mellin-p16reg-eq-zero-iff-zeta
+  - id: RH_Hum167_cube_bijective_167
+    name: RH.Hum167.cube_bijective_167
+    tier: Theorem
+    statement: >-
+      Cubing $x\mapsto x^3$ is a bijection of $\mathbb Z/167$ (there are no cubic characters mod $167$: $\gcd(3,166)=1$).
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.cube_bijective_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-cube-bijective-167
+  - id: RH_Hum167_no_order_three_167
+    name: RH.Hum167.no_order_three_167
+    tier: Theorem
+    statement: >-
+      No element of $\mathbb Z/167$ other than $1$ satisfies $x^3=1$: there is no unit of order $3$, so the sextic characters reduce to the quadratic one.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.no_order_three_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-no-order-three-167
+  - id: RH_Hum167_inert_omega_167
+    name: RH.Hum167.inert_omega_167
+    tier: Theorem
+    statement: >-
+      $-3$ is a quadratic non-residue modulo $167$ ($y^2\ne-3$ for all $y\in\mathbb Z/167$): $167$ is inert in $\mathbb Q(\sqrt{-3})$.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.inert_omega_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-inert-omega-167
+  - id: RH_Hum167_inert_i_167
+    name: RH.Hum167.inert_i_167
+    tier: Theorem
+    statement: >-
+      $-1$ is a non-residue modulo $167$: $167$ is inert in $\mathbb Q(i)$.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.inert_i_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-inert-i-167
+  - id: RH_Hum167_inert_sqrt5_167
+    name: RH.Hum167.inert_sqrt5_167
+    tier: Theorem
+    statement: >-
+      $5$ is a non-residue modulo $167$: $167$ is inert in $\mathbb Q(\sqrt5)$.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.inert_sqrt5_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-inert-sqrt5-167
+  - id: RH_Hum167_mod_classes_167
+    name: RH.Hum167.mod_classes_167
+    tier: Theorem
+    statement: >-
+      $167\equiv2\pmod3$, $167\equiv3\pmod4$, $167\equiv11\pmod{12}$ and $167\equiv17\pmod{30}$.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.mod_classes_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-mod-classes-167
+  - id: RH_Hum167_rational_cubic_residue_at_inert
+    name: RH.Hum167.rational_cubic_residue_at_inert
+    tier: Theorem
+    statement: >-
+      For a prime $p\equiv2\pmod3$ and $x\ne0$ in $\mathbb F_p$: $x^{(p^2-1)/3}=1$ (every rational integer is a cubic residue at the inert prime of $\mathbb Z[\omega]$ above $p$).
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.rational_cubic_residue_at_inert @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-rational-cubic-residue-at-inert
+  - id: RH_Hum167_rational_cubic_residue_167
+    name: RH.Hum167.rational_cubic_residue_167
+    tier: Theorem
+    statement: >-
+      Every nonzero element of $\mathbb F_{167}$ satisfies $x^{(167^2-1)/3}=1$: a cubic residue in $\mathbb F_{167^2}$.
+    source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.rational_cubic_residue_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
+    receipts: []
+    blueprint: thm:rh-hum167-rational-cubic-residue-167
