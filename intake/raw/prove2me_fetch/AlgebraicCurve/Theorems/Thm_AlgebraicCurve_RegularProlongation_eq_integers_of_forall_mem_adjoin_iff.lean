@@ -1,0 +1,23 @@
+import Mathlib
+import Definitions.Def_AlgebraicCurve_RegularProlongation
+
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+
+open AlgebraicCurve
+
+theorem AlgebraicCurve.RegularProlongation.eq_integers_of_forall_mem_adjoin_iff
+    {L : Type*} [Field L] (A : ValuationSubring L)
+    {F : Type*} [Field F] [Algebra L F]
+    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
+    (R : RegularProlongation A F Fbar)
+    (x : R.integers) (hx : Transcendental (IsLocalRing.ResidueField A) (R.residue x))
+    (hfin : 0 < Module.finrank
+      (IntermediateField.adjoin (IsLocalRing.ResidueField A) ({R.residue x} : Set Fbar)) Fbar)
+    (hdeg : Module.finrank (IntermediateField.adjoin L ({(x : F)} : Set F)) F =
+      Module.finrank
+        (IntermediateField.adjoin (IsLocalRing.ResidueField A) ({R.residue x} : Set Fbar)) Fbar)
+    (V : ValuationSubring F)
+    (hV : ∀ e : F, e ∈ IntermediateField.adjoin L {(x : F)} → (e ∈ V ↔ e ∈ R.integers)) :
+    V = R.integers := by sorry

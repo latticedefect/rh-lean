@@ -1,0 +1,12 @@
+import Mathlib
+
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+
+theorem IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one
+    {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (x : K)
+    (hx : ∀ (p : Ideal R) [p.IsPrime], p.height = 1 →
+      ∃ r s : R, s ∉ p ∧ x * algebraMap R K s = algebraMap R K r) :
+    ∃ r : R, algebraMap R K r = x := by sorry
