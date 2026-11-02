@@ -1,0 +1,118 @@
+== 0. zeros of zeta
+number of zeros with 0<gamma<700: 414  (Riemann-von Mangoldt N(T)=414.6)
+  gamma_1 = 14.134725142
+  gamma_2 = 21.022039639
+  gamma_3 = 25.010857580
+  gamma_10 = 49.773832478
+  gamma_50 = 143.111845808
+  gamma_100 = 236.524229666
+  gamma_200 = 396.381854223
+  gamma_300 = 541.847437121
+  known: gamma_1=14.134725142 gamma_10=49.773832478 gamma_100=236.524229666
+
+== 1. explicit formula check (Gaussian windows g(t)=exp(-t^2/2s^2) cos(Tt), Phi = ghat cos(u tau))
+  s=1.00 T=  0.0 u=0.00 : sum_gamma Phi =  0.00000000   pole  5.680764 + arch -2.998797 - 2 primes  2.681967 =  0.00000000   diff -6.2e-15
+  s=1.00 T=  0.0 u=1.00 : sum_gamma Phi =  0.00000000   pole  6.405777 + arch -2.324480 - 2 primes  4.081297 =  0.00000000   diff -4.1e-14
+  s=1.00 T= 20.0 u=0.00 : sum_gamma Phi =  1.48685333   pole -0.000000 + arch  1.156495 - 2 primes -0.330358 =  1.48685333   diff 1.0e-14
+  s=0.60 T= 30.0 u=0.70 : sum_gamma Phi = -1.27051209   pole  0.000000 + arch -0.461214 - 2 primes  0.809299 = -1.27051209   diff -6.7e-16
+  s=0.50 T= 50.0 u=1.50 : sum_gamma Phi = -0.07986477   pole  0.000000 + arch  0.021819 - 2 primes  0.101684 = -0.07986477   diff 1.3e-14
+  s=0.40 T= 60.0 u=2.00 : sum_gamma Phi =  0.47041810   pole  0.000000 + arch  0.000006 - 2 primes -0.470412 =  0.47041810   diff 5.3e-15
+  A_g closed form vs quadrature (s=0.7,T=3,t=0.4): 0.2141199777 0.2141199777
+  A_g closed form vs quadrature (s=1.0,T=10,t=1.3): 0.5270801814 0.5270801814
+  W(g) := 2 M0^2 + (1/pi) int_0^inf ghat^2 k - 2 sum Lambda(n) n^{-1/2} A_g(log n)   versus   sum_gamma ghat(gamma)^2
+  s=1.00 T=  0.0 : W =  0.00000000 (poles 16.13554 arch -6.17515 primes -9.96038)   sum_rho ghat^2 =  0.00000000   diff 8.4e-13
+  s=0.70 T= 14.0 : W =  1.52574997 (poles 0.00000 arch  0.49526 primes 1.03049)   sum_rho ghat^2 =  1.52574997   diff -7.8e-15
+  s=0.60 T= 25.0 : W =  1.13475040 (poles 0.00000 arch  0.73370 primes 0.40105)   sum_rho ghat^2 =  1.13475040   diff 2.2e-15
+  s=0.50 T= 40.0 : W =  0.86834899 (poles 0.00000 arch  0.81992 primes 0.04843)   sum_rho ghat^2 =  0.86834899   diff -2.4e-15
+  s=0.40 T= 60.0 : W =  0.99415071 (poles 0.00000 arch  0.79974 primes 0.19441)   sum_rho ghat^2 =  0.99415071   diff 3.6e-15
+
+== 2. resonance-state family f_g = sum_j ghat(gamma_j) k_j  (w_j = 1/4 + i gamma_j/2)
+  D = W = sum c_j^2 (diagonal, Bohr mean of |y|^2 e^{s/2}), E = ||f||^2 = sum c_i c_j 2/(1+(gi-gj)^2) (LP energy, Abel Gram),
+  F = (sum c_j)^2 (cusp flux = square of the Weil linear functional), Q = F/2 - E/4 (literal margin form)
+  s     T     D=W          E            E/D      F            Q            Q/D      #zeros in window
+  0.25  0     2.96549e-06  5.93853e-06  2.003    5.93714e-06   1.48394e-06  0.500    2
+  0.25  20    0.247914     0.52429      2.115    1.27854       0.508196     2.050    2
+  0.25  50    0.490839     1.26635      2.580    4.37558       1.87121      3.812    6
+  0.25  100   0.584054     1.65672      2.837    7.54047       3.35606      5.746    8
+  0.25  200   0.73512      2.57643      3.505    11.8392       5.27551      7.176    12
+  0.25  300   0.832387     3.07637      3.696    14.8114       6.6366       7.973    10
+  0.50  0     6.38523e-22  0            0.000    1.27705e-21   6.38523e-22  1.000    0
+  0.50  20    0.606512     1.22165      2.014    1.37178       0.380476     0.627    2
+  0.50  50    1.15241      2.88392      2.503    5.93057       2.2443       1.947    4
+  0.50  100   1.10354      2.65013      2.401    6.27032       2.47263      2.241    4
+  0.50  200   1.06756      3.20948      3.006    8.94782       3.67154      3.439    6
+  0.50  300   1.59835      4.94219      3.092    13.3557       5.44231      3.405    6
+  1.00  0     2.14446e-86  0            0.000    4.28892e-86   2.14446e-86  1.000    0
+  1.00  20    1.10535      2.21196      2.001    2.21073       0.552377     0.500    2
+  1.00  50    3.04413      6.50886      2.138    7.93268       2.33913      0.768    2
+  1.00  100   1.35464      3.08134      2.275    5.38625       1.92279      1.419    4
+  1.00  200   0.702136     1.58482      2.257    2.58463       0.89611      1.276    2
+  1.00  300   3.32452      7.86222      2.365    12.3184       4.19363      1.261    2
+  2.00  0     0            0            nan      0             0            nan      0
+  2.00  20    0.192581     0.385381     2.001    0.385163      0.0962363    0.500    2
+  2.00  50    10.2412      20.4883      2.001    20.4982       5.12705      0.501    2
+  2.00  100   0.0652993    0.144725     2.216    0.232031      0.0798345    1.223    2
+  2.00  200   0.0209152    0.0419011    2.003    0.0426158     0.0108326    0.518    2
+  2.00  300   11.3482      22.7481      2.005    22.9173       5.77163      0.509    2
+
+== 3. spectral-projection norms kappa_j = 1/(2 Re w_j |Theta'(w_j)|)
+  true:  kappa_j = pi^{-1/2} |Gamma(3/4+i y)/Gamma(1/4+i y)| |zeta(3/2+i gamma)| / (|b(w_j)| |zeta'(rho_j)|),  y = gamma/2,
+         b(w)=(w-1/2)/(w+1/2)  (removes the pole of phi at s=1).   Blaschke: kappa^(N)_j = prod_{i!=j} |w_j+conj(w_i)|/|w_j-w_i|
+  Blaschke section: first 150 zero pairs (300 points)
+  j    gamma_j      kappa_true    kappa^(N)     |zeta'(rho)|  |zeta(3/2+ig)|  sqrt(gamma/2)
+  1    14.134725    1.03428       1.03174       0.79316       0.54440        2.658
+  2    21.022040    1.07072       1.06809       1.13684       0.66406        3.242
+  3    25.010858    1.08454       1.08186       1.37172       0.74454        3.536
+  5    32.935062    1.15161       1.14876       1.38212       0.69460        4.058
+  10   49.773832    1.28659       1.28336       1.41893       0.64837        4.989
+  20   77.144840    1.47379       1.46999       1.45754       0.61295        6.211
+  40   122.946829   1.70960       1.70479       1.55915       0.60254        7.840
+  60   163.030710   1.44496       1.44036       4.11442       1.16709        9.029
+  80   201.264752   1.66322       1.65687       3.38262       0.99403        10.032
+  100  236.524230   1.68341       1.67508       3.99502       1.09611        10.875
+  120  269.970449   1.66715       1.65464       4.15151       1.05586        11.618
+  140  302.696750   1.97288       1.93447       2.84811       0.80954        12.302
+  kappa_true over zeros 1..400 : 
+   zeros   1- 10 (gamma 14-50): min 1.034  mean 1.154  max 1.287   mean kappa / sqrt(gamma/2) = 0.290
+   zeros  11- 50 (gamma 53-143): min 1.179  mean 1.445  max 1.906   mean kappa / sqrt(gamma/2) = 0.207
+   zeros  51-100 (gamma 146-237): min 1.396  mean 1.758  max 2.451   mean kappa / sqrt(gamma/2) = 0.180
+   zeros 101-200 (gamma 238-396): min 1.502  mean 2.038  max 3.378   mean kappa / sqrt(gamma/2) = 0.162
+   zeros 201-300 (gamma 398-542): min 1.658  mean 2.338  max 4.666   mean kappa / sqrt(gamma/2) = 0.152
+   zeros 301-400 (gamma 544-680): min 1.766  mean 2.584  max 5.510   mean kappa / sqrt(gamma/2) = 0.148
+   zeros 401-414 (gamma 682-699): min 1.978  mean 2.512  max 3.041   mean kappa / sqrt(gamma/2) = 0.135
+  |Theta(w)| = |phi(1/2+w)||w-1/2|/|w+1/2|  versus |B_N(w)|, Blaschke product over 300 points:
+   w=1.0          |Theta| = 0.912289   |B_N| = 0.921285   ratio 1.0099
+   w=2.0          |Theta| = 0.835023   |B_N| = 0.851573   ratio 1.0198
+   w=(1+3j)       |Theta| = 0.894838   |B_N| = 0.903665   ratio 1.0099
+   w=(0.75+20j)   |Theta| = 0.392747   |B_N| = 0.395688   ratio 1.0075
+
+== 4. largest eigenvalue of the Poisson-Cauchy Gram (Hermitian G_ij = 2/(1+i(g_i-g_j))) by power iteration
+  N(pairs)  gamma_N    lambda_max(G)   2*pi*density*... = log(gamma_N/2pi)+? 
+  5        32.935     3.1288          (log(gamma_N/2pi) = 1.657)
+  10       49.774     3.7899          (log(gamma_N/2pi) = 2.070)
+  20       77.145     4.6027          (log(gamma_N/2pi) = 2.508)
+  40       122.947    5.5660          (log(gamma_N/2pi) = 2.974)
+  80       201.265    6.5971          (log(gamma_N/2pi) = 3.467)
+
+== 5. a genuine window with zero cusp flux: ghat = G_T - lam G_T2 with sum c = 0  (so Q = -E/4 < 0 while W > 0)
+  s=0.5 T=50,100 lam= 0.9725 : W=D=2.196148  E=5.385206  F=1.66e-30  Q=F/2-E/4=-1.346302  Q/W=-0.6130
+  s=0.5 T=30,60 lam= 0.6452 : W=D=1.426744  E=3.393740  F=2.85e-31  Q=F/2-E/4=-0.848435  Q/W=-0.5947
+  s=1.0 T=50,80 lam= 1.3465 : W=D=6.718913  E=13.912861  F=8.21e-31  Q=F/2-E/4=-3.478215  Q/W=-0.5177
+
+== 6. Abel mean vs Bohr mean of |W_g(u)|^2, W_g(u) = sum_j c_j cos(gamma_j u) = explicit formula at the translate g(.+-u)
+  s=0.50 T=50 : E = 2.883922 vs 2 int e^{-u} W_g(u)^2 du = 2.883922 ;  D = W = 1.152406 vs Bohr mean (1/S) int_0^S W_g^2 (S=600) = 1.152253 ; E/D = 2.503
+  s=0.25 T=100 : E = 1.656720 vs 2 int e^{-u} W_g(u)^2 du = 1.656720 ;  D = W = 0.584054 vs Bohr mean (1/S) int_0^S W_g^2 (S=600) = 0.584203 ; E/D = 2.837
+  s=1.00 T=50 : E = 6.508855 vs 2 int e^{-u} W_g(u)^2 du = 6.508854 ;  D = W = 3.044135 vs Bohr mean (1/S) int_0^S W_g^2 (S=600) = 3.043747 ; E/D = 2.138
+
+== 7. archimedean part of -phi'/phi on the unitary line splits as even + odd Heisenberg kernels + 2 log 2
+   2 Re psi(1/2+ir) - 2 log pi   vs   [Re psi(1/4+ir/2) - log pi] + [Re psi(3/4+ir/2) - log pi] + 2 log 2
+   r=   0.0 : -6.2164798237   -6.2164798237   (k_even=-5.372183 k_odd=-2.230591)
+   r=   1.0 : -2.3929830737   -2.3929830737   (k_even=-2.025146 k_odd=-1.754131)
+   r=   5.0 : 0.9260588715   0.9260588715   (k_even=-0.230118 k_odd=-0.230117)
+   r=  20.0 : 3.7017963508   3.7017963508   (k_even=1.157751 k_odd=1.157751)
+   r= 100.0 : 6.9208722668   6.9208722668   (k_even=2.767289 k_odd=2.767289)
+
+== 8. phi'/phi = psi(s-1/2) - psi(s) - 2 sum Lambda(n)(n-1) n^{-2s}  for Re s > 1  (finite-difference check)
+   s=(1.3+0.7j)   phi'/phi = -0.012971477+0.887770681i    formula = -0.012439876+0.887560998i   |diff| = 5.7e-04
+   s=(2+0j)       phi'/phi = -0.588600195+0.000000000i    formula = -0.588600196+0.000000000i   |diff| = 1.3e-10
+   s=(1.1-3j)     phi'/phi = -0.014263931-0.049549287i    formula = -0.037588080-0.059265595i   |diff| = 2.5e-02

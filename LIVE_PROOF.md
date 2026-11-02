@@ -3791,3 +3791,13 @@ percolation (`tools_survey/SURVEY.md`).
 (2) A natural `HodgeRealisation`: scaling flow + Fricke flip + Hecke compatibility as fields, tested against the throat and the
 Brandt tower. (3) Tate's local FE beyond Gaussians (general even Schwartz `g`), making "arch term = ⟨g,(ln|x|+ln|p|)g⟩" general.
 (4) Gate A for today's intake (Tom's call).
+- NEG (2026-11-02, Lean + numerics, `intake/raw/plans_2026-11-02/lp_margin/` — `LPMargin.lean`, `VERDICT.md`; Tom: "there has
+  to be something that unlocks here", "go for it"): the Lax–Phillips ¼-margin does not unlock. `Q = −Re⟨Bf,f⟩ − ¼‖f‖²` is
+  indefinite for every `a > 0`, RH or not — the cusp flux is rank one (`flux_identity`, `margin_pair_neg`); its diagonal is RH
+  zero by zero (`margin_single`); it has no diagonal term on the line while the Weil form is exactly diagonal, so `Q ≠ λW`
+  (numerics: `Q/W` from −0.61 to +8 on 414 zeros). The strong decay `‖Z(t)‖ ≤ Me^{−t/4}` is false unconditionally (spectral
+  projection norms `κ_j ≫ γ^{1/3−ε}`, paper argument + trend numerics), so `rh_iff_LP_decay` is a spectral-radius statement;
+  the Lyapunov-repaired margin is von Koch's `ψ(x) − x ≪ x^{1/2+ε}`. Weil's form is the Bohr mean of the explicit-formula trace,
+  the LP energy its Abel mean (they differ by a zero pair-correlation operator). Proved: `logDeriv_phi` (φ′/φ = ψ(s−½) − ψ(s) −
+  2ΣΛ(n)(n−1)n^{−2s}, Re s > 1), `arch_split` (the scattering phase sees both the even and odd Heisenberg kernels). Not proved:
+  the model identification `K = H² ⊖ ΘH²`, the κ_j growth, φ′/φ on the line.
