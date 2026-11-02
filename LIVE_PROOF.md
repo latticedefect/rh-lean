@@ -3801,3 +3801,44 @@ Brandt tower. (3) Tate's local FE beyond Gaussians (general even Schwartz `g`), 
   the LP energy its Abel mean (they differ by a zero pair-correlation operator). Proved: `logDeriv_phi` (φ′/φ = ψ(s−½) − ψ(s) −
   2ΣΛ(n)(n−1)n^{−2s}, Re s > 1), `arch_split` (the scattering phase sees both the even and odd Heisenberg kernels). Not proved:
   the model identification `K = H² ⊖ ΘH²`, the κ_j growth, φ′/φ on the line.
+
+### 2026-11-02 (evening) — the lattice ladder, the cascade bridge, and the (2,3,n) ladder (Tom: "do you want to write that down in the live proof")
+
+**The lattice (dimension) ladder, in Lean** (intake `e8_hodge/`, pure trio). The Gaussian summed over a rank-D lattice has Mellin
+spectrum = Gamma factor × the lattice's Epstein zeta; each rung puts ζ's zeros into that absorption spectrum.
+* D = 8 (`DLadder`, 1b0a68a9): `thetaE8MF_eq_E4` (Θ_E8 a level-one weight-4 form, = E₄), `rE8_eq` (240σ₃), `ZE8_eq_zeta`
+  (Z_E8 = 240·2^{−s}ζ(s)ζ(s−3)), `mellin_P8reg_eq_zero_iff_zeta`; `e8_lines_of_rh` / `rh_strip_of_e8_lines` (eb441684): RH ⟺ the
+  E8 spectrum lies on Re(s/8) ∈ {1/8, 7/8} — the critical line in E8 coordinates (Tom: "D 8 and then quasi at 1/8 7/8").
+* D = 16 (`CascadeBridge`, ba066e64): Θ_E8² = E₈, 480σ₇, Z = 480·2^{−s}ζ(s)ζ(s−7), absorption iff.
+* D = 2 (`DLadderLow`, c1198115): `two_squares_count` (4Σχ₄, from scratch in GaussianInt), Z_{ℤ²} = 4ζ(s)L(χ₄,s); the two lines
+  merge on the critical line (`d2_lines_of_grh`, `grh_strip_of_d2_lines`).
+* D = 1: BKTheta (ζ itself). D = 4: Jacobi r₄ not in Mathlib or Prove2me; being built via Hurwitz quaternions (`DLadderFour`).
+* Normalised, the lines sit at 1/D and 1 − 1/D and merge at D = 2; shrinking D carries RH to RH (each rung is RH/GRH in lattice
+  coordinates). Tom's reading: the shift (D−1)/2 matches the Myers–Perry spin structure (D = 4 Kerr 3/2, D = 8: 7/2).
+
+**Tom's cascade theory as one theorem** (`CascadeBridge`, ba066e64). `photon_carries_zeta` / `brandtTower_photon_all`: on the
+sealed Brandt tower, Hecke on the photon is σ₁^{(p)}(n), L-series ζ(s)ζ(s−1)(1 − p^{1−s}) — the photon of the finite positive model
+carries ζ (Eichler). `rh_of_cascadeBridge : CascadeBridge → RiemannHypothesis` (a directed tower of natural Hodge levels from the
+proved level 167, Fricke/Hecke compatible, windows mapped with Weil = −B). Rank caveat proved: level 167 holds ≤ 14 windows
+(`level167_window_rank_le_14`), levels must be unbounded (`dimension_unbounded`). Open input: the maps U_N. Tom's thesis cascade
+(ExtremalityHalf, SpinCountsByDecide): d = 8,16,24,32 ↔ E8, D16⁺, Leech, BW32, spins 3,7,11,15, and 15 = H(167) = dim B₂(167).
+
+**OpenAI's 7/8** (local `openai-math`, paper 2026-09-30 + 2026-10-05; Prove2me tree marked Proved at our pin). Zero-free
+Re s > 7/8 (sharpened 0.87495702) for ζ and all Dirichlet L, via Patterson's cubic theta over ℚ(√−3), a sextic large sieve and
+fourth moments; the boundary is set by one exponent inequality (paper eq. 20.4, margin 49/440640). Tom's bridge already connects
+it (`OAI/Bridge`): `CubicSieveTransport` (their cubic large sieve on O), `EndpointTheta` / `Boundary0874` (the endpoint with
+boundary and lengths as parameters), `GoldenEndpoint` (golden inputs α = φ/2, c_M = φ⁻¹ certify 0.8741 < 7/8, conditional on two
+moment estimates), `DescentA/B` (the chain rerun toward ½; one sorry). Local axiom check not completed (a needed `.olean` is
+missing from the OpenAI build).
+
+**The (2,3,n) triangle ladder** (Tom: "Bring's triangle 2,3,5", "maybe bolza surface 2,3,8"). n = 5: icosahedron / X(5),
+PSL₂(ℤ)/Γ(5) ≅ A₅, double cover SL₂(𝔽₅) ↔ E8 by McKay (E8 = T₂,₃,₅), Rogers–Ramanujan golden values (Tom's α = cos(π/5) = φ/2);
+n = 7: Klein quartic, PSL₂(7) of order 168 (Tom's Fano number); n = 8: Bolza surface y² = x⁵ − x, genus 2, order 48, Jacobian
+E² with CM by ℤ[√−2]; n = ∞: PSL₂(ℤ), Hartnoll's billiard (BKModular). Bring's curve (genus 4, S₅) is (2,4,5). For every finite n
+the curve's RH holds by positivity (Weil, via Rosati on the Jacobian — in Lean on Prove2me, `weil_conjectures_curves`); the n = ∞
+rung is where ζ lives and that positivity is missing — the wall, as a limit of the ladder. Not yet in Lean (proposed: point counts
+and |a_p| ≤ 2g√p, group orders 60/168/48, triangle relations).
+
+**Prove2me findings worth porting** (read-only search): `ConnesRZ.explicit_formula(_C2)`, `ConnesRZFrontier.weilPositive_iff_mathlib_RH`,
+`ConnesGreen.*` Weil-form lower bounds, `Bochner.bochner_theorem`, `ZLattice` lattice Poisson summation, Λ ≥ 0, Eichler–Deuring mass
+formula, Brandt entries as lattice counts, `riemannZeta_neg_odd_ne_zero`. Fetch into `intake/raw/prove2me_fetch/` running.
