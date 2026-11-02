@@ -1,0 +1,281 @@
+\chapter{Connes--Consani: the base case to 17/10, the prolate layer and Theorem 1 (2026-10-31)}
+From intake/raw/plans\_2026-10-31/ (unit 16): photon-free positivity at every level $1<x\le17/10$ by the Connes--Consani $Q$-reduction, certified digamma bathtubs and a Hilbert--Schmidt band bound (Band); the prolate operator and its commutation with the Fourier transform (Prolate); and Connes--Consani's Theorem 1 translated onto the frozen definitions (Skeleton). The two statements N1 (\texttt{sonin\_trace\_identity}, CC Theorem 7) and N2 (\texttt{eps\_form\_bound}, CC Theorem 11) are Connes--Consani's published theorems, not yet formalized, frozen as open statements; Theorem 1, inequality (5) and the conditional statement are reductions to them, and Theorem 1 covers only the hyperplane $\int g=0$ of the photon-free windows.
+
+Reading guide. The Connes--Consani reduction writes a photon-free window as $g=\tfrac14h-h''$ for a window $h$ of the same level, so that $\hat g=(\tau^2+\tfrac14)\hat h$ and the archimedean term becomes $\int(\tau^2+\tfrac14)^2k(\tau)\hat h(\tau)^2\,d\tau$ with a weight $(\tau^2+\tfrac14)^2k$ whose negative part is confined to small $\tau$. A bathtub inequality then bounds this from below using (a) certified lower bounds for $k$ on a grid and (b) upper bounds for the Fourier mass of $h$ in each band $(0,T]$. For levels $x\le2$ the prime comb vanishes, so photon-free positivity is just nonnegativity of the archimedean term. Unit 16 proves this up to $17/10$ with a Hilbert--Schmidt band bound (nodes $T=j/2$, $j\le24$); unit 22 reaches $2$.
+
+\inputleannode{thm:thesis-cc-prolate-prolateop-expand}
+\begin{quote}
+\textbf{In words.} For $f\in C^\infty(\mathbb R,\mathbb C)$ the prolate operator expands as $W_lf(x)=(x^2-l^2)f''(x)+2xf'(x)+(2\pi lx)^2f(x)$.
+\par \textbf{Sketch.} Unfold the definition of $W_\lambda=\partial\,(x^2-\lambda^2)\,\partial+(2\pi\lambda x)^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-contdiff-cexp-mul}
+\begin{quote}
+\textbf{In words.} For every $c\in\mathbb C$ the function $t\mapsto e^{ct}$ is $C^\infty$ on $\mathbb R$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-prolateop-cexp}
+\begin{quote}
+\textbf{In words.} On exponentials: $W_l(t\mapsto e^{ct})(x)=\bigl((x^2-l^2)c^2+2xc+(2\pi lx)^2\bigr)e^{cx}$.
+\par \textbf{Sketch.} Apply the expanded form to $e^{ct}$, for which $f'=cf$ and $f''=c^2f$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-kernel-miracle}
+\begin{quote}
+\textbf{In words.} The prolate operator applied to the Fourier kernel is symmetric in its two variables: $W_l\bigl(t\mapsto e^{-2\pi iyt}\bigr)(x)=W_l\bigl(t\mapsto e^{-2\pi ixt}\bigr)(y)$ for all $l,x,y$.
+\par \textbf{Sketch.} Put $c=-2\pi iy$ in \texttt{prolateOp\_cexp}: the coefficient of $e^{-2\pi ixy}$ is $-4\pi^2(x^2y^2-\lambda^2x^2-\lambda^2y^2)-4\pi ixy$, symmetric in $x$ and $y$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-deriv-smooth}
+\begin{quote}
+\textbf{In words.} The derivative of a $C^\infty$ function $\mathbb R\to\mathbb C$ is $C^\infty$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-prolate-lagrange}
+\begin{quote}
+\textbf{In words.} Lagrange identity: for $C^\infty$ functions $f,g$, the function $t\mapsto(l^2-t^2)\bigl(f'(t)g(t)-f(t)g'(t)\bigr)$ has derivative $-\bigl(W_lf(x)\,g(x)-f(x)\,W_lg(x)\bigr)$ at every $x$.
+\par \textbf{Sketch.} Differentiate $(\lambda^2-t^2)(f'g-fg')$ and compare with $(Wf)g-f(Wg)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-continuous-prolateop}
+\begin{quote}
+\textbf{In words.} For $C^\infty$ $f$ the function $W_lf$ is continuous.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-prolateop-sym-interval}
+\begin{quote}
+\textbf{In words.} For $C^\infty$ $f,g$: $\int_{-l}^{l}W_lf\cdot g=\int_{-l}^{l}f\cdot W_lg$ (the prolate operator is symmetric on $[-l,l]$).
+\par \textbf{Sketch.} Integrate the Lagrange identity over $[-\lambda,\lambda]$; the weight $\lambda^2-t^2$ vanishes at both ends, so the boundary term is $0$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-prolateop-sym}
+\begin{quote}
+\textbf{In words.} For $C^\infty$ $f$ with compact support and $C^\infty$ $g$: $\int_{\mathbb R}W_lf\cdot g=\int_{\mathbb R}f\cdot W_lg$.
+\par \textbf{Sketch.} Integrate over $\mathbb R$; $f$ has compact support so there is no boundary term.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-prolate-fourier-prolateop}
+\begin{quote}
+\textbf{In words.} For $f$ smooth with compact support ($\mathrm{CS}\,f$), the Fourier transform commutes with the prolate operator: $\mathcal F(W_lf)(y)=W_l(\mathcal Ff)(y)$ for every $y$.
+\par \textbf{Sketch.} Write $\mathcal F(Wf)(y)=\int(Wf)(x)e^{-2\pi ixy}dx=\int f(x)\,W_x e^{-2\pi ixy}dx$ (symmetry), use \texttt{kernel\_miracle} to swap $W_x$ for $W_y$, and pull $W_y$ out of the integral.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-sontr-nonneg}
+\begin{quote}
+\textbf{In words.} The Sonin trace, read as a real number ($\infty\mapsto0$), is non-negative: $0\le\mathrm{sonTr}(g)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-issonin-orth-time}
+\begin{quote}
+\textbf{In words.} A Sonin function $\xi$ at cutoff $l$ is $L^2$-orthogonal to every Schwartz function $\eta$ vanishing outside $[-l,l]$: $\int\langle\eta(x),\xi(x)\rangle\,dx=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-issonin-orth-band}
+\begin{quote}
+\textbf{In words.} A Sonin function $\xi$ at cutoff $l$ is $L^2$-orthogonal to every Schwartz function $\eta$ whose Fourier transform vanishes outside $[-l,l]$: $\int\langle\eta(x),\xi(x)\rangle\,dx=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-sonin-trace-identity}
+\begin{quote}
+\textbf{In words.} \textbf{Open (N1): Connes--Consani's published Theorem 7, not yet formalized.} There is a continuous even $\varepsilon:\mathbb R\to\mathbb R$ such that for every level $1<x\le2$ and every photon-free window $g$ of level $x$ the Sonin trace is finite and $\mathrm{sonTr}(g)=\mathrm{archPart}(g)+\int A_g\,\varepsilon$.
+\par \textbf{OPEN} (N1, tier Conjecture). This is Connes--Consani's Theorem 7, a published theorem that has not been formalized here. Everything below that cites it is conditional on it.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-eps-form-bound}
+\begin{quote}
+\textbf{In words.} \textbf{Open (N2): Connes--Consani's published Theorem 11 (inequality (5)), not yet formalized.} If a continuous even $\varepsilon$ satisfies the identity of N1, then for every level $1<x\le2$ and every photon-free window $g$ of level $x$: $\int A_g\,\varepsilon\le17\bigl(\int g\bigr)^2$.
+\par \textbf{OPEN} (N2, tier Conjecture). This is Connes--Consani's Theorem 11 (inequality (5)); the published proof is a numerical Toeplitz/finite-rank estimate that has not been formalized here.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-cc-inequality5}
+\begin{quote}
+\textbf{In words.} Connes--Consani inequality (5), translated (a reduction to the open statements N1 and N2): for $1<x\le2$ and every photon-free window $g$ of level $x$, $\mathrm{sonTr}(g)-17\bigl(\int g\bigr)^2\le\mathrm{weilForm}(x,g)$.
+\par \textbf{Sketch.} For $x\le2$ and a photon-free window, the prime comb and the pole term vanish, so $W_x(g)=\mathrm{archPart}(g)$. N1 gives $\mathrm{archPart}(g)=\mathrm{sonTr}(g)-\int A_g\varepsilon$ and N2 gives $\int A_g\varepsilon\le17(\int g)^2$; combine.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-cc-theorem1-translated}
+\begin{quote}
+\textbf{In words.} Connes--Consani Theorem 1, translated (a reduction to the open statements N1 and N2, CC's published Theorems 7 and 11): for $1<x\le2$ and every photon-free window $g$ of level $x$ with $\int g=0$ (the hyperplane $\hat g(0)=0$ only), $0\le\mathrm{weilForm}(x,g)$.
+\par \textbf{Sketch.} On $\int g=0$ the correction in the previous inequality is $0$, so $W_x(g)\ge\mathrm{sonTr}(g)\ge0$ (\texttt{sonTr\_nonneg}). Covers only that hyperplane.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-skel-photonfree-le-two-of-dominates}
+\begin{quote}
+\textbf{In words.} Under the hypothesis SoninDominatesEval ($17(\int g)^2\le\mathrm{sonTr}(g)$ on photon-free windows of level $\le2$, not known to hold), and through N1 and N2: $0\le\mathrm{weilForm}(x,g)$ for every $1<x\le2$ and every photon-free window $g$ of level $x$.
+\par \textbf{Sketch.} The hypothesis \texttt{SoninDominatesEval} ($17(\int g)^2\le\mathrm{sonTr}(g)$ on photon-free windows of level $\le2$) makes the right side of \texttt{cc\_inequality5} nonnegative. The hypothesis is not known to hold.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-termk-nonneg}
+\begin{quote}
+\textbf{In words.} Each Lorentzian tail term is non-negative: $0\le\mathrm{termK}(n,\tau)=\frac1{n+1/4}-\frac{n+1/4}{(n+1/4)^2+(\tau/2)^2}$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-re-inv-tail}
+\begin{quote}
+\textbf{In words.} $\operatorname{Re}\bigl(1/4+i\tau/2+n\bigr)^{-1}=\dfrac{n+1/4}{(n+1/4)^2+(\tau/2)^2}$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-hassum-arch}
+\begin{quote}
+\textbf{In words.} The series $\sum_{n\ge0}\Bigl(\frac1{n+1}-\frac{n+1/4}{(n+1/4)^2+(\tau/2)^2}\Bigr)$ sums to $k(\tau)+\log\pi+\gamma$, where $k$ is the archimedean kernel.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-hassum-termk}
+\begin{quote}
+\textbf{In words.} $\sum_{n\ge0}\mathrm{termK}(n,\tau)=k(\tau)-k(0)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-archkernel-ge-partial}
+\begin{quote}
+\textbf{In words.} For every $\tau$ and $N$: $k(0)+\sum_{n<N}\mathrm{termK}(n,\tau)\le k(\tau)$.
+\par \textbf{Sketch.} $k(\tau)-k(0)=\sum_n\mathrm{termK}_n(\tau)$ with all terms nonnegative (\texttt{termK\_nonneg}); keep the first $N$ terms.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-hassum-t0}
+\begin{quote}
+\textbf{In words.} $\sum_{n\ge0}t_0(n)=k(0)+\log\pi+\gamma$, where $t_0(n)=\frac1{n+1}-\frac1{n+1/4}$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-t0-ge}
+\begin{quote}
+\textbf{In words.} For $M\ge1$: $t_0(M)\ge-\frac34\Bigl(\frac1{M-1/8}-\frac1{M+1-1/8}\Bigr)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-sum-t0-ge}
+\begin{quote}
+\textbf{In words.} For $1\le N\le M$: $\sum_{n<N}t_0(n)-\frac34\Bigl(\frac1{N-1/8}-\frac1{M-1/8}\Bigr)\le\sum_{n<M}t_0(n)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-archkernel-zero-ge}
+\begin{quote}
+\textbf{In words.} For $N\ge1$: $\sum_{n<N}t_0(n)-\frac{3/4}{N-1/8}\le k(0)+\log\pi+\gamma$.
+\par \textbf{Sketch.} Sum the series for $k(0)+\log\pi+\gamma=\sum t_0(n)$ over the first $N$ terms and bound the tail by $\tfrac34/(N-\tfrac18)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-step-bathtub}
+\begin{quote}
+\textbf{In words.} Step-function bathtub inequality: if $0\le e\le E$, $e$ and $We$ are integrable on $(0,\infty)$, $W\ge\varphi_j$ on the cell $(j\delta,(j+1)\delta]$ for $j<J$, $W\ge\varphi_J$ beyond $J\delta$, and $\varphi_j\le\varphi_J$ for $j<J$, then $\varphi_J\int_0^\infty e-E\delta\sum_{j<J}(\varphi_J-\varphi_j)\le\int_0^\infty We$.
+\par \textbf{Sketch.} Split $\int We$ into cells; on each cell use $W\ge\varphi_j$, subtract the worst-case excess allowed by $e\le E$, and add up. This is the usual bathtub rearrangement in step-function form.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-window-hascompactsupport}
+\begin{quote}
+\textbf{In words.} A window of any level has compact support.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-integrable-mul-cont}
+\begin{quote}
+\textbf{In words.} If $g$ is a window and $f$ is continuous, then $w\mapsto g(w)f(w)$ is integrable.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-deriv-contdiff}
+\begin{quote}
+\textbf{In words.} The derivative of a $C^\infty$ function $\mathbb R\to\mathbb R$ is $C^\infty$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-costransform-q}
+\begin{quote}
+\textbf{In words.} For $h$ smooth with compact support: the cosine transform of $h/4-h''$ is $(\tau^2+1/4)\,\hat h(\tau)$.
+\par \textbf{Sketch.} Integrate $-h''\cos(\tau w)$ by parts twice: it gives $\tau^2\hat h(\tau)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-exists-qpre}
+\begin{quote}
+\textbf{In words.} Connes--Consani $Q$-reduction: for $x>1$, every photon-free window $g$ of level $x$ is $g=h/4-h''$ for some window $h$ of the same level.
+\par \textbf{Sketch.} Let $h$ be the decaying solution of $\tfrac14h-h''=g$, that is, $g$ convolved with $e^{-|w|/2}$. Outside the support of $g$, $h$ is a multiple of $e^{-|w|/2}$ whose coefficient is $\int g(v)e^{\pm v/2}dv$; for an even $g$ both vanish exactly when the pole moment is $0$. So $h$ is supported where $g$ is, and is a window of the same level.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-polemoment-q}
+\begin{quote}
+\textbf{In words.} For $h$ smooth with compact support, $h/4-h''$ is photon-free: $\int(h/4-h'')(w)e^{-w/2}\,dw=0$.
+\par \textbf{Sketch.} $\int(\tfrac14h-h'')e^{-w/2}=\tfrac14\int he^{-w/2}-\tfrac14\int he^{-w/2}=0$ by two integrations by parts.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-integral-sin-window}
+\begin{quote}
+\textbf{In words.} For a window $g$ (even) and every $c$: $\int g(w)\sin(cw)\,dw=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-fourier-window}
+\begin{quote}
+\textbf{In words.} For a window $g$: $\mathcal F(g)(\xi)=\hat g(2\pi\xi)$, the cosine transform at $2\pi\xi$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-costransform-abs}
+\begin{quote}
+\textbf{In words.} The cosine transform is even: $\hat g(|\tau|)=\hat g(\tau)$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-fourier-sq-window}
+\begin{quote}
+\textbf{In words.} A window $g$ is (the restriction of) a Schwartz function, and $|\mathcal F(g)(\xi)|^2=\hat g(2\pi\xi)^2$ for all $\xi$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-integrable-costransform-sq}
+\begin{quote}
+\textbf{In words.} For a window $g$ the function $\tau\mapsto\hat g(\tau)^2$ is integrable on $\mathbb R$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-plancherel-window}
+\begin{quote}
+\textbf{In words.} Plancherel for windows: $\int_0^\infty\hat g(\tau)^2\,d\tau=\pi\int g^2$.
+\par \textbf{Sketch.} Plancherel for the Schwartz function $g$ with $\xi=\tau/2\pi$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-primecomb-eq-zero-of-lt-two}
+\begin{quote}
+\textbf{In words.} For $1<x<2$ and every $g$, the prime term vanishes: $\mathrm{primeComb}(x,g)=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-photonfree-upto-1-4}
+\begin{quote}
+\textbf{In words.} For $x>1$ with $\log x\le0.337$ and every photon-free window $g$ of level $x$: $0\le\mathrm{weilForm}(x,g)$.
+\par \textbf{Sketch.} Write $g=Qh$, so the arch term is $\int(\tau^2+\tfrac14)^2k\,\hat h^2$. Bound $\hat h^2\le E$ pointwise (by Cauchy--Schwarz on the support, $E=\log x\int h^2\le0.337\int h^2$), certify $k$ from below on a coarse grid with \texttt{archKernel\_ge\_partial}, and apply \texttt{step\_bathtub}. No prolate or Sonin input is used.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-photonfree-le-seven-fifths}
+\begin{quote}
+\textbf{In words.} Photon-free positivity at every level $1<x\le7/5$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+\par \textbf{Sketch.} The same method as \texttt{photonFree\_upto\_1\_4}, with the range extended to $x\le7/5$; this replaces the unit 14 base case, which needed $x_0-1<e^{-340}$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-archkernel-zero-gt2}
+\begin{quote}
+\textbf{In words.} $k(0)>-5.39$.
+\par \textbf{Sketch.} Evaluate the partial sum in \texttt{archKernel\_zero\_ge} with enough terms to get $k(0)>-5.39$ (true value $-5.3722$).
+\end{quote}
+
+\inputleannode{thm:thesis-cc-cumulative-bathtub}
+\begin{quote}
+\textbf{In words.} Cumulative (band-limited) bathtub inequality: if $e\ge0$ with $\int_0^\infty e=T$, $e$ and $We$ integrable on $(0,\infty)$, $W\ge\varphi_j$ on the cell $(j\delta,(j+1)\delta]$ for $j<J$, $W\ge\varphi_J$ beyond $J\delta$, and $\int_{(0,j\delta]}e\le\theta_jT$ for $1\le j\le J$, then $\varphi_JT+\sum_{i<J}\min(0,\varphi_i-\varphi_{i+1})\theta_{i+1}T\le\int_0^\infty We$.
+\par \textbf{Sketch.} Replace the pointwise bound $e\le E$ of \texttt{step\_bathtub} by cumulative band bounds $\int_{(0,j\delta]}e\le\theta_jT$ and sum by parts: the mass above each node is at least $(1-\theta_j)T$ and must sit where $W\ge\varphi_j$. The result is the stated lower bound $\varphi_JT+\sum_{i<J}\min(0,\varphi_i-\varphi_{i+1})\theta_{i+1}T$. This is the inequality whose last term is the final margin $+10.2248$ of unit 22.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-band-band-core}
+\begin{quote}
+\textbf{In words.} Band concentration via a Hilbert--Schmidt bound with a degree-$2M$ Taylor kernel: if $h$ is continuous and vanishes for $|w|>a\ge0$, $T\ge0$, $aT\le M$, $2(aT)^{2M}/(2M)!\le1$, $\hat h^2$ is integrable on $(0,T]$, and $\Lambda(a,M,c_T)\le s^2$ with $s\ge0$, then $\int_{(0,T]}\hat h^2\le\bigl(\int h^2\bigr)\bigl(s+6aT\cdot2(aT)^{2M}/(2M)!\bigr)$.
+\par \textbf{Sketch.} Replace $\cos(\tau w)$ by its degree-$2M$ Taylor polynomial (remainder bounded as in \texttt{cosPoly\_bound}), so $\int_0^T\hat h^2$ becomes a quadratic form in the even moments of $h$; bound that quadratic form by the Hilbert--Schmidt norm of the kernel times $\int h^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-band-cast-lamq}
+\begin{quote}
+\textbf{In words.} The rational Hilbert--Schmidt quantity casts to the real one: $\mathrm{LamQ}(a,M,T)=\Lambda(a,M,c_T)$ for rational $a,T$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-band-photonfree-le-eight-fifths}
+\begin{quote}
+\textbf{In words.} Photon-free positivity at every level $1<x\le8/5$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+\par \textbf{Sketch.} Cumulative bathtub with the band bound of \texttt{band\_core} and the certified $\kappa_j$ of \texttt{kappaq\_le}: the final cumulative sum is positive for $\log x\le\log\frac85$.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-band-kappaq-le}
+\begin{quote}
+\textbf{In words.} The certified rational nodes bound the archimedean kernel from below: $\kappa_j\le k(j/2)$ for $j\le24$.
+\par \textbf{Sketch.} Certified rational lower bounds $\kappa_j\le k(j/2)$ for $j\le24$, from \texttt{archKernel\_ge\_partial} with enough series terms; the tables are re-checked in the kernel.
+\end{quote}
+
+\inputleannode{thm:thesis-cc-band-photonfree-le-seventeen-tenths}
+\begin{quote}
+\textbf{In words.} Photon-free positivity at every level $1<x\le17/10$: $0\le\mathrm{weilForm}(x,g)$ for every photon-free window $g$ of level $x$.
+\par \textbf{Sketch.} The same with a longer range: the final cumulative sum (Hilbert--Schmidt band bounds) is still positive for $\log x\le\log\frac{17}{10}$. Unit 22 replaces the Hilbert--Schmidt norm by the top eigenvalue to reach $2$.
+\end{quote}

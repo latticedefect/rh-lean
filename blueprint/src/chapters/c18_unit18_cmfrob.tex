@@ -1,0 +1,40 @@
+\chapter{The CM classes are Frobenius-fixed (2026-11-01)}
+From intake/raw/plans\_2026-11-01/cmfrob (unit 18; Tom: ``go''): at the ramified prime $p$ FLT's $p$-Hecke operator on the class set of an Eichler order is the permutation $[x]\mapsto[x\pi]$, and for the two explicit CM orders $\Lambda_0(k)$ (hexagonal, $p=3k+2$) and $\Lambda_1(k)$ (square, $p=4k+3$) the flip element's diagonal idele fixes the class $[1]$, so the $([1],[1])$ entry is $1$; through FLT's Cerednik--Drinfeld identification of the class set with the supersingular places of $X_0(N)$, Frobenius fixes the supersingular place $e[1]$. That $e[1]$ is the place of $j=0$ (resp.\ $1728$) is not proved here (Deuring).
+
+At the prime $q'$ where the definite algebra ramifies, the $q'$-Hecke matrix of an Eichler order is a permutation matrix (FLT's theorem); the two explicit CM orders of the previous chapter give a nonempty Hecke incidence $[1]\to[1]$, hence a fixed point of the flip on the supersingular places.
+
+\inputleannode{thm:thesis-ricci-cmfrob-classsetheckematrix-primeheckeset-one-one-eq-one}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$ and $S$ an Eichler order of level $N$: if the $q'$-Hecke incidence $[1]\to[1]$ ($\mathrm{HeckeIncidence}(\mathrm{Stab}(S),\mathrm{primeHeckeSet}(S,q'),1,[1])$) is nonempty, the $([1],[1])$ entry of FLT's class-set Hecke matrix $\mathrm{classSetHeckeMatrix}(\mathrm{Stab}(S),\mathrm{primeHeckeSet}(S,q'))$ is $1$. (J1: reached by both Hecke nodes.)
+\par \textbf{Sketch.} FLT's Eichler theorem says $\mathrm{primeHeckeSet}(S,q')=\pi U$ with $\pi$ normalising $U$ and the Hecke matrix is the permutation matrix of $[x]\mapsto[x\pi]$. A nonempty incidence $[1]\to[1]$ gives $h=\pi u$ with $[h]=[1]$, so the shift of $[1]$ by $\pi$ is $[1]$ itself, and the $([1],[1])$ entry is $1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmfrob-classsetheckematrix-primeheckeset-one-one-lam0}
+\begin{quote}
+\textbf{In words.} For $k\in\mathbb Z$ with $p=3k+2$ an odd prime, the algebra $(-3,-(3k+2))_{\mathbb Q}$ definite and ramified exactly at $p$, and $\Lambda_0(k)$ an Eichler order of some level $N$: the $([1],[1])$ entry of FLT's $p$-Hecke matrix on the class set of $\Lambda_0(k)$ is $1$.
+\par \textbf{Sketch.} The nonempty incidence is \texttt{jAUnit\_hecke}; apply the general statement.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmfrob-classsetheckematrix-primeheckeset-one-one-lam1}
+\begin{quote}
+\textbf{In words.} For $k\in\mathbb Z$ with $p=4k+3$ prime, the algebra $(-1,-(4k+3))_{\mathbb Q}$ definite and ramified exactly at $p$, and $\Lambda_1(k)$ an Eichler order of some level $N$: the $([1],[1])$ entry of FLT's $p$-Hecke matrix on the class set of $\Lambda_1(k)$ is $1$.
+\par \textbf{Sketch.} The nonempty incidence is \texttt{jBUnit\_hecke}; apply the general statement.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmfrob-frobonplacesgeomlevel-eq-of-classsetheckematrix-ne-zero}
+\begin{quote}
+\textbf{In words.} Under FLT's Cerednik--Drinfeld datum verbatim ($\kappa$ algebraically closed of characteristic $q'$, a supersingular $X_1$ with $\mathrm{End}(X_1)\cong\Lambda_1$ maximal in $(a,b)_{\mathbb Q}$ definite ramified exactly at $q'$, the level-$N$ Eichler order $R=\Lambda_1\cap\Lambda_1^m$, the identification $e$ of the class set of $R$ with the supersingular places of $X_0(N)$ satisfying FLT's moduli condition $he$, Kronecker data): for a class $c$, if the $(c,c)$ entry of the $q'$-Hecke matrix is nonzero then FLT's Frobenius on places fixes $e(c)$ and the $(e(c),e(c))$ entry of $\mathrm{ssFrobMatrixC}$ is $1$. (J1: reached by both Frobenius nodes.)
+\par \textbf{Sketch.} FLT's Cerednik--Drinfeld theorem equates the $(e_i,e_j)$ entry of the Frobenius matrix (a 0/1 matrix, the graph of Frobenius on the supersingular places) with the class-set Hecke entry; a nonzero diagonal entry at $c$ means exactly that Frobenius sends $e_c$ to itself.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmfrob-frobonplacesgeomlevel-fixed-lam0}
+\begin{quote}
+\textbf{In words.} For $k\in\mathbb Z$, $q'=3k+2$ an odd prime, and FLT's Cerednik--Drinfeld datum over $(-3,-(3k+2))_{\mathbb Q}$ whose Eichler order $R$ is $\Lambda_0(k)$: FLT's Frobenius on supersingular places fixes $e([1])$, and the $(e[1],e[1])$ entry of $\mathrm{ssFrobMatrixC}$ is $1$.
+\par \textbf{Sketch.} Combine the nonzero $([1],[1])$ entry for $\Lambda_0$ with the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmfrob-frobonplacesgeomlevel-fixed-lam1}
+\begin{quote}
+\textbf{In words.} For $k\in\mathbb Z$, $q'=4k+3$ prime, and FLT's Cerednik--Drinfeld datum over $(-1,-(4k+3))_{\mathbb Q}$ whose Eichler order $R$ is $\Lambda_1(k)$: FLT's Frobenius on supersingular places fixes $e([1])$, and the $(e[1],e[1])$ entry of $\mathrm{ssFrobMatrixC}$ is $1$.
+\par \textbf{Sketch.} The same for $\Lambda_1$.
+\end{quote}

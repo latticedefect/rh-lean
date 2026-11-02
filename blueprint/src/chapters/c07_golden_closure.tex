@@ -1,0 +1,38 @@
+\chapter{The golden closure: $\zeta\cdot L(\chi_5)$, the Dedekind zeta of $\mathbb Q(\sqrt5)$}
+New statements (no source) from dag/plans/2026-10-29\_golden\_closure.md, on H91 and H92 of the hints register: the sextic cancellation leaves $\zeta$, and the closure at $\sqrt5$ carries it as $\zeta_{\mathbb Q(\sqrt5)}=\zeta\cdot L(\chi_5)$. The bridge to the root's leaf, the unconditional edge, and the open golden target.
+
+\inputleannode{thm:golden-chi5-two}
+\begin{quote}
+\textbf{In words.} The quadratic character $\chi_5$ mod 5 (Def \texttt{Def\_RH\_Golden\_Chi5}, the Legendre symbol mod 5 with complex values) takes the value $-1$ at 2: 2 is not a square mod 5, so 2 is inert in $\mathbb Q(\sqrt5)$.
+\par \textbf{Sketch.} The squares mod $5$ are $0,1,4$, so $2$ is not a square and the Legendre symbol is $-1$.
+\end{quote}
+
+\inputleannode{thm:golden-chi5-ne-one}
+\begin{quote}
+\textbf{In words.} $\chi_5$ is not the trivial Dirichlet character mod 5.
+\par \textbf{Sketch.} $\chi_5(2)=-1\ne1$.
+\end{quote}
+
+\inputleannode{thm:golden-ne-zero-of-one-le-re}
+\begin{quote}
+\textbf{In words.} For every complex $s$ with $\operatorname{Re}s\ge1$, $\zeta(s)L(\chi_5,s)\ne0$ (Mathlib's analytically continued \texttt{riemannZeta} and \texttt{DirichletCharacter.LFunction}; at $s=1$ Mathlib's \texttt{riemannZeta 1} is a nonzero constant). The unconditional edge of the golden closure.
+\par \textbf{Sketch.} Mathlib's non-vanishing of $\zeta$ and of Dirichlet $L$-functions on $\operatorname{Re}s\ge1$; at $s=1$ the constant $\zeta(1)$ of Mathlib's convention is nonzero and $L(\chi_5,1)\ne0$ since $\chi_5$ is nontrivial.
+\end{quote}
+
+\inputleannode{thm:golden-zeta-ne-zero-of-goldenrh}
+\begin{quote}
+\textbf{In words.} If $\zeta(s)L(\chi_5,s)\ne0$ for all $\operatorname{Re}s>1/2$ (\texttt{GoldenRH}), then $\zeta(s)\ne0$ for all $\operatorname{Re}s>1/2$: the statement of the root's open leaf \texttt{RH.zeta\_ne\_zero\_of\_half\_lt\_re}. The bridge from the golden closure to the root.
+\par \textbf{Sketch.} If $\zeta(s)=0$ then $\zeta(s)L(\chi_5,s)=0$, contradicting \texttt{GoldenRH}.
+\end{quote}
+
+\inputleannode{thm:golden-goldenrh-iff}
+\begin{quote}
+\textbf{In words.} \texttt{GoldenRH} holds if and only if $\zeta$ has no zero with $\operatorname{Re}s>1/2$ and $L(\chi_5,\cdot)$ has no zero with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} A product is nonzero iff both factors are; the two half-plane statements are the two conjuncts.
+\end{quote}
+
+\inputleannode{thm:golden-goldenrh}
+\begin{quote}
+\textbf{In words.} The golden target: $\zeta(s)L(\chi_5,s)$, the Dedekind zeta function of $\mathbb Q(\sqrt5)$, has no zero with $\operatorname{Re}s>1/2$. Strictly stronger than the root's leaf (it adds GRH for $\chi_5$); by \texttt{goldenRH\_iff} it is the leaf plus that. Open.
+\par \textbf{OPEN} (tier Conjecture; the Lean file ends in \texttt{by sorry}). Strictly stronger than the leaf: by \texttt{goldenRH\_iff} it is the leaf together with GRH for $\chi_5$ on the half-plane.
+\end{quote}

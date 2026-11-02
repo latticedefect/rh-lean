@@ -1,0 +1,28 @@
+\chapter{Photon-free positivity}
+From intake/raw/plans\_2026-10-30/window\_doors/PhotonFreeCriterion.lean (@ cc91f7e; namespace RiemannHypothesis.PhotonFree renamed RH.Thesis.PhotonFree; unit 11), compiled at the pin against the thesis closure, with ZoneTwoTaper's knife carrying its dressed window (a recorded source patch). Adding the pole point $1/4$ to the annihilator's root list kills the pole moment, so window positivity restricted to windows with zero pole moment is already the thesis's RH.
+
+The photon-free form: restrict $W_x$ to windows with $M_0(g)=0$. The knife needs only that restricted class.
+
+\inputleannode{thm:thesis-photonfree-polemoment-annihilatorop-eq-zero}
+\begin{quote}
+\textbf{In words.} If $g$ is a window at level $x$ and the root list $r_s$ contains $1/4=(0-\tfrac12)^2$, the annihilator-dressed window $\mathcal A_{r_s}g$ (the thesis's \texttt{annihilatorOp}) has zero pole moment: $\int(\mathcal A_{r_s}g)(w)\,e^{-w/2}\,dw=0$.
+\par \textbf{Sketch.} Integrating by parts (compact support), each derivative acts on $e^{-w/2}$ as multiplication by $1/2$, so one quartic factor with root $r$ multiplies the pole moment by $(\tfrac14-r)(\tfrac14-\bar r)$. For $r=\tfrac14$ this is $0$, and the factors in the composition multiply, so the dressed window has pole moment $0$.
+\end{quote}
+
+\inputleannode{thm:thesis-photonfree-exists-photonfree-window-neg}
+\begin{quote}
+\textbf{In words.} An off-line zero buys a negative photon-free window: if $\xi(\rho_0)=0$ for the thesis's entire $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$, with $\operatorname{Re}\rho_0\ne1/2$ and $\operatorname{Im}\rho_0\ne0$, then there are a level $x>1$ and a window $G$ at level $x$ with $\int G(w)e^{-w/2}\,dw=0$ and $W_x(G)<0$.
+\par \textbf{Sketch.} Run the annihilator knife of \texttt{weil\_criterion\_windows\_proved} with $\tfrac14$ added to the root list; the previous node makes the dressed window photon-free, and the explicit formula still makes $W_x$ negative on it because of the off-line zero.
+\end{quote}
+
+\inputleannode{thm:thesis-photonfree-photonfree-iff-rh}
+\begin{quote}
+\textbf{In words.} Photon-free positivity is exactly the thesis's RH: $W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$ with zero pole moment $\int g(w)e^{-w/2}\,dw=0$ if and only if every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$ (\texttt{RH.Thesis.RiemannHypothesis}).
+\par \textbf{Sketch.} Forward: the photon-free knife. Backward: RH gives Stability (the explicit formula), and Stability restricted to $M_0=0$ is photon-free positivity. No payment hypothesis.
+\end{quote}
+
+\inputleannode{thm:thesis-photonfree-zeta-ne-zero-of-photonfree}
+\begin{quote}
+\textbf{In words.} Photon-free positivity ($W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$ with zero pole moment) implies $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Photon-free positivity is the thesis's RH by the previous node; then \texttt{leaf\_of\_thesisRH}.
+\end{quote}

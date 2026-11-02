@@ -1,0 +1,22 @@
+\chapter{The route}
+The root, and its first reduction to the half-plane statement, which is the open leaf every route ends in.
+
+This chapter is the root and its two-step reduction. The leaf \texttt{RH.zeta\_ne\_zero\_of\_half\_lt\_re} is the only open statement on the route: its Lean file ends in \texttt{sorry}, so \texttt{lake build FinalCheck} still lists \texttt{sorryAx}. Every other chapter either reduces the leaf to something else, proves it equivalent to something else, or proves a finite or analytic fact that is used on the way.
+
+\inputleannode{thm:rh}
+\begin{quote}
+\textbf{In words.} The Riemann Hypothesis in Mathlib's formulation: for every complex $s$ with $\zeta(s)=0$ that is not a trivial zero $s=-2(n+1)$, $n\in\mathbb N$, and is not $s=1$, the real part of $s$ equals $1/2$. Here $\zeta$ is Mathlib's \texttt{riemannZeta}, the meromorphic continuation with its pole at $1$ removed by Mathlib's convention.
+\par \textbf{Sketch.} The statement is Mathlib's, not restated. The solution (\texttt{S\_RH\_riemann\_hypothesis}) is a single application of the first reduction to the leaf: \texttt{RH.riemann\_hypothesis\_of\_zeta\_ne\_zero} applied to \texttt{RH.zeta\_ne\_zero\_of\_half\_lt\_re}. The node is therefore proved relative to the leaf, and inherits its \texttt{sorry}.
+\end{quote}
+
+\inputleannode{thm:rh-of-zeta-ne-zero}
+\begin{quote}
+\textbf{In words.} If $\zeta(s)\neq 0$ for every complex $s$ with $\operatorname{Re} s>1/2$, then Mathlib's \texttt{RiemannHypothesis} holds. The content is the bookkeeping of the functional equation $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$: a zero with real part below $1/2$ that is neither trivial nor $1$ reflects to a zero with real part above $1/2$, and the factors other than $\zeta(s)$ do not vanish there.
+\par \textbf{Sketch.} Take a zero $s$ of $\zeta$ that is neither trivial nor $1$. If $\operatorname{Re}s>1/2$ the hypothesis is contradicted. If $\operatorname{Re}s<1/2$, the functional equation $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$ shows $1-s$ is again a zero (the other factors do not vanish there), and $\operatorname{Re}(1-s)>1/2$ gives the same contradiction. Hence $\operatorname{Re}s=1/2$. Proved in Lean from Mathlib alone.
+\end{quote}
+
+\inputleannode{thm:zeta-ne-zero-half}
+\begin{quote}
+\textbf{In words.} For every complex $s$ with $\operatorname{Re} s>1/2$, $\zeta(s)\neq 0$. This is the half-plane form of the Riemann Hypothesis; with the functional equation it is equivalent to the root. It is the leaf every route in the live proof ends in (the $\kappa$ route, the Weil sectors, the M\"obius door each conclude it or the root from their inputs).
+\par \textbf{OPEN.} This is the single open leaf of the whole DAG (tier Conjecture; the Lean file ends in \texttt{by sorry}). Together with the functional equation it is equivalent to the root. Chapters on units 11, 14 and 20--26 prove it equivalent to several other statements, or reduce it to a smaller one, but none of them proves it.
+\end{quote}

@@ -1,0 +1,40 @@
+\chapter{The level involution on the class set (2026-11-01)}
+From intake/raw/plans\_2026-11-01/levelinv (unit 19; Tom: ``lets do it up''): at the prime $q'$ where the definite algebra ramifies, FLT's $q'$-Hecke matrix on the class set of an Eichler order is the permutation matrix of the involution $[x]\mapsto[x\pi]$ ($\pi$ normalises the stabiliser and $\pi^2=\mathrm{diag}(q')u$), so it squares to $1$, is symmetric and fixes the all-ones vector, over $\mathbb Z$ and cast to $\mathbb C$: the fields \texttt{T\_level\_sq} and \texttt{photon\_level} of \texttt{RH.BrandtTower} for the actual object. Finiteness of the class set is a hypothesis.
+
+This is the finite model of the flip used throughout: an involution with the all-ones vector as its fixed photon.
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-isperm}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set: there are $\pi\in\mathrm{primeHeckeSet}(S,q')$ and a permutation $\sigma$ of the class set with $\sigma[x]=[x\pi]$ for every finite idele $x$, $\sigma^2=1$, and $M$ the permutation matrix of $\sigma$ over $\mathbb Z$.
+\par \textbf{Sketch.} By FLT's theorem the $q'$-Hecke set of an Eichler order is a single coset $\pi U$ with $\pi$ normalising $U$; right multiplication by $\pi$ is a well-defined permutation of the class set.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-sq}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): $M\cdot M=1$ over $\mathbb Z$ (the field T\_level\_sq of RH.BrandtTower, for the actual object).
+\par \textbf{Sketch.} $\pi^2=\mathrm{diag}(q')u$ with $u$ a unit, which acts trivially on classes, so the permutation squares to the identity.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-mulvec-one}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): $M$ fixes the all-ones vector over $\mathbb Z$ (the field photon\_level of RH.BrandtTower, for the actual object).
+\par \textbf{Sketch.} A permutation matrix fixes the all-ones vector.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-transpose}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set: $M^{\mathsf T}=M$.
+\par \textbf{Sketch.} The permutation is an involution, so its matrix equals its inverse, which equals its transpose.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-sq-complex}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): the $\mathbb C$-cast of $M$ squares to $1$ (T\_level\_sq).
+\par \textbf{Sketch.} Cast the integer identity along $\mathbb Z\to\mathbb C$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-levelinv-levelhecke-mulvec-one-complex}
+\begin{quote}
+\textbf{In words.} For $\mathbb Q$-quaternions $(a,b)$ definite and ramified exactly at the prime $q'$, $S$ an Eichler order of level $N$, $U=\mathrm{Stab}(S)$ its finite-idele stabiliser and $M=\mathrm{classSetHeckeMatrix}(U,\mathrm{primeHeckeSet}(S,q'))$ FLT's $q'$-Hecke matrix on the class set (finite): the $\mathbb C$-cast of $M$ fixes the all-ones vector (photon\_level).
+\par \textbf{Sketch.} Cast the integer identity along $\mathbb Z\to\mathbb C$.
+\end{quote}

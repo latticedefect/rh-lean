@@ -1,0 +1,71 @@
+\chapter{A simple, even ground state and the photon split (2026-11-01)}
+From intake/raw/plans\_2026-11-01/evenground (unit 20; Tom: ``attack it'', ``push the math further there are more hidden connections here''): finite Perron--Frobenius for the Weil form's shape. A real symmetric matrix with non-positive off-diagonal entries, invariant under an involution $\sigma$ of the indices and with connected off-diagonal graph, has a strictly positive, $\sigma$-even ground state, unique up to scale. And the photon split: for $x_0=A_0^{-1}c$ and $R=\langle c,x_0\rangle$, $Q_t(\alpha x_0+w)=\alpha^2R(1+tR)+\langle w,A_0w\rangle$ for $w\perp c$, so $Q_t\ge 0$ iff photon-free positivity and $R(1+tR)\ge 0$. Numerics: receipt \texttt{parity\_gap} ($A_0$ has one negative even direction $\approx\cosh(w/2)$; even positivity iff $\langle\cosh,A_0^{-1}\cosh\rangle\le-\tfrac12$).
+
+Reading guide. Both results are finite-dimensional: they are theorems about real symmetric matrices on a finite index set. They are the exact algebra behind the numerical reading of the Weil form in receipt \texttt{compute/receipts/2026-11-01\_parity\_gap/} (verdict MIXED, 372 runs): the arch-plus-prime part $A_0$ of the window form has one even ghost (eigenvector close to $\cosh(w/2)$) and the pole term $+2|\cosh\rangle\langle\cosh|$ is its counterterm. That the Weil form itself satisfies the matrix hypotheses, and the passage from finite truncations to windows, are not proved here.
+
+\inputleannode{thm:thesis-evenground-quadform-abs-le}
+\begin{quote}
+\textbf{In words.} For a real square matrix $A$ on a finite index set with $A_{ij}\le 0$ for $i\ne j$ and any real vector $v$: $\langle |v|, A|v|\rangle \le \langle v, Av\rangle$, where $|v|$ is the entrywise absolute value.
+\par \textbf{Sketch.} For $i\ne j$, $A_{ij}\le0$ and $|v_i||v_j|\ge v_iv_j$, so $A_{ij}|v_i||v_j|\le A_{ij}v_iv_j$; the diagonal terms agree.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-quadform-reflect}
+\begin{quote}
+\textbf{In words.} For a real square matrix $A$ on a finite index set and a permutation $\sigma$ of the indices with $A_{\sigma i\,\sigma j}=A_{ij}$: $\langle v\circ\sigma, A(v\circ\sigma)\rangle=\langle v, Av\rangle$ for every real vector $v$.
+\par \textbf{Sketch.} Reindex both sums by $\sigma$ and use $A_{\sigma i\,\sigma j}=A_{ij}$.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-minimiser-orth}
+\begin{quote}
+\textbf{In words.} For a real symmetric matrix $A$ on a finite index set and $\lambda$ with $\lambda\langle w,w\rangle\le\langle w,Aw\rangle$ for all $w$: if $\langle x,Ax\rangle=\lambda\langle x,x\rangle$ then $\langle y,Ax\rangle=\lambda\langle x,y\rangle$ for every $y$.
+\par \textbf{Sketch.} The function $t\mapsto(x+ty)^{\mathsf T}(A-\lambda)(x+ty)$ is nonnegative and vanishes at $t=0$, so its derivative at $0$ vanishes: $y^{\mathsf T}(A-\lambda)x=0$ (first variation).
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-minimiser-eigen}
+\begin{quote}
+\textbf{In words.} For a real symmetric matrix $A$ on a finite index set and $\lambda$ with $\lambda\langle w,w\rangle\le\langle w,Aw\rangle$ for all $w$: if $\langle x,Ax\rangle=\lambda\langle x,x\rangle$ then $Ax=\lambda x$.
+\par \textbf{Sketch.} Take $y=Ax-\lambda x$ in the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-abs-minimiser}
+\begin{quote}
+\textbf{In words.} For a real square matrix $A$ on a finite index set with non-positive off-diagonal entries and $\lambda$ with $\lambda\langle w,w\rangle\le\langle w,Aw\rangle$ for all $w$: if $\langle v,Av\rangle=\lambda\langle v,v\rangle$ then $\langle |v|,A|v|\rangle=\lambda\langle |v|,|v|\rangle$.
+\par \textbf{Sketch.} By \texttt{quadForm\_abs\_le}, $\langle|v|,A|v|\rangle\le\langle v,Av\rangle=\lambda\langle v,v\rangle=\lambda\langle|v|,|v|\rangle$, and the Rayleigh lower bound gives the reverse inequality.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-exists-even-nonneg-ground}
+\begin{quote}
+\textbf{In words.} For $A$ a real symmetric matrix on a finite index set with non-positive off-diagonal entries, invariant under an involution $\sigma$ of the indices ($A_{\sigma i\,\sigma j}=A_{ij}$), and $\lambda$ a lower bound of its Rayleigh quotient attained at some $v\ne 0$: there is $u\ne 0$ with $u\ge 0$ entrywise, $u\circ\sigma=u$, and $\langle u,Au\rangle=\lambda\langle u,u\rangle$.
+\par \textbf{Sketch.} $|v|$ and $|v|\circ\sigma$ are minimisers (\texttt{abs\_minimiser}, \texttt{quadForm\_reflect}), hence eigenvectors with eigenvalue $\lambda$ (\texttt{minimiser\_eigen}); their sum is a nonzero, nonnegative, $\sigma$-even eigenvector, hence a minimiser.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-ground-pos}
+\begin{quote}
+\textbf{In words.} (Perron--Frobenius.) For $A$ a real symmetric matrix on a finite index set with non-positive off-diagonal entries whose off-diagonal graph is connected (every nonempty proper index set $S$ has $i\in S$, $j\notin S$ with $A_{ij}<0$), and $\lambda$ a lower bound of its Rayleigh quotient: every nonzero entrywise non-negative $u$ with $\langle u,Au\rangle=\lambda\langle u,u\rangle$ is strictly positive.
+\par \textbf{Sketch.} If the zero set of $u$ were a nonempty proper subset $Z$, connectivity gives $i\in Z$, $j\notin Z$ with $A_{ij}<0$; then $(Au)_i=\sum_jA_{ij}u_j<0$ (all other terms are $\le0$) but $(Au)_i=\lambda u_i=0$, a contradiction. The zero set cannot be everything since $u\ne0$.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-ground-simple}
+\begin{quote}
+\textbf{In words.} For $A$ a real symmetric matrix on a finite index set with non-positive off-diagonal entries whose off-diagonal graph is connected, and $\lambda$ a lower bound of its Rayleigh quotient attained at a strictly positive $u$: every $v$ with $\langle v,Av\rangle=\lambda\langle v,v\rangle$ is a scalar multiple of $u$.
+\par \textbf{Sketch.} Given another minimiser $v$, choose $c$ so that $v-cu$ vanishes at one index. It is a minimiser, so is $|v-cu|$ (\texttt{abs\_minimiser}), a nonnegative minimiser with a zero, which \texttt{ground\_pos} forbids unless $v-cu=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-evenground-simple-even-ground}
+\begin{quote}
+\textbf{In words.} For $A$ a real symmetric matrix on a finite index set with non-positive off-diagonal entries, connected off-diagonal graph, invariant under an involution $\sigma$ of the indices, and $\lambda$ a lower bound of its Rayleigh quotient attained at some $v\ne 0$: there is a strictly positive, $\sigma$-even $u$ attaining $\lambda$, and every vector attaining $\lambda$ is a scalar multiple of $u$ (the ground state is simple and even).
+\par \textbf{Sketch.} Combine \texttt{exists\_even\_nonneg\_ground}, \texttt{ground\_pos} and \texttt{ground\_simple}.
+\end{quote}
+
+\inputleannode{thm:thesis-photonsplit-photon-split}
+\begin{quote}
+\textbf{In words.} For a real symmetric matrix $A_0$ on a finite index set, vectors $c$, $x_0$ with $A_0x_0=c$, reals $t$, $\alpha$ and $w$ with $\langle c,w\rangle=0$: $\langle \alpha x_0+w, A_0(\alpha x_0+w)\rangle+t\langle c,\alpha x_0+w\rangle^2=\alpha^2R(1+tR)+\langle w,A_0w\rangle$ with $R=\langle c,x_0\rangle$.
+\par \textbf{Sketch.} Expand with $A_0x_0=c$ and symmetry: $\langle\alpha x_0+w,A_0(\alpha x_0+w)\rangle=\alpha^2R+2\alpha\langle c,w\rangle+\langle w,A_0w\rangle$ with $\langle c,w\rangle=0$, and $t\langle c,\alpha x_0+w\rangle^2=t\alpha^2R^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-photonsplit-nonneg-iff-photonfree-and-resolvent}
+\begin{quote}
+\textbf{In words.} For a real symmetric matrix $A_0$ on a finite index set, vectors $c$, $x_0$ with $A_0x_0=c$ and $R=\langle c,x_0\rangle\ne 0$, and real $t$: the form $v\mapsto\langle v,A_0v\rangle+t\langle c,v\rangle^2$ is non-negative iff $\langle w,A_0w\rangle\ge 0$ for every $w\perp c$ (photon-free positivity) and $R(1+tR)\ge 0$.
+\par \textbf{Sketch.} ($\Rightarrow$) Take $\alpha=0$ for photon-free positivity and $w=0$, $\alpha=1$ for $R(1+tR)\ge0$. ($\Leftarrow$) Every $v$ is $\alpha x_0+w$ with $\alpha=\langle c,v\rangle/R$ and $w\perp c$; apply \texttt{photon\_split}.
+\par With $t=2$ this is the finite model of the Weil form $W=A_0+2|\cosh\rangle\langle\cosh|$. For $R<0$ the condition $R(1+2R)\ge0$ reads $R\le-\tfrac12$; the receipt records $R_+\to-\tfrac12$ with $1+2R_+$ ranging from $-1.4\times10^{-1}$ at $x=1.5$ to $-2\times10^{-38}$ at $x=10$ in the even sector of the numerical truncation.
+\end{quote}

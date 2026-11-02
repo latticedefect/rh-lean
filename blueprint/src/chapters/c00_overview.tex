@@ -1,0 +1,51 @@
+\chapter{Overview and status}
+
+This blueprint is the natural-language companion of a Lean 4 development whose target is Mathlib's \texttt{RiemannHypothesis}. The development is a DAG of frozen statements and generated solutions. Under every node box below there is (i) the statement in plain mathematical English, taken from the registry prose of \texttt{dag/nodes.yaml} (written from the Lean statement; the Lean statement is authoritative), and, for the main spine, (ii) a short proof sketch and (iii) the actual numbers where the proof is a certified computation. Whether a node is proved is read off the box (\texttt{\textbackslash leanok}), never off this prose. Material that lives in \texttt{intake/} and is not yet sealed is marked as such.
+
+\section{Notation}
+
+A \emph{window at level $x$} is an even smooth function $g$ supported in $[-\tfrac12\log x,\tfrac12\log x]$. Its pole moment (the ``photon'') is $M_0(g)=\int g(w)e^{-w/2}\,dw$, its autocorrelation is $A_g(t)=\int g(w)g(w+t)\,dw$, and $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is the archimedean kernel. The truncated Weil form is
+\[
+W_x(g)=2M_0(g)^2+\frac1\pi\int_0^\infty\hat g(\tau)^2k(\tau)\,d\tau-2\sum_{n\le x}\frac{\Lambda(n)}{\sqrt n}A_g(\log n).
+\]
+\emph{Photon-free positivity at level $x$} (\texttt{PFLevel x}) says $W_x(g)\ge0$ for every window $g$ of level $x$ with $M_0(g)=0$.
+
+\section{Proof architecture}
+
+\begin{itemize}
+\item \textbf{Root and leaf.} The root \texttt{RH.riemann\_hypothesis} is Mathlib's statement. It follows from the leaf \texttt{RH.zeta\_ne\_zero\_of\_half\_lt\_re} ($\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$) by the functional equation (chapter ``The route'').
+\item \textbf{Hub.} Six statements are proved equivalent to the leaf: Mathlib's RH, the thesis's RH (zeros in the open strip lie on the line), Stability ($W_x\ge0$ on all windows), photon-free positivity at all levels, and the self-adjoint face (every zero right of the line has real $\rho(1-\rho)$). So each of them is exactly as hard as the leaf (chapters on units 11 and 14).
+\item \textbf{Stitched route.} Photon-free positivity at all levels follows from (a) a proved base case on $1<x\le2$, whose margin is a certified rational sum, and (b) a transfer step from $x\ge2$ to $[x,x+1]$. The transfer step is reduced to one integer statement, the \emph{widening core}: for an integer $n\ge2$, \texttt{PFLevel n} gives $W_n(g)\ge0$ on every pole-free window $g$ of level $n+1$. The core is exactly \texttt{PFLevel (n+1)} (\texttt{widen\_core\_iff}); it appears only as a hypothesis, in \texttt{RH.Stitch.riemannHypothesis\_of\_widen\_core}. The reading order is: widening core $\Rightarrow$ photon-free positivity at every level $\Rightarrow$ (hub) leaf $\Rightarrow$ root (chapters on units 12 and 22).
+\item \textbf{Matrix form.} For any finite family of windows of level $n+1$, $W_n(\sum v_i\varphi_i)=v^{\mathsf T}A_0v+2(c\cdot v)^2$, so the core says that every such Gram matrix $A_0$ is nonnegative on $c^\perp$. With the finite Perron--Frobenius and photon-split theorems of unit 20 this is the sealed bridge to finite matrices (chapter on unit 23, wave 2).
+\end{itemize}
+
+\section{What is proved}
+
+\begin{itemize}
+\item The reductions and equivalences above; the explicit formula on windows and Stability $\iff$ RH (thesis tree, unit 11).
+\item The base case: photon-free positivity on $1<x\le2$ by the Connes--Consani $Q$-reduction, a cumulative bathtub inequality and a rational $LDL^{\mathsf T}$ certificate recomputed in the kernel (grid $T=j/4$, $j\le64$, final margin $+10.2248$; units 14, 16, 22).
+\item Finite Perron--Frobenius (a simple, even, strictly positive ground state) and the photon split (units 20).
+\item Ramanujan and Ihara-RH for the 2-isogeny graphs mod $41$, $83$, $167$ by exact certificates ($N=83\,M(8-B^2)+mm^{\mathsf T}=LDL^{\mathsf T}$ at $167$, one zero pivot on the photon), FLT's $\Phi_2$ identified with $B_2(p)$, the Ricci gap $3-2\sqrt2$, and the Hasse--Weil bound by Stepanov's method (units 23 and 23 wave 2).
+\item The CM orders and the flip, Dickson's classification, the level involution (units 17--19).
+\item The archimedean throat $\langle\xi,U_x\xi\rangle=1/\sqrt{\cosh x}$ in every dimension (unit 25); $\xi$, its Hadamard factorisation, the reflection, Casimir forms and the M\"obius door (unit 24); P\'olya's identity $H(0,\cdot)=\Xi/4$ and its moment identity (unit 26).
+\end{itemize}
+None of these is by itself RH-strength: each either reduces the leaf, proves an equivalent form, or proves a finite or analytic fact used on the way.
+
+\section{What is open}
+
+\begin{itemize}
+\item \textbf{The single open leaf} \texttt{RH.zeta\_ne\_zero\_of\_half\_lt\_re}: its Lean file ends in \texttt{sorry}, so \texttt{lake build FinalCheck} still lists \texttt{sorryAx}. Every route in this DAG ends in it.
+\item Other open frozen statements, none on the route to the root: \texttt{RH.Thesis.CC.Skel.sonin\_trace\_identity} and \texttt{eps\_form\_bound} (Connes--Consani's published Theorems 7 and 11, not formalized), \texttt{RH.Golden.goldenRH} (strictly stronger than the leaf: it adds GRH for $\chi_5$), and the two conditional statements \texttt{riemannHypothesis\_of\_renormalized} and \texttt{riemannHypothesis\_of\_symmetricLevels}.
+\end{itemize}
+
+\section{Equivalent forms of the open core}
+
+Each of the following is, in Lean, equivalent to the leaf. The sealed ones are in the hub and unit 26; the others are in \texttt{intake/} and are \textbf{not yet sealed}.
+\begin{itemize}
+\item Weil positivity: photon-free positivity at every support (sealed, \texttt{photonFree\_iff\_rh}).
+\item Hodge index for the Weil form with the photon as the ample class (\texttt{intake/raw/plans\_2026-11-01/paths/WeilHodge.lean}, \texttt{rh\_iff\_weilHodgeIndex}; matrix form in \texttt{hodge/Hodge.lean}). Not yet sealed.
+\item Krein/Gupta--Bleuler index one: physical states have nonnegative norm at every scale (\texttt{paths/KreinGuptaBleuler.lean}, \texttt{rh\_iff\_physical\_positive}). Not yet sealed.
+\item $h^1\ge0$ for $\operatorname{Spec}\mathbb Z$ in the Riemann--Roch dictionary (\texttt{riemannroch/RiemannRoch.lean}, \texttt{h1\_nonneg\_iff\_rh}). Not yet sealed.
+\item $\Lambda=0$: $H(0,\cdot)=\Xi/4$ is real-rooted (sealed direction: \texttt{rh\_of\_realRooted\_near\_zero}, unit 26; the equivalence \texttt{realRooted\_zero\_iff\_rh} is in \texttt{debruijn/Connect.lean}, not yet sealed).
+\end{itemize}
+The register of negatives (\texttt{LIVE\_PROOF.md} \S8) records the routes shown not to close it, among them the energy-budget estimates for one widening step (receipt \texttt{2026-11-01\_widen\_budget}) and the golden dilation in kernel form (unit 14).

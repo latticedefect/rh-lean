@@ -1,0 +1,164 @@
+\chapter{The closing shot: self-adjointness is the one input}
+New statements (no source) from dag/plans/2026-10-29\_closing\_shot.md. $\zeta$ is real and negative on $(0,1)$, so it has no exceptional real zero; $\rho(1-\rho)$ is real only on the line or the real axis; hence the root's leaf follows from the single input that every zero right of the line has a real self-adjoint eigenvalue $\rho(1-\rho)$. Against the pencil: a zero of the local Hecke factor is a walk eigenvalue equal to $a$, on the line when $a^2<4p$; the photon $a=p+1$ is the exceptional case.
+
+\inputleannode{thm:shot-riemannzeta-re-neg-im-zero-of-real}
+\begin{quote}
+\textbf{In words.} For real $0<\sigma<1$: $\operatorname{Re}\zeta(\sigma)<0$ and $\operatorname{Im}\zeta(\sigma)=0$ (Mathlib's \texttt{riemannZeta}).
+\par \textbf{Sketch.} Idea. $\zeta$ is real on the reals, and $(1-2^{1-\sigma})\zeta(\sigma)=\eta(\sigma)>0$ with $1-2^{1-\sigma}<0$ for $\sigma<1$.
+\end{quote}
+
+\inputleannode{thm:shot-riemannzeta-ne-zero-of-real}
+\begin{quote}
+\textbf{In words.} For real $0<\sigma<1$: $\zeta(\sigma)\ne0$. The exceptional (real, Siegel-type) zeros of $\zeta$ in the strip do not exist.
+\par \textbf{Sketch.} A real part $<0$ rules out a zero.
+\end{quote}
+
+\inputleannode{thm:shot-mul-one-sub-im-eq-zero-iff}
+\begin{quote}
+\textbf{In words.} For complex $s$: $\operatorname{Im}(s(1-s))=0$ iff $\operatorname{Re}s=1/2$ or $\operatorname{Im}s=0$.
+\par \textbf{Sketch.} $\operatorname{Im}\,s(1-s)=\operatorname{Im}s\,(1-2\operatorname{Re}s)$.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-selfadjoint-of-norealzero}
+\begin{quote}
+\textbf{In words.} If every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ has $\rho(1-\rho)$ real, and $\zeta$ has no real zero in $(1/2,1)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} A zero $s$ with $\operatorname{Re}s>1/2$ has real $s(1-s)$ by self-adjointness; by \texttt{mul\_one\_sub\_im\_eq\_zero\_iff} either $\operatorname{Re}s=\tfrac12$ (excluded) or $\operatorname{Im}s=0$, a real zero; for real $s\in(\tfrac12,1)$ the second input excludes it, and for $s\ge1$ Mathlib's non-vanishing does.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-selfadjoint}
+\begin{quote}
+\textbf{In words.} If every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ has $\rho(1-\rho)\in\mathbb R$, then $\zeta(s)\ne0$ for all $\operatorname{Re}s>1/2$: the root's open leaf from the single self-adjointness input.
+\par \textbf{Sketch.} The previous node with the real-zero input discharged by \texttt{riemannZeta\_ne\_zero\_of\_real}.
+\end{quote}
+
+\inputleannode{thm:shot-heckepoly-eq-zero-iff}
+\begin{quote}
+\textbf{In words.} For natural $p>0$, real $a$, complex $s$: \texttt{heckePoly a p s} $=1-ap^{-s}+p\,p^{-2s}$ vanishes iff $p^s+p^{1-s}=a$.
+\par \textbf{Sketch.} Multiply $1-ap^{-s}+p\,p^{-2s}=0$ by $p^s$.
+\end{quote}
+
+\inputleannode{thm:shot-heckepoly-zero-re-eq-half}
+\begin{quote}
+\textbf{In words.} For natural $p>1$ and real $a$ with $a^2<4p$: every zero of $1-ap^{-s}+p\,p^{-2s}$ has $\operatorname{Re}s=1/2$.
+\par \textbf{Sketch.} Put $X=p^{-s}$; the quadratic $pX^2-aX+1$ has product of roots $1/p$ and, for $a^2<4p$, complex conjugate roots, so $\lvert X\rvert^2=1/p$, that is $p^{-2\operatorname{Re}s}=p^{-1}$.
+\end{quote}
+
+\inputleannode{thm:shot-photon-outside-band}
+\begin{quote}
+\textbf{In words.} For every natural $p$: $4p\le(p+1)^2$; the Eisenstein (photon) eigenvalue $p+1$ is never strictly inside the Ramanujan band.
+\par \textbf{Sketch.} $(p+1)^2-4p=(p-1)^2\ge0$.
+\end{quote}
+
+\inputleannode{thm:shot-eigenvalue-im-eq-zero}
+\begin{quote}
+\textbf{In words.} For a complex Hilbert space $E$, a self-adjoint bounded operator $A$ and $v\ne0$ with $Av=\mu v$: $\operatorname{Im}\mu=0$.
+\par \textbf{Sketch.} $\mu\lVert v\rVert^2=\langle v,Av\rangle=\langle Av,v\rangle=\bar\mu\lVert v\rVert^2$.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-hilbertpolya}
+\begin{quote}
+\textbf{In words.} If a self-adjoint bounded operator $A$ on a complex Hilbert space has, for every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$, an eigenvector with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement).
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-tower}
+\begin{quote}
+\textbf{In words.} For a tower \texttt{Tw} (one self-adjoint operator per level, Def \texttt{RH.HilbertPolya.Tower}): if every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ has an eigenvector of some level's operator with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-eulerproduct-converges}
+\begin{quote}
+\textbf{In words.} If the partial Euler products $\prod_{p<N}(1-p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)\ne0$ for every $\operatorname{Re}s>1/2$. Proof: $g$ is holomorphic there, $g=1/\zeta$ on $\operatorname{Re}s>1$ by Mathlib's Euler product, so $g\zeta=1$ on each half-quadrant by the identity theorem; the real axis is covered by $\zeta<0$ on $(0,1)$. CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, \texttt{not\_eulerProduct\_converges}: the partial Euler products of $\zeta$ cannot converge locally uniformly on Re s > 1/2, since $\Sigma$ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/$\zeta$(2) $\ne$ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: $\zeta$'s pole leaves a growing main term even under RH.
+\end{quote}
+
+\inputleannode{thm:shot-goldenrh-of-eulerproduct-converges}
+\begin{quote}
+\textbf{In words.} If the golden partial Euler products $\prod_{p<N}(1-p^{-s})(1-\chi_5(p)p^{-s})$ converge locally uniformly on $\operatorname{Re}s>1/2$ (to some $g$), then $\zeta(s)L(\chi_5,s)\ne0$ for all $\operatorname{Re}s>1/2$ (\texttt{GoldenRH}). CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, \texttt{not\_eulerProduct\_converges}: the partial Euler products of $\zeta$ cannot converge locally uniformly on Re s > 1/2, since $\Sigma$ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/$\zeta$(2) $\ne$ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: $\zeta$'s pole leaves a growing main term even under RH.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-goldeneulerproduct}
+\begin{quote}
+\textbf{In words.} Under the same convergence of the golden partial Euler products on $\operatorname{Re}s>1/2$: $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement). CORRECTION 2026-10-30: the hypothesis is unsatisfiable (proved in Lean, \texttt{not\_eulerProduct\_converges}: the partial Euler products of $\zeta$ cannot converge locally uniformly on Re s > 1/2, since $\Sigma$ 1/p diverges forces the product to 0 on (1/2, 1] while the limit at s = 2 is 1/$\zeta$(2) $\ne$ 0); the theorem is true but vacuous. The earlier claim that the hypothesis is RH-strength was wrong: $\zeta$'s pole leaves a growing main term even under RH.
+\end{quote}
+
+\inputleannode{thm:shot-re-eq-half-of-eigen-of-ge-quarter}
+\begin{quote}
+\textbf{In words.} For a complex Hilbert space $E$ and a self-adjoint bounded $A$ with $\langle v,Av\rangle\ge\|v\|^2/4$ for all $v$: if $Av=\rho(1-\rho)v$ with $v\ne0$ then $\operatorname{Re}\rho=1/2$.
+\par \textbf{Sketch.} The eigenvalue $\mu=\rho(1-\rho)$ is real (previous node) and $\mu\ge\tfrac14$. Write $\rho=\sigma+i\gamma$: $\operatorname{Im}\mu=\gamma(1-2\sigma)=0$ and $\operatorname{Re}\mu=\sigma-\sigma^2+\gamma^2\ge\tfrac14$. If $\gamma=0$ then $\sigma(1-\sigma)\ge\tfrac14$ forces $\sigma=\tfrac12$; otherwise $\sigma=\tfrac12$ from the first equation.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-hsp}
+\begin{quote}
+\textbf{In words.} If a self-adjoint bounded $A\ge1/4$ on a complex Hilbert space has, for every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$, an eigenvector with eigenvalue $\rho(1-\rho)$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+\end{quote}
+
+\inputleannode{thm:shot-transport}
+\begin{quote}
+\textbf{In words.} A norm limit of bounded self-adjoint operators $A_n\ge1/4$ on a complex Hilbert space is self-adjoint and $\ge1/4$.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-transport}
+\begin{quote}
+\textbf{In words.} Level operators $A_n$ self-adjoint, $A_n\ge1/4$, $A_n\to A$ in norm; if every zero $\rho$ of $\zeta$ with $\operatorname{Re}\rho>1/2$ gives an eigenvalue $\rho(1-\rho)$ of $A$, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$.
+\end{quote}
+
+\inputleannode{thm:shot-real-of-pairing-nonneg}
+\begin{quote}
+\textbf{In words.} For finitely many $\gamma_j$ with an involution $\sigma$, $\gamma_{\sigma j}=\overline{\gamma_j}$: if $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}\ge0$ for all $a$, then every $\gamma_j$ is real.
+\end{quote}
+
+\inputleannode{thm:shot-on-line-of-level-forms}
+\begin{quote}
+\textbf{In words.} With $\gamma,\sigma$ as above: if forms $Q_k\ge0$ converge pointwise to $\operatorname{Re}\sum_j a_j\overline{a_{\sigma j}}$, then every $\gamma_j$ is real.
+\end{quote}
+
+\inputleannode{thm:shot-besselkernel-tendsto-gamma}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}\nu>0$: $(x/2)^\nu k_\nu(x)\to\Gamma(\nu)$ as $x\to0^+$, where $k_\nu(x)=\int_0^\infty e^{-x(t+1/t)/2}t^{\nu-1}\,dt=2K_\nu(x)$ (\texttt{besselKernel}). The K-Bessel edge kernel contains the archimedean Gamma factor as its degenerate limit.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-explicit-formula-rect}
+\begin{quote}
+\textbf{In words.} With $\xi(s)=s(s-1)\Lambda_0(s)+1$ ($=s(s-1)\Lambda(s)$, $\zeta$'s entire completion): for a rectangle whose boundary avoids the zeros of $\xi$ and $h$ holomorphic on it, $(2\pi i)^{-1}\oint h\,\xi'/\xi=\sum_\rho\operatorname{ord}_\rho(\xi)h(\rho)$. $\zeta$'s explicit formula (zero side), from the sealed argument principle.
+\end{quote}
+
+\inputleannode{thm:shot-weil-rect}
+\begin{quote}
+\textbf{In words.} Weil's criterion for $\zeta$ on a rectangle: if the rectangle is closed under $\rho\mapsto1-\bar\rho$ on the zeros of $\xi$, its boundary avoids them, and $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$ ($H_p(s)=p(s)p^\sharp(1-s)$), then every zero of $\xi$ in it has real part $1/2$. Note (review 2026-10-29): Lemma R is an equivalence (\texttt{weil\_rect}, \texttt{weil\_rect\_converse}), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
+\par \textbf{Sketch.} Idea. The explicit formula on a rectangle (from the sealed argument principle) writes the pairing as a sum over zeros $\rho$ in the rectangle of $\mathrm{testH}(p,\rho)$; positivity for all polynomials $p$ and the mirror symmetry of the zero set force each zero to coincide with its mirror image $1-\bar\rho$, that is, to lie on the line.
+\end{quote}
+
+\inputleannode{thm:shot-zeta-ne-zero-of-weil-positivity}
+\begin{quote}
+\textbf{In words.} If every zero of $\xi$ right of the line lies in a rectangle with zero-free boundary, closed under $\rho\mapsto1-\bar\rho$ on the zeros, on which the explicit-formula pairing is nonnegative for every polynomial test function, then $\zeta(s)\ne0$ for $\operatorname{Re}s>1/2$ (the root leaf's statement). Note (review 2026-10-29): Lemma R is an equivalence (\texttt{weil\_rect}, \texttt{weil\_rect\_converse}), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
+\end{quote}
+
+\inputleannode{thm:shot-weil-rect-converse}
+\begin{quote}
+\textbf{In words.} If every zero of $\xi$ in a rectangle with zero-free boundary has real part $1/2$, then $\operatorname{Re}(2\pi i)^{-1}\oint H_p\,\xi'/\xi\ge0$ for every polynomial $p$. With \texttt{weil\_rect}, Weil's criterion on rectangles is an equivalence.
+\par \textbf{Sketch.} If every zero in the rectangle is on the line, each term of the zero sum is $\lvert p(\rho)\rvert^2\ge0$, so the pairing is nonnegative.
+\end{quote}
+
+\inputleannode{thm:shot-xi-zero-one-sub-conj}
+\begin{quote}
+\textbf{In words.} If $\xi(\rho)=0$ then $\xi(1-\bar\rho)=0$ (from $\xi(1-s)=\xi(s)$ and $\xi(\bar s)=\overline{\xi(s)}$).
+\end{quote}
+
+\inputleannode{thm:shot-hsym-of-symm}
+\begin{quote}
+\textbf{In words.} For a rectangle with $z_{re}+w_{re}=1$: every zero $\rho$ of $\xi$ in it has $1-\bar\rho$ in it and $\xi(1-\bar\rho)=0$.
+\end{quote}
+
+\inputleannode{thm:shot-hpos-iff-online}
+\begin{quote}
+\textbf{In words.} For a rectangle symmetric about $\operatorname{Re}s=1/2$ with zero-free boundary: the explicit-formula pairing is $\ge0$ for every polynomial test function iff every zero of $\xi$ in it has real part $1/2$. Note (review 2026-10-29): Lemma R is an equivalence (\texttt{weil\_rect}, \texttt{weil\_rect\_converse}), so the positivity hypothesis is RH on each rectangle; the hypothesis is equivalent to the conclusion.
+\end{quote}
+
+\inputleannode{thm:shot-logderiv-xi-of-one-lt-re}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>1$: $\xi'/\xi(s)=1/s+1/(s-1)+\Gamma_{\mathbb R}'/\Gamma_{\mathbb R}(s)-\sum\Lambda(n)n^{-s}$.
+\end{quote}
+
+\inputleannode{thm:shot-logderiv-xi-one-sub}
+\begin{quote}
+\textbf{In words.} $\xi'/\xi(1-s)=-\xi'/\xi(s)$.
+\end{quote}

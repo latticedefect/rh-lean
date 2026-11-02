@@ -1,0 +1,119 @@
+\chapter{The golden ladder and the self-adjoint door (2026-10-31)}
+From intake/raw/plans\_2026-10-31/ (unit 13): the golden (Fibonacci) ladder (GoldenLadder.lean, namespace RH.Thesis.Fib: photon-free positivity carried up the ladder $x_0^{\varphi^n}$, the golden shrink and dilation identities, and bounds on nonnegative windows; its PFLevel, pfLevel\_mono and weilForm\_eq\_of\_le duplicate unit 12's RH.Thesis.Transfer ones) and the self-adjoint door with its real-axis hypothesis discharged (RhOfSelfAdjoint.lean, namespace RH.Shot). Each compiled at the pin against the frozen repository, imported as it is.
+
+Reading guide. The golden ladder tries to pass from level $x$ to level $x^\varphi$ ($\varphi$ the golden ratio) by rescaling windows by $\varphi$. The rescaling multiplies each photon moment by $\varphi^{-1}$ and moves the primes' positions, so the induction needs a comparison of prime combs at the two scales. Unit 14 shows by a sealed negative that this comparison cannot hold in its kernel form.
+
+\inputleannode{thm:thesis-fib-weilform-eq-of-le}
+\begin{quote}
+\textbf{In words.} A window of level $y$ sees no prime above $y$ (the golden ladder's own copy of unit 12's statement): for $1<y\le x$ and every window $g$ at level $y$, $W_x(g)=W_y(g)$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-pflevel-mono}
+\begin{quote}
+\textbf{In words.} Downward transfer is free (the golden ladder's own copy of unit 12's statement): for $1<y\le x$, photon-free positivity at level $x$ implies photon-free positivity at level $y$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-photonfree-of-golden-induction}
+\begin{quote}
+\textbf{In words.} The golden induction: if $x_0>1$, photon-free positivity holds at level $x_0$ (every window $g$ at level $x_0$ with zero pole moment has $W_{x_0}(g)\ge0$), and for every $x\ge x_0$ positivity at level $x$ implies positivity at level $x^{\varphi}$ ($\varphi$ the golden ratio), then photon-free positivity holds at every level $x>1$ (PhotonFreePositivity).
+\par \textbf{Sketch.} Induction on $k$ with levels $x_0^{\varphi^k}$; the hypothesis \texttt{hstep} produces each level from the previous one; monotonicity fills in the gaps between consecutive levels (they are unbounded as $k\to\infty$).
+\end{quote}
+
+\inputleannode{thm:thesis-fib-zeta-ne-zero-of-golden-induction}
+\begin{quote}
+\textbf{In words.} Under the same hypotheses (positivity at a base level $x_0>1$ and the golden step from level $x\ge x_0$ to level $x^{\varphi}$), $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Compose with \texttt{zeta\_ne\_zero\_of\_photonFree}.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-iswindow-shrink}
+\begin{quote}
+\textbf{In words.} For $x>1$, if $g$ is a window at level $x^{\varphi}$, then $w\mapsto g(\varphi w)$ is a window at level $x$.
+\par \textbf{Sketch.} If $g$ is supported in $|w|\le\tfrac12\log x^\varphi=\tfrac\varphi2\log x$, then $g(\varphi w)$ is supported in $|w|\le\tfrac12\log x$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-moment-shrink}
+\begin{quote}
+\textbf{In words.} The golden shrink moves every moment by $1/\varphi$: for every $c$ and $g$, $M_c(w\mapsto g(\varphi w))=\varphi^{-1}M_{c/\varphi}(g)$, where $M_c(g)=\int g(w)e^{-cw/2}\,dw$.
+\par \textbf{Sketch.} Change variable $w'=\varphi w$ in $\int g(\varphi w)e^{-cw/2}\,dw$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-doubly-golden-not-closed}
+\begin{quote}
+\textbf{In words.} The doubly golden rate set is not closed under the step: $(1/\varphi)/\varphi\notin\{1,1/\varphi\}$.
+\par \textbf{Sketch.} $\varphi^{-2}$ is neither $1$ nor $\varphi^{-1}$ (as $\varphi>1$ is irrational), so the rate set $\{1,\varphi^{-1}\}$ is not closed under one more golden step.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-golden-orbit-of-closed}
+\begin{quote}
+\textbf{In words.} If a set $S\subseteq\mathbb R$ contains $1$ and is closed under $c\mapsto c/\varphi$, then $\varphi^{-k}\in S$ for every natural number $k$.
+\par \textbf{Sketch.} Induction on $k$: closure under division by $\varphi$ applied $k$ times to $1$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-autocorr-dilate}
+\begin{quote}
+\textbf{In words.} Stretching stretches the autocorrelation: for $\lambda>0$ and every $t$, $A_{h(\cdot/\lambda)}(t)=\lambda A_h(t/\lambda)$, where $A_h(t)=\int h(w)h(w+t)\,dw$.
+\par \textbf{Sketch.} Change variable in $\int h(w/\lambda)h((w+t)/\lambda)\,dw$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-primecomb-dilate}
+\begin{quote}
+\textbf{In words.} For $\lambda>0$ the prime comb of the stretched function puts the primes at $\log n/\lambda$: $\mathrm{primeComb}_y(h(\cdot/\lambda))=\lambda\,\mathrm{combAt}(\lambda,y,h)$, where $\mathrm{combAt}(\lambda,y,h)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)n^{-1/2}A_h(\log n/\lambda)$.
+\par \textbf{Sketch.} Combine the dilation of the autocorrelation with $\log n/\lambda$ as the new evaluation point.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-primecomb-eq-combat-one}
+\begin{quote}
+\textbf{In words.} The prime comb is the comb at $\lambda=1$: $\mathrm{primeComb}_y(h)=\mathrm{combAt}(1,y,h)$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-polemoment-dilate}
+\begin{quote}
+\textbf{In words.} For $\lambda>0$, the pole moment of the stretched function $w\mapsto h(w/\lambda)$ is $\lambda M_\lambda(h)$.
+\par \textbf{Sketch.} Change variable $w=\lambda w'$ in $\int h(w/\lambda)e^{-w/2}\,dw=\lambda\int h(w')e^{-\lambda w'/2}\,dw'$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-polemoment-eq-moment-one}
+\begin{quote}
+\textbf{In words.} The pole moment is the moment at rate $1$: $\int h(w)e^{-w/2}\,dw=M_1(h)$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-golden-step-of-comb}
+\begin{quote}
+\textbf{In words.} The golden step from the comb comparison: if $W_x(h)\ge0$ and $M_1(h)^2-\varphi M_\varphi(h)^2+\frac1{2\pi}\bigl(\int_0^\infty\hat h(u)^2k(u)\,du-\int_0^\infty\hat h(u)^2k(u/\varphi)\,du\bigr)\le\mathrm{combAt}(1,x,h)-\mathrm{combAt}(\varphi,x^{\varphi},h)$, then $W_{x^{\varphi}}(w\mapsto h(w/\varphi))\ge0$ ($k$ the archimedean kernel, $\hat h$ the cosine transform).
+\par \textbf{Sketch.} Rewrite $W_x$ for the shrunk window as a combination of the photon term, the archimedean energy at the two scales and the prime combs at the two scales, and bound it below using the comparison \texttt{hcomp}. This is the only place the comb comparison is used.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-moment-eq-cosh}
+\begin{quote}
+\textbf{In words.} Every moment of an even window is a cosh-average: for $g$ a window at level $x$ and every $c$, $M_c(g)=\int g(w)\cosh(cw/2)\,dw$.
+\par \textbf{Sketch.} $g$ is even, so in $\int g(w)e^{-cw/2}\,dw$ the odd part $\sinh$ integrates to zero, leaving $\int g(w)\cosh(cw/2)\,dw$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-moment-bounds}
+\begin{quote}
+\textbf{In words.} For $g$ a nonnegative window at level $x$ and $c\ge0$: $\int g\le M_c(g)\le\cosh\bigl(c\cdot\tfrac{\log x}2/2\bigr)\int g$.
+\par \textbf{Sketch.} For $g\ge0$ on $|w|\le\tfrac12\log x$ use $1\le\cosh(cw/2)\le\cosh(\tfrac c2\cdot\tfrac12\log x)$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-photon-term-le}
+\begin{quote}
+\textbf{In words.} For $g$ a nonnegative window at level $x$: $M_1(g)^2-\varphi M_\varphi(g)^2\le\bigl(\cosh(\tfrac{\log x}4)^2-\varphi\bigr)\bigl(\int g\bigr)^2$.
+\par \textbf{Sketch.} Insert the moment bounds into $m_1^2-\varphi m_\varphi^2$ with $m_\varphi\ge\int g$ and $m_1\le\cosh(\tfrac14\log x)\int g$.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-autocorr-bounds}
+\begin{quote}
+\textbf{In words.} For $g$ a nonnegative window at level $x$ with $g\le M$ everywhere, and every $t$: $0\le A_g(t)\le M\int g$.
+\par \textbf{Sketch.} For $0\le g\le M$: $0\le g(w)g(w+t)\le Mg(w)$; integrate.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-combat-bounds}
+\begin{quote}
+\textbf{In words.} For $g$ a nonnegative window at level $x$ with $g\le M$ everywhere, and all $\lambda,y$: $0\le\mathrm{combAt}(\lambda,y,g)\le M\bigl(\int g\bigr)S(y)$, where $S(y)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)/\sqrt n$.
+\par \textbf{Sketch.} Sum the autocorrelation bounds over the comb with weights $\Lambda(n)n^{-1/2}$.
+\end{quote}
+
+\inputleannode{thm:rh-shot-rh-of-selfadjoint}
+\begin{quote}
+\textbf{In words.} The self-adjoint door with its real-axis hypothesis discharged: if every zero $s$ of $\zeta$ with $\operatorname{Re}s>1/2$ has $\operatorname{Im}\bigl(s(1-s)\bigr)=0$, then Mathlib's RiemannHypothesis holds.
+\end{quote}

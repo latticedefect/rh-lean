@@ -1,0 +1,292 @@
+\chapter{$\xi$, its zeros, Hadamard, the reflection, the graph Casimir and the M\"obius door (2026-11-01)}
+From intake/raw/plans\_2026-11-01/thesis\_xi, ported from the thesis tree thesis\_final/16\_riemann\_hypothesis/lean\_rh\_final (unit 24; Tom: ``you're missing all my work with lee yang, xi and a ton of work'', ``so not what was copied, what is in the thesis'', ``no lets bring in the unit 24 stuff then we'll take a look''). The thesis $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$ (frozen in unit 11): entire, of order one, its zeros exactly the nontrivial zeros of $\zeta$, counted by Jensen as $O(R\log R)$; no real zeros of $\zeta$ in $(0,1)$; conjugate symmetry; the Hadamard product and the log-derivative $\xi'/\xi=B+\sum_\rho m_\rho(\frac1{s-\rho}+\frac1\rho)$. RH as a fixed-point statement for $s\mapsto1-\bar s$; the graph Casimir $s(1-s)$, real with floor $\tfrac14$ exactly on the critical line; a negative pair Hankel determinant from any off-line zero; Andr\'eief's identity and the Casimir resolvent moments, whose Hankel determinants RH makes nonnegative; and the M\"obius door: $M(x)=O(x^{1/2+\varepsilon})$ implies RH. Every RH equivalence here is a reformulation; none closes the root.
+
+Reading guide. Throughout, $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$ (entire, with $\xi(0)=\xi(1)=\tfrac12$), whose zeros are exactly the nontrivial zeros of $\zeta$; the Casimir of a pole $s$ is $s(1-s)$, which is real on the critical line (equal to $\tfrac14+\tau^2$ at $s=\tfrac12+i\tau$) and non-real at an off-line zero. The chapter proves several equivalent forms of the thesis's RH (a fixed-point form, Casimir-real, Casimir $\ge\tfrac14$) and an unconditional Hadamard factorisation, but none of them is easier than the leaf.
+
+\inputleannode{thm:thesis-xi-xi-differentiable}
+\begin{quote}
+\textbf{In words.} $\xi(s)=\tfrac{s(s-1)}2\Lambda_0(s)+\tfrac12$ is entire.
+\par \textbf{Sketch.} $\Lambda_0$ is entire (Mathlib) and $\tfrac{s(s-1)}2$ is a polynomial.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-eq-completed}
+\begin{quote}
+\textbf{In words.} For $s\ne0,1$: $\xi(s)=\tfrac{s(s-1)}2\,\Lambda(s)$, $\Lambda$ the completed zeta function.
+\par \textbf{Sketch.} Mathlib's $\Lambda=\Lambda_0-1/s-1/(1-s)$, and $\tfrac{s(s-1)}2\bigl(-\tfrac1s-\tfrac1{1-s}\bigr)=\tfrac12$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-zero-iff}
+\begin{quote}
+\textbf{In words.} $\xi(\rho)=0$ if and only if $\rho$ is a nontrivial zero of $\zeta$ ($\zeta(\rho)=0$, $0<\operatorname{Re}\rho<1$).
+\par \textbf{Sketch.} Away from $0$ and $1$, $\xi=\tfrac{s(s-1)}2\Lambda$ and $\Lambda=\Gamma_{\mathbb R}\zeta$ with $\Gamma_{\mathbb R}$ never zero; the trivial zeros of $\zeta$ are cancelled by poles of $\Gamma_{\mathbb R}$, so $\Lambda(\rho)=0$ exactly for the nontrivial zeros. At $0,1$, $\xi=\tfrac12\ne0$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-growth}
+\begin{quote}
+\textbf{In words.} There is $C>0$ with $|\xi(s)|\le\exp(C|s|\log|s|)$ for $|s|\ge2$ (order one).
+\par \textbf{Sketch.} Stirling for $\Gamma$ and boundedness of $\zeta$ on $\operatorname{Re}s\ge2$ give an exponential bound there; the functional equation reflects to $\operatorname{Re}s\le-1$; the maximum principle fills in the strip. Order one: $\lVert\xi(s)\rVert\le\exp(C\lVert s\rVert\log\lVert s\rVert)$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-zerocount-of-growth}
+\begin{quote}
+\textbf{In words.} If $|\xi(s)|\le\exp(C_0|s|\log|s|)$ for $|s|\ge2$, then there is $C>0$ such that the divisor of $\xi$ on the closed ball of radius $R$ sums to at most $C R\log R$ for every $R\ge2$ (Jensen).
+\par \textbf{Sketch.} Jensen's formula: the circle average of $\log\lVert\xi\rVert$ at radius $2R$ is at most $C\cdot2R\log2R$ by the growth bound, and equals the divisor sum weighted by $\log(2R/\lVert u\rVert)\ge\log2$ on $\lVert u\rVert\le R$ plus $\log\lVert\xi(0)\rVert=\log\tfrac12$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-zerocount}
+\begin{quote}
+\textbf{In words.} There is $C>0$ such that the divisor of $\xi$ on the closed ball of radius $R$ sums to at most $C R\log R$ for every $R\ge2$.
+\par \textbf{Sketch.} The previous node with the growth bound of \texttt{xi\_growth}.
+\end{quote}
+
+\inputleannode{thm:thesis-exists-tendsto-alternating-harmonic-pos}
+\begin{quote}
+\textbf{In words.} For $\sigma>0$ the alternating series $\sum_{i\ge0}(-1)^i(i+1)^{-\sigma}$ converges to a limit $l>0$.
+\par \textbf{Sketch.} The alternating series test (Mathlib's \texttt{Antitone.tendsto\_alternating\_series\_of\_tendsto\_zero}) gives convergence; the partial sums are bounded below by the first two terms $1-2^{-\sigma}>0$ and the limit is positive.
+\end{quote}
+
+\inputleannode{thm:thesis-riemannzeta-ne-zero-of-mem-ioo}
+\begin{quote}
+\textbf{In words.} For $0<\sigma<1$: $\zeta(\sigma)\ne0$ (no real zeros in the critical strip).
+\par \textbf{Sketch.} At real $\sigma\in(0,1)$ the paired series $\sum(\ldots)$ equals $(1-2^{1-\sigma})\zeta(\sigma)$ and is the cast of a strictly positive real sum; since $1-2^{1-\sigma}\ne0$, $\zeta(\sigma)\ne0$.
+\end{quote}
+
+\inputleannode{thm:thesis-xizero-im-ne-zero}
+\begin{quote}
+\textbf{In words.} If $\xi(\rho)=0$ then $\operatorname{Im}\rho\ne0$.
+\par \textbf{Sketch.} A zero of $\xi$ is a nontrivial zero of $\zeta$ (\texttt{xi\_zero\_iff}), so $0<\operatorname{Re}\rho<1$; if it were real it would be a real zero of $\zeta$ in $(0,1)$, which the previous node excludes.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-completedriemannzeta-conj}
+\begin{quote}
+\textbf{In words.} $\Lambda(\bar s)=\overline{\Lambda(s)}$ for every $s$.
+\par \textbf{Sketch.} The pole-correction terms $1/s$, $1/(1-s)$ conjugate by field-homomorphism algebra, including at $s=0,1$ (Lean's $1/0=0$ makes the identity hold without a case split).
+\end{quote}
+
+\inputleannode{thm:thesis-xi-riemannzeta-conj}
+\begin{quote}
+\textbf{In words.} $\zeta(\bar s)=\overline{\zeta(s)}$ for every $s$.
+\par \textbf{Sketch.} For $s\ne0$ from the previous node and $\Gamma_{\mathbb R}$'s conjugation symmetry; $\zeta(0)=-\tfrac12$ is real and fixed by conjugation.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-conj}
+\begin{quote}
+\textbf{In words.} $\xi(\bar s)=\overline{\xi(s)}$ for every $s$.
+\par \textbf{Sketch.} Direct from the definition: a polynomial in $s$ and $\Lambda_0(s)$ (conjugate-symmetric everywhere) plus $\tfrac12$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-zero-conj}
+\begin{quote}
+\textbf{In words.} If $\xi(\rho)=0$ then $\xi(\bar\rho)=0$.
+\par \textbf{Sketch.} One line from \texttt{xi\_conj}.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xizeros-summable-inv-sq}
+\begin{quote}
+\textbf{In words.} $\sum_\rho 1/|\rho|^2<\infty$ over the zeros $\rho$ of $\xi$.
+\par \textbf{Sketch.} Bucket the zeros by $\sigma(u)=\lfloor\log_2\lVert u\rVert\rfloor$: $1/\lVert u\rVert^2\le B(1/4)^\sigma$, while the count in bucket $n$ is at most $C2^{n+1}(n+1)\log2$ by \texttt{xi\_zeroCount} at $R=2^{n+1}$. The resulting series $\sum(n+1)(1/2)^n$ converges, and the partial sums are uniformly bounded.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xizeros-summable-divisor-inv-sq}
+\begin{quote}
+\textbf{In words.} $\sum_\rho m_\rho/|\rho|^2<\infty$ over the zeros of $\xi$, $m_\rho$ the multiplicity.
+\par \textbf{Sketch.} The same bucket comparison with the divisor mass (multiplicity included) of each bucket in place of its cardinality.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xifactor-multipliablelocallyuniformlyon}
+\begin{quote}
+\textbf{In words.} The product $\prod_\rho\big((1-s/\rho)e^{s/\rho}\big)^{m_\rho}$ over the zeros of $\xi$ converges locally uniformly on $\mathbb C$.
+\par \textbf{Sketch.} $\lVert E_1(z)-1\rVert\le C\lVert z\rVert^2$ on compacts and the zeros are square-summable (\texttt{xiZeros\_summable\_inv\_sq}), so the product of the Weierstrass factors is multipliable locally uniformly by the M-test.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-xi-eq-exp-mul-xiproduct}
+\begin{quote}
+\textbf{In words.} There are $A,B\in\mathbb C$ with $\xi(s)=e^{A+Bs}\prod_\rho\big((1-s/\rho)e^{s/\rho}\big)^{m_\rho}$ for every $s$ (Hadamard).
+\par \textbf{Sketch.} $\xi/\text{(zero product)}$ is entire and zero-free (the orders cancel by construction), hence has a global logarithm; Borel--Carath\'eodory with the growth bound \texttt{xi\_growth} bounds that logarithm by $O(\lVert s\rVert\log\lVert s\rVert)$, and Liouville forces it to be a polynomial of degree at most $1$. This is Hadamard's factorisation for $\xi$.
+\end{quote}
+
+\inputleannode{thm:thesis-xi-logderiv-xi-eq-add-tsum}
+\begin{quote}
+\textbf{In words.} There is $B$ with $\xi'(s)/\xi(s)=B+\sum_\rho m_\rho\big(\tfrac1{s-\rho}+\tfrac1\rho\big)$ for every $s$ with $\xi(s)\ne0$.
+\par \textbf{Sketch.} Take the logarithmic derivative of the product (Mathlib's \texttt{logDeriv\_tprod\_eq\_tsum}) with the per-factor computation $\operatorname{logDeriv}(E_1(\cdot/\rho)^m)(s)=m\bigl(\tfrac1{s-\rho}+\tfrac1\rho\bigr)$.
+\end{quote}
+
+\inputleannode{thm:thesis-reflection-reflect-involutive}
+\begin{quote}
+\textbf{In words.} $r(s)=1-\bar s$ is an involution: $r(r(s))=s$.
+\par \textbf{Sketch.} $1-\overline{1-\bar s}=s$.
+\end{quote}
+
+\inputleannode{thm:thesis-reflection-reflect-fixed-iff}
+\begin{quote}
+\textbf{In words.} $1-\bar s=s$ if and only if $\operatorname{Re}s=\tfrac12$.
+\par \textbf{Sketch.} $1-\bar s=s$ iff $s+\bar s=1$ iff $2\operatorname{Re}s=1$.
+\end{quote}
+
+\inputleannode{thm:thesis-reflection-xi-one-sub}
+\begin{quote}
+\textbf{In words.} $\xi(1-s)=\xi(s)$.
+\par \textbf{Sketch.} Mathlib's functional equation $\Lambda_0(1-s)=\Lambda_0(s)$ and the symmetry $(1-s)(-s)=s(s-1)$ of the polynomial factor.
+\end{quote}
+
+\inputleannode{thm:thesis-reflection-isnontrivialzero-reflect}
+\begin{quote}
+\textbf{In words.} If $s$ is a nontrivial zero of $\zeta$, so is $1-\bar s$.
+\par \textbf{Sketch.} $\xi(\bar s)=\overline{\xi(s)}$ and $\xi(1-s)=\xi(s)$ give $\xi(1-\bar s)=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-reflection-rh-iff-reflect-fixed}
+\begin{quote}
+\textbf{In words.} The thesis RH holds if and only if every nontrivial zero $s$ satisfies $1-\bar s=s$.
+\par \textbf{Sketch.} By \texttt{reflect\_fixed\_iff}, \texttt{}every zero is fixed'' is \texttt{}every zero has real part $\tfrac12$''.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-cosh-half-log}
+\begin{quote}
+\textbf{In words.} For $q>0$: $\cosh(\tfrac12\log q)=\frac{q+1}{2\sqrt q}$.
+\par \textbf{Sketch.} $\cosh(\tfrac12\log q)=\tfrac12(\sqrt q+1/\sqrt q)=(q+1)/(2\sqrt q)$.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-photon-eigenvalue}
+\begin{quote}
+\textbf{In words.} For $q>0$: $2\sqrt q\cosh\big((0-\tfrac12)\log q\big)=q+1$.
+\par \textbf{Sketch.} $2\sqrt q\cosh(-\tfrac12\log q)=q+1$ by the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-photon-casimir-zero}
+\begin{quote}
+\textbf{In words.} $C(0)=C(1)=0$ for the Casimir $C(s)=s(1-s)$.
+\par \textbf{Sketch.} $0\cdot(1-0)=0$ and $1\cdot(1-1)=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-casimir-critical-line-ge-quarter}
+\begin{quote}
+\textbf{In words.} On $s=\tfrac12+i\tau$: $\operatorname{Im}C(s)=0$ and $\operatorname{Re}C(s)\ge\tfrac14$.
+\par \textbf{Sketch.} $(\tfrac12+i\tau)(\tfrac12-i\tau)=\tfrac14+\tau^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-casimir-im-eq-zero-iff}
+\begin{quote}
+\textbf{In words.} For a nontrivial zero $s$: $\operatorname{Im}\,s(1-s)=0$ if and only if $\operatorname{Re}s=\tfrac12$.
+\par \textbf{Sketch.} $\operatorname{Im}\,s(1-s)=\operatorname{Im}s\,(1-2\operatorname{Re}s)$, which vanishes iff $\operatorname{Im}s=0$ or $\operatorname{Re}s=\tfrac12$; a nontrivial zero has $\operatorname{Im}\ne0$ (\texttt{xiZero\_im\_ne\_zero}).
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-rh-iff-casimir-real}
+\begin{quote}
+\textbf{In words.} The thesis RH holds if and only if $s(1-s)$ is real for every nontrivial zero $s$.
+\par \textbf{Sketch.} Apply the previous node to every nontrivial zero.
+\end{quote}
+
+\inputleannode{thm:thesis-graphcasimir-rh-iff-casimir-ge-quarter}
+\begin{quote}
+\textbf{In words.} The thesis RH holds if and only if, for every nontrivial zero $s$, $s(1-s)$ is real and $\operatorname{Re}s(1-s)\ge\tfrac14$.
+\par \textbf{Sketch.} On the line the Casimir is $\tfrac14+\tau^2\ge\tfrac14$ (real), so \texttt{}real'' and \texttt{}real and $\ge\tfrac14$'' are equivalent for zeros once RH is assumed; conversely \texttt{}real'' already gives RH.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmomentpair-pairgram-det}
+\begin{quote}
+\textbf{In words.} For $r\in\mathbb C$, with $m_k=2\operatorname{Re}r^{k+1}$: $\det\begin{pmatrix}m_0&m_1\\m_1&m_2\end{pmatrix}=-4(\operatorname{Im}r)^2|r|^2$.
+\par \textbf{Sketch.} With $m_k=2\operatorname{Re}r^{k+1}$ expand $m_0m_2-m_1^2$; the real parts cancel against the cross term and leave $-4(\operatorname{Im}r)^2|r|^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmomentpair-off-line-zero-pair-det-neg}
+\begin{quote}
+\textbf{In words.} If $s$ is a nontrivial zero with $\operatorname{Re}s\ne\tfrac12$ and $r=1/(s(1-s)+20)$, the $2\times2$ pair Hankel determinant of $r$ is negative.
+\par \textbf{Sketch.} For an off-line zero $s$ the pole $r=(\mathrm{casimir}\,s+20)^{-1}$ has $\operatorname{Im}r\ne0$ (non-real Casimir), so the determinant is negative.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmomentpair-off-line-zero-pair-not-possemidef}
+\begin{quote}
+\textbf{In words.} If $s$ is a nontrivial zero with $\operatorname{Re}s\ne\tfrac12$ and $r=1/(s(1-s)+20)$, the $2\times2$ pair Hankel matrix of $r$ is not positive semidefinite.
+\par \textbf{Sketch.} A positive semidefinite $2\times2$ matrix has nonnegative determinant.
+\end{quote}
+
+\inputleannode{thm:thesis-andreief-andreief}
+\begin{quote}
+\textbf{In words.} Andr\'eief: for a $\sigma$-finite $\mu$ and $f_ig_j$ integrable, $\det\big(\int f_ig_j\,d\mu\big)=\frac1{n!}\int\det(f_i(x_j))\det(g_i(x_j))\,d\mu^n$.
+\par \textbf{Sketch.} The measure form is the same with the finite sum replaced by an integral over $\mathrm{Fin}\,n\to\alpha$ (Fubini).
+\end{quote}
+
+\inputleannode{thm:thesis-andreief-andreief-finite}
+\begin{quote}
+\textbf{In words.} Over a commutative ring and a finite type $\kappa$: $n!\det\big(\sum_kc_kf_i(k)g_j(k)\big)=\sum_{x:\mathrm{Fin}\,n\to\kappa}\prod_ic_{x_i}\det(f_i(x_j))\det(g_i(x_j))$.
+\par \textbf{Sketch.} Expand both determinants by the Leibniz formula and sum over the finite index set (Cauchy--Binet-type identity).
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmoments-norm-casimir-sub-ge}
+\begin{quote}
+\textbf{In words.} If $\xi(u)=0$ and $C_0<0$: $\min(1,-C_0)|u|^2\le|u(1-u)-C_0|$.
+\par \textbf{Sketch.} For a zero $u$ of $\xi$ and $C_0<0$, $\lVert u(1-u)-C_0\rVert\ge\min(1,-C_0)\lVert u\rVert^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmoments-summable-momentterm}
+\begin{quote}
+\textbf{In words.} For $C_0<0$ and every $k$: $\sum_\rho m_\rho\,(\rho(1-\rho)-C_0)^{-(k+1)}$ converges absolutely.
+\par \textbf{Sketch.} Each moment term is dominated by a constant times $m_\rho\lVert\rho\rVert^{-2}$ by \texttt{norm\_casimir\_sub\_ge}, and $\sum m_\rho/\lVert\rho\rVert^2<\infty$ (\texttt{xiZeros\_summable\_divisor\_inv\_sq}).
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmoments-factorial-mul-det-finitehankel}
+\begin{quote}
+\textbf{In words.} For a finite set $S$ of zeros, $h!$ times the $h\times h$ Hankel determinant of the truncated Casimir moments equals $\sum_{x:\mathrm{Fin}\,h\to S}\prod_i\tfrac12m_{x_i}r_{x_i}\cdot\big(\prod_{i<j}(r_{x_j}-r_{x_i})\big)^2$, $r_\rho=(\rho(1-\rho)-C_0)^{-1}$.
+\par \textbf{Sketch.} Apply \texttt{andreief\_finite} with the atoms as the evaluation points and the weights $\tfrac12m_\rho$; the Hankel determinant of a power-moment matrix gives the squared Vandermonde.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmoments-tendsto-det-finitehankel}
+\begin{quote}
+\textbf{In words.} For $C_0<0$ the Hankel determinants of the truncated Casimir moments converge, along finite sets of zeros, to that of the full moments.
+\par \textbf{Sketch.} The entries of the truncated Hankel matrices converge by summability; the determinant is continuous.
+\end{quote}
+
+\inputleannode{thm:thesis-casimirmoments-det-hankel-mem-cone-of-rh}
+\begin{quote}
+\textbf{In words.} Under the thesis RH, for $C_0<0$ every Hankel determinant of the Casimir resolvent moments is a nonnegative real.
+\par \textbf{Sketch.} Under RH the Casimir of each zero is real and $\ge\tfrac14>C_0$, so the atoms are real and the weights are nonnegative; each truncated determinant is $\tfrac1{h!}\sum\prod w\cdot(\text{Vandermonde})^2\ge0$ by the factorial identity, and the limit of nonnegative reals lies in the cone.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-mertens-abs-le}
+\begin{quote}
+\textbf{In words.} For $x\ge1$: $|M(x)|\le x$, $M(x)=\sum_{n\le x}\mu(n)$.
+\par \textbf{Sketch.} Each $\lvert\mu(n)\rvert\le1$, so $\lvert M(x)\rvert\le\lfloor x\rfloor\le x$.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-abel-moebius}
+\begin{quote}
+\textbf{In words.} For $s\ne0$, $x\ge1$: $\sum_{n\le x}\mu(n)n^{-s}=M(x)x^{-s}+s\int_1^xM(t)t^{-s-1}\,dt$.
+\par \textbf{Sketch.} Abel summation (\texttt{sum\_mul\_eq\_sub\_integral\_mul\_0}) with $c=\mu$ and $f(t)=t^{-s}$.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-moebiusintegral-eq-lseries}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>1$: $s\int_1^\infty M(t)t^{-s-1}\,dt=L(\mu,s)$.
+\par \textbf{Sketch.} Let $x\to\infty$ in \texttt{abel\_moebius}; the boundary term is $O(x^{1-\operatorname{Re}s})\to0$ for $\operatorname{Re}s>1$.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-moebiusintegral-differentiableon}
+\begin{quote}
+\textbf{In words.} If $|M(x)|\le C_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$, then $s\int_1^\infty M(t)t^{-s-1}\,dt$ is holomorphic on $\operatorname{Re}s>\tfrac12$.
+\par \textbf{Sketch.} $F(s)=s\cdot\mathrm{mellin}(M)(-s)$; under $M(t)=O(t^{1/2+\varepsilon})$ the Mellin transform is holomorphic on $\operatorname{Re}s>\tfrac12$ (\texttt{mellin\_differentiableAt\_of\_isBigO\_rpow}).
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-zeta-mul-moebiusintegral-eq-one}
+\begin{quote}
+\textbf{In words.} Under the same square-root bound on $M$: $\zeta(s)\,s\int_1^\infty M(t)t^{-s-1}\,dt=1$ for $\operatorname{Re}s>\tfrac12$, $s\ne1$.
+\par \textbf{Sketch.} $\zeta(s)F(s)=1$ for $\operatorname{Re}s>1$ ($\sum\mu(n)n^{-s}=1/\zeta(s)$); extend to $\operatorname{Re}s>\tfrac12$ by the identity theorem on the two convex half-plane pieces $\operatorname{Im}s>0$ and $\operatorname{Im}s<0$, and by continuity on the real axis.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-riemannzeta-ne-zero-of-half-lt-re}
+\begin{quote}
+\textbf{In words.} Under the same square-root bound on $M$: $\zeta(s)\ne0$ for $\tfrac12<\operatorname{Re}s<1$.
+\par \textbf{Sketch.} If $\zeta(s)=0$ then $\zeta(s)F(s)=0\ne1$.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-nontrivialzero-one-sub}
+\begin{quote}
+\textbf{In words.} If $s$ is a nontrivial zero of $\zeta$, so is $1-s$.
+\par \textbf{Sketch.} \texttt{xi\_one\_sub} and \texttt{xi\_zero\_iff}.
+\end{quote}
+
+\inputleannode{thm:thesis-moebiusdoor-rh-of-mertenssqrt}
+\begin{quote}
+\textbf{In words.} If $|M(x)|\le C_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$ and $x\ge1$, then the thesis RH holds.
+\par \textbf{Sketch.} A nontrivial zero with $\operatorname{Re}\rho\ne\tfrac12$ or its reflection $1-\rho$ lies in $\tfrac12<\operatorname{Re}<1$, where \texttt{riemannZeta\_ne\_zero\_of\_half\_lt\_re} forbids it under square-root cancellation of the M\"obius sums.
+\end{quote}

@@ -1,0 +1,230 @@
+\chapter{The connections: FLT's 2-isogenies, the Weil-form matrices, the Ricci flow at 167 and the even sector (2026-11-01)}
+From intake/raw/plans\_2026-11-01/flt167, connect\_flt, connect\_weil, ricci\_brandt and connect\_leeyang (unit 23 wave 2; Tom: ``wire everything into Lean and the DAG'', ``I don't want to bloat it all up without having proof path''). FLT's elliptic curves: over $\mathbb F_{167}[i]$ the frozen $B_2(167)$ is the root-multiplicity matrix of FLT's $\Phi_2$ on the 15 supersingular $j$ and counts FLT's V\'elu 2-isogenies, unconditionally at every vertex; Frobenius $x\mapsto x^{167}$ is conjugation and acts on the $j$ as the frozen swap $(4\,6)(7\,8)$, the only nontrivial automorphism of the graph; given the (open) bridge from FLT's quaternionic class set, FLT's level involution at 167 is that swap. Ramanujan, Ihara-RH and $\Phi_2$ at 83 and 41. The Weil form on a finite family of windows is $v^TA_0v+2(c\cdot v)^2$, so the widening core, and with it RH, is exactly photon-free positivity of the Gram matrices. The Ricci flow on $B_2(167)$: its fixed space is the photon, its gap is $3-2\sqrt2$ from the sealed Ramanujan certificate, and it relaxes to the photon at that rate. Even-sector Weil positivity alone gives RH; the Lee--Yang stages cannot converge to $\xi$ (a negative, \S8).
+
+Reading guide. Four threads. (i) FLT's elliptic curves over $\mathbb F_{167}[i]$: the frozen matrix $B_2(167)$ is the root-multiplicity matrix of the modular polynomial $\Phi_2$ on the 15 supersingular $j$-invariants, hence counts FLT's V\'elu $2$-isogenies, and Frobenius acts on it as the flip. The same Ramanujan certificate as at $167$ is repeated at $83$ and $41$. (ii) The Weil form on a finite family of windows is a finite quadratic form $v^{\mathsf T}A_0v+2(c\cdot v)^2$, so the widening core becomes a statement about all Gram matrices $A_0$ of level-$(n+1)$ windows; this is the bridge to the finite theorems of unit 20. (iii) The Ricci flow at $167$ has a spectral gap $3-2\sqrt2=(\sqrt2-1)^2$ off the photon. (iv) RH from the even sector, and a no-go: the Lee--Yang stage door cannot have $\xi$ as its limit.
+
+\inputleannode{thm:thesis-flt167-fibrepoly-phitwo-ssj}
+\begin{quote}
+\textbf{In words.} Over $\mathbb F_{167}[i]$, FLT's \texttt{fibrePoly phiTwo (ssJ i)} $=\prod_j (X-\mathrm{ssJ}_j)^{B_{ij}}$ with $B=$ the frozen \texttt{brandt167}: row $i$ of $B_2(167)$ is the root multiset of $\Phi_2(j_i,Y)$.
+\par \textbf{Sketch.} The modular polynomial $\Phi_2(a,Y)=Y^3+(-a^2+1488a-162000)Y^2+(1488a^2+40773375a+8748000000)Y+(a^3-162000a^2+8748000000a-157464000000000)$ is evaluated at each of the 15 supersingular $j$-invariants in $\mathbb F_{167^2}=\mathbb F_{167}[i]$ (data from Sage's supersingular $j$-polynomial, ordered so that $\mathrm{diag}(\text{mass})\,B$ is symmetric), and compared in the kernel with $\prod_j(X-j)^{B_{ij}}$.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-veluquotient2-j-count}
+\begin{quote}
+\textbf{In words.} For an elliptic $W$ over $\mathbb F_{167}[i]$ with $j(W)=\mathrm{ssJ}_i$ and its three distinct 2-torsion points $P_l$ (FLT's hypotheses), the number of V\'elu quotients $W/\langle P_l\rangle$ with $j=\mathrm{ssJ}_j$ is \texttt{brandt167} $i\,j$.
+\par \textbf{Sketch.} FLT's theorem identifies the roots of $\Phi_2(j(W),Y)$, with multiplicity, with the $j$-invariants of the three V\'elu quotients $W/\langle P_l\rangle$ by the three points of order $2$; with the previous node, the number of quotients with $j=\mathrm{ssJ}_j$ is $B_{ij}$.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-brandt167-eq-card-isonbr}
+\begin{quote}
+\textbf{In words.} \texttt{brandt167} $i\,j=\#\{l\mid \mathrm{isoNbr}_i(l)=j\}$: each row of the frozen $B_2(167)$ counts the listed $\Phi_2$-neighbours.
+\par \textbf{Sketch.} Kernel check: each row of $B$ lists three neighbours (the three $2$-isogenies), and the entry $B_{ij}$ is the number of times $j$ occurs.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-veluquotient2-j-count-unconditional}
+\begin{quote}
+\textbf{In words.} For all $i,j$ there are an elliptic $W$ over $\mathbb F_{167}[i]$ with $j(W)=\mathrm{ssJ}_i$ and three injective 2-torsion points satisfying every hypothesis of FLT's V\'elu theorem, and $\#\{l\mid j(W/\langle P_l\rangle)=\mathrm{ssJ}_j\}=$ \texttt{brandt167} $i\,j$.
+\par \textbf{Sketch.} For each of the 15 vertices exhibit an explicit curve over $\mathbb F_{167}[i]$ in split form $y^2=(x-e_0)(x-e_1)(x-e_2)$ (Legendre form $y^2=x(x-1)(x-\lambda)$ with $\lambda$ read off Sage, and the explicit models $y^2=x^3-x$ for $j=1728$ and $y^2=x^3+1$ for $j=0$), so its three $2$-torsion points are rational. All of FLT's hypotheses (the V\'elu quantity $=0$ at those points, discriminant of the quotient $\ne0$ by a ring identity, $\Delta\cdot j=c_4^3$ by kernel computation) are discharged by \texttt{decide +kernel}.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-pow-167-eq-star}
+\begin{quote}
+\textbf{In words.} On $\mathbb F_{167}[i]$, $x^{167}=\bar x$ (Frobenius is $i\mapsto -i$).
+\par \textbf{Sketch.} The map $x\mapsto x^{167}$ is a ring homomorphism of $\mathbb F_{167}[i]$ fixing $\mathbb F_{167}$ and sending $i\mapsto i\cdot(i^2)^{83}=-i$; so it is complex conjugation.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-ssj-frob167}
+\begin{quote}
+\textbf{In words.} $\mathrm{ssJ}(\mathrm{frob167}\,r)=\overline{\mathrm{ssJ}\,r}$, with \texttt{frob167} the frozen swap $(4\,6)(7\,8)$.
+\par \textbf{Sketch.} Kernel check: the list of 15 $j$-invariants is closed under conjugation, and \texttt{frob167} is the corresponding permutation (it swaps $(4\,6)$ and $(7\,8)$).
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-frob167-fixed-iff}
+\begin{quote}
+\textbf{In words.} \texttt{frob167} $r=r$ iff $\mathrm{ssJ}_r\in\mathbb F_{167}$ (zero $i$-part).
+\par \textbf{Sketch.} Kernel check over the 15 rows: $\mathrm{frob167}$ fixes row $r$ exactly when $\mathrm{ssJ}_r$ has zero imaginary part, that is, $r\notin\{4,6,7,8\}$.
+\end{quote}
+
+\inputleannode{thm:thesis-flt167-brandt167-frob-invariant}
+\begin{quote}
+\textbf{In words.} \texttt{brandt167 (frob167 i) (frob167 j) = brandt167 i j}, proved from the Galois equivariance of FLT's $\Phi_2$.
+\par \textbf{Sketch.} $\Phi_2$ has integer coefficients, so applying the Frobenius to $\Phi_2(j,Y)$ permutes its roots compatibly; with \texttt{ssJ\_frob167} this gives $B_{\mathrm{frob}(i),\mathrm{frob}(j)}=B_{ij}$ without computing it.
+\end{quote}
+
+\inputleannode{thm:thesis-bridge167-aut-brandt167}
+\begin{quote}
+\textbf{In words.} A permutation whose permutation matrix commutes with the frozen \texttt{brandt167} is $1$ or \texttt{frob167}.
+\par \textbf{Sketch.} Kernel-checked rigidity (replacing a Sage automorphism-group computation): the only permutations of the 15 rows whose permutation matrix commutes with $B_2(167)$ are the identity and $\mathrm{frob167}$.
+\end{quote}
+
+\inputleannode{thm:thesis-bridge167-bridge167-level-eq-frob167}
+\begin{quote}
+\textbf{In words.} Given a \texttt{Bridge167} (FLT's class set at 167 labelled by the 15 rows with FLT's 2-Hecke matrix equal to \texttt{brandt167}), if FLT's level-167 Hecke matrix commutes with the 2-Hecke matrix and is not $1$, it is the permutation matrix of \texttt{frob167} on the rows.
+\par \textbf{Sketch.} The level matrix is a permutation matrix (\texttt{levelHecke\_isPerm}) commuting with $B$ (hypothesis) and not the identity (hypothesis); transport it to $\mathrm{Fin}\,15$ by the identification of the class set with the supersingular graph and apply the rigidity theorem.
+\end{quote}
+
+\inputleannode{thm:thesis-cert83-brandt-ramanujan}
+\begin{quote}
+\textbf{In words.} A real eigenvector of $B_2(83)$ mass-orthogonal to the photon has $\lambda^2\le 8$.
+\par \textbf{Sketch.} The same template as at $167$: $N=41\,M(8-H^2)+mm^{\mathsf T}=LDL^{\mathsf T}$ with $D\ge0$, kernel-checked over $\mathbb Q$. Photon-free eigenvalues then satisfy $\lambda^2\le8$.
+\par \textbf{Numbers.} $8\times8$ Brandt matrix $B_2(83)$ with row sums $3$; masses $3$ (at $j=1728$), $2$ (at $j=0$), $6$ elsewhere, total $41=(83-1)/2$; $\mathrm{ssJ}=[68,67,66i+38,17i+38,17,50,28,0]$ in $\mathbb F_{83^2}$; pivots $D_0,\dots,D_6>0$ and $D_7=0$ (the photon). $g(X_0(83))=8-1$.
+\end{quote}
+
+\inputleannode{thm:thesis-cert83-brandt-ihara-rh}
+\begin{quote}
+\textbf{In words.} Every root $u$ of $2u^2-\lambda u+1$ for such an eigenvalue of $B_2(83)$ has $|u|^2=1/2$.
+\par \textbf{Sketch.} Ramanujan at $83$ and \texttt{ihara\_root\_on\_circle}: every root of $2u^2-\lambda u+1$ for a photon-free eigenvalue lies on $\lVert u\rVert^2=1/2$.
+\end{quote}
+
+\inputleannode{thm:thesis-cert83-fibrepoly-phitwo-ssj}
+\begin{quote}
+\textbf{In words.} Over $\mathbb F_{83}[i]$, FLT's \texttt{fibrePoly phiTwo (ssJ i)} $=\prod_j (X-\mathrm{ssJ}_j)^{B_2(83)_{ij}}$.
+\par \textbf{Sketch.} The same kernel evaluation of $\Phi_2$ as at $167$, with $\mathrm{ssJ}$ the 8 supersingular $j$-invariants mod $83$.
+\end{quote}
+
+\inputleannode{thm:thesis-cert41-brandt-ramanujan}
+\begin{quote}
+\textbf{In words.} A real eigenvector of $B_2(41)$ mass-orthogonal to the photon has $\lambda^2\le 8$.
+\par \textbf{Sketch.} The same template: $N=20\,M(8-H^2)+mm^{\mathsf T}=LDL^{\mathsf T}$, $D\ge0$, kernel-checked.
+\par \textbf{Numbers.} $4\times4$ Brandt matrix $B_2(41)$; mass total $20=(41-1)/2$; $\mathrm{ssJ}=[0,3,32,28]$, all in $\mathbb F_{41}$ (41 is Ogg's prime: every supersingular $j$ lies in $\mathbb F_{41}$, so there is no Frobenius swap); pivots $D_0,D_1,D_2>0$ and $D_3=0$ (the photon). $g(X_0(41))=4-1$.
+\end{quote}
+
+\inputleannode{thm:thesis-cert41-brandt-ihara-rh}
+\begin{quote}
+\textbf{In words.} Every root $u$ of $2u^2-\lambda u+1$ for such an eigenvalue of $B_2(41)$ has $|u|^2=1/2$.
+\par \textbf{Sketch.} Ramanujan at $41$ and \texttt{ihara\_root\_on\_circle}.
+\end{quote}
+
+\inputleannode{thm:thesis-cert41-fibrepoly-phitwo-ssj}
+\begin{quote}
+\textbf{In words.} Over $\mathbb F_{41}$, FLT's \texttt{fibrePoly phiTwo (ssJ i)} $=\prod_j (X-\mathrm{ssJ}_j)^{B_2(41)_{ij}}$.
+\par \textbf{Sketch.} The same kernel evaluation of $\Phi_2$ with the 4 supersingular $j$-invariants mod $41$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-weilform-eq-weilbilin}
+\begin{quote}
+\textbf{In words.} \texttt{weilForm x g = weilBilin x g g}: the frozen Weil form is the diagonal of the bilinear form.
+\par \textbf{Sketch.} Unfold: the three terms of $W_x(g)$ are the diagonal values of the pole product, the arch pairing and the cross-autocorrelation comb.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-archwin-all}
+\begin{quote}
+\textbf{In words.} For every level $y$ and window $g$, $\hat g(\tau)^2 k(\tau)$ is integrable on $(0,\infty)$.
+\par \textbf{Sketch.} The Fourier transform $\hat g$ of a window is a Schwartz function, so $\hat g^2$ decays like $(1+\tau^2)^{-2}$; the kernel $k$ grows at most linearly (from the series $\sum\mathrm{termK}$); the product is integrable.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-weilform-combo-all}
+\begin{quote}
+\textbf{In words.} For a finite family of level-$y$ windows, $W_x(\sum v_i\varphi_i)=v^TA_0v+2(c\cdot v)^2$ with $A_0=$ \texttt{gram x phi}, $c=$ \texttt{poleVec phi}.
+\par \textbf{Sketch.} The cosine transform, the pole moment and the cross-autocorrelation are linear in each argument on level-$y$ windows, and the arch integrand $\hat\varphi_i\hat\varphi_jk$ is integrable (\texttt{archWin\_all}), so $W_x(\sum v_i\varphi_i)=\sum v_iv_j(\ldots)+2(\sum v_ic_i)^2=v^{\mathsf T}A_0v+2(c\cdot v)^2$ with $A_{0,ij}=\tfrac1\pi\int\hat\varphi_i\hat\varphi_jk-2\sum_{n\le x}\Lambda(n)n^{-1/2}A_{\varphi_i,\varphi_j}(\log n)$ and $c_i=M_0(\varphi_i)$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-gram-succ}
+\begin{quote}
+\textbf{In words.} For level-$(n+1)$ windows ($n\ge1$) the Gram matrix at $x=n+1$ equals that at $x=n$.
+\par \textbf{Sketch.} For level-$(n+1)$ windows every cross-autocorrelation $A_{\varphi_i,\varphi_j}(\log(n+1))$ vanishes (the endpoint argument of \texttt{autocorr\_endpoint\_zero}, bilinear version), so adding the term $n+1$ to the comb changes no entry of $A_0$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-pfspan-iff-pfmat}
+\begin{quote}
+\textbf{In words.} Given \texttt{ArchInt phi}, photon-free positivity of $W_x$ on the span of $\varphi$ is equivalent to $A_0\ge0$ on $c^\perp$.
+\par \textbf{Sketch.} A combination $\sum v_i\varphi_i$ has zero pole moment iff $c\cdot v=0$, and then $W=v^{\mathsf T}A_0v$ by the combo formula; so nonnegativity on the pole-free combinations is nonnegativity of $A_0$ on $c^\perp$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-posspan-iff-pfmat-of-r-eq-all}
+\begin{quote}
+\textbf{In words.} If $A_0x_0=c$ with $c\cdot x_0=-1/2$, positivity of $W_x$ on the span is exactly $A_0\ge0$ on $c^\perp$.
+\par \textbf{Sketch.} With $A_0x_0=c$ and $R=c\cdot x_0=-\tfrac12$ the condition $R(1+2R)\ge0$ of \texttt{nonneg\_iff\_photonFree\_and\_resolvent} holds with equality, so positivity on the whole span is equivalent to positivity on $c^\perp$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-pfspan-iff-index-le-one}
+\begin{quote}
+\textbf{In words.} If $A_0x_0=c$ with $c\cdot x_0<0$, photon-free positivity on the span is equivalent to $A_0$ having no two-dimensional negative subspace.
+\par \textbf{Sketch.} For $R<0$ the vector $x_0$ is a negative direction of $A_0$ ($x_0^{\mathsf T}A_0x_0=R<0$), so $A_0\ge0$ on $c^\perp$ iff $A_0$ has no two-dimensional negative subspace, that is index at most one. This is the matrix form of $\mu_1(A_0)\ge0$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-widencore-iff-allspans-all}
+\begin{quote}
+\textbf{In words.} \texttt{WidenCore n} iff for every finite family of level-$(n+1)$ windows, $A_0\ge0$ on $c^\perp$ at $x=n$.
+\par \textbf{Sketch.} ($\Rightarrow$) Apply \texttt{pfSpan\_iff\_pfMat} to every finite family of level-$(n+1)$ windows. ($\Leftarrow$) A single window is a family of size $1$.
+\end{quote}
+
+\inputleannode{thm:rh-connectweil-riemannhypothesis-of-matrices}
+\begin{quote}
+\textbf{In words.} If for every $n\ge2$ and every finite family of level-$(n+1)$ windows $A_0\ge 0$ on $c^\perp$ at $x=n$, then \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} By \texttt{widenCore\_iff\_allSpans\_all} the hypothesis gives the widening core for every $n\ge2$; apply \texttt{riemannHypothesis\_of\_widen\_core}.
+\par This turns the open leaf into a purely matrix-valued statement: \emph{for every finite family of windows of level $n+1$, the matrix $A_0$ is nonnegative on $c^\perp$}. It is exactly as hard as RH.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-ricci-fixed-space-167}
+\begin{quote}
+\textbf{In words.} $(3-A_{167})w=0$ iff $w$ is fixed by the projector onto the unit photon, $A_{167}=NB_2(167)N^{-1}$, $N=\mathrm{diag}\sqrt{\mathrm{mass167}}$.
+\par \textbf{Sketch.} The thesis's lemma identifies the kernel of the normalised Laplacian $3I-B$ (Eichler-symmetrised) with the photon line, given a cusp-Ramanujan hypothesis; here that hypothesis is discharged by \texttt{brandt167\_ramanujan} (via the spectral theorem).
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-ricci-gap-eigen}
+\begin{quote}
+\textbf{In words.} A photon-free real eigenvector of $B_2(167)$ has $3-\lambda\ge3-2\sqrt2>0$ and $|\lambda|\le2\sqrt2$.
+\par \textbf{Sketch.} For a photon-free eigenvector, $\lvert\lambda\rvert\le2\sqrt2$ by the Ramanujan bound, so $3-\lambda\ge3-2\sqrt2=(\sqrt2-1)^2>0$.
+\par \textbf{Numbers.} The Ricci gap is $3-2\sqrt2=(\sqrt2-1)^2\approx0.1716$.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-m167r-quad-lower}
+\begin{quote}
+\textbf{In words.} For $\sum\mathrm{mass}_ix_i=0$, $(3-2\sqrt2)\,x\cdot x\le x\cdot M_{167}x$ with $M_{167}=3D-BD$ the RicciClip operator.
+\par \textbf{Sketch.} Diagonalise the symmetrised operator; on the complement of its kernel (the photon) the eigenvalues of $H=(3I-B)D$ are $3-\lambda\ge3-2\sqrt2$.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-ricci-flow-gap-167}
+\begin{quote}
+\textbf{In words.} For $0\le dt\le1/18$ and every $x$ there is $c$ with $\|x_N-c\,\mathrm{photon}\|\le(1-dt(3-2\sqrt2))^N\|x\|$ for the RicciClip flow of $H_{167}$.
+\par \textbf{Sketch.} In an eigenbasis of the symmetrised operator, one step of the flow leaves the photon component fixed and contracts each of the other components; by the spectral gap (\texttt{ricci\_gap\_eigen}) the contraction factor is at most $1-\mathrm{dt}(3-2\sqrt2)$ for the step sizes $0\le\mathrm{dt}\le1/18$ allowed by the hypothesis. Iterate $N$ times.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-ricci-flow-tendsto-167}
+\begin{quote}
+\textbf{In words.} For $0<dt\le1/18$ the RicciClip flow iterates converge to a point of the photon line.
+\par \textbf{Sketch.} The geometric bound of the previous node shows the iterates converge to the photon component.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-brandt167-eq-framework}
+\begin{quote}
+\textbf{In words.} The frozen \texttt{brandt167} equals the thesis Framework's literal \texttt{B167}.
+\par \textbf{Sketch.} Literal equality of two $15\times15$ integer matrices, by kernel computation.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-brandt167-annihilated}
+\begin{quote}
+\textbf{In words.} $(B-3)(B^2+B-1)Q_{12}(B)=0$ over $\mathbb Z$ for $B=$ \texttt{brandt167}.
+\par \textbf{Sketch.} Kernel computation of the matrix polynomial $(B-3)(B^2+B-1)Q_{12}(B)$ over $\mathbb Z$; this is the factorisation $\chi_B(T)=(T-3)(T^2+T-1)Q_{12}(T)$ as an annihilation, which is all the Ramanujan argument needs.
+\end{quote}
+
+\inputleannode{thm:thesis-riccibrandt167-concrete-ramanujan-eigen}
+\begin{quote}
+\textbf{In words.} A real eigenvector of \texttt{brandt167} with eigenvalue $\lambda\ne3$ has $|\lambda|\le2\sqrt2$ (via $Q_{12}$ positivity certificates).
+\par \textbf{Sketch.} An eigenvalue $\lambda\ne3$ is a root of $(T^2+T-1)Q_{12}(T)$, hence either golden (with $\lvert\lambda\rvert<2\sqrt2$) or a root of $Q_{12}$, all of whose roots lie in the Ramanujan interval (\texttt{ConcreteRamanujan167.ramanujan\_bound\_167}).
+\end{quote}
+
+\inputleannode{thm:rh-connectleeyang-weil-conv-eq-weilform}
+\begin{quote}
+\textbf{In words.} For $x>1$, a window $g$ at level $x$ and \texttt{ArchIntegrable (conv g g)}, \texttt{weil (conv g g) = weilForm x g}.
+\par \textbf{Sketch.} On a window of level $x>1$, the three terms (pole, archimedean, prime) of the Weil functional of the convolution square agree with those of $W_x$, given integrability of the archimedean integrand of $g\star g$.
+\end{quote}
+
+\inputleannode{thm:rh-connectleeyang-riemannhypothesis-of-evensector}
+\begin{quote}
+\textbf{In words.} \texttt{EvenSectorPositive} implies \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} Even-sector positivity gives photon-free positivity (previous node, with the arch hypothesis discharged by the sealed \texttt{archIntegrable\_conv}), hence the leaf and RH via the hub.
+\end{quote}
+
+\inputleannode{thm:rh-connectleeyang-photonfreepositivity-of-evensector}
+\begin{quote}
+\textbf{In words.} Arch integrability of convolution squares and nonnegativity of \texttt{weil (conv g g)} on even pole-free tests give \texttt{PhotonFreePositivity}.
+\par \textbf{Sketch.} A photon-free even window is an even test function, so even-sector positivity of $\mathrm{weil}(g\star g)$ gives $W_x(g)\ge0$ by the bridge.
+\end{quote}
+
+\inputleannode{thm:rh-connectleeyang-stages-not-tendsto-xi}
+\begin{quote}
+\textbf{In words.} For $a$ with $a_p^2\le4p$, the Lee--Yang stages $\prod_{p<N}\mathrm{heckePoly}(a_p,p)^{-1}$ do not converge locally uniformly to $\xi$ on $\mathrm{Re}\,s>1/2$.
+\par \textbf{Sketch.} On the real ray $\sigma\ge4$ every Lee--Yang stage is bounded: each factor satisfies $\lvert\mathrm{heckePoly}(a_p,p,\sigma)\rvert^{-1}\le1+4/p^3$, so the stage is at most $\exp\sum4/n^3$. But $\xi$ is unbounded along the even integers, $\lVert\xi(2(n+1))\rVert\ge(n+1)!/\pi^{n+1}\to\infty$. So no choice of Hecke data under the Ramanujan bound makes the stage door converge to $\xi$.
+\end{quote}

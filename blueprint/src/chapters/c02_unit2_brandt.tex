@@ -1,0 +1,112 @@
+\chapter{Unit 2: the forward Brandt route (the $L(\eta)$ component)}
+The forward Brandt route ends at the cubic $L(\eta)$, not at $\zeta$: a strip target is defined through a strong functional-equation pair, hence entire. These nodes form their own component of the DAG; see dag/plans/2026-10-25\_unit2\_brandt\_forward.md.
+
+\inputleannode{thm:joint-basis}
+\begin{quote}
+\textbf{In words.} Let $V$ be a finite-dimensional complex inner-product space and $(T_i)_{i\in I}$ a family of linear operators on $V$, indexed by an arbitrary type $I$. If every $T_i$ is symmetric and any two commute, then $V$ has an orthonormal basis, indexed by $\{0,\dots,\dim V-1\}$, each of whose vectors is an eigenvector of every $T_i$. A Mathlib-level statement with no reference to Brandt towers.
+\end{quote}
+
+\inputleannode{thm:brandt-ip-mulvec-left}
+\begin{quote}
+\textbf{In words.} For a Brandt tower $B$ at level $p$ (cells indexed by $\mathrm{Fin}\,H$, Hecke matrices $T(n)$, positive weights $w_i$), every $T(n)$ is self-adjoint for the Eichler inner product $\langle u,v\rangle=\sum_i \overline{u_i}\,v_i/w_i$: $\langle T(n)u,v\rangle=\langle u,T(n)v\rangle$ for all $u,v\in\mathbb C^H$.
+\end{quote}
+
+\inputleannode{thm:brandt-ip-eq-inner}
+\begin{quote}
+\textbf{In words.} With $\mathrm{toE}$ sending $v$ to $(v_i/\sqrt{w_i})_i$ in Mathlib's Euclidean space $\mathbb C^H$, the Eichler inner product of $u$ and $v$ equals the standard inner product of $\mathrm{toE}\,u$ and $\mathrm{toE}\,v$.
+\end{quote}
+
+\inputleannode{thm:brandt-eigen-all}
+\begin{quote}
+\textbf{In words.} Let $\mathrm{Op}\,n$ be $T(n)$ transported to the Euclidean model. If $x$ is an eigenvector of $\mathrm{Op}\,\ell$ for every prime $\ell$ not dividing the level $p$, then $x$ is an eigenvector of $\mathrm{Op}\,n$ for every $n\ge 1$ coprime to $p$.
+\end{quote}
+
+\inputleannode{thm:hurwitz-local}
+\begin{quote}
+\textbf{In words.} Hurwitz's theorem, local form. Let $U\subseteq\mathbb C$ be open and connected, $F_k$ ($k\in\mathbb N$) holomorphic on $U$ and converging locally uniformly on $U$ to $f$. If every compact $K\subseteq U$ is free of zeros of $F_k$ for all large $k$, and $f(z_1)\ne 0$ for some $z_1\in U$, then $f$ has no zero in $U$. Not in Mathlib.
+\end{quote}
+
+\inputleannode{thm:strip-norm-theta-le}
+\begin{quote}
+\textbf{In words.} Let $q>0$ with $X=\sqrt q/(2\pi)\ge 1$ and $t\ge 1$. Let $b$ be a complex sequence vanishing below $N$ with $|b(n)|\le B n^2$ for all $n$, $B\ge 0$. Then the theta sum $\theta_b(t)=\sum_n b(n)e^{-2\pi n t/\sqrt q}$ satisfies $|\theta_b(t)|\le 160\,B\,X^3 e^{-Nt/(2X)}$.
+\end{quote}
+
+\inputleannode{thm:strip-l-differentiable}
+\begin{quote}
+\textbf{In words.} For every strip target $T$ (an abstract L-function defined through a strong functional-equation pair), its L-function $T.L$ is holomorphic on the half-plane $\operatorname{Re}s>0$.
+\end{quote}
+
+\inputleannode{thm:strip-f-differentiable}
+\begin{quote}
+\textbf{In words.} For every strip level $L$ of a strip target $T$, the normalised completed function $F(s)=\Lambda(S,D,q)(s)\big/\big((\sqrt q/2\pi)^s\Gamma(s)\big)\big/c$ is holomorphic on $\operatorname{Re}s>0$; here $S$ is the level's coefficient sequence, $D$ its dual coefficients, $q$ its level and $c$ its window constant.
+\end{quote}
+
+\inputleannode{thm:strip-a-zero}
+\begin{quote}
+\textbf{In words.} For every strip target $T$, the coefficient $a(0)$ vanishes: the theta sum $\sum_n a(n)e^{-\pi n\tau}=f(\tau)/6$ tends to $a(0)$ as $\tau\to\infty$ and, the pair being strong, also to $0$.
+\end{quote}
+
+\inputleannode{thm:brandt-prime-pow-norm-bound}
+\begin{quote}
+\textbf{In words.} For a prime $\ell$ not dividing $p$, a photon-orthogonal vector $w$ (i.e. $\langle\mathbf 1,w\rangle=0$) and $k\in\mathbb N$: $\|T(\ell^k)w\|\le (k+1)\,\ell^{k/2}\,\|w\|$ in the Eichler norm. The Chebyshev recursion bound from Ramanujan at the primes.
+\end{quote}
+
+\inputleannode{thm:strip-f-sub-l-eq}
+\begin{quote}
+\textbf{In words.} For a strip level with $c=6$, $X\ge 1$, window length $N\ge 1$ and $|a(n)|\le n^2$, and $\operatorname{Re}s>0$: $F(s)-L(s)=\big[-\int_0^1\theta_a(t)t^{s-1}dt+\big(\int_1^\infty\theta_{S-6a}(t)t^{s-1}dt-\int_1^\infty\theta_D(t)t^{1-s}dt\big)/6\big]\big/(X^s\Gamma(s))$, an exact identity in three Mellin integrals.
+\end{quote}
+
+\inputleannode{thm:brandt-cusp-norm-bound}
+\begin{quote}
+\textbf{In words.} For $n\ge 1$ coprime to $p$ and $w$ photon-orthogonal: $\|T(n)w\|\le d(n)\sqrt n\,\|w\|$ in the Eichler norm, where $d(n)$ is the number of divisors of $n$.
+\end{quote}
+
+\inputleannode{thm:strip-norm-f-sub-l-le}
+\begin{quote}
+\textbf{In words.} The explicit bound on $|F(s)-L(s)|$ for a strip level: with $c=6$, $1\le X\le N$, $|a(n)|\le n^2$, $|f(x)|\le Cx$ on $(0,\tau_0]$ for the target's theta function $f$ with $2/\sqrt q\le\tau_0$, $\operatorname{Re}s>0$, $\operatorname{Re}s\le R+1$ with $R\ge 1$, and $G\ge|1/\Gamma(s)|$: $|F(s)-L(s)|\le G\big(C(2/\sqrt q)/6+480\,X^3e^{-N/(4X)}J(R)\big)$ where $J(R)=\int_1^\infty t^Re^{-t/4}dt$.
+\end{quote}
+
+\inputleannode{thm:brandt-cusp-bound-full}
+\begin{quote}
+\textbf{In words.} Deligne at every index: for every $n\ge 1$ (coprime to $p$ or not) and $w$ photon-orthogonal, $|\langle w,T(n)w\rangle|\le d(n)\sqrt n\,\operatorname{Re}\langle w,w\rangle$.
+\end{quote}
+
+\inputleannode{thm:strip-tendsto-of-log}
+\begin{quote}
+\textbf{In words.} Let $(L_k)$ be strip levels of $T$ with $c_k=6$, $q_k\to\infty$ and $N_k/\sqrt{q_k}\to\infty$, satisfying the logarithmic window condition $q_k^m e^{-N_k/\sqrt{q_k}}\to 0$ for every $m$. Then $F_k\to T.L$ locally uniformly on $\operatorname{Re}s>1/2$.
+\end{quote}
+
+\inputleannode{thm:brandt-spectral-data-full}
+\begin{quote}
+\textbf{In words.} For $H>0$ and $P$ photon-orthogonal there are $m$, weights $w_f\ge 0$ ($f<m$) with $\sum_f w_f=\operatorname{Re}\langle P,P\rangle$, and real functions $\lambda_f$ on $\mathbb N$ with $\lambda_f(1)=1$ and $|\lambda_f(n)|\le d(n)\sqrt n$ for $n\ge 1$, such that $\langle P,T(n)P\rangle=\sum_f w_f\lambda_f(n)$ for every $n\ge 1$: the spectral decomposition of the cusp pairing.
+\end{quote}
+
+\inputleannode{thm:strip-tendsto}
+\begin{quote}
+\textbf{In words.} Strip levels $(L_k)$ of $T$ with $c_k=6$, $q_k\to\infty$ and $N_k/(\sqrt{q_k}\log q_k)\to\infty$ satisfy $F_k\to T.L$ locally uniformly on $\operatorname{Re}s>1/2$.
+\end{quote}
+
+\inputleannode{thm:brandt-exists-level-full}
+\begin{quote}
+\textbf{In words.} For $H>0$ and $P$ photon-orthogonal with $\operatorname{Re}\langle P,P\rangle=6$, there is a spectral level $L$ (finitely many weights $\ge 0$ summing to $6$, eigenvalues with $\lambda_f(1)=1$ and $|\lambda_f(n)|\le d(n)\sqrt n$) whose coefficients satisfy $S(0)=0$ and $S(n)=\langle P,T(n)P\rangle$ for every $n\ge 1$.
+\end{quote}
+
+\inputleannode{thm:strip-zeros-light-up}
+\begin{quote}
+\textbf{In words.} Assume $L(2)\ne 0$ and let the strip levels be as in strip\_tendsto. If $L(\rho)=0$ with $\operatorname{Re}\rho>1/2$, then for every $\varepsilon>0$ there are infinitely many $k$ for which $F_k$ has a zero within distance $\varepsilon$ of $\rho$ (Hurwitz).
+\end{quote}
+
+\inputleannode{thm:brandt-strip-level-principal}
+\begin{quote}
+\textbf{In words.} Let $B$ be a Brandt tower at level $p$, $T$ a strip target, $F$ a row family of $B$ whose principal row has target $T$, and $Dl$ a Fricke dual of $F$. If $H>0$, the principal row vector $P$ is photon-orthogonal, its cusp mass is $6$, $c=6$ and $N>0$, then some strip level $L$ of $T$ has $c=6$, window $N$, level $Dl.q$, dual coefficients equal to $Dl$'s principal-row duals, and coefficients $S(n)=\langle P,T(n)P\rangle$ for every $n$.
+\end{quote}
+
+\inputleannode{thm:strip-zerofree-iff-at}
+\begin{quote}
+\textbf{In words.} Assume $L(2)\ne 0$, strip levels as in strip\_tendsto, and $\theta\ge 1/2$. Then $L$ has no zero on $\operatorname{Re}s>\theta$ if and only if every compact $K\subseteq\{\operatorname{Re}s>\theta\}$ is free of zeros of $F_k$ for all large $k$.
+\end{quote}
+
+\inputleannode{thm:brandt-rows-zerofree-iff}
+\begin{quote}
+\textbf{In words.} The endpoint of the forward Brandt route. Let $T$ be a strip target with $L(2)\ne 0$. For each $k$ take a Brandt tower $B_k$ at level $p_k$ with $H_k>0$, a row family $F_k$ whose principal row has target $T$, and a Fricke dual $D_k$ of level $q_k$; assume each principal row vector is photon-orthogonal with cusp mass $6$, $c_k=6$, $N_k>0$, $q_k\to\infty$ and $N_k/(\sqrt{q_k}\log q_k)\to\infty$. For $\theta\ge 1/2$ there exist strip levels $L_k$ of $T$ with $c=6$, window $N_k$, level $q_k$ and coefficients $\langle P_k,T_k(n)P_k\rangle$, such that $L$ has no zero on $\operatorname{Re}s>\theta$ iff every compact $K\subseteq\{\operatorname{Re}s>\theta\}$ is free of zeros of $F_k$ for all large $k$. The exported equalities do not include the duals $(L_k).D=(D_k).D$; they are pinned only through the Fricke field. Note: a strip target's L-function is entire (strong pair), so this statement is about $L(\eta)$-type targets and never about $\zeta$.
+\end{quote}

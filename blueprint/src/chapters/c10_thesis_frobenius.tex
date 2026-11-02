@@ -1,0 +1,102 @@
+\chapter{The thesis's Frobenius, the Hecke operator on the photon line, and the height Gram}
+From the intake copy of the thesis tree (lean\_rh\_final, RHClose/FrobeniusTrace, RHClose/HeckeLOperator, RHClose/DeBruijnBudget \S3; unit 10). The finite-level Frobenius characteristic polynomial (the Ihara pencil) and its power sums, $\zeta(s)\zeta(s-1)$ as the Hecke operator's eigenvalue on the photon, and the positive height Gram whose cusp-line form is one square.
+
+\inputleannode{thm:thesis-heckeloperator-ward-all}
+\begin{quote}
+\textbf{In words.} Ward at every good index: for a Hecke tower $T$ at level $N$ (rank $H$) and $n>0$ coprime to $N$, $T_n\mathbf 1=\sigma_1(n)\mathbf 1$ (the all-ones photon vector).
+\end{quote}
+
+\inputleannode{thm:thesis-heckeloperator-localseries-mul-pencil}
+\begin{quote}
+\textbf{In words.} The local Euler factor as a finite identity: at a good prime $p$, $\bigl(\sum_k T_{p^k}X^k\bigr)(1-T_pX+pX^2)=1$ in the matrix power-series ring.
+\end{quote}
+
+\inputleannode{thm:thesis-heckeloperator-sigmarestricted-eq-zeta}
+\begin{quote}
+\textbf{In words.} For $N$ prime and $\operatorname{Re}s>2$, $\sum_{(n,N)=1}\sigma_1(n)n^{-s}=(1-N^{-s})(1-N^{1-s})\zeta(s)\zeta(s-1)$.
+\end{quote}
+
+\inputleannode{thm:thesis-heckeloperator-heckel-photon-zeta}
+\begin{quote}
+\textbf{In words.} $\zeta$ on the photon line: for $N$ prime and $\operatorname{Re}s>2$ the Hecke $L$-operator $L(s)=\sum_{(n,N)=1}n^{-s}T_n$ has $L(s)\mathbf 1=(1-N^{-s})(1-N^{1-s})\zeta(s)\zeta(s-1)\,\mathbf 1$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobtrace-zero}
+\begin{quote}
+\textbf{In words.} The zeroth Frobenius power sum is $2$: $\operatorname{Tr}(F_p^0)=2$ (first-kind Dickson polynomial at $T_p$).
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobtrace-one}
+\begin{quote}
+\textbf{In words.} The first Frobenius power sum is $T_p$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobtrace-add-two}
+\begin{quote}
+\textbf{In words.} Newton/Ihara recursion of the Frobenius power sums: $\operatorname{Tr}(F_p^{k+2})=T_p\operatorname{Tr}(F_p^{k+1})-p\operatorname{Tr}(F_p^k)$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-t-prime-pow-eq-dickson}
+\begin{quote}
+\textbf{In words.} At a good prime the tower is the second-kind Dickson polynomial: $T_{p^k}=D_{2}(p,k)(T_p)$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobtrace-eq-t-sub}
+\begin{quote}
+\textbf{In words.} Closed form at a good prime: $\operatorname{Tr}(F_p^{k+2})=T_{p^{k+2}}-p\,T_{p^k}$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobenius-sq}
+\begin{quote}
+\textbf{In words.} The Frobenius companion $F_p=\begin{pmatrix}T_p&-p\\1&0\end{pmatrix}$ satisfies its pencil: $F_p^2=T_pF_p-p$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-trace-frobenius-pow}
+\begin{quote}
+\textbf{In words.} The trace of Frobenius: the block trace of $F_p^k$ is the $k$-th Frobenius power sum $\alpha^k+\bar\alpha^k$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobseries-mul-pencil}
+\begin{quote}
+\textbf{In words.} Newton's identity: $\bigl(\sum_{k\ge1}\operatorname{Tr}(F_p^k)X^k\bigr)(1-T_pX+pX^2)=T_pX-2pX^2$ (the log-derivative of the local Euler factor, as a finite identity).
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-pencil-mul-localseries}
+\begin{quote}
+\textbf{In words.} At a good prime the pencil is also a left inverse: $(1-T_pX+pX^2)\sum_kT_{p^k}X^k=1$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobseries-eq}
+\begin{quote}
+\textbf{In words.} At a good prime, $\sum_{k\ge1}\operatorname{Tr}(F_p^k)X^k=(T_pX-2pX^2)\sum_kT_{p^k}X^k$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frobtrace-photon}
+\begin{quote}
+\textbf{In words.} The photon's Frobenius traces: at a good prime, $\operatorname{Tr}(F_p^k)\mathbf 1=(1+p^k)\mathbf 1$ (the photon Frobenius is $\operatorname{diag}(1,p)$).
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-photon-frobenius-charpoly}
+\begin{quote}
+\textbf{In words.} The photon companion $\begin{pmatrix}p+1&-p\\1&0\end{pmatrix}$ has characteristic polynomial $(X-1)(X-p)$.
+\end{quote}
+
+\inputleannode{thm:thesis-frobeniustrace-frob2-167}
+\begin{quote}
+\textbf{In words.} At level 167 on the literal Brandt matrices: $B(4)-2I=B(2)^2-4I$.
+\end{quote}
+
+\inputleannode{thm:thesis-debruijnbudget-heightgram-possemidef}
+\begin{quote}
+\textbf{In words.} The height Gram $G_{m,n}=\langle T_mv,T_nv\rangle$ of a Hecke-self-adjoint positive definite inner product is positive semidefinite on every finite set of indices.
+\end{quote}
+
+\inputleannode{thm:thesis-debruijnbudget-heightgram-eigen-sq}
+\begin{quote}
+\textbf{In words.} On a simultaneous Hecke eigenline ($T_nv=\lambda(n)v$ on $s$) the height Gram form is one square: $\sum_{m,n\in s}g_mg_nG_{m,n}=\bigl(\sum_ng_n\lambda(n)\bigr)^2\langle v,v\rangle$.
+\end{quote}
+
+\inputleannode{thm:thesis-debruijnbudget-heightgram-photon-sq}
+\begin{quote}
+\textbf{In words.} On the photon the height Gram form is one square: $\sum_{m,n\in s}g_mg_nG_{m,n}(\mathbf 1)=\bigl(\sum_mg_m\sigma_1(m)\bigr)^2\langle\mathbf 1,\mathbf 1\rangle$ for $s$ of positive indices coprime to $N$.
+\end{quote}

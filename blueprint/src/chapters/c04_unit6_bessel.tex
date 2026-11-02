@@ -1,0 +1,77 @@
+\chapter{Unit 6: the Bessel kernel (Prove2me, FLT ArchBessel cluster)}
+The archimedean Bessel kernel $k_\nu(x)=\int_0^\infty e^{-x(t+t^{-1})/2}t^{\nu-1}\,dt=2K_\nu(x)$ and its analysis, generated from the Prove2me cluster \texttt{LanglandsTunnell.ArchBessel} (intake/raw/prove2me/bessel; plan dag/plans/2026-10-26\_unit6\_bessel.md). A separate component; candidates 5 and 6 of dag/plans/2026-10-26\_lean\_candidates.md.
+
+\inputleannode{thm:bessel-complex-integrableon-and-integral-ioi-cpow-mul-one-add-cpow-neg-eq-gamma-mul-gamma-div}
+\begin{quote}
+\textbf{In words.} For complex $a,b$ with $\operatorname{Re}a>0$, $\operatorname{Re}b>0$: $v\mapsto v^{a-1}(1+v)^{-(a+b)}$ is integrable on $(0,\infty)$ and $\int_0^\infty v^{a-1}(1+v)^{-(a+b)}\,dv=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ (the Beta integral of the second kind; complex powers are Mathlib's \texttt{cpow} of the real coercions).
+\end{quote}
+
+\inputleannode{thm:bessel-complex-integrable-and-integral-prod-ioi-exp-neg-add-mul-cpow-mul-cpow-mul-add-cpow-neg}
+\begin{quote}
+\textbf{In words.} For complex $\alpha,\beta,\gamma$ with $\operatorname{Re}\alpha>0$, $\operatorname{Re}\beta>0$, $\operatorname{Re}(\alpha+\beta-\gamma)>0$: $(p_1,p_2)\mapsto e^{-(p_1+p_2)}p_1^{\alpha-1}p_2^{\beta-1}(p_1+p_2)^{-\gamma}$ is integrable for the product of Lebesgue measure restricted to $(0,\infty)$ with itself, and its integral is $\Gamma(\alpha+\beta-\gamma)\Gamma(\alpha)\Gamma(\beta)/\Gamma(\alpha+\beta)$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-besselkernel-eq-cpow-mul-integral-exp-neg-sub-sq-div}
+\begin{quote}
+\textbf{In words.} For complex $\nu$ and real $x>0$: $k_\nu(x)=(2/x)^\nu\int_0^\infty e^{-(\tau+x^2/(4\tau))}\tau^{\nu-1}\,d\tau$, where $k_\nu(x)=\int_0^\infty e^{-x(t+t^{-1})/2}t^{\nu-1}\,dt$ is \texttt{besselKernel} ($=2K_\nu(x)$). The substitution $\tau=xt/2$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-integrableon-exp-neg-mul-add-inv-mul-cpow}
+\begin{quote}
+\textbf{In words.} For every complex $\nu$ and real $x>0$, the integrand of \texttt{besselKernel}, $t\mapsto e^{-x(t+t^{-1})/2}t^{\nu-1}$, is integrable on $(0,\infty)$; so for $x>0$ the Bochner integral defining $k_\nu(x)$ is a genuine integral.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-mellin-besselkernel-eq-mul-gamma-mul-gamma}
+\begin{quote}
+\textbf{In words.} For complex $\nu,s$ with $|\operatorname{Re}\nu|<\operatorname{Re}s$: $x\mapsto k_\nu(x)$ is Mellin-convergent at $s$ (Mathlib's \texttt{MellinConvergent}) and its Mellin transform is $\int_0^\infty x^{s-1}k_\nu(x)\,dx=2^{s-1}\Gamma((s+\nu)/2)\Gamma((s-\nu)/2)$. With $\nu=s'-1$, $x=2X$ this is the Mellin side of the identity $\int_0^\infty u^{s'-2}e^{-X(u+1/u)}du=k_{s'-1}(2X)$, which holds by the definition of $k$.
+\end{quote}
+
+\inputleannode{thm:bessel-mellinconvergent-and-mellin-ofreal-pos-rpow-mul-exp-neg-mul-sq-add-inv-sq}
+\begin{quote}
+\textbf{In words.} For real $b>0$ and real $N$, the real function $w\mapsto w^N e^{-b(w^2+w^{-2})}$ (coerced to $\mathbb C$; $w^N$ is \texttt{Real.rpow}) is Mellin-convergent at every complex $s$, and at every real point $x$ its Mellin transform equals a strictly positive real number $r$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-eq-mul-cpow-mul-besselkernel-of-continuouson-of-mellin-eq-mul-gammar-mul-gammar}
+\begin{quote}
+\textbf{In words.} Mellin uniqueness for the archimedean $\Gamma_{\mathbb R}\Gamma_{\mathbb R}$ factor. Let $f:\mathbb R\to\mathbb C$ be continuous on $(0,\infty)$, $A,p,q\in\mathbb C$, $\sigma_0\in\mathbb R$, and suppose that for every $s$ with $\operatorname{Re}s>\sigma_0$, $f$ is Mellin-convergent at $s$ and $\mathcal Mf(s)=A\,\Gamma_{\mathbb R}(s+p)\Gamma_{\mathbb R}(s+q)$ (Mathlib's \texttt{Complex.GammaR}, $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$). Then for every $t>0$: $f(t)=2A\,t^{(p+q)/2}\,k_{(p-q)/2}(2\pi t)$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-exists-besselkernel-ne-zero}
+\begin{quote}
+\textbf{In words.} For every complex $\nu$ there is $x>0$ with $k_\nu(x)\neq0$ (the kernel is not identically zero on $(0,\infty)$, for any index).
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-hasderivat-besselkernel}
+\begin{quote}
+\textbf{In words.} For complex $\nu$ and real $x>0$, $y\mapsto k_\nu(y)$ (real variable, complex values) has derivative $-(k_{\nu-1}(x)+k_{\nu+1}(x))/2$ at $x$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-mellin-besselkernel-mul-besselkernel-eq}
+\begin{quote}
+\textbf{In words.} For complex $\mu,\nu,s$ with $|\operatorname{Re}\mu|+|\operatorname{Re}\nu|<\operatorname{Re}s$: $x\mapsto k_\mu(x)k_\nu(x)$ is Mellin-convergent at $s$ and its Mellin transform is $2^{s-1}\Gamma(\tfrac{s+\mu+\nu}2)\Gamma(\tfrac{s+\mu-\nu}2)\Gamma(\tfrac{s-\mu+\nu}2)\Gamma(\tfrac{s-\mu-\nu}2)/\Gamma(s)$ (the archimedean Rankin--Selberg integral).
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-mul-besselkernel-eq-mul-sub}
+\begin{quote}
+\textbf{In words.} The index recurrence: for complex $\nu$ and real $x>0$, $\nu\,k_\nu(x)=\tfrac x2\,(k_{\nu+1}(x)-k_{\nu-1}(x))$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-hasderivat-besselkernel-and-hasderivat-deriv-besselkernel}
+\begin{quote}
+\textbf{In words.} For complex $\nu$ and real $x>0$: $k_\nu'(x)=-k_{\nu+1}(x)+(\nu/x)k_\nu(x)$, and the function $y\mapsto k_\nu'(y)$ (Mathlib's \texttt{deriv}) has derivative $(1+\nu^2/x^2)k_\nu(x)-k_\nu'(x)/x$ at $x$; that is, $k_\nu$ solves the modified Bessel equation $x^2k''+xk'-(x^2+\nu^2)k=0$ on $(0,\infty)$.
+\end{quote}
+
+\inputleannode{thm:bessel-rankinselberg-exists-entire-apply-zero-eq-zero-mul-gamma-mul-mellin-besselprofile-eq-one}
+\begin{quote}
+\textbf{In words.} For real $C>0$, a natural number $a\ge1$ and complex $\nu$ with ($a=1\Rightarrow\operatorname{Re}\nu=0$ or $\operatorname{Im}\nu=0$): there is an entire $H:\mathbb C\to\mathbb C$ with $H(0)=0$ such that for every $s$ with $1-a+2|\operatorname{Re}\nu|<\operatorname{Re}s$ and $\operatorname{Re}s>0$, $H(s)\cdot\tfrac12\pi^{-s}\Gamma(s)\int_{\mathbb R}C|y|^a|k_\nu(2\pi|y|)|^2\,|y|^{s-2}\,dy=1$ (the integral over the whole real line, the integrand real and coerced). So the archimedean Rankin--Selberg factor of the Bessel profile $y\mapsto C|y|^a|k_\nu(2\pi|y|)|^2$ has an entire inverse on that half-plane, vanishing at $0$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-eq-mul-besselkernel-of-sub-eq-mul-besselkernel}
+\begin{quote}
+\textbf{In words.} Let $\nu,\mu,c,C_0,C_1\in\mathbb C$ and $P,Q:\mathbb R\to\mathbb C$ be differentiable on $(0,\infty)$ with differentiable derivatives there, solving the Whittaker-type equations $y^2P''+(\tfrac14-\nu^2+2\pi cy-4\pi^2y^2)P=0$ and $y^2Q''+(\tfrac14-\nu^2-2\pi cy-4\pi^2y^2)Q=0$ for $y>0$. If $C_0,C_1\neq0$ and for $y>0$, $P(y)+Q(y)=C_0\,y\,k_\mu(2\pi y)$ and $P(y)-Q(y)=C_1\,y\,k_{\mu+1}(2\pi y)$, then $(\mu+\tfrac12)^2=\nu^2$.
+\end{quote}
+
+\inputleannode{thm:bessel-archbessel-sq-eq-sq-of-whittakerode-pair-of-add-mul-eq-mul-cpow-mul-besselkernel}
+\begin{quote}
+\textbf{In words.} Same equations for $P,Q$ (differentiable on $(0,\infty)$ with differentiable derivatives, parameters $\nu,c$). If $C\neq0$, $a=\tfrac12$ or $a=\tfrac32$, and for some $\varepsilon,\mu\in\mathbb C$ and all $y>0$, $P(y)+\varepsilon Q(y)=C\,y^a\,k_\mu(2\pi y)$ (complex power), then $\mu^2=\nu^2$.
+\end{quote}

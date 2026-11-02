@@ -1,0 +1,71 @@
+\chapter{P\'olya's identity $H(0,\cdot)=\Xi/4$, the heat flow and its bridges (2026-11-01)}
+From intake/raw/plans\_2026-11-01/polya (unit 26; Tom: ``seal it and bridge it'', ``h\_zero feel like a big deal''), assembled from doors/door3 and doors/hzero. One Gaussian $e^{-\pi x^2}$ summed over $\mathbb Z$ is the theta function $\theta(t)=\sum_n e^{-\pi n^2t}$; under the dilation flow $x\mapsto e^ux$ ($t=e^{2u}$, the throat's flow, whose Mellin side is the archimedean Gamma factor $\pi^{-s/2}\Gamma(s/2)$) the twice-differentiated theta function is P\'olya's kernel $\Phi(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$, even by $\theta(1/t)=\sqrt t\,\theta(t)$, and its cosine transform is Riemann's $\Xi(z)=\xi(\tfrac12+iz)$: $\int_0^\infty\Phi(u)\cos(zu)\,du=\tfrac14\Xi(z)$. With the de Bruijn--Newman flow $H(t,z)=\int_0^\infty e^{tu^2}\Phi(u)\cos(zu)\,du$ entire and jointly continuous, real-rooted times accumulating at $0$ give Mathlib's Riemann Hypothesis; the Taylor coefficients of $\Xi$ at $0$ are the moments of $\Phi$. Not done here: the real-rootedness itself ($\Lambda\le0$, which is RH-strength).
+
+P\'olya's identity expresses the entire function $\Xi(z)=\xi(\tfrac12+iz)$ as a cosine transform: $H(0,z)=\Xi(z)/4$. Here $\Phi(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$ is an even kernel, $H(t,z)=\int_{u>0}e^{tu^2}\Phi(u)\cos(zu)\,du$ is the de Bruijn--Newman heat flow, and \texttt{RealRooted t} says all zeros of $H(t,\cdot)$ are real. The identity ties the theta function (the Gaussian summed over $\mathbb Z$), the dilation flow of the throat (unit 25) and the archimedean Gamma factor. The step that is \emph{not} proved here is that $H(t,\cdot)$ is real-rooted for $t$ near $0$ ($\Lambda\le0$); that statement is RH-strength.
+
+\inputleannode{thm:thesis-polya-h-zero}
+\begin{quote}
+\textbf{In words.} P\'olya's identity: for every complex $z$, $H(0,z)=\int_0^\infty\Phi(u)\cos(zu)\,du=\tfrac14\,\Xi(z)$, where $\Xi(z)=\xi(\tfrac12+iz)$ and $\Phi(u)=\sum_{n\ge1}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$.
+\par \textbf{Sketch.} Put $t=e^{2u}$ in the theta function $\theta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t}$, for which $\theta(1/t)=\sqrt t\,\theta(t)$ (Gaussian is its own Fourier transform, Poisson). Two derivatives in $u$ give $\Phi$, which is even because of that functional equation (\texttt{polya\_even}). The Mellin transform of $e^{-\pi n^2e^{2u}}$ is $\pi^{-s}\Gamma(s)n^{-2s}$; summing over $n$ gives $\zeta$, and the Gamma recursion cancels the polynomial factor of $\xi=\tfrac12s(s-1)\Lambda(s)$. So $\int_{\mathbb R}\Phi(w)e^{(\rho-1/2)w}dw=\tfrac12\xi(\rho)$ for $\operatorname{Re}\rho>1$, i.e. $H(0,z)=\tfrac14\Xi(z)$ on $\operatorname{Im}z<-\tfrac12$ after folding the two half-lines by evenness. Both sides are entire, so the identity extends to all $z$ (identity theorem).
+\end{quote}
+
+\inputleannode{thm:thesis-polya-xiline-eq-xi}
+\begin{quote}
+\textbf{In words.} $\Xi(z)=\xi(\tfrac12+iz)$ for the frozen entire $\xi$ (unit 11).
+\par \textbf{Sketch.} Definition: $\Xi(z):=\xi(\tfrac12+iz)$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-xiline-eq-completed}
+\begin{quote}
+\textbf{In words.} For $z^2+\tfrac14\ne0$, $\Xi(z)=-\tfrac12(z^2+\tfrac14)\,\Lambda(\tfrac12+iz)$, with $\Lambda$ Mathlib's completed Riemann zeta function.
+\par \textbf{Sketch.} The sealed \texttt{xi\_eq\_completed} at $s=\tfrac12+iz$, where $s(s-1)=-(z^2+\tfrac14)$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-xiline-neg}
+\begin{quote}
+\textbf{In words.} $\Xi$ is even: $\Xi(-z)=\Xi(z)$ (the reflection $\xi(1-s)=\xi(s)$ on the critical line).
+\par \textbf{Sketch.} The functional equation $\xi(1-s)=\xi(s)$ at $s=\tfrac12+iz$ reads $\Xi(-z)=\Xi(z)$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-iteratedderiv-xiline-even}
+\begin{quote}
+\textbf{In words.} The moment identity: $\Xi^{(2n)}(0)=4(-1)^n\int_0^\infty u^{2n}\Phi(u)\,du$ for every $n\ge0$.
+\par \textbf{Sketch.} Differentiate $H(0,z)=\int_{u>0}\Phi(u)\cos(zu)\,du$ under the integral sign $2n$ times (majorant $\lvert\Phi(u)\rvert u^k\le Ck!e^{9u/2+u-\pi e^{2u}}$), using $\cos^{(2n)}(0)=(-1)^n$ and $H(0,\cdot)=\Xi/4$ (\texttt{H\_zero}).
+\par \textbf{Numbers.} At $n=0$ this is $\xi(\tfrac12)=4\int_{u>0}\Phi(u)\,du$. In general $\Xi^{(2n)}(0)=4(-1)^n\int_0^\infty u^{2n}\Phi(u)\,du$: the even Taylor coefficients of $\Xi$ at $0$ are the moments of P\'olya's kernel (the moment identity, the start of the Jensen/Tur\'an route).
+\end{quote}
+
+\inputleannode{thm:thesis-polya-iteratedderiv-xiline-odd}
+\begin{quote}
+\textbf{In words.} The odd derivatives of $\Xi$ vanish at $0$: $\Xi^{(2n+1)}(0)=0$.
+\par \textbf{Sketch.} The same differentiation with odd order gives $\sin(0)=0$ in the integrand, hence $\Xi^{(2n+1)}(0)=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-h-differentiable}
+\begin{quote}
+\textbf{In words.} For every real $t$, the de Bruijn--Newman function $z\mapsto H(t,z)=\int_0^\infty e^{tu^2}\Phi(u)\cos(zu)\,du$ is entire.
+\par \textbf{Sketch.} Differentiation under the integral sign: the integrand is entire in $z$ and dominated by $e^{tu^2}|\Phi(u)|\cosh(|\operatorname{Im}z|u)$, which is integrable because of the double-exponential decay of $\Phi$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-h-jointcontinuous}
+\begin{quote}
+\textbf{In words.} $(t,z)\mapsto H(t,z)$ is jointly continuous on $\mathbb R\times\mathbb C$.
+\par \textbf{Sketch.} The same domination, locally uniform in $(t,z)$, gives joint continuity by dominated convergence.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-tendstolocallyuniformly-h}
+\begin{quote}
+\textbf{In words.} If $t_k\to0$ then $H(t_k,\cdot)\to H(0,\cdot)$ locally uniformly on $\mathbb C$.
+\par \textbf{Sketch.} Joint continuity in $(t,z)$ gives locally uniform convergence as $t_k\to0$.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-rh-of-realrooted-near-zero}
+\begin{quote}
+\textbf{In words.} If for every $\varepsilon>0$ there is $t\in[0,\varepsilon)$ such that $H(t,\cdot)$ has only real zeros, then Mathlib's Riemann Hypothesis holds.
+\par \textbf{Sketch.} Let $t_k\to0$ with $H(t_k,\cdot)$ real-rooted. By joint continuity $H(t_k,\cdot)\to H(0,\cdot)=\Xi/4$ locally uniformly (\texttt{tendstoLocallyUniformly\_H}). By Hurwitz's theorem every zero of the limit (which is not identically zero) is a limit of zeros of the $H(t_k,\cdot)$, hence real. So every zero of $\xi$ is $\tfrac12+iz$ with $z$ real, which is RH.
+\end{quote}
+
+\inputleannode{thm:thesis-polya-hzero-polya-even}
+\begin{quote}
+\textbf{In words.} P\'olya's kernel is even: $\Phi(-u)=\Phi(u)$ for every real $u$ (the theta transformation $\theta(1/t)=\sqrt t\,\theta(t)$ differentiated twice).
+\par \textbf{Sketch.} Differentiate the theta functional equation twice (\texttt{psiInv1\_eq}, \texttt{psiInv1\_deriv\_eq}) and combine with the algebraic bridge \texttt{phi\_eq\_psiD}.
+\end{quote}

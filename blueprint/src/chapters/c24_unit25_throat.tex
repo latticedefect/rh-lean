@@ -1,0 +1,64 @@
+\chapter{The archimedean throat and its $n$-dimensional extension (2026-11-01)}
+From intake/raw/plans\_2026-11-01/throat (unit 25; Tom: ``yeah you need to move that from unit 24'', ``now make the blackhole myers perry higher dimensions'', ``yeah prove that now''). The thesis's archimedean Lemma A in the real $L^2(\mathbb R)$ pairing: the Gaussian state $\xi(u)=2^{1/4}e^{-\pi u^2}$ is a unit vector, the dilation flow $(U_xf)(u)=e^{x/2}f(e^xu)$ is a unitary one-parameter group, and $\langle U_a\xi,U_b\xi\rangle=1/\sqrt{\cosh(a-b)}$ (the throat identity), so $x\mapsto1/\sqrt{\cosh x}$ is positive-definite. In dimension $n$ (Myers--Perry) the product state $\xi_n=\prod_i\xi(u_i)$ under the coordinatewise dilation $e^{nx/2}f(e^xu)$ gives $\langle U_a\xi_n,U_b\xi_n\rangle=\mathrm{sech}(a-b)^{n/2}$, again positive-definite. Not done here: the spectral side, that $1/\sqrt{\cosh}$ is the Fourier transform of $(2\pi)^{-3/2}|\Gamma(\tfrac14+\tfrac{it}2)|^2$.
+
+The archimedean Lemma A in the real $L^2(\mathbb R)$ pairing $\langle f,g\rangle=\int fg$. Here \texttt{}throat'' means the identity $\langle\xi,U_x\xi\rangle=1/\sqrt{\cosh x}$ for the Gaussian state $\xi(u)=2^{1/4}e^{-\pi u^2}$ under the dilation flow $(U_xf)(u)=e^{x/2}f(e^xu)$ (not the measure $|\Gamma(\tfrac14+\tfrac{it}2)|^2$ of unit 12). Not proved here: that $1/\sqrt{\cosh}$ is the Fourier transform of $(2\pi)^{-3/2}|\Gamma(\tfrac14+\tfrac{it}2)|^2$.
+
+\inputleannode{thm:thesis-throat-throat-pair}
+\begin{quote}
+\textbf{In words.} For all real $a,b$, $\int_{\mathbb R} (U_a\xi)(u)\,(U_b\xi)(u)\,du=1/\sqrt{\cosh(a-b)}$, where $\xi(u)=2^{1/4}e^{-\pi u^2}$ is the Gaussian state and $(U_xf)(u)=e^{x/2}f(e^xu)$ the dilation flow.
+\par \textbf{Sketch.} By \texttt{dilate\_pairing} reduce to $a=0$, $b\mapsto b-a$. Then $\int\xi(u)\,e^{b/2}\xi(e^bu)\,du=\sqrt2\,e^{b/2}\int e^{-\pi(1+e^{2b})u^2}du=\sqrt2\,e^{b/2}/\sqrt{1+e^{2b}}=\sqrt2/\sqrt{e^{-b}+e^{b}}=1/\sqrt{\cosh b}$ (Gaussian integral).
+\end{quote}
+
+\inputleannode{thm:thesis-throat-throat}
+\begin{quote}
+\textbf{In words.} The throat identity: for every real $x$, $\langle\xi,U_x\xi\rangle=\int_{\mathbb R}\xi(u)\,(U_x\xi)(u)\,du=1/\sqrt{\cosh x}$.
+\par \textbf{Sketch.} The case $a=0$, $b=x$ of \texttt{throat\_pair} (cosh is even).
+\end{quote}
+
+\inputleannode{thm:thesis-throat-xi-normalized}
+\begin{quote}
+\textbf{In words.} The Gaussian state is a unit vector: $\int_{\mathbb R}\xi(u)^2\,du=1$.
+\par \textbf{Sketch.} $\xi(u)^2=\sqrt2\,e^{-2\pi u^2}$ and $\int e^{-2\pi u^2}du=1/\sqrt2$ (Gaussian integral).
+\end{quote}
+
+\inputleannode{thm:thesis-throat-dilate-pairing}
+\begin{quote}
+\textbf{In words.} The dilation $U_x$ preserves the real $L^2$ pairing: $\int (U_xf)(u)(U_xg)(u)\,du=\int f(u)g(u)\,du$ for all $f,g:\mathbb R\to\mathbb R$.
+\par \textbf{Sketch.} Substitute $v=e^xu$ (Jacobian $e^x$) in $\int e^{x/2}f(e^xu)\,e^{x/2}g(e^xu)\,du$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-dilate-add}
+\begin{quote}
+\textbf{In words.} The dilation flow is a one-parameter group: $U_x(U_yf)=U_{x+y}f$.
+\par \textbf{Sketch.} $e^{x/2}e^{y/2}f(e^xe^yu)=e^{(x+y)/2}f(e^{x+y}u)$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-throat-posdef}
+\begin{quote}
+\textbf{In words.} Lemma A: $x\mapsto 1/\sqrt{\cosh x}$ is positive-definite, $\sum_{i,j}c_ic_j/\sqrt{\cosh(x_i-x_j)}\ge0$ for all finite real families $c,x$.
+\par \textbf{Sketch.} $\sum_{ij}c_ic_j/\sqrt{\cosh(x_i-x_j)}=\int(\sum_ic_iU_{x_i}\xi)^2\ge0$ by \texttt{throat\_pair}.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-throatn-pair}
+\begin{quote}
+\textbf{In words.} The $n$-dimensional throat: with $U_a\xi_n(u)=\prod_i (U_a\xi)(u_i)$ on $\mathbb R^n$ (\texttt{dilateN}), $\int_{\mathbb R^n}(U_a\xi_n)(U_b\xi_n)=(1/\sqrt{\cosh(a-b)})^n$.
+\par \textbf{Sketch.} Fubini on $\mathbb R^n$: the integral of a product of functions of single coordinates is the product of the one-dimensional integrals, each equal to $1/\sqrt{\cosh(a-b)}$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-throatn}
+\begin{quote}
+\textbf{In words.} $\langle\xi_n,U_x\xi_n\rangle=\int_{\mathbb R^n}(U_0\xi_n)(U_x\xi_n)=(1/\sqrt{\cosh x})^n=\mathrm{sech}(x)^{n/2}$.
+\par \textbf{Sketch.} The case $a=0$ of \texttt{throatN\_pair}.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-dilaten-eq}
+\begin{quote}
+\textbf{In words.} The product state is the $n$-dimensional dilation of the $n$-dimensional Gaussian: \texttt{dilateN n x u} $=e^{nx/2}\prod_i\xi(e^xu_i)$.
+\par \textbf{Sketch.} Unfold the product over coordinates: each factor contributes $e^{x/2}\xi(e^xu_i)$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-throatn-posdef}
+\begin{quote}
+\textbf{In words.} Lemma A in dimension $n$: $x\mapsto(1/\sqrt{\cosh x})^n$ is positive-definite, $\sum_{i,j}c_ic_j(1/\sqrt{\cosh(x_i-x_j)})^n\ge0$.
+\par \textbf{Sketch.} The same square-integral argument in dimension $n$.
+\end{quote}

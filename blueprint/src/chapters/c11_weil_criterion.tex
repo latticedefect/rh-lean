@@ -1,0 +1,64 @@
+\chapter{The thesis's Weil criterion on windows, and the window-form doors}
+From the intake copy of the thesis tree (lean\_rh\_final, the 50-module closure of RiemannHypothesis.TheSwing compiled at the pin with its recorded source patches; namespace RiemannHypothesis renamed RH.Thesis; unit 11) and dag/plans/2026-10-30\_window\_doors.md \S1--\S2. The thesis's truncated Weil form $W_x$ on windows is non-negative at every level exactly when every zero of $\zeta$ in the open strip lies on the line (the thesis's RH, not Mathlib's \texttt{RiemannHypothesis}); the doors turn a representation of $W_x$ as a square, a Krein difference, a photon-corrected square or a golden fold into the leaf $\zeta(s)\neq0$ for $\operatorname{Re}s>1/2$.
+
+Reading guide. Write $W_x(g)=2M_0(g)^2+\frac1\pi\int_0^\infty\hat g(\tau)^2k(\tau)\,d\tau-2\sum_{n\le x}\Lambda(n)n^{-1/2}A_g(\log n)$ for the truncated Weil form on a window $g$ of level $x$ (an even smooth function supported in $[-\tfrac12\log x,\tfrac12\log x]$), where $M_0(g)=\int g(w)e^{-w/2}\,dw$ is the pole moment (the \texttt{}photon''), $A_g$ is the autocorrelation and $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is the archimedean kernel. The thesis's RH (every zero in the open strip lies on the line) is, by the explicit formula, equivalent to $W_x\ge0$ on all windows at all levels.
+
+\inputleannode{thm:thesis-weil-criterion-windows-proved}
+\begin{quote}
+\textbf{In words.} The thesis's stability statement implies its RH: if the truncated Weil form $W_x(g)=2M_0(g)^2+\frac1\pi\int_0^\infty \hat g(\tau)^2k(\tau)\,d\tau-2\sum_{n\le x}\Lambda(n)n^{-1/2}A_g(\log n)$ is $\ge 0$ for every level $x>1$ and every window $g$ at level $x$ (an even smooth $g$ supported in $|w|\le(\log x)/2$), then every zero $s$ of $\zeta$ with $0<\operatorname{Re}s<1$ has $\operatorname{Re}s=1/2$.
+\par \textbf{Sketch.} Contrapositive. From an off-line zero $\rho_0$ the thesis tree builds a window by dressing a bump with the annihilator operator (\texttt{annihilatorOp}: a composition of quartic factors $\partial^4-2\operatorname{Re}r\,\partial^2+|r|^2$, one per root $r$), and the explicit formula then makes $W_x$ negative on that window, contradicting Stability. This node is imported from the thesis tree; the explicit formula on windows is proved there.
+\end{quote}
+
+\inputleannode{thm:thesis-theswing-stability-of-rh}
+\begin{quote}
+\textbf{In words.} The converse direction: the thesis's RH (\texttt{RH.Thesis.RiemannHypothesis}: every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$; not Mathlib's \texttt{RiemannHypothesis}) implies $W_x(g)\ge 0$ for every level $x>1$ and every window $g$ at level $x$.
+\par \textbf{Sketch.} Use the explicit formula: $W_x(g)$ equals a sum over the zeros of $\xi$ of the Fourier-side test value at each zero. If all zeros are on the critical line, every term is the square of a real cosine transform with a nonnegative weight, so $W_x(g)\ge0$.
+\end{quote}
+
+\inputleannode{thm:thesis-theswing-stability-iff-rh}
+\begin{quote}
+\textbf{In words.} Window positivity is exactly the thesis's RH: $W_x(g)\ge0$ for all $x>1$ and all windows $g$ at level $x$ if and only if every zero of $\zeta$ in the open strip $0<\operatorname{Re}s<1$ has real part $1/2$ (\texttt{RH.Thesis.RiemannHypothesis}).
+\par \textbf{Sketch.} Combine the two directions just stated: the knife (Stability implies RH) and the explicit formula (RH implies Stability). No hypothesis is added; neither direction is a citation.
+\end{quote}
+
+\inputleannode{thm:rh-window-leaf-of-thesisrh}
+\begin{quote}
+\textbf{In words.} The thesis's RH (every zero of $\zeta$ in the open strip has real part $1/2$) gives the leaf's statement: $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Take a zero with $\operatorname{Re}s>1/2$. If $\operatorname{Re}s<1$ it lies in the open strip, so the thesis's RH gives $\operatorname{Re}s=1/2$, a contradiction. If $\operatorname{Re}s\ge1$ Mathlib's non-vanishing of $\zeta$ on $\operatorname{Re}s\ge1$ applies.
+\end{quote}
+
+\inputleannode{thm:rh-window-windowpositivity-of-rh}
+\begin{quote}
+\textbf{In words.} Tightness: the thesis's RH (every zero of $\zeta$ in the open strip has real part $1/2$) implies $W_x(g)\ge0$ for every level $x>1$ and every window $g$ at level $x$.
+\par \textbf{Sketch.} This is \texttt{stability\_of\_rh} read through the reduction, so the doors below are exactly tight: their hypothesis is no weaker than RH.
+\end{quote}
+
+\inputleannode{thm:rh-window-zeta-ne-zero-of-definite-double}
+\begin{quote}
+\textbf{In words.} Definite double: if there are a real inner-product space $H$ and maps $V_x$ from functions to $H$ with $W_x(g)=\|V_x g\|^2$ for every level $x>1$ and every window $g$ at level $x$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} If $W_x(g)=\lVert V_xg\rVert^2$ then $W_x\ge0$ on every window, so Stability holds, so the thesis's RH holds (\texttt{stability\_iff\_rh}), so the leaf holds (\texttt{leaf\_of\_thesisRH}).
+\end{quote}
+
+\inputleannode{thm:rh-window-zeta-ne-zero-of-square-plus-nonneg}
+\begin{quote}
+\textbf{In words.} Square plus a non-negative remainder: if $W_x(g)=\|V_x g\|^2+R_x(g)$ with $V_x$ into a real inner-product space and $R_x(g)\ge0$, for every level $x>1$ and every window $g$ at level $x$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} The same chain: a square plus a nonnegative remainder is nonnegative.
+\end{quote}
+
+\inputleannode{thm:rh-window-zeta-ne-zero-of-krein-double}
+\begin{quote}
+\textbf{In words.} Krein double: if $W_x(g)=\|A_x g\|^2-\|K_x(A_x g)\|^2$ for every level $x>1$ and window $g$, with $A_x$ into a real inner-product space $H_+$ and $K_x:H_+\to H_-$ a contraction ($\|K_x v\|\le\|v\|$ for $x>1$), then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} $W_x(g)=\lVert Ag\rVert^2-\lVert K(Ag)\rVert^2\ge\lVert Ag\rVert^2(1-1)\ge0$ because $K$ is a contraction; then the same chain.
+\end{quote}
+
+\inputleannode{thm:rh-window-zeta-ne-zero-of-photon-double}
+\begin{quote}
+\textbf{In words.} Photon double (one negative square): if $W_x(g)=\|A_x g\|^2-\langle u_x,A_x g\rangle^2$ for every level $x>1$ and window $g$, with $A_x$ into a real inner-product space and $\|u_x\|\le1$ for $x>1$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} $W_x(g)=\lVert Ag\rVert^2-\langle u,Ag\rangle^2\ge0$ by Cauchy--Schwarz since $\lVert u\rVert\le1$; then the same chain. This is the Pontryagin $\Pi_1$ shape: one negative square, the photon.
+\end{quote}
+
+\inputleannode{thm:rh-window-zeta-ne-zero-of-golden-fold}
+\begin{quote}
+\textbf{In words.} Golden fold: if $W_x(g)=\|A_x g\|^2-\|K_x(A_x g)\|^2$ for every level $x>1$ and window $g$, with $\|K_x v\|\le\varphi^{-1}\|v\|$ ($\varphi$ the golden ratio) for $x>1$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} $W_x(g)\ge(1-\varphi^{-2})\lVert Ag\rVert^2\ge0$ because the negative part is contracted by $\varphi^{-1}$; then the same chain. The hypotheses are hypotheses: no such $A,K$ is constructed anywhere in the DAG.
+\end{quote}

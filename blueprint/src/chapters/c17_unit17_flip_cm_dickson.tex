@@ -1,0 +1,444 @@
+\chapter{The flip, the CM orders and Dickson (2026-11-01)}
+From intake/raw/plans\_2026-10-31/ricci and cfsg (unit 17): a self-adjoint involution makes fixed and odd vectors orthogonal, instantiated on the sealed Brandt tower (no odd mass at a flip-fixed class; the Born--Gross amplitude split by parity); the golden pair's share of the 137 remainder and the remainder as a log-derivative with the Atkin--Lehner log-ratio; the pendant discriminants; the two CM maximal orders as FLT orders, normalised by the flip element, whose norm-$p$ ideal is the principal ideal $j\Lambda$ and whose diagonal idele is a Hecke neighbour of the class $[1]$; the Born--height construction, which is exactly RH-strength; and Dickson's classification of the subgroups of $\mathrm{PSL}_2(\mathbb F_q)$ (Huppert II.8.27, CFSG port) with its prime-field corollaries, $\mathrm{PSL}_2(\mathbb F_5)\cong A_5$, $\mathrm{GL}_2(\mathbb F_2)\cong S_3$, the faithful action on the projective line, and the mod-$\ell$ Galois image of an elliptic curve in a chosen basis of $E[\ell]$.
+
+Reading guide. Three finite or algebraic facts feed the Born--Gross picture: (i) a self-adjoint involution makes its fixed and odd vectors orthogonal; (ii) the two explicit CM maximal orders $\Lambda_0,\Lambda_1$ in the definite algebras $(-3,-p)_{\mathbb Q}$, $p=3k+2$ and $(-1,-p)_{\mathbb Q}$, $p=4k+3$ are normalised by an explicit element $j$ of reduced norm $p$, whose diagonal idele is a Hecke neighbour of the class $[1]$; (iii) Dickson's classification of subgroups of $\mathrm{PSL}_2(\mathbb F_q)$ and the Galois-image corollaries. Most nodes are routine lattice or group-theory lemmas; the sketches below cover the ones that carry an idea.
+
+\inputleannode{thm:thesis-ricci-inner-fixed-odd}
+\begin{quote}
+\textbf{In words.} For a $\Bbbk$-linear map $W$ of an inner product space over $\Bbbk\in\{\mathbb R,\mathbb C\}$ with $\langle Wx,y\rangle=\langle x,Wy\rangle$ for all $x,y$: if $Wx=x$ and $Wu=-u$ then $\langle x,u\rangle=0$.
+\par \textbf{Sketch.} $\langle x,u\rangle=\langle Wx,u\rangle=\langle x,Wu\rangle=-\langle x,u\rangle$, hence $0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-born-fixed-odd}
+\begin{quote}
+\textbf{In words.} Same hypotheses ($W$ self-adjoint, $Wx=x$, $Wu=-u$): $\|\langle x,u\rangle\|^2=0$.
+\par \textbf{Sketch.} The previous identity gives $\langle x,u\rangle=0$, hence $|\langle x,u\rangle|^2=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-odd-preserved}
+\begin{quote}
+\textbf{In words.} If linear maps $W,U$ commute ($W\circ U=U\circ W$) and $Wu=-u$, then $W(Uu)=-Uu$.
+\par \textbf{Sketch.} $W(Uu)=U(Wu)=-Uu$ because $W$ and $U$ commute.
+\end{quote}
+
+\inputleannode{thm:rh-brandttower-ip-fixed-odd}
+\begin{quote}
+\textbf{In words.} On a Brandt tower $B$ at level $p$: if $T_p x=x$ and $T_p u=-u$ (matrix action on $\mathrm{Fin}\,H\to\mathbb C$) then the Eichler inner product $\mathrm{ip}(x,u)=0$.
+\par \textbf{Sketch.} Specialise \texttt{inner\_fixed\_odd} to the Brandt tower's inner product and the self-adjoint operator $T_p$.
+\end{quote}
+
+\inputleannode{thm:rh-brandttower-odd-vanishes-at-fixed}
+\begin{quote}
+\textbf{In words.} If the class indicator $e_v$ is fixed by $T_p$ ($T_p e_v=e_v$) and $T_p u=-u$, then $u(v)=0$.
+\par \textbf{Sketch.} If $T_p$ fixes the basis vector $e_v$ and $u$ is odd, then $\langle e_v,u\rangle=0$ by \texttt{ip\_fixed\_odd}; the pairing with $e_v$ is the mass of $v$ times $u_v$, and masses are positive, so $u_v=0$.
+\end{quote}
+
+\inputleannode{thm:rh-brandttower-photon-ip-odd}
+\begin{quote}
+\textbf{In words.} If $T_p u=-u$ then $\mathrm{ip}(\mathbb 1,u)=0$, where $\mathbb 1$ is the photon (constant) vector.
+\par \textbf{Sketch.} The photon (the all-ones vector) is fixed by $T_p$, so it is orthogonal to every odd vector.
+\end{quote}
+
+\inputleannode{thm:rh-brandttower-ip-odd-fixed}
+\begin{quote}
+\textbf{In words.} If $T_p x=-x$ and $T_p u=u$ then $\mathrm{ip}(x,u)=0$.
+\end{quote}
+
+\inputleannode{thm:rh-brandttower-amplitude-split}
+\begin{quote}
+\textbf{In words.} If $T_pP_e=P_e$ and $T_pP_o=-P_o$, then for every $f$: $T_pf=f$ implies $\mathrm{ip}(P_e+P_o,f)=\mathrm{ip}(P_e,f)$, and $T_pf=-f$ implies $\mathrm{ip}(P_e+P_o,f)=\mathrm{ip}(P_o,f)$.
+\par \textbf{Sketch.} Write $P=P_e+P_o$ with $T_pP_e=P_e$, $T_pP_o=-P_o$. For $f$ with $T_pf=\pm f$, orthogonality of fixed and odd vectors kills the pairing of $f$ with the part of opposite parity.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-golden-resolvent-share}
+\begin{quote}
+\textbf{In words.} For real $\beta$ with $\beta^2+\beta-1\ne0$: $\frac{-\varphi}{\beta+\varphi}+\frac{-\psi}{\beta+\psi}=\frac{2-\beta}{\beta^2+\beta-1}$, where $\varphi,\psi$ are the golden ratio and its conjugate.
+\par \textbf{Sketch.} The roots of $r^2+r-1$ are $-\varphi$ and $-\bar\varphi$ where $\bar\varphi$ is the golden conjugate. Use $\sum r/(\beta-r)=(\beta(r_1+r_2)-2r_1r_2)/(\beta^2-\beta(r_1+r_2)+r_1r_2)$ with $r_1+r_2=-1$, $r_1r_2=-1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-golden-pair-roots}
+\begin{quote}
+\textbf{In words.} $-\varphi$ and $-\psi$ are roots of $x^2+x-1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-golden-resolvent-share-neg}
+\begin{quote}
+\textbf{In words.} For real $\beta>2$: $\frac{2-\beta}{\beta^2+\beta-1}<0$.
+\par \textbf{Sketch.} For $\beta>2$ the numerator $2-\beta$ is negative and $\beta^2+\beta-1$ is positive.
+\end{quote}
+
+\inputleannode{thm:thesis-remainder-remainder-eq}
+\begin{quote}
+\textbf{In words.} For a finite multiset $s$ in a field $K$, $P=\prod_{a\in s}(X-a)$ and $\beta\in K$ with $\beta\ne a$ for all $a\in s$ and $P(\beta)\ne0$: $\beta P'(\beta)/P(\beta)-|s|=\sum_{a\in s}\frac{a}{\beta-a}=\mathrm{rem}(s,\beta)$.
+\par \textbf{Sketch.} With $P=\prod_{a\in s}(X-a)$, $P'(\beta)/P(\beta)=\sum_a1/(\beta-a)$, and $\beta/(\beta-a)-1=a/(\beta-a)$; subtract the cardinality.
+\end{quote}
+
+\inputleannode{thm:thesis-remainder-rem-add}
+\begin{quote}
+\textbf{In words.} $\mathrm{rem}(s+t,\beta)=\mathrm{rem}(s,\beta)+\mathrm{rem}(t,\beta)$ for multisets $s,t$ (no hypothesis on $\beta$; division by zero is $0$).
+\end{quote}
+
+\inputleannode{thm:thesis-remainder-atkinlehner-logratio}
+\begin{quote}
+\textbf{In words.} For multisets $s_+,s_-$ with $\beta$ distinct from all their elements and both profiles nonzero at $\beta$: $\beta Q'(\beta)/Q(\beta)-\beta P'(\beta)/P(\beta)=(|s_+|-|s_-|)+(\mathrm{rem}(s_+,\beta)-\mathrm{rem}(s_-,\beta))$, where $Q,P$ are the profiles of $s_+,s_-$.
+\par \textbf{Sketch.} Apply \texttt{remainder\_eq} to the two sectors and subtract; the cardinalities give $N_+-N_-$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-loop-disc}
+\begin{quote}
+\textbf{In words.} For an integer $t$ with $t^2<8$: $t^2-8\in\{-8,-7,-4\}$.
+\par \textbf{Sketch.} $t^2<8$ forces $t\in\{0,\pm1,\pm2\}$; the values of $t^2-8$ are $-8,-7,-4$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-deg4-disc}
+\begin{quote}
+\textbf{In words.} For an integer $t$ with $t^2<16$: $t^2-16\in\{-16,-15,-12,-7\}$.
+\par \textbf{Sketch.} $t^2<16$ forces $|t|\le3$; the values of $t^2-16$ are $-16,-15,-12,-7$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-disc-conductors}
+\begin{quote}
+\textbf{In words.} $-12=2^2\cdot(-3)$, $-16=2^2\cdot(-4)$, and no integer $f$ with $f^2>1$ has $f^2\mid15$.
+\par \textbf{Sketch.} Direct: $-12=2^2\cdot(-3)$, $-16=2^2\cdot(-4)$, and $15$ is squarefree, so $-15$ is fundamental.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-zero}
+\begin{quote}
+\textbf{In words.} $0\in O_0$ (the $\mathbb Z$-span of $e_0,\dots,e_3$ in $B_A(m)=(-3,-(3m+2))_{\mathbb Q}$).
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-add}
+\begin{quote}
+\textbf{In words.} $O_0$ is closed under addition.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-e0}
+\begin{quote}
+\textbf{In words.} $e_0\in O_0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-e1}
+\begin{quote}
+\textbf{In words.} $e_1\in O_0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-e2}
+\begin{quote}
+\textbf{In words.} $e_2\in O_0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo0-e3}
+\begin{quote}
+\textbf{In words.} $e_3\in O_0$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-mem-lam0}
+\begin{quote}
+\textbf{In words.} $x\in\Lambda_0(m)$ (the submodule $\mathrm{span}_{\mathbb Z}\{e_0,e_1,e_2,e_3\}$) iff $x$ is an integer combination of $e_0,\dots,e_3$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-isorder-lam0}
+\begin{quote}
+\textbf{In words.} $\Lambda_0(m)$ is an order of $B_A(m)$ in FLT's sense (contains $1$, closed under multiplication, spans over $\mathbb Q$, finitely generated), for every $m\in\mathbb Z$.
+\par \textbf{Sketch.} Check that the four generators of the lattice multiply into the lattice (a finite table of rational identities in the quaternion algebra) and that $1$ lies in it.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-ja-eq}
+\begin{quote}
+\textbf{In words.} $j_A=-e_0+2e_1+2e_2-3e_3$ in $B_A(m)$, where $j_A=j$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-ja-mem}
+\begin{quote}
+\textbf{In words.} $j_A$ is an integer combination of $e_0,\dots,e_3$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-ja-mem-lam0}
+\begin{quote}
+\textbf{In words.} $j_A\in\Lambda_0(m)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-zero}
+\begin{quote}
+\textbf{In words.} $0\in O_1$ (the $\mathbb Z$-span of $f_0,\dots,f_3$ in $B_B(m)=(-1,-(4m+3))_{\mathbb Q}$).
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-add}
+\begin{quote}
+\textbf{In words.} $O_1$ is closed under addition.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-f0}
+\begin{quote}
+\textbf{In words.} $f_0\in O_1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-f1}
+\begin{quote}
+\textbf{In words.} $f_1\in O_1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-f2}
+\begin{quote}
+\textbf{In words.} $f_2\in O_1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-memo1-f3}
+\begin{quote}
+\textbf{In words.} $f_3\in O_1$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-mem-lam1}
+\begin{quote}
+\textbf{In words.} $x\in\Lambda_1(m)=\mathrm{span}_{\mathbb Z}\{f_0,\dots,f_3\}$ iff $x$ is an integer combination of $f_0,\dots,f_3$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-isorder-lam1}
+\begin{quote}
+\textbf{In words.} $\Lambda_1(m)$ is an order of $B_B(m)$ in FLT's sense, for every $m\in\mathbb Z$.
+\par \textbf{Sketch.} The same check for the square order.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-jb-mem}
+\begin{quote}
+\textbf{In words.} $j_B=j$ is an integer combination of $f_0,\dots,f_3$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-jb-mem-lam1}
+\begin{quote}
+\textbf{In words.} $j_B\in\Lambda_1(m)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-ja-normalizes}
+\begin{quote}
+\textbf{In words.} $j_A$ normalises $O_0$: for every $x\in O_0$ there is $y\in O_0$ with $j_Ax=yj_A$, and there is $y\in O_0$ with $xj_A=j_Ay$.
+\par \textbf{Sketch.} Verify $j\Lambda_0\subseteq\Lambda_0j$ and $\Lambda_0j\subseteq j\Lambda_0$ on the four generators: each product has an explicit coordinate expression with integer coefficients.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-cmorders-jb-normalizes}
+\begin{quote}
+\textbf{In words.} $j_B$ normalises $O_1$: for every $x\in O_1$ there are $y,y'\in O_1$ with $j_Bx=yj_B$ and $xj_B=j_By'$.
+\par \textbf{Sketch.} The same for the square order and $j_B$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-mem-leftideal}
+\begin{quote}
+\textbf{In words.} For $\Lambda\subseteq(a,b)_{\mathbb Q}$ and $j$: $w\in j\Lambda$ iff $w=jx$ for some $x\in\Lambda$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-leftideal-le-normideal}
+\begin{quote}
+\textbf{In words.} If $\Lambda$ is an order, $j\in\Lambda$ and $\mathrm{nrd}(j)=p$, then $j\Lambda\subseteq\mathrm{normIdeal}(\Lambda,p)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-normideal-le-leftideal}
+\begin{quote}
+\textbf{In words.} If $\Lambda$ is an order, $j$ normalises $\Lambda$, and every $y\in\Lambda$ with $\mathrm{nrd}(y)\in p\mathbb Z$ lies in $j\Lambda$, then $\mathrm{normIdeal}(\Lambda,p)\subseteq j\Lambda$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-normideal-eq-leftideal}
+\begin{quote}
+\textbf{In words.} Under the hypotheses of both inclusions ($\Lambda$ an order, $j\in\Lambda$ normalising it, $\mathrm{nrd}(j)=p$, norm-divisible elements in $j\Lambda$): $\mathrm{normIdeal}(\Lambda,p)=j\Lambda$.
+\par \textbf{Sketch.} Given $j\in\Lambda$ normalising $\Lambda$ with reduced norm $p$, and every element of $\Lambda$ of norm divisible by $p$ lying in $\Lambda j$ (the hypothesis \texttt{hdiv}), FLT's norm-$p$ ideal equals the principal ideal $\Lambda j$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-normideal-lam0}
+\begin{quote}
+\textbf{In words.} For $m\in\mathbb Z$ and a prime $p\ne2$ with $p=3m+2$: FLT's $\mathrm{normIdeal}(\Lambda_0(m),p)=j_A\Lambda_0(m)$.
+\par \textbf{Sketch.} Apply the previous node to $j_A$ with the divisibility hypothesis checked on coordinates.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-normideal-lam1}
+\begin{quote}
+\textbf{In words.} For $m\in\mathbb Z$ and a prime $p=4m+3$: $\mathrm{normIdeal}(\Lambda_1(m),p)=j_B\Lambda_1(m)$.
+\par \textbf{Sketch.} The same for $j_B$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-exists-coordinates}
+\begin{quote}
+\textbf{In words.} For a $\mathbb Q$-vector space $D$ and a finitely generated $\mathbb Z$-submodule $\Lambda$ spanning $D$ over $\mathbb Q$, there are finitely many $\mathbb Q$-linear functionals $\varphi_i$ with $z\in\Lambda\iff\varphi_i(z)\in\mathbb Z$ for all $i$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-exists-int-of-forall-mem-adiccompletionintegers}
+\begin{quote}
+\textbf{In words.} A rational $q$ whose image in the finite adeles of $\mathbb Q$ is integral at every finite place is an integer.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-coord-mem-integers-of-mem-finiteadelebox}
+\begin{quote}
+\textbf{In words.} If a $\mathbb Q$-functional $\varphi$ on $D$ takes integer values on $\Lambda$ and $w\in\mathrm{finiteAdeleBox}(\Lambda)$, then the $v$-component of $(\varphi\otimes1)(w)$ is $v$-integral for every finite place $v$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-tmul-one-mem-finiteadelebox}
+\begin{quote}
+\textbf{In words.} If $z\in\Lambda$ then $z\otimes1\in\mathrm{finiteAdeleBox}(\Lambda)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-tmul-one-mem-finiteadelebox-iff}
+\begin{quote}
+\textbf{In words.} For an order $\Lambda$ of $(a,b)_{\mathbb Q}$: $z\otimes1\in\mathrm{finiteAdeleBox}(\Lambda)$ iff $z\in\Lambda$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-finiteidelediagonal-mem-primeheckeset}
+\begin{quote}
+\textbf{In words.} For an order $\Lambda$, $p\in\mathbb N$ and a unit $u$ with $u\in\Lambda$, $pu^{-1}\in\Lambda$, $u^{-1}\notin\Lambda$, $p^{-1}u\notin\Lambda$: the diagonal finite idele of $u$ lies in FLT's $\mathrm{primeHeckeSet}(\Lambda,p)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-nonempty-heckeincidence-of-mem}
+\begin{quote}
+\textbf{In words.} Under the same hypotheses on $u$: $\mathrm{HeckeIncidence}(\mathrm{Stab}(\Lambda),\mathrm{primeHeckeSet}(\Lambda,p),1,[1])$ is nonempty.
+\par \textbf{Sketch.} If a unit $u$ lies in $\Lambda$ with $pu^{-1}\in\Lambda$ (the four box conditions), then the diagonal idele of $u$ lies in \texttt{primeHeckeSet}, and the coset $[1\cdot h]=[1]$ gives a Hecke incidence from $[1]$ to itself.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-prime-dvd-two-of-half-eq}
+\begin{quote}
+\textbf{In words.} If $p$ is prime, $c\in\mathbb Z$, $\varepsilon=\pm1$ and $c/2=\varepsilon/p$ in $\mathbb Q$, then $p=2$.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-jaunit-hecke}
+\begin{quote}
+\textbf{In words.} For a prime $p\ne2$ with $p=3m+2$: $3m+2\ne0$, the diagonal idele of the unit $j_A$ lies in $\mathrm{primeHeckeSet}(\Lambda_0(m),p)$, and $\mathrm{HeckeIncidence}(\mathrm{Stab}(\Lambda_0),\mathrm{primeHeckeSet}(\Lambda_0,p),1,[1])$ is nonempty.
+\par \textbf{Sketch.} Instantiate with $u=j_A$ and check the box conditions on coordinates for $p=3m+2$ prime.
+\end{quote}
+
+\inputleannode{thm:thesis-ricci-fltatkinlehner-jbunit-hecke}
+\begin{quote}
+\textbf{In words.} For a prime $p=4m+3$: the same for $j_B$ and $\Lambda_1(m)$.
+\par \textbf{Sketch.} The same with $u=j_B$ and $p=4m+3$ prime.
+\end{quote}
+
+\inputleannode{thm:thesis-bornheight-riemannhypothesis-of-construction}
+\begin{quote}
+\textbf{In words.} A Born--height construction (a real inner product space and vector map $\mathrm{bornVec}$, a positive semidefinite bilinear height pairing with vector map $\mathrm{heightVec}$, and $\mathrm{weilForm}(x,g)=\|\mathrm{bornVec}\,x\,g\|^2+h(\mathrm{heightVec}\,x\,g,\mathrm{heightVec}\,x\,g)$ for every photon-free window $g$ of level $x>1$) implies Mathlib's \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} A Born--height construction supplies the data in the hub's photon-free positivity; apply \texttt{leaf\_iff\_photonFree}.
+\end{quote}
+
+\inputleannode{thm:thesis-bornheight-nonempty-construction-iff}
+\begin{quote}
+\textbf{In words.} A Born--height construction exists iff Mathlib's \texttt{RiemannHypothesis} holds.
+\par \textbf{Sketch.} Both directions go through photon-free positivity: a construction yields it, and conversely photon-free positivity (equivalently RH) lets one build the construction. This is why the Born--height approach is exactly RH-strength.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-s3-nonempty-mulequiv-perm-three-of-card-six}
+\begin{quote}
+\textbf{In words.} A finite group of order $6$ with two non-commuting elements is isomorphic to $S_3$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-s3-nonempty-gl2-mulequiv-perm3}
+\begin{quote}
+\textbf{In words.} $\mathrm{GL}_2(\mathbb F_2)\cong S_3$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-psl2line-permhom-apply}
+\begin{quote}
+\textbf{In words.} For a bijection $E:\mathrm{Fin}\,N\simeq\mathbb P^1(F)$ and $g\in\mathrm{PSL}_2(F)$: $E(\mathrm{permHom}_E(g)(i))=g\cdot E(i)$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-psl2line-permhom-injective}
+\begin{quote}
+\textbf{In words.} $\mathrm{permHom}_E:\mathrm{PSL}_2(F)\to S_N$ is injective (the action on the projective line is faithful).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-psl2line-psl2-equiv-closure}
+\begin{quote}
+\textbf{In words.} For finite $F$, $E:\mathrm{Fin}\,N\simeq\mathbb P^1(F)$, $a,b\in\mathrm{SL}_2(F)$ realised by permutations $p_a,p_b$ through $E$: if $P=\langle p_a,p_b\rangle$ has $|P|=|\mathrm{PSL}_2(F)|$ then $\mathrm{PSL}_2(F)\cong P$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-glauberman-dickson-huppert-ii-8-17-b-order-twelve-four-sylow-three}
+\begin{quote}
+\textbf{In words.} A finite group of order $12$ with four Sylow $3$-subgroups is isomorphic to $A_4$ (Huppert II.8.17(b)).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-glauberman-dickson-huppert-ii-8-17-c-order-twenty-four-four-sylow-three}
+\begin{quote}
+\textbf{In words.} A finite group of order $24$ with four Sylow $3$-subgroups and trivial centre is isomorphic to $S_4$ (Huppert II.8.17(c)).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-glauberman-dickson-huppert-ii-4-7-primitive-degree-six-order-sixty}
+\begin{quote}
+\textbf{In words.} A finite group of order $60$ acting faithfully and primitively on a set of $6$ points is isomorphic to $A_5$ (Huppert II.4.7, degree-six case).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-glauberman-dickson-huppert-ii-8-25-transitive-degree-six-order-sixty}
+\begin{quote}
+\textbf{In words.} A finite group of order $60$ acting faithfully and transitively on a set of $6$ points is isomorphic to $A_5$ (Huppert II.8.25).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-glauberman-dickson-huppert-ii-8-27-dickson-psl2-subgroup-classification}
+\begin{quote}
+\textbf{In words.} Dickson (Huppert II.8.27): for a finite field $F$ with $|F|=p^f$, $p$ prime, every subgroup $H\le\mathrm{PSL}_2(F)$ is elementary abelian $p$; or cyclic of order $z$ dividing $(q\mp1)/\gcd(q-1,2)$; or dihedral of order $2z$ with such $z$; or $\cong A_4$ (if $p\ne2$ or $f$ even); or $\cong S_4$ (if $16\mid p^{2f}-1$); or $\cong A_5$ (if $p=5$ or $5\mid p^{2f}-1$); or a semidirect product $N\rtimes C$ with $N$ normal elementary abelian of order $p^m$ and $C$ cyclic of order $t\mid\gcd(p^m-1,(p^f-1)/\gcd(p^f-1,2))$; or $\cong\mathrm{PSL}_2(\mathbb F_{p^m})$ with $m\mid f$; or $\cong\mathrm{PGL}_2(\mathbb F_{p^m})$ with $2m\mid f$.
+\par \textbf{Sketch.} Dickson's theorem (Huppert, Endliche Gruppen I, II.8.27), ported from the CFSG library: a subgroup of $\mathrm{PSL}_2(\mathbb F_q)$ is elementary abelian, cyclic, dihedral, of the form (elementary abelian) $\rtimes$ (cyclic), or isomorphic to $A_4$, $S_4$, $A_5$, or a subfield $\mathrm{PSL}_2$ or $\mathrm{PGL}_2$. Imported as it is.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-gorensteinwalter-sl2-card-formula}
+\begin{quote}
+\textbf{In words.} For a finite field $K$ with $q$ elements: $|\mathrm{SL}_2(K)|=q(q^2-1)$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-gorensteinwalter-rootsofunity-two-of-char-ne-two}
+\begin{quote}
+\textbf{In words.} For a finite field $K$ with $2\ne0$: the group of square roots of unity has $2$ elements.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-gorensteinwalter-psl2-card-formula}
+\begin{quote}
+\textbf{In words.} For a finite field $K$ whose order $q$ is a positive power of an odd prime: $|\mathrm{PSL}_2(K)|=q(q^2-1)/2$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-quasithin-dickson-dickson-prime-cases}
+\begin{quote}
+\textbf{In words.} For an odd prime $p$, every subgroup $L\le\mathrm{PSL}_2(\mathbb F_p)$ is solvable, or all of $\mathrm{PSL}_2(\mathbb F_p)$, or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+\par \textbf{Sketch.} Specialise the classification to $q=p$ an odd prime: a subgroup is solvable, everything, or $\cong A_5$ (only if $p=5$ or $5\mid p^2-1$).
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-quasithin-dickson-perfect-subgroup-psl2-prime}
+\begin{quote}
+\textbf{In words.} For an odd prime $p$, a nontrivial perfect subgroup $L\le\mathrm{PSL}_2(\mathbb F_p)$ ($[L,L]=L$) is all of $\mathrm{PSL}_2(\mathbb F_p)$ or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-quasithin-dickson-overgroup-alternating-five-psl2-prime}
+\begin{quote}
+\textbf{In words.} For an odd prime $p$ and subgroups $M\le L\le\mathrm{PSL}_2(\mathbb F_p)$ with $M\cong A_5$: $L=\mathrm{PSL}_2(\mathbb F_p)$ or $|L|=60$.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-specialprojimage-cases}
+\begin{quote}
+\textbf{In words.} For an odd prime $p$ and a homomorphism $\rho:G\to\mathrm{GL}_2(\mathbb F_p)$, the special projective image ($\rho(G)\cap\mathrm{SL}_2$ pushed to $\mathrm{PSL}_2$) is solvable, or all of $\mathrm{PSL}_2(\mathbb F_p)$, or $\cong A_5$ with $p=5$ or $5\mid p^2-1$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-a5-nonempty-mulequiv-alternatinggroup-five}
+\begin{quote}
+\textbf{In words.} A finite simple group of order $60$ is isomorphic to $A_5$.
+\end{quote}
+
+\inputleannode{thm:rh-cfsg-a5-nonempty-psl2-five-equiv-alt}
+\begin{quote}
+\textbf{In words.} $\mathrm{PSL}_2(\mathbb F_5)\cong A_5$.
+\par \textbf{Sketch.} $|\mathrm{PSL}_2(\mathbb F_5)|=60$ and it is simple, so it is isomorphic to $A_5$ by \texttt{nonempty\_mulEquiv\_alternatingGroup\_five}.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-torsiongaloisrep-mulvec}
+\begin{quote}
+\textbf{In words.} For a Weierstrass curve $W$ over $F$, $K\supseteq F$ a field, and an $\mathbb F_\ell$-basis $b$ of $E[\ell](K)$: the matrix $\rho_b(\sigma)$ applied to the coordinates of $x$ gives the coordinates of $\sigma\cdot x$, for every $\sigma\in\mathrm{Aut}(K/F)$.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-finrank-torsion-eq-two}
+\begin{quote}
+\textbf{In words.} For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed and $\ell$ prime with $\ell\ne0$ in $K$: $\dim_{\mathbb F_\ell}E[\ell](K)=2$.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-galoisimage-cases-of-basis}
+\begin{quote}
+\textbf{In words.} For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed, $\ell$ an odd prime and an $\mathbb F_\ell$-basis $b$ of $E[\ell](K)$: the special projective image of $\rho_b:\mathrm{Aut}(K/F)\to\mathrm{GL}_2(\mathbb F_\ell)$ is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-galoisimage-cases}
+\begin{quote}
+\textbf{In words.} For an elliptic curve $W$ over $F$, $K\supseteq F$ algebraically closed, $\ell$ an odd prime with $\ell\ne0$ in $K$: the special projective image of the mod-$\ell$ representation $\rho=\texttt{galoisRep}:\mathrm{Aut}(K/F)\to\mathrm{GL}_2(\mathbb F_\ell)$ (in the chosen basis \texttt{torsionBasis} of $E[\ell](K)$) is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+\par \textbf{Sketch.} The Galois action on $E[\ell]\cong\mathbb F_\ell^2$ (\texttt{finrank\_torsion\_eq\_two}) is a homomorphism to $\mathrm{GL}_2(\mathbb F_\ell)$; apply \texttt{specialProjImage\_cases} to its image.
+\end{quote}
+
+\inputleannode{thm:rh-wiring-galoisimage-cases-q}
+\begin{quote}
+\textbf{In words.} For an elliptic curve $E$ over $\mathbb Q$ and an odd prime $\ell$: the special projective image of the mod-$\ell$ representation $\texttt{galoisRepQ}:\mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)\to\mathrm{GL}_2(\mathbb F_\ell)$ (chosen basis of $E[\ell](\overline{\mathbb Q})$) is solvable, all of $\mathrm{PSL}_2(\mathbb F_\ell)$, or $\cong A_5$ with $\ell=5$ or $5\mid\ell^2-1$.
+\end{quote}

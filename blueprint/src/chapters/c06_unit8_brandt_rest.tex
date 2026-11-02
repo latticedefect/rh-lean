@@ -1,0 +1,927 @@
+\chapter{Unit 8: the rest of brandt\_bridge}
+Every remaining declaration of new-physics brandt\_bridge @ 406163015, compiled at the pin (Lean v4.33.1 / Mathlib 0df444a) with the drift fixes of plan dag/plans/2026-10-29\_unit8\_brandt\_rest.md \S1: the Weil distribution of $\zeta$ and its parity split, the digamma series and archimedean bounds, the Weil windows, Hermite--Biehler, Hurwitz, the scattering channel, the photon sector and its towers, and the remaining level, tower and pencil lemmas. Most statements concern an abstract strip target (the $L(\eta)$ component); six conclude Mathlib's RiemannHypothesis from named inputs that nothing proves; three are open in the source. None is on the root's chain.
+
+\inputleannode{thm:brandtprobe-rows-short-sum-of-sieve}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O1.3} The sieve bounds the sum of the short sums (Cauchy--Schwarz over the rows).
+\end{quote}
+
+\inputleannode{thm:brandtprobe-row-mellin-eq-completed}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O4.2} The row's theta has Mellin transform \texttt{completed S\_r D\_r q s} (the split Mellin integral), given the \texttt{n\^{}\{3/2\}} bounds on the row and on its dual.
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-self-eq-re}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{{<}{<}v, v{>}{>}} is a nonnegative real.
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-mulvec-photon}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:brandttower-cusp-bound-all-pos}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The cusp bound for every \textbf{positive} index prime to the level, fully proved.
+\end{quote}
+
+\inputleannode{thm:cmstrip-gamma-pair-shift}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Item 7.} \texttt{gamma(2-s) = (1-s) gamma(1-s)}.
+\end{quote}
+
+\inputleannode{thm:cmstrip-window-le-n0}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Item 8.} The first nonzero dual index is at or beyond the window.
+\end{quote}
+
+\inputleannode{thm:cmstrip-strip-limit-of-zeros}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O5.1} Limits of level zeros are zeros of \texttt{T.L}.
+\end{quote}
+
+\inputleannode{thm:cmstrip-strip-zerofree-iff}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O5.3} \texttt{T.L} is zero-free on \texttt{Re s {>} ?} iff the forward levels are eventually zero-free on every compact of it (with \texttt{hL2 : T.L 2 != 0}).
+\end{quote}
+
+\inputleannode{thm:digammaseries-norm-natcast-add-one}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The norm of \texttt{(n : C) + 1} is \texttt{n + 1}.
+\end{quote}
+
+\inputleannode{thm:digammaseries-sum-inv-natcast-add-one}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The partial sums of the series \texttt{sum  1 / (m + 1)} are the harmonic numbers.
+\end{quote}
+
+\inputleannode{thm:digammaseries-sum-inv-natcast-add-one-real}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The partial sums of the series \texttt{sum  1 / (m + 1)} are the harmonic numbers, real version.
+\end{quote}
+
+\inputleannode{thm:digammaseries-inv-add-one-sub-inv-eq}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The summand of the digamma series, in closed form.
+\end{quote}
+
+\inputleannode{thm:digammaseries-summable-one-div-natcast-add-one-sq}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Summability of the comparison series \texttt{sum  1 / (m + 1) \^{} 2}.
+\end{quote}
+
+\inputleannode{thm:digammaseries-hassum-sub-succ-of-tendsto-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): A summable telescoping series whose terms tend to zero sums to its first term.
+\end{quote}
+
+\inputleannode{thm:digammaseries-loggammaseq-succ-sub}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The increment of \texttt{logGammaSeq} in closed form.
+\end{quote}
+
+\inputleannode{thm:digammaseries-exp-loggammaseq}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): On the right half-plane, \texttt{exp (logGammaSeq z n) = GammaSeq z n} for \texttt{n != 0}.
+\end{quote}
+
+\inputleannode{thm:freeitems-costransform-eq-fourier}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The cosine transform of a real \texttt{g} is the real part of the Fourier transform at \texttt{r/2pi}.
+\end{quote}
+
+\inputleannode{thm:freeitems-archweight-eq-digamma}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Weil archimedean weight is Mathlib's digamma at \texttt{? + ir/2}.
+\end{quote}
+
+\inputleannode{thm:freeitems-continuous-archweight}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The archimedean weight is continuous (\texttt{gamma} is holomorphic and nonzero on \texttt{Re {>} 0}).
+\end{quote}
+
+\inputleannode{thm:freeitems-integrable-of-bounds}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-completed-ne-zero-of-lt}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:hurwitz-hurwitz-ne-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Hurwitz's theorem.} A locally uniform limit of zero-free analytic functions on a connected open set has no zeros there, unless it vanishes identically.
+\end{quote}
+
+\inputleannode{thm:hurwitz-ne-zero-of-locally-zerofree-limit}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The forcing condition, local form.} Levels converging locally uniformly to \texttt{L} on \texttt{Re s {>} ?}, with each compact part of the half-plane eventually zero-free, force \texttt{L s != 0} on \texttt{Re s {>} ?}.
+\end{quote}
+
+\inputleannode{thm:kreinlanger-w-sq}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-w-ip-isometry}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-ham-comm-t}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Hecke commutation for the Hamiltonian.
+\end{quote}
+
+\inputleannode{thm:kreinlanger-ham-comm-w}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Fricke involution commutes with the Hamiltonian (at every \texttt{l}).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-opm-t}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-opm-toe}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-exp-apply-of-ker}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-lam-ne-zero-of-small-re}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Item 2.} \texttt{exists  A, lamda != 0} on \texttt{Re s {<}= A}.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-level-explicit-formula-simple}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Simple zeros.} If all zeros in the rectangle are simple the multiplicities drop out.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-level-explicit-formula-edges-simple}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Simple-zero version of the edge-split formula.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-logderiv-lam-right-real}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The same with \texttt{Real.log}.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-continuouson-logderiv-lam-horizontal}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{lamda'/lamda} is continuous along a horizontal segment on which \texttt{lamda} has no zero.
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-mulvec-split-of-eigen}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The exact split with an arbitrary real photon eigenvalue \texttt{c} in place of \texttt{sigma\_1(n)}.
+\end{quote}
+
+\inputleannode{thm:localweil-pen-photonfree-nonneg}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{$\kappa$ = 0 on photon-free vectors:} \texttt{pen\_cusp\_nonneg} restated.
+\end{quote}
+
+\inputleannode{thm:localweil-pen-row-nonneg}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): A nonprincipal row of a \texttt{RowFamily} has \texttt{pen l {>}= 0}: $\kappa$ = 0 on photon-free rows.
+\end{quote}
+
+\inputleannode{thm:localweil-pen-row-hecke-nonneg}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Hecke translates \texttt{T n (row)} of a nonprincipal row are photon-free, hence \texttt{pen l {>}= 0} on them.
+\end{quote}
+
+\inputleannode{thm:localweil-orbitvec-frickeodd}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Hecke orbit of a Fricke-odd vector is Fricke-odd (\texttt{T p} commutes with every \texttt{T n}).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-exists-vec-ip-self}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): With \texttt{0 {<} H}, every nonnegative real is the Eichler square \texttt{{<}{<}w, w{>}{>}} of some vector (a multiple of the first basis vector). This is why the diagonal Gram hypotheses below are equivalent to the positivity they conclude.
+\end{quote}
+
+\inputleannode{thm:pencilgaps-evensectorpositive-of-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{EvenSectorPositive} from an Eichler Gram identity (diagonal).}
+\end{quote}
+
+\inputleannode{thm:pencilgaps-oddsectorpositive-of-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{OddSectorPositive} from an Eichler Gram identity (diagonal).}
+\end{quote}
+
+\inputleannode{thm:photonrenorm-e-ne-zero}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonrenorm-e-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The photon constant.} \texttt{E(0) = 3 . 3 = 9 = S(0)}, the zero Hom counted once per CM pair.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-heckepoly-differentiable}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonrenorm-heckepoly-two}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The CM factor at 2 is the photon shifted by the gap 3:} \texttt{1 + 2T\^{}2 = (1 - T)(1 - 2T) + 3T}.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-heckepoly-three}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The CM factor at 3, with the same gap:} \texttt{1 - T + 3T\^{}2 = (1 - T)(1 - 3T) + 3T}.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-ward-one}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The photon is massless:} the Ward factor vanishes at \texttt{s = 1} at every place.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-e-eq-photon-div-ward}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The photon target in Ward form:} \texttt{E(s) = (photon\_2/W\_2)(photon\_3/W\_3)}, so \texttt{L\_*(s) = L(eta\_0, s) . prod \_\{l = 2, 3\} [zeta\_l(s) zeta\_l(s-1)]\^{}\{-1\} / W\_l(s)}.
+\end{quote}
+
+\inputleannode{thm:dualcancel-maincoeff-eq}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:dualcancel-dualcoeff-eq}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:dualcancel-sum-b-mul-char}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For an even (real) character, \texttt{sigma\_g B(g) chi(g) = {|}sigma\_x c(x) chi(x){|}\^{}2}.
+\end{quote}
+
+\inputleannode{thm:dualcancel-sum-a-mul-char}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For an even character, \texttt{sigma\_g A(g) chi(g) = {|}sigma\_x c(x) chi(x){|}\^{}2}: the main coefficient's weight on \texttt{chi}.
+\end{quote}
+
+\inputleannode{thm:dualcancel-b-char-eq-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For \texttt{c = psi} with \texttt{psi\^{}2 != 1}, the dual correlation vanishes identically.
+\end{quote}
+
+\inputleannode{thm:photonsector-chineg3-two}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonsector-leta0-ne-zero-of-one-lt-re}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{L(eta\_0, s) != 0} on \texttt{Re s {>} 1} (Mathlib: \texttt{riemannZeta\_ne\_zero\_of\_one\_lt\_re}, \texttt{DirichletCharacter.LFunction\_ne\_zero\_of\_one\_le\_re}).
+\end{quote}
+
+\inputleannode{thm:photonsector-leta0-differentiableat}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonsector-regularizedl-eq}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonsector-regularizedl-one}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonsector-photon-lseries}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The photon's complex-time evolution is \texttt{zeta(s) zeta(s - 1)}.} The photon (the constant vector) has Hecke eigenvalues \texttt{sigma\_1(n)}, and \texttt{sigma sigma\_1(n) n\^{}\{-s\} = zeta(s) zeta(s-1)} on \texttt{Re s {>} 2}.
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-dscat-ge}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-key-ineq}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Elementary key inequality for \texttt{p {>}= 4}.
+\end{quote}
+
+\inputleannode{thm:brandttower-exists-cusp-spectral-data}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O2.1} The joint spectral data of the cusp space, for one cusp vector \texttt{P}.
+\end{quote}
+
+\inputleannode{thm:symmetriclevels-symmetricleveltower-real-on-line}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{A symmetric level is real on the critical line.}
+\end{quote}
+
+\inputleannode{thm:symmetriclevels-symmetricleveltower-zero-quadruple}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Off-line zeros come in fours.}
+\end{quote}
+
+\inputleannode{thm:symmetriclevels-symmetricleveltower-locallyzerofree}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Each compact part of \texttt{Re s {>} ?} is eventually zero-free.}
+\end{quote}
+
+\inputleannode{thm:hilbertpolya-tower-evolution-coe}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:hilbertpolya-coefficient-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Every tower matrix coefficient is bounded by the vector norms}, at every level and time.
+\end{quote}
+
+\inputleannode{thm:weilparity-integral-odd}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The integral of an odd function vanishes.
+\end{quote}
+
+\inputleannode{thm:weilparity-poleterm-comp-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-primeterm-comp-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-costransform-comp-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-poleterm-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-primeterm-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-costransform-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-eq-convolution}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-hascompactsupport-comp-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-even-odd}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): even $\star$ odd\textasciitilde{} is odd.
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-odd-even}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): odd $\star$ even\textasciitilde{} is odd.
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-add-left}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{conv} is additive in its first argument (continuous compactly supported functions).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-add-right}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{conv} is additive in its second argument (continuous compactly supported functions).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-smul-smul}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{conv (z g) (z g) = z\^{}2 conv g g}.
+\end{quote}
+
+\inputleannode{thm:weilparity-ne-zero-of-norm-lt}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-blaschke-identity}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Blaschke identity.
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-add}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{W} is additive on continuous compactly supported functions with integrable archimedean integrands.
+\end{quote}
+
+\inputleannode{thm:weilparity-primesummable}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For compactly supported \texttt{f} the prime sum is finite, hence summable.
+\end{quote}
+
+\inputleannode{thm:weilparity-istest-parts}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The even and odd parts of a test function are test functions.
+\end{quote}
+
+\inputleannode{thm:weilparity-sectors-of-weilpositive}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Conversely Weil positivity gives both sectors.
+\end{quote}
+
+\inputleannode{thm:weilwindow-primetermof-window}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The prime comb on a window is local.} For \texttt{g} supported in \texttt{{|}u{|} {<} log N}, only \texttt{n {<} N} contribute.
+\end{quote}
+
+\inputleannode{thm:weilwindow-l-ne-zero-of-windows}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Window positivity at every level, through the named criterion, gives the zero-free half-plane.}
+\end{quote}
+
+\inputleannode{thm:brandtprobe-window-inverse-window-bound-poly}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O3.2, polynomial form.} There is an exponent \texttt{K} (namely \texttt{k + 2 + t} with \texttt{t : N}, \texttt{C / m {<} 2 \^{} t}) and a constant with \texttt{{|}{|}a' n{|}{|} {<}= C' n \^{} K}.
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-self-re-nonneg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-self-im}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:brandttower-ip-mulvec-split}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The exact split} (the thesis's \texttt{trace\_mul\_eq\_photon\_add\_complement}, on one vector): \texttt{{<}{<}v, T n v{>}{>} = sigma\_1(n) {|}{|}{<}{<}1, v{>}{>}{|}{|}\^{}2 / {<}{<}1, 1{>}{>} + {<}{<}v\^{}c, T n v\^{}c{>}{>}}.
+\end{quote}
+
+\inputleannode{thm:brandttower-cusp-bound-all}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Deligne at every index from Ramanujan at the primes.} On the cusp space, \texttt{{|}{|}{<}{<}w, T n w{>}{>}{|}{|} {<}= d(n) sqrt n {<}{<}w, w{>}{>}} for every \texttt{n} coprime to \texttt{p}. Classical (Hecke), proved here for every \texttt{n {>}= 1} (\texttt{cusp\_bound\_all\_pos}): in the Euclidean model (\texttt{toE}) the cusp space is the orthogonal complement of the photon, \texttt{T l} restricts to a symmetric operator on it with numerical radius \texttt{{<}= 2sqrt l} (the \texttt{ramanujan} field), and by \texttt{T\_rec} the orbit \texttt{k {|}-{>} T(l\^{}k) w} is the Chebyshev recursion \texttt{l\^{}\{k/2\} U\_k(T l / 2sqrt l) w}; the eigenbasis of the symmetric operator and \texttt{{|}U\_k{|} {<}= k + 1} on \texttt{[-1, 1]} give \texttt{{|}{|}T(l\^{}k) w{|}{|} {<}= (k+1) l\^{}\{k/2\} {|}{|}w{|}{|}} (\texttt{prime\_pow\_norm\_bound}), and \texttt{T\_mul} with the multiplicativity of \texttt{d} and \texttt{sqrt .} extends it to all \texttt{n} (\texttt{cusp\_norm\_bound}). The one case not covered is the degenerate index \texttt{n = 0} (only when \texttt{p = 1}), which the structure fields do not constrain (\texttt{cusp\_bound\_zero\_index}, a named sorry whose statement is false in general: the fix is a hypothesis \texttt{0 {<} n}).
+\end{quote}
+
+\inputleannode{thm:digammaseries-norm-inv-add-one-sub-inv-le}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Weierstrass bound for the digamma series summand on a bounded substrip of the right half-plane.
+\end{quote}
+
+\inputleannode{thm:digammaseries-norm-inv-add-one-sub-inv-le-linear}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The linear-decay bound for the digamma series summand on a right half-plane, used for the head of the series in the growth estimate.
+\end{quote}
+
+\inputleannode{thm:digammaseries-tsum-one-div-natcast-add-add-one-sq-le}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The tail of the series \texttt{sum  1 / (m + 1) \^{} 2} past \texttt{N} is at most \texttt{1 / N}.
+\end{quote}
+
+\inputleannode{thm:digammaseries-cauchyseq-loggammaseq}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For \texttt{0 {<} z.re}, the sequence \texttt{logGammaSeq z} is Cauchy.
+\end{quote}
+
+\inputleannode{thm:freeitems-costransform-decay}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Decay of the cosine transform of a test function:} it is continuous and \texttt{{|}g(r){|} (1+{|}r{|})\^{}3} is bounded (Schwartz decay of the Fourier transform of a smooth compactly supported function).
+\end{quote}
+
+\inputleannode{thm:freeitems-istest-conv}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The convolution square of a test function is a test function.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-f-ne-zero-of-lt}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{A dominated level has no zero.} \texttt{F = completed S D q s / ((sqrt q/2pi)\^{}s gamma(s)) / c}, and every factor is nonzero for \texttt{Re s {>} 0}.
+\end{quote}
+
+\inputleannode{thm:hurwitz-ne-zero-of-zerofree-limit}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The forcing condition, for any \texttt{L} analytic on \texttt{Re s {>} ?} with \texttt{L 2 != 0}.} Zero-free analytic \texttt{F\_k} on \texttt{Re s {>} ?}, converging locally uniformly there to \texttt{L}, force \texttt{L s != 0} on \texttt{Re s {>} ?}.
+\end{quote}
+
+\inputleannode{thm:kreinlanger-w-pen-isometry}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-opm-mul}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-opm-issymmetric}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Self-adjointness for \texttt{ip} of a matrix gives a symmetric operator in the Euclidean model.
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-hedge-intervalintegrable}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The horizontal edge integrand is interval integrable} when \texttt{lamda} has no zero on the segment and \texttt{h} is continuous along it.
+\end{quote}
+
+\inputleannode{thm:brandttower-pairing-bound-full}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O0.7b} The pairing bound at every \texttt{n {>}= 1}: photon term at most \texttt{sigma\_1(n){|}{|}{<}{<}1, v{>}{>}{|}{|}\^{}2/mass}, plus \texttt{d(n)sqrt n} $\times$ cusp mass.
+\end{quote}
+
+\inputleannode{thm:localweil-oddsectorpositive-windows-of-frickeparitygram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The recipe implies odd-sector window positivity} (conditional on \texttt{FrickeParityGram}): the odd-sector window form of \texttt{L(eta)} is \texttt{c} times the pencil form of a Fricke-odd vector, which is \texttt{{>}= 0} since the Fricke-odd sector has no ghost (\texttt{pen\_frickeOdd\_nonneg}).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-evensectorpositive-of-eichlergram-pol}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Polarized version: the real Weil pairing of two even test functions is \texttt{Re {<}{<}v g, v h{>}{>}}.
+\end{quote}
+
+\inputleannode{thm:pencilgaps-oddsectorpositive-of-eichlergram-pol}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Polarized version for odd test functions.
+\end{quote}
+
+\inputleannode{thm:pencilgaps-evensectorpositive-iff-exists-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The diagonal Gram hypothesis is vacuous (even sector).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-oddsectorpositive-iff-exists-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The diagonal Gram hypothesis is vacuous (odd sector).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-brandt-coefficient-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Every matrix coefficient of the Brandt tower's evolution is bounded by the vector norms: \texttt{coefficient\_bound} applied to \texttt{brandtTower}. This is what Eichler self-adjointness alone gives toward \texttt{LemmaA}; the Tendsto-to-\texttt{signal} clause of \texttt{LemmaA} is not reached (see the module docstring).
+\end{quote}
+
+\inputleannode{thm:photonrenorm-e-differentiable}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:photonrenorm-ward-two}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The Ward factor is \texttt{1 - 3u}} with \texttt{u = l\^{}\{-s\}/E\_l}, at both bad places.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-ward-three}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:dualcancel-dualcoeff-eq-zero-of-antisymm}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Dual cancellation:} an odd \texttt{B} kills the dual for every symmetric kernel \texttt{R}.
+\end{quote}
+
+\inputleannode{thm:dualcancel-sum-mul-char-eq-zero-of-antisymm}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The real-character obstruction.} If the dual cancels, the vector has no component on any real character: \texttt{sigma\_x c(x) chi(x) = 0}.
+\end{quote}
+
+\inputleannode{thm:dualcancel-dualcoeff-char-eq-zero}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:dualcancel-maincoeff-char}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For \texttt{c = psi}, the main coefficient is \texttt{{|}G{|} sigma\_g psi(g) R(g)}: the \texttt{psi}-twisted representation numbers, i.e. the coefficient of \texttt{L(psi, s)}.
+\end{quote}
+
+\inputleannode{thm:photonsector-chineg3-ne-one}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \texttt{chi\_-\_3} is nontrivial.
+\end{quote}
+
+\inputleannode{thm:photonsector-riemannhypothesis-of-photontower}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The frame: an eventually zero-free photon tower gives RH.}
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-dscat-pos}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:brandttower-exists-level}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O2.2} A \texttt{CMWindow.Level} whose coefficients are the pairings of \texttt{P}, when the cusp mass is \texttt{6}. The eigenvalues at indices not coprime to \texttt{p} (and at \texttt{0}) may be set to anything satisfying \texttt{Level.deligne}, e.g. \texttt{0}.
+\end{quote}
+
+\inputleannode{thm:hilbertpolya-signal-isbigo-of-lemmaa}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The unitary bound survives the limit.} Lemma A bounds the target's signal by \texttt{x\^{}\{?+c\}}.
+\end{quote}
+
+\inputleannode{thm:weilparity-archterm-comp-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-archterm-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-add-odd}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Adding an odd function does not change \texttt{W}} (for continuous compactly supported functions).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-continuous}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-hascompactsupport}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-conv-square-blocks}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The four parity blocks of the convolution square.
+\end{quote}
+
+\inputleannode{thm:weilparity-nonvanishing-of-ratio-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The ratio engine: \texttt{g != 0}, \texttt{{|}{|}w{|}{|} {<} 1}, \texttt{{|}{|}h{|}{|} {<}= {|}{|}g{|}{|}} give \texttt{g + w.h != 0}.
+\end{quote}
+
+\inputleannode{thm:weilparity-blaschke-norm-le}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The Blaschke bound \texttt{{|}{|}a + z{|}{|} {<}= {|}{|}1 + a z{|}{|}} for \texttt{{|}a{|}, {|}z{|} {<}= 1}.
+\end{quote}
+
+\inputleannode{thm:weilwindow-brandt-primeterm-window}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The Brandt level supplies the prime side exactly on its window.} For \texttt{g} supported in \texttt{{|}u{|} {<} log N}, the prime comb of the target equals the one computed from the principal row (with \texttt{c = 6}), through \texttt{primeTermOf\_window}.
+\end{quote}
+
+\inputleannode{thm:brandtprobe-rowfamily-cuspmass-nonneg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:brandtprobe-rows-short-sum-trivial}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The trivial bound} on the short sums (Deligne pointwise, no cancellation): what a sieve has to beat.
+\end{quote}
+
+\inputleannode{thm:brandtprobe-rows-pairing-total}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O1.4} Summed over the rows, the photon enters only through the principal row.
+\end{quote}
+
+\inputleannode{thm:brandttower-pairing-bound-prime}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Ramanujan at a prime, for every vector:} the cusp part of the pairing is at most \texttt{2sqrt l {<}{<}v\^{}c, v\^{}c{>}{>}}.
+\end{quote}
+
+\inputleannode{thm:brandttower-pairing-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The coefficient bound of a pairing}, as \texttt{CMWindow.Level.norm\_coeff\_le\_deligne} states it in spectral form: photon term plus \texttt{d(n)sqrt n} times the cusp mass.
+\end{quote}
+
+\inputleannode{thm:digammaseries-hassum-digamma-of-re-pos}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): The digamma series on the right half-plane.
+\end{quote}
+
+\inputleannode{thm:hurwitz-riemannhypothesis-of-zerofree-limit}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The forcing condition.} Zero-free analytic \texttt{F\_k} on \texttt{Re s {>} ?}, converging locally uniformly there to an \texttt{L} that is analytic on \texttt{Re s {>} ?}, nonzero at \texttt{2}, and vanishes wherever \texttt{zeta} does (in the OpenAI tree, \texttt{L(eta\_0, s) = zeta(s).(...)}), give Mathlib's \texttt{RiemannHypothesis}.
+\end{quote}
+
+\inputleannode{thm:kreinlanger-opm-commute}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:cmstrip-striplevel-hedge-integrable-of-boundary-zero-free}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Well-definedness at a boundary-free height.} If \texttt{lamda} has no zero on \texttt{Im s = +-T}, \texttt{a {<}= Re s {<}= b} (as given by \texttt{exists\_rect\_boundary\_zero\_free}) and \texttt{h} is continuous along the segment \texttt{Im s = T'} with \texttt{{|}T'{|} = T}, the integrand of \texttt{hEdge a b T' h} is interval integrable. This covers both horizontal edges \texttt{T' = +-T}.
+\end{quote}
+
+\inputleannode{thm:pencilgaps-windowpositive-of-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{WindowPositive} from an Eichler Gram identity (diagonal).} If on the window class the Weil form of \texttt{(a, a', k)} equals the Eichler square \texttt{{<}{<}v g, v g{>}{>}} of a Brandt vector, the window form is positive: \texttt{{<}{<}w, w{>}{>}} is a nonnegative real (\texttt{ip\_self\_re\_nonneg}, \texttt{ip\_self\_im}; equivalently \texttt{({<}{<}w, w{>}{>}).re = {|}{|}toE w{|}{|}\^{}2 {>}= 0}). The hypothesis is on exactly the quantity \texttt{WindowPositive} uses, \texttt{weilOf a a' k (conv g g)}, for \texttt{g} in \texttt{WindowPositive}'s class.
+\end{quote}
+
+\inputleannode{thm:photonrenorm-riemannhypothesis-of-renormalized}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Renormalized photon levels that are eventually zero-free give RH.}
+\end{quote}
+
+\inputleannode{thm:dualcancel-sum-eq-zero-of-antisymm}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): In particular the trivial character: a dual-cancelling CM vector has \texttt{sigma\_x c(x) = 0}, so it carries no \texttt{zeta\_K} component.
+\end{quote}
+
+\inputleannode{thm:dualcancel-main-weight-real-char-eq-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{No weight on real characters.} A dual-cancelling CM vector's main coefficient has zero weight on every real character, including the trivial one.
+\end{quote}
+
+\inputleannode{thm:photonsector-regularizedl-differentiable}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{regularizedL} is entire} (Mathlib: \texttt{riemannZeta\_residue\_one}, \texttt{differentiableAt\_riemannZeta}, \texttt{DirichletCharacter.differentiable\_LFunction} for \texttt{chi\_-\_3 != 1}, and the removable singularity theorem \texttt{Complex.differentiableOn\_compl\_singleton\_and\_continuousAt\_iff}).
+\end{quote}
+
+\inputleannode{thm:photonsector-cm-char-cusp}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The complex characters are the CM cusp side.} For \texttt{c = psi} with \texttt{psi\^{}2 != 1}, the dual cancels identically and the main coefficient is \texttt{{|}G{|}.sigma\_g psi(g) R(g)}, the coefficient of \texttt{L(psi, s)}; and \texttt{sigma\_x psi(x) = 0}, orthogonal to the photon.
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-add-eq}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-sum}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Sum channel.
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-diff}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): Difference channel.
+\end{quote}
+
+\inputleannode{thm:symmetriclevels-riemannhypothesis-of-symmetriclevels}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{RH from symmetric photon levels with their visible zeros on the line.}
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-comp-neg}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The Weil distribution is even} (the \texttt{s {|}-{>} 1 - s} symmetry).
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-neg}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-parity-split}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The cross-parity coupling of the Weil form is zero:} \texttt{W(g * g?) = W(g\_e * g?\_e + g\_o * g?\_o)}.
+\end{quote}
+
+\inputleannode{thm:brandtprobe-rows-pairing-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Every row's pairing is photon term plus \texttt{d(n)sqrt n} times its cusp mass.}
+\end{quote}
+
+\inputleannode{thm:brandtprobe-row-pairing-bound-nonprincipal}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): For a nonprincipal row the photon term is zero: the pairing is pure cusp.
+\end{quote}
+
+\inputleannode{thm:ostmann-density-digamma-hassum}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-windowpositive-of-eichlergram-pol}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Polarized Gram hypothesis (the non-vacuous one).} If the sesquilinear Weil window form \texttt{weilOf a a' k (conv g h)} of two window test functions equals the Eichler pairing \texttt{{<}{<}v g, v h{>}{>}}, then \texttt{WindowPositive} holds (take \texttt{h = g}).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-windowpositive-iff-exists-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The diagonal Gram hypothesis is vacuous}: with \texttt{0 {<} H}, \texttt{WindowPositive} is equivalent to the existence of \texttt{v} satisfying it.
+\end{quote}
+
+\inputleannode{thm:pencilgaps-l-ne-zero-of-windows-of-eichlergram}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{L(eta) != 0} on \texttt{Re s {>} ?} from window Gram identities at every \texttt{N}.} Composition with \texttt{L\_ne\_zero\_of\_windows}; \texttt{WeilCriterionOf} stays a hypothesis. The Brandt level is allowed to depend on \texttt{N} (a tower of levels \texttt{p N}).
+\end{quote}
+
+\inputleannode{thm:photonsector-cm-dual-cancel-orthogonal-photon}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Why the photon (\texttt{DualCancel}).} On a CM orbit \texttt{G}, a vector whose dual cancels (\texttt{B} odd) is orthogonal to the photon, the constant vector: \texttt{sigma\_x c(x) = 0}. Its main coefficient puts zero weight on the trivial character, which carries \texttt{zeta}. So the CM cusp towers cannot reach \texttt{zeta}; its weight at every level comes from the photon, whose L-function is \texttt{zeta(s)zeta(s-1)} (\texttt{photon\_LSeries}).
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-residual-le}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-sum-residual-le}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-diff-le}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-odd}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{W} vanishes on odd functions.}
+\end{quote}
+
+\inputleannode{thm:weilparity-weil-lee-yang-partition}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The thesis's \texttt{weil\_is\_lee\_yang\_partition}, as a theorem:} \texttt{Z(z) = W(g\_e * g?\_e + z\^{}2.g\_o * g?\_o)}, an even function of \texttt{z}.
+\end{quote}
+
+\inputleannode{thm:weilparity-weilpositive-of-sectors}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{Weil positivity is the two sectors' positivity} (given the archimedean integrability of convolution squares of test functions).
+\end{quote}
+
+\inputleannode{thm:brandtprobe-row-coeff-bound}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{O4.1} The coefficient bound of a nonprincipal row with cusp mass \texttt{{<}= 6}, for \texttt{n {>}= 1} coprime to \texttt{p}.
+\end{quote}
+
+\inputleannode{thm:ostmann-density-digamma-tail-bound}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:kreinlanger-windowpositive-of-eichlerrealisation}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{An Eichler realisation of the window form forces \texttt{WindowPositive}.}
+\end{quote}
+
+\inputleannode{thm:scatteringchannel-delta-tendsto}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:weilparity-parity-oddpart-zero}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The odd part of the parity partition function is zero:} \texttt{Z(z) = Z(-z)}.
+\end{quote}
+
+\inputleannode{thm:weilparity-riemannhypothesis-of-sectors}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{RH from the two sectors}, through Weil's criterion. The inputs are named: \texttt{WeilCriterion} (Weil 1952), \texttt{ArchIntegrable} of convolution squares (classical), and the two sector positivities, which together are Weil positivity (\texttt{sectors\_of\_weilPositive}), i.e. RH-strength.
+\end{quote}
+
+\inputleannode{thm:ostmann-sharp-digamma-strip}
+\begin{quote}
+\textbf{In words.} No source docstring; the Lean statement is the statement (prose for the blind read-back).
+\end{quote}
+
+\inputleannode{thm:pencilgaps-riemannhypothesis-of-eichlergram-sectors}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{RH from Eichler Gram identities on the two sectors}, through Weil's criterion. \texttt{WeilCriterion} and \texttt{ArchIntegrable} stay hypotheses; the even and odd sectors may use different Brandt levels.
+\end{quote}
+
+\inputleannode{thm:weilparity-parity-nonvanishing}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The engine on the Weil form:} written \texttt{Z = g + w.h} with \texttt{g = (Z(1) + Z(-1))/2} and \texttt{h = (Z(1) - Z(-1))/2}, the ratio bound \texttt{{|}{|}h{|}{|} {<}= {|}{|}g{|}{|}} holds (\texttt{h = 0}), so \texttt{g + w.h != 0} for \texttt{{|}{|}w{|}{|} {<} 1} whenever \texttt{g != 0}.
+\end{quote}
+
+\inputleannode{thm:freeitems-archweight-abs-le}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The digamma bound} \texttt{{|}Re psi(? + ir/2){|} {<}= (59 + {|}gamma{|}) + log({|}r{|}/2 + 2)}, from the sharp positive-strip estimate \texttt{BrandtBridge.Ostmann.sharp\_digamma\_strip}.
+\end{quote}
+
+\inputleannode{thm:freeitems-archweight-abs-le-linear}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The linear envelope} \texttt{{|}Re psi(? + ir/2){|} {<}= K (1 + {|}r{|})}.
+\end{quote}
+
+\inputleannode{thm:freeitems-archintegrable-of-istest}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{The archimedean integrand of a test function is integrable.} \texttt{IsTest f} gives Schwartz decay of the cosine transform (\texttt{cosTransform\_decay}, order 3 suffices), and \texttt{Re psi(? + ir/2)} grows like \texttt{log {|}r{|}} (\texttt{archWeight\_abs\_le}, from \texttt{BrandtBridge.Ostmann.sharp\_digamma\_strip}; the linear envelope suffices). No hypothesis on the digamma bound is needed.
+\end{quote}
+
+\inputleannode{thm:freeitems-archintegrable-conv}
+\begin{quote}
+\textbf{In words.} Source docstring (verbatim, not machine-checked): \textbf{\texttt{ArchIntegrable} of every convolution square}: the \texttt{harch} hypothesis of \texttt{weilPositive\_of\_sectors}.
+\end{quote}

@@ -1,0 +1,228 @@
+\chapter{Order five, the Banach route, Ramanujan at 167 and the Hasse bound (2026-11-01)}
+From intake/raw/plans\_2026-11-01/golden5, banach, ramanujan167 and hasse (unit 23; Tom: ``wire everything into Lean and the DAG, on main'', ``okay we have a lot of original work and established work to connect''). Order five: the trace of an order-5 element of $SL_2$ is a root of $t^2+t-1$; the E$_8$ Coxeter element has $C^{30}=1$ and $C^6+C^{-6}$ satisfies $M^2+M-1=0$; $B_2(167)$ satisfies $B^2+B-1=0$ on $e_4-e_6$, $e_7-e_8$. The Banach route into the widening core: nonnegative approximants whose discrepancy from $\mathrm{weilForm}_n$ contracts give the core, hence RH (the contraction and the positivity are hypotheses, RH-strength together); 167 is inert in $\mathbb Z[i]$, $\mathbb Z[\omega]$ and $\mathbb Z[(1+\sqrt{-7})/2]$. Ramanujan at 167: a photon-free real eigenvalue of $B_2(167)$ has $\lambda^2\le8$ (an exact $LDL^T$ certificate over $\mathbb Q$ in the kernel), so its Ihara roots lie on $|u|^2=1/2$; the swap $(4\,6)(7\,8)$ commutes with $B_2(167)$; the Cunningham chain $41\to83\to167$. The Hasse--Weil-type bound for $y^2=f(x)$ by Stepanov's method, $|q-N|<5\deg f\sqrt q$; the Ihara discriminant and the critical circle; the Ward row-sum identity; $L(\sigma_1,s)=\zeta(s)\zeta(s-1)$.
+
+Reading guide. Four independent threads: (i) the golden polynomial $X^2+X-1$ in three places; (ii) the Banach route into the widening core: a contraction hypothesis in an approximation index $k$ would give the core; (iii) Ramanujan and Ihara-RH for the 2-isogeny graph mod 167 by an exact rational $LDL^{\mathsf T}$ certificate; (iv) the Hasse--Weil bound for hyperelliptic curves by Stepanov's method, and the Ihara-zero and $\sigma$-localization lemmas around it. None of these proves a case of $\zeta$'s RH: the bridge from the finite Hecke matrices to the Weil form is not in Lean.
+
+\inputleannode{thm:thesis-goldenfive-golden-trace-of-order-five}
+\begin{quote}
+\textbf{In words.} For a field $K$ and $A\in M_2(K)$ with $\det A=1$, $A^5=1$ and $A\ne 1$: $t^2+t-1=0$ for $t=\operatorname{tr}A$ (the golden pair $\{1/\varphi,-\varphi\}$ are the traces of order-5 elements of $SL_2$).
+\par \textbf{Sketch.} Cayley--Hamilton for $A\in\mathrm{SL}_2$: $A^2=tA-1$ with $t=\operatorname{tr}A$, so $A^5=(t^4-3t^2+1)A-(t^3-2t)$. If $A^5=1$ and $A$ is not scalar, both coefficients vanish: $t^4-3t^2+1=(t^2+t-1)(t^2-t-1)$ and $t^3-2t+1=(t-1)(t^2+t-1)$, so $t^2+t-1=0$. A scalar $A=\pm I$ with $A^5=1$ would be $I$, excluded.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-coxe8-pow-thirty}
+\begin{quote}
+\textbf{In words.} The E$_8$ Coxeter element \texttt{coxE8} (an explicit $8\times 8$ integer matrix in the simple-root basis) satisfies $C^{30}=1$.
+\par \textbf{Sketch.} Kernel computation on an explicit $8\times8$ integer matrix: the E$_8$ Coxeter element has order $30$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-golde8-eq}
+\begin{quote}
+\textbf{In words.} The golden operator \texttt{goldE8} (an explicit $8\times 8$ integer matrix) equals $C^6+C^{24}$ for $C=$ \texttt{coxE8}.
+\par \textbf{Sketch.} By definition $\mathrm{goldE8}=C^6+C^{24}$, and $C^{24}=C^{-6}$ because $C^{30}=1$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-golde8-golden}
+\begin{quote}
+\textbf{In words.} \texttt{goldE8} satisfies $M^2+M-1=0$.
+\par \textbf{Sketch.} Kernel computation: the matrix $M=C^6+C^{-6}$ satisfies $M^2+M-1=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-brandt167-gold1}
+\begin{quote}
+\textbf{In words.} For the Brandt matrix $B=B_2(167)$ (\texttt{brandt167}, $15\times 15$ over $\mathbb Z$, from Sage): $(B^2+B-1)\,(e_4-e_6)=0$.
+\par \textbf{Sketch.} Kernel computation with the $15\times15$ integer matrix $B_2(167)$ and $v=e_4-e_6$: $(B^2+B-1)v=0$. The vector is the antisymmetric combination of a Frobenius-swapped pair of supersingular $j$-invariants.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-brandt167-gold2}
+\begin{quote}
+\textbf{In words.} For $B=B_2(167)$ (\texttt{brandt167}): $(B^2+B-1)\,(e_7-e_8)=0$.
+\par \textbf{Sketch.} The same with $v=e_7-e_8$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-brandt167-row-sum}
+\begin{quote}
+\textbf{In words.} $B_2(167)$ (\texttt{RH.Thesis.GoldenFive.brandt167}) has all row sums $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+\par \textbf{Sketch.} Kernel computation: every row of $B_2(167)$ sums to $3=2+1$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenfive-order-five-golden}
+\begin{quote}
+\textbf{In words.} The conjunction: every $A\in M_2(K)$ over a field with $\det A=1$, $A^5=1$, $A\ne1$ has $\operatorname{tr}(A)^2+\operatorname{tr}(A)-1=0$; \texttt{goldE8}$^2+$\texttt{goldE8}$-1=0$; and $B^2+B-1$ kills \texttt{gold1} $=e_4-e_6$ and \texttt{gold2} $=e_7-e_8$ for $B=$ \texttt{brandt167}.
+\par \textbf{Sketch.} The conjunction of the four previous statements: one polynomial, three places.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-tendsto-zero-of-uniform-contraction}
+\begin{quote}
+\textbf{In words.} A real sequence $d$ with $|d_{k+1}|\le\kappa|d_k|$ for all $k$, $0\le\kappa<1$, tends to $0$.
+\par \textbf{Sketch.} By induction $|d_k|\le\kappa^k|d_0|$, and $\kappa^k\to0$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-nonneg-of-banach-approx}
+\begin{quote}
+\textbf{In words.} For $W\in\mathbb R$ and $q:\mathbb N\to\mathbb R$ with $q_k\ge 0$ and $|q_{k+1}-W|\le\kappa|q_k-W|$, $0\le\kappa<1$: $0\le W$.
+\par \textbf{Sketch.} The discrepancies $q_k-W$ contract, so $q_k\to W$ (previous node); a limit of nonnegative numbers is nonnegative.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-contraction-of-ricciscaling}
+\begin{quote}
+\textbf{In words.} If $d_{k+1}=e^{-\Delta_k}d_k$ and $\delta\le\Delta_k$ for all $k$, then $|d_{k+1}|\le e^{-\delta}|d_k|$ for all $k$.
+\par \textbf{Sketch.} $|d_{k+1}|=e^{-\Delta_k}|d_k|\le e^{-\delta}|d_k|$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-contraction-of-fixedpoint}
+\begin{quote}
+\textbf{In words.} If $T:\mathbb R\to\mathbb R$ is \texttt{ContractingWith K}, $T(0)=0$ and $d_{k+1}=T(d_k)$, then $|d_{k+1}|\le K|d_k|$ for all $k$.
+\par \textbf{Sketch.} $|d_{k+1}|=|Td_k-T0|\le K|d_k|$ since $T$ is $K$-Lipschitz and $T0=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-widen-core-of-banach-approx}
+\begin{quote}
+\textbf{In words.} Given $Q:\mathbb N\to\mathbb N\to(\mathbb R\to\mathbb R)\to\mathbb R$ such that, for every integer $n\ge2$ and every window $g$ of level $n+1$ with \texttt{poleMoment g = 0}, (i) \texttt{PFLevel n} gives $Q_{n,k}(g)\ge 0$ for all $k$, and (ii) there is $0\le\kappa<1$ with $|Q_{n,k+1}(g)-\mathrm{weilForm}_n(g)|\le\kappa|Q_{n,k}(g)-\mathrm{weilForm}_n(g)|$ for all $k$: the widening core holds ($n\ge2$, \texttt{PFLevel n}, $g$ as above $\Rightarrow 0\le\mathrm{weilForm}_n(g)$).
+\par \textbf{Sketch.} Fix $n\ge2$, a window $g$ of level $n+1$ with zero pole moment, and use the induction hypothesis \texttt{PFLevel n}: the approximants $Q\,n\,k\,g$ are nonnegative and their discrepancy from $W_n(g)$ contracts by some $\kappa<1$, so \texttt{nonneg\_of\_banach\_approx} gives $W_n(g)\ge0$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-riemannhypothesis-of-banach-approx}
+\begin{quote}
+\textbf{In words.} Under the two hypotheses of \texttt{widen\_core\_of\_banach\_approx} (nonnegative approximants, uniformly contracting discrepancy from \texttt{weilForm n}): Mathlib's \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} \texttt{widen\_core\_of\_banach\_approx} gives the core; \texttt{riemannHypothesis\_of\_widen\_core} gives RH.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-riemannhypothesis-of-ricciscaling-approx}
+\begin{quote}
+\textbf{In words.} Nonnegative approximants as above whose discrepancy satisfies $Q_{n,k+1}(g)-\mathrm{weilForm}_n(g)=e^{-\Delta_k}(Q_{n,k}(g)-\mathrm{weilForm}_n(g))$ with $\Delta_k\ge\delta>0$ give \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} The scaling hypothesis gives a uniform contraction constant $e^{-\delta}<1$ by \texttt{contraction\_of\_ricciScaling}, which is the hypothesis of the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-riemannhypothesis-of-fixedpoint-approx}
+\begin{quote}
+\textbf{In words.} Nonnegative approximants as above whose discrepancies are iterates of one map $T$ with \texttt{ContractingWith K T} and $T(0)=0$ give \texttt{RiemannHypothesis}.
+\par \textbf{Sketch.} The Banach-map hypothesis gives a contraction constant $K<1$ by \texttt{contraction\_of\_fixedPoint}, which is the hypothesis of the Banach node.
+\par These three theorems prove that their hypotheses are exactly enough; nothing here asserts the positivity of the approximants or the contraction, and together they are RH-strength. The \texttt{widen\_budget} receipt rules out the naive reading in $n$, so the contraction has to be in the approximation index $k$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-inert167-gauss}
+\begin{quote}
+\textbf{In words.} For every $x\in\mathbb Z/167$: $x^2+1\ne0$.
+\par \textbf{Sketch.} Kernel decision over the $167$ residues: $x^2+1$ has no root mod $167$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-inert167-eisenstein}
+\begin{quote}
+\textbf{In words.} For every $x\in\mathbb Z/167$: $x^2+x+1\ne0$.
+\par \textbf{Sketch.} Kernel decision over the $167$ residues: $x^2+x+1$ has no root mod $167$.
+\end{quote}
+
+\inputleannode{thm:thesis-banachwiden-inert167-seven}
+\begin{quote}
+\textbf{In words.} For every $x\in\mathbb Z/167$: $x^2+x+2\ne0$.
+\par \textbf{Sketch.} Kernel decision over the $167$ residues: $x^2+x+2$ has no root mod $167$.
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-mass167-sum}
+\begin{quote}
+\textbf{In words.} The Eichler weights \texttt{mass167} $=(3,6,\dots,6,2,6,6,6)$ on the 15 classes mod 167 sum to $83$.
+\par \textbf{Sketch.} Kernel computation. The weights are $12/|\mathrm{Aut}|$: $3$ at $j=1728$, $2$ at $j=0$, $6$ at the other $13$ supersingular $j$; their sum is $83=(167-1)/2$ (the Eichler mass formula).
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-brandt167-selfadjoint}
+\begin{quote}
+\textbf{In words.} $MB$ is symmetric for $B=$ \texttt{brandt167} $=B_2(167)$ and $M=\operatorname{diag}($\texttt{mass167}$)$.
+\par \textbf{Sketch.} Kernel computation: $\mathrm{diag}(m)\,B$ is a symmetric $15\times15$ integer matrix, so $B$ is self-adjoint for the mass inner product.
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-brandt167-row-sum}
+\begin{quote}
+\textbf{In words.} $B_2(167)$ (\texttt{RH.Thesis.Ramanujan167.brandt167}) has all row sums $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+\par \textbf{Sketch.} Kernel computation: $B\mathbf 1=3\cdot\mathbf 1$ (the Eisenstein vector, the photon, has eigenvalue $p+1=3$).
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-brandt167-ramanujan}
+\begin{quote}
+\textbf{In words.} If $v\in\mathbb R^{15}$, $v\ne0$, is an eigenvector of $B_2(167)$ (cast to $\mathbb R$) with eigenvalue $\lambda$ and $\sum_i m_iv_i=0$ for $m=$ \texttt{mass167}, then $\lambda^2\le 8$.
+\par \textbf{Sketch.} Let $M=\mathrm{diag}(m)$ and $m$ the mass vector. The matrix $N=83\,M(8-B^2)+mm^{\mathsf T}$ is symmetric, and an exact rational factorisation $N=LDL^{\mathsf T}$ is verified in the kernel with $D\ge0$ and exactly one pivot equal to $0$, on the photon. Hence $\langle v,N v\rangle\ge0$ for every $v$; for an eigenvector $Bv=\lambda v$ with $m\cdot v=0$ this reads $83\,(8-\lambda^2)\langle v,Mv\rangle\ge0$, so $\lambda^2\le8=(2\sqrt2)^2$.
+\par \textbf{Numbers.} $15\times15$ certificate; $L$ is unit lower triangular with explicit rational entries (for example $-80/209$, $-31/387$, $-511/1037$), $D$ is diagonal and nonnegative. Mass sum $83$; $B\mathbf 1=3\cdot\mathbf 1$; golden sector $B^2+B-1=0$ on $e_4-e_6$ and $e_7-e_8$ (eigenvalues $1/\varphi$ and $-\varphi$), inside the bound. This is the Ramanujan--Petersson bound at $p=2$ with no appeal to Deligne.
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-ihara-root-on-circle}
+\begin{quote}
+\textbf{In words.} If $\lambda\in\mathbb R$, $\lambda^2\le8$ and $u\in\mathbb C$ satisfies $2u^2-\lambda u+1=0$, then $|u|^2=1/2$.
+\par \textbf{Sketch.} For $\lambda^2\le8$ the discriminant $\lambda^2-8$ of $2u^2-\lambda u+1$ is $\le0$, so the roots are complex conjugates with product $1/2$, hence $\lVert u\rVert^2=1/2$ (a double real root has $u=\lambda/4$ and $\lambda^2=8$, giving the same value).
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-brandt167-ihara-rh}
+\begin{quote}
+\textbf{In words.} For $v,\lambda$ as in \texttt{brandt167\_ramanujan} (a nonzero real eigenvector of $B_2(167)$, mass-orthogonal to $\mathbf 1$) and $u\in\mathbb C$ with $2u^2-\lambda u+1=0$: $|u|^2=1/2$.
+\par \textbf{Sketch.} A root $u$ of $2u^2-\lambda u+1$ for a photon-free eigenvalue $\lambda$ has $\lVert u\rVert^2=1/2$ by the Ramanujan bound and \texttt{ihara\_root\_on\_circle}. Under $u=2^{-s}$ this is $\operatorname{Re}s=1/2$: the Riemann hypothesis for the Ihara zeta of this graph (a Ramanujan graph).
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-frob167-comm}
+\begin{quote}
+\textbf{In words.} The permutation \texttt{frob167} $=(4\,6)(7\,8)$ of the 15 classes commutes with $B_2(167)$: \texttt{brandt167.submatrix frob167 frob167 = brandt167}.
+\par \textbf{Sketch.} Kernel computation: the permutation matrix of $\mathrm{frob167}$ commutes with $B$, that is, $B$ is unchanged by relabelling its indices through the swap of the two Frobenius pairs $(4\,6)$ and $(7\,8)$.
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan167-cunningham-chain}
+\begin{quote}
+\textbf{In words.} $41$, $83$, $167$ are prime, $83=2\cdot41+1$, $167=2\cdot83+1$, and $\sum_i$ \texttt{mass167} $i=(167-1)/2$.
+\par \textbf{Sketch.} $41$, $83$ and $167$ are prime ($\mathrm{norm\_num}$), $83=2\cdot41+1$, $167=2\cdot83+1$, and $\sum m=83=(167-1)/2$. Along the chain the genus of $X_0(p)^+$ is $0,1,2$.
+\end{quote}
+
+\inputleannode{thm:thesis-rhcurves-riemann-hypothesis-hec}
+\begin{quote}
+\textbf{In words.} For a finite field $F$ with $q=|F|$ and $f\in F[X]$ with $\deg f\ge3$, $f$ not a square in $\overline F[X]$, and $q>6\deg f$: $\bigl|q-\#\{(x,y)\in F^2: y^2=f(x)\}\bigr|<5\,\deg f\,\sqrt q$.
+\par \textbf{Sketch.} Stepanov's method (the thesis's RHCurves modules, ported). (1) A dimension count (\texttt{StepanovSystem}) gives a nonzero auxiliary polynomial built from powers of $f$ and of $x^q$, of controlled degree (\texttt{StepanovDegreeBounds}). (2) It vanishes to high order $\ell$ (Hasse derivatives, \texttt{HasseDerivatives}, \texttt{StepanovVanishing}) at every $x$ with $f(x)^c=a$, where $c=(q-1)/2$ and $a=\pm1$, that is, at every $x$ at which $f(x)$ is a nonzero square, respectively a nonsquare. (3) It is nonzero as a polynomial because $f$ is not a square over the algebraic closure (\texttt{StepanovNonSquare}). (4) Comparing the degree with the total vanishing order bounds the number of such $x$ above for each sign $a$, which together with the roots of $f$ gives the two-sided bound $\lvert q-\#\{y^2=f(x)\}\rvert<5\deg f\sqrt q$ for $q>6\deg f$.
+\end{quote}
+
+\inputleannode{thm:thesis-ramanujan-ihara-discriminant-nonpos}
+\begin{quote}
+\textbf{In words.} If $|\lambda|\le2\sqrt2$ then $\lambda^2-4\cdot2\le0$.
+\par \textbf{Sketch.} $|\lambda|\le2\sqrt2$ gives $\lambda^2\le8$.
+\end{quote}
+
+\inputleannode{thm:thesis-ihara-ihara-substitution}
+\begin{quote}
+\textbf{In words.} For $q>1$ and $s\in\mathbb R$: $q^{-s}=q^{-1/2}\iff s=1/2$.
+\par \textbf{Sketch.} $q^{-s}=q^{-1/2}$ for real $s$ iff $s=1/2$ because $q>1$ makes $x\mapsto q^{-x}$ injective.
+\end{quote}
+
+\inputleannode{thm:thesis-ihara-vieta-product-of-roots}
+\begin{quote}
+\textbf{In words.} For $q>0$, $\lambda\in\mathbb R$ (with a hypothesis $\lambda^2-4q\le0$ that is not used) and distinct roots $u_1,u_2\in\mathbb C$ of $qu^2-\lambda u+1$: $u_1u_2=1/q$.
+\par \textbf{Sketch.} Two distinct roots of $qu^2-\lambda u+1$ have product $1/q$ (Vieta).
+\end{quote}
+
+\inputleannode{thm:thesis-ihara-cuspidal-on-critical-circle}
+\begin{quote}
+\textbf{In words.} For $q>0$ and $\lambda^2-4q\le0$: every root $u\in\mathbb C$ of $qu^2-\lambda u+1$ has $\|u\|=1/\sqrt q$.
+\par \textbf{Sketch.} For $\lambda^2\le4q$ the roots are complex conjugates (or a double real root), so $\lVert u\rVert^2$ equals the product $1/q$.
+\end{quote}
+
+\inputleannode{thm:thesis-ihara-cuspidal-nonvanishing-inside}
+\begin{quote}
+\textbf{In words.} For $q>0$, $\lambda^2-4q\le0$ and $u\in\mathbb C$ with $\|u\|<1/\sqrt q$: $qu^2-\lambda u+1\ne0$.
+\par \textbf{Sketch.} Every root of $qu^2-\lambda u+1$ has $\lVert u\rVert=1/\sqrt q$ by the critical-circle node, so no root has $\lVert u\rVert<1/\sqrt q$.
+\end{quote}
+
+\inputleannode{thm:thesis-ward-row-sum-eigenvector}
+\begin{quote}
+\textbf{In words.} For $n\ne0$ and a real $n\times n$ matrix $B$ with every row sum equal to $r$: $B\mathbf 1=r\mathbf 1$.
+\par \textbf{Sketch.} $(B\mathbf 1)_i=\sum_jB_{ij}=r$ for every $i$.
+\end{quote}
+
+\inputleannode{thm:thesis-ward-brandt-row-sum}
+\begin{quote}
+\textbf{In words.} For $n\ne0$ and a real $n\times n$ matrix $B$ with every row sum equal to $3$: $B\mathbf 1=3\cdot\mathbf 1$.
+\par \textbf{Sketch.} The case $r=3$ of the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-sigmalocalization-lseries-id-eq-riemannzeta-sub-one}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>2$: $L(n\mapsto n,s)=\zeta(s-1)$.
+\par \textbf{Sketch.} $\sum n\cdot n^{-s}=\sum n^{-(s-1)}=\zeta(s-1)$ for $\operatorname{Re}s>2$.
+\end{quote}
+
+\inputleannode{thm:thesis-sigmalocalization-sigma-localization}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>2$: $L(\sigma_1,s)=\zeta(s)\,\zeta(s-1)$.
+\par \textbf{Sketch.} $\sigma_1=1*\mathrm{id}$ as an arithmetic function, so its Dirichlet series is the product of the series of $1$ and of $\mathrm{id}$, namely $\zeta(s)\zeta(s-1)$ on $\operatorname{Re}s>2$.
+\end{quote}

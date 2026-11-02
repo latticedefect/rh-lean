@@ -1,0 +1,226 @@
+\chapter{The golden kernel, the throat Gram, the hub and the base case (2026-10-31)}
+From intake/raw/plans\_2026-10-31/ (unit 14): the golden step in kernel form and why it fails (GoldenKernel, GoldenHighFreq, KernelNotEventually, HcompIff), the throat Gram door (ThroatGram), the hub tying the faces of the leaf together (Hub) and the base case of photon-free positivity (BaseCase). Each compiled at the pin against the frozen repository, imported as it is.
+
+Reading guide. Three threads. (i) The hub (\texttt{RH.Hub.hub}): six statements are equivalent, one of which is the open leaf, so each of the others is as hard as the leaf and none is easier. (ii) The throat Gram door: split the archimedean kernel $k=k_+-k_-$ into positive and negative parts; if the negative part and the prime comb together are dominated by a single squared inner product with a unit-bounded vector, the leaf follows. (iii) The base case of photon-free positivity at levels just above $1$; unit 16 and unit 22 later push its range to $17/10$ and then to $2$.
+
+\inputleannode{thm:thesis-goldenkernel-combat-eq-integral}
+\begin{quote}
+\textbf{In words.} If the autocorrelation of $g$ has the cosine representation $A_g(t)=\frac1\pi\int_0^\infty\hat g(\tau)^2\cos(\tau t)\,d\tau$ (with each integrand integrable on $(0,\infty)$), then $\mathrm{combAt}(\lambda,y,g)=\frac1\pi\int_0^\infty\hat g(\tau)^2P_{\lambda,y}(\tau)\,d\tau$, where $P_{\lambda,y}(\tau)=\sum_{1\le n\le\lfloor y\rfloor}\Lambda(n)n^{-1/2}\cos(\tau\log n/\lambda)$.
+\par \textbf{Sketch.} Insert the Fourier inversion $A_g(t)=\tfrac1\pi\int_0^\infty\hat g^2\cos(\tau t)\,d\tau$ into each term of the comb and exchange the finite sum with the integral.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenkernel-primecos-zero-le}
+\begin{quote}
+\textbf{In words.} For $x>1$ the prime cosine sums at $\tau=0$ compare the wrong way for the golden step: $P_{1,x}(0)\le P_{\varphi,x^{\varphi}}(0)$.
+\par \textbf{Sketch.} At $\tau=0$ both sums are $\sum\Lambda(n)n^{-1/2}$, over $n\le x$ and over $n\le x^\varphi$ respectively; since $\Lambda\ge0$ and $x\le x^\varphi$, the first is at most the second.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenkernel-comb-energy-of-kernel}
+\begin{quote}
+\textbf{In words.} Under the cosine representation of $A_g$ and the integrability of the six integrands, the pointwise kernel inequality $\frac{k(\tau)-k(\tau/\varphi)}2\le P_{1,x}(\tau)-P_{\varphi,x^{\varphi}}(\tau)$ for all $\tau>0$ implies $\frac1{2\pi}\bigl(\int_0^\infty\hat g^2k-\int_0^\infty\hat g^2k(\cdot/\varphi)\bigr)\le\mathrm{combAt}(1,x,g)-\mathrm{combAt}(\varphi,x^{\varphi},g)$.
+\par \textbf{Sketch.} Multiply the pointwise kernel inequality by $\hat g(\tau)^2/\pi\ge0$, integrate over $(0,\infty)$, and rewrite the right side with \texttt{combAt\_eq\_integral}.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenhighfreq-abs-integral-cos-le}
+\begin{quote}
+\textbf{In words.} For $a>0$ and every $T$: $\bigl|\int_0^T\cos(\tau a)\,d\tau\bigr|\le1/a$.
+\par \textbf{Sketch.} $\int_0^T\cos(a\tau)\,d\tau=\sin(aT)/a$, whose modulus is at most $1/a$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenhighfreq-abs-integral-cossum-le}
+\begin{quote}
+\textbf{In words.} For a finite set $s$ of indices with positive frequencies $a_n$ and any coefficients $c_n$: $\bigl|\int_0^T\sum_{n\in s}c_n\cos(\tau a_n)\,d\tau\bigr|\le\sum_{n\in s}|c_n|/a_n$ for every $T$.
+\par \textbf{Sketch.} Sum the previous bound over the finitely many frequencies, weighted by $|c_n|$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldenhighfreq-no-positive-floor}
+\begin{quote}
+\textbf{In words.} A finite cosine sum with positive frequencies has no positive floor on a half-line: for $\varepsilon>0$ it is not the case that $\sum_{n\in s}c_n\cos(\tau a_n)\ge\varepsilon$ for all $\tau\ge\tau_1$.
+\par \textbf{Sketch.} If the sum stayed above $\varepsilon>0$ for $\tau\ge\tau_1$, its integral over $[\tau_1,T]$ would be at least $\varepsilon(T-\tau_1)$; but the previous node bounds that integral by a constant independent of $T$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldennoteventually-abs-integral-cos-le-two}
+\begin{quote}
+\textbf{In words.} For $b\ne0$ and all $\alpha,\beta$: $\bigl|\int_\alpha^\beta\cos(\tau b)\,d\tau\bigr|\le2/|b|$.
+\par \textbf{Sketch.} Same as the one-sided bound: $|\sin(b\beta)-\sin(b\alpha)|/|b|\le2/|b|$.
+\end{quote}
+
+\inputleannode{thm:thesis-goldennoteventually-coeff-zero-of-nonneg-tail}
+\begin{quote}
+\textbf{In words.} If a finite cosine sum $\sum_{j\in s}c_j\cos(\tau a_j)$ with positive frequencies is $\ge0$ for all $\tau\ge\tau_1$, then the coefficient $c_{j_0}$ of every frequency $a_{j_0}$ that no other index shares is $0$.
+\par \textbf{Sketch.} Idea. A finite cosine sum with distinct positive frequencies has long-run average $0$; averaging against the frequency $a_{j_0}$ with the $2/|b|$ bound isolates the coefficient $c_{j_0}$, and eventual nonnegativity forces it to vanish.
+\end{quote}
+
+\inputleannode{thm:thesis-goldennoteventually-diff-eq-sum}
+\begin{quote}
+\textbf{In words.} The difference of prime cosine sums is one cosine sum: $P_{1,x}(\tau)-P_{\lambda,y}(\tau)=\sum_{j\in\mathrm{idx}(\lfloor x\rfloor,\lfloor y\rfloor)}c_j\cos(\tau a_{\lambda,j})$, with the index set $\mathrm{idx}$, coefficients $c_j$ and frequencies $a_{\lambda,j}$ of the bundle (even $j=2n$: $\Lambda(n)/\sqrt n$ at $\log n$; odd $j=2m+1$: $-\Lambda(m)/\sqrt m$ at $\log m/\lambda$).
+\par \textbf{Sketch.} Regroup the two prime sums by their frequencies $\log n$ and $\log n/\lambda$; the difference is a finite cosine sum with explicit coefficients.
+\end{quote}
+
+\inputleannode{thm:thesis-goldennoteventually-kernel-ineq-not-eventually}
+\begin{quote}
+\textbf{In words.} For $x^{\varphi}\ge2$ the golden kernel inequality is never eventually true: there is no $\tau_1$ with $\frac{k(\tau)-k(\tau/\varphi)}2\le P_{1,x}(\tau)-P_{\varphi,x^{\varphi}}(\tau)$ for all $\tau\ge\tau_1$.
+\par \textbf{Sketch.} Idea. By Stirling, $k(\tau)-k(\tau/\varphi)\to\log\varphi>0$, so the left side is eventually above a positive constant; the right side is a finite cosine sum (\texttt{diff\_eq\_sum}), which \texttt{no\_positive\_floor} says cannot stay above a positive constant. This closes the golden dilation route in its kernel form.
+\end{quote}
+
+\inputleannode{thm:thesis-fib-hcomp-iff-monotone}
+\begin{quote}
+\textbf{In words.} The comb comparison of the golden step, $M_1(h)^2-\varphi M_\varphi(h)^2+\frac1{2\pi}\bigl(\int_0^\infty\hat h^2k-\int_0^\infty\hat h^2k(\cdot/\varphi)\bigr)\le\mathrm{combAt}(1,x,h)-\mathrm{combAt}(\varphi,x^{\varphi},h)$, holds if and only if $W_x(h)\le W_{x^{\varphi}}(h(\cdot/\varphi))/\varphi$ (monotonicity of the Weil form under the golden stretch).
+\par \textbf{Sketch.} Unfold both sides with the formula for $W_{x^\varphi}(h(\cdot/\varphi))$ from the dilation identities of unit 13: the comb comparison is exactly the stated monotonicity.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-arch-split}
+\begin{quote}
+\textbf{In words.} If $\hat g^2k_+$ and $\hat g^2k_-$ are integrable on $(0,\infty)$ ($k_\pm$ the positive and negative parts of the archimedean kernel $k$), then $\int_0^\infty\hat g^2k=\int_0^\infty\hat g^2k_+-\int_0^\infty\hat g^2k_-$.
+\par \textbf{Sketch.} Pointwise $k=\max(k,0)-\max(-k,0)$; integrate against $\hat g^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-kneg-eq-zero-of-ge}
+\begin{quote}
+\textbf{In words.} If $0\le\tau_1$ and $k(\tau_1)\ge0$, then $k_-(\tau)=0$ for every $\tau\ge\tau_1$.
+\par \textbf{Sketch.} $k$ is nondecreasing on $\tau\ge0$ (\texttt{archKernel\_mono}), so $k(\tau)\ge k(\tau_1)\ge0$ for $\tau\ge\tau_1$, and the negative part vanishes.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-kneg-le}
+\begin{quote}
+\textbf{In words.} For $\tau\ge0$: $0\le k_-(\tau)\le\max(-k(0),0)$.
+\par \textbf{Sketch.} $k(\tau)\ge k(0)$ for $\tau\ge0$, so $-k(\tau)\le-k(0)$ and the negative part is at most $\max(-k(0),0)$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-negband-le}
+\begin{quote}
+\textbf{In words.} If $0\le\tau_1$, $k(\tau_1)\ge0$, $\hat g^2k_-$ is integrable on $(0,\infty)$ and $\hat g^2$ on $(0,\tau_1)$, then $\int_0^\infty\hat g^2k_-\le\max(-k(0),0)\int_0^{\tau_1}\hat g^2$.
+\par \textbf{Sketch.} The negative part vanishes beyond $\tau_1$ and is at most $\max(-k(0),0)$ before it, so $\int\hat g^2k_-\le\max(-k(0),0)\int_0^{\tau_1}\hat g^2$.
+\end{quote}
+
+\inputleannode{thm:thesis-throat-zeta-ne-zero-of-throat-gram}
+\begin{quote}
+\textbf{In words.} The throat Gram door: let $H$ be a real inner product space, $A(x,g)\in H$ and unit-bounded $u(x)\in H$ ($\|u(x)\|\le1$) for $x>1$. If, for every level $x>1$ and window $g$ at level $x$, $\hat g^2k_\pm$ are integrable, $2\,\mathrm{poleMoment}(g)^2+\frac1\pi\int_0^\infty\hat g^2k_+=\|A(x,g)\|^2$ and $\frac1\pi\int_0^\infty\hat g^2k_-+2\,\mathrm{primeComb}_x(g)\le\langle u(x),A(x,g)\rangle^2$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} By the two hypotheses $W_x(g)\ge\lVert A\rVert^2-\langle u,A\rangle^2\ge0$ (Cauchy--Schwarz, $\lVert u\rVert\le1$). Stability holds, hence the thesis's RH and the leaf.
+\end{quote}
+
+\inputleannode{thm:rh-hub-leaf-iff-mathlibrh}
+\begin{quote}
+\textbf{In words.} The leaf ($\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$) is equivalent to Mathlib's RiemannHypothesis.
+\par \textbf{Sketch.} ($\Leftarrow$) A zero with $\operatorname{Re}s>1/2$ is not a negative even integer (those have $\operatorname{Re}s<0$), is not $1$ (Mathlib's \texttt{riemannZeta 1} is nonzero), and does not have $\operatorname{Re}s=1/2$. ($\Rightarrow$) \texttt{riemann\_hypothesis\_of\_zeta\_ne\_zero}.
+\end{quote}
+
+\inputleannode{thm:rh-hub-mathlibrh-imp-thesisrh}
+\begin{quote}
+\textbf{In words.} Mathlib's RiemannHypothesis implies the thesis's RH (every nontrivial zero of $\zeta$ in the open strip has real part $1/2$).
+\par \textbf{Sketch.} A nontrivial zero lies in $0<\operatorname{Re}s<1$, so it is neither a trivial zero nor $1$; Mathlib's RH gives $\operatorname{Re}s=1/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hub-leaf-iff-thesisrh}
+\begin{quote}
+\textbf{In words.} The leaf is equivalent to the thesis's RH.
+\par \textbf{Sketch.} ($\Leftarrow$) \texttt{leaf\_of\_thesisRH}. ($\Rightarrow$) A nontrivial zero off the line has $\operatorname{Re}s>1/2$, contradicting the leaf, or $\operatorname{Re}s<1/2$, in which case its reflection $1-s$ (a zero by the functional equation) has $\operatorname{Re}>1/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hub-leaf-iff-stability}
+\begin{quote}
+\textbf{In words.} The leaf is equivalent to the thesis's StabilityHypothesis (Weil stability on windows).
+\par \textbf{Sketch.} \texttt{stability\_iff\_rh} composed with \texttt{leaf\_iff\_thesisRH}.
+\end{quote}
+
+\inputleannode{thm:rh-hub-leaf-iff-photonfree}
+\begin{quote}
+\textbf{In words.} The leaf is equivalent to photon-free positivity (PhotonFreePositivity).
+\par \textbf{Sketch.} \texttt{photonFree\_iff\_rh} composed with \texttt{leaf\_iff\_thesisRH}.
+\end{quote}
+
+\inputleannode{thm:rh-hub-leaf-iff-selfadjoint}
+\begin{quote}
+\textbf{In words.} The leaf is equivalent to the self-adjoint face: every zero $s$ of $\zeta$ with $\operatorname{Re}s>1/2$ has $\operatorname{Im}(s(1-s))=0$.
+\par \textbf{Sketch.} ($\Rightarrow$) The leaf leaves no zero with $\operatorname{Re}s>1/2$, so the implication is vacuous. ($\Leftarrow$) \texttt{RH.Shot.zeta\_ne\_zero\_of\_selfAdjoint}: $\rho(1-\rho)$ is real only for $\operatorname{Re}\rho=1/2$ or $\operatorname{Im}\rho=0$; a zero right of the line is therefore real, and real zeros in $(0,1)$ are excluded because $\zeta$ is real and negative there.
+\end{quote}
+
+\inputleannode{thm:rh-hub-hub}
+\begin{quote}
+\textbf{In words.} The hub: the six statements leaf, Mathlib's RiemannHypothesis, the thesis's RH, the StabilityHypothesis, PhotonFreePositivity and the self-adjoint face are all equivalent (a List.TFAE).
+\par \textbf{Sketch.} Assemble the five equivalences with the leaf into a list of six mutually equivalent propositions (\texttt{List.TFAE}). The hub does not prove any of them.
+\end{quote}
+
+\inputleannode{thm:thesis-base-window-hascompactsupport}
+\begin{quote}
+\textbf{In words.} A window $g$ at level $x$ has compact support.
+\par \textbf{Sketch.} A window vanishes outside $|w|\le\tfrac12\log x$.
+\end{quote}
+
+\inputleannode{thm:thesis-base-integrable-mul-cont}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x$ and continuous $f$, $w\mapsto g(w)f(w)$ is integrable.
+\par \textbf{Sketch.} A compactly supported continuous function times a continuous function is continuous with compact support, hence integrable.
+\end{quote}
+
+\inputleannode{thm:thesis-base-costransform-photonfree}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x$ with zero pole moment and every $\tau$: $\hat g(\tau)=\int g(w)\bigl(\cos(\tau w)-\cosh(w/2)\bigr)\,dw$.
+\par \textbf{Sketch.} On a photon-free window $\int g(w)\cosh(w/2)\,dw=\int g(w)e^{-w/2}\,dw=0$ (evenness), so one may subtract $\cosh(w/2)$ from the cosine inside the integral.
+\end{quote}
+
+\inputleannode{thm:thesis-base-abs-costransform-le-of-photonfree}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x$ with zero pole moment, if $|\cos(\tau w)-\cosh(w/2)|\le B$ whenever $|w|\le\frac12\log x$, then $|\hat g(\tau)|\le B\int|g|$.
+\par \textbf{Sketch.} From the previous node, $|\hat g(\tau)|\le\int|g|\cdot\sup|\cos(\tau w)-\cosh(w/2)|$ over the support.
+\end{quote}
+
+\inputleannode{thm:thesis-base-integral-sin-window}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x$ and every $c$: $\int g(w)\sin(cw)\,dw=0$.
+\par \textbf{Sketch.} $g$ is even and $\sin(cw)$ is odd, so the integrand is odd.
+\end{quote}
+
+\inputleannode{thm:thesis-base-fourier-window}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x$, its Fourier transform (as a complex function) at $\xi$ is the real number $\hat g(2\pi\xi)$.
+\par \textbf{Sketch.} The Fourier transform of an even window is its cosine transform, by the oddness of the sine part.
+\end{quote}
+
+\inputleannode{thm:thesis-base-fourier-sq-window}
+\begin{quote}
+\textbf{In words.} A window $g$ at level $x$ is (as a complex function) a Schwartz function, and the square of the norm of its Fourier transform at $\xi$ is $\hat g(2\pi\xi)^2$.
+\par \textbf{Sketch.} A window is a Schwartz function (smooth, compactly supported); square the previous identity.
+\end{quote}
+
+\inputleannode{thm:thesis-base-plancherel-window}
+\begin{quote}
+\textbf{In words.} Plancherel in the window normalisation: for a window $g$ at level $x$, $\int_0^\infty\hat g(\tau)^2\,d\tau=\pi\int g^2$.
+\par \textbf{Sketch.} Apply Plancherel to the Schwartz function $g$ and rescale $\xi=\tau/2\pi$.
+\end{quote}
+
+\inputleannode{thm:thesis-base-sq-integral-abs-le}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x>1$: $\bigl(\int|g|\bigr)^2\le\log x\int g^2$.
+\par \textbf{Sketch.} Cauchy--Schwarz on the interval $|w|\le\tfrac12\log x$ of length $\log x$.
+\end{quote}
+
+\inputleannode{thm:thesis-base-cos-sub-cosh-le}
+\begin{quote}
+\textbf{In words.} If $a\le1$, $0\le\tau\le T$ and $|w|\le a$, then $|\cos(\tau w)-\cosh(w/2)|\le(T^2/2+1/4)a^2$.
+\par \textbf{Sketch.} For $0\le\tau\le T$, $\lvert w\rvert\le a\le1$: $\lvert\cos(\tau w)-\cosh(w/2)\rvert\le\lvert\cos(\tau w)-1\rvert+\lvert\cosh(w/2)-1\rvert\le\tfrac{T^2a^2}2+\tfrac{a^2}4$ (elementary Taylor bounds for $\cos$ and $\cosh$).
+\end{quote}
+
+\inputleannode{thm:thesis-base-exists-archkernel-pos}
+\begin{quote}
+\textbf{In words.} The archimedean kernel is positive somewhere on $(0,\infty)$: there is $T>0$ with $k(T)>0$.
+\par \textbf{Sketch.} By the digamma series $k(\tau)\to+\infty$ (like $\log(\tau/2\pi)$); pick $T$ with $k(T)>0$.
+\end{quote}
+
+\inputleannode{thm:thesis-base-arch-nonneg-of-small}
+\begin{quote}
+\textbf{In words.} For a window $g$ at level $x>1$ with zero pole moment, $T>0$ with $k(T)>0$, $\frac12\log x\le1$ and $(k(T)-k(0))\,T\,\bigl((T^2/2+1/4)(\frac12\log x)^2\bigr)^2\log x\le k(T)\pi$: the archimedean term $\int_0^\infty\hat g^2k$ is $\ge0$.
+\par \textbf{Sketch.} On $[0,T]$ bound $|\hat g|$ by the cosine/cosh difference, so $\int_0^T\hat g^2k\ge k(0)\int_0^T\hat g^2$ is bounded below by $-(\text{small})(\int|g|)^2$. On $[T,\infty)$ use $k\ge k(T)>0$ and Plancherel. The smallness condition \texttt{hsmall} makes the total nonnegative.
+\end{quote}
+
+\inputleannode{thm:thesis-base-primecomb-eq-zero-of-lt-two}
+\begin{quote}
+\textbf{In words.} For $1<x<2$ the prime comb is empty: $\mathrm{primeComb}_x(g)=0$ for every $g$.
+\par \textbf{Sketch.} For $x<2$ no prime power $n\ge2$ satisfies $\log n<\log x$, and $A_g(t)=0$ for $t\ge\log x$; $\Lambda(1)=0$.
+\end{quote}
+
+\inputleannode{thm:thesis-base-photonfree-base}
+\begin{quote}
+\textbf{In words.} The base case: there is $x_0>1$ such that photon-free positivity holds at every level $1<x\le x_0$ (every window $g$ at level $x$ with zero pole moment has $W_x(g)\ge0$).
+\par \textbf{Sketch.} With $M_0(g)=0$ and the prime comb zero, $W_x(g)=\tfrac1\pi\int\hat g^2k$, nonnegative by the previous steps once $x_0$ is close enough to $1$ that the smallness condition holds. The proof gives a tiny $x_0$ (the unit 14 estimate); units 16 and 22 improve it to $17/10$ and then $2$.
+\end{quote}

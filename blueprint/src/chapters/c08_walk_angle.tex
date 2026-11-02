@@ -1,0 +1,47 @@
+\chapter{The walk angle: the Ramanujan gap as the distance from $\pi/4$}
+New statements (no source) from dag/plans/2026-10-29\_walk\_angle.md. On the $(q+1)$-regular tree the spherical function with parameter $\sigma$ has eigenvalue $q^\sigma+q^{1-\sigma}\ge2\sqrt q$, with equality exactly at the balance point $\sigma=1/2$; on the line $\sigma=1/2$ the eigenvalue is $2\sqrt q\cos(t\log q)$. Writing the walk's backward step as $\cos^2\theta=1/(q+1)$, the gap is $(\sqrt q-1)^2=2(q+1)\sin^2(\theta-\pi/4)$.
+
+\inputleannode{thm:walkangle-two-sqrt-le-tree}
+\begin{quote}
+\textbf{In words.} For $q>0$ and real $\sigma$: $2\sqrt q\le q^\sigma+q^{1-\sigma}$. On the $(q+1)$-regular tree the eigenvalue of the spherical function with spectral parameter $\sigma$ is never below the Ramanujan bound.
+\end{quote}
+
+\inputleannode{thm:walkangle-tree-eq-two-sqrt-iff}
+\begin{quote}
+\textbf{In words.} For $q>1$: $q^\sigma+q^{1-\sigma}=2\sqrt q$ if and only if $\sigma=1/2$, the symmetric point of $\sigma\leftrightarrow1-\sigma$ where forward weight $q$ and backward weight $1$ balance.
+\end{quote}
+
+\inputleannode{thm:walkangle-tree-on-line}
+\begin{quote}
+\textbf{In words.} For $q>0$ and real $t$, with $s=1/2+it$: $q^s+q^{1-s}=2\sqrt q\cos(t\log q)$ (complex powers of the positive real $q$). On the line the eigenvalue is real and $|\cdot|\le2\sqrt q$.
+\end{quote}
+
+\inputleannode{thm:walkangle-gap-eq-angle}
+\begin{quote}
+\textbf{In words.} For $q>0$ and $\theta\in[0,\pi/2]$ with $\cos^2\theta=1/(q+1)$ (backward-step probability of the walk on the $(q+1)$-regular tree): $(\sqrt q-1)^2=2(q+1)\sin^2(\theta-\pi/4)$. The Ramanujan gap measures how far the walk angle sits from $\pi/4$.
+\end{quote}
+
+\inputleannode{thm:walkangle-gap-three}
+\begin{quote}
+\textbf{In words.} $(\sqrt3-1)^2=2\tan(\pi/3-\pi/4)$: the $q=3$ gap, with walk angle exactly $\pi/3$.
+\end{quote}
+
+\inputleannode{thm:walkangle-magic-angle}
+\begin{quote}
+\textbf{In words.} With $\theta_m=\arccos(1/\sqrt3)$ (the magic angle, the walk angle at $q=2$): $\tan(\theta_m-\pi/4)=(\sqrt2-1)^2$, the $q=2$ gap.
+\end{quote}
+
+\inputleannode{thm:walkangle-tree-im}
+\begin{quote}
+\textbf{In words.} For $q>0$ and $s=\sigma+it$: $\operatorname{Im}(q^s+q^{1-s})=(q^\sigma-q^{1-\sigma})\sin(t\log q)$.
+\end{quote}
+
+\inputleannode{thm:walkangle-tree-real-iff}
+\begin{quote}
+\textbf{In words.} For $q>1$: $q^s+q^{1-s}$ is real iff $\operatorname{Re}s=1/2$ or $\sin(\operatorname{Im}s\cdot\log q)=0$ (the real axis up to the period $2\pi i/\log q$). Real eigenvalues, as of a self-adjoint operator, put the spectral parameter on the line or the real axis.
+\end{quote}
+
+\inputleannode{thm:walkangle-re-eq-half-of-real-of-lt}
+\begin{quote}
+\textbf{In words.} For $q>1$: if $q^s+q^{1-s}$ is real and $|q^s+q^{1-s}|<2\sqrt q$ then $\operatorname{Re}s=1/2$. Self-adjoint plus the Ramanujan band (no real, Siegel-type, zero outside it) forces the line: the Ihara mechanism of RH for Ramanujan graphs, for one eigenvalue.
+\end{quote}

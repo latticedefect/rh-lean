@@ -1,0 +1,112 @@
+\chapter{Today's intake (2026-10-31)}
+From intake/raw/plans\_2026-10-31/ (unit 12): the archimedean $\Gamma$-factor (KerrThroat), the transfer shot (Transfer; its open upward step transfer\_attempt excluded), the Euler-product refutation (EulerRefutation; namespace EulerProbe renamed RH.Euler), the golden dilation pair (GoldenDilation), the Lee--Yang stages through the Hurwitz door (LeeYangHurwitz) and the pole-corrected Deep RH door with its prime-sum leaf (DeepRHPrime; namespace ZetaPoleDoor renamed RH.DeepRH). Each compiled at the pin against the frozen repository (Def\_RH\_Thesis\_WeilForm, Def\_RH\_Thesis\_PhotonFree, Def\_RH\_PhotonRenorm\_HeckePoly and sealed statements), imported as it is.
+
+Reading guide for the transfer chapter. $\mathrm{PFLevel}(x)$ says $W_x\ge0$ on every window of level $x$ with $M_0=0$. Two facts make an induction on $x$ possible: a window of level $y$ does not see primes above $y$ (\texttt{weilForm\_eq\_of\_le}), and smaller levels follow from larger ones (\texttt{pfLevel\_mono}). What is missing is the upward step; the stitched argument of unit 22 reduces it to one integer statement.
+
+\inputleannode{thm:thesis-kerr-gammafactor-polar}
+\begin{quote}
+\textbf{In words.} For every real $t$, $\Gamma(\tfrac14+\tfrac{it}2)=\sqrt{\mathrm{throat}(t)}\,e^{i(\theta(t)+\frac t2\log\pi)}$, where $\mathrm{throat}(t)=|\Gamma(\tfrac14+\tfrac{it}2)|^2$ and $\theta(t)=\arg\Gamma(\tfrac14+\tfrac{it}2)-\tfrac t2\log\pi$ is the Riemann--Siegel phase: the modulus of the archimedean $\Gamma$-factor is the square root of the throat measure and its phase is $\theta$ shifted by $\tfrac t2\log\pi$.
+\par \textbf{Sketch.} Write $\Gamma(\tfrac14+\tfrac{it}2)$ in polar form: its modulus squared is the throat measure by definition, and its argument is the Riemann--Siegel phase up to the linear term $\tfrac t2\log\pi$. The identity is the polar decomposition of a nonzero complex number, with the phase defined as the stated combination.
+\end{quote}
+
+\inputleannode{thm:thesis-kerr-rstheta-hasderivat}
+\begin{quote}
+\textbf{In words.} If $\Gamma(\tfrac14+\tfrac{it}2)$ lies in the slit plane (off the branch cut $(-\infty,0]$ of $\arg$), the Riemann--Siegel phase $\theta$ is differentiable at $t$ with $\theta'(t)=k(t)/2$, where $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is the thesis's archimedean kernel (archKernel).
+\par \textbf{Sketch.} Differentiate $\arg\Gamma(\tfrac14+\tfrac{it}2)-\tfrac t2\log\pi$ in $t$ using the digamma function: $\theta'(t)=\tfrac12\operatorname{Re}\psi(\tfrac14+\tfrac{it}2)-\tfrac12\log\pi=\tfrac12 k(t)$. So the Weil archimedean kernel is twice the phase velocity.
+\end{quote}
+
+\inputleannode{thm:thesis-transfer-weilform-eq-of-le}
+\begin{quote}
+\textbf{In words.} A window of level $y$ sees no prime above $y$: for $1<y\le x$ and every window $g$ at level $y$ (smooth, even, supported in $|w|\le\tfrac12\log y$), the truncated Weil forms agree, $W_x(g)=W_y(g)$.
+\par \textbf{Sketch.} The prime comb sums over $n\le x$ of $\Lambda(n)n^{-1/2}A_g(\log n)$. For a window of level $y$ the autocorrelation $A_g(t)$ vanishes for $t\ge\log y$, so every term with $n>y$ is zero, and the sums to $x$ and to $y$ agree.
+\end{quote}
+
+\inputleannode{thm:thesis-transfer-pflevel-mono}
+\begin{quote}
+\textbf{In words.} Downward transfer is free: for $1<y\le x$, photon-free positivity at level $x$ implies photon-free positivity at level $y$.
+\par \textbf{Sketch.} A window of level $y\le x$ is also a window of level $x$ with the same pole moment, so the hypothesis at $x$ applies to it; and $W_x(g)=W_y(g)$ by the previous node.
+\end{quote}
+
+\inputleannode{thm:thesis-transfer-photonfree-of-base-and-transfer}
+\begin{quote}
+\textbf{In words.} Base plus upward transfer gives photon-free positivity at every level: if positivity at level $x$ (every window $g$ at level $x$ with zero pole moment $\int g(w)e^{-w/2}\,dw=0$ has $W_x(g)\ge0$) holds for every $x\in(1,2]$, and for every $x\ge2$ positivity at level $x$ gives positivity at every level $y\in[x,x+1]$, then positivity holds at every level $x>1$ (the thesis's PhotonFreePositivity).
+\par \textbf{Sketch.} Given levels up to $2$ and a step $[x,x+1]$ from every $x\ge2$, every real level is reached by induction on $\lfloor x\rfloor$ (use monotonicity to fill in the intervals), hence photon-free positivity at all $x>1$.
+\end{quote}
+
+\inputleannode{thm:thesis-transfer-zeta-ne-zero-of-base-and-transfer}
+\begin{quote}
+\textbf{In words.} Under the same two hypotheses (photon-free positivity at every level in $(1,2]$, and the upward transfer from level $x\ge2$ to every level in $[x,x+1]$), $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Compose the previous node with \texttt{zeta\_ne\_zero\_of\_photonFree}.
+\end{quote}
+
+\inputleannode{thm:rh-euler-not-eulerproduct-converges}
+\begin{quote}
+\textbf{In words.} For no function $g:\mathbb C\to\mathbb C$ do the partial Euler products $\prod_{p<N,\ p\text{ prime}}(1-p^{-s})$ converge locally uniformly to $g$ on the half-plane $\operatorname{Re}s>1/2$ as $N\to\infty$.
+\par \textbf{Sketch.} On real $\sigma\in(1/2,1]$ the partial products are at most $\exp(-\sum_{p<N}1/p)\to0$. A locally uniform limit on $\operatorname{Re}s>1/2$ is holomorphic and vanishes on that interval, hence vanishes identically (identity theorem). But at $s=2$ the limit would be $\zeta(2)^{-1}\ne0$. So the plain Euler stages cannot feed the Hurwitz door; the pole-corrected stages of \texttt{RH.DeepRH} are the replacement.
+\end{quote}
+
+\inputleannode{thm:thesis-golden-archkernel-mono}
+\begin{quote}
+\textbf{In words.} The archimedean kernel $k(\tau)=\operatorname{Re}\psi(\tfrac14+\tfrac{i\tau}2)-\log\pi$ is increasing on $\tau\ge0$: $0\le a\le b$ implies $k(a)\le k(b)$.
+\par \textbf{Sketch.} $k(\tau)=k(0)+\sum_n \mathrm{termK}_n(\tau)$ with every term nonnegative and increasing in $|\tau|$ (partial-fraction expansion of $\operatorname{Re}\psi$), so $k$ is nondecreasing on $\tau\ge0$. This is also used by the base case.
+\end{quote}
+
+\inputleannode{thm:thesis-golden-costransform-dilate}
+\begin{quote}
+\textbf{In words.} Stretching a function rescales its cosine transform: for $\lambda>0$ and every real $\tau$, the cosine transform of $w\mapsto g(w/\lambda)$ at $\tau$ equals $\lambda\,\hat g(\lambda\tau)$, where $\hat g(\tau)=\int g(w)\cos(\tau w)\,dw$.
+\par \textbf{Sketch.} Change variable $w=\lambda w'$ in $\int g(w/\lambda)\cos(\tau w)\,dw$.
+\end{quote}
+
+\inputleannode{thm:thesis-golden-archenergy-dilate}
+\begin{quote}
+\textbf{In words.} For $\lambda>0$ the archimedean energy $E(g)=\int_0^\infty\hat g(\tau)^2k(\tau)\,d\tau$ of the stretched function $w\mapsto g(w/\lambda)$ is $\lambda\int_0^\infty\hat g(u)^2k(u/\lambda)\,du$.
+\par \textbf{Sketch.} Square the previous identity and change variable $u=\lambda\tau$ in the arch integral; the kernel argument is rescaled by $1/\lambda$.
+\end{quote}
+
+\inputleannode{thm:thesis-golden-golden-two-sided}
+\begin{quote}
+\textbf{In words.} The golden pair: with $\varphi$ the golden ratio, if $u\mapsto\hat g(u)^2k(u)$, $u\mapsto\hat g(u)^2k(u/\varphi)$ and $u\mapsto\hat g(u)^2k(u/\varphi^{-1})$ are integrable on $(0,\infty)$, then stretching by $\varphi$ gives $E(g(\cdot/\varphi))\le\varphi\,E(g)$ and shrinking by $1/\varphi$ gives $\varphi^{-1}E(g)\le E(g(\cdot/\varphi^{-1}))$.
+\par \textbf{Sketch.} Compare the arch energy of the $\varphi$-stretched and $\varphi^{-1}$-stretched window with $\varphi$ and $\varphi^{-1}$ times the original, using monotonicity of $k$ and the dilation identity.
+\end{quote}
+
+\inputleannode{thm:rh-leeyanghurwitz-stage-ne-zero}
+\begin{quote}
+\textbf{In words.} If $a_p^2\le4p$ for every prime $p$, then for every $N$ and every $s$ with $\operatorname{Re}s>1/2$ the stage $\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ is nonzero.
+\par \textbf{Sketch.} Each stage is a finite product of $(\text{Hecke factor})^{-1}$; on $\operatorname{Re}s>1/2$ each Hecke polynomial $1-a_pp^{-s}+p^{1-2s}$ has no zero when $a_p^2\le4p$ (its roots have $\operatorname{Re}s=1/2$, or lie off the half-plane), so the product is nonzero.
+\end{quote}
+
+\inputleannode{thm:rh-leeyanghurwitz-stage-differentiableon}
+\begin{quote}
+\textbf{In words.} If $a_p^2\le4p$ for every prime $p$, then for every $N$ the stage $s\mapsto\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ is complex-differentiable on $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} A finite product of reciprocals of nowhere-vanishing holomorphic functions is holomorphic.
+\end{quote}
+
+\inputleannode{thm:rh-leeyanghurwitz-riemannhypothesis-of-leeyang-stages}
+\begin{quote}
+\textbf{In words.} The Hurwitz door fed with the Lee--Yang stages: let $a:\mathbb N\to\mathbb R$ with $a_p^2\le4p$ for every prime $p$, and let $L$ be analytic on $\operatorname{Re}s>1/2$ with $L(2)\ne0$ and $L(s)=0$ whenever $\operatorname{Re}s>1/2$, $s\ne1$ and $\zeta(s)=0$. If the stages $\prod_{p<N}(1-a_pp^{-s}+p\cdot p^{-2s})^{-1}$ converge locally uniformly to $L$ on $\operatorname{Re}s>1/2$, then Mathlib's RiemannHypothesis holds.
+\par \textbf{Sketch.} Hurwitz's theorem: the stages are zero-free holomorphic and converge locally uniformly to $L$, so $L$ is zero-free or identically zero; $L(2)\ne0$ rules out the second. Every zero of $\zeta$ in the half-plane is a zero of $L$, so $\zeta$ has none, and the root follows.
+\end{quote}
+
+\inputleannode{thm:rh-deeprh-zeta-pole-corrected-door}
+\begin{quote}
+\textbf{In words.} The pole-corrected Deep RH door: if the corrected partial Euler products $\prod_{p<N}(1-p^{-s})\cdot\exp\bigl(\int_{(1,N]}t^{-s}\,\frac{1-1/t}{\log t}\,dt\bigr)$ converge locally uniformly on $\operatorname{Re}s>1/2$ to some $g$ as $N\to\infty$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Idea. The correction $E_N(s)=\int_1^N t^{-s}\frac{1-1/t}{\log t}\,dt$ removes the divergence of the plain Euler product at the pole, so the stages can converge on all of $\operatorname{Re}s>1/2$. A locally uniform limit $g$ is holomorphic there and is compared with the Euler product on $\operatorname{Re}s>1$; the identity theorem carries the relation across the half-plane, and it is incompatible with a zero of $\zeta$. (The Lean proof is in the unit 12 module \texttt{DeepRHPrime}.)
+\end{quote}
+
+\inputleannode{thm:rh-deeprh-tail-tendstolocallyuniformlyon}
+\begin{quote}
+\textbf{In words.} The prime-power tail converges locally uniformly on $\operatorname{Re}s>1/2$ (unconditionally): the partial sums $\sum_{n<N}t_n(s)$, with $t_n(s)=\log(1-n^{-s})+n^{-s}$ for $n$ prime and $0$ otherwise, converge locally uniformly on $\operatorname{Re}s>1/2$ to $\sum_{n}t_n(s)$.
+\par \textbf{Sketch.} The tail $\sum_{p^k,\,k\ge2}$ of $\log(1-p^{-s})+p^{-s}$ is dominated by $\sum_n n^{-2\sigma}$ with $\sigma>1/2$, which converges; Weierstrass' M-test gives locally uniform convergence.
+\end{quote}
+
+\inputleannode{thm:rh-deeprh-stages-tendsto-of-primesum}
+\begin{quote}
+\textbf{In words.} Let $E_N$ be continuous on $\operatorname{Re}s>1/2$ for every $N$. If $\sum_{p<N}p^{-s}-E_N(s)$ converges locally uniformly there to $D$, and the tail sums $\sum_{n<N}t_n(s)$ converge locally uniformly there to $T$, then the stages $\prod_{p<N}(1-p^{-s})\cdot e^{E_N(s)}$ converge locally uniformly on $\operatorname{Re}s>1/2$ to $e^{T(s)-D(s)}$.
+\par \textbf{Sketch.} If the prime sum minus the pole correction converges locally uniformly (to $D$) and the tail converges (to $T$), then the stages $\prod_{p<N}(1-p^{-s})e^{E_N(s)}$ converge to $\exp(D+T)$ (continuity of $\exp$ and the splitting of $\log$ of the product).
+\end{quote}
+
+\inputleannode{thm:rh-deeprh-zeta-ne-zero-of-primesum}
+\begin{quote}
+\textbf{In words.} The leaf from the prime sum: if $\sum_{p<N}p^{-s}-E_N(s)$, with $E_N(s)=\int_{(1,N]}t^{-s}\frac{1-1/t}{\log t}\,dt$ the pole correction, converges locally uniformly on $\operatorname{Re}s>1/2$ to some $D$, then $\zeta(s)\ne0$ for every $s$ with $\operatorname{Re}s>1/2$.
+\par \textbf{Sketch.} Feed \texttt{stages\_tendsto\_of\_primeSum} and the tail convergence to \texttt{zeta\_pole\_corrected\_door}. The hypothesis on the prime sum is not proved.
+\end{quote}

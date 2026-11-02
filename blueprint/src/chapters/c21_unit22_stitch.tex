@@ -1,0 +1,66 @@
+\chapter{The stitched argument: the base case to 2 and RH from the widening step (2026-11-01)}
+From intake/raw/plans\_2026-11-01/stitch (unit 22; Tom: ``stitch to close Riemann with sorry and let a sonnet find it''): photon-free positivity on all of $1<x\le 2$ (the band method with the top eigenvalue of the degree-$2M$ Taylor kernel, an exact rational $LDL^T$ certificate recomputed in the kernel, grid $T=j/4$, $j\le 64$; final bathtub margin $+10.22$), the endpoint lemmas, and the transfer reduction. The single remaining hole is the integer widening core: for $n\ge 2$, photon-free positivity at level $n$ gives $0\le\mathrm{weilForm}_n(g)$ on every pole-free window $g$ of level $n+1$; it is equivalent to photon-free positivity at level $n+1$ and so RH-strength. With the core as a hypothesis the stitched proof closes: RH follows from the widening step.
+
+Overview. Photon-free positivity on all of $1<x\le2$ is proved (the band method with a certified top-eigenvalue bound). From $x\ge2$ the stitched argument reduces everything to one integer statement, the \emph{widening core}: for an integer $n\ge2$, \texttt{PFLevel n} gives $0\le W_n(g)$ on every pole-free window of level $n+1$. By \texttt{widen\_core\_iff} this is exactly \texttt{PFLevel (n+1)}, so it is RH-strength. The widening core is not a node: it appears only as a hypothesis (\texttt{hcore}) in \texttt{step\_succ\_of\_widen\_core}, \texttt{transfer\_step\_of\_widen\_core} and \texttt{riemannHypothesis\_of\_widen\_core}. Receipt \texttt{compute/receipts/2026-11-01\_widen\_budget/} (verdict NEG) rules out the natural budget estimates for it.
+
+\inputleannode{thm:rh-stitch-b2-autocorr-endpoint-zero}
+\begin{quote}
+\textbf{In words.} For $y>1$ and a window $g$ of level $y$ (\texttt{IsWindow y g}): the autocorrelation of $g$ vanishes at the endpoint, $A_g(\log y)=0$.
+\par \textbf{Sketch.} $A_g(\log y)=\int g(w)g(w+\log y)\,dw$. The first factor needs $|w|<\tfrac12\log y$, the second needs $|w+\log y|<\tfrac12\log y$, that is $w<-\tfrac12\log y$; the two ranges meet in at most the single point $w=-\tfrac12\log y$, a null set, so the integral is $0$.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-b2-primecomb-eq-zero-of-le-two}
+\begin{quote}
+\textbf{In words.} For $1<x\le 2$ and a window $g$ of level $x$: the prime comb vanishes, \texttt{primeComb x g = 0} (the term $n=2$ is $\Lambda(2)A_g(\log 2)$ and $A_g(\log 2)=0$ at $x=2$).
+\par \textbf{Sketch.} For $x<2$ the sum has only the term $n=1$, and $\Lambda(1)=0$. For $x=2$ the term $n=2$ is $\Lambda(2)2^{-1/2}A_g(\log2)$, which is $0$ by \texttt{autocorr\_endpoint\_zero} because a window of level $2$ has level exactly $y=2$.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-b2-photonfree-le-two}
+\begin{quote}
+\textbf{In words.} Photon-free positivity on $(1,2]$: for every $1<x\le 2$ and every window $g$ of level $x$ with \texttt{poleMoment g = 0}, $0\le$ \texttt{weilForm x g}.
+\par \textbf{Sketch.} On a photon-free window of level $x\le2$ the pole term and the prime comb vanish, so $W_x(g)=\frac1\pi\int_0^\infty\hat g^2k$. Write $g=\tfrac14h-h''$ for a window $h$ of the same level (\texttt{exists\_Qpre}) so that $\hat g=(\tau^2+\tfrac14)\hat h$. Bound $k$ from below by a step function $\varphi_j/(\tau^2+\tfrac14)^2$ on cells $[j/4,(j+1)/4]$ using certified lower bounds for the digamma kernel, bound the Fourier mass of $h$ in each band $(0,j/4]$ by $\theta_j\pi\int h^2$ using the top eigenvalue of the degree-$2M$ Taylor kernel, and apply the cumulative bathtub inequality (\texttt{cumulative\_bathtub}). The result is nonnegative iff the exact sum below is.
+\par \textbf{Numbers.} Grid $T=j/4$ for $1\le j\le64$ (the tail beyond $T=16$ uses $\varphi_{64}$); Taylor parameter $M_j$ (kernel degree $2M_j$) rising from $2$ at $j=1,2$ to $12$ for $j\ge58$; support half-width $a=347/1000\ge\tfrac12\log2$; rounded-up eigenvalue bounds $\Lambda_1=2167/12500$, $\Lambda_2=6917/20000$, $\ldots$, $\Lambda_{64}=314091/100000$; cumulative band fractions $\theta_1=69/1250$, $\theta_2=551/5000$, $\ldots$, $\theta_{64}=9999/10000$; lower bounds $\kappa_0=-539/100$ (that is $k(0)>-5.39$, true value $-5.3722$), $\kappa_1=-114493/25000$, $\kappa_2=-334983/100000$, $\ldots$, $\kappa_{64}=1829/2000$; $120$ series terms in the digamma lower bounds. The final exact rational sum $\varphi_{64}+\sum_{i<64}\min(0,\varphi_i-\varphi_{i+1})\theta_{i+1}$ equals $+10.2248$ (\texttt{numeric\_cert64}), a thin but exact margin. The top eigenvalue is certified by an exact rational $LDL^{\mathsf T}$ decomposition recomputed in the kernel (\texttt{decide +kernel}): for the moment Gram matrix $G$, the kernel matrix $C$ and $S=G^{-1}$, $\Lambda S-C=L^{\mathsf T}DL$ with $D\ge0$. This replaces the Hilbert--Schmidt norm of unit 16 (which stalls near $x\approx1.8$) and extends the reach from $17/10$ to $2$.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-weilform-succ-eq}
+\begin{quote}
+\textbf{In words.} For an integer $n\ge 2$ and a window $g$ of level $n+1$: \texttt{weilForm (n+1) g = weilForm n g} (the added prime-comb term $n+1$ is $\Lambda(n+1)A_g(\log(n+1))=0$).
+\par \textbf{Sketch.} $W_{n+1}(g)-W_n(g)=-2\Lambda(n+1)(n+1)^{-1/2}A_g(\log(n+1))$, since $\lfloor n+1\rfloor=n+1$ adds exactly the term $n+1$ to the comb. For a window of level $n+1$ this autocorrelation is $0$ by \texttt{autocorr\_endpoint\_zero}.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-widen-core-of-step}
+\begin{quote}
+\textbf{In words.} If the transfer step holds ($\forall x\ge 2$, \texttt{PFLevel x} $\Rightarrow$ \texttt{PFLevel y} for all $y\in[x,x+1]$), then for every integer $n\ge 2$ with \texttt{PFLevel n}: $0\le$ \texttt{weilForm n g} for every window $g$ of level $n+1$ with \texttt{poleMoment g = 0} (the widening core).
+\par \textbf{Sketch.} The step at $x=n$, $y=n+1$ gives $\mathrm{PFLevel}(n+1)$; for a pole-free window $g$ of level $n+1$ this gives $0\le W_{n+1}(g)=W_n(g)$ by \texttt{weilForm\_succ\_eq}.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-weilform-succ-eq-of-vonmangoldt-zero}
+\begin{quote}
+\textbf{In words.} If $\Lambda(n+1)=0$ then \texttt{weilForm (n+1) g = weilForm n g} for every $g$.
+\par \textbf{Sketch.} The only new term of the comb is multiplied by $\Lambda(n+1)=0$.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-widen-core-iff}
+\begin{quote}
+\textbf{In words.} For an integer $n\ge 2$: ($0\le$ \texttt{weilForm n g} for every window $g$ of level $n+1$ with \texttt{poleMoment g = 0}) $\iff$ \texttt{PFLevel (n+1)}. The widening core at $n$ is photon-free positivity at level $n+1$.
+\par \textbf{Sketch.} Both directions are \texttt{weilForm\_succ\_eq}: for a window of level $n+1$ the forms $W_n$ and $W_{n+1}$ agree, so nonnegativity of one is nonnegativity of the other. Hence the widening core at $n$ is equivalent to \texttt{PFLevel (n+1)}.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-step-succ-of-widen-core}
+\begin{quote}
+\textbf{In words.} Assume the widening core: for every integer $n\ge 2$, \texttt{PFLevel n} gives $0\le$ \texttt{weilForm n g} on every window $g$ of level $n+1$ with \texttt{poleMoment g = 0}. Then for every integer $n\ge 2$, \texttt{PFLevel n} implies \texttt{PFLevel (n+1)}.
+\par \textbf{Sketch.} Given \texttt{PFLevel n}, the core gives $0\le W_n(g)$ on pole-free windows of level $n+1$; by \texttt{weilForm\_succ\_eq} this is $0\le W_{n+1}(g)$, that is \texttt{PFLevel (n+1)}.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-transferstep-transfer-step-of-widen-core}
+\begin{quote}
+\textbf{In words.} Assume the widening core (as in \texttt{step\_succ\_of\_widen\_core}). Then the transfer step holds: for every real $x\ge 2$ with \texttt{PFLevel x} and every $y$ with $x\le y\le x+1$, \texttt{PFLevel y}.
+\par \textbf{Sketch.} Given $x\ge2$ with \texttt{PFLevel x}, set $n=\lfloor x\rfloor\ge2$. Monotonicity (\texttt{pfLevel\_mono}) gives \texttt{PFLevel n}; two applications of \texttt{step\_succ\_of\_widen\_core} give \texttt{PFLevel (n+2)}; since $y\le x+1<n+2$, monotonicity again gives \texttt{PFLevel y}.
+\end{quote}
+
+\inputleannode{thm:rh-stitch-riemannhypothesis-of-widen-core}
+\begin{quote}
+\textbf{In words.} Assume the widening core: for every integer $n\ge 2$, \texttt{PFLevel n} gives $0\le$ \texttt{weilForm n g} on every window $g$ of level $n+1$ with \texttt{poleMoment g = 0}. Then Mathlib's \texttt{RiemannHypothesis} holds. (The base case $1<x\le 2$ is \texttt{photonFree\_le\_two}; the hypothesis is RH-strength, \texttt{widen\_core\_iff}.)
+\par \textbf{Sketch.} The base case \texttt{photonFree\_le\_two} and the step \texttt{transfer\_step\_of\_widen\_core} give photon-free positivity at every level (\texttt{zeta\_ne\_zero\_of\_base\_and\_transfer}), that is the leaf; \texttt{riemann\_hypothesis\_of\_zeta\_ne\_zero} gives Mathlib's RH. The only hypothesis is the widening core.
+\par \textbf{Status.} This node reduces RH to the widening core and nothing more. The core is equivalent to photon-free positivity at every integer level above $2$, so it is no easier than the leaf (\texttt{widen\_core\_iff}). Receipt \texttt{widen\_budget} (NEG, 2026-11-01): the energy budget of one widening step is not controlled by the new prime's cost against the archimedean gain (the archimedean energy goes \emph{down} at every $n$), and the candidate inequalities built from those pieces are refuted at every level where their sign is decided.
+\end{quote}
