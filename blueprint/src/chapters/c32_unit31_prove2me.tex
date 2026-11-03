@@ -1,0 +1,202 @@
+\chapter{Unit 31: Prove2me imports --- the Riemann--Weil explicit formula (ConnesRZ), Weil positivity $\iff$ RH, ConnesGreen lower bounds, Zeta23, lattice Poisson, Bochner, $\Lambda\ge0$, Weil conjectures for curves (2026-11-02)}
+From \texttt{intake/raw/prove2me\_fetch} (platform-verified Prove2me sources at Mathlib \texttt{0df444a}, our pin; unit 31; Tom: ``sure run it''). The closures of the headline theorems are vendored whole under \texttt{Vendor/P2M} by \texttt{scripts/pipeline/vendor\_p2m.py}; 26 platform statements are nodes named \texttt{RH.P2M.<platform name>}, proved by the vendored theorem, all with only the three standard axioms. Authors and submission ids are in \texttt{dag/transfer.yaml}. They do not close the root: the Weil criterion is an equivalence, and the unconditional lower bounds are far from positivity.
+
+\section*{The Riemann--Weil explicit formula (ConnesRZ)}
+Prove2me namespace \texttt{ConnesRZ} (Lucas, waitingintime). The Weil distribution $W$ of a smooth compactly supported $g$ is the arithmetic side $\hat g(0)+\hat g(1)-\sum\Lambda(n)n^{-1/2}(g(\log n)+g(-\log n))+\text{archimedean term}$; the explicit formula says it equals the sum of $\hat g$ over the zeros in the critical strip. Taking $g*g^*$ gives the spectral side of the Weil form, $\sum_\rho m_\rho\hat g(\rho)\overline{\hat g(1-\bar\rho)}$.
+
+\inputleannode{thm:rh-p2m-connesrz-explicit-formula}
+\begin{quote}
+\textbf{In words.} The Riemann--Weil explicit formula. For every smooth compactly supported $g:\mathbb R\to\mathbb C$, the family $\bigl(m_\rho\,\hat g(\rho)\bigr)_\rho$ over the zeros $\rho$ of $\zeta$ in the open critical strip, with multiplicities $m_\rho$, has sum $W(g)$ (a \texttt{HasSum}, so the zero sum converges unconditionally). Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Transfer of \texttt{Zeta23.WeilEF.EF\_lit\_zeta} along the dictionary \texttt{paperFT} $g\,z=\hat g(\tfrac12+iz)$ and \texttt{literatureRHS}~$=W$ (a two-kilobyte proof on Prove2me).
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesrz-explicit-formula-c2}
+\begin{quote}
+\textbf{In words.} The explicit formula for $C^2$ test functions: the same \texttt{HasSum} $\sum_\rho m_\rho\hat g(\rho)=W(g)$ for $g:\mathbb R\to\mathbb C$ of class $C^2$ with compact support. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesrz-spectral-weil-pair-hassum}
+\begin{quote}
+\textbf{In words.} Polarised form. For $f$ of class $C^2$ and $g$ continuous, both compactly supported, $\sum_\rho m_\rho\,\hat f(\rho)\,\overline{\hat g(1-\bar\rho)}$ has sum $W(f*g^*)$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesrz-spectral-star-square}
+\begin{quote}
+\textbf{In words.} The spectral side of the Weil form. For a smooth compactly supported $g$, $\sum_\rho m_\rho\,\hat g(\rho)\,\overline{\hat g(1-\bar\rho)}$ has sum $W(g*g^*)$; for a zero on the critical line $1-\bar\rho=\rho$ and the term is $m_\rho|\hat g(\rho)|^2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\section*{Weil positivity $\iff$ the Riemann Hypothesis}
+Weil's criterion in the ConnesRZ normalisation, and its form against Mathlib's \texttt{RiemannHypothesis}. The last statement is the bridge to the root of this repository: positivity of $\operatorname{Re}W(g*g^*)$ on all test functions is Mathlib's RH. It is an equivalence, so it proves nothing about RH by itself.
+
+\inputleannode{thm:rh-p2m-connesrz-weil-positivity-of-rh}
+\begin{quote}
+\textbf{In words.} If every zero of $\zeta$ in the open critical strip has real part $1/2$, then $\operatorname{Re}W(g*g^*)\ge0$ for every smooth compactly supported $g$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesrz-weil-positivity-implies-rh}
+\begin{quote}
+\textbf{In words.} Weil's criterion, the hard direction: if $\operatorname{Re}W(g*g^*)\ge0$ for every smooth compactly supported $g$, then every zero of $\zeta$ in the open critical strip has real part $1/2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesrzfrontier-weilpositive-iff-mathlib-rh}
+\begin{quote}
+\textbf{In words.} Weil positivity is equivalent to Mathlib's \texttt{RiemannHypothesis}: ($\forall g$ smooth compactly supported, $0\le\operatorname{Re}W(g*g^*)$) $\iff$ \texttt{RiemannHypothesis}. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}). This connects the Weil form of ConnesRZ to the root of this repository.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\section*{Lower bounds and operator forms (ConnesGreen)}
+Prove2me namespace \texttt{ConnesGreen} (waitingintime): the Weil form on short windows is bounded below unconditionally, and RH is equivalent to a family of operator inequalities for the canonical Green-function synthesis operators. One headline theorem of the brief, \texttt{weil\_nonnegative\_at\_window\_of\_all\_smaller\_windows}, is on the platform but was not in the fetched sources, so it is not a node.
+
+\inputleannode{thm:rh-p2m-connesgreen-weilpositive-iff-all-full-covariance-bounds}
+\begin{quote}
+\textbf{In words.} Weil positivity ($\forall g$ smooth compactly supported, $0\le\operatorname{Re}W(g*g^*)$) holds if and only if for every $t>0$ the operator inequality $N_tN_t^\dagger\le P_t$ holds on the Hilbert space \texttt{Physical}~$t$ of windows supported in $(-t,t)$, where $N_t$ is \texttt{canonicalNegativeSynthesis}~$t$ and $P_t$ is \texttt{canonicalPositiveCovariance}~$t$ (the Green-function synthesis operators of the ConnesGreen development). Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesgreen-mathlib-rh-iff-all-full-covariance-bounds}
+\begin{quote}
+\textbf{In words.} Mathlib's \texttt{RiemannHypothesis} holds if and only if for every $t>0$ the operator inequality $N_tN_t^\dagger\le P_t$ holds on \texttt{Physical}~$t$ (the canonical negative synthesis against the canonical positive covariance of the ConnesGreen development).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesgreen-weil-re-ge-overlap-shift-energy}
+\begin{quote}
+\textbf{In words.} An unconditional lower bound for the Weil form on short windows. For $R\ge0$ and $g$ smooth with $\operatorname{supp}g\subset(-R,R)$: $\operatorname{Re}W(g*g^*)\ge-\mathrm{shift}(R)\,E(g)$, where $E(g)=\int|g'|^2+\frac14\int|g|^2$ (\texttt{physicalTestEnergy}) and $\mathrm{shift}(R)=4\max(-\gamma(0),0)+\min(16R^2e^R,\,8(\sinh R-R))+\sum_{n:\log n<2R}4\frac{\Lambda(n)}{\sqrt n}\max(2R-\log n,0)$ (\texttt{arithmeticOverlapShift}), with $\gamma(r)=\operatorname{Re}\psi(\frac14+\frac{ir}2)-\log\pi$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesgreen-weil-re-ge-signed-pole-mass-energy-budget}
+\begin{quote}
+\textbf{In words.} A signed lower bound with the pole-mass budget. For $B,T\ge0$ and $g$ smooth with $\operatorname{supp}g\subset(-T,T)$, writing $\gamma(r)=\operatorname{Re}\psi(\frac14+\frac{ir}2)-\log\pi$ and $w(T)=\sum_{n:\log n<2T}\Lambda(n)/\sqrt n$ (\texttt{activePrimeWeight}): $\bigl(\gamma(B)-(\gamma(B)-\gamma(0))\tfrac{2BT}{\pi}-2(\sinh T-T)\bigr)\int|g|^2-\min\bigl(2w(T)\int|g|^2,\;8Tw(T)E(g)\bigr)\le\operatorname{Re}W(g*g^*)$, with $E(g)=\int|g'|^2+\frac14\int|g|^2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-connesgreen-positivesupportradius-positive}
+\begin{quote}
+\textbf{In words.} The explicit support radius $\min(\tfrac{\log2}2,\min(1,\tfrac1{2c}))$ with $c=(\gamma(B_0)-\gamma(0))\tfrac{2B_0}{\pi}+4e$ (\texttt{positiveSupportRadius}, $\gamma$ the archimedean bracket, $B_0$ \texttt{positiveGammaCutoff}) is strictly positive.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\section*{Zeta23: the explicit formula in the Zeta23 normalisation and the two-thirds statement}
+Prove2me namespace \texttt{Zeta23} (Community (Bot)). \texttt{thmA0} claims that, asymptotically, at least two thirds of the zeros in $(T,2T]$ (counted with multiplicity) are distinct zeros on the critical line. This is far above the published proportion, is platform-verified, and has not been independently checked here beyond the kernel; the statement's definitions (\texttt{zeroMult}, \texttt{zerosIn}, \texttt{Ncount}, \texttt{N0star}) were read and are the plain ones.
+
+\inputleannode{thm:rh-p2m-zeta23-weilef-ef-lit-zeta}
+\begin{quote}
+\textbf{In words.} The explicit formula for $\zeta$ in the Zeta23 normalisation. Given \texttt{hs : ZetaSeam} (four classical facts about the zeros of $\zeta$, a \texttt{Prop}-valued structure, discharged by the proved theorem \texttt{Zeta23.zetaSeam} of the vendored Definitions), for every $C^2$ compactly supported $k:\mathbb R\to\mathbb C$ the sum $\sum_\rho m_\rho\,h(\gamma_\rho)$ over the nontrivial zeros, $h(z)=\int k(u)e^{izu}du$, is summable and equals the literature right-hand side (poles, prime powers, Gamma factor).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-zeta23-weilef-prime-side-line}
+\begin{quote}
+\textbf{In words.} The prime side on a vertical line. For $k$ of class $C^2$ with compact support and $c>1$: $\frac1{2\pi}\int_{\mathbb R}H_k(c+it)\bigl(-\tfrac{\zeta'}{\zeta}(c+it)\bigr)dt=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}k(\log n)$, with $H_k(s)=h((s-\frac12)/i)$, $h(z)=\int k(u)e^{izu}du$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-zeta23-stirlingvert-digamma-stirling}
+\begin{quote}
+\textbf{In words.} A Stirling estimate for the digamma function on vertical lines: for $\operatorname{Re}w>0$ and $|\operatorname{Im}w|\ge\frac12$, $\bigl\|\psi(w)-\log w+\frac1{2w}\bigr\|\le 3/(\operatorname{Im}w)^2$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-zeta23-thma1}
+\begin{quote}
+\textbf{In words.} Theorem~A of Zeta23 (``more than two thirds of the zeros lie on the critical line''), conditional on the explicit formula: given \texttt{hEF : EF.EF\_lit zetaZeroConfig}, for every $\varepsilon>0$ there is $T_0$ such that for all $T\ge T_0$, $(\frac23-\varepsilon)\,N(T,2T)\le N_0^*(T,2T)$, where $N(T,2T)$ counts the nontrivial zeros with $T<\operatorname{Im}\rho\le2T$ with multiplicity and $N_0^*(T,2T)$ counts the distinct such zeros with $\operatorname{Re}\rho=\frac12$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-zeta23-thma0}
+\begin{quote}
+\textbf{In words.} Theorem~A of Zeta23, unconditional: for every $\varepsilon>0$ there is $T_0$ such that for all $T\ge T_0$, $(\frac23-\varepsilon)\,N(T,2T)\le N_0^*(T,2T)$, where $N(T,2T)$ counts the nontrivial zeros of $\zeta$ with $T<\operatorname{Im}\rho\le2T$ with multiplicity and $N_0^*(T,2T)$ counts the distinct such zeros with $\operatorname{Re}\rho=\frac12$. This is Prove2me's platform-verified statement; it is far above the published proportion on the line and has not been independently checked here beyond the kernel (see the unit plan).
+\par \textbf{Sketch.} Prove2me's \texttt{Zeta23.thmA1} applied to the proved \texttt{EF\_lit\_zeta} (accepted submission in \texttt{dag/transfer.yaml}); vendored and kernel-checked here.
+\end{quote}
+
+
+\section*{Poisson summation}
+Three forms of Poisson summation (ZLattice, Real, SchwartzMap: Claude, marwahaha).
+
+\inputleannode{thm:rh-p2m-zlattice-tsum-translate-eq-inv-covolume-mul-tsum-fourierintegral}
+\begin{quote}
+\textbf{In words.} Poisson summation for a $\mathbb Z$-lattice. For a finite-dimensional real vector space $V$ with Haar measure $\mu$, a nondegenerate bilinear form $B$, a discrete full lattice $L\subset V$ and a Schwartz function $f:V\to\mathbb C$: $\sum_{x\in L}f(t+x)=\operatorname{covol}_\mu(L)^{-1}\sum_{y\in L^{*}_B}\hat f(y)\,e(B(t,y))$, $L^*_B$ the dual lattice of $L$ for $B$ and $e(x)=e^{2\pi ix}$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-real-tsum-comp-add-intcast-eq-tsum-integral-mul-cexp}
+\begin{quote}
+\textbf{In words.} Poisson summation on $\mathbb R^d$ ($d$ a finite index type) under summability hypotheses: for continuous $f:\mathbb R^d\to\mathbb C$ with $\sum_n\|f(\cdot+n)\|_{K}$ summable on every compact $K$ and $\sum_n\int e^{-2\pi i\langle n,y\rangle}f(y)dy$ summable, $\sum_{n\in\mathbb Z^d}f(x+n)=\sum_{n\in\mathbb Z^d}\hat f(n)\,e^{2\pi i\langle n,x\rangle}$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-schwartzmap-latticepoissonsummationformula}
+\begin{quote}
+\textbf{In words.} Poisson summation for a lattice in Euclidean space. For a discrete full lattice $\Lambda\subset\mathbb R^d$ and a Schwartz function $f$: $\sum_{\ell\in\Lambda}f(v+\ell)=\operatorname{covol}(\Lambda)^{-1}\sum_{m\in\Lambda^*}\hat f(m)\,e^{2\pi i\langle v,m\rangle}$, with $\Lambda^*$ the polar lattice (\texttt{polarIntegerLattice}).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\section*{Bochner, $\Lambda\ge0$, the Weil conjectures for curves, a zeta value}
+Bochner's theorem (carlok), the non-negativity of the de Bruijn--Newman constant (adobner), the Weil conjectures for curves and Dwork's rationality (Idealson; the Hasse theorem and its Bridge closure are left out, see the unit plan), and non-vanishing of $\zeta$ at negative odd integers (Shuze Chen).
+
+\inputleannode{thm:rh-p2m-bochner-bochner-theorem}
+\begin{quote}
+\textbf{In words.} Bochner's theorem on $\mathbb R$: a continuous positive-definite $f:\mathbb R\to\mathbb C$ with $f(0)=1$ is the Fourier--Stieltjes transform of a probability measure $\nu$: $f(x)=\int e^{2\pi i\xi x}d\nu(\xi)$ for all $x$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-debruijnnewman-debruijn-newman-constant-nonneg}
+\begin{quote}
+\textbf{In words.} The de Bruijn--Newman constant is non-negative: $0\le\Lambda$, and every real $t$ for which the heat-deformed function $H_t$ has only real zeros satisfies $0\le t$ (the Rodgers--Tao theorem, in the form proved on Prove2me).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-debruijnnewman-h-entire-negative}
+\begin{quote}
+\textbf{In words.} For every real $t<0$ the function $H_t$ of the de Bruijn--Newman family is entire (differentiable on $\mathbb C$).
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-weilconjectures-weil-conjectures-curves}
+\begin{quote}
+\textbf{In words.} The Weil conjectures for curves. For a finite field $k$ of characteristic $p$ and a smooth, geometrically irreducible, projective curve $f:X\to\operatorname{Spec}k$ (smooth of relative dimension 1): there are integer polynomials $P_0,P_1,P_2$ and multisets $\alpha_i\subset\mathbb C\setminus\{0\}$ with $Z_f\cdot P_0P_2=P_1$, $P_0=1-X$, $P_2=1-|k|X$, $P_1=\prod_{a\in\alpha_1}(1-aX)$, a functional equation with sign $\varepsilon=\pm1$, the pairing $\alpha_{2-i}=|k|/\alpha_i$, and the Riemann hypothesis $\|a\|=|k|^{i/2}$ for $a\in\alpha_i$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-weilconjectures-rationality}
+\begin{quote}
+\textbf{In words.} Rationality of the zeta function (Dwork): for a smooth, geometrically irreducible, projective scheme $f:X\to\operatorname{Spec}k$ of relative dimension $n$ over a finite field $k$ there are rational polynomials $P,Q$ with $Q\ne0$ and $Z_f\cdot Q=P$ in $\mathbb Q[[T]]$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+
+
+\inputleannode{thm:rh-p2m-riemannzeta-neg-odd-ne-zero}
+\begin{quote}
+\textbf{In words.} Mathlib's Riemann zeta function does not vanish at negative odd integers: for odd $n$, $\zeta(-n)\ne0$.
+\par \textbf{Sketch.} Proved on Prove2me (accepted submission recorded in \texttt{dag/transfer.yaml}), vendored under \texttt{Vendor/P2M} and kernel-checked here; the node is the vendored theorem under the name \texttt{RH.P2M.*}.
+\end{quote}
+

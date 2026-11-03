@@ -1,0 +1,12 @@
+{
+ "Definitions/Def_ConnesGreen_arithmetic_mass_budget.lean": [
+  [
+   "import Vendor.P2M.Definitions.Def_ConnesGreen_canonical_model\n",
+   "import Vendor.P2M.Definitions.Def_ConnesGreen_canonical_model\nimport Vendor.P2M.Definitions.Def_Zeta23_ExplicitFormula -- PORT: Zeta23.EF.gammaBracket is declared there (below, this file declared the same constant)\n"
+  ],
+  [
+   "namespace Zeta23.EF\ndef gammaBracket (r : ℝ) : ℝ :=\n  (Complex.digamma (1 / 4 + I * r / 2)).re - Real.log Real.pi\nend Zeta23.EF\n",
+   "-- PORT: the definition `Zeta23.EF.gammaBracket (r : ℝ) : ℝ := (Complex.digamma (1 / 4 + I * r / 2)).re - Real.log Real.pi` is removed; the same constant (with `π` for `Real.pi`) is declared in Def_Zeta23_ExplicitFormula, which the importers of both modules import\n"
+  ]
+ ]
+}

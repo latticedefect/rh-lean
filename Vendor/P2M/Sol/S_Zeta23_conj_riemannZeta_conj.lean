@@ -1,0 +1,38 @@
+import Mathlib.Analysis.Calculus.Deriv.Star
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+import Vendor.P2M.Theorems.Thm_Zeta23_conj_riemannZeta_conj_aux1
+import P2M.Util -- rule WRAP: p2m_open
+
+namespace P2MW.S_Zeta23_conj_riemannZeta_conj -- rule WRAP: raw platform solution laid under its own namespace (vendor_p2m.py)
+
+-- from Zeta23.FromPNTPlus.ZetaConj
+/-
+Ported from https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+at commit 6a380f0c4658c04a420a9eb00b1ed62a1e3fde01 (tag v4.32.2), file
+PrimeNumberTheoremAnd/ZetaConj.lean.
+Copyright the PrimeNumberTheoremAnd contributors; Apache License 2.0
+(http://www.apache.org/licenses/LICENSE-2.0).
+Local modifications: removed the Architect blueprint tooling (import Architect,
+blueprint_comment blocks, @[blueprint ...] attributes).
+Re-ported from the
+v4.29.0 port (commit 10e1218932db7e2432aa5881d750acb819e91f19) when the project
+moved to Lean v4.32.2 / Mathlib 905b95818eb32af7874a58b427f50c1711a5e96c.
+Modified 2026 by Anthropic PBC.
+-/
+
+open scoped Complex ComplexConjugate
+
+
+/- v4.30 port: Mathlib c5ea003 predates `riemannZeta_conj`, so we restore the local proof
+from the v4.30-era PrimeNumberTheoremAnd/ZetaConj.lean (commit f55e855). -/
+
+
+
+
+
+
+open scoped Complex ComplexConjugate
+
+theorem solution (s : ℂ) : conj (riemannZeta (conj s)) = riemannZeta s := by
+  rw [riemannZeta_conj, Complex.conj_conj]

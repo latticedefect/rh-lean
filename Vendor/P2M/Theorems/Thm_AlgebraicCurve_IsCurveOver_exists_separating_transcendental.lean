@@ -1,0 +1,18 @@
+import Mathlib
+import Vendor.FLT.Definitions.Def_AlgebraicCurve_IsCurveOver
+import Vendor.P2M.Definitions.Def_ModularCurve_CanonicalDivisor
+import P2M.Util
+import Vendor.P2M.Sol.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+
+open IntermediateField Algebra
+
+namespace AlgebraicCurve
+namespace IsCurveOver
+
+theorem exists_separating_transcendental {K : Type*} {F : Type*} [Field K] [Field F] [Algebra K F]
+    [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F] :
+    ∃ t : F, Transcendental K t ∧ FiniteDimensional K⟮t⟯ F ∧ Algebra.IsSeparable K⟮t⟯ F := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental.solution

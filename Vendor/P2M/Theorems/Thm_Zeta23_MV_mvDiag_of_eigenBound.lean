@@ -1,0 +1,32 @@
+import Mathlib
+import Mathlib.Algebra.BigOperators.Finprod
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Set.Card
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+import Vendor.P2M.Definitions.Def_Zeta23_Defs
+import Vendor.P2M.Definitions.Def_Zeta23_Hypotheses
+import Vendor.P2M.Definitions.Def_Zeta23_LinAlg_HermitianPosPart
+import Vendor.P2M.Definitions.Def_Zeta23_LinAlg_PosIndex
+import Vendor.P2M.Definitions.Def_Zeta23_MV
+import Vendor.P2M.Definitions.Def_Zeta23_MV_Duality
+import Vendor.P2M.Definitions.Def_Zeta23_MV_Spacing
+import P2M.Util
+import Vendor.P2M.Sol.S_Zeta23_MV_mvDiag_of_eigenBound
+
+open Finset Complex Matrix Unitary
+open scoped BigOperators ComplexConjugate
+open Zeta23
+open MV
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+theorem Zeta23.MV.mvDiag_of_eigenBound {C : ℝ} (hb : EigenBound C) : MVDiag C := by p2m_exact_reverting @_root_.P2MW.S_Zeta23_MV_mvDiag_of_eigenBound.solution
+

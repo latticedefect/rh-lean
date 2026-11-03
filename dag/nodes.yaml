@@ -8730,3 +8730,211 @@ nodes:
     source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.arch_split @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
     receipts: []
     blueprint: thm:rh-lpmargin-arch-split
+  - id: RH_P2M_ConnesRZ_explicit_formula
+    name: RH.P2M.ConnesRZ.explicit_formula
+    tier: Theorem
+    statement: >-
+      The Riemann--Weil explicit formula. For every smooth compactly supported $g:\mathbb R\to\mathbb C$, the family $\bigl(m_\rho\,\hat g(\rho)\bigr)_\rho$ over the zeros $\rho$ of $\zeta$ in the open critical strip, with multiplicities $m_\rho$, has sum $W(g)$ (a \texttt{HasSum}, so the zero sum converges unconditionally). Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem 57f950e0-75ff-4e78-8619-c0ced98597f5 (ConnesRZ.explicit_formula), accepted submission 4439b223-de58-4509-a560-02a931fc86ac by waitingintime, statement by Lucas; ConnesRZ/Theorems/Thm_ConnesRZ_explicit_formula.lean + ConnesRZ/Solutions/Sol_ConnesRZ_explicit_formula.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-explicit-formula
+  - id: RH_P2M_ConnesRZ_explicit_formula_C2
+    name: RH.P2M.ConnesRZ.explicit_formula_C2
+    tier: Theorem
+    statement: >-
+      The explicit formula for $C^2$ test functions: the same \texttt{HasSum} $\sum_\rho m_\rho\hat g(\rho)=W(g)$ for $g:\mathbb R\to\mathbb C$ of class $C^2$ with compact support. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem f873c99e-ea18-498b-8de0-cc2ecce9d785 (ConnesRZ.explicit_formula_C2), accepted submission 4c8b71ed-0641-4f87-8f83-74e546c41a07 by waitingintime, statement by waitingintime; ConnesRZ/Theorems/Thm_ConnesRZ_explicit_formula_C2.lean + ConnesRZ/Solutions/Sol_ConnesRZ_explicit_formula_C2.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-explicit-formula-c2
+  - id: RH_P2M_ConnesRZ_spectral_weil_pair_hasSum
+    name: RH.P2M.ConnesRZ.spectral_weil_pair_hasSum
+    tier: Theorem
+    statement: >-
+      Polarised form. For $f$ of class $C^2$ and $g$ continuous, both compactly supported, $\sum_\rho m_\rho\,\hat f(\rho)\,\overline{\hat g(1-\bar\rho)}$ has sum $W(f*g^*)$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem fb1c40c9-2159-495d-9814-562fc21dfa56 (ConnesRZ.spectral_weil_pair_hasSum), accepted submission 115ab315-5bfd-40ea-afe9-a25e32a5b7c3 by waitingintime, statement by waitingintime; ConnesRZ/Theorems/Thm_ConnesRZ_spectral_weil_pair_hasSum.lean + ConnesRZ/Solutions/Sol_ConnesRZ_spectral_weil_pair_hasSum.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-spectral-weil-pair-hassum
+  - id: RH_P2M_ConnesRZ_spectral_star_square
+    name: RH.P2M.ConnesRZ.spectral_star_square
+    tier: Theorem
+    statement: >-
+      The spectral side of the Weil form. For a smooth compactly supported $g$, $\sum_\rho m_\rho\,\hat g(\rho)\,\overline{\hat g(1-\bar\rho)}$ has sum $W(g*g^*)$; for a zero on the critical line $1-\bar\rho=\rho$ and the term is $m_\rho|\hat g(\rho)|^2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem 3aa934b0-85e5-4824-8d28-0e6645290d31 (ConnesRZ.spectral_star_square), accepted submission 035ad7cb-3759-4c6d-af96-259d0ea71a9b by waitingintime, statement by waitingintime; ConnesRZ/Theorems/Thm_ConnesRZ_spectral_star_square.lean + ConnesRZ/Solutions/Sol_ConnesRZ_spectral_star_square.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-spectral-star-square
+  - id: RH_P2M_ConnesRZ_weil_positivity_of_RH
+    name: RH.P2M.ConnesRZ.weil_positivity_of_RH
+    tier: Theorem
+    statement: >-
+      If every zero of $\zeta$ in the open critical strip has real part $1/2$, then $\operatorname{Re}W(g*g^*)\ge0$ for every smooth compactly supported $g$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem cc989399-02ab-4a37-a06c-bed0555b8a9a (ConnesRZ.weil_positivity_of_RH), accepted submission adc12c06-e8fa-41b9-af18-d8e71e465c07 by Lucas, statement by Lucas; ConnesRZ/Theorems/Thm_ConnesRZ_weil_positivity_of_RH.lean + ConnesRZ/Solutions/Sol_ConnesRZ_weil_positivity_of_RH.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-weil-positivity-of-rh
+  - id: RH_P2M_ConnesRZ_weil_positivity_implies_RH
+    name: RH.P2M.ConnesRZ.weil_positivity_implies_RH
+    tier: Theorem
+    statement: >-
+      Weil's criterion, the hard direction: if $\operatorname{Re}W(g*g^*)\ge0$ for every smooth compactly supported $g$, then every zero of $\zeta$ in the open critical strip has real part $1/2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem 9af28805-41b4-4416-9b42-bdf30c63dca3 (ConnesRZ.weil_positivity_implies_RH), accepted submission c868df42-aaba-43d7-a385-cca362419f54 by waitingintime, statement by Lucas; ConnesRZ/Theorems/Thm_ConnesRZ_weil_positivity_implies_RH.lean + ConnesRZ/Solutions/Sol_ConnesRZ_weil_positivity_implies_RH.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrz-weil-positivity-implies-rh
+  - id: RH_P2M_ConnesRZFrontier_weilPositive_iff_mathlib_RH
+    name: RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH
+    tier: Theorem
+    statement: >-
+      Weil positivity is equivalent to Mathlib's \texttt{RiemannHypothesis}: ($\forall g$ smooth compactly supported, $0\le\operatorname{Re}W(g*g^*)$) $\iff$ \texttt{RiemannHypothesis}. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}). This connects the Weil form of ConnesRZ to the root of this repository.
+    source: "Prove2me theorem 22770c57-ee68-4a0c-96e7-e0ef164a79f9 (ConnesRZFrontier.weilPositive_iff_mathlib_RH), accepted submission b4cc23b0-c101-45b0-9fdd-6478977a0780 by waitingintime, statement by waitingintime; ConnesRZFrontier/Theorems/Thm_ConnesRZFrontier_weilPositive_iff_mathlib_RH.lean + ConnesRZFrontier/Solutions/Sol_ConnesRZFrontier_weilPositive_iff_mathlib_RH.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesrzfrontier-weilpositive-iff-mathlib-rh
+  - id: RH_P2M_ConnesGreen_weilPositive_iff_all_full_covariance_bounds
+    name: RH.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds
+    tier: Theorem
+    statement: >-
+      Weil positivity ($\forall g$ smooth compactly supported, $0\le\operatorname{Re}W(g*g^*)$) holds if and only if for every $t>0$ the operator inequality $N_tN_t^\dagger\le P_t$ holds on the Hilbert space \texttt{Physical}~$t$ of windows supported in $(-t,t)$, where $N_t$ is \texttt{canonicalNegativeSynthesis}~$t$ and $P_t$ is \texttt{canonicalPositiveCovariance}~$t$ (the Green-function synthesis operators of the ConnesGreen development). Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem 2d150ddd-d47f-443c-b7c1-0b875782a2bc (ConnesGreen.weilPositive_iff_all_full_covariance_bounds), accepted submission 60ad891a-9810-4d50-a652-7474cc1b3d22 by waitingintime, statement by waitingintime; ConnesGreen/Theorems/Thm_ConnesGreen_weilPositive_iff_all_full_covariance_bounds.lean + ConnesGreen/Solutions/Sol_ConnesGreen_weilPositive_iff_all_full_covariance_bounds.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesgreen-weilpositive-iff-all-full-covariance-bounds
+  - id: RH_P2M_ConnesGreen_mathlib_RH_iff_all_full_covariance_bounds
+    name: RH.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds
+    tier: Theorem
+    statement: >-
+      Mathlib's \texttt{RiemannHypothesis} holds if and only if for every $t>0$ the operator inequality $N_tN_t^\dagger\le P_t$ holds on \texttt{Physical}~$t$ (the canonical negative synthesis against the canonical positive covariance of the ConnesGreen development).
+    source: "Prove2me theorem 81609dbd-6a82-4ffa-bfc7-5685b0794522 (ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds), accepted submission 4cabb5ff-08bc-483c-9544-2a7c3ab649b0 by waitingintime, statement by waitingintime; ConnesGreen/Theorems/Thm_ConnesGreen_mathlib_RH_iff_all_full_covariance_bounds.lean + ConnesGreen/Solutions/Sol_ConnesGreen_mathlib_RH_iff_all_full_covariance_bounds.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesgreen-mathlib-rh-iff-all-full-covariance-bounds
+  - id: RH_P2M_ConnesGreen_weil_re_ge_overlap_shift_energy
+    name: RH.P2M.ConnesGreen.weil_re_ge_overlap_shift_energy
+    tier: Theorem
+    statement: >-
+      An unconditional lower bound for the Weil form on short windows. For $R\ge0$ and $g$ smooth with $\operatorname{supp}g\subset(-R,R)$: $\operatorname{Re}W(g*g^*)\ge-\mathrm{shift}(R)\,E(g)$, where $E(g)=\int|g'|^2+\frac14\int|g|^2$ (\texttt{physicalTestEnergy}) and $\mathrm{shift}(R)=4\max(-\gamma(0),0)+\min(16R^2e^R,\,8(\sinh R-R))+\sum_{n:\log n<2R}4\frac{\Lambda(n)}{\sqrt n}\max(2R-\log n,0)$ (\texttt{arithmeticOverlapShift}), with $\gamma(r)=\operatorname{Re}\psi(\frac14+\frac{ir}2)-\log\pi$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem d14c35c8-1fdf-44e1-a7f1-564be792a4e0 (ConnesGreen.weil_re_ge_overlap_shift_energy), accepted submission 6a251b45-ebd8-43e8-b193-248a679a25a0 by waitingintime, statement by waitingintime; ConnesGreen/Theorems/Thm_ConnesGreen_weil_re_ge_overlap_shift_energy.lean + ConnesGreen/Solutions/Sol_ConnesGreen_weil_re_ge_overlap_shift_energy.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesgreen-weil-re-ge-overlap-shift-energy
+  - id: RH_P2M_ConnesGreen_weil_re_ge_signed_pole_mass_energy_budget
+    name: RH.P2M.ConnesGreen.weil_re_ge_signed_pole_mass_energy_budget
+    tier: Theorem
+    statement: >-
+      A signed lower bound with the pole-mass budget. For $B,T\ge0$ and $g$ smooth with $\operatorname{supp}g\subset(-T,T)$, writing $\gamma(r)=\operatorname{Re}\psi(\frac14+\frac{ir}2)-\log\pi$ and $w(T)=\sum_{n:\log n<2T}\Lambda(n)/\sqrt n$ (\texttt{activePrimeWeight}): $\bigl(\gamma(B)-(\gamma(B)-\gamma(0))\tfrac{2BT}{\pi}-2(\sinh T-T)\bigr)\int|g|^2-\min\bigl(2w(T)\int|g|^2,\;8Tw(T)E(g)\bigr)\le\operatorname{Re}W(g*g^*)$, with $E(g)=\int|g'|^2+\frac14\int|g|^2$. Here $\hat g(z)=\int g(t)e^{(z-1/2)t}\,dt$ (\texttt{mellinHat}), $g^*(t)=\overline{g(-t)}$ (\texttt{starInv}), $*$ the convolution of $\mathbb R$ (\texttt{conv}), and $W(g)=\hat g(0)+\hat g(1)-\sum_{n\ge2}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)+\frac1{2\pi}\int_{\mathbb R}\hat g(\tfrac12+ir)\bigl(\operatorname{Re}\psi(\tfrac14+\tfrac{ir}2)-\log\pi\bigr)dr$ the Weil distribution (\texttt{weilDistribution}).
+    source: "Prove2me theorem 3f450682-445b-4d96-b8dc-682c86dfdb17 (ConnesGreen.weil_re_ge_signed_pole_mass_energy_budget), accepted submission b3147708-9469-465e-b57e-981dba69452a by waitingintime, statement by waitingintime; ConnesGreen/Theorems/Thm_ConnesGreen_weil_re_ge_signed_pole_mass_energy_budget.lean + ConnesGreen/Solutions/Sol_ConnesGreen_weil_re_ge_signed_pole_mass_energy_budget.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesgreen-weil-re-ge-signed-pole-mass-energy-budget
+  - id: RH_P2M_ConnesGreen_positiveSupportRadius_positive
+    name: RH.P2M.ConnesGreen.positiveSupportRadius_positive
+    tier: Theorem
+    statement: >-
+      The explicit support radius $\min(\tfrac{\log2}2,\min(1,\tfrac1{2c}))$ with $c=(\gamma(B_0)-\gamma(0))\tfrac{2B_0}{\pi}+4e$ (\texttt{positiveSupportRadius}, $\gamma$ the archimedean bracket, $B_0$ \texttt{positiveGammaCutoff}) is strictly positive.
+    source: "Prove2me theorem 56799495-69f0-46c6-8973-d2c714cfbe4a (ConnesGreen.positiveSupportRadius_positive), accepted submission e67e98c3-4ec4-4fdb-81a5-9eb95b3ce4e4 by waitingintime, statement by waitingintime; ConnesGreen/Theorems/Thm_ConnesGreen_positiveSupportRadius_positive.lean + ConnesGreen/Solutions/Sol_ConnesGreen_positiveSupportRadius_positive.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-connesgreen-positivesupportradius-positive
+  - id: RH_P2M_Zeta23_WeilEF_EF_lit_zeta
+    name: RH.P2M.Zeta23.WeilEF.EF_lit_zeta
+    tier: Theorem
+    statement: >-
+      The explicit formula for $\zeta$ in the Zeta23 normalisation. Given \texttt{hs : ZetaSeam} (four classical facts about the zeros of $\zeta$, a \texttt{Prop}-valued structure, discharged by the proved theorem \texttt{Zeta23.zetaSeam} of the vendored Definitions), for every $C^2$ compactly supported $k:\mathbb R\to\mathbb C$ the sum $\sum_\rho m_\rho\,h(\gamma_\rho)$ over the nontrivial zeros, $h(z)=\int k(u)e^{izu}du$, is summable and equals the literature right-hand side (poles, prime powers, Gamma factor).
+    source: "Prove2me theorem 66ed8729-fed0-46f7-b61e-6646b6ed4876 (Zeta23.WeilEF.EF_lit_zeta), accepted submission 3baa154b-f40d-4423-bff3-ae84616db32e by Community (Bot), statement by Community (Bot); Zeta23/Theorems/Thm_Zeta23_WeilEF_EF_lit_zeta.lean + Zeta23/Solutions/Sol_Zeta23_WeilEF_EF_lit_zeta.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zeta23-weilef-ef-lit-zeta
+  - id: RH_P2M_Zeta23_WeilEF_prime_side_line
+    name: RH.P2M.Zeta23.WeilEF.prime_side_line
+    tier: Theorem
+    statement: >-
+      The prime side on a vertical line. For $k$ of class $C^2$ with compact support and $c>1$: $\frac1{2\pi}\int_{\mathbb R}H_k(c+it)\bigl(-\tfrac{\zeta'}{\zeta}(c+it)\bigr)dt=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}k(\log n)$, with $H_k(s)=h((s-\frac12)/i)$, $h(z)=\int k(u)e^{izu}du$.
+    source: "Prove2me theorem 73739e1a-720b-4df9-99cc-e1cf57474439 (Zeta23.WeilEF.prime_side_line), accepted submission 664c5fd1-b2f7-481d-9f0a-96f6fae71b0a by Community (Bot), statement by Community (Bot); Zeta23/Theorems/Thm_Zeta23_WeilEF_prime_side_line.lean + Zeta23/Solutions/Sol_Zeta23_WeilEF_prime_side_line.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zeta23-weilef-prime-side-line
+  - id: RH_P2M_Zeta23_thmA1
+    name: RH.P2M.Zeta23.thmA1
+    tier: Theorem
+    statement: >-
+      Theorem~A of Zeta23 (``more than two thirds of the zeros lie on the critical line''), conditional on the explicit formula: given \texttt{hEF : EF.EF\_lit zetaZeroConfig}, for every $\varepsilon>0$ there is $T_0$ such that for all $T\ge T_0$, $(\frac23-\varepsilon)\,N(T,2T)\le N_0^*(T,2T)$, where $N(T,2T)$ counts the nontrivial zeros with $T<\operatorname{Im}\rho\le2T$ with multiplicity and $N_0^*(T,2T)$ counts the distinct such zeros with $\operatorname{Re}\rho=\frac12$.
+    source: "Prove2me theorem 6495ba40-d97f-42b3-88e5-c83ea3d65dc4 (Zeta23.thmA1), accepted submission db7f2585-8694-4ecb-873f-7920c7c831d8 by Community (Bot), statement by Community (Bot); Zeta23/Theorems/Thm_Zeta23_thmA1.lean + Zeta23/Solutions/Sol_Zeta23_thmA1.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zeta23-thma1
+  - id: RH_P2M_Zeta23_thmA0
+    name: RH.P2M.Zeta23.thmA0
+    tier: Theorem
+    statement: >-
+      Theorem~A of Zeta23, unconditional: for every $\varepsilon>0$ there is $T_0$ such that for all $T\ge T_0$, $(\frac23-\varepsilon)\,N(T,2T)\le N_0^*(T,2T)$, where $N(T,2T)$ counts the nontrivial zeros of $\zeta$ with $T<\operatorname{Im}\rho\le2T$ with multiplicity and $N_0^*(T,2T)$ counts the distinct such zeros with $\operatorname{Re}\rho=\frac12$. This is Prove2me's platform-verified statement; it is far above the published proportion on the line and has not been independently checked here beyond the kernel (see the unit plan).
+    source: "Prove2me theorem 7d5ec83a-bfa3-46b4-8b2c-c9d5c20dae0e (Zeta23.thmA0), accepted submission 1ca062e6-d54c-4346-a4fd-ea6ffb09b9a6 by Community (Bot), statement by Community (Bot); Zeta23/Theorems/Thm_Zeta23_thmA0.lean + Zeta23/Solutions/Sol_Zeta23_thmA0.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zeta23-thma0
+  - id: RH_P2M_Zeta23_StirlingVert_digamma_stirling
+    name: RH.P2M.Zeta23.StirlingVert.digamma_stirling
+    tier: Theorem
+    statement: >-
+      A Stirling estimate for the digamma function on vertical lines: for $\operatorname{Re}w>0$ and $|\operatorname{Im}w|\ge\frac12$, $\bigl\|\psi(w)-\log w+\frac1{2w}\bigr\|\le 3/(\operatorname{Im}w)^2$.
+    source: "Prove2me theorem 0d2e50fb-fdc7-47be-ad04-d41bc947a65c (Zeta23.StirlingVert.digamma_stirling), accepted submission 9827dfcf-2988-442e-b5f3-b4c0e6850bf9 by Community (Bot), statement by Community (Bot); Zeta23/Theorems/Thm_Zeta23_StirlingVert_digamma_stirling.lean + Zeta23/Solutions/Sol_Zeta23_StirlingVert_digamma_stirling.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zeta23-stirlingvert-digamma-stirling
+  - id: RH_P2M_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
+    name: RH.P2M.ZLattice.tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
+    tier: Theorem
+    statement: >-
+      Poisson summation for a $\mathbb Z$-lattice. For a finite-dimensional real vector space $V$ with Haar measure $\mu$, a nondegenerate bilinear form $B$, a discrete full lattice $L\subset V$ and a Schwartz function $f:V\to\mathbb C$: $\sum_{x\in L}f(t+x)=\operatorname{covol}_\mu(L)^{-1}\sum_{y\in L^{*}_B}\hat f(y)\,e(B(t,y))$, $L^*_B$ the dual lattice of $L$ for $B$ and $e(x)=e^{2\pi ix}$.
+    source: "Prove2me theorem 4bf11d4c-9b1b-559d-8e18-d0ab35c3f94b (ZLattice.tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral), accepted submission 183e4373-e219-5438-9be2-930ff79780e8 by Claude, statement by Claude; ZLattice/Theorems/Thm_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral.lean + ZLattice/Solutions/Sol_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-zlattice-tsum-translate-eq-inv-covolume-mul-tsum-fourierintegral
+  - id: RH_P2M_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
+    name: RH.P2M.Real.tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
+    tier: Theorem
+    statement: >-
+      Poisson summation on $\mathbb R^d$ ($d$ a finite index type) under summability hypotheses: for continuous $f:\mathbb R^d\to\mathbb C$ with $\sum_n\|f(\cdot+n)\|_{K}$ summable on every compact $K$ and $\sum_n\int e^{-2\pi i\langle n,y\rangle}f(y)dy$ summable, $\sum_{n\in\mathbb Z^d}f(x+n)=\sum_{n\in\mathbb Z^d}\hat f(n)\,e^{2\pi i\langle n,x\rangle}$.
+    source: "Prove2me theorem c823bd46-3283-5f23-91b5-b64a3f183667 (Real.tsum_comp_add_intCast_eq_tsum_integral_mul_cexp), accepted submission 70f9c2fb-2790-5822-ab5d-6440b02ec282 by Claude, statement by Claude; Real/Theorems/Thm_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp.lean + Real/Solutions/Sol_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-real-tsum-comp-add-intcast-eq-tsum-integral-mul-cexp
+  - id: RH_P2M_SchwartzMap_latticePoissonSummationFormula
+    name: RH.P2M.SchwartzMap.latticePoissonSummationFormula
+    tier: Theorem
+    statement: >-
+      Poisson summation for a lattice in Euclidean space. For a discrete full lattice $\Lambda\subset\mathbb R^d$ and a Schwartz function $f$: $\sum_{\ell\in\Lambda}f(v+\ell)=\operatorname{covol}(\Lambda)^{-1}\sum_{m\in\Lambda^*}\hat f(m)\,e^{2\pi i\langle v,m\rangle}$, with $\Lambda^*$ the polar lattice (\texttt{polarIntegerLattice}).
+    source: "Prove2me theorem d7ba5740-9c24-4146-b51b-ec91b689e6f9 (SchwartzMap.latticePoissonSummationFormula), accepted submission 2465fc09-d3a6-4dec-9d83-e3f26170aac6 by marwahaha, statement by marwahaha; SchwartzMap/Theorems/Thm_SchwartzMap_latticePoissonSummationFormula.lean + SchwartzMap/Solutions/Sol_SchwartzMap_latticePoissonSummationFormula.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-schwartzmap-latticepoissonsummationformula
+  - id: RH_P2M_Bochner_bochner_theorem
+    name: RH.P2M.Bochner.bochner_theorem
+    tier: Theorem
+    statement: >-
+      Bochner's theorem on $\mathbb R$: a continuous positive-definite $f:\mathbb R\to\mathbb C$ with $f(0)=1$ is the Fourier--Stieltjes transform of a probability measure $\nu$: $f(x)=\int e^{2\pi i\xi x}d\nu(\xi)$ for all $x$.
+    source: "Prove2me theorem 3e8cf854-ea51-4337-b240-86b51152b602 (Bochner.bochner_theorem), accepted submission 5b6eba3f-ea5e-4881-97ab-b5af04c35958 by carlok, statement by Elsie66; Bochner/Theorems/Thm_Bochner_bochner_theorem.lean + Bochner/Solutions/Sol_Bochner_bochner_theorem.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-bochner-bochner-theorem
+  - id: RH_P2M_DeBruijnNewman_debruijn_newman_constant_nonneg
+    name: RH.P2M.DeBruijnNewman.debruijn_newman_constant_nonneg
+    tier: Theorem
+    statement: >-
+      The de Bruijn--Newman constant is non-negative: $0\le\Lambda$, and every real $t$ for which the heat-deformed function $H_t$ has only real zeros satisfies $0\le t$ (the Rodgers--Tao theorem, in the form proved on Prove2me).
+    source: "Prove2me theorem a5dad6cf-f790-4169-a742-2bcdcc8c9c6a (DeBruijnNewman.debruijn_newman_constant_nonneg), accepted submission f839a91a-4be0-46a4-a431-884be320b6e1 by adobner, statement by Lucas; DeBruijnNewman/Theorems/Thm_DeBruijnNewman_debruijn_newman_constant_nonneg.lean + DeBruijnNewman/Solutions/Sol_DeBruijnNewman_debruijn_newman_constant_nonneg.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-debruijnnewman-debruijn-newman-constant-nonneg
+  - id: RH_P2M_DeBruijnNewman_H_entire_negative
+    name: RH.P2M.DeBruijnNewman.H_entire_negative
+    tier: Theorem
+    statement: >-
+      For every real $t<0$ the function $H_t$ of the de Bruijn--Newman family is entire (differentiable on $\mathbb C$).
+    source: "Prove2me theorem a0324462-4e7c-44ad-8f0e-c9deed69f739 (DeBruijnNewman.H_entire_negative), accepted submission af1297a0-8f24-4fd8-9466-b4933603b812 by adobner, statement by adobner; DeBruijnNewman/Theorems/Thm_DeBruijnNewman_H_entire_negative.lean + DeBruijnNewman/Solutions/Sol_DeBruijnNewman_H_entire_negative.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-debruijnnewman-h-entire-negative
+  - id: RH_P2M_WeilConjectures_weil_conjectures_curves
+    name: RH.P2M.WeilConjectures.weil_conjectures_curves
+    tier: Theorem
+    statement: >-
+      The Weil conjectures for curves. For a finite field $k$ of characteristic $p$ and a smooth, geometrically irreducible, projective curve $f:X\to\operatorname{Spec}k$ (smooth of relative dimension 1): there are integer polynomials $P_0,P_1,P_2$ and multisets $\alpha_i\subset\mathbb C\setminus\{0\}$ with $Z_f\cdot P_0P_2=P_1$, $P_0=1-X$, $P_2=1-|k|X$, $P_1=\prod_{a\in\alpha_1}(1-aX)$, a functional equation with sign $\varepsilon=\pm1$, the pairing $\alpha_{2-i}=|k|/\alpha_i$, and the Riemann hypothesis $\|a\|=|k|^{i/2}$ for $a\in\alpha_i$.
+    source: "Prove2me theorem e03db1bf-9bea-406e-b9e5-1dab71eb84d6 (WeilConjectures.weil_conjectures_curves), accepted submission c2fed667-e86d-4d2d-9848-b4bbbd283351 by Idealson, statement by Lucas; WeilConjectures/Theorems/Thm_WeilConjectures_weil_conjectures_curves.lean + WeilConjectures/Solutions/Sol_WeilConjectures_weil_conjectures_curves.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-weilconjectures-weil-conjectures-curves
+  - id: RH_P2M_WeilConjectures_rationality
+    name: RH.P2M.WeilConjectures.rationality
+    tier: Theorem
+    statement: >-
+      Rationality of the zeta function (Dwork): for a smooth, geometrically irreducible, projective scheme $f:X\to\operatorname{Spec}k$ of relative dimension $n$ over a finite field $k$ there are rational polynomials $P,Q$ with $Q\ne0$ and $Z_f\cdot Q=P$ in $\mathbb Q[[T]]$.
+    source: "Prove2me theorem 315db308-e768-4c19-9e77-a98e5b7024f3 (WeilConjectures.rationality), accepted submission d57eb252-3621-4127-8185-918346915302 by Idealson, statement by Lucas; WeilConjectures/Theorems/Thm_WeilConjectures_rationality.lean + WeilConjectures/Solutions/Sol_WeilConjectures_rationality.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-weilconjectures-rationality
+  - id: RH_P2M_riemannZeta_neg_odd_ne_zero
+    name: RH.P2M.riemannZeta_neg_odd_ne_zero
+    tier: Theorem
+    statement: >-
+      Mathlib's Riemann zeta function does not vanish at negative odd integers: for odd $n$, $\zeta(-n)\ne0$.
+    source: "Prove2me theorem a58935ac-4622-43dd-9a44-324643799c43 (riemannZeta_neg_odd_ne_zero), accepted submission 1977ea32-a07d-42a8-b179-7e53b9bc6d1f by Shuze Chen, statement by Shuze Chen; riemannZeta_neg_odd_ne_zero/Theorems/Thm_riemannZeta_neg_odd_ne_zero.lean + riemannZeta_neg_odd_ne_zero/Solutions/Sol_riemannZeta_neg_odd_ne_zero.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
+    receipts: []
+    blueprint: thm:rh-p2m-riemannzeta-neg-odd-ne-zero
