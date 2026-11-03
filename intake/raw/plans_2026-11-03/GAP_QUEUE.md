@@ -7,10 +7,10 @@ Stop condition: a hypothesis-free `theorem … : RiemannHypothesis` with `lean_v
 
 | # | gap | kind | status |
 |---|---|---|---|
-| 1 | M3: ConnesRZ weilDistribution(g ⋆ g*) = weilForm (glue), ⇒ RH gives RamanujanBound | Lean glue | running (fill/FillM3M7) |
-| 2 | M7: Hecke self-adjointness of the Weil form (`HeckeSelfAdjointW`) | Lean glue | running (fill/FillM3M7) |
+| 1 | M3: ConnesRZ weilDistribution(g ⋆ g*) = weilForm (glue), ⇒ RH gives RamanujanBound | Lean glue | DONE 69f6bb62 (`weilDistribution_conv_window`) |
+| 2 | M7: Hecke self-adjointness of the Weil form (`HeckeSelfAdjointW`) | Lean glue | DONE 69f6bb62 (`weilBilin_heckeW_symm`; `companionUnitary_iff_pf`) |
 | 3 | M8: `LevelData q` beyond 167 (Brandt certificates or FLT class sets) | Lean + Sage | running (fill/FillM8) |
-| 4 | M13: de Bruijn's strip theorem for H t, the zero-free-region → Λ bound chain | Lean | running (fill/FillM13) |
+| 4 | M13: de Bruijn's strip theorem for H t, the zero-free-region → Λ bound chain | Lean | DONE 583cd27c except `DeBruijnStrip` (named) |
 | 5 | P1: the jitterbug's last leg, Re τ = ½ from ρ to the cusp (Heegner ladder) | numerics, receipt | running (receipt 2026-11-03_jitterbug_heegner) |
 | 6 | The widening core as a single-prime companion statement: for n = p^k, `widen_core` at n ⟺ one companion F_p^k contraction on the newly allowed windows (stitched route + `comb_term_trace` + `weilForm_succ_eq`) | Lean glue, then attack | queued |
 | 7 | `FoldStep` (fold_door): attack the ε-step as the spin axis S = (D−1)/2 descends; look for a conserved quantity across D (Ihara closure, photon gap) | attack | queued |
@@ -21,3 +21,4 @@ Stop condition: a hypothesis-free `theorem … : RiemannHypothesis` with `lean_v
 | 12 | The golden induction door (x → x^φ): the step from the proved base x = 2 to 2^φ ≈ 3.07, single step, numerically then structurally (golden_cx negative is for pure dilation only) | numerics + Lean | queued |
 | 13 | M5: a characteristic-0 Stepanov count on windows (product formula; `adams_comp`, `product_formula_step`) | attack | queued |
 | 14 | Blind read-back of unit 29's statements (skipped at sealing) — auditor, Opus, fresh context | audit | queued |
+| 15 | `DeBruijnStrip` / `DeBruijnContraction` from the repo's own Hadamard for ξ (unit 24: `logDeriv_xi_eq_add_tsum`, `xiZeros_summable_inv_sq`, intake `thesis_xi/Hadamard.lean`) and Pólya (unit 26 `H_zero`) — M13's note wrongly said Hadamard is unavailable (Tom: "we have hadamard and polya already but there is likely others"; the scanner's feeds report should list the others) | Lean | queued |
