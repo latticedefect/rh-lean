@@ -4199,3 +4199,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   irreducible; FLT's ssHeckeMatrixC / Atkin–Lehner not instantiated at 167 (no theorem ties brandt167 to them). Turok / Hartnoll:
   readings (NOTES.md quotes the passages; the thesis's proof_digest l.236, 253 assert W = σ, which the record contradicts). Nothing
   about the Weil form or RH.
+- TEST/NEG (`door_cascade`, intake `intake/raw/plans_2026-11-03/door_cascade/` (DoorCascade.lean, ATTEMPTS.md, NOTES.md), pure trio,
+  checked by the planner on `rh_of_curveTowerLimit`, `qHyp_isotropic_of_W_invariant`; Tom: "give me the top 3 open doors … brute force
+  try to close"; door 2, cascade / Hodge realisation, with the curves ladder and the 4D → 2D CM compression): **no closure.** Proved:
+  `QX` = the sealed `StripLevel.Qlevel` at a = 2 − X with its prime side (`QX_prime_side`) and zero sum (`QX_self_nonneg_of_line`);
+  **W is not the reflection:** windows are Fricke-fixed so reflection positivity with θ = W is the identity on windows
+  (`weil_eq_reflection_form`); on the rank-4 (2,2) edge form q(Wx) = −q(x), W anticommutes with the CM/J grading, and a W-invariant
+  subspace on which the form is ≥ 0 is isotropic (`qHyp_isotropic_of_W_invariant`), so the Osterwalder–Schrader reflection would be the
+  grading, not W; W is not a symmetry of the edge (`edge_odd_two_shell_ne_zero`, from c₄₁ = −c₁₄/2); positivity is closed under the
+  limit (`quadNonneg_of_tendsto`); the curves door `CurveTowerLimit` (W(g) a limit of Hodge-index negatives on C_n × C_n) is equivalent
+  to RH (`rh_of_curveTowerLimit`, `curveTowerLimit_of_rh`). NEG (paper, not Lean): the odd-weight step-down subtracts PD pieces (weight
+  3 = weight 1 + ½/(¼+τ²)), so positivity at weight 2 or 3 does not give weight 1; Weyl stability unusable (needs error < λ_min ≈ 1e−13).
+  Next named by the agent: the converse RH → NaturalHodgeRealisation (≈ 300–500 lines; settles whether the natural strengthening is
+  RH-equivalent).
