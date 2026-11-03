@@ -4161,3 +4161,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (shared character values; that E8's ℤ/5 and the elliptic point's ℤ/5 are the same action is not shown). Digamma enters only in the
   n → ∞ limit (no n, no φ) and in Gauss's theorem at real rationals p/5, where the same pair multiplies log φ (`GaussDigamma` a named
   Prop: Mathlib has digamma only at 1 and ½; the closed forms matched numerically to 1e−13, throwaway, not receipted).
+- TEST (`horn_dissolve`, receipt `compute/receipts/2026-11-03_horn_dissolve/`, branch `exp/horn-dissolve`, horn step 2, proposal
+  registered before the run (12:06; results 13:23); Tom: "sonnet for each of them"): **POS by the registered rule, with a confounded
+  C3; the cusp forms do not dissolve, the continuous spectrum arrives.** Eigenvalues r ≤ 30 of the (2,3,n) orbifolds, both sectors,
+  n = 7 … 256 (14 values, 776 eigenvalues; particular solutions, vertex-independent to 4e−9, refinement 2.5e−9), against PSL₂(ℤ)'s
+  Maass spectrum by Hejhal (r₁ = 9.53369526139, 4e−11). (i) The compact count sits on the Weyl + elliptic kernel at every n
+  (|mean S_n| ≤ 0.02). (ii) The Neumann sector fills with a regular ladder (first r₁ ≈ π/log(2n/π²), observed) whose count matches
+  N_disc + the Γ + ζ winding to the ladder's quantisation floor (RMS 0.294 vs 1/√12 = 0.289; without the ζ′/ζ(1+2ir) part 0.60); the
+  ζ bumps appear as +2.40, +2.95 states in the windows γ_k/2 ± 0.3 (k ≤ 8) at n = 192, 256 against the model's +2.49 (2.6–3.9 null-sd,
+  overlapping windows: at the data's sensitivity limit). (iii) The Dirichlet sector converges to the odd Maass spectrum. (iv) All 31
+  Maass eigenvalues r ≤ 30 persist with shift +c·r²/n², c = 2.14 → 1.2, stable to 3 digits for n = 96–256. Registered C3 was confounded
+  (ratio < 1 already at n = 7) and is not counted. Nothing about primes in Hyp_n − Hyp_∞ (`hypDifference_carries_primes` stays
+  conditional). Reading for the horn route: ζ's zeros enter the compact ladder as the continuous spectrum's winding (the scattering
+  phase, `cont_density_split`), not through the cusp forms and not through the geodesics.
