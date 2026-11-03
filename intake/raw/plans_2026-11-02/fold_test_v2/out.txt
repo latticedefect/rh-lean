@@ -1,0 +1,32 @@
+closed-form checks: E8 Lam(2) = -5/6 = -0.8333333333333334  E8+E8 Lam(4) = 1/60 = 0.016666666666666666
+Z^1    D= 1  Lam(D/4) = -7.95393   sign changes t<16: [7.08, 10.53, 12.53, 15.23]   min/max Lam*e^(pi t/2): -8.27 / +5.56
+Z^2    D= 2  Lam(D/4) = -3.90026   sign changes t<16: [6.03, 10.23, 12.98, 14.12]   min/max Lam*e^(pi t/2): -12.6 / +17.6
+Z^4    D= 4  Lam(D/4) = -1.76508   sign changes t<16: [4.53, 9.07, 13.58]   min/max Lam*e^(pi t/2): -96.2 / +131
+Z^8    D= 8  Lam(D/4) = -0.333333   sign changes t<16: [1.93, 7.18, 10.98]   min/max Lam*e^(pi t/2): -457 / +933
+E8     D= 8  Lam(D/4) = -0.833333   sign changes t<16: none   min/max Lam*e^(pi t/2): -4.59e+03 / -0.833
+E8+E8  D=16  Lam(D/4) = +0.0166667   sign changes t<16: none   min/max Lam*e^(pi t/2): +0.0167 / +3.58e+05
+Leech  D=24  Lam(D/4) = -0.147231   sign changes t<16: none   min/max Lam*e^(pi t/2): -3.46e+06 / -0.147
+Parseval E8: position -14.92400808  photon+spectral -14.92400808  (photon 0)
+Parseval Z^1: position -0.07841097939  photon+spectral -0.07841097939  (photon 0)
+Parseval E8+E8: position 2534.611124  photon+spectral 2534.611124  (photon 0)
+continuous ladder theta3^D: D, Lam(D/4), first sign change in t<16
+  D= 0.5  Lam=-15.978  first change: 7.9
+  D= 1.0  Lam=-7.9539  first change: 7.1
+  D= 1.5  Lam=-5.2615  first change: 6.5
+  D= 2.0  Lam=-3.9003  first change: 6.05
+  D= 2.5  Lam=-3.0702  first change: 5.65
+  D= 3.0  Lam=-2.5045  first change: 5.25
+  D= 3.5  Lam=-2.0885  first change: 4.9
+  D= 4.0  Lam=-1.7651  first change: 4.55
+  D= 4.5  Lam=-1.5022  first change: 4.25
+  D= 5.0  Lam=-1.2805  first change: 3.9
+  D= 5.5  Lam=-1.0876  first change: 3.6
+  D= 6.0  Lam=-0.9153  first change: 3.3
+  D= 6.5  Lam=-0.75755  first change: 3.0
+  D= 7.0  Lam=-0.61005  first change: 2.65
+  D= 7.5  Lam=-0.46951  first change: 2.3
+  D= 8.0  Lam=-0.33333  first change: 1.95
+  D= 8.5  Lam=-0.19939  first change: 1.5
+  D= 9.0  Lam=-0.065885  first change: 0.85
+  D= 9.5  Lam=+0.068742  first change: 6.6
+  D=10.0  Lam=+0.2059  first change: 6.4

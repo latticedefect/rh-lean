@@ -131,3 +131,9 @@ Not shown, and not claimed: that no other fold (a different test datum map than 
 * The magic-function Mellin transforms use the stored grid (u <= 36.6), a q(0) tail correction, and zeros gamma < 600 (alias-free to 628).
 * The Davenport-Heilbronn remark in section 5 is from the literature and was not verified here.
 * No ledger or `LIVE_PROOF.md` entry was written (outside this folder). Suggested one-liner: "2026-11-02 fold test, all lattice rungs D = 1,2,4,8,16: lattice Poisson form P_D vs Weil form W_D identical poles, kernel Lam_D vs Lam_D'/Lam_D; P_D >= 0 always, W_D oscillates in sign at every D (also at D = 1, 2); P_8(gb) = 0 < W_8(gb); gap does not close as D -> 1. NEGATIVE."
+
+## SUPERSEDED (2026-11-02) by `../fold_test_v2/`
+
+This test compared P and W on data outside the Weil cone (g >= 0 pointwise, additive positive-definite f) and with the photon
+(pole direction) left in, so the reported "W < 0 at D = 1, 2" is forced by the test data, not a property of the fold. v2 restricts
+to the Weil cone g = h * h~, removes the photon, and finds the folded lattice form definite (Lorentzian) at E8 and Leech.
