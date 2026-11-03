@@ -3845,3 +3845,69 @@ formula, Brandt entries as lattice counts, `riemannZeta_neg_odd_ne_zero`. Fetch 
 
 ### 2026-11-02 (this repository; compute/receipts/2026-11-02_u167_wick/)
 - NEG (`u167_wick`, receipt `compute/receipts/2026-11-02_u167_wick/`, branch `exp/u167-wick`; Tom: "yeah deploy some sonnets please"; Tom's Wick rotation at level 167, proposal registered before computing; registered letter MIXED on two threshold technicalities, substance NEG): cos²∠(e_i, photon) = 6/(83 w_i) (0.0723 / 0.0361 / 0.0241, mean 1/15, not 1/3); heckeW ↔ T_p holds exactly for the photon (τ = i/2) but for the 14 cusp eigenvectors the best simultaneous τ over p = 2..13 has ρ = 0.17–0.33, indistinguishable from fake Sato–Tate vectors (none below the 5th percentile) and far from the zeros; with `orth` the Wick form −B_L = +‖P_cusp Ug‖² on photon-free windows (aligned-light Krein double = cand_theta's positive double to 2e−15), r = 0.89–0.99 at x = 2.99, 7.39, 20.09, J = 6–14 (random PD/indefinite controls 0.78–0.96); the Hecke-translate Gram W(T_n g₀, T_m g₀) vs Σ c_f² a_f(n)a_f(m) at x = e^7 (325 moments) misses with residual 0.958 even with 14 free weights, worse than 99 % of fake-eigenvalue sets. Not tested: multi-frequency U, other seeds, other levels.
+
+### 2026-11-02 (night) to 2026-11-03 — session note (Tom: "you want to write this down in live poof")
+
+**Where the core stands.** Unchanged: one open leaf; every door's hypothesis is RH-strength. Read from the regenerated
+`dag/graphs/dag.dot` (main @ 2026-11-03): 1135 statements, 1128 sealed, 6 open (the leaf, `goldenRH`,
+`riemannHypothesis_of_renormalized`, `riemannHypothesis_of_symmetricLevels`, Connes–Consani's `sonin_trace_identity`,
+`eps_form_bound`); the root's component has 75 nodes (units 1–16: hub, Window/Shot/Throat/Transfer/Fib/Lee–Yang doors,
+PhotonRenorm, WilsonPencil, GraphRH). The vendored units 17–31 are drawn as separate components because `scripts/dag-dot.py`
+does not follow `Vendor/` (their doors conclude Mathlib's `RiemannHypothesis` directly: `Stitch.riemannHypothesis_of_widen_core`,
+`rh_of_cascadeBridge`, `rh_iff_nonempty_hodgeRealisation`, `weilPositive_iff_mathlib_RH`, `rh_of_realRooted_near_zero`); the
+script also labels every non-root component "unit 2" (stale label; follow-up).
+
+**The doors have one shape.** Every door asks for one structure making the Weil form manifestly nonnegative, in three
+families: representations (`definite_double` ‖Vg‖², `square_plus_nonneg`, `krein_double` ‖Ag‖² − ‖K Ag‖² with ‖K‖ ≤ 1,
+`photon_double` one negative square with ‖u‖ ≤ 1, `golden_fold` ‖K‖ ≤ φ⁻¹, the Hodge doors W = −B(Ug, Ug)); inductions
+(`base_and_transfer` / the widening core, `golden_induction` x ↦ x^φ); spectral (`HSP`, `transport`, `tower`). In each the
+open content is a contraction (a ratio ≤ 1) that must hold uniformly while it saturates.
+
+**New tonight (intake and receipts, all committed; numerics stdlib or Sage, Lean pure trio where stated).**
+* *The fold, redone* (`intake/raw/plans_2026-11-02/fold_test_v2/`; v1 `fold_test/` superseded: it compared the forms off the
+  Weil cone with the photon in). On the Weil cone with the photon removed, the folded lattice form is the multiplier
+  Λ_D(D/4 + it) (Parseval to 10 digits). E8: Λ₈(2 + it) real and zero-free, sign of Λ₈(2) = 10ζ(−1) = −5/6, so the folded E8
+  form is Lorentzian on the whole Weil cone (one positive photon direction, negative definite photon-free) — the analytic
+  version of the sealed `E8Hodge.lattice_hodge_index`. E8⊕E8 Euclidean (ζ(−3) > 0), Leech Lorentzian (ζ(−5) < 0, numerical
+  t < 16), ℤ^D indefinite at every D (D = 1, 2 exactly at the zeros). RH ⟺ Λ₈ zero-free for ½ < Re w ≤ 2 (the "slide").
+* *NEG, the 3/2 shift as U* (same folder, §7): W (zeros) vs −P₈(Uh) (E8 theta only) on photon-free windows, generalized
+  eigenvalues 1e−7 … 1.2e7; W is point masses at the zeros (Λ′/Λ), the E8 side the smooth weight |Λ₈(2 + it)| (Λ). The same
+  Λ vs Λ′/Λ split as v1's §4 (Tom: "didn't we already do this?" — yes, reconfirmed on the right cone).
+* *Sphere packing ported* (`sphere_packing_mathinc/`, 2a2ac184): Math Inc's Dim8 closure, 252 modules, `Dim8.MainTheorem`,
+  Cohn–Elkies, eig_a/eig_b, sign conditions, all pure trio, no sorry.
+* *NEG, the magic window in the Lean's shape* (`magic_window/`): Viazovska's mechanism (value = sin² · Laplace of a fixed-sign
+  kernel on the imaginary axis, `A_neg`/`B_pos` from Δ(it) > 0). A positive kernel diagonal on the axis with Laplace data as U
+  is a convolution form only for K ∝ t^{−1/2}, which gives exactly the throat 1/√cosh (4 digits); Viazovska's A is
+  non-convolution by 7 orders. The prime part needs a two-variable (Hecke, t′ = nt) kernel.
+* *Sphere packing is one ratio* (Lean `Defs.lean`: A = X − Y, B = X + Y): the sign conditions are |X/Y| < 1 for the two
+  magic kernels X = −t²φ₀(i/t), Y = (36/π²)ψ_I(it); X/Y runs 0 → −1, the margin 1 + X/Y ~ e^{−2πt} (carried by the first
+  q-coefficient, `FG_inequality_1`). This is `krein_double`'s shape. Weil's twin: `parity_gap`'s 1 + 2R₊ ≤ 0 (the
+  `photon_double` shape), saturating 1.2e−3 (x = 2) → 5.3e−23 (x = 6), ~e^{−11x}, log-concave in x and in log x (so no
+  positive-exponential / Bernstein certificate in those variables). Tom: the right variable is complex time.
+* *NEG, `u167_wick`* (receipt, §8 above).
+* *The (2,3,n) ladder in the trace formula* (`triangle_trace/`; prediction registered before running): the order-n elliptic
+  kernel K_n(r) − (1/π) log n → −(1/π)[Re ψ(½ + ir) + log 2π] = −(1/π) Re Γ_ℂ′/Γ_ℂ(½ + ir), exact to 5e−11 … 9e−8. Purely
+  archimedean (no ζ′/ζ); the ladder lands on the critical line with Γ_ℂ = Γ_ℝ(s)Γ_ℝ(s+1), i.e. by duplication the even
+  (`archKernel`) plus odd Heisenberg kernels of `LPMargin.arch_split`. Position space (standard Fourier pair): the order-n term
+  is (1/n)Σ_k cosh(x/2)/(cosh x − cos 2πk/n), the thermal correlator at the complex times x + 2πik/n on the β = 2π
+  (Unruh/KMS, Counting.lean Section A) circle. Lean `EllipticLimit.lean` in progress (`ellipticKernel_limit`, plus the
+  finite-n `ellipticKernel_fourier`, `ellipticKernel_imageSum`).
+* *The archimedean ladder.* At rung D the kernel is Re ψ(D/4 + it) − log π; floor k_D(0) = −5.37, −3.11, −1.72, −0.72,
+  +0.11, +0.56 at D = 1, 2, 4, 8, 16, 24, crossing 0 at D ≈ 14.51. D = 1 is Weil's, D = 2 the triangle limit, D = 4 the
+  PSL₂(ℤ) cusp's ψ(1 + ir). Exactly k_{D+4} = k_D + (D/4)/((D/4)² + t²): Weil's negative low end is the first few Γ(s/2)
+  poles (trivial zeros), each an explicit positive-definite piece. Not positivity: W₁ = W_up − Σ(those pieces), primes
+  unchanged.
+* *The Eichler–Shimura tower* (`es_tower/`, 37fa95b3, pure trio): HodgeHyp at any level by Perron–Frobenius alone (the
+  167 `BH_hodge` uses only the Laplacian M ⪰ 0); Ramanujan / Ihara-RH at every level conditional on `EichlerCorrespondence`
+  (Tom: Brandt eigen-data = weight-2 level-p eigenforms); `LevelData.toCascadeLevel`. Blockers: Brandt data for general q,
+  the correspondence itself. By Eichler, ζ lives only on the photon (Eisenstein) at every level; the cusp part carries the
+  newforms' L(f) (`u167_wick` step 3).
+
+**Read tonight, for the record.** `LIVE_PROOF.md` §0–0.5 and the recent §8 in full; the hints register's M1–M6, §B, §C; the
+11-01 `SpecZCohomology`, `BCSpec` (W = D_x + [2M₀² + arch − 2S_x‖g‖²]), `KreinGuptaBleuler`, `Counting`; the blueprint's
+natural-language chapters c00, c12, c20, c21, c30. Method corrections owed: briefs from the hints register; read in full,
+never by grep (§0.3); M5 (no Mellin–Parseval re-runs).
+
+**Next.** (1) Finish `EllipticLimit.lean`. (2) The Pochhammer identity for `archKernel` across rungs in Lean. (3) A
+`krein_double` candidate whose contraction margin has a sign-definite expansion in complex time on the β = 2π circle (the
+Viazovska shape). (4) `dag-dot.py`: follow `Vendor/`, fix the component labels. (5) RH for curves (Bolza, Klein) — running.
