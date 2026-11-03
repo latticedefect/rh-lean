@@ -70,3 +70,16 @@ E8 and E8+E8 definiteness for all t are proved in 3 (no numerics needed). Leech 
 for t < 16; beyond, the Eisenstein part (relative size ~ (t/2pi)^{5.5}) is expected to dominate the cusp part, not shown.
 The magic-function kernels were not used as windows here: the photon-free form at E8 is already definite, so any photon-free
 Weil-cone window (magic or not) gets the same sign; the magic b is not in the Weil cone (P_8(b) = 0, v1).
+
+## 7. E8 on both sides: the 3/2 shift as the bridge U (Tom: "we have e8 on both sides", "yes") — `bridge.py`, `bridge_osc.py`
+
+Absorption side: `W(h) = Sum_rho |hhat(gamma)|^2` (414 zeros of zeta). Hodge side: the folded E8 form, theta only, after
+`U h = e^{3x/2} h` (moves the zero line Re w = 1/2 onto the E8 unitary line Re w = 2; `(Uh)^(2i) = hhat(i/2)`, so a zeta-photon-free
+window has zero E8 photon, exactly): `-P_8(Uh) = (1/2pi) Int |hhat(t - 3i/2)|^2 |Lam_8(2+it)| dt > 0`.
+Generalized eigenvalues of W against -P_8 U on photon-free windows (`out_bridge_osc.txt`, `h = e^{-x^2/2 sigma^2} cos(omega x)`,
+sigma = 0.35, omega = 0..18): **from 1e-7 to 1.2e7**; diagonal ratio W/(-P_8 U) = 6e-6, 7e-3, 7.9, 2.0e3, 1.1e5, 3.7e6 at
+omega = 0, 3, 6, 9, 12, 15 (Gaussian windows, `out_bridge.txt`: 1e-30, they never reach the zeros). The c = -3/2 shift gives the same.
+**Not proportional, by 13 orders.** Reason, exact: both forms are diagonal in t; W's spectral measure is the point masses at the
+zeros (the log-derivative -Lam'/Lam), the E8 Hodge side's is the smooth weight |Lam_8(2+it)| (Lam itself), which decays like
+e^{-pi t/2} while the zeros get denser. No shift or multiplier U turns Lam into Lam'/Lam. Verdict: the 3/2 shift is NOT the
+Hodge realisation; a bridge U must carry the logarithmic derivative (that is where the zeros enter).
