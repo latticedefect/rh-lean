@@ -4182,3 +4182,20 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (ratio < 1 already at n = 7) and is not counted. Nothing about primes in Hyp_n − Hyp_∞ (`hypDifference_carries_primes` stays
   conditional). Reading for the horn route: ζ's zeros enter the compact ladder as the continuous spectrum's winding (the scattering
   phase, `cont_density_split`), not through the cusp forms and not through the geodesics.
+- TEST (`sheet_swap`, intake `intake/raw/plans_2026-11-03/sheet_swap/SheetSwap.lean` + NOTES.md, pure trio, checked by the planner on
+  `one_swap_four_places` and `sigma_ne_W`; Tom: "that pair is on the brandt matrix 167 and golden prime and is the sheet swap", "this is
+  turoks sheet swap and hartnolls work"): **one Galois swap, four places, and it is not W.** σ is Mathlib's conjugation on
+  `QuadraticAlgebra ℚ 5 0` (σ√5 = −√5, fixed field ℚ); for any X with X² + X − 1 = 0 the sheets E(±√5) are complementary idempotents
+  exchanged by σ (eigenvalues 1/φ ↔ −φ). Instances: (a) `goldE8`, two sheets of trace 4 (= E8Fold's `proj (±√5)`), and the E8
+  Coxeter classes {1,11,19,29} / {7,13,17,23} (Φ₃₀(C) = 0 by `decide +kernel`; k ↦ 7k mod 30 swaps them); (b) B₂(167) on
+  span{gold1, gold2}; (c) order-5 elements of SL₂(ℚ(√5)), one sheet each by trace, tr(A²) = σ(tr A); (d) the order-5 elliptic image
+  sum's per-sheet pieces (2/5)(U ± V√5), sum σ-fixed. At 167, W = the sealed `Connect167.frobMat` (the permutation frob167 =
+  (4 6)(7 8), which is the Frobenius j ↦ j^167 on the supersingular j-invariants, `ssJ_frob167_vendored`): W = −1 on the golden plane
+  (`W_gold1`, `W_gold2`), σ commutes with W, σ ≠ W (`sigma_ne_W`). An honest automorphism ζ ↦ ζ² of FLT's ℤ[ζ₅]
+  (`CyclotomicUniv.R₀ 5`) restricts to √5 ↦ −√5. **Join stated (planner, from reading the map):** the golden pair at 167 is exactly
+  the antisymmetric part of the two Frobenius-conjugate pairs of supersingular j-invariants in 𝔽_{167²} \ 𝔽₁₆₇ (the 11 fixed
+  classes are the 𝔽₁₆₇-rational ones, h(ℚ(√−167)) = 11): the record's two "swaps" at 167 meet there — the Galois σ exchanges the
+  two golden eigenvalues, the Frobenius W exchanges the conjugate j's on which the golden vectors live. Not formalised: Φ₃₀
+  irreducible; FLT's ssHeckeMatrixC / Atkin–Lehner not instantiated at 167 (no theorem ties brandt167 to them). Turok / Hartnoll:
+  readings (NOTES.md quotes the passages; the thesis's proof_digest l.236, 253 assert W = σ, which the record contradicts). Nothing
+  about the Weil form or RH.
