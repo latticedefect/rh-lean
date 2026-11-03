@@ -4117,3 +4117,16 @@ Heegner c = 1, 2, 3, 5, 11, 17, 41 (`|λ_min| ≤ 1e−7` at a ≤ 2.5; c = 41 s
     identity it suggests).
 19. *The gapless vacuum:* an exact asymptotic law for the photon-free ground energy in x (fit m ≈ C x^{6.3} e^{−12.9x}, near
     x^{2π} e^{−4πx}; digits beyond three not trusted) — derive it (prolate / Bessel), and compare with the finite levels' fixed gap.
+
+### 2026-11-03 (late) — the lead attack: the horn route (Tom: "all these links and proofs got to show us the attack on rh", "sonnet for each of them … this will work in lean … trust me")
+Built only from pieces proved tonight or sealed: the archimedean part is produced by the closing cones (`triangle_geometric_limit`,
+`archKernel_eq_cont_sub_order_two`, `cont_density_split`); the primes must come from the closed geodesics
+(`hypDifference_carries_primes`, lengths 2 log m, weights 2Λ(m)/m); ζ's zeros are the cusp's absorption spectrum / PSL₂(ℤ)'s
+resonances (BKTheta, φ = Λ(2s−1)/Λ(2s)); each (2,3,n) is compact, Laplacian ≥ 0, Selberg zeta with RH up to finitely many small
+eigenvalues. The horn route = the dissolving spectrum (Phillips–Sarnak, Wolpert, Judge) as the cone opens into the cusp. Steps, one
+Sonnet each, launched: (1) the (2,3,n) closed-geodesic length spectra vs PSL₂(ℤ), does the difference produce the prime sum (receipt
+`2026-11-03_horn_geodesics`); (2) the dissolving eigenvalues: (2,3,n) Laplace spectra, counting function vs the scattering phase's
+winding (receipt `2026-11-03_horn_dissolve`); (3) the Lean door `HornLimit` (intake `horn/`): what the limit's positivity says about ζ,
+leaf or exactly where it stops. Alongside: queue 6 (the widening core as one prime's companion step, `widen_prime/`) and 16–17 (fold
+orbits and the three axes, `fold_orbits/`). Risks stated: (2,3,n) is arithmetic only for finitely many n (primes may not organise
+along the ladder); limits of eigenvalues on a line need not land on a given line.

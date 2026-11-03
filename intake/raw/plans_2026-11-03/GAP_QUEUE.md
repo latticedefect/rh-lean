@@ -12,7 +12,7 @@ Stop condition: a hypothesis-free `theorem … : RiemannHypothesis` with `lean_v
 | 3 | M8: `LevelData q` beyond 167 (Brandt certificates or FLT class sets) | Lean + Sage | DONE 0287fd6f (58 levels, Ramanujan at ℓ = 2 at each) |
 | 4 | M13: de Bruijn's strip theorem for H t, the zero-free-region → Λ bound chain | Lean | DONE 583cd27c except `DeBruijnStrip` (named) |
 | 5 | P1: the jitterbug's last leg, Re τ = ½ from ρ to the cusp (Heegner ladder) | numerics, receipt | DONE d44ad831 (POS) |
-| 6 | The widening core as a single-prime companion statement: for n = p^k, `widen_core` at n ⟺ one companion F_p^k contraction on the newly allowed windows (stitched route + `comb_term_trace` + `weilForm_succ_eq`) | Lean glue, then attack | queued |
+| 6 | The widening core as a single-prime companion statement: for n = p^k, `widen_core` at n ⟺ one companion F_p^k contraction on the newly allowed windows (stitched route + `comb_term_trace` + `weilForm_succ_eq`) | Lean glue, then attack | running (widen_prime/) |
 | 7 | `FoldStep` (fold_door): attack the ε-step as the spin axis S = (D−1)/2 descends; look for a conserved quantity across D (Ihara closure, photon gap) | attack | queued |
 | 8 | M1: the cascade maps U_N (`vis_exhaust`, `U_weil`, `U_T`) — must move ζ off the photon into H¹ (u167_wick, cand_theta negatives) | attack | queued |
 | 9 | The hyperbolic difference: closed geodesics of (2,3,n) / (2,4,n) vs PSL₂(ℤ) must produce ζ′/ζ(1+2ir) (`hypDifference_carries_primes`); length spectra numerically, the identity in Lean where possible | numerics + Lean | queued |
@@ -22,7 +22,8 @@ Stop condition: a hypothesis-free `theorem … : RiemannHypothesis` with `lean_v
 | 13 | M5: a characteristic-0 Stepanov count on windows (product formula; `adams_comp`, `product_formula_step`) | attack | queued |
 | 14 | Blind read-back of unit 29's statements (skipped at sealing) — auditor, Opus, fresh context | audit | queued |
 | 15 | `DeBruijnStrip` / `DeBruijnContraction` from the repo's own Hadamard for ξ (unit 24: `logDeriv_xi_eq_add_tsum`, `xiZeros_summable_inv_sq`, intake `thesis_xi/Hadamard.lean`) and Pólya (unit 26 `H_zero`) — M13's note wrongly said Hadamard is unavailable (Tom: "we have hadamard and polya already but there is likely others") | Lean | DONE at t₀ = 0 (`fill/FillDeBruijn.lean`: `deBruijnStrip_at_zero`, `deBruijnContraction_at_zero`, `realRooted_of_eighth` unconditional); general t₀ needs `HadamardStripApprox` (a Hadamard factorisation of H t₀) |
-| 16 | Orbit lemmas for the fold door: on-axis {½, S}, off-axis four lines, midpoint meets at D = 4β | Lean | queued |
-| 17 | The three axes: cusp critical line = D/4; L(Δ, 6 + it) zeros on the midpoint at D = 24 | Lean + receipt | queued |
+| 16 | Orbit lemmas for the fold door: on-axis {½, S}, off-axis four lines, midpoint meets at D = 4β | Lean | running (fold_orbits/) |
+| 17 | The three axes: cusp critical line = D/4; L(Δ, 6 + it) zeros on the midpoint at D = 24 | Lean + receipt | running (fold_orbits/, Lean part) |
 | 18 | The amplitude descent: Gross–Waldspurger amplitudes down the ladder to D = 2 | receipt, then Lean | queued |
 | 19 | The gapless vacuum: exact asymptotic of the photon-free ground energy in x | identity search | queued |
+| 20 | THE HORN ROUTE (lead attack): (1) geodesic spectra, (2) dissolving eigenvalues, (3) Lean door `HornLimit` | numerics + Lean | running (3 Sonnets) |
