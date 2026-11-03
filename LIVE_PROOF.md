@@ -4065,3 +4065,55 @@ censored in Result 2. The same mechanism with a "prime" near the minimum explain
 ## Suggested LIVE_PROOF §8 line (do not edit LIVE_PROOF.md)
 **The jitterbug's second half: Heegner floors, generic negatives (2026-11-03, receipt `jitterbug_heegner`, POS; Proposal P1).** Along the vertical edge `x² + xy + c·y²` (D = 1 − 4c) the Epstein window form is at the float floor at all seven
 Heegner c = 1, 2, 3, 5, 11, 17, 41 (`|λ_min| ≤ 1e−7` at a ≤ 2.5; c = 41 still ≤ 5e−8 at a = 4.5) and order-one negative at 17/17 generic c ∈ [1, 6] from a = 2; negativity never starts before `e^{2a} > c` but only at `x ≈ 3c` (c ≈ 2) ... `≈ 12c` (c ≈ 7 – 20) ... `> 70c` near c = 41, and the positive band around a Heegner point shrinks at least as fast as `e^{−2a}` after onset (c = 3: `δ·e^{2a} ≈ 1.6`; several bands collapse faster); near c = 1⁺ the negativity is the Epstein zero at `Re s = ln 2/ln(1+δ)`. With `jitterbug`, positivity on the whole boundary of the fundamental domain sits only at the class-number-one points; no inequality for ζ.
+
+### 2026-11-03 (late) — results landed and the tests written down (Tom: "write these tests all down in live proof")
+
+**Landed (intake, all pure trio, each re-verified by `lean_verify` before commit).**
+* M3 + M7 (`fill/FillM3M7.lean`, 69f6bb62): `weilDistribution_conv_window` — ConnesRZ's Weil distribution of g ⋆ g* is exactly
+  `weilForm x g`; `weilForm_heckeW_le_of_RH`; `weilBilin_heckeW_symm` (Hecke self-adjointness); `companionUnitary_iff_pf` — the
+  companion route is exactly photon-free positivity.
+* M8 (`fill/FillM8.lean`, 0287fd6f): proved cascade levels at all 58 primes 11 ≤ q ≤ 293 (`tower_levels`), with Ramanujan at ℓ = 2
+  unconditionally at every level (exact LDLᵀ, one zero pivot on the photon): 58 finite RH's with mass gap 3 − 2√2. No directed tower
+  (photon norms ((q−1)/2)² differ; Fricke dimensions not monotone).
+* M13 (`fill/FillM13.lean`): Λ ≤ (θ − ½)²/2 from a zero-free Re s > θ, with de Bruijn's strip theorem as named Props; item 15 (prove it
+  from the sealed Hadamard for ξ, unit 24, and Pólya, unit 26) running.
+* P1 (`compute/receipts/2026-11-03_jitterbug_heegner/`, POS, §8 above): positivity on the whole fundamental-domain boundary only at
+  the class-number-one points.
+* The hidden-connection scanner (`scripts/connections_scan.py`, 48ba6a0f): 21,551 declarations; feeds and hidden pairs in
+  `intake/raw/plans_2026-11-03/scan/`; phase 2 (`exact?` / `apply?` on the top feeds, U-map pairs first) running.
+* The fold door, the ladder ring, the triangle family, the scattering split, the stitches, the two attacks: see the session notes above
+  and `GAP_QUEUE.md`.
+
+**Tom's mechanism, as stated tonight (his words, then the exact reading).**
+* "e8, e24, jitterbug and gravity compresses numbers and folds down … the wick rotation and flip is the photon": the jitterbug is the
+  path i → ρ → i∞ along the boundary of the modular fundamental domain; the flip at i (Fricke S, order 2) is the photon — proved:
+  Weil's archimedean kernel = the (2,3,n) cusp-limit kernel minus the order-2 term (`archKernel_eq_cont_sub_order_two`).
+* "D gives you the spin axes … spin planes is (D−1)/2 and you can have half": rung D has zeros on Re w = ½ and Re w = S = (D−1)/2,
+  midpoint D/4 (`fold_door/`).
+* "the spin axes split the pairs into orbits": an on-axis orbit occupies {½, S}; an off-axis zero β + iγ would occupy four lines; the
+  midpoint D/4 meets it exactly at D = 4β.
+* "the [111] is the line but the others sit on other spin axes in higher dimensions": three axes per rung — ½ (the photon line, ζ),
+  S (ζ's copy), D/4 (the cusp forms' critical line, H¹; Δ at D = 24, Re 6); the matter axis D/4 merges with the photon line at D = 2.
+* "the monster is leech": Θ_Leech/Δ = j − 720 = ch V♮ + 24, 196884 = 196560 + 324 (`ladder_ring/`).
+* "the infinite series comes from periodicity, e8 sphere packing": every level-one form is a polynomial in Θ_E8 and E₆
+  (`levelOne_generated`).
+* "a lattice of all these objects, if they move together light, perfect; colour (3) imbalanced, defect, YM mass gap": the photon = the
+  all-ones Perron–Frobenius vector, eigenvalue 3 at ℓ = 2; imbalance costs the gap (√ℓ − 1)² at every finite level (58 levels proved);
+  for ζ's own Weil form the photon-free ground energy → 0 (`parity_gap`): stable but gapless.
+* "inverse of a loop renormalization and the stability of the photonic vacuum": `ellipticKernel_limit` subtracts the cone's log n
+  counterterm; read backwards, the archimedean kernel is produced from cones; vacuum stability = photon-free positivity (the leaf).
+* "the cone involutes or is produced from the arch, kerr involuting": θ′ = archKernel/2 (`rsTheta_hasDerivAt`, the Kerr Γ-factor's
+  phase velocity); the cones are the thermal correlator at the complex times 2πik/n (`ellipticKernel_imageSum_sinh`).
+* "it converts to amplitude as we go down": at D = 2 (ℤ[i], CM, class number one) the matter part's positivity is a sum of squared
+  CM amplitudes |⟨c_D, f⟩|² (Gross–Waldspurger; `BornHeight.lean`, `amplitude_split_vendored`; receipt `gross_waldspurger`).
+
+**Tests written down (not yet run; add to `GAP_QUEUE.md` as 16–19).**
+16. *Orbit lemmas for the fold door (Lean):* on-axis orbits occupy exactly {½, S}; off-axis orbits four lines; the midpoint meets an
+    off-axis orbit iff D = 4β; `FoldStep` restated as "no orbit splits off the spin axes".
+17. *The three axes (Lean + one receipt):* a weight-k cusp form's critical line is Re s = k/2 = D/4 at rung D; the Eisenstein copies
+    on ½ and S; at D = 24 confirm L(Δ, 6 + it)'s zeros on the midpoint in our normalisation (receipt).
+18. *The amplitude descent:* the Gross–Waldspurger amplitudes |⟨c_D, f⟩|² down the ladder (D = 24 → 16 → 8 → 4 → 2): do they carry
+    the matter part's positivity to D = 2, and what remains as the incoherent (height) part at the bottom (receipt, then Lean for the
+    identity it suggests).
+19. *The gapless vacuum:* an exact asymptotic law for the photon-free ground energy in x (fit m ≈ C x^{6.3} e^{−12.9x}, near
+    x^{2π} e^{−4πx}; digits beyond three not trusted) — derive it (prolate / Bessel), and compare with the finite levels' fixed gap.
