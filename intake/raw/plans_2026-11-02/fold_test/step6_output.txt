@@ -1,0 +1,38 @@
+== (a,b) oscillatory family  q(u) = u^2 e^{-0.5 u} sin(a u + phase):  P_D(q) = sum_m r_D(m) q(m)^2  and  W_D(q) = sum_rho |M_q(rho)|^2
+   D | s | a=pi/s phase=0 (null):   P_D            W_D        | phase=0.5:   P_D          W_D       | W/P (control) | zero sets
+   1 | 1 |      4.285e-30     1.6093e+01 |     2.7002e+00     1.6093e+01 | 5.960e+00 | zeta/2 1.61e+01
+   2 | 1 |      3.454e-29     3.5931e+01 |     1.7360e+01     3.5931e+01 | 2.070e+00 | L(chi4) 2.64e+01, zeta 9.57e+00
+   4 | 1 |      1.358e-27     5.1655e+02 |     2.7195e+02     5.1655e+02 | 1.899e+00 | 4-factor 8.32e+01, zeta 9.57e+00, zeta(w-1) 4.24e+02
+   8 | 2 |      2.256e-26     1.7549e+06 |     1.8807e+04     1.7549e+06 | 9.331e+01 | zeta 1.86e+00, zeta(w-3) 1.75e+06
+  16 | 2 |      5.777e-23     4.8941e+15 |     1.7273e+07     4.8941e+15 | 2.833e+08 | trivial(zeta(w-7)) 1.45e+02, zeta 1.86e+00, zeta(w-7) 4.89e+15
+   (P0 is exactly 0 up to floating-point sin(pi m) ~ 1e-16 residue; W0 > 0 as a sum of squares at the actual zeros)
+
+== Gram comparison on 6 dilates q_j(u) = u^2 e^{-0.5 u} sin(a_j u + 0.5), a_j = 0.55,0.8,1.1,1.5,2.0,2.7 (non-null): normalised Gram matrices, P-Gram vs W-Gram
+  D=1   diag P: 3.15e+00 4.90e+00 1.09e+01 2.64e+00 6.44e+00 8.71e+00
+        diag W: 3.51e-01 1.63e+00 4.06e+00 7.38e+00 1.08e+01 1.43e+01
+        P/W   : 8.98e+00 3.02e+00 2.68e+00 3.57e-01 5.99e-01 6.09e-01   (spread 3.6e-01..9.0e+00)
+        max |corr_P - corr_W| = 1.150  (0 would mean proportional forms on this span)   corr_P[0][1..2] = -0.684 -0.394 ; corr_W[0][1..2] = -0.512 -0.409
+  D=2   diag P: 2.15e+01 5.32e+01 2.92e+01 3.99e+01 5.41e+01 5.39e+01
+        diag W: 2.74e+00 7.68e+00 1.32e+01 1.89e+01 2.50e+01 3.22e+01
+        P/W   : 7.83e+00 6.92e+00 2.21e+00 2.11e+00 2.16e+00 1.67e+00   (spread 1.7e+00..7.8e+00)
+        max |corr_P - corr_W| = 0.798  (0 would mean proportional forms on this span)   corr_P[0][1..2] = 0.036 0.028 ; corr_W[0][1..2] = -0.327 -0.685
+  D=4   diag P: 5.11e+02 6.44e+02 6.00e+02 5.91e+02 5.20e+02 7.14e+02
+        diag W: 5.76e+01 8.51e+01 1.26e+02 2.23e+02 3.41e+02 4.59e+02
+        P/W   : 8.86e+00 7.56e+00 4.76e+00 2.66e+00 1.53e+00 1.56e+00   (spread 1.5e+00..8.9e+00)
+        max |corr_P - corr_W| = 0.533  (0 would mean proportional forms on this span)   corr_P[0][1..2] = 0.241 -0.487 ; corr_W[0][1..2] = -0.112 -0.574
+  D=8   diag P: 4.15e+04 4.02e+04 3.95e+04 3.42e+03 3.68e+04 4.03e+04
+        diag W: 2.79e+04 3.29e+05 1.02e+06 1.67e+06 2.19e+06 2.73e+06
+        P/W   : 1.48e+00 1.22e-01 3.86e-02 2.05e-03 1.68e-02 1.48e-02   (spread 2.0e-03..1.5e+00)
+        max |corr_P - corr_W| = 0.678  (0 would mean proportional forms on this span)   corr_P[0][1..2] = -0.319 -0.220 ; corr_W[0][1..2] = -0.339 -0.603
+  D=16  diag P: 3.76e+07 3.75e+07 3.77e+07 1.18e+07 3.89e+07 3.74e+07
+        diag W: 1.19e+15 2.80e+15 3.73e+15 4.75e+15 5.67e+15 6.63e+15
+        P/W   : 3.15e-08 1.34e-08 1.01e-08 2.49e-09 6.86e-09 5.64e-09   (spread 2.5e-09..3.1e-08)
+        max |corr_P - corr_W| = 1.049  (0 would mean proportional forms on this span)   corr_P[0][1..2] = -0.683 0.199 ; corr_W[0][1..2] = 0.366 -0.337
+
+== (c) D = 8, Viazovska magic function parts as q = hhat-profile (Lean normalisation of magic_weil/step1): P_8(q) = sum_n 240 sigma3(n) q(2n)^2 + q(0)^2
+   q      q(0)          P_8(q)          W_8(q) line Re w=1/2   line Re w=7/2    (zeros gamma < 600; u <= 36.6 grid)
+   ga     +1.000e+00  1.0000e+00   7.3468e-11   3.9535e-09
+   gb     -9.138e-09  8.3637e-17   2.1693e-11   1.8921e-07
+   f8     +1.000e+00  1.0000e+00   9.6490e-11   2.0846e-07
+   f8hat  +1.000e+00  1.0000e+00   9.3831e-11   1.7785e-07
+   shell values |q(2n)| for n = 1..6 : ga: 2.0e-11 1.6e-12 3.6e-14 4.5e-16 5.0e-17 2.3e-20; gb: 2.1e-11 3.5e-12 1.1e-13 6.9e-15 6.5e-15 1.5e-16; f8hat: 4.1e-11 1.9e-12 7.5e-14 7.4e-15 6.5e-15 1.5e-16

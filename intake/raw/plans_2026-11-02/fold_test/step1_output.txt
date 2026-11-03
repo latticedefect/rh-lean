@@ -1,0 +1,27 @@
+== 1. r_D(m): formula tables vs brute force
+  D=1  m<=40  match = True   first values: [1, 2, 0, 0, 2, 0, 0, 0, 0]
+  D=2  m<=40  match = True   first values: [1, 4, 4, 0, 4, 8, 0, 0, 4]
+  D=4  m<=30  match = True   first values: [1, 8, 24, 32, 24, 48, 96, 64, 24]
+  D=8  m<=6  match = True   first values: [1, 0, 240, 0, 2160, 0, 6720]
+  D=16 (E8+E8): r(2),r(4) = 480,61920  (E8+E8 count of norm 2 = 2*240 = 480 ; norm 4 = 2*2160 + 240^2 = 61920)
+
+== 2. Z_D closed form vs Dirichlet series (w real, large)
+  D=1  w=2      closed = 2.16464646742   series(m<=6000) = 2.16464503534   rel diff = 6.62e-07
+  D=2  w=3      closed = 4.6589136156   series(m<=6000) = 4.65891357199   rel diff = 9.36e-09
+  D=4  w=4.5    closed = 9.43272396288   series(m<=6000) = 9.43272396146   rel diff = 1.50e-10
+  D=8  w=7      closed = 2.04629971989   series(m<=6000) = 2.04629971986   rel diff = 1.22e-11
+  D=16 w=12     closed = 0.121544874506   series(m<=6000) = 0.121544874506   rel diff = 2.18e-14
+  L(1,chi4) = 0.785398182079 (pi/4 = 0.785398163397) ; L(2,chi4) = 0.915965594177 (Catalan 0.915965594177)
+
+== 3. zeros of L(s,chi4) on Re s = 1/2 (Hardy function)
+  count below 110: 57 ; first ten: 6.0209, 10.2438, 12.9881, 16.3426, 18.2920, 21.4506, 23.2784, 25.7288, 28.3596, 29.6564
+  known: 6.0209, 10.2437, 12.9881, 16.3426, 18.2917, 21.4507
+  |L(1/2+i g)| at the first five: 5.6e-16, 1.7e-15, 1.1e-15, 4.1e-15, 3.0e-15
+  rough N(110) estimate 113.5 vs counted 57
+
+== 4. log-derivative Dirichlet coefficients: Z'/Z(w) at w real vs a0 + sum a(x) x^-w (finite difference of log Z_closed)
+  D=1  w=1.5   numerical (log Z)' = -0.3296453643   a0 + sum a(x) x^-w = -0.3293973469   diff = 2.48e-04
+  D=2  w=2.5   numerical (log Z)' = -0.2347784463   a0 + sum a(x) x^-w = -0.2347757961   diff = 2.65e-06
+  D=4  w=3.5   numerical (log Z)' = -0.3444171543   a0 + sum a(x) x^-w = -0.3444145110   diff = 2.64e-06
+  D=8  w=6     numerical (log Z)' = -0.8706029317   a0 + sum a(x) x^-w = -0.8706029004   diff = 3.14e-08
+  D=16 w=11    numerical (log Z)' = -0.7571617973   a0 + sum a(x) x^-w = -0.7571617973   diff = 2.83e-11
