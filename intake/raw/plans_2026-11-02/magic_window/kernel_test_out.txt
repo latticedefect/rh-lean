@@ -1,0 +1,8 @@
+A(t) (Lean: A_neg, A < 0 for t > 0): 0.05: -3.4479e-52, 0.1: -8.4872e-12, 0.3: -9.5235e-02, 0.5: -1.7897e+01, 1.0: -3.0931e+03, 1.5: -8.8511e+04, 2.0: -2.0887e+06, 3.0: -1.1202e+09, 5.0: -3.2122e+14
+translation test, a = 0.25: Q_K(h_c)/Q_K(h_0) for a bump h_c centred at c (1.000 at every c iff Q_K is a convolution form)
+  power t^{2a-1} (throat)          c=-1,-0.5,+0.5,+1: 1.0000, 1.0000, 1.0000, 1.0000
+  e^{-t} t^{-1/2} (generic)        c=-1,-0.5,+0.5,+1: 0.9000, 0.9584, 1.0281, 1.0463
+  -A(t) (Viazovska, Lean A_neg)    windows at x > log 2 (u > 2, Lean gRadial_eq_integral_A), c = 1.4 -> 1.6, 1.9, 2.2, 2.6: 0.1185, 0.003404, 6.007e-05, 1.123e-07
+  power kernel, two narrow bumps at 0 and 0.0: Q = 0.70698   closed form w(0.0) = 0.70711
+  power kernel, two narrow bumps at 0 and 0.7: Q = 0.68609   closed form w(0.7) = 0.68620
+  power kernel, two narrow bumps at 0 and 1.5: Q = 0.62139   closed form w(1.5) = 0.62145
