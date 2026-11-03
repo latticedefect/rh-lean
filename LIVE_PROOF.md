@@ -4133,3 +4133,31 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
 
 ### 2026-11-03 (this repository; compute/receipts/2026-11-03_horn_geodesics/)
 - NEG (`horn_geodesics`, branch `exp/horn-geodesics`, horn step 1, proposal registered before computing; Tom: "sonnet for each of them"): 
+### 2026-11-03 (this repository; intake horn_v2/, golden_digamma/)
+- TEST (`horn_v2`, intake `intake/raw/plans_2026-11-03/horn_v2/HornWick.lean` + NOTES.md, pure trio under `lean_verify`, checked by
+  the planner on `rh_of_door`, `Ladder.order_ladder`, `Wick.weilForm_le_cont`, `Shed.Level.hodgeQ_shed_nonpos`; Tom: "did you put in
+  everything of the horn door, and the wick limit. its not closed geodesics is the jitterbug and we have ricci flow and shedding of the
+  photon", "we should have the e8 folding to help us"): the horn door rebuilt on one parameter s = t²/d. (1) Jitterbug: for
+  x² = tx − d with d > 0, t² < 4d, a non-scalar x with a scalar power has s = 4cos²(kπ/n) (`order_ladder`, converse
+  `chebA_zero_of_angle`); s ≥ 4 has no finite order (`hyperbolic_not_torsion`); rungs n = 2..6 explicit, golden at n = 5; the E8
+  relations C⁵ + C⁻⁵ = 1, G² + G − 1 = 0 give rungs (`quad_of_inverse`, `golden_s`). (2) Cusp / Wick: 4cos²(π/n) → 4; s = 4 ⟺
+  |t| = 2√d; photon s = (ℓ+1)²/ℓ > 4; on the sealed `weilForm`, W = W_cont − Flip with Flip ≥ 0 (`weilForm_le_cont`); the flip kernel's
+  pole at τ = i/2; even sector subtracts the flip, odd adds it. (3) Shedding: given Ramanujan at a level, the photon is the only
+  hyperbolic eigenvalue; flip-odd vectors vanish at the shed (flip-fixed) vertices; the Hodge form on Σ D = 0 is −D·Lap D ≤ 0 by
+  Perron–Frobenius alone (`hodgeQ_shed_nonpos`). (4) Open: `ShedIsWeil` (every photon-free window's Weil form is −hodgeQ of a
+  sum-zero vector at some level), with `rh_of_door : ShedIsWeil → RiemannHypothesis` through the sealed hub; converse not claimed.
+  **Verdict on (4): blocked as it stands** — `ShedIsWeil` is the existential form of the CascadeBridge fields U, U_weil, vis_exhaust;
+  by Eichler ζ is the photon part of every level, so shedding the photon removes ζ's data (`u167_wick`, `cand_theta`: no
+  Hecke-compatible U at 167, 1009 among the candidates tested; not a proof none exists). Readings, not proved (labelled in the files):
+  jitterbug stages = E8 Coxeter orbits = (2,3,n) corners. NOTES only: the D = 2 rung M₂ = ζ(w)² is neither ℤ² (4ζL(χ₋₄)) nor A₂
+  (6ζL(χ₋₃)); no Lean object is the ladder's up/down reversal (the flip is Fricke `fr`, the golden twist σ is a separate Galois action).
+- TEST (`golden_digamma`, intake `intake/raw/plans_2026-11-03/golden_digamma/GoldenDigamma.lean` + NOTES.md, pure trio, checked by the
+  planner on `imageSum_five_eq_resolvent_trace`, `periods_golden`; Tom: "why we have complex harmonics of phi from digamma"):
+  **φ comes from the order-5 harmonics of the elementary image sum, not from digamma at complex argument.** Proved: cos(2π/5) = φ⁻¹/2,
+  cos(4π/5) = −φ/2; the order-5 image sum splits into two orbits U ± V√5 swapped by √5 ↦ −√5, and their total is rational in
+  cosh x, cosh(x/2) (`imageSum_five_rational`); the ζ₅ periods are φ⁻¹, −φ, swapped by Frobenius at 2; trace squares 2 + 2cos(2πk/n)
+  = 1, 2, 3 at n = 3, 4, 6 and φ², φ⁻² at n = 5; **imageSum 5 x = (cosh(x/2)/10)·tr (cosh x − G/2)⁻¹ with G = goldE8**
+  (`imageSum_five_eq_resolvent_trace`): the order-5 elliptic term is a resolvent trace of the E8 golden operator, same pair {φ⁻¹, −φ}
+  (shared character values; that E8's ℤ/5 and the elliptic point's ℤ/5 are the same action is not shown). Digamma enters only in the
+  n → ∞ limit (no n, no φ) and in Gauss's theorem at real rationals p/5, where the same pair multiplies log φ (`GaussDigamma` a named
+  Prop: Mathlib has digamma only at 1 and ½; the closed forms matched numerically to 1e−13, throwaway, not receipted).
