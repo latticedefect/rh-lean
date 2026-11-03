@@ -3919,3 +3919,14 @@ Viazovska shape). (4) `dag-dot.py`: follow `Vendor/`, fix the component labels. 
   D(0) = log(4/π)). Hand derivation (not Lean, trace-formula conventions from memory, h(0) coefficient unverified): the Γ-part of the
   scattering term cancels the ladder's ψ(½+ir) limit, so ζ enters the n → ∞ limit only through ζ′/ζ(1 + 2ir) in the continuous
   spectrum. Hyperbolic terms not controlled.
+
+### 2026-11-03 — the gap queue (Tom: "just put the que … somewhere to write it down, we're running a lot right now")
+The open gaps, their kind and status are in `intake/raw/plans_2026-11-03/GAP_QUEUE.md` (14 items). Running at the time of writing:
+M3 + M7 (ConnesRZ glue, Hecke self-adjointness; `fill/FillM3M7`), M8 (Brandt levels beyond 167; `fill/FillM8`), P1 (the jitterbug's
+last leg up Re τ = ½, receipt `2026-11-03_jitterbug_heegner`), the hidden-connection scanner (`scripts/connections_scan.py`, phase 1,
+source text only). Done: M13 (`fill/FillM13.lean`, pure trio): Λ_thesis = Λ_CNV/4, Λ ≥ 0, and from a zero-free half-plane Re s > θ the
+bound Λ ≤ (θ − ½)²/2 (Λ ≤ 1/8 from Re s > 1, 9/128 from 7/8), with de Bruijn's strip theorem as the named Props `DeBruijnStrip` /
+`DeBruijnContraction` (needs Hadamard factorisation and the Laguerre–Pólya class, not in Mathlib); no bootstrap back to t = 0 (Λ ≤ 0 is
+RH). Queued, not launched (nothing new starts until the running work lands): 6 the widening core as one prime's companion contraction,
+7 `FoldStep`, 8 the cascade maps U_N, 9 the hyperbolic difference, 10 widening × dimensions, 11 the gapless-vacuum decay law, 12 the
+golden step 2 → 2^φ, 13 a characteristic-0 Stepanov count, 14 the blind read-back of unit 29's statements.
