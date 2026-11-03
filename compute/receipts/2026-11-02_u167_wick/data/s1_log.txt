@@ -1,0 +1,17 @@
+h 15 weights sorted [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3] secs 12.2
+sum 1/w = 83/6 (expect 83/6);  sum 1/|O^x| = 83/12 (expect 83/12)
+row sums T2 {3} col sums {1, 2, 3, 4, 5}
+isomorphisms Sage T2 (transposed=False) -> repo B167: 2
+isomorphisms that disagree on B(3,5,7,11,13) with the first: 0
+row sums = sigma^(167)(n) and m_i B_ij(n) symmetric for all n <= 60
+charpoly B(2) == (x-3)*HeckePoly_S2(2): True | factors (x - 3) * (x^2 + x - 1) * (x^12 - 2*x^11 - 17*x^10 + 33*x^9 + 103*x^8 - 189*x^7 - 277*x^6 + 447*x^5 + 363*x^4 - 433*x^3 - 205*x^2 + 120*x + 9)
+<H,H>_N = 83.0 (expect 83)
+cos^2(e_i,H): [np.float64(0.024096385542), np.float64(0.036144578313), np.float64(0.072289156627)]  6/(83 w): [0.07228915662650602, 0.03614457831325301, 0.024096385542168676]
+sum cos^2 = 1.0  (e_i are N-orthogonal => 1)  mean = 0.06666666666666667  1/15 = 0.06666666666666667  1/3 = 0.3333333333333333
+angles (deg): [74.403176, 79.040372, 81.069858]  cubic magic angle 54.735610317245346
+N^{1/2} T2 N^{-1/2} symmetric err 4.440892098500626e-16
+T2 eigenvalues [-2.548916 -2.430348 -1.618034 -1.326316 -1.189287 -0.977398 -0.06825
+  0.466291  0.618034  1.559353  1.604238  1.859707  2.411599  2.639327
+  3.      ]
+distinct cusp T2 eigenvalues (min gap) 0.044884930151556146
+secs 12.3

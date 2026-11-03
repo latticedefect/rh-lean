@@ -1,0 +1,22 @@
+max off-diagonal of S_p in the T2 eigenbasis (simultaneous eigenvectors): ok
+Deligne check max |a_f(p)|/(2 sqrt p) over cusp: 0.9712726318939708
+photon: best tau (1.5115923892818097e-13+0.5000000000000298j) rho 3.912090824822232e-13 (expect i/2, 0)
+photon rho at tau = i/2: 2.026980648162706e-16
+cusp eigenvectors: (k, a2, best tau, rho, best-zero rho at zero)
+  0  a2=-2.5489  tau=12.1320+0.0000i  rho=0.2310   nearest-zero-best rho=0.6661 at gamma=67.0798
+  1  a2=-2.4303  tau=12.8224+0.0000i  rho=0.2484   nearest-zero-best rho=0.4431 at gamma=60.8318
+  2  a2=-1.6180  tau=75.3391+0.0000i  rho=0.1881   nearest-zero-best rho=0.4200 at gamma=79.3374
+  3  a2=-1.3263  tau=75.1598+0.0000i  rho=0.3222   nearest-zero-best rho=0.5395 at gamma=40.9187
+  4  a2=-1.1893  tau=48.9028+0.0000i  rho=0.2831   nearest-zero-best rho=0.3389 at gamma=25.0109
+  5  a2=-0.9774  tau=15.1502+0.0000i  rho=0.2367   nearest-zero-best rho=0.6358 at gamma=59.3470
+  6  a2=-0.0682  tau=51.9485+0.0000i  rho=0.3296   nearest-zero-best rho=0.6364 at gamma=60.8318
+  7  a2=+0.4663  tau=11.1013+0.0000i  rho=0.2088   nearest-zero-best rho=0.5413 at gamma=79.3374
+  8  a2=+0.6180  tau=20.3958+0.0000i  rho=0.2777   nearest-zero-best rho=0.4110 at gamma=37.5862
+  9  a2=+1.5594  tau=16.7332+0.0000i  rho=0.2578   nearest-zero-best rho=0.6429 at gamma=25.0109
+ 10  a2=+1.6042  tau=54.4419+0.0000i  rho=0.2325   nearest-zero-best rho=0.6988 at gamma=48.0052
+ 11  a2=+1.8597  tau=10.5248+0.0000i  rho=0.2487   nearest-zero-best rho=0.5102 at gamma=52.9703
+ 12  a2=+2.4116  tau=43.8670+0.0000i  rho=0.3145   nearest-zero-best rho=0.6913 at gamma=52.9703
+ 13  a2=+2.6393  tau=64.7025+0.0000i  rho=0.1656   nearest-zero-best rho=0.4878 at gamma=65.1125
+fake Sato-Tate (1000): rho quantiles 5/25/50/75/95 %: [0.1551 0.2213 0.2621 0.2973 0.351 ] min 0.06753110314093745
+percentile of each cusp f within fakes (fraction of fakes with smaller rho): [0.298, 0.409, 0.125, 0.863, 0.663, 0.336, 0.888, 0.191, 0.626, 0.473, 0.309, 0.411, 0.83, 0.071]
+secs 6.8
