@@ -1,0 +1,219 @@
+== 0. setup
+  zeros: 414 with 0 < gamma < 700 (gamma_1 = 14.134725142, gamma_414 = 699.132095); sums over BOTH signs (factor 2)
+  grids: profile g_f(t) = e^{4t} f(e^t) on t in [-9.00, 1.80], h = 0.0025 (trapezoid alias-free to tau ~ 1257); window grid |t| <= 9.0
+
+== 1. validation: spectral W = sum_rho ghat(gamma)^2  versus explicit formula  2 M0^2 + (1/pi) int ghat^2 k - 2 sum Lambda(n) n^{-1/2} A(log n)
+   (direct side: tau-trapezoid dtau=0.05 to tau=300, primes n <= 6000)
+   function            W_spectral        W_direct          diff        diff/W      (pole 2M0^2 | arch | 2 primes)
+   gauss(s=0.1)       1.8811606896e-02  1.8811606896e-02   5.34e-16   2.84e-14   (1.2598e-01 | -1.0717e-01 | 1.0555e-06)  [0s]
+   ga                 2.0122978339e-07  2.0122984820e-07   6.48e-14   3.22e-07   (9.4872e-03 | -6.4095e-03 | 3.0775e-03)  [3s]
+   gb                 6.4464303460e-07  6.4464303460e-07   2.85e-19   4.42e-13   (3.8609e-08 | -5.3893e-06 | -5.9953e-06)  [3s]
+   f8                 1.3439874014e-07  1.3439880400e-07   6.39e-14   4.75e-07   (9.4490e-03 | -6.5636e-03 | 2.8852e-03)  [3s]
+   lag1               3.0687930617e-07  3.0688022784e-07   9.22e-13   3.00e-06   (4.4527e-05 | -2.5427e-03 | -2.4985e-03)  [3s]
+   ga@+1.0            2.8035963772e-07  2.8036029107e-07   6.53e-13   2.33e-06   (1.4149e-02 | -4.3207e-03 | 9.8277e-03)   [primes n <= 30000: the shifted window has a heavier prime tail]
+   => the spectral form (414 zeros) reproduces the explicit-formula form for the folded windows.
+
+== 2. spectral content of the folded magic windows (F1): |ghat(tau)| = |Re M_f(4+i tau)|, and the size of the zero tail
+   M_f(4) (tau=0):  ga = 0.0666666667 (= 1/15?)   gb = 5.97e-17 (parity: M_gb(4) = -M_gb(4) = 0)
+   zero index j / gamma_j / ghat_ga / ghat_gb / ghat_f8
+   j=1   gamma=  14.135    3.1703e-04  -5.5781e-04  -2.4078e-04
+   j=2   gamma=  21.022   -8.7014e-06   1.0213e-04   9.3427e-05
+   j=3   gamma=  25.011    5.3447e-06  -2.5216e-05  -1.9871e-05
+   j=5   gamma=  32.935    4.3504e-07  -2.7321e-06  -2.2970e-06
+   j=10  gamma=  49.774   -3.1979e-09   1.0230e-07   9.9098e-08
+   j=20  gamma=  77.145   -5.0858e-12   1.3231e-09   1.3180e-09
+   j=50  gamma= 143.112   -5.4663e-17   2.5001e-13   2.4996e-13
+   j=100 gamma= 236.524   -3.6119e-18   1.0673e-16   1.0286e-16
+   j=200 gamma= 396.382   -3.4329e-17   9.9177e-18  -2.4841e-17
+   j=300 gamma= 541.847   -1.4493e-18  -8.2404e-18  -9.8814e-18
+   j=414 gamma= 699.132   -1.0178e-17   9.3274e-19  -9.3779e-18
+   ga     W = 2.012298e-07 ; zeros needed for 50% / 90% / 99% / 99.9999% of W: [1, 1, 1, 5]
+   gb     W = 6.446430e-07 ; zeros needed for 50% / 90% / 99% / 99.9999% of W: [1, 1, 2, 7]
+   f8     W = 1.343987e-07 ; zeros needed for 50% / 90% / 99% / 99.9999% of W: [1, 2, 2, 8]
+   lag0   W = 1.109139e-09 ; zeros needed for 50% / 90% / 99% / 99.9999% of W: [1, 1, 1, 2]
+   lag1   W = 3.068793e-07 ; zeros needed for 50% / 90% / 99% / 99.9999% of W: [1, 1, 1, 2]
+   decay of |M(4+i tau)| for ga    : d log|M| / d sqrt(tau) = -3.65 (predicted for magic: -2 sqrt(pi) = -3.54) ; d log|M| / d tau = -0.222 (Gaussian-type: -pi/4 = -0.785)
+   decay of |M(4+i tau)| for gb    : d log|M| / d sqrt(tau) = -2.60 (predicted for magic: -2 sqrt(pi) = -3.54) ; d log|M| / d tau = -0.158 (Gaussian-type: -pi/4 = -0.785)
+   decay of |M(4+i tau)| for lag0  : d log|M| / d sqrt(tau) = -3.78 (predicted for magic: -2 sqrt(pi) = -3.54) ; d log|M| / d tau = -0.230 (Gaussian-type: -pi/4 = -0.785)
+   tail beyond gamma = 700: |ghat| there is below the quadrature floor (<~1e-15 for ga, gb); extrapolating the fitted law gives |ghat(700)|^2 ~ 1e-70 relative to W ~ 1e-7: negligible.
+   max |ghat| over the last 100 zeros (gamma 540-700): ga 1.3e-16, gb 1.3e-17 (quadrature floor, not signal)
+
+   Fourier parity <-> Hardy-type parity.  e^{i phi(tau)} := pi^{-i tau} Gamma(2+i tau/2)/Gamma(2-i tau/2),  Z(tau) := e^{-i phi/2} M_f(4+i tau)
+   (functional eq. M(4+i tau) = eps e^{i phi} M(4-i tau) => Z(-tau) = eps Z(tau), and conj Z = eps Z, i.e. eps=+1: Z real EVEN ; eps=-1: Z imaginary ODD)
+   tau       ga: Im Z / |Z|    gb: Re Z / |Z|    lag0: Im Z/|Z|    lag1: Re Z/|Z|   | F1 even fold = Re(e^{i phi/2} Z)
+      3.000    1.06e-15         1.62e-14         2.13e-15         -5.74e-16
+      7.000   -2.45e-16         3.34e-15         4.54e-18         -3.68e-15
+     14.135   -1.95e-14         7.90e-14        -2.17e-13          1.08e-13
+     21.022    1.82e-13        -4.31e-13         2.04e-11         -5.89e-12
+     40.000   -1.26e-10        -4.03e-11        -1.59e-05          1.66e-06
+
+== 3. intrinsic quantities of the folded seeds (F1, no dilation).  W = Weil form, M0 = pole moment, A = W - 2 M0^2 (Lorentzian form), N = ||g||^2
+   photon fraction R = 2 M0^2 / W  (R > 1  <=>  A < 0, i.e. g is photon-dominated);  M_f(3.5)/M_f(4.5) = eps * 1.43777 (Gamma ratio)
+   seed       eps    W            N=||g||^2     M0            A            R=2M0^2/W     W/N          M(3.5)/M(4.5)
+   ga        1     2.0123e-07  2.6706e-03   6.8874e-02  -9.4870e-03  4.7146e+04  7.535e-05   1.43777
+   gb        -1    6.4464e-07  2.7714e-05  -1.3894e-04   6.0603e-07  5.9891e-02  2.326e-02  -1.43777
+   f8        None  1.3440e-07  2.9089e-03   6.8735e-02  -9.4489e-03  7.0306e+04  4.620e-05   1.40582
+   f8hat     None  1.5573e-06  2.4877e-03   6.9013e-02  -9.5240e-03  6.1165e+03  6.260e-04   1.47044
+   lag0      1     1.1091e-09  1.4207e-03   5.2550e-02  -5.5231e-03  4.9796e+06  7.807e-07   1.43777
+   lag1      -1    3.0688e-07  4.4692e-03   4.7184e-03  -4.4220e-05  1.4510e+02  6.867e-05  -1.43777
+   lag2      1     1.0630e-05  7.1430e-03   1.1167e-01  -2.4930e-02  2.3462e+03  1.488e-03   1.43777
+   lag3      -1    2.9454e-04  2.1764e-02   1.1206e-02   4.3378e-05  8.5273e-01  1.353e-02  -1.43777
+   lag4      1     2.1740e-03  3.7365e-02   1.7530e-01  -5.9290e-02  2.8272e+01  5.818e-02   1.43777
+   lag5      -1    1.7318e-02  4.0553e-02   1.8837e-02   1.6608e-02  4.0979e-02  4.270e-01  -1.43777
+   ctl_sin2  None  2.3888e-04  1.4869e-02   1.1464e-01  -2.6046e-02  1.1003e+02  1.607e-02   0.97846
+   gauss(0.05)   -  4.3136e-02  8.8623e-02   1.2537e-01   1.1700e-02  7.2876e-01  4.867e-01
+   gauss(0.1)   -  1.8812e-02  1.7725e-01   2.5098e-01  -1.0717e-01  6.6968e+00  1.061e-01
+   gauss(0.3)   -  1.7553e-08  5.3174e-01   7.6050e-01  -1.1567e+00  6.5899e+07  3.301e-08
+   gauss(1)   -  2.1445e-86  1.7725e+00   2.8404e+00  -1.6136e+01  7.5243e+86  1.210e-86
+   pole fraction R of the eps=+1 seeds vs the eps=-1 seeds: M0 = (1/2)(M(4.5)+M(3.5)) = (1/2) M(4.5) (1 + eps*1.43777): the Gamma ratio
+   enhances the pole moment for eps=+1 (factor 1.219) and suppresses it for eps=-1 (factor -0.219) at fixed M(4.5).
+
+== 4. truncation to a genuine window of support [-L, L] (smooth cutoff = 1 on |t| <= L-1, exp-bump transition): error in W, M0
+   ga: untruncated W = 2.0122978339e-07  M0 = 6.8873915524e-02
+      L = 3  (window level x = e^{6}) : W_trunc = 2.0185760151e-07  rel.err 3.12e-03 ; M0_trunc rel.err -4.09e-04 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 4  (window level x = e^{8}) : W_trunc = 2.0123995336e-07  rel.err 5.05e-05 ; M0_trunc rel.err -1.19e-05 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 5  (window level x = e^{10}) : W_trunc = 2.0122956864e-07  rel.err -1.07e-06 ; M0_trunc rel.err -3.55e-07 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 6  (window level x = e^{12}) : W_trunc = 2.0122977998e-07  rel.err -1.70e-08 ; M0_trunc rel.err -1.07e-08 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 7  (window level x = e^{14}) : W_trunc = 2.0122978346e-07  rel.err 3.52e-10 ; M0_trunc rel.err -3.22e-10 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+   gb: untruncated W = 6.4464303460e-07  M0 = -1.3893993557e-04
+      L = 3  (window level x = e^{6}) : W_trunc = 6.4464826398e-07  rel.err 8.11e-06 ; M0_trunc rel.err -6.46e-04 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 4  (window level x = e^{8}) : W_trunc = 6.4464305783e-07  rel.err 3.60e-08 ; M0_trunc rel.err -2.59e-06 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 5  (window level x = e^{10}) : W_trunc = 6.4464303456e-07  rel.err -5.61e-11 ; M0_trunc rel.err -1.04e-08 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 6  (window level x = e^{12}) : W_trunc = 6.4464303460e-07  rel.err -2.16e-13 ; M0_trunc rel.err -4.23e-11 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 7  (window level x = e^{14}) : W_trunc = 6.4464303460e-07  rel.err -6.57e-15 ; M0_trunc rel.err -1.92e-13 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+   f8: untruncated W = 1.3439874014e-07  M0 = 6.8734975589e-02
+      L = 3  (window level x = e^{6}) : W_trunc = 1.3389585736e-07  rel.err -3.74e-03 ; M0_trunc rel.err -4.08e-04 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 4  (window level x = e^{8}) : W_trunc = 1.3439053552e-07  rel.err -6.10e-05 ; M0_trunc rel.err -1.20e-05 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 5  (window level x = e^{10}) : W_trunc = 1.3439892562e-07  rel.err 1.38e-06 ; M0_trunc rel.err -3.56e-07 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 6  (window level x = e^{12}) : W_trunc = 1.3439874250e-07  rel.err 1.76e-08 ; M0_trunc rel.err -1.07e-08 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+      L = 7  (window level x = e^{14}) : W_trunc = 1.3439874008e-07  rel.err -4.08e-10 ; M0_trunc rel.err -3.22e-10 ; (first 60 zeros recomputed, rest as untruncated; they carry <1e-30 of W)
+   => g_sym ~ (1/2) e^{-4|t|}: supports with L >= 6 reproduce the spectral W to better than 1e-6 (relative).
+
+== 5. the F-orbit pair: f_beta = ga + beta gb, F f_beta = ga - beta gb (beta = 1 is the magic function f8).
+   correlation of the pair under W and under L^2;  lambda_min = 1 - |corr| of the 2x2 correlation matrices
+   Gram of (ga, gb):  W = [[2.0123e-07, -3.5574e-07],[., 6.4464e-07]]  N = [[2.6706e-03, 1.0529e-04],[., 2.7714e-05]]
+   W-correlation(ga,gb) = -0.987696   N-correlation(ga,gb) = 0.387032   (W-pair is not orthogonal: both load on the first zeros)
+   beta      W(f)         W(Ff)        W(f,Ff)        lam_min(W-corr)   N(f)         N(Ff)        lam_min(N-corr)  
+   0.01      1.9418e-07   2.0841e-07   2.0117e-07   0.000016           2.6727e-03   2.6685e-03  0.000002
+   0.1       1.3653e-07   2.7882e-07   1.9478e-07   0.001668           2.6919e-03   2.6498e-03  0.000176
+   0.3       4.5805e-08   4.7269e-07   1.4321e-07   0.026732           2.7362e-03   2.6099e-03  0.001587
+   0.5       6.6535e-09   7.1813e-07   4.0069e-08   0.420327           2.7828e-03   2.5722e-03  0.004405
+   1         1.3440e-07   1.5573e-06  -4.4341e-07   0.030789           2.9089e-03   2.4877e-03  0.017545
+   2         1.3569e-06   4.2028e-06  -2.3773e-06   0.004461           3.2026e-03   2.3603e-03  0.068976
+   3         3.8686e-06   8.1374e-06  -5.6006e-06   0.001816           3.5518e-03   2.2882e-03  0.150724
+   10        5.7551e-05   7.1780e-05  -6.4263e-05   0.000154           7.5478e-03   3.3361e-03  0.979908
+   100       6.3755e-03   6.5178e-03  -6.4462e-03   0.000002           3.0087e-01   2.5875e-01  0.016299
+   max over beta in [1e-3, 1e3]: W-corr lambda_min = 0.428672 at beta = 0.501 ;  N-corr lambda_min = 0.979908 at beta = 10 ; at the magic beta=1: W 0.030789, N 0.017545
+   W(f,Ff) = Waa - beta^2 Wbb vanishes at beta = 0.5587 ;  N(f,Ff) = Naa - beta^2 Nbb vanishes at beta = 9.8164   (magic beta = 1)
+   the (W,N)-eigen-decomposition of the plane span{ga, gb}: eigenvalues of min/max Rayleigh quotient W/||g||^2 and the N-cos^2 of those directions with ga, gb
+   eigen-direction 1 : W/N = 1.7606e-06 ; cos^2(N-angle) with ga = 0.9974, with gb = 0.1877
+   eigen-direction 2 : W/N = 2.8636e-02 ; cos^2(N-angle) with ga = 0.0026, with gb = 0.8123
+   Rayleigh quotients W/N of single seeds: ga 7.535e-05  gb 2.326e-02  f8 4.620e-05  f8hat 6.260e-04
+
+== 6. dilate families under the SAME fold F1:  family(seed, n, Delta) = { f(e^{c_k} x) },  c_k = (k-(n-1)/2) Delta
+   metrics: mu_L2 = min over the span of W(g)/||g||^2 (generalised eigenvalue of (W-Gram, L^2-Gram): basis independent, 'coercivity of the Weil form on the family')
+            mu_corr = lambda_min of the W-correlation matrix (each member scaled to W = 1; 1 = W-orthogonal family, 0 = W-degenerate)
+   numerical floor: entries below ~1e-9 (corr) are noise (the quadrature floor of g is 1e-17; W is dominated by the first zeros)
+   best over Delta of mu_L2 [and the Delta]   (rows: seed ; columns n = 2,3,4)
+   seed        eps      n=2                         n=3                         n=4
+   lag0       1      7.577e-10 (D=0.40)   3.027e-12 (D=0.40)   1.531e-15 (D=0.30)
+   lag1       -1     4.658e-08 (D=0.30)   4.381e-10 (D=0.30)   1.490e-13 (D=0.40)
+   lag2       1      8.712e-07 (D=0.40)   5.582e-08 (D=0.05)   2.324e-11 (D=0.30)
+   lag3       -1     7.428e-05 (D=0.30)   8.304e-07 (D=0.30)   1.635e-09 (D=0.20)
+   lag4       1      3.557e-04 (D=0.50)   5.470e-05 (D=0.05)   2.530e-08 (D=0.30)
+   lag5       -1     4.913e-03 (D=0.30)   2.039e-04 (D=0.30)   1.281e-06 (D=0.20)
+   ctl_sin2   None   1.245e-02 (D=0.50)   3.589e-03 (D=0.40)   2.496e-03 (D=0.30)
+   ga         1      3.807e-06 (D=0.40)   2.312e-07 (D=0.40)   7.939e-09 (D=0.30)
+   gb         -1     3.110e-03 (D=0.30)   6.759e-04 (D=0.30)   4.450e-05 (D=0.40)
+   f8         None   7.333e-06 (D=0.50)   2.793e-06 (D=0.30)   5.306e-07 (D=0.30)
+   f8hat      None   3.340e-05 (D=0.05)   1.327e-05 (D=0.05)   7.652e-07 (D=0.05)
+   best over Delta of mu_corr [and the Delta]
+   seed        eps      n=2                         n=3                         n=4
+   lag0       1      6.120e-01 (D=0.10)   1.191e-06 (D=0.40)   4.492e-09 (D=1.00)
+   lag1       -1     3.800e-03 (D=0.30)   8.162e-06 (D=0.50)   2.069e-09 (D=0.40)
+   lag2       1      8.016e-01 (D=0.10)   1.192e-05 (D=0.40)   9.912e-08 (D=1.00)
+   lag3       -1     1.990e-02 (D=0.30)   8.659e-05 (D=0.50)   5.051e-08 (D=0.40)
+   lag4       1      8.813e-01 (D=0.10)   1.422e-04 (D=0.40)   2.639e-06 (D=1.00)
+   lag5       -1     1.206e-01 (D=0.30)   1.180e-03 (D=0.50)   1.681e-06 (D=0.40)
+   ctl_sin2   None   7.138e-01 (D=0.50)   2.896e-01 (D=0.40)   2.805e-02 (D=1.00)
+   ga         1      8.846e-01 (D=0.10)   1.167e-03 (D=0.40)   2.792e-04 (D=1.00)
+   gb         -1     3.831e-01 (D=0.30)   1.966e-02 (D=0.50)   1.310e-03 (D=0.40)
+   f8         None   6.613e-01 (D=0.40)   6.457e-03 (D=0.40)   1.740e-03 (D=0.40)
+   f8hat      None   3.310e-01 (D=0.20)   9.364e-03 (D=0.10)   2.173e-03 (D=0.20)
+   (all mu_L2 >= 0 up to the noise floor: the Weil form is positive on every one of these families, as it must be when summed over actual zeros)
+
+== 7. open competition: best n-subsets of a pool of NON-magic windows (Gaussians, Gabor wavepackets, compact bumps) versus pools of magic windows
+   non-magic (42)         n=2 : max mu_corr = 1.0000e+00  ['gauss(s=0.2)', 'gabor(s=0.4,T=50)']
+                          n=2 : max mu_L2   = 2.7648e+00  ['gabor(s=0.1,T=100)', 'gabor(s=0.4,T=60)']
+   non-magic (42)         n=3 : max mu_corr = 1.0000e+00  ['gauss(s=0.2)', 'gabor(s=0.4,T=50)', 'gabor(s=0.4,T=80)']
+                          n=3 : max mu_L2   = 2.5889e+00  ['gabor(s=0.1,T=100)', 'gabor(s=0.2,T=100)', 'gabor(s=0.4,T=60)']
+   non-magic (42)         n=4 : max mu_corr = 1.0000e+00  ['gauss(s=0.4)', 'gabor(s=0.2,T=100)', 'gabor(s=0.4,T=30)', 'gabor(s=0.4,T=60)']
+   magic dilates (36)     n=2 : max mu_corr = 6.4664e-01  ['f8hat@-1.00', 'f8hat@+1.00']
+                          n=2 : max mu_L2   = 5.9627e-03  ['gb@-0.30', 'gb@+0.00']
+   magic dilates (36)     n=3 : max mu_corr = 1.5489e-01  ['ga@-0.50', 'gb@+0.50', 'gb@+1.00']
+                          n=3 : max mu_L2   = 6.7590e-04  ['gb@-0.30', 'gb@+0.00', 'gb@+0.30']
+   magic dilates (36)     n=4 : max mu_corr = 1.4886e-02  ['gb@+0.50', 'f8@+0.00', 'f8hat@-1.00', 'f8hat@+1.00']
+   Laguerre dilates (54)  n=2 : max mu_corr = 2.1355e-01  ['lag4@-0.50', 'lag5@+0.30']
+                          n=2 : max mu_L2   = 2.3174e-02  ['lag5@-0.30', 'lag5@+0.00']
+   Laguerre dilates (54)  n=3 : max mu_corr = 9.8247e-03  ['lag4@-0.50', 'lag5@+0.30', 'lag5@+0.50']
+                          n=3 : max mu_L2   = 2.0391e-04  ['lag5@-0.30', 'lag5@+0.00', 'lag5@+0.30']
+   Laguerre dilates (54)  n=4 : max mu_corr = 7.8985e-06  ['lag4@-0.50', 'lag5@+0.00', 'lag5@+0.30', 'lag5@+0.50']
+   [26s]
+   Also: any subset of pool_magic + pool_non: does adding magic windows ever beat the non-magic optimum?
+   all (non+magic)        n=2 : max mu_corr = 1.0000e+00  ['gauss(s=0.2)', 'gabor(s=0.4,T=50)']
+                          n=2 : max mu_L2   = 2.7648e+00  ['gabor(s=0.1,T=100)', 'gabor(s=0.4,T=60)']
+   all (non+magic)        n=3 : max mu_corr = 1.0000e+00  ['gauss(s=0.2)', 'gabor(s=0.4,T=50)', 'gabor(s=0.4,T=80)']
+                          n=3 : max mu_L2   = 2.5889e+00  ['gabor(s=0.1,T=100)', 'gabor(s=0.2,T=100)', 'gabor(s=0.4,T=60)']
+   (a member of the winning subset that is magic is listed by name; if no 'ga/gb/f8' name appears, the optimum is non-magic)
+
+== 8. the photon direction.  A = W - 2 M0 M0^T (Lorentzian form: B = -A has ONE positive direction if W >= 0 on {M0 = 0}).
+   photon = eigenvector of the pencil (A, N) with the NEGATIVE eigenvalue (N = L^2 Gram). Numbers: eigenvalues of (A,N) on the span, and
+   cos^2(angle in L^2) between the photon vector and each member; 'weight' = share of the photon vector's N-norm in each sub-family
+
+   8a. planes spanned by an F-parity pair (+1 member, -1 member), seeds undilated
+   plane            eig(A,N): negative / next          cos^2(photon, +1 member) [angle]   cos^2(photon, -1 member) [angle]
+   (ga   ,gb   )    -4.238e+00 / 2.288e-02              0.83904 [ 23.7 deg]            0.00024 [ 89.1 deg]
+   (lag0 ,lag1 )    -5.483e+00 / 6.448e-05              0.70903 [ 32.6 deg]            0.00182 [ 87.6 deg]
+   (lag2 ,lag3 )    -5.538e+00 / 1.222e-02              0.63097 [ 37.4 deg]            0.00184 [ 87.5 deg]
+   (lag4 ,lag5 )    -1.764e+00 / 4.182e-01              0.91876 [ 16.6 deg]            0.00397 [ 86.4 deg]
+     (cos^2 in the N-metric; the two members are not N-orthogonal, so the two cos^2 need not sum to 1)
+   N-correlation inside each plane: (ga,gb) 0.3870, (lag0,lag1) -0.5030, (lag2,lag3) -0.5728, (lag4,lag5) -0.3448
+   direct comparison, cos^2 of the N-angle between each seed and the L^2-Riesz photon direction (projection of cosh(w/2) onto the 2-plane ~ M0 functional):
+     (ga   ,gb   )  cos^2(photon-Riesz, +1 member) = 0.83705 ; cos^2(photon-Riesz, -1 member) = 0.00033 ; M0(+)= 6.887e-02 M0(-)=-1.389e-04
+     (lag0 ,lag1 )  cos^2(photon-Riesz, +1 member) = 0.70902 ; cos^2(photon-Riesz, -1 member) = 0.00182 ; M0(+)= 5.255e-02 M0(-)= 4.718e-03
+     (lag2 ,lag3 )  cos^2(photon-Riesz, +1 member) = 0.62841 ; cos^2(photon-Riesz, -1 member) = 0.00208 ; M0(+)= 1.117e-01 M0(-)= 1.121e-02
+     (lag4 ,lag5 )  cos^2(photon-Riesz, +1 member) = 0.81448 ; cos^2(photon-Riesz, -1 member) = 0.00866 ; M0(+)= 1.753e-01 M0(-)= 1.884e-02
+
+   8b. bigger spans: n=5 dilates (Delta=0.3) of the +1 seed together with n=5 dilates of the -1 seed (10 functions)
+   pair          #negative eig(A,N) (< -1e-8; smaller |eig| is noise)   most negative / next    share of the photon vector's N-norm in the +1 sub-family | -1 sub-family | both
+   (ga   ,gb    )     1                   -1.302e+01 / 9.738e-13          0.76775 | 0.00296 | 1.00000
+   (lag0 ,lag1  )     1                   -1.559e+01 / -5.400e-12          0.72080 | 0.01646 | 1.00000
+   (lag2 ,lag3  )     1                   -1.671e+01 / -5.835e-16          0.65610 | 0.01662 | 1.00000
+   (lag4 ,lag5  )     1                   -1.565e+01 / 3.749e-16          0.77392 | 0.01885 | 1.00000
+   (f8   ,f8hat )     1                   -1.302e+01 / 9.738e-13          0.69777 | 0.68411 | 1.00000
+   (a fraction near 1 for BOTH sub-families just means the two sub-families span nearly the same low-frequency space; compare the separately-computed
+    dominance: the smaller the -1 fraction relative to the +1 fraction, the less the -1 part carries the photon.)
+
+   8c. Lorentzian signature check: number of negative eigenvalues of A on spans of non-magic windows and of magic windows (photon-free positivity <=> at most one)
+   gaussians s=.03..0.4     dim  6 : eig(A,N) smallest -3.848e+00, 2nd smallest 7.337e-06, #negative 1
+   gabor s=.2 T=5..100      dim 11 : eig(A,N) smallest -1.667e+00, 2nd smallest 1.828e-03, #negative 1
+   magic dilates ga         dim  6 : eig(A,N) smallest -1.123e+01, 2nd smallest 2.027e-10, #negative 1
+   magic dilates gb         dim  6 : eig(A,N) smallest -6.119e-02, 2nd smallest 5.225e-06, #negative 1
+   magic dilates f8         dim  6 : eig(A,N) smallest -1.052e+01, 2nd smallest 3.558e-07, #negative 1
+
+   8d. B-Rayleigh quotient  (2 M0^2 - W)/||g||^2  per seed (the 'first eigenvalue of the photon form' for a single window; unbounded over all windows)
+   ga      B/N = 3.5524e+00
+   gb      B/N = -2.1867e-02
+   f8      B/N = 3.2483e+00
+   f8hat   B/N = 3.8284e+00
+   lag0    B/N = 3.8875e+00
+   lag1    B/N = 9.8946e-03
+   lag2    B/N = 3.4901e+00
+   lag3    B/N = -1.9931e-03
+   lag4    B/N = 1.5868e+00
+   lag5    B/N = -4.0954e-01
+   gauss(0.3) B/N = 2.1753e+00
+   gauss(1) B/N = 9.1035e+00
+   gauss(2) B/N = 3.8544e+01
+
+[total 53s]
