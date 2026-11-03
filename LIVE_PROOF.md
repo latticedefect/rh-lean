@@ -4130,3 +4130,6 @@ winding (receipt `2026-11-03_horn_dissolve`); (3) the Lean door `HornLimit` (int
 leaf or exactly where it stops. Alongside: queue 6 (the widening core as one prime's companion step, `widen_prime/`) and 16–17 (fold
 orbits and the three axes, `fold_orbits/`). Risks stated: (2,3,n) is arithmetic only for finitely many n (primes may not organise
 along the ladder); limits of eigenvalues on a line need not land on a given line.
+
+### 2026-11-03 (this repository; compute/receipts/2026-11-03_horn_geodesics/)
+- NEG (`horn_geodesics`, branch `exp/horn-geodesics`, horn step 1, proposal registered before computing; Tom: "sonnet for each of them"): 
