@@ -4212,3 +4212,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   3 = weight 1 + ½/(¼+τ²)), so positivity at weight 2 or 3 does not give weight 1; Weyl stability unusable (needs error < λ_min ≈ 1e−13).
   Next named by the agent: the converse RH → NaturalHodgeRealisation (≈ 300–500 lines; settles whether the natural strengthening is
   RH-equivalent).
+- TEST (`door_debruijn`, intake `intake/raw/plans_2026-11-03/door_debruijn/` (DoorDeBruijn.lean, ATTEMPTS.md, NOTES.md), pure trio,
+  checked by the planner on `LiXi.riemannHypothesis_of_li_subexp_lower`, `LiXi.thesisRH_iff_li_subexp_lower`; Tom: "brute force try to
+  close", "probably with newtons method of something old"; door 3 with the Keiper–Li amplification as first priority): **the
+  amplification lemma is in Lean; its input is RH-equivalent.** `liCoeff n` = the Li sum Σ_ρ m_ρ Re(1 − (1 − 1/ρ)ⁿ) over ξ's zeros
+  (summable for every n, from the sealed `xiZeros_summable_divisor_inv_sq`, `xi_zero_iff`, `xi_one_sub`); `riemannHypothesis_of_li_poly_lower`
+  and `_subexp_lower` (λ_n ≥ −C(n+1)^K, or ≥ −C_b·bⁿ for every b > 1, ⇒ Mathlib's RH); `thesisRH_iff_li_poly_lower`,
+  `thesisRH_iff_li_subexp_lower` (Li's criterion `liCoeff_nonneg_of_thesisRH` the easy direction); proof: an off-line zero gives
+  r = max|1 − 1/ρ| > 1 on a finite dominant set, λ_n ≤ M − rⁿ/2 + O(n²qⁿ), recurrence by compactness (`exists_pow_near_one`). Why not a
+  closure: for curves N_k is a nonnegative count bounded by Stepanov independently of the eigenvalues; λ_n is not a count, and the
+  Riemann–Roch layer gives sections only from h¹ ≥ 0 = Weil positivity. λ_n = the linear Weil functional of h_n(u) = e^{−|u|/2}L⁽¹⁾_{n−1}(|u|)
+  (paper), not of `weilForm`'s compactly supported g ⋆ g̃. de Bruijn–Newman: no new Lean; Λ ≤ 1/8 is exact for the strip-contraction
+  method; beating it needs H_t asymptotics (Ki–Kim–Lee); every strip bootstrap is RH-equivalent. Rule slip: a /tmp file created and removed.
