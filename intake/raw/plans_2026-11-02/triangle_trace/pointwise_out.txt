@@ -1,0 +1,23 @@
+r = 0.00  kappa(n=2e4) = +0.03999021  kappa(n=4e4) = +0.03999021  kappa + Re psi(1+ir)/pi = -0.14374324
+r = 0.25  kappa(n=2e4) = -0.09539431  kappa(n=4e4) = -0.09539841  kappa + Re psi(1+ir)/pi = -0.25643323
+r = 0.50  kappa(n=2e4) = -0.30866436  kappa(n=4e4) = -0.30867582  kappa + Re psi(1+ir)/pi = -0.41336360
+r = 1.00  kappa(n=2e4) = -0.56848838  kappa(n=4e4) = -0.56851329  kappa + Re psi(1+ir)/pi = -0.53838516
+r = 1.50  kappa(n=2e4) = -0.70747893  kappa(n=4e4) = -0.70751642  kappa + Re psi(1+ir)/pi = -0.56596467
+r = 2.00  kappa(n=2e4) = -0.80206122  kappa(n=4e4) = -0.80211121  kappa + Re psi(1+ir)/pi = -0.57464967
+r = 3.00  kappa(n=2e4) = -0.93305935  kappa(n=4e4) = -0.93313434  kappa + Re psi(1+ir)/pi = -0.58045313
+r = 4.00  kappa(n=2e4) = -1.02524734  kappa(n=4e4) = -1.02534733  kappa + Re psi(1+ir)/pi = -0.58240757
+r = 6.00  kappa(n=2e4) = -1.15467901  kappa(n=4e4) = -1.15482897  kappa + Re psi(1+ir)/pi = -0.58375532
+r = 8.00  kappa(n=2e4) = -1.24631352  kappa(n=4e4) = -1.24651346  kappa + Re psi(1+ir)/pi = -0.58419154
+spread of kappa + Re psi(1+ir)/pi over r in [0, 8]: 4.40e-01  (constant = -0.48233471; (1/pi)(log(2/pi)?) -0.14374324, -(log 2)/pi -0.22063560, -gamma/pi -0.18373345)
+candidate kappa(r) = -(1/pi)[Re psi(1/2 + i r) + log(2 pi)]:
+  r = 0.00  kappa = +0.03999021  candidate = +0.03999021  diff = -2.79e-11
+  r = 0.25  kappa = -0.09539841  candidate = -0.09540251  diff = +4.10e-06
+  r = 0.50  kappa = -0.30867582  candidate = -0.30868728  diff = +1.15e-05
+  r = 1.00  kappa = -0.56851329  candidate = -0.56853819  diff = +2.49e-05
+  r = 1.50  kappa = -0.70751642  candidate = -0.70755392  diff = +3.75e-05
+  r = 2.00  kappa = -0.80211121  candidate = -0.80216121  diff = +5.00e-05
+  r = 3.00  kappa = -0.93313434  candidate = -0.93320934  diff = +7.50e-05
+  r = 4.00  kappa = -1.02534733  candidate = -1.02544732  diff = +1.00e-04
+  r = 6.00  kappa = -1.15482897  candidate = -1.15497896  diff = +1.50e-04
+  r = 8.00  kappa = -1.24651346  candidate = -1.24671344  diff = +2.00e-04
+  max |diff| = 2.00e-04 (n = 4e4; finite-n error ~ r^2/n)
