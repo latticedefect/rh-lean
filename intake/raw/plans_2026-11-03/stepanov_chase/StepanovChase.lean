@@ -38,4 +38,16 @@ theorem adams_lifts_frobenius (p : ℕ) [Fact p.Prime] (f : ℤ[X]) :
     (expand ℤ p f).map (Int.castRingHom (ZMod p)) = (f.map (Int.castRingHom (ZMod p))) ^ p := by
   rw [map_expand, ZMod.expand_card]
 
+/-- The Adams operations form one commuting family over ℤ: `ψ^m ∘ ψ^n = ψ^{mn}` (all primes at once). -/
+theorem adams_comp (m n : ℕ) (f : ℤ[X]) : expand ℤ m (expand ℤ n f) = expand ℤ (m * n) f := by
+  rw [← expand_mul]
+
+theorem adams_comm (m n : ℕ) (f : ℤ[X]) : expand ℤ m (expand ℤ n f) = expand ℤ n (expand ℤ m f) := by
+  rw [← expand_mul, ← expand_mul, mul_comm]
+
+/-- The product-formula step that would replace exact char-`p` vanishing in a characteristic-0 Stepanov count:
+an integer divisible by `M` with archimedean size below `M` is zero. -/
+theorem product_formula_step {M N : ℤ} (hdvd : M ∣ N) (hsmall : |N| < M) : N = 0 :=
+  Int.eq_zero_of_abs_lt_dvd hdvd hsmall
+
 end RH.Plans.StepanovChase
