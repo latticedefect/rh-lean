@@ -7994,3 +7994,739 @@ nodes:
     source: "intake/raw/plans_2026-11-02/hum167/Hum167.lean (whole file; commit 33a9031b, 167 is where the cubic and sextic structure cancels) :: RH.Plans.Hum167.rational_cubic_residue_167 @ 33a9031b (intake copy intake/raw/plans_2026-11-02/hum167/Hum167.lean; unit 29)"
     receipts: []
     blueprint: thm:rh-hum167-rational-cubic-residue-167
+  - id: RH_BerryKeating_hasDerivAt_dilate
+    name: RH.BerryKeating.hasDerivAt_dilate
+    tier: Theorem
+    statement: >-
+      For differentiable $f:\mathbb R\to\mathbb R$ and $u\in\mathbb R$, $x\mapsto (U_xf)(u)=e^{x/2}f(e^xu)$ has derivative $(U_x(Af))(u)$ at $x$, where $Af(u)=u f'(u)+f(u)/2$. So $H=-iA=\tfrac12(xp+px)$ generates the throat flow.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.hasDerivAt_dilate @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-hasderivat-dilate
+  - id: RH_BerryKeating_bk_skew
+    name: RH.BerryKeating.bk_skew
+    tier: Theorem
+    statement: >-
+      For $C^1$ compactly supported $f,g:\mathbb R\to\mathbb R$: $\int (Af)\,g=-\int f\,(Ag)$ with $Af=uf'+f/2$. So $H=-iA$ is symmetric.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.bk_skew @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-bk-skew
+  - id: RH_BerryKeating_mellin_dilate
+    name: RH.BerryKeating.mellin_dilate
+    tier: Theorem
+    statement: >-
+      For every $x\in\mathbb R$, $f:\mathbb R\to\mathbb R$ and $s\in\mathbb C$: $\mathcal M(U_xf)(s)=e^{x(1/2-s)}\,\mathcal Mf(s)$. The Mellin transform diagonalises the dilation flow.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.mellin_dilate @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-mellin-dilate
+  - id: RH_BerryKeating_norm_exp_eigen
+    name: RH.BerryKeating.norm_exp_eigen
+    tier: Theorem
+    statement: >-
+      $\|e^{x(1/2-s)}\|=e^{x(1/2-\operatorname{Re}s)}$ for real $x$ and complex $s$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.norm_exp_eigen @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-norm-exp-eigen
+  - id: RH_BerryKeating_eigen_unitary_iff
+    name: RH.BerryKeating.eigen_unitary_iff
+    tier: Theorem
+    statement: >-
+      The Mellin multiplier $e^{x(1/2-s)}$ has modulus $1$ for every real $x$ if and only if $\operatorname{Re}s=\tfrac12$: the critical line is exactly the real spectrum of $H$ (eigenvalue $E=\operatorname{Im}s$).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.eigen_unitary_iff @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-eigen-unitary-iff
+  - id: RH_BerryKeating_mellin_gaussian
+    name: RH.BerryKeating.mellin_gaussian
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>0$: $\int_0^\infty e^{-\pi u^2}u^{s-1}\,du=\Gamma_{\mathbb R}(s)/2$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.mellin_gaussian @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-mellin-gaussian
+  - id: RH_BerryKeating_mellin_xi
+    name: RH.BerryKeating.mellin_xi
+    tier: Theorem
+    statement: >-
+      The throat's ground state $\xi(u)=2^{1/4}e^{-\pi u^2}$ has Mellin transform $\mathcal M\xi(s)=2^{1/4}\Gamma_{\mathbb R}(s)/2$ for $\operatorname{Re}s>0$: the archimedean factor.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.mellin_xi @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-mellin-xi
+  - id: RH_BerryKeating_tsum_mellin_xi_periodized
+    name: RH.BerryKeating.tsum_mellin_xi_periodized
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>1$: $\sum_{n\ge1}\mathcal M(\xi(n\,\cdot))(s)=\tfrac{2^{1/4}}2\,\Lambda(s)$, with $\Lambda$ Mathlib's completed Riemann zeta function. The completed zeta function is the Mellin spectrum of the ground state seen by the lattice $\mathbb Z$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.tsum_mellin_xi_periodized @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-tsum-mellin-xi-periodized
+  - id: RH_BerryKeating_bk_area
+    name: RH.BerryKeating.bk_area
+    tier: Theorem
+    statement: >-
+      For $\ell,\ell',E>0$: $\int_\ell^{E/\ell'}(E/x-\ell')\,dx=E\log\frac{E}{\ell\ell'}-E+\ell\ell'$, the area of the phase-space region $\{x\ge\ell,\ p\ge\ell',\ xp\le E\}$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.bk_area @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-bk-area
+  - id: RH_BerryKeating_bk_count
+    name: RH.BerryKeating.bk_count
+    tier: Theorem
+    statement: >-
+      With $\ell=1$, $\ell'=2\pi$ (one Planck cell): $\frac1{2\pi}\int_1^{E/2\pi}(E/x-2\pi)\,dx=\frac E{2\pi}\bigl(\log\frac E{2\pi}-1\bigr)+1$, the Berry--Keating semiclassical state count.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.bk_count @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-bk-count
+  - id: RH_BerryKeating_bk_density
+    name: RH.BerryKeating.bk_density
+    tier: Theorem
+    statement: >-
+      For $E>0$ the derivative of the count $E\mapsto\frac E{2\pi}(\log\frac E{2\pi}-1)+1$ is $\log(E/2\pi)/2\pi$, the Berry--Keating density of states (the smooth Riemann--von Mangoldt term).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean (whole file; commit a5dbafdd, Berry-Keating on the throat: the generator, the Mellin spectrum, the semiclassical count) :: RH.Plans.BerryKeating.bk_density @ a5dbafdd (intake copy intake/raw/plans_2026-11-02/berrykeating/BerryKeating.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-bk-density
+  - id: RH_BerryKeating_Operator_eigenvalue_real_of_isSelfAdjoint
+    name: RH.BerryKeating.Operator.eigenvalue_real_of_isSelfAdjoint
+    tier: Theorem
+    statement: >-
+      Let $A$ be an unbounded self-adjoint operator (a \texttt{LinearPMap} with $A^\dagger=A$) on a complex Hilbert space. If $v\in\operatorname{dom}A$, $v\ne0$ and $Av=\mu v$, then $\mu$ is real.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean (whole file; commit 24718412, a self-adjoint operator with the Berry-Keating property gives RH) :: RH.Plans.BerryKeating.Operator.eigenvalue_real_of_isSelfAdjoint @ 24718412 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-operator-eigenvalue-real-of-isselfadjoint
+  - id: RH_BerryKeating_Operator_riemannHypothesis_of_berryKeating
+    name: RH.BerryKeating.Operator.riemannHypothesis_of_berryKeating
+    tier: Theorem
+    statement: >-
+      Hilbert--P\'olya for an unbounded operator, in the Berry--Keating normalisation: let $A$ be self-adjoint on a complex Hilbert space such that every non-trivial zero $s$ of $\zeta$ has an eigenvector of $A$ with eigenvalue $-i(s-\tfrac12)$. Then Mathlib's \texttt{RiemannHypothesis} holds. Nothing here supplies such an $A$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean (whole file; commit 24718412, a self-adjoint operator with the Berry-Keating property gives RH) :: RH.Plans.BerryKeating.Operator.riemannHypothesis_of_berryKeating @ 24718412 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKOperator.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-operator-riemannhypothesis-of-berrykeating
+  - id: RH_BerryKeating_Theta_periodized_eq
+    name: RH.BerryKeating.Theta.periodized_eq
+    tier: Theorem
+    statement: >-
+      The periodized ground state $P(u)=\sum_{n\ge1}\xi(nu)$ satisfies, for $u>0$, $P(u)=2^{1/4}\bigl(\vartheta(u^2)-1\bigr)/2$ with $\vartheta=$ Mathlib's even Hurwitz kernel \texttt{evenKernel 0}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.periodized_eq @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-periodized-eq
+  - id: RH_BerryKeating_Theta_hasSum_xi_periodized
+    name: RH.BerryKeating.Theta.hasSum_xi_periodized
+    tier: Theorem
+    statement: >-
+      For $u>0$ the dilates $\xi(nu)$, $n\ge1$, are summable with sum $2^{1/4}(\vartheta(u^2)-1)/2$, where $\vartheta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t}$ (\texttt{evenKernel 0}).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.hasSum_xi_periodized @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-hassum-xi-periodized
+  - id: RH_BerryKeating_Theta_hasMellin_strip
+    name: RH.BerryKeating.Theta.hasMellin_strip
+    tier: Theorem
+    statement: >-
+      For any weak functional-equation pair $P$ over $\mathbb C$ and $0<\operatorname{Re}s<k$, the Mellin transform of $f-f_0-\epsilon x^{-k}g_0$ (both constant terms subtracted) converges and equals $\Lambda(s)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.hasMellin_strip @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-hasmellin-strip
+  - id: RH_BerryKeating_Theta_hasMellin_thetaReg
+    name: RH.BerryKeating.Theta.hasMellin_thetaReg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<\tfrac12$ the Mellin transform of $\vartheta-1-t^{-1/2}$ converges and equals the completed even Hurwitz zeta function $\Lambda_{FE}(s)$ of \texttt{hurwitzEvenFEPair 0}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.hasMellin_thetaReg @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-hasmellin-thetareg
+  - id: RH_BerryKeating_Theta_hasMellin_periodized
+    name: RH.BerryKeating.Theta.hasMellin_periodized
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}s>1$ the plain Mellin transform of $P$ converges and equals $\tfrac{2^{1/4}}2\,\Lambda(s)$: the integral form of \texttt{tsum\_mellin\_xi\_periodized}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.hasMellin_periodized @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-hasmellin-periodized
+  - id: RH_BerryKeating_Theta_hasMellin_periodizedReg
+    name: RH.BerryKeating.Theta.hasMellin_periodizedReg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<1$ the regularised state $P_{\rm reg}(u)=P(u)-2^{1/4}/(2u)$ (the pole at $0$ subtracted) has a convergent Mellin transform, equal to $\tfrac{2^{1/4}}2\Lambda(s)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.hasMellin_periodizedReg @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-hasmellin-periodizedreg
+  - id: RH_BerryKeating_Theta_completedRiemannZeta_eq_mellin_periodizedReg
+    name: RH.BerryKeating.Theta.completedRiemannZeta_eq_mellin_periodizedReg
+    tier: Theorem
+    statement: >-
+      For $0<\operatorname{Re}s<1$: $\Lambda(s)=\frac2{2^{1/4}}\,\mathcal M(P_{\rm reg})(s)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.completedRiemannZeta_eq_mellin_periodizedReg @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-completedriemannzeta-eq-mellin-periodizedreg
+  - id: RH_BerryKeating_Theta_riemannZeta_eq_zero_iff_mellin_periodizedReg
+    name: RH.BerryKeating.Theta.riemannZeta_eq_zero_iff_mellin_periodizedReg
+    tier: Theorem
+    statement: >-
+      Connes' spectral realisation in its simplest form: for $0<\operatorname{Re}s<1$, $\zeta(s)=0$ if and only if the Mellin transform $\mathcal M(P_{\rm reg})(s)$ of the regularised periodized ground state vanishes. The zeros in the strip are the Mellin spectrum of $P_{\rm reg}$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean (whole file; commit 72a9cb8d, the periodized ground state in the critical strip via the theta kernel) :: RH.Plans.BerryKeating.Theta.riemannZeta_eq_zero_iff_mellin_periodizedReg @ 72a9cb8d (intake copy intake/raw/plans_2026-11-02/berrykeating/BKTheta.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-theta-riemannzeta-eq-zero-iff-mellin-periodizedreg
+  - id: RH_BerryKeating_Plancherel_throat_spectral_exp
+    name: RH.BerryKeating.Plancherel.throat_spectral_exp
+    tier: Theorem
+    statement: >-
+      The spectral side of the throat, exponential form. For real $x$: $1/\sqrt{\cosh x}=\frac1\pi\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2e^{-ixt}\,dt$ (as a complex number).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.throat_spectral_exp @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-throat-spectral-exp
+  - id: RH_BerryKeating_Plancherel_throat_spectral
+    name: RH.BerryKeating.Plancherel.throat_spectral
+    tier: Theorem
+    statement: >-
+      The same, real form: $1/\sqrt{\cosh x}=\frac1\pi\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2\cos(xt)\,dt$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.throat_spectral @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-throat-spectral
+  - id: RH_BerryKeating_Plancherel_integral_specM_sq
+    name: RH.BerryKeating.Plancherel.integral_specM_sq
+    tier: Theorem
+    statement: >-
+      Mellin--Plancherel for the ground state: $\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2dt=\pi$ (that is, $\frac1{2\pi}\int\|\mathcal M\xi\|^2=\int_0^\infty\xi^2=\tfrac12$).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.integral_specM_sq @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-integral-specm-sq
+  - id: RH_BerryKeating_Plancherel_throat_spectral_gammaR
+    name: RH.BerryKeating.Plancherel.throat_spectral_gammaR
+    tier: Theorem
+    statement: >-
+      The spectral side with the $\Gamma_{\mathbb R}$ factor: $1/\sqrt{\cosh x}=\frac{\sqrt2}{4\pi}\int_{\mathbb R}\|\Gamma_{\mathbb R}(\tfrac12+it)\|^2\cos(xt)\,dt$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.throat_spectral_gammaR @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-throat-spectral-gammar
+  - id: RH_BerryKeating_Plancherel_throat_spectral_gamma
+    name: RH.BerryKeating.Plancherel.throat_spectral_gamma
+    tier: Theorem
+    statement: >-
+      The spectral side with Euler's $\Gamma$: $1/\sqrt{\cosh x}=\frac{\sqrt2}{4\pi\sqrt\pi}\int_{\mathbb R}\|\Gamma(\tfrac14+\tfrac{it}2)\|^2\cos(xt)\,dt$, i.e. $(2\pi)^{-3/2}\int|\Gamma(\frac14+\frac{it}2)|^2\cos(xt)\,dt$. The Gamma/Barnes integral is a consequence of the throat identity here, not an independent proof of it.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.throat_spectral_gamma @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-throat-spectral-gamma
+  - id: RH_BerryKeating_Plancherel_fourier_psi_eq_specM
+    name: RH.BerryKeating.Plancherel.fourier_psi_eq_specM
+    tier: Theorem
+    statement: >-
+      For the log-variable ground state $\psi(u)=e^{-u/2}\xi(e^{-u})$ and the Mellin spectrum $\mathrm{specM}(t)=\mathcal M\xi(\tfrac12+it)$: $\mathcal F\psi(w)=\mathrm{specM}(2\pi w)$ (Mathlib's Fourier transform $e^{-2\pi i\cdot}$).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.fourier_psi_eq_specM @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-fourier-psi-eq-specm
+  - id: RH_BerryKeating_Plancherel_norm_Gamma_le
+    name: RH.BerryKeating.Plancherel.norm_Gamma_le
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Re}z>0$: $\|\Gamma(z)\|\le\Gamma(\operatorname{Re}z)$ (not in Mathlib at the pin).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.norm_Gamma_le @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-norm-gamma-le
+  - id: RH_BerryKeating_Plancherel_psi_parseval
+    name: RH.BerryKeating.Plancherel.psi_parseval
+    tier: Theorem
+    statement: >-
+      Parseval for $\psi$: $\int\psi(u+y)\psi(u)\,du=\int e^{2\pi iyw}\,\mathcal F\psi(w)\,\mathcal F\psi(-w)\,dw$ for every real $y$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.psi_parseval @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-psi-parseval
+  - id: RH_BerryKeating_Plancherel_throat_halfLine
+    name: RH.BerryKeating.Plancherel.throat_halfLine
+    tier: Theorem
+    statement: >-
+      The throat pairing over $\mathbb R$ is twice the half-line pairing: $\int_0^\infty\xi(v)\,(U_y\xi)(v)\,dv=\tfrac12\cdot\frac1{\sqrt{\cosh y}}$ (since $\xi$ is even).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean (whole file except the chunks of the pasted duplicates (config spans); commit ae5c0c8c, the throat spectral side by Mellin-Plancherel) :: RH.Plans.BerryKeating.Plancherel.throat_halfLine @ ae5c0c8c (intake copy intake/raw/plans_2026-11-02/berrykeating/BKPlancherel.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-plancherel-throat-halfline
+  - id: RH_BerryKeating_Density_re_digamma_sub_half_log_le
+    name: RH.BerryKeating.Density.re_digamma_sub_half_log_le
+    tier: Theorem
+    statement: >-
+      For $y\ge1$: $\bigl|\operatorname{Re}\psi(\tfrac14+iy)-\tfrac12\log(y^2+\tfrac1{16})\bigr|\le\mathrm{tailB}(y)$, with $\mathrm{tailB}(y)=\sum_{m\ge0}\frac2{(m-1/4)^2+y^2}$ (unit 27's frozen definition, reused).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.re_digamma_sub_half_log_le @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-re-digamma-sub-half-log-le
+  - id: RH_BerryKeating_Density_re_digamma_sub_log_le
+    name: RH.BerryKeating.Density.re_digamma_sub_log_le
+    tier: Theorem
+    statement: >-
+      Quantitative Stirling on the line $\operatorname{Re}z=\tfrac14$: for $y\ge1$, $|\operatorname{Re}\psi(\tfrac14+iy)-\log y|\le\mathrm{tailB}(y)+\frac1{32y^2}$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.re_digamma_sub_log_le @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-re-digamma-sub-log-le
+  - id: RH_BerryKeating_Density_tendsto_re_digamma_sub_log
+    name: RH.BerryKeating.Density.tendsto_re_digamma_sub_log
+    tier: Theorem
+    statement: >-
+      $\operatorname{Re}\psi(\tfrac14+iy)-\log y\to0$ as $y\to+\infty$: Stirling for the digamma on the line $\operatorname{Re}z=\tfrac14$ (Mathlib has none at the pin).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.tendsto_re_digamma_sub_log @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-tendsto-re-digamma-sub-log
+  - id: RH_BerryKeating_Density_archKernel_sub_log_le
+    name: RH.BerryKeating.Density.archKernel_sub_log_le
+    tier: Theorem
+    statement: >-
+      For $\tau\ge2$: $|k(\tau)-\log\frac\tau{2\pi}|\le\mathrm{tailB}(\tau/2)+\frac1{32(\tau/2)^2}$, with $k=$ \texttt{RH.Thesis.archKernel}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.archKernel_sub_log_le @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-archkernel-sub-log-le
+  - id: RH_BerryKeating_Density_archKernel_sub_log_tendsto
+    name: RH.BerryKeating.Density.archKernel_sub_log_tendsto
+    tier: Theorem
+    statement: >-
+      The Weil archimedean kernel is the Berry--Keating logarithm: $k(\tau)-\log\frac\tau{2\pi}\to0$ as $\tau\to+\infty$ (the limit constant is exactly $0$).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.archKernel_sub_log_tendsto @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-archkernel-sub-log-tendsto
+  - id: RH_BerryKeating_Density_archKernel_div_sub_bk_tendsto
+    name: RH.BerryKeating.Density.archKernel_div_sub_bk_tendsto
+    tier: Theorem
+    statement: >-
+      $k(\tau)/2\pi-\log(\tau/2\pi)/2\pi\to0$ as $\tau\to+\infty$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.archKernel_div_sub_bk_tendsto @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-archkernel-div-sub-bk-tendsto
+  - id: RH_BerryKeating_Density_archKernel_div_sub_deriv_bkCount_tendsto
+    name: RH.BerryKeating.Density.archKernel_div_sub_deriv_bkCount_tendsto
+    tier: Theorem
+    statement: >-
+      The Weil kernel against the Berry--Keating semiclassical density: $k(\tau)/2\pi-\frac{d}{dE}\bigl[\frac E{2\pi}(\log\frac E{2\pi}-1)+1\bigr]_{E=\tau}\to0$ as $\tau\to+\infty$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean (whole file except the chunks of the pasted duplicates (config spans); commit 0226a145, the archimedean kernel against the Berry-Keating density) :: RH.Plans.BerryKeating.Density.archKernel_div_sub_deriv_bkCount_tendsto @ 0226a145 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKDensity.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-density-archkernel-div-sub-deriv-bkcount-tendsto
+  - id: RH_BerryKeating_Boundary_fricke_fricke
+    name: RH.BerryKeating.Boundary.fricke_fricke
+    tier: Theorem
+    statement: >-
+      The Fricke reflection $(Rf)(u)=u^{-1}f(u^{-1})$ is an involution off $u=0$: $R(Rf)(u)=f(u)$ for $u\ne0$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.fricke_fricke @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-fricke-fricke
+  - id: RH_BerryKeating_Boundary_fricke_pairing
+    name: RH.BerryKeating.Boundary.fricke_pairing
+    tier: Theorem
+    statement: >-
+      $R$ is an isometry of the throat pairing on $(0,\infty)$: $\int_0^\infty(Rf)(Rg)\,du=\int_0^\infty fg\,du$, with no integrability assumed.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.fricke_pairing @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-fricke-pairing
+  - id: RH_BerryKeating_Boundary_fricke_dilate
+    name: RH.BerryKeating.Boundary.fricke_dilate
+    tier: Theorem
+    statement: >-
+      $RU_x=U_{-x}R$ exactly, at every $u$: the Fricke reflection inverts the dilation flow.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.fricke_dilate @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-fricke-dilate
+  - id: RH_BerryKeating_Boundary_bk_fricke
+    name: RH.BerryKeating.Boundary.bk_fricke
+    tier: Theorem
+    statement: >-
+      $A(Rf)=-R(Af)$ at $u\ne0$ when $f$ is differentiable at $u^{-1}$: the generator $A$ anticommutes with $R$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.bk_fricke @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-bk-fricke
+  - id: RH_BerryKeating_Boundary_bk_swaps_sectors
+    name: RH.BerryKeating.Boundary.bk_swaps_sectors
+    tier: Theorem
+    statement: >-
+      For $f$ differentiable on $(0,\infty)$: $f$ even ($Rf=f$) implies $Af$ odd ($R(Af)=-Af$), and $f$ odd implies $Af$ even. So $H=-iA$ swaps the Fricke sectors; the sector-preserving operators are the even functions of $H$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.bk_swaps_sectors @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-bk-swaps-sectors
+  - id: RH_BerryKeating_Boundary_dirichlet_of_isOdd
+    name: RH.BerryKeating.Boundary.dirichlet_of_isOdd
+    tier: Theorem
+    statement: >-
+      Dirichlet datum: an odd-sector function ($Rf=-f$) satisfies $f(1)=0$, i.e. $\varphi_f(0)=0$ for the log chart $\varphi_f(v)=e^{v/2}f(e^v)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.dirichlet_of_isOdd @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-dirichlet-of-isodd
+  - id: RH_BerryKeating_Boundary_neumann_of_isEven
+    name: RH.BerryKeating.Boundary.neumann_of_isEven
+    tier: Theorem
+    statement: >-
+      Neumann datum: an even-sector function that is differentiable on $(0,\infty)$ has $(Af)(1)=f'(1)+f(1)/2=0$, i.e. $\varphi_f'(0)=0$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.neumann_of_isEven @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-neumann-of-iseven
+  - id: RH_BerryKeating_Boundary_halfLine_adjoint_eigen_plus
+    name: RH.BerryKeating.Boundary.halfLine_adjoint_eigen_plus
+    tier: Theorem
+    statement: >-
+      On the half-line $(0,\infty)$ let $T=-i\,d/dv$ with domain $C_c^\infty(0,\infty)$ in $L^2(0,\infty)$. Then $\psi_+=e^{-v}$ lies in the domain of the unbounded adjoint $T^\dagger$ and $T^\dagger\psi_+=i\psi_+$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.halfLine_adjoint_eigen_plus @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-halfline-adjoint-eigen-plus
+  - id: RH_BerryKeating_Boundary_halfLine_ker_plus
+    name: RH.BerryKeating.Boundary.halfLine_ker_plus
+    tier: Theorem
+    statement: >-
+      Every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=i\psi$ on the half-line is a constant multiple of $e^{-v}$: $\ker(T^\dagger-i)$ is the line spanned by $e^{-v}$ (dimension $1$).
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.halfLine_ker_plus @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-halfline-ker-plus
+  - id: RH_BerryKeating_Boundary_halfLine_ker_minus
+    name: RH.BerryKeating.Boundary.halfLine_ker_minus
+    tier: Theorem
+    statement: >-
+      Every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=-i\psi$ on the half-line is zero. With \texttt{halfLine\_ker\_plus}: deficiency indices $(1,0)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.halfLine_ker_minus @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-halfline-ker-minus
+  - id: RH_BerryKeating_Boundary_halfLine_adjoint_not_isSelfAdjoint
+    name: RH.BerryKeating.Boundary.halfLine_adjoint_not_isSelfAdjoint
+    tier: Theorem
+    statement: >-
+      The adjoint $T^\dagger$ of the half-line operator is not self-adjoint (it has the non-real eigenvalue $i$), so $T$ is not essentially self-adjoint. By von Neumann's theorem (cited, not formalised) unequal deficiency indices then leave no self-adjoint extension at all.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.halfLine_adjoint_not_isSelfAdjoint @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-halfline-adjoint-not-isselfadjoint
+  - id: RH_BerryKeating_Boundary_fullLine_ker_plus
+    name: RH.BerryKeating.Boundary.fullLine_ker_plus
+    tier: Theorem
+    statement: >-
+      On the full line $\mathbb R$ (no boundary) every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=i\psi$ is zero: neither $e^{-v}$ nor $e^{v}$ is in $L^2(\mathbb R)$. Deficiency $(0,0)$, plus side.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.fullLine_ker_plus @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-fullline-ker-plus
+  - id: RH_BerryKeating_Boundary_fullLine_ker_minus
+    name: RH.BerryKeating.Boundary.fullLine_ker_minus
+    tier: Theorem
+    statement: >-
+      On the full line, every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=-i\psi$ is zero: $e^{+v}$ blows up at $+\infty$. Deficiency $(0,0)$, minus side.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean (whole file except the chunks of the pasted duplicates (config spans); commit 989381c4, the Berry-Keating boundary conditions: Fricke, Dirichlet and Neumann, deficiency) :: RH.Plans.BerryKeating.Boundary.fullLine_ker_minus @ 989381c4 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKBoundary.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-boundary-fullline-ker-minus
+  - id: RH_BerryKeating_Modular_dist_iy_dilate
+    name: RH.BerryKeating.Modular.dist_iy_dilate
+    tier: Theorem
+    statement: >-
+      On the imaginary axis of the upper half-plane the dilation $y\mapsto e^xy$ is a translation: $d_{\mathbb H}(iy,ie^xy)=|x|$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.dist_iy_dilate @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-dist-iy-dilate
+  - id: RH_BerryKeating_Modular_diagMat_isometry
+    name: RH.BerryKeating.Modular.diagMat_isometry
+    tier: Theorem
+    statement: >-
+      $D_x=\operatorname{diag}(e^{x/2},e^{-x/2})\in SL_2(\mathbb R)$ acts on $\mathbb H$ as an isometry.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.diagMat_isometry @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-diagmat-isometry
+  - id: RH_BerryKeating_Modular_dilation_is_geodesic_translation
+    name: RH.BerryKeating.Modular.dilation_is_geodesic_translation
+    tier: Theorem
+    statement: >-
+      The dilation $iy\mapsto ie^xy$ is the action of $D_x$, an isometry, and moves every point of the imaginary axis by hyperbolic distance exactly $|x|$: the throat flow is the geodesic flow along the axis.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.dilation_is_geodesic_translation @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-dilation-is-geodesic-translation
+  - id: RH_BerryKeating_Modular_S_smul_axisPt
+    name: RH.BerryKeating.Modular.S_smul_axisPt
+    tier: Theorem
+    statement: >-
+      $S\cdot ie^v=ie^{-v}$ for the modular generator $S$: $S$ acts on the imaginary axis as $y\mapsto1/y$, i.e. $v\mapsto-v$ in the log chart.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.S_smul_axisPt @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-s-smul-axispt
+  - id: RH_BerryKeating_Modular_Sr_conj_diagMat
+    name: RH.BerryKeating.Modular.Sr_conj_diagMat
+    tier: Theorem
+    statement: >-
+      $S\,D_x\,S^{-1}=D_{-x}$ in $SL_2(\mathbb R)$: the exact analogue of $RU_x=U_{-x}R$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.Sr_conj_diagMat @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-sr-conj-diagmat
+  - id: RH_BerryKeating_Modular_fricke_dictionary
+    name: RH.BerryKeating.Modular.fricke_dictionary
+    tier: Theorem
+    statement: >-
+      Dictionary between the Berry--Keating throat and the modular geodesic. In the log chart $v=\log u$ of the point $ie^v$: the throat flow $U_x$ is the action of $D_x$ and $R$ is the action of $S$ (the chart values of $U_xf$ and $Rf$ are the chart values of $f$ at the log-height of $D_x\cdot ie^v$ and $S\cdot ie^v$); $RU_x=U_{-x}R$ corresponds to $SD_x=D_{-x}S$; $D_x$ moves the axis by $|x|$; and $S$ fixes $i$, the chart origin $u=1$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.fricke_dictionary @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-fricke-dictionary
+  - id: RH_BerryKeating_Modular_fricke_eq_slash
+    name: RH.BerryKeating.Modular.fricke_eq_slash
+    tier: Theorem
+    statement: >-
+      The weight factor $u^{-1}$ of $R$ is the automorphy factor of $S$: for $u>0$, $(Rf)(u)=|j(S,iu)|^{-1}\,f(\operatorname{Im}(S\cdot iu))$ with $j(S,z)=z$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.fricke_eq_slash @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-fricke-eq-slash
+  - id: RH_BerryKeating_Modular_evenKernel_inv_of_S
+    name: RH.BerryKeating.Modular.evenKernel_inv_of_S
+    tier: Theorem
+    statement: >-
+      The theta functional equation, derived from \texttt{jacobiTheta\_S\_smul}: for $t>0$, $\vartheta(1/t)=\sqrt t\,\vartheta(t)$ with $\vartheta=$ \texttt{evenKernel 0}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.evenKernel_inv_of_S @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-evenkernel-inv-of-s
+  - id: RH_BerryKeating_Modular_periodizedReg_isEven
+    name: RH.BerryKeating.Modular.periodizedReg_isEven
+    tier: Theorem
+    statement: >-
+      The regularised periodized ground state $P_{\rm reg}=P-2^{1/4}/(2u)$ is exactly Fricke-even: $RP_{\rm reg}=P_{\rm reg}$, with no defect. The dropped $n=0$ term and the pole term cancel the defect of $P$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.periodizedReg_isEven @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-periodizedreg-iseven
+  - id: RH_BerryKeating_Modular_mellin_fricke
+    name: RH.BerryKeating.Modular.mellin_fricke
+    tier: Theorem
+    statement: >-
+      For every $f:\mathbb R\to\mathbb C$ and $s\in\mathbb C$ (no convergence hypothesis): $\mathcal M\bigl(t\mapsto t^{-1}f(t^{-1})\bigr)(s)=\mathcal Mf(1-s)$. The Fricke reflection is the Mellin symmetry $s\mapsto1-s$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.mellin_fricke @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-mellin-fricke
+  - id: RH_BerryKeating_Modular_mellin_periodizedReg_symm
+    name: RH.BerryKeating.Modular.mellin_periodizedReg_symm
+    tier: Theorem
+    statement: >-
+      The Mellin spectrum of the regularised periodized ground state is symmetric under $s\mapsto1-s$: $\mathcal M(P_{\rm reg})(s)=\mathcal M(P_{\rm reg})(1-s)$ for every $s$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.mellin_periodizedReg_symm @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-mellin-periodizedreg-symm
+  - id: RH_BerryKeating_Modular_axisPt_mem_fd_iff
+    name: RH.BerryKeating.Modular.axisPt_mem_fd_iff
+    tier: Theorem
+    statement: >-
+      The imaginary axis meets the standard fundamental domain $\mathcal D$ exactly in the ray $\{iy:y\ge1\}$: $ie^v\in\mathcal D\iff v\ge0$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.axisPt_mem_fd_iff @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-axispt-mem-fd-iff
+  - id: RH_BerryKeating_Modular_dirichlet_on_axis
+    name: RH.BerryKeating.Modular.dirichlet_on_axis
+    tier: Theorem
+    statement: >-
+      Dirichlet on the whole axis (the Hartnoll--Yang wall): if $F:\mathbb H\to\mathbb R$ is odd under the reflection $\sigma\tau=-\bar\tau$, then $F(ie^v)=0$ for every $v$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.dirichlet_on_axis @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-dirichlet-on-axis
+  - id: RH_BerryKeating_Modular_orderOf_S
+    name: RH.BerryKeating.Modular.orderOf_S
+    tier: Theorem
+    statement: >-
+      $S$ has order $4$ in $SL_2(\mathbb Z)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.orderOf_S @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-orderof-s
+  - id: RH_BerryKeating_Modular_orderOf_ST
+    name: RH.BerryKeating.Modular.orderOf_ST
+    tier: Theorem
+    statement: >-
+      $ST$ has order $6$ in $SL_2(\mathbb Z)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.orderOf_ST @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-orderof-st
+  - id: RH_BerryKeating_Modular_stabilizer_I_eq_pow
+    name: RH.BerryKeating.Modular.stabilizer_I_eq_pow
+    tier: Theorem
+    statement: >-
+      The stabiliser of the corner $\tau=i$ in $SL_2(\mathbb Z)$ is the cyclic group $\langle S\rangle$ of order $4$: $g\cdot i=i\iff g=S^k$ for some $k<4$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.stabilizer_I_eq_pow @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-stabilizer-i-eq-pow
+  - id: RH_BerryKeating_Modular_stabilizer_rho_eq_pow
+    name: RH.BerryKeating.Modular.stabilizer_rho_eq_pow
+    tier: Theorem
+    statement: >-
+      The stabiliser of the corner $\tau=\rho=e^{2\pi i/3}$ is the cyclic group $\langle ST\rangle$ of order $6$: $g\cdot\rho=\rho\iff g=(ST)^k$ for some $k<6$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKModular.lean (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.stabilizer_rho_eq_pow @ 4f5dc882 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-modular-stabilizer-rho-eq-pow
+  - id: RH_BerryKeating_Heisenberg_logDeriv_tate_critical
+    name: RH.BerryKeating.Heisenberg.logDeriv_tate_critical
+    tier: Theorem
+    statement: >-
+      The logarithmic derivative of the Tate multiplier $\mathrm{tate}(s)=\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)$ on the critical line is the archimedean kernel: $(\gamma'/\gamma)(\tfrac12+it)=k(t)$ exactly, in particular real.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.logDeriv_tate_critical @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-logderiv-tate-critical
+  - id: RH_BerryKeating_Heisenberg_norm_tate_critical
+    name: RH.BerryKeating.Heisenberg.norm_tate_critical
+    tier: Theorem
+    statement: >-
+      The Tate multiplier is unitary on the critical line: $|\mathrm{tate}(\tfrac12+it)|=1$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.norm_tate_critical @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-norm-tate-critical
+  - id: RH_BerryKeating_Heisenberg_tate_gaussC
+    name: RH.BerryKeating.Heisenberg.tate_gaussC
+    tier: Theorem
+    statement: >-
+      Tate's local functional equation for the dilated Gaussians $g_c(u)=e^{-\pi c^2u^2}$: for $c>0$ and $0<\operatorname{Re}s<1$, $\mathcal M(\hat g_c)(s)=\bigl[\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\bigr]\,\mathcal M(g_c)(1-s)$. Only the Gaussian family is proved, not general even Schwartz functions.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.tate_gaussC @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-tate-gaussc
+  - id: RH_BerryKeating_Heisenberg_heis_xi
+    name: RH.BerryKeating.Heisenberg.heis_xi
+    tier: Theorem
+    statement: >-
+      The operator identity for the Gaussian ground state: $\int\ln|u|\,\xi(u)^2du+\int\ln|w|\,(\mathcal F\xi)(w)^2dw=\frac1\pi\int_{\mathbb R}k(t)\,\|\mathcal M\xi(\tfrac12+it)\|^2dt$. The quadratic form of Heisenberg's $\ln|x|+\ln|p|$ on $\xi$ is the quadratic form of the Mellin multiplier $k=$ \texttt{archKernel}.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.heis_xi @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-heis-xi
+  - id: RH_BerryKeating_Heisenberg_heis_dilate_xi_eq_specQuad
+    name: RH.BerryKeating.Heisenberg.heis_dilate_xi_eq_specQuad
+    tier: Theorem
+    statement: >-
+      The same identity on the whole family $U_x\xi$ (every normalised centred Gaussian): $\mathrm{heis}(U_x\xi)=\mathrm{specQuad}(U_x\xi)$, with $\mathrm{specQuad}(f)=\frac1\pi\int k\,\|\mathcal Mf(\tfrac12+it)\|^2dt$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.heis_dilate_xi_eq_specQuad @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-heis-dilate-xi-eq-specquad
+  - id: RH_BerryKeating_Heisenberg_archKernel_mono
+    name: RH.BerryKeating.Heisenberg.archKernel_mono
+    tier: Theorem
+    statement: >-
+      Monotonicity of the archimedean kernel in $|t|$: $|t|\le|u|$ implies $k(t)\le k(u)$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.archKernel_mono @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-archkernel-mono
+  - id: RH_BerryKeating_Heisenberg_archKernel_zero_le
+    name: RH.BerryKeating.Heisenberg.archKernel_zero_le
+    tier: Theorem
+    statement: >-
+      $k(t)\ge k(0)=\operatorname{Re}\psi(\tfrac14)-\log\pi$ for every real $t$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.archKernel_zero_le @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-archkernel-zero-le
+  - id: RH_BerryKeating_Heisenberg_archKernel_zero_le_heis_xi
+    name: RH.BerryKeating.Heisenberg.archKernel_zero_le_heis_xi
+    tier: Theorem
+    statement: >-
+      Heisenberg's logarithmic uncertainty principle with the Weil constant, for $\xi$: $\int\ln|u|\,\xi^2+\int\ln|w|\,(\mathcal F\xi)^2\ge\psi(\tfrac14)-\log\pi$. Sharpness of the constant (that it is the infimum over $L^2$) is not proved.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.archKernel_zero_le_heis_xi @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-archkernel-zero-le-heis-xi
+  - id: RH_BerryKeating_Heisenberg_specQuad_dilate
+    name: RH.BerryKeating.Heisenberg.specQuad_dilate
+    tier: Theorem
+    statement: >-
+      The multiplier $k$ commutes with the Berry--Keating dilation flow: $\mathrm{specQuad}(U_xf)=\mathrm{specQuad}(f)$ for every real $f$ and every $x$.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.specQuad_dilate @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-specquad-dilate
+  - id: RH_BerryKeating_Heisenberg_heis_dilate
+    name: RH.BerryKeating.Heisenberg.heis_dilate
+    tier: Theorem
+    statement: >-
+      Dilation invariance of Heisenberg's logarithmic functional $\mathrm{heis}(f)=\int\ln|u|f^2+\int\ln|w|(\mathcal Ff)^2$: under $U_x$ the term $\ln|u|$ shifts by $-x$ and $\ln|w|$ by $+x$, so $\mathrm{heis}(U_xf)=\mathrm{heis}(f)$, given the integrability of the four integrands and Plancherel $\|\mathcal Ff\|_2=\|f\|_2$ as hypotheses.
+    source: "intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean (whole file except the chunks of the pasted duplicates (config spans); commit 59d54587, the Heisenberg logarithmic uncertainty operator and the Tate multiplier) :: RH.Plans.BerryKeating.Heisenberg.heis_dilate @ 59d54587 (intake copy intake/raw/plans_2026-11-02/berrykeating/BKHeisenberg.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-berrykeating-heisenberg-heis-dilate
+  - id: RH_LaxMilgram_lax_milgram
+    name: RH.LaxMilgram.lax_milgram
+    tier: Theorem
+    statement: >-
+      Lax--Milgram (the Prove2me statement): a coercive continuous bilinear form $B$ on a real Hilbert space $V$ induces a continuous linear isomorphism $V\simeq V$.
+    source: "intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean (whole file; commit 8931fbe1, Lax-Milgram on a real Hilbert space) :: RH.Plans.LaxMilgram.lax_milgram @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-laxmilgram-lax-milgram
+  - id: RH_LaxMilgram_operator_of_coercive
+    name: RH.LaxMilgram.operator_of_coercive
+    tier: Theorem
+    statement: >-
+      For a coercive continuous bilinear form $B$ on a real Hilbert space there is an invertible bounded operator $T$ with $\langle Tv,w\rangle=B(v,w)$ and a margin $C>0$ with $C\|v\|^2\le\langle Tv,v\rangle$. The hypothesis (coercivity of a Weil form) would be of RH strength: this runs from positivity to the operator, not towards positivity.
+    source: "intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean (whole file; commit 8931fbe1, Lax-Milgram on a real Hilbert space) :: RH.Plans.LaxMilgram.operator_of_coercive @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-laxmilgram-operator-of-coercive
+  - id: RH_LaxMilgram_norm_realisation_of_coercive
+    name: RH.LaxMilgram.norm_realisation_of_coercive
+    tier: Theorem
+    statement: >-
+      A coercive form is a squared norm: there is $C>0$ with $C\|v\|^2\le B(v,v)$ for all $v$, and $B(v,v)=0\iff v=0$; so $v\mapsto\sqrt{B(v,v)}$ is a norm equivalent to the Hilbert norm.
+    source: "intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean (whole file; commit 8931fbe1, Lax-Milgram on a real Hilbert space) :: RH.Plans.LaxMilgram.norm_realisation_of_coercive @ 8931fbe1 (intake copy intake/raw/plans_2026-11-02/lax_milgram/LaxMilgram.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-laxmilgram-norm-realisation-of-coercive
+  - id: RH_LPMargin_flux_identity
+    name: RH.LPMargin.flux_identity
+    tier: Theorem
+    statement: >-
+      The cusp flux is rank one. For resonance states $f=\sum c_ik_i$ with $k_i(w)=1/(w+\overline{w_i})$ and $\operatorname{Re}w_i>0$: $2\operatorname{Re}\langle Bf,f\rangle=-\bigl|\sum_ic_i\bigr|^2$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.flux_identity @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-flux-identity
+  - id: RH_LPMargin_margin_eq
+    name: RH.LPMargin.margin_eq
+    tier: Theorem
+    statement: >-
+      The literal margin form $Q_a(f)=-\operatorname{Re}\langle Bf,f\rangle-a\|f\|^2$ on resonance states is $Q_a=\tfrac12\bigl|\sum_ic_i\bigr|^2-a\,\operatorname{Re}\,\mathrm{energy}(w,c)$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.margin_eq @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-margin-eq
+  - id: RH_LPMargin_margin_single
+    name: RH.LPMargin.margin_single
+    tier: Theorem
+    statement: >-
+      The diagonal of the margin form is RH zero by zero: on the single resonance state $k_j$, $Q_a(k_j)=\dfrac{\operatorname{Re}w_j-a}{2\operatorname{Re}w_j}$. With $a=\tfrac14$ and $w_j=\rho/2$ this vanishes exactly on the line.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.margin_single @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-margin-single
+  - id: RH_LPMargin_margin_single_nonneg_iff
+    name: RH.LPMargin.margin_single_nonneg_iff
+    tier: Theorem
+    statement: >-
+      $Q_a(k_j)\ge0\iff a\le\operatorname{Re}w_j$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.margin_single_nonneg_iff @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-margin-single-nonneg-iff
+  - id: RH_LPMargin_energy_pair_pos
+    name: RH.LPMargin.energy_pair_pos
+    tier: Theorem
+    statement: >-
+      Two distinct resonance states with $c=(1,-1)$ have positive norm: $\operatorname{Re}\,\mathrm{energy}(w,(1,-1))>0$ when $w_0\ne w_1$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.energy_pair_pos @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-energy-pair-pos
+  - id: RH_LPMargin_margin_pair_neg
+    name: RH.LPMargin.margin_pair_neg
+    tier: Theorem
+    statement: >-
+      A NEGATIVE result. The literal margin form is indefinite, and this does not depend on RH: for every $a>0$ and any two distinct resonance data with $\operatorname{Re}w_i>0$, the zero-flux state $k_0-k_1$ has $Q_a<0$. So the Lax--Phillips margin form is not a positivity statement, and not the Weil form.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.margin_pair_neg @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-margin-pair-neg
+  - id: RH_LPMargin_margin_line
+    name: RH.LPMargin.margin_line
+    tier: Theorem
+    statement: >-
+      On the unitary-zero line the margin form has no diagonal: for $w_j=\tfrac14+i\delta_j$ and real $c$, $Q_{1/4}\bigl(\sum c_jk_j\bigr)=\tfrac12\sum_{i,j}c_ic_j\,\dfrac{u_{ij}^2}{1+u_{ij}^2}$ with $u_{ij}=2(\delta_i-\delta_j)$. The kernel vanishes at $u=0$, so the diagonal $\sum c_j^2$ of the Weil form does not occur.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.margin_line @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-margin-line
+  - id: RH_LPMargin_energy_eq_integral
+    name: RH.LPMargin.energy_eq_integral
+    tier: Theorem
+    statement: >-
+      Observability: the Lax--Phillips energy of a resonance state is the energy of its cusp output signal: $\|\sum c_ik_i\|^2=\int_0^\infty\bigl|\sum_ic_ie^{-\overline{w_i}u}\bigr|^2du$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.energy_eq_integral @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-energy-eq-integral
+  - id: RH_LPMargin_logDeriv_phi
+    name: RH.LPMargin.logDeriv_phi
+    tier: Theorem
+    statement: >-
+      The explicit formula for $\varphi'/\varphi$ in the convergent region, with $\varphi(s)=\Lambda(2s-1)/\Lambda(2s)$: for $\operatorname{Re}s>1$, $\frac{\varphi'}\varphi(s)=\psi(s-\tfrac12)-\psi(s)-2\bigl(\sum\Lambda(n)n^{1-2s}-\sum\Lambda(n)n^{-2s}\bigr)$. The archimedean part is $\psi(s-\frac12)-\psi(s)$; the $\log\pi$ terms cancel. Not proved on the line $\operatorname{Re}s=\tfrac12$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.logDeriv_phi @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-logderiv-phi
+  - id: RH_LPMargin_logDeriv_phi_hasSum
+    name: RH.LPMargin.logDeriv_phi_hasSum
+    tier: Theorem
+    statement: >-
+      The same as a convergent series: for $\operatorname{Re}s>1$, $\sum_n\Lambda(n)(n-1)n^{-2s}$ has sum $\bigl(\psi(s-\tfrac12)-\psi(s)-\varphi'/\varphi(s)\bigr)/2$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.logDeriv_phi_hasSum @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-logderiv-phi-hassum
+  - id: RH_LPMargin_digamma_duplication
+    name: RH.LPMargin.digamma_duplication
+    tier: Theorem
+    statement: >-
+      Legendre duplication for the digamma function: $\psi(2z)=\tfrac12\psi(z)+\tfrac12\psi(z+\tfrac12)+\log2$ for $\operatorname{Re}z>0$.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.digamma_duplication @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-digamma-duplication
+  - id: RH_LPMargin_arch_split
+    name: RH.LPMargin.arch_split
+    tier: Theorem
+    statement: >-
+      The archimedean part of $-\varphi'/\varphi$ on the unitary line is the even Weil kernel plus the odd one plus $2\log2$: $2\operatorname{Re}\psi(\tfrac12+ir)-2\log\pi=k_{\rm even}(r)+k_{\rm odd}(r)+2\log 2$, where $k_{\rm even}=$ \texttt{archKernel} (for $\Gamma_{\mathbb R}(\frac12+it)$) and $k_{\rm odd}(\tau)=\operatorname{Re}\psi(\tfrac34+i\tau/2)-\log\pi$ (for $\Gamma_{\mathbb R}(\frac32+it)$). The scattering phase sees both parities.
+    source: "intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean (whole file; commit 4cba156e, the Lax-Phillips margin: a negative result) :: RH.Plans.LPMargin.arch_split @ 4cba156e (intake copy intake/raw/plans_2026-11-02/lp_margin/LPMargin.lean; unit 30)"
+    receipts: []
+    blueprint: thm:rh-lpmargin-arch-split

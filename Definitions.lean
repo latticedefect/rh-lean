@@ -7,6 +7,13 @@ import Definitions.Def_RH_ArchEnclosure
 import Definitions.Def_RH_ArchEnclosure_Exact
 import Definitions.Def_RH_ArgumentPrinciple_Rect
 import Definitions.Def_RH_BandHM
+import Definitions.Def_RH_BerryKeating
+import Definitions.Def_RH_BerryKeating_Boundary
+import Definitions.Def_RH_BerryKeating_Density
+import Definitions.Def_RH_BerryKeating_Heisenberg
+import Definitions.Def_RH_BerryKeating_Modular
+import Definitions.Def_RH_BerryKeating_Plancherel
+import Definitions.Def_RH_BerryKeating_Theta
 import Definitions.Def_RH_Bessel
 import Definitions.Def_RH_BrandtProbe_DualRow
 import Definitions.Def_RH_BrandtProbe_ProbeClauses
@@ -57,6 +64,7 @@ import Definitions.Def_RH_KreinLanger_Ham
 import Definitions.Def_RH_KreinLanger_Kernel
 import Definitions.Def_RH_KreinLanger_OpM
 import Definitions.Def_RH_KreinLanger_Realisation
+import Definitions.Def_RH_LPMargin
 import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Definitions.Def_RH_LeeYangPrimes_Sites
 import Definitions.Def_RH_LocalWeil_FrickeParityGram

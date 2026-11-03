@@ -1,0 +1,28 @@
+-- GENERATED statement from intake/raw/plans_2026-11-02/berrykeating/BKModular.lean@4f5dc882 (whole file except the chunks of the pasted duplicates (config spans); commit 4f5dc882, the dilation as geodesic flow and the Fricke involution as S) :: RH.Plans.BerryKeating.Modular.dirichlet_on_axis
+-- (intake copy intake/raw/plans_2026-11-02/berrykeating/BKModular.lean; laid out at the pin as module Plans.Nov02.BKModular = config preamble + lines 1-267, 270-270, 273-273, 280-280, 283-283, 286-286, 298-298, 311-500, 503-503, 518-524, 527-527, 530-607, 618-808 of the copy with its recorded source patches).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit30 (Stage 2 spans; namespaces `RH.Plans.BerryKeating` -> `RH.BerryKeating`, `RH.Plans.LaxMilgram` -> `RH.LaxMilgram`, `RH.Plans.LPMargin` -> `RH.LPMargin`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_BerryKeating_Modular_dirichlet_on_axis
+import Definitions.Def_RH_BerryKeating_Modular
+import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+
+namespace RH.BerryKeating.Modular
+
+section
+open Real MeasureTheory UpperHalfPlane
+open scoped UpperHalfPlane MatrixGroups
+
+/-- **Dirichlet on the whole axis for `σ`-odd functions** (this is the Hartnoll–Yang wall:
+odd Maass forms vanish on `Re τ = 0`): if `F ∘ σ = −F` then `F(i eᵛ) = 0` for every `v`. -/
+@[blueprint "thm:rh-berrykeating-modular-dirichlet-on-axis"]
+theorem dirichlet_on_axis {F : ℍ → ℝ} (hF : ∀ z, F (reflect z) = -F z) (v : ℝ) :
+    F (axisPt v) = 0 := by p2m_exact_reverting @P2MW.S_RH_BerryKeating_Modular_dirichlet_on_axis.solution
+
+end
+
+end RH.BerryKeating.Modular

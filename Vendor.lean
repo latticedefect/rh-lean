@@ -1274,8 +1274,16 @@ import Vendor.Nov01.XiConj
 import Vendor.Nov01.Zeros
 import Vendor.Nov02.ArchEnclosure
 import Vendor.Nov02.ArchLogSharp
+import Vendor.Nov02.BKBoundary
+import Vendor.Nov02.BKDensity
+import Vendor.Nov02.BKHeisenberg
+import Vendor.Nov02.BKModular
+import Vendor.Nov02.BKOperator
+import Vendor.Nov02.BKPlancherel
+import Vendor.Nov02.BKTheta
 import Vendor.Nov02.BalanceResidue
 import Vendor.Nov02.BandHM
+import Vendor.Nov02.BerryKeating
 import Vendor.Nov02.CascadeBridge
 import Vendor.Nov02.CastelnuovoSeveri
 import Vendor.Nov02.DLadder
@@ -1287,6 +1295,8 @@ import Vendor.Nov02.E8Hodge
 import Vendor.Nov02.GhostDigamma
 import Vendor.Nov02.HodgeRealisation
 import Vendor.Nov02.Hum167
+import Vendor.Nov02.LPMargin
+import Vendor.Nov02.LaxMilgram
 import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
 import Vendor.Oct31.A5

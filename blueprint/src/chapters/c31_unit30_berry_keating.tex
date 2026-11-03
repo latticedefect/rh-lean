@@ -1,0 +1,584 @@
+\chapter{Unit 30: Berry--Keating on the throat: generator, Mellin spectrum, absorption (Hartnoll), Plancherel, density, boundary conditions, Fricke $=S$, Heisenberg; Lax--Milgram; the Lax--Phillips margin (negative) (2026-11-02)}
+From intake/raw/plans\_2026-11-02 (unit 30; Tom, relayed: ``okay but there is so much more stuff''). Ten files vendored, 92 proved nodes, all with only the three standard axioms. They do not close the root: the Berry--Keating boundary condition that would make the spectrum discrete and equal to the zeros is the open problem; the half-line operator has deficiency indices $(1,0)$ (von Neumann's theorem is cited, not formalised); Tate's functional equation is proved for Gaussians only; and the Lax--Phillips margin chapter is a negative result (the margin form is indefinite, not a positivity). Copies that the intake files pasted from each other are shared; copies that differ are kept in their own namespaces.
+
+\section*{The generator, its Mellin spectrum and the semiclassical count}
+intake/raw/plans\_2026-11-02/berrykeating, \texttt{BerryKeating.lean}, namespace \texttt{RH.BerryKeating}. $A f=uf'+f/2$, $H=-iA=\tfrac12(xp+px)$, generates the throat flow $U_xf(u)=e^{x/2}f(e^xu)$ and is symmetric; the Mellin transform diagonalises the flow, and the multiplier has modulus one exactly on $\operatorname{Re}s=\tfrac12$. The ground state $\xi$ has Mellin spectrum $2^{1/4}\Gamma_{\mathbb R}(s)/2$, and its integer dilates sum to $\tfrac{2^{1/4}}2\Lambda(s)$ for $\operatorname{Re}s>1$. The semiclassical count $\frac E{2\pi}(\log\frac E{2\pi}-1)+1$ and density $\log(E/2\pi)/2\pi$ of the region $\{x\ge\ell,\ p\ge\ell',\ xp\le E\}$. The generator \texttt{bk} is a definition (frozen in \texttt{Def\_RH\_BerryKeating}), not a node.
+
+\inputleannode{thm:rh-berrykeating-hasderivat-dilate}
+\begin{quote}
+\textbf{In words.} For differentiable $f:\mathbb R\to\mathbb R$ and $u\in\mathbb R$, $x\mapsto (U_xf)(u)=e^{x/2}f(e^xu)$ has derivative $(U_x(Af))(u)$ at $x$, where $Af(u)=u f'(u)+f(u)/2$. So $H=-iA=\tfrac12(xp+px)$ generates the throat flow.
+\par \textbf{Sketch.} Product rule for $e^{x/2}\cdot f(e^xu)$ and the chain rule, then \texttt{ring}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-bk-skew}
+\begin{quote}
+\textbf{In words.} For $C^1$ compactly supported $f,g:\mathbb R\to\mathbb R$: $\int (Af)\,g=-\int f\,(Ag)$ with $Af=uf'+f/2$. So $H=-iA$ is symmetric.
+\par \textbf{Sketch.} Integrate $\int u\,g\,f'$ by parts (compact support kills the boundary terms) and cancel the $\tfrac12 fg$ terms.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-mellin-dilate}
+\begin{quote}
+\textbf{In words.} For every $x\in\mathbb R$, $f:\mathbb R\to\mathbb R$ and $s\in\mathbb C$: $\mathcal M(U_xf)(s)=e^{x(1/2-s)}\,\mathcal Mf(s)$. The Mellin transform diagonalises the dilation flow.
+\par \textbf{Sketch.} Pull out the constant $e^{x/2}$, apply Mathlib's \texttt{mellin\_comp\_mul\_left} for the scaling $u\mapsto e^xu$ and combine the exponentials.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-norm-exp-eigen}
+\begin{quote}
+\textbf{In words.} $\|e^{x(1/2-s)}\|=e^{x(1/2-\operatorname{Re}s)}$ for real $x$ and complex $s$.
+\par \textbf{Sketch.} \texttt{Complex.norm\_exp}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-eigen-unitary-iff}
+\begin{quote}
+\textbf{In words.} The Mellin multiplier $e^{x(1/2-s)}$ has modulus $1$ for every real $x$ if and only if $\operatorname{Re}s=\tfrac12$: the critical line is exactly the real spectrum of $H$ (eigenvalue $E=\operatorname{Im}s$).
+\par \textbf{Sketch.} By \texttt{norm\_exp\_eigen}: take $x=1$ for the forward direction; the converse is $e^0=1$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-mellin-gaussian}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>0$: $\int_0^\infty e^{-\pi u^2}u^{s-1}\,du=\Gamma_{\mathbb R}(s)/2$.
+\par \textbf{Sketch.} Substitute $t=u^2$ (\texttt{mellin\_comp\_rpow}) and use Mathlib's Gamma integral $\int_0^\infty t^{s/2-1}e^{-\pi t}dt=\pi^{-s/2}\Gamma(s/2)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-mellin-xi}
+\begin{quote}
+\textbf{In words.} The throat's ground state $\xi(u)=2^{1/4}e^{-\pi u^2}$ has Mellin transform $\mathcal M\xi(s)=2^{1/4}\Gamma_{\mathbb R}(s)/2$ for $\operatorname{Re}s>0$: the archimedean factor.
+\par \textbf{Sketch.} Pull out the constant $2^{1/4}$ and apply \texttt{mellin\_gaussian}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-tsum-mellin-xi-periodized}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>1$: $\sum_{n\ge1}\mathcal M(\xi(n\,\cdot))(s)=\tfrac{2^{1/4}}2\,\Lambda(s)$, with $\Lambda$ Mathlib's completed Riemann zeta function. The completed zeta function is the Mellin spectrum of the ground state seen by the lattice $\mathbb Z$.
+\par \textbf{Sketch.} Each term is $n^{-s}\mathcal M\xi(s)$ (scaling), sum the Dirichlet series to $\zeta(s)$ and use $\Lambda=\Gamma_{\mathbb R}\zeta$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-bk-area}
+\begin{quote}
+\textbf{In words.} For $\ell,\ell',E>0$: $\int_\ell^{E/\ell'}(E/x-\ell')\,dx=E\log\frac{E}{\ell\ell'}-E+\ell\ell'$, the area of the phase-space region $\{x\ge\ell,\ p\ge\ell',\ xp\le E\}$.
+\par \textbf{Sketch.} Split the integral, $\int E/x=E\log$, and simplify with \texttt{field\_simp}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-bk-count}
+\begin{quote}
+\textbf{In words.} With $\ell=1$, $\ell'=2\pi$ (one Planck cell): $\frac1{2\pi}\int_1^{E/2\pi}(E/x-2\pi)\,dx=\frac E{2\pi}\bigl(\log\frac E{2\pi}-1\bigr)+1$, the Berry--Keating semiclassical state count.
+\par \textbf{Sketch.} \texttt{bk\_area} with $\ell\ell'=2\pi$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-bk-density}
+\begin{quote}
+\textbf{In words.} For $E>0$ the derivative of the count $E\mapsto\frac E{2\pi}(\log\frac E{2\pi}-1)+1$ is $\log(E/2\pi)/2\pi$, the Berry--Keating density of states (the smooth Riemann--von Mangoldt term).
+\par \textbf{Sketch.} Product and logarithm rules, then \texttt{field\_simp; ring}.
+\end{quote}
+
+\section*{Hilbert--P\'olya for an unbounded operator}
+\texttt{BKOperator.lean}, namespace \texttt{RH.BerryKeating.Operator}. In Mathlib's partially defined operators: an eigenvalue of a self-adjoint operator is real, and a self-adjoint operator with an eigenvector $-i(\rho-\tfrac12)$ for every non-trivial zero $\rho$ gives \texttt{RiemannHypothesis}. The bare $H$ on $L^2(0,\infty)$ has purely continuous spectrum $\mathbb R$, so it cannot supply the hypothesis: this is the receiving end for the open boundary condition.
+
+\inputleannode{thm:rh-berrykeating-operator-eigenvalue-real-of-isselfadjoint}
+\begin{quote}
+\textbf{In words.} Let $A$ be an unbounded self-adjoint operator (a \texttt{LinearPMap} with $A^\dagger=A$) on a complex Hilbert space. If $v\in\operatorname{dom}A$, $v\ne0$ and $Av=\mu v$, then $\mu$ is real.
+\par \textbf{Sketch.} $\langle Av,v\rangle=\langle v,Av\rangle$ by self-adjointness, i.e. $\mu\|v\|^2=\bar\mu\|v\|^2$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-operator-riemannhypothesis-of-berrykeating}
+\begin{quote}
+\textbf{In words.} Hilbert--P\'olya for an unbounded operator, in the Berry--Keating normalisation: let $A$ be self-adjoint on a complex Hilbert space such that every non-trivial zero $s$ of $\zeta$ has an eigenvector of $A$ with eigenvalue $-i(s-\tfrac12)$. Then Mathlib's \texttt{RiemannHypothesis} holds. Nothing here supplies such an $A$.
+\par \textbf{Sketch.} The eigenvalue $-i(s-\frac12)$ is real by \texttt{eigenvalue\_real\_of\_isSelfAdjoint}, so $\operatorname{Re}s=\frac12$; trivial zeros and $s=1$ are excluded by hypothesis.
+\end{quote}
+
+\section*{The zeros in the strip as a Mellin spectrum (Connes' realisation, simplest form)}
+\texttt{BKTheta.lean}, namespace \texttt{RH.BerryKeating.Theta}. The periodized ground state $P(u)=\sum_{n\ge1}\xi(nu)=2^{1/4}(\vartheta(u^2)-1)/2$ is linked to Mathlib's theta kernel and \texttt{WeakFEPair}; for $0<\operatorname{Re}s<1$ the regularised state $P-2^{1/4}/(2u)$ has Mellin transform $\tfrac{2^{1/4}}2\Lambda(s)$, so the zeros of $\zeta$ in the strip are the zeros of this Mellin spectrum.
+
+\inputleannode{thm:rh-berrykeating-theta-periodized-eq}
+\begin{quote}
+\textbf{In words.} The periodized ground state $P(u)=\sum_{n\ge1}\xi(nu)$ satisfies, for $u>0$, $P(u)=2^{1/4}\bigl(\vartheta(u^2)-1\bigr)/2$ with $\vartheta=$ Mathlib's even Hurwitz kernel \texttt{evenKernel 0}.
+\par \textbf{Sketch.} The sum of \texttt{hasSum\_xi\_periodized}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-hassum-xi-periodized}
+\begin{quote}
+\textbf{In words.} For $u>0$ the dilates $\xi(nu)$, $n\ge1$, are summable with sum $2^{1/4}(\vartheta(u^2)-1)/2$, where $\vartheta(t)=\sum_{n\in\mathbb Z}e^{-\pi n^2t}$ (\texttt{evenKernel 0}).
+\par \textbf{Sketch.} Mathlib's \texttt{hasSum\_nat\_cosKernel\_0} for the theta kernel and the identity $\xi(nu)=2^{1/4}e^{-\pi n^2u^2}$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-hasmellin-strip}
+\begin{quote}
+\textbf{In words.} For any weak functional-equation pair $P$ over $\mathbb C$ and $0<\operatorname{Re}s<k$, the Mellin transform of $f-f_0-\epsilon x^{-k}g_0$ (both constant terms subtracted) converges and equals $\Lambda(s)$.
+\par \textbf{Sketch.} Mathlib's strong FE-pair modification $f_{\rm modif}$ (the regularised $\Lambda_0$), the Mellin transform of the correction term on the strip (\texttt{hasMellin\_corr}), and the equality $f_{\rm modif}-{\rm corr}=f-f_0-\epsilon x^{-k}g_0$ off $x=1$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-hasmellin-thetareg}
+\begin{quote}
+\textbf{In words.} For $0<\operatorname{Re}s<\tfrac12$ the Mellin transform of $\vartheta-1-t^{-1/2}$ converges and equals the completed even Hurwitz zeta function $\Lambda_{FE}(s)$ of \texttt{hurwitzEvenFEPair 0}.
+\par \textbf{Sketch.} \texttt{hasMellin\_strip} for the Hurwitz FE-pair, with $k=\tfrac12$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-hasmellin-periodized}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}s>1$ the plain Mellin transform of $P$ converges and equals $\tfrac{2^{1/4}}2\,\Lambda(s)$: the integral form of \texttt{tsum\_mellin\_xi\_periodized}.
+\par \textbf{Sketch.} Termwise Mellin sums (as in \texttt{tsum\_mellin\_xi\_periodized}) together with the convergence of the Mellin integral of $P$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-hasmellin-periodizedreg}
+\begin{quote}
+\textbf{In words.} For $0<\operatorname{Re}s<1$ the regularised state $P_{\rm reg}(u)=P(u)-2^{1/4}/(2u)$ (the pole at $0$ subtracted) has a convergent Mellin transform, equal to $\tfrac{2^{1/4}}2\Lambda(s)$.
+\par \textbf{Sketch.} $P_{\rm reg}$ agrees on $(0,\infty)$ with $\tfrac{2^{1/4}}2\,(\vartheta(u^2)-1-u^{-1})$; apply \texttt{hasMellin\_thetaReg} after the scaling $t=u^2$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-completedriemannzeta-eq-mellin-periodizedreg}
+\begin{quote}
+\textbf{In words.} For $0<\operatorname{Re}s<1$: $\Lambda(s)=\frac2{2^{1/4}}\,\mathcal M(P_{\rm reg})(s)$.
+\par \textbf{Sketch.} \texttt{hasMellin\_periodizedReg}, solved for $\Lambda$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-theta-riemannzeta-eq-zero-iff-mellin-periodizedreg}
+\begin{quote}
+\textbf{In words.} Connes' spectral realisation in its simplest form: for $0<\operatorname{Re}s<1$, $\zeta(s)=0$ if and only if the Mellin transform $\mathcal M(P_{\rm reg})(s)$ of the regularised periodized ground state vanishes. The zeros in the strip are the Mellin spectrum of $P_{\rm reg}$.
+\par \textbf{Sketch.} $\Lambda(s)=\Gamma_{\mathbb R}(s)\zeta(s)$ with $\Gamma_{\mathbb R}(s)\neq0$ in the strip, and \texttt{completedRiemannZeta\_eq\_mellin\_periodizedReg}.
+\end{quote}
+
+\section*{The spectral side of the throat (Mellin--Plancherel)}
+\texttt{BKPlancherel.lean}, namespace \texttt{RH.BerryKeating.Plancherel}. The sealed throat identity $\langle\xi,U_x\xi\rangle=1/\sqrt{\cosh x}$ gets its spectral side: $1/\sqrt{\cosh x}=\frac1\pi\int\|\mathcal M\xi(\tfrac12+it)\|^2\cos(xt)\,dt$, with $\Gamma_{\mathbb R}$ and $\Gamma$ forms, the normalisation $\int\|\mathcal M\xi\|^2=\pi$ and Parseval for the log-variable ground state $\psi$. The route is $L^1$ Fourier inversion with an explicit Gamma decay, not general Mellin--Plancherel.
+
+\inputleannode{thm:rh-berrykeating-plancherel-throat-spectral-exp}
+\begin{quote}
+\textbf{In words.} The spectral side of the throat, exponential form. For real $x$: $1/\sqrt{\cosh x}=\frac1\pi\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2e^{-ixt}\,dt$ (as a complex number).
+\par \textbf{Sketch.} The throat identity $\int\xi\,U_x\xi=1/\sqrt{\cosh x}$ on the half-line (\texttt{throat\_halfLine}) becomes a Fourier pairing of $\psi$; Parseval for $\psi$ (\texttt{psi\_parseval}, by Fourier inversion with the explicit $O(1/t^2)$ Gamma decay) and $\mathcal F\psi(t/2\pi)=\mathcal M\xi(\tfrac12+it)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-throat-spectral}
+\begin{quote}
+\textbf{In words.} The same, real form: $1/\sqrt{\cosh x}=\frac1\pi\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2\cos(xt)\,dt$.
+\par \textbf{Sketch.} Real part of \texttt{throat\_spectral\_exp}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-integral-specm-sq}
+\begin{quote}
+\textbf{In words.} Mellin--Plancherel for the ground state: $\int_{\mathbb R}\|\mathcal M\xi(\tfrac12+it)\|^2dt=\pi$ (that is, $\frac1{2\pi}\int\|\mathcal M\xi\|^2=\int_0^\infty\xi^2=\tfrac12$).
+\par \textbf{Sketch.} \texttt{throat\_spectral} at $x=0$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-throat-spectral-gammar}
+\begin{quote}
+\textbf{In words.} The spectral side with the $\Gamma_{\mathbb R}$ factor: $1/\sqrt{\cosh x}=\frac{\sqrt2}{4\pi}\int_{\mathbb R}\|\Gamma_{\mathbb R}(\tfrac12+it)\|^2\cos(xt)\,dt$.
+\par \textbf{Sketch.} Insert $\mathcal M\xi(s)=2^{1/4}\Gamma_{\mathbb R}(s)/2$ into \texttt{throat\_spectral}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-throat-spectral-gamma}
+\begin{quote}
+\textbf{In words.} The spectral side with Euler's $\Gamma$: $1/\sqrt{\cosh x}=\frac{\sqrt2}{4\pi\sqrt\pi}\int_{\mathbb R}\|\Gamma(\tfrac14+\tfrac{it}2)\|^2\cos(xt)\,dt$, i.e. $(2\pi)^{-3/2}\int|\Gamma(\frac14+\frac{it}2)|^2\cos(xt)\,dt$. The Gamma/Barnes integral is a consequence of the throat identity here, not an independent proof of it.
+\par \textbf{Sketch.} $\Gamma_{\mathbb R}(\tfrac12+it)=\pi^{-1/4-it/2}\Gamma(\tfrac14+\tfrac{it}2)$ has $\|\Gamma_{\mathbb R}\|^2=\pi^{-1/2}\|\Gamma\|^2$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-fourier-psi-eq-specm}
+\begin{quote}
+\textbf{In words.} For the log-variable ground state $\psi(u)=e^{-u/2}\xi(e^{-u})$ and the Mellin spectrum $\mathrm{specM}(t)=\mathcal M\xi(\tfrac12+it)$: $\mathcal F\psi(w)=\mathrm{specM}(2\pi w)$ (Mathlib's Fourier transform $e^{-2\pi i\cdot}$).
+\par \textbf{Sketch.} The log variable $v=e^{-u}$ turns the Mellin transform on $\operatorname{Re}s=\tfrac12$ into a Fourier transform (\texttt{fourier\_psi}).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-norm-gamma-le}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Re}z>0$: $\|\Gamma(z)\|\le\Gamma(\operatorname{Re}z)$ (not in Mathlib at the pin).
+\par \textbf{Sketch.} Bound the Gamma integral $\int_0^\infty t^{z-1}e^{-t}dt$ in norm by the integral of the norm.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-psi-parseval}
+\begin{quote}
+\textbf{In words.} Parseval for $\psi$: $\int\psi(u+y)\psi(u)\,du=\int e^{2\pi iyw}\,\mathcal F\psi(w)\,\mathcal F\psi(-w)\,dw$ for every real $y$.
+\par \textbf{Sketch.} Fourier inversion for $\psi$ (integrable, with integrable $\mathcal F\psi$) and the self-adjointness $\int\mathcal Ff\cdot g=\int f\cdot\mathcal Fg$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-plancherel-throat-halfline}
+\begin{quote}
+\textbf{In words.} The throat pairing over $\mathbb R$ is twice the half-line pairing: $\int_0^\infty\xi(v)\,(U_y\xi)(v)\,dv=\tfrac12\cdot\frac1{\sqrt{\cosh y}}$ (since $\xi$ is even).
+\par \textbf{Sketch.} The sealed identity $\int_{\mathbb R}\xi\,U_y\xi=1/\sqrt{\cosh y}$ and evenness of $\xi$.
+\end{quote}
+
+\section*{The archimedean kernel against the Berry--Keating density}
+\texttt{BKDensity.lean}, namespace \texttt{RH.BerryKeating.Density}. Stirling for the digamma on $\operatorname{Re}z=\tfrac14$ from the sealed digamma series, hence $k(\tau)-\log\frac\tau{2\pi}\to0$ and $k(\tau)/2\pi-\frac d{dE}[\mathrm{bkCount}](\tau)\to0$: the Weil kernel and the Berry--Keating density agree asymptotically. Eleven helper lemmas copied from unit 27's \texttt{ArchLogSharp} are shared with that sealed module (including \texttt{tailB}, its frozen definition reused).
+
+\inputleannode{thm:rh-berrykeating-density-re-digamma-sub-half-log-le}
+\begin{quote}
+\textbf{In words.} For $y\ge1$: $\bigl|\operatorname{Re}\psi(\tfrac14+iy)-\tfrac12\log(y^2+\tfrac1{16})\bigr|\le\mathrm{tailB}(y)$, with $\mathrm{tailB}(y)=\sum_{m\ge0}\frac2{(m-1/4)^2+y^2}$ (unit 27's frozen definition, reused).
+\par \textbf{Sketch.} The sealed digamma series gives $\operatorname{Re}\psi(\frac14+iy)+\gamma=\sum_m[\frac1{m+1}-\frac{m+1/4}{(m+1/4)^2+y^2}]$; the midpoint logs telescope (\texttt{partial\_sum\_bound}) up to the tail.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-re-digamma-sub-log-le}
+\begin{quote}
+\textbf{In words.} Quantitative Stirling on the line $\operatorname{Re}z=\tfrac14$: for $y\ge1$, $|\operatorname{Re}\psi(\tfrac14+iy)-\log y|\le\mathrm{tailB}(y)+\frac1{32y^2}$.
+\par \textbf{Sketch.} \texttt{re\_digamma\_sub\_half\_log\_le} and $0\le\tfrac12\log(y^2+\tfrac1{16})-\log y\le\tfrac1{32y^2}$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-tendsto-re-digamma-sub-log}
+\begin{quote}
+\textbf{In words.} $\operatorname{Re}\psi(\tfrac14+iy)-\log y\to0$ as $y\to+\infty$: Stirling for the digamma on the line $\operatorname{Re}z=\tfrac14$ (Mathlib has none at the pin).
+\par \textbf{Sketch.} The bound of \texttt{re\_digamma\_sub\_log\_le} with $\mathrm{tailB}(y)\to0$ (dominated convergence, majorant $8/(m+1)^2$).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-archkernel-sub-log-le}
+\begin{quote}
+\textbf{In words.} For $\tau\ge2$: $|k(\tau)-\log\frac\tau{2\pi}|\le\mathrm{tailB}(\tau/2)+\frac1{32(\tau/2)^2}$, with $k=$ \texttt{RH.Thesis.archKernel}.
+\par \textbf{Sketch.} $k(\tau)=\operatorname{Re}\psi(\tfrac14+i\tau/2)-\log\pi$ and \texttt{re\_digamma\_sub\_log\_le} at $y=\tau/2$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-archkernel-sub-log-tendsto}
+\begin{quote}
+\textbf{In words.} The Weil archimedean kernel is the Berry--Keating logarithm: $k(\tau)-\log\frac\tau{2\pi}\to0$ as $\tau\to+\infty$ (the limit constant is exactly $0$).
+\par \textbf{Sketch.} \texttt{tendsto\_re\_digamma\_sub\_log} at $y=\tau/2$ and $\log(\tau/2)-\log\pi=\log(\tau/2\pi)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-archkernel-div-sub-bk-tendsto}
+\begin{quote}
+\textbf{In words.} $k(\tau)/2\pi-\log(\tau/2\pi)/2\pi\to0$ as $\tau\to+\infty$.
+\par \textbf{Sketch.} \texttt{archKernel\_sub\_log\_tendsto} divided by $2\pi$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-density-archkernel-div-sub-deriv-bkcount-tendsto}
+\begin{quote}
+\textbf{In words.} The Weil kernel against the Berry--Keating semiclassical density: $k(\tau)/2\pi-\frac{d}{dE}\bigl[\frac E{2\pi}(\log\frac E{2\pi}-1)+1\bigr]_{E=\tau}\to0$ as $\tau\to+\infty$.
+\par \textbf{Sketch.} The derivative of \texttt{bkCount} is $\log(E/2\pi)/2\pi$ (\texttt{hasDerivAt\_bkCount}); apply \texttt{archKernel\_div\_sub\_bk\_tendsto}.
+\end{quote}
+
+\section*{Boundary conditions: Fricke, Dirichlet, Neumann, deficiency indices}
+\texttt{BKBoundary.lean}, namespace \texttt{RH.BerryKeating.Boundary}. The Fricke reflection $(Rf)(u)=u^{-1}f(u^{-1})$ is an isometric involution inverting the flow; $A$ anticommutes with $R$ so $H$ swaps the even and odd sectors; the sectors carry Neumann and Dirichlet data at $u=1$. For $T=-i\,d/dv$ on $L^2$ with domain $C_c^\infty$: on the half-line the adjoint has $\ker(T^\dagger-i)=\mathbb Ce^{-v}$ and $\ker(T^\dagger+i)=0$, deficiency $(1,0)$, so $T^\dagger$ is not self-adjoint; on $\mathbb R$ both kernels are zero. Von Neumann's theorem (no self-adjoint extension for unequal indices) is cited, not formalised.
+
+\inputleannode{thm:rh-berrykeating-boundary-fricke-fricke}
+\begin{quote}
+\textbf{In words.} The Fricke reflection $(Rf)(u)=u^{-1}f(u^{-1})$ is an involution off $u=0$: $R(Rf)(u)=f(u)$ for $u\ne0$.
+\par \textbf{Sketch.} Unfold twice: $u^{-1}\cdot(u^{-1})^{-1}f(u)=f(u)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-fricke-pairing}
+\begin{quote}
+\textbf{In words.} $R$ is an isometry of the throat pairing on $(0,\infty)$: $\int_0^\infty(Rf)(Rg)\,du=\int_0^\infty fg\,du$, with no integrability assumed.
+\par \textbf{Sketch.} The change of variables $w=1/u$, $dw=u^{-2}du$, as an identity of Bochner integrals.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-fricke-dilate}
+\begin{quote}
+\textbf{In words.} $RU_x=U_{-x}R$ exactly, at every $u$: the Fricke reflection inverts the dilation flow.
+\par \textbf{Sketch.} Unfold both sides, use $(e^{-x}u)^{-1}=e^xu^{-1}$ and $e^{-x/2}e^x=e^{x/2}$, and close by \texttt{ring}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-bk-fricke}
+\begin{quote}
+\textbf{In words.} $A(Rf)=-R(Af)$ at $u\ne0$ when $f$ is differentiable at $u^{-1}$: the generator $A$ anticommutes with $R$.
+\par \textbf{Sketch.} Differentiate $u^{-1}f(u^{-1})$ by the chain rule and compare with $-u^{-1}\bigl(u^{-1}f'(u^{-1})+f(u^{-1})/2\bigr)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-bk-swaps-sectors}
+\begin{quote}
+\textbf{In words.} For $f$ differentiable on $(0,\infty)$: $f$ even ($Rf=f$) implies $Af$ odd ($R(Af)=-Af$), and $f$ odd implies $Af$ even. So $H=-iA$ swaps the Fricke sectors; the sector-preserving operators are the even functions of $H$.
+\par \textbf{Sketch.} \texttt{bk\_fricke} on each sector.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-dirichlet-of-isodd}
+\begin{quote}
+\textbf{In words.} Dirichlet datum: an odd-sector function ($Rf=-f$) satisfies $f(1)=0$, i.e. $\varphi_f(0)=0$ for the log chart $\varphi_f(v)=e^{v/2}f(e^v)$.
+\par \textbf{Sketch.} $Rf(1)=f(1)=-f(1)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-neumann-of-iseven}
+\begin{quote}
+\textbf{In words.} Neumann datum: an even-sector function that is differentiable on $(0,\infty)$ has $(Af)(1)=f'(1)+f(1)/2=0$, i.e. $\varphi_f'(0)=0$.
+\par \textbf{Sketch.} Differentiate $Rf=f$ at $u=1$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-halfline-adjoint-eigen-plus}
+\begin{quote}
+\textbf{In words.} On the half-line $(0,\infty)$ let $T=-i\,d/dv$ with domain $C_c^\infty(0,\infty)$ in $L^2(0,\infty)$. Then $\psi_+=e^{-v}$ lies in the domain of the unbounded adjoint $T^\dagger$ and $T^\dagger\psi_+=i\psi_+$.
+\par \textbf{Sketch.} For a test function $\varphi$: $\langle T\varphi,\psi_+\rangle=\langle\varphi,i\psi_+\rangle$ by one integration by parts (\texttt{mem\_adj}).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-halfline-ker-plus}
+\begin{quote}
+\textbf{In words.} Every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=i\psi$ on the half-line is a constant multiple of $e^{-v}$: $\ker(T^\dagger-i)$ is the line spanned by $e^{-v}$ (dimension $1$).
+\par \textbf{Sketch.} A weak solution of $-i\psi'=i\psi$ is a.e. $ce^{-v}$ (du Bois--Reymond, \texttt{adj\_eigen\_form}).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-halfline-ker-minus}
+\begin{quote}
+\textbf{In words.} Every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=-i\psi$ on the half-line is zero. With \texttt{halfLine\_ker\_plus}: deficiency indices $(1,0)$.
+\par \textbf{Sketch.} The only candidate is $e^{+v}$, which is not in $L^2(0,\infty)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-halfline-adjoint-not-isselfadjoint}
+\begin{quote}
+\textbf{In words.} The adjoint $T^\dagger$ of the half-line operator is not self-adjoint (it has the non-real eigenvalue $i$), so $T$ is not essentially self-adjoint. By von Neumann's theorem (cited, not formalised) unequal deficiency indices then leave no self-adjoint extension at all.
+\par \textbf{Sketch.} A self-adjoint operator has only real eigenvalues, but \texttt{halfLine\_adjoint\_eigen\_plus} gives the eigenvalue $i$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-fullline-ker-plus}
+\begin{quote}
+\textbf{In words.} On the full line $\mathbb R$ (no boundary) every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=i\psi$ is zero: neither $e^{-v}$ nor $e^{v}$ is in $L^2(\mathbb R)$. Deficiency $(0,0)$, plus side.
+\par \textbf{Sketch.} As on the half-line, a solution is $ce^{-v}$, which blows up at $-\infty$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-boundary-fullline-ker-minus}
+\begin{quote}
+\textbf{In words.} On the full line, every $\psi\in\operatorname{dom}T^\dagger$ with $T^\dagger\psi=-i\psi$ is zero: $e^{+v}$ blows up at $+\infty$. Deficiency $(0,0)$, minus side.
+\par \textbf{Sketch.} As above with $e^{+v}$.
+\end{quote}
+
+\section*{The dilation as geodesic flow and the Fricke involution as $S$}
+\texttt{BKModular.lean}, namespace \texttt{RH.BerryKeating.Modular}. On Mathlib's upper half-plane: the dilation is translation along the imaginary axis (an isometry $D_x$ moving points by $|x|$), the Fricke reflection is the action of $S$ ($S\,ie^v=ie^{-v}$, $SD_xS^{-1}=D_{-x}$, the weight factor is the automorphy factor of $S$), the theta functional equation is derived from \texttt{jacobiTheta\_S\_smul}, the regularised periodized ground state is exactly Fricke-even and its Mellin spectrum is symmetric under $s\mapsto1-s$, and the corners $i$ and $\rho$ have cyclic stabilisers of orders $4$ and $6$. No Maass forms, no hyperbolic Laplacian.
+
+\inputleannode{thm:rh-berrykeating-modular-dist-iy-dilate}
+\begin{quote}
+\textbf{In words.} On the imaginary axis of the upper half-plane the dilation $y\mapsto e^xy$ is a translation: $d_{\mathbb H}(iy,ie^xy)=|x|$.
+\par \textbf{Sketch.} Mathlib's distance between two points of one vertical line, $|\log(y'/y)|$, with $\log(e^xy/y)=x$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-diagmat-isometry}
+\begin{quote}
+\textbf{In words.} $D_x=\operatorname{diag}(e^{x/2},e^{-x/2})\in SL_2(\mathbb R)$ acts on $\mathbb H$ as an isometry.
+\par \textbf{Sketch.} $SL_2(\mathbb R)$ acts isometrically on $\mathbb H$ (Mathlib).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-dilation-is-geodesic-translation}
+\begin{quote}
+\textbf{In words.} The dilation $iy\mapsto ie^xy$ is the action of $D_x$, an isometry, and moves every point of the imaginary axis by hyperbolic distance exactly $|x|$: the throat flow is the geodesic flow along the axis.
+\par \textbf{Sketch.} $D_x\cdot iy=ie^xy$ by direct computation and \texttt{dist\_iy\_dilate}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-s-smul-axispt}
+\begin{quote}
+\textbf{In words.} $S\cdot ie^v=ie^{-v}$ for the modular generator $S$: $S$ acts on the imaginary axis as $y\mapsto1/y$, i.e. $v\mapsto-v$ in the log chart.
+\par \textbf{Sketch.} Mathlib's \texttt{modular\_S\_smul}: $S\cdot z=-z^{-1}$, and $-1/(ie^v)=ie^{-v}$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-sr-conj-diagmat}
+\begin{quote}
+\textbf{In words.} $S\,D_x\,S^{-1}=D_{-x}$ in $SL_2(\mathbb R)$: the exact analogue of $RU_x=U_{-x}R$.
+\par \textbf{Sketch.} Matrix multiplication.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-fricke-dictionary}
+\begin{quote}
+\textbf{In words.} Dictionary between the Berry--Keating throat and the modular geodesic. In the log chart $v=\log u$ of the point $ie^v$: the throat flow $U_x$ is the action of $D_x$ and $R$ is the action of $S$ (the chart values of $U_xf$ and $Rf$ are the chart values of $f$ at the log-height of $D_x\cdot ie^v$ and $S\cdot ie^v$); $RU_x=U_{-x}R$ corresponds to $SD_x=D_{-x}S$; $D_x$ moves the axis by $|x|$; and $S$ fixes $i$, the chart origin $u=1$.
+\par \textbf{Sketch.} Each clause is a computation with \texttt{S\_smul\_axisPt}, \texttt{diagMat\_smul\_axisPt}, \texttt{dist\_iy\_dilate} and \texttt{fricke\_dilate}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-fricke-eq-slash}
+\begin{quote}
+\textbf{In words.} The weight factor $u^{-1}$ of $R$ is the automorphy factor of $S$: for $u>0$, $(Rf)(u)=|j(S,iu)|^{-1}\,f(\operatorname{Im}(S\cdot iu))$ with $j(S,z)=z$.
+\par \textbf{Sketch.} $\operatorname{denom}(S,iu)=iu$ and $\operatorname{Im}(S\cdot iu)=u^{-1}$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-evenkernel-inv-of-s}
+\begin{quote}
+\textbf{In words.} The theta functional equation, derived from \texttt{jacobiTheta\_S\_smul}: for $t>0$, $\vartheta(1/t)=\sqrt t\,\vartheta(t)$ with $\vartheta=$ \texttt{evenKernel 0}.
+\par \textbf{Sketch.} Evaluate $\theta(S\cdot\tau)=\sqrt{-i\tau}\,\theta(\tau)$ at $\tau=it$ and identify the even kernel with $\theta(it)$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-periodizedreg-iseven}
+\begin{quote}
+\textbf{In words.} The regularised periodized ground state $P_{\rm reg}=P-2^{1/4}/(2u)$ is exactly Fricke-even: $RP_{\rm reg}=P_{\rm reg}$, with no defect. The dropped $n=0$ term and the pole term cancel the defect of $P$.
+\par \textbf{Sketch.} $P=\mathrm{groundZ}-2^{1/4}/2$ with $\mathrm{groundZ}=\tfrac{2^{1/4}}2\vartheta(u^2)$ Fricke-even by the theta functional equation (\texttt{evenKernel\_inv\_of\_S}); then $RP_{\rm reg}=P_{\rm reg}$ by \texttt{field\_simp} and \texttt{nlinarith}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-mellin-fricke}
+\begin{quote}
+\textbf{In words.} For every $f:\mathbb R\to\mathbb C$ and $s\in\mathbb C$ (no convergence hypothesis): $\mathcal M\bigl(t\mapsto t^{-1}f(t^{-1})\bigr)(s)=\mathcal Mf(1-s)$. The Fricke reflection is the Mellin symmetry $s\mapsto1-s$.
+\par \textbf{Sketch.} The substitution $w=1/t$ as an identity of Bochner integrals.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-mellin-periodizedreg-symm}
+\begin{quote}
+\textbf{In words.} The Mellin spectrum of the regularised periodized ground state is symmetric under $s\mapsto1-s$: $\mathcal M(P_{\rm reg})(s)=\mathcal M(P_{\rm reg})(1-s)$ for every $s$.
+\par \textbf{Sketch.} \texttt{mellin\_fricke} with the Fricke-evenness \texttt{periodizedReg\_isEven}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-axispt-mem-fd-iff}
+\begin{quote}
+\textbf{In words.} The imaginary axis meets the standard fundamental domain $\mathcal D$ exactly in the ray $\{iy:y\ge1\}$: $ie^v\in\mathcal D\iff v\ge0$.
+\par \textbf{Sketch.} Unfold the membership conditions $|\operatorname{Re}|\le\tfrac12$, $|\tau|\ge1$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-dirichlet-on-axis}
+\begin{quote}
+\textbf{In words.} Dirichlet on the whole axis (the Hartnoll--Yang wall): if $F:\mathbb H\to\mathbb R$ is odd under the reflection $\sigma\tau=-\bar\tau$, then $F(ie^v)=0$ for every $v$.
+\par \textbf{Sketch.} $\sigma$ fixes the axis pointwise, so $F=-F$ there.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-orderof-s}
+\begin{quote}
+\textbf{In words.} $S$ has order $4$ in $SL_2(\mathbb Z)$.
+\par \textbf{Sketch.} $S^4=(S^2)^2=1$ and $S^2=-1\neq1$, by Mathlib's \texttt{orderOf\_eq\_prime\_pow}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-orderof-st}
+\begin{quote}
+\textbf{In words.} $ST$ has order $6$ in $SL_2(\mathbb Z)$.
+\par \textbf{Sketch.} $(ST)^6=((ST)^3)^2=1$, and neither $(ST)^3=-1$ nor $(ST)^2$ is $1$ (\texttt{orderOf\_eq\_of\_pow\_and\_pow\_div\_prime} for the primes $2,3$).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-stabilizer-i-eq-pow}
+\begin{quote}
+\textbf{In words.} The stabiliser of the corner $\tau=i$ in $SL_2(\mathbb Z)$ is the cyclic group $\langle S\rangle$ of order $4$: $g\cdot i=i\iff g=S^k$ for some $k<4$.
+\par \textbf{Sketch.} Mathlib's \texttt{stabilizer\_I} ($\{\pm1,\pm S\}$) rewritten with $S^2=-1$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-modular-stabilizer-rho-eq-pow}
+\begin{quote}
+\textbf{In words.} The stabiliser of the corner $\tau=\rho=e^{2\pi i/3}$ is the cyclic group $\langle ST\rangle$ of order $6$: $g\cdot\rho=\rho\iff g=(ST)^k$ for some $k<6$.
+\par \textbf{Sketch.} Mathlib's \texttt{stabilizer\_rho} rewritten with $(ST)^3=-1$.
+\end{quote}
+
+\section*{Heisenberg's logarithmic uncertainty operator and the Tate multiplier}
+\texttt{BKHeisenberg.lean}, namespace \texttt{RH.BerryKeating.Heisenberg}. The log-derivative of the Tate multiplier $\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)$ on the critical line is the archimedean kernel, and the multiplier is unitary there; Tate's functional equation for the Gaussian family $e^{-\pi c^2u^2}$ only. The quadratic form of $\ln|x|+\ln|p|$ on the ground state and its dilates equals the quadratic form of the Mellin multiplier $k$, giving the uncertainty bound $\ge\psi(\tfrac14)-\log\pi$ for $\xi$; sharpness of the constant is not proved.
+
+\inputleannode{thm:rh-berrykeating-heisenberg-logderiv-tate-critical}
+\begin{quote}
+\textbf{In words.} The logarithmic derivative of the Tate multiplier $\mathrm{tate}(s)=\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)$ on the critical line is the archimedean kernel: $(\gamma'/\gamma)(\tfrac12+it)=k(t)$ exactly, in particular real.
+\par \textbf{Sketch.} Differentiate $\Gamma_{\mathbb R}$ via the digamma function: its log-derivative is $-\tfrac12\log\pi+\tfrac12\psi(s/2)$; on the line the sum of the terms for $s$ and $1-s$ is the real number $k(t)$ (\texttt{lg\_add\_critical}).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-norm-tate-critical}
+\begin{quote}
+\textbf{In words.} The Tate multiplier is unitary on the critical line: $|\mathrm{tate}(\tfrac12+it)|=1$.
+\par \textbf{Sketch.} $|\Gamma_{\mathbb R}(1-s)|=|\Gamma_{\mathbb R}(s)|$ on $\operatorname{Re}s=\tfrac12$ (conjugate Gamma arguments).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-tate-gaussc}
+\begin{quote}
+\textbf{In words.} Tate's local functional equation for the dilated Gaussians $g_c(u)=e^{-\pi c^2u^2}$: for $c>0$ and $0<\operatorname{Re}s<1$, $\mathcal M(\hat g_c)(s)=\bigl[\Gamma_{\mathbb R}(s)/\Gamma_{\mathbb R}(1-s)\bigr]\,\mathcal M(g_c)(1-s)$. Only the Gaussian family is proved, not general even Schwartz functions.
+\par \textbf{Sketch.} $\hat g_c=c^{-1}g_{1/c}$, the Mellin transform of a Gaussian (\texttt{mellin\_gaussC}) and the scaling rule.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-heis-xi}
+\begin{quote}
+\textbf{In words.} The operator identity for the Gaussian ground state: $\int\ln|u|\,\xi(u)^2du+\int\ln|w|\,(\mathcal F\xi)(w)^2dw=\frac1\pi\int_{\mathbb R}k(t)\,\|\mathcal M\xi(\tfrac12+it)\|^2dt$. The quadratic form of Heisenberg's $\ln|x|+\ln|p|$ on $\xi$ is the quadratic form of the Mellin multiplier $k=$ \texttt{archKernel}.
+\par \textbf{Sketch.} $\mathcal F\xi=\xi$ and $\ln v\leftrightarrow d/ds$ (\texttt{mellin\_log\_xi}), the log variable (\texttt{mellin\_eq\_fourier}), Parseval against $\psi$ and $\operatorname{Re}(\Gamma_{\mathbb R}'/\Gamma_{\mathbb R})(\frac12+it)=k(t)/2$; the normalisation is \texttt{integral\_specM\_sq}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-heis-dilate-xi-eq-specquad}
+\begin{quote}
+\textbf{In words.} The same identity on the whole family $U_x\xi$ (every normalised centred Gaussian): $\mathrm{heis}(U_x\xi)=\mathrm{specQuad}(U_x\xi)$, with $\mathrm{specQuad}(f)=\frac1\pi\int k\,\|\mathcal Mf(\tfrac12+it)\|^2dt$.
+\par \textbf{Sketch.} Dilation invariance of both sides (\texttt{heis\_dilate\_xi}, \texttt{specQuad\_dilate}) and \texttt{heis\_xi}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-archkernel-mono}
+\begin{quote}
+\textbf{In words.} Monotonicity of the archimedean kernel in $|t|$: $|t|\le|u|$ implies $k(t)\le k(u)$.
+\par \textbf{Sketch.} Each term of the digamma series increases with $|t|$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-archkernel-zero-le}
+\begin{quote}
+\textbf{In words.} $k(t)\ge k(0)=\operatorname{Re}\psi(\tfrac14)-\log\pi$ for every real $t$.
+\par \textbf{Sketch.} \texttt{archKernel\_mono} with $|0|\le|t|$.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-archkernel-zero-le-heis-xi}
+\begin{quote}
+\textbf{In words.} Heisenberg's logarithmic uncertainty principle with the Weil constant, for $\xi$: $\int\ln|u|\,\xi^2+\int\ln|w|\,(\mathcal F\xi)^2\ge\psi(\tfrac14)-\log\pi$. Sharpness of the constant (that it is the infimum over $L^2$) is not proved.
+\par \textbf{Sketch.} $k\ge k(0)$ against the probability density $\|\mathcal M\xi\|^2/\pi$ in \texttt{heis\_xi}.
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-specquad-dilate}
+\begin{quote}
+\textbf{In words.} The multiplier $k$ commutes with the Berry--Keating dilation flow: $\mathrm{specQuad}(U_xf)=\mathrm{specQuad}(f)$ for every real $f$ and every $x$.
+\par \textbf{Sketch.} $\mathcal M(U_xf)(\frac12+it)=e^{-ixt}\mathcal Mf(\frac12+it)$ has the same modulus (\texttt{mellin\_dilate}).
+\end{quote}
+
+\inputleannode{thm:rh-berrykeating-heisenberg-heis-dilate}
+\begin{quote}
+\textbf{In words.} Dilation invariance of Heisenberg's logarithmic functional $\mathrm{heis}(f)=\int\ln|u|f^2+\int\ln|w|(\mathcal Ff)^2$: under $U_x$ the term $\ln|u|$ shifts by $-x$ and $\ln|w|$ by $+x$, so $\mathrm{heis}(U_xf)=\mathrm{heis}(f)$, given the integrability of the four integrands and Plancherel $\|\mathcal Ff\|_2=\|f\|_2$ as hypotheses.
+\par \textbf{Sketch.} \texttt{lnMoment\_dilate} and \texttt{fhat\_dilate} ($|\mathcal FU_xf|=U_{-x}|\mathcal Ff|$) and the equality of the two norms.
+\end{quote}
+
+\section*{Lax--Milgram}
+intake/raw/plans\_2026-11-02/lax\_milgram, \texttt{LaxMilgram.lean}, namespace \texttt{RH.LaxMilgram}. A coercive continuous bilinear form on a real Hilbert space gives an invertible operator and a squared norm. Its use for the Weil form would need coercivity, a margin form of Weil positivity: RH-strength, so this runs from positivity to the operator, not towards positivity.
+
+\inputleannode{thm:rh-laxmilgram-lax-milgram}
+\begin{quote}
+\textbf{In words.} Lax--Milgram (the Prove2me statement): a coercive continuous bilinear form $B$ on a real Hilbert space $V$ induces a continuous linear isomorphism $V\simeq V$.
+\par \textbf{Sketch.} Mathlib's \texttt{IsCoercive.continuousLinearEquivOfBilin}.
+\end{quote}
+
+\inputleannode{thm:rh-laxmilgram-operator-of-coercive}
+\begin{quote}
+\textbf{In words.} For a coercive continuous bilinear form $B$ on a real Hilbert space there is an invertible bounded operator $T$ with $\langle Tv,w\rangle=B(v,w)$ and a margin $C>0$ with $C\|v\|^2\le\langle Tv,v\rangle$. The hypothesis (coercivity of a Weil form) would be of RH strength: this runs from positivity to the operator, not towards positivity.
+\par \textbf{Sketch.} Riesz representation for $T$, and the coercivity constant.
+\end{quote}
+
+\inputleannode{thm:rh-laxmilgram-norm-realisation-of-coercive}
+\begin{quote}
+\textbf{In words.} A coercive form is a squared norm: there is $C>0$ with $C\|v\|^2\le B(v,v)$ for all $v$, and $B(v,v)=0\iff v=0$; so $v\mapsto\sqrt{B(v,v)}$ is a norm equivalent to the Hilbert norm.
+\par \textbf{Sketch.} The coercivity constant gives the lower bound; $B(v,v)=0$ forces $\|v\|=0$.
+\end{quote}
+
+\section*{The Lax--Phillips margin: a negative result}
+intake/raw/plans\_2026-11-02/lp\_margin, \texttt{LPMargin.lean}, namespace \texttt{RH.LPMargin}, with the verdict \texttt{VERDICT.md}. The question: is the Lax--Phillips decay margin $Q_a(f)=-\operatorname{Re}\langle Bf,f\rangle-a\|f\|^2$ the Weil form in disguise? On resonance states the cusp flux is rank one, the diagonal of $Q_a$ is $\operatorname{Re}w_j\ge a$ zero by zero, and the form is indefinite for every $a>0$ whether or not RH holds; on the unitary line it has no diagonal. So it is not the Weil form and not a new positivity. This chapter records a negative; the Lax--Phillips model of the modular surface is assumed, not proved. Also the explicit formula for $\varphi'/\varphi$ on $\operatorname{Re}s>1$ and the splitting of the archimedean part into the even and odd Weil kernels.
+
+\inputleannode{thm:rh-lpmargin-flux-identity}
+\begin{quote}
+\textbf{In words.} The cusp flux is rank one. For resonance states $f=\sum c_ik_i$ with $k_i(w)=1/(w+\overline{w_i})$ and $\operatorname{Re}w_i>0$: $2\operatorname{Re}\langle Bf,f\rangle=-\bigl|\sum_ic_i\bigr|^2$.
+\par \textbf{Sketch.} With $\langle Bk_i,k_j\rangle=-\overline{w_i}\,\mathrm{kpair}_{ij}$: add the complex conjugate of $\langle Bf,f\rangle$ and use $(w_j+\overline{w_i})\,\mathrm{kpair}_{ij}=1$, so the double sum collapses to $-|\sum c_i|^2$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-margin-eq}
+\begin{quote}
+\textbf{In words.} The literal margin form $Q_a(f)=-\operatorname{Re}\langle Bf,f\rangle-a\|f\|^2$ on resonance states is $Q_a=\tfrac12\bigl|\sum_ic_i\bigr|^2-a\,\operatorname{Re}\,\mathrm{energy}(w,c)$.
+\par \textbf{Sketch.} \texttt{flux\_identity}.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-margin-single}
+\begin{quote}
+\textbf{In words.} The diagonal of the margin form is RH zero by zero: on the single resonance state $k_j$, $Q_a(k_j)=\dfrac{\operatorname{Re}w_j-a}{2\operatorname{Re}w_j}$. With $a=\tfrac14$ and $w_j=\rho/2$ this vanishes exactly on the line.
+\par \textbf{Sketch.} \texttt{margin\_eq} with $\sum c_i=1$ and $\|k_j\|^2=1/(2\operatorname{Re}w_j)$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-margin-single-nonneg-iff}
+\begin{quote}
+\textbf{In words.} $Q_a(k_j)\ge0\iff a\le\operatorname{Re}w_j$.
+\par \textbf{Sketch.} \texttt{margin\_single}, since $\operatorname{Re}w_j>0$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-energy-pair-pos}
+\begin{quote}
+\textbf{In words.} Two distinct resonance states with $c=(1,-1)$ have positive norm: $\operatorname{Re}\,\mathrm{energy}(w,(1,-1))>0$ when $w_0\ne w_1$.
+\par \textbf{Sketch.} The energy is $\frac1{2\operatorname{Re}w_0}+\frac1{2\operatorname{Re}w_1}-2\operatorname{Re}\frac1{w_1+\overline{w_0}}$; positivity is an explicit real inequality, strict when $w_0\neq w_1$ (\texttt{nlinarith}).
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-margin-pair-neg}
+\begin{quote}
+\textbf{In words.} A NEGATIVE result. The literal margin form is indefinite, and this does not depend on RH: for every $a>0$ and any two distinct resonance data with $\operatorname{Re}w_i>0$, the zero-flux state $k_0-k_1$ has $Q_a<0$. So the Lax--Phillips margin form is not a positivity statement, and not the Weil form.
+\par \textbf{Sketch.} Zero flux ($\sum c_i=0$) makes $Q_a=-a\|f\|^2$, and $\|k_0-k_1\|^2>0$ (\texttt{energy\_pair\_pos}).
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-margin-line}
+\begin{quote}
+\textbf{In words.} On the unitary-zero line the margin form has no diagonal: for $w_j=\tfrac14+i\delta_j$ and real $c$, $Q_{1/4}\bigl(\sum c_jk_j\bigr)=\tfrac12\sum_{i,j}c_ic_j\,\dfrac{u_{ij}^2}{1+u_{ij}^2}$ with $u_{ij}=2(\delta_i-\delta_j)$. The kernel vanishes at $u=0$, so the diagonal $\sum c_j^2$ of the Weil form does not occur.
+\par \textbf{Sketch.} \texttt{margin\_eq} with $\operatorname{Re}w=\frac14$: $\frac1{w_j+\overline{w_i}}=\frac1{\frac12+iu_{ij}/2}$ and the flux $1$ minus the Poisson--Cauchy Gram.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-energy-eq-integral}
+\begin{quote}
+\textbf{In words.} Observability: the Lax--Phillips energy of a resonance state is the energy of its cusp output signal: $\|\sum c_ik_i\|^2=\int_0^\infty\bigl|\sum_ic_ie^{-\overline{w_i}u}\bigr|^2du$.
+\par \textbf{Sketch.} Expand the square and integrate $\int_0^\infty e^{-(w_j+\overline{w_i})u}du=1/(w_j+\overline{w_i})$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-logderiv-phi}
+\begin{quote}
+\textbf{In words.} The explicit formula for $\varphi'/\varphi$ in the convergent region, with $\varphi(s)=\Lambda(2s-1)/\Lambda(2s)$: for $\operatorname{Re}s>1$, $\frac{\varphi'}\varphi(s)=\psi(s-\tfrac12)-\psi(s)-2\bigl(\sum\Lambda(n)n^{1-2s}-\sum\Lambda(n)n^{-2s}\bigr)$. The archimedean part is $\psi(s-\frac12)-\psi(s)$; the $\log\pi$ terms cancel. Not proved on the line $\operatorname{Re}s=\tfrac12$.
+\par \textbf{Sketch.} Logarithmic derivative of $\Lambda=\Gamma_{\mathbb R}\zeta$ at $2s-1$ and $2s$, with the Dirichlet series of $\zeta'/\zeta$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-logderiv-phi-hassum}
+\begin{quote}
+\textbf{In words.} The same as a convergent series: for $\operatorname{Re}s>1$, $\sum_n\Lambda(n)(n-1)n^{-2s}$ has sum $\bigl(\psi(s-\tfrac12)-\psi(s)-\varphi'/\varphi(s)\bigr)/2$.
+\par \textbf{Sketch.} \texttt{logDeriv\_phi} and the summability of the von Mangoldt series.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-digamma-duplication}
+\begin{quote}
+\textbf{In words.} Legendre duplication for the digamma function: $\psi(2z)=\tfrac12\psi(z)+\tfrac12\psi(z+\tfrac12)+\log2$ for $\operatorname{Re}z>0$.
+\par \textbf{Sketch.} Logarithmic derivative of the Gamma duplication formula, for $\operatorname{Re}z>0$.
+\end{quote}
+
+\inputleannode{thm:rh-lpmargin-arch-split}
+\begin{quote}
+\textbf{In words.} The archimedean part of $-\varphi'/\varphi$ on the unitary line is the even Weil kernel plus the odd one plus $2\log2$: $2\operatorname{Re}\psi(\tfrac12+ir)-2\log\pi=k_{\rm even}(r)+k_{\rm odd}(r)+2\log 2$, where $k_{\rm even}=$ \texttt{archKernel} (for $\Gamma_{\mathbb R}(\frac12+it)$) and $k_{\rm odd}(\tau)=\operatorname{Re}\psi(\tfrac34+i\tau/2)-\log\pi$ (for $\Gamma_{\mathbb R}(\frac32+it)$). The scattering phase sees both parities.
+\par \textbf{Sketch.} \texttt{digamma\_duplication} at $z=\frac14+ir/2$.
+\end{quote}
