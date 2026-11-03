@@ -59,3 +59,4 @@
 | 2026-11-03 | horn_dissolve | Tom ("sonnet for each of them ... this will work in lean ... trust me"; the horn attack, step 2): as the (2,3,n) cone point opens into the PSL2(Z) cusp (n -> infinity), do the Laplace eigenvalues of the compact orbifolds Delta(2,3,n)\H dissolve into PSL2(Z)'s continuous spectrum and resonances: does the remainder N_n(R) - N_disc^inf(R) converge to the Gamma part plus the zeta part (1/pi) Re zeta'/zeta(1+2ir) of the scattering winding, and where do the zeta features (r near gamma/2) show up? | **positive** | none. | [2026-11-03_horn_dissolve](receipts/2026-11-03_horn_dissolve/) |
 | 2026-11-03 | horn_geodesics |  | **?** |  | [2026-11-03_horn_geodesics](receipts/2026-11-03_horn_geodesics/) |
 | 2026-11-03 | jitterbug_heegner |  | **?** |  | [2026-11-03_jitterbug_heegner](receipts/2026-11-03_jitterbug_heegner/) |
+| 2026-11-03 | screw_psi |  | **?** |  | [2026-11-03_screw_psi](receipts/2026-11-03_screw_psi/) |

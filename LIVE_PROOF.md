@@ -4237,3 +4237,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   constraint cannot hold exactly (Satake angles), Deligne gives one-prime positivity only, and the level forms are not known to converge
   to ζ's (photon_limit, link5). The agent's last exact shape: "the Krein/Levinson recursion on lag intervals … not in the repo"
   (NOTES R2) — the same tool the planner proposed independently tonight (Krein extension / screw functions / de Branges canonical systems).
+
+### 2026-11-03 (night) — Suzuki's screw function (Tom: "so do it")
+- TEST (`screw_psi`, receipt `compute/receipts/2026-11-03_screw_psi/`; intake `intake/raw/plans_2026-11-03/screw/Screw.lean`, pure trio):
+  M. Suzuki (arXiv:2206.03682, *Aspects of the screw function corresponding to the Riemann zeta function*) proves RH ⟺ Ψ(t) ≥ 0 for
+  all t (Thm 1.7) ⟺ Ψ = O(1) (Thm 1.6) ⟺ the Krein screw form G_g(t,u) = g(t−u) − g(t) − g(−u) + g(0) is ≥ 0 on mean-zero test
+  functions on every [−a, a] (Thm 1.3, our photon-free window positivity), with Ψ(t) = W(Δ_t) (Δ_t the tent) and, under RH,
+  Ψ(t) = Σ_γ (1 − cos γt)/γ²; unconditionally Ψ > 0 on [0, log 2] (Thm 4.1). Not in the repo before tonight. In our normalisation
+  Ψ(t) = ½·weilForm(eᵗ, box_{t/2}) term by term (hand check; the box is not a smooth `IsWindow`, so not yet a Lean theorem).
+  Lean: `Psi` (Suzuki's closed form with our `archKernel 0`), `Psi_zero`, `lerch_summable`, `arch_series` (the archimedean part is
+  ¼Σ(1 − e^{−2(k+¼)t})/(k+¼)²), `SuzukiCriterion` (named, cited). Numerics: Ψ ∈ [0.016, 0.069] on 0 < t ≤ 14, oscillating about
+  Σ_ρ 1/γ² ≈ 0.046 (normalisation confirmed). What it changes: the open statement is one explicit function's sign,
+  Σ_{n≤x} Λ(n)n^{−1/2} log(x/n) ≤ 4(√x + 1/√x − 2) + ½ k(0) log x + ¼(C − x^{−1/2}Φ(x^{−2},2,¼)) for every x, instead of a cone.
