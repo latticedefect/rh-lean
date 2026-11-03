@@ -24,3 +24,9 @@ with Gamma_C(s) = 2 (2 pi)^{-s} Gamma(s), the archimedean factor of a complex pl
 * Not computed: the spectral side of (2,3,n) (eigenvalue accumulation, where zeta would have to enter), the hyperbolic terms,
   and the arithmetic restriction (Hecke operators exist only for Takeuchi's finitely many n). Whether this identity is classical
   was not checked against the literature. Lean: plausible (a Riemann sum of 1/sin plus the digamma series), not attempted.
+
+## Corrections (2026-11-03, from `../../plans_2026-11-03/triangle_geometric/NOTES.md`)
+* The limit −(1/π)[Re ψ(½ + ir) + log 2π] is NOT −(1/π) Re Γ_ℂ′/Γ_ℂ(½ + ir): Γ_ℂ′/Γ_ℂ = ψ − log 2π, so the two differ by
+  (2/π) log 2π. The Lean statement (`ellipticKernel_limit`) and the numerics agree; only the verbal identification above was wrong.
+* `ellipticKernel` is twice the Selberg elliptic term (Hejhal / Iwaniec normalisation; checked by the h = 1 integral and the
+  cone-point heat constant), so in the trace formula the divergence is g(0) log n, not 2 g(0) log n.

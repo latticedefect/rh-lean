@@ -1,0 +1,24 @@
+(i) normalisation: int K_m dr  vs (m^2-1)/(6m);  half of it vs (m-1/m)/12
+  m=2: int K_m = 0.2500000000  (m^2-1)/(6m) = 0.2500000000  half = 0.1250000000  (m-1/m)/12 = 0.1250000000
+  m=3: int K_m = 0.4444444444  (m^2-1)/(6m) = 0.4444444444  half = 0.2222222222  (m-1/m)/12 = 0.2222222222
+  m=7: int K_m = 1.1428571429  (m^2-1)/(6m) = 1.1428571429  half = 0.5714285714  (m-1/m)/12 = 0.5714285714
+(ii) h = exp(-r^2/2): D_n = int h (-(r tanh pi r)/(2n) + K_n/2 - log n/(2pi)) dr
+  n=50: D_n = -0.49583243
+  n=200: D_n = -0.49556596
+  n=800: D_n = -0.49554930
+  limit  -(1/2pi) int h (Re psi(1/2+ir)+log 2pi) = -0.49554819
+(iii) cuspDiff(r) = Re psi(1+ir) - Re psi(1/2+ir) - log pi
+  cuspDiff(0) = 0.2415644753   log(4/pi) = 0.2415644753   -log pi = -1.1447298858
+  r=0.5: Re psi(1+ir)-Re psi(1/2+ir) = 0.5392210054  cuspDiff = -0.6055088804  8 r^2 * diff = 1.078442
+  r=1: Re psi(1+ir)-Re psi(1/2+ir) = 0.1464119716  cuspDiff = -0.9983179142  8 r^2 * diff = 1.171296
+  r=2: Re psi(1+ir)-Re psi(1/2+ir) = 0.0324048160  cuspDiff = -1.1123250698  8 r^2 * diff = 1.036954
+  r=5: Re psi(1+ir)-Re psi(1/2+ir) = 0.0050255230  cuspDiff = -1.1397043628  8 r^2 * diff = 1.005105
+  r=20: Re psi(1+ir)-Re psi(1/2+ir) = 0.0003125978  cuspDiff = -1.1444172881  8 r^2 * diff = 1.000313
+  r=100: Re psi(1+ir)-Re psi(1/2+ir) = 0.0000125002  cuspDiff = -1.1447173857  8 r^2 * diff = 1.000013
+  r=1000: Re psi(1+ir)-Re psi(1/2+ir) = 0.0000001250  cuspDiff = -1.1447297608  8 r^2 * diff = 1.000000
+  (1/2pi) int h cuspDiff (h = exp(-r^2/2)) = -0.25465249;  g(0) = (1/2pi) int h = 0.39894228
+(iv) Gauss representation of psi(1+ir) - psi(1/2+ir) (classical; numerical check only)
+  r=0.0: psi(1+ir)-psi(1/2+ir) = 1.386294361+0.000000000i   int_0^inf e^(-irt)/(e^(t/2)+1) dt = 1.386294361+0.000000000i
+  r=1.0: psi(1+ir)-psi(1/2+ir) = 0.146411972-0.488266470i   int_0^inf e^(-irt)/(e^(t/2)+1) dt = 0.146411972-0.488266470i
+  r=3.0: psi(1+ir)-psi(1/2+ir) = 0.014094179-0.166666626i   int_0^inf e^(-irt)/(e^(t/2)+1) dt = 0.014094179-0.166666626i
+  h = exp(-r^2/2), g(u) = e^(-u^2/2)/sqrt(2pi): (1/2pi) int h (Re psi(1+ir) - Re psi(1/2+ir)) = 0.20202866   int_0^inf g/(e^(u/2)+1) du = 0.20202866

@@ -3911,3 +3911,11 @@ never by grep (§0.3); M5 (no Mellin–Parseval re-runs).
 **Next.** (1) Finish `EllipticLimit.lean`. (2) The Pochhammer identity for `archKernel` across rungs in Lean. (3) A
 `krein_double` candidate whose contraction margin has a sign-definite expansion in complex time on the β = 2π circle (the
 Viazovska shape). (4) `dag-dot.py`: follow `Vendor/`, fix the component labels. (5) RH for curves (Bolza, Klein) — running.
+- FIX (2026-11-03, `intake/raw/plans_2026-11-03/triangle_geometric/`, pure trio; supersedes two clauses of the 11-02/03 note): the
+  (2,3,n) elliptic limit −(1/π)[Re ψ(½ + ir) + log 2π] is not −(1/π) Re Γ_ℂ′/Γ_ℂ (they differ by (2/π) log 2π), and `ellipticKernel`
+  is twice the Selberg elliptic term. New, proved: `triKernel_sub_pslKernel` (the order-2 and order-3 corners cancel exactly between
+  (2,3,n) and PSL₂(ℤ)), `triangle_geometric_limit` (∫h(tri_n − psl) − g(0) log n → −(1/2π)∫h[Re ψ(½+ir) + log 2π], for h, r·h integrable),
+  `remainder_vs_cusp_unconditional` (the difference from the cusp's local term is (1/2π)∫h·D, D = Re ψ(1+ir) − Re ψ(½+ir) − log π,
+  D(0) = log(4/π)). Hand derivation (not Lean, trace-formula conventions from memory, h(0) coefficient unverified): the Γ-part of the
+  scattering term cancels the ladder's ψ(½+ir) limit, so ζ enters the n → ∞ limit only through ζ′/ζ(1 + 2ir) in the continuous
+  spectrum. Hyperbolic terms not controlled.
