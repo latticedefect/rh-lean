@@ -4132,7 +4132,15 @@ orbits and the three axes, `fold_orbits/`). Risks stated: (2,3,n) is arithmetic 
 along the ladder); limits of eigenvalues on a line need not land on a given line.
 
 ### 2026-11-03 (this repository; compute/receipts/2026-11-03_horn_geodesics/)
-- NEG (`horn_geodesics`, branch `exp/horn-geodesics`, horn step 1, proposal registered before computing; Tom: "sonnet for each of them"): 
+- NEG (`horn_geodesics`, branch `exp/horn-geodesics`, horn step 1, proposal registered before computing; Tom: "sonnet for each of them"):
+  **the hyperbolic difference does not produce the primes.** The (2,3,n) closed-geodesic length spectra (n = 7 … 200, |tr| ≤ 200,
+  validated against Steinberg's growth series, class numbers and PSL₂(ℤ) words pushed through ρ_n) converge to PSL₂(ℤ)'s with
+  Hyp_n(g_s) − Hyp_∞(g_s) = c₂(s)/n² (slope 2.04 – 2.10, limit 0 to 1e−6); no class has a length within 1e−6 of 2 log m. Read through
+  the conditional `hypDifference_carries_primes`: σ = lim(S_n − S_∞^disc − g(0) log n) is nonlocal and the primes of ζ′/ζ(1 + 2ir)
+  come out of the accumulating spectrum, not the geodesics (registered scorecard H1 PASS, H2 FAIL at threshold, H3 PASS, H4 FAIL
+  ill-posed, H5 not borne out; V1 – V5 pass). FIX (entered 2026-11-03 night by the planner on reading the map in full: the commit
+  110caf90 left this line's text empty; the text is the receipt's own §8 line). Tom, after: "its not closed geodesics is the
+  jitterbug" — this run tested the Selberg geodesic side only, which is not his mechanism.
 ### 2026-11-03 (this repository; intake horn_v2/, golden_digamma/)
 - TEST (`horn_v2`, intake `intake/raw/plans_2026-11-03/horn_v2/HornWick.lean` + NOTES.md, pure trio under `lean_verify`, checked by
   the planner on `rh_of_door`, `Ladder.order_ladder`, `Wick.weilForm_le_cont`, `Shed.Level.hodgeQ_shed_nonpos`; Tom: "did you put in
