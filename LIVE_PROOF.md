@@ -4224,3 +4224,16 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Riemann–Roch layer gives sections only from h¹ ≥ 0 = Weil positivity. λ_n = the linear Weil functional of h_n(u) = e^{−|u|/2}L⁽¹⁾_{n−1}(|u|)
   (paper), not of `weilForm`'s compactly supported g ⋆ g̃. de Bruijn–Newman: no new Lean; Λ ≤ 1/8 is exact for the strip-contraction
   method; beating it needs H_t asymptotics (Ki–Kim–Lee); every strip bootstrap is RH-equivalent. Rule slip: a /tmp file created and removed.
+- TEST (`door_widen`, intake `intake/raw/plans_2026-11-03/door_widen/` (DoorWiden.lean, ATTEMPTS.md 22 attempts, NOTES.md), pure trio,
+  checked by the planner on `rh_of_brandt_banach`, `weilForm_eq_of_level`; door 1, the stitched widening core, with Tom's "modular
+  polynomials with the banach"): **no closure, no reduction.** Proved: the frozen comb (`weilForm_eq_of_level`: W_x = W_y on level-y
+  windows for x ≥ y, so the step is one fixed form on growing supports and has no W_{n+1} − W_n identity); prime-weight positivity
+  sets are nested intervals (`pfL_between`, `pfL_mono`: anything surviving λ ≠ 1 cannot imply the step); ground-state Poincaré form of
+  μ₁(A₀) ≥ 0 (`groundState_repr`, a restatement; slack ~e^{−12.9x}); `rh_of_margin_induction` (not a reduction: the true margin
+  satisfies it under RH); pole removal by H = ¼ − d²/dw² (`weilForm_Hop_nonneg_of_pfLevel`; the converse, every pole-free window an
+  H-image, unfinished); **Banach + modular polynomials** (`widen_core_of_brandt_banach`, `rh_of_brandt_banach`): with Q = −B_k(U g, U g)
+  on Brandt/Hecke cascade levels the positivity costs nothing (Hodge hypothesis + photon compatibility), leaving the maps U and the
+  contraction in k; with U arbitrary these are equivalent to `widen_core` (`brandt_banach_hyps_of_widen_core`); the Hecke-intertwining
+  constraint cannot hold exactly (Satake angles), Deligne gives one-prime positivity only, and the level forms are not known to converge
+  to ζ's (photon_limit, link5). The agent's last exact shape: "the Krein/Levinson recursion on lag intervals … not in the repo"
+  (NOTES R2) — the same tool the planner proposed independently tonight (Krein extension / screw functions / de Branges canonical systems).
