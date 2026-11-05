@@ -4249,3 +4249,18 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   ¼Σ(1 − e^{−2(k+¼)t})/(k+¼)²), `SuzukiCriterion` (named, cited). Numerics: Ψ ∈ [0.016, 0.069] on 0 < t ≤ 14, oscillating about
   Σ_ρ 1/γ² ≈ 0.046 (normalisation confirmed). What it changes: the open statement is one explicit function's sign,
   Σ_{n≤x} Λ(n)n^{−1/2} log(x/n) ≤ 4(√x + 1/√x − 2) + ½ k(0) log x + ¼(C − x^{−1/2}Φ(x^{−2},2,¼)) for every x, instead of a cone.
+
+### 2026-11-04 (this repository; compute/receipts/2026-11-04_horn_levinson/)
+- POS (`horn_levinson`, branch `exp/horn-levinson`, proposal registered before computing (commit ca5c4644); Tom: "gabriels horn
+  buddy..", "Levinson check first"; H96 on H95, Witten arXiv:2611.05051): **the threshold half is a constant of the cusp, and the
+  dissolving ladder obeys the Levinson integer law state by state.** On horn_dissolve's (2,3,n) eigenvalues (no new spectra), every
+  box state of the Neumann ladder sits where the regularised phase count F₀ = [W_n − W_∞] + M + (R/π)log 2 + (1/π)∫Re ψ(1+ir) is an
+  integer, F₀(r_k) = k, i.e. c₀ = ¼(1 − φ(½)) = ½: median c_k = 0.4892 → 0.4985 (n = 96 → 256); first rung c₁ = 0.5000 at n = 192,
+  256 and within 0.04 of ½ at every n ≥ 8 (not carried by the slide r₁ → 0); to 2e−4 at r ≤ 6 (n = 256); the deficit at larger r is
+  O(1/n²) (n² × deficit ≈ 1.1e3 at n = 96 … 256). With the Γ-only phase the c_k wander by 0.16 SD at every n (ζ′/ζ(1+2ir) needed state
+  by state; SD ratio 0.048). No box states in the odd sector (the cusp's would-be zero mode, the constant term, is even). Nothing about
+  positivity: `PositivityDescends`, `HornBridge` untouched; the phase is φ on Re s = ½, i.e. ζ on Re = 1.
+  **Correction to `horn_dissolve` (post hoc):** its PSL₂(ℤ) list misses the even Maass form r = 24.11235 (found by two of its three
+  Hejhal parameter sets, rejected by the consensus rule; it shows in every X_n as a persisting state, 24.1235 at n = 256, limit
+  24.112). Restored: mean S_∞ on [2, 30] is +0.002 at c₀ = ½ (+0.252 at ¼), so c₀ = ½ is decided on the PSL₂(ℤ) side as well; RMS D₂₅₆
+  on [6, 30] is 0.312 (was 0.585); "all 31 Maass eigenvalues r ≤ 30 persist" reads 32.
