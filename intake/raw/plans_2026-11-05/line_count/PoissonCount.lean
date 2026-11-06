@@ -1,3 +1,4 @@
+import Theorems.Thm_RH_ArgumentPrinciple_finite_zeros_rect
 import Mathlib.Analysis.Normed.Group.Tannery
 import Definitions.Def_RH_Thesis_Hadamard
 import Theorems.Thm_RH_Thesis_Xi_xi_conj
@@ -15,7 +16,7 @@ import Mathlib.NumberTheory.LSeries.Nonvanishing
 -- the hammer session's Poisson formula for Re ξ′/ξ (the first part of this file is a verbatim copy of
 -- intake/raw/plans_2026-11-05/hammer/XiReflect.lean's scratch original, kept so the file compiles alone).
 -- The Cauchy kernel is Mathlib's (Probability/Distributions/Cauchy), the same one OpenAI's
--- KadisonKastler/HardyPoissonProducts uses. Headline: `tendsto_poisson_count`. All pure trio, no sorry.
+-- KadisonKastler/HardyPoissonProducts uses. Headlines: `tendsto_poisson_count`, `integral_re_logDeriv_xi`, `tendsto_integral_re_logDeriv_xi`. All pure trio, no sorry.
 
 
 /-! # The zeros of ξ are symmetric with multiplicity under `ρ ↦ 1 − ρ̄` -/
@@ -896,4 +897,133 @@ theorem tendsto_poisson_count {T : ℝ} (hT : 0 < T)
     · simp [hβ, hγ]; ring
     · simp [hβ, hγ]
   · rw [if_neg (fun h => hβ h.1), if_neg hβ, mul_zero]
+
+
+/-! ## The Poisson sum is the integral of Re ξ′/ξ on a zero-free vertical segment -/
+
+/-- One Cauchy (Poisson) density integrated over `[−T, T]`. -/
+lemma integral_cauchy_term (w γ T : ℝ) :
+    ∫ τ in (-T)..T, w / (w ^ 2 + (τ - γ) ^ 2) = Real.arctan ((T - γ) / w) - Real.arctan ((-T - γ) / w) := by
+  rcases eq_or_ne w 0 with rfl | hw
+  · simp
+  have hd : ∀ τ, w ^ 2 + (τ - γ) ^ 2 ≠ 0 := fun τ => by positivity
+  have hderiv : ∀ τ ∈ Set.uIcc (-T) T,
+      HasDerivAt (fun τ => Real.arctan ((τ - γ) / w)) (w / (w ^ 2 + (τ - γ) ^ 2)) τ := by
+    intro τ _
+    have h := (((hasDerivAt_id τ).sub_const γ).div_const w).arctan
+    refine h.congr_deriv ?_
+    simp only [id]
+    field_simp
+  have hcont : Continuous fun τ : ℝ => w / (w ^ 2 + (τ - γ) ^ 2) :=
+    continuous_const.div (by fun_prop) hd
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable _ _)]
+
+lemma integral_abs_cauchy_term (w γ T : ℝ) (hT : 0 ≤ T) :
+    ∫ τ in (-T)..T, |w / (w ^ 2 + (τ - γ) ^ 2)| =
+      |Real.arctan ((T - γ) / w) - Real.arctan ((-T - γ) / w)| := by
+  have habs : ∀ τ, |w / (w ^ 2 + (τ - γ) ^ 2)| = |w| / (|w| ^ 2 + (τ - γ) ^ 2) := fun τ => by
+    rw [abs_div, sq_abs, abs_of_nonneg (by positivity : (0 : ℝ) ≤ w ^ 2 + (τ - γ) ^ 2)]
+  simp_rw [habs]
+  rw [integral_cauchy_term]
+  rcases le_or_gt 0 w with hw | hw
+  · rw [abs_of_nonneg hw, abs_of_nonneg]
+    rw [sub_nonneg, Real.arctan_le_arctan_iff]
+    exact div_le_div_of_nonneg_right (by linarith) hw
+  · rw [abs_of_neg hw, abs_of_nonpos, div_neg, div_neg, Real.arctan_neg, Real.arctan_neg]
+    · ring
+    · rw [sub_nonpos, Real.arctan_le_arctan_iff]
+      exact div_le_div_of_nonpos_of_le hw.le (by linarith)
+
+/-- **The integrated Poisson formula**: on a vertical segment `Re s = σ ∈ (½, 1)`, `|Im s| ≤ T`, free of zeros,
+`∫_{−T}^{T} Re ξ′/ξ(σ + iτ) dτ` is the sum over the zeros of their Cauchy masses `m_ρ · arcW σ T ρ`. -/
+theorem integral_re_logDeriv_xi {σ T : ℝ} (hT : 0 < T) (hσ : σ ∈ Set.Ioo (1 / 2 : ℝ) 1)
+    (hseg : ∀ τ : ℝ, τ ∈ Set.uIcc (-T) T → xi (σ + τ * I) ≠ 0) :
+    ∫ τ in (-T)..T, (logDeriv xi (σ + τ * I)).re =
+      ∑' u : XiZeros, (xiDivisor u.val : ℝ) * arcW σ T u.val := by
+  set f : XiZeros → ℝ → ℝ := fun u τ =>
+    (xiDivisor u.val : ℝ) * ((σ - u.val.re) / ((σ - u.val.re) ^ 2 + (τ - u.val.im) ^ 2))
+  have hpt : Set.EqOn (fun τ : ℝ => (logDeriv xi (σ + τ * I)).re) (fun τ => ∑' u, f u τ) (Set.uIcc (-T) T) := by
+    intro τ hτ
+    simp only [f]
+    rw [re_logDeriv_xi_poisson (hseg τ hτ)]
+    refine tsum_congr fun u => ?_
+    have hre : ((σ : ℂ) + τ * I).re = σ := by simp
+    have hn : ‖(σ : ℂ) + τ * I - u.val‖ ^ 2 = (σ - u.val.re) ^ 2 + (τ - u.val.im) ^ 2 := by
+      rw [Complex.sq_norm, Complex.normSq_apply]; simp; ring
+    rw [hre, hn]
+  rw [intervalIntegral.integral_congr hpt, intervalIntegral.integral_of_le (by linarith)]
+  have hm : ∀ u : XiZeros, (0 : ℝ) ≤ xiDivisor u.val := fun u => by
+    have := xiDivisor_pos u.2; exact_mod_cast (by omega : (0 : ℤ) ≤ xiDivisor u.val)
+  have hmeas : ∀ u, MeasureTheory.AEStronglyMeasurable (f u) (MeasureTheory.volume.restrict (Set.Ioc (-T) T)) := fun u =>
+    (by fun_prop : Measurable (f u)).aestronglyMeasurable
+  have hint : ∀ u, MeasureTheory.IntegrableOn (f u) (Set.Ioc (-T) T) := fun u => by
+    rcases eq_or_ne (σ - u.val.re) 0 with h0 | h0
+    · have : f u = fun _ => 0 := funext fun τ => by simp [f, h0]
+      rw [this]; exact MeasureTheory.integrableOn_zero
+    · have hc : Continuous (f u) := continuous_const.mul
+        (continuous_const.div (by fun_prop) fun τ => by positivity)
+      exact (hc.integrableOn_Icc).mono_set Set.Ioc_subset_Icc_self
+  have hval : ∀ u, ∫ τ in Set.Ioc (-T) T, f u τ = (xiDivisor u.val : ℝ) * arcW σ T u.val := fun u => by
+    rw [← intervalIntegral.integral_of_le (by linarith)]
+    simp only [f]
+    rw [intervalIntegral.integral_const_mul, integral_cauchy_term]; rfl
+  have hnorm : ∀ u, ∫⁻ τ in Set.Ioc (-T) T, ‖f u τ‖ₑ =
+      ENNReal.ofReal ((xiDivisor u.val : ℝ) * |arcW σ T u.val|) := fun u => by
+    rw [← MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm (hint u)]
+    congr 1
+    rw [← intervalIntegral.integral_of_le (by linarith)]
+    simp only [f, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hm u)]
+    rw [intervalIntegral.integral_const_mul, integral_abs_cauchy_term _ _ _ hT.le]; rfl
+  set C := 6 * T + Real.pi * (1 + (2 * T + 1) ^ 2)
+  have hsum : Summable fun u : XiZeros => (xiDivisor u.val : ℝ) * |arcW σ T u.val| := by
+    refine Summable.of_nonneg_of_le (fun u => mul_nonneg (hm u) (abs_nonneg _)) (fun u => ?_)
+      (xiZeros_summable_divisor_inv_sq.mul_left C)
+    have := abs_arcW_le_inv_sq hT hσ u
+    calc (xiDivisor u.val : ℝ) * |arcW σ T u.val| ≤ (xiDivisor u.val : ℝ) * (C / ‖u.val‖ ^ 2) :=
+          mul_le_mul_of_nonneg_left this (hm u)
+      _ = C * ((xiDivisor u.val : ℝ) / ‖u.val‖ ^ 2) := by ring
+  have : Countable XiZeros := xiZeros_countable
+  rw [MeasureTheory.integral_tsum hmeas ?_]
+  · exact tsum_congr hval
+  · simp_rw [hnorm]
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun u => mul_nonneg (hm u) (abs_nonneg _)) hsum]
+    exact ENNReal.ofReal_ne_top
+
+
+/-- Near the critical line the vertical segments are zero-free: only finitely many zeros lie in
+`[½, 1] × [−T, T]`, so for `σ` close enough to `½` the segment `Re s = σ`, `|Im s| ≤ T` misses all of them. -/
+lemma eventually_segment_zeroFree (T : ℝ) :
+    ∀ᶠ σ : ℝ in 𝓝[>] (1 / 2 : ℝ), ∀ τ : ℝ, τ ∈ Set.uIcc (-T) T → xi ((σ : ℂ) + τ * I) ≠ 0 := by
+  obtain ⟨t₀, ht₀⟩ := exists_line_nonzero
+  have hfin := RH.ArgumentPrinciple.finite_zeros_rect xi_differentiable ⟨_, ht₀⟩
+    ((1 / 2 : ℂ) + ((-T : ℝ) : ℂ) * I) (1 + (T : ℂ) * I)
+  set S := hfin.toFinset.filter (fun p => 1 / 2 < p.re)
+  have hS : ∀ᶠ σ : ℝ in 𝓝[>] (1 / 2 : ℝ), ∀ p ∈ S, σ < p.re := by
+    rw [Filter.eventually_all_finset]
+    intro p hp
+    have : 1 / 2 < p.re := (Finset.mem_filter.mp hp).2
+    filter_upwards [Ioo_mem_nhdsGT this] with σ hσ using hσ.2
+  filter_upwards [hS, Ioo_mem_nhdsGT (show (1 / 2 : ℝ) < 1 by norm_num)] with σ hσS hσ τ hτ hz
+  have hmem : (σ : ℂ) + τ * I ∈ S := by
+    refine Finset.mem_filter.mpr ⟨?_, by simpa using hσ.1⟩
+    rw [Set.Finite.mem_toFinset]
+    refine ⟨?_, hz⟩
+    simp only [RH.ArgumentPrinciple.rect, Complex.mem_reProdIm]
+    refine ⟨?_, ?_⟩
+    · simp only [Set.mem_uIcc]; left; constructor <;> simp <;> linarith [hσ.1, hσ.2]
+    · simpa using hτ
+  have := hσS _ hmem
+  simp at this
+
+/-- **The on-line count from ξ′/ξ, as a Poisson boundary limit.** For `T > 0` with no on-line zero at height
+exactly `±T`: `∫_{−T}^{T} Re ξ′/ξ(σ + iτ) dτ → π · #{on-line zeros, |γ| < T}` as `σ → ½⁺` (with multiplicity). -/
+theorem tendsto_integral_re_logDeriv_xi {T : ℝ} (hT : 0 < T)
+    (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) :
+    Tendsto (fun σ : ℝ => ∫ τ in (-T)..T, (logDeriv xi ((σ : ℂ) + τ * I)).re) (𝓝[>] (1 / 2))
+      (𝓝 (Real.pi * ∑' u : XiZeros,
+        if u.val.re = 1 / 2 ∧ |u.val.im| < T then (xiDivisor u.val : ℝ) else 0)) := by
+  refine (tendsto_poisson_count hT hline).congr' ?_
+  filter_upwards [eventually_segment_zeroFree T, Ioo_mem_nhdsGT (show (1 / 2 : ℝ) < 1 by norm_num)]
+    with σ hseg hσ
+  exact (integral_re_logDeriv_xi hT hσ hseg).symm
 

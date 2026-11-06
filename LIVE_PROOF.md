@@ -4295,3 +4295,14 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `N_eq_rectIntegral`: N(T) = (2πi)⁻¹∮ ξ′/ξ when the boundary avoids the zeros (the sealed argument principle);
   `N₀_unbounded`: M ≤ N₀(t_M) along Hardy's zeros (`hardySeq` from the sealed `hardy_xiLine`). What it changes: RH is now one
   count identity with both sides in Lean; the on-line side is only known to be unbounded. Next: Hardy–Littlewood (N₀(T) ≥ cT).
+- PROVED (same day, `intake/raw/plans_2026-11-05/line_count/PoissonCount.lean`, pure trio, no sorry; Tom: "Yes, build it",
+  after pointing at OpenAI's `KadisonKastler/HardyPoissonProducts.lean`): the on-line count as a Poisson boundary limit.
+  The hammer session's `re_logDeriv_xi_poisson` writes Re ξ′/ξ(σ + iτ) as Σ_ρ m_ρ (σ − β)/|s − ρ|², a Cauchy (Poisson) density per
+  zero, Mathlib's `cauchyPDFReal`, the kernel OpenAI's Poisson averages use. `integral_re_logDeriv_xi`: on a zero-free segment
+  ∫_{−T}^{T} Re ξ′/ξ(σ + iτ) dτ = Σ_ρ m_ρ [arctan((T − γ)/(σ − β)) − arctan((−T − γ)/(σ − β))] (sum/integral swap by the sealed
+  divisor-weighted summability); `tendsto_poisson_count` / `tendsto_integral_re_logDeriv_xi`: as σ → ½⁺ this tends to
+  π · #{zeros on Re s = ½ with |γ| < T} (with multiplicity, no on-line zero at |γ| = T): on-line bumps collapse to π δ_γ, and each
+  off-line pair ρ, 1 − ρ̄ cancels (`reflZ`, `xiDivisor_reflect`); Tannery for the limit, domination C·m_ρ/‖ρ‖². What it changes:
+  both counts of `riemannHypothesis_iff_count` are now integrals of ξ′/ξ — N(T) by the argument principle around the box, N₀(T) as
+  this boundary limit. Not yet done: the bridge between this count (`xiDivisor`, |γ| < T) and `LineCount.N₀` (analytic order, the
+  closed box).
