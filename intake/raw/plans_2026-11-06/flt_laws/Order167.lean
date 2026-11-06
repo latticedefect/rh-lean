@@ -5,6 +5,7 @@ import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.Tactic
 import Vendor.FLT.Definitions.Def_QuaternionAlgebra_EichlerOrder
+import Theorems.Thm_RH_Thesis_Ricci_CMOrders_isOrder_Lam1
 
 /-!
 # The order `ℤ⟨1, i, (1 + j)/2, (i + k)/2⟩` in `ℍ[ℚ, −1, −167]` (2026-11-06)
@@ -17,8 +18,11 @@ of the basis; coefficients from Sage, every identity kernel-checked), **`isOrder
 discriminant of `O` is 167, so `O` is maximal. `coords_of_integral` (with `dvd_of_sq_add_sq`, `parity4`): integral
 traces against the basis and integral norms of `x`, `x + e₂` force `x ∈ O`. `trd_nrd_int`: an element integral over `ℤ`
 has integral trace and norm (minimal polynomial over `ℚ`, Gauss's lemma `Polynomial.isIntegral_coeff_of_dvd`);
-`isIntegral_of_isOrder`: elements of an order are integral (`IsIntegral.of_mem_of_fg`). **`isMaximalOrder_O`**: `O` is a
-maximal order (FLT's `IsMaximalOrder`); `isEichlerOrder_O`: `IsEichlerOrder O 1`. Open for `Bridge167`:
+`isIntegral_of_isOrder`: elements of an order are integral (`IsIntegral.of_mem_of_fg`). `isMaximalOrder_O`: `O` is a maximal
+order (FLT's `IsMaximalOrder`). **The sealed order**: `O` is literally `RH.Thesis.Ricci.CMOrders.Lam1 41` in
+`BB 41 = ℍ[ℚ, −1, −(4·41 + 3)]` (`BB41_eq`), whose order property is the sealed `isOrder_Lam1` (so `isOrder_O` here is a
+working duplicate); **`isMaximalOrder_Lam1_41`**, `isEichlerOrder_Lam1_41` state maximality on the sealed object (by
+`isMaximalOrder_span`, transport along `−(4·41 + 3) = −167`). Open for `Bridge167`:
 `IsDefiniteRamifiedExactlyAt (−1) (−167) 167` (Mathlib has no Hilbert symbol, source grep at the pin: 0 matches; through
 the norm form), the class set `≃ Fin 15`, and FLT's `T₂` on it `= brandt167`.
 Intake (not built). Pure trio.
@@ -295,6 +299,28 @@ theorem isMaximalOrder_O : IsMaximalOrder O := by
 /-- `O` is an Eichler order of level 1. -/
 theorem isEichlerOrder_O : IsEichlerOrder O 1 :=
   ⟨O, O, isMaximalOrder_O, isMaximalOrder_O, (inf_idem O).symm, AddSubgroup.relIndex_self _⟩
+
+
+open RH.Thesis.Ricci.CMOrders in
+theorem BB41_eq : RH.Thesis.Ricci.CMOrders.BB 41 = B := by
+  show QuaternionAlgebra ℚ (-1) 0 (-(4 * ((41 : ℤ) : ℚ) + 3)) = QuaternionAlgebra ℚ (-1) 0 (-167)
+  norm_num
+
+/-- Maximality of the span of `1, i, (1 + j)/2, (i + k)/2` in `ℍ[ℚ, −1, c]` for any parameter `c = −167`. -/
+theorem isMaximalOrder_span (c : ℚ) (hc : c = -167) :
+    IsMaximalOrder (Submodule.span ℤ ({⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩, ⟨1 / 2, 0, 1 / 2, 0⟩, ⟨0, 1 / 2, 0, 1 / 2⟩} :
+      Set ℍ[ℚ, -1, c])) := by
+  subst hc; exact isMaximalOrder_O
+
+open RH.Thesis.Ricci.CMOrders in
+/-- **The sealed order `Lam1 41` (`RH.Thesis.Ricci.CMOrders`) is a maximal order** of `BB 41 = ℍ[ℚ, −1, −(4·41 + 3)]
+`= ℍ[ℚ, −1, −167]`. -/
+theorem isMaximalOrder_Lam1_41 : IsMaximalOrder (Lam1 41) :=
+  isMaximalOrder_span (-(4 * ((41 : ℤ) : ℚ) + 3)) (by norm_num)
+
+open RH.Thesis.Ricci.CMOrders in
+theorem isEichlerOrder_Lam1_41 : IsEichlerOrder (Lam1 41) 1 :=
+  ⟨Lam1 41, Lam1 41, isMaximalOrder_Lam1_41, isMaximalOrder_Lam1_41, (inf_idem _).symm, AddSubgroup.relIndex_self _⟩
 
 end RH.Order167
 

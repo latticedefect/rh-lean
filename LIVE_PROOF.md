@@ -4462,3 +4462,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   (`IsEichlerOrder O 1`, the `hS` field of `Bridge167`). Via `trd_nrd_int` (integral ⟹ integral trace and norm),
   `isIntegral_of_isOrder`, `coords_of_integral`. Open for `Bridge167`: `hdef` (ramified exactly at 167), `e` (class set
   `≃ Fin 15`), `hT2` (`T₂ = brandt167`).
+- CORRECTION + PROVED (same day; Tom: "none of this is already proved…?", "Yes, use Lam1 41"): the order was already
+  sealed: `RH.Thesis.Ricci.CMOrders.Lam1 41` (`BB 41 = ℍ[ℚ, −1, −(4·41+3)] = ℍ[ℚ, −1, −167]`, basis `1, i, (1+j)/2,
+  (i+k)/2`) with `isOrder_Lam1`; `isOrder_O` duplicated it. Maximality was not proved anywhere (searched Theorems, Vendor,
+  intake; FLT takes `IsMaximalOrder` as a hypothesis). Now **`isMaximalOrder_Lam1_41`**, `isEichlerOrder_Lam1_41` (the
+  `hS` field of `Bridge167` on the sealed Ricci-strand order), pure trio.
