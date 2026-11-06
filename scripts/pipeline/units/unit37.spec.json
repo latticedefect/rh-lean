@@ -1,0 +1,69 @@
+{
+ "unit": "unit37",
+ "why": "Tom 2026-11-06 (\"Yes, keep filing\", \"okay can we just continue please\"): unit 37 seals the tower route's intake (triage dag/triage/B1_tower.md; sorry-free, pure trio): es_tower/EsTower (canonical: FillM8's Part 0 is a verbatim copy), fill/FillM8 without that Part 0 (it imports EsTower instead: the 58 Brandt levels, the pullback lemmas, the 23 -> 67 and 167 -> 167N maps), dimension_collapse/DimensionCollapse and WLevel, connect_groups/BrandtCharpoly, hodge/Hodge, door_cascade/DoorCascade. Theorems the triage found sealed, in Mathlib or copies get no node. Namespace RH.Plans.FillM8 -> RH.FillM8.",
+ "tom": "Tom 2026-11-06: 'Yes, keep filing', 'okay can we just continue please'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov02.EsTower",
+   "file": "plans_2026-11-02/es_tower/EsTower.lean",
+   "why": "the Eichler-Shimura tower data and its Ramanujan, Hodge and pencil lemmas"
+  },
+  {
+   "module": "Plans.Nov03.FillM8",
+   "file": "plans_2026-11-03/fill/FillM8.lean",
+   "spans": [
+    [
+     1,
+     21
+    ],
+    [
+     967,
+     2762
+    ]
+   ],
+   "preamble": "import Plans.Nov02.EsTower\n",
+   "why": "FillM8 Parts 1-6 (Part 0, lines 22-966, is a verbatim copy of es_tower/EsTower.lean, imported instead)"
+  },
+  {
+   "module": "Plans.Nov05.DimensionCollapse",
+   "file": "plans_2026-11-05/dimension_collapse/DimensionCollapse.lean",
+   "why": "the lattice ladder as one chain: rh_iff_e8Lines, rh_iff_d4Lines, d2Lines_iff"
+  },
+  {
+   "module": "Plans.Nov05.WLevel",
+   "file": "plans_2026-11-05/dimension_collapse/WLevel.lean",
+   "why": "weight-k cascade levels, the E8 and D16 rungs, and the Hecke-weight negatives"
+  },
+  {
+   "module": "Plans.Nov01.BrandtCharpoly",
+   "file": "plans_2026-11-01/connect_groups/BrandtCharpoly.lean",
+   "why": "Brandt characteristic polynomial factors"
+  },
+  {
+   "module": "Plans.Nov01.Hodge",
+   "file": "plans_2026-11-01/hodge/Hodge.lean",
+   "why": "Hodge-form equivalences"
+  },
+  {
+   "module": "Plans.Nov03.DoorCascade",
+   "file": "plans_2026-11-03/door_cascade/DoorCascade.lean",
+   "why": "the cascade door's strip-level pieces"
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.FillM8": "RH.FillM8"
+ },
+ "bundle_prefix": "Def_RH_Tower_",
+ "triage": [
+  "dag/triage/B1_tower.tsv"
+ ],
+ "chapter": "c40_unit37_tower",
+ "title": "Unit 37: the tower route's intake (2026-11-06)",
+ "intro": "From intake/raw es\\_tower, fill/FillM8, dimension\\_collapse, connect\\_groups, hodge, door\\_cascade (Tom: ``Yes, keep filing''). Triage: dag/triage/B1\\_tower.md. FillM8's levels and maps are kernel-checked certificates of Sage data, not proofs that the integers are Brandt modules.",
+ "review": [
+  "dag/triage/docstrings_u37_fillm8.tsv",
+  "dag/triage/docstrings_u37_rest.tsv",
+  "dag/triage/docstrings_u37_estower.tsv"
+ ]
+}

@@ -1,0 +1,23 @@
+-- GENERATED statement from intake/raw/plans_2026-11-03/fill/FillM8.lean@b1c6344f (lines 1-21, 967-2762; commit b1c6344f, FillM8 Parts 1-6 (Part 0, lines 22-966, is a verbatim copy of es_tower/EsTower.lean, imported instead)) :: RH.Plans.FillM8.good241
+-- (intake copy intake/raw/plans_2026-11-03/fill/FillM8.lean; laid out at the pin as module Plans.Nov03.FillM8 = config preamble + lines 1-21, 967-2762 of the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit37 (Stage 2 spans; namespaces `RH.Plans.FillM8` -> `RH.FillM8`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_FillM8_good241
+import Definitions.Def_RH_Tower_FillM8
+import Mathlib.LinearAlgebra.Matrix.Defs
+
+namespace RH.FillM8
+
+section
+open scoped RealInnerProductSpace
+open Matrix RH.EsTower RH.CascadeBridge RH.WeilCS
+
+/-- The integer data `c241` satisfies `BrandtCert.Good 241`: `n = ssCount 241`, `2 * sum mass = 241 - 1`, positive masses, nonnegative entries, every row of `B` sums to 3, `mass i * B i j = mass j * B j i`, and `fr` is an involution preserving `mass` and `B`; checked by `decide +kernel`. Proof path: door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — kernel-decided Brandt data at q=241 (dimension = ssCount, Eichler mass formula, nonneg, row sums 3, mass-self-adjoint, Fricke involution/isometry) -/
+@[blueprint "thm:rh-fillm8-good241"]
+theorem good241 : c241.Good 241 := by p2m_exact_reverting @P2MW.S_RH_FillM8_good241.solution
+
+end
+
+end RH.FillM8

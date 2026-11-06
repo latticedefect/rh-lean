@@ -1,0 +1,29 @@
+-- GENERATED statement from intake/raw/plans_2026-11-03/fill/FillM8.lean@b1c6344f (lines 1-21, 967-2762; commit b1c6344f, FillM8 Parts 1-6 (Part 0, lines 22-966, is a verbatim copy of es_tower/EsTower.lean, imported instead)) :: RH.Plans.FillM8.qform_ldl_nonneg
+-- (intake copy intake/raw/plans_2026-11-03/fill/FillM8.lean; laid out at the pin as module Plans.Nov03.FillM8 = config preamble + lines 1-21, 967-2762 of the copy).
+-- Generator: scripts/pipeline/stubs_plan.py --units unit37 (Stage 2 spans; namespaces `RH.Plans.FillM8` -> `RH.FillM8`).
+-- Do not edit; frozen at Gate A.
+import Architect
+import P2M.Util
+import Solutions.S_RH_FillM8_qform_ldl_nonneg
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Fintype.Defs
+import Mathlib.Data.Matrix.Diagonal
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Real.Basic
+import Mathlib.LinearAlgebra.Matrix.Defs
+
+namespace RH.FillM8
+
+section
+open scoped RealInnerProductSpace
+open Matrix
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- A quadratic form of shape L D Lᵀ with nonnegative diagonal D is nonnegative. Proof path: ramanujan chain / door RH.CascadeBridge.rh_of_cascadeBridge [A: a CascadeLevel (field L)] — L D L^T form with D>=0 is nonnegative -/
+@[blueprint "thm:rh-fillm8-qform-ldl-nonneg"]
+theorem qform_ldl_nonneg (L : Matrix n n ℝ) (D : n → ℝ) (hD : ∀ i, 0 ≤ D i) (v : n → ℝ) :
+    0 ≤ v ⬝ᵥ ((L * diagonal D * Lᵀ) *ᵥ v) := by p2m_exact_reverting @P2MW.S_RH_FillM8_qform_ldl_nonneg.solution
+
+end
+
+end RH.FillM8

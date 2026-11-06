@@ -1219,6 +1219,7 @@ import Vendor.FLT.Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dede
 import Vendor.Nov01.Andreief
 import Vendor.Nov01.BanachWiden
 import Vendor.Nov01.Brandt167Isogeny
+import Vendor.Nov01.BrandtCharpoly
 import Vendor.Nov01.Bridge167
 import Vendor.Nov01.CCFill
 import Vendor.Nov01.CMFrobFixed
@@ -1234,6 +1235,7 @@ import Vendor.Nov01.GoldenFive
 import Vendor.Nov01.GraphCasimir
 import Vendor.Nov01.Hadamard
 import Vendor.Nov01.HasseDerivatives
+import Vendor.Nov01.Hodge
 import Vendor.Nov01.IharaZeros
 import Vendor.Nov01.LevelInvolution
 import Vendor.Nov01.MoebiusDoor
@@ -1305,6 +1307,7 @@ import Vendor.Nov02.DLadderLow
 import Vendor.Nov02.DigammaQuarter
 import Vendor.Nov02.E8Absorption
 import Vendor.Nov02.E8Hodge
+import Vendor.Nov02.EsTower
 import Vendor.Nov02.GhostDigamma
 import Vendor.Nov02.HodgeRealisation
 import Vendor.Nov02.Hum167
@@ -1312,6 +1315,9 @@ import Vendor.Nov02.LPMargin
 import Vendor.Nov02.LaxMilgram
 import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
+import Vendor.Nov03.DoorCascade
+import Vendor.Nov03.FillM8
+import Vendor.Nov05.DimensionCollapse
 import Vendor.Nov05.Hammer.GalerkinStep
 import Vendor.Nov05.Hammer.ResonanceStrip
 import Vendor.Nov05.Hammer.StripCS
@@ -1322,6 +1328,7 @@ import Vendor.Nov05.Hammer.WidenTwo
 import Vendor.Nov05.Hammer.WidenTwoQ
 import Vendor.Nov05.Hammer.WidenTwoTail
 import Vendor.Nov05.Hardy
+import Vendor.Nov05.WLevel
 import Vendor.Nov06.ClassWeight
 import Vendor.Nov06.CosetConditions
 import Vendor.Nov06.FibreMass

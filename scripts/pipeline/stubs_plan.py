@@ -305,17 +305,23 @@ for v in C['nodes']:
     t,cs=text(m,f,f['valStart']['offset'])
     assert not ({c for c in cs if c in NODES and c!=n}),('stub cites a node theorem',n)
     lab=LAB.get(v['rh'],'thm:'+re.sub(r'[^a-z0-9]+','-',v['rh'].lower().replace('rh.thesis.','thesis-')).strip('-'))
+    # unit 37: `include h in` / `omit h in` / `open X in` / `set_option o v in` written ABOVE the docstring is outside the
+    # declaration's Stage 2 span: carry those lines (they change the statement: an included variable is a hypothesis)
+    _pre=TXT[m][:f['declStart']['offset']].decode('utf-8').split('\n')[:-1]; _lead=[]
+    while _pre and re.match(r'^(include|omit|open|set_option) [^\n]* in\s*$',_pre[-1]): _lead.insert(0,_pre.pop())
+    if _lead: t='\n'.join(_lead)+'\n'+t
     DOC=C.get('docstrings',{}).get(n)   # unit 36 (Tom: "making sure the docstrings aren't poisoned"): a reviewed docstring replaces the source's
     if f['docstring'] and DOC is not None:
         k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
-        t=f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):].lstrip('\n')
+        ds=f['docstring']['start']['offset']-f['declStart']['offset']   # text between the declaration start and its docstring (`include h in`): kept
+        t=''.join(l+'\n' for l in _lead)+bt[:ds].decode('utf-8')+f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):].lstrip('\n')
     elif f['docstring']:
         k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
-        t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
+        t=''.join(l+'\n' for l in _lead)+bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
     elif DOC is not None:   # after any leading `open ... in` / `set_option ... in` lines: a docstring must sit on the declaration
-        pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+t[len(pre):]
+        pre=re.match(r'((?:(?:open|set_option|include|omit) [^\n]* in\n)*)',t).group(1); t=pre+f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+t[len(pre):]
     elif SCOPED and DOC is None:   # unit 17: after any leading `open ... in` / `set_option ... in` lines; merged into an existing attribute list
-        pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'@[blueprint "{lab}"]\n'+t[len(pre):]
+        pre=re.match(r'((?:(?:open|set_option|include|omit) [^\n]* in\n)*)',t).group(1); t=pre+f'@[blueprint "{lab}"]\n'+t[len(pre):]
     elif DOC is None: t=f'@[blueprint "{lab}"]\n'+t
     if SCOPED: t=re.sub(r'@\[blueprint ("[^"]*")\]\s*@\[',r'@[blueprint \1, ',t,count=1)
     assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
