@@ -116,6 +116,7 @@ for b, v in CFG.get('external_bundles', {}).items():
 
 def nsren_text(t):
     for o, n in NSREN.items():
+        t = t.replace('_root_.' + o + '.', '_root_.' + n + '.')   # unit 37: `def _root_.RH.Plans.X.f` is renamed with its namespace
         t = re.sub(r'(?<![\w.])' + re.escape(o) + r'(?=[.\s]|$)', n, t)
     return t
 
@@ -144,7 +145,13 @@ def scrub_comments(t):
         i += 1
     return ''.join(out)
 
-def vendor_names(t): return TOK.sub(lambda m: m.group(1) + '_vendored', t)
+MIDX = {c['module']: i for i, c in enumerate(MODS)}
+def vendor_names(t, M=None):   # unit 37: only names of nodes in module M or earlier (the ones M can see) are renamed in M
+    if M is None: return TOK.sub(lambda m: m.group(1) + '_vendored', t)
+    sh = sorted({n['rh'].rsplit('.', 1)[1] for n in CFG['nodes'] if MIDX.get(n.get('module'), 0) <= MIDX[M]}, key=len, reverse=True)
+    if not sh: return t
+    tok = re.compile(r"(?<![\w'])(" + '|'.join(map(re.escape, sh)) + r")(?![\w'])")
+    return tok.sub(lambda m: m.group(1) + '_vendored', t)
 
 written = []; MOVED_TO = {}   # (module, source name) -> vendored module of a later wave
 for c in MODS:
@@ -214,7 +221,7 @@ for c in MODS:
             while '-/' not in lines[j]: j += 1
             lead += lines[i:j + 1]; i = j + 1
         else: break
-    body = scrub_comments(vendor_names(nsren_text('\n'.join(lead + lines[i:]))))
+    body = scrub_comments(vendor_names(nsren_text('\n'.join(lead + lines[i:])), M))
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]
     imps += [f'import Definitions.{b}' for b in sorted(used_bundles)]
     # unit 35: theorems of an EARLIER unit (config `imported_nodes`, {name: Theorems module}) are used here under their frozen

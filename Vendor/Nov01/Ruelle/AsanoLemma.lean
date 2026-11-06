@@ -14,7 +14,7 @@ finds no Asano/multi-affine-polydisc lemma anywhere in Mathlib or in the sibling
 corpora (`ClassicalRH/`, `RiemannHypothesis/`, `PrimeNumberTheoremAnd/`). Every
 hit is either this file itself or a docstring in `NSpin.lean`, `Close.lean`,
 `Full.lean`, `NSpinFull.lean` pointing back at the same gap recorded in
-`NSpinFull.ruelle_core_vendored`'s docstring, or the unrelated `FlankStep.lean` /
+`NSpinFull.ruelle_core`'s docstring, or the unrelated `FlankStep.lean` /
 `TheClose.lean` Weil-form flank step which explicitly records its own
 "no Schur-complement / Asano-step / flank-domination lemma" finding. The
 lemma below (`asano_general_vendored`) is therefore built from scratch, standing only

@@ -61,7 +61,9 @@ def text(m,f,end):   # declaration text [declStart, end) with qualified referenc
         t=b[a:z].decode('utf-8'); nt=t if t in NS else nsren(t)   # unit 11: a reference spelled exactly as a renamed namespace is a constant: kept
         if nt!=t: ed[(a-s,z-s)]=nt.encode()
     for (a,z),rp in sorted(ed.items(),reverse=True): seg=seg[:a]+rp+seg[z:]
-    return seg.decode('utf-8'),cs
+    s=seg.decode('utf-8')
+    for o,n in NS.items(): s=s.replace('_root_.'+o+'.','_root_.'+n+'.')   # unit 37: `def _root_.RH.Plans.X.f` keeps up with its namespace
+    return s,cs
 SCOPED=bool(C.get('scoped_context'))   # unit 17 (config `scoped_context`): sources with nested namespaces and many closed sections
 def scoped_context(m,upto):   # unit 17: the namespaces and sections still open at `upto` (nesting-aware), and the open / variable
     # (with its indented continuation lines) / universe lines of those open scopes only, in order; `... in` prefixes skipped

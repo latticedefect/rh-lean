@@ -24,12 +24,20 @@ def sh(*a, **k):
     if r.returncode != 0: sys.exit(f'FAILED: {" ".join(a)}\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
     return r.stdout
 def commit(f): return sh('git', 'log', '-1', '--format=%h', '--', os.path.join(SR, f)).strip()
+class _T(dict):   # theorem name -> triage row; a name in two files (a pasted copy) is told apart by file: T.get(name, file=...)
+    def get(self, k, d=None, file=None):
+        rows = dict.get(self, k)
+        if not rows: return d
+        if file:
+            for r in rows:
+                if file.endswith(r[0]) or r[0].endswith(file): return r
+        return rows[0]
 def triage():
-    T = {}
+    T = _T()
     for p in SPEC.get('triage', []):
         for l in open(os.path.join(REPO, p), encoding='utf-8'):
             c = l.rstrip('\n').split('\t')
-            if len(c) >= 3 and c[0] != 'file': T[c[1]] = c
+            if len(c) >= 3 and c[0] != 'file': T.setdefault(c[1], []).append(c)
     return T
 DROP = tuple(SPEC.get('drop', ['IN_DAG', 'IN_MATHLIB', 'COPY']))
 def review():   # spec `review`: the docstring review (Tom: "making sure the docstrings aren't poisoned"), keyed by SOURCE name
@@ -91,7 +99,7 @@ def config(bundle):
             t = re.match(r'^(?:@\[[^\]]*\]\s*)?(?:theorem|lemma) (\S+)', ln)
             if t:
                 full = '.'.join([x for x in st if x] + [t.group(1)])
-                v = T.get(full, [None, None, ''])[2]
+                v = T.get(full, [None, None, ''], file=f['file'])[2]
                 if full in absorbed: continue
                 if v.startswith(DROP): dropped.append((full, v)); continue
                 if RUN and full not in RUN: continue   # a `theorem` line inside a comment: Lean's declaration graph decides
@@ -185,7 +193,7 @@ elif STEP == 'record':
         lab = re.search(r'@\[blueprint "([^"]+)"', th).group(1); labs[n['rh']] = lab
         sig = re.search(r'^(?:theorem|lemma) \S+(.*?):= by p2m_exact_reverting', th, re.S | re.M).group(1)
         sig = ' '.join(sig.split()).replace('`', "'")
-        role = T.get(n['src'], [''] * 6); rv = review().get(n['src'], {})
+        role = T.get(n['src'], [''] * 6, file=MOD[n['module']]['file']); rv = review().get(n['src'], {})
         words = ((' ' + rv['words']) if rv.get('words') else '') + (f" Route: {role[4]}; {role[5]}." if len(role) > 5 and role[4] else '')
         nodes.append(f"  - id: {nid}\n    name: {n['rh']}\n    tier: Theorem\n    statement: >-\n      Lean statement: `{sig}`.{q(words) if False else words}\n"
                      f"    source: \"{q(m['plan'])} {q(m['section'])} :: {q(n['src'])} @ {m['plan_commit']} (intake copy {q(m['plan'])}; {U})\"\n    receipts: []\n    blueprint: {lab}\n")

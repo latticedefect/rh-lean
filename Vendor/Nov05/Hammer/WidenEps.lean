@@ -25,7 +25,7 @@ lemma abs_primeCos_le_vendored (lam y τ : ℝ) :
   exact mul_le_of_le_one_right h0 (Real.abs_cos_le_one _)
 
 /-- **The dilation no-go is an ε = 0 knife edge.** For every `ε > 0` and every stretch `λ ≥ 1`, the stretched kernel
-eventually dominates `(1 − ε)` times the original one: the obstruction `kernel_ineq_not_eventually_lam_vendored` (a constant
+eventually dominates `(1 − ε)` times the original one: the obstruction `kernel_ineq_not_eventually_lam` (a constant
 `−log λ/2` against a mean-zero cosine sum) disappears as soon as a fraction `ε` of the level-`x` kernel, which grows like
 `log τ`, is spent. -/
 theorem kernel_ineq_eventually_eps_vendored {lam x y ε : ℝ} (hl : 1 ≤ lam) (hε : 0 < ε) (hε1 : ε ≤ 1) :
@@ -79,7 +79,7 @@ theorem kernel_ineq_eventually_eps_vendored {lam x y ε : ℝ} (hl : 1 ≤ lam) 
 /-- **The other end: at `τ = 0` no constant works.** If the level-`(n+1)` comb has a new prime power (`Λ(n+1) > 0`), the
 pointwise comparison `(1 − ε) K_n(0) ≤ K^λ_{n+1}(0)` fails for every `ε ≥ 0`, at every stretch `λ`: `K_n(0) < 0`, so
 shrinking it only raises it, and the new orbit lowers the stretched kernel by `2Λ(n+1)/√(n+1)`. With
-`kernel_ineq_not_eventually_lam_vendored` (ε = 0 at τ → ∞) and `kernel_ineq_eventually_eps_vendored` (ε > 0 is fine at τ → ∞) this pins the
+`kernel_ineq_not_eventually_lam` (ε = 0 at τ → ∞) and `kernel_ineq_eventually_eps_vendored` (ε > 0 is fine at τ → ∞) this pins the
 pointwise dilation comparison dead at τ = 0 for every constant; only window-invisible frequencies (a level-`n` magic term)
 can repair it there. -/
 theorem kernel_ineq_fails_at_zero_vendored {lam ε : ℝ} (n : ℕ) (hε : 0 ≤ ε)
