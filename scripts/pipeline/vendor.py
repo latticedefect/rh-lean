@@ -205,11 +205,16 @@ for c in MODS:
     for s, e in sorted(cut, reverse=True):
         t = t[:s] + b'\n' + t[e:]
     txt = t.decode('utf-8')
-    lines = txt.split('\n'); imps = []; i = 0
-    while i < len(lines) and (lines[i].startswith('import ') or not lines[i].strip()):
-        if lines[i].startswith('import '): imps.append(lines[i])
-        i += 1
-    body = scrub_comments(vendor_names(nsren_text('\n'.join(lines[i:]))))
+    lines = txt.split('\n'); imps = []; i = 0; lead = []
+    while i < len(lines):   # unit 34: a leading `/- ... -/` block (a copyright header) before the imports is kept, in the body
+        if lines[i].startswith('import '): imps.append(lines[i]); i += 1
+        elif not lines[i].strip(): i += 1
+        elif lines[i].lstrip().startswith('/-') and not lines[i].lstrip().startswith('/-!'):
+            j = i
+            while '-/' not in lines[j]: j += 1
+            lead += lines[i:j + 1]; i = j + 1
+        else: break
+    body = scrub_comments(vendor_names(nsren_text('\n'.join(lead + lines[i:]))))
     imps = [re.sub(r'^import Plans\.', 'import Vendor.', x).split(' --')[0].rstrip() for x in imps]
     imps += [f'import Definitions.{b}' for b in sorted(used_bundles)]
     imps += [f'import {m}' for m in (vd or {}).get('imports', [])]

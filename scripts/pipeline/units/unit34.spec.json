@@ -1,0 +1,49 @@
+{
+ "unit": "unit34",
+ "why": "Tom 2026-11-06 (\"ruelle hasn't been brought in I thought I proved it\", \"why aren't you putting the routes in the dag\"): unit 34 seals the Ruelle / Lee-Yang core proved in intake/raw/plans_2026-11-01/ruelle (sorry-free, pure trio, triage dag/triage/B7_ruelle_leeyang.md): the Lee-Yang circle theorem for every finite ferromagnet (ruelle_core, lee_yang_n_spin_ferromagnetic) and its 167 instance. Theorems the triage found already sealed (RH.WeilParity.*) or in Mathlib get no node; they stay in the vendored modules as helpers. Namespace ClassicalRH.LeeYang -> RH.Ruelle, ClassicalRH.BrandtData -> RH.Ruelle.BrandtData.",
+ "tom": "Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'",
+ "source_root": "intake/raw/plans_2026-11-01",
+ "files": [
+  {
+   "module": "Plans.Nov01.Ruelle.Proof",
+   "file": "ruelle/Proof.lean",
+   "why": "Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Full",
+   "file": "ruelle/Full.lean",
+   "why": "the edge step of the n-spin induction"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.AsanoLemma",
+   "file": "ruelle/AsanoLemma.lean",
+   "why": "Asano contraction in general"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.NSpinFull",
+   "file": "ruelle/NSpinFull.lean",
+   "why": "ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.BrandtData",
+   "file": "ruelle/BrandtData.lean",
+   "why": "the level-167 Brandt data"
+  },
+  {
+   "module": "Plans.Nov01.Ruelle.Brandt167",
+   "file": "ruelle/Brandt167.lean",
+   "why": "Lee-Yang on the Brandt 167 graph"
+  }
+ ],
+ "namespace_renames": {
+  "ClassicalRH.LeeYang": "RH.Ruelle",
+  "ClassicalRH.BrandtData": "RH.Ruelle.BrandtData"
+ },
+ "triage": [
+  "dag/triage/B7_ruelle_leeyang.tsv"
+ ],
+ "chapter": "c37_unit34_ruelle",
+ "title": "Unit 34: Ruelle and Lee--Yang (2026-11-06)",
+ "intro": "From intake/raw/plans\\_2026-11-01/ruelle (Tom: ``ruelle hasn't been brought in I thought I proved it''). The Lee--Yang circle theorem for every finite ferromagnet and its level-167 instance; standard axioms only. Triage: dag/triage/B7\\_ruelle\\_leeyang.md.",
+ "bundle_prefix": "Def_RH_Ruelle_"
+}

@@ -8973,3 +8973,251 @@ transfers:
     node: def:Def_RH_MaximalLam1
     stage: verified
     note: "unit 33 Def bundle (Tom 2026-11-06: 'Yes, file it', 'file everything please', 'FIX IT'); cut verbatim from the laid-out module by scripts/pipeline/stubs_plan.py --units unit33 (Stage 2 spans); removed from Vendor.Nov06.MaximalLam1 by vendor.py, which imports the bundle instead; builds at 0df444a"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.base_case_nonvanishing"
+    node: RH_Ruelle_Proof_base_case_nonvanishing
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.base_case_nonvanishing_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.no_zeros_outside_of_no_zeros_inside"
+    node: RH_Ruelle_Proof_no_zeros_outside_of_no_zeros_inside
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.no_zeros_outside_of_no_zeros_inside_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.zeros_on_unit_circle"
+    node: RH_Ruelle_Proof_zeros_on_unit_circle
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.zeros_on_unit_circle_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.blaschke_norm_eq_on_circle"
+    node: RH_Ruelle_Proof_blaschke_norm_eq_on_circle
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.blaschke_norm_eq_on_circle_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.normSq_le_one_of_norm_le_one"
+    node: RH_Ruelle_Proof_normSq_le_one_of_norm_le_one
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.normSq_le_one_of_norm_le_one_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.lee_yang_two_spins"
+    node: RH_Ruelle_Proof_lee_yang_two_spins
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.lee_yang_two_spins_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.lee_yang_circle_two_spins"
+    node: RH_Ruelle_Proof_lee_yang_circle_two_spins
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.lee_yang_circle_two_spins_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.norm_mul_lt_one"
+    node: RH_Ruelle_Proof_norm_mul_lt_one
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.norm_mul_lt_one_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.blaschke_real"
+    node: RH_Ruelle_Proof_blaschke_real
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.blaschke_real_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.lee_yang_three_spins_real"
+    node: RH_Ruelle_Proof_lee_yang_three_spins_real
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.lee_yang_three_spins_real_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.uncoupled_nonvanishing"
+    node: RH_Ruelle_Proof_uncoupled_nonvanishing
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Proof.uncoupled_nonvanishing_vendored`, compiled once in module Vendor.Nov01.Ruelle.Proof; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Full.lean@3fa75e06 (whole file; commit 3fa75e06, the edge step of the n-spin induction) (intake copy intake/raw/plans_2026-11-01/ruelle/Full.lean) :: ClassicalRH.LeeYang.Full.single_edge_nonvanishing"
+    node: RH_Ruelle_Full_single_edge_nonvanishing
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Full.single_edge_nonvanishing_vendored`, compiled once in module Vendor.Nov01.Ruelle.Full; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Full.lean@3fa75e06 (whole file; commit 3fa75e06, the edge step of the n-spin induction) (intake copy intake/raw/plans_2026-11-01/ruelle/Full.lean) :: ClassicalRH.LeeYang.Full.uncoupled_base"
+    node: RH_Ruelle_Full_uncoupled_base
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Full.uncoupled_base_vendored`, compiled once in module Vendor.Nov01.Ruelle.Full; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Full.lean@3fa75e06 (whole file; commit 3fa75e06, the edge step of the n-spin induction) (intake copy intake/raw/plans_2026-11-01/ruelle/Full.lean) :: ClassicalRH.LeeYang.Full.brandt_ising_nonvanishing_real"
+    node: RH_Ruelle_Full_brandt_ising_nonvanishing_real
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Full.brandt_ising_nonvanishing_real_vendored`, compiled once in module Vendor.Nov01.Ruelle.Full; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean@3fa75e06 (whole file; commit 3fa75e06, Asano contraction in general) (intake copy intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean) :: ClassicalRH.LeeYang.AsanoLemma.exists_unit_aligning"
+    node: RH_Ruelle_AsanoLemma_exists_unit_aligning
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.AsanoLemma.exists_unit_aligning_vendored`, compiled once in module Vendor.Nov01.Ruelle.AsanoLemma; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean@3fa75e06 (whole file; commit 3fa75e06, Asano contraction in general) (intake copy intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean) :: ClassicalRH.LeeYang.AsanoLemma.asano_general"
+    node: RH_Ruelle_AsanoLemma_asano_general
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.AsanoLemma.asano_general_vendored`, compiled once in module Vendor.Nov01.Ruelle.AsanoLemma; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean@3fa75e06 (whole file; commit 3fa75e06, Asano contraction in general) (intake copy intake/raw/plans_2026-11-01/ruelle/AsanoLemma.lean) :: ClassicalRH.LeeYang.AsanoLemma.biaffine_split"
+    node: RH_Ruelle_AsanoLemma_biaffine_split
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.AsanoLemma.biaffine_split_vendored`, compiled once in module Vendor.Nov01.Ruelle.AsanoLemma; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ising_weight_pos"
+    node: RH_Ruelle_NSpinFull_ising_weight_pos
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ising_weight_pos_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ising_weight_le_one"
+    node: RH_Ruelle_NSpinFull_ising_weight_le_one
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ising_weight_le_one_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ising_weight_empty"
+    node: RH_Ruelle_NSpinFull_ising_weight_empty
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ising_weight_empty_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingZ_zero"
+    node: RH_Ruelle_NSpinFull_isingZ_zero
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingZ_zero_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingZ_eq_sum"
+    node: RH_Ruelle_NSpinFull_isingZ_eq_sum
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingZ_eq_sum_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.updateEdge_symm"
+    node: RH_Ruelle_NSpinFull_updateEdge_symm
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.updateEdge_symm_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.updateEdge_nonneg"
+    node: RH_Ruelle_NSpinFull_updateEdge_nonneg
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.updateEdge_nonneg_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.updateEdge_comm"
+    node: RH_Ruelle_NSpinFull_updateEdge_comm
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.updateEdge_comm_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.updateEdge_updateEdge_cancel"
+    node: RH_Ruelle_NSpinFull_updateEdge_updateEdge_cancel
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.updateEdge_updateEdge_cancel_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_ne"
+    node: RH_Ruelle_NSpinFull_isingWeight_updateEdge_ne
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingWeight_updateEdge_ne_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_ij"
+    node: RH_Ruelle_NSpinFull_isingWeight_updateEdge_ij
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingWeight_updateEdge_ij_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_io"
+    node: RH_Ruelle_NSpinFull_isingWeight_updateEdge_io
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingWeight_updateEdge_io_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingWeight_updateEdge_oj"
+    node: RH_Ruelle_NSpinFull_isingWeight_updateEdge_oj
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.isingWeight_updateEdge_oj_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.edge_step"
+    node: RH_Ruelle_NSpinFull_edge_step
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.edge_step_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ruelle_core_aux"
+    node: RH_Ruelle_NSpinFull_ruelle_core_aux
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ruelle_core_aux_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ruelle_core"
+    node: RH_Ruelle_NSpinFull_ruelle_core
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ruelle_core_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.ruelle_asano_factorization"
+    node: RH_Ruelle_NSpinFull_ruelle_asano_factorization
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.ruelle_asano_factorization_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.lee_yang_n_spin_ferromagnetic"
+    node: RH_Ruelle_NSpinFull_lee_yang_n_spin_ferromagnetic
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.lee_yang_at_level_167"
+    node: RH_Ruelle_NSpinFull_lee_yang_at_level_167
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.NSpinFull.lee_yang_at_level_167_vendored`, compiled once in module Vendor.Nov01.Ruelle.NSpinFull; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.B167_threeRegular"
+    node: RH_Ruelle_BrandtData_B167_threeRegular
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.BrandtData.B167_threeRegular_vendored`, compiled once in module Vendor.Nov01.Ruelle.BrandtData; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.orbitA_kernel_ne_zero"
+    node: RH_Ruelle_BrandtData_orbitA_kernel_ne_zero
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.BrandtData.orbitA_kernel_ne_zero_vendored`, compiled once in module Vendor.Nov01.Ruelle.BrandtData; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.orbitA_divisibility"
+    node: RH_Ruelle_BrandtData_orbitA_divisibility
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.BrandtData.orbitA_divisibility_vendored`, compiled once in module Vendor.Nov01.Ruelle.BrandtData; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.B167_eichler_relation"
+    node: RH_Ruelle_BrandtData_B167_eichler_relation
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.BrandtData.B167_eichler_relation_vendored`, compiled once in module Vendor.Nov01.Ruelle.BrandtData; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.eichlerWeights_pos"
+    node: RH_Ruelle_BrandtData_eichlerWeights_pos
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.BrandtData.eichlerWeights_pos_vendored`, compiled once in module Vendor.Nov01.Ruelle.BrandtData; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.B167_pair_sum_range"
+    node: RH_Ruelle_Brandt167_B167_pair_sum_range
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.B167_pair_sum_range_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.J167_symm"
+    node: RH_Ruelle_Brandt167_J167_symm
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.J167_symm_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.J167_nonneg"
+    node: RH_Ruelle_Brandt167_J167_nonneg
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.J167_nonneg_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.J167_le_one"
+    node: RH_Ruelle_Brandt167_J167_le_one
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.J167_le_one_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.lee_yang_brandt167"
+    node: RH_Ruelle_Brandt167_lee_yang_brandt167
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.lee_yang_brandt167_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.isingZ_diag_eq_sum"
+    node: RH_Ruelle_Brandt167_isingZ_diag_eq_sum
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.isingZ_diag_eq_sum_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.isingWeight_compl"
+    node: RH_Ruelle_Brandt167_isingWeight_compl
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.isingWeight_compl_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.isingZ_diag_self_inversive"
+    node: RH_Ruelle_Brandt167_isingZ_diag_self_inversive
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.isingZ_diag_self_inversive_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.brandt167_zeros_on_circle"
+    node: RH_Ruelle_Brandt167_brandt167_zeros_on_circle
+    stage: verified
+    note: "unit34 node (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit34): `theorem solution : type_of% @RH.Ruelle.Brandt167.brandt167_zeros_on_circle_vendored`, compiled once in module Vendor.Nov01.Ruelle.Brandt167; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.conj"
+    node: def:Def_RH_Ruelle_Proof
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Proof by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Proof.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang for 2-4 spins, the self-inversive exclusion, the inductive engine) (intake copy intake/raw/plans_2026-11-01/ruelle/Proof.lean) :: ClassicalRH.LeeYang.Proof.uncoupled_partition"
+    node: def:Def_RH_Ruelle_Proof
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Proof by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingZ"
+    node: def:Def_RH_Ruelle_NSpinFull
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.NSpinFull by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.isingWeight"
+    node: def:Def_RH_Ruelle_NSpinFull
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.NSpinFull by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean@3fa75e06 (whole file; commit 3fa75e06, ruelle_core: the Lee-Yang circle theorem for every finite ferromagnet) (intake copy intake/raw/plans_2026-11-01/ruelle/NSpinFull.lean) :: ClassicalRH.LeeYang.NSpinFull.updateEdge"
+    node: def:Def_RH_Ruelle_NSpinFull
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.NSpinFull by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.B167"
+    node: def:Def_RH_Ruelle_BrandtData
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.BrandtData by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.orbitA_kernel"
+    node: def:Def_RH_Ruelle_BrandtData
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.BrandtData by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.eichlerWeights"
+    node: def:Def_RH_Ruelle_BrandtData
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.BrandtData by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/BrandtData.lean@3fa75e06 (whole file; commit 3fa75e06, the level-167 Brandt data) (intake copy intake/raw/plans_2026-11-01/ruelle/BrandtData.lean) :: ClassicalRH.BrandtData.D167"
+    node: def:Def_RH_Ruelle_BrandtData
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.BrandtData by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.J167"
+    node: def:Def_RH_Ruelle_Brandt167
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Brandt167 by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.isingZ_diag"
+    node: def:Def_RH_Ruelle_Brandt167
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Brandt167 by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ruelle/Brandt167.lean@3fa75e06 (whole file; commit 3fa75e06, Lee-Yang on the Brandt 167 graph) (intake copy intake/raw/plans_2026-11-01/ruelle/Brandt167.lean) :: ClassicalRH.LeeYang.Brandt167.isingWeight"
+    node: def:Def_RH_Ruelle_Brandt167
+    stage: verified
+    note: "unit34 Def bundle (Tom 2026-11-06: 'ruelle hasn't been brought in I thought I proved it', 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit34; removed from Vendor.Nov01.Ruelle.Brandt167 by vendor.py, which imports the bundle"
