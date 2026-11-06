@@ -5,6 +5,10 @@ transfers:
     node: RH_riemann_hypothesis_of_zeta_ne_zero
     stage: verified
     note: "no inline helpers, no definitions; source `import Mathlib` replaced by targeted imports (16); no drift v4.34.1 -> v4.33.1"
+  - source: (none — DAG composition) :: P2MW.S_RH_zeta_ne_zero_of_half_lt_re.solution
+    node: RH_zeta_ne_zero_of_half_lt_re
+    stage: verified
+    note: "the leaf reduced to the stitched door (plan dag/plans/2026-11-06_wire_leaf.md; Tom: 'go through it and wire it up'): RH.Hub.leaf_iff_mathlibRH.mpr applied to RH.Stitch.riemannHypothesis_of_widen_core of the open statement RH.Stitch.TransferStep.widen_core; not generated from a source; carries sorryAx through that open statement until it closes"
   - source: (none — DAG composition) :: P2MW.S_RH_riemann_hypothesis.solution
     node: RH_riemann_hypothesis
     stage: verified

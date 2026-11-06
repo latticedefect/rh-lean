@@ -9354,3 +9354,11 @@ nodes:
     source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.hardy_zeta @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
     receipts: []
     blueprint: thm:rh-hardy-hardy-zeta
+  - id: RH_Stitch_TransferStep_widen_core
+    name: RH.Stitch.TransferStep.widen_core
+    tier: Conjecture
+    statement: >-
+      The integer widening step: for every integer $n\ge2$, if photon-free positivity holds at level $n$ (\texttt{PFLevel}$\,n$), then $\mathrm{weilForm}(n,g)\ge0$ for every pole-free window $g$ of level $n+1$. RH-strength: by the sealed \texttt{widen\_core\_iff} the conclusion at $n$ is \texttt{PFLevel}$(n+1)$, and by the sealed \texttt{riemannHypothesis\_of\_widen\_core} it gives \texttt{RiemannHypothesis}. The one open input of the root's leaf. Open.
+    source: "NEW statement, no frozen source declaration: verbatim the intake hole RH.Stitch.TransferStep.widen_core of intake/raw/plans_2026-11-01/stitch/Stitch.lean@9c842bf (line 1130), left out of unit 22's vendoring; plan dag/plans/2026-11-06_wire_leaf.md (branch replan/wire-leaf)"
+    receipts: []
+    blueprint: thm:rh-stitch-transferstep-widen-core
