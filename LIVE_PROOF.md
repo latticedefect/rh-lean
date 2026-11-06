@@ -4430,3 +4430,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `Γ ∩ (xu) U' (xu)⁻¹` (`card_stab`), and **`fibre_mass`**: `Σ_{classes above [x]} 1/|Γ ∩ g U' g⁻¹| = [U : U']/|Γ ∩ x U x⁻¹|`
   (`sum_inv_card_stabilizer`, the mass formula of a finite action). No data. Open: `|Γ ∩ x U x⁻¹| / 2 = classWeight`
   (FLT's units of the conjugated order) and the Hecke coset hypotheses at `ℓ ∤ N`, both via the local box splitting.
+- PROVED (2026-11-06, `flt_laws/CosetConditions.lean`, pure trio; Tom: "Yes, coset conditions"): **hsub**,
+  `primeHeckeSet_subset`: for an Eichler order `Λ' ≤ R` with `N R ⊆ Λ'` and no place above both `ℓ` and `N`, FLT's
+  `primeHeckeSet Λ' ℓ ⊆ primeHeckeSet R ℓ`. Through the sealed (vendored FLT) box splitting
+  `Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox` (pure trio; the box splitting was already
+  proved). Open: `hsep` (local stabiliser from global) and `hsurj` (an idele with prescribed local components).
