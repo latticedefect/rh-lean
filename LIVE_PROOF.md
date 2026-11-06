@@ -4286,3 +4286,12 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   ⇒ nonnegative); two files with open steps marked OPEN in their headers — `JensenClosed` (181 theorems, 178 pure trio, 3 through its
   two skeleton sorries `jensen_hyperbolic_of_rh`, `gorz`, off the RH path) and `WidenCoreHammer` (the widening-core hole, 2 sorries);
   and `uncompiled/` AllSealed, Doors, L1, MagicAttempt (do not compile at the pin; kept as material to read and rebuild).
+
+### 2026-11-05 — the line count (Tom: "Yes, start the count")
+- PROVED (intake `intake/raw/plans_2026-11-05/line_count/LineCount.lean`, namespace `RH.LineCount`, pure trio, no sorry), the next
+  rung of the line path after Hardy: `N(T)` = zeros of ξ with multiplicity in the box [−1, 2] × [−T, T] (finite by the sealed
+  `finite_zeros_rect`), `N₀(T)` = those on Re s = ½. `riemannHypothesis_iff_count : RiemannHypothesis ↔ ∀ T, N₀ T = N T` (both
+  directions; through `xi_zero_iff`, Mathlib's nonvanishing on Re ≥ 1 and the sealed `riemann_hypothesis_of_zeta_ne_zero`);
+  `N_eq_rectIntegral`: N(T) = (2πi)⁻¹∮ ξ′/ξ when the boundary avoids the zeros (the sealed argument principle);
+  `N₀_unbounded`: M ≤ N₀(t_M) along Hardy's zeros (`hardySeq` from the sealed `hardy_xiLine`). What it changes: RH is now one
+  count identity with both sides in Lean; the on-line side is only known to be unbounded. Next: Hardy–Littlewood (N₀(T) ≥ cT).
