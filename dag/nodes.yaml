@@ -10642,3 +10642,355 @@ nodes:
     source: "intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean (whole file; commit 3fa75e06, the stage door through the hub, and onto widen_core) :: RH.ConnectLeeYang.widen_core_iff_riemannHypothesis @ 3fa75e06 (intake copy intake/raw/plans_2026-11-01/connect_leeyang/Composites.lean; unit35)"
     receipts: []
     blueprint: thm:rh-connectleeyang-widen-core-iff-riemannhypothesis
+  - id: RH_Hammer_WidenTwo_primeComb_two
+    name: RH.Hammer.WidenTwo.primeComb_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℝ → ℝ) : primeComb 2 g = Real.log 2 / Real.sqrt 2 * autocorr g (Real.log 2)`. For every $g$, the prime comb at level 2 is $\frac{\log2}{\sqrt2}\,A_g(\log 2)$ (only $n=2$ contributes). Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; prime comb at x=2 is the single term (log 2/sqrt 2)*A_g(log 2).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) :: RH.Plans.Hammer.WidenTwo.primeComb_two @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwo-primecomb-two
+  - id: RH_Hammer_WidenTwo_weilForm_two_fourier
+    name: RH.Hammer.WidenTwo.weilForm_two_fourier
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) : weilForm 2 g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ`. For a level-3 window $g$ with zero pole moment, $W_2(g)=\frac1\pi\int_0^\infty\hat g(\tau)^2K_2(\tau)\,d\tau$, where $K_2(\tau)=k(\tau)-\sqrt2\log2\cos(\tau\log2)$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; exact Fourier form of the n=2 rung: W_2(g)=(1/pi) int_0^inf ghat^2 K2 on pole-free level-3 windows.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) :: RH.Plans.Hammer.WidenTwo.weilForm_two_fourier @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwo-weilform-two-fourier
+  - id: RH_Hammer_WidenTwo_widenCore_two_iff
+    name: RH.Hammer.WidenTwo.widenCore_two_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RH.ConnectWeil.WidenCore 2 ↔ ∀ g : ℝ → ℝ, IsWindow 3 g → poleMoment g = 0 → 0 ≤ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ`. `WidenCore 2` (nonnegativity of $W_2$ on level-3 windows with zero pole moment) holds iff $\int_0^\infty\hat g^2K_2\ge0$ for all such windows $g$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; RECASTS widen_core(n=2) as the sign of that integral; with sealed widen_core_iff this says PFLevel 3 <-> integral>=0 (does not close it).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) :: RH.Plans.Hammer.WidenTwo.widenCore_two_iff @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwo-widencore-two-iff
+  - id: RH_Hammer_WidenTwoQ_rung_two_Q
+    name: RH.Hammer.WidenTwoQ.rung_two_Q
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℝ → ℝ} (hg : IsWindow 3 g) (hM : poleMoment g = 0) : ∃ h : ℝ → ℝ, IsWindow 3 h ∧ ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * K2 τ = ∫ τ in Set.Ioi (0:ℝ), cosTransform h τ ^ 2 * ((τ ^ 2 + 1 / 4) ^ 2 * K2 τ)`. For a level-3 window $g$ with zero pole moment there is a level-3 window $h$ with $\int_0^\infty\hat g^2K_2=\int_0^\infty\hat h^2(\tau^2+\tfrac14)^2K_2$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; removes the pole constraint: pole-free level-3 g = h/4-h'', so the n=2 integral equals int hhat^2 (tau^2+1/4)^2 K2 over ALL level-3 h.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean (whole file; commit c7492c41, the n = 2 rung on photon-free level-3 windows) :: RH.Plans.Hammer.WidenTwoQ.rung_two_Q @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwoq-rung-two-q
+  - id: RH_Hammer_WidenTwoTail_partial_24
+    name: RH.Hammer.WidenTwoTail.partial_24
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (6.4 : ℝ) ≤ ∑ n ∈ Finset.range 20, termK n 24`. The partial sum $\sum_{n<20}t_n(24)\ge6.4$ of the Lorentzian-tail series for the archimedean kernel at $\tau=24$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; numeric: first 20 terms of the k-series at tau=24 sum >= 6.4.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) :: RH.Plans.Hammer.WidenTwoTail.partial_24 @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwotail-partial-24
+  - id: RH_Hammer_WidenTwoTail_k_24
+    name: RH.Hammer.WidenTwoTail.k_24
+    tier: Theorem
+    statement: >-
+      Lean statement: `: (1.01 : ℝ) ≤ archKernel 24`. The archimedean kernel satisfies $k(24)\ge1.01$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; archKernel 24 >= 1.01 (from sealed archKernel_ge_partial + archKernel_zero_gt2).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) :: RH.Plans.Hammer.WidenTwoTail.k_24 @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwotail-k-24
+  - id: RH_Hammer_WidenTwoTail_sqrt2_log2_lt
+    name: RH.Hammer.WidenTwoTail.sqrt2_log2_lt
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Real.sqrt 2 * Real.log 2 < 0.99`. $\sqrt2\log2<0.99$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; numeric: sqrt2*log2 < 0.99.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) :: RH.Plans.Hammer.WidenTwoTail.sqrt2_log2_lt @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwotail-sqrt2-log2-lt
+  - id: RH_Hammer_WidenTwoTail_K2_tail
+    name: RH.Hammer.WidenTwoTail.K2_tail
+    tier: Theorem
+    statement: >-
+      Lean statement: `{τ : ℝ} (hτ : 24 ≤ τ) : 0.02 ≤ K2 τ`. For $\tau\ge24$, $K_2(\tau)\ge0.02$. Route: widen_core (LIVE input; door RH.Stitch.riemannHypothesis_of_widen_core) at n=2; K2(tau) >= 0.02 for tau >= 24: the tail of the n=2 integrand is positive; with sealed archKernel_zero_lt_sharp (k(0)<-5.356, so K2(0)<0, Lean-checked) the whole difficulty is the head [0,24).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) :: RH.Plans.Hammer.WidenTwoTail.K2_tail @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widentwotail-k2-tail
+  - id: RH_Hammer_WidenHammer_weilForm_dilate
+    name: RH.Hammer.WidenHammer.weilForm_dilate
+    tier: Theorem
+    statement: >-
+      Lean statement: `(y : ℝ) (h : ℝ → ℝ) {lam : ℝ} (hl : 0 < lam) : weilForm y (fun w => h (w / lam)) = 2 * (lam * moment lam h) ^ 2 + (1 / Real.pi) * (lam * ∫ u in Set.Ioi (0:ℝ), cosTransform h u ^ 2 * archKernel (u / lam)) - 2 * (lam * combAt lam y h)`. For $\lambda>0$, the Weil form of the stretched window $h(\cdot/\lambda)$ is $2(\lambda M_\lambda(h))^2+\frac{\lambda}{\pi}\int_0^\infty\hat h(u)^2k(u/\lambda)\,du-2\lambda\,\mathrm{combAt}_\lambda(y,h)$. Route: widen_core dilation reformulation (LIVE input); exact W of a stretched window h(./lambda) from sealed dilation lemmas.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) :: RH.Plans.Hammer.WidenHammer.weilForm_dilate @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenhammer-weilform-dilate
+  - id: RH_Hammer_WidenHammer_weilForm_step_eq
+    name: RH.Hammer.WidenHammer.weilForm_step_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (hn : 2 ≤ n) (g : ℝ → ℝ) (hg : IsWindow ((n : ℝ) + 1) g) (hM : poleMoment g = 0) : let lam := Real.log ((n : ℝ) + 1) / Real.log n weilForm (n : ℝ) g = lam * ((1 / Real.pi) * (∫ u in Set.Ioi (0:ℝ), cosTransform (fun w => g (lam * w)) u ^ 2 * archKernel (u / lam)) - 2 * combAt lam ((n : ℝ) + 1) (fun w => g (lam * w)))`. For $n\ge2$ and a level-$(n+1)$ window $g$ with zero pole moment, with $\lambda=\log(n+1)/\log n$ and $h=g(\lambda\,\cdot)$, $W_n(g)=\lambda\big(\frac1\pi\int_0^\infty\hat h(u)^2k(u/\lambda)\,du-2\,\mathrm{combAt}_\lambda(n+1,h)\big)$. Route: widen_core dilation reformulation (LIVE input); W_n(g)=lambda*(stretched form of h=g(lambda.)), lambda=log(n+1)/log n, n>=2, g pole-free level n+1.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) :: RH.Plans.Hammer.WidenHammer.weilForm_step_eq @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenhammer-weilform-step-eq
+  - id: RH_Hammer_WidenHammer_arch_drop
+    name: RH.Hammer.WidenHammer.arch_drop
+    tier: Theorem
+    statement: >-
+      Lean statement: `(lam u : ℝ) (hl : 1 ≤ lam) (hu : 0 ≤ u) : archKernel (u / lam) ≤ archKernel u`. For $\lambda\ge1$ and $u\ge0$, $k(u/\lambda)\le k(u)$. Route: widen_core dilation reformulation (LIVE input); archKernel(u/lambda)<=archKernel u for lambda>=1: dilation lowers arch energy (obstruction side).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) :: RH.Plans.Hammer.WidenHammer.arch_drop @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenhammer-arch-drop
+  - id: RH_Hammer_WidenHammer_widen_iff_dilation
+    name: RH.Hammer.WidenHammer.widen_iff_dilation
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (hn : 2 ≤ n) : (∀ g : ℝ → ℝ, IsWindow ((n : ℝ) + 1) g → poleMoment g = 0 → 0 ≤ weilForm (n : ℝ) g) ↔ DilationStep n`. For $n\ge2$, "$W_n(g)\ge0$ on all level-$(n+1)$ windows with zero pole moment" is equivalent to the dilation-step inequality `DilationStep n`. Route: widen_core dilation reformulation (LIVE input); widen_core at n  <->  DilationStep n : exact, "no loss, no gain" (reformulation, not a reduction).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) :: RH.Plans.Hammer.WidenHammer.widen_iff_dilation @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenhammer-widen-iff-dilation
+  - id: RH_Hammer_WidenEps_abs_primeCos_le
+    name: RH.Hammer.WidenEps.abs_primeCos_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(lam y τ : ℝ) : |primeCos lam y τ| ≤ ∑ n ∈ Finset.Icc 1 ⌊y⌋₊, ArithmeticFunction.vonMangoldt n / Real.sqrt n`. $\big|P_{\lambda,y}(\tau)\big|\le\sum_{n\le y}\Lambda(n)/\sqrt n$ for all real $\lambda,y,\tau$. Route: widen_core dilation route (obstruction analysis); |P_{lam,y}(tau)| <= sum_{n<=y} Lambda(n)/sqrt n.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean (whole file; commit a3f53b2a, the dilation comparison is a knife edge) :: RH.Plans.Hammer.WidenEps.abs_primeCos_le @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-wideneps-abs-primecos-le
+  - id: RH_Hammer_WidenEps_kernel_ineq_eventually_eps
+    name: RH.Hammer.WidenEps.kernel_ineq_eventually_eps
+    tier: Theorem
+    statement: >-
+      Lean statement: `{lam x y ε : ℝ} (hl : 1 ≤ lam) (hε : 0 < ε) (hε1 : ε ≤ 1) : ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / lam) - 2 * primeCos lam y τ`. For $\lambda\ge1$ and $0<\varepsilon\le1$ there is $\tau_1$ such that for all $\tau\ge\tau_1$, $(1-\varepsilon)\big(k(\tau)-2P_{1,x}(\tau)\big)\le k(\tau/\lambda)-2P_{\lambda,y}(\tau)$. Route: widen_core dilation route (obstruction analysis); the no-go is an eps=0 knife edge: for eps>0 the stretched kernel eventually dominates (1-eps)*original at large tau.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean (whole file; commit a3f53b2a, the dilation comparison is a knife edge) :: RH.Plans.Hammer.WidenEps.kernel_ineq_eventually_eps @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-wideneps-kernel-ineq-eventually-eps
+  - id: RH_Hammer_WidenEps_kernel_ineq_fails_at_zero
+    name: RH.Hammer.WidenEps.kernel_ineq_fails_at_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `{lam ε : ℝ} (n : ℕ) (hε : 0 ≤ ε) (hΛ : 0 < ArithmeticFunction.vonMangoldt (n + 1)) : archKernel (0 / lam) - 2 * primeCos lam ((n : ℝ) + 1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 (n : ℝ) 0)`. If $\Lambda(n+1)>0$ and $\varepsilon\ge0$, then at $\tau=0$: $k(0)-2P_{\lambda,n+1}(0)<(1-\varepsilon)\big(k(0)-2P_{1,n}(0)\big)$ for every $\lambda$. Route: widen_core dilation route (obstruction analysis); at tau=0 the pointwise comparison fails for every eps>=0 and every stretch when Lambda(n+1)>0 (pointwise kernel domination is dead at both ends).
+    source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean (whole file; commit a3f53b2a, the dilation comparison is a knife edge) :: RH.Plans.Hammer.WidenEps.kernel_ineq_fails_at_zero @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-wideneps-kernel-ineq-fails-at-zero
+  - id: RH_Hammer_WidenKernelNoGo_kernel_ineq_not_eventually_lam
+    name: RH.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam
+    tier: Theorem
+    statement: >-
+      Lean statement: `{lam x y : ℝ} (hl : 1 < lam) (hy : 2 ≤ y) : ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (archKernel τ - archKernel (τ / lam)) / 2 ≤ primeCos 1 x τ - primeCos lam y τ`. For $\lambda>1$ and $y\ge2$ there is no $\tau_1$ with $\tfrac12(k(\tau)-k(\tau/\lambda))\le P_{1,x}(\tau)-P_{\lambda,y}(\tau)$ for all $\tau\ge\tau_1$. Route: widen_core dilation route (refutes a PROOF STRATEGY, not widen_core); golden no-go for ANY stretch lam>1 and y>=2: pointwise kernel domination of the stretched step fails eventually.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean (whole file; commit c7492c41, every stretch fails in kernel form) :: RH.Plans.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenkernelnogo-kernel-ineq-not-eventually-lam
+  - id: RH_Hammer_WidenKernelNoGo_widen_step_kernel_fails
+    name: RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) (hn : 2 ≤ n) (x : ℝ) : ¬ ∃ τ₁ : ℝ, ∀ τ, τ₁ ≤ τ → (archKernel τ - archKernel (τ / (Real.log ((n : ℝ) + 1) / Real.log n))) / 2 ≤ primeCos 1 x τ - primeCos (Real.log ((n : ℝ) + 1) / Real.log n) ((n : ℝ) + 1) τ`. For $n\ge2$ the previous statement fails for the integer step $\lambda=\log(n+1)/\log n$, $y=n+1$: no $\tau_1$ makes the kernel inequality hold for all $\tau\ge\tau_1$. Route: widen_core dilation route (refutes a PROOF STRATEGY, not widen_core); the integer step of widen_core cannot be proved by pointwise kernel domination.
+    source: "intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean (whole file; commit c7492c41, every stretch fails in kernel form) :: RH.Plans.Hammer.WidenKernelNoGo.widen_step_kernel_fails @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-widenkernelnogo-widen-step-kernel-fails
+  - id: RH_Hammer_StripCS_autocorr_le_edge
+    name: RH.Hammer.StripCS.autocorr_le_edge
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (t : ℝ) : |autocorr g t| ≤ ∫ v, Set.indicator (Set.Icc (t - Real.log x / 2) (Real.log x / 2)) (fun v => g v ^ 2) v`. For a level-$x$ window $g$ and any shift $t$, $|A_g(t)|\le\int_{t-\frac12\log x}^{\frac12\log x}g(v)^2\,dv$. Route: widen_core step: bounds the activated comb term 2*Lambda(n)/sqrt n*A_g(log n) (see WidenPrime.WidenStep); |A_g(t)| <= mass of g^2 in the edge strip [t-a,a] for even window of level x (a=log x/2).
+    source: "intake/raw/plans_2026-11-05/hammer/StripCS.lean (whole file; commit c7492c41, autocorrelation bounded by edge-strip mass) :: RH.Plans.Hammer.StripCS.autocorr_le_edge @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/StripCS.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-stripcs-autocorr-le-edge
+  - id: RH_Hammer_GalerkinStep_schur_two
+    name: RH.Hammer.GalerkinStep.schur_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `{m c β x y : ℝ} (hm : 0 ≤ m) (hc : 0 ≤ c) (hβ : β ^ 2 ≤ m * c) : 0 ≤ m * x ^ 2 - 2 * β * x * y + c * y ^ 2`. If $m,c\ge0$ and $\beta^2\le mc$ then $mx^2-2\beta xy+cy^2\ge0$ for all real $x,y$. Route: tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route; 2x2 Schur step: m x^2-2 beta x y+c y^2>=0 when m,c>=0, beta^2<=mc.
+    source: "intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean (whole file; commit c7492c41, Schur/Galerkin coercivity step) :: RH.Plans.Hammer.GalerkinStep.schur_two @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-galerkinstep-schur-two
+  - id: RH_Hammer_GalerkinStep_galerkin_nonneg
+    name: RH.Hammer.GalerkinStep.galerkin_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{E : Type*} [AddCommGroup E] [Module ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hsym : ∀ a b, B a b = B b a) (nv nr : ℝ) (v r : E) {m c β : ℝ} (hm : 0 ≤ m) (hc : 0 ≤ c) (hβ : β ^ 2 ≤ m * c) (hnv : 0 ≤ nv) (hnr : 0 ≤ nr) (hQv : m * nv ^ 2 ≤ B v v) (hQr : c * nr ^ 2 ≤ B r r) (hX : |B v r| ≤ β * nv * nr) : 0 ≤ B (v + r) (v + r)`. If $B$ is a symmetric bilinear form with $mn_v^2\le B(v,v)$, $cn_r^2\le B(r,r)$, $|B(v,r)|\le\beta n_vn_r$, $m,c,n_v,n_r\ge0$ and $\beta^2\le mc$, then $B(v+r,v+r)\ge0$. Route: tool for RH.ConnectWeil.riemannHypothesis_of_matrices / widenCore_of_galerkin (PFMat); attached to no route; Galerkin positivity: Q v>=m|v|^2, Q r>=c|r|^2, |B v r|<=beta|v||r|, beta^2<=mc => Q(v+r)>=0.
+    source: "intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean (whole file; commit c7492c41, Schur/Galerkin coercivity step) :: RH.Plans.Hammer.GalerkinStep.galerkin_nonneg @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-galerkinstep-galerkin-nonneg
+  - id: RH_Hammer_ResonanceStrip_completedRiemannZeta_eq_zero
+    name: RH.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : completedRiemannZeta ρ = 0`. The completed zeta function $\Lambda$ vanishes at every nontrivial zero of $\zeta$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); Lambda vanishes at every nontrivial zero of zeta.
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-completedriemannzeta-eq-zero
+  - id: RH_Hammer_ResonanceStrip_zeta_resonance_strip
+    name: RH.Hammer.ResonanceStrip.zeta_resonance_strip
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : completedRiemannZeta (2 * (ρ / 2)) = 0 ∧ 0 < (ρ / 2).re ∧ (ρ / 2).re < 1 / 2`. For every nontrivial zero $\rho$ of $\zeta$: $\Lambda(\rho)=0$ and $0<\mathrm{Re}(\rho/2)<\tfrac12$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); every zeta-resonance rho/2 of the modular-surface scattering matrix has 0<Re<1/2, on or off the line.
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.zeta_resonance_strip @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-zeta-resonance-strip
+  - id: RH_Hammer_ResonanceStrip_denom_ne_zero_of_half_le_re
+    name: RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : 1 / 2 ≤ s.re) (hs1 : 2 * s ≠ 1) : completedRiemannZeta (2 * s) ≠ 0`. If $\mathrm{Re}\,s\ge\tfrac12$ and $2s\ne1$ then $\Lambda(2s)\neq0$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); Lambda(2s)!=0 for Re s>=1/2, s!=1/2: the squeeze half-plane is resonance-free unconditionally.
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-denom-ne-zero-of-half-le-re
+  - id: RH_Hammer_ResonanceStrip_resonance_left_of_half
+    name: RH.Hammer.ResonanceStrip.resonance_left_of_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs1 : 2 * s ≠ 1) (h : completedRiemannZeta (2 * s) = 0) : s.re < 1 / 2`. If $2s\ne1$ and $\Lambda(2s)=0$ then $\mathrm{Re}\,s<\tfrac12$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); a zeta-resonance at s!=1/2 has Re s<1/2.
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.resonance_left_of_half @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-resonance-left-of-half
+  - id: RH_Hammer_ResonanceStrip_casimir_re_pos
+    name: RH.Hammer.ResonanceStrip.casimir_re_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : 0 < (ρ * (1 - ρ)).re`. For every nontrivial zero $\rho$ of $\zeta$, $\mathrm{Re}\big(\rho(1-\rho)\big)>0$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); Re(rho(1-rho))>0 for every nontrivial zero.
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.casimir_re_pos @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-casimir-re-pos
+  - id: RH_Hammer_ResonanceStrip_casimir_ne_photon
+    name: RH.Hammer.ResonanceStrip.casimir_ne_photon
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : ρ * (1 - ρ) ≠ 0`. For every nontrivial zero $\rho$ of $\zeta$, $\rho(1-\rho)\ne0$. Route: none (obstruction for the surface-spectrum squeeze, RH.LPMargin.phi; no door); a zero's Casimir is nonzero (never the photon's 0).
+    source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) :: RH.Plans.Hammer.ResonanceStrip.casimir_ne_photon @ c7492c41 (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-hammer-resonancestrip-casimir-ne-photon
+  - id: RH_Thesis_CC_Skel_Fill_sonTr_family_le
+    name: RH.Thesis.CC.Skel.Fill.sonTr_family_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `(g : ℝ → ℝ) {n : ℕ} (ξ : Fin n → SchwartzMap ℝ ℂ) (h1 : ∀ i, IsSonin 1 (ξ i)) (h2 : ∀ i j, ∫ x, ξ i x * (starRingEnd ℂ) (ξ j x) = if i = j then 1 else 0) : ∑ i, ENNReal.ofReal (∫ x, ‖theta g (ξ i) x‖ ^ 2) ≤ sonTr g`. For any finite orthonormal family of Schwartz Sonin functions $\xi_i$, $\sum_i\|\vartheta(g)\xi_i\|^2\le\mathrm{sonTr}(g)$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); every finite orthonormal Schwartz Sonin family lower-bounds sonTr.
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.sonTr_family_le @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-sontr-family-le
+  - id: RH_Thesis_CC_Skel_Fill_sonTr_eq_zero_of_no_sonin
+    name: RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ ξ : SchwartzMap ℝ ℂ, IsSonin 1 ξ → ξ = 0) (g : ℝ → ℝ) : sonTr g = 0`. If the only Schwartz Sonin function is $0$, then $\mathrm{sonTr}(g)=0$ for every $g$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); if the Schwartz Sonin space is {0} then sonTr=0.
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-sontr-eq-zero-of-no-sonin
+  - id: RH_Thesis_CC_Skel_Fill_eps_form_bound_of_upper
+    name: RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ε : ℝ → ℝ) (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g) (hup : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → (sonTr g).toReal ≤ archPart g + 17 * (∫ w, g w) ^ 2) : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → epsForm ε g ≤ 17 * (∫ w, g w) ^ 2`. If $\mathrm{sonTr}(g)=\mathrm{archPart}(g)+E_\varepsilon(g)$ and $\mathrm{sonTr}(g)\le\mathrm{archPart}(g)+17(\int g)^2$ for photon-free windows of level $x\in(1,2]$, then $E_\varepsilon(g)\le17(\int g)^2$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); N2 follows from hid and SonTrUpper (pure algebra).
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-eps-form-bound-of-upper
+  - id: RH_Thesis_CC_Skel_Fill_sonin_trace_identity_of_parts
+    name: RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hfin : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤) (hrep : ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧ ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → (sonTr g).toReal = archPart g + epsForm ε g) : ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧ ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g`. If $\mathrm{sonTr}(g)<\infty$ on photon-free windows of level $x\in(1,2]$ and $\mathrm{sonTr}(g)=\mathrm{archPart}(g)+E_\varepsilon(g)$ for some continuous even $\varepsilon$, then both hold together for that $\varepsilon$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); N1 = finiteness clause + identity clause.
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-sonin-trace-identity-of-parts
+  - id: RH_Thesis_CC_Skel_Fill_N1_of_M3_M5
+    name: RH.Thesis.CC.Skel.Fill.N1_of_M3_M5
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h3 : SonTrFinite) (h5 : SonTrIdentity) : ∃ ε : ℝ → ℝ, Continuous ε ∧ (∀ t, ε (-t) = ε t) ∧ ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g`. If `sonTr` is finite on photon-free windows of level $x\in(1,2]$ and satisfies the trace identity for some continuous even $\varepsilon$, then both hold together for that $\varepsilon$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); N1 is exactly SonTrFinite /\ SonTrIdentity.
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.N1_of_M3_M5 @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-n1-of-m3-m5
+  - id: RH_Thesis_CC_Skel_Fill_N2_of_U
+    name: RH.Thesis.CC.Skel.Fill.N2_of_U
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hU : SonTrUpper) (ε : ℝ → ℝ) (hid : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → sonTr g ≠ ⊤ ∧ (sonTr g).toReal = archPart g + epsForm ε g) : ∀ x : ℝ, 1 < x → x ≤ 2 → ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → epsForm ε g ≤ 17 * (∫ w, g w) ^ 2`. If $\mathrm{sonTr}(g)\le\mathrm{archPart}(g)+17(\int g)^2$ (`SonTrUpper`) and $\mathrm{sonTr}(g)=\mathrm{archPart}(g)+E_\varepsilon(g)$, then $E_\varepsilon(g)\le17(\int g)^2$ on photon-free windows of level $x\in(1,2]$. Route: open statements RH.Thesis.CC.Skel.sonin_trace_identity (N1) / eps_form_bound (N2); CC base-case route photonFree_le_two_of_dominates (NOT live: base case sealed by RH.Stitch.B2.photonFree_le_two); sealed Skel.eps_form_bound follows from SonTrUpper.
+    source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean (whole file; commit a3b53375, Connes-Consani skeleton fill) :: RH.Thesis.CC.Skel.Fill.N2_of_U @ a3b53375 (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean; unit36)"
+    receipts: []
+    blueprint: thm:thesis-cc-skel-fill-n2-of-u
+  - id: RH_SquareWave_hasSum_odd_log
+    name: RH.SquareWave.hasSum_odd_log
+    tier: Theorem
+    statement: >-
+      Lean statement: `{w : ℂ} (hw : ‖w‖ < 1) : HasSum (fun k : ℕ => w ^ (2 * k + 1) / ((2 * k + 1 : ℕ) : ℂ)) ((log (1 + w) - log (1 - w)) / 2)`. For $\|w\|<1$, $\sum_{k\ge0}\frac{w^{2k+1}}{2k+1}=\tfrac12\big(\log(1+w)-\log(1-w)\big)$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); odd-power log series (log(1+w)-log(1-w))/2.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.hasSum_odd_log @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-hassum-odd-log
+  - id: RH_SquareWave_cauchy_odd
+    name: RH.SquareWave.cauchy_odd
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (hs : Real.sin φ ≠ 0) : CauchySeq (fun M : ℕ => ∑ k ∈ Finset.range M, (1 / (2 * (k : ℝ) + 1)) • Complex.exp (((2 * (k : ℝ) + 1) * φ : ℝ) * I))`. If $\sin\varphi\ne0$ the partial sums of $\sum_k e^{i(2k+1)\varphi}/(2k+1)$ are Cauchy. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); Dirichlet-test Cauchy for sum e^{i(2k+1)phi}/(2k+1).
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.cauchy_odd @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-cauchy-odd
+  - id: RH_SquareWave_arg_one_add
+    name: RH.SquareWave.arg_one_add
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) : arg (1 + Complex.exp (φ * I)) = φ / 2`. For $0<\varphi<\pi$, $\arg(1+e^{i\varphi})=\varphi/2$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); arg(1+e^{i phi}).
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.arg_one_add @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-arg-one-add
+  - id: RH_SquareWave_arg_one_sub
+    name: RH.SquareWave.arg_one_sub
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) : arg (1 - Complex.exp (φ * I)) = (φ - Real.pi) / 2`. For $0<\varphi<\pi$, $\arg(1-e^{i\varphi})=(\varphi-\pi)/2$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); arg(1-e^{i phi}).
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.arg_one_sub @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-arg-one-sub
+  - id: RH_SquareWave_tendsto_S_pos
+    name: RH.SquareWave.tendsto_S_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (h0 : 0 < φ) (hπ : φ < Real.pi) : Tendsto (fun M : ℕ => ∑ k ∈ Finset.range M, Real.sin ((2 * (k : ℝ) + 1) * φ) / (2 * (k : ℝ) + 1)) atTop (𝓝 (Real.pi / 4))`. For $0<\varphi<\pi$, $\sum_{k<M}\frac{\sin((2k+1)\varphi)}{2k+1}\to\frac\pi4$ as $M\to\infty$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); Abel limit value pi/4 for 0<phi<pi.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.tendsto_S_pos @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-tendsto-s-pos
+  - id: RH_SquareWave_S_neg
+    name: RH.SquareWave.S_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(N : ℕ) (φ : ℝ) : S N (-φ) = - S N φ`. The partial sum $S_N(\varphi)=\sum_{k<N}\frac{\sin((2k+1)\varphi)}{2k+1}$ is odd in $\varphi$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); S odd.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.S_neg @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-s-neg
+  - id: RH_SquareWave_S_periodic
+    name: RH.SquareWave.S_periodic
+    tier: Theorem
+    statement: >-
+      Lean statement: `(N : ℕ) (φ : ℝ) (m : ℤ) : S N (φ - m * (2 * Real.pi)) = S N φ`. $S_N$ is $2\pi$-periodic in $\varphi$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); S 2pi-periodic.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.S_periodic @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-s-periodic
+  - id: RH_SquareWave_tendsto_S_of_sin_pos
+    name: RH.SquareWave.tendsto_S_of_sin_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (h : 0 < Real.sin φ) : Tendsto (fun N => S N φ) atTop (𝓝 (Real.pi / 4))`. If $\sin\varphi>0$ then $S_N(\varphi)\to\pi/4$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); limit for sin phi>0.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.tendsto_S_of_sin_pos @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-tendsto-s-of-sin-pos
+  - id: RH_SquareWave_tendsto_S_of_sin_neg
+    name: RH.SquareWave.tendsto_S_of_sin_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(φ : ℝ) (h : Real.sin φ < 0) : Tendsto (fun N => S N φ) atTop (𝓝 (-(Real.pi / 4)))`. If $\sin\varphi<0$ then $S_N(\varphi)\to-\pi/4$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); limit for sin phi<0.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.tendsto_S_of_sin_neg @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-tendsto-s-of-sin-neg
+  - id: RH_SquareWave_cos_odd_eq
+    name: RH.SquareWave.cos_odd_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(k : ℕ) (θ : ℝ) : Real.cos ((2 * (k : ℝ) + 1) * θ) = (-1 : ℝ) ^ k * Real.sin ((2 * (k : ℝ) + 1) * (Real.pi / 2 - θ))`. $\cos((2k+1)\theta)=(-1)^k\sin\!\big((2k+1)(\tfrac\pi2-\theta)\big)$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); cos((2k+1)th) = (-1)^k sin((2k+1)(pi/2-th)).
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.cos_odd_eq @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-cos-odd-eq
+  - id: RH_SquareWave_sWP_eq
+    name: RH.SquareWave.sWP_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(N : ℕ) (θ : ℝ) : squareWavePartialSum N θ = (4 / Real.pi) * S N (Real.pi / 2 - θ)`. The square-wave partial sum equals $\tfrac4\pi S_N(\tfrac\pi2-\theta)$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); partial sums rewritten via S.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.sWP_eq @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-swp-eq
+  - id: RH_SquareWave_squareWaveConverges
+    name: RH.SquareWave.squareWaveConverges
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∀ θ : ℝ, Real.cos θ ≠ 0 → Filter.Tendsto (fun N => squareWavePartialSum N θ) Filter.atTop (nhds (if 0 < Real.cos θ then (1 : ℝ) else -1))`. For $\cos\theta\ne0$ the partial sums $\frac4\pi\sum_{k<N}\frac{(-1)^k\cos((2k+1)\theta)}{2k+1}$ converge to $\mathrm{sgn}(\cos\theta)$. Route: none (thesis scaffold LeibnizChebyshev.scaffold_squareWaveConverges; nothing in the DAG uses it); square-wave series converges to +-1 away from cos=0.
+    source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean (whole file; commit a0af13f0, square-wave window facts) :: SonnetGrind.SquareWave.squareWaveConverges @ a0af13f0 (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean; unit36)"
+    receipts: []
+    blueprint: thm:rh-squarewave-squarewaveconverges

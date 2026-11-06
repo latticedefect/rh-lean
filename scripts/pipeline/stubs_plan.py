@@ -303,12 +303,18 @@ for v in C['nodes']:
     t,cs=text(m,f,f['valStart']['offset'])
     assert not ({c for c in cs if c in NODES and c!=n}),('stub cites a node theorem',n)
     lab=LAB.get(v['rh'],'thm:'+re.sub(r'[^a-z0-9]+','-',v['rh'].lower().replace('rh.thesis.','thesis-')).strip('-'))
-    if f['docstring']:
+    DOC=C.get('docstrings',{}).get(n)   # unit 36 (Tom: "making sure the docstrings aren't poisoned"): a reviewed docstring replaces the source's
+    if f['docstring'] and DOC is not None:
+        k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
+        t=f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):].lstrip('\n')
+    elif f['docstring']:
         k=f['docstring']['end']['offset']-f['declStart']['offset']; bt=TXT[m][f['declStart']['offset']:f['valStart']['offset']]
         t=bt[:k].decode('utf-8')+f'\n@[blueprint "{lab}"]'+text(m,f,f['valStart']['offset'])[0][len(bt[:k].decode('utf-8')):]
-    elif SCOPED:   # unit 17: after any leading `open ... in` / `set_option ... in` lines; merged into an existing attribute list
+    elif DOC is not None:
+        t=f'/-- {DOC} -/\n@[blueprint "{lab}"]\n'+t
+    elif SCOPED and DOC is None:   # unit 17: after any leading `open ... in` / `set_option ... in` lines; merged into an existing attribute list
         pre=re.match(r'((?:(?:open|set_option) [^\n]* in\n)*)',t).group(1); t=pre+f'@[blueprint "{lab}"]\n'+t[len(pre):]
-    else: t=f'@[blueprint "{lab}"]\n'+t
+    elif DOC is None: t=f'@[blueprint "{lab}"]\n'+t
     if SCOPED: t=re.sub(r'@\[blueprint ("[^"]*")\]\s*@\[',r'@[blueprint \1, ',t,count=1)
     assert not t.lstrip().startswith('@[') or t.count('@[')==1,('attribute merge not implemented',n)
     if SCOPED:   # unit 23 wave 2: a leading `open X in` names a namespace, not a constant, so Stage 2 records no reference for it: rename its tokens too

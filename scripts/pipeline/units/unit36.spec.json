@@ -1,0 +1,77 @@
+{
+ "unit": "unit36",
+ "why": "Tom 2026-11-06 (\"Yes, keep filing\"): unit 36 seals the whole-file part of the widening route's intake (triage dag/triage/B4_widen_stitch.md; sorry-free, pure trio): the hammer widening files (the n = 2 rung WidenTwo / WidenTwoQ / WidenTwoTail, the dilation family WidenHammer, the knife-edge WidenEps, the kernel no-go WidenKernelNoGo, the strip Cauchy-Schwarz StripCS, the Galerkin step GalerkinStep, ResonanceStrip), ccfill/CCFill and sonnet_grind/SquareWave. None proves or refutes the live widen_core; they are its exact reformulations and the negative results on dilation dominance. Theorems the triage found sealed or copies get no node. Namespaces RH.Plans.Hammer -> RH.Hammer, SonnetGrind.SquareWave -> RH.SquareWave.",
+ "tom": "Tom 2026-11-06: 'Yes, keep filing'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwo",
+   "file": "plans_2026-11-05/hammer/WidenTwo.lean",
+   "why": "the n = 2 kernel K2 and Weil's form at level 3"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoQ",
+   "file": "plans_2026-11-05/hammer/WidenTwoQ.lean",
+   "why": "the n = 2 rung on photon-free level-3 windows"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "file": "plans_2026-11-05/hammer/WidenTwoTail.lean",
+   "why": "K2 >= 0.02 for tau >= 24"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "file": "plans_2026-11-05/hammer/WidenHammer.lean",
+   "why": "the dilation family: widen_core as a dilation step"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenEps",
+   "file": "plans_2026-11-05/hammer/WidenEps.lean",
+   "why": "the dilation comparison is a knife edge"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenKernelNoGo",
+   "file": "plans_2026-11-05/hammer/WidenKernelNoGo.lean",
+   "why": "every stretch fails in kernel form"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.StripCS",
+   "file": "plans_2026-11-05/hammer/StripCS.lean",
+   "why": "autocorrelation bounded by edge-strip mass"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.GalerkinStep",
+   "file": "plans_2026-11-05/hammer/GalerkinStep.lean",
+   "why": "Schur/Galerkin coercivity step"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "file": "plans_2026-11-05/hammer/ResonanceStrip.lean",
+   "why": "zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "file": "plans_2026-11-01/ccfill/CCFill.lean",
+   "why": "Connes-Consani skeleton fill"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "file": "plans_2026-10-31/sonnet_grind/SquareWave.lean",
+   "why": "square-wave window facts"
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hammer": "RH.Hammer",
+  "SonnetGrind.SquareWave": "RH.SquareWave"
+ },
+ "bundle_prefix": "Def_RH_Widen_",
+ "triage": [
+  "dag/triage/B4_widen_stitch.tsv"
+ ],
+ "chapter": "c39_unit36_widen",
+ "title": "Unit 36: the widening step's reformulations and no-gos (2026-11-06)",
+ "intro": "From intake/raw/plans\\_2026-11-05/hammer, ccfill and sonnet\\_grind (Tom: ``Yes, keep filing''). The exact reformulations of the live open input \\texttt{widen\\_core} (the $n=2$ rung, the dilation step) and the proofs that pointwise dilation dominance fails. None closes \\texttt{widen\\_core}. Triage: dag/triage/B4\\_widen\\_stitch.md.",
+ "review": [
+  "dag/triage/docstrings_u34_36.tsv"
+ ]
+}

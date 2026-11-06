@@ -1220,6 +1220,7 @@ import Vendor.Nov01.Andreief
 import Vendor.Nov01.BanachWiden
 import Vendor.Nov01.Brandt167Isogeny
 import Vendor.Nov01.Bridge167
+import Vendor.Nov01.CCFill
 import Vendor.Nov01.CMFrobFixed
 import Vendor.Nov01.CasimirMomentPair
 import Vendor.Nov01.CasimirMoments
@@ -1311,6 +1312,15 @@ import Vendor.Nov02.LPMargin
 import Vendor.Nov02.LaxMilgram
 import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
+import Vendor.Nov05.Hammer.GalerkinStep
+import Vendor.Nov05.Hammer.ResonanceStrip
+import Vendor.Nov05.Hammer.StripCS
+import Vendor.Nov05.Hammer.WidenEps
+import Vendor.Nov05.Hammer.WidenHammer
+import Vendor.Nov05.Hammer.WidenKernelNoGo
+import Vendor.Nov05.Hammer.WidenTwo
+import Vendor.Nov05.Hammer.WidenTwoQ
+import Vendor.Nov05.Hammer.WidenTwoTail
 import Vendor.Nov05.Hardy
 import Vendor.Nov06.ClassWeight
 import Vendor.Nov06.CosetConditions
@@ -1331,6 +1341,7 @@ import Vendor.Oct31.PendantDisc
 import Vendor.Oct31.RemainderProfile
 import Vendor.Oct31.RemainderSplit
 import Vendor.Oct31.S3
+import Vendor.Oct31.SquareWave
 import Vendor.P2M.Definitions.Def_AlgebraicCurve_AdelicIndex
 import Vendor.P2M.Definitions.Def_AlgebraicCurve_CanonicalDivisor
 import Vendor.P2M.Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstance

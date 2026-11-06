@@ -32,6 +32,18 @@ def triage():
             if len(c) >= 3 and c[0] != 'file': T[c[1]] = c
     return T
 DROP = tuple(SPEC.get('drop', ['IN_DAG', 'IN_MATHLIB', 'COPY']))
+def review():   # spec `review`: the docstring review (Tom: "making sure the docstrings aren't poisoned"), keyed by SOURCE name
+    out = {}
+    for p in SPEC.get('review', []):
+        for l in open(os.path.join(REPO, p), encoding='utf-8'):
+            c = l.rstrip('\n').split('\t')
+            if len(c) >= 6 and c[0] != 'unit': out[c[1]] = {'verdict': c[2].split()[0] if c[2] else '', 'corrected': c[4], 'words': c[5]}
+    ren = {v: k for k, v in SPEC.get('namespace_renames', {}).items()}
+    def src(n):   # the review names frozen statements; map back to source names
+        for new, old in ren.items():
+            if n == new or n.startswith(new + '.'): return old + n[len(new):]
+        return n
+    return {src(n): r for n, r in out.items()} | out
 def imported_bundles():   # spec `import_bundles`: sealed Def bundles of earlier units whose definitions this unit's statements use
     out = {}
     for b in SPEC.get('import_bundles', []):
@@ -54,7 +66,10 @@ def config(bundle):
     for f in SPEC['files']:
         src = open(os.path.join(REPO, SR, f['file']), encoding='utf-8').read(); c = commit(f['file'])
         mods.append({'module': f['module'], 'file': f['file'], 'plan': f"{SR}/{f['file']}", 'plan_commit': c,
-                     'section': f"(whole file; commit {c}, {f['why']})", 'preamble': ''})
+                     'section': (f"(lines {', '.join(f'{a}-{z}' for a, z in f['spans'])}; commit {c}, {f['why']})" if f.get('spans') else f"(whole file; commit {c}, {f['why']})"),
+                     'preamble': f.get('preamble', ''), **({'spans': f['spans']} if f.get('spans') else {})})
+        if f.get('spans'):   # a span-cut file: only its kept lines count (a pasted copy is left out and imported instead)
+            L = src.split('\n'); src = '\n'.join('\n'.join(L[a - 1:z]) for a, z in f['spans'])
         # theorem names with their enclosing namespace (nesting-aware, `end` closes)
         st = [];
         for ln in src.split('\n'):
@@ -80,6 +95,7 @@ def config(bundle):
            'external_bundles': {b: {'decls': d, 'why': f"the definitions (and the lemmas their values use) that the {U} node statements of {d[0][0].split('.')[-1]}.lean need; frozen with this unit"} for b, d in bundles.items()},
            'open_statements': {}, 'extra_imports': {}, 'mathlib_renames': {}, 'proof_patches': {}, 'nodes': nodes,
            'imported_bundles': imported_bundles(),
+           'docstrings': {n: r['corrected'] for n, r in review().items() if r['verdict'] in ('STALE', 'FALSE', 'MISSING') and r['corrected']},
            'imported_nodes': {n['rh']: 'Theorems.Thm_' + n['rh'].replace('.', '_') for u in SPEC.get('import_units', [])
                               for n in json.load(open(os.path.join(REPO, 'scripts/pipeline/units', u + '.json')))['nodes']}}
     json.dump(cfg, open(CFGP, 'w'), indent=1, ensure_ascii=False)
@@ -87,6 +103,7 @@ def config(bundle):
 def layout(cfg):
     for c in cfg['modules']:
         t = open(os.path.join(REPO, SR, c['file']), 'rb').read()
+        if 'spans' in c: L = t.splitlines(keepends=True); t = b''.join(b''.join(L[a - 1:z]) for a, z in c['spans'])
         p = os.path.join(W, 'src', c['module'].replace('.', '/') + '.lean'); os.makedirs(os.path.dirname(p), exist_ok=True)
         open(p, 'wb').write(c['preamble'].encode() + t)
 LEAN = lambda: sh('lake', 'env', 'which', 'lean').strip()
@@ -155,8 +172,8 @@ elif STEP == 'record':
         lab = re.search(r'@\[blueprint "([^"]+)"', th).group(1); labs[n['rh']] = lab
         sig = re.search(r'^(?:theorem|lemma) \S+(.*?):= by p2m_exact_reverting', th, re.S | re.M).group(1)
         sig = ' '.join(sig.split()).replace('`', "'")
-        role = T.get(n['src'], [''] * 6)
-        words = (f" Route: {role[4]}; {role[5]}." if len(role) > 5 and role[4] else '')
+        role = T.get(n['src'], [''] * 6); rv = review().get(n['src'], {})
+        words = ((' ' + rv['words']) if rv.get('words') else '') + (f" Route: {role[4]}; {role[5]}." if len(role) > 5 and role[4] else '')
         nodes.append(f"  - id: {nid}\n    name: {n['rh']}\n    tier: Theorem\n    statement: >-\n      Lean statement: `{sig}`.{q(words) if False else words}\n"
                      f"    source: \"{q(m['plan'])} {q(m['section'])} :: {q(n['src'])} @ {m['plan_commit']} (intake copy {q(m['plan'])}; {U})\"\n    receipts: []\n    blueprint: {lab}\n")
         trans.append(f"  - source: \"{q(m['plan'])}@{m['plan_commit']} {q(m['section'])} (intake copy {q(m['plan'])}) :: {q(n['src'])}\"\n    node: {nid}\n    stage: verified\n"

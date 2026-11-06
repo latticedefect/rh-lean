@@ -1,0 +1,518 @@
+{
+ "unit": "unit36",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-06 (\"Yes, keep filing\"): unit 36 seals the whole-file part of the widening route's intake (triage dag/triage/B4_widen_stitch.md; sorry-free, pure trio): the hammer widening files (the n = 2 rung WidenTwo / WidenTwoQ / WidenTwoTail, the dilation family WidenHammer, the knife-edge WidenEps, the kernel no-go WidenKernelNoGo, the strip Cauchy-Schwarz StripCS, the Galerkin step GalerkinStep, ResonanceStrip), ccfill/CCFill and sonnet_grind/SquareWave. None proves or refutes the live widen_core; they are its exact reformulations and the negative results on dilation dominance. Theorems the triage found sealed or copies get no node. Namespaces RH.Plans.Hammer -> RH.Hammer, SonnetGrind.SquareWave -> RH.SquareWave.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwo",
+   "file": "plans_2026-11-05/hammer/WidenTwo.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoQ",
+   "file": "plans_2026-11-05/hammer/WidenTwoQ.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, the n = 2 rung on photon-free level-3 windows)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "file": "plans_2026-11-05/hammer/WidenTwoTail.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, K2 >= 0.02 for tau >= 24)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "file": "plans_2026-11-05/hammer/WidenHammer.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, the dilation family: widen_core as a dilation step)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenEps",
+   "file": "plans_2026-11-05/hammer/WidenEps.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenEps.lean",
+   "plan_commit": "a3f53b2a",
+   "section": "(whole file; commit a3f53b2a, the dilation comparison is a knife edge)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenKernelNoGo",
+   "file": "plans_2026-11-05/hammer/WidenKernelNoGo.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, every stretch fails in kernel form)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.StripCS",
+   "file": "plans_2026-11-05/hammer/StripCS.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/StripCS.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, autocorrelation bounded by edge-strip mass)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.GalerkinStep",
+   "file": "plans_2026-11-05/hammer/GalerkinStep.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, Schur/Galerkin coercivity step)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "file": "plans_2026-11-05/hammer/ResonanceStrip.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean",
+   "plan_commit": "c7492c41",
+   "section": "(whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "file": "plans_2026-11-01/ccfill/CCFill.lean",
+   "plan": "intake/raw/plans_2026-11-01/ccfill/CCFill.lean",
+   "plan_commit": "a3b53375",
+   "section": "(whole file; commit a3b53375, Connes-Consani skeleton fill)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "file": "plans_2026-10-31/sonnet_grind/SquareWave.lean",
+   "plan": "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean",
+   "plan_commit": "a0af13f0",
+   "section": "(whole file; commit a0af13f0, square-wave window facts)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hammer": "RH.Hammer",
+  "SonnetGrind.SquareWave": "RH.SquareWave"
+ },
+ "external_bundles": {
+  "Def_RH_Widen_WidenTwo": {
+   "decls": [
+    [
+     "Plans.Nov05.Hammer.WidenTwo",
+     "RH.Plans.Hammer.WidenTwo.K2"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of WidenTwo.lean need; frozen with this unit"
+  },
+  "Def_RH_Widen_WidenTwoQ": {
+   "decls": [
+    [
+     "Plans.Nov05.Hammer.WidenTwoQ",
+     "RH.Plans.Hammer.WidenTwoQ.K2"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of WidenTwoQ.lean need; frozen with this unit"
+  },
+  "Def_RH_Widen_WidenTwoTail": {
+   "decls": [
+    [
+     "Plans.Nov05.Hammer.WidenTwoTail",
+     "RH.Plans.Hammer.WidenTwoTail.K2"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of WidenTwoTail.lean need; frozen with this unit"
+  },
+  "Def_RH_Widen_WidenHammer": {
+   "decls": [
+    [
+     "Plans.Nov05.Hammer.WidenHammer",
+     "RH.Plans.Hammer.WidenHammer.DilationStep"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of WidenHammer.lean need; frozen with this unit"
+  },
+  "Def_RH_Widen_CCFill": {
+   "decls": [
+    [
+     "Plans.Nov01.CCFill",
+     "RH.Thesis.CC.Skel.Fill.SonTrFinite"
+    ],
+    [
+     "Plans.Nov01.CCFill",
+     "RH.Thesis.CC.Skel.Fill.SonTrIdentity"
+    ],
+    [
+     "Plans.Nov01.CCFill",
+     "RH.Thesis.CC.Skel.Fill.SonTrUpper"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of CCFill.lean need; frozen with this unit"
+  },
+  "Def_RH_Widen_SquareWave": {
+   "decls": [
+    [
+     "Plans.Oct31.SquareWave",
+     "SonnetGrind.SquareWave.S"
+    ],
+    [
+     "Plans.Oct31.SquareWave",
+     "SonnetGrind.SquareWave.squareWavePartialSum"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit36 node statements of SquareWave.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwo",
+   "src": "RH.Plans.Hammer.WidenTwo.primeComb_two",
+   "rh": "RH.Hammer.WidenTwo.primeComb_two"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwo",
+   "src": "RH.Plans.Hammer.WidenTwo.weilForm_two_fourier",
+   "rh": "RH.Hammer.WidenTwo.weilForm_two_fourier"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwo",
+   "src": "RH.Plans.Hammer.WidenTwo.widenCore_two_iff",
+   "rh": "RH.Hammer.WidenTwo.widenCore_two_iff"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoQ",
+   "src": "RH.Plans.Hammer.WidenTwoQ.rung_two_Q",
+   "rh": "RH.Hammer.WidenTwoQ.rung_two_Q"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "src": "RH.Plans.Hammer.WidenTwoTail.partial_24",
+   "rh": "RH.Hammer.WidenTwoTail.partial_24"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "src": "RH.Plans.Hammer.WidenTwoTail.k_24",
+   "rh": "RH.Hammer.WidenTwoTail.k_24"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "src": "RH.Plans.Hammer.WidenTwoTail.sqrt2_log2_lt",
+   "rh": "RH.Hammer.WidenTwoTail.sqrt2_log2_lt"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenTwoTail",
+   "src": "RH.Plans.Hammer.WidenTwoTail.K2_tail",
+   "rh": "RH.Hammer.WidenTwoTail.K2_tail"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "src": "RH.Plans.Hammer.WidenHammer.weilForm_dilate",
+   "rh": "RH.Hammer.WidenHammer.weilForm_dilate"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "src": "RH.Plans.Hammer.WidenHammer.weilForm_step_eq",
+   "rh": "RH.Hammer.WidenHammer.weilForm_step_eq"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "src": "RH.Plans.Hammer.WidenHammer.arch_drop",
+   "rh": "RH.Hammer.WidenHammer.arch_drop"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenHammer",
+   "src": "RH.Plans.Hammer.WidenHammer.widen_iff_dilation",
+   "rh": "RH.Hammer.WidenHammer.widen_iff_dilation"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenEps",
+   "src": "RH.Plans.Hammer.WidenEps.abs_primeCos_le",
+   "rh": "RH.Hammer.WidenEps.abs_primeCos_le"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenEps",
+   "src": "RH.Plans.Hammer.WidenEps.kernel_ineq_eventually_eps",
+   "rh": "RH.Hammer.WidenEps.kernel_ineq_eventually_eps"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenEps",
+   "src": "RH.Plans.Hammer.WidenEps.kernel_ineq_fails_at_zero",
+   "rh": "RH.Hammer.WidenEps.kernel_ineq_fails_at_zero"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenKernelNoGo",
+   "src": "RH.Plans.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam",
+   "rh": "RH.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.WidenKernelNoGo",
+   "src": "RH.Plans.Hammer.WidenKernelNoGo.widen_step_kernel_fails",
+   "rh": "RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.StripCS",
+   "src": "RH.Plans.Hammer.StripCS.autocorr_le_edge",
+   "rh": "RH.Hammer.StripCS.autocorr_le_edge"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.GalerkinStep",
+   "src": "RH.Plans.Hammer.GalerkinStep.schur_two",
+   "rh": "RH.Hammer.GalerkinStep.schur_two"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.GalerkinStep",
+   "src": "RH.Plans.Hammer.GalerkinStep.galerkin_nonneg",
+   "rh": "RH.Hammer.GalerkinStep.galerkin_nonneg"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero",
+   "rh": "RH.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.zeta_resonance_strip",
+   "rh": "RH.Hammer.ResonanceStrip.zeta_resonance_strip"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re",
+   "rh": "RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.resonance_left_of_half",
+   "rh": "RH.Hammer.ResonanceStrip.resonance_left_of_half"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.casimir_re_pos",
+   "rh": "RH.Hammer.ResonanceStrip.casimir_re_pos"
+  },
+  {
+   "module": "Plans.Nov05.Hammer.ResonanceStrip",
+   "src": "RH.Plans.Hammer.ResonanceStrip.casimir_ne_photon",
+   "rh": "RH.Hammer.ResonanceStrip.casimir_ne_photon"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.sonTr_family_le",
+   "rh": "RH.Thesis.CC.Skel.Fill.sonTr_family_le"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin",
+   "rh": "RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper",
+   "rh": "RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts",
+   "rh": "RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.N1_of_M3_M5",
+   "rh": "RH.Thesis.CC.Skel.Fill.N1_of_M3_M5"
+  },
+  {
+   "module": "Plans.Nov01.CCFill",
+   "src": "RH.Thesis.CC.Skel.Fill.N2_of_U",
+   "rh": "RH.Thesis.CC.Skel.Fill.N2_of_U"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.hasSum_odd_log",
+   "rh": "RH.SquareWave.hasSum_odd_log"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.cauchy_odd",
+   "rh": "RH.SquareWave.cauchy_odd"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.arg_one_add",
+   "rh": "RH.SquareWave.arg_one_add"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.arg_one_sub",
+   "rh": "RH.SquareWave.arg_one_sub"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.tendsto_S_pos",
+   "rh": "RH.SquareWave.tendsto_S_pos"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.S_neg",
+   "rh": "RH.SquareWave.S_neg"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.S_periodic",
+   "rh": "RH.SquareWave.S_periodic"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.tendsto_S_of_sin_pos",
+   "rh": "RH.SquareWave.tendsto_S_of_sin_pos"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.tendsto_S_of_sin_neg",
+   "rh": "RH.SquareWave.tendsto_S_of_sin_neg"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.cos_odd_eq",
+   "rh": "RH.SquareWave.cos_odd_eq"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.sWP_eq",
+   "rh": "RH.SquareWave.sWP_eq"
+  },
+  {
+   "module": "Plans.Oct31.SquareWave",
+   "src": "SonnetGrind.SquareWave.squareWaveConverges",
+   "rh": "RH.SquareWave.squareWaveConverges"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "RH.Ruelle.Proof.normSq_le_one_of_norm_le_one": "If `‖a‖ ≤ 1` then `Complex.normSq a ≤ 1`.",
+  "RH.Ruelle.Proof.lee_yang_two_spins": "For `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖ < 1`, the two-spin polynomial `1 + a * z₁ + conj a * z₂ + z₁ * z₂` is nonzero.",
+  "RH.Ruelle.Proof.lee_yang_circle_two_spins": "For `‖a‖ ≤ 1`, every root `z` of `1 + a * z + conj a * z + z * z` has `‖z‖ = 1`.",
+  "RH.Ruelle.Proof.norm_mul_lt_one": "If `‖a‖ ≤ 1` and `‖z‖ < 1` then `‖a * z‖ < 1`.",
+  "RH.Ruelle.Proof.blaschke_real": "For real `a` (`conj a = a`) with `normSq a ≤ 1` and `normSq z₁ ≤ 1`, `‖a + z₁‖ ≤ ‖1 + a * z₁‖`.",
+  "RH.Ruelle.Proof.lee_yang_three_spins_real": "For real `a` with `‖a‖ ≤ 1` and `‖z₁‖, ‖z₂‖, ‖z₃‖ < 1`, the product `(1 + a * z₂) * ((1 + a * z₁) + z₃ * (a + z₁))` is nonzero.",
+  "RH.Ruelle.Proof.uncoupled_nonvanishing": "If every `‖z i‖ < 1` then `uncoupled_partition n z`, the product of `1 + z i`, is nonzero.",
+  "RH.Ruelle.Full.single_edge_nonvanishing": "For real `a` with `|a| ≤ 1` and `‖zᵢ‖, ‖zⱼ‖ < 1`, the one-edge Ising polynomial `1 + a * zᵢ + a * zⱼ + zᵢ * zⱼ` is nonzero.",
+  "RH.Ruelle.Full.brandt_ising_nonvanishing_real": "For a real matrix `A` with entries in `[0, 1]` and every `‖z k‖ < 1`, each pair `i < j` has `1 + A i j * z i + A i j * z j + z i * z j ≠ 0`.",
+  "RH.Ruelle.AsanoLemma.biaffine_split": "For any weight `w` on subsets of `Fin n` and distinct `i ≠ j`, the sum `Σ_S w S * Π_{k∈S} z k` equals the sum of four filtered sub-sums (S avoiding both i,j; containing only i; only j; both), with the factors `z i` and/or `z j` pulled out.",
+  "RH.Ruelle.NSpinFull.ising_weight_le_one": "For `β > 0` and nonnegative couplings `J`, every weight `exp(-2β·cut(S))` is at most 1.",
+  "RH.Ruelle.NSpinFull.ruelle_core": "For `β > 0` and a nonnegative symmetric `J`, `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`.",
+  "RH.Ruelle.NSpinFull.ruelle_asano_factorization": "For `β > 0` and a nonnegative symmetric `J`, if `Π (1 + z i) ≠ 0` then `isingZ n J β z ≠ 0`, for any `z` with every `‖z k‖ < 1`.",
+  "RH.Ruelle.NSpinFull.lee_yang_n_spin_ferromagnetic": "For `β > 0` and a nonnegative symmetric `J` (entries also `≤ 1`, an unused hypothesis), `isingZ n J β z ≠ 0` whenever every `‖z k‖ < 1`.",
+  "RH.Ruelle.NSpinFull.lee_yang_at_level_167": "For any real `15 × 15` matrix `J` that is symmetric with entries in `[0, 1]`, any `β > 0` and any `z` with every `‖z k‖ < 1`, `isingZ 15 J β z ≠ 0`.",
+  "RH.Ruelle.BrandtData.B167_threeRegular": "Every row of the `15 × 15` integer matrix `B167` sums to 3.",
+  "RH.Ruelle.BrandtData.B167_eichler_relation": "The matrix identity `B167 * D167 = D167 * B167ᵀ`, where `D167` is the diagonal matrix of Eichler weights.",
+  "RH.Ruelle.Brandt167.J167_symm": "`J167` is symmetric: `J167 i j = J167 j i`.",
+  "RH.Ruelle.Brandt167.J167_nonneg": "Every entry of `J167` is nonnegative.",
+  "RH.Ruelle.Brandt167.J167_le_one": "Every entry of `J167` is at most 1.",
+  "RH.Ruelle.Brandt167.lee_yang_brandt167": "For `β > 0` and every `z : Fin 15 → ℂ` with `‖z k‖ < 1`, the Ising partition function `isingZ 15 J167 β z` is nonzero, where `J167 = (B167 + B167ᵀ)/6`.",
+  "RH.Ruelle.Brandt167.isingZ_diag_eq_sum": "The one-variable partition function `isingZ_diag n J β z` equals `Σ_S z^|S| * isingWeight n J β S`.",
+  "RH.Ruelle.Brandt167.brandt167_zeros_on_circle": "For `β > 0`, every zero `z` of the one-variable Ising partition function `isingZ_diag 15 J167 β` has `‖z‖ = 1`.",
+  "RH.ConnectLeeYang.affine_inverse": "For every `ρ`, `1/2 + toT ρ * I = ρ`, where `toT s = -I * (s - 1/2)`.",
+  "RH.ConnectLeeYang.rh_iff_realRooted_approximants": "The Riemann Hypothesis holds iff there are entire functions `F k` with only real zeros that converge locally uniformly to `xiLine` (the function `t ↦ ξ(1/2 + i t)`).",
+  "RH.ConnectLeeYang.zeros_on_circle": "If `P` has no zero in the open unit disc and `P z = 0` implies `P (1 / conj z) = 0` for `z ≠ 0`, then every zero of `P` has `‖z‖ = 1`.",
+  "RH.ConnectLeeYang.rh_of_leeYang_approximants": "If entire functions `P k` have no zero in the open unit disc and zero sets closed under `z ↦ 1/conj z`, and `c k * P k (exp (I σ_k t))` converges locally uniformly to `xiLine`, then the Riemann Hypothesis holds.",
+  "RH.ConnectLeeYang.siteProd_differentiable": "`siteProd F c`, the product of `1 - c i z + z^2` over `i ∈ F`, is entire.",
+  "RH.ConnectLeeYang.siteProd_LY": "If `c i ^ 2 ≤ 4` for all `i ∈ F` and `‖z‖ < 1`, then `siteProd F c z ≠ 0`.",
+  "RH.ConnectLeeYang.siteProd_realZeros": "If `c i ^ 2 ≤ 4` for all `i ∈ F`, `σ > 0` and `siteProd F c (exp (I σ t)) = 0`, then `t.im = 0`.",
+  "RH.ConnectLeeYang.rh_of_siteProd_approximants": "If finite uncoupled products `C k * siteProd (F k) (c k) (exp (I σ_k t))` with `c k i ^ 2 ≤ 4`, `σ k > 0`, `C k ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds.",
+  "RH.ConnectLeeYang.rh_of_realRooted_polynomials": "If complex polynomials `p k` with only real zeros converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds.",
+  "RH.ConnectLeeYang.rh_of_deBruijn_sequence": "If entire `H (t k)` with only real zeros converge locally uniformly to `c * xiLine` with `c ≠ 0`, then the Riemann Hypothesis holds.",
+  "RH.ConnectRuelle.isingZ_inv": "For symmetric `J` and all `z i ≠ 0`, `isingZ n J β z = (Π z i) * isingZ n J β (fun i => (z i)⁻¹)`.",
+  "RH.ConnectRuelle.norm_wFug": "The fugacity `wFug σ ω t i = exp(I σ ω_i t)` has norm `exp(-(σ * ω i * t.im))`.",
+  "RH.ConnectRuelle.wZ_differentiable": "`wZ n J β σ ω c` is an entire function of `t`.",
+  "RH.ConnectRuelle.rh_of_leeYang_ising_approximants": "If centered Lee-Yang Ising approximants `wZ (n k) (J k) (β k) (σ k) (ω k) (c k)` with `β, σ, ω > 0`, `J` nonnegative symmetric, `c ≠ 0` converge locally uniformly to `xiLine`, then the Riemann Hypothesis holds.",
+  "RH.ConnectRuelle.rh_of_xiIsLeeYangLimit": "If `XiIsLeeYangLimit` holds (`xiLine` is a locally uniform limit of centered Lee-Yang Ising approximants), then the Riemann Hypothesis holds.",
+  "RH.ConnectRuelle.exists_ne_zero_of_isOpen": "A non-identically-zero entire function is nonzero somewhere on every nonempty open set.",
+  "RH.ConnectRuelle.realRooted_limit_realZeros": "If entire `G k` have only real zeros and converge locally uniformly to `F` with `F w ≠ 0` for some `w`, then every zero of `F` is real.",
+  "RH.Ruelle.PrimonFerromagnet.primonZ_zero_coupling": "With zero coupling the prime-fugacity ferromagnet equals the free gas `Π (1 + p_i ^ (1/2 - s))`.",
+  "RH.Ruelle.PrimonFerromagnet.free_gas_zero_re_half": "If all `p i > 1` and `Π (1 + p_i ^ (1/2 - s)) = 0` then `s.re = 1/2`.",
+  "RH.ConnectRuelle.primeFugacity_eq_wFug": "For positive `p i`, the prime fugacities `p i ^ (1/2 - s)` equal `wFug 1 (log p) (I * (s - 1/2))`.",
+  "RH.ConnectRuelle.primonZ_differentiable": "For positive `p i`, `s ↦ primonZ n J β p s` is entire.",
+  "RH.ConnectRuelle.rh_of_primon_stages": "If `L` is analytic on `Re s > 1/2`, `L 2 ≠ 0`, `L` vanishes at every zero of zeta with `Re s > 1/2`, `s ≠ 1`, and prime-fugacity ferromagnet stages (with `β > 0`, `J` nonnegative symmetric, `p i > 1`) converge locally uniformly to `L` on `Re s > 1/2`, then the Riemann Hypothesis holds.",
+  "RH.ConnectRuelle.B167_eq_brandt167": "The two definitions of the Brandt matrix, `B167` and `brandt167`, are equal.",
+  "RH.ConnectRuelle.B167_apply_eq": "For all `i j : Fin 15`, `B167 i j = brandt167 i j`.",
+  "RH.ConnectRuelle.eichler_mass": "For every `i : Fin 15`, `eichlerWeights i * mass167 i = 6`.",
+  "RH.ConnectRuelle.J167_eq_Jsealed": "The coupling `J167` (on `B167`) equals `Jsealed` (on `brandt167`).",
+  "RH.ConnectRuelle.Jmass_symm": "`Jmass` is symmetric.",
+  "RH.ConnectRuelle.Jmass_nonneg": "Every entry of `Jmass` is nonnegative.",
+  "RH.ConnectRuelle.Jsealed_symm": "`Jsealed` is symmetric.",
+  "RH.ConnectRuelle.Jsealed_nonneg": "Every entry of `Jsealed` is nonnegative.",
+  "RH.ConnectRuelle.ising167_ne_zero": "For every `β > 0` and every `z` with each `‖z k‖ < 1`, the Ising partition function with coupling `Jmass i j = mass167 i * brandt167 i j` is nonzero.",
+  "RH.ConnectRuelle.ising167_ne_zero_sealed": "For every `β > 0` and every `z` with each `‖z k‖ < 1`, the Ising partition function with coupling `Jsealed = (B + Bᵀ)/6` (on `brandt167`) is nonzero.",
+  "RH.ConnectRuelle.ising167_zeros_on_circle_sealed": "For every `β > 0`, every zero `z` of the one-variable Ising partition function with coupling `Jsealed = (B + Bᵀ)/6` has `‖z‖ = 1`.",
+  "RH.ConnectRuelle.brandt167_two_circle_theorems": "Both hold: for every `β > 0` the zeros of the one-variable Ising partition function with coupling `Jmass` lie on `‖z‖ = 1`; and for every real eigenvalue `lam` of `brandt167` with real eigenvector `v ≠ 0` orthogonal to `mass167`, every root `u` of `2u² - lam u + 1` has `normSq u = 1/2`.",
+  "RH.ConnectRuelle.ihara_factor_eq_site": "`2u² - lam u + 1 = 1 - (lam/√2)(√2 u) + (√2 u)²`.",
+  "RH.ConnectRuelle.ramanujan_iff_site": "For real `lam`, `lam ^ 2 ≤ 8` iff `(lam / √2) ^ 2 ≤ 4`.",
+  "RH.ConnectRuelle.ising167_centered_zeros_real": "For `β, σ > 0` and `c ≠ 0`, every zero `t` of the centered Lee-Yang approximant `wZ 15 Jmass β σ (fun _ => 1) c` is real.",
+  "RH.ConnectLeeYang.leaf_of_leeYang_stages": "Under the Lee-Yang stage hypotheses (coefficients `a p ^ 2 ≤ 4 p`, an analytic `L` on `Re s > 1/2` with `L 2 ≠ 0`, vanishing at the zeta zeros there, and `stage a` converging locally uniformly to `L`), zeta has no zero with `Re s > 1/2`.",
+  "RH.ConnectLeeYang.photonFree_of_leeYang_stages": "Under the Lee-Yang stage hypotheses, photon-free positivity holds: `weilForm x g ≥ 0` for every level-`x` window `g` (`x > 1`) with zero pole moment.",
+  "RH.ConnectLeeYang.stability_of_leeYang_stages": "Under the Lee-Yang stage hypotheses, `weilForm x g ≥ 0` for every level-`x` window `g` with `x > 1`.",
+  "RH.ConnectLeeYang.widenCore_of_leeYang_stages": "Under the Lee-Yang stage hypotheses, for every `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment, `0 ≤ weilForm n g`.",
+  "RH.ConnectLeeYang.L_ne_zero_of_stages": "Under the Lee-Yang stage hypotheses, `L s ≠ 0` for every `s` with `Re s > 1/2`.",
+  "RH.ConnectLeeYang.widen_core_iff_riemannHypothesis": "The statement that `0 ≤ weilForm n g` for all `n ≥ 2` with photon-free positivity at level `n` and every level-`(n+1)` window `g` with zero pole moment is equivalent to the Riemann Hypothesis.",
+  "RH.Plans.Hammer.WidenTwo.primeComb_two": "For every `g`, `primeComb 2 g = (log 2 / √2) * autocorr g (log 2)`.",
+  "RH.Plans.Hammer.WidenTwoQ.rung_two_Q": "For a level-3 window `g` with zero pole moment there is a level-3 window `h` with `∫₀^∞ ĝ² K₂ = ∫₀^∞ ĥ² (τ² + 1/4)² K₂`.",
+  "RH.Plans.Hammer.WidenTwoTail.partial_24": "The first 20 terms of the series `Σ termK n 24` sum to at least 6.4.",
+  "RH.Plans.Hammer.WidenTwoTail.k_24": "The archimedean kernel at `24` is at least 1.01.",
+  "RH.Plans.Hammer.WidenTwoTail.sqrt2_log2_lt": "`√2 * log 2 < 0.99`.",
+  "RH.Plans.Hammer.WidenHammer.weilForm_dilate": "For `y` and `λ > 0`, `weilForm y (h(·/λ))` equals `2 (λ M_λ(h))² + (1/π) λ ∫₀^∞ ĥ(u)² k(u/λ) du - 2 λ combAt λ y h`, where `M_λ` is the moment at rate `λ`.",
+  "RH.Plans.Hammer.WidenHammer.widen_iff_dilation": "For `n ≥ 2`, nonnegativity of `weilForm n g` on every level-`(n+1)` window with zero pole moment is equivalent to `DilationStep n`.",
+  "RH.Plans.Hammer.WidenEps.kernel_ineq_eventually_eps": "For `λ ≥ 1` and `0 < ε ≤ 1` there is `τ₁` such that for all `τ ≥ τ₁`, `(1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / λ) - 2 * primeCos λ y τ`.",
+  "RH.Plans.Hammer.WidenEps.kernel_ineq_fails_at_zero": "If `Λ(n+1) > 0`, `ε ≥ 0`, then `archKernel (0/λ) - 2 * primeCos λ (n+1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 n 0)` for every `λ`.",
+  "RH.Plans.Hammer.ResonanceStrip.zeta_resonance_strip": "For every nontrivial zero `ρ` of zeta, `Λ(2 * (ρ/2)) = 0` and `0 < Re(ρ/2) < 1/2`.",
+  "RH.Plans.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re": "If `Re s ≥ 1/2` and `2 * s ≠ 1`, then `completedRiemannZeta (2 * s) ≠ 0`.",
+  "RH.Plans.Hammer.ResonanceStrip.resonance_left_of_half": "If `2 * s ≠ 1` and `completedRiemannZeta (2 * s) = 0`, then `Re s < 1/2`.",
+  "RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper": "From the identity `sonTr g = archPart g + epsForm ε g` and the bound `sonTr g ≤ archPart g + 17 (∫g)²` on photon-free windows of level `x ∈ (1,2]`, conclude `epsForm ε g ≤ 17 (∫g)²`.",
+  "RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts": "Finiteness of `sonTr g` for photon-free windows of level `x ∈ (1,2]`, together with the identity `sonTr g = archPart g + epsForm ε g` for some continuous even `ε`, implies the combined statement (finite and identity) for that `ε`.",
+  "RH.Thesis.CC.Skel.Fill.N1_of_M3_M5": "From `SonTrFinite` and `SonTrIdentity` there is a continuous even `ε` with `sonTr g` finite and `sonTr g = archPart g + epsForm ε g` for all photon-free windows `g` of level `x ∈ (1,2]`.",
+  "RH.Thesis.CC.Skel.Fill.N2_of_U": "From `SonTrUpper` and the identity `sonTr g = archPart g + epsForm ε g`, conclude `epsForm ε g ≤ 17 (∫g)²` on photon-free windows of level `x ∈ (1,2]`.",
+  "SonnetGrind.SquareWave.hasSum_odd_log": "For `‖w‖ < 1`, the series `Σ w^(2k+1)/(2k+1)` converges to `(log(1+w) - log(1-w))/2`.",
+  "SonnetGrind.SquareWave.cauchy_odd": "If `sin φ ≠ 0`, the partial sums of `Σ e^{i(2k+1)φ}/(2k+1)` form a Cauchy sequence.",
+  "SonnetGrind.SquareWave.arg_one_add": "For `0 < φ < π`, `arg (1 + exp (φ I)) = φ / 2`.",
+  "SonnetGrind.SquareWave.arg_one_sub": "For `0 < φ < π`, `arg (1 - exp (φ I)) = (φ - π) / 2`.",
+  "SonnetGrind.SquareWave.tendsto_S_pos": "For `0 < φ < π`, the partial sums `Σ_{k<M} sin((2k+1)φ)/(2k+1)` tend to `π/4`.",
+  "SonnetGrind.SquareWave.S_neg": "The partial sum `S N` is odd: `S N (-φ) = - S N φ`.",
+  "SonnetGrind.SquareWave.S_periodic": "`S N` is `2π`-periodic: `S N (φ - m * 2π) = S N φ` for integer `m`.",
+  "SonnetGrind.SquareWave.tendsto_S_of_sin_pos": "If `sin φ > 0` then `S N φ → π/4`.",
+  "SonnetGrind.SquareWave.tendsto_S_of_sin_neg": "If `sin φ < 0` then `S N φ → -π/4`.",
+  "SonnetGrind.SquareWave.cos_odd_eq": "`cos((2k+1)θ) = (-1)^k sin((2k+1)(π/2 - θ))`.",
+  "SonnetGrind.SquareWave.sWP_eq": "The square-wave partial sum satisfies `squareWavePartialSum N θ = (4/π) * S N (π/2 - θ)`.",
+  "SonnetGrind.SquareWave.squareWaveConverges": "For every `θ` with `cos θ ≠ 0`, the square-wave partial sums `squareWavePartialSum N θ` converge as `N → ∞` to `1` if `cos θ > 0` and to `-1` if `cos θ < 0`.",
+  "RH.Hammer.WidenTwo.primeComb_two": "For every `g`, `primeComb 2 g = (log 2 / √2) * autocorr g (log 2)`.",
+  "RH.Hammer.WidenTwoQ.rung_two_Q": "For a level-3 window `g` with zero pole moment there is a level-3 window `h` with `∫₀^∞ ĝ² K₂ = ∫₀^∞ ĥ² (τ² + 1/4)² K₂`.",
+  "RH.Hammer.WidenTwoTail.partial_24": "The first 20 terms of the series `Σ termK n 24` sum to at least 6.4.",
+  "RH.Hammer.WidenTwoTail.k_24": "The archimedean kernel at `24` is at least 1.01.",
+  "RH.Hammer.WidenTwoTail.sqrt2_log2_lt": "`√2 * log 2 < 0.99`.",
+  "RH.Hammer.WidenHammer.weilForm_dilate": "For `y` and `λ > 0`, `weilForm y (h(·/λ))` equals `2 (λ M_λ(h))² + (1/π) λ ∫₀^∞ ĥ(u)² k(u/λ) du - 2 λ combAt λ y h`, where `M_λ` is the moment at rate `λ`.",
+  "RH.Hammer.WidenHammer.widen_iff_dilation": "For `n ≥ 2`, nonnegativity of `weilForm n g` on every level-`(n+1)` window with zero pole moment is equivalent to `DilationStep n`.",
+  "RH.Hammer.WidenEps.kernel_ineq_eventually_eps": "For `λ ≥ 1` and `0 < ε ≤ 1` there is `τ₁` such that for all `τ ≥ τ₁`, `(1 - ε) * (archKernel τ - 2 * primeCos 1 x τ) ≤ archKernel (τ / λ) - 2 * primeCos λ y τ`.",
+  "RH.Hammer.WidenEps.kernel_ineq_fails_at_zero": "If `Λ(n+1) > 0`, `ε ≥ 0`, then `archKernel (0/λ) - 2 * primeCos λ (n+1) 0 < (1 - ε) * (archKernel 0 - 2 * primeCos 1 n 0)` for every `λ`.",
+  "RH.Hammer.ResonanceStrip.zeta_resonance_strip": "For every nontrivial zero `ρ` of zeta, `Λ(2 * (ρ/2)) = 0` and `0 < Re(ρ/2) < 1/2`.",
+  "RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re": "If `Re s ≥ 1/2` and `2 * s ≠ 1`, then `completedRiemannZeta (2 * s) ≠ 0`.",
+  "RH.Hammer.ResonanceStrip.resonance_left_of_half": "If `2 * s ≠ 1` and `completedRiemannZeta (2 * s) = 0`, then `Re s < 1/2`.",
+  "RH.SquareWave.hasSum_odd_log": "For `‖w‖ < 1`, the series `Σ w^(2k+1)/(2k+1)` converges to `(log(1+w) - log(1-w))/2`.",
+  "RH.SquareWave.cauchy_odd": "If `sin φ ≠ 0`, the partial sums of `Σ e^{i(2k+1)φ}/(2k+1)` form a Cauchy sequence.",
+  "RH.SquareWave.arg_one_add": "For `0 < φ < π`, `arg (1 + exp (φ I)) = φ / 2`.",
+  "RH.SquareWave.arg_one_sub": "For `0 < φ < π`, `arg (1 - exp (φ I)) = (φ - π) / 2`.",
+  "RH.SquareWave.tendsto_S_pos": "For `0 < φ < π`, the partial sums `Σ_{k<M} sin((2k+1)φ)/(2k+1)` tend to `π/4`.",
+  "RH.SquareWave.S_neg": "The partial sum `S N` is odd: `S N (-φ) = - S N φ`.",
+  "RH.SquareWave.S_periodic": "`S N` is `2π`-periodic: `S N (φ - m * 2π) = S N φ` for integer `m`.",
+  "RH.SquareWave.tendsto_S_of_sin_pos": "If `sin φ > 0` then `S N φ → π/4`.",
+  "RH.SquareWave.tendsto_S_of_sin_neg": "If `sin φ < 0` then `S N φ → -π/4`.",
+  "RH.SquareWave.cos_odd_eq": "`cos((2k+1)θ) = (-1)^k sin((2k+1)(π/2 - θ))`.",
+  "RH.SquareWave.sWP_eq": "The square-wave partial sum satisfies `squareWavePartialSum N θ = (4/π) * S N (π/2 - θ)`.",
+  "RH.SquareWave.squareWaveConverges": "For every `θ` with `cos θ ≠ 0`, the square-wave partial sums `squareWavePartialSum N θ` converge as `N → ∞` to `1` if `cos θ > 0` and to `-1` if `cos θ < 0`."
+ },
+ "imported_nodes": {}
+}

@@ -159,6 +159,12 @@ import Definitions.Def_RH_WeilWindow_VonMangoldt
 import Definitions.Def_RH_WeilWindow_WeilCriterionOf
 import Definitions.Def_RH_WeilWindow_WeilOf
 import Definitions.Def_RH_WeilWindow_WindowPositive
+import Definitions.Def_RH_Widen_CCFill
+import Definitions.Def_RH_Widen_SquareWave
+import Definitions.Def_RH_Widen_WidenHammer
+import Definitions.Def_RH_Widen_WidenTwo
+import Definitions.Def_RH_Widen_WidenTwoQ
+import Definitions.Def_RH_Widen_WidenTwoTail
 import Definitions.Def_RH_WilsonPencil_Pencil
 import Definitions.Def_RH_Wiring
 import Definitions.Def_RH_Wiring_GaloisRep

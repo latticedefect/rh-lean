@@ -9481,3 +9481,215 @@ transfers:
     node: def:Def_RH_LeeYangDoors_Ising167
     stage: verified
     note: "unit35 Def bundle (Tom 2026-11-06: 'why aren't you putting the routes in the dag'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit35; removed from Vendor.Nov01.Ruelle.Ising167 by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean@c7492c41 (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean) :: RH.Plans.Hammer.WidenTwo.primeComb_two"
+    node: RH_Hammer_WidenTwo_primeComb_two
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwo.primeComb_two_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwo; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean@c7492c41 (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean) :: RH.Plans.Hammer.WidenTwo.weilForm_two_fourier"
+    node: RH_Hammer_WidenTwo_weilForm_two_fourier
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwo.weilForm_two_fourier_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwo; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean@c7492c41 (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean) :: RH.Plans.Hammer.WidenTwo.widenCore_two_iff"
+    node: RH_Hammer_WidenTwo_widenCore_two_iff
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwo.widenCore_two_iff_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwo; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean@c7492c41 (whole file; commit c7492c41, the n = 2 rung on photon-free level-3 windows) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean) :: RH.Plans.Hammer.WidenTwoQ.rung_two_Q"
+    node: RH_Hammer_WidenTwoQ_rung_two_Q
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwoQ.rung_two_Q_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwoQ; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean@c7492c41 (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean) :: RH.Plans.Hammer.WidenTwoTail.partial_24"
+    node: RH_Hammer_WidenTwoTail_partial_24
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwoTail.partial_24_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwoTail; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean@c7492c41 (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean) :: RH.Plans.Hammer.WidenTwoTail.k_24"
+    node: RH_Hammer_WidenTwoTail_k_24
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwoTail.k_24_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwoTail; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean@c7492c41 (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean) :: RH.Plans.Hammer.WidenTwoTail.sqrt2_log2_lt"
+    node: RH_Hammer_WidenTwoTail_sqrt2_log2_lt
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwoTail.sqrt2_log2_lt_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwoTail; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean@c7492c41 (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean) :: RH.Plans.Hammer.WidenTwoTail.K2_tail"
+    node: RH_Hammer_WidenTwoTail_K2_tail
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenTwoTail.K2_tail_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenTwoTail; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean@c7492c41 (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean) :: RH.Plans.Hammer.WidenHammer.weilForm_dilate"
+    node: RH_Hammer_WidenHammer_weilForm_dilate
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenHammer.weilForm_dilate_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenHammer; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean@c7492c41 (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean) :: RH.Plans.Hammer.WidenHammer.weilForm_step_eq"
+    node: RH_Hammer_WidenHammer_weilForm_step_eq
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenHammer.weilForm_step_eq_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenHammer; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean@c7492c41 (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean) :: RH.Plans.Hammer.WidenHammer.arch_drop"
+    node: RH_Hammer_WidenHammer_arch_drop
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenHammer.arch_drop_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenHammer; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean@c7492c41 (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean) :: RH.Plans.Hammer.WidenHammer.widen_iff_dilation"
+    node: RH_Hammer_WidenHammer_widen_iff_dilation
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenHammer.widen_iff_dilation_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenHammer; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean@a3f53b2a (whole file; commit a3f53b2a, the dilation comparison is a knife edge) (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean) :: RH.Plans.Hammer.WidenEps.abs_primeCos_le"
+    node: RH_Hammer_WidenEps_abs_primeCos_le
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenEps.abs_primeCos_le_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenEps; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean@a3f53b2a (whole file; commit a3f53b2a, the dilation comparison is a knife edge) (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean) :: RH.Plans.Hammer.WidenEps.kernel_ineq_eventually_eps"
+    node: RH_Hammer_WidenEps_kernel_ineq_eventually_eps
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenEps.kernel_ineq_eventually_eps_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenEps; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenEps.lean@a3f53b2a (whole file; commit a3f53b2a, the dilation comparison is a knife edge) (intake copy intake/raw/plans_2026-11-05/hammer/WidenEps.lean) :: RH.Plans.Hammer.WidenEps.kernel_ineq_fails_at_zero"
+    node: RH_Hammer_WidenEps_kernel_ineq_fails_at_zero
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenEps.kernel_ineq_fails_at_zero_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenEps; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean@c7492c41 (whole file; commit c7492c41, every stretch fails in kernel form) (intake copy intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean) :: RH.Plans.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam"
+    node: RH_Hammer_WidenKernelNoGo_kernel_ineq_not_eventually_lam
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenKernelNoGo.kernel_ineq_not_eventually_lam_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenKernelNoGo; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean@c7492c41 (whole file; commit c7492c41, every stretch fails in kernel form) (intake copy intake/raw/plans_2026-11-05/hammer/WidenKernelNoGo.lean) :: RH.Plans.Hammer.WidenKernelNoGo.widen_step_kernel_fails"
+    node: RH_Hammer_WidenKernelNoGo_widen_step_kernel_fails
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails_vendored`, compiled once in module Vendor.Nov05.Hammer.WidenKernelNoGo; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/StripCS.lean@c7492c41 (whole file; commit c7492c41, autocorrelation bounded by edge-strip mass) (intake copy intake/raw/plans_2026-11-05/hammer/StripCS.lean) :: RH.Plans.Hammer.StripCS.autocorr_le_edge"
+    node: RH_Hammer_StripCS_autocorr_le_edge
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.StripCS.autocorr_le_edge_vendored`, compiled once in module Vendor.Nov05.Hammer.StripCS; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean@c7492c41 (whole file; commit c7492c41, Schur/Galerkin coercivity step) (intake copy intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean) :: RH.Plans.Hammer.GalerkinStep.schur_two"
+    node: RH_Hammer_GalerkinStep_schur_two
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.GalerkinStep.schur_two_vendored`, compiled once in module Vendor.Nov05.Hammer.GalerkinStep; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean@c7492c41 (whole file; commit c7492c41, Schur/Galerkin coercivity step) (intake copy intake/raw/plans_2026-11-05/hammer/GalerkinStep.lean) :: RH.Plans.Hammer.GalerkinStep.galerkin_nonneg"
+    node: RH_Hammer_GalerkinStep_galerkin_nonneg
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.GalerkinStep.galerkin_nonneg_vendored`, compiled once in module Vendor.Nov05.Hammer.GalerkinStep; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero"
+    node: RH_Hammer_ResonanceStrip_completedRiemannZeta_eq_zero
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.completedRiemannZeta_eq_zero_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.zeta_resonance_strip"
+    node: RH_Hammer_ResonanceStrip_zeta_resonance_strip
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.zeta_resonance_strip_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re"
+    node: RH_Hammer_ResonanceStrip_denom_ne_zero_of_half_le_re
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.denom_ne_zero_of_half_le_re_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.resonance_left_of_half"
+    node: RH_Hammer_ResonanceStrip_resonance_left_of_half
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.resonance_left_of_half_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.casimir_re_pos"
+    node: RH_Hammer_ResonanceStrip_casimir_re_pos
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.casimir_re_pos_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean@c7492c41 (whole file; commit c7492c41, zeros at s = rho/2: squeezing toward Re s = 1/2 cannot see RH) (intake copy intake/raw/plans_2026-11-05/hammer/ResonanceStrip.lean) :: RH.Plans.Hammer.ResonanceStrip.casimir_ne_photon"
+    node: RH_Hammer_ResonanceStrip_casimir_ne_photon
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Hammer.ResonanceStrip.casimir_ne_photon_vendored`, compiled once in module Vendor.Nov05.Hammer.ResonanceStrip; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.sonTr_family_le"
+    node: RH_Thesis_CC_Skel_Fill_sonTr_family_le
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.sonTr_family_le_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin"
+    node: RH_Thesis_CC_Skel_Fill_sonTr_eq_zero_of_no_sonin
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.sonTr_eq_zero_of_no_sonin_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper"
+    node: RH_Thesis_CC_Skel_Fill_eps_form_bound_of_upper
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.eps_form_bound_of_upper_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts"
+    node: RH_Thesis_CC_Skel_Fill_sonin_trace_identity_of_parts
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.sonin_trace_identity_of_parts_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.N1_of_M3_M5"
+    node: RH_Thesis_CC_Skel_Fill_N1_of_M3_M5
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.N1_of_M3_M5_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.N2_of_U"
+    node: RH_Thesis_CC_Skel_Fill_N2_of_U
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.Thesis.CC.Skel.Fill.N2_of_U_vendored`, compiled once in module Vendor.Nov01.CCFill; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.hasSum_odd_log"
+    node: RH_SquareWave_hasSum_odd_log
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.hasSum_odd_log_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.cauchy_odd"
+    node: RH_SquareWave_cauchy_odd
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.cauchy_odd_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.arg_one_add"
+    node: RH_SquareWave_arg_one_add
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.arg_one_add_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.arg_one_sub"
+    node: RH_SquareWave_arg_one_sub
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.arg_one_sub_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.tendsto_S_pos"
+    node: RH_SquareWave_tendsto_S_pos
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.tendsto_S_pos_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.S_neg"
+    node: RH_SquareWave_S_neg
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.S_neg_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.S_periodic"
+    node: RH_SquareWave_S_periodic
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.S_periodic_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.tendsto_S_of_sin_pos"
+    node: RH_SquareWave_tendsto_S_of_sin_pos
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.tendsto_S_of_sin_pos_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.tendsto_S_of_sin_neg"
+    node: RH_SquareWave_tendsto_S_of_sin_neg
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.tendsto_S_of_sin_neg_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.cos_odd_eq"
+    node: RH_SquareWave_cos_odd_eq
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.cos_odd_eq_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.sWP_eq"
+    node: RH_SquareWave_sWP_eq
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.sWP_eq_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.squareWaveConverges"
+    node: RH_SquareWave_squareWaveConverges
+    stage: verified
+    note: "unit36 node (Tom 2026-11-06: 'Yes, keep filing'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit36): `theorem solution : type_of% @RH.SquareWave.squareWaveConverges_vendored`, compiled once in module Vendor.Oct31.SquareWave; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwo.lean@c7492c41 (whole file; commit c7492c41, the n = 2 kernel K2 and Weil's form at level 3) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwo.lean) :: RH.Plans.Hammer.WidenTwo.K2"
+    node: def:Def_RH_Widen_WidenTwo
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov05.Hammer.WidenTwo by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean@c7492c41 (whole file; commit c7492c41, the n = 2 rung on photon-free level-3 windows) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoQ.lean) :: RH.Plans.Hammer.WidenTwoQ.K2"
+    node: def:Def_RH_Widen_WidenTwoQ
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov05.Hammer.WidenTwoQ by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean@c7492c41 (whole file; commit c7492c41, K2 >= 0.02 for tau >= 24) (intake copy intake/raw/plans_2026-11-05/hammer/WidenTwoTail.lean) :: RH.Plans.Hammer.WidenTwoTail.K2"
+    node: def:Def_RH_Widen_WidenTwoTail
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov05.Hammer.WidenTwoTail by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/WidenHammer.lean@c7492c41 (whole file; commit c7492c41, the dilation family: widen_core as a dilation step) (intake copy intake/raw/plans_2026-11-05/hammer/WidenHammer.lean) :: RH.Plans.Hammer.WidenHammer.DilationStep"
+    node: def:Def_RH_Widen_WidenHammer
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov05.Hammer.WidenHammer by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.SonTrFinite"
+    node: def:Def_RH_Widen_CCFill
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov01.CCFill by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.SonTrIdentity"
+    node: def:Def_RH_Widen_CCFill
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov01.CCFill by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-01/ccfill/CCFill.lean@a3b53375 (whole file; commit a3b53375, Connes-Consani skeleton fill) (intake copy intake/raw/plans_2026-11-01/ccfill/CCFill.lean) :: RH.Thesis.CC.Skel.Fill.SonTrUpper"
+    node: def:Def_RH_Widen_CCFill
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Nov01.CCFill by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.S"
+    node: def:Def_RH_Widen_SquareWave
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Oct31.SquareWave by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean@a0af13f0 (whole file; commit a0af13f0, square-wave window facts) (intake copy intake/raw/plans_2026-10-31/sonnet_grind/SquareWave.lean) :: SonnetGrind.SquareWave.squareWavePartialSum"
+    node: def:Def_RH_Widen_SquareWave
+    stage: verified
+    note: "unit36 Def bundle (Tom 2026-11-06: 'Yes, keep filing'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit36; removed from Vendor.Oct31.SquareWave by vendor.py, which imports the bundle"
