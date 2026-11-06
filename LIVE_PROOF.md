@@ -4249,3 +4249,13 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   ¼Σ(1 − e^{−2(k+¼)t})/(k+¼)²), `SuzukiCriterion` (named, cited). Numerics: Ψ ∈ [0.016, 0.069] on 0 < t ≤ 14, oscillating about
   Σ_ρ 1/γ² ≈ 0.046 (normalisation confirmed). What it changes: the open statement is one explicit function's sign,
   Σ_{n≤x} Λ(n)n^{−1/2} log(x/n) ≤ 4(√x + 1/√x − 2) + ½ k(0) log x + ¼(C − x^{−1/2}Φ(x^{−2},2,¼)) for every x, instead of a cone.
+
+### 2026-11-05 — Hardy's theorem in Lean (Tom: "hammer in lean")
+- PROVED (intake `intake/raw/plans_2026-11-05/hardy/Hardy.lean`, namespace `RH.Plans.Hardy`, 52 declarations, all pure trio, no
+  sorry): `hardy_zeta : ∀ T, ∃ t > T, riemannZeta (1/2 + t·i) = 0` (Hardy 1914, Titchmarsh §10.2 through Pólya's kernel). Route:
+  Θ₄ and all its derivatives vanish at the cusp in the sector ‖σ‖ ≤ 2 Im σ (flip + Cauchy); Φ continued to the strip |Im w| < π/4
+  as −e^{9w/2}θ''(0, ie^{2w}) + (3i/2)e^{5w/2}θ'(0, ie^{2w}), equal to the frozen `Phi` on ℝ, even (identity theorem from
+  `polya_even_vendored`), with Φ^{(k)}(iy) → 0 as y → π/4⁻; the repo's `vertical_line_shift` (Zeta23/WeilEF, rotated by i) and
+  Mathlib's Fourier inversion give Φ(w) = ∫ e^{2πiξw}Φ̂(ξ)dξ and Φ^{(m)} as Fourier moments; Φ̂(ξ) = ½Ξ(2πξ) (`H_zero_vendored`);
+  a one-signed Ξ beyond T forces the 2n-th moments above a fixed D > 0, against the edge limit. What it changes: infinitely many
+  zeros on the line (not all of them; not RH). Next: unit 31 by the vendored path once this intake is on main.
