@@ -4423,3 +4423,10 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `hsurj`, the level-`U` Hecke count is the fibre sum of the level-`U'` counts. Pure double-coset counting, no data.
   Open: `hsub`, `hsep`, `hsurj` for `primeHeckeSet` of the Eichler and maximal orders at `ℓ ∤ N` (local adelic, the
   content of FLT's hypothesis `ClassSetHeckeLaws`), and the fibre-mass formula with `classWeight`.
+- PROVED (2026-11-06, `intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean`, pure trio; Tom: "Fibre masses"): **the
+  fibre-mass formula, in general.** For `Γ`, `U' ≤ U` in any group `G` (FLT's `ClassSet U` is `DoubleCoset.Quotient Γ U`,
+  `Γ` the diagonal units), over the class of `x` the level-`U'` classes are the orbits of `Hx = Γ ∩ x U x⁻¹` on `U / U'`
+  (`toFibre`, `toFibre_orbit`, `toFibre_inj`, `toFibre_surj`), the stabiliser of `[u]` has the size of
+  `Γ ∩ (xu) U' (xu)⁻¹` (`card_stab`), and **`fibre_mass`**: `Σ_{classes above [x]} 1/|Γ ∩ g U' g⁻¹| = [U : U']/|Γ ∩ x U x⁻¹|`
+  (`sum_inv_card_stabilizer`, the mass formula of a finite action). No data. Open: `|Γ ∩ x U x⁻¹| / 2 = classWeight`
+  (FLT's units of the conjugated order) and the Hecke coset hypotheses at `ℓ ∤ N`, both via the local box splitting.
