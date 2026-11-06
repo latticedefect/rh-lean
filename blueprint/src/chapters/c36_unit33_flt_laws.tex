@@ -1,0 +1,344 @@
+\chapter{Unit 33: the FLT laws of the tower (2026-11-06)}
+From intake/raw/plans\_2026-11-06/flt\_laws (Tom: ``Yes, file it'', ``file everything please''). 55 proved nodes on Anthropic FLT's vendored objects and the sealed CM orders, standard axioms only. They are inputs to the tower half of the cascade door (\texttt{dag/plans/2026-11-06\_tower\_route.md}); they do not close the root.
+
+\section*{FLT's Hecke incidence under the forgetful map}
+For orders $\Lambda'\le R$ with $NR\subseteq\Lambda'$ and $\ell\nmid N$, FLT's $T_\ell$ incidence counts at level $R$ are fibre sums of those at level $\Lambda'$ (\texttt{CosetConditions.lean}).
+
+\inputleannode{thm:rh-fltlaws-natcast-inv-mem-integers}
+\begin{quote}
+\textbf{In words.} If $n\notin v$ then $n^{-1}$ is a $v$-adic integer and $n\ne0$ in $\mathbb Q_v$.
+\par \textbf{Sketch.} $n$ has valuation $1$ at $v$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-localbox-mono}
+\begin{quote}
+\textbf{In words.} $\Lambda'\le\Lambda$ implies $\Lambda'_v\le\Lambda_v$ for every finite place $v$.
+\par \textbf{Sketch.} Spans are monotone.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-localbox-le-of-unit}
+\begin{quote}
+\textbf{In words.} If $N\Lambda\subseteq\Lambda'$ and $N$ is a unit at $v$ then $\Lambda_v\le\Lambda'_v$.
+\par \textbf{Sketch.} $z=N^{-1}(Nz)$ with $N^{-1}$ integral at $v$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-one-tmul-mul-mem-localbox}
+\begin{quote}
+\textbf{In words.} $\Lambda_v$ is stable under multiplication by $1\otimes c$ for $c$ a $v$-adic integer.
+\par \textbf{Sketch.} Induction on the span.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-rat-smul-eq-one-tmul-mul}
+\begin{quote}
+\textbf{In words.} In $D\otimes\mathbb Q_v$, $q\cdot w=(1\otimes q)\,w$ for $q\in\mathbb Q$.
+\par \textbf{Sketch.} \texttt{Algebra.smul\_def} in the tensor product.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mem-localbox-of-natcast-smul}
+\begin{quote}
+\textbf{In words.} If $n\notin v$ and $n w\in\Lambda_v$ then $w\in\Lambda_v$.
+\par \textbf{Sketch.} Multiply by $1\otimes n^{-1}$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-inv-natcast-smul-mem-localbox}
+\begin{quote}
+\textbf{In words.} If $n\notin v$ and $w\in\Lambda_v$ then $n^{-1}w\in\Lambda_v$.
+\par \textbf{Sketch.} As the previous one.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-primeheckeset-subset}
+\begin{quote}
+\textbf{In words.} \textbf{(hsub)} For $\Lambda'\le R$ with $NR\subseteq\Lambda'$ and $\ell$ prime to $N$: FLT's prime Hecke set of $\Lambda'$ at $\ell$ lies in that of $R$.
+\par \textbf{Sketch.} Componentwise through the box splitting; at $v\mid\ell$ the boxes agree, elsewhere the conditions are those of $R$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-singleadele-self}
+\begin{quote}
+\textbf{In words.} The adele supported at $v$ with entry $c$ has $v$-component $c$.
+\par \textbf{Sketch.} By definition.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-singleadele-ne}
+\begin{quote}
+\textbf{In words.} It has component $0$ at every $w\ne v$.
+\par \textbf{Sketch.} By definition.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-singleadele-integral}
+\begin{quote}
+\textbf{In words.} If $c$ is a $v$-adic integer, every component of it is integral.
+\par \textbf{Sketch.} $0$ is integral.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-localbox-mul-of-mem-stabilizer}
+\begin{quote}
+\textbf{In words.} An idele $u$ in FLT's stabiliser of $\hat\Lambda$ maps $\Lambda_v$ into itself at every $v$ (left multiplication by its $v$-component).
+\par \textbf{Sketch.} Evaluate $u\hat\Lambda=\hat\Lambda$ at $v$ (sealed box splitting).
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mul-mem-box-of-sep}
+\begin{quote}
+\textbf{In words.} For $g_1,g_2$ in the prime Hecke set of $\Lambda'$ with $g_1^{-1}g_2$ in the stabiliser of $R$: $g_1^{-1}g_2$ maps $\hat\Lambda'$ into itself.
+\par \textbf{Sketch.} Componentwise: at $v\mid\ell$ both lie in the Hecke set, elsewhere $g_1^{-1}g_2$ stabilises $R_v=\Lambda'_v$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-primeheckeset-sep}
+\begin{quote}
+\textbf{In words.} \textbf{(hsep)} Two elements of the prime Hecke set of $\Lambda'$ with the same coset mod the stabiliser of $R$ have the same coset mod the stabiliser of $\Lambda'$.
+\par \textbf{Sketch.} \texttt{mul\_mem\_box\_of\_sep} for $g_1^{-1}g_2$ and its inverse.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-indadele-apply}
+\begin{quote}
+\textbf{In words.} The indicator adele of a set $S$ of places has component $1$ on $S$ and $0$ off it.
+\par \textbf{Sketch.} By definition.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-indadele-mul-self}
+\begin{quote}
+\textbf{In words.} The indicator adele is idempotent.
+\par \textbf{Sketch.} Componentwise.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-idem-mul-idem}
+\begin{quote}
+\textbf{In words.} For a central idempotent $P$: $(xP+1-P)(yP+1-P)=xyP+1-P$.
+\par \textbf{Sketch.} Expand; $P^2=P$, $P$ central.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-idems-mul-self}
+\begin{quote}
+\textbf{In words.} $e_S=1\otimes 1_S$ is idempotent in $A_H$.
+\par \textbf{Sketch.} \texttt{indAdele\_mul\_self}.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-idems-comm}
+\begin{quote}
+\textbf{In words.} $e_S$ is central in $A_H$.
+\par \textbf{Sketch.} Pure tensors commute with $1\otimes a$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-eval-idems}
+\begin{quote}
+\textbf{In words.} The $v$-component of $e_S$ is $1$ for $v\in S$ and $0$ otherwise.
+\par \textbf{Sketch.} Evaluation of a pure tensor.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-eval-ite-mul}
+\begin{quote}
+\textbf{In words.} The $v$-component of $xe_S+1-e_S$ is $x_v$ for $v\in S$ and $1$ otherwise.
+\par \textbf{Sketch.} \texttt{eval\_idemS} and multiplicativity of evaluation.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-one-mem-localbox}
+\begin{quote}
+\textbf{In words.} $1\in\Lambda$ implies $1\in\Lambda_v$.
+\par \textbf{Sketch.} $1=1\otimes1$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-natcast-smul-mem-localbox}
+\begin{quote}
+\textbf{In words.} $\Lambda_v$ is stable under multiplication by natural numbers.
+\par \textbf{Sketch.} Repeated addition.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-primeheckeset-surj}
+\begin{quote}
+\textbf{In words.} \textbf{(hsurj)} Every element of the prime Hecke set of $R$ at $\ell$ has, mod the stabiliser of $R$, a representative in the prime Hecke set of $\Lambda'$.
+\par \textbf{Sketch.} Modify $h$ away from $\ell$: $h'=he_S+1-e_S$ with $S$ the places above $\ell$ (\texttt{eval\_ite\_mul}).
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-heckeincidence-forget}
+\begin{quote}
+\textbf{In words.} For $U'\le U$ and Hecke sets $S'\subseteq S$ satisfying (hsep) and (hsurj): the number of $S$-Hecke incidences $x\to y$ at level $U$ is the sum, over the classes $y'$ of level $U'$ above $y$, of the $S'$-incidences $x\to y'$.
+\par \textbf{Sketch.} Partition the incidence set by the level-$U'$ class of its target; (hsep) and (hsurj) give a bijection fibre by fibre.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-heckeincidence-forget-eichler}
+\begin{quote}
+\textbf{In words.} \textbf{The Hecke law of the forgetful map.} For $\Lambda'\le R$ orders with $NR\subseteq\Lambda'$ and $\ell$ prime to $N$, FLT's $T_\ell$ incidence counts at the stabiliser of $R$ are the fibre sums of those at the stabiliser of $\Lambda'$ under $\mathrm{ClassSet}(\Lambda')\to\mathrm{ClassSet}(R)$.
+\par \textbf{Sketch.} \texttt{heckeIncidence\_forget} with \texttt{primeHeckeSet\_subset}, \texttt{primeHeckeSet\_sep}, \texttt{primeHeckeSet\_surj}.
+\end{quote}
+
+\section*{Fibre masses}
+The level-$U'$ classes over a level-$U$ class and the reciprocal stabiliser sizes over them (\texttt{FibreMass.lean}).
+
+\inputleannode{thm:rh-fltlaws-sum-inv-card-stabilizer}
+\begin{quote}
+\textbf{In words.} For a finite group $H$ acting on a finite set $X$: $\sum_{\text{orbits}}1/|\mathrm{Stab}|=|X|/|H|$.
+\par \textbf{Sketch.} Orbit--stabiliser.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-hx-smul-def}
+\begin{quote}
+\textbf{In words.} The action of $H_x=\Gamma\cap xUx^{-1}$ on $U/U'$ is through $\varphi_x$.
+\par \textbf{Sketch.} \texttt{rfl}.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-tofibre-mk}
+\begin{quote}
+\textbf{In words.} The fibre map sends the coset of $u$ to the double coset $\Gamma\,xu\,U'$.
+\par \textbf{Sketch.} \texttt{rfl}.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-tofibre-orbit}
+\begin{quote}
+\textbf{In words.} The fibre map is constant on $H_x$-orbits.
+\par \textbf{Sketch.} $\Gamma$ absorbs $H_x$ on the left.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-tofibre-inj}
+\begin{quote}
+\textbf{In words.} Two cosets with the same image under the fibre map lie in one $H_x$-orbit.
+\par \textbf{Sketch.} Unwind the double-coset equality.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-tofibre-surj}
+\begin{quote}
+\textbf{In words.} Every level-$U'$ class over the class of $x$ is hit by the fibre map.
+\par \textbf{Sketch.} Unwind the double-coset equality.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mem-stab-iff}
+\begin{quote}
+\textbf{In words.} $g\in H_x$ fixes the coset of $u$ iff $g\in(xu)U'(xu)^{-1}$.
+\par \textbf{Sketch.} Coset equality in $U/U'$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-card-stab}
+\begin{quote}
+\textbf{In words.} The stabiliser of the coset of $u$ has the size of $\Gamma\cap(xu)U'(xu)^{-1}$.
+\par \textbf{Sketch.} \texttt{mem\_stab\_iff}: the two subgroups are equal.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-fibre-mass}
+\begin{quote}
+\textbf{In words.} \textbf{The fibre-mass formula.} $\sum$ over the level-$U'$ classes above $x$ of $1/|\Gamma\cap gU'g^{-1}|$ equals $[U:U']/|\Gamma\cap xUx^{-1}|$.
+\par \textbf{Sketch.} \texttt{sum\_inv\_card\_stabilizer} for $H_x$ on $U/U'$, with \texttt{card\_stab}.
+\end{quote}
+
+\section*{FLT's class weight}
+\texttt{classWeight} is half the number of units of the conjugate order (\texttt{ClassWeight.lean}).
+
+\inputleannode{thm:rh-fltlaws-box-mul-mem}
+\begin{quote}
+\textbf{In words.} If $\Lambda$ is closed under multiplication, so is $\hat\Lambda$.
+\par \textbf{Sketch.} Induction on spans.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-one-mem-box}
+\begin{quote}
+\textbf{In words.} $1\in\Lambda$ implies $1\in\hat\Lambda$.
+\par \textbf{Sketch.} $1=1\otimes1$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mem-box-of-mem-stabilizer}
+\begin{quote}
+\textbf{In words.} An idele in the stabiliser of $\hat\Lambda$ lies in $\hat\Lambda$.
+\par \textbf{Sketch.} $w\cdot1\in w\hat\Lambda=\hat\Lambda$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mem-stabilizer-of-mem-box}
+\begin{quote}
+\textbf{In words.} An idele $w$ with $w,w^{-1}\in\hat\Lambda$ lies in its stabiliser.
+\par \textbf{Sketch.} \texttt{box\_mul\_mem} both ways.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-mem-conj-iff}
+\begin{quote}
+\textbf{In words.} $z\in H$ lies in the conjugate order $\Lambda^g$ iff $g^{-1}(z\otimes1)g\in\hat\Lambda$.
+\par \textbf{Sketch.} Unfold \texttt{conjByFiniteIdele}.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-diag-injective}
+\begin{quote}
+\textbf{In words.} The diagonal $H^\times\to A_H^\times$ is injective.
+\par \textbf{Sketch.} $A_f$ is nontrivial and $H$ is free over $\mathbb Q$.
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-card-stab-eq-units}
+\begin{quote}
+\textbf{In words.} $|\Gamma\cap g\,\mathrm{Stab}(\hat\Lambda)\,g^{-1}|$ is the number of units of the conjugate order $\Lambda^g$.
+\par \textbf{Sketch.} The diagonal identifies $\Gamma\cap g\,\mathrm{Stab}\,g^{-1}$ with the units of $\Lambda^g$ (\texttt{mem\_conj\_iff}, \texttt{diag\_injective}).
+\end{quote}
+
+\inputleannode{thm:rh-fltlaws-classweight-eq}
+\begin{quote}
+\textbf{In words.} \textbf{FLT's class weight.} $\mathrm{classWeight}(x)=|\Gamma\cap x\,\mathrm{Stab}(\hat\Lambda)\,x^{-1}|/2$.
+\par \textbf{Sketch.} Unfold \texttt{classWeight} and \texttt{card\_stab\_eq\_units}.
+\end{quote}
+
+\section*{Maximality of $\Lambda_1(m)$}
+The sealed order $\Lambda_1(m)$ is maximal in $\mathbb H[\mathbb Q,-1,-p]$ for every prime $p=4m+3$ (\texttt{MaximalLam1.lean}).
+
+\inputleannode{thm:rh-maximallam1-dvd-of-sq-add-sq}
+\begin{quote}
+\textbf{In words.} For a prime $p\equiv3\pmod4$: $p\mid u^2+w^2$ implies $p\mid u$ and $p\mid w$.
+\par \textbf{Sketch.} $-1$ is not a square mod $p$.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-parity4}
+\begin{quote}
+\textbf{In words.} In $\mathbb Z/4$: if $a^2+b^2+3c^2+3d^2=0$ and $(a+1)^2+b^2+3(c+1)^2+3d^2=0$ then $a-c,\,b-d\in\{0,2\}$.
+\par \textbf{Sketch.} \texttt{decide} over $(\mathbb Z/4)^4$.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-two-dvd-of-zmod4}
+\begin{quote}
+\textbf{In words.} An integer that is $0$ or $2$ mod $4$ is even.
+\par \textbf{Sketch.} Reduce mod $4$.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-coords-of-integral}
+\begin{quote}
+\textbf{In words.} For $p\equiv3\pmod4$ prime: rational $q_0,\dots,q_3$ with integral traces against the basis and integral norms of $x$ and $x+(1+j)/2$ are the coordinates of an element of $\Lambda_1$.
+\par \textbf{Sketch.} \texttt{dvd\_of\_sq\_add\_sq} on the norm, then \texttt{parity4}.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-algebramap-eq-mk}
+\begin{quote}
+\textbf{In words.} $r\in\mathbb Q$ maps to $\langle r,0,0,0\rangle$ in $B_m$.
+\par \textbf{Sketch.} \texttt{ext}.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-sq-sub}
+\begin{quote}
+\textbf{In words.} Every $x\in B_m$ satisfies $x^2-\mathrm{trd}(x)\,x+\mathrm{nrd}(x)=0$.
+\par \textbf{Sketch.} \texttt{ext} and \texttt{ring}.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-int-of-isintegral}
+\begin{quote}
+\textbf{In words.} A rational integral over $\mathbb Z$ is an integer.
+\par \textbf{Sketch.} $\mathbb Z$ is integrally closed.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-trd-nrd-int}
+\begin{quote}
+\textbf{In words.} An integral $x\in B_m$ has integral reduced trace and norm.
+\par \textbf{Sketch.} The minimal polynomial over $\mathbb Q$ divides $X^2-\mathrm{trd}\,X+\mathrm{nrd}$; Gauss's lemma.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-isintegral-of-isorder}
+\begin{quote}
+\textbf{In words.} Every element of an order is integral over $\mathbb Z$.
+\par \textbf{Sketch.} A finitely generated $\mathbb Z$-module closed under multiplication.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-ismaximalorder-lam1}
+\begin{quote}
+\textbf{In words.} \textbf{Maximality.} For every prime $p=4m+3$, the sealed order $\Lambda_1(m)$ is a maximal order of $B_m=\mathbb H[\mathbb Q,-1,-p]$.
+\par \textbf{Sketch.} An order $\Lambda\supseteq\Lambda_1$ consists of integral elements (\texttt{isIntegral\_of\_isOrder}); \texttt{trd\_nrd\_int} and \texttt{coords\_of\_integral} put each in $\Lambda_1$ (sealed \texttt{mem\_Lam1}).
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-iseichlerorder-lam1}
+\begin{quote}
+\textbf{In words.} Under the same hypothesis $\Lambda_1(m)$ is an Eichler order of level $1$.
+\par \textbf{Sketch.} A maximal order is Eichler of level $1$.
+\end{quote}
+
+\inputleannode{thm:rh-maximallam1-ismaximalorder-lam1-41}
+\begin{quote}
+\textbf{In words.} $\Lambda_1(41)$, in $\mathbb H[\mathbb Q,-1,-167]$, is maximal.
+\par \textbf{Sketch.} $4\cdot41+3=167$ is prime.
+\end{quote}

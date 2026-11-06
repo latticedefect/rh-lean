@@ -1300,6 +1300,10 @@ import Vendor.Nov02.LaxMilgram
 import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
 import Vendor.Nov05.Hardy
+import Vendor.Nov06.ClassWeight
+import Vendor.Nov06.CosetConditions
+import Vendor.Nov06.FibreMass
+import Vendor.Nov06.MaximalLam1
 import Vendor.Oct31.A5
 import Vendor.Oct31.BornHeight
 import Vendor.Oct31.BrandtFixedOdd

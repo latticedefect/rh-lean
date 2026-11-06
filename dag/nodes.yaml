@@ -9362,3 +9362,443 @@ nodes:
     source: "NEW statement, no frozen source declaration: verbatim the intake hole RH.Stitch.TransferStep.widen_core of intake/raw/plans_2026-11-01/stitch/Stitch.lean@9c842bf (line 1130), left out of unit 22's vendoring; plan dag/plans/2026-11-06_wire_leaf.md (branch replan/wire-leaf)"
     receipts: []
     blueprint: thm:rh-stitch-transferstep-widen-core
+  - id: RH_FLTLaws_natCast_inv_mem_integers
+    name: RH.FLTLaws.natCast_inv_mem_integers
+    tier: Theorem
+    statement: >-
+      If $n\notin v$ then $n^{-1}$ is a $v$-adic integer and $n\ne0$ in $\mathbb Q_v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.natCast_inv_mem_integers @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-natcast-inv-mem-integers
+  - id: RH_FLTLaws_localBox_mono
+    name: RH.FLTLaws.localBox_mono
+    tier: Theorem
+    statement: >-
+      $\Lambda'\le\Lambda$ implies $\Lambda'_v\le\Lambda_v$ for every finite place $v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.localBox_mono @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-localbox-mono
+  - id: RH_FLTLaws_localBox_le_of_unit
+    name: RH.FLTLaws.localBox_le_of_unit
+    tier: Theorem
+    statement: >-
+      If $N\Lambda\subseteq\Lambda'$ and $N$ is a unit at $v$ then $\Lambda_v\le\Lambda'_v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.localBox_le_of_unit @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-localbox-le-of-unit
+  - id: RH_FLTLaws_one_tmul_mul_mem_localBox
+    name: RH.FLTLaws.one_tmul_mul_mem_localBox
+    tier: Theorem
+    statement: >-
+      $\Lambda_v$ is stable under multiplication by $1\otimes c$ for $c$ a $v$-adic integer.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.one_tmul_mul_mem_localBox @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-one-tmul-mul-mem-localbox
+  - id: RH_FLTLaws_rat_smul_eq_one_tmul_mul
+    name: RH.FLTLaws.rat_smul_eq_one_tmul_mul
+    tier: Theorem
+    statement: >-
+      In $D\otimes\mathbb Q_v$, $q\cdot w=(1\otimes q)\,w$ for $q\in\mathbb Q$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.rat_smul_eq_one_tmul_mul @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-rat-smul-eq-one-tmul-mul
+  - id: RH_FLTLaws_mem_localBox_of_natCast_smul
+    name: RH.FLTLaws.mem_localBox_of_natCast_smul
+    tier: Theorem
+    statement: >-
+      If $n\notin v$ and $n w\in\Lambda_v$ then $w\in\Lambda_v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.mem_localBox_of_natCast_smul @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mem-localbox-of-natcast-smul
+  - id: RH_FLTLaws_inv_natCast_smul_mem_localBox
+    name: RH.FLTLaws.inv_natCast_smul_mem_localBox
+    tier: Theorem
+    statement: >-
+      If $n\notin v$ and $w\in\Lambda_v$ then $n^{-1}w\in\Lambda_v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.inv_natCast_smul_mem_localBox @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-inv-natcast-smul-mem-localbox
+  - id: RH_FLTLaws_primeHeckeSet_subset
+    name: RH.FLTLaws.primeHeckeSet_subset
+    tier: Theorem
+    statement: >-
+      \textbf{(hsub)} For $\Lambda'\le R$ with $NR\subseteq\Lambda'$ and $\ell$ prime to $N$: FLT's prime Hecke set of $\Lambda'$ at $\ell$ lies in that of $R$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.primeHeckeSet_subset @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-primeheckeset-subset
+  - id: RH_FLTLaws_singleAdele_self
+    name: RH.FLTLaws.singleAdele_self
+    tier: Theorem
+    statement: >-
+      The adele supported at $v$ with entry $c$ has $v$-component $c$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.singleAdele_self @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-singleadele-self
+  - id: RH_FLTLaws_singleAdele_ne
+    name: RH.FLTLaws.singleAdele_ne
+    tier: Theorem
+    statement: >-
+      It has component $0$ at every $w\ne v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.singleAdele_ne @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-singleadele-ne
+  - id: RH_FLTLaws_singleAdele_integral
+    name: RH.FLTLaws.singleAdele_integral
+    tier: Theorem
+    statement: >-
+      If $c$ is a $v$-adic integer, every component of it is integral.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.singleAdele_integral @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-singleadele-integral
+  - id: RH_FLTLaws_localBox_mul_of_mem_stabilizer
+    name: RH.FLTLaws.localBox_mul_of_mem_stabilizer
+    tier: Theorem
+    statement: >-
+      An idele $u$ in FLT's stabiliser of $\hat\Lambda$ maps $\Lambda_v$ into itself at every $v$ (left multiplication by its $v$-component).
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.localBox_mul_of_mem_stabilizer @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-localbox-mul-of-mem-stabilizer
+  - id: RH_FLTLaws_mul_mem_box_of_sep
+    name: RH.FLTLaws.mul_mem_box_of_sep
+    tier: Theorem
+    statement: >-
+      For $g_1,g_2$ in the prime Hecke set of $\Lambda'$ with $g_1^{-1}g_2$ in the stabiliser of $R$: $g_1^{-1}g_2$ maps $\hat\Lambda'$ into itself.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.mul_mem_box_of_sep @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mul-mem-box-of-sep
+  - id: RH_FLTLaws_primeHeckeSet_sep
+    name: RH.FLTLaws.primeHeckeSet_sep
+    tier: Theorem
+    statement: >-
+      \textbf{(hsep)} Two elements of the prime Hecke set of $\Lambda'$ with the same coset mod the stabiliser of $R$ have the same coset mod the stabiliser of $\Lambda'$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.primeHeckeSet_sep @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-primeheckeset-sep
+  - id: RH_FLTLaws_indAdele_apply
+    name: RH.FLTLaws.indAdele_apply
+    tier: Theorem
+    statement: >-
+      The indicator adele of a set $S$ of places has component $1$ on $S$ and $0$ off it.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.indAdele_apply @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-indadele-apply
+  - id: RH_FLTLaws_indAdele_mul_self
+    name: RH.FLTLaws.indAdele_mul_self
+    tier: Theorem
+    statement: >-
+      The indicator adele is idempotent.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.indAdele_mul_self @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-indadele-mul-self
+  - id: RH_FLTLaws_idem_mul_idem
+    name: RH.FLTLaws.idem_mul_idem
+    tier: Theorem
+    statement: >-
+      For a central idempotent $P$: $(xP+1-P)(yP+1-P)=xyP+1-P$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.idem_mul_idem @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-idem-mul-idem
+  - id: RH_FLTLaws_idemS_mul_self
+    name: RH.FLTLaws.idemS_mul_self
+    tier: Theorem
+    statement: >-
+      $e_S=1\otimes 1_S$ is idempotent in $A_H$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.idemS_mul_self @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-idems-mul-self
+  - id: RH_FLTLaws_idemS_comm
+    name: RH.FLTLaws.idemS_comm
+    tier: Theorem
+    statement: >-
+      $e_S$ is central in $A_H$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.idemS_comm @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-idems-comm
+  - id: RH_FLTLaws_eval_idemS
+    name: RH.FLTLaws.eval_idemS
+    tier: Theorem
+    statement: >-
+      The $v$-component of $e_S$ is $1$ for $v\in S$ and $0$ otherwise.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.eval_idemS @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-eval-idems
+  - id: RH_FLTLaws_eval_ite_mul
+    name: RH.FLTLaws.eval_ite_mul
+    tier: Theorem
+    statement: >-
+      The $v$-component of $xe_S+1-e_S$ is $x_v$ for $v\in S$ and $1$ otherwise.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.eval_ite_mul @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-eval-ite-mul
+  - id: RH_FLTLaws_one_mem_localBox
+    name: RH.FLTLaws.one_mem_localBox
+    tier: Theorem
+    statement: >-
+      $1\in\Lambda$ implies $1\in\Lambda_v$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.one_mem_localBox @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-one-mem-localbox
+  - id: RH_FLTLaws_natCast_smul_mem_localBox
+    name: RH.FLTLaws.natCast_smul_mem_localBox
+    tier: Theorem
+    statement: >-
+      $\Lambda_v$ is stable under multiplication by natural numbers.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.natCast_smul_mem_localBox @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-natcast-smul-mem-localbox
+  - id: RH_FLTLaws_primeHeckeSet_surj
+    name: RH.FLTLaws.primeHeckeSet_surj
+    tier: Theorem
+    statement: >-
+      \textbf{(hsurj)} Every element of the prime Hecke set of $R$ at $\ell$ has, mod the stabiliser of $R$, a representative in the prime Hecke set of $\Lambda'$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.primeHeckeSet_surj @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-primeheckeset-surj
+  - id: RH_FLTLaws_heckeIncidence_forget
+    name: RH.FLTLaws.heckeIncidence_forget
+    tier: Theorem
+    statement: >-
+      For $U'\le U$ and Hecke sets $S'\subseteq S$ satisfying (hsep) and (hsurj): the number of $S$-Hecke incidences $x\to y$ at level $U$ is the sum, over the classes $y'$ of level $U'$ above $y$, of the $S'$-incidences $x\to y'$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.heckeIncidence_forget @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-heckeincidence-forget
+  - id: RH_FLTLaws_heckeIncidence_forget_eichler
+    name: RH.FLTLaws.heckeIncidence_forget_eichler
+    tier: Theorem
+    statement: >-
+      \textbf{The Hecke law of the forgetful map.} For $\Lambda'\le R$ orders with $NR\subseteq\Lambda'$ and $\ell$ prime to $N$, FLT's $T_\ell$ incidence counts at the stabiliser of $R$ are the fibre sums of those at the stabiliser of $\Lambda'$ under $\mathrm{ClassSet}(\Lambda')\to\mathrm{ClassSet}(R)$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean (whole file; commit 8d421c36, FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler) :: RH.FLTLaws.heckeIncidence_forget_eichler @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/CosetConditions.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-heckeincidence-forget-eichler
+  - id: RH_FLTLaws_sum_inv_card_stabilizer
+    name: RH.FLTLaws.sum_inv_card_stabilizer
+    tier: Theorem
+    statement: >-
+      For a finite group $H$ acting on a finite set $X$: $\sum_{\text{orbits}}1/|\mathrm{Stab}|=|X|/|H|$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.sum_inv_card_stabilizer @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-sum-inv-card-stabilizer
+  - id: RH_FLTLaws_Hx_smul_def
+    name: RH.FLTLaws.Hx_smul_def
+    tier: Theorem
+    statement: >-
+      The action of $H_x=\Gamma\cap xUx^{-1}$ on $U/U'$ is through $\varphi_x$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.Hx_smul_def @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-hx-smul-def
+  - id: RH_FLTLaws_toFibre_mk
+    name: RH.FLTLaws.toFibre_mk
+    tier: Theorem
+    statement: >-
+      The fibre map sends the coset of $u$ to the double coset $\Gamma\,xu\,U'$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.toFibre_mk @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-tofibre-mk
+  - id: RH_FLTLaws_toFibre_orbit
+    name: RH.FLTLaws.toFibre_orbit
+    tier: Theorem
+    statement: >-
+      The fibre map is constant on $H_x$-orbits.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.toFibre_orbit @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-tofibre-orbit
+  - id: RH_FLTLaws_toFibre_inj
+    name: RH.FLTLaws.toFibre_inj
+    tier: Theorem
+    statement: >-
+      Two cosets with the same image under the fibre map lie in one $H_x$-orbit.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.toFibre_inj @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-tofibre-inj
+  - id: RH_FLTLaws_toFibre_surj
+    name: RH.FLTLaws.toFibre_surj
+    tier: Theorem
+    statement: >-
+      Every level-$U'$ class over the class of $x$ is hit by the fibre map.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.toFibre_surj @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-tofibre-surj
+  - id: RH_FLTLaws_mem_stab_iff
+    name: RH.FLTLaws.mem_stab_iff
+    tier: Theorem
+    statement: >-
+      $g\in H_x$ fixes the coset of $u$ iff $g\in(xu)U'(xu)^{-1}$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.mem_stab_iff @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mem-stab-iff
+  - id: RH_FLTLaws_card_stab
+    name: RH.FLTLaws.card_stab
+    tier: Theorem
+    statement: >-
+      The stabiliser of the coset of $u$ has the size of $\Gamma\cap(xu)U'(xu)^{-1}$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.card_stab @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-card-stab
+  - id: RH_FLTLaws_fibre_mass
+    name: RH.FLTLaws.fibre_mass
+    tier: Theorem
+    statement: >-
+      \textbf{The fibre-mass formula.} $\sum$ over the level-$U'$ classes above $x$ of $1/|\Gamma\cap gU'g^{-1}|$ equals $[U:U']/|\Gamma\cap xUx^{-1}|$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean (whole file; commit 8d421c36, fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|) :: RH.FLTLaws.fibre_mass @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/FibreMass.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-fibre-mass
+  - id: RH_FLTLaws_box_mul_mem
+    name: RH.FLTLaws.box_mul_mem
+    tier: Theorem
+    statement: >-
+      If $\Lambda$ is closed under multiplication, so is $\hat\Lambda$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.box_mul_mem @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-box-mul-mem
+  - id: RH_FLTLaws_one_mem_box
+    name: RH.FLTLaws.one_mem_box
+    tier: Theorem
+    statement: >-
+      $1\in\Lambda$ implies $1\in\hat\Lambda$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.one_mem_box @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-one-mem-box
+  - id: RH_FLTLaws_mem_box_of_mem_stabilizer
+    name: RH.FLTLaws.mem_box_of_mem_stabilizer
+    tier: Theorem
+    statement: >-
+      An idele in the stabiliser of $\hat\Lambda$ lies in $\hat\Lambda$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.mem_box_of_mem_stabilizer @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mem-box-of-mem-stabilizer
+  - id: RH_FLTLaws_mem_stabilizer_of_mem_box
+    name: RH.FLTLaws.mem_stabilizer_of_mem_box
+    tier: Theorem
+    statement: >-
+      An idele $w$ with $w,w^{-1}\in\hat\Lambda$ lies in its stabiliser.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.mem_stabilizer_of_mem_box @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mem-stabilizer-of-mem-box
+  - id: RH_FLTLaws_mem_conj_iff
+    name: RH.FLTLaws.mem_conj_iff
+    tier: Theorem
+    statement: >-
+      $z\in H$ lies in the conjugate order $\Lambda^g$ iff $g^{-1}(z\otimes1)g\in\hat\Lambda$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.mem_conj_iff @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-mem-conj-iff
+  - id: RH_FLTLaws_diag_injective
+    name: RH.FLTLaws.diag_injective
+    tier: Theorem
+    statement: >-
+      The diagonal $H^\times\to A_H^\times$ is injective.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.diag_injective @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-diag-injective
+  - id: RH_FLTLaws_card_stab_eq_units
+    name: RH.FLTLaws.card_stab_eq_units
+    tier: Theorem
+    statement: >-
+      $|\Gamma\cap g\,\mathrm{Stab}(\hat\Lambda)\,g^{-1}|$ is the number of units of the conjugate order $\Lambda^g$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.card_stab_eq_units @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-card-stab-eq-units
+  - id: RH_FLTLaws_classWeight_eq
+    name: RH.FLTLaws.classWeight_eq
+    tier: Theorem
+    statement: >-
+      \textbf{FLT's class weight.} $\mathrm{classWeight}(x)=|\Gamma\cap x\,\mathrm{Stab}(\hat\Lambda)\,x^{-1}|/2$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean (whole file; commit 8d421c36, FLT's classWeight is |Gamma cap xUx^-1|/2 (classWeight_eq)) :: RH.FLTLaws.classWeight_eq @ 8d421c36 (intake copy intake/raw/plans_2026-11-06/flt_laws/ClassWeight.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-fltlaws-classweight-eq
+  - id: RH_MaximalLam1_dvd_of_sq_add_sq
+    name: RH.MaximalLam1.dvd_of_sq_add_sq
+    tier: Theorem
+    statement: >-
+      For a prime $p\equiv3\pmod4$: $p\mid u^2+w^2$ implies $p\mid u$ and $p\mid w$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.dvd_of_sq_add_sq @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-dvd-of-sq-add-sq
+  - id: RH_MaximalLam1_parity4
+    name: RH.MaximalLam1.parity4
+    tier: Theorem
+    statement: >-
+      In $\mathbb Z/4$: if $a^2+b^2+3c^2+3d^2=0$ and $(a+1)^2+b^2+3(c+1)^2+3d^2=0$ then $a-c,\,b-d\in\{0,2\}$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.parity4 @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-parity4
+  - id: RH_MaximalLam1_two_dvd_of_zmod4
+    name: RH.MaximalLam1.two_dvd_of_zmod4
+    tier: Theorem
+    statement: >-
+      An integer that is $0$ or $2$ mod $4$ is even.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.two_dvd_of_zmod4 @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-two-dvd-of-zmod4
+  - id: RH_MaximalLam1_coords_of_integral
+    name: RH.MaximalLam1.coords_of_integral
+    tier: Theorem
+    statement: >-
+      For $p\equiv3\pmod4$ prime: rational $q_0,\dots,q_3$ with integral traces against the basis and integral norms of $x$ and $x+(1+j)/2$ are the coordinates of an element of $\Lambda_1$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.coords_of_integral @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-coords-of-integral
+  - id: RH_MaximalLam1_algebraMap_eq_mk
+    name: RH.MaximalLam1.algebraMap_eq_mk
+    tier: Theorem
+    statement: >-
+      $r\in\mathbb Q$ maps to $\langle r,0,0,0\rangle$ in $B_m$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.algebraMap_eq_mk @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-algebramap-eq-mk
+  - id: RH_MaximalLam1_sq_sub
+    name: RH.MaximalLam1.sq_sub
+    tier: Theorem
+    statement: >-
+      Every $x\in B_m$ satisfies $x^2-\mathrm{trd}(x)\,x+\mathrm{nrd}(x)=0$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.sq_sub @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-sq-sub
+  - id: RH_MaximalLam1_int_of_isIntegral
+    name: RH.MaximalLam1.int_of_isIntegral
+    tier: Theorem
+    statement: >-
+      A rational integral over $\mathbb Z$ is an integer.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.int_of_isIntegral @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-int-of-isintegral
+  - id: RH_MaximalLam1_trd_nrd_int
+    name: RH.MaximalLam1.trd_nrd_int
+    tier: Theorem
+    statement: >-
+      An integral $x\in B_m$ has integral reduced trace and norm.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.trd_nrd_int @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-trd-nrd-int
+  - id: RH_MaximalLam1_isIntegral_of_isOrder
+    name: RH.MaximalLam1.isIntegral_of_isOrder
+    tier: Theorem
+    statement: >-
+      Every element of an order is integral over $\mathbb Z$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.isIntegral_of_isOrder @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-isintegral-of-isorder
+  - id: RH_MaximalLam1_isMaximalOrder_Lam1
+    name: RH.MaximalLam1.isMaximalOrder_Lam1
+    tier: Theorem
+    statement: >-
+      \textbf{Maximality.} For every prime $p=4m+3$, the sealed order $\Lambda_1(m)$ is a maximal order of $B_m=\mathbb H[\mathbb Q,-1,-p]$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.isMaximalOrder_Lam1 @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-ismaximalorder-lam1
+  - id: RH_MaximalLam1_isEichlerOrder_Lam1
+    name: RH.MaximalLam1.isEichlerOrder_Lam1
+    tier: Theorem
+    statement: >-
+      Under the same hypothesis $\Lambda_1(m)$ is an Eichler order of level $1$.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.isEichlerOrder_Lam1 @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-iseichlerorder-lam1
+  - id: RH_MaximalLam1_isMaximalOrder_Lam1_41
+    name: RH.MaximalLam1.isMaximalOrder_Lam1_41
+    tier: Theorem
+    statement: >-
+      $\Lambda_1(41)$, in $\mathbb H[\mathbb Q,-1,-167]$, is maximal.
+    source: "intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean (whole file; commit 12f6c46d, the sealed CM order Lam1 m is maximal in H[Q,-1,-(4m+3)] for every prime p = 4m+3 (isMaximalOrder_Lam1)) :: RH.MaximalLam1.isMaximalOrder_Lam1_41 @ 12f6c46d (intake copy intake/raw/plans_2026-11-06/flt_laws/MaximalLam1.lean; unit 33)"
+    receipts: []
+    blueprint: thm:rh-maximallam1-ismaximalorder-lam1-41

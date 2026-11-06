@@ -117,6 +117,8 @@ def mathlib(m,names,values):
                 p=os.path.join(REPO,mo.replace('.','/')+'.lean'); assert os.path.exists(p),('rh-lean module missing',mo)
                 if values and mo.startswith('Theorems.'): assert not re.search(r'by\s+sorry\s*$',open(p,encoding='utf-8').read(),re.M),('J2: a bundle imports an open statement',mo)
                 out.add(mo)
+            elif mo.startswith('Vendor.FLT.Theorems.') and values:   # unit 33: a bundle whose proofs use a sealed vendored FLT theorem imports its statement (sealed: it has its closing line, as rule J2)
+                p=os.path.join(REPO,mo.replace('.','/')+'.lean'); assert os.path.exists(p) and 'p2m_exact_reverting' in open(p,encoding='utf-8').read(),('J2: a bundle imports an open vendored FLT statement',mo); out.add(mo)
             elif mo.startswith('Vendor.FLT.Definitions.'):   # unit 18: a statement over Anthropic FLT's vendored definitions (library code under Vendor/FLT) imports them as they are
                 assert os.path.exists(os.path.join(REPO,mo.replace('.','/')+'.lean')),('vendored FLT module missing',mo); out.add(mo)
     return sorted(out)

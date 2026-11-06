@@ -45,6 +45,7 @@ import Definitions.Def_RH_CMStrip_ZerosIn
 import Definitions.Def_RH_CMWindow_Level
 import Definitions.Def_RH_CascadeBridge
 import Definitions.Def_RH_ConnectWeil
+import Definitions.Def_RH_CosetConditions
 import Definitions.Def_RH_DLadder
 import Definitions.Def_RH_DLadderFour
 import Definitions.Def_RH_DLadderLow
@@ -54,6 +55,7 @@ import Definitions.Def_RH_DigammaSeries_LogGammaSeq
 import Definitions.Def_RH_DualCancel_Coeffs
 import Definitions.Def_RH_E8Absorption
 import Definitions.Def_RH_E8Hodge
+import Definitions.Def_RH_FibreMass
 import Definitions.Def_RH_GhostDigamma
 import Definitions.Def_RH_Golden_Chi5
 import Definitions.Def_RH_Hardy
@@ -70,6 +72,7 @@ import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Definitions.Def_RH_LeeYangPrimes_Sites
 import Definitions.Def_RH_LocalWeil_FrickeParityGram
 import Definitions.Def_RH_LocalWeil_OddWindowPositive
+import Definitions.Def_RH_MaximalLam1
 import Definitions.Def_RH_NaturalHodge
 import Definitions.Def_RH_Ostmann_DensityDigammaTerm
 import Definitions.Def_RH_PencilGaps_BrandtTower
