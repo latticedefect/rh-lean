@@ -16,3 +16,6 @@ Later commits add tooling taken verbatim from **anthropics/fermats-last-theorem*
   content (the definition `LanglandsTunnell_ArchBessel` and 15 theorem statements, `intake/raw/prove2me/bessel/`), which the
   platform records as imported from anthropics/fermats-last-theorem @ aa2d8b3 (Apache-2.0); namespace root renamed to
   `RH.Bessel`, option lines dropped. Their solutions (Gate B) are generated from the platform's accepted submissions.
+- `verification/comparator/run.sh`, `verification/nanoda/run.sh`, `verification/nanoda/patches/*.diff`,
+  `verification/nanoda/nanoda-config.json`, `verification/comparator/config.json` — from the same repository; theorem
+  names changed to this tree's root, otherwise unchanged.
