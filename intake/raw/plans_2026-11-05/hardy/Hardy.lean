@@ -16,7 +16,7 @@ G. H. Hardy (1914), by the route of Titchmarsh §10.2 through Pólya's kernel `�
 1. The cusp. `Θ₄(σ) = θ₂(½, σ)` and all its derivatives vanish as `σ → 0` inside the sector `‖σ‖ ≤ 2 Im σ`
    (`theta4_flip`, `norm_iteratedDeriv_theta4_sector_le`, `iteratedDeriv_theta4_edge`), by the flip and Cauchy estimates.
 2. Φ off the real line. `PhiC w = −e^{9w/2} θ''(0, ie^{2w}) + (3i/2) e^{5w/2} θ'(0, ie^{2w})` (θ-derivative series
-   `iteratedDeriv_jacobiTheta₂_zero`) is the frozen `RH.Thesis.Polya.Phi` on ℝ (`PhiC_eq_Phi`), holomorphic and even on the strip
+   `iteratedDeriv_jacobiTheta2_zero`) is the frozen `RH.Thesis.Polya.Phi` on ℝ (`PhiC_eq_Phi`), holomorphic and even on the strip
    `|Im w| < π/4` (`differentiableOn_PhiC`, `PhiC_neg`, identity theorem from `polya_even_vendored`), and
    `Φ^{(k)}(iy) → 0` as `y → π/4⁻` (`iteratedDeriv_PhiC_edge`: `1 + ie^{2w}` sits in the cusp sector, `norm_PhiC_near_edge`).
 3. The Fourier side. Φ decays on closed substrips (`PhiC_decay`); the repo's `vertical_line_shift`
@@ -364,7 +364,7 @@ theorem iteratedDeriv_theta4_edge (k : ℕ) :
 /-! ## Step 2b: Pólya's kernel off the real line -/
 
 /-- **The θ-derivative series**: `θ^{(k)}(0, τ) = Σ_n (π i n²)^k e^{π i n² τ}` on the upper half-plane. -/
-theorem iteratedDeriv_jacobiTheta₂_zero (k : ℕ) {τ : ℂ} (hτ : 0 < τ.im) :
+theorem iteratedDeriv_jacobiTheta2_zero (k : ℕ) {τ : ℂ} (hτ : 0 < τ.im) :
     HasSum (fun n : ℤ => (π * I * (n : ℂ) ^ 2) ^ k * jacobiTheta₂_term n 0 τ)
       (iteratedDeriv k (jacobiTheta₂ 0) τ) := by
   induction k generalizing τ with
@@ -423,8 +423,8 @@ theorem PhiC_ofReal (u : ℝ) :
     rw [show (2 : ℂ) * u = ((2 * u : ℝ) : ℂ) by push_cast; ring, ← Complex.ofReal_exp, Complex.mul_im,
       Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, one_mul, zero_add]
     exact Real.exp_pos _
-  have h2 := (iteratedDeriv_jacobiTheta₂_zero 2 hτ).mul_left (-cexp (9 * (u : ℂ) / 2))
-  have h1 := (iteratedDeriv_jacobiTheta₂_zero 1 hτ).mul_left (3 * I / 2 * cexp (5 * (u : ℂ) / 2))
+  have h2 := (iteratedDeriv_jacobiTheta2_zero 2 hτ).mul_left (-cexp (9 * (u : ℂ) / 2))
+  have h1 := (iteratedDeriv_jacobiTheta2_zero 1 hτ).mul_left (3 * I / 2 * cexp (5 * (u : ℂ) / 2))
   set g : ℤ → ℂ := fun n => (((π ^ 2 * (n : ℝ) ^ 4 * Real.exp (9 * u / 2)
       - 3 / 2 * π * (n : ℝ) ^ 2 * Real.exp (5 * u / 2)) * Real.exp (-(π * (n : ℝ) ^ 2 * Real.exp (2 * u))) : ℝ) : ℂ)
   have hg : HasSum g (PhiC u) := by
@@ -485,7 +485,7 @@ theorem iteratedDeriv_theta_zero_eq (j : ℕ) (τ : ℂ) :
   rw [this, iteratedDeriv_comp_add_const]
 
 /-- The sector bound with natural powers: `‖Θ₄^{(j)}(σ)‖ ≤ j! C₀ (2/h)^{j+1} e^{−π/(50h)}`, `h = Im σ`. -/
-theorem norm_iteratedDeriv_theta4_sector_le' (j : ℕ) {σ : ℂ} (hσ : 0 < σ.im) (hsmall : σ.im ≤ 2 / 25)
+theorem norm_iteratedDeriv_theta4_sector_le_nat (j : ℕ) {σ : ℂ} (hσ : 0 < σ.im) (hsmall : σ.im ≤ 2 / 25)
     (hsec : ‖σ‖ ≤ 2 * σ.im) :
     ‖iteratedDeriv j (jacobiTheta₂ (1 / 2)) σ‖ ≤
       j.factorial * (∑' n : ℤ, ‖jacobiTheta₂_term n (-I / 2) I‖) * (2 / σ.im) ^ (j + 1) *
@@ -543,7 +543,7 @@ theorem norm_PhiC_near_edge {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1 / 40) {w 
       j.factorial * C₀ * (2 / ε) ^ (j + 1) * Real.exp (-(π / 150) * (1 / ε)) := by
     intro j
     rw [iteratedDeriv_theta_zero_eq, hσ]
-    refine (norm_iteratedDeriv_theta4_sector_le' j hpos hsm hsec).trans ?_
+    refine (norm_iteratedDeriv_theta4_sector_le_nat j hpos hsm hsec).trans ?_
     have h1 : (2 / σ.im) ^ (j + 1) ≤ (2 / ε) ^ (j + 1) :=
       pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_left (by norm_num) hε hlo) _
     have h2 : Real.exp (-(π / 50) * (1 / σ.im)) ≤ Real.exp (-(π / 150) * (1 / ε)) := by
@@ -728,7 +728,7 @@ theorem norm_iteratedDeriv_theta_zero_le {j : ℕ} (hj : 1 ≤ j) {c : ℝ} (hc 
     congr 2
     · push_cast; rw [pow_mul, pow_mul, sq_abs]
     · ring
-  refine (iteratedDeriv_jacobiTheta₂_zero j (hc.trans_le hs)).norm_le_of_bounded (hsum.hasSum.mul_left _) fun n => ?_
+  refine (iteratedDeriv_jacobiTheta2_zero j (hc.trans_le hs)).norm_le_of_bounded (hsum.hasSum.mul_left _) fun n => ?_
   rw [norm_mul, norm_pow, norm_jacobiTheta₂_term]
   have hn : ‖(π : ℂ) * I * (n : ℂ) ^ 2‖ = π * (n : ℝ) ^ 2 := by
     simp [Complex.norm_real, abs_of_pos Real.pi_pos]
