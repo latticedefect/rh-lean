@@ -4249,3 +4249,19 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   ¼Σ(1 − e^{−2(k+¼)t})/(k+¼)²), `SuzukiCriterion` (named, cited). Numerics: Ψ ∈ [0.016, 0.069] on 0 < t ≤ 14, oscillating about
   Σ_ρ 1/γ² ≈ 0.046 (normalisation confirmed). What it changes: the open statement is one explicit function's sign,
   Σ_{n≤x} Λ(n)n^{−1/2} log(x/n) ≤ 4(√x + 1/√x − 2) + ½ k(0) log x + ¼(C − x^{−1/2}Φ(x^{−2},2,¼)) for every x, instead of a cone.
+
+### 2026-11-05 — the hammer session's scratch, taken in (Tom: "there is some pretty big stuff there...", "Yes, intake them")
+- INTAKE (`intake/raw/plans_2026-11-05/hammer/`, 13 files, 273 theorems, all pure trio, no sorry; each under
+  `RH.Plans.Hammer.<File>`; not built). Proved, all under named hypotheses where an RH-strength input is needed:
+  `XiReflect` — Lagarias's criterion both ways (RH ⟺ Re ξ′/ξ ≥ 0 on σ > ½, Poisson formula over the zeros), the fold rungs
+  M_D = ζ(w)ζ(w − D/2 + 1) with `RungDefinite` on Re w = D/4, `rungDefinite_four` unconditional, `rungs_iff_zeroFree`
+  (2 ≤ D ≤ 4), `riemannHypothesis_of_all_rungs`, the collapse ladder `CollapseRung D` (Re ρ ≤ 1 − 1/D; D = 2 gives RH, D = 8 from
+  the OpenAI zero-free region as a hypothesis), `zero_on_line_of_sign_change`; `DLadderMap` — the two copies 2ρ, 2ρ + (D − 2),
+  their mirror and their merging at D = 2; `DeBruijnWired` — FillM13 wired to FillDeBruijn: Λ ≤ 1/8 unconditional and
+  0 ≤ Λ ≤ (θ − ½)²/2 for a zero-free Re s > θ; `WeilCohnElkies` (with `EulerPoisson`, `Regroup`, `HodgeOfDensity`) — magic
+  certificates for the Weil form, the Euler-completed kernel (one prime's tower = log p · (1 − Poisson kernel)), the photon kernel
+  Π_L reading the pole, the full-level domination step, the Hodge realisation from a density; `NaturalOfMeasure` — the natural
+  Hodge structure from a measure (the density version was vacuous); `XiLine`; `JensenClosed` left out (two skeleton sorries off
+  the RH path), `GaussBoundary`, `CubicDisc`, `PacketFlip` (the Jensen d = 3 pieces); `WidenEps` — the dilation comparison is an
+  ε = 0 knife edge at τ → ∞ and dead at τ = 0 for every constant. Not taken: AllSealed, Doors, L1, MagicAttempt (do not compile).
+  What it changes: nothing at the root; every open step is still moving the zero-free boundary θ below 1.
