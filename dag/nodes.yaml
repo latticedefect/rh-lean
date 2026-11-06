@@ -8938,3 +8938,419 @@ nodes:
     source: "Prove2me theorem a58935ac-4622-43dd-9a44-324643799c43 (riemannZeta_neg_odd_ne_zero), accepted submission 1977ea32-a07d-42a8-b179-7e53b9bc6d1f by Shuze Chen, statement by Shuze Chen; riemannZeta_neg_odd_ne_zero/Theorems/Thm_riemannZeta_neg_odd_ne_zero.lean + riemannZeta_neg_odd_ne_zero/Solutions/Sol_riemannZeta_neg_odd_ne_zero.lean of intake/raw/prove2me_fetch@0fcc3b59; vendored in Vendor/P2M (unit 31)"
     receipts: []
     blueprint: thm:rh-p2m-riemannzeta-neg-odd-ne-zero
+  - id: RH_Hardy_theta4_flip
+    name: RH.Hardy.theta4_flip
+    tier: Theorem
+    statement: >-
+      For $\delta>0$, $\Theta_4(\delta)=\theta_2(\tfrac12,i\delta)$ equals $\delta^{-1/2}e^{-\pi/(4\delta)}\,\theta_2(-i/(2\delta),\,i/\delta)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.theta4_flip @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-theta4-flip
+  - id: RH_Hardy_norm_theta_tail_le
+    name: RH.Hardy.norm_theta_tail_le
+    tier: Theorem
+    statement: >-
+      For $0<\delta\le1$ the flipped series $\theta_2(-i/(2\delta),i/\delta)$ is bounded in norm by $\sum_n\|\text{term}_n(-i/2,i)\|$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_theta_tail_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-theta-tail-le
+  - id: RH_Hardy_theta4_tendsto_zero
+    name: RH.Hardy.theta4_tendsto_zero
+    tier: Theorem
+    statement: >-
+      $\Theta_4(\delta)\to0$ as $\delta\to0^+$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.theta4_tendsto_zero @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-theta4-tendsto-zero
+  - id: RH_Hardy_theta_shift_half
+    name: RH.Hardy.theta_shift_half
+    tier: Theorem
+    statement: >-
+      For every $\tau$, $\theta_2(0,\tau-1)=\theta_2(\tfrac12,\tau)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.theta_shift_half @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-theta-shift-half
+  - id: RH_Hardy_theta4_eq_packet_at_cusp
+    name: RH.Hardy.theta4_eq_packet_at_cusp
+    tier: Theorem
+    statement: >-
+      $\Theta_4(\delta)=\theta_2(0,i\delta-1)$: the alternating series is the plain theta series moved to the cusp $-1$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.theta4_eq_packet_at_cusp @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-theta4-eq-packet-at-cusp
+  - id: RH_Hardy_norm_theta4_le
+    name: RH.Hardy.norm_theta4_le
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Im}\tau>0$ and $\operatorname{Im}(-1/\tau)\ge1$, $\|\theta_2(\tfrac12,\tau)\|\le\|\tau\|^{-1/2}e^{-(\pi/4)\operatorname{Im}(-1/\tau)}C_0$, with $C_0=\sum_n\|\text{term}_n(-i/2,i)\|$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_theta4_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-theta4-le
+  - id: RH_Hardy_iteratedDeriv_theta4_tendsto_zero
+    name: RH.Hardy.iteratedDeriv_theta4_tendsto_zero
+    tier: Theorem
+    statement: >-
+      For every $k$, the $k$-th derivative of $\theta_2(\tfrac12,\cdot)$ at $i\delta$ tends to $0$ as $\delta\to0^+$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_theta4_tendsto_zero @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-theta4-tendsto-zero
+  - id: RH_Hardy_norm_iteratedDeriv_theta4_sector_le
+    name: RH.Hardy.norm_iteratedDeriv_theta4_sector_le
+    tier: Theorem
+    statement: >-
+      For $0<h=\operatorname{Im}\sigma\le2/25$ and $\|\sigma\|\le2h$, $\|\partial^k\theta_2(\tfrac12,\sigma)\|\le k!\,(h/2)^{-1/2}e^{-\pi/(50h)}C_0/(h/2)^k$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_iteratedDeriv_theta4_sector_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-iteratedderiv-theta4-sector-le
+  - id: RH_Hardy_iteratedDeriv_theta4_edge
+    name: RH.Hardy.iteratedDeriv_theta4_edge
+    tier: Theorem
+    statement: >-
+      For every $k$, $\|\partial^k\theta_2(\tfrac12,\cdot)\|$ at $\sigma(y)=1-\sin2y+i\cos2y$ tends to $0$ as $y\to\pi/4^-$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_theta4_edge @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-theta4-edge
+  - id: RH_Hardy_iteratedDeriv_jacobiTheta2_zero
+    name: RH.Hardy.iteratedDeriv_jacobiTheta2_zero
+    tier: Theorem
+    statement: >-
+      For $\operatorname{Im}\tau>0$, $\partial_\tau^k\theta_2(0,\tau)=\sum_{n\in\mathbb Z}(\pi in^2)^ke^{\pi in^2\tau}$ (as a convergent sum).
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_jacobiTheta2_zero @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-jacobitheta2-zero
+  - id: RH_Hardy_PhiC_ofReal
+    name: RH.Hardy.PhiC_ofReal
+    tier: Theorem
+    statement: >-
+      On the real line, $\Phi_{\mathbb C}(u)$ is the sum of P\'olya's series $\sum_{n\ge0}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_ofReal @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-ofreal
+  - id: RH_Hardy_sigma_sector
+    name: RH.Hardy.sigma_sector
+    tier: Theorem
+    statement: >-
+      For $0<\varepsilon\le1/40$ and $\|\eta\|\le\varepsilon/4$, $\sigma=1-e^{-2i\varepsilon+\eta}$ has $\varepsilon\le\operatorname{Im}\sigma\le3\varepsilon$, $\operatorname{Im}\sigma\le2/25$ and $\|\sigma\|\le2\operatorname{Im}\sigma$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.sigma_sector @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-sigma-sector
+  - id: RH_Hardy_iteratedDeriv_theta_zero_eq
+    name: RH.Hardy.iteratedDeriv_theta_zero_eq
+    tier: Theorem
+    statement: >-
+      For every $j$ and $\tau$, $\partial^j\theta_2(0,\cdot)(\tau)=\partial^j\theta_2(\tfrac12,\cdot)(\tau+1)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_theta_zero_eq @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-theta-zero-eq
+  - id: RH_Hardy_norm_iteratedDeriv_theta4_sector_le_nat
+    name: RH.Hardy.norm_iteratedDeriv_theta4_sector_le_nat
+    tier: Theorem
+    statement: >-
+      In the same sector, $\|\partial^j\theta_2(\tfrac12,\sigma)\|\le j!\,C_0\,(2/h)^{j+1}e^{-\pi/(50h)}$, $h=\operatorname{Im}\sigma$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_iteratedDeriv_theta4_sector_le_nat @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-iteratedderiv-theta4-sector-le-nat
+  - id: RH_Hardy_edge_sigma_eq
+    name: RH.Hardy.edge_sigma_eq
+    tier: Theorem
+    statement: >-
+      For real $y$ and complex $\zeta$, $ie^{2(iy+\zeta)}+1=1-e^{-2i(\pi/4-y)+2\zeta}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.edge_sigma_eq @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-edge-sigma-eq
+  - id: RH_Hardy_norm_PhiC_near_edge
+    name: RH.Hardy.norm_PhiC_near_edge
+    tier: Theorem
+    statement: >-
+      For $0<\varepsilon\le1/40$ and $\|w-i(\pi/4-\varepsilon)\|\le\varepsilon/8$: $\operatorname{Im}(ie^{2w})>0$ and $\|\Phi_{\mathbb C}(w)\|\le4eC_0(2/\varepsilon)^3e^{-\pi/(150\varepsilon)}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_PhiC_near_edge @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-phic-near-edge
+  - id: RH_Hardy_differentiableOn_PhiC
+    name: RH.Hardy.differentiableOn_PhiC
+    tier: Theorem
+    statement: >-
+      $\Phi_{\mathbb C}$ is holomorphic on $\{w:\operatorname{Im}(ie^{2w})>0\}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.differentiableOn_PhiC @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-differentiableon-phic
+  - id: RH_Hardy_iteratedDeriv_PhiC_edge
+    name: RH.Hardy.iteratedDeriv_PhiC_edge
+    tier: Theorem
+    statement: >-
+      For every $k$, $\|\Phi_{\mathbb C}^{(k)}(iy)\|\to0$ as $y\to\pi/4^-$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_PhiC_edge @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-phic-edge
+  - id: RH_Hardy_PhiC_eq_Phi
+    name: RH.Hardy.PhiC_eq_Phi
+    tier: Theorem
+    statement: >-
+      For real $u$, $\Phi_{\mathbb C}(u)$ is the frozen P\'olya kernel $\Phi(u)$ (\texttt{RH.Thesis.Polya.Phi}).
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_eq_Phi @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-eq-phi
+  - id: RH_Hardy_im_I_mul_cexp_two
+    name: RH.Hardy.im_I_mul_cexp_two
+    tier: Theorem
+    statement: >-
+      $\operatorname{Im}(ie^{2w})=e^{2\operatorname{Re}w}\cos(2\operatorname{Im}w)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.im_I_mul_cexp_two @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-im-i-mul-cexp-two
+  - id: RH_Hardy_isOpen_PhiStrip
+    name: RH.Hardy.isOpen_PhiStrip
+    tier: Theorem
+    statement: >-
+      The strip $|\operatorname{Im}w|<\pi/4$ is open.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.isOpen_PhiStrip @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-isopen-phistrip
+  - id: RH_Hardy_PhiStrip_sub
+    name: RH.Hardy.PhiStrip_sub
+    tier: Theorem
+    statement: >-
+      On the strip $|\operatorname{Im}w|<\pi/4$, $\operatorname{Im}(ie^{2w})>0$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiStrip_sub @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phistrip-sub
+  - id: RH_Hardy_analyticOnNhd_PhiC
+    name: RH.Hardy.analyticOnNhd_PhiC
+    tier: Theorem
+    statement: >-
+      $\Phi_{\mathbb C}$ is analytic on the strip $|\operatorname{Im}w|<\pi/4$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.analyticOnNhd_PhiC @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-analyticonnhd-phic
+  - id: RH_Hardy_PhiC_neg
+    name: RH.Hardy.PhiC_neg
+    tier: Theorem
+    statement: >-
+      $\Phi_{\mathbb C}(-w)=\Phi_{\mathbb C}(w)$ on the strip $|\operatorname{Im}w|<\pi/4$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_neg @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-neg
+  - id: RH_Hardy_norm_iteratedDeriv_theta_zero_le
+    name: RH.Hardy.norm_iteratedDeriv_theta_zero_le
+    tier: Theorem
+    statement: >-
+      For $j\ge1$ and $0<c\le\operatorname{Im}\tau$, $\|\partial^j\theta_2(0,\tau)\|\le e^{-\pi(\operatorname{Im}\tau-c/2)}\sum_n(\pi n^2)^je^{-\pi n^2c/2}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_iteratedDeriv_theta_zero_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-iteratedderiv-theta-zero-le
+  - id: RH_Hardy_PhiC_decay
+    name: RH.Hardy.PhiC_decay
+    tier: Theorem
+    statement: >-
+      For $0\le y_1<\pi/4$ there is $K\ge0$ with $\|\Phi_{\mathbb C}(w)\|\le Ke^{-|\operatorname{Re}w|}$ whenever $|\operatorname{Im}w|\le y_1$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_decay @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-decay
+  - id: RH_Hardy_horizontal_line_shift
+    name: RH.Hardy.horizontal_line_shift
+    tier: Theorem
+    statement: >-
+      If $f$ is holomorphic on $a\le\operatorname{Im}s\le b$ and $\|f(u+iy)\|\le\varphi(u)$ there, with $\varphi$ integrable and tending to $0$ at $\pm\infty$, then $\int_{\mathbb R}f(u+ib)\,du=\int_{\mathbb R}f(u+ia)\,du$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.horizontal_line_shift @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-horizontal-line-shift
+  - id: RH_Hardy_exp_neg_abs_le
+    name: RH.Hardy.exp_neg_abs_le
+    tier: Theorem
+    statement: >-
+      $e^{-|x|}\le2/(1+x^2)$ for real $x$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.exp_neg_abs_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-exp-neg-abs-le
+  - id: RH_Hardy_differentiableAt_PhiC
+    name: RH.Hardy.differentiableAt_PhiC
+    tier: Theorem
+    statement: >-
+      $\Phi_{\mathbb C}$ is complex-differentiable at every point of the strip.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.differentiableAt_PhiC @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-differentiableat-phic
+  - id: RH_Hardy_tendsto_inv_one_add_sq_atTop
+    name: RH.Hardy.tendsto_inv_one_add_sq_atTop
+    tier: Theorem
+    statement: >-
+      $(1+u^2)^{-1}\to0$ as $u\to+\infty$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.tendsto_inv_one_add_sq_atTop @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-tendsto-inv-one-add-sq-attop
+  - id: RH_Hardy_tendsto_inv_one_add_sq_atBot
+    name: RH.Hardy.tendsto_inv_one_add_sq_atBot
+    tier: Theorem
+    statement: >-
+      $(1+u^2)^{-1}\to0$ as $u\to-\infty$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.tendsto_inv_one_add_sq_atBot @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-tendsto-inv-one-add-sq-atbot
+  - id: RH_Hardy_fourier_PhiC_shift
+    name: RH.Hardy.fourier_PhiC_shift
+    tier: Theorem
+    statement: >-
+      For $|y|<\pi/4$ and real $\xi$, the Fourier transform of $u\mapsto\Phi_{\mathbb C}(u+iy)$ at $\xi$ is $e^{-2\pi\xi y}$ times that of $u\mapsto\Phi_{\mathbb C}(u)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.fourier_PhiC_shift @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-fourier-phic-shift
+  - id: RH_Hardy_PhiC_line_bound
+    name: RH.Hardy.PhiC_line_bound
+    tier: Theorem
+    statement: >-
+      For $0\le y_1<\pi/4$ there is $K\ge0$ with $\|\Phi_{\mathbb C}(u+it)\|\le2K/(1+u^2)$ for all real $u$ and $|t|\le y_1$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_line_bound @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-line-bound
+  - id: RH_Hardy_continuous_PhiC_line
+    name: RH.Hardy.continuous_PhiC_line
+    tier: Theorem
+    statement: >-
+      For $|y|<\pi/4$, $u\mapsto\Phi_{\mathbb C}(u+iy)$ is continuous.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.continuous_PhiC_line @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-continuous-phic-line
+  - id: RH_Hardy_integrable_PhiC_line
+    name: RH.Hardy.integrable_PhiC_line
+    tier: Theorem
+    statement: >-
+      For $|y|<\pi/4$, $u\mapsto\Phi_{\mathbb C}(u+iy)$ is integrable on $\mathbb R$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.integrable_PhiC_line @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-integrable-phic-line
+  - id: RH_Hardy_norm_fourier_le_integral_norm
+    name: RH.Hardy.norm_fourier_le_integral_norm
+    tier: Theorem
+    statement: >-
+      For $g:\mathbb R\to\mathbb C$, $\|\hat g(\xi)\|\le\int\|g\|$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_fourier_le_integral_norm @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-fourier-le-integral-norm
+  - id: RH_Hardy_norm_fourier_PhiC_le
+    name: RH.Hardy.norm_fourier_PhiC_le
+    tier: Theorem
+    statement: >-
+      For $0\le y_2<\pi/4$ there is $M\ge0$ with $\|\hat\Phi(\xi)\|\le Me^{-2\pi y_2|\xi|}$ for all $\xi$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_fourier_PhiC_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-fourier-phic-le
+  - id: RH_Hardy_PhiC_I_mul_eq
+    name: RH.Hardy.PhiC_I_mul_eq
+    tier: Theorem
+    statement: >-
+      For $|y|<\pi/4$, $\Phi_{\mathbb C}(iy)=\int_{\mathbb R}e^{-2\pi\xi y}\hat\Phi(\xi)\,d\xi$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_I_mul_eq @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-i-mul-eq
+  - id: RH_Hardy_integrable_pow_abs_mul_exp_neg
+    name: RH.Hardy.integrable_pow_abs_mul_exp_neg
+    tier: Theorem
+    statement: >-
+      For $a>0$ and every $m$, $|\xi|^me^{-a|\xi|}$ is integrable on $\mathbb R$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.integrable_pow_abs_mul_exp_neg @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-integrable-pow-abs-mul-exp-neg
+  - id: RH_Hardy_continuous_PhiHat
+    name: RH.Hardy.continuous_PhiHat
+    tier: Theorem
+    statement: >-
+      $\hat\Phi$ is continuous.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.continuous_PhiHat @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-continuous-phihat
+  - id: RH_Hardy_PhiC_eq_integral
+    name: RH.Hardy.PhiC_eq_integral
+    tier: Theorem
+    statement: >-
+      On the strip, $\Phi_{\mathbb C}(w)=\int_{\mathbb R}e^{2\pi i\xi w}\hat\Phi(\xi)\,d\xi$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiC_eq_integral @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phic-eq-integral
+  - id: RH_Hardy_norm_moment_integrand_le
+    name: RH.Hardy.norm_moment_integrand_le
+    tier: Theorem
+    statement: >-
+      If $\|\hat\Phi(\xi)\|\le Me^{-2\pi y_2|\xi|}$ and $|\operatorname{Im}x|\le y_3$, then $\|(2\pi i\xi)^ke^{2\pi i\xi x}\hat\Phi(\xi)\|\le(2\pi)^kM|\xi|^ke^{-2\pi(y_2-y_3)|\xi|}$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.norm_moment_integrand_le @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-norm-moment-integrand-le
+  - id: RH_Hardy_iteratedDeriv_PhiC_eq_integral
+    name: RH.Hardy.iteratedDeriv_PhiC_eq_integral
+    tier: Theorem
+    statement: >-
+      On the strip, $\Phi_{\mathbb C}^{(m)}(w)=\int_{\mathbb R}(2\pi i\xi)^me^{2\pi i\xi w}\hat\Phi(\xi)\,d\xi$ for every $m$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.iteratedDeriv_PhiC_eq_integral @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-iteratedderiv-phic-eq-integral
+  - id: RH_Hardy_PhiHat_eq_xiLine
+    name: RH.Hardy.PhiHat_eq_xiLine
+    tier: Theorem
+    statement: >-
+      $\hat\Phi(\xi)=\int_{\mathbb R}\Phi(u)\cos(2\pi\xi u)\,du$ (real) and $\hat\Phi(\xi)=\tfrac12\,\Xi(2\pi\xi)$, $\Xi(t)=\xi(\tfrac12+it)$ (\texttt{xiLine}).
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiHat_eq_xiLine @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phihat-eq-xiline
+  - id: RH_Hardy_PhiHat_eq_Bx
+    name: RH.Hardy.PhiHat_eq_Bx
+    tier: Theorem
+    statement: >-
+      $\hat\Phi(\xi)=B(\xi)$, the real cosine transform $B(\xi)=\int\Phi(u)\cos(2\pi\xi u)\,du$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.PhiHat_eq_Bx @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-phihat-eq-bx
+  - id: RH_Hardy_continuous_Bx
+    name: RH.Hardy.continuous_Bx
+    tier: Theorem
+    statement: >-
+      $B$ is continuous.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.continuous_Bx @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-continuous-bx
+  - id: RH_Hardy_Bx_neg
+    name: RH.Hardy.Bx_neg
+    tier: Theorem
+    statement: >-
+      $B(-\xi)=B(\xi)$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.Bx_neg @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-bx-neg
+  - id: RH_Hardy_integrable_moment
+    name: RH.Hardy.integrable_moment
+    tier: Theorem
+    statement: >-
+      On the strip, $\xi\mapsto(2\pi i\xi)^ke^{2\pi i\xi x}\hat\Phi(\xi)$ is integrable for every $k$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.integrable_moment @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-integrable-moment
+  - id: RH_Hardy_moment_real
+    name: RH.Hardy.moment_real
+    tier: Theorem
+    statement: >-
+      For $|y|<\pi/4$, $\xi\mapsto(2\pi\xi)^{2n}e^{-2\pi\xi y}B(\xi)$ is integrable and $\Phi_{\mathbb C}^{(2n)}(iy)=(-1)^n\int(2\pi\xi)^{2n}e^{-2\pi\xi y}B(\xi)\,d\xi$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.moment_real @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-moment-real
+  - id: RH_Hardy_not_eventually_signed
+    name: RH.Hardy.not_eventually_signed
+    tier: Theorem
+    statement: >-
+      For $|\sigma|=1$ and $T\ge1$, it is impossible that $\sigma B(\xi)>0$ for every $\xi>T$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.not_eventually_signed @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-not-eventually-signed
+  - id: RH_Hardy_hardy_xiLine
+    name: RH.Hardy.hardy_xiLine
+    tier: Theorem
+    statement: >-
+      For every real $T$ there is a real $t>T$ with $\Xi(t)=\xi(\tfrac12+it)=0$.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.hardy_xiLine @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-hardy-xiline
+  - id: RH_Hardy_hardy_zeta
+    name: RH.Hardy.hardy_zeta
+    tier: Theorem
+    statement: >-
+      \textbf{Hardy's theorem.} For every real $T$ there is a real $t>T$ with $\zeta(\tfrac12+it)=0$: infinitely many zeros on the critical line.
+    source: "intake/raw/plans_2026-11-05/hardy/Hardy.lean (whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line) :: RH.Plans.Hardy.hardy_zeta @ 49c7f89e (intake copy intake/raw/plans_2026-11-05/hardy/Hardy.lean; unit 32)"
+    receipts: []
+    blueprint: thm:rh-hardy-hardy-zeta

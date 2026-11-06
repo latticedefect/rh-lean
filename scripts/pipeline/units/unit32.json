@@ -1,0 +1,318 @@
+{
+ "unit": "unit32",
+ "source_kind": "plan",
+ "source_root": "intake/raw/plans_2026-11-05",
+ "why": "Tom 2026-11-05 (\"Yes, set it up\", \"Merged, run unit 31\", \"Stack on intake/hardy\"): unit 32 (numbered 32: unit 31 is the Prove2me vendoring, Vendor/P2M) seals Hardy's theorem (zeta(1/2 + it) = 0 for t beyond every bound) by the vendored path of units 18-30 (no blind read-back): one whole intake file, hardy/Hardy.lean @49c7f89e, sorry-free, all declarations pure trio; the node branch is stacked on intake/hardy (Tom: \"Stack on intake/hardy\"). It reuses the frozen Phi, H, xiLine, xi (Definitions), the vendored polya_even_vendored and H_zero_vendored (Vendor.Nov01.Polya), xi_zero_iff (sealed statement) and the platform-verified vertical_line_shift (Vendor.P2M.Sol.S_Zeta23_WeilEF_vertical_line_shift), never redefined; the namespace RH.Plans.Hardy becomes RH.Hardy (namespace_renames); the definitions the node statements need (theta4, edgePt, PhiC, PhiStrip, PhiHat, Bx) go into the new bundle Def_RH_Hardy.",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules (Definitions, Theorems, Vendor) on the path; the laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov05.Hardy",
+   "file": "hardy/Hardy.lean",
+   "plan": "intake/raw/plans_2026-11-05/hardy/Hardy.lean",
+   "plan_commit": "49c7f89e",
+   "section": "(whole file; commit 49c7f89e, Hardy's theorem: infinitely many zeros of zeta on the critical line)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hardy": "RH.Hardy"
+ },
+ "external_bundles": {
+  "Def_RH_Hardy": {
+   "decls": [
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.theta4"
+    ],
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.edgePt"
+    ],
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.PhiC"
+    ],
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.PhiStrip"
+    ],
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.PhiHat"
+    ],
+    [
+     "Plans.Nov05.Hardy",
+     "RH.Plans.Hardy.Bx"
+    ]
+   ],
+   "why": "Hardy's objects: the alternating theta series theta4, the edge point edgePt, Polya's kernel continued off the real line PhiC (through theta-derivatives), its strip PhiStrip, its Fourier transform PhiHat and the real cosine transform Bx = 1/2 Xi(2 pi xi) (the source file hardy/Hardy.lean); main freezes no such object to reuse; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.theta4_flip",
+   "rh": "RH.Hardy.theta4_flip"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_theta_tail_le",
+   "rh": "RH.Hardy.norm_theta_tail_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.theta4_tendsto_zero",
+   "rh": "RH.Hardy.theta4_tendsto_zero"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.theta_shift_half",
+   "rh": "RH.Hardy.theta_shift_half"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.theta4_eq_packet_at_cusp",
+   "rh": "RH.Hardy.theta4_eq_packet_at_cusp"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_theta4_le",
+   "rh": "RH.Hardy.norm_theta4_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_theta4_tendsto_zero",
+   "rh": "RH.Hardy.iteratedDeriv_theta4_tendsto_zero"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_iteratedDeriv_theta4_sector_le",
+   "rh": "RH.Hardy.norm_iteratedDeriv_theta4_sector_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_theta4_edge",
+   "rh": "RH.Hardy.iteratedDeriv_theta4_edge"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_jacobiTheta2_zero",
+   "rh": "RH.Hardy.iteratedDeriv_jacobiTheta2_zero"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_ofReal",
+   "rh": "RH.Hardy.PhiC_ofReal"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.sigma_sector",
+   "rh": "RH.Hardy.sigma_sector"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_theta_zero_eq",
+   "rh": "RH.Hardy.iteratedDeriv_theta_zero_eq"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_iteratedDeriv_theta4_sector_le_nat",
+   "rh": "RH.Hardy.norm_iteratedDeriv_theta4_sector_le_nat"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.edge_sigma_eq",
+   "rh": "RH.Hardy.edge_sigma_eq"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_PhiC_near_edge",
+   "rh": "RH.Hardy.norm_PhiC_near_edge"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.differentiableOn_PhiC",
+   "rh": "RH.Hardy.differentiableOn_PhiC"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_PhiC_edge",
+   "rh": "RH.Hardy.iteratedDeriv_PhiC_edge"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_eq_Phi",
+   "rh": "RH.Hardy.PhiC_eq_Phi"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.im_I_mul_cexp_two",
+   "rh": "RH.Hardy.im_I_mul_cexp_two"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.isOpen_PhiStrip",
+   "rh": "RH.Hardy.isOpen_PhiStrip"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiStrip_sub",
+   "rh": "RH.Hardy.PhiStrip_sub"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.analyticOnNhd_PhiC",
+   "rh": "RH.Hardy.analyticOnNhd_PhiC"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_neg",
+   "rh": "RH.Hardy.PhiC_neg"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_iteratedDeriv_theta_zero_le",
+   "rh": "RH.Hardy.norm_iteratedDeriv_theta_zero_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_decay",
+   "rh": "RH.Hardy.PhiC_decay"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.horizontal_line_shift",
+   "rh": "RH.Hardy.horizontal_line_shift"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.exp_neg_abs_le",
+   "rh": "RH.Hardy.exp_neg_abs_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.differentiableAt_PhiC",
+   "rh": "RH.Hardy.differentiableAt_PhiC"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.tendsto_inv_one_add_sq_atTop",
+   "rh": "RH.Hardy.tendsto_inv_one_add_sq_atTop"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.tendsto_inv_one_add_sq_atBot",
+   "rh": "RH.Hardy.tendsto_inv_one_add_sq_atBot"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.fourier_PhiC_shift",
+   "rh": "RH.Hardy.fourier_PhiC_shift"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_line_bound",
+   "rh": "RH.Hardy.PhiC_line_bound"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.continuous_PhiC_line",
+   "rh": "RH.Hardy.continuous_PhiC_line"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.integrable_PhiC_line",
+   "rh": "RH.Hardy.integrable_PhiC_line"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_fourier_le_integral_norm",
+   "rh": "RH.Hardy.norm_fourier_le_integral_norm"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_fourier_PhiC_le",
+   "rh": "RH.Hardy.norm_fourier_PhiC_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_I_mul_eq",
+   "rh": "RH.Hardy.PhiC_I_mul_eq"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.integrable_pow_abs_mul_exp_neg",
+   "rh": "RH.Hardy.integrable_pow_abs_mul_exp_neg"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.continuous_PhiHat",
+   "rh": "RH.Hardy.continuous_PhiHat"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiC_eq_integral",
+   "rh": "RH.Hardy.PhiC_eq_integral"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.norm_moment_integrand_le",
+   "rh": "RH.Hardy.norm_moment_integrand_le"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.iteratedDeriv_PhiC_eq_integral",
+   "rh": "RH.Hardy.iteratedDeriv_PhiC_eq_integral"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiHat_eq_xiLine",
+   "rh": "RH.Hardy.PhiHat_eq_xiLine"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.PhiHat_eq_Bx",
+   "rh": "RH.Hardy.PhiHat_eq_Bx"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.continuous_Bx",
+   "rh": "RH.Hardy.continuous_Bx"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.Bx_neg",
+   "rh": "RH.Hardy.Bx_neg"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.integrable_moment",
+   "rh": "RH.Hardy.integrable_moment"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.moment_real",
+   "rh": "RH.Hardy.moment_real"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.not_eventually_signed",
+   "rh": "RH.Hardy.not_eventually_signed"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.hardy_xiLine",
+   "rh": "RH.Hardy.hardy_xiLine"
+  },
+  {
+   "module": "Plans.Nov05.Hardy",
+   "src": "RH.Plans.Hardy.hardy_zeta",
+   "rh": "RH.Hardy.hardy_zeta"
+  }
+ ]
+}

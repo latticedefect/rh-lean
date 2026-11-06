@@ -1,0 +1,326 @@
+\chapter{Unit 32: Hardy's theorem, infinitely many zeros on the critical line (2026-11-05)}
+From intake/raw/plans\_2026-11-05/hardy, \texttt{Hardy.lean}, namespace \texttt{RH.Hardy} (unit 32; Tom: ``Yes, set it up'', ``Merged, run unit 31'', ``Stack on intake/hardy''). Hardy (1914) by Titchmarsh's route through P\'olya's kernel. One file vendored, 52 proved nodes, all with only the three standard axioms. It does not close the root: it puts infinitely many zeros on the line, not all of them.
+
+\section*{The cusp: $\Theta_4$ and its derivatives vanish}
+$\Theta_4(\sigma)=\theta_2(\tfrac12,\sigma)$; by the flip it is $\sigma^{-1/2}e^{-\pi/(4\sigma)}$ times a bounded series near $0$, and Cauchy estimates carry the decay to every derivative inside the sector $\|\sigma\|\le2\operatorname{Im}\sigma$.
+
+\inputleannode{thm:rh-hardy-theta4-flip}
+\begin{quote}
+\textbf{In words.} For $\delta>0$, $\Theta_4(\delta)=\theta_2(\tfrac12,i\delta)$ equals $\delta^{-1/2}e^{-\pi/(4\delta)}\,\theta_2(-i/(2\delta),\,i/\delta)$.
+\par \textbf{Sketch.} Mathlib's \texttt{jacobiTheta\textsubscript{2}\_functional\_equation} at $(\tfrac12,i\delta)$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-theta-tail-le}
+\begin{quote}
+\textbf{In words.} For $0<\delta\le1$ the flipped series $\theta_2(-i/(2\delta),i/\delta)$ is bounded in norm by $\sum_n\|\text{term}_n(-i/2,i)\|$.
+\par \textbf{Sketch.} Termwise: each term at $(-i/(2\delta),i/\delta)$ is bounded by the term at $(-i/2,i)$; sum the bounds.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-theta4-tendsto-zero}
+\begin{quote}
+\textbf{In words.} $\Theta_4(\delta)\to0$ as $\delta\to0^+$.
+\par \textbf{Sketch.} The flip, the bounded tail and $\delta^{-1/2}e^{-\pi/(4\delta)}\to0$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-theta-shift-half}
+\begin{quote}
+\textbf{In words.} For every $\tau$, $\theta_2(0,\tau-1)=\theta_2(\tfrac12,\tau)$.
+\par \textbf{Sketch.} Termwise: $e^{-\pi in^2}=e^{\pi in}$ since $n^2\equiv n\pmod2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-theta4-eq-packet-at-cusp}
+\begin{quote}
+\textbf{In words.} $\Theta_4(\delta)=\theta_2(0,i\delta-1)$: the alternating series is the plain theta series moved to the cusp $-1$.
+\par \textbf{Sketch.} \texttt{theta\_shift\_half} at $\tau=i\delta$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-theta4-le}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Im}\tau>0$ and $\operatorname{Im}(-1/\tau)\ge1$, $\|\theta_2(\tfrac12,\tau)\|\le\|\tau\|^{-1/2}e^{-(\pi/4)\operatorname{Im}(-1/\tau)}C_0$, with $C_0=\sum_n\|\text{term}_n(-i/2,i)\|$.
+\par \textbf{Sketch.} The functional equation at $\tau$ and the termwise bound of the flipped series.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-iteratedderiv-theta4-tendsto-zero}
+\begin{quote}
+\textbf{In words.} For every $k$, the $k$-th derivative of $\theta_2(\tfrac12,\cdot)$ at $i\delta$ tends to $0$ as $\delta\to0^+$.
+\par \textbf{Sketch.} Cauchy estimates on circles of radius $\delta/2$ with the bound \texttt{norm\_theta4\_le}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-iteratedderiv-theta4-sector-le}
+\begin{quote}
+\textbf{In words.} For $0<h=\operatorname{Im}\sigma\le2/25$ and $\|\sigma\|\le2h$, $\|\partial^k\theta_2(\tfrac12,\sigma)\|\le k!\,(h/2)^{-1/2}e^{-\pi/(50h)}C_0/(h/2)^k$.
+\par \textbf{Sketch.} Cauchy estimates on the circle of radius $h/2$; on it $\operatorname{Im}(-1/z)\ge2/(25h)\ge1$, so \texttt{norm\_theta4\_le} applies.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-iteratedderiv-theta4-edge}
+\begin{quote}
+\textbf{In words.} For every $k$, $\|\partial^k\theta_2(\tfrac12,\cdot)\|$ at $\sigma(y)=1-\sin2y+i\cos2y$ tends to $0$ as $y\to\pi/4^-$.
+\par \textbf{Sketch.} $\sigma(y)$ lies in the sector with $h=\cos2y\to0^+$, and $h^{-k-1/2}e^{-\pi/(50h)}\to0$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-iteratedderiv-theta4-sector-le-nat}
+\begin{quote}
+\textbf{In words.} In the same sector, $\|\partial^j\theta_2(\tfrac12,\sigma)\|\le j!\,C_0\,(2/h)^{j+1}e^{-\pi/(50h)}$, $h=\operatorname{Im}\sigma$.
+\par \textbf{Sketch.} From the sector bound with $(h/2)^{-1/2}\le2/h$ for $h/2\le1$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-iteratedderiv-theta-zero-eq}
+\begin{quote}
+\textbf{In words.} For every $j$ and $\tau$, $\partial^j\theta_2(0,\cdot)(\tau)=\partial^j\theta_2(\tfrac12,\cdot)(\tau+1)$.
+\par \textbf{Sketch.} $\theta_2(0,\cdot)=\theta_2(\tfrac12,\cdot+1)$ and \texttt{iteratedDeriv\_comp\_add\_const}.
+\end{quote}
+
+\section*{P\'olya's kernel off the real line}
+$\Phi_{\mathbb C}(w)=-e^{9w/2}\theta''(0,ie^{2w})+\tfrac{3i}2e^{5w/2}\theta'(0,ie^{2w})$ (definitions frozen in \texttt{Def\_RH\_Hardy}) is the frozen $\Phi$ on $\mathbb R$, holomorphic and even on $|\operatorname{Im}w|<\pi/4$, and every derivative vanishes at the edge point $i\pi/4$, where $1+ie^{2w}$ enters the cusp.
+
+\inputleannode{thm:rh-hardy-iteratedderiv-jacobitheta2-zero}
+\begin{quote}
+\textbf{In words.} For $\operatorname{Im}\tau>0$, $\partial_\tau^k\theta_2(0,\tau)=\sum_{n\in\mathbb Z}(\pi in^2)^ke^{\pi in^2\tau}$ (as a convergent sum).
+\par \textbf{Sketch.} Induction on $k$, differentiating the series termwise (Weierstrass, \texttt{hasSum\_deriv\_of\_summable\_norm}) on $\operatorname{Im}\tau>\operatorname{Im}\tau_0/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-ofreal}
+\begin{quote}
+\textbf{In words.} On the real line, $\Phi_{\mathbb C}(u)$ is the sum of P\'olya's series $\sum_{n\ge0}(2\pi^2n^4e^{9u/2}-3\pi n^2e^{5u/2})e^{-\pi n^2e^{2u}}$.
+\par \textbf{Sketch.} The two derivative series at $\tau=ie^{2u}$, combined over $\mathbb Z$ and folded to $n\ge0$ (\texttt{HasSum.nat\_add\_neg}); $i^2=-1$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-eq-phi}
+\begin{quote}
+\textbf{In words.} For real $u$, $\Phi_{\mathbb C}(u)$ is the frozen P\'olya kernel $\Phi(u)$ (\texttt{RH.Thesis.Polya.Phi}).
+\par \textbf{Sketch.} The sum in \texttt{PhiC\_ofReal} is the frozen definition of $\Phi$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-sigma-sector}
+\begin{quote}
+\textbf{In words.} For $0<\varepsilon\le1/40$ and $\|\eta\|\le\varepsilon/4$, $\sigma=1-e^{-2i\varepsilon+\eta}$ has $\varepsilon\le\operatorname{Im}\sigma\le3\varepsilon$, $\operatorname{Im}\sigma\le2/25$ and $\|\sigma\|\le2\operatorname{Im}\sigma$.
+\par \textbf{Sketch.} $1-e^\xi=-\xi-R$ with $\|R\|\le\|\xi\|^2$ for $\|\xi\|\le1$; linear bounds on $\operatorname{Im}$ and $\|\cdot\|$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-edge-sigma-eq}
+\begin{quote}
+\textbf{In words.} For real $y$ and complex $\zeta$, $ie^{2(iy+\zeta)}+1=1-e^{-2i(\pi/4-y)+2\zeta}$.
+\par \textbf{Sketch.} $e^{i\pi/2}=i$ and $i^2=-1$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-phic-near-edge}
+\begin{quote}
+\textbf{In words.} For $0<\varepsilon\le1/40$ and $\|w-i(\pi/4-\varepsilon)\|\le\varepsilon/8$: $\operatorname{Im}(ie^{2w})>0$ and $\|\Phi_{\mathbb C}(w)\|\le4eC_0(2/\varepsilon)^3e^{-\pi/(150\varepsilon)}$.
+\par \textbf{Sketch.} $1+ie^{2w}$ lies in the cusp sector (\texttt{edge\_sigma\_eq}, \texttt{sigma\_sector}); bound $\theta'$ and $\theta''$ there and the exponential prefactors by $e$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-differentiableon-phic}
+\begin{quote}
+\textbf{In words.} $\Phi_{\mathbb C}$ is holomorphic on $\{w:\operatorname{Im}(ie^{2w})>0\}$.
+\par \textbf{Sketch.} $\theta_2(0,\cdot)$ is analytic on the upper half-plane, so are its derivatives; compose with $w\mapsto ie^{2w}$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-iteratedderiv-phic-edge}
+\begin{quote}
+\textbf{In words.} For every $k$, $\|\Phi_{\mathbb C}^{(k)}(iy)\|\to0$ as $y\to\pi/4^-$.
+\par \textbf{Sketch.} Cauchy estimates on discs of radius $(\pi/4-y)/8$ with \texttt{norm\_PhiC\_near\_edge}; $\varepsilon^{-k-3}e^{-\pi/(150\varepsilon)}\to0$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-im-i-mul-cexp-two}
+\begin{quote}
+\textbf{In words.} $\operatorname{Im}(ie^{2w})=e^{2\operatorname{Re}w}\cos(2\operatorname{Im}w)$.
+\par \textbf{Sketch.} $\operatorname{Re}e^z=e^{\operatorname{Re}z}\cos\operatorname{Im}z$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-isopen-phistrip}
+\begin{quote}
+\textbf{In words.} The strip $|\operatorname{Im}w|<\pi/4$ is open.
+\par \textbf{Sketch.} Preimage of an open interval under a continuous map.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phistrip-sub}
+\begin{quote}
+\textbf{In words.} On the strip $|\operatorname{Im}w|<\pi/4$, $\operatorname{Im}(ie^{2w})>0$.
+\par \textbf{Sketch.} \texttt{im\_I\_mul\_cexp\_two} and $\cos(2\operatorname{Im}w)>0$ for $|2\operatorname{Im}w|<\pi/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-analyticonnhd-phic}
+\begin{quote}
+\textbf{In words.} $\Phi_{\mathbb C}$ is analytic on the strip $|\operatorname{Im}w|<\pi/4$.
+\par \textbf{Sketch.} Holomorphic on an open set, hence analytic.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-differentiableat-phic}
+\begin{quote}
+\textbf{In words.} $\Phi_{\mathbb C}$ is complex-differentiable at every point of the strip.
+\par \textbf{Sketch.} From \texttt{analyticOnNhd\_PhiC}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-neg}
+\begin{quote}
+\textbf{In words.} $\Phi_{\mathbb C}(-w)=\Phi_{\mathbb C}(w)$ on the strip $|\operatorname{Im}w|<\pi/4$.
+\par \textbf{Sketch.} Identity theorem on the convex strip: both sides agree at the real points $1/(n+1)\to0$ by \texttt{polya\_even\_vendored}.
+\end{quote}
+
+\section*{The Fourier side: contour shift and inversion}
+$\Phi$ decays on closed substrips; the repo's sealed \texttt{vertical\_line\_shift}, rotated by $i$, moves its Fourier integral between horizontal lines; Mathlib's Fourier inversion and differentiation under the integral give $\Phi^{(m)}(w)=\int(2\pi i\xi)^me^{2\pi i\xi w}\hat\Phi(\xi)\,d\xi$.
+
+\inputleannode{thm:rh-hardy-norm-iteratedderiv-theta-zero-le}
+\begin{quote}
+\textbf{In words.} For $j\ge1$ and $0<c\le\operatorname{Im}\tau$, $\|\partial^j\theta_2(0,\tau)\|\le e^{-\pi(\operatorname{Im}\tau-c/2)}\sum_n(\pi n^2)^je^{-\pi n^2c/2}$.
+\par \textbf{Sketch.} The derivative series termwise: $n=0$ contributes nothing for $j\ge1$, and $e^{-\pi n^2s}\le e^{-\pi(s-c/2)}e^{-\pi n^2c/2}$ for $n^2\ge1$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-decay}
+\begin{quote}
+\textbf{In words.} For $0\le y_1<\pi/4$ there is $K\ge0$ with $\|\Phi_{\mathbb C}(w)\|\le Ke^{-|\operatorname{Re}w|}$ whenever $|\operatorname{Im}w|\le y_1$.
+\par \textbf{Sketch.} For $\operatorname{Re}w\ge0$, $\operatorname{Im}(ie^{2w})\ge ce^{2u}$, $c=\cos2y_1$; $e^{9u/2}e^{-\pi ce^{2u}}\le Le^{-u}$ by $e^{2u}\ge1+2u+2u^2$ and a completed square; $\operatorname{Re}w<0$ by evenness.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-horizontal-line-shift}
+\begin{quote}
+\textbf{In words.} If $f$ is holomorphic on $a\le\operatorname{Im}s\le b$ and $\|f(u+iy)\|\le\varphi(u)$ there, with $\varphi$ integrable and tending to $0$ at $\pm\infty$, then $\int_{\mathbb R}f(u+ib)\,du=\int_{\mathbb R}f(u+ia)\,du$.
+\par \textbf{Sketch.} The repo's sealed \texttt{vertical\_line\_shift} (\texttt{P2MW.S\_Zeta23\_WeilEF\_vertical\_line\_shift.solution}) applied to $s\mapsto f(is)$, and $u\mapsto-u$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-exp-neg-abs-le}
+\begin{quote}
+\textbf{In words.} $e^{-|x|}\le2/(1+x^2)$ for real $x$.
+\par \textbf{Sketch.} $e^{|x|}\ge1+|x|+x^2/2\ge(1+x^2)/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-tendsto-inv-one-add-sq-attop}
+\begin{quote}
+\textbf{In words.} $(1+u^2)^{-1}\to0$ as $u\to+\infty$.
+\par \textbf{Sketch.} $1+u^2\to\infty$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-tendsto-inv-one-add-sq-atbot}
+\begin{quote}
+\textbf{In words.} $(1+u^2)^{-1}\to0$ as $u\to-\infty$.
+\par \textbf{Sketch.} The previous one composed with $u\mapsto-u$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-fourier-phic-shift}
+\begin{quote}
+\textbf{In words.} For $|y|<\pi/4$ and real $\xi$, the Fourier transform of $u\mapsto\Phi_{\mathbb C}(u+iy)$ at $\xi$ is $e^{-2\pi\xi y}$ times that of $u\mapsto\Phi_{\mathbb C}(u)$.
+\par \textbf{Sketch.} \texttt{horizontal\_line\_shift} for $w\mapsto e^{-2\pi i\xi w}\Phi_{\mathbb C}(w)$ between the lines $0$ and $y$, majorant $e^{2\pi|\xi||y|}\cdot2K/(1+u^2)$ from \texttt{PhiC\_decay}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-line-bound}
+\begin{quote}
+\textbf{In words.} For $0\le y_1<\pi/4$ there is $K\ge0$ with $\|\Phi_{\mathbb C}(u+it)\|\le2K/(1+u^2)$ for all real $u$ and $|t|\le y_1$.
+\par \textbf{Sketch.} \texttt{PhiC\_decay} and \texttt{exp\_neg\_abs\_le}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-continuous-phic-line}
+\begin{quote}
+\textbf{In words.} For $|y|<\pi/4$, $u\mapsto\Phi_{\mathbb C}(u+iy)$ is continuous.
+\par \textbf{Sketch.} $\Phi_{\mathbb C}$ is differentiable on the strip.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-integrable-phic-line}
+\begin{quote}
+\textbf{In words.} For $|y|<\pi/4$, $u\mapsto\Phi_{\mathbb C}(u+iy)$ is integrable on $\mathbb R$.
+\par \textbf{Sketch.} Continuous and dominated by $2K/(1+u^2)$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-fourier-le-integral-norm}
+\begin{quote}
+\textbf{In words.} For $g:\mathbb R\to\mathbb C$, $\|\hat g(\xi)\|\le\int\|g\|$.
+\par \textbf{Sketch.} Norm of an integral; the Fourier character has modulus one.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-fourier-phic-le}
+\begin{quote}
+\textbf{In words.} For $0\le y_2<\pi/4$ there is $M\ge0$ with $\|\hat\Phi(\xi)\|\le Me^{-2\pi y_2|\xi|}$ for all $\xi$.
+\par \textbf{Sketch.} Shift to the line $y'=\mp y_2$ (sign opposite to $\xi$) and bound the shifted transform by $\int2K/(1+u^2)=2\pi K$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-i-mul-eq}
+\begin{quote}
+\textbf{In words.} For $|y|<\pi/4$, $\Phi_{\mathbb C}(iy)=\int_{\mathbb R}e^{-2\pi\xi y}\hat\Phi(\xi)\,d\xi$.
+\par \textbf{Sketch.} Fourier inversion (\texttt{Integrable.fourierInv\_fourier\_eq}) for $u\mapsto\Phi_{\mathbb C}(u+iy)$ at $0$; its transform is integrable by \texttt{norm\_fourier\_PhiC\_le} with $y_2=(|y|+\pi/4)/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-integrable-pow-abs-mul-exp-neg}
+\begin{quote}
+\textbf{In words.} For $a>0$ and every $m$, $|\xi|^me^{-a|\xi|}$ is integrable on $\mathbb R$.
+\par \textbf{Sketch.} $|\xi|^m\le m!(2/a)^me^{a|\xi|/2}$ and $e^{-a|\xi|/2}\le2/(1+(a\xi/2)^2)$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-continuous-phihat}
+\begin{quote}
+\textbf{In words.} $\hat\Phi$ is continuous.
+\par \textbf{Sketch.} The Fourier transform of an integrable function is continuous.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phic-eq-integral}
+\begin{quote}
+\textbf{In words.} On the strip, $\Phi_{\mathbb C}(w)=\int_{\mathbb R}e^{2\pi i\xi w}\hat\Phi(\xi)\,d\xi$.
+\par \textbf{Sketch.} As \texttt{PhiC\_I\_mul\_eq}, with Fourier inversion at $\operatorname{Re}w$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-norm-moment-integrand-le}
+\begin{quote}
+\textbf{In words.} If $\|\hat\Phi(\xi)\|\le Me^{-2\pi y_2|\xi|}$ and $|\operatorname{Im}x|\le y_3$, then $\|(2\pi i\xi)^ke^{2\pi i\xi x}\hat\Phi(\xi)\|\le(2\pi)^kM|\xi|^ke^{-2\pi(y_2-y_3)|\xi|}$.
+\par \textbf{Sketch.} $\|e^{2\pi i\xi x}\|=e^{-2\pi\xi\operatorname{Im}x}\le e^{2\pi|\xi|y_3}$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-iteratedderiv-phic-eq-integral}
+\begin{quote}
+\textbf{In words.} On the strip, $\Phi_{\mathbb C}^{(m)}(w)=\int_{\mathbb R}(2\pi i\xi)^me^{2\pi i\xi w}\hat\Phi(\xi)\,d\xi$ for every $m$.
+\par \textbf{Sketch.} Induction on $m$; differentiation under the integral (\texttt{hasDerivAt\_integral\_of\_dominated\_loc\_of\_deriv\_le}) on a ball inside the strip, majorant \texttt{norm\_moment\_integrand\_le}.
+\end{quote}
+
+\section*{$\hat\Phi$ is $\Xi$, and the sign argument}
+$\hat\Phi(\xi)=\tfrac12\Xi(2\pi\xi)$ through \texttt{H\_zero\_vendored}. If $\Xi$ kept one sign beyond $T$, the even moments against $e^{-2\pi\xi y}$ would stay above a fixed $D>0$ as $y\to\pi/4^-$, while they are $\pm\Phi^{(2n)}(iy)\to0$.
+
+\inputleannode{thm:rh-hardy-phihat-eq-xiline}
+\begin{quote}
+\textbf{In words.} $\hat\Phi(\xi)=\int_{\mathbb R}\Phi(u)\cos(2\pi\xi u)\,du$ (real) and $\hat\Phi(\xi)=\tfrac12\,\Xi(2\pi\xi)$, $\Xi(t)=\xi(\tfrac12+it)$ (\texttt{xiLine}).
+\par \textbf{Sketch.} Average the transform with its reflection ($\Phi$ even) to get the cosine transform; fold it to $2\int_0^\infty$ and use $H(0,z)=\tfrac14\Xi(z)$ (\texttt{H\_zero\_vendored}).
+\end{quote}
+
+\inputleannode{thm:rh-hardy-phihat-eq-bx}
+\begin{quote}
+\textbf{In words.} $\hat\Phi(\xi)=B(\xi)$, the real cosine transform $B(\xi)=\int\Phi(u)\cos(2\pi\xi u)\,du$.
+\par \textbf{Sketch.} The first half of \texttt{PhiHat\_eq\_xiLine}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-continuous-bx}
+\begin{quote}
+\textbf{In words.} $B$ is continuous.
+\par \textbf{Sketch.} $B$ is the real part of the continuous $\hat\Phi$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-bx-neg}
+\begin{quote}
+\textbf{In words.} $B(-\xi)=B(\xi)$.
+\par \textbf{Sketch.} $\cos$ is even.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-integrable-moment}
+\begin{quote}
+\textbf{In words.} On the strip, $\xi\mapsto(2\pi i\xi)^ke^{2\pi i\xi x}\hat\Phi(\xi)$ is integrable for every $k$.
+\par \textbf{Sketch.} Dominated by \texttt{norm\_moment\_integrand\_le} with $y_2=(|\operatorname{Im}x|+\pi/4)/2$.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-moment-real}
+\begin{quote}
+\textbf{In words.} For $|y|<\pi/4$, $\xi\mapsto(2\pi\xi)^{2n}e^{-2\pi\xi y}B(\xi)$ is integrable and $\Phi_{\mathbb C}^{(2n)}(iy)=(-1)^n\int(2\pi\xi)^{2n}e^{-2\pi\xi y}B(\xi)\,d\xi$.
+\par \textbf{Sketch.} \texttt{iteratedDeriv\_PhiC\_eq\_integral} at $w=iy$: $(2\pi i\xi)^{2n}=(-1)^n(2\pi\xi)^{2n}$, $e^{2\pi i\xi\cdot iy}=e^{-2\pi\xi y}$, $\hat\Phi=B$ real.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-not-eventually-signed}
+\begin{quote}
+\textbf{In words.} For $|\sigma|=1$ and $T\ge1$, it is impossible that $\sigma B(\xi)>0$ for every $\xi>T$.
+\par \textbf{Sketch.} $\sigma B>0$ on $|\xi|>T$ by evenness; with $\beta=\min_{[T+1,T+2]}\sigma B>0$, $\sigma\int(2\pi\xi)^{2n}e^{-2\pi\xi y}B\ge(2\pi(T+1))^{2n}e^{-2\pi(T+2)}\beta-(2\pi T)^{2n}e^{2\pi T}\int|B|=:D$ for $0\le y<\pi/4$, and $D>0$ for large $n$; but by \texttt{moment\_real} the left side is $\pm\Phi_{\mathbb C}^{(2n)}(iy)\to0$ (\texttt{iteratedDeriv\_PhiC\_edge}).
+\end{quote}
+
+\inputleannode{thm:rh-hardy-hardy-xiline}
+\begin{quote}
+\textbf{In words.} For every real $T$ there is a real $t>T$ with $\Xi(t)=\xi(\tfrac12+it)=0$.
+\par \textbf{Sketch.} Otherwise $B(\xi)=\tfrac12\Xi(2\pi\xi)\ne0$ for $\xi>\max(1,T/2\pi)$, so by the intermediate value theorem $B$ has one sign there, against \texttt{not\_eventually\_signed}.
+\end{quote}
+
+\inputleannode{thm:rh-hardy-hardy-zeta}
+\begin{quote}
+\textbf{In words.} \textbf{Hardy's theorem.} For every real $T$ there is a real $t>T$ with $\zeta(\tfrac12+it)=0$: infinitely many zeros on the critical line.
+\par \textbf{Sketch.} \texttt{hardy\_xiLine} and \texttt{xi\_zero\_iff}.
+\end{quote}
