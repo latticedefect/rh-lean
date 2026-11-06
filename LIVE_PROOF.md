@@ -4443,3 +4443,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `singleAdele`, `indAdele`, `adjUnit`, `localBox_mul_of_mem_stabilizer`. No data, no certificates. Open for the tower:
   `|Γ ∩ xUx⁻¹| / 2 = classWeight` (to match `fibre_mass` with FLT's weights), FLT's `ClassSetHeckeLaws` as stated
   (its `jointDelta` form), and `U`.
+- PROVED (same day, `flt_laws/ClassWeight.lean`, pure trio; Tom: "Yes, classWeight"): **`classWeight_eq`**: FLT's
+  `classWeight U Λ x = |Γ ∩ x.out U x.out⁻¹| / 2` for an order `Λ` (`card_stab_eq_units`: the stabiliser of `fibre_mass`
+  is the unit group of the conjugated order `conjByFiniteIdele Λ g`, via the diagonal). With `fibre_mass` and
+  `heckeIncidence_forget_eichler`, the fibre masses and the Hecke law of the degeneracy maps are proved on FLT's objects.
+  Open for the `167·N` tower: FLT's `ClassSetHeckeLaws` in its own `jointDelta` form, an Eichler order of each level `N`
+  in the 167 algebra (existence, `Fintype` of its class set), and the window map `U`.
