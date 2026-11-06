@@ -4312,3 +4312,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `riemannHypothesis_iff_poisson : RiemannHypothesis ↔ ∀ T > 0 avoiding the on-line heights, that Poisson boundary limit equals
   π·N(T)` (N(T) = every zero in the box, itself (2πi)⁻¹∮ξ′/ξ by `N_eq_rectIntegral`); `exists_good_height`, `N₀_lt_N_of_offline`.
   What it changes: RH is one identity between two integrals of ξ′/ξ — the boundary limit at Re s = ½ and the contour around the box.
+- PROVED (same day, `intake/raw/plans_2026-11-05/line_count/Wire.lean`, pure trio, no sorry): the wiring. `boundaryMeasure`
+  μ₀ = π Σ_{ρ on the line} m_ρ δ_γ (the limit measure of the Poisson count), `integrable_boundaryMeasure` (ĝ² ∈ L¹(μ₀) for every
+  window, unconditionally, from `cosTransform_decay` and the sealed divisor summability), `integral_boundaryMeasure`, and
+  `riemannHypothesis_of_weil_eq_onLine`: if W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² for every photon-free window, then RH (through
+  `naturalHodge_of_measure` and the sealed `rh_of_natural`). The one open slot is that equation; by the explicit formula it says the
+  off-line zeros contribute nothing to the Weil form (normalisation of the explicit formula against `weilForm` not yet in Lean).
