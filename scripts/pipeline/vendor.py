@@ -120,7 +120,7 @@ def nsren_text(t):
         t = re.sub(r'(?<![\w.])' + re.escape(o) + r'(?=[.\s]|$)', n, t)
     return t
 
-shorts = sorted({n['rh'].rsplit('.', 1)[1] for n in CFG['nodes']}, key=len, reverse=True)
+shorts = sorted({n['rh'].rsplit('.', 1)[-1] for n in CFG['nodes']}, key=len, reverse=True)
 TOK = re.compile(r"(?<![\w'])(" + '|'.join(map(re.escape, shorts)) + r")(?![\w'])")
 SCAN = re.compile(r'\baxiom\b|native_decide|decide \+native|\bunsafe\b|@\[extern|@\[implemented_by|\bpartial def\b|#eval|debug\.skipKernelTC|\bsorry\b')
 def scrub_comments(t):
@@ -148,7 +148,7 @@ def scrub_comments(t):
 MIDX = {c['module']: i for i, c in enumerate(MODS)}
 def vendor_names(t, M=None):   # unit 37: only names of nodes in module M or earlier (the ones M can see) are renamed in M
     if M is None: return TOK.sub(lambda m: m.group(1) + '_vendored', t)
-    sh = sorted({n['rh'].rsplit('.', 1)[1] for n in CFG['nodes'] if MIDX.get(n.get('module'), 0) <= MIDX[M]}, key=len, reverse=True)
+    sh = sorted({n['rh'].rsplit('.', 1)[-1] for n in CFG['nodes'] if MIDX.get(n.get('module'), 0) <= MIDX[M]}, key=len, reverse=True)
     if not sh: return t
     tok = re.compile(r"(?<![\w'])(" + '|'.join(map(re.escape, sh)) + r")(?![\w'])")
     return tok.sub(lambda m: m.group(1) + '_vendored', t)

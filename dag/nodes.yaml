@@ -13674,3 +13674,739 @@ nodes:
     source: "intake/raw/plans_2026-11-03/door_cascade/DoorCascade.lean (whole file; commit 9fece8ad, the cascade door's strip-level pieces) :: RH.DoorCascade.curveTowerLimit_of_rh @ 9fece8ad (intake copy intake/raw/plans_2026-11-03/door_cascade/DoorCascade.lean; unit37)"
     receipts: []
     blueprint: thm:rh-doorcascade-curvetowerlimit-of-rh
+  - id: xi_reflect
+    name: xi_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `(w : ℂ) : xi w = starRingEnd ℂ (xi (1 - starRingEnd ℂ w))`. xi at w is the conjugate of xi at the reflection 1 - conj w. Route: none; [Lagarias/Poisson] xi(w)=conj xi(1-conj w).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_reflect @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-reflect
+  - id: analyticAt_reflect
+    name: analyticAt_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `{g : ℂ → ℂ} {u : ℂ} (hg : AnalyticAt ℂ g u) : AnalyticAt ℂ (fun w => starRingEnd ℂ (g (1 - starRingEnd ℂ w))) (1 - starRingEnd ℂ u)`. Conjugate-reflecting an analytic function across the critical line keeps it analytic. Route: none; [Lagarias/Poisson] z -> conj g(1-conj z) analytic when g is; makes multiplicities symmetric.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: analyticAt_reflect @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:analyticat-reflect
+  - id: xi_analyticAt
+    name: xi_analyticAt
+    tier: Theorem
+    statement: >-
+      Lean statement: `(z : ℂ) : AnalyticAt ℂ xi z`. xi is analytic everywhere. Route: none; [Poisson] xi analytic at every point.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_analyticAt @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-analyticat
+  - id: xi_not_eventually_zero
+    name: xi_not_eventually_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : ℂ) : ¬ ∀ᶠ z in 𝓝 u, xi z = 0`. xi vanishes identically on no neighbourhood of any point. Route: none; [Poisson] xi is not identically zero near any point (identity theorem).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_not_eventually_zero @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-not-eventually-zero
+  - id: xi_meromorphicOn
+    name: xi_meromorphicOn
+    tier: Theorem
+    statement: >-
+      Lean statement: `: MeromorphicOn xi Set.univ`. xi is meromorphic on the whole plane. Route: none; [Poisson] xi meromorphic on univ.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_meromorphicOn @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-meromorphicon
+  - id: xiDivisor_reflect
+    name: xiDivisor_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : ℂ) : xiDivisor (1 - starRingEnd ℂ u) = xiDivisor u`. The multiplicity of the zero 1 - conj u equals that of u. Route: none; [Poisson] multiplicities symmetric: xiDivisor(1-conj u)=xiDivisor u (on-line mass collapses, off-line pairs cancel).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xiDivisor_reflect @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xidivisor-reflect
+  - id: xiDivisor_pos
+    name: xiDivisor_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `{u : ℂ} (hu : xi u = 0) : 1 ≤ xiDivisor u`. Every zero of xi has multiplicity at least 1. Route: none; [Poisson] multiplicity >= 1 at a zero of xi.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xiDivisor_pos @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xidivisor-pos
+  - id: xiZeros_summable_shift
+    name: xiZeros_summable_shift
+    tier: Theorem
+    statement: >-
+      Lean statement: `(c : ℂ) : Summable (fun u : XiZeros => (xiDivisor u.val : ℝ) / ‖c - u.val‖ ^ 2)`. For any point c, the multiplicity-weighted sum of 1/|c - rho|^2 over the zeros of xi converges. Route: none; [Poisson] sum m_rho/|c-rho|^2 converges for every c (divisor-weighted, shifted).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xiZeros_summable_shift @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xizeros-summable-shift
+  - id: deriv_xi_one_sub
+    name: deriv_xi_one_sub
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) : deriv xi (1 - s) = -deriv xi s`. The derivative of xi is odd about the point 1/2. Route: none; [Lagarias] xi'(1-s) = -xi'(s).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: deriv_xi_one_sub @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:deriv-xi-one-sub
+  - id: deriv_xi_conj
+    name: deriv_xi_conj
+    tier: Theorem
+    statement: >-
+      Lean statement: `(s : ℂ) : deriv xi (starRingEnd ℂ s) = starRingEnd ℂ (deriv xi s)`. The derivative of xi commutes with complex conjugation. Route: none; [Lagarias] xi'(conj s)=conj xi'(s).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: deriv_xi_conj @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:deriv-xi-conj
+  - id: re_logDeriv_xi_on_line
+    name: re_logDeriv_xi_on_line
+    tier: Theorem
+    statement: >-
+      Lean statement: `(t : ℝ) : (logDeriv xi (1 / 2 + t * I)).re = 0`. The real part of the logarithmic derivative of xi vanishes on the critical line. Route: none; [Lagarias] Re xi'/xi (1/2+it)=0 (on-line zero-count support: boundary values are pure imaginary).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_on_line @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-on-line
+  - id: xiZeros_countable
+    name: xiZeros_countable
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Countable XiZeros`. The set of zeros of xi is countable. Route: none; [Poisson] the zero set of xi is countable (needed for the tsum over XiZeros).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xiZeros_countable @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xizeros-countable
+  - id: exists_line_nonzero
+    name: exists_line_nonzero
+    tier: Theorem
+    statement: >-
+      Lean statement: `: ∃ t : ℝ, xi (1 / 2 + t * I) ≠ 0`. Some point of the critical line is not a zero of xi. Route: none; [Poisson] xi(1/2+it) != 0 for some t.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: exists_line_nonzero @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:exists-line-nonzero
+  - id: zero_re_bounds
+    name: zero_re_bounds
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : XiZeros) : 0 < u.val.re ∧ u.val.re < 1`. Every zero of xi lies strictly inside the critical strip. Route: none; [Poisson] zeros of xi lie in 0<Re<1.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: zero_re_bounds @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:zero-re-bounds
+  - id: ne_of_xi_ne
+    name: ne_of_xi_ne
+    tier: Theorem
+    statement: >-
+      Lean statement: `{c : ℂ} (hc : xi c ≠ 0) (u : XiZeros) : c - u.val ≠ 0`. A non-zero of xi differs from every zero. Route: none; [Poisson] c not a zero => c-u != 0 (trivial).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: ne_of_xi_ne @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:ne-of-xi-ne
+  - id: summable_hadamard
+    name: summable_hadamard
+    tier: Theorem
+    statement: >-
+      Lean statement: `{c : ℂ} (hc : xi c ≠ 0) : Summable (fun u : XiZeros => (xiDivisor u.val : ℂ) * (1 / (c - u.val) + 1 / u.val))`. At a non-zero c, the Hadamard-type sum over the zeros of xi converges. Route: none; [Poisson] sum m_rho(1/(c-rho)+1/rho) converges (Hadamard sum).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: summable_hadamard @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:summable-hadamard
+  - id: re_inv_sub
+    name: re_inv_sub
+    tier: Theorem
+    statement: >-
+      Lean statement: `(c u : ℂ) (h : c - u ≠ 0) : (1 / (c - u)).re = (c.re - u.re) / ‖c - u‖ ^ 2`. The real part of 1/(c-u) is (Re c - Re u)/|c-u|^2. Route: none; [Poisson] Re 1/(c-u) = (Re c - Re u)/|c-u|^2.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_inv_sub @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-inv-sub
+  - id: re_logDeriv_xi_poisson
+    name: re_logDeriv_xi_poisson
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : xi s ≠ 0) : (logDeriv xi s).re = ∑' u : XiZeros, (xiDivisor u.val : ℝ) * ((s.re - u.val.re) / ‖s - u.val‖ ^ 2)`. At any non-zero s of xi, Re xi'/xi(s) equals the multiplicity-weighted sum of (Re s - beta)/|s - rho|^2 over the zeros. Route: none; [Lagarias KEY] Poisson formula Re xi'/xi(s) = sum_rho m_rho (sigma-beta)/|s-rho|^2 for xi(s)!=0.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_poisson @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-poisson
+  - id: logDeriv_near_zero
+    name: logDeriv_near_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f : ℂ → ℂ} {ρ : ℂ} (hf : AnalyticAt ℂ f ρ) (h0 : f ρ = 0) (hne : ¬ ∀ᶠ z in 𝓝 ρ, f z = 0) : ∃ n : ℕ, 1 ≤ n ∧ ∃ g : ℂ → ℂ, AnalyticAt ℂ g ρ ∧ g ρ ≠ 0 ∧ ∀ᶠ z in 𝓝[≠] ρ, f z ≠ 0 ∧ logDeriv f z = n / (z - ρ) + deriv g z / g z`. Near a zero of an analytic function that is not locally zero, the log derivative is n/(z - rho) plus the log derivative of a non-vanishing analytic cofactor. Route: none; [Lagarias] general f analytic with zero at rho: logDeriv f = n/(z-rho) + g'/g near rho.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: logDeriv_near_zero @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:logderiv-near-zero
+  - id: re_logDeriv_neg_left
+    name: re_logDeriv_neg_left
+    tier: Theorem
+    statement: >-
+      Lean statement: `{f : ℂ → ℂ} {ρ : ℂ} (hf : AnalyticAt ℂ f ρ) (h0 : f ρ = 0) (hne : ¬ ∀ᶠ z in 𝓝 ρ, f z = 0) : ∀ᶠ ε : ℝ in 𝓝[>] (0:ℝ), f (ρ - (ε:ℂ)) ≠ 0 ∧ (logDeriv f (ρ - (ε:ℂ))).re < 0`. Just to the left of a zero, the real part of the log derivative is negative. Route: none; [Lagarias] Re logDeriv f (rho-eps) < 0 for small eps>0 at a zero rho (zero kills positivity on the left).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_neg_left @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-neg-left
+  - id: riemannHypothesis_of_re_logDeriv_xi_nonneg
+    name: riemannHypothesis_of_re_logDeriv_xi_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : ∀ s : ℂ, 1 / 2 < s.re → xi s ≠ 0 → 0 ≤ (logDeriv xi s).re) : _root_.RiemannHypothesis`. If Re xi'/xi is nonnegative at every non-zero of xi with Re s > 1/2, then the Riemann Hypothesis holds. Route: RH.riemann_hypothesis_of_zeta_ne_zero; [Lagarias, <=] Re xi'/xi >= 0 on Re s>1/2 (xi s != 0) => RH; closes through the sealed door RH.riemann_hypothesis_of_zeta_ne_zero.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: riemannHypothesis_of_re_logDeriv_xi_nonneg @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:riemannhypothesis-of-re-logderiv-xi-nonneg
+  - id: re_logDeriv_xi_nonneg_of_one_le
+    name: re_logDeriv_xi_nonneg_of_one_le
+    tier: Theorem
+    statement: >-
+      Lean statement: `{s : ℂ} (hs : 1 ≤ s.re) (hx : xi s ≠ 0) : 0 ≤ (logDeriv xi s).re`. For Re s at least 1 and xi(s) nonzero, Re xi'/xi(s) is nonnegative. Route: none; [Lagarias] Re xi'/xi >= 0 on Re s>=1 unconditionally (from Poisson formula).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_nonneg_of_one_le @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-nonneg-of-one-le
+  - id: re_logDeriv_xi_nonneg_of_rh
+    name: re_logDeriv_xi_nonneg_of_rh
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hRH : _root_.RiemannHypothesis) {s : ℂ} (hs : 1 / 2 < s.re) (hx : xi s ≠ 0) : 0 ≤ (logDeriv xi s).re`. The Riemann Hypothesis implies Re xi'/xi is nonnegative at non-zeros with Re s > 1/2. Route: none; [Lagarias, =>] RH => Re xi'/xi >= 0 on Re s>1/2.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_nonneg_of_rh @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-nonneg-of-rh
+  - id: rh_iff_re_logDeriv_xi_nonneg
+    name: rh_iff_re_logDeriv_xi_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `: _root_.RiemannHypothesis ↔ ∀ s : ℂ, 1 / 2 < s.re → xi s ≠ 0 → 0 ≤ (logDeriv xi s).re`. The Riemann Hypothesis is equivalent to Re xi'/xi being nonnegative at every non-zero of xi with Re s > 1/2 (Lagarias's criterion). Route: RH.riemann_hypothesis_of_zeta_ne_zero; [Lagarias] RH <-> forall s, 1/2<Re s -> xi s != 0 -> 0 <= Re logDeriv xi s  (NEW RH equivalence, not in ROUTES s3).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: rh_iff_re_logDeriv_xi_nonneg @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-iff-re-logderiv-xi-nonneg
+  - id: re_logDeriv_xi_nonneg_of_zeroFree
+    name: re_logDeriv_xi_nonneg_of_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{θ : ℝ} (hθ : ∀ u : XiZeros, u.val.re ≤ θ) {s : ℂ} (hs : θ ≤ s.re) (hx : xi s ≠ 0) : 0 ≤ (logDeriv xi s).re`. If all zeros of xi have real part at most theta, then Re xi'/xi is nonnegative at non-zeros with Re s at least theta. Route: none; [Lagarias/zero-free] no zero with Re>theta => Re xi'/xi>=0 on Re s>=theta.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_nonneg_of_zeroFree @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-nonneg-of-zerofree
+  - id: zeroFree_of_re_logDeriv_xi_nonneg
+    name: zeroFree_of_re_logDeriv_xi_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{θ : ℝ} (h : ∀ s : ℂ, θ < s.re → xi s ≠ 0 → 0 ≤ (logDeriv xi s).re) (u : XiZeros) : u.val.re ≤ θ`. If Re xi'/xi is nonnegative to the right of theta, then no zero has real part above theta. Route: none; [Lagarias/zero-free] positivity on Re s>theta => zero-free region Re rho<=theta (converse).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: zeroFree_of_re_logDeriv_xi_nonneg @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:zerofree-of-re-logderiv-xi-nonneg
+  - id: zeroFree_of_rungs
+    name: zeroFree_of_rungs
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (hD : ∀ D' : ℝ, D < D' → D' ≤ 4 → RungDefinite D') (u : XiZeros) : u.val.re ≤ D / 4`. If `RungDefinite D'` holds for all D' in (D, 4], then every zero of xi has real part at most D/4. Route: none; [fold rungs] all rungs D'>D definite => no zero with Re>D/4.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: zeroFree_of_rungs @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:zerofree-of-rungs
+  - id: re_logDeriv_xi_nonneg_of_rungs
+    name: re_logDeriv_xi_nonneg_of_rungs
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (hD : ∀ D' : ℝ, D < D' → D' ≤ 4 → RungDefinite D') {s : ℂ} (hs : D / 4 ≤ s.re) (hx : xi s ≠ 0) : 0 ≤ (logDeriv xi s).re`. If all rungs in (D, 4] are definite, then Re xi'/xi is nonnegative at non-zeros with Re s at least D/4. Route: none; [fold rungs] definite rungs => Re xi'/xi>=0 on Re s>=D/4.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_nonneg_of_rungs @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-nonneg-of-rungs
+  - id: riemannHypothesis_of_all_rungs
+    name: riemannHypothesis_of_all_rungs
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hD : ∀ D' : ℝ, 2 < D' → D' ≤ 4 → RungDefinite D') : _root_.RiemannHypothesis`. If `RungDefinite D'` holds for every D' in (2, 4], then the Riemann Hypothesis holds. Route: RH.riemann_hypothesis_of_zeta_ne_zero; [fold rungs] every rung D in (2,4] definite (RungDefinite D: zeta(w)zeta(w-D/2+1)!=0 on Re w=D/4) => RH via Lagarias.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: riemannHypothesis_of_all_rungs @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:riemannhypothesis-of-all-rungs
+  - id: riemannZeta_ne_zero_re_zero
+    name: riemannZeta_ne_zero_re_zero
+    tier: Theorem
+    statement: >-
+      Lean statement: `(t : ℝ) : riemannZeta (t * I) ≠ 0`. The Riemann zeta function has no zero at t*I for real t. Route: none; [fold rungs] zeta(it)!=0 for real t (functional equation + nonvanishing at 1-it).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: riemannZeta_ne_zero_re_zero @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:riemannzeta-ne-zero-re-zero
+  - id: rungDefinite_four
+    name: rungDefinite_four
+    tier: Theorem
+    statement: >-
+      Lean statement: `: RungDefinite 4`. `RungDefinite 4` holds. Route: none; [fold rungs] top rung D=4 definite unconditionally (zeta(1+it)zeta(it)!=0).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: rungDefinite_four @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rungdefinite-four
+  - id: rungDefinite_of_zeroFree
+    name: rungDefinite_of_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{θ : ℝ} (hθ : ∀ u : XiZeros, u.val.re ≤ θ) {D : ℝ} (h2 : 2 < D) (h4 : D ≤ 4) (hD : 4 * θ < D) : RungDefinite D`. If all zeros of xi have real part at most theta, then `RungDefinite D` holds for every D in (2, 4] with 4*theta < D. Route: none; [fold rungs] zero-free Re<=theta => rungs D in (4theta,4] definite.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: rungDefinite_of_zeroFree @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rungdefinite-of-zerofree
+  - id: rungs_iff_zeroFree
+    name: rungs_iff_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (h2 : 2 ≤ D) (h4 : D ≤ 4) : (∀ D' : ℝ, D < D' → D' ≤ 4 → RungDefinite D') ↔ ∀ u : XiZeros, u.val.re ≤ D / 4`. For D in [2,4], all rungs above D are definite exactly when no zero of xi has real part above D/4. Route: none; [fold rungs] for 2<=D<=4: all rungs above D definite <-> no zero with Re>D/4.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: rungs_iff_zeroFree @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rungs-iff-zerofree
+  - id: zeroFree_of_OAI
+    name: zeroFree_of_OAI
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : OAIZeroFree) (u : XiZeros) : u.val.re ≤ 41999 / 48000`. Assuming zeta is nonzero for Re s > 41999/48000, every zero of xi has real part at most 41999/48000. Route: none; [OAI hypothesis] OAIZeroFree (zeta!=0 for Re>41999/48000) => no zero with Re>41999/48000.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: zeroFree_of_OAI @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:zerofree-of-oai
+  - id: rungs_definite_of_OAI
+    name: rungs_definite_of_OAI
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : OAIZeroFree) {D : ℝ} (hD : 4 * (41999 / 48000) < D) (h4 : D ≤ 4) : RungDefinite D`. Under the assumed zero-free half-plane Re s > 41999/48000, every rung above 4*41999/48000 is definite. Route: none; [OAI hypothesis] OAIZeroFree => rungs D>4*41999/48000 definite.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: rungs_definite_of_OAI @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rungs-definite-of-oai
+  - id: re_logDeriv_xi_nonneg_of_OAI
+    name: re_logDeriv_xi_nonneg_of_OAI
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : OAIZeroFree) {s : ℂ} (hs : (41999 / 48000 : ℝ) ≤ s.re) (hx : xi s ≠ 0) : 0 ≤ (logDeriv xi s).re`. Under the assumed zero-free half-plane, Re xi'/xi is nonnegative for Re s at least 41999/48000. Route: none; [OAI hypothesis] OAIZeroFree => Re xi'/xi>=0 on Re s>=41999/48000.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: re_logDeriv_xi_nonneg_of_OAI @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:re-logderiv-xi-nonneg-of-oai
+  - id: collapseRung_consequences
+    name: collapseRung_consequences
+    tier: Theorem
+    statement: >-
+      Lean statement: `{D : ℝ} (hD : 2 ≤ D) (h : CollapseRung D) : (∀ s : ℂ, 1 - 1 / D ≤ s.re → xi s ≠ 0 → 0 ≤ (logDeriv xi s).re) ∧ (∀ D' : ℝ, 4 - 4 / D < D' → D' ≤ 4 → RungDefinite D')`. For D at least 2, if all zeros have real part at most 1 - 1/D, then Re xi'/xi is nonnegative for Re s at least 1 - 1/D and rungs in (4 - 4/D, 4] are definite. Route: none; [collapse ladder] CollapseRung D (Re rho<=1-1/D) => positivity on Re s>=1-1/D and rungs D'>4-4/D definite.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: collapseRung_consequences @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:collapserung-consequences
+  - id: riemannHypothesis_of_collapseRung_two
+    name: riemannHypothesis_of_collapseRung_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : CollapseRung 2) : _root_.RiemannHypothesis`. `CollapseRung 2` (all zeros have real part at most 1/2) implies the Riemann Hypothesis. Route: RH.riemann_hypothesis_of_zeta_ne_zero; [collapse ladder] CollapseRung 2 (all zeros Re<=1/2) => RH; restates RH via Lagarias.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: riemannHypothesis_of_collapseRung_two @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:riemannhypothesis-of-collapserung-two
+  - id: collapseRung_eight_of_OAI
+    name: collapseRung_eight_of_OAI
+    tier: Theorem
+    statement: >-
+      Lean statement: `(h : OAIZeroFree) : CollapseRung 8`. The assumed zero-free half-plane Re s > 41999/48000 gives the zero-free bound Re rho <= 7/8. Route: none; [OAI hypothesis] OAIZeroFree => CollapseRung 8.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: collapseRung_eight_of_OAI @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:collapserung-eight-of-oai
+  - id: xi_line_real
+    name: xi_line_real
+    tier: Theorem
+    statement: >-
+      Lean statement: `(t : ℝ) : (xi (1 / 2 + t * I)).im = 0`. xi takes real values on the critical line. Route: none; [on-line] xi(1/2+it) is real.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_line_real @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-line-real
+  - id: xi_line_eq
+    name: xi_line_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(t : ℝ) : xi (1 / 2 + t * I) = (XiLine t : ℂ)`. On the critical line xi equals the real function XiLine. Route: none; [on-line] xi(1/2+it)=(XiLine t : C) real function Xi(t).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: xi_line_eq @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:xi-line-eq
+  - id: continuous_XiLine
+    name: continuous_XiLine
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Continuous XiLine`. The real function XiLine (real part of xi on the critical line) is continuous. Route: none; [on-line] Xi(t)=Re xi(1/2+it) continuous.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: continuous_XiLine @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:continuous-xiline
+  - id: zero_on_line_of_sign_change
+    name: zero_on_line_of_sign_change
+    tier: Theorem
+    statement: >-
+      Lean statement: `{a b : ℝ} (hab : a ≤ b) (hs : XiLine a * XiLine b ≤ 0) : ∃ t ∈ Set.Icc a b, xi (1 / 2 + t * I) = 0 ∧ (1 / 2 + (t : ℂ) * I).re = 1 / 2`. If XiLine changes sign (or vanishes) between a and b, then xi has a zero on the critical line at some height in [a, b]. Route: none; [on-line] sign change of Xi on [a,b] => zero of xi on Re s=1/2 (IVT); an alternative to Hardy-type counting.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: zero_on_line_of_sign_change @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:zero-on-line-of-sign-change
+  - id: abs_arctan_le'
+    name: abs_arctan_le'
+    tier: Theorem
+    statement: >-
+      Lean statement: `(x : ℝ) : |Real.arctan x| ≤ |x|`. The absolute value of arctan x is at most |x|. Route: none; [Poisson count] |arctan x|<=|x|.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: abs_arctan_le' @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:abs-arctan-le
+  - id: abs_arcW_le_pi
+    name: abs_arcW_le_pi
+    tier: Theorem
+    statement: >-
+      Lean statement: `(σ T : ℝ) (u : ℂ) : |arcW σ T u| ≤ Real.pi`. Each zero's Cauchy mass has absolute value at most pi. Route: none; [Poisson count] |arcW sigma T u| <= pi (bounded Cauchy-kernel mass).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: abs_arcW_le_pi @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:abs-arcw-le-pi
+  - id: abs_arcW_le_far
+    name: abs_arcW_le_far
+    tier: Theorem
+    statement: >-
+      Lean statement: `{σ T : ℝ} (hT : 0 < T) {u : ℂ} (hγ : T ^ 2 < u.im ^ 2) (hw : |σ - u.re| ≤ 1) : |arcW σ T u| ≤ 2 * T / (u.im ^ 2 - T ^ 2)`. For T > 0, T^2 < gamma^2 and |sigma - beta| ≤ 1, the Cauchy mass satisfies |arcW| ≤ 2T/(gamma^2 - T^2). Route: none; [Poisson count] far zeros: |arcW|<=2T/(gamma^2-T^2).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: abs_arcW_le_far @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:abs-arcw-le-far
+  - id: abs_arcW_le_inv_sq
+    name: abs_arcW_le_inv_sq
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) {σ : ℝ} (hσ : σ ∈ Set.Ioo (1 / 2 : ℝ) 1) (u : XiZeros) : |arcW σ T u.val| ≤ (6 * T + Real.pi * (1 + (2 * T + 1) ^ 2)) / ‖u.val‖ ^ 2`. For sigma in (1/2, 1) and every zero, |arcW sigma T rho| is bounded by an explicit constant depending only on T divided by |rho|^2. Route: none; [Poisson count] uniform domination |arcW|<=C/|u|^2 for Tannery.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: abs_arcW_le_inv_sq @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:abs-arcw-le-inv-sq
+  - id: tendsto_div_nhdsGT_half
+    name: tendsto_div_nhdsGT_half
+    tier: Theorem
+    statement: >-
+      Lean statement: `{c : ℝ} (hc : 0 < c) : Tendsto (fun σ : ℝ => c / (σ - 1 / 2)) (𝓝[>] (1 / 2)) atTop`. c/(sigma - 1/2) tends to plus infinity as sigma decreases to 1/2. Route: none; [Poisson count] c/(sigma-1/2) -> +inf as sigma->1/2+ (c>0).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_div_nhdsGT_half @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-div-nhdsgt-half
+  - id: tendsto_div_nhdsGT_half_neg
+    name: tendsto_div_nhdsGT_half_neg
+    tier: Theorem
+    statement: >-
+      Lean statement: `{c : ℝ} (hc : c < 0) : Tendsto (fun σ : ℝ => c / (σ - 1 / 2)) (𝓝[>] (1 / 2)) atBot`. c/(sigma - 1/2) tends to minus infinity as sigma decreases to 1/2. Route: none; [Poisson count] c/(sigma-1/2) -> -inf (c<0).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_div_nhdsGT_half_neg @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-div-nhdsgt-half-neg
+  - id: tendsto_arctan_top'
+    name: tendsto_arctan_top'
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Tendsto Real.arctan atTop (𝓝 (Real.pi / 2))`. arctan tends to pi/2 at plus infinity. Route: none; [Poisson count] arctan -> pi/2 at +inf (nhds version).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_arctan_top' @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-arctan-top
+  - id: tendsto_arctan_bot'
+    name: tendsto_arctan_bot'
+    tier: Theorem
+    statement: >-
+      Lean statement: `: Tendsto Real.arctan atBot (𝓝 (-(Real.pi / 2)))`. arctan tends to -pi/2 at minus infinity. Route: none; [Poisson count] arctan -> -pi/2 at -inf (nhds version).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_arctan_bot' @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-arctan-bot
+  - id: tendsto_arcW
+    name: tendsto_arcW
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) (u : ℂ) (hline : u.re = 1 / 2 → |u.im| ≠ T) : Tendsto (fun σ => arcW σ T u) (𝓝[>] (1 / 2)) (𝓝 (arcLim T u))`. As sigma decreases to 1/2, a zero's Cauchy mass tends to pi if on the line with |gamma| < T, 0 if on the line with |gamma| > T, and to its value at 1/2 if off the line. Route: none; [Poisson count] per-zero boundary value: on-line mass -> pi[|gamma|<T], off-line -> value at 1/2.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_arcW @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-arcw
+  - id: arcW_half_reflect
+    name: arcW_half_reflect
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) (u : ℂ) : arcW (1 / 2) T (1 - starRingEnd ℂ u) = -arcW (1 / 2) T u`. At sigma = 1/2, a point and its mirror 1 - conj u carry opposite Cauchy masses. Route: none; [Poisson count] arcW at sigma=1/2 is odd under u -> 1-conj u (off-line pairs cancel).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: arcW_half_reflect @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:arcw-half-reflect
+  - id: tendsto_poisson_count
+    name: tendsto_poisson_count
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) : Tendsto (fun σ => ∑' u : XiZeros, (xiDivisor u.val : ℝ) * arcW σ T u.val) (𝓝[>] (1 / 2)) (𝓝 (Real.pi * ∑' u : XiZeros, if u.val.re = 1 / 2 ∧ |u.val.im| < T then (xiDivisor u.val : ℝ) else 0))`. As sigma decreases to 1/2, the multiplicity-weighted Cauchy masses of the zeros tend to pi times the number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. Route: none; [Poisson count] sum m_rho arcW sigma T rho -> pi * #{on-line zeros, |gamma|<T} as sigma->1/2+.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_poisson_count @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-poisson-count
+  - id: integral_cauchy_term
+    name: integral_cauchy_term
+    tier: Theorem
+    statement: >-
+      Lean statement: `(w γ T : ℝ) : ∫ τ in (-T)..T, w / (w ^ 2 + (τ - γ) ^ 2) = Real.arctan ((T - γ) / w) - Real.arctan ((-T - γ) / w)`. The integral over [-T, T] of the Cauchy density w/(w^2 + (tau - gamma)^2) equals arctan((T-gamma)/w) - arctan((-T-gamma)/w). Route: none; [Poisson count] int_{-T}^{T} w/(w^2+(t-g)^2) = arctan((T-g)/w)-arctan((-T-g)/w).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: integral_cauchy_term @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:integral-cauchy-term
+  - id: integral_abs_cauchy_term
+    name: integral_abs_cauchy_term
+    tier: Theorem
+    statement: >-
+      Lean statement: `(w γ T : ℝ) (hT : 0 ≤ T) : ∫ τ in (-T)..T, |w / (w ^ 2 + (τ - γ) ^ 2)| = |Real.arctan ((T - γ) / w) - Real.arctan ((-T - γ) / w)|`. The integral of the absolute value of a Cauchy density over [-T, T] is the absolute value of its integral. Route: none; [Poisson count] same with absolute value.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: integral_abs_cauchy_term @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:integral-abs-cauchy-term
+  - id: integral_re_logDeriv_xi
+    name: integral_re_logDeriv_xi
+    tier: Theorem
+    statement: >-
+      Lean statement: `{σ T : ℝ} (hT : 0 < T) (hσ : σ ∈ Set.Ioo (1 / 2 : ℝ) 1) (hseg : ∀ τ : ℝ, τ ∈ Set.uIcc (-T) T → xi (σ + τ * I) ≠ 0) : ∫ τ in (-T)..T, (logDeriv xi (σ + τ * I)).re = ∑' u : XiZeros, (xiDivisor u.val : ℝ) * arcW σ T u.val`. On a zero-free vertical segment with sigma in (1/2, 1), the integral of Re xi'/xi over [-T, T] equals the multiplicity-weighted sum of the zeros' Cauchy masses. Route: none; [Poisson count] on a zero-free vertical segment: int Re xi'/xi = sum m_rho arcW (sum/integral swap).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: integral_re_logDeriv_xi @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:integral-re-logderiv-xi
+  - id: eventually_segment_zeroFree
+    name: eventually_segment_zeroFree
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : ∀ᶠ σ : ℝ in 𝓝[>] (1 / 2 : ℝ), ∀ τ : ℝ, τ ∈ Set.uIcc (-T) T → xi ((σ : ℂ) + τ * I) ≠ 0`. For sigma close enough above 1/2, the vertical segment Re s = sigma, |Im s| ≤ T contains no zero of xi. Route: none; [Poisson count] for sigma near 1/2+ the segment [-T,T] is zero-free.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: eventually_segment_zeroFree @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:eventually-segment-zerofree
+  - id: tendsto_integral_re_logDeriv_xi
+    name: tendsto_integral_re_logDeriv_xi
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) : Tendsto (fun σ : ℝ => ∫ τ in (-T)..T, (logDeriv xi ((σ : ℂ) + τ * I)).re) (𝓝[>] (1 / 2)) (𝓝 (Real.pi * ∑' u : XiZeros, if u.val.re = 1 / 2 ∧ |u.val.im| < T then (xiDivisor u.val : ℝ) else 0))`. As sigma decreases to 1/2, the integral of Re xi'/xi over the segment tends to pi times the multiplicity-counted number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T. Route: none; [Poisson count] int_{-T}^{T} Re xi'/xi(sigma+i tau) dtau -> pi * (on-line count, |gamma|<T) as sigma->1/2+.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: tendsto_integral_re_logDeriv_xi @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:tendsto-integral-re-logderiv-xi
+  - id: RH_LineCount_N₀_le_N
+    name: RH.LineCount.N₀_le_N
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) : N₀ T ≤ N T`. The on-line zero count in the box is at most the total zero count. Route: none; [count] N0(T)<=N(T).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.N₀_le_N @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-n-le-n
+  - id: RH_LineCount_analyticOrderNatAt_xi_pos
+    name: RH.LineCount.analyticOrderNatAt_xi_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `{ρ : ℂ} (h : xi ρ = 0) : 0 < analyticOrderNatAt xi ρ`. At a zero of xi, its analytic order is a positive natural number. Route: none; [count] multiplicity (analyticOrderNatAt) positive at a zero of xi.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.analyticOrderNatAt_xi_pos @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-analyticordernatat-xi-pos
+  - id: RH_LineCount_mem_boxZeros
+    name: RH.LineCount.mem_boxZeros
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} {ρ : ℂ} : ρ ∈ boxZeros T ↔ ρ ∈ rect (boxLo T) (boxHi T) ∧ xi ρ = 0`. A point is in boxZeros T exactly when it lies in the box and is a zero of xi. Route: none; [count] rho in boxZeros T <-> in the box and xi rho=0.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.mem_boxZeros @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-mem-boxzeros
+  - id: RH_LineCount_riemannHypothesis_iff_count
+    name: RH.LineCount.riemannHypothesis_iff_count
+    tier: Theorem
+    statement: >-
+      Lean statement: `: _root_.RiemannHypothesis ↔ ∀ T : ℝ, N₀ T = N T`. The Riemann Hypothesis is equivalent to N0(T) = N(T) for every real T, where N0 counts zeros on the critical line and N counts all zeros in the box, both with multiplicity. Route: RH.riemann_hypothesis_of_zeta_ne_zero; [count] RH <-> forall T, N0(T)=N(T) (multiplicities; NEW RH equivalence, not in ROUTES s3); <= via the sealed door RH.riemann_hypothesis_of_zeta_ne_zero.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.riemannHypothesis_iff_count @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-riemannhypothesis-iff-count
+  - id: RH_LineCount_N_eq_rectIntegral
+    name: RH.LineCount.N_eq_rectIntegral
+    tier: Theorem
+    statement: >-
+      Lean statement: `(T : ℝ) (hT : 0 ≤ T) (hbd : ∀ s ∈ bdry (boxLo T) (boxHi T), xi s ≠ 0) : (N T : ℂ) = (2 * π * I)⁻¹ * rectIntegral (fun s => 1 * logDeriv xi s) (boxLo T) (boxHi T)`. When no zero of xi lies on the boundary of the box, N(T) equals (2 pi i)^-1 times the contour integral of xi'/xi around it. Route: none; [count] N(T) = (2 pi i)^-1 contour integral of xi'/xi around the box (sealed argument principle).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.N_eq_rectIntegral @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-n-eq-rectintegral
+  - id: RH_LineCount_hardySeq_zero_pos
+    name: RH.LineCount.hardySeq_zero_pos
+    tier: Theorem
+    statement: >-
+      Lean statement: `: 0 < hardySeq 0`. The first term of the Hardy sequence is positive. Route: none; [count/Hardy] hardySeq 0 > 0.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.hardySeq_zero_pos @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-hardyseq-zero-pos
+  - id: RH_LineCount_hardySeq_lt_succ
+    name: RH.LineCount.hardySeq_lt_succ
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) : hardySeq n < hardySeq (n + 1)`. Each term of the Hardy sequence is smaller than the next. Route: none; [count/Hardy] Hardy zeros strictly increasing (sealed RH.Hardy.hardy_xiLine).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.hardySeq_lt_succ @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-hardyseq-lt-succ
+  - id: RH_LineCount_hardySeq_strictMono
+    name: RH.LineCount.hardySeq_strictMono
+    tier: Theorem
+    statement: >-
+      Lean statement: `: StrictMono hardySeq`. The Hardy sequence is strictly increasing. Route: none; [count/Hardy] hardySeq strictly monotone.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.hardySeq_strictMono @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-hardyseq-strictmono
+  - id: RH_LineCount_xi_hardySeq
+    name: RH.LineCount.xi_hardySeq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(n : ℕ) : xi (1 / 2 + (hardySeq n : ℂ) * I) = 0`. Every term of the Hardy sequence is the height of a zero of xi on the critical line. Route: none; [count/Hardy] xi(1/2+i t_n)=0.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.xi_hardySeq @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-xi-hardyseq
+  - id: RH_LineCount_N₀_unbounded
+    name: RH.LineCount.N₀_unbounded
+    tier: Theorem
+    statement: >-
+      Lean statement: `(M : ℕ) : M ≤ N₀ (hardySeq M)`. The count of on-line zeros up to the M-th Hardy height is at least M. Route: none; [count/Hardy] M <= N0(t_M): on-line zeros unbounded (counted); partial result, not RH.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.N₀_unbounded @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-n-unbounded
+  - id: RH_LineCount_xiDivisor_eq_order
+    name: RH.LineCount.xiDivisor_eq_order
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ρ : ℂ) : xiDivisor ρ = (analyticOrderNatAt xi ρ : ℤ)`. The divisor of xi at rho equals its analytic order at rho. Route: none; [tie] Mathlib divisor of xi = analytic order (links xiDivisor to analyticOrderNatAt).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.xiDivisor_eq_order @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-xidivisor-eq-order
+  - id: RH_LineCount_N₀_eq_tsum
+    name: RH.LineCount.N₀_eq_tsum
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 ≤ T) (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) : (N₀ T : ℝ) = ∑' u : XiZeros, if u.val.re = 1 / 2 ∧ |u.val.im| < T then (xiDivisor u.val : ℝ) else 0`. If no on-line zero has height exactly T, N0(T) equals the multiplicity-weighted sum over on-line zeros with |gamma| < T. Route: none; [tie] N0(T) = sum over on-line zeros |gamma|<T of m (no on-line zero at +-T).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.N₀_eq_tsum @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-n-eq-tsum
+  - id: RH_LineCount_tendsto_integral_N₀
+    name: RH.LineCount.tendsto_integral_N₀
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} (hT : 0 < T) (hline : ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) : Tendsto (fun σ : ℝ => ∫ τ in (-T)..T, (logDeriv xi ((σ : ℂ) + τ * I)).re) (𝓝[>] (1 / 2)) (𝓝 (Real.pi * N₀ T))`. As sigma decreases to 1/2, the integral of Re xi'/xi over [-T, T] tends to pi times N0(T), provided no on-line zero has height exactly T. Route: none; [tie] int_{-T}^{T} Re xi'/xi(sigma+i tau) dtau -> pi N0(T) as sigma->1/2+.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.tendsto_integral_N₀ @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-tendsto-integral-n
+  - id: RH_LineCount_N₀_lt_N_of_offline
+    name: RH.LineCount.N₀_lt_N_of_offline
+    tier: Theorem
+    statement: >-
+      Lean statement: `{T : ℝ} {s : ℂ} (hxi : xi s = 0) (hoff : s.re ≠ 1 / 2) (hs : |s.im| ≤ T) : N₀ T < N T`. If xi has a zero off the critical line with |Im s| ≤ T, then N0(T) < N(T). Route: none; [tie] an off-line zero in the box => N0(T)<N(T).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.N₀_lt_N_of_offline @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-n-lt-n-of-offline
+  - id: RH_LineCount_exists_good_height
+    name: RH.LineCount.exists_good_height
+    tier: Theorem
+    statement: >-
+      Lean statement: `(a : ℝ) : ∃ T : ℝ, a < T ∧ ∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T`. Above every level there is a height T that is not the height of any on-line zero of xi. Route: none; [tie] arbitrarily large T avoiding on-line zero heights.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.exists_good_height @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-exists-good-height
+  - id: RH_LineCount_riemannHypothesis_iff_poisson
+    name: RH.LineCount.riemannHypothesis_iff_poisson
+    tier: Theorem
+    statement: >-
+      Lean statement: `: _root_.RiemannHypothesis ↔ ∀ T : ℝ, 0 < T → (∀ u : XiZeros, u.val.re = 1 / 2 → |u.val.im| ≠ T) → Tendsto (fun σ : ℝ => ∫ τ in (-T)..T, (logDeriv xi ((σ : ℂ) + τ * I)).re) (𝓝[>] (1 / 2)) (𝓝 (Real.pi * N T))`. The Riemann Hypothesis is equivalent to the Poisson boundary limit of the integral of Re xi'/xi over [-T, T] being pi*N(T) for every T > 0 avoiding on-line zero heights. Route: RH.riemann_hypothesis_of_zeta_ne_zero; [tie] RH <-> forall T>0 avoiding on-line heights, lim_{sigma->1/2+} int_{-T}^T Re xi'/xi = pi N(T) (NEW RH equivalence; one identity between boundary limit and contour integral).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.LineCount.riemannHypothesis_iff_poisson @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-linecount-riemannhypothesis-iff-poisson
+  - id: RH_NaturalOfMeasure_cosTransform_heckeW
+    name: RH.NaturalOfMeasure.cosTransform_heckeW
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (p : ℕ) (τ : ℝ) : cosTransform (heckeW p g) τ = 2 * Real.sqrt p * Real.cos (τ * Real.log p) * cosTransform g τ`. The cosine transform of the Hecke-translated window is 2 sqrt(p) cos(tau log p) times that of the window. Route: RH.NaturalHodge.rh_of_natural; cosTransform of Hecke window = 2 sqrt p cos(tau log p) cosTransform g (Ramanujan gap on the natural Hodge structure).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_heckeW @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-costransform-heckew
+  - id: RH_NaturalOfMeasure_cosTransform_add_win
+    name: RH.NaturalOfMeasure.cosTransform_add_win
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {f g : ℝ → ℝ} (hf : IsWindow x f) (hg : IsWindow x g) (τ : ℝ) : cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`. The cosine transform is additive on windows. Route: RH.NaturalHodge.rh_of_natural; cosTransform linear in windows (needed for polarisation).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_add_win @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-costransform-add-win
+  - id: RH_NaturalOfMeasure_cosTransform_smul
+    name: RH.NaturalOfMeasure.cosTransform_smul
+    tier: Theorem
+    statement: >-
+      Lean statement: `(c : ℝ) (f : ℝ → ℝ) (τ : ℝ) : cosTransform (c • f) τ = c * cosTransform f τ`. The cosine transform is homogeneous in scalar multiples. Route: RH.NaturalHodge.rh_of_natural; cosTransform (c.f)=c cosTransform f.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_smul @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-costransform-smul
+  - id: RH_NaturalOfMeasure_isWindow_mono
+    name: RH.NaturalOfMeasure.isWindow_mono
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x y : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (hx : 0 < x) (hxy : x ≤ y) : IsWindow y g`. A window at level x is a window at every larger level. Route: RH.NaturalHodge.rh_of_natural; IsWindow x g => IsWindow y g for 0<x<=y (levels nest).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.isWindow_mono @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-iswindow-mono
+  - id: RH_NaturalOfMeasure_naturalHodge_of_density
+    name: RH.NaturalOfMeasure.naturalHodge_of_density
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ρ : ℝ → ℝ) (hρ0 : ∀ τ, 0 < τ → 0 ≤ ρ τ) (hρm : AEStronglyMeasurable ρ (volume.restrict (Set.Ioi 0))) (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → IntegrableOn (fun τ => cosTransform g τ ^ 2 * ρ τ) (Set.Ioi 0)) (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ρ τ) : Nonempty NaturalHodgeRealisation`. If one nonnegative density reproduces the Weil form on all photon-free windows, a natural Hodge realisation exists. Route: RH.NaturalHodge.rh_of_natural; density version: Nonempty NaturalHodgeRealisation from one positive density rho at every level.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_density @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-naturalhodge-of-density
+  - id: RH_NaturalOfMeasure_riemannHypothesis_of_density
+    name: RH.NaturalOfMeasure.riemannHypothesis_of_density
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ρ : ℝ → ℝ) (hρ0 : ∀ τ, 0 < τ → 0 ≤ ρ τ) (hρm : AEStronglyMeasurable ρ (volume.restrict (Set.Ioi 0))) (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → IntegrableOn (fun τ => cosTransform g τ ^ 2 * ρ τ) (Set.Ioi 0)) (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = (1 / Real.pi) * ∫ τ in Set.Ioi (0:ℝ), cosTransform g τ ^ 2 * ρ τ) : _root_.RiemannHypothesis`. If one nonnegative density reproduces the Weil form on all photon-free windows, the Riemann Hypothesis follows. Route: RH.NaturalHodge.rh_of_natural; RH from a single positive density with W_x(g)=(1/pi) int g^2 rho on photon-free windows.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_density @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-riemannhypothesis-of-density
+  - id: RH_NaturalOfMeasure_naturalHodge_of_measure
+    name: RH.NaturalOfMeasure.naturalHodge_of_measure
+    tier: Theorem
+    statement: >-
+      Lean statement: `(μ : Measure ℝ) (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → Integrable (fun τ => cosTransform g τ ^ 2) μ) (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = (1 / Real.pi) * ∫ τ, cosTransform g τ ^ 2 ∂μ) : Nonempty NaturalHodgeRealisation`. If one measure reproduces the Weil form on all photon-free windows, a natural Hodge realisation exists. Route: RH.NaturalHodge.rh_of_natural; builds Nonempty NaturalHodgeRealisation from a measure mu with W_x(g)=(1/pi) int cosTransform^2 dmu on photon-free windows; feeds sealed door rh_of_natural.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_measure @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-naturalhodge-of-measure
+  - id: RH_NaturalOfMeasure_riemannHypothesis_of_measure
+    name: RH.NaturalOfMeasure.riemannHypothesis_of_measure
+    tier: Theorem
+    statement: >-
+      Lean statement: `(μ : Measure ℝ) (hint : ∀ x, 1 < x → ∀ g, IsWindow x g → Integrable (fun τ => cosTransform g τ ^ 2) μ) (hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = (1 / Real.pi) * ∫ τ, cosTransform g τ ^ 2 ∂μ) : _root_.RiemannHypothesis`. If one measure reproduces the Weil form on all photon-free windows, the Riemann Hypothesis follows. Route: RH.NaturalHodge.rh_of_natural; RH from such a measure (hyps: integrability of cosTransform^2 for each window + W_x(g)=(1/pi) int cosTransform^2 dmu); closes with the sealed rh_of_natural.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_measure @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-naturalofmeasure-riemannhypothesis-of-measure
+  - id: RH_Wire_wt_nonneg
+    name: RH.Wire.wt_nonneg
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : XiZeros) : 0 ≤ wt u`. Each zero's weight in the boundary measure is nonnegative. Route: RH.NaturalHodge.rh_of_natural; weights of boundary measure >=0.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Wire.wt_nonneg @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-wire-wt-nonneg
+  - id: RH_Wire_coeff_eq
+    name: RH.Wire.coeff_eq
+    tier: Theorem
+    statement: >-
+      Lean statement: `(u : XiZeros) : (if u.val.re = 1 / 2 then ENNReal.ofReal (Real.pi * xiDivisor u.val) else 0) = ENNReal.ofReal (wt u)`. The boundary measure's coefficient for a zero equals the real weight wt. Route: RH.NaturalHodge.rh_of_natural; coefficient identity ofReal(pi m)=ofReal(wt) for the boundary measure (Wire-only).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Wire.coeff_eq @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-wire-coeff-eq
+  - id: RH_Wire_integrable_boundaryMeasure
+    name: RH.Wire.integrable_boundaryMeasure
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : Integrable (fun τ => cosTransform g τ ^ 2) boundaryMeasure`. For every window, the square of its cosine transform is integrable against the boundary measure. Route: RH.NaturalHodge.rh_of_natural; cosTransform^2 integrable against boundary measure mu0=pi sum_{on-line} m delta_gamma, unconditionally (cosTransform_decay + divisor summability).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Wire.integrable_boundaryMeasure @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-wire-integrable-boundarymeasure
+  - id: RH_Wire_integral_boundaryMeasure
+    name: RH.Wire.integral_boundaryMeasure
+    tier: Theorem
+    statement: >-
+      Lean statement: `{x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) : ∫ τ, cosTransform g τ ^ 2 ∂boundaryMeasure = ∑' u : XiZeros, wt u * cosTransform g u.val.im ^ 2`. The integral of the squared cosine transform against the boundary measure equals pi times the multiplicity-weighted sum of its values at the on-line zero heights. Route: RH.NaturalHodge.rh_of_natural; int cosTransform^2 dmu0 = sum wt u cosTransform(gamma_u)^2.
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Wire.integral_boundaryMeasure @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-wire-integral-boundarymeasure
+  - id: RH_Wire_riemannHypothesis_of_weil_eq_onLine
+    name: RH.Wire.riemannHypothesis_of_weil_eq_onLine
+    tier: Theorem
+    statement: >-
+      Lean statement: `(hW : ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → weilForm x g = ∑' u : XiZeros, (if u.val.re = 1 / 2 then (xiDivisor u.val : ℝ) else 0) * cosTransform g u.val.im ^ 2) : _root_.RiemannHypothesis`. If the Weil form of every photon-free window equals the sum over on-line zeros only, the Riemann Hypothesis follows. Route: RH.NaturalHodge.rh_of_natural; RH from W_x(g)=sum_{on-line zeros} m cosTransform(gamma)^2 on photon-free windows; RH-equivalent via the explicit formula (EFBridge).
+    source: "intake/raw/plans_2026-11-05/line_count/Wire.lean (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) :: RH.Wire.riemannHypothesis_of_weil_eq_onLine @ 801b020e (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-wire-riemannhypothesis-of-weil-eq-online
+  - id: RH_DLadderMap_mirror_copy
+    name: RH.DLadderMap.mirror_copy
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) (ρ : ℂ) : (D : ℂ) - copy1 ρ = copy2 D (1 - ρ)`. Reflecting the first copy 2*rho in D/2 gives the second copy of 1 - rho. Route: none; bookkeeping: D - copy1 rho = copy2 D (1-rho) (mirror of the rung sends first copy of rho to second copy of 1-rho).
+    source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean (whole file; commit a3f53b2a, the D-ladder relabelling identities) :: RH.Plans.Hammer.DLadderMap.mirror_copy @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-dladdermap-mirror-copy
+  - id: RH_DLadderMap_copies_centered_iff
+    name: RH.DLadderMap.copies_centered_iff
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) (ρ : ℂ) : ((copy1 ρ).re + (copy2 D ρ).re) / 2 = D / 2 ↔ ρ.re = 1 / 2`. The two copies of rho are centered on D/2 exactly when Re rho = 1/2. Route: none; bookkeeping: copies of rho centered on D/2 iff Re rho=1/2.
+    source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean (whole file; commit a3f53b2a, the D-ladder relabelling identities) :: RH.Plans.Hammer.DLadderMap.copies_centered_iff @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-dladdermap-copies-centered-iff
+  - id: RH_DLadderMap_copies_merge_at_two
+    name: RH.DLadderMap.copies_merge_at_two
+    tier: Theorem
+    statement: >-
+      Lean statement: `(ρ : ℂ) : copy2 2 ρ = copy1 ρ`. At D = 2 the second copy of rho equals the first. Route: none; bookkeeping: at D=2 the two copies coincide.
+    source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean (whole file; commit a3f53b2a, the D-ladder relabelling identities) :: RH.Plans.Hammer.DLadderMap.copies_merge_at_two @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-dladdermap-copies-merge-at-two
+  - id: RH_DLadderMap_offset_rung_invariant
+    name: RH.DLadderMap.offset_rung_invariant
+    tier: Theorem
+    statement: >-
+      Lean statement: `(D : ℝ) (ρ : ℂ) : (copy1 ρ).re - D / 2 = (2 * ρ.re - 1) + (1 - D / 2)`. The first copy's distance from D/2 splits as the zero's offset 2*beta - 1 plus 1 - D/2, the only part depending on D. Route: none; bookkeeping: offset of the first copy from the center is (2 Re rho-1)+(1-D/2): off-line offset invariant in D.
+    source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean (whole file; commit a3f53b2a, the D-ladder relabelling identities) :: RH.Plans.Hammer.DLadderMap.offset_rung_invariant @ a3f53b2a (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean; unit39)"
+    receipts: []
+    blueprint: thm:rh-dladdermap-offset-rung-invariant

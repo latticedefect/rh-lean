@@ -1317,6 +1317,7 @@ import Vendor.Nov02.LevyEnergy
 import Vendor.Nov02.NaturalHodge
 import Vendor.Nov03.DoorCascade
 import Vendor.Nov03.FillM8
+import Vendor.Nov05.DLadderMap
 import Vendor.Nov05.DimensionCollapse
 import Vendor.Nov05.Hammer.GalerkinStep
 import Vendor.Nov05.Hammer.ResonanceStrip
@@ -1329,6 +1330,7 @@ import Vendor.Nov05.Hammer.WidenTwoQ
 import Vendor.Nov05.Hammer.WidenTwoTail
 import Vendor.Nov05.Hardy
 import Vendor.Nov05.WLevel
+import Vendor.Nov05.Wire
 import Vendor.Nov06.ClassWeight
 import Vendor.Nov06.CosetConditions
 import Vendor.Nov06.FibreMass

@@ -1,0 +1,33 @@
+{
+ "unit": "unit39",
+ "why": "Tom 2026-11-06 (\"okay this will take forever though to do are you going to deploy agents to work in parralel\"): unit 39 files batch B3 (line count / explicit formula / Lagarias; triage dag/triage/B3_linecount_ef.md; sorry-free, pure trio). Filed whole: line_count/Wire.lean (canonical for the whole xi-count, Lagarias, Poisson, tie, NaturalOfMeasure and RH.Wire stack; its root-namespace prefix declares 70 bare names, none of which exists in Mathlib, Theorems, Definitions, Vendor, Solutions or ForMathlib, so it is filed as is; the IN_DAG, COPY and SPECIAL_CASE rows get no node), hammer/DLadderMap.lean (four identities), hammer/HodgeOfDensity.lean (copies and IN_DAG rows get no node). Namespaces RH.Plans.Hammer.NaturalOfMeasure -> RH.NaturalOfMeasure, RH.Plans.Hammer.HodgeOfDensity -> RH.HodgeOfDensity, RH.Plans.Hammer.DLadderMap -> RH.DLadderMap. Skipped as superseded copies: LineCount, Tie, PoissonCount, XiReflect, XiLine, NaturalOfMeasure, EFBridge, ZetaPoleDoor. Deferred: dimension_collapse/CollapseBridge (the EF bridge needs the private theorem explicit_formula_windows_weighted promoted to a node and zeroTransform/mellinWindow filed as Definitions first; its pasted 9,113-line bundle must not be filed again). hammer/HodgeOfDensity is left out here: its content is filed once, inside hammer/WeilCohnElkies (unit 40, the canonical copy per dag/triage/B5_golden_lattice.md).",
+ "tom": "Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'",
+ "source_root": "intake/raw",
+ "files": [
+  {
+   "module": "Plans.Nov05.Wire",
+   "file": "plans_2026-11-05/line_count/Wire.lean",
+   "why": "Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants"
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "file": "plans_2026-11-05/hammer/DLadderMap.lean",
+   "why": "the D-ladder relabelling identities"
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hammer.NaturalOfMeasure": "RH.NaturalOfMeasure",
+  "RH.Plans.Hammer.HodgeOfDensity": "RH.HodgeOfDensity",
+  "RH.Plans.Hammer.DLadderMap": "RH.DLadderMap"
+ },
+ "bundle_prefix": "Def_RH_LineCount_",
+ "triage": [
+  "dag/triage/B3_linecount_ef.tsv"
+ ],
+ "chapter": "c42_unit39_linecount",
+ "title": "Unit 39: line count, Lagarias, explicit formula (2026-11-06)",
+ "intro": "From intake/raw line\\_count/Wire and hammer (Tom: ``are you going to deploy agents to work in parralel''). Triage: dag/triage/B3\\_linecount\\_ef.md. Every hypothesis of the equivalences is RH-strength; none closes an open input.",
+ "review": [
+  "dag/triage/docstrings_u39.tsv"
+ ]
+}

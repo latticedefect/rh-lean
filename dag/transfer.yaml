@@ -12301,3 +12301,443 @@ transfers:
     node: def:Def_RH_Tower_DoorCascade
     stage: verified
     note: "unit37 Def bundle (Tom 2026-11-06: 'Yes, keep filing', 'okay can we just continue please'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit37; removed from Vendor.Nov03.DoorCascade by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_reflect"
+    node: xi_reflect
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_reflect_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: analyticAt_reflect"
+    node: analyticAt_reflect
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @analyticAt_reflect_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_analyticAt"
+    node: xi_analyticAt
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_analyticAt_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_not_eventually_zero"
+    node: xi_not_eventually_zero
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_not_eventually_zero_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_meromorphicOn"
+    node: xi_meromorphicOn
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_meromorphicOn_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xiDivisor_reflect"
+    node: xiDivisor_reflect
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xiDivisor_reflect_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xiDivisor_pos"
+    node: xiDivisor_pos
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xiDivisor_pos_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xiZeros_summable_shift"
+    node: xiZeros_summable_shift
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xiZeros_summable_shift_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: deriv_xi_one_sub"
+    node: deriv_xi_one_sub
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @deriv_xi_one_sub_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: deriv_xi_conj"
+    node: deriv_xi_conj
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @deriv_xi_conj_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_on_line"
+    node: re_logDeriv_xi_on_line
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_on_line_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xiZeros_countable"
+    node: xiZeros_countable
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xiZeros_countable_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: exists_line_nonzero"
+    node: exists_line_nonzero
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @exists_line_nonzero_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: zero_re_bounds"
+    node: zero_re_bounds
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @zero_re_bounds_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: ne_of_xi_ne"
+    node: ne_of_xi_ne
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @ne_of_xi_ne_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: summable_hadamard"
+    node: summable_hadamard
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @summable_hadamard_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_inv_sub"
+    node: re_inv_sub
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_inv_sub_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_poisson"
+    node: re_logDeriv_xi_poisson
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_poisson_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: logDeriv_near_zero"
+    node: logDeriv_near_zero
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @logDeriv_near_zero_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_neg_left"
+    node: re_logDeriv_neg_left
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_neg_left_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: riemannHypothesis_of_re_logDeriv_xi_nonneg"
+    node: riemannHypothesis_of_re_logDeriv_xi_nonneg
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @riemannHypothesis_of_re_logDeriv_xi_nonneg_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_nonneg_of_one_le"
+    node: re_logDeriv_xi_nonneg_of_one_le
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_nonneg_of_one_le_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_nonneg_of_rh"
+    node: re_logDeriv_xi_nonneg_of_rh
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_nonneg_of_rh_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rh_iff_re_logDeriv_xi_nonneg"
+    node: rh_iff_re_logDeriv_xi_nonneg
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @rh_iff_re_logDeriv_xi_nonneg_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_nonneg_of_zeroFree"
+    node: re_logDeriv_xi_nonneg_of_zeroFree
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_nonneg_of_zeroFree_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: zeroFree_of_re_logDeriv_xi_nonneg"
+    node: zeroFree_of_re_logDeriv_xi_nonneg
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @zeroFree_of_re_logDeriv_xi_nonneg_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: zeroFree_of_rungs"
+    node: zeroFree_of_rungs
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @zeroFree_of_rungs_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_nonneg_of_rungs"
+    node: re_logDeriv_xi_nonneg_of_rungs
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_nonneg_of_rungs_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: riemannHypothesis_of_all_rungs"
+    node: riemannHypothesis_of_all_rungs
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @riemannHypothesis_of_all_rungs_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: riemannZeta_ne_zero_re_zero"
+    node: riemannZeta_ne_zero_re_zero
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @riemannZeta_ne_zero_re_zero_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rungDefinite_four"
+    node: rungDefinite_four
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @rungDefinite_four_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rungDefinite_of_zeroFree"
+    node: rungDefinite_of_zeroFree
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @rungDefinite_of_zeroFree_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rungs_iff_zeroFree"
+    node: rungs_iff_zeroFree
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @rungs_iff_zeroFree_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: zeroFree_of_OAI"
+    node: zeroFree_of_OAI
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @zeroFree_of_OAI_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rungs_definite_of_OAI"
+    node: rungs_definite_of_OAI
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @rungs_definite_of_OAI_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: re_logDeriv_xi_nonneg_of_OAI"
+    node: re_logDeriv_xi_nonneg_of_OAI
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @re_logDeriv_xi_nonneg_of_OAI_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: collapseRung_consequences"
+    node: collapseRung_consequences
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @collapseRung_consequences_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: riemannHypothesis_of_collapseRung_two"
+    node: riemannHypothesis_of_collapseRung_two
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @riemannHypothesis_of_collapseRung_two_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: collapseRung_eight_of_OAI"
+    node: collapseRung_eight_of_OAI
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @collapseRung_eight_of_OAI_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_line_real"
+    node: xi_line_real
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_line_real_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: xi_line_eq"
+    node: xi_line_eq
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @xi_line_eq_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: continuous_XiLine"
+    node: continuous_XiLine
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @continuous_XiLine_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: zero_on_line_of_sign_change"
+    node: zero_on_line_of_sign_change
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @zero_on_line_of_sign_change_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: abs_arctan_le'"
+    node: abs_arctan_le'
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @abs_arctan_le'_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: abs_arcW_le_pi"
+    node: abs_arcW_le_pi
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @abs_arcW_le_pi_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: abs_arcW_le_far"
+    node: abs_arcW_le_far
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @abs_arcW_le_far_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: abs_arcW_le_inv_sq"
+    node: abs_arcW_le_inv_sq
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @abs_arcW_le_inv_sq_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_div_nhdsGT_half"
+    node: tendsto_div_nhdsGT_half
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_div_nhdsGT_half_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_div_nhdsGT_half_neg"
+    node: tendsto_div_nhdsGT_half_neg
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_div_nhdsGT_half_neg_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_arctan_top'"
+    node: tendsto_arctan_top'
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_arctan_top'_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_arctan_bot'"
+    node: tendsto_arctan_bot'
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_arctan_bot'_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_arcW"
+    node: tendsto_arcW
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_arcW_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: arcW_half_reflect"
+    node: arcW_half_reflect
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @arcW_half_reflect_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_poisson_count"
+    node: tendsto_poisson_count
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_poisson_count_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: integral_cauchy_term"
+    node: integral_cauchy_term
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @integral_cauchy_term_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: integral_abs_cauchy_term"
+    node: integral_abs_cauchy_term
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @integral_abs_cauchy_term_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: integral_re_logDeriv_xi"
+    node: integral_re_logDeriv_xi
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @integral_re_logDeriv_xi_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: eventually_segment_zeroFree"
+    node: eventually_segment_zeroFree
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @eventually_segment_zeroFree_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: tendsto_integral_re_logDeriv_xi"
+    node: tendsto_integral_re_logDeriv_xi
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @tendsto_integral_re_logDeriv_xi_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N₀_le_N"
+    node: RH_LineCount_N₀_le_N
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.N₀_le_N_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.analyticOrderNatAt_xi_pos"
+    node: RH_LineCount_analyticOrderNatAt_xi_pos
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.analyticOrderNatAt_xi_pos_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.mem_boxZeros"
+    node: RH_LineCount_mem_boxZeros
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.mem_boxZeros_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.riemannHypothesis_iff_count"
+    node: RH_LineCount_riemannHypothesis_iff_count
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.riemannHypothesis_iff_count_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N_eq_rectIntegral"
+    node: RH_LineCount_N_eq_rectIntegral
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.N_eq_rectIntegral_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.hardySeq_zero_pos"
+    node: RH_LineCount_hardySeq_zero_pos
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.hardySeq_zero_pos_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.hardySeq_lt_succ"
+    node: RH_LineCount_hardySeq_lt_succ
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.hardySeq_lt_succ_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.hardySeq_strictMono"
+    node: RH_LineCount_hardySeq_strictMono
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.hardySeq_strictMono_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.xi_hardySeq"
+    node: RH_LineCount_xi_hardySeq
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.xi_hardySeq_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N₀_unbounded"
+    node: RH_LineCount_N₀_unbounded
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.N₀_unbounded_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.xiDivisor_eq_order"
+    node: RH_LineCount_xiDivisor_eq_order
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.xiDivisor_eq_order_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N₀_eq_tsum"
+    node: RH_LineCount_N₀_eq_tsum
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.N₀_eq_tsum_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.tendsto_integral_N₀"
+    node: RH_LineCount_tendsto_integral_N₀
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.tendsto_integral_N₀_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N₀_lt_N_of_offline"
+    node: RH_LineCount_N₀_lt_N_of_offline
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.N₀_lt_N_of_offline_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.exists_good_height"
+    node: RH_LineCount_exists_good_height
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.exists_good_height_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.riemannHypothesis_iff_poisson"
+    node: RH_LineCount_riemannHypothesis_iff_poisson
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.LineCount.riemannHypothesis_iff_poisson_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_heckeW"
+    node: RH_NaturalOfMeasure_cosTransform_heckeW
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.cosTransform_heckeW_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_add_win"
+    node: RH_NaturalOfMeasure_cosTransform_add_win
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.cosTransform_add_win_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.cosTransform_smul"
+    node: RH_NaturalOfMeasure_cosTransform_smul
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.cosTransform_smul_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.isWindow_mono"
+    node: RH_NaturalOfMeasure_isWindow_mono
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.isWindow_mono_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_density"
+    node: RH_NaturalOfMeasure_naturalHodge_of_density
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.naturalHodge_of_density_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_density"
+    node: RH_NaturalOfMeasure_riemannHypothesis_of_density
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.riemannHypothesis_of_density_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_measure"
+    node: RH_NaturalOfMeasure_naturalHodge_of_measure
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.naturalHodge_of_measure_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_measure"
+    node: RH_NaturalOfMeasure_riemannHypothesis_of_measure
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.NaturalOfMeasure.riemannHypothesis_of_measure_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.wt_nonneg"
+    node: RH_Wire_wt_nonneg
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.Wire.wt_nonneg_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.coeff_eq"
+    node: RH_Wire_coeff_eq
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.Wire.coeff_eq_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.integrable_boundaryMeasure"
+    node: RH_Wire_integrable_boundaryMeasure
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.Wire.integrable_boundaryMeasure_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.integral_boundaryMeasure"
+    node: RH_Wire_integral_boundaryMeasure
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.Wire.integral_boundaryMeasure_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.riemannHypothesis_of_weil_eq_onLine"
+    node: RH_Wire_riemannHypothesis_of_weil_eq_onLine
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.Wire.riemannHypothesis_of_weil_eq_onLine_vendored`, compiled once in module Vendor.Nov05.Wire; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.mirror_copy"
+    node: RH_DLadderMap_mirror_copy
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.DLadderMap.mirror_copy_vendored`, compiled once in module Vendor.Nov05.DLadderMap; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.copies_centered_iff"
+    node: RH_DLadderMap_copies_centered_iff
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.DLadderMap.copies_centered_iff_vendored`, compiled once in module Vendor.Nov05.DLadderMap; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.copies_merge_at_two"
+    node: RH_DLadderMap_copies_merge_at_two
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.DLadderMap.copies_merge_at_two_vendored`, compiled once in module Vendor.Nov05.DLadderMap; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.offset_rung_invariant"
+    node: RH_DLadderMap_offset_rung_invariant
+    stage: verified
+    note: "unit39 node (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); frozen and sealed on main by scripts/pipeline/file_unit.py (stubs_plan.py, vendor.py unit39): `theorem solution : type_of% @RH.DLadderMap.offset_rung_invariant_vendored`, compiled once in module Vendor.Nov05.DLadderMap; lake build ok"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: rungM"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RungDefinite"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: OAIZeroFree"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: CollapseRung"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: XiLine"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: arcW"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: arcLim"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.boxLo"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.boxHi"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.xi_ne_zero_somewhere"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.boxZeros"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.N₀"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.LineCount.hardySeq"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.boundaryMeasure"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/line_count/Wire.lean@801b020e (whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants) (intake copy intake/raw/plans_2026-11-05/line_count/Wire.lean) :: RH.Wire.wt"
+    node: def:Def_RH_LineCount_Wire
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.Wire by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.copy1"
+    node: def:Def_RH_LineCount_DLadderMap
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.DLadderMap by vendor.py, which imports the bundle"
+  - source: "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean@a3f53b2a (whole file; commit a3f53b2a, the D-ladder relabelling identities) (intake copy intake/raw/plans_2026-11-05/hammer/DLadderMap.lean) :: RH.Plans.Hammer.DLadderMap.copy2"
+    node: def:Def_RH_LineCount_DLadderMap
+    stage: verified
+    note: "unit39 Def bundle (Tom 2026-11-06: 'okay this will take forever though to do are you going to deploy agents to work in parralel'); cut verbatim by scripts/pipeline/stubs_plan.py --units unit39; removed from Vendor.Nov05.DLadderMap by vendor.py, which imports the bundle"

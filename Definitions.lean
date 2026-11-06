@@ -74,6 +74,8 @@ import Definitions.Def_RH_LeeYangDoors_PrimonFerromagnet
 import Definitions.Def_RH_LeeYangDoors_RealZeroDoor
 import Definitions.Def_RH_LeeYangHurwitz_Stage
 import Definitions.Def_RH_LeeYangPrimes_Sites
+import Definitions.Def_RH_LineCount_DLadderMap
+import Definitions.Def_RH_LineCount_Wire
 import Definitions.Def_RH_LocalWeil_FrickeParityGram
 import Definitions.Def_RH_LocalWeil_OddWindowPositive
 import Definitions.Def_RH_MaximalLam1

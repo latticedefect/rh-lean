@@ -1,0 +1,689 @@
+{
+ "unit": "unit39",
+ "source_kind": "plan",
+ "source_root": "intake/raw",
+ "why": "Tom 2026-11-06 (\"okay this will take forever though to do are you going to deploy agents to work in parralel\"): unit 39 files batch B3 (line count / explicit formula / Lagarias; triage dag/triage/B3_linecount_ef.md; sorry-free, pure trio). Filed whole: line_count/Wire.lean (canonical for the whole xi-count, Lagarias, Poisson, tie, NaturalOfMeasure and RH.Wire stack; its root-namespace prefix declares 70 bare names, none of which exists in Mathlib, Theorems, Definitions, Vendor, Solutions or ForMathlib, so it is filed as is; the IN_DAG, COPY and SPECIAL_CASE rows get no node), hammer/DLadderMap.lean (four identities), hammer/HodgeOfDensity.lean (copies and IN_DAG rows get no node). Namespaces RH.Plans.Hammer.NaturalOfMeasure -> RH.NaturalOfMeasure, RH.Plans.Hammer.HodgeOfDensity -> RH.HodgeOfDensity, RH.Plans.Hammer.DLadderMap -> RH.DLadderMap. Skipped as superseded copies: LineCount, Tie, PoissonCount, XiReflect, XiLine, NaturalOfMeasure, EFBridge, ZetaPoleDoor. Deferred: dimension_collapse/CollapseBridge (the EF bridge needs the private theorem explicit_formula_windows_weighted promoted to a node and zeroTransform/mellinWindow filed as Definitions first; its pasted 9,113-line bundle must not be filed again). hammer/HodgeOfDensity is left out here: its content is filed once, inside hammer/WeilCohnElkies (unit 40, the canonical copy per dag/triage/B5_golden_lattice.md).",
+ "source_env": "Lean v4.33.1 / Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (the pin) with rh-lean's built modules on the path; each laid-out module compiles as it is",
+ "scoped_context": true,
+ "modules": [
+  {
+   "module": "Plans.Nov05.Wire",
+   "file": "plans_2026-11-05/line_count/Wire.lean",
+   "plan": "intake/raw/plans_2026-11-05/line_count/Wire.lean",
+   "plan_commit": "801b020e",
+   "section": "(whole file; commit 801b020e, Lagarias's criterion, the Poisson formula for Re xi'/xi, the zero count, the rungs, NaturalOfMeasure and the explicit-formula wire on public constants)",
+   "preamble": ""
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "file": "plans_2026-11-05/hammer/DLadderMap.lean",
+   "plan": "intake/raw/plans_2026-11-05/hammer/DLadderMap.lean",
+   "plan_commit": "a3f53b2a",
+   "section": "(whole file; commit a3f53b2a, the D-ladder relabelling identities)",
+   "preamble": ""
+  }
+ ],
+ "namespace_renames": {
+  "RH.Plans.Hammer.NaturalOfMeasure": "RH.NaturalOfMeasure",
+  "RH.Plans.Hammer.HodgeOfDensity": "RH.HodgeOfDensity",
+  "RH.Plans.Hammer.DLadderMap": "RH.DLadderMap"
+ },
+ "external_bundles": {
+  "Def_RH_LineCount_Wire": {
+   "decls": [
+    [
+     "Plans.Nov05.Wire",
+     "rungM"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RungDefinite"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "OAIZeroFree"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "CollapseRung"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "XiLine"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "arcW"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "arcLim"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.boxLo"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.boxHi"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.xi_ne_zero_somewhere"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.boxZeros"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.N"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.N₀"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.LineCount.hardySeq"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.Wire.boundaryMeasure"
+    ],
+    [
+     "Plans.Nov05.Wire",
+     "RH.Wire.wt"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit39 node statements of Wire.lean need; frozen with this unit"
+  },
+  "Def_RH_LineCount_DLadderMap": {
+   "decls": [
+    [
+     "Plans.Nov05.DLadderMap",
+     "RH.Plans.Hammer.DLadderMap.copy1"
+    ],
+    [
+     "Plans.Nov05.DLadderMap",
+     "RH.Plans.Hammer.DLadderMap.copy2"
+    ]
+   ],
+   "why": "the definitions (and the lemmas their values use) that the unit39 node statements of DLadderMap.lean need; frozen with this unit"
+  }
+ },
+ "open_statements": {},
+ "extra_imports": {},
+ "mathlib_renames": {},
+ "proof_patches": {},
+ "nodes": [
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_reflect",
+   "rh": "xi_reflect"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "analyticAt_reflect",
+   "rh": "analyticAt_reflect"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_analyticAt",
+   "rh": "xi_analyticAt"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_not_eventually_zero",
+   "rh": "xi_not_eventually_zero"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_meromorphicOn",
+   "rh": "xi_meromorphicOn"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xiDivisor_reflect",
+   "rh": "xiDivisor_reflect"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xiDivisor_pos",
+   "rh": "xiDivisor_pos"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xiZeros_summable_shift",
+   "rh": "xiZeros_summable_shift"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "deriv_xi_one_sub",
+   "rh": "deriv_xi_one_sub"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "deriv_xi_conj",
+   "rh": "deriv_xi_conj"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_on_line",
+   "rh": "re_logDeriv_xi_on_line"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xiZeros_countable",
+   "rh": "xiZeros_countable"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "exists_line_nonzero",
+   "rh": "exists_line_nonzero"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "zero_re_bounds",
+   "rh": "zero_re_bounds"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "ne_of_xi_ne",
+   "rh": "ne_of_xi_ne"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "summable_hadamard",
+   "rh": "summable_hadamard"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_inv_sub",
+   "rh": "re_inv_sub"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_poisson",
+   "rh": "re_logDeriv_xi_poisson"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "logDeriv_near_zero",
+   "rh": "logDeriv_near_zero"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_neg_left",
+   "rh": "re_logDeriv_neg_left"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "riemannHypothesis_of_re_logDeriv_xi_nonneg",
+   "rh": "riemannHypothesis_of_re_logDeriv_xi_nonneg"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_nonneg_of_one_le",
+   "rh": "re_logDeriv_xi_nonneg_of_one_le"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_nonneg_of_rh",
+   "rh": "re_logDeriv_xi_nonneg_of_rh"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "rh_iff_re_logDeriv_xi_nonneg",
+   "rh": "rh_iff_re_logDeriv_xi_nonneg"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_nonneg_of_zeroFree",
+   "rh": "re_logDeriv_xi_nonneg_of_zeroFree"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "zeroFree_of_re_logDeriv_xi_nonneg",
+   "rh": "zeroFree_of_re_logDeriv_xi_nonneg"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "zeroFree_of_rungs",
+   "rh": "zeroFree_of_rungs"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_nonneg_of_rungs",
+   "rh": "re_logDeriv_xi_nonneg_of_rungs"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "riemannHypothesis_of_all_rungs",
+   "rh": "riemannHypothesis_of_all_rungs"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "riemannZeta_ne_zero_re_zero",
+   "rh": "riemannZeta_ne_zero_re_zero"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "rungDefinite_four",
+   "rh": "rungDefinite_four"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "rungDefinite_of_zeroFree",
+   "rh": "rungDefinite_of_zeroFree"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "rungs_iff_zeroFree",
+   "rh": "rungs_iff_zeroFree"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "zeroFree_of_OAI",
+   "rh": "zeroFree_of_OAI"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "rungs_definite_of_OAI",
+   "rh": "rungs_definite_of_OAI"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "re_logDeriv_xi_nonneg_of_OAI",
+   "rh": "re_logDeriv_xi_nonneg_of_OAI"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "collapseRung_consequences",
+   "rh": "collapseRung_consequences"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "riemannHypothesis_of_collapseRung_two",
+   "rh": "riemannHypothesis_of_collapseRung_two"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "collapseRung_eight_of_OAI",
+   "rh": "collapseRung_eight_of_OAI"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_line_real",
+   "rh": "xi_line_real"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "xi_line_eq",
+   "rh": "xi_line_eq"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "continuous_XiLine",
+   "rh": "continuous_XiLine"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "zero_on_line_of_sign_change",
+   "rh": "zero_on_line_of_sign_change"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "abs_arctan_le'",
+   "rh": "abs_arctan_le'"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "abs_arcW_le_pi",
+   "rh": "abs_arcW_le_pi"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "abs_arcW_le_far",
+   "rh": "abs_arcW_le_far"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "abs_arcW_le_inv_sq",
+   "rh": "abs_arcW_le_inv_sq"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_div_nhdsGT_half",
+   "rh": "tendsto_div_nhdsGT_half"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_div_nhdsGT_half_neg",
+   "rh": "tendsto_div_nhdsGT_half_neg"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_arctan_top'",
+   "rh": "tendsto_arctan_top'"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_arctan_bot'",
+   "rh": "tendsto_arctan_bot'"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_arcW",
+   "rh": "tendsto_arcW"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "arcW_half_reflect",
+   "rh": "arcW_half_reflect"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_poisson_count",
+   "rh": "tendsto_poisson_count"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "integral_cauchy_term",
+   "rh": "integral_cauchy_term"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "integral_abs_cauchy_term",
+   "rh": "integral_abs_cauchy_term"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "integral_re_logDeriv_xi",
+   "rh": "integral_re_logDeriv_xi"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "eventually_segment_zeroFree",
+   "rh": "eventually_segment_zeroFree"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "tendsto_integral_re_logDeriv_xi",
+   "rh": "tendsto_integral_re_logDeriv_xi"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.N₀_le_N",
+   "rh": "RH.LineCount.N₀_le_N"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.analyticOrderNatAt_xi_pos",
+   "rh": "RH.LineCount.analyticOrderNatAt_xi_pos"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.mem_boxZeros",
+   "rh": "RH.LineCount.mem_boxZeros"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.riemannHypothesis_iff_count",
+   "rh": "RH.LineCount.riemannHypothesis_iff_count"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.N_eq_rectIntegral",
+   "rh": "RH.LineCount.N_eq_rectIntegral"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.hardySeq_zero_pos",
+   "rh": "RH.LineCount.hardySeq_zero_pos"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.hardySeq_lt_succ",
+   "rh": "RH.LineCount.hardySeq_lt_succ"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.hardySeq_strictMono",
+   "rh": "RH.LineCount.hardySeq_strictMono"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.xi_hardySeq",
+   "rh": "RH.LineCount.xi_hardySeq"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.N₀_unbounded",
+   "rh": "RH.LineCount.N₀_unbounded"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.xiDivisor_eq_order",
+   "rh": "RH.LineCount.xiDivisor_eq_order"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.N₀_eq_tsum",
+   "rh": "RH.LineCount.N₀_eq_tsum"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.tendsto_integral_N₀",
+   "rh": "RH.LineCount.tendsto_integral_N₀"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.N₀_lt_N_of_offline",
+   "rh": "RH.LineCount.N₀_lt_N_of_offline"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.exists_good_height",
+   "rh": "RH.LineCount.exists_good_height"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.LineCount.riemannHypothesis_iff_poisson",
+   "rh": "RH.LineCount.riemannHypothesis_iff_poisson"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_heckeW",
+   "rh": "RH.NaturalOfMeasure.cosTransform_heckeW"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_add_win",
+   "rh": "RH.NaturalOfMeasure.cosTransform_add_win"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_smul",
+   "rh": "RH.NaturalOfMeasure.cosTransform_smul"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.isWindow_mono",
+   "rh": "RH.NaturalOfMeasure.isWindow_mono"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_density",
+   "rh": "RH.NaturalOfMeasure.naturalHodge_of_density"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_density",
+   "rh": "RH.NaturalOfMeasure.riemannHypothesis_of_density"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_measure",
+   "rh": "RH.NaturalOfMeasure.naturalHodge_of_measure"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_measure",
+   "rh": "RH.NaturalOfMeasure.riemannHypothesis_of_measure"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Wire.wt_nonneg",
+   "rh": "RH.Wire.wt_nonneg"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Wire.coeff_eq",
+   "rh": "RH.Wire.coeff_eq"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Wire.integrable_boundaryMeasure",
+   "rh": "RH.Wire.integrable_boundaryMeasure"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Wire.integral_boundaryMeasure",
+   "rh": "RH.Wire.integral_boundaryMeasure"
+  },
+  {
+   "module": "Plans.Nov05.Wire",
+   "src": "RH.Wire.riemannHypothesis_of_weil_eq_onLine",
+   "rh": "RH.Wire.riemannHypothesis_of_weil_eq_onLine"
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "src": "RH.Plans.Hammer.DLadderMap.mirror_copy",
+   "rh": "RH.DLadderMap.mirror_copy"
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "src": "RH.Plans.Hammer.DLadderMap.copies_centered_iff",
+   "rh": "RH.DLadderMap.copies_centered_iff"
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "src": "RH.Plans.Hammer.DLadderMap.copies_merge_at_two",
+   "rh": "RH.DLadderMap.copies_merge_at_two"
+  },
+  {
+   "module": "Plans.Nov05.DLadderMap",
+   "src": "RH.Plans.Hammer.DLadderMap.offset_rung_invariant",
+   "rh": "RH.DLadderMap.offset_rung_invariant"
+  }
+ ],
+ "imported_bundles": {},
+ "docstrings": {
+  "xi_reflect": "`xi_reflect` states `xi w = conj (xi (1 - conj w))` for every complex `w`.",
+  "analyticAt_reflect": "If `g` is analytic at `u` then `w ↦ conj (g (1 - conj w))` is analytic at `1 - conj u`.",
+  "xi_analyticAt": "`xi_analyticAt` states that `xi` is analytic at every point of ℂ.",
+  "xi_not_eventually_zero": "`xi_not_eventually_zero` states that for every `u`, `xi` is not zero on a whole neighbourhood of `u`.",
+  "xi_meromorphicOn": "`xi_meromorphicOn` states `MeromorphicOn xi Set.univ`.",
+  "xiDivisor_reflect": "The multiplicity of the zero 1 - conj u equals that of u.",
+  "xiDivisor_pos": "`xiDivisor_pos` states that if `xi u = 0` then `1 ≤ xiDivisor u`.",
+  "xiZeros_summable_shift": "`xiZeros_summable_shift` states that for every `c : ℂ` the series `Σ_ρ xiDivisor ρ / ‖c − ρ‖²` over `XiZeros` is summable.",
+  "deriv_xi_one_sub": "`deriv_xi_one_sub` states `deriv xi (1 - s) = -deriv xi s` for every `s`.",
+  "deriv_xi_conj": "`deriv_xi_conj` states `deriv xi (conj s) = conj (deriv xi s)` for every `s`.",
+  "re_logDeriv_xi_on_line": "`re_logDeriv_xi_on_line` states `(logDeriv xi (1/2 + t*I)).re = 0` for every real `t`.",
+  "xiZeros_countable": "The set of zeros of xi is countable.",
+  "exists_line_nonzero": "Some point of the critical line is not a zero of xi.",
+  "zero_re_bounds": "`zero_re_bounds` states that every zero `u` of `xi` has `0 < u.val.re < 1`.",
+  "ne_of_xi_ne": "`ne_of_xi_ne` states that if `xi c ≠ 0` then `c - u.val ≠ 0` for every zero `u`.",
+  "summable_hadamard": "`summable_hadamard` states that if `xi c ≠ 0` then `Σ_ρ xiDivisor ρ * (1/(c − ρ) + 1/ρ)` over `XiZeros` is summable.",
+  "re_inv_sub": "`re_inv_sub` states `(1/(c−u)).re = (c.re − u.re)/‖c−u‖^2` when `c − u ≠ 0`.",
+  "re_logDeriv_xi_poisson": "At any non-zero s of xi, Re xi'/xi(s) equals the multiplicity-weighted sum of (Re s - beta)/|s - rho|^2 over the zeros.",
+  "logDeriv_near_zero": "Near a zero of an analytic function that is not locally zero, the log derivative is n/(z - rho) plus the log derivative of a non-vanishing analytic cofactor.",
+  "re_logDeriv_neg_left": "`re_logDeriv_neg_left` states that for `f` analytic at `ρ`, vanishing at `ρ` and not locally zero, eventually as `ε → 0⁺` one has `f (ρ − ε) ≠ 0` and `(logDeriv f (ρ − ε)).re < 0`.",
+  "riemannHypothesis_of_re_logDeriv_xi_nonneg": "If Re xi'/xi is nonnegative at every non-zero of xi with Re s > 1/2, then the Riemann Hypothesis holds. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [Lagarias, <=] Re xi'/xi >= 0 on Re s>1/2 (xi s != 0) => RH; closes through the sealed door RH.riemann_hypothesis_of_zeta_ne_zero",
+  "re_logDeriv_xi_nonneg_of_one_le": "For Re s at least 1 and xi(s) nonzero, Re xi'/xi(s) is nonnegative.",
+  "re_logDeriv_xi_nonneg_of_rh": "The Riemann Hypothesis implies Re xi'/xi is nonnegative at non-zeros with Re s > 1/2.",
+  "rh_iff_re_logDeriv_xi_nonneg": "The Riemann Hypothesis is equivalent to Re xi'/xi being nonnegative at every non-zero of xi with Re s > 1/2 (Lagarias's criterion). Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [Lagarias] RH <-> forall s, 1/2<Re s -> xi s != 0 -> 0 <= Re logDeriv xi s  (NEW RH equivalence, not in ROUTES s3)",
+  "re_logDeriv_xi_nonneg_of_zeroFree": "If all zeros of xi have real part at most theta, then Re xi'/xi is nonnegative at non-zeros with Re s at least theta.",
+  "zeroFree_of_re_logDeriv_xi_nonneg": "`zeroFree_of_re_logDeriv_xi_nonneg` states that if `0 ≤ (logDeriv xi s).re` at every non-zero `s` with `θ < s.re`, then every zero `u` has `u.val.re ≤ θ`.",
+  "zeroFree_of_rungs": "If `RungDefinite D'` holds for all D' in (D, 4], then every zero of xi has real part at most D/4.",
+  "re_logDeriv_xi_nonneg_of_rungs": "If all rungs in (D, 4] are definite, then Re xi'/xi is nonnegative at non-zeros with Re s at least D/4.",
+  "riemannHypothesis_of_all_rungs": "If `RungDefinite D'` holds for every D' in (2, 4], then the Riemann Hypothesis holds. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [fold rungs] every rung D in (2,4] definite (RungDefinite D: zeta(w)zeta(w-D/2+1)!=0 on Re w=D/4) => RH via Lagarias",
+  "riemannZeta_ne_zero_re_zero": "The Riemann zeta function has no zero at t*I for real t.",
+  "rungDefinite_four": "`RungDefinite 4` holds.",
+  "rungDefinite_of_zeroFree": "If all zeros of xi have real part at most theta, then `RungDefinite D` holds for every D in (2, 4] with 4*theta < D.",
+  "rungs_iff_zeroFree": "`rungs_iff_zeroFree` states that for `2 ≤ D ≤ 4`, `RungDefinite D'` holds for all `D' ∈ (D, 4]` iff every zero `u` of `xi` has `u.val.re ≤ D/4`.",
+  "zeroFree_of_OAI": "`zeroFree_of_OAI` states that the hypothesis `OAIZeroFree` (ζ(s) ≠ 0 for `Re s > 41999/48000`) implies every zero `u` of `xi` has `u.val.re ≤ 41999/48000`.",
+  "rungs_definite_of_OAI": "`rungs_definite_of_OAI` states that assuming `OAIZeroFree` (ζ(s) ≠ 0 for `Re s > 41999/48000`), `RungDefinite D` holds for all `D` with `4*(41999/48000) < D ≤ 4`.",
+  "re_logDeriv_xi_nonneg_of_OAI": "`re_logDeriv_xi_nonneg_of_OAI` states that assuming `OAIZeroFree` (ζ(s) ≠ 0 for `Re s > 41999/48000`), `0 ≤ (logDeriv xi s).re` at every non-zero `s` of `xi` with `Re s ≥ 41999/48000`.",
+  "collapseRung_consequences": "For D at least 2, if all zeros have real part at most 1 - 1/D, then Re xi'/xi is nonnegative for Re s at least 1 - 1/D and rungs in (4 - 4/D, 4] are definite.",
+  "riemannHypothesis_of_collapseRung_two": "`CollapseRung 2` (all zeros have real part at most 1/2) implies the Riemann Hypothesis. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [collapse ladder] CollapseRung 2 (all zeros Re<=1/2) => RH; restates RH via Lagarias",
+  "collapseRung_eight_of_OAI": "`collapseRung_eight_of_OAI` states that `OAIZeroFree` (ζ(s) ≠ 0 for `Re s > 41999/48000`) implies `CollapseRung 8`, i.e. every zero of `xi` has real part at most 7/8.",
+  "xi_line_real": "xi takes real values on the critical line.",
+  "xi_line_eq": "`xi_line_eq` states `xi (1/2 + t*I) = (XiLine t : ℂ)` for every real `t`.",
+  "continuous_XiLine": "`continuous_XiLine` states `Continuous XiLine`.",
+  "zero_on_line_of_sign_change": "If XiLine changes sign (or vanishes) between a and b, then xi has a zero on the critical line at some height in [a, b].",
+  "abs_arctan_le'": "`abs_arctan_le'` states `|arctan x| ≤ |x|` for real `x`.",
+  "abs_arcW_le_pi": "`abs_arcW_le_pi` states `|arcW σ T u| ≤ π` for all `σ T u`.",
+  "abs_arcW_le_far": "For T > 0, T^2 < gamma^2 and |sigma - beta| ≤ 1, the Cauchy mass satisfies |arcW| ≤ 2T/(gamma^2 - T^2).",
+  "abs_arcW_le_inv_sq": "For sigma in (1/2, 1) and every zero, |arcW sigma T rho| is bounded by an explicit constant depending only on T divided by |rho|^2.",
+  "tendsto_div_nhdsGT_half": "`tendsto_div_nhdsGT_half` states that for `c > 0`, `c/(σ − 1/2) → +∞` as `σ → (1/2)⁺`.",
+  "tendsto_div_nhdsGT_half_neg": "`tendsto_div_nhdsGT_half_neg` states that for `c < 0`, `c/(σ − 1/2) → −∞` as `σ → (1/2)⁺`.",
+  "tendsto_arctan_top'": "`tendsto_arctan_top'` states `arctan x → π/2` as `x → +∞`.",
+  "tendsto_arctan_bot'": "`tendsto_arctan_bot'` states `arctan x → −π/2` as `x → −∞`.",
+  "tendsto_arcW": "As sigma decreases to 1/2, a zero's Cauchy mass tends to pi if on the line with |gamma| < T, 0 if on the line with |gamma| > T, and to its value at 1/2 if off the line.",
+  "arcW_half_reflect": "`arcW_half_reflect` states `arcW (1/2) T (1 - conj u) = -arcW (1/2) T u` for all `T` and `u`.",
+  "tendsto_poisson_count": "As sigma decreases to 1/2, the multiplicity-weighted Cauchy masses of the zeros tend to pi times the number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T.",
+  "integral_cauchy_term": "The integral over [-T, T] of the Cauchy density w/(w^2 + (tau - gamma)^2) equals arctan((T-gamma)/w) - arctan((-T-gamma)/w).",
+  "integral_abs_cauchy_term": "`integral_abs_cauchy_term` states that for `T ≥ 0` the integral over `[−T, T]` of `|w/(w² + (τ−γ)²)|` equals `|arctan((T−γ)/w) − arctan((−T−γ)/w)|`.",
+  "integral_re_logDeriv_xi": "On a zero-free vertical segment with sigma in (1/2, 1), the integral of Re xi'/xi over [-T, T] equals the multiplicity-weighted sum of the zeros' Cauchy masses.",
+  "eventually_segment_zeroFree": "For sigma close enough above 1/2, the vertical segment Re s = sigma, |Im s| ≤ T contains no zero of xi.",
+  "tendsto_integral_re_logDeriv_xi": "As sigma decreases to 1/2, the integral of Re xi'/xi over the segment tends to pi times the multiplicity-counted number of on-line zeros with |gamma| < T, provided no on-line zero has height exactly T.",
+  "RH.LineCount.N₀_le_N": "`N₀_le_N` states `N₀ T ≤ N T` for every real `T`.",
+  "RH.LineCount.analyticOrderNatAt_xi_pos": "At a zero of xi, its analytic order is a positive natural number.",
+  "RH.LineCount.mem_boxZeros": "`mem_boxZeros` states `ρ ∈ boxZeros T ↔ ρ ∈ rect (boxLo T) (boxHi T) ∧ xi ρ = 0`.",
+  "RH.LineCount.riemannHypothesis_iff_count": "The Riemann Hypothesis is equivalent to N0(T) = N(T) for every real T, where N0 counts zeros on the critical line and N counts all zeros in the box, both with multiplicity. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [count] RH <-> forall T, N0(T)=N(T) (multiplicities; NEW RH equivalence, not in ROUTES s3); <= via the sealed door RH.riemann_hypothesis_of_zeta_ne_zero",
+  "RH.LineCount.N_eq_rectIntegral": "When no zero of xi lies on the boundary of the box, N(T) equals (2 pi i)^-1 times the contour integral of xi'/xi around it.",
+  "RH.LineCount.hardySeq_zero_pos": "`hardySeq_zero_pos` states `0 < hardySeq 0`.",
+  "RH.LineCount.hardySeq_lt_succ": "`hardySeq_lt_succ` states `hardySeq n < hardySeq (n + 1)` for every `n`.",
+  "RH.LineCount.hardySeq_strictMono": "`hardySeq_strictMono` states `StrictMono hardySeq`.",
+  "RH.LineCount.xi_hardySeq": "`xi_hardySeq` states `xi (1/2 + hardySeq n * I) = 0` for every `n`.",
+  "RH.LineCount.N₀_unbounded": "`N₀_unbounded` states `M ≤ N₀ (hardySeq M)` for every natural `M`.",
+  "RH.LineCount.xiDivisor_eq_order": "The divisor of xi at rho equals its analytic order at rho.",
+  "RH.LineCount.N₀_eq_tsum": "If no on-line zero has height exactly T, N0(T) equals the multiplicity-weighted sum over on-line zeros with |gamma| < T.",
+  "RH.LineCount.tendsto_integral_N₀": "As sigma decreases to 1/2, the integral of Re xi'/xi over [-T, T] tends to pi times N0(T), provided no on-line zero has height exactly T.",
+  "RH.LineCount.N₀_lt_N_of_offline": "If xi has a zero off the critical line with |Im s| ≤ T, then N0(T) < N(T).",
+  "RH.LineCount.exists_good_height": "Above every level there is a height T that is not the height of any on-line zero of xi.",
+  "RH.LineCount.riemannHypothesis_iff_poisson": "The Riemann Hypothesis is equivalent to the Poisson boundary limit of the integral of Re xi'/xi over [-T, T] being pi*N(T) for every T > 0 avoiding on-line zero heights. Proof path: RH.riemann_hypothesis_of_zeta_ne_zero — [tie] RH <-> forall T>0 avoiding on-line heights, lim_{sigma->1/2+} int_{-T}^T Re xi'/xi = pi N(T) (NEW RH equivalence; one identity between boundary limit and contour integral)",
+  "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_heckeW": "`cosTransform_heckeW` states that for a window `g` at level `x`, `cosTransform (heckeW p g) τ = 2*√p*cos(τ log p)*cosTransform g τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform of Hecke window = 2 sqrt p cos(tau log p) cosTransform g (Ramanujan gap on the natural Hodge structure)",
+  "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_add_win": "`cosTransform_add_win` states that for windows `f`, `g` at level `x`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform linear in windows (needed for polarisation)",
+  "RH.Plans.Hammer.NaturalOfMeasure.cosTransform_smul": "`cosTransform_smul` states `cosTransform (c • f) τ = c * cosTransform f τ`. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform (c.f)=c cosTransform f",
+  "RH.Plans.Hammer.NaturalOfMeasure.isWindow_mono": "`isWindow_mono` states that if `g` is a window at level `x`, `0 < x` and `x ≤ y`, then `g` is a window at level `y`. Proof path: RH.NaturalHodge.rh_of_natural — IsWindow x g => IsWindow y g for 0<x<=y (levels nest)",
+  "RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_density": "`naturalHodge_of_density` states that a nonnegative measurable density `ρ` on (0, ∞) satisfying the integrability hypothesis `hint` and the identity `hW` (for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 * ρ τ`) yields `Nonempty NaturalHodgeRealisation`. Proof path: RH.NaturalHodge.rh_of_natural — density version: Nonempty NaturalHodgeRealisation from one positive density rho at every level",
+  "RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_density": "`riemannHypothesis_of_density` states that under the same hypotheses on a density `ρ` as `naturalHodge_of_density` (`hρ0`, `hρm`, `hint`, `hW`), `RiemannHypothesis` holds. Proof path: RH.NaturalHodge.rh_of_natural — RH from a single positive density with W_x(g)=(1/pi) int g^2 rho on photon-free windows",
+  "RH.Plans.Hammer.NaturalOfMeasure.naturalHodge_of_measure": "`naturalHodge_of_measure` states that a measure `μ` on ℝ with `cosTransform g ^ 2` integrable for every window and `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 ∂μ` for every window `g` at level `x > 1` with `poleMoment g = 0` yields `Nonempty NaturalHodgeRealisation`. Proof path: RH.NaturalHodge.rh_of_natural — builds Nonempty NaturalHodgeRealisation from a measure mu with W_x(g)=(1/pi) int cosTransform^2 dmu on photon-free windows; feeds sealed door rh_of_natural",
+  "RH.Plans.Hammer.NaturalOfMeasure.riemannHypothesis_of_measure": "`riemannHypothesis_of_measure` states that under the hypotheses `hint` and `hW` of `naturalHodge_of_measure`, `RiemannHypothesis` holds. Proof path: RH.NaturalHodge.rh_of_natural — RH from such a measure (hyps: integrability of cosTransform^2 for each window + W_x(g)=(1/pi) int cosTransform^2 dmu); closes with the sealed rh_of_natural",
+  "RH.Wire.wt_nonneg": "`wt_nonneg` states `0 ≤ wt u` for every zero `u`. Proof path: RH.NaturalHodge.rh_of_natural — weights of boundary measure >=0",
+  "RH.Wire.coeff_eq": "`coeff_eq` states that the coefficient used in `boundaryMeasure` equals `ENNReal.ofReal (wt u)`. Proof path: RH.NaturalHodge.rh_of_natural — coefficient identity ofReal(pi m)=ofReal(wt) for the boundary measure (Wire-only)",
+  "RH.Wire.integrable_boundaryMeasure": "For every window, the square of its cosine transform is integrable against the boundary measure. Proof path: RH.NaturalHodge.rh_of_natural — cosTransform^2 integrable against boundary measure mu0=pi sum_{on-line} m delta_gamma, unconditionally (cosTransform_decay + divisor summability)",
+  "RH.Wire.integral_boundaryMeasure": "The integral of the squared cosine transform against the boundary measure equals pi times the multiplicity-weighted sum of its values at the on-line zero heights. Proof path: RH.NaturalHodge.rh_of_natural — int cosTransform^2 dmu0 = sum wt u cosTransform(gamma_u)^2",
+  "RH.Wire.riemannHypothesis_of_weil_eq_onLine": "`riemannHypothesis_of_weil_eq_onLine` states that if for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g` equals `Σ_ρ (if Re ρ = 1/2 then xiDivisor ρ else 0) * cosTransform g (Im ρ)^2`, then `RiemannHypothesis` holds. It is obtained by feeding `boundaryMeasure` to `naturalHodge_of_measure` and applying `rh_of_natural`. Proof path: RH.NaturalHodge.rh_of_natural — RH from W_x(g)=sum_{on-line zeros} m cosTransform(gamma)^2 on photon-free windows; RH-equivalent via the explicit formula (EFBridge)",
+  "RH.Plans.Hammer.DLadderMap.mirror_copy": "`mirror_copy` states `D - copy1 ρ = copy2 D (1 - ρ)` for every real `D` and complex `ρ`, where `copy1 ρ = 2ρ` and `copy2 D ρ = 2ρ + (D - 2)`.",
+  "RH.Plans.Hammer.DLadderMap.copies_centered_iff": "The two copies of rho are centered on D/2 exactly when Re rho = 1/2.",
+  "RH.Plans.Hammer.DLadderMap.copies_merge_at_two": "At D = 2 the second copy of rho equals the first.",
+  "RH.Plans.Hammer.DLadderMap.offset_rung_invariant": "`offset_rung_invariant` states `(copy1 ρ).re - D/2 = (2*ρ.re - 1) + (1 - D/2)`.",
+  "RH.NaturalOfMeasure.cosTransform_heckeW": "`cosTransform_heckeW` states that for a window `g` at level `x`, `cosTransform (heckeW p g) τ = 2*√p*cos(τ log p)*cosTransform g τ`.",
+  "RH.NaturalOfMeasure.cosTransform_add_win": "`cosTransform_add_win` states that for windows `f`, `g` at level `x`, `cosTransform (f + g) τ = cosTransform f τ + cosTransform g τ`.",
+  "RH.NaturalOfMeasure.cosTransform_smul": "`cosTransform_smul` states `cosTransform (c • f) τ = c * cosTransform f τ`.",
+  "RH.NaturalOfMeasure.isWindow_mono": "`isWindow_mono` states that if `g` is a window at level `x`, `0 < x` and `x ≤ y`, then `g` is a window at level `y`.",
+  "RH.NaturalOfMeasure.naturalHodge_of_density": "`naturalHodge_of_density` states that a nonnegative measurable density `ρ` on (0, ∞) satisfying the integrability hypothesis `hint` and the identity `hW` (for every window `g` at level `x > 1` with `poleMoment g = 0`, `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 * ρ τ`) yields `Nonempty NaturalHodgeRealisation`.",
+  "RH.NaturalOfMeasure.riemannHypothesis_of_density": "`riemannHypothesis_of_density` states that under the same hypotheses on a density `ρ` as `naturalHodge_of_density` (`hρ0`, `hρm`, `hint`, `hW`), `RiemannHypothesis` holds.",
+  "RH.NaturalOfMeasure.naturalHodge_of_measure": "`naturalHodge_of_measure` states that a measure `μ` on ℝ with `cosTransform g ^ 2` integrable for every window and `weilForm x g = (1/π)∫ cosTransform g τ ^ 2 ∂μ` for every window `g` at level `x > 1` with `poleMoment g = 0` yields `Nonempty NaturalHodgeRealisation`.",
+  "RH.NaturalOfMeasure.riemannHypothesis_of_measure": "`riemannHypothesis_of_measure` states that under the hypotheses `hint` and `hW` of `naturalHodge_of_measure`, `RiemannHypothesis` holds.",
+  "RH.DLadderMap.mirror_copy": "`mirror_copy` states `D - copy1 ρ = copy2 D (1 - ρ)` for every real `D` and complex `ρ`, where `copy1 ρ = 2ρ` and `copy2 D ρ = 2ρ + (D - 2)`.",
+  "RH.DLadderMap.copies_centered_iff": "The two copies of rho are centered on D/2 exactly when Re rho = 1/2.",
+  "RH.DLadderMap.copies_merge_at_two": "At D = 2 the second copy of rho equals the first.",
+  "RH.DLadderMap.offset_rung_invariant": "`offset_rung_invariant` states `(copy1 ρ).re - D/2 = (2*ρ.re - 1) + (1 - D/2)`."
+ },
+ "imported_nodes": {}
+}
