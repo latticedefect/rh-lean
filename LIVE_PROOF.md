@@ -4250,7 +4250,6 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Σ_ρ 1/γ² ≈ 0.046 (normalisation confirmed). What it changes: the open statement is one explicit function's sign,
   Σ_{n≤x} Λ(n)n^{−1/2} log(x/n) ≤ 4(√x + 1/√x − 2) + ½ k(0) log x + ¼(C − x^{−1/2}Φ(x^{−2},2,¼)) for every x, instead of a cone.
 
-<<<<<<< HEAD
 ### 2026-11-05 — Hardy's theorem in Lean (Tom: "hammer in lean")
 - PROVED (intake `intake/raw/plans_2026-11-05/hardy/Hardy.lean`, namespace `RH.Plans.Hardy`, 52 declarations, all pure trio, no
   sorry): `hardy_zeta : ∀ T, ∃ t > T, riemannZeta (1/2 + t·i) = 0` (Hardy 1914, Titchmarsh §10.2 through Pólya's kernel). Route:
@@ -4260,7 +4259,7 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   Mathlib's Fourier inversion give Φ(w) = ∫ e^{2πiξw}Φ̂(ξ)dξ and Φ^{(m)} as Fourier moments; Φ̂(ξ) = ½Ξ(2πξ) (`H_zero_vendored`);
   a one-signed Ξ beyond T forces the 2n-th moments above a fixed D > 0, against the edge limit. What it changes: infinitely many
   zeros on the line (not all of them; not RH). Next: unit 31 by the vendored path once this intake is on main.
-=======
+
 ### 2026-11-05 — the hammer session's scratch, taken in (Tom: "there is some pretty big stuff there...", "Yes, intake them")
 - INTAKE (`intake/raw/plans_2026-11-05/hammer/`, 13 files, 273 theorems, all pure trio, no sorry; each under
   `RH.Plans.Hammer.<File>`; not built). Proved, all under named hypotheses where an RH-strength input is needed:
@@ -4276,4 +4275,3 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   the RH path), `GaussBoundary`, `CubicDisc`, `PacketFlip` (the Jensen d = 3 pieces); `WidenEps` — the dilation comparison is an
   ε = 0 knife edge at τ → ∞ and dead at τ = 0 for every constant. Not taken: AllSealed, Doors, L1, MagicAttempt (do not compile).
   What it changes: nothing at the root; every open step is still moving the zero-free boundary θ below 1.
->>>>>>> intake/hammer
