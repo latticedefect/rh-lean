@@ -316,16 +316,14 @@ theorem idem_mul_idem {A : Type*} [Ring A] (P x y : A) (hPP : P * P = P) (hc : �
 
 variable {a b : ℚ}
 
-local notation "Af" => FiniteAdeleRing (𝓞 ℚ) ℚ
-local notation "AH" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 
 /-- `P = 1 ⊗ 1_S`. -/
-noncomputable def idemS (S : Set (HeightOneSpectrum (𝓞 ℚ))) : AH := (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] indAdele S
+noncomputable def idemS (S : Set (HeightOneSpectrum (𝓞 ℚ))) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] indAdele S
 
 theorem idemS_mul_self (S : Set (HeightOneSpectrum (𝓞 ℚ))) : idemS (a := a) (b := b) S * idemS S = idemS S := by
   rw [idemS, Algebra.TensorProduct.tmul_mul_tmul, one_mul, indAdele_mul_self]
 
-theorem idemS_comm (S : Set (HeightOneSpectrum (𝓞 ℚ))) (z : AH) : idemS S * z = z * idemS S := by
+theorem idemS_comm (S : Set (HeightOneSpectrum (𝓞 ℚ))) (z : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) : idemS S * z = z * idemS S := by
   induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul x c => rw [idemS, Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
@@ -341,16 +339,16 @@ theorem eval_idemS (S : Set (HeightOneSpectrum (𝓞 ℚ))) (v : HeightOneSpectr
   · exact TensorProduct.tmul_zero _ _
 
 /-- The unit `u = h⁻¹ P + (1 − P)`: `h⁻¹` on `S`, `1` off `S`. -/
-noncomputable def adjUnit (S : Set (HeightOneSpectrum (𝓞 ℚ))) (h : (AH)ˣ) : (AH)ˣ where
-  val := ((h⁻¹ : (AH)ˣ) : AH) * idemS S + (1 - idemS S)
-  inv := (h : AH) * idemS S + (1 - idemS S)
+noncomputable def adjUnit (S : Set (HeightOneSpectrum (𝓞 ℚ))) (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ where
+  val := ((h⁻¹ : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) * idemS S + (1 - idemS S)
+  inv := (h : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) * idemS S + (1 - idemS S)
   val_inv := by
     rw [idem_mul_idem _ _ _ (idemS_mul_self S) (idemS_comm S), Units.inv_mul, one_mul, add_sub_cancel]
   inv_val := by
     rw [idem_mul_idem _ _ _ (idemS_mul_self S) (idemS_comm S), Units.mul_inv, one_mul, add_sub_cancel]
 
 open Classical in
-theorem eval_ite_mul (S : Set (HeightOneSpectrum (𝓞 ℚ))) (v : HeightOneSpectrum (𝓞 ℚ)) (x : AH) :
+theorem eval_ite_mul (S : Set (HeightOneSpectrum (𝓞 ℚ))) (v : HeightOneSpectrum (𝓞 ℚ)) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     finiteAdeleEvalAt ℍ[ℚ, a, b] v (x * idemS S + (1 - idemS S)) =
       if v ∈ S then finiteAdeleEvalAt ℍ[ℚ, a, b] v x else 1 := by
   rw [map_add, map_mul, map_sub, map_one, eval_idemS]
@@ -372,8 +370,8 @@ theorem primeHeckeSet_surj (Λ' R : Submodule ℤ ℍ[ℚ, a, b]) (hle : Λ' ≤
     (hspan' : Submodule.span ℚ (Λ' : Set ℍ[ℚ, a, b]) = ⊤) (hone' : (1 : ℍ[ℚ, a, b]) ∈ Λ')
     (hmulR : ∀ x ∈ R, ∀ y ∈ R, x * y ∈ R) (N ℓ : ℕ) (hN : ∀ z ∈ R, (N : ℤ) • z ∈ Λ')
     (hcop : ∀ v : HeightOneSpectrum (𝓞 ℚ), (ℓ : 𝓞 ℚ) ∈ v.asIdeal → (N : 𝓞 ℚ) ∉ v.asIdeal)
-    (h : (AH)ˣ) (hh : h ∈ primeHeckeSet R ℓ) :
-    ∃ h' ∈ primeHeckeSet Λ' ℓ, (h : (AH)ˣ ⧸ finiteIdeleStabilizer R) = h' := by
+    (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) (hh : h ∈ primeHeckeSet R ℓ) :
+    ∃ h' ∈ primeHeckeSet Λ' ℓ, (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ finiteIdeleStabilizer R) = h' := by
   classical
   set S : Set (HeightOneSpectrum (𝓞 ℚ)) := {v | (N : 𝓞 ℚ) ∈ v.asIdeal} with hS
   set u := adjUnit (a := a) (b := b) S h with hu
@@ -384,12 +382,12 @@ theorem primeHeckeSet_surj (Λ' R : Submodule ℤ ℍ[ℚ, a, b]) (hle : Λ' ≤
   rw [mem_primeHeckeSet_iff] at hh
   obtain ⟨h1, h2, h3, h4⟩ := hh
   set E := finiteAdeleEvalAt ℍ[ℚ, a, b]
-  have eu : ∀ v, E v (u : AH) = if v ∈ S then E v ((h⁻¹ : (AH)ˣ) : AH) else 1 := fun v => eval_ite_mul S v _
-  have eu' : ∀ v, E v ((u⁻¹ : (AH)ˣ) : AH) = if v ∈ S then E v (h : AH) else 1 := fun v => eval_ite_mul S v _
-  have ehh : ∀ v, E v (h : AH) * E v ((h⁻¹ : (AH)ˣ) : AH) = 1 := fun v => by
+  have eu : ∀ v, E v (u : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) = if v ∈ S then E v ((h⁻¹ : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) else 1 := fun v => eval_ite_mul S v _
+  have eu' : ∀ v, E v ((u⁻¹ : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) = if v ∈ S then E v (h : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) else 1 := fun v => eval_ite_mul S v _
+  have ehh : ∀ v, E v (h : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) * E v ((h⁻¹ : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) = 1 := fun v => by
     rw [← map_mul, Units.mul_inv, map_one]
-  have hRh : ∀ v, E v (h : AH) ∈ localBox R v := fun v => (splitR _).mp h1 v
-  have hRhinv : ∀ v, (ℓ : 𝓞 ℚ) ∉ v.asIdeal → E v ((h⁻¹ : (AH)ˣ) : AH) ∈ localBox R v := fun v hv => by
+  have hRh : ∀ v, E v (h : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ localBox R v := fun v => (splitR _).mp h1 v
+  have hRhinv : ∀ v, (ℓ : 𝓞 ℚ) ∉ v.asIdeal → E v ((h⁻¹ : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ localBox R v := fun v hv => by
     have e := (splitR _).mp h2 v; rw [map_smul] at e; exact mem_localBox_of_natCast_smul ℓ hv e
   have hSℓ : ∀ v, v ∈ S → (ℓ : 𝓞 ℚ) ∉ v.asIdeal := fun v hv hl => hcop v hl hv
   have hle_loc : ∀ v, v ∉ S → localBox R v ≤ localBox Λ' v := fun v hv => by
@@ -437,20 +435,20 @@ theorem primeHeckeSet_surj (Λ' R : Submodule ℤ ℍ[ℚ, a, b]) (hle : Λ' ≤
 Hecke set `S'` at level `U'`, `S` at level `U`. If `S' ⊆ S`, distinct `U'`-cosets of `S'` stay distinct modulo `U`
 (`hsep`), and every `U`-coset of `S` meets `S'` (`hsurj`), then the level-`U` Hecke count from `x` to `y` is the sum of
 the level-`U'` counts from `x` to the classes above `y`. -/
-theorem heckeIncidence_forget (U' U : Subgroup (AH)ˣ) (hUU : U' ≤ U) (S' S : Set (AH)ˣ) (hsub : S' ⊆ S)
-    (hsep : ∀ h ∈ S', ∀ h' ∈ S', (h : (AH)ˣ ⧸ U) = h' → (h : (AH)ˣ ⧸ U') = h')
-    (hsurj : ∀ h ∈ S, ∃ h' ∈ S', (h : (AH)ˣ ⧸ U) = h')
-    (x : (AH)ˣ) (y : ClassSet U) [Fintype (ClassSet U')] [DecidableEq (ClassSet U)]
+theorem heckeIncidence_forget (U' U : Subgroup ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) (hUU : U' ≤ U) (S' S : Set ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) (hsub : S' ⊆ S)
+    (hsep : ∀ h ∈ S', ∀ h' ∈ S', (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U) = h' → (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U') = h')
+    (hsurj : ∀ h ∈ S, ∃ h' ∈ S', (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U) = h')
+    (x : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) (y : ClassSet U) [Fintype (ClassSet U')] [DecidableEq (ClassSet U)]
     [∀ y', Finite (HeckeIncidence U' S' x y')] :
     Nat.card (HeckeIncidence U S x y) =
       ∑ y' : {y' : ClassSet U' // ClassSet.map hUU y' = y}, Nat.card (HeckeIncidence U' S' x y'.1) := by
-  let A := {c' : (AH)ˣ ⧸ U' // ∃ h ∈ S', (h : (AH)ˣ ⧸ U') = c' ∧ ClassSet.mk U (x * h) = y}
+  let A := {c' : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U' // ∃ h ∈ S', (h : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U') = c' ∧ ClassSet.mk U (x * h) = y}
   have e1 : A ≃ HeckeIncidence U S x y := by
     refine Equiv.ofBijective (fun c' => ⟨Subgroup.quotientMapOfLE hUU c'.1, ?_⟩) ⟨?_, ?_⟩
     · obtain ⟨h, hh, hc, hy⟩ := c'.2
       exact ⟨h, hsub hh, by rw [← hc]; rfl, hy⟩
     · rintro ⟨c1, h1, hh1, hc1, _⟩ ⟨c2, h2, hh2, hc2, _⟩ hab
-      have hv : (Subgroup.quotientMapOfLE hUU c1 : (AH)ˣ ⧸ U) = Subgroup.quotientMapOfLE hUU c2 :=
+      have hv : (Subgroup.quotientMapOfLE hUU c1 : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U) = Subgroup.quotientMapOfLE hUU c2 :=
         congrArg Subtype.val hab
       apply Subtype.ext
       show c1 = c2
@@ -460,8 +458,8 @@ theorem heckeIncidence_forget (U' U : Subgroup (AH)ˣ) (hUU : U' ≤ U) (S' S : 
       obtain ⟨h', hh', hq⟩ := hsurj h hh
       obtain ⟨u, hu⟩ : ∃ u : U, h' = h * u := ⟨⟨h⁻¹ * h', QuotientGroup.eq.mp hq⟩, by simp⟩
       have hy' : ClassSet.mk U (x * h') = y := by rw [hu, ← mul_assoc, ClassSet.mk_mul_of_mem _ _ u.2, hy]
-      refine ⟨⟨(h' : (AH)ˣ ⧸ U'), h', hh', rfl, hy'⟩, Subtype.ext ?_⟩
-      show Subgroup.quotientMapOfLE hUU (h' : (AH)ˣ ⧸ U') = c
+      refine ⟨⟨(h' : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U'), h', hh', rfl, hy'⟩, Subtype.ext ?_⟩
+      show Subgroup.quotientMapOfLE hUU (h' : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U') = c
       rw [← hc]; exact hq.symm
   have e2 : (Σ y' : {y' : ClassSet U' // ClassSet.map hUU y' = y}, HeckeIncidence U' S' x y'.1) ≃ A := by
     refine Equiv.ofBijective (fun p => ⟨p.2.1, ?_⟩) ⟨?_, ?_⟩
@@ -473,7 +471,7 @@ theorem heckeIncidence_forget (U' U : Subgroup (AH)ˣ) (hUU : U' ≤ U) (S' S : 
       subst hc
       have hx1' : ClassSet.mk U' (x * h1) = y1 := hx1
       have hx2' : ClassSet.mk U' (x * h2) = y2 := hx2
-      have hq : (h1 : (AH)ˣ ⧸ U') = h2 := hc1.trans hc2.symm
+      have hq : (h1 : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ ⧸ U') = h2 := hc1.trans hc2.symm
       obtain ⟨u, hu⟩ : ∃ u : U', h2 = h1 * u :=
         ⟨⟨h1⁻¹ * h2, QuotientGroup.eq.mp hq⟩, by simp⟩
       have hy : y1 = y2 := by
@@ -495,10 +493,10 @@ theorem stabilizer_le (Λ' R : Submodule ℤ ℍ[ℚ, a, b]) (hle : Λ' ≤ R) (
   have hspanR : Submodule.span ℚ (R : Set ℍ[ℚ, a, b]) = ⊤ :=
     top_unique (hspan' ▸ Submodule.span_mono hle)
   have splitR := mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox R hfg hspanR
-  have h1 : (1 : AH) ∈ finiteAdeleBox Λ' :=
+  have h1 : (1 : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ finiteAdeleBox Λ' :=
     AddSubgroup.subset_closure ⟨1, hone', 1, fun v => one_mem _, rfl⟩
-  have hmem : ∀ w ∈ finiteIdeleStabilizer Λ', (w : AH) ∈ finiteAdeleBox R := fun w hw => by
-    have : (w : AH) * 1 ∈ w • ((finiteAdeleBox Λ' : AddSubgroup _) : Set AH) := Set.smul_mem_smul_set h1
+  have hmem : ∀ w ∈ finiteIdeleStabilizer Λ', (w : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ finiteAdeleBox R := fun w hw => by
+    have : (w : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) * 1 ∈ w • ((finiteAdeleBox Λ' : AddSubgroup _) : Set (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)) := Set.smul_mem_smul_set h1
     rw [(mem_finiteIdeleStabilizer_iff Λ' w).mp hw, mul_one] at this
     exact finiteAdeleBox_mono hle this
   rw [mem_finiteIdeleStabilizer_iff]
@@ -518,7 +516,7 @@ theorem heckeIncidence_forget_eichler (Λ' R : Submodule ℤ ℍ[ℚ, a, b]) (hl
     (hmul' : ∀ x ∈ Λ', ∀ y ∈ Λ', x * y ∈ Λ') (hmulR : ∀ x ∈ R, ∀ y ∈ R, x * y ∈ R)
     (N ℓ : ℕ) (hN : ∀ z ∈ R, (N : ℤ) • z ∈ Λ')
     (hcop : ∀ v : HeightOneSpectrum (𝓞 ℚ), (ℓ : 𝓞 ℚ) ∈ v.asIdeal → (N : 𝓞 ℚ) ∉ v.asIdeal)
-    (x : (AH)ˣ) (y : ClassSet (finiteIdeleStabilizer R))
+    (x : ((ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ))ˣ) (y : ClassSet (finiteIdeleStabilizer R))
     [Fintype (ClassSet (finiteIdeleStabilizer Λ'))] [DecidableEq (ClassSet (finiteIdeleStabilizer R))]
     [∀ y', Finite (HeckeIncidence (finiteIdeleStabilizer Λ') (primeHeckeSet Λ' ℓ) x y')] :
     Nat.card (HeckeIncidence (finiteIdeleStabilizer R) (primeHeckeSet R ℓ) x y) =

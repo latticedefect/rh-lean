@@ -49,7 +49,7 @@ def φx : Hx Γ U x →* U where
 
 instance : MulAction (Hx Γ U x) (U ⧸ U'.subgroupOf U) := MulAction.compHom _ (φx Γ U x)
 
-theorem smul_def (g : Hx Γ U x) (c : U ⧸ U'.subgroupOf U) : g • c = φx Γ U x g • c := rfl
+theorem Hx_smul_def (g : Hx Γ U x) (c : U ⧸ U'.subgroupOf U) : g • c = φx Γ U x g • c := rfl
 
 /-- `[u] ↦ Γ x u U'`, from `U / U'` to the level-`U'` classes. -/
 def toFibre : U ⧸ U'.subgroupOf U → DoubleCoset.Quotient (Γ : Set G) (U' : Set G) :=
@@ -101,7 +101,7 @@ theorem toFibre_surj (g : G) (hg : DoubleCoset.mk Γ U g = DoubleCoset.mk Γ U x
 /-- **The stabiliser of `[u]` is `Γ ∩ (x u) U' (x u)⁻¹`.** -/
 theorem mem_stab_iff (u : U) (g : Hx Γ U x) :
     g • (u : U ⧸ U'.subgroupOf U) = u ↔ (g : G) ∈ U'.map (MulAut.conj (x * u)).toMonoidHom := by
-  rw [smul_def]
+  rw [Hx_smul_def]
   show ((φx Γ U x g * u : U) : U ⧸ U'.subgroupOf U) = u ↔ _
   rw [QuotientGroup.eq, Subgroup.mem_subgroupOf]
   simp only [Subgroup.coe_mul, Subgroup.coe_inv, φx, MonoidHom.coe_mk, OneHom.coe_mk]
