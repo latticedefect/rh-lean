@@ -409,7 +409,8 @@ import Definitions.Def_RH_NaturalHodge
 -- in the repo's own weilForm normalisation; private, so usable only inside this file), with its final theorem renamed
 -- RH.EFBridge.stability_of_rh_copy (the original name is imported transitively), plus the hammer NaturalOfMeasure
 -- verbatim, plus RH.EFBridge: the boundary measure, `weilForm_eq_onLine_add_offLine` (the explicit formula split into
--- on-line Σ m ĝ(γ)² and off-line Σ m Re ĝ(ρ)²), and `riemannHypothesis_iff_offLine_zero`. All pure trio, no sorry.
+-- on-line Σ m ĝ(γ)² and off-line Σ m Re ĝ(ρ)²), and `riemannHypothesis_iff_offLine_zero`; then how an off-line zero pays (`zeroTransform_re_eq`: A² − B²,
+-- `offLineSum_eq`, `abs_sinhPart_le`: |B| ≤ sinh(|δ| a)∫|g|, `offLine_term_ge`). All pure trio, no sorry.
 
 
 section
@@ -10510,6 +10511,142 @@ theorem riemannHypothesis_iff_offLine_zero :
     _root_.RiemannHypothesis ↔
       ∀ x, 1 < x → ∀ g, IsWindow x g → poleMoment g = 0 → offLineSum g = 0 :=
   ⟨fun h _ _ g _ _ => offLine_zero_of_rh h g, riemannHypothesis_of_offLine_zero⟩
+
+
+end RH.EFBridge
+
+/-! ## How an off-line zero pays: the quartet in real form, and the deficit bound -/
+
+namespace RH.EFBridge
+
+open RH.Thesis RH.Thesis.Xi RH.Thesis.ExplicitFormulaWindows MeasureTheory
+
+lemma window_integrable_mul {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) {h : ℝ → ℝ} (hh : Continuous h) :
+    Integrable (fun t => g t * h t) := by
+  have hc : HasCompactSupport g := RH.Thesis.CC.window_hasCompactSupport hg
+  exact (hg.smooth.continuous.mul hh).integrable_of_hasCompactSupport (hc.mul_right)
+
+lemma integral_odd_zero {f : ℝ → ℝ} (hf : ∀ t, f (-t) = -f t) : ∫ t, f t = 0 := by
+  have h := MeasureTheory.integral_neg_eq_self f volume
+  simp only [hf, MeasureTheory.integral_neg] at h
+  linarith
+
+/-- **Lemma 1, the real part**: for a window, `Re ĝ(ρ) = ∫ g(t) cosh(δt) cos(γt) dt`, `δ = β − ½`, `γ = Im ρ`. -/
+theorem mellinWindow_re {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ρ : ℂ) :
+    (mellinWindow g ρ).re = ∫ t, g t * (Real.cosh ((ρ.re - 1 / 2) * t) * Real.cos (ρ.im * t)) := by
+  set δ := ρ.re - 1 / 2
+  set γ := ρ.im
+  have hC : Continuous fun t : ℝ => Complex.exp ((ρ - 1 / 2) * t) := by fun_prop
+  have hint : Integrable (fun t : ℝ => (g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)) := by
+    have hc : HasCompactSupport g := RH.Thesis.CC.window_hasCompactSupport hg
+    exact ((Complex.continuous_ofReal.comp hg.smooth.continuous).mul hC).integrable_of_hasCompactSupport
+      ((hc.comp_left Complex.ofReal_zero).mul_right)
+  have hpt : ∀ t : ℝ, ((g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).re =
+      g t * (Real.cosh (δ * t) * Real.cos (γ * t)) + g t * (Real.sinh (δ * t) * Real.cos (γ * t)) := by
+    intro t
+    rw [Complex.re_ofReal_mul, Complex.exp_re]
+    have hre : ((ρ - 1 / 2) * (t : ℂ)).re = δ * t := by simp [δ]
+    have him : ((ρ - 1 / 2) * (t : ℂ)).im = γ * t := by simp [γ]
+    rw [hre, him, ← Real.cosh_add_sinh]; ring
+  unfold mellinWindow
+  rw [← (show ∫ t, ((g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).re =
+      (∫ t, (g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).re from integral_re hint)]
+  simp_rw [hpt]
+  rw [integral_add (window_integrable_mul hg (by fun_prop)) (window_integrable_mul hg (by fun_prop))]
+  have hodd : ∫ t, g t * (Real.sinh (δ * t) * Real.cos (γ * t)) = 0 :=
+    integral_odd_zero fun t => by
+      rw [hg.even, mul_neg, Real.sinh_neg, mul_neg, Real.cos_neg, neg_mul, mul_neg]
+  rw [hodd, add_zero]
+
+/-- **Lemma 1, the imaginary part**: `Im ĝ(ρ) = ∫ g(t) sinh(δt) sin(γt) dt`. -/
+theorem mellinWindow_im {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ρ : ℂ) :
+    (mellinWindow g ρ).im = ∫ t, g t * (Real.sinh ((ρ.re - 1 / 2) * t) * Real.sin (ρ.im * t)) := by
+  set δ := ρ.re - 1 / 2
+  set γ := ρ.im
+  have hC : Continuous fun t : ℝ => Complex.exp ((ρ - 1 / 2) * t) := by fun_prop
+  have hint : Integrable (fun t : ℝ => (g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)) := by
+    have hc : HasCompactSupport g := RH.Thesis.CC.window_hasCompactSupport hg
+    exact ((Complex.continuous_ofReal.comp hg.smooth.continuous).mul hC).integrable_of_hasCompactSupport
+      ((hc.comp_left Complex.ofReal_zero).mul_right)
+  have hpt : ∀ t : ℝ, ((g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).im =
+      g t * (Real.cosh (δ * t) * Real.sin (γ * t)) + g t * (Real.sinh (δ * t) * Real.sin (γ * t)) := by
+    intro t
+    rw [Complex.im_ofReal_mul, Complex.exp_im]
+    have hre : ((ρ - 1 / 2) * (t : ℂ)).re = δ * t := by simp [δ]
+    have him : ((ρ - 1 / 2) * (t : ℂ)).im = γ * t := by simp [γ]
+    rw [hre, him, ← Real.cosh_add_sinh]; ring
+  unfold mellinWindow
+  rw [← (show ∫ t, ((g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).im =
+      (∫ t, (g t : ℂ) * Complex.exp ((ρ - 1 / 2) * t)).im from integral_im hint)]
+  simp_rw [hpt]
+  rw [integral_add (window_integrable_mul hg (by fun_prop)) (window_integrable_mul hg (by fun_prop))]
+  have hodd : ∫ t, g t * (Real.cosh (δ * t) * Real.sin (γ * t)) = 0 :=
+    integral_odd_zero fun t => by
+      rw [hg.even, mul_neg, Real.cosh_neg, mul_neg, Real.sin_neg, mul_neg, mul_neg]
+  rw [hodd, zero_add]
+
+/-- The two real integrals of a zero: `A = ∫ g cosh(δt) cos(γt)`, `B = ∫ g sinh(δt) sin(γt)`. -/
+noncomputable def coshPart (g : ℝ → ℝ) (ρ : ℂ) : ℝ :=
+  ∫ t, g t * (Real.cosh ((ρ.re - 1 / 2) * t) * Real.cos (ρ.im * t))
+noncomputable def sinhPart (g : ℝ → ℝ) (ρ : ℂ) : ℝ :=
+  ∫ t, g t * (Real.sinh ((ρ.re - 1 / 2) * t) * Real.sin (ρ.im * t))
+
+/-- **Each zero pays `A² − B²`**: `Re ĝ(ρ)² = A(ρ)² − B(ρ)²`. On the line `B = 0` and the payment is `ĝ(γ)² ≥ 0`;
+off the line `B` carries `sinh(δt)` and can make the payment negative. -/
+theorem zeroTransform_re_eq {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ρ : ℂ) :
+    (zeroTransform g ρ).re = coshPart g ρ ^ 2 - sinhPart g ρ ^ 2 := by
+  rw [zeroTransform_sq x g hg, coshPart, sinhPart, ← mellinWindow_re hg, ← mellinWindow_im hg]
+  simp [sq, Complex.mul_re]
+
+/-- **The off-line part in real form**: `offLineSum g = Σ_{ρ off the line} m_ρ (A(ρ)² − B(ρ)²)`. -/
+theorem offLineSum_eq {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) :
+    offLineSum g = ∑' u : XiZeros, if u.val.re = 1 / 2 then 0 else
+      (xiDivisor u.val : ℝ) * (coshPart g u.val ^ 2 - sinhPart g u.val ^ 2) := by
+  unfold offLineSum
+  refine tsum_congr fun u => ?_
+  split_ifs
+  · rfl
+  · rw [zeroTransform_re_eq hg]
+
+/-- **Lemma 2, the deficit bound**: for a window of level `x` (support `|t| ≤ a = (log x)/2`),
+`|B(ρ)| ≤ sinh(|δ| a) ∫|g|`. A zero at distance `δ` from the line can only draw `sinh(|δ| a)` from a window of
+half-width `a`: it hides from windows with `a ≪ 1/|δ|`. -/
+theorem abs_sinhPart_le {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (ρ : ℂ) :
+    |sinhPart g ρ| ≤ Real.sinh (|ρ.re - 1 / 2| * (Real.log x / 2)) * ∫ t, |g t| := by
+  set a := Real.log x / 2
+  set δ := ρ.re - 1 / 2
+  unfold sinhPart
+  have hgi : Integrable fun t => |g t| := by
+    have := window_integrable_mul hg (h := fun _ => (1 : ℝ)) continuous_const
+    simpa using this.abs
+  refine (abs_integral_le_integral_abs).trans ?_
+  rw [← integral_const_mul]
+  refine integral_mono_of_nonneg (Filter.Eventually.of_forall fun t => abs_nonneg _) (hgi.const_mul _)
+    (Filter.Eventually.of_forall fun t => ?_)
+  show |g t * (Real.sinh (δ * t) * Real.sin (ρ.im * t))| ≤ Real.sinh (|δ| * a) * |g t|
+  by_cases ht : a < |t|
+  · rw [hg.support t ht]; simp
+  · push_neg at ht
+    rw [abs_mul, abs_mul, mul_comm]
+    have hs : |Real.sinh (δ * t)| ≤ Real.sinh (|δ| * a) := by
+      rw [Real.abs_sinh, Real.sinh_le_sinh, abs_mul]
+      exact mul_le_mul_of_nonneg_left ht (abs_nonneg _)
+    have hsin := Real.abs_sin_le_one (ρ.im * t)
+    calc |Real.sinh (δ * t)| * |Real.sin (ρ.im * t)| * |g t|
+        ≤ Real.sinh (|δ| * a) * 1 * |g t| := by
+          gcongr
+          exact (abs_nonneg _).trans hs
+      _ = Real.sinh (|δ| * a) * |g t| := by ring
+
+/-- **Each off-line zero's deficit**: its payment is at least `−m_ρ sinh²(|δ| a) (∫|g|)²`. -/
+theorem offLine_term_ge {x : ℝ} {g : ℝ → ℝ} (hg : IsWindow x g) (u : XiZeros) :
+    -((xiDivisor u.val : ℝ) * (Real.sinh (|u.val.re - 1 / 2| * (Real.log x / 2)) * ∫ t, |g t|) ^ 2) ≤
+      (xiDivisor u.val : ℝ) * (coshPart g u.val ^ 2 - sinhPart g u.val ^ 2) := by
+  have hm := xiDivisor_nonneg u.val
+  have hB := abs_sinhPart_le hg u.val
+  have hB2 : sinhPart g u.val ^ 2 ≤ (Real.sinh (|u.val.re - 1 / 2| * (Real.log x / 2)) * ∫ t, |g t|) ^ 2 := by
+    rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hB 2
+  nlinarith [sq_nonneg (coshPart g u.val), mul_le_mul_of_nonneg_left hB2 hm]
 
 
 end RH.EFBridge

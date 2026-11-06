@@ -4324,3 +4324,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ Re ĝ(ρ)² (with ĝ the window's Mellin transform; on the line ĝ(ρ)² = cosTransform²) — and
   `riemannHypothesis_iff_offLine_zero : RH ↔ the off-line part vanishes on every photon-free window` (← through the boundary measure,
   `naturalHodge_of_measure` and `rh_of_natural`). This puts `Wire`'s slot `hW` in its exact form; it is RH-equivalent, proved both ways.
+- PROVED (same file, pure trio, no sorry; Tom: "do it"): how an off-line zero pays. For a window g and ρ = β + iγ, δ = β − ½:
+  `mellinWindow_re`/`_im`: ĝ(ρ) = A + iB with A = ∫ g cosh(δt) cos(γt), B = ∫ g sinh(δt) sin(γt) (odd parts vanish by evenness);
+  `zeroTransform_re_eq`: each zero pays A² − B²; `offLineSum_eq`: the off-line part is Σ_{off} m_ρ (A² − B²); `abs_sinhPart_le`:
+  |B| ≤ sinh(|δ| a) ∫|g| for support |t| ≤ a; `offLine_term_ge`: each off-line payment ≥ −m_ρ sinh²(|δ| a)(∫|g|)². Correction
+  recorded: termwise positivity at small support is FALSE (A can vanish at a given γ); small-support positivity is a property of
+  the whole sum. What it shows: a zero at distance δ draws at most sinh(|δ| a) from a window of half-width a.
