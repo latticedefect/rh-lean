@@ -4449,3 +4449,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `heckeIncidence_forget_eichler`, the fibre masses and the Hecke law of the degeneracy maps are proved on FLT's objects.
   Open for the `167·N` tower: FLT's `ClassSetHeckeLaws` in its own `jointDelta` form, an Eichler order of each level `N`
   in the 167 algebra (existence, `Fintype` of its class set), and the window map `U`.
+- PROVED (same day, `flt_laws/Order167.lean`, pure trio; Tom: "go for it"): **`isOrder_O`**: `O = ℤ⟨1, i, (1 + j)/2,
+  (i + k)/2⟩` is an order (FLT's `IsOrder`) in the definite `ℍ[ℚ, −1, −167]`; the 16 basis products kernel-checked
+  (coefficients from Sage). Sage only: disc `O` = 167 (maximal). First step to a `Bridge167` instance
+  (`Def_RH_Thesis_Bridge167`, the sealed "unproved bridge"); `Order167FromHurwitz.lean` (intake) is a placeholder
+  (`inMaximalOrder := True`, `by sage`), not used. Open: `IsMaximalOrder O`, `IsDefiniteRamifiedExactlyAt (−1) (−167) 167`,
+  class set `≃ Fin 15`, `T₂ = brandt167`.
