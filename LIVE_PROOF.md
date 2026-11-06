@@ -4306,3 +4306,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   both counts of `riemannHypothesis_iff_count` are now integrals of ξ′/ξ — N(T) by the argument principle around the box, N₀(T) as
   this boundary limit. Not yet done: the bridge between this count (`xiDivisor`, |γ| < T) and `LineCount.N₀` (analytic order, the
   closed box).
+- PROVED (same day, `intake/raw/plans_2026-11-05/line_count/Tie.lean`, pure trio, no sorry; Tom: "Yes, tie them"): the tie.
+  `xiDivisor_eq_order` (Mathlib's divisor of ξ = its analytic order), `N₀_eq_tsum` (N₀(T) = Σ_{ρ on the line, |γ| < T} m_ρ when no
+  on-line zero sits at ±T), `tendsto_integral_N₀`: ∫_{−T}^{T} Re ξ′/ξ(σ + iτ) dτ → π·N₀(T) as σ → ½⁺, and
+  `riemannHypothesis_iff_poisson : RiemannHypothesis ↔ ∀ T > 0 avoiding the on-line heights, that Poisson boundary limit equals
+  π·N(T)` (N(T) = every zero in the box, itself (2πi)⁻¹∮ξ′/ξ by `N_eq_rectIntegral`); `exists_good_height`, `N₀_lt_N_of_offline`.
+  What it changes: RH is one identity between two integrals of ξ′/ξ — the boundary limit at Re s = ½ and the contour around the box.
