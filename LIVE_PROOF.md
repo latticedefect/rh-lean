@@ -4318,3 +4318,9 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   `riemannHypothesis_of_weil_eq_onLine`: if W_x(g) = Σ_{ρ on the line} m_ρ ĝ(γ)² for every photon-free window, then RH (through
   `naturalHodge_of_measure` and the sealed `rh_of_natural`). The one open slot is that equation; by the explicit formula it says the
   off-line zeros contribute nothing to the Weil form (normalisation of the explicit formula against `weilForm` not yet in Lean).
+- PROVED (same day, `intake/raw/plans_2026-11-05/line_count/EFBridge.lean`, pure trio, no sorry; found by search: the thesis's
+  explicit formula on windows, `RH.Thesis.Assembly.explicit_formula_windows_weighted`, proved and compiled at the pin as a private
+  helper of the sealed `stability_of_rh` solution): `weilForm_eq_onLine_add_offLine` — for every window W_x(g) = Σ_{ρ on the line}
+  m_ρ ĝ(γ)² + Σ_{ρ off the line} m_ρ Re ĝ(ρ)² (with ĝ the window's Mellin transform; on the line ĝ(ρ)² = cosTransform²) — and
+  `riemannHypothesis_iff_offLine_zero : RH ↔ the off-line part vanishes on every photon-free window` (← through the boundary measure,
+  `naturalHodge_of_measure` and `rh_of_natural`). This puts `Wire`'s slot `hW` in its exact form; it is RH-equivalent, proved both ways.
