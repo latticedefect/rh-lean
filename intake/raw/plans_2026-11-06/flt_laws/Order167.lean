@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 import Mathlib.Tactic
+import Vendor.FLT.Definitions.Def_QuaternionAlgebra_EichlerOrder
 
 /-!
 # The order `ℤ⟨1, i, (1 + j)/2, (i + k)/2⟩` in `ℍ[ℚ, −1, −167]` (2026-11-06)
@@ -14,9 +15,12 @@ link between FLT's class sets and `brandt167`). `B = ℍ[ℚ, −1, −167]` (`i
 of the basis; coefficients from Sage, every identity kernel-checked), **`isOrder_O`**: `O` is an order (FLT's
 `IsOrder`: `1 ∈ O`, closed under products, spans `B` over `ℚ`, finitely generated). Sage (not kernel-checked): the
 discriminant of `O` is 167, so `O` is maximal. `coords_of_integral` (with `dvd_of_sq_add_sq`, `parity4`): integral
-traces against the basis and integral norms of `x`, `x + e₂` force `x ∈ O`, the arithmetic half of maximality. Open for
-`Bridge167`: `IsMaximalOrder O` (the integrality half: elements of an order have integral `trd`, `nrd`) (`IsEichlerOrder O 1`),
-`IsDefiniteRamifiedExactlyAt (−1) (−167) 167`, the class set `≃ Fin 15`, and FLT's `T₂` on it `= brandt167`.
+traces against the basis and integral norms of `x`, `x + e₂` force `x ∈ O`. `trd_nrd_int`: an element integral over `ℤ`
+has integral trace and norm (minimal polynomial over `ℚ`, Gauss's lemma `Polynomial.isIntegral_coeff_of_dvd`);
+`isIntegral_of_isOrder`: elements of an order are integral (`IsIntegral.of_mem_of_fg`). **`isMaximalOrder_O`**: `O` is a
+maximal order (FLT's `IsMaximalOrder`); `isEichlerOrder_O`: `IsEichlerOrder O 1`. Open for `Bridge167`:
+`IsDefiniteRamifiedExactlyAt (−1) (−167) 167` (Mathlib has no Hilbert symbol, source grep at the pin: 0 matches; through
+the norm form), the class set `≃ Fin 15`, and FLT's `T₂` on it `= brandt167`.
 Intake (not built). Pure trio.
 -/
 
@@ -195,6 +199,102 @@ theorem coords_of_integral (q0 q1 q2 q3 : ℚ) (h0 : ∃ m : ℤ, 2 * q0 = m) (h
   · rw [hq1]; have : (t1 : ℚ) = 2 * b + d := by exact_mod_cast (by linarith : t1 = 2 * b + d)
     rw [this]; ring
 
+
+/-! ## Integrality and maximality -/
+
+open Polynomial in
+/-- The reduced norm of `B`. -/
+def nrd (x : B) : ℚ := x.re ^ 2 + x.imI ^ 2 + 167 * x.imJ ^ 2 + 167 * x.imK ^ 2
+
+theorem algebraMap_eq_mk (r : ℚ) : algebraMap ℚ B r = (⟨r, 0, 0, 0⟩ : B) := by ext <;> simp
+
+/-- `x² − trd(x) x + nrd(x) = 0`. -/
+theorem sq_sub (x : B) : x * x - (2 * x.re : ℚ) • x + algebraMap ℚ B (nrd x) = 0 := by
+  rw [algebraMap_eq_mk]
+  ext <;> simp [nrd, Algebra.smul_def, algebraMap_eq_mk] <;> ring
+
+theorem int_of_isIntegral {r : ℚ} (h : IsIntegral ℤ r) : ∃ m : ℤ, r = m := by
+  obtain ⟨m, hm⟩ := IsIntegrallyClosed.isIntegral_iff.mp h
+  exact ⟨m, by rw [← hm]; simp⟩
+
+open Polynomial in
+/-- **Integral elements have integral trace and norm** (through the minimal polynomial over `ℚ` and Gauss's lemma,
+`Polynomial.isIntegral_coeff_of_dvd`). -/
+theorem trd_nrd_int (x : B) (hx : IsIntegral ℤ x) : (∃ m : ℤ, 2 * x.re = m) ∧ ∃ m : ℤ, nrd x = m := by
+  by_cases hr : x ∈ (algebraMap ℚ B).range
+  · obtain ⟨r, rfl⟩ := hr
+    have hri : IsIntegral ℤ r :=
+      (isIntegral_algHom_iff ((Algebra.ofId ℚ B).restrictScalars ℤ) (algebraMap ℚ B).injective).mp hx
+    obtain ⟨m, hm⟩ := int_of_isIntegral hri
+    rw [algebraMap_eq_mk]
+    exact ⟨⟨2 * m, by simp [hm]⟩, ⟨m ^ 2, by simp [nrd, hm]⟩⟩
+  · set q : ℚ[X] := X ^ 2 + C (-(2 * x.re)) * X + C (nrd x) with hq
+    have hqm : q.Monic := by rw [hq]; monicity!
+    have hqd : q.natDegree = 2 := by rw [hq]; compute_degree!
+    have hq0 : aeval x q = 0 := by
+      have := sq_sub x
+      rw [Algebra.smul_def] at this
+      simp only [map_mul] at this
+      rw [hq]; simp only [map_add, map_mul, aeval_X, aeval_C, map_pow, map_neg, neg_mul]
+      rw [← sub_eq_add_neg, pow_two]; exact this
+    have hint : IsIntegral ℚ x := ⟨q, hqm, hq0⟩
+    have hdvd : minpoly ℚ x ∣ q := minpoly.dvd ℚ x hq0
+    have hdeg : 2 ≤ (minpoly ℚ x).natDegree := by
+      have h1 : (minpoly ℚ x).natDegree ≠ 1 := fun h => hr (minpoly.natDegree_eq_one_iff.mp h)
+      have h0 := minpoly.natDegree_pos hint
+      omega
+    have heq : q = minpoly ℚ x :=
+      eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hqm hdvd (by rw [hqd]; exact hdeg)
+    have hdvd' : q ∣ (minpoly ℤ x).map (algebraMap ℤ ℚ) := by
+      rw [heq]; apply minpoly.dvd ℚ x
+      rw [aeval_map_algebraMap, minpoly.aeval]
+    have c1 := isIntegral_coeff_of_dvd (minpoly ℤ x) q (minpoly.monic hx) hqm hdvd' 1
+    have c0 := isIntegral_coeff_of_dvd (minpoly ℤ x) q (minpoly.monic hx) hqm hdvd' 0
+    have e1 : q.coeff 1 = -(2 * x.re) := by rw [hq]; simp
+    have e0 : q.coeff 0 = nrd x := by rw [hq]; simp
+    rw [e1] at c1; rw [e0] at c0
+    obtain ⟨m1, hm1⟩ := int_of_isIntegral c1
+    obtain ⟨m0, hm0⟩ := int_of_isIntegral c0
+    exact ⟨⟨-m1, by push_cast; linarith⟩, ⟨m0, hm0⟩⟩
+
+/-- **Elements of an order are integral over `ℤ`** (an order is a finitely generated `ℤ`-subalgebra). -/
+theorem isIntegral_of_isOrder {Λ : Submodule ℤ B} (hΛ : IsOrder Λ) {x : B} (hx : x ∈ Λ) : IsIntegral ℤ x := by
+  let S : Subalgebra ℤ B :=
+    { carrier := Λ
+      mul_mem' := fun ha hb => hΛ.mul_mem ha hb
+      add_mem' := fun ha hb => Λ.add_mem ha hb
+      algebraMap_mem' := fun n => by
+        rw [Algebra.algebraMap_eq_smul_one]; exact Λ.smul_mem n hΛ.one_mem }
+  have hS : (Subalgebra.toSubmodule S).FG := by
+    have : Subalgebra.toSubmodule S = Λ := by ext; rfl
+    rw [this]; exact hΛ.fg
+  exact IsIntegral.of_mem_of_fg S hS x hx
+
+/-- **`O` is a maximal order.** -/
+theorem isMaximalOrder_O : IsMaximalOrder O := by
+  refine ⟨isOrder_O, fun Λ hΛ hle => le_antisymm (fun x hx => ?_) hle⟩
+  have hO : ∀ y ∈ O, y ∈ Λ := fun y hy => hle hy
+  have he : ∀ z ∈ basisSet, z ∈ O := fun z hz => Submodule.subset_span hz
+  have hint : ∀ y ∈ Λ, (∃ m : ℤ, 2 * y.re = m) ∧ ∃ m : ℤ, nrd y = m := fun y hy =>
+    trd_nrd_int y (isIntegral_of_isOrder hΛ hy)
+  have hm : ∀ z ∈ basisSet, x * z ∈ Λ := fun z hz => hΛ.mul_mem hx (hO z (he z hz))
+  obtain ⟨⟨t0, ht0⟩, ⟨n, hn⟩⟩ := hint x hx
+  obtain ⟨⟨t1, ht1⟩, -⟩ := hint _ (hm e1 (by simp [basisSet]))
+  obtain ⟨⟨t2, ht2⟩, -⟩ := hint _ (hm e2 (by simp [basisSet]))
+  obtain ⟨⟨t3, ht3⟩, -⟩ := hint _ (hm e3 (by simp [basisSet]))
+  obtain ⟨-, ⟨n', hn'⟩⟩ := hint _ (Λ.add_mem hx (hO e2 (he e2 (by simp [basisSet]))))
+  simp [e1, e2, e3] at ht1 ht2 ht3
+  simp [nrd, e2] at hn hn'
+  obtain ⟨a, b, c, d, h0, h1, h2, h3⟩ := coords_of_integral x.re x.imI x.imJ x.imK ⟨t0, ht0⟩
+    ⟨-t1, by push_cast; linarith⟩ ⟨t2, by linarith⟩ ⟨-t3, by push_cast; linarith⟩ ⟨n, by rw [← hn]⟩
+    ⟨n', by rw [← hn']; ring⟩
+  have hx' : x = a • e0 + b • e1 + c • e2 + d • e3 := by
+    ext <;> simp [e0, e1, e2, e3, h0, h1, h2, h3] <;> ring
+  rw [hx']; exact comb_mem a b c d
+
+/-- `O` is an Eichler order of level 1. -/
+theorem isEichlerOrder_O : IsEichlerOrder O 1 :=
+  ⟨O, O, isMaximalOrder_O, isMaximalOrder_O, (inf_idem O).symm, AddSubgroup.relIndex_self _⟩
 
 end RH.Order167
 
